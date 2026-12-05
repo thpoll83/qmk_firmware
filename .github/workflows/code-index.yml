@@ -23,6 +23,9 @@ concurrency:
 
 jobs:
   index:
+    # A dispatch on another branch would publish that branch's index as the
+    # default branch's.
+    if: github.ref == 'refs/heads/PolyKybd'
     runs-on: ubuntu-latest
     container: qmkfm/qmk_cli
     timeout-minutes: 30
@@ -32,11 +35,11 @@ jobs:
       GIT_CONFIG_KEY_0: safe.directory
       GIT_CONFIG_VALUE_0: '*'
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803  # v6.1.0
         with:
           submodules: recursive
 
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803  # v6.1.0
         with:
           repository: thpoll83/polykybd-claude
           path: .pkclaude

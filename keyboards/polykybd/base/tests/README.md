@@ -80,6 +80,8 @@ Suites (run with `make test:<suite>` from the repo root):
 - `polykybd_core1_suspend`: the core1 hold and stall decision across a USB suspend
   (`core1_suspend.c`).
 - `polykybd_fw_stage`: the fw_staging stream stage transitions (`fw_stage.c`).
+- `polykybd_keymap_relay`: the host answer after a keymap write was relayed to the
+  slave, and the resend cursor (`keymap_relay.h`).
 - `polykybd_mines_plan`: the mine sweeper rules (`mines_plan.c`).
 - `polykybd_ai_events`: the AI mode event ring, key mapping and op 1 / cmd 46 checks
   (`ai_events.c`).

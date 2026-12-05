@@ -353,6 +353,15 @@ polykybd_fw_stage_SRC := \
 
 polykybd_fw_stage_INC := \
 	$(POLY_BASE_PATH)
+# keymap_relay.h is header-only and pure: the host answer after a keymap write was
+# relayed to the slave, and the resend of the stored keymap. The relay itself
+# (split_sync.c) is not linked here.
+polykybd_keymap_relay_SRC := \
+	$(POLY_BASE_PATH)/tests/keymap_relay_tests.cpp
+
+polykybd_keymap_relay_INC := \
+	$(POLY_BASE_PATH)
+
 # mines_plan.c is the idle-screen mine sweeper's rules (mines_mode.h). Pure: the board
 # is a plain struct and the seed is passed in, so no timer, keymap or display is linked.
 # The firmware binding is mines_mode.c.

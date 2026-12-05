@@ -116,6 +116,33 @@ The overlay uploads (cmds 10, 16-19, 41) follow the same idea on transactions of
 own: `fill_overlay.c` copies the bytes from the report into `overlay_sync_t`,
 `compressed_overlay_sync_t` or `roi_overlay_sync_t`, with only the target slot added.
 
+### A keymap write the slave did not acknowledge
+
+Each half stores its own copy of the keymap in its EEPROM and draws its legends from
+it. `keymap_relay_report()` (`split_sync.c`) relays a keymap write (set keycode, set
+buffer, reset) with 10 attempts and decides the answer to the host
+(`base/keymap_relay.h`, `make test:polykybd_keymap_relay`):
+
+| relay result | split link (`is_transport_connected()`) | answer to the host |
+|---|---|---|
+| acknowledged | any | the report, unchanged |
+| not acknowledged | down (a board that runs with one half) | the report, unchanged |
+| not acknowledged | up | byte 0 is `id_unhandled` (0xFF) |
+
+The host compares byte 0 of the answer with the command it sent, so 0xFF reads as a
+failed write. `PROTOCOL_VERSION` is unchanged. The master has stored the write in
+both failure cases.
+
+After any write that was not acknowledged, the master resends its stored keymap to
+the slave: `keymap_relay_tick()` (housekeeping) sends one
+`id_dynamic_keymap_set_buffer` frame of up to 60 bytes per pass, 24 frames on
+split72. It waits while the link is down or a firmware update is active, and waits
+1 s after 3 failed attempts for one frame. A later failed write restarts the resend
+from offset 0. The flag is in RAM: a slave that was absent for the write and is
+connected after the master's next power cycle keeps its old keymap until the host
+writes the keymap again. The resend covers the key layers, not the encoder map and
+not the macro buffer.
+
 Why:
 
 - `poly_sync_t` is sent whole on every state change (language, layer page, MIDI octave,

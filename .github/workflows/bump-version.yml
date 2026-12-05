@@ -18,7 +18,8 @@ jobs:
       cancel-in-progress: false
 
     steps:
-      - uses: actions/checkout@v5
+      # Pinned by commit: this job has BUMP_PAT, which can push past the ruleset.
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
         with:
           ref: PolyKybd
           # PAT (Contents: write) whose identity is on the PolyKybd ruleset
@@ -37,7 +38,11 @@ jobs:
       #
       # The anchor is the newest first-parent commit that changed the
       # FW_VERSION line: this workflow's own bump commit, or a hand-made
-      # version PR such as #367. Nothing below it is counted again. A PR that
+      # version PR such as #367. Nothing below it is counted again. A
+      # `bump:protocol` run changes only PROTOCOL_VERSION, so this workflow's
+      # own commit that changed that value is an anchor too. A merged PR that
+      # changes PROTOCOL_VERSION by hand is not: its own label is still to be
+      # counted. A PR that
       # merges while this job runs makes the push below fail (the branch
       # moved), and the next run counts it.
       #
@@ -99,13 +104,34 @@ jobs:
               m = re.search(r'#define FW_VERSION "([^"]+)"', res.stdout)
               return m.group(1) if res.returncode == 0 and m else None
 
+          def protocol_version(rev):
+              """PROTOCOL_VERSION in config.h at `rev`, or None if unreadable."""
+              res = subprocess.run(["git", "show", f"{rev}:{path}"],
+                                   capture_output=True, text=True)
+              m = re.search(r'#define PROTOCOL_VERSION (\d+)', res.stdout)
+              return m.group(1) if res.returncode == 0 and m else None
+
           # The anchor is the newest first-parent commit whose FW_VERSION VALUE
           # differs from its parent's. `git log -G` alone would also match a
           # commit that only reformats the line or edits a comment on it.
+          #
+          # A `bump:protocol` run changes PROTOCOL_VERSION and leaves FW_VERSION
+          # as it is. Without the second test that commit was no anchor, and
+          # every later run counted the same PR again (one more protocol
+          # increase per run, until a PR moved FW_VERSION). The commit must not
+          # belong to a merged PR: a PR that raises PROTOCOL_VERSION in its own
+          # diff still has its label counted, with every PR merged before it.
           anchor = ""
           for sha in git("log", "--first-parent", "--format=%H", "--", path).split():
               now, before = fw_version(sha), fw_version(f"{sha}^1")
-              if now is not None and before is not None and now != before:
+              if now is None or before is None:
+                  continue
+              if now != before:
+                  anchor = sha
+                  break
+              p_now, p_before = protocol_version(sha), protocol_version(f"{sha}^1")
+              if (p_now is not None and p_before is not None
+                      and p_now != p_before and merged_pr(sha) is None):
                   anchor = sha
                   break
           if not anchor:

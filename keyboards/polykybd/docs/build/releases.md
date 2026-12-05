@@ -88,6 +88,19 @@ that cost real debugging to learn (2026-07):
   way on 2026-11-07. Only do this when the tag already points at the commit that
   declares the version.
 
+- **The gate also refuses a commit whose graded HIL suite failed.** The apply job
+  runs with `!cancelled()`, so it runs after a red `hil-test` too. A covered commit
+  counts only when no run of it has a failed or timed-out `HIL test (split72)` job,
+  or a later run of the same commit passed that job. A commit with no HIL job at
+  all (a `tier: fwapply` dispatch) still counts. To clear a refusal, re-run the
+  failed HIL job and re-run the release.
+
+- **The release verifies the signature before it uploads anything**
+  (`dev/tools/verify_firmware_sig.py`, the step after signing). It verifies against
+  `base/fw_pubkey.h` of the previous published release, because that is the key
+  keyboards hold. A mismatch fails the job. See
+  [`../fw-update/signing.md`](../fw-update/signing.md) → *Key rotation*.
+
 - ⚠️ **Publishing is GATED on a green firmware-APPLY run for the commit being
   released** (`dev/tools/require_fwapply_run.py`, an early step of `release.yml`,
   before the build so a refusal changes nothing). The HID-apply brick shipped

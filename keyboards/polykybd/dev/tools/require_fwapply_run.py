@@ -62,6 +62,11 @@ JOB_ID = "fwapply-test"
 # job, and a gate that matches nothing reports "never covered" for firmware that
 # was — the enumerating-guard failure this repo keeps getting caught by.
 JOB_NAME = "Firmware apply round-trip (split72)"
+# The graded HIL suite. The apply job runs with `!cancelled()`, so it also runs
+# after this job failed. A commit whose HIL suite failed and never passed in a
+# later run is not covered, even when its apply job is green.
+HIL_JOB_ID = "hil-test"
+HIL_JOB_NAME = "HIL test (split72)"
 # The bump commit edits only this, and only its version line.
 VERSION_FILE = "keyboards/polykybd/config.h"
 # BOTH macros, because bump-version.yml writes either one depending on the merged
@@ -94,8 +99,8 @@ COMPARE_FILE_CAP = 300
 MAX_DELTA_COMMITS = 25
 
 
-def job_name(workflow_text=None):
-    """The display name GitHub reports for the apply job.
+def job_name(workflow_text=None, job_id=None, fallback=None):
+    """The display name GitHub reports for a job (default: the apply job).
 
     Read out of the checked-out workflow rather than hardcoded, so renaming the
     job cannot quietly turn this gate into a no-op. Falls back to the constant
@@ -109,10 +114,11 @@ def job_name(workflow_text=None):
             with open(WORKFLOW_PATH) as fh:
                 workflow_text = fh.read()
         except OSError:
-            return JOB_NAME
+            return fallback or JOB_NAME
+    job_id = job_id or JOB_ID
     in_job = False
     for line in workflow_text.splitlines():
-        if re.match(rf"^  {re.escape(JOB_ID)}:\s*$", line):
+        if re.match(rf"^  {re.escape(job_id)}:\s*$", line):
             in_job = True
             continue
         if in_job:
@@ -122,7 +128,7 @@ def job_name(workflow_text=None):
             # A new job started (two-space indent, non-comment) before any name.
             if re.match(r"^  \S", line):
                 break
-    return JOB_NAME
+    return fallback or JOB_NAME
 
 
 def api(path, token):
@@ -341,6 +347,27 @@ def covered_by(runs_jobs, name=None):
     return None
 
 
+def hil_suite_failed(runs_jobs, name=None):
+    """True when the graded HIL job failed for this commit and never passed.
+
+    ``runs_jobs`` is the same iterable covered_by() takes. A commit with no HIL
+    job at all (a `tier: fwapply` dispatch, a bare hil-fwapply label) returns
+    False: the apply job alone is the coverage this gate asks for. A failed HIL
+    job that a later run of the same commit passed also returns False.
+    """
+    name = name or HIL_JOB_NAME
+    failed = False
+    for _run_id, jobs in runs_jobs:
+        for job in jobs:
+            if job.get("name") != name:
+                continue
+            if job.get("conclusion") == "success":
+                return False
+            if job.get("conclusion") in ("failure", "timed_out"):
+                failed = True
+    return failed
+
+
 def main():
     token = os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN")
     repo = os.environ.get("REPO")
@@ -356,6 +383,7 @@ def main():
         return 1
 
     want_job = job_name()
+    hil_job = job_name(job_id=HIL_JOB_ID, fallback=HIL_JOB_NAME)
     print(f"looking for a green '{want_job}' run covering {sha[:8]}")
     checked = []
     for commit in commits:
@@ -380,6 +408,10 @@ def main():
         run_id = covered_by(pairs, want_job)
         if run_id is None:
             checked.append(f"{candidate[:8]} (no green apply job)")
+            continue
+        if hil_suite_failed(pairs, hil_job):
+            checked.append(f"{candidate[:8]} ('{hil_job}' failed and no later "
+                           f"run passed it; re-run that job first)")
             continue
 
         if candidate == sha:
@@ -579,6 +611,25 @@ def selftest():
             print(f"selftest FAIL: covered_by({name}) = {got}, want {want}")
             ok = False
 
+    hil_red = {"name": HIL_JOB_NAME, "conclusion": "failure"}
+    hil_green = {"name": HIL_JOB_NAME, "conclusion": "success"}
+    hil_cases = [
+        ("HIL failed, apply green in the same run", [(1, [hil_red, green])], True),
+        ("HIL timed out", [(1, [{"name": HIL_JOB_NAME, "conclusion": "timed_out"}, green])], True),
+        ("HIL green", [(1, [hil_green, green])], False),
+        ("HIL failed, then passed in a later run", [(1, [hil_red, green]), (2, [hil_green])], False),
+        ("HIL passed, then failed in a later run", [(1, [hil_green]), (2, [hil_red, green])], False),
+        ("no HIL job (fwapply-only dispatch)", [(1, [green])], False),
+        ("HIL skipped", [(1, [{"name": HIL_JOB_NAME, "conclusion": "skipped"}, green])], False),
+        ("HIL failed in one run, fwapply-only dispatch in another", [(1, [hil_red]), (2, [green])], True),
+        ("no runs at all", [], False),
+    ]
+    for name, pairs, want in hil_cases:
+        got = hil_suite_failed(pairs)
+        if got != want:
+            print(f"selftest FAIL: hil_suite_failed({name}) = {got}, want {want}")
+            ok = False
+
     name_cases = [
         ("reads the job's own name", "jobs:\n  fwapply-test:\n    name: Firmware apply round-trip (split72)\n", "Firmware apply round-trip (split72)"),
         ("quoted name", "  fwapply-test:\n    name: 'Apply (split72)'\n", "Apply (split72)"),
@@ -593,6 +644,10 @@ def selftest():
         if got != want:
             print(f"selftest FAIL: job_name({name}) = {got!r}, want {want!r}")
             ok = False
+    got = job_name("  hil-test:\n    name: HIL (renamed)\n", job_id=HIL_JOB_ID, fallback=HIL_JOB_NAME)
+    if got != "HIL (renamed)":
+        print(f"selftest FAIL: job_name(hil-test) = {got!r}")
+        ok = False
 
     # The REAL workflow must resolve, or the gate silently falls back to the
     # constant and stops tracking a rename — the whole point of deriving it.
@@ -601,6 +656,10 @@ def selftest():
         if got == JOB_NAME and f"  {JOB_ID}:" in open(WORKFLOW_PATH).read():
             # Equal to the fallback is fine ONLY if that is genuinely the name.
             pass
+        if f"  {HIL_JOB_ID}:" not in open(WORKFLOW_PATH).read():
+            print(f"selftest FAIL: {WORKFLOW_PATH} has no '{HIL_JOB_ID}' job, so "
+                  f"a failed HIL suite would never be seen")
+            ok = False
         if f"  {JOB_ID}:" not in open(WORKFLOW_PATH).read():
             print(f"selftest FAIL: {WORKFLOW_PATH} has no '{JOB_ID}' job — "
                   f"the gate would match nothing")

@@ -212,7 +212,7 @@ jobs:
             echo "::notice::FW_SIGNING_KEY not set - skipping signing on this non-release build."
             exit 0
           fi
-          python3 -m pip install --quiet cryptography
+          python3 -m pip install --quiet cryptography==51.0.1
           python3 keyboards/polykybd/dev/tools/sign_firmware.py "${TARGET}.bin"
           # Fail loudly rather than let the release step's `[ -f ... ]` silently drop
           # the asset: a release that is meant to be signed must not ship without .sig.
@@ -233,6 +233,65 @@ jobs:
           AFTER=$(stat -c%s "${PLYX}")
           if [ "${AFTER}" -ne $((BEFORE + 64)) ] && [ "${AFTER}" -ne "${BEFORE}" ]; then
             echo "::error::${PLYX} size moved ${BEFORE} -> ${AFTER}; expected +64 (fresh sign) or unchanged (re-sign)"
+            exit 1
+          fi
+
+      # The signing step checks only that a .sig file exists. The firmware
+      # verifies against the public key it was compiled with, so a
+      # FW_SIGNING_KEY that does not match that key gives a release every
+      # keyboard refuses as invalid. The rig's apply test signs with an
+      # ephemeral key and cannot see this.
+      #
+      # The key that matters is the one keyboards hold now: the public key of
+      # the PREVIOUS release. In a key rotation the transition release has the
+      # new public key in its tree and is signed with the old private key
+      # (docs/fw-update/signing.md -> Key rotation), so a check against this
+      # tree alone would refuse a correct transition release and accept a
+      # secret that was rotated too early. Without a readable previous release
+      # the check uses this tree's key.
+      #
+      # No secret in this step: verification needs only public data.
+      - name: Verify the signature against the key keyboards hold
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          TAG: ${{ github.event.release.tag_name || github.ref_name }}
+        run: |
+          TARGET=$(echo "${{ env.KB }}" | tr '/' '_')_${{ env.KM }}
+          HEADER=keyboards/polykybd/base/fw_pubkey.h
+          VERIFY=keyboards/polykybd/dev/tools/verify_firmware_sig.py
+          if [ ! -s "${TARGET}.bin.sig" ]; then
+            echo "::notice::no ${TARGET}.bin.sig (unsigned non-release build) - nothing to verify."
+            exit 0
+          fi
+          python3 "$VERIFY" --selftest
+
+          # The newest published firmware release other than the one being built.
+          PREV=$(gh api "repos/${REPO}/releases?per_page=30" --jq \
+            '[.[] | select(.draft == false and .prerelease == false)
+                  | .tag_name | select(startswith("PolyKybd-fw-v")) | select(. != env.TAG)][0] // empty' \
+            || true)
+          PREV_HEADER=""
+          if [ -n "$PREV" ] \
+             && git fetch --quiet --depth 1 origin "refs/tags/${PREV}:refs/tags/${PREV}" \
+             && git show "${PREV}:${HEADER}" > prev_fw_pubkey.h 2>/dev/null; then
+            PREV_HEADER=prev_fw_pubkey.h
+          else
+            echo "::warning::could not read ${HEADER} of the previous release (${PREV:-none found}); verifying against this tree's key only."
+          fi
+
+          if [ -n "$PREV_HEADER" ]; then
+            if ! python3 "$VERIFY" "${TARGET}.bin" --pubkey-header "$PREV_HEADER"; then
+              echo "::error::${TARGET}.bin.sig does not verify against the public key of ${PREV}, the firmware keyboards run now."
+              echo "::error::Every keyboard would refuse this release. FW_SIGNING_KEY must be the private key of that public key"
+              echo "::error::until the fleet runs a release that has the new one. See keyboards/polykybd/docs/fw-update/signing.md -> Key rotation."
+              exit 1
+            fi
+            if ! python3 "$VERIFY" "${TARGET}.bin" --pubkey-header "$HEADER"; then
+              echo "::notice::this tree has a different public key from ${PREV}: a key-rotation transition release, signed with the old key as intended."
+            fi
+          elif ! python3 "$VERIFY" "${TARGET}.bin" --pubkey-header "$HEADER"; then
+            echo "::error::${TARGET}.bin.sig does not verify against ${HEADER}. FW_SIGNING_KEY and the compiled-in public key do not match."
             exit 1
           fi
 

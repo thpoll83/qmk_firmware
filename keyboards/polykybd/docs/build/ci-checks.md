@@ -724,6 +724,15 @@ in either shape, so "not failed" is never "passed".
   performance-neutral** (everything within ~1%), so its baseline was deliberately
   left in place.
 
+## Generated files
+
+The `Generated files match their inputs` job in `polykybd-unit-test.yml` runs
+`cog --check` on every `.c` and `.h` file under `keyboards/polykybd/` that has a cog
+block, then `check_disp_index.py`, `check_icon_slots.py` and
+`check_glyph_coverage.py`. A red job names the file; run `cog -r <file>` from
+`keyboards/polykybd/` and commit the result. The font headers are not covered:
+regenerating them needs the pinned `fontconvert`.
+
 ## Continuous integration (PR checks)
 
 A PolyKybd PR runs a handful of checks — know which ones **gate** and which are

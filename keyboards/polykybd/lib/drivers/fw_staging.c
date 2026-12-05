@@ -1586,8 +1586,7 @@ void fw_staging_apply_and_reboot(void) {
 #ifdef FW_STAGING_HOST_TEST
 // Host tests only: every file-scope variable back to its value at power-on, so each
 // test and each fuzz input starts from the same state. A new file-scope variable
-// goes here too. The pacing timestamp inside fw_staging_process_deferred() is a
-// function static and is not reset; the tests never move their clock backwards.
+// goes here too, as the erase-pacing timestamp s_last_sector_ms did.
 void fw_staging_host_reset(void) {
     s_stage = FW_STAGE_IDLE;
 #ifdef USE_CORE1

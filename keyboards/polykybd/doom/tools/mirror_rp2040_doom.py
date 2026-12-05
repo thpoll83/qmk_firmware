@@ -12,7 +12,9 @@ import subprocess
 import sys
 
 RAW = "https://raw.githubusercontent.com/kilograham/rp2040-doom/rp2040/"
-DEST = "/home/user/rp2040-doom"
+# RP2040_DOOM_DIR, else `rp2040-doom` next to this repo.
+DEST = os.environ.get("RP2040_DOOM_DIR") or os.path.abspath(
+    os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "..", "..", "rp2040-doom"))
 
 # Directories we deliberately do not mirror (not needed for the port)
 EXCLUDE_PREFIXES = (

@@ -23,6 +23,8 @@ Exits 0 (with the run it accepted) or 1 (with what to do about it).
 """
 
 import json
+import contextlib
+import io
 import os
 import re
 import sys
@@ -62,6 +64,11 @@ JOB_ID = "fwapply-test"
 # job, and a gate that matches nothing reports "never covered" for firmware that
 # was — the enumerating-guard failure this repo keeps getting caught by.
 JOB_NAME = "Firmware apply round-trip (split72)"
+# The graded HIL suite. The apply job runs with `!cancelled()`, so it also runs
+# after this job failed. A commit whose HIL suite failed and never passed in a
+# later run is not covered, even when its apply job is green.
+HIL_JOB_ID = "hil-test"
+HIL_JOB_NAME = "HIL test (split72)"
 # The bump commit edits only this, and only its version line.
 VERSION_FILE = "keyboards/polykybd/config.h"
 # BOTH macros, because bump-version.yml writes either one depending on the merged
@@ -94,8 +101,8 @@ COMPARE_FILE_CAP = 300
 MAX_DELTA_COMMITS = 25
 
 
-def job_name(workflow_text=None):
-    """The display name GitHub reports for the apply job.
+def job_name(workflow_text=None, job_id=None, fallback=None):
+    """The display name GitHub reports for a job (default: the apply job).
 
     Read out of the checked-out workflow rather than hardcoded, so renaming the
     job cannot quietly turn this gate into a no-op. Falls back to the constant
@@ -109,10 +116,11 @@ def job_name(workflow_text=None):
             with open(WORKFLOW_PATH) as fh:
                 workflow_text = fh.read()
         except OSError:
-            return JOB_NAME
+            return fallback or JOB_NAME
+    job_id = job_id or JOB_ID
     in_job = False
     for line in workflow_text.splitlines():
-        if re.match(rf"^  {re.escape(JOB_ID)}:\s*$", line):
+        if re.match(rf"^  {re.escape(job_id)}:\s*$", line):
             in_job = True
             continue
         if in_job:
@@ -122,7 +130,7 @@ def job_name(workflow_text=None):
             # A new job started (two-space indent, non-comment) before any name.
             if re.match(r"^  \S", line):
                 break
-    return JOB_NAME
+    return fallback or JOB_NAME
 
 
 def api(path, token):
@@ -341,6 +349,33 @@ def covered_by(runs_jobs, name=None):
     return None
 
 
+def hil_suite_failed(runs_jobs, name=None):
+    """True when the newest finished HIL job of this commit failed.
+
+    ``runs_jobs`` is the same iterable covered_by() takes. Run ids grow with
+    time, so the HIL job of the run with the highest id is the newest result. A
+    failed job that a later run passed returns False. A passed job that a later
+    run failed returns True: a later run can be a deeper tier (`hil-extended`).
+
+    Only ``success``, ``failure`` and ``timed_out`` are results. A skipped HIL
+    job is the documented shape of a `tier: fwapply` dispatch and of a bare
+    hil-fwapply label, and a cancelled job did not finish, so neither changes
+    the verdict. A commit with no HIL result at all returns False: the apply
+    job alone is the coverage this gate asks for.
+    """
+    name = name or HIL_JOB_NAME
+    newest_id, newest = None, None
+    for run_id, jobs in runs_jobs:
+        for job in jobs:
+            if job.get("name") != name:
+                continue
+            if job.get("conclusion") not in ("success", "failure", "timed_out"):
+                continue
+            if newest_id is None or run_id > newest_id:
+                newest_id, newest = run_id, job.get("conclusion")
+    return newest in ("failure", "timed_out")
+
+
 def main():
     token = os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN")
     repo = os.environ.get("REPO")
@@ -356,27 +391,49 @@ def main():
         return 1
 
     want_job = job_name()
+    hil_job = job_name(job_id=HIL_JOB_ID, fallback=HIL_JOB_NAME)
     print(f"looking for a green '{want_job}' run covering {sha[:8]}")
     checked = []
     for commit in commits:
         candidate = commit["sha"]
         try:
             runs = api(f"/repos/{repo}/actions/workflows/{WORKFLOW}/runs"
-                       f"?head_sha={candidate}&per_page=20", token)["workflow_runs"]
+                       f"?head_sha={candidate}&per_page=100", token)["workflow_runs"]
         except urllib.error.HTTPError as exc:
-            print(f"::warning::cannot list runs for {candidate[:8]}: {exc}")
-            continue
+            # Without its runs the HIL result of this commit is not known, and
+            # an older ancestor must not stand in for it.
+            print(f"::error::cannot list runs for {candidate[:8]}: {exc}. Re-run this job.",
+                  file=sys.stderr)
+            return 1
         if not runs:
             checked.append(f"{candidate[:8]} (no run)")
             continue
         pairs = []
+        unread = 0
         for run in runs:
             try:
                 jobs = api(f"/repos/{repo}/actions/runs/{run['id']}/jobs"
                            f"?per_page=50", token)["jobs"]
             except urllib.error.HTTPError:
+                unread += 1
                 continue
             pairs.append((run["id"], jobs))
+        if unread:
+            # A run whose jobs could not be read can be the one whose HIL job
+            # failed. Without it the verdict on this commit is not known, and
+            # an older ancestor must not stand in for it.
+            print(f"::error::the jobs of {unread} run(s) of {candidate[:8]} could not be "
+                  f"read, so its HIL result is not known. Re-run this job.", file=sys.stderr)
+            return 1
+        if hil_suite_failed(pairs, hil_job):
+            # Refuse here and do not walk on: an ancestor with a green run does
+            # not cover a commit, this one or one between, whose own HIL suite
+            # failed and was not passed again.
+            print(f"::error::the newest '{hil_job}' result of {candidate[:8]} is a "
+                  f"failure. An older commit's green run does not cover it. Re-run "
+                  f"the failed HIL job, wait for it to pass, then re-run this job.",
+                  file=sys.stderr)
+            return 1
         run_id = covered_by(pairs, want_job)
         if run_id is None:
             checked.append(f"{candidate[:8]} (no green apply job)")
@@ -579,6 +636,29 @@ def selftest():
             print(f"selftest FAIL: covered_by({name}) = {got}, want {want}")
             ok = False
 
+    hil_red = {"name": HIL_JOB_NAME, "conclusion": "failure"}
+    hil_green = {"name": HIL_JOB_NAME, "conclusion": "success"}
+    hil_cases = [
+        ("HIL failed, apply green in the same run", [(1, [hil_red, green])], True),
+        ("HIL timed out", [(1, [{"name": HIL_JOB_NAME, "conclusion": "timed_out"}, green])], True),
+        ("HIL green", [(1, [hil_green, green])], False),
+        ("HIL failed, then passed in a later run", [(1, [hil_red, green]), (2, [hil_green])], False),
+        ("HIL passed, then failed in a later run", [(1, [hil_green]), (2, [hil_red, green])], True),
+        ("runs listed newest first, as the API returns them", [(2, [hil_red, green]), (1, [hil_green])], True),
+        ("newest first, the newer run passed", [(2, [hil_green]), (1, [hil_red, green])], False),
+        ("HIL failed, then a later run was cancelled", [(1, [hil_red, green]), (2, [{"name": HIL_JOB_NAME, "conclusion": "cancelled"}])], True),
+        ("HIL passed, then a later fwapply-only run skipped it", [(1, [hil_green]), (2, [{"name": HIL_JOB_NAME, "conclusion": "skipped"}, green])], False),
+        ("no HIL job (fwapply-only dispatch)", [(1, [green])], False),
+        ("HIL skipped", [(1, [{"name": HIL_JOB_NAME, "conclusion": "skipped"}, green])], False),
+        ("HIL failed in one run, fwapply-only dispatch in another", [(1, [hil_red]), (2, [green])], True),
+        ("no runs at all", [], False),
+    ]
+    for name, pairs, want in hil_cases:
+        got = hil_suite_failed(pairs)
+        if got != want:
+            print(f"selftest FAIL: hil_suite_failed({name}) = {got}, want {want}")
+            ok = False
+
     name_cases = [
         ("reads the job's own name", "jobs:\n  fwapply-test:\n    name: Firmware apply round-trip (split72)\n", "Firmware apply round-trip (split72)"),
         ("quoted name", "  fwapply-test:\n    name: 'Apply (split72)'\n", "Apply (split72)"),
@@ -593,6 +673,10 @@ def selftest():
         if got != want:
             print(f"selftest FAIL: job_name({name}) = {got!r}, want {want!r}")
             ok = False
+    got = job_name("  hil-test:\n    name: HIL (renamed)\n", job_id=HIL_JOB_ID, fallback=HIL_JOB_NAME)
+    if got != "HIL (renamed)":
+        print(f"selftest FAIL: job_name(hil-test) = {got!r}")
+        ok = False
 
     # The REAL workflow must resolve, or the gate silently falls back to the
     # constant and stops tracking a rename — the whole point of deriving it.
@@ -601,6 +685,10 @@ def selftest():
         if got == JOB_NAME and f"  {JOB_ID}:" in open(WORKFLOW_PATH).read():
             # Equal to the fallback is fine ONLY if that is genuinely the name.
             pass
+        if f"  {HIL_JOB_ID}:" not in open(WORKFLOW_PATH).read():
+            print(f"selftest FAIL: {WORKFLOW_PATH} has no '{HIL_JOB_ID}' job, so "
+                  f"a failed HIL suite would never be seen")
+            ok = False
         if f"  {JOB_ID}:" not in open(WORKFLOW_PATH).read():
             print(f"selftest FAIL: {WORKFLOW_PATH} has no '{JOB_ID}' job — "
                   f"the gate would match nothing")
@@ -792,6 +880,62 @@ def selftest():
         elif path_reaches_the_image("CLAUDE.md", real):
             print(f"selftest FAIL: {WORKFLOW_PATH} no longer excludes Markdown")
             ok = False
+
+    # main() end to end with the API replaced. B is the release commit, A its
+    # parent. A has a green apply job and a green HIL job.
+    def walk(b_jobs):
+        want, hil = job_name(), job_name(job_id=HIL_JOB_ID, fallback=HIL_JOB_NAME)
+        jobs = {
+            1: [{"name": want, "conclusion": "success"},
+                {"name": hil, "conclusion": "success"}],
+            2: b_jobs(want, hil),
+        }
+
+        def fake_api(path, _token):
+            if "/commits?" in path:
+                return [{"sha": "b" * 40}, {"sha": "a" * 40}]
+            if "/runs?head_sha=" in path:
+                return {"workflow_runs": [{"id": 2 if "b" * 40 in path else 1}]}
+            if "/actions/runs/" in path:
+                return {"jobs": jobs[int(path.split("/actions/runs/")[1].split("/")[0])]}
+            if "/compare/" in path:
+                return {"status": "ahead", "ahead_by": 1, "total_commits": 1,
+                        "commits": [{}], "files": [{
+                            "filename": VERSION_FILE, "status": "modified",
+                            "patch": f"@@\n-#define {VERSION_MACRO} 1\n+#define {VERSION_MACRO} 2"}]}
+            raise AssertionError(path)
+
+        saved = globals()["api"], dict(os.environ)
+        globals()["api"] = fake_api
+        os.environ.update(GH_TOKEN="t", REPO="o/r", SHA="b" * 40)
+        try:
+            with contextlib.redirect_stdout(io.StringIO()), \
+                    contextlib.redirect_stderr(io.StringIO()):
+                return main()
+        finally:
+            globals()["api"] = saved[0]
+            os.environ.clear()
+            os.environ.update(saved[1])
+
+    # B failed its HIL job: the green parent must not cover it.
+    if walk(lambda want, hil: [{"name": hil, "conclusion": "failure"}]) != 1:
+        print("selftest FAIL: a failed HIL job on the release commit was covered by its parent")
+        ok = False
+    # B failed HIL and passed apply: still refused.
+    if walk(lambda want, hil: [{"name": want, "conclusion": "success"},
+                               {"name": hil, "conclusion": "failure"}]) != 1:
+        print("selftest FAIL: a failed HIL job passed beside a green apply job")
+        ok = False
+    # B has no HIL result (only a skipped job): the green parent covers it,
+    # because the delta is the version bump.
+    if walk(lambda want, hil: [{"name": hil, "conclusion": "skipped"}]) != 0:
+        print("selftest FAIL: a green parent did not cover a version-bump commit without a HIL result")
+        ok = False
+    # B passed both: accepted on the exact commit.
+    if walk(lambda want, hil: [{"name": want, "conclusion": "success"},
+                               {"name": hil, "conclusion": "success"}]) != 0:
+        print("selftest FAIL: a green apply and HIL job on the release commit was refused")
+        ok = False
 
     print("selftest: OK" if ok else "selftest: FAILED")
     return 0 if ok else 1

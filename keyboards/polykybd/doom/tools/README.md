@@ -31,8 +31,8 @@ other tools are run by hand.
   `doom1.whx` into a contact sheet PNG (`--whx`, `--out`). Needs Pillow.
 - `mirror_rp2040_doom.py`: mirrors the `kilograham/rp2040-doom` sources (branch
   `rp2040`) file by file through `raw.githubusercontent.com`, following the
-  CMake source lists and the `#include` closure. It writes to the fixed path
-  `/home/user/rp2040-doom` (`DEST`). `doom/engine/PROVENANCE.md` names it as the
+  CMake source lists and the `#include` closure. It writes to `RP2040_DOOM_DIR`, or
+  to `rp2040-doom` next to this repo when that is not set (`DEST`). `doom/engine/PROVENANCE.md` names it as the
   way the engine snapshot was fetched and is refetched.
 
 ## Core concepts

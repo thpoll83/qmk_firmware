@@ -10,7 +10,9 @@ from collections import defaultdict
 from openpyxl import load_workbook
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # lang/
-sys.path.insert(0, "/home/user/PolyKybdHost/polyhost/services")
+# The PolyKybdHost checkout: POLYKYBD_HOST_DIR, else the directory next to this repo.
+HOST_DIR = os.environ.get("POLYKYBD_HOST_DIR") or os.path.join(HERE, "..", "..", "..", "..", "PolyKybdHost")
+sys.path.insert(0, os.path.join(os.path.abspath(HOST_DIR), "polyhost", "services"))
 from lang_regions import LANG_REGION, LANG_REGION_ORDER, LANG_REGION_OVERRIDE, home_country
 
 sh = load_workbook(os.path.join(HERE, "lang_lut.xlsx"), data_only=True, read_only=True)["key_lut"]

@@ -30,6 +30,48 @@ on:
       - '.github/workflows/polykybd-unit-test.yml'
 
 jobs:
+  # The files that cog writes, and the tools that check the display index, the
+  # icon slots and the glyph coverage, were run only by hand. A generated block
+  # that no longer matches its input, or a legend codepoint that no font has,
+  # reached PolyKybd without a red check.
+  generated:
+    name: Generated files match their inputs
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      # The versions the build container has (pip list in ghcr.io/qmk/qmk_cli).
+      - name: Install cog and the spreadsheet reader
+        run: python3 -m pip install --quiet cogapp==3.6.1 openpyxl==3.1.5
+
+      # The file list comes from the tree, so a new cog file is checked without
+      # an edit here. Zero files is an error: the search pattern stopped matching.
+      - name: cog --check on every file with a cog block
+        working-directory: keyboards/polykybd
+        run: |
+          set -eu
+          files=$(grep -rl '\[\[\[cog' --include='*.c' --include='*.h' . | sort)
+          if [ -z "$files" ]; then
+            echo "::error::found no file with a cog block under keyboards/polykybd"
+            exit 1
+          fi
+          failed=0
+          for f in $files; do
+            if ! cog --check "$f"; then
+              echo "::error file=keyboards/polykybd/${f#./}::generated block is out of date. Run 'cog -r ${f#./}' in keyboards/polykybd and commit the result."
+              failed=1
+            fi
+          done
+          exit "$failed"
+
+      - name: Display index, icon slots and glyph coverage
+        working-directory: keyboards/polykybd
+        run: |
+          set -eu
+          python3 dev/tools/check_disp_index.py
+          python3 dev/tools/check_icon_slots.py
+          python3 dev/tools/check_glyph_coverage.py
+
   test:
     name: PolyKybd unit tests
     runs-on: ubuntu-latest

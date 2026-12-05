@@ -675,7 +675,7 @@ jobs:
       # the signing step.
       - name: Generate an ephemeral signing key
         run: |
-          python3 -m pip install --quiet cryptography
+          python3 -m pip install --quiet cryptography==51.0.1
           python3 keyboards/polykybd/dev/tools/gen_signing_key.py \
             --out-privkey /tmp/doom_ephemeral_key.bin \
             --out-pubkey keyboards/polykybd/base/fw_pubkey.h \
@@ -789,7 +789,7 @@ jobs:
       # the next ordinary run reflashes the rig with the real ones.
       - name: Generate an ephemeral signing key
         run: |
-          python3 -m pip install --quiet cryptography
+          python3 -m pip install --quiet cryptography==51.0.1
           python3 keyboards/polykybd/dev/tools/gen_signing_key.py \
             --out-privkey /tmp/fwapply_ephemeral_key.bin \
             --out-pubkey keyboards/polykybd/base/fw_pubkey.h \

@@ -151,6 +151,13 @@ signs with whatever `FW_SIGNING_KEY` holds at the time, so the secret must be ro
 (The old advice here — "rotate the firmware first while still in warn-only mode" — no
 longer describes anything that exists; warn-only is gone.)
 
+`release.yml` checks this order. After signing it runs
+`dev/tools/verify_firmware_sig.py` against the `fw_pubkey.h` of the previous published
+release and fails when the signature does not verify. A secret rotated before the
+transition release therefore stops that release. When the tree has a different public
+key from the previous release, the job prints a notice that this is the transition
+release.
+
 1. Re-run `gen_signing_key.py` and commit the new `fw_pubkey.h`.
 2. **Leave `FW_SIGNING_KEY` set to the OLD private key.**
 3. Publish the transition release. It carries the new public key and is signed with the

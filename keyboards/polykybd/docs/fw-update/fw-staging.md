@@ -459,6 +459,25 @@ are derived from the stage, so the wire format is unchanged.
   marks the slot dirty (`fw_staging_written()`), so an identical BEGIN retry
   re-erases instead of being told a half-erased slot is ready.
 
+### What finalize and a chunk require
+
+- Finalize passes only for a complete stream: a BEGIN was accepted, every byte up to
+  the announced size arrived (`s_next_offset == s_image_size`), and the running CRC
+  equals the announced one. A COMMIT with no BEGIN before it, or after a BEGIN that
+  announced the CRC of no bytes and sent no chunk, fails. Before this check such a
+  COMMIT passed the CRC compare (0 == 0): the master raised the unsigned-image prompt
+  for an image that did not exist, and the slave programmed a staging header over a
+  sector it had not erased.
+- A chunk is written only in the RECEIVING stage. In IDLE (no BEGIN yet, or after a
+  finalize) it is refused with `no-stream`. Before this check, a chunk after the
+  finalize of an incomplete stream was buffered with no stream open, and the next
+  page was programmed at an offset that was not page-aligned.
+- A repeat of the last chunk is acknowledged as a duplicate. The host pads the last
+  HID chunk to 56 bytes, so the repeat reaches past the image size; the overlap
+  branch must not write the padding.
+- The engine-pack latch (`doom_pack_slot_rewritten()`) is dropped by every finalize
+  of that target, also by one that fails: the chunks changed the slot's bytes.
+
 ### Reading a chunk NACK
 
 A chunk is relayed to the slave first (10 attempts) and written to the master's
@@ -477,7 +496,7 @@ whose cursor is not past this chunk (a reply to an earlier one). The status line
 is printed once per failure burst, for HID, font-pack and fast-link chunks alike.
 Its `refusal` is why the slave's stager refused the last chunk
 (`fw_chunk_refusal_t`: `not-initialized`, `erase-cut-short`, `erase-pending`,
-`offset-mismatch`, `past-end`, or `none` when it was written or never reached the
+`offset-mismatch`, `past-end`, `no-stream`, or `none` when it was written or never reached the
 stager). It uses the former pad byte of the STATUS block, so the wire size is
 unchanged. A master-side refusal prints its own `fw_staging_write_chunk:` line
 instead, because the master has a console.

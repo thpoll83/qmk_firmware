@@ -71,6 +71,16 @@ TEST(FwStage, ChunksWaitForTheErase) {
     EXPECT_TRUE(fw_stage_accepts_chunk(FW_STAGE_RECEIVING, false));
 }
 
+// With no stream open there is no erased slot to write to: before the first BEGIN,
+// and after any finalize.
+TEST(FwStage, ChunksAreRefusedWithNoStreamOpen) {
+    EXPECT_FALSE(fw_stage_accepts_chunk(FW_STAGE_IDLE, false));
+    fw_stage_t s = fw_stage_next(FW_STAGE_IDLE, FW_EV_BEGIN_SYNC);
+    ASSERT_TRUE(fw_stage_accepts_chunk(s, false));
+    s = fw_stage_next(s, FW_EV_FINALIZED);
+    EXPECT_FALSE(fw_stage_accepts_chunk(s, false));
+}
+
 // A COMMIT that lands mid-erase stops the erase and ends the stream. The slot is
 // partly erased, so chunks must stay refused until a new BEGIN erases it again.
 TEST(FwStage, ChunksAreRefusedAfterAFinalizeCutTheEraseShort) {
@@ -92,6 +102,7 @@ TEST(FwStage, EveryChunkRefusalPrintsItsOwnName) {
     EXPECT_STREQ("erase-pending", fw_chunk_refusal_name(FW_CHUNK_REFUSAL_ERASE_PENDING));
     EXPECT_STREQ("offset-mismatch", fw_chunk_refusal_name(FW_CHUNK_REFUSAL_OFFSET_MISMATCH));
     EXPECT_STREQ("past-end", fw_chunk_refusal_name(FW_CHUNK_REFUSAL_PAST_END));
-    EXPECT_STREQ("unknown", fw_chunk_refusal_name(FW_CHUNK_REFUSAL_PAST_END + 1));
+    EXPECT_STREQ("no-stream", fw_chunk_refusal_name(FW_CHUNK_REFUSAL_NO_STREAM));
+    EXPECT_STREQ("unknown", fw_chunk_refusal_name(FW_CHUNK_REFUSAL_NO_STREAM + 1));
     EXPECT_STREQ("unknown", fw_chunk_refusal_name(0xFF));
 }

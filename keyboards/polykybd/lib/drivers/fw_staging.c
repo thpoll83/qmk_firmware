@@ -774,6 +774,9 @@ bool fw_staging_write_chunk(uint32_t offset, const uint8_t *data, uint8_t len) {
         if (s_erase_cut_short) {
             uprintf("fw_staging_write_chunk: erase was cut short at sector %lu/%lu, BEGIN again\n", s_erase_sector_next, s_erase_sector_count);
             s_write_refusal = FW_CHUNK_REFUSAL_ERASE_CUT_SHORT;
+        } else if (s_stage == FW_STAGE_IDLE) {
+            uprintf("fw_staging_write_chunk: no stream is open (offset=%lu), BEGIN first\n", offset);
+            s_write_refusal = FW_CHUNK_REFUSAL_NO_STREAM;
         } else {
             uprintf("fw_staging_write_chunk: erase still pending (sector %lu/%lu)\n", s_erase_sector_next, s_erase_sector_count);
             s_write_refusal = FW_CHUNK_REFUSAL_ERASE_PENDING;
@@ -794,8 +797,14 @@ bool fw_staging_write_chunk(uint32_t offset, const uint8_t *data, uint8_t len) {
         // Acking it whole would skip the bytes past the cursor on this half and
         // leave the two halves' cursors apart for the rest of the stream, so the
         // part past the cursor is written like a fresh chunk.
+        //
+        // Not when the cursor is at the end of the image: the bytes past it are
+        // then the padding of the last chunk (the HID path always sends
+        // FW_UP_CHUNK_SIZE bytes). Written "like a fresh chunk" they were refused
+        // as past the end, so a last chunk repeated after a lost ack got a NACK
+        // instead of the ack a duplicate gets.
         const uint32_t skip = s_next_offset - offset;
-        if (skip < len) {
+        if (skip < len && s_next_offset < s_image_size) {
             uprintf("fw_staging_write_chunk: overlap offset=%lu len=%u (next=%lu) — writing the %u bytes past the cursor\n",
                     offset, len, s_next_offset, (unsigned)(len - skip));
             return fw_staging_write_chunk(s_next_offset, data + skip, (uint8_t)(len - skip));
@@ -968,7 +977,27 @@ static bool fw_staging_finalize_impl(bool defer_fontpack_reload) {
     // Verify using the running CRC accumulated in fw_staging_write_chunk (O(1)).
     // (Re-scanning the 244 KB staged region here overflowed the split-transaction
     // window and made the master mis-report COMMIT as "CRC mismatch" — run 6.)
-    bool ok = (s_staged_crc == s_image_crc);
+    //
+    // The stream must also be complete. The running CRC starts at 0 and covers only
+    // the bytes that arrived, so without the two size checks a COMMIT with no BEGIN
+    // before it (size 0, CRC 0), or one after a BEGIN that announced CRC 0, compared
+    // 0 with 0 and passed: the master raised the unsigned-image prompt for an image
+    // that does not exist, and the slave programmed a header over a sector it had
+    // not erased. A COMMIT repeated after a complete stream still passes, because
+    // finalize leaves the size, the cursor and both CRCs as they are.
+    bool ok = s_image_size != 0 && s_next_offset == s_image_size && s_staged_crc == s_image_crc;
+
+    if (s_target == FW_TARGET_DOOMPACK) {
+        // The slot's bytes changed (BEGIN erased it), so whatever the loader last
+        // decided about it no longer describes what is there. ⚠️ Before the checks
+        // below and not keyed on `ok`: a half-written slot invalidates a cached
+        // verdict just as thoroughly as a good one. O(1) — finalize runs inside the
+        // split-transaction window on the slave. (The refusal latch keys on the
+        // pack's DECLARED image_crc, and the signature trailer sits outside it, so
+        // signing the same image leaves that key identical and a stale refusal
+        // would outlive its subject.)
+        doom_pack_slot_rewritten();
+    }
 
     if (ok && s_target == FW_TARGET_DOOMWAD) {
         // DOOMWAD: the WHX is fully written in place; validate its magic — O(1),
@@ -987,14 +1016,6 @@ static bool fw_staging_finalize_impl(bool defer_fontpack_reload) {
         const uint32_t *hdr = (const uint32_t *)(const void *)p;
         ok = p[0] == 'P' && p[1] == 'l' && p[2] == 'y' && p[3] == 'X' &&
              hdr[2] <= s_fontpack_slot_size - 64u; // image_size fits the slot (64 = DOOM_PACK_HDR_SIZE)
-        // The slot's bytes just changed, so whatever the loader last decided about
-        // it no longer describes what is there. ⚠️ Unconditional, and not keyed on
-        // `ok`: a half-written slot invalidates a cached verdict just as thoroughly
-        // as a good one. O(1) — finalize runs inside the split-transaction window on
-        // the slave. (The refusal latch keys on the pack's DECLARED image_crc, and
-        // the signature trailer sits outside it, so signing the same image leaves
-        // that key identical and a stale refusal would outlive its subject.)
-        doom_pack_slot_rewritten();
     } else if (ok && !target_has_header()) {
         // FONTPACK: the pack is now fully written in place. Re-load it from XIP —
         // this independently re-validates the pack's own header CRC32 and rebuilds

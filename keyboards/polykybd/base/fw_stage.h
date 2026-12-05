@@ -31,11 +31,14 @@ typedef enum {
 
 fw_stage_t fw_stage_next(fw_stage_t stage, fw_stage_event_t ev);
 
-// Whether fw_staging_write_chunk() may write a chunk. Not while the slot is still
-// being erased, and not after a finalize stopped that erase (erase_cut_short):
-// the stage is IDLE then and s_next_offset is still 0, so chunk 0 would pass the
-// offset checks and land on sectors that were never erased. Only the next BEGIN,
-// which erases again, clears erase_cut_short.
+// Whether fw_staging_write_chunk() may write a chunk: only while a stream is open
+// and its slot is erased (RECEIVING). Not while the slot is still being erased, and
+// not with no stream (IDLE). IDLE used to accept chunks: after a finalize of an
+// incomplete stream the next chunk was written with no stream open, and the page
+// after it was programmed at an offset that is not page-aligned, because finalize
+// had already flushed the partly filled page. A finalize that stopped the erase
+// (erase_cut_short) also leaves IDLE; the flag only selects the refusal reason. Only
+// the next BEGIN, which erases again, opens the slot.
 bool fw_stage_accepts_chunk(fw_stage_t stage, bool erase_cut_short);
 
 // Why fw_staging_write_chunk() refused the most recent chunk. The slave has no
@@ -48,6 +51,7 @@ typedef enum {
     FW_CHUNK_REFUSAL_ERASE_PENDING,
     FW_CHUNK_REFUSAL_OFFSET_MISMATCH, // ahead of the cursor: an earlier chunk is missing
     FW_CHUNK_REFUSAL_PAST_END,
+    FW_CHUNK_REFUSAL_NO_STREAM,       // no BEGIN since boot or since the last finalize
 } fw_chunk_refusal_t;
 
 // Short name for the console line; "unknown" for a value this build does not know.

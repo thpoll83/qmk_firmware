@@ -247,8 +247,8 @@ jobs:
       # new public key in its tree and is signed with the old private key
       # (docs/fw-update/signing.md -> Key rotation), so a check against this
       # tree alone would refuse a correct transition release and accept a
-      # secret that was rotated too early. Without a readable previous release
-      # the check uses this tree's key.
+      # secret that was rotated too early. Only when no earlier firmware
+      # release exists does the check use this tree's key.
       #
       # No secret in this step: verification needs only public data.
       - name: Verify the signature against the key keyboards hold
@@ -266,18 +266,34 @@ jobs:
           fi
           python3 "$VERIFY" --selftest
 
-          # The newest published firmware release other than the one being built.
-          PREV=$(gh api "repos/${REPO}/releases?per_page=30" --jq \
-            '[.[] | select(.draft == false and .prerelease == false)
-                  | .tag_name | select(startswith("PolyKybd-fw-v")) | select(. != env.TAG)][0] // empty' \
-            || true)
+          # Every page of the release list. A failed request ends the step:
+          # without the list the key keyboards hold is not known.
+          : > release_pages.json
+          page=1
+          while :; do
+            gh api "repos/${REPO}/releases?per_page=100&page=${page}" > release_page.json
+            [ "$(jq length release_page.json)" -gt 0 ] || break
+            cat release_page.json >> release_pages.json
+            page=$((page + 1))
+          done
+          jq -s 'add // []' release_pages.json > releases.json
+
+          # The firmware release before this one: published, with a .bin asset,
+          # and the highest version below this tag (verify_firmware_sig.py).
+          PREV=$(python3 "$VERIFY" --previous-release-of "$TAG" --releases-json releases.json)
           PREV_HEADER=""
-          if [ -n "$PREV" ] \
-             && git fetch --quiet --depth 1 origin "refs/tags/${PREV}:refs/tags/${PREV}" \
-             && git show "${PREV}:${HEADER}" > prev_fw_pubkey.h 2>/dev/null; then
+          if [ -n "$PREV" ]; then
+            # A previous release exists, so its key must be readable. Using
+            # this tree's key in its place would accept a secret that was
+            # rotated too early.
+            if ! git fetch --quiet --depth 1 origin "refs/tags/${PREV}:refs/tags/${PREV}" \
+               || ! git show "${PREV}:${HEADER}" > prev_fw_pubkey.h; then
+              echo "::error::could not read ${HEADER} of the previous release ${PREV}. Re-run this job; if it repeats, check that tag."
+              exit 1
+            fi
             PREV_HEADER=prev_fw_pubkey.h
           else
-            echo "::warning::could not read ${HEADER} of the previous release (${PREV:-none found}); verifying against this tree's key only."
+            echo "::notice::no earlier firmware release with a .bin asset; verifying against this tree's key."
           fi
 
           if [ -n "$PREV_HEADER" ]; then

@@ -16,6 +16,7 @@ public key is signed with the old private key).
 
 Usage:
     verify_firmware_sig.py image.bin --pubkey-header keyboards/polykybd/base/fw_pubkey.h
+    verify_firmware_sig.py --previous-release-of PolyKybd-fw-v1.14.0 --releases-json releases.json
     verify_firmware_sig.py --selftest
 
 Exit status: 0 the signature is valid, 1 it is not, 2 an input is unusable.
@@ -23,11 +24,43 @@ Exit status: 0 the signature is valid, 1 it is not, 2 an input is unusable.
 Requires: ``pip install cryptography``.
 """
 import argparse
+import json
 import re
 import sys
 from pathlib import Path
 
 KEY_ARRAY_RE = re.compile(r"FW_SIGNING_PUBKEY\s*\[\s*32\s*\]\s*=\s*\{([^}]*)\}", re.S)
+
+
+TAG_RE = re.compile(r"^PolyKybd-fw-v(\d+)\.(\d+)\.(\d+)$")
+
+
+def previous_release(releases, target_tag):
+    """The tag of the firmware release that keyboards run before `target_tag`.
+
+    ``releases`` is the list the GitHub API returns for ``/releases`` (all pages).
+    A release counts when it is published, is no prerelease, has a firmware tag
+    and has a ``.bin`` asset: a release left empty by a failed workflow shipped
+    no firmware, so no keyboard holds its key. With a firmware tag as target the
+    result is the highest version below it, so a newer release published in the
+    meantime is never used. With any other target (a branch build) it is the
+    highest version. Returns None when there is no such release.
+    """
+    target = TAG_RE.match(target_tag or "")
+    below = tuple(int(n) for n in target.groups()) if target else None
+    best = None
+    for rel in releases:
+        m = TAG_RE.match(rel.get("tag_name") or "")
+        if not m or rel.get("draft") or rel.get("prerelease"):
+            continue
+        if not any((a.get("name") or "").endswith(".bin") for a in rel.get("assets") or []):
+            continue
+        version = tuple(int(n) for n in m.groups())
+        if below is not None and version >= below:
+            continue
+        if best is None or version > best[0]:
+            best = (version, rel["tag_name"])
+    return best[1] if best else None
 
 
 def strip_comments(text: str) -> str:
@@ -106,6 +139,22 @@ def selftest() -> int:
         print(f"selftest FAIL: {name}: accepted")
         ok = False
 
+    def rel(tag, assets=("fw.bin",), **extra):
+        return {"tag_name": tag, "draft": False, "prerelease": False,
+                "assets": [{"name": a} for a in assets], **extra}
+
+    rels = [rel("PolyKybd-fw-v1.14.0"), rel("PolyKybd-fw-v1.13.43"), rel("PolyKybd-fw-v1.9.2"),
+            rel("PolyKybd-fw-v1.13.44", assets=()), rel("PolyKybd-fw-v1.13.50", prerelease=True),
+            rel("PolyKybd-fw-v1.13.60", draft=True), rel("v9.9.9"), rel("PolyKybd-fw-v1.15.0")]
+    check("the version below the target", previous_release(rels, "PolyKybd-fw-v1.14.0"), "PolyKybd-fw-v1.13.43")
+    check("a newer release is not used", previous_release(rels, "PolyKybd-fw-v1.13.43"), "PolyKybd-fw-v1.9.2")
+    check("numeric order, not text order", previous_release(rels, "PolyKybd-fw-v1.10.0"), "PolyKybd-fw-v1.9.2")
+    check("a release without a .bin, a prerelease and a draft are not used",
+          previous_release(rels, "PolyKybd-fw-v1.13.70"), "PolyKybd-fw-v1.13.43")
+    check("a branch build takes the highest version", previous_release(rels, "my-branch"), "PolyKybd-fw-v1.15.0")
+    check("nothing below the first release", previous_release(rels, "PolyKybd-fw-v1.9.2"), None)
+    check("no releases", previous_release([], "PolyKybd-fw-v1.0.0"), None)
+
     print("selftest: OK" if ok else "selftest: FAILED")
     return 0 if ok else 1
 
@@ -115,16 +164,33 @@ def main() -> int:
     ap.add_argument("bin", type=Path, nargs="?", help="signed firmware image (.bin)")
     ap.add_argument("--sig", type=Path, default=None, help="signature file (default: <bin>.sig)")
     ap.add_argument("--pubkey-header", type=Path, default=None, help="fw_pubkey.h to verify against")
+    ap.add_argument("--previous-release-of", metavar="TAG", default=None,
+                    help="print the tag of the firmware release before TAG (empty when none) and exit")
+    ap.add_argument("--releases-json", type=Path, default=None,
+                    help="file with the JSON list of releases, all pages (with --previous-release-of)")
     ap.add_argument("--selftest", action="store_true", help="run the built-in checks and exit")
     args = ap.parse_args()
 
-    try:
-        import cryptography  # noqa: F401
-    except ImportError:
-        print("error: needs 'cryptography' (pip install cryptography)", file=sys.stderr)
-        return 2
+    if args.previous_release_of is None:
+        try:
+            import cryptography  # noqa: F401
+        except ImportError:
+            print("error: needs 'cryptography' (pip install cryptography)", file=sys.stderr)
+            return 2
     if args.selftest:
         return selftest()
+    if args.previous_release_of is not None:
+        if args.releases_json is None:
+            ap.error("--previous-release-of needs --releases-json")
+        try:
+            releases = json.loads(args.releases_json.read_text())
+            if not isinstance(releases, list):
+                raise ValueError("the file does not hold a JSON list")
+        except (OSError, ValueError) as exc:
+            print(f"error: {args.releases_json}: {exc}", file=sys.stderr)
+            return 2
+        print(previous_release(releases, args.previous_release_of) or "")
+        return 0
     if args.bin is None or args.pubkey_header is None:
         ap.error("an image and --pubkey-header are required")
 

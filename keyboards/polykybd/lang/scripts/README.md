@@ -71,7 +71,8 @@ entry byte for byte, so the cached formula results that cog reads stay intact.
 - ⚠️ The `named_glyphs` rows must stay contiguous. The cog loop stops at the first
   blank row, so a row after a gap is not read.
 - ⚠️ `_gen_region_tables.py` imports the host module from the fixed path
-  `/home/user/PolyKybdHost/polyhost/services`. It needs a host checkout there.
+  `polyhost/services` of the PolyKybdHost checkout: `POLYKYBD_HOST_DIR`, or the
+  `PolyKybdHost` directory next to this repo when that is not set.
 - ⚠️ `iso_lang_country.py` is frozen and append-only, with byte-identical copies in
   the host and the rig. Change all three.
 

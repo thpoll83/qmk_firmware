@@ -348,24 +348,30 @@ def covered_by(runs_jobs, name=None):
 
 
 def hil_suite_failed(runs_jobs, name=None):
-    """True when the graded HIL job failed for this commit and never passed.
+    """True when the newest finished HIL job of this commit failed.
 
-    ``runs_jobs`` is the same iterable covered_by() takes. A commit with no HIL
-    job at all (a `tier: fwapply` dispatch, a bare hil-fwapply label) returns
-    False: the apply job alone is the coverage this gate asks for. A failed HIL
-    job that a later run of the same commit passed also returns False.
+    ``runs_jobs`` is the same iterable covered_by() takes. Run ids grow with
+    time, so the HIL job of the run with the highest id is the newest result. A
+    failed job that a later run passed returns False. A passed job that a later
+    run failed returns True: a later run can be a deeper tier (`hil-extended`).
+
+    Only ``success``, ``failure`` and ``timed_out`` are results. A skipped HIL
+    job is the documented shape of a `tier: fwapply` dispatch and of a bare
+    hil-fwapply label, and a cancelled job did not finish, so neither changes
+    the verdict. A commit with no HIL result at all returns False: the apply
+    job alone is the coverage this gate asks for.
     """
     name = name or HIL_JOB_NAME
-    failed = False
-    for _run_id, jobs in runs_jobs:
+    newest_id, newest = None, None
+    for run_id, jobs in runs_jobs:
         for job in jobs:
             if job.get("name") != name:
                 continue
-            if job.get("conclusion") == "success":
-                return False
-            if job.get("conclusion") in ("failure", "timed_out"):
-                failed = True
-    return failed
+            if job.get("conclusion") not in ("success", "failure", "timed_out"):
+                continue
+            if newest_id is None or run_id > newest_id:
+                newest_id, newest = run_id, job.get("conclusion")
+    return newest in ("failure", "timed_out")
 
 
 def main():
@@ -390,7 +396,7 @@ def main():
         candidate = commit["sha"]
         try:
             runs = api(f"/repos/{repo}/actions/workflows/{WORKFLOW}/runs"
-                       f"?head_sha={candidate}&per_page=20", token)["workflow_runs"]
+                       f"?head_sha={candidate}&per_page=100", token)["workflow_runs"]
         except urllib.error.HTTPError as exc:
             print(f"::warning::cannot list runs for {candidate[:8]}: {exc}")
             continue
@@ -398,16 +404,24 @@ def main():
             checked.append(f"{candidate[:8]} (no run)")
             continue
         pairs = []
+        unread = 0
         for run in runs:
             try:
                 jobs = api(f"/repos/{repo}/actions/runs/{run['id']}/jobs"
                            f"?per_page=50", token)["jobs"]
             except urllib.error.HTTPError:
+                unread += 1
                 continue
             pairs.append((run["id"], jobs))
         run_id = covered_by(pairs, want_job)
         if run_id is None:
             checked.append(f"{candidate[:8]} (no green apply job)")
+            continue
+        if unread:
+            # A run whose jobs could not be read can be the one whose HIL job
+            # failed. Without it the verdict below is not known.
+            checked.append(f"{candidate[:8]} (the jobs of {unread} run(s) could not "
+                           f"be read; re-run this job)")
             continue
         if hil_suite_failed(pairs, hil_job):
             checked.append(f"{candidate[:8]} ('{hil_job}' failed and no later "
@@ -618,7 +632,11 @@ def selftest():
         ("HIL timed out", [(1, [{"name": HIL_JOB_NAME, "conclusion": "timed_out"}, green])], True),
         ("HIL green", [(1, [hil_green, green])], False),
         ("HIL failed, then passed in a later run", [(1, [hil_red, green]), (2, [hil_green])], False),
-        ("HIL passed, then failed in a later run", [(1, [hil_green]), (2, [hil_red, green])], False),
+        ("HIL passed, then failed in a later run", [(1, [hil_green]), (2, [hil_red, green])], True),
+        ("runs listed newest first, as the API returns them", [(2, [hil_red, green]), (1, [hil_green])], True),
+        ("newest first, the newer run passed", [(2, [hil_green]), (1, [hil_red, green])], False),
+        ("HIL failed, then a later run was cancelled", [(1, [hil_red, green]), (2, [{"name": HIL_JOB_NAME, "conclusion": "cancelled"}])], True),
+        ("HIL passed, then a later fwapply-only run skipped it", [(1, [hil_green]), (2, [{"name": HIL_JOB_NAME, "conclusion": "skipped"}, green])], False),
         ("no HIL job (fwapply-only dispatch)", [(1, [green])], False),
         ("HIL skipped", [(1, [{"name": HIL_JOB_NAME, "conclusion": "skipped"}, green])], False),
         ("HIL failed in one run, fwapply-only dispatch in another", [(1, [hil_red]), (2, [green])], True),

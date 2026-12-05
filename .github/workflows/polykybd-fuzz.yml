@@ -49,6 +49,16 @@ on:
       - 'keyboards/polykybd/base/ai_events.c'
       - 'keyboards/polykybd/base/ai_events.h'
       - 'keyboards/polykybd/base/combo_store.h'
+      - 'keyboards/polykybd/base/fw_stage.c'
+      - 'keyboards/polykybd/base/fw_stage.h'
+      - 'keyboards/polykybd/base/fw_pubkey.h'
+      - 'keyboards/polykybd/base/fw_sig_policy.h'
+      - 'keyboards/polykybd/base/sync_ack.h'
+      - 'keyboards/polykybd/base/tests/fw_staging_mock/**'
+      - 'keyboards/polykybd/lib/drivers/fw_staging.c'
+      - 'keyboards/polykybd/lib/drivers/fw_staging.h'
+      - 'keyboards/polykybd/lib/drivers/crash_record.h'
+      - 'modules/polykybd/polymod_core1/polymod_core1_owner.h'
       - 'keyboards/polykybd/features/anim/key_attention.h'
       - 'keyboards/polykybd/lib/drivers/disp_array.h'
       - 'modules/polykybd/polymod_prc/**'
@@ -64,7 +74,7 @@ on:
         type: choice
         default: all
         options: [all, overlay_roi, prc_report, fontpack, iconlib, emjdict, host_tut, macro_decode, attn_guide,
-                  ai_events, combo_store, map_codec]
+                  ai_events, combo_store, map_codec, fw_staging]
       seconds:
         description: 'Run time per target, in seconds'
         type: number
@@ -80,7 +90,7 @@ jobs:
       fail-fast: false
       matrix:
         # One target when the manual run names one, else all of them.
-        target: ${{ fromJSON((inputs.target && inputs.target != 'all') && format('["{0}"]', inputs.target) || '["overlay_roi","prc_report","fontpack","iconlib","emjdict","host_tut","macro_decode","attn_guide","ai_events","combo_store","map_codec"]') }}
+        target: ${{ fromJSON((inputs.target && inputs.target != 'all') && format('["{0}"]', inputs.target) || '["overlay_roi","prc_report","fontpack","iconlib","emjdict","host_tut","macro_decode","attn_guide","ai_events","combo_store","map_codec","fw_staging"]') }}
 
     steps:
       - uses: actions/checkout@v7

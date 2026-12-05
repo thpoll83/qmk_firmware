@@ -219,17 +219,19 @@ static void flash_stage_begin(uint8_t in_len, const void* in_data, uint8_t out_l
     // normal "not yet", and calling it a CRC error is what made that value
     // meaningless. The master's decision here is `ack == SYNC_ACK` either way, so
     // an old master facing this new value still just keeps polling.
-    if (fw_staging_erase_pending()) {
+    const uint8_t retry = fw_staging_begin_retry();
+    if (retry == FW_BEGIN_RETRY_BUSY) {
         ((poly_sync_reply_t *)out_data)->ack = SYNC_BUSY;
         return;
     }
 
-    // Erase done.  If any chunks were written since the last erase (retry after a
-    // partial failure), re-erase before handing off — NOR flash bits cannot go
-    // 0→1 without erasing first.
-    if (fw_staging_written()) {
+    // Erase done. BEGIN again in two cases (fw_stage_begin_retry, base/fw_stage.h):
+    // chunks were written since the last erase (retry after a partial failure; NOR
+    // flash bits cannot go 0→1 without erasing first), or a COMMIT ended the stream
+    // before the first chunk, so no stream is open and every chunk would be refused.
+    if (retry == FW_BEGIN_RETRY_RESTART) {
         fw_staging_begin_deferred_target(msg->image_size, msg->image_crc, msg->target);
-        uprintf("slave FW_UP_BEGIN: re-erasing dirty staging\n");
+        uprintf("slave FW_UP_BEGIN: same image again, erase restarted\n");
         ((poly_sync_reply_t *)out_data)->ack = SYNC_ACK_SIG;
         return;
     }

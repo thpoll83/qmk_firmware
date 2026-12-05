@@ -68,6 +68,11 @@ int poly_fuzz_combo_store(const uint8_t *data, size_t size);
 // cmd 21/33: the packed overlay-mapping codec (map_codec_read, map_codec_write).
 int poly_fuzz_map_codec(const uint8_t *data, size_t size);
 
+// The firmware, font-pack and game-slot staging stream (lib/drivers/fw_staging.c):
+// BEGIN, chunks, the deferred erase, COMMIT, the signature prompt and the apply
+// gate, as a sequence of calls against a mocked flash. poly_fuzz_fw_staging.c.
+int poly_fuzz_fw_staging(const uint8_t *data, size_t size);
+
 #ifdef __cplusplus
 }
 #endif

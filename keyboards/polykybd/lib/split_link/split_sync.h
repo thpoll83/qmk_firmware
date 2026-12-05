@@ -118,6 +118,15 @@ void user_sync_compressed_overlay_data_handler(uint8_t in_len, const void* in_da
 
 void user_sync_roi_data_handler(uint8_t in_len, const void* in_data, uint8_t out_len, void* out_data);
 
+// Master: relay a keymap write the host sent (the report's first `report_len` bytes)
+// to the slave. Returns what the host may be told: false when the split link is up
+// and the slave did not acknowledge the write. A write that was not acknowledged
+// (also with the link down) makes keymap_relay_tick() resend the stored keymap.
+bool keymap_relay_report(const uint8_t *report, uint8_t report_len);
+// Master, housekeeping: sends one frame of the stored keymap per call until the
+// slave has all of it. Returns at once when no resend is pending.
+void keymap_relay_tick(void);
+
 void dynamic_keymap_set_buffer_poly(uint16_t offset, uint16_t size, const uint8_t *data);
 
 // Single-keycode write capped to the host-writable layers (same bound as

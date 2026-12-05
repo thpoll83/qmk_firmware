@@ -501,6 +501,9 @@ void housekeeping_task_user(void) {
             // Read the slave's bundle versions for the GET_ID 'V' block (v20).
             // Self-gating: one RPC at boot and after a font-pack COMMIT.
             fw_up_slave_versions_tick();
+            // Resend the stored keymap after a keymap write the slave did not
+            // acknowledge. One frame per pass; returns at once when none is pending.
+            keymap_relay_tick();
         }
 #ifdef POLY_SPLIT_HEARTBEAT_EXPERIMENT
         // ROOT-CAUSE EXPERIMENT (split42, 2026-07-14). Reproduce the every-cycle

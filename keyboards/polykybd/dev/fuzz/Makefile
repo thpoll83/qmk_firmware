@@ -14,19 +14,30 @@ ifeq ($(origin CC),default)
 CC      := clang
 endif
 SAN     := -fsanitize=fuzzer,address,undefined -fno-sanitize-recover=undefined
+# FW_STAGING_HOST_TEST and the mock folder (first on the include path) build
+# lib/drivers/fw_staging.c for the host: base/tests/fw_staging_mock/README.md.
+# USE_CORE1 and FW_REQUIRE_SIGNATURE are set as in the firmware build (rules.mk).
+FWMOCK  := $(POLY)/base/tests/fw_staging_mock
 CFLAGS  := -g -O1 -std=gnu11 -Wall -Wno-unused-function $(SAN) \
            -DFONTPACK_HOST_TEST \
-           -Istubs -I. -I$(POLY) -I$(POLY)/base \
+           -DFW_STAGING_HOST_TEST -DUSE_CORE1= -DFW_REQUIRE_SIGNATURE \
+           -I$(FWMOCK) -Istubs -I. -I$(POLY) -I$(POLY)/base \
+           -I$(ROOT)/modules/polykybd/polymod_core1 \
            -I$(ROOT)/modules/polykybd/polymod_prc \
            -I$(ROOT)/modules/polykybd/polymod_rle \
            -I$(ROOT)/modules/polykybd/polymod_crc32 \
            -I$(ROOT)/platforms
 
 TARGETS := overlay_roi prc_report fontpack iconlib emjdict \
-           host_tut macro_decode attn_guide ai_events combo_store map_codec
+           host_tut macro_decode attn_guide ai_events combo_store map_codec \
+           fw_staging
 FUZZ_SECONDS ?= 60
 
 SRC := poly_fuzz.c \
+       poly_fuzz_fw_staging.c \
+       $(POLY)/lib/drivers/fw_staging.c \
+       $(FWMOCK)/fw_staging_host.c \
+       $(POLY)/base/fw_stage.c \
        $(POLY)/base/overlay.c \
        $(POLY)/base/prc_record.c \
        $(POLY)/base/fontpack.c \

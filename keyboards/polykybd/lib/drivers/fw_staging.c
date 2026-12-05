@@ -112,9 +112,14 @@ static bool s_erase_cut_short = false;
 // self-flash has: the console is gone, interrupts are off, and the routine never
 // returns. A half that comes back can then say how far its copy got; a half that
 // does not come back is identified by its silence.
+// FW_STAGING_HOST_TEST: the host unit tests and the fuzzer (base/tests/fw_staging_mock/)
+// define these three as plain variables, the flash as an array, and supply
+// fw_staging_do_apply(). Nothing else in this file differs in that build.
+#ifndef FW_STAGING_HOST_TEST
 #define _WD_SCRATCH0   (*(volatile uint32_t *)(0x40058000u + 0x0cu))
 #define _WD_SCRATCH1   (*(volatile uint32_t *)(0x40058000u + 0x10u))
 #define _WD_SCRATCH2   (*(volatile uint32_t *)(0x40058000u + 0x14u))
+#endif
 #define _WD_SCRATCH4   (*(volatile uint32_t *)(0x40058000u + 0x1cu))
 #define FW_APPLY_CRUMB_SECTOR 0xB0070000u   // | sector currently being written
 #define FW_APPLY_CRUMB_DONE   0xB007D01Eu   // copy loop finished, about to reset
@@ -144,12 +149,14 @@ static bool s_erase_cut_short = false;
 // DMA. Abort every channel and wait for them to actually go quiet. Raw register writes
 // (DMA_BASE + CHAN_ABORT) so this stays inlinable in the RAM routine with no call.
 #define _DMA_ABORT (*(volatile uint32_t *)(0x50000000u + 0x444u))
+#ifndef FW_STAGING_HOST_TEST   // ARM instruction; only the applier calls it
 static inline void __attribute__((always_inline)) dma_abort_all(void) {
     _DMA_ABORT = 0xFFFFu;
     __asm volatile ("dsb" ::: "memory");
     uint32_t spins = 0;
     while (_DMA_ABORT && spins < 1000000u) spins++;
 }
+#endif
 
 #define _PSM_FRCE_OFF  (*(volatile uint32_t *)0x40010004u)
 #define _PSM_DONE      (*(volatile uint32_t *)0x4001000cu)
@@ -675,6 +682,10 @@ static bool erase_done_transition(void) {
     return done;
 }
 
+// When the last deferred erase ended (process_deferred paces the next one from it).
+// File scope so that the host build can reset it (fw_staging_host_reset).
+static uint32_t s_last_sector_ms = 0;
+
 // Erase one staging sector per call.  Must be called repeatedly from
 // housekeeping_task_user() until fw_staging_erase_pending() returns false.
 void fw_staging_process_deferred(void) {
@@ -695,7 +706,6 @@ void fw_staging_process_deferred(void) {
     // used to be 70 ms measured from the end of a ~60 ms sector erase, so every
     // sector cost ~130 ms and a 545 KB image 18 s on the 2026-10-19 bundle; the
     // intent (the comment said "~20 ms of UART-responsive time") was 20 ms.
-    static uint32_t s_last_sector_ms = 0;
     if (timer_elapsed32(s_last_sector_ms) < FW_ERASE_GAP_MS) return;
 
     // The blank read runs with interrupts on (a few ms per 64 KB; harmless if a
@@ -774,6 +784,9 @@ bool fw_staging_write_chunk(uint32_t offset, const uint8_t *data, uint8_t len) {
         if (s_erase_cut_short) {
             uprintf("fw_staging_write_chunk: erase was cut short at sector %lu/%lu, BEGIN again\n", s_erase_sector_next, s_erase_sector_count);
             s_write_refusal = FW_CHUNK_REFUSAL_ERASE_CUT_SHORT;
+        } else if (s_stage == FW_STAGE_IDLE) {
+            uprintf("fw_staging_write_chunk: no stream is open (offset=%lu), BEGIN first\n", offset);
+            s_write_refusal = FW_CHUNK_REFUSAL_NO_STREAM;
         } else {
             uprintf("fw_staging_write_chunk: erase still pending (sector %lu/%lu)\n", s_erase_sector_next, s_erase_sector_count);
             s_write_refusal = FW_CHUNK_REFUSAL_ERASE_PENDING;
@@ -794,8 +807,14 @@ bool fw_staging_write_chunk(uint32_t offset, const uint8_t *data, uint8_t len) {
         // Acking it whole would skip the bytes past the cursor on this half and
         // leave the two halves' cursors apart for the rest of the stream, so the
         // part past the cursor is written like a fresh chunk.
+        //
+        // Not when the cursor is at the end of the image: the bytes past it are
+        // then the padding of the last chunk (the HID path always sends
+        // FW_UP_CHUNK_SIZE bytes). Written "like a fresh chunk" they were refused
+        // as past the end, so a last chunk repeated after a lost ack got a NACK
+        // instead of the ack a duplicate gets.
         const uint32_t skip = s_next_offset - offset;
-        if (skip < len) {
+        if (skip < len && s_next_offset < s_image_size) {
             uprintf("fw_staging_write_chunk: overlap offset=%lu len=%u (next=%lu) — writing the %u bytes past the cursor\n",
                     offset, len, s_next_offset, (unsigned)(len - skip));
             return fw_staging_write_chunk(s_next_offset, data + skip, (uint8_t)(len - skip));
@@ -968,7 +987,27 @@ static bool fw_staging_finalize_impl(bool defer_fontpack_reload) {
     // Verify using the running CRC accumulated in fw_staging_write_chunk (O(1)).
     // (Re-scanning the 244 KB staged region here overflowed the split-transaction
     // window and made the master mis-report COMMIT as "CRC mismatch" — run 6.)
-    bool ok = (s_staged_crc == s_image_crc);
+    //
+    // The stream must also be complete. The running CRC starts at 0 and covers only
+    // the bytes that arrived, so without the two size checks a COMMIT with no BEGIN
+    // before it (size 0, CRC 0), or one after a BEGIN that announced CRC 0, compared
+    // 0 with 0 and passed: the master raised the unsigned-image prompt for an image
+    // that does not exist, and the slave programmed a header over a sector it had
+    // not erased. A COMMIT repeated after a complete stream still passes, because
+    // finalize leaves the size, the cursor and both CRCs as they are.
+    bool ok = s_image_size != 0 && s_next_offset == s_image_size && s_staged_crc == s_image_crc;
+
+    if (s_target == FW_TARGET_DOOMPACK) {
+        // The slot's bytes changed (BEGIN erased it), so whatever the loader last
+        // decided about it no longer describes what is there. ⚠️ Before the checks
+        // below and not keyed on `ok`: a half-written slot invalidates a cached
+        // verdict just as thoroughly as a good one. O(1) — finalize runs inside the
+        // split-transaction window on the slave. (The refusal latch keys on the
+        // pack's DECLARED image_crc, and the signature trailer sits outside it, so
+        // signing the same image leaves that key identical and a stale refusal
+        // would outlive its subject.)
+        doom_pack_slot_rewritten();
+    }
 
     if (ok && s_target == FW_TARGET_DOOMWAD) {
         // DOOMWAD: the WHX is fully written in place; validate its magic — O(1),
@@ -987,14 +1026,6 @@ static bool fw_staging_finalize_impl(bool defer_fontpack_reload) {
         const uint32_t *hdr = (const uint32_t *)(const void *)p;
         ok = p[0] == 'P' && p[1] == 'l' && p[2] == 'y' && p[3] == 'X' &&
              hdr[2] <= s_fontpack_slot_size - 64u; // image_size fits the slot (64 = DOOM_PACK_HDR_SIZE)
-        // The slot's bytes just changed, so whatever the loader last decided about
-        // it no longer describes what is there. ⚠️ Unconditional, and not keyed on
-        // `ok`: a half-written slot invalidates a cached verdict just as thoroughly
-        // as a good one. O(1) — finalize runs inside the split-transaction window on
-        // the slave. (The refusal latch keys on the pack's DECLARED image_crc, and
-        // the signature trailer sits outside it, so signing the same image leaves
-        // that key identical and a stale refusal would outlive its subject.)
-        doom_pack_slot_rewritten();
     } else if (ok && !target_has_header()) {
         // FONTPACK: the pack is now fully written in place. Re-load it from XIP —
         // this independently re-validates the pack's own header CRC32 and rebuilds
@@ -1132,6 +1163,10 @@ bool fw_staging_written(void) {
     return s_next_offset > 0 || s_erase_cut_short;
 }
 
+uint8_t fw_staging_begin_retry(void) {
+    return (uint8_t)fw_stage_begin_retry(s_stage, fw_staging_written());
+}
+
 bool fw_staging_commit_pending(void) {
     return s_commit_pending;
 }
@@ -1206,6 +1241,11 @@ void fw_staging_note_commit_ack(uint8_t ack) {
     s_last_commit_ack = ack;
 }
 
+#ifdef FW_STAGING_HOST_TEST
+// Host tests: the applier below overwrites the running firmware with register
+// writes and never returns, so the test supplies a function that records the call.
+void fw_staging_do_apply(uint32_t image_size);
+#else
 // ---------------------------------------------------------------------------
 // RAM-resident word copy.  We must NOT call the toolchain memcpy here: it lives
 // in flash (sector 1, 0x10b8) and the apply loop erases that sector — the next
@@ -1467,6 +1507,7 @@ static void __no_inline_not_in_flash_func(fw_staging_do_apply)(uint32_t image_si
     __asm volatile ("dsb" ::: "memory");
     while (1) { /* wait for the watchdog reset to take effect */ }
 }
+#endif // FW_STAGING_HOST_TEST
 
 // Re-CRC the staged bytes AS THEY SIT IN FLASH.
 //
@@ -1541,3 +1582,43 @@ void fw_staging_apply_and_reboot(void) {
     crash_watchdog_stop();
     fw_staging_do_apply(hdr[1]);   // never returns
 }
+
+#ifdef FW_STAGING_HOST_TEST
+// Host tests only: every file-scope variable back to its value at power-on, so each
+// test and each fuzz input starts from the same state. A new file-scope variable
+// goes here too, as the erase-pacing timestamp s_last_sector_ms did.
+void fw_staging_host_reset(void) {
+    s_stage = FW_STAGE_IDLE;
+#ifdef USE_CORE1
+    stage_hold_drop();
+#endif
+    s_erase_cut_short    = false;
+    s_initialized        = false;
+    s_target             = FW_TARGET_FIRMWARE;
+    s_fontpack_slot_off  = 0;
+    s_fontpack_slot_size = FONTPACK_FLASH_MAX_SIZE;
+    s_erase_units_done = s_erase_units_skipped = 0;
+    s_image_size = s_image_crc = 0;
+    memset(s_page_buf, 0, sizeof(s_page_buf));
+    s_next_offset = s_buf_fill = s_staged_crc = 0;
+    memset(s_signature, 0, sizeof(s_signature));
+    s_signature_present = false;
+    s_confirm           = CONFIRM_IDLE;
+    s_confirm_at        = 0;
+    s_last_sector_ms    = 0;
+    s_commit_pending = s_reboot_pending = s_fontpack_reload_pending = false;
+    s_erase_sector_count = s_erase_sector_next = s_erase_attempt = 0;
+    s_begin_handler_calls = s_chunk_handler_calls = s_chunk_handler_errors = 0;
+    s_process_deferred_calls = s_process_deferred_advances = 0;
+    s_last_chunk_offset = 0;
+    s_last_chunk_ack = s_last_commit_ack = s_write_refusal = s_last_chunk_refusal = 0;
+    s_crumb_sector = s_crumb_done = s_crumb_spins = 0;
+    s_done_sectors = s_done_size = s_done_spins = 0;
+    s_done_diff_at  = 0xFFFFFFFFu;
+    s_done_diff_got = s_done_diff_want = 0;
+    s_log_max = s_log_min = s_log_count = 0;
+    s_log_started = false;
+    s_mark_stage = s_mark_addr = s_mark_read_erased = s_mark_read_progd = s_mark_src_word = 0;
+    s_refused_unsigned = false;
+}
+#endif

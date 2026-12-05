@@ -272,7 +272,9 @@ jobs:
           page=1
           while :; do
             gh api "repos/${REPO}/releases?per_page=100&page=${page}" > release_page.json
-            [ "$(jq length release_page.json)" -gt 0 ] || break
+            # A page that is not a JSON array ends the step, not the loop.
+            page_size=$(jq -er 'if type == "array" then length else error("not an array") end' release_page.json)
+            [ "$page_size" -gt 0 ] || break
             cat release_page.json >> release_pages.json
             page=$((page + 1))
           done

@@ -23,6 +23,8 @@ Exits 0 (with the run it accepted) or 1 (with what to do about it).
 """
 
 import json
+import contextlib
+import io
 import os
 import re
 import sys
@@ -878,6 +880,57 @@ def selftest():
         elif path_reaches_the_image("CLAUDE.md", real):
             print(f"selftest FAIL: {WORKFLOW_PATH} no longer excludes Markdown")
             ok = False
+
+    # main() end to end with the API replaced. B is the release commit, A its
+    # parent. A has a green apply job and a green HIL job.
+    def walk(b_jobs):
+        want, hil = job_name(), job_name(job_id=HIL_JOB_ID, fallback=HIL_JOB_NAME)
+        jobs = {
+            1: [{"name": want, "conclusion": "success"},
+                {"name": hil, "conclusion": "success"}],
+            2: b_jobs(want, hil),
+        }
+
+        def fake_api(path, _token):
+            if "/commits?" in path:
+                return [{"sha": "b" * 40}, {"sha": "a" * 40}]
+            if "/runs?head_sha=" in path:
+                return {"workflow_runs": [{"id": 2 if "b" * 40 in path else 1}]}
+            if "/actions/runs/" in path:
+                return {"jobs": jobs[int(path.split("/actions/runs/")[1].split("/")[0])]}
+            if "/compare/" in path:
+                return {"status": "ahead", "ahead_by": 1, "total_commits": 1,
+                        "commits": [{}], "files": [{
+                            "filename": "keyboards/polykybd/version.h", "status": "modified",
+                            "patch": f"@@\n-#define {VERSION_MACRO} 1\n+#define {VERSION_MACRO} 2"}]}
+            raise AssertionError(path)
+
+        saved = globals()["api"], dict(os.environ)
+        globals()["api"] = fake_api
+        os.environ.update(GH_TOKEN="t", REPO="o/r", SHA="b" * 40)
+        try:
+            with contextlib.redirect_stdout(io.StringIO()), \
+                    contextlib.redirect_stderr(io.StringIO()):
+                return main()
+        finally:
+            globals()["api"] = saved[0]
+            os.environ.clear()
+            os.environ.update(saved[1])
+
+    # B failed its HIL job: the green parent must not cover it.
+    if walk(lambda want, hil: [{"name": hil, "conclusion": "failure"}]) != 1:
+        print("selftest FAIL: a failed HIL job on the release commit was covered by its parent")
+        ok = False
+    # B failed HIL and passed apply: still refused.
+    if walk(lambda want, hil: [{"name": want, "conclusion": "success"},
+                               {"name": hil, "conclusion": "failure"}]) != 1:
+        print("selftest FAIL: a failed HIL job passed beside a green apply job")
+        ok = False
+    # B passed both: accepted on the exact commit.
+    if walk(lambda want, hil: [{"name": want, "conclusion": "success"},
+                               {"name": hil, "conclusion": "success"}]) != 0:
+        print("selftest FAIL: a green apply and HIL job on the release commit was refused")
+        ok = False
 
     print("selftest: OK" if ok else "selftest: FAILED")
     return 0 if ok else 1

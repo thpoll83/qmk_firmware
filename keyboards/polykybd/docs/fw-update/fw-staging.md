@@ -478,6 +478,10 @@ are derived from the stage, so the wire format is unchanged.
 - The engine-pack latch (`doom_pack_slot_rewritten()`) is dropped by every finalize
   of that target, also by one that fails: the chunks changed the slot's bytes.
 
+`make test:polykybd_fw_staging` runs `fw_staging.c` itself on a flash mock
+(`base/tests/fw_staging_mock/`), and the `fw_staging` fuzz target (`dev/fuzz/`) runs
+arbitrary call sequences against a model of it.
+
 ### Reading a chunk NACK
 
 A chunk is relayed to the slave first (10 attempts) and written to the master's

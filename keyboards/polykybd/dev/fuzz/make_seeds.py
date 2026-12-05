@@ -278,6 +278,54 @@ def map_codec_seeds():
     write("map_codec", "cmd33_w16", bytes([8]) + pack([0xFFFF, 0, 0x8001, 1440] * 7, 16, 61))
 
 
+def fw_staging_seeds():
+    """poly_fuzz_fw_staging.c: 3 setup bytes, then operations (README.md)."""
+    MASTER, BAD_SIG = 1, 2
+    FW, FONT, WAD, PACK, DEFERRED, SLOT_B = 0, 1, 2, 3, 4, 8
+
+    def setup(env, fill=0):
+        return struct.pack("<HB", fill, env)
+
+    def begin(flags, size, seed=1, mode=4):       # mode 4: valid magic, announced CRC correct
+        return bytes([0, flags]) + struct.pack("<H", size) + bytes([seed, mode])
+
+    def chunk(kind, length, delta=0):
+        return bytes([1, kind, length, delta])
+
+    rest, erase_all, reload = bytes([2, 0]), bytes([4]), bytes([10])
+
+    def erase_pass(ms): return bytes([3, ms])
+    def finalize(defer=0): return bytes([5, defer])
+    def signature(b): return bytes([6, b])
+    def answer(accept): return bytes([7, accept])
+    def tick(seconds): return bytes([8, seconds])
+    def apply(bits): return bytes([11, bits])
+
+    write("fw_staging", "fw_signed_apply",
+          setup(MASTER) + begin(FW, 2304) + signature(0x11) + rest + finalize() + apply(1))
+    write("fw_staging", "fw_unsigned_accept",
+          setup(MASTER, 0x0005) + begin(FW | DEFERRED, 700, 2) + erase_all + rest + finalize()
+          + answer(1) + finalize() + apply(1))
+    write("fw_staging", "fw_invalid_signature",
+          setup(MASTER | BAD_SIG) + begin(FW, 300, 3) + signature(0x22) + rest + finalize() + apply(1))
+    write("fw_staging", "fw_prompt_timeout_bad_crc",
+          setup(MASTER) + begin(FW, 500, 4) + rest + finalize() + tick(61) + finalize()
+          + begin(FW, 500, 4, 5) + rest + finalize())
+    write("fw_staging", "fontpack_slot_b_deferred",
+          setup(0, 0x0140) + begin(FONT | DEFERRED | SLOT_B, 0x1234, 5) + erase_all + rest
+          + finalize(1) + reload)
+    write("fw_staging", "game_slots",
+          setup(MASTER) + begin(WAD, 9000, 6) + rest + finalize()
+          + begin(PACK, 4100, 7) + signature(0x33) + rest + finalize())
+    write("fw_staging", "abort_restart",
+          setup(0, 0xAAAA) + begin(FW | DEFERRED, 60000, 8) + erase_pass(20) + finalize()
+          + chunk(0, 56) + begin(FW | DEFERRED, 1000, 9) + erase_all + chunk(0, 56) + chunk(2, 56, 5)
+          + rest + finalize())
+    write("fw_staging", "repeated_last_chunk",
+          setup(0) + begin(FW, 100, 10) + rest + chunk(1, 56, 44) + chunk(1, 56, 100) + finalize()
+          + finalize())
+
+
 def main():
     import tempfile
     overlay_seeds()
@@ -292,6 +340,7 @@ def main():
     ai_seeds()
     combo_seeds()
     map_codec_seeds()
+    fw_staging_seeds()
     for d in sorted(CORPUS.iterdir()):
         print(f"{d.name}: {len(list(d.iterdir()))} seeds")
 

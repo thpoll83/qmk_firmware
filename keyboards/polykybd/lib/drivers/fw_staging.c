@@ -112,9 +112,14 @@ static bool s_erase_cut_short = false;
 // self-flash has: the console is gone, interrupts are off, and the routine never
 // returns. A half that comes back can then say how far its copy got; a half that
 // does not come back is identified by its silence.
+// FW_STAGING_HOST_TEST: the host unit tests and the fuzzer (base/tests/fw_staging_mock/)
+// define these three as plain variables, the flash as an array, and supply
+// fw_staging_do_apply(). Nothing else in this file differs in that build.
+#ifndef FW_STAGING_HOST_TEST
 #define _WD_SCRATCH0   (*(volatile uint32_t *)(0x40058000u + 0x0cu))
 #define _WD_SCRATCH1   (*(volatile uint32_t *)(0x40058000u + 0x10u))
 #define _WD_SCRATCH2   (*(volatile uint32_t *)(0x40058000u + 0x14u))
+#endif
 #define _WD_SCRATCH4   (*(volatile uint32_t *)(0x40058000u + 0x1cu))
 #define FW_APPLY_CRUMB_SECTOR 0xB0070000u   // | sector currently being written
 #define FW_APPLY_CRUMB_DONE   0xB007D01Eu   // copy loop finished, about to reset
@@ -144,12 +149,14 @@ static bool s_erase_cut_short = false;
 // DMA. Abort every channel and wait for them to actually go quiet. Raw register writes
 // (DMA_BASE + CHAN_ABORT) so this stays inlinable in the RAM routine with no call.
 #define _DMA_ABORT (*(volatile uint32_t *)(0x50000000u + 0x444u))
+#ifndef FW_STAGING_HOST_TEST   // ARM instruction; only the applier calls it
 static inline void __attribute__((always_inline)) dma_abort_all(void) {
     _DMA_ABORT = 0xFFFFu;
     __asm volatile ("dsb" ::: "memory");
     uint32_t spins = 0;
     while (_DMA_ABORT && spins < 1000000u) spins++;
 }
+#endif
 
 #define _PSM_FRCE_OFF  (*(volatile uint32_t *)0x40010004u)
 #define _PSM_DONE      (*(volatile uint32_t *)0x4001000cu)
@@ -1227,6 +1234,11 @@ void fw_staging_note_commit_ack(uint8_t ack) {
     s_last_commit_ack = ack;
 }
 
+#ifdef FW_STAGING_HOST_TEST
+// Host tests: the applier below overwrites the running firmware with register
+// writes and never returns, so the test supplies a function that records the call.
+void fw_staging_do_apply(uint32_t image_size);
+#else
 // ---------------------------------------------------------------------------
 // RAM-resident word copy.  We must NOT call the toolchain memcpy here: it lives
 // in flash (sector 1, 0x10b8) and the apply loop erases that sector — the next
@@ -1488,6 +1500,7 @@ static void __no_inline_not_in_flash_func(fw_staging_do_apply)(uint32_t image_si
     __asm volatile ("dsb" ::: "memory");
     while (1) { /* wait for the watchdog reset to take effect */ }
 }
+#endif // FW_STAGING_HOST_TEST
 
 // Re-CRC the staged bytes AS THEY SIT IN FLASH.
 //
@@ -1562,3 +1575,43 @@ void fw_staging_apply_and_reboot(void) {
     crash_watchdog_stop();
     fw_staging_do_apply(hdr[1]);   // never returns
 }
+
+#ifdef FW_STAGING_HOST_TEST
+// Host tests only: every file-scope variable back to its value at power-on, so each
+// test and each fuzz input starts from the same state. A new file-scope variable
+// goes here too. The pacing timestamp inside fw_staging_process_deferred() is a
+// function static and is not reset; the tests never move their clock backwards.
+void fw_staging_host_reset(void) {
+    s_stage = FW_STAGE_IDLE;
+#ifdef USE_CORE1
+    stage_hold_drop();
+#endif
+    s_erase_cut_short    = false;
+    s_initialized        = false;
+    s_target             = FW_TARGET_FIRMWARE;
+    s_fontpack_slot_off  = 0;
+    s_fontpack_slot_size = FONTPACK_FLASH_MAX_SIZE;
+    s_erase_units_done = s_erase_units_skipped = 0;
+    s_image_size = s_image_crc = 0;
+    memset(s_page_buf, 0, sizeof(s_page_buf));
+    s_next_offset = s_buf_fill = s_staged_crc = 0;
+    memset(s_signature, 0, sizeof(s_signature));
+    s_signature_present = false;
+    s_confirm           = CONFIRM_IDLE;
+    s_confirm_at        = 0;
+    s_commit_pending = s_reboot_pending = s_fontpack_reload_pending = false;
+    s_erase_sector_count = s_erase_sector_next = s_erase_attempt = 0;
+    s_begin_handler_calls = s_chunk_handler_calls = s_chunk_handler_errors = 0;
+    s_process_deferred_calls = s_process_deferred_advances = 0;
+    s_last_chunk_offset = 0;
+    s_last_chunk_ack = s_last_commit_ack = s_write_refusal = s_last_chunk_refusal = 0;
+    s_crumb_sector = s_crumb_done = s_crumb_spins = 0;
+    s_done_sectors = s_done_size = s_done_spins = 0;
+    s_done_diff_at  = 0xFFFFFFFFu;
+    s_done_diff_got = s_done_diff_want = 0;
+    s_log_max = s_log_min = s_log_count = 0;
+    s_log_started = false;
+    s_mark_stage = s_mark_addr = s_mark_read_erased = s_mark_read_progd = s_mark_src_word = 0;
+    s_refused_unsigned = false;
+}
+#endif

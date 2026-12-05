@@ -353,6 +353,30 @@ polykybd_fw_stage_SRC := \
 
 polykybd_fw_stage_INC := \
 	$(POLY_BASE_PATH)
+
+# fw_staging.c itself (lib/drivers), built for the host: FW_STAGING_HOST_TEST and the
+# mock in fw_staging_mock/ replace the flash, the timer, core1 and the RAM applier
+# (fw_staging_mock/README.md). USE_CORE1 and FW_REQUIRE_SIGNATURE are set as in the
+# firmware build (rules.mk). The mock folder is first in INC so that its quantum.h,
+# hardware/ and doom/ headers are found before the real ones.
+POLY_FW_STAGING_MOCK := $(POLY_BASE_PATH)/tests/fw_staging_mock
+
+polykybd_fw_staging_SRC := \
+	keyboards/polykybd/lib/drivers/fw_staging.c \
+	$(POLY_FW_STAGING_MOCK)/fw_staging_host.c \
+	$(POLY_BASE_PATH)/fw_stage.c \
+	$(POLY_CRC32_PATH)/polymod_crc32.c \
+	$(POLY_BASE_PATH)/tests/fw_staging_tests.cpp
+
+polykybd_fw_staging_INC := \
+	$(POLY_FW_STAGING_MOCK) \
+	$(POLY_BASE_PATH) \
+	$(POLY_CRC32_PATH) \
+	modules/polykybd/polymod_core1 \
+	keyboards/polykybd
+
+polykybd_fw_staging_DEFS := -DFW_STAGING_HOST_TEST -DUSE_CORE1= -DFW_REQUIRE_SIGNATURE
+
 # keymap_relay.h is header-only and pure: the host answer after a keymap write was
 # relayed to the slave, and the resend of the stored keymap. The relay itself
 # (split_sync.c) is not linked here.
@@ -428,12 +452,17 @@ polykybd_emoji_dict_INC := \
 # mutated inputs: the ROI overlay header and copy (cmd 18/19), the PRC record list
 # (cmd 41), the PlyF font pack loader, the PlyI icon library (cmd 42), the emoji
 # dictionary, the host tutorial (cmd 49), the macro buffer, the key attention guide
-# (cmd 47), AI mode (cmd 45/46), the combo records (cmd 48) and the overlay-mapping
-# codec (cmd 21/33). The libFuzzer build of the same entry points is dev/fuzz/Makefile.
+# (cmd 47), AI mode (cmd 45/46), the combo records (cmd 48), the overlay-mapping
+# codec (cmd 21/33) and the firmware update stager (fw_staging.c on the flash mock
+# of polykybd_fw_staging). The libFuzzer build of the same entry points is dev/fuzz/Makefile.
 POLY_FUZZ_PATH := keyboards/polykybd/dev/fuzz
 
 polykybd_fuzz_replay_SRC := \
 	$(POLY_FUZZ_PATH)/poly_fuzz.c \
+	$(POLY_FUZZ_PATH)/poly_fuzz_fw_staging.c \
+	keyboards/polykybd/lib/drivers/fw_staging.c \
+	$(POLY_FW_STAGING_MOCK)/fw_staging_host.c \
+	$(POLY_BASE_PATH)/fw_stage.c \
 	$(POLY_BASE_PATH)/overlay.c \
 	$(POLY_BASE_PATH)/prc_record.c \
 	$(POLY_BASE_PATH)/fontpack.c \
@@ -449,12 +478,14 @@ polykybd_fuzz_replay_SRC := \
 	$(POLY_BASE_PATH)/tests/fuzz_replay_tests.cpp
 
 polykybd_fuzz_replay_INC := \
+	$(POLY_FW_STAGING_MOCK) \
 	$(POLY_FUZZ_PATH)/stubs \
 	$(POLY_FUZZ_PATH) \
 	$(POLY_BASE_PATH) \
 	modules/polykybd/polymod_prc \
 	modules/polykybd/polymod_rle \
+	modules/polykybd/polymod_core1 \
 	$(POLY_CRC32_PATH) \
 	keyboards/polykybd
 
-polykybd_fuzz_replay_DEFS := -DFONTPACK_HOST_TEST
+polykybd_fuzz_replay_DEFS := -DFONTPACK_HOST_TEST -DFW_STAGING_HOST_TEST -DUSE_CORE1= -DFW_REQUIRE_SIGNATURE

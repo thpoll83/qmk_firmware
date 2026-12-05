@@ -80,6 +80,11 @@ Suites (run with `make test:<suite>` from the repo root):
 - `polykybd_core1_suspend`: the core1 hold and stall decision across a USB suspend
   (`core1_suspend.c`).
 - `polykybd_fw_stage`: the fw_staging stream stage transitions (`fw_stage.c`).
+- `polykybd_fw_staging`: the update stager itself (`lib/drivers/fw_staging.c`, built
+  with `FW_STAGING_HOST_TEST`) on the flash mock in `fw_staging_mock/`: BEGIN, chunk
+  and COMMIT order, size bounds, CRC and signature results, repeated and out-of-order
+  chunks, the deferred erase, the unsigned-image prompt, and the apply checks. Links
+  `fw_stage.c` and `polymod_crc32.c`. The mock's README lists what it replaces.
 - `polykybd_keymap_relay`: the host answer after a keymap write was relayed to the
   slave, and the resend cursor (`keymap_relay.h`).
 - `polykybd_mines_plan`: the mine sweeper rules (`mines_plan.c`).
@@ -96,7 +101,7 @@ Suites (run with `make test:<suite>` from the repo root):
   (`host_unicode_mode.h`).
 - `polykybd_fuzz_replay`: the fuzz entry points of `dev/fuzz/poly_fuzz.c` (ROI overlay,
   PRC records, font pack, icon library, emoji dictionary, host tutorial, macro buffer,
-  key attention guide, AI mode, combo records, overlay-mapping codec) on the fuzz
+  key attention guide, AI mode, combo records, overlay-mapping codec, update stager) on the fuzz
   corpus, 2000 mutated and 2000 random inputs per target from a fixed seed, and the
   font-pack sort regression. No sanitizers here: run the fuzzers for memory errors
   ([`../../dev/fuzz/README.md`](../../dev/fuzz/README.md)).

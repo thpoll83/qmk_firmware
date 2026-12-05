@@ -39,3 +39,4 @@ TEST_LIST += polykybd_emoji_dict
 TEST_LIST += polykybd_host_unicode_mode
 TEST_LIST += polykybd_fuzz_replay
 TEST_LIST += polykybd_keymap_relay
+TEST_LIST += polykybd_fw_staging

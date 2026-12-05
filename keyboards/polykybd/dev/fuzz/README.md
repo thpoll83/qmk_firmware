@@ -17,6 +17,7 @@ from a bundle the host flashes. They run on a Linux PC, not on the keyboard.
 | `attn_guide` | cmd 47 op 2: `attn_guide_parse()`, `attn_guide_select()` (`base/attn_guide.c`) | One report, at most 64 bytes. |
 | `ai_events` | cmd 45/46: `ai_set_keys_valid()`, `ai_set_keys_page_valid()`, `ai_card_header()`, `ai_ring_read()` (`base/ai_events.c`) | `[35 op 1 bytes] [3 page bytes] [2 cmd 46 header bytes, little endian] [ring script]`. In the script a byte `< 0x80` pushes that key, a byte `>= 0x80` reads with `since` = the next byte. |
 | `combo_store` | cmd 48: `poly_combo_rec_valid()`, `poly_td_rec_valid()`, `poly_td_plan()`, `poly_combo_pick_slot()` (`base/combo_store.h`) | Chunks of 11 bytes: `[control] [10 record bytes]`. Control bit 0 is the kind (0 combo, 1 tap dance), bits 1..3 the tap count, bit 4 "held". Record bytes 0..4 also give the slot pick its clean bits, tried bits and newest sector. |
+| `fw_staging` | cmd 37 to 39 and the slave's flash-stage sync: `fw_staging_begin()`, `_begin_deferred()`, `_process_deferred()`, `_write_chunk()`, `_finalize()`, the unsigned-image prompt and the apply checks (`lib/drivers/fw_staging.c`), on the flash mock of `base/tests/fw_staging_mock/` | `[2 fill bytes] [environment]`, then operations `[op % 12] [arguments]`. `poly_fuzz_fw_staging.c` lists the operations and their arguments. |
 | `map_codec` | cmd 21/33: `map_codec_read()`, `map_codec_write()` and the no-legend split (`base/map_codec.h`) | `[width selector] [packed bytes, at most 62]`. The width is 8 + selector % 9. |
 
 For the three bundle targets the harness writes the correct CRC32 into the header,
@@ -34,9 +35,17 @@ the end of the buffer, and every overlay-mapping value written back gives the sa
 bits.
 `poly_fuzz.c` lists them.
 
+`fw_staging` is a sequence target: one input is up to 64 calls into the update stager
+(begin, chunks, erase passes, commit, signature, prompt answer, time, apply). The
+harness keeps its own model of the stager and of the flash contents, and compares
+both after every call. The mock counts every flash call the hardware does not allow, and the harness fails on the first one:
+outside the target's region, not aligned, a program of bytes that were not erased, or
+with interrupts on. `poly_fuzz_fw_staging.c` lists the 19 numbered checks.
+
 ## Files
 
 - `poly_fuzz.c`, `poly_fuzz.h`: the entry points `poly_fuzz_<target>()`.
+- `poly_fuzz_fw_staging.c`: the entry point and the model of the `fw_staging` target.
 - `fuzz_main.c`: `LLVMFuzzerTestOneInput`, built once per target.
 - `stubs/print.h`: replaces QMK's `print.h` (`uprintf` does nothing).
 - `Makefile`: builds with `clang -fsanitize=fuzzer,address,undefined`.

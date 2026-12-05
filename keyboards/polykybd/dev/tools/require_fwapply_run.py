@@ -398,8 +398,11 @@ def main():
             runs = api(f"/repos/{repo}/actions/workflows/{WORKFLOW}/runs"
                        f"?head_sha={candidate}&per_page=100", token)["workflow_runs"]
         except urllib.error.HTTPError as exc:
-            print(f"::warning::cannot list runs for {candidate[:8]}: {exc}")
-            continue
+            # Without its runs the HIL result of this commit is not known, and
+            # an older ancestor must not stand in for it.
+            print(f"::error::cannot list runs for {candidate[:8]}: {exc}. Re-run this job.",
+                  file=sys.stderr)
+            return 1
         if not runs:
             checked.append(f"{candidate[:8]} (no run)")
             continue
@@ -413,19 +416,25 @@ def main():
                 unread += 1
                 continue
             pairs.append((run["id"], jobs))
+        if unread:
+            # A run whose jobs could not be read can be the one whose HIL job
+            # failed. Without it the verdict on this commit is not known, and
+            # an older ancestor must not stand in for it.
+            print(f"::error::the jobs of {unread} run(s) of {candidate[:8]} could not be "
+                  f"read, so its HIL result is not known. Re-run this job.", file=sys.stderr)
+            return 1
+        if hil_suite_failed(pairs, hil_job):
+            # Refuse here and do not walk on: an ancestor with a green run does
+            # not cover a commit, this one or one between, whose own HIL suite
+            # failed and was not passed again.
+            print(f"::error::the newest '{hil_job}' result of {candidate[:8]} is a "
+                  f"failure. An older commit's green run does not cover it. Re-run "
+                  f"the failed HIL job, wait for it to pass, then re-run this job.",
+                  file=sys.stderr)
+            return 1
         run_id = covered_by(pairs, want_job)
         if run_id is None:
             checked.append(f"{candidate[:8]} (no green apply job)")
-            continue
-        if unread:
-            # A run whose jobs could not be read can be the one whose HIL job
-            # failed. Without it the verdict below is not known.
-            checked.append(f"{candidate[:8]} (the jobs of {unread} run(s) could not "
-                           f"be read; re-run this job)")
-            continue
-        if hil_suite_failed(pairs, hil_job):
-            checked.append(f"{candidate[:8]} ('{hil_job}' failed and no later "
-                           f"run passed it; re-run that job first)")
             continue
 
         if candidate == sha:

@@ -93,7 +93,9 @@ that cost real debugging to learn (2026-07):
   counts only when the newest finished `HIL test (split72)` job of that commit did
   not fail or time out. A later run that passes clears an earlier failure, and a
   later run that fails (for example the extended tier) blocks. A commit with no HIL job at
-  all (a `tier: fwapply` dispatch) still counts. To clear a refusal, re-run the
+  all (a `tier: fwapply` dispatch) still counts. The gate refuses at the first
+  commit with a failed HIL result, the release commit or an ancestor it walks to:
+  an older commit's green run does not cover it. To clear a refusal, re-run the
   failed HIL job and re-run the release.
 
 - **The release verifies the signature before it uploads anything**

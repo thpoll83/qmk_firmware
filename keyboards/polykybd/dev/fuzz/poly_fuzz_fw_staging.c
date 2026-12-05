@@ -55,9 +55,8 @@ static const region_t k_regions[R_COUNT] = {
 // What the flash must hold in each region.
 static uint8_t s_mirror[R_COUNT][MIRROR_BYTES];
 
-// The model. `last_erase_ms` follows the pacing timestamp inside
-// fw_staging_process_deferred(), which is never reset, so it is not reset here
-// either and the mock's clock never goes back.
+// The model. `m_last_erase_ms` follows the stager's pacing timestamp. Both, and the
+// mock's clock, start at 0 for every input.
 static uint32_t m_last_erase_ms;
 
 typedef struct {
@@ -280,7 +279,7 @@ static bool model_finalize(bool defer_reload) {
 // ── Checks after every call ──────────────────────────────────────────────────
 static int check_state(void) {
     // 1: no flash rule was broken (alignment, range, the target's window, a
-    //    program on bytes that were not erased, interrupts on, core1 running).
+    //    program that changes bytes that were not erased, interrupts on, core1 running).
     if (fw_host_violations() != 0) return 1;
     // 2: interrupts are on again after the call.
     if (fw_host.irq_off != 0) return 2;
@@ -536,6 +535,7 @@ int poly_fuzz_fw_staging(const uint8_t *data, size_t size) {
     if (size < 3) return POLY_FUZZ_OK;
     fw_host_reset();
     memset(&m, 0, sizeof(m));
+    m_last_erase_ms = 0;
     memset(m.page, 0xFF, PAGE);
     s_image_len = 0;
 

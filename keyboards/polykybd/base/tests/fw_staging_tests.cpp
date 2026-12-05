@@ -12,6 +12,7 @@
 
 extern "C" {
 #include "fw_staging_host.h"
+#include "hardware/flash.h"
 #include "lib/drivers/fw_staging.h"
 #include "fw_stage.h"
 #include "sync_ack.h"
@@ -99,7 +100,7 @@ class FwStaging : public ::testing::Test {
         EXPECT_EQ(0u, fw_host.bad_align) << "erase or program not aligned";
         EXPECT_EQ(0u, fw_host.bad_range) << "erase or program outside the flash";
         EXPECT_EQ(0u, fw_host.bad_window) << "erase or program outside the target's region";
-        EXPECT_EQ(0u, fw_host.bad_unerased) << "program on a range that was not erased";
+        EXPECT_EQ(0u, fw_host.bad_unerased) << "program changed a byte that was not erased";
         EXPECT_EQ(0u, fw_host.bad_irq_on) << "flash call with interrupts on";
         EXPECT_EQ(0u, fw_host.bad_core1_running) << "flash call with core1 running";
         EXPECT_EQ(0u, fw_host.bad_release) << "core1 released more often than held";
@@ -131,6 +132,26 @@ class FwStaging : public ::testing::Test {
         fw_staging_set_signature(sig);
     }
 };
+
+// The mock's own rule: a program changes erased bytes only, also when the change
+// would only clear bits.
+TEST(FwStagingMock, AProgramThatChangesBytesThatAreNotErasedIsCounted) {
+    fw_host_reset();
+    std::vector<uint8_t> page(FW_HOST_PAGE, 0xF0);
+    flash_range_program(FW_STAGING_OFFSET, page.data(), page.size());
+    EXPECT_EQ(0u, fw_host.bad_unerased);
+    // The same bytes again change nothing.
+    flash_range_program(FW_STAGING_OFFSET, page.data(), page.size());
+    EXPECT_EQ(0u, fw_host.bad_unerased);
+    // 0xF0 -> 0x80 clears bits only. The flash would take it; the stager must not do it.
+    std::fill(page.begin(), page.end(), 0x80);
+    flash_range_program(FW_STAGING_OFFSET, page.data(), page.size());
+    EXPECT_EQ(1u, fw_host.bad_unerased);
+    EXPECT_EQ(0x80, fw_host_flash[FW_STAGING_OFFSET]);
+    fw_host_reset();
+    EXPECT_EQ(0u, fw_host_violations());
+    EXPECT_EQ(0xFF, fw_host_flash[FW_STAGING_OFFSET]);
+}
 
 // ── BEGIN ────────────────────────────────────────────────────────────────────
 
@@ -561,9 +582,13 @@ TEST_F(FwStaging, ACommitDuringTheEraseStopsItAndTheSlotCountsAsDirty) {
     EXPECT_FALSE(fw_staging_write_chunk(0, image.data(), 56));
     EXPECT_EQ(FW_CHUNK_REFUSAL_ERASE_CUT_SHORT, refusal_of_last_chunk());
     EXPECT_EQ(0u, fw_host.program_calls);
-    // The next BEGIN erases again and the stream then works.
-    stage_firmware(image, 236);
-    EXPECT_FALSE(fw_staging_written() && fw_staging_next_offset() == 0);
+    // The next BEGIN drops the dirty mark at once, erases again, and the stream
+    // then works.
+    fw_staging_begin_deferred(3 * kSector, crc_of(image));
+    ASSERT_EQ(0u, fw_staging_next_offset());
+    EXPECT_FALSE(fw_staging_written());
+    finish_erase();
+    ASSERT_TRUE(send(image, 0, (uint32_t)image.size(), 236));
     sign();
     EXPECT_TRUE(fw_staging_finalize());
     EXPECT_EQ(0, memcmp(&fw_host_flash[kData], image.data(), image.size()));
@@ -713,6 +738,34 @@ TEST_F(FwStaging, AnAnswerWithNoPromptIsIgnored) {
     expect_no_header();
 }
 
+// The slave's BEGIN handler (flash_stage_begin, split_fw_up.c) answers a BEGIN for the
+// image it already began from fw_staging_begin_retry(). A COMMIT that arrived after
+// the erase and before the first chunk leaves no stream and a clean slot.
+TEST_F(FwStaging, ARepeatedBeginAfterACommitWithNoChunkOpensTheStreamAgain) {
+    const std::vector<uint8_t> image = make_image(1000);
+    fw_staging_begin_deferred(1000, crc_of(image));
+    EXPECT_EQ(FW_BEGIN_RETRY_BUSY, fw_staging_begin_retry());
+    finish_erase();
+    EXPECT_EQ(FW_BEGIN_RETRY_READY, fw_staging_begin_retry());
+    EXPECT_FALSE(fw_staging_finalize());
+    ASSERT_FALSE(fw_staging_erase_pending());
+    ASSERT_FALSE(fw_staging_written());
+    // "Ready" here would be wrong: no stream is open, so every chunk is refused.
+    EXPECT_FALSE(fw_staging_write_chunk(0, image.data(), 56));
+    EXPECT_EQ(FW_CHUNK_REFUSAL_NO_STREAM, refusal_of_last_chunk());
+    ASSERT_EQ(FW_BEGIN_RETRY_RESTART, fw_staging_begin_retry());
+    // What the handler does on RESTART.
+    fw_staging_begin_deferred(1000, crc_of(image));
+    finish_erase();
+    EXPECT_EQ(FW_BEGIN_RETRY_READY, fw_staging_begin_retry());
+    ASSERT_TRUE(send(image, 0, 1000, 56));
+    sign();
+    EXPECT_TRUE(fw_staging_finalize());
+    expect_header(image);
+    // After a COMMIT the slot holds data: the same BEGIN erases again.
+    EXPECT_EQ(FW_BEGIN_RETRY_RESTART, fw_staging_begin_retry());
+}
+
 TEST_F(FwStaging, ThePromptTimesOutToARefusal) {
     const std::vector<uint8_t> image = make_image(1000);
     stage_firmware(image);
@@ -742,7 +795,7 @@ TEST_F(FwStaging, OneAcceptCoversOneImage) {
     expect_no_header(); // BEGIN erased the first header
 }
 
-TEST_F(FwStaging, BeginDropsAnAcceptThatWasNotUsedAndTheOldSignature) {
+TEST_F(FwStaging, BeginDropsAnAcceptThatWasNotUsed) {
     const std::vector<uint8_t> a = make_image(1000, 31);
     const std::vector<uint8_t> b = make_image(1000, 32);
     stage_firmware(a);
@@ -753,10 +806,11 @@ TEST_F(FwStaging, BeginDropsAnAcceptThatWasNotUsedAndTheOldSignature) {
     EXPECT_FALSE(fw_staging_finalize());
     EXPECT_TRUE(fw_staging_awaiting_confirm());
     expect_no_header();
+}
 
-    // A signature given for one stream is not kept for the next.
-    fw_host_reset();
-    fw_staging_init();
+TEST_F(FwStaging, BeginDropsTheSignatureOfTheStreamBefore) {
+    const std::vector<uint8_t> a = make_image(1000, 31);
+    const std::vector<uint8_t> b = make_image(1000, 32);
     stage_firmware(a);
     sign();
     stage_firmware(b);

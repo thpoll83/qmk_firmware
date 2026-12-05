@@ -15,7 +15,9 @@
 #include "base/fontpack.h"
 #include "doom/doom_mode.h"
 
-uint8_t   fw_host_flash[FW_HOST_FLASH_BYTES];
+// fw_staging.c reads words from XIP_BASE through uint32_t pointers, so the array
+// has at least that alignment.
+_Alignas(FW_HOST_SECTOR) uint8_t fw_host_flash[FW_HOST_FLASH_BYTES];
 uint32_t  fw_host_scratch[3];
 fw_host_t fw_host;
 
@@ -41,9 +43,9 @@ void fw_host_reset(void) {
             s_dirty[s] = 0;
         }
     }
-    const uint32_t now = fw_host.now_ms;
+    // The clock starts at 0 too, and fw_staging_host_reset() clears the stager's
+    // timestamps, so an input gives the same result alone and after other inputs.
     memset(&fw_host, 0, sizeof(fw_host));
-    fw_host.now_ms           = now;
     fw_host.is_master        = true;
     fw_host.fontpack_slot_ok = true;
     fw_host.allow_hi         = FW_HOST_FLASH_BYTES;
@@ -101,8 +103,11 @@ void flash_range_program(uint32_t flash_offs, const uint8_t *data, size_t count)
     if (!check_flash_op(flash_offs, count, FW_HOST_PAGE)) return;
     bool unerased = false;
     for (size_t i = 0; i < count; i++) {
+        // The rule: a program does not change a byte that is not erased (0xFF), also
+        // where the change would only clear bits. Writing the value the byte already
+        // has is allowed: a repeated COMMIT programs the same header again.
+        if (fw_host_flash[flash_offs + i] != 0xFFu && fw_host_flash[flash_offs + i] != data[i]) unerased = true;
         // NOR flash: a program clears bits and cannot set one.
-        if ((fw_host_flash[flash_offs + i] & data[i]) != data[i]) unerased = true;
         fw_host_flash[flash_offs + i] &= data[i];
     }
     if (unerased) fw_host.bad_unerased++;

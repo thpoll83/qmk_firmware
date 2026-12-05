@@ -472,6 +472,12 @@ are derived from the stage, so the wire format is unchanged.
   finalize) it is refused with `no-stream`. Before this check, a chunk after the
   finalize of an incomplete stream was buffered with no stream open, and the next
   page was programmed at an offset that was not page-aligned.
+- The slave answers a BEGIN for the image it already began from
+  `fw_stage_begin_retry()`: "not yet" during the erase, "ready" for an open stream
+  on a clean slot, and a new erase when chunks were written or when no stream is
+  open. The last case is a COMMIT that arrived after the erase and before the first
+  chunk: the slot is clean, but "ready" would send chunks to a stage that refuses
+  them.
 - A repeat of the last chunk is acknowledged as a duplicate. The host pads the last
   HID chunk to 56 bytes, so the repeat reaches past the image size; the overlap
   branch must not write the padding.

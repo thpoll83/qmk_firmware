@@ -324,6 +324,10 @@ uint32_t fw_staging_next_offset(void);
 // finalize cut a deferred erase short: the slot is then partly erased.
 bool fw_staging_written(void);
 
+// What the slave's BEGIN handler answers a BEGIN for the image it already began:
+// a fw_begin_retry_t (base/fw_stage.h), from the stage and fw_staging_written().
+uint8_t fw_staging_begin_retry(void);
+
 // True after a successful fw_staging_finalize(); cleared after fw_staging_apply_and_reboot() is called.
 bool fw_staging_commit_pending(void);
 

@@ -682,6 +682,10 @@ static bool erase_done_transition(void) {
     return done;
 }
 
+// When the last deferred erase ended (process_deferred paces the next one from it).
+// File scope so that the host build can reset it (fw_staging_host_reset).
+static uint32_t s_last_sector_ms = 0;
+
 // Erase one staging sector per call.  Must be called repeatedly from
 // housekeeping_task_user() until fw_staging_erase_pending() returns false.
 void fw_staging_process_deferred(void) {
@@ -702,7 +706,6 @@ void fw_staging_process_deferred(void) {
     // used to be 70 ms measured from the end of a ~60 ms sector erase, so every
     // sector cost ~130 ms and a 545 KB image 18 s on the 2026-10-19 bundle; the
     // intent (the comment said "~20 ms of UART-responsive time") was 20 ms.
-    static uint32_t s_last_sector_ms = 0;
     if (timer_elapsed32(s_last_sector_ms) < FW_ERASE_GAP_MS) return;
 
     // The blank read runs with interrupts on (a few ms per 64 KB; harmless if a
@@ -1160,6 +1163,10 @@ bool fw_staging_written(void) {
     return s_next_offset > 0 || s_erase_cut_short;
 }
 
+uint8_t fw_staging_begin_retry(void) {
+    return (uint8_t)fw_stage_begin_retry(s_stage, fw_staging_written());
+}
+
 bool fw_staging_commit_pending(void) {
     return s_commit_pending;
 }
@@ -1599,6 +1606,7 @@ void fw_staging_host_reset(void) {
     s_signature_present = false;
     s_confirm           = CONFIRM_IDLE;
     s_confirm_at        = 0;
+    s_last_sector_ms    = 0;
     s_commit_pending = s_reboot_pending = s_fontpack_reload_pending = false;
     s_erase_sector_count = s_erase_sector_next = s_erase_attempt = 0;
     s_begin_handler_calls = s_chunk_handler_calls = s_chunk_handler_errors = 0;

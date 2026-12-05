@@ -41,6 +41,20 @@ fw_stage_t fw_stage_next(fw_stage_t stage, fw_stage_event_t ev);
 // the next BEGIN, which erases again, opens the slot.
 bool fw_stage_accepts_chunk(fw_stage_t stage, bool erase_cut_short);
 
+// What the slave answers a BEGIN for the image it already began (flash_stage_begin,
+// split_fw_up.c). `written` is fw_staging_written(): chunks arrived since the last
+// erase, or a finalize cut the erase short.
+typedef enum {
+    FW_BEGIN_RETRY_BUSY = 0, // the erase is running: answer "not yet"
+    FW_BEGIN_RETRY_RESTART,  // BEGIN again: the slot holds data, or no stream is open
+    FW_BEGIN_RETRY_READY,    // the slot is erased and the stream is open: chunks may come
+} fw_begin_retry_t;
+
+// IDLE restarts also with a clean slot. A COMMIT that arrived after the erase and
+// before the first chunk ended the stream and wrote nothing; "ready" would then send
+// the master's chunks to a stage that refuses every one of them (no-stream).
+fw_begin_retry_t fw_stage_begin_retry(fw_stage_t stage, bool written);
+
 // Why fw_staging_write_chunk() refused the most recent chunk. The slave has no
 // console, so its uprintf of the reason is lost; this code reaches the master in
 // the STATUS reply (fw_staging_status_t.last_chunk_refusal) instead.

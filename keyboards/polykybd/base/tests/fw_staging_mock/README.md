@@ -19,7 +19,8 @@ clear bits. The mock counts each broken rule in `fw_host.bad_*`:
 
 - an erase or program that is not aligned, or outside the flash;
 - an erase or program outside the window the test allowed (`fw_host_allow()`);
-- a program that tries to set a cleared bit (the range was not erased);
+- a program that changes a byte which is not `0xFF` (the range was not erased). A
+  program of the value the byte already has is allowed;
 - an erase or program with interrupts on, or with core1 running.
 
 `fw_host_violations()` is the sum. Every test and every fuzz input ends with a check

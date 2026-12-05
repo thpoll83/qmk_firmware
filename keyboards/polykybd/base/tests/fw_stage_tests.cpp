@@ -95,6 +95,16 @@ TEST(FwStage, ChunksAreRefusedAfterAFinalizeCutTheEraseShort) {
 // The name is all a field log shows of a slave's refusal, so each reason must print
 // its own name, and a value from a newer build reads "unknown" rather than a wrong
 // reason.
+TEST(FwStage, ARepeatedBeginWaitsRestartsOrIsReady) {
+    EXPECT_EQ(FW_BEGIN_RETRY_BUSY, fw_stage_begin_retry(FW_STAGE_ERASING, false));
+    EXPECT_EQ(FW_BEGIN_RETRY_BUSY, fw_stage_begin_retry(FW_STAGE_ERASING, true));
+    EXPECT_EQ(FW_BEGIN_RETRY_READY, fw_stage_begin_retry(FW_STAGE_RECEIVING, false));
+    EXPECT_EQ(FW_BEGIN_RETRY_RESTART, fw_stage_begin_retry(FW_STAGE_RECEIVING, true));
+    EXPECT_EQ(FW_BEGIN_RETRY_RESTART, fw_stage_begin_retry(FW_STAGE_IDLE, true));
+    // No stream and a clean slot: a COMMIT came before the first chunk.
+    EXPECT_EQ(FW_BEGIN_RETRY_RESTART, fw_stage_begin_retry(FW_STAGE_IDLE, false));
+}
+
 TEST(FwStage, EveryChunkRefusalPrintsItsOwnName) {
     EXPECT_STREQ("none", fw_chunk_refusal_name(FW_CHUNK_REFUSAL_NONE));
     EXPECT_STREQ("not-initialized", fw_chunk_refusal_name(FW_CHUNK_REFUSAL_NOT_INITIALIZED));

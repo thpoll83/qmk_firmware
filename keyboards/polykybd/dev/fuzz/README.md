@@ -39,7 +39,7 @@ bits.
 (begin, chunks, erase passes, commit, signature, prompt answer, time, apply). The
 harness keeps its own model of the stager and of the flash contents, and compares
 both after every call. The mock counts every flash call the hardware does not allow, and the harness fails on the first one:
-outside the target's region, not aligned, a program of bytes that were not erased, or
+outside the target's region, not aligned, a program that changes bytes that were not erased, or
 with interrupts on. `poly_fuzz_fw_staging.c` lists the 19 numbered checks.
 
 ## Files

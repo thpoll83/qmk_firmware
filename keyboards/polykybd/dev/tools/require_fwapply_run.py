@@ -901,7 +901,7 @@ def selftest():
             if "/compare/" in path:
                 return {"status": "ahead", "ahead_by": 1, "total_commits": 1,
                         "commits": [{}], "files": [{
-                            "filename": "keyboards/polykybd/version.h", "status": "modified",
+                            "filename": VERSION_FILE, "status": "modified",
                             "patch": f"@@\n-#define {VERSION_MACRO} 1\n+#define {VERSION_MACRO} 2"}]}
             raise AssertionError(path)
 
@@ -925,6 +925,11 @@ def selftest():
     if walk(lambda want, hil: [{"name": want, "conclusion": "success"},
                                {"name": hil, "conclusion": "failure"}]) != 1:
         print("selftest FAIL: a failed HIL job passed beside a green apply job")
+        ok = False
+    # B has no HIL result (only a skipped job): the green parent covers it,
+    # because the delta is the version bump.
+    if walk(lambda want, hil: [{"name": hil, "conclusion": "skipped"}]) != 0:
+        print("selftest FAIL: a green parent did not cover a version-bump commit without a HIL result")
         ok = False
     # B passed both: accepted on the exact commit.
     if walk(lambda want, hil: [{"name": want, "conclusion": "success"},

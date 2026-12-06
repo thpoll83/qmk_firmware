@@ -821,11 +821,11 @@ inherited-upstream noise:
     would analyse the whole upstream QMK tree — the same trap as the
     lint-on-upstream-keyboards problem below. The host repo runs CodeQL instead,
     where Python needs no build and the tree is entirely ours.
-- **`PR Lint keyboards`** (job `lint`, `.github/workflows/lint.yml`) and **`Pull
-  Request Labeler`** (job `triage`, `labeler.yml`, `pull_request_target`) are **stock
-  upstream QMK** workflows the fork inherited. `lint` runs `qmk lint --strict` on the
-  changed keyboards; the labeler auto-labels by path. They **pass green on every normal
-  commit** and are **non-blocking**.
+- **`PR Lint keyboards`** (job `lint`, `.github/workflows/lint.yml`) is a **stock
+  upstream QMK** workflow the fork inherited. It runs `qmk lint --strict` on the
+  changed keyboards, passes green on every normal commit and is **non-blocking**. The
+  inherited **`Pull Request Labeler`** (`labeler.yml`) is disabled since 2026-12-06
+  (see *When GitHub switches Actions off for the fork*), so no label is added by path.
 - ⚠️ **A red `lint`/`triage` where BOTH cancelled at the same second (~16 min in) is an
   infra/runner cancellation, NOT a code error** — GitHub surfaces a cancelled run as a
   red "failure". Confirm via the workflow **run history** (they'll be green on the
@@ -897,6 +897,22 @@ _Moved verbatim from `CLAUDE.md` on 2026-10-10. CLAUDE.md keeps a short pointer.
   disabled per workflow** in the Actions tab (API state `disabled_manually`). That
   setting is stored by GitHub, not in the files, so an upstream merge does not undo it.
   Don't re-enable them. GitHub does not document its rule, so this is not a guarantee.
+- **It happened a third time on 2026-12-06** (no run after 2026-12-05 22:38 UTC; the
+  #498 and #499 merges started nothing). The Actions tab said "GitHub disabled
+  workflows on this forked repository to reduce the amount of compute that is wasted".
+  After re-enabling, 12 more inherited workflows were disabled per workflow
+  (`disabled_manually`): `api`, `auto_tag`, `ci_build_major_branch`,
+  `ci_build_major_branch_keymap`, `develop_docs`, `develop_update`,
+  `feature_branch_update`, `format_push`, `regen_push` (they run only for upstream's
+  branches or repository), `bootstrap_testing` and `docs` (a PR that changes
+  `util/env-bootstrap.sh` or `docs/**` no longer gets these checks), and `labeler` (11
+  `startup_failure` runs on 2026-12-05, and each label it adds starts `qmk-test.yml`).
+  The inherited workflows that still run check PolyKybd PRs on upstream paths:
+  `cli`, `format`, `lint`, `regen`, `unit_test`. The missed bump needed no PR: the next
+  merge's `bump-version.yml` run counts every PR merged since `FW_VERSION` last
+  changed (#500 raised it to 1.14.1 for #498). ⚠️ A merged PR that changes
+  `FW_VERSION` by hand becomes the new anchor, and the missed PRs before it are not
+  counted. A hand-made version PR must include their increases.
 - ⚠️ **A "re-run failed jobs" requested while Actions are off stays `queued` with no
   jobs, and cannot be cancelled** ("Cannot cancel a workflow re-run that has not yet
   queued"). After re-enabling, it eventually runs, but don't wait on it: dispatch

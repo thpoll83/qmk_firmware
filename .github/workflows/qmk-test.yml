@@ -315,6 +315,10 @@ jobs:
       - name: Locate station directory
         id: ctnd
         run: |
+          # The rig keeps /tmp between jobs. Clear the files the failure steps
+          # read before anything here can fail, so they never show the log of
+          # an earlier job.
+          rm -f /tmp/hil-test.log /tmp/hil-diagnostics.md
           # Use CTND_DIR env var if set; otherwise find the first candidate
           # that actually has a venv (directory existing is not enough).
           dir="${CTND_DIR:-}"
@@ -343,26 +347,28 @@ jobs:
         # exercises current station code. Best-effort: a fetch/network failure logs
         # a warning and proceeds on the installed copy (config.yaml / venv / firmware
         # are untracked, so a hard checkout leaves them intact).
+        # station.ci_sync does the sync while it holds the rig lock
+        # (var/rig.lock), so it cannot change the code under a run started from
+        # the station UI. It waits up to 15 min for the lock and then fails this
+        # job (exit 1). A failed fetch is only a warning. A checkout that failed
+        # twice, or a failed pip install of a changed requirements.txt, fails
+        # this job (exit 1). The station UI restarts itself after the job when
+        # the sync changed its code.
+        # polykybd-ctnd/docs/SELF_UPDATE.md. The else branch is for a rig whose
+        # checkout does not have station/ci_sync.py yet: the sync without the
+        # lock brings it, and the next job uses it.
         run: |
           dir="${{ steps.ctnd.outputs.dir }}"
-          if [ ! -d "$dir/.git" ]; then
-            echo "WARNING: $dir is not a git checkout — running the installed station as-is" >&2
-            exit 0
-          fi
-          before=$(git -C "$dir" rev-parse --short HEAD 2>/dev/null || echo none)
-          req_before=$(sha1sum "$dir/requirements.txt" 2>/dev/null | cut -d' ' -f1 || true)
-          if git -C "$dir" fetch --quiet origin main \
-             && git -C "$dir" checkout -q -f -B main origin/main; then
-            after=$(git -C "$dir" rev-parse --short HEAD)
-            echo "station synced to origin/main: $before -> $after"
-            req_after=$(sha1sum "$dir/requirements.txt" 2>/dev/null | cut -d' ' -f1 || true)
-            if [ "$req_before" != "$req_after" ]; then
-              echo "requirements.txt changed — reinstalling station deps"
-              "$dir/venv/bin/pip" install -q -r "$dir/requirements.txt" \
-                || echo "WARNING: pip install failed — continuing with existing deps" >&2
-            fi
+          if [ -f "$dir/station/ci_sync.py" ]; then
+            cd "$dir"
+            venv/bin/python -u -m station.ci_sync
+          elif [ -d "$dir/.git" ]; then
+            git -C "$dir" fetch --quiet origin main \
+              && git -C "$dir" checkout -q -f -B main origin/main \
+              && echo "station synced to $(git -C "$dir" rev-parse --short HEAD) (without the rig lock)" \
+              || echo "WARNING: could not sync $dir to origin/main" >&2
           else
-            echo "WARNING: could not sync $dir to origin/main — running the installed station as-is" >&2
+            echo "WARNING: $dir is not a git checkout — running the installed station as-is" >&2
           fi
 
       - uses: actions/download-artifact@v7
@@ -540,6 +546,10 @@ jobs:
       - name: Locate station directory
         id: ctnd
         run: |
+          # The rig keeps /tmp between jobs. Clear the files the upload and
+          # comment steps read before anything here can fail, so they never
+          # show the report or log of an earlier job.
+          rm -f /tmp/perf-report.json /tmp/perf-report.md /tmp/perf-run.log
           dir="${CTND_DIR:-}"
           if [ -z "$dir" ]; then
             for candidate in /opt/polykybd-ctnd "$HOME/polykybd-ctnd"; do
@@ -559,16 +569,31 @@ jobs:
       # it to origin/main first or a lagging self-update timer silently measures
       # with stale harness code (and a stale baseline).
       - name: Sync station to current ctnd main
+        # station.ci_sync does the sync while it holds the rig lock
+        # (var/rig.lock), so it cannot change the code under a run started from
+        # the station UI. It waits up to 15 min for the lock and then fails this
+        # job (exit 1). A failed fetch is only a warning. A checkout that failed
+        # twice, or a failed pip install of a changed requirements.txt, fails
+        # this job (exit 1). The station UI restarts itself after the job when
+        # the sync changed its code.
+        # polykybd-ctnd/docs/SELF_UPDATE.md. The else branch is for a rig whose
+        # checkout does not have station/ci_sync.py yet: the sync without the
+        # lock brings it, and the next job uses it.
         run: |
           dir="${{ steps.ctnd.outputs.dir }}"
-          if [ ! -d "$dir/.git" ]; then
+          if [ -f "$dir/station/ci_sync.py" ]; then
+            cd "$dir"
+            # This job's limit is 15 min: wait 10 min for the lock, so the job
+            # ends with the message of this step.
+            venv/bin/python -u -m station.ci_sync --lock-wait 600
+          elif [ -d "$dir/.git" ]; then
+            git -C "$dir" fetch --quiet origin main \
+              && git -C "$dir" checkout -q -f -B main origin/main \
+              && echo "station synced to $(git -C "$dir" rev-parse --short HEAD) (without the rig lock)" \
+              || echo "WARNING: could not sync $dir to origin/main" >&2
+          else
             echo "WARNING: $dir is not a git checkout — running the installed station as-is" >&2
-            exit 0
           fi
-          git -C "$dir" fetch --quiet origin main \
-            && git -C "$dir" checkout -q -f -B main origin/main \
-            && echo "station synced to $(git -C "$dir" rev-parse --short HEAD)" \
-            || echo "WARNING: could not sync $dir to origin/main" >&2
 
       - uses: actions/download-artifact@v7
         with:
@@ -890,16 +915,29 @@ jobs:
       # lagging self-update timer silently runs the doom set with stale harness
       # code (or without it at all, before this feature is on the rig).
       - name: Sync station to current ctnd main
+        # station.ci_sync does the sync while it holds the rig lock
+        # (var/rig.lock), so it cannot change the code under a run started from
+        # the station UI. It waits up to 15 min for the lock and then fails this
+        # job (exit 1). A failed fetch is only a warning. A checkout that failed
+        # twice, or a failed pip install of a changed requirements.txt, fails
+        # this job (exit 1). The station UI restarts itself after the job when
+        # the sync changed its code.
+        # polykybd-ctnd/docs/SELF_UPDATE.md. The else branch is for a rig whose
+        # checkout does not have station/ci_sync.py yet: the sync without the
+        # lock brings it, and the next job uses it.
         run: |
           dir="${{ steps.ctnd.outputs.dir }}"
-          if [ ! -d "$dir/.git" ]; then
+          if [ -f "$dir/station/ci_sync.py" ]; then
+            cd "$dir"
+            venv/bin/python -u -m station.ci_sync
+          elif [ -d "$dir/.git" ]; then
+            git -C "$dir" fetch --quiet origin main \
+              && git -C "$dir" checkout -q -f -B main origin/main \
+              && echo "station synced to $(git -C "$dir" rev-parse --short HEAD) (without the rig lock)" \
+              || echo "WARNING: could not sync $dir to origin/main" >&2
+          else
             echo "WARNING: $dir is not a git checkout — running the installed station as-is" >&2
-            exit 0
           fi
-          git -C "$dir" fetch --quiet origin main \
-            && git -C "$dir" checkout -q -f -B main origin/main \
-            && echo "station synced to $(git -C "$dir" rev-parse --short HEAD)" \
-            || echo "WARNING: could not sync $dir to origin/main" >&2
 
       - uses: actions/download-artifact@v7
         with:
@@ -1016,16 +1054,29 @@ jobs:
           echo "dir=$dir" >> "$GITHUB_OUTPUT"
 
       - name: Sync station to current ctnd main
+        # station.ci_sync does the sync while it holds the rig lock
+        # (var/rig.lock), so it cannot change the code under a run started from
+        # the station UI. It waits up to 15 min for the lock and then fails this
+        # job (exit 1). A failed fetch is only a warning. A checkout that failed
+        # twice, or a failed pip install of a changed requirements.txt, fails
+        # this job (exit 1). The station UI restarts itself after the job when
+        # the sync changed its code.
+        # polykybd-ctnd/docs/SELF_UPDATE.md. The else branch is for a rig whose
+        # checkout does not have station/ci_sync.py yet: the sync without the
+        # lock brings it, and the next job uses it.
         run: |
           dir="${{ steps.ctnd.outputs.dir }}"
-          if [ ! -d "$dir/.git" ]; then
+          if [ -f "$dir/station/ci_sync.py" ]; then
+            cd "$dir"
+            venv/bin/python -u -m station.ci_sync
+          elif [ -d "$dir/.git" ]; then
+            git -C "$dir" fetch --quiet origin main \
+              && git -C "$dir" checkout -q -f -B main origin/main \
+              && echo "station synced to $(git -C "$dir" rev-parse --short HEAD) (without the rig lock)" \
+              || echo "WARNING: could not sync $dir to origin/main" >&2
+          else
             echo "WARNING: $dir is not a git checkout — running the installed station as-is" >&2
-            exit 0
           fi
-          git -C "$dir" fetch --quiet origin main \
-            && git -C "$dir" checkout -q -f -B main origin/main \
-            && echo "station synced to $(git -C "$dir" rev-parse --short HEAD)" \
-            || echo "WARNING: could not sync $dir to origin/main" >&2
 
       - uses: actions/download-artifact@v7
         with:
@@ -1109,16 +1160,29 @@ jobs:
       # self-update timer runs this with a station that has never heard of
       # --probe, and argparse fails with an unrelated-looking error.
       - name: Sync station to current ctnd main
+        # station.ci_sync does the sync while it holds the rig lock
+        # (var/rig.lock), so it cannot change the code under a run started from
+        # the station UI. It waits up to 15 min for the lock and then fails this
+        # job (exit 1). A failed fetch is only a warning. A checkout that failed
+        # twice, or a failed pip install of a changed requirements.txt, fails
+        # this job (exit 1). The station UI restarts itself after the job when
+        # the sync changed its code.
+        # polykybd-ctnd/docs/SELF_UPDATE.md. The else branch is for a rig whose
+        # checkout does not have station/ci_sync.py yet: the sync without the
+        # lock brings it, and the next job uses it.
         run: |
           dir="${{ steps.ctnd.outputs.dir }}"
-          if [ ! -d "$dir/.git" ]; then
+          if [ -f "$dir/station/ci_sync.py" ]; then
+            cd "$dir"
+            venv/bin/python -u -m station.ci_sync
+          elif [ -d "$dir/.git" ]; then
+            git -C "$dir" fetch --quiet origin main \
+              && git -C "$dir" checkout -q -f -B main origin/main \
+              && echo "station synced to $(git -C "$dir" rev-parse --short HEAD) (without the rig lock)" \
+              || echo "WARNING: could not sync $dir to origin/main" >&2
+          else
             echo "WARNING: $dir is not a git checkout — running the installed station as-is" >&2
-            exit 0
           fi
-          git -C "$dir" fetch --quiet origin main \
-            && git -C "$dir" checkout -q -f -B main origin/main \
-            && echo "station synced to $(git -C "$dir" rev-parse --short HEAD)" \
-            || echo "WARNING: could not sync $dir to origin/main" >&2
 
       - uses: actions/download-artifact@v7
         with:
@@ -1183,16 +1247,29 @@ jobs:
       # self-update timer runs this with a station that has never heard of
       # --apply-bin, and the whole job silently tests nothing.
       - name: Sync station to current ctnd main
+        # station.ci_sync does the sync while it holds the rig lock
+        # (var/rig.lock), so it cannot change the code under a run started from
+        # the station UI. It waits up to 15 min for the lock and then fails this
+        # job (exit 1). A failed fetch is only a warning. A checkout that failed
+        # twice, or a failed pip install of a changed requirements.txt, fails
+        # this job (exit 1). The station UI restarts itself after the job when
+        # the sync changed its code.
+        # polykybd-ctnd/docs/SELF_UPDATE.md. The else branch is for a rig whose
+        # checkout does not have station/ci_sync.py yet: the sync without the
+        # lock brings it, and the next job uses it.
         run: |
           dir="${{ steps.ctnd.outputs.dir }}"
-          if [ ! -d "$dir/.git" ]; then
+          if [ -f "$dir/station/ci_sync.py" ]; then
+            cd "$dir"
+            venv/bin/python -u -m station.ci_sync
+          elif [ -d "$dir/.git" ]; then
+            git -C "$dir" fetch --quiet origin main \
+              && git -C "$dir" checkout -q -f -B main origin/main \
+              && echo "station synced to $(git -C "$dir" rev-parse --short HEAD) (without the rig lock)" \
+              || echo "WARNING: could not sync $dir to origin/main" >&2
+          else
             echo "WARNING: $dir is not a git checkout — running the installed station as-is" >&2
-            exit 0
           fi
-          git -C "$dir" fetch --quiet origin main \
-            && git -C "$dir" checkout -q -f -B main origin/main \
-            && echo "station synced to $(git -C "$dir" rev-parse --short HEAD)" \
-            || echo "WARNING: could not sync $dir to origin/main" >&2
 
       - uses: actions/download-artifact@v7
         with:

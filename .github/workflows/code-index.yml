@@ -1,0 +1,65 @@
+# Builds the code index (symbols, gcc call graph, stack frames, compile
+# databases) of keyboards/polykybd and modules/polykybd, and force-pushes it as
+# one commit to the `code-index` branch. Claude sessions read it with
+# polykybd-claude/scripts/code_index/pkx.py instead of reading the source.
+# Generator and file format: polykybd-claude/docs/code-index.md.
+name: Code index
+
+on:
+  push:
+    branches: [PolyKybd]
+    paths:
+      - 'keyboards/polykybd/**'
+      - 'modules/polykybd/**'
+      - '.github/workflows/code-index.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: code-index
+  cancel-in-progress: true
+
+jobs:
+  index:
+    # A dispatch on another branch would publish that branch's index as the
+    # default branch's.
+    if: github.ref == 'refs/heads/PolyKybd'
+    runs-on: ubuntu-latest
+    container: qmkfm/qmk_cli
+    timeout-minutes: 30
+    env:
+      # The container runs as root on a checkout the runner user owns.
+      GIT_CONFIG_COUNT: 1
+      GIT_CONFIG_KEY_0: safe.directory
+      GIT_CONFIG_VALUE_0: '*'
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803  # v6.1.0
+        with:
+          submodules: recursive
+
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803  # v6.1.0
+        with:
+          repository: thpoll83/polykybd-claude
+          path: .pkclaude
+
+      - name: Install universal-ctags
+        run: apt-get update -q && apt-get install -y -q universal-ctags
+
+      - name: Build the index
+        run: |
+          python3 .pkclaude/scripts/code_index/build_index.py \
+            --repo qmk_firmware --src "$GITHUB_WORKSPACE" --out "$RUNNER_TEMP/index"
+
+      - name: Push to the code-index branch
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          cd "$RUNNER_TEMP/index"
+          git init -q -b code-index
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Code index of ${GITHUB_SHA}"
+          git push -f "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" code-index

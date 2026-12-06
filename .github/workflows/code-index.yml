@@ -44,8 +44,19 @@ jobs:
           repository: thpoll83/polykybd-claude
           path: .pkclaude
 
-      - name: Install universal-ctags
-        run: apt-get update -q && apt-get install -y -q universal-ctags
+      - name: Install universal-ctags and libclang
+        run: |
+          # The image lists the GitHub CLI apt repository without its signing key,
+          # so `apt-get update` exits 100 (run 47622509564). The job does not use it.
+          grep -rl 'cli.github.com' /etc/apt/sources.list.d/ 2>/dev/null | xargs -r rm -f
+          # One command per line: under `-e` a failure left of `&&` does not stop the step.
+          apt-get update -q
+          apt-get install -y -q universal-ctags
+          # libclang resolves calls through function pointers. Without it the
+          # index only warns, so check here that it loads.
+          python3 -m pip install -q libclang==18.1.1 \
+            || python3 -m pip install -q --break-system-packages libclang==18.1.1
+          python3 -c "import clang.cindex as c; c.Index.create()"
 
       - name: Build the index
         run: |

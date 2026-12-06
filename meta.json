@@ -1,0 +1,23 @@
+{
+ "format": 1,
+ "repo": "qmk_firmware",
+ "commit": "7f0d5730e44b5994d10502ffae445486e352618a",
+ "dirty": false,
+ "scope": [
+  "keyboards/polykybd/",
+  "modules/polykybd/"
+ ],
+ "variants": [
+  "split72",
+  "split42"
+ ],
+ "created": "2026-12-06T09:22:09+00:00",
+ "stats": {
+  "files": 696,
+  "symbols": 7723,
+  "edges": 7648,
+  "failed_tus": 0,
+  "fnptr_stores": 226,
+  "fnptr_resolved": true
+ }
+}

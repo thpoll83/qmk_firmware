@@ -1,0 +1,697 @@
+#path	blob	lines	summary
+keyboards/polykybd/base/ai_events.c	a90eced5d743b2275962b30beed46e252b13fb25	113	The pure part of AI mode, see ai_events.h.
+keyboards/polykybd/base/ai_events.h	6b9092852968ad948ef85cca867883b3da44b5bd	139	The pure part of AI mode (ai_mode.h, HID cmd 45 / 46, protocol v31): the event ring
+keyboards/polykybd/base/attn_guide.c	e61889c1a0ce793740661aad9af640e18fcec980	41	
+keyboards/polykybd/base/attn_guide.h	6404023f6ba226b677e8871c62db7ed96af96f15	53	The pure part of the key-attention GUIDE (HID cmd 47 op 2, protocol v34): the focus
+keyboards/polykybd/base/bitset.h	05fd3a8b72ee87ef3f1a7db6bae68a95f7d32a59	21	A packed bit array over uint8_t bytes, bit i at m[i/8] bit (i%8). Size an
+keyboards/polykybd/base/caps_word_letter.h	79f3f8caea6b46373814df14eb0ab5842abffa29	52	Caps Word's letter test (keys_com/tap_hold.c caps_word_press_user()): a key is a letter
+keyboards/polykybd/base/com.c	cc5427cf08b4cbfe1cc8ed9519f5372afd7d1782	33	
+keyboards/polykybd/base/com.h	2960d83311d4795a502d9168755c581a369a16e2	80	Flags for HID SET_BRIGHTNESS (cmd 13), in data[HID_DATA_IDX+1]. 0 (the value
+keyboards/polykybd/base/combo_store.h	a7529eeb73195414814ed6d381052c1678d01a36	255	Runtime combos and tap dance (HID cmd 48, protocol v33): the record format, its
+keyboards/polykybd/base/core1_suspend.c	65e6f77ccb2c38f55655fdecdf51f756d7b6b4a9	46	
+keyboards/polykybd/base/core1_suspend.h	be0d64a6dc58bf72bb3e84f60eacf2a5088bf397	68	core1 across a USB suspend: hold it in reset while the host sleeps and relaunch it
+keyboards/polykybd/base/crash_ack.h	1cf3c8735b832d3dc616b4021776747eb7384818	65	When the SLAVE's crash record stops reading "fresh".
+keyboards/polykybd/base/demo_plan.c	eca08d5b0509a9cc3eae946a162d50e422fed8fa	286	the poems the typing segments point at
+keyboards/polykybd/base/demo_plan.h	4a0355767235b4d7d69ce50bed3aa12bef5e8cbd	160	Pure playlist + timeline for the showroom DEMO MODE (KC_DEMO on the settings layer).
+keyboards/polykybd/base/emoji_dict.c	f6e43be0ba56d7ce33b535372ce09d5ddbe68053	388	Emoji search dictionary: validation and keyword search. Format and contract
+keyboards/polykybd/base/emoji_dict.h	fac5e28813c42b8e9b9585b114d2bf5b684ea892	51	Emoji search dictionary (font-pack bundle `emojidict`): the loader and the
+keyboards/polykybd/base/font_lookup.c	06fda50275e6490008b0c72412ddda918fb04318	322	Pure font lookup + the display-list-aware bounding-box interpreter, moved
+keyboards/polykybd/base/font_lookup.h	6a9ce29f8071d8503c14d76b9293d97f03ee5d80	115	Pure font lookup + legend measurement — no display, no SPI, no quantum.h.
+keyboards/polykybd/base/fontpack.c	350289f90c2934d2a0b58146f3cea94f127ab750	310	Runtime loader for the "PlyF" external-flash font pack. Validates a pack image
+keyboards/polykybd/base/fontpack.h	b44ffe42193b318c89a942e7f28102b15f724781	155	Upper bound on resident + pack fonts. RAM cost: FONTPACK_MAX_FONTS * (20 + 4)
+keyboards/polykybd/base/fw_pubkey.h	a8024336973ee7cfd7a58f58e2500bb903e068eb	20	── Firmware-image signing public key (FW-2) ────────────────────────────────
+keyboards/polykybd/base/fw_sig_policy.h	f2f9dad56b0029b7f8ca3ee59f74d33a4733ea12	40	The decision behind fw_sig_verify(), with the key and the Ed25519 check passed in
+keyboards/polykybd/base/fw_stage.c	dfabf665e2cfec9226627d0f3350712e58aff79e	48	
+keyboards/polykybd/base/fw_stage.h	4efaa0d917827e78749cd6aac07b8f777b98c82f	72	The stage of an fw_staging stream (firmware image, font-pack bundle, doom WHX or
+keyboards/polykybd/base/fw_up_verdict.c	b7727b6208279dcef1f4dfb5e7f6ec1d51a06a37	48	
+keyboards/polykybd/base/fw_up_verdict.h	68058ef8f620a4abf270ad38ae4c949dd14127b5	79	Pure DECISION layer for the flash-staging COMMIT outcome.
+keyboards/polykybd/base/glyph_meta.h	41bf4bb798d31dace4f7bb7fdc85bfb6e65624ec	117	Column-native (OLED page format) glyph decoding, in one place.
+keyboards/polykybd/base/glyph_place_op.h	0ef3871921fdd8251df5f1b1b5128935ce279bb8	38	The placement op byte of HID cmd 30 (glyph script), protocol v26:
+keyboards/polykybd/base/hand_stamp.c	c6bd121363bf5b9d9a8c9544853a544c081871fd	224	The flash side of the handedness stamp. The reasoning, the decision table and
+keyboards/polykybd/base/hand_stamp.h	9ce31f19a55798829fbbfd3d4616e1d772346f61	223	Handedness that survives an EEPROM wipe.
+keyboards/polykybd/base/host_tutorial_plan.c	febfae7354df19cb6de6aeb6213c8fd61289e30b	146	
+keyboards/polykybd/base/host_tutorial_plan.h	068f08a84e2cdbb9ac0615113c4aed6482e5940d	128	HOST TUTORIAL (HID cmd 49, protocol v35): the pure part. The host runs a tutorial
+keyboards/polykybd/base/host_unicode_mode.h	87a2e681da933cd02a55f49603fd8027b7a58c3f	70	The unicode input mode values the host sends in HID cmd 20, and what each one
+keyboards/polykybd/base/icon_lib.c	4e7671a078c34eb426dd060b638fdf9afe9b8656	155	PlyI overlay icon library: validation, blit and the cmd 42 pair list. The
+keyboards/polykybd/base/icon_lib.h	79932149a742e7b68c8254e8b22ff8d9898a3775	73	── The overlay icon library ("PlyI", HID cmd 42, protocol v20) ──────────────
+keyboards/polykybd/base/idle_poem_plan.c	fe5f52dfa7101cca5c5e60b46f9859db603ebae6	128	The idle screen's poems and their timeline. See idle_poem_plan.h.
+keyboards/polykybd/base/idle_poem_plan.h	de94818588a4ce565b027be37524603d84a20099	59	The idle screen's poems (split72 status panel): the texts, the typing and Backspace
+keyboards/polykybd/base/idle_style.c	3860879831e26b068e3111b08577dd87b0dce778	38	
+keyboards/polykybd/base/idle_style.h	2e70d522996661d5a63b95a3cf01080453899cff	59	The idle STYLES (HID cmd 28): what the keycaps do once the idle timeout has
+keyboards/polykybd/base/idle_timeout.h	66aa41b988bd393b804568eb12180cdd81088955	107	static_assert: a C11 macro from <assert.h>, a keyword in C++. Spelled the
+keyboards/polykybd/base/ime_held_slots.c	4167352f6f9bfdd6e5edb4775cfb616063c378aa	74	A slot is LIVE only while its key is physically down. An early gate in
+keyboards/polykybd/base/ime_held_slots.h	dbf070383cf1b80c70ee052ddb28320c2afe6869	48	The usage each HELD KC_IME stroke registered on its press, per KEY POSITION, so a
+keyboards/polykybd/base/ime_key_plan.c	b181a497aafba94eb4b93555626fdb0a7224eceb	115	
+keyboards/polykybd/base/ime_key_plan.h	69c95c7d0b3f64f31ddece3806a95d126666d0b4	110	KC_IME: one key that switches the input method of the active language, is a
+keyboards/polykybd/base/keymap_relay.h	cd24752b57f565f9e420decae10023f06b390caa	81	The relay of a keymap write (id_dynamic_keymap_set_keycode, _set_buffer, _reset)
+keyboards/polykybd/base/latin_bits.h	2d1bc724cd29e55c3f7631a4a67438e19493ae5e	140	The Intl latin variation packing, moved out of lib/system/state.h so the host unit
+keyboards/polykybd/base/legend_plan.c	85fe023ec70b9114b26fd2fd342c75b0f88bcba8	189	The two bigger faces are the SAME latin repertoire rendered larger, so they
+keyboards/polykybd/base/legend_plan.h	81ae18438beb008c67a4015ab1c6430030efcc78	122	The keycap MAIN-legend size planner (HID cmd 34 / enum poly_glyph_size),
+keyboards/polykybd/base/macro_decode.c	040753c1b03c9751670b1f02918070996c38bae0	94	
+keyboards/polykybd/base/macro_decode.h	163801cf9b339c9d08d311327c048ca56b836643	82	Pure decoding for the dynamic-macro buffer: where macro N starts, how much of the
+keyboards/polykybd/base/macro_record.c	9d37aadf16147b35ee4f9e70c1ab2fa37e4d6255	391	The tap collapse below matches the last three bytes as "PREFIX, OP_DOWN, code". A
+keyboards/polykybd/base/macro_record.h	6ec4d53d2d2f377e60172c0f5675c04dead54e97	189	Recording a macro ON THE KEYBOARD: the encoder that turns live key events into a
+keyboards/polykybd/base/map_codec.h	6c4f0c1e26e3aee37d15362bade4d8c981084216	131	Pure bit codec for the packed overlay-mapping format (HID cmd 21 fixed 10-bit,
+keyboards/polykybd/base/mines_plan.c	10f3391addba03442ad467676ead654da02570d6	205	Pure mine sweeper logic. See mines_plan.h.
+keyboards/polykybd/base/mines_plan.h	c2d87639ad21b9190b37b3978aea6c72b4057dbb	102	Pure game logic for the idle-screen mine sweeper ("Mines"). One keycap is one cell.
+keyboards/polykybd/base/mode_byte.h	5280c5d347fc884bd1d5f625de04de08e6848632	47	The one-byte "mode + known + value" EEPROM encoding shared by two persisted
+keyboards/polykybd/base/overlay.c	067bd329d7abd50f59d299b08d61ec4c703ebcf4	315	for all constants
+keyboards/polykybd/base/overlay.h	327e74f01f54cea703223bd04ecdbfec1a12220f	129	Overlay vocabulary — three distinct things that all used to be called "overlay
+keyboards/polykybd/base/prc_record.c	ee08b1545848680efbcfdacda7a2f356860e6158	30	Parser for cmd 41 PRC overlay records. See prc_record.h; the reference is
+keyboards/polykybd/base/prc_record.h	5c181c38486522790c3f6b152e344880f3a3aa25	46	PRC overlay records (HID cmd 41, protocol v19): the PolyKybd wire format that
+keyboards/polykybd/base/status_brightness.h	4131c4946e4471d1c2408be44c3c1208b7f1f8b6	67	static_assert in C11; a keyword in C++ (the unit test)
+keyboards/polykybd/base/sync_ack.h	fed5c2c1c9f2a75d94f6eb982a9dd7df8f75875a	120	The split-link ACK VOCABULARY, on purpose in a header of its own.
+keyboards/polykybd/base/tap_terms.h	2b918a5d5c19c2149134c4702e6330ef7b2257d1	135	The tap-hold timing settings (HID cmd 44): the tapping term and the Flow Tap
+keyboards/polykybd/base/tests/ai_events_tests.cpp	3963837efe63f5281d63d1f88ee23f744d0ffee4	308	Tests for base/ai_events.c: the AI-mode event ring (cmd 45 op 2), the key-index
+keyboards/polykybd/base/tests/attn_guide_tests.cpp	cdf37dbe6897d34d9ab19b82ca10511e14b7ca39	115	Tests for base/attn_guide.c: parsing cmd 47 op 2 (GUIDE) and picking the step for
+keyboards/polykybd/base/tests/bitset_tests.cpp	030765670b0ca023dd111ccb54f85cc0e396df17	58	Tests for base/bitset.h, the packed bit array the focus ring and the menu
+keyboards/polykybd/base/tests/caps_word_letter_tests.cpp	f33c751afe4bb57e19f38a4ff91b350085a317f5	63	Tests for base/caps_word_letter.h: which keys Caps Word treats as letters.
+keyboards/polykybd/base/tests/combo_store_tests.cpp	9b8ad2ecebf8f9788fe273eb47063d1fdc45d1f5	203	Tests for base/combo_store.h: record validation, the wire encoding and the
+keyboards/polykybd/base/tests/core1_suspend_tests.cpp	4034c0e2138be610a3cc53ec52f074361b88c00f	117	core1_suspend decides, tick by tick, when a USB suspend holds core1 and whether the
+keyboards/polykybd/base/tests/crash_ack_tests.cpp	9ee8ba3781fbd7e20cca4a033371e9a54f82a7b8	77	When the slave's crash record stops reading "fresh" (base/crash_ack.h).
+keyboards/polykybd/base/tests/demo_plan_tests.cpp	d4f448cf64fed0f7c8ba8c42509243a322782488	371	
+keyboards/polykybd/base/tests/doom_pack_gate_tests.cpp	dacc3cb28e881470840a516ff9b0d0de0e121afc	274	FW-9: what happens when the DOOM engine pack's signature does not check out.
+keyboards/polykybd/base/tests/emoji_dict_tests.cpp	5916d1b651c95cb45fea51dc4fdef04961f8b2b7	198	Tests for base/emoji_dict.c: the emoji search dictionary loader and search.
+keyboards/polykybd/base/tests/font_bbox_tests.cpp	e0e23f45425bd10273cb12921653f9d96dde9c4e	656	Host-side tests for base/font_lookup.c — the glyph resolver and the
+keyboards/polykybd/base/tests/fuzz_replay_tests.cpp	18f72e74a50a755d5cd7c157e22b41992d0b28fe	217	Replays the fuzz corpus (dev/fuzz/corpus/<target>/) and a fixed-seed set of
+keyboards/polykybd/base/tests/fw_sig_policy_tests.cpp	66dd2ebca6e2ae32c84ee7af06dfb77d7cdd25c0	59	Tests for base/fw_sig_policy.h, the decision behind fw_sig_verify(), which
+keyboards/polykybd/base/tests/fw_stage_tests.cpp	34de9238244f6160669e4f616fb88237c09e8455	118	fw_stage replaced two flags (s_fw_up_active + s_erase_pending) with one stage.
+keyboards/polykybd/base/tests/fw_staging_mock/doom/doom_mode.h	7dacad4ddc710e4ab6990ff62ce340ddcb28006b	7	Replaces doom/doom_mode.h for the host build of fw_staging.c, which calls only this.
+keyboards/polykybd/base/tests/fw_staging_mock/fw_staging_host.c	dadb892aa66c12f92cc00af75a97d65f0e463501	195	The mock behind fw_staging_host.h (README.md).
+keyboards/polykybd/base/tests/fw_staging_mock/fw_staging_host.h	a30a223ab0e41e57a0f32140da3188d0d48911a4	81	The hardware fw_staging.c uses, for a host build (README.md). C, so the googletest
+keyboards/polykybd/base/tests/fw_staging_mock/hardware/flash.h	f2444fe06d00dc59fe28d7cf528dd915068cdf77	23	Replaces the pico-sdk hardware/flash.h for the host build of fw_staging.c.
+keyboards/polykybd/base/tests/fw_staging_mock/hardware/sync.h	9bc2da2e3221da24fb0e519390bad78b9845fdba	10	Replaces the pico-sdk hardware/sync.h for the host build of fw_staging.c.
+keyboards/polykybd/base/tests/fw_staging_mock/monocypher-ed25519.h	4cd592d3c2ecd86197940942dde4c83bf778b70c	13	Replaces polymod_monocypher's header for the host build of fw_staging.c. The mock
+keyboards/polykybd/base/tests/fw_staging_mock/polymod_core1.h	0e28cf5068b0a906cf7577a2cafa9252eb73fbc8	7	Replaces modules/polykybd/polymod_core1/polymod_core1.h (ARM instructions) for the
+keyboards/polykybd/base/tests/fw_staging_mock/quantum.h	51a13c7cc1454ee80529d65a129afc5cbb852586	29	Replaces QMK's quantum.h for the host build of fw_staging.c (README.md).
+keyboards/polykybd/base/tests/fw_staging_tests.cpp	343d303311a544a14ffa293b024898b2f34f9ef0	1172	lib/drivers/fw_staging.c on the host: the BEGIN / chunk / COMMIT stream of a
+keyboards/polykybd/base/tests/fw_up_verdict_tests.cpp	d81e76e990b6f0cc8f33ed5a9c59453f4c9fb055	360	Unit tests for the flash-staging COMMIT decision layer.
+keyboards/polykybd/base/tests/glyph_meta_tests.cpp	08246019d9640d1d3c7ebea7f4ed745c8d6c4c00	155	
+keyboards/polykybd/base/tests/glyph_place_op_tests.cpp	44483c58cafe31c34070b2e9f84ab19c031d4f30	38	Tests for base/glyph_place_op.h, the placement op byte of HID cmd 30 (v26).
+keyboards/polykybd/base/tests/hand_stamp_tests.cpp	23ae2dd2b513853724c96ca5fae1e70e696379a5	185	poly_hand_decide() is the ordering that decides which side a half comes up on.
+keyboards/polykybd/base/tests/host_tutorial_plan_tests.cpp	ce36643e932cefca8d514adea018b0ec9141575f	263	Tests for base/host_tutorial_plan.c: cmd 49 (HOST TUTORIAL) parsing, matching and
+keyboards/polykybd/base/tests/host_unicode_mode_tests.cpp	f2febb1b0f82db7b5cf73b47bbd3001d9726731f	47	Tests for base/host_unicode_mode.h: the unicode mode values of HID cmd 20.
+keyboards/polykybd/base/tests/icon_lib_tests.cpp	64f1187b739b2d1451612f190966c6dd7bd97fd2	352	Tests for base/icon_lib.c: the PlyI overlay icon library (HID cmd 42).
+keyboards/polykybd/base/tests/idle_poem_plan_tests.cpp	55a87acf34cbb93ce64e999d55bab7a73abec6db	138	
+keyboards/polykybd/base/tests/idle_style_tests.cpp	91a608ef34f60aeb4e702d1c92b95827081513f8	86	The idle style table decides what each style does when the board goes idle.
+keyboards/polykybd/base/tests/idle_timeout_tests.cpp	2217cf9dd2e1e1c93b35370f1fce1af9c4908e94	96	Tests for base/idle_timeout.h — the idle-timeout presets (HID cmd 40) and,
+keyboards/polykybd/base/tests/idle_update_tests.cpp	2a2de0e398eb4940f56ff17703a6f42d8a5f69a6	149	Tests for base/update.c — the idle-activity timestamp and overlay-burst
+keyboards/polykybd/base/tests/ime_held_slots_tests.cpp	f3fe9b735aea10b8c1c55c565c1c6c408a9a7383	179	The KC_IME held-key table. Each case is one of the review findings on #355 that
+keyboards/polykybd/base/tests/ime_key_plan_tests.cpp	beb81b779ab2bdec27ad08fec1a02d762d04f433	264	
+keyboards/polykybd/base/tests/keymap_relay_tests.cpp	d89c4588b8c3fd269d37e218e31f92fbac24b45d	154	keymap_relay.h: what the master answers the host after it relayed a keymap write
+keyboards/polykybd/base/tests/latin_bits_tests.cpp	513aaef5dc413129a75b2ea4250f3cf1cd502f8e	113	Tests for base/latin_bits.h: the 6-bit Intl pick and assignment fields. A field can
+keyboards/polykybd/base/tests/layer_names_tests.cpp	85a79392695c4ab281feaa54aa2d6bdab442f801	106	Tests for the HID cmd 35 (GET_LAYER_NAMES, protocol v14+) payload encoder in
+keyboards/polykybd/base/tests/legend_plan_tests.cpp	171ea1120542b975d2e5c65cae3b8fa40ade02c4	381	Tests for base/legend_plan.c — the keycap MAIN-legend size planner (HID cmd 34).
+keyboards/polykybd/base/tests/macro_decode_tests.cpp	db0e052224e030f68e33592b3e9ccfc8cb634ce5	257	
+keyboards/polykybd/base/tests/macro_record_tests.cpp	d510f7501d850a86c906e9c87de52540eb5e095d	706	
+keyboards/polykybd/base/tests/map_codec_tests.cpp	84dfb91a687e163dbff58aaf88c657a9519e2838	349	Tests for base/map_codec.h — the packed overlay-mapping bit codec (HID cmd 21
+keyboards/polykybd/base/tests/midi_legend_tests.cpp	3b4d5ed43d104c41822cce515216caa46cda8886	135	Tests for midi_legend.c: the keycap legends of QMK's MIDI keycodes. The legend
+keyboards/polykybd/base/tests/mines_plan_tests.cpp	de4da69413cd7dd5c4429484f947e0ccf1c68fba	255	
+keyboards/polykybd/base/tests/mode_byte_tests.cpp	d9582e660c5103b0a1ec3655d1d4609641a41fb8	63	Tests for base/mode_byte.h — the one-byte "mode flag + known + 6-bit value"
+keyboards/polykybd/base/tests/prc_record_tests.cpp	55c92139a158a32c48a7cf0181972ac39c4ec6b6	85	Tests for base/prc_record.c — the cmd 41 record header that carries PRC-coded
+keyboards/polykybd/base/tests/status_brightness_tests.cpp	c711c9e1b33239deb1b00ccda27a3e45a6aee06b	77	Tests for base/status_brightness.h — the map that puts the I2C status OLED on
+keyboards/polykybd/base/tests/tap_terms_tests.cpp	3d942d84d3fadcd5512276d48ac3a9a5cc5cfa83	127	Tests for base/tap_terms.h: the tapping-term and Flow Tap ranges (HID cmd 44)
+keyboards/polykybd/base/tests/tutorial_plan_tests.cpp	c8f4a3b50311e2398e4be15c9d38610bfcd407cd	1437	
+keyboards/polykybd/base/text_helper.c	7bf185eccf82822b345b659c0ab2c5d63a762f42	150	Names are the longest form that fits the status OLED's effect field (~86px in the
+keyboards/polykybd/base/text_helper.h	2802a9ae360e0c37392375f8cba9a0b3e5d64fe6	27	
+keyboards/polykybd/base/tutorial_plan.c	2c66abc5670c980dd1b923ad914245aeca8aa099	567	Duration of each timed phase. TUT_LETTER_WAIT and TUT_DONE are 0 = "no timeout":
+keyboards/polykybd/base/tutorial_plan.h	907dc5c38560b74f54153ba4d08e257f0a0f8b6a	534	Pure timeline / step logic for the first-run tutorial (see docs/features/tutorial.md).
+keyboards/polykybd/base/update.c	becb225c18fd53b553bc13640340fdff9e53f7df	106	
+keyboards/polykybd/base/update.h	a16bc8c5965011791bc3b6a3808b4d93acd82a0a	90	
+keyboards/polykybd/config.h	33fd8f0dbdf24fbde10871e090e6211908087141	658	#define EXTERNAL_FLASH_SIZE (8 * 1024 * 1024)
+keyboards/polykybd/dev/diag/crash_test.c	6dfb3007e6775087235dbd97dab25540ec77dee7	157	The chord: Ctrl AND Shift AND Alt held, then a digit. Tested per FAMILY
+keyboards/polykybd/dev/diag/crash_test.h	47152a7c79bac2ed712b84c97bfbf22f5f708950	48	Deliberate crashes, for exercising the crash record (lib/drivers/crash_record.h) on
+keyboards/polykybd/dev/diag/usb_stress.c	9a69146feef11a94646ed170d084822179377356	152	See usb_stress.h. Compiled only with -e POLYKYBD_USB_STRESS=yes.
+keyboards/polykybd/dev/diag/usb_stress.h	08bb6877e086a1d0004fcadda24596b47b2416a5	32	USB bus-reset race stress (TEST BUILDS ONLY: -e POLYKYBD_USB_STRESS=yes).
+keyboards/polykybd/dev/fuzz/fuzz_main.c	9991041a51d333bdd74c5652304c526cad15732d	26	libFuzzer entry. The Makefile builds this file once per target, with
+keyboards/polykybd/dev/fuzz/poly_fuzz.c	8ec3ae375177cf94b7099ad171e27d4136e1f860	1013	Fuzz entry points (poly_fuzz.h). Every buffer a parser reads or writes is a
+keyboards/polykybd/dev/fuzz/poly_fuzz.h	364e3e2b6e6add279a53937ae4f728976bf60fac	78	Fuzz entry points for the firmware parsers that read host-controlled bytes.
+keyboards/polykybd/dev/fuzz/poly_fuzz_fw_staging.c	6616697abe2237739e0ada3590c3682a9fcea8aa	583	Fuzz entry point for lib/drivers/fw_staging.c (poly_fuzz.h): an arbitrary
+keyboards/polykybd/dev/fuzz/stubs/print.h	5857fda1b9693ffba1ba98c593524020f9df651f	9	Replaces QMK's quantum/logging/print.h in the libFuzzer build only: the
+keyboards/polykybd/dev/profiling/loop_profile.c	1d678533c362e605d95e38d55a21b0a24e965343	253	timer_hw->timerawl — raw 1 MHz us counter
+keyboards/polykybd/dev/profiling/loop_profile.h	0a9545a8ed919d9fdb554b4be7d3160ca4e0bc58	112	Main-loop timing instrumentation — compile-time gated, OFF by default.
+keyboards/polykybd/doom/doom_arena.h	ffc27284a9c0e2931c09e9f90b4ba3d6d6f9e90b	115	Layout of the borrowed overlay pool (226,800 B) while game mode runs. The
+keyboards/polykybd/doom/doom_blit.c	f5fd2415b0f82f890dfd3fd731bc830dd59db835	699	Keycap blitter: carve the 320x200 8bpp framebuffer into 72x40 keycap tiles,
+keyboards/polykybd/doom/doom_blit.h	edd3f224b1bb42512d2c282c527ba5fa00ca0a75	88	Keycap blitter for game mode: 320x200 8bpp framebuffer -> ordered dither ->
+keyboards/polykybd/doom/doom_fire.c	f3b1758f4227ee8b61f3d01bbd5f0681e88d7dd1	74	Placeholder scene: the classic PSX-Doom fire, rendered full-frame into the
+keyboards/polykybd/doom/doom_game.h	108079e31c5e7940ccebf4b38b2ae52df6bbe0a6	16	Internal interface between doom_mode.c (mode/state machine) and the scene
+keyboards/polykybd/doom/doom_logo_oled.h	73e1d46acd5a387b0de08b60bbba32eb28623f97	78	The DOOM logo for the 128x64 status OLED, shown while game mode runs.
+keyboards/polykybd/doom/doom_mirror.h	03b409926a0baa69ff4e8fa9fc5c26cfaa3741bb	109	Slave lockstep mirror — shared data model (docs/archive/doom-feasibility.md "split-UART
+keyboards/polykybd/doom/doom_mode.c	62406d51cbc8f50aa3f82a10027a8883e3041b86	1699	Game-mode state machine for the Doom easter egg. Owns the runtime handoff
+keyboards/polykybd/doom/doom_mode.h	5e8cdbe2ce8979dd78775d2737c71d36331473df	387	PolyKybd "Can it run Doom?" easter egg — game-mode infrastructure.
+keyboards/polykybd/doom/doom_pack_abi.h	decd062c7ea40ff653a24afacbc4222f03574f3d	143	DoomPack ABI — the contract between the shipping firmware and the
+keyboards/polykybd/doom/doom_pack_gate.h	87ccec5048b45a7f609fc3585e9d10a701859dbb	129	FW-9 signature gate for the DOOM engine pack: the DECISION, separated from the
+keyboards/polykybd/doom/doom_pack_load.c	24953fc9d782343ce3fde0ba996d2ee068a102e4	401	DoomPack loader — the firmware half of the executable-pack split
+keyboards/polykybd/doom/doom_playpal_luma.h	28100aaf9d4c96f2284613217690e911eadbdf5f	33	Keycap-dither brightness of PLAYPAL palette 0 from the v1.9 shareware
+keyboards/polykybd/doom/doom_weapon_icons.h	e69a6c1802b4a4f42fbb55a4f93374665a21bcbc	102	Weapon-pad icons from the freely-redistributable v1.9 shareware DOOM1.WAD
+keyboards/polykybd/doom/engine/src/adpcm-xq/adpcm-lib.c	5c6c1ef450c7b814ea8eb831b18057059efd67f4	400	Xtreme Quality ADPCM Encoder/Decoder
+keyboards/polykybd/doom/engine/src/adpcm-xq/adpcm-lib.h	b312b5a12c073c81bb7ce9a142dd197d19f6a1f4	35	Xtreme Quality ADPCM Encoder/Decoder
+keyboards/polykybd/doom/engine/src/adpcm-xq/adpcm-xq.c	2f227095e50106e9310f99e89bcb52030322533b	789	Xtreme Quality ADPCM Encoder/Decoder
+keyboards/polykybd/doom/engine/src/aes_prng.c	aad0a38a1be46e05c7ec62c805c041863591ef71	956	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/aes_prng.h	f255db17561fc9e9f732b8d38424d090f843cf1c	32	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/config.h	2221f96cc29ea493b18e6119e99d29848a3479ac	21	PolyKybd port: engine-local config.h, hand-instantiated from
+keyboards/polykybd/doom/engine/src/d_dedicated.c	72220049965348408bf6b77cdc689fa1aa82c271	47	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/d_event.c	2f70023fc55e80a5148e438a5d1f1d52468bb993	68	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/d_event.h	7cc390a931f36eb23d49473ac2df77b7aca21c0a	146	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/d_iwad.c	38ed09861e663d885372ff270c4fa4cb4683bdb1	1002	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/d_iwad.h	c9629e33b5a53f3659d09c8affd864dfa1c32c6d	62	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/d_loop.c	132ac5b92f10d78bbec216efb6464fc5a59cc8a8	985	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/d_loop.h	3903e98cb64b7a39ad6a8951e2ca6757218b5084	109	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/d_mode.c	d1444f131fd374517d1b2b6926d2fbfe3b238847	248	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/d_mode.h	8e6ec778508988c9750d598a62b60f393868a3a7	130	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/d_ticcmd.h	7bae844cc5001fb1607531d7de47586f284738cf	63	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/deh_defs.h	a9b29ef19ff42c374e51e696aebb35bd980aaba4	59	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/deh_io.c	eccd9eba142691663a0d0dd95881c47084268a26	344	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/deh_io.h	de6720e61f6ff41ea737738dc84499fa30ec98a4	33	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/deh_main.c	ec5ac84421d58daab17ff3d054305f0b0b002d0c	520	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/deh_main.h	9ab8704020ac14c2d983ba72b4b20d2b796ee4d2	48	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/deh_mapping.c	25ec3c515bd2887b0bf43c424fe0d652badc3d7a	203	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/deh_mapping.h	e71468c4fe121b04c308a3acb09279b2c4742056	93	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/deh_str.c	fcf8034a4d6e5ae6c25a55dddecc420a4467797c	436	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/deh_str.h	fed619799628d96344ee778379baa51539acf465	45	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/deh_text.c	55e8d9682c22da29a91fc59332ddcf4207829a8e	116	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/doom/am_map.c	dc351e771996f34370298f15fe3131344295e403	1489	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/doom/am_map.h	572d2389bc28ed4858a8cfc770941bef508e11e6	49	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/doom/d_englsh.h	cfb05722c5c9623ede6cfa75a81bfb1bc95c55e4	693	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/doom/d_items.c	602db16a34491448cf7d032a893000ec7a87a27e	129	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/doom/d_items.h	964c6156061dcce456d4c076d9787cbccb6eefe6	42	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/doom/d_main.c	247cfb4332eccf6df4adbfc2b98ef15798569dec	2136	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/doom/d_main.h	e7e2a412bc9e64a76d9abc993c36582e942982b7	52	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/doom/d_net.c	c5b20400d8dfecac0796457e02ef5231426689a0	295	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/doom/d_player.h	5e1a7709bb9c5f6bed47fa9de8d5f8e4104edd4e	210	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/doom/d_textur.h	1afe040eb04c180f4a995afafe94c293b1240379	43	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/doom/d_think.h	8d8a9c8f610838a195ee3d08b7b4d4bd207f2c89	116	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/doom/deh_ammo.c	0b1f554d8d187d4c537c0d6df97f4926741a42f8	106	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/doom/deh_bexstr.c	1d32e117117e747fa1d0d96d9156950fff77a720	379	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/doom/deh_cheat.c	c11870baf958425e8ad0f8f4bdcb64733dd26b58	149	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/doom/deh_doom.c	6034265d49a56cb7ae8b10e61dbdf0b9fdc6cd6e	72	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/doom/deh_frame.c	01f7ca632aded060ab36441a5e136a3bbe29fe81	164	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/doom/deh_misc.c	f9656c02fc59a45ed218e9619b079be5dd7df52d	231	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/doom/deh_misc.h	a68572214a3d27fb5db079135e4e98b34609e807	82	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/doom/deh_ptr.c	55dd21ebdaf29363a5e8126ded203b34e582894e	145	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/doom/deh_sound.c	d0bffd3fd9b69c68ee920fb03d78668b862d0ba5	105	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/doom/deh_thing.c	77ba8ddb59fbbc2d313faa5577bf022aab757c2b	134	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/doom/deh_weapon.c	4cb9103a57a1fefee46bcf70aefacf1e9486e820	104	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/doom/doomdata.h	2561ae8156b59716f72403b953eb2dd2dbb028f6	225	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/doom/doomdef.c	d31f3efa2dd7b103fbca573f695c401170a52c00	28	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/doom/doomdef.h	c0262a67fa3a917c36f272ed3d992bb7f62c4234	179	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/doom/doomstat.c	f8ec31e68839fbe4ffce690e022262cceac61615	41	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/doom/doomstat.h	788fdbb4de70dc03d5cb2f637a4f86f4202c86a7	306	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/doom/dstrings.c	5839c9c6033bbd52455aca89e6fe799f1b92083d	74	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/doom/dstrings.h	3c9c173a3ce137e3103951ca2ff1945e6f0d2156	43	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/doom/f_finale.c	f437a4a88e50dfc0fecf75b26574bbcfa4a9cbee	788	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/doom/f_finale.h	e13d9729cf37faf60c2caada3b1d9311abe16536	64	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/doom/f_wipe.c	9d6515f79277d0cea92a512cdcb87b3a3292ab1d	303	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/doom/f_wipe.h	2e2783afa2d0a2e8620d8ad519b590ba702695ce	76	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/doom/g_game.c	4284c6695a99b44742fa16018900bc9ae9100a2f	2676	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/doom/g_game.h	150668bbaa466bddd355ded042d79ad478fd8ecd	87	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/doom/hu_lib.c	dc6c229c5134068a91eb4af9541a58b1f91d1f96	352	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/doom/hu_lib.h	00c0db9a4dff1a4a4230b63c25df40876f68762b	183	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/doom/hu_stuff.c	53f5db8e66776cf76eb8eeb7da9b930447191e00	743	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/doom/hu_stuff.h	6d00563d7a81f342f9f0b3d76f55804931c0e2e0	64	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/doom/info.c	b447daa9121fdf6e754b4b15bed1d8e67f833e96	4693	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/doom/info.h	bfda7e5ec0e714e2b0bb929d2a95e58b9a60fdc3	1372	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/doom/m_menu.c	29b39a0c4d0a3eee8c2c125236cb41b77ff2540e	2740	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/doom/m_menu.h	3fd3c43aff65c7c438692e71d5c456e35c54aeb7	65	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/doom/m_random.c	b4f59b33f47cb73bd7333a65cfa969dfd6676f62	72	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/doom/m_random.h	902691f1d5fa3a94397439c6de1eee4945d5fd87	40	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/doom/p_ceilng.c	9d1bf8b9d922b9f5d452646eeeaee985ad8cd228	324	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/doom/p_doors.c	7191cacbeb9520163c2e1e137def1d3a3aa03d7f	784	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/doom/p_enemy.c	3fb9db4c676a625166c76274ace0aa8b1b317530	2022	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/doom/p_floor.c	1ec17ccaec12b055116a74daef8262c041895950	553	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/doom/p_inter.c	343072b61a8860049142b44dd1b5d75c78577062	926	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/doom/p_inter.h	5764d5dab51991ce40c9315bbd1ba36a4ba56fa7	30	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/doom/p_lights.c	dbb2160b981063fad188901050639c948d07b1ae	351	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/doom/p_local.h	4776cce119c7bdffe33171cbd6f6c569c0b78bb2	306	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/doom/p_map.c	96b41d301d86447bd6c15a982339d93a9f497415	1458	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/doom/p_maputl.c	5e7225074f193dc6bf148f8e81020c9a1c97e147	1188	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/doom/p_mobj.c	3610d5b9578159d9ef99467b93a32f3874506a43	1164	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/doom/p_mobj.h	d1fee0e69f9bc67320c33ce20682293febee4e17	429	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/doom/p_plats.c	ae0c3cd20b7abf84c67177350d70f7e521c0462a	308	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/doom/p_pspr.c	c72ec0659c5836897af67d9e8fdcc551c1140c2c	892	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/doom/p_pspr.h	7852b3bc3367bc92cf71e54d3a459bcd0dbc2ccb	77	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/doom/p_saveg.c	174e7e0fbfbfae6610c56cd83fdfb91c1c5bc683	2827	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/doom/p_saveg.h	fbbd2506344df67e2be0f6d104461bc26e895526	89	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/doom/p_setup.c	570795e9adb027a82381f7ef649a1776f38e9889	1137	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/doom/p_setup.h	9858ca46cff9c3a6b5026ca669e6630414536ebd	39	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/doom/p_sight.c	3a98c86a8ada858b4f6f62d102452262ed0a37cd	360	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/doom/p_spec.c	c1284563eed03c23c788cd2f5f07f10325605bc9	1515	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/doom/p_spec.h	c2701a948c3110594c0de8ccb627963f9f784f95	666	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/doom/p_switch.c	504539e03f4936958de8eb2b970e75534a69dbad	645	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/doom/p_telept.c	db11aceca82d305116eb186c62ae6d5fc52cd48b	136	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/doom/p_tick.c	92024d13c89f52e04b9f46a2f3689ce56fba7076	362	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/doom/p_tick.h	ddfcd74fc8426a4eeb122d3fbe80621719782e69	33	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/doom/p_user.c	fb0d0893d7cdcb1a8a79a295e623a7a2ea218aaf	380	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/doom/r_bsp.c	56f9ff9933b9a27d43a6af3b9157205b29fe4f61	595	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/doom/r_bsp.h	a6ea6ae184185adfd75defe9d895a4190d07daf3	67	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/doom/r_data.c	1bf7a532f40bcd268dd89f8aaabf7bb17db31a0e	951	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/doom/r_data.h	99f1668fff0af94e3c7e9abcbdcdc59c6eda88ef	130	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/doom/r_data_whd.c	f66060c7a02ab8e1bd7b5603b6587b3c826e91f0	424	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/doom/r_defs.h	8e40bd2b7d02c924a442bfa24cf2619d5c188b2b	585	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/doom/r_draw.c	0b48a2c191c84038503b0f56ffdb050f9c0cbbb1	987	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/doom/r_draw.h	17ad4ad504eb6ec933641e803cf6055c40686aa7	122	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/doom/r_local.h	1b9249210cd90f30da1398179544247559fc0a5a	45	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/doom/r_main.c	5f792319e5ff4a64980b06e2bf9527b6898f641d	1476	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/doom/r_main.h	f717eddb1efc2bacfe4578a45b24f4df556f4c4b	184	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/doom/r_plane.c	d91a309633f3dbbf24775f816ac0a1f40e3cf0f3	557	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/doom/r_plane.h	f9cfb7543c2bfabfb5bb046877d099dba9a8b620	92	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/doom/r_segs.c	b3d86cf31e4c2b3ffa0b24d063a31498014b63be	961	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/doom/r_segs.h	966d6a6650f66c0199fb3805a267391781f9176c	34	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/doom/r_sky.c	59d6927535da793355f17ee7fe508ae7580a5762	56	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/doom/r_sky.h	3b700d6fe9e07b7b5f2ca3d04bf36d8d69a3d186	44	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/doom/r_state.h	7d8b26d4cc284b3bfa264bd3cf8647e0a85e893a	603	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/doom/r_things.c	3f55fe9e2fbddc3ad909a6189e52c6b6fb1b3c72	1174	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/doom/r_things.h	5d220528011d05be8f4f226fe2a877fc2c8dec62	77	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/doom/s_sound.c	28cd9708aa59a56e217c660a18ff9268082a37d2	791	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/doom/s_sound.h	c8f28285a58286ae26b05ed2210ca5f60edaedac	92	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/doom/sounds.c	5a896682e0222d321644add09ee8af0c9a6a746d	266	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/doom/sounds.h	fb2ef61d93853e9268a16536e743dff08845c40d	232	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/doom/st_lib.c	ea50dadcb1f9ec6bfe7c5cbe9b8f663676f8535f	329	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/doom/st_lib.h	d33ae1ab7d320541cdfe7e1d1df8ef375477fe5b	224	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/doom/st_stuff.c	26aa903d61836c23197dcf915f3c9b006c92b0de	1586	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/doom/st_stuff.h	d293651ab75581b61034e2bccd8f1a7bc0db20fe	97	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/doom/statdump.c	da18cc88e7712809af350819192827f29a2bf2b8	359	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/doom/statdump.h	48db2ad2d7f13ad2cdf7e2fccba0598c6d8caf11	23	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/doom/wi_stuff.c	2e3ce5b2f1ad4ecba77000722d60a6cde4ee8d87	1924	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/doom/wi_stuff.h	da7e48fa73a7cd8bd9df7b60903e1093a8427f96	52	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/doom_tiny_defs.h	3d4643143cf4eedb2fd7920bd13438051e9e7167	186	PolyKybd port: the rp2040-doom compile-definition set, as a header.
+keyboards/polykybd/doom/engine/src/doomkeys.h	42b17293a623c212ecdedab546121f29348ee1b2	154	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/doomtype.h	6004765d240e0ca40590ac8dc27332ba49b6109c	259	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/gusconf.c	6e33ca2eda6351ae24749ccf6d8dfcd43a3e5cf3	304	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/gusconf.h	c80b381b071416a3e5550225ee708ee4138e0d70	30	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/i_cdmus.c	caad87af8d485e598f2318cbddc8d2978bd69d5b	79	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/i_cdmus.h	31db2a659ae76a76cf23484593391ab93adfeeb4	41	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/i_endoom.c	909d0552f7391052ca241c396582ea943457be2a	80	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/i_endoom.h	c9edf753a24bd8bb9ae6dbb2a8e45b0389d7e0ba	30	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/i_glob.c	72fc090d69bd74f29720b2c2a8139f608f7390a6	371	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/i_glob.h	f976db01c4f0c972d3441db59f515ea0fbfd02bd	44	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/i_input.c	58a546a20a4174265b566f2b3d8d6366c721be12	476	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/i_input.h	af1f47ee9d285a8e19dd72940cae7aafbf4eec8f	48	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/i_joystick.c	9e0a71d8ae2334fb2a5efaff208409b39c95b0b3	406	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/i_joystick.h	1c9744f5a5ae577ed83606468071fe066e6914d0	70	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/i_main.c	13fe30a565a615e430237bcf2a3ab983ab90f1e8	123	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/i_midipipe.c	330377d921724b724a1ca6ea305a9430fc883efe	477	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/i_midipipe.h	72f263817dca89b2879ce3fabe4561390972aacb	48	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/i_musicpack.c	04f9f0edf743976d32a82eb8715ab802a1f327c5	1384	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/i_oplmusic.c	d6a2914a8b4ca082f0403accba7a4e16f99de34e	1987	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/i_pcsound.c	4860397aef1e66d9dccc5d105c1d7d4cce3f4fa9	332	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/i_sdlmusic.c	68c0b953312dca5e7b30a01196200bb59721acc3	492	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/i_sdlsound.c	8dd1214dac05196bba0a25a52ebc51a9a945f83a	1362	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/i_sound.c	2456069097ca3b1c7670e641e354231b3865cd39	582	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/i_sound.h	5088fa197045476bd1cdab490ff2861966aa363a	297	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/i_swap.h	cc2cd3a908d9953ff68e89eddcf2f32162d8ec5d	54	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/i_system.c	b987983d5c8d82e09602a503a426059f7c7d9cbd	467	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/i_system.h	72291468e0b40118c307afc173b1b51baf2e243d	114	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/i_timer.c	9c03a61a3763d17e07b373aeca3c8427f596b53f	83	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/i_timer.h	9b3dbb8d105afcf42efb6a80ffbb89935002e9e3	42	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/i_video.c	a8fb0f70e617a51d4a196a058f888a6b01867586	1485	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/i_video.h	0a43434d845e971343e09333d588917713b38486	136	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/i_videohr.c	08e230336777fed79c9923f5901afdc8d8faf7fc	257	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/i_videohr.h	d0a0dca501c6674ebb4024b6d37fca3cb0652889	35	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/icon.c	08d6fb50c13c60245f7f1b4c5fd2cad0c175ac88	2736	
+keyboards/polykybd/doom/engine/src/image_decoder.c	800abeea80c4e0ac92b079e3ae0425026bb21402	103	
+keyboards/polykybd/doom/engine/src/image_decoder.h	875ffb28d3288141e0a267b454ceaecf071f1d61	20	
+keyboards/polykybd/doom/engine/src/m_argv.c	883f365dd5e816bb6261e1c18e69d330444cddbf	269	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/m_argv.h	4ab6f09dafbc019242d81afb6db1ea49475dce51	61	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/m_bbox.c	fb3f270d1b4d2cebe109e2def7815ef050ee58b2	54	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/m_bbox.h	5a7af57c458da777d2a4105cad51c391de1f104e	47	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/m_cheat.c	796106662c2f0e25c6a8a23e74df70ad080bf4ff	102	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/m_cheat.h	43b371f0f9dd1f44de89cab7d7a342beb96dbf58	71	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/m_config.c	5516f2762ddb28a13a3c45797f4fda36c6b758a1	2448	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/m_config.h	e901bff3dd01de1018e40bb3c00c21c58faad0f7	66	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/m_controls.c	176585f4d775f1bfefd2de89df260be4054dfbba	413	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/m_controls.h	3e259cd658d4a99fde0b0c7758da5cfb90976cc5	172	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/m_fixed.c	b07ef9a2d63cb49e890955284799e4814051762d	67	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/m_fixed.h	0da8cc1624b72ed0806befdd9dcd417115be88ab	71	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/m_misc.c	2037f4d9d0e976d1d6d75d9a14e1a7e49002573b	668	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/m_misc.h	2597cc365212fd3745e0a91f7492fb43211a173e	58	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/memio.c	30249ddbd2295d8347808bd038b89012a7537d6b	198	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/memio.h	a11fd0c4b666e8bec768359deb1217a936d21da6	39	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/midifile.c	01d56f0e7ad1979f84579d32156c1795669e5e7c	1178	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/midifile.h	c1b55acb83775eda3cebaf08d722c0b08baa60a0	189	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/mus2mid.c	7fcae2b7724d000e0e8af890c1803f6767640425	738	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/mus2mid.h	324025a2c53c86b7b5551a20ad4d16ab71032794	29	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/musx_decoder.c	7984d66c003de94acd8beff9f0b68a6a47b25849	78	
+keyboards/polykybd/doom/engine/src/musx_decoder.h	eb01a4b7a113d5702850f9d671bc359fcc67717c	159	
+keyboards/polykybd/doom/engine/src/net_client.c	f2a4700b583788dc6d21fe699669b8e52ca25c66	1207	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/net_client.h	21b45e33b970e927282149f6202d8674a968bd5b	58	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/net_common.c	ff1b2b5281a34df12b753e32bdbabfa702a9725a	558	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/net_common.h	15a7684aef8554a81db39fc115dec9aa9a336dae	106	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/net_dedicated.c	d13202e103cfe52f777675b22c199d0cffff1c8f	83	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/net_dedicated.h	3d7387b57826adc30025ab2a509bc9905626f964	25	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/net_defs.h	870a5a708b6f3f439cc12cde067ed39d3287da2b	285	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/net_gui.c	e8c8f51a3c3e156525de39a9761a27c98fa62520	434	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/net_gui.h	4f4198b60878728386568a6991aafd76869d2389	29	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/net_io.c	2d352b8f1b540eae2d9c5b315217eedf1e8d15d3	128	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/net_io.h	bc02537be372a3cfdd78cc89387d02aca63a4759	36	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/net_loop.c	65140fa3bc9cbdc283d766727bb904fd87541291	231	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/net_loop.h	5a2e58ee1c9669ded5d97acfa720c3fe1d73242e	27	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/net_packet.c	23bfda675e5f2d9e477b7e40da5e0e64b834ebf3	328	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/net_packet.h	6beb44b2aacd8d6e7c75d27e187ba7ea643e0e7c	45	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/net_query.c	90a7cdb0ace3ded1440a1990a026abb8549ef8df	958	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/net_query.h	563a055b96db1895b3c2cc3cb4ae2c56a48a7da2	44	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/net_sdl.c	efff9075ba8736fac1d5485d4b9c34f9e675df74	381	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/net_sdl.h	c249de1c490cb99899505b19e0527ebde8c5ade4	26	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/net_server.c	601f5fb30d12db82f1c2e5075f8ea7637bdad319	2011	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/net_server.h	b9de7456ef821d5cd9aba4d3673f62eacde5e591	42	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/net_structrw.c	b113ada420e21134f83f7b60ca344e8a90a70d57	685	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/net_structrw.h	68de20dd89aa1283759659151cbbef6214c0c2f9	55	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/pd_render.cpp	bdd1289bab65ccfba495b3c4fe55315124b8abf1	3193	This is a rationalization of pd_render into something which does the sort on insert, but without all the memory
+keyboards/polykybd/doom/engine/src/pico/i_glob.c	39014cdb674e4453440313d2873e30d43245dfb8	364	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/pico/i_input.c	be5c75268a437ca524e4a939a6dcf41ce3b84149	825	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/pico/i_picosound.c	5b00701bf6782ddb432c83b01bafc23032e5f9ea	491	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/pico/i_picosound.h	1328f83b8489b9511e8dc01d4d4ce24f8f16fb0e	41	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/pico/i_system.c	619e53c4debb8a573dda3829da8a1bc1ffe2bb59	663	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/pico/i_timer.c	e22699f6158a0ae5506ab1dc70b7413f5cd6d2d5	61	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/pico/i_video.c	3c86cab71afb17f0b1414ae4704e66a15df41b41	1520	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/pico/picoflash.c	86a22497e276562496a97e95f446ecae1eeef04a	57	this is modified from of the Pico SDK hardware/flash.c but modified to use a user buffer for boot2_copyout and combine to a single sector erase/write function
+keyboards/polykybd/doom/engine/src/pico/picoflash.h	44082c9a7ed636d0ac3a328f5179a2f8447d879e	13	erase and write a 4K sector
+keyboards/polykybd/doom/engine/src/pico/piconet.c	75509c4a1012aab3ad9f9adb34fbd589b331ebf6	937	
+keyboards/polykybd/doom/engine/src/pico/piconet.h	d15c4b6da9d14e412698a941c53e89d4353b4a19	53	
+keyboards/polykybd/doom/engine/src/pico/stubs.c	9101fec6d66fd21d804e4d0e75c7cd0879cd01e3	29	
+keyboards/polykybd/doom/engine/src/pico/tusb_config.h	357938427844ce2f1e7ecfedb3f9d413bcb06c35	98	Permission is hereby granted, free of charge, to any person obtaining a copy
+keyboards/polykybd/doom/engine/src/pico/w_file_static.c	6d5460234465f0039fee4fd8611c47eaeb33829e	174	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/picodoom.h	97a8342267c43c2cabf2c70ec92270994c0f9c30	41	
+keyboards/polykybd/doom/engine/src/sha1.c	fb70faf416b787409d637bebeacd78d9ac0932dc	321	sha1.c - SHA1 hash function
+keyboards/polykybd/doom/engine/src/sha1.h	862fcf89c28f6c6ab6196a9b70c065334b862b2d	40	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/tables.c	54241ac07b56000c384f767a84ba213dd7e04e4c	2218	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/tables.h	5d80afb33149dd342f2fabb5848333180c1fdfa2	120	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/tiny_huff.c	5d60a20349f3eaaf53bda67f6f9287c444be8fa4	289	#define DUMP 1
+keyboards/polykybd/doom/engine/src/tiny_huff.h	e6b8aecd76962441c5b90e8850d0e7c2a369450e	505	
+keyboards/polykybd/doom/engine/src/v_diskicon.c	9dc2f96bc37fa826847092a2c771609f6bb46bf4	161	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/v_diskicon.h	55ffc66a65d7c67130a0cbcc5ec2d60e4a6d094c	40	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/v_patch.h	b3cc2103c697cff12ff22dac11dd38895b805054	129	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/v_video.c	56da2986596ac22dc906909ad459eb8457277ce4	1289	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/v_video.h	e1e9005834526e19e558fae87ad8edcc04e3f4e5	150	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/w_checksum.c	2fa4d13f8daa1a563793d81cfd50aa0030066c54	91	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/w_checksum.h	e1ce5b89e8783db9b7b2e4139291175552a32a2c	27	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/w_file.c	aa4dc29cf0756cc6d0da28a4d7cc50ccc96967c6	106	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/w_file.h	1149b4b35d1eff88dcabc9f6ea01c289493c87c4	75	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/w_file_memory.c	1fe5227577736419316a44e689b81ecc510e5d00	117	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/w_file_posix.c	af98a095e476889bcd9cb5f10f370d2c94461b74	220	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/w_file_stdc.c	59a394dae44fd1bb61c29992fd962117e4dd80cc	97	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/w_file_win32.c	4257f0db02e68d139e61a0133b5f3f7ce33c5ffd	199	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/w_main.c	e2958945228a63c8cfd28c70050d315035a72ef3	272	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/w_main.h	4565c657fc277d597e2e4cd61a4aa5dd38dfdbe9	30	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/w_merge.c	dbd367aacf95eb89142f7dedd0815195549d0c39	725	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/w_merge.h	b88c9a3a1ef3a8aeaf0c962e1d41eea48b4ec034	44	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/w_wad.c	1375f3135803ae31f588aaa0acfb6b9ddd3dcd9a	735	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/w_wad.h	d9594c106693fb04bf5c455fcf4d8bedf5462da6	124	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/whd_gen/compress_mus.cpp	5ac0cece2d8e5740cbfe589fa136a3ebf38061b8	831	
+keyboards/polykybd/doom/engine/src/whd_gen/compress_mus.h	13f2ed8b9f09560c43b218439b5579c4fd216cba	14	
+keyboards/polykybd/doom/engine/src/whd_gen/config.h	a124d710d566ba2e4cb371d155361e28e6b75cbf	30	not sure we need anything, but doom headers expect it
+keyboards/polykybd/doom/engine/src/whd_gen/extra_patches.h	7d5b970f37ab3995c91034c7831f73e13e0467da	436	
+keyboards/polykybd/doom/engine/src/whd_gen/huff.cpp	c0510006de34adc393ef8a77d2f793c4e74e3e85	134	C++ program for Huffman Coding with STL
+keyboards/polykybd/doom/engine/src/whd_gen/huff.h	56d17b48a7f47b0494f7d57e06dbacb1b9092137	11	
+keyboards/polykybd/doom/engine/src/whd_gen/huff_sink.h	b3642c07d36212df2f538467118cac5c7aa5ec44	138	
+keyboards/polykybd/doom/engine/src/whd_gen/huffman.h	aacde942dda5a2f4a91a3d5be6dc1ead6d4283a3	676	
+keyboards/polykybd/doom/engine/src/whd_gen/lodepng.cpp	c0f7b9b9048049b35d4da1bea0e769ff2a1adcd4	6255	LodePNG version 20160418
+keyboards/polykybd/doom/engine/src/whd_gen/lodepng.h	ee08cea8cd407ae2e8bdf5c3d1268517ccac333d	1759	LodePNG version 20160418
+keyboards/polykybd/doom/engine/src/whd_gen/mus2seq.cpp	0a131920cb215b7683462f69bd051d87ee05a461	343	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/whd_gen/mus2seq.h	c28f485c951d28715a0cf39c12d9327b80ae627c	105	
+keyboards/polykybd/doom/engine/src/whd_gen/statsomizer.h	9e3c5b2c0c9155a892d6cc7a280e37466b9d5bbb	43	
+keyboards/polykybd/doom/engine/src/whd_gen/wad.cpp	ce79a907fe6c37203cacc271b0857f85f5e7fd7d	286	
+keyboards/polykybd/doom/engine/src/whd_gen/wad.h	3f8771d4f4e886c56251332efa1fb07b31cca83d	125	
+keyboards/polykybd/doom/engine/src/whd_gen/whd_gen.cpp	7963840eb858f8dff745ca5a1815832d14bed730	5331	#define USE_PIXELS_ONLY_PATCH 1 // dont use c3 on patches
+keyboards/polykybd/doom/engine/src/whddata.h	cc96c1e5ab73fd4c238cf16dd9bcda473524bffb	783	
+keyboards/polykybd/doom/engine/src/z_native.c	0d52a62254d6a9f264a2912e2e5199c51dfaca61	498	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/z_zone.c	7ae37892d14e2d32dc994f82147765a4ab02b293	647	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/src/z_zone.h	175d7f04d6170d5a4ad34cc3a61744da3cc7f95e	83	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/textscreen/fonts/codepage.h	666149323cc2d4ef4c9f56d855d01352f668d8bc	113	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/textscreen/fonts/large.h	23918c82170174a777a387467829dbba59a052ef	2060	Font data generated from large.bmp; do not edit.
+keyboards/polykybd/doom/engine/textscreen/fonts/normal.h	e15c0495067d9c24311dfd74c81069e5f3497a53	613	Font data generated from normal.bmp; do not edit.
+keyboards/polykybd/doom/engine/textscreen/fonts/small.h	2e8d9bcd2d5f1e91037be3d81d021e6690bb0518	140	Font data generated from small.bmp; do not edit.
+keyboards/polykybd/doom/engine/textscreen/textscreen.h	c778994abb9b5f487c0387ef564641b059f70c37	48	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/textscreen/txt_button.c	aaf711d7a36564eec7b1690aeef9e49c1a43e8e9	127	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/textscreen/txt_button.h	e04554414ed81d81fcb8bafc84cfabed23124591	74	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/textscreen/txt_checkbox.c	a5984dc506dc9db10cdbb6a260de1579c211f292	142	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/textscreen/txt_checkbox.h	039c064354920eee691a937f93922e6f11b1e302	76	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/textscreen/txt_conditional.c	8a23618c03d4e039f36d67f9cc0d7506782dba79	168	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/textscreen/txt_conditional.h	e30d81ba9a3bd18855ee487278e8391127c528c6	63	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/textscreen/txt_desktop.c	d84282948233401874d5c531851d7b036c4f5417	386	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/textscreen/txt_desktop.h	8883c39da1b3b6d3172891cf481b1abbb763abdf	108	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/textscreen/txt_dropdown.c	2439015b7911982626e944028593a431cb382a08	305	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/textscreen/txt_dropdown.h	69bc7d50626fe3e8d77d185dde023e8726fc62b0	69	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/textscreen/txt_fileselect.c	922791dc26dc007084b9901975086293703c57c7	835	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/textscreen/txt_fileselect.h	fe5fac79bbb2c16b447d7900668835c1722b9b99	79	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/textscreen/txt_gui.c	a80bd8503f70c80f01045e9f5759e87891b57ee6	480	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/textscreen/txt_gui.h	85920922af092fc37990ded26cff2377a270cb83	40	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/textscreen/txt_inputbox.c	080541159e97c6d8c686751635978b9c034b6ead	347	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/textscreen/txt_inputbox.h	7396eebd9e21e30edeca0a8e195aa29f105e57d0	76	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/textscreen/txt_io.c	44ffa3829c8c021557e35b1452c770a276a4c127	176	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/textscreen/txt_io.h	54a5e0e60a1347d946e9f13d83a774cb9fef6ec4	41	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/textscreen/txt_label.c	07834f4602476d8dca499f1eb2e14dc0063962da	200	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/textscreen/txt_label.h	8700c326bf6f834c060424418b26a997fbece9bb	83	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/textscreen/txt_main.h	d8cdda1ab4396832796be5487eb56a19ffb5b0d8	201	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/textscreen/txt_radiobutton.c	1319bd69c1c84c3c4c2b40fb5acdd427d90fe1b3	143	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/textscreen/txt_radiobutton.h	6ba25a5fc0b351bfa3496a70196beae87add1602	79	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/textscreen/txt_scrollpane.c	2388d0cca68905f91ba61281c82f49e6500e331c	586	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/textscreen/txt_scrollpane.h	8ae95e47e0bb07b678b57c7b7f10983e00082b0d	59	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/textscreen/txt_sdl.c	91bdffd9f64a04de0898f9714afdfbe9a33bc426	982	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/textscreen/txt_sdl.h	629dc585071fa8735b036b12e817b5f7bf226672	41	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/textscreen/txt_separator.c	1f30fc648c876619b85531c0c1f10d6d6e48d949	114	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/textscreen/txt_separator.h	665c5a3463866cab15aa5275291b2948a54990fe	65	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/textscreen/txt_spinctrl.c	465e4e4a0e83e72e83b7d3d82ee7e9ed9c3731da	424	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/textscreen/txt_spinctrl.h	855527bb5f3e690f302f69c6d08e68e20f9b9c71	78	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/textscreen/txt_strut.c	4c0c76580ee900945d60d3899b106eda5d4f28ea	72	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/textscreen/txt_strut.h	f93923552a9b4cfcd78efcd04dbf505316f40a37	54	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/textscreen/txt_table.c	c14da47eb7624437de515e966c609a30874a0c54	1244	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/textscreen/txt_table.h	ff7509bac546d0fcfea7e2e1cb1bde3bc4e30500	245	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/textscreen/txt_utf8.c	4d5337b2f08b3d8620fbd249e34ff0e98e7310a2	154	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/textscreen/txt_utf8.h	a2ee96dc2cc028b6cace02b48375515be4f47009	26	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/textscreen/txt_widget.c	24deda0ee28228587d18eb5a06c05c7a8f5b4e3f	326	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/textscreen/txt_widget.h	1857d7329e437a7c1376d9b8d7107d36295d1366	179	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/textscreen/txt_window.c	ad12945ff7c353cc211430ec43dda89a671d42a8	596	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/textscreen/txt_window.h	edd0de689375929ffd1bb46f0e58517fffb745ac	221	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/textscreen/txt_window_action.c	80c3ced44d1c058ed8f5b856578c0c9809ebfbb8	169	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/engine/textscreen/txt_window_action.h	5a2f6b0285f6f9078a96b0da92ca4b3dab078905	89	This program is distributed in the hope that it will be useful,
+keyboards/polykybd/doom/pack/pack_init.c	991999346cceb9ea15b40f21fc0d243be17831b7	174	DoomPack pack-side init — compiled ONLY into the standalone pack link
+keyboards/polykybd/doom/qmk_shim.c	a0c5839b2e492af03bc6e8ac15da8edfc6da621e	1594	QMK platform shim for the rp2040-doom engine — replaces upstream's
+keyboards/polykybd/features/anim/demo_mode.c	f030f4847387c4f5a9b8dcc09717fd0b1464b4c5	470	invert_display / key_has_display / MATRIX_ROWS_PER_SIDE
+keyboards/polykybd/features/anim/demo_mode.h	09100d7e8cb316d755bad58510786838e5d29bce	63	Showroom DEMO MODE: KC_DEMO (settings layer, behind More) starts a ~15 minute loop of
+keyboards/polykybd/features/anim/focus_ring.c	25fe3ec1b73f1a37b2880105b6ba9b105927ec21	287	the ring geometry + the dither field
+keyboards/polykybd/features/anim/focus_ring.h	181abe94cd87a41c927b5218248c86a998f9dba7	89	A circular FOCUS RIPPLE that points at a key, over the board's ordinary legends.
+keyboards/polykybd/features/anim/host_tutorial.c	bf25c95f2553c2e64511fe9c6b3f28986078199d	464	is_transport_connected: resend after the link returns
+keyboards/polykybd/features/anim/host_tutorial.h	c63c1af33f5692d91e0c3c4547d47009c7dfd92b	75	HOST TUTORIAL (HID cmd 49, protocol v35): the firmware binding. The pure parse,
+keyboards/polykybd/features/anim/key_attention.c	9c72d39df21d769c240f4c7abda9646a26c6956f	184	poly_focus_start, poly_focus_active, poly_slot_of
+keyboards/polykybd/features/anim/key_attention.h	d9b973dbfa76d62b16f1e381188943866f67dd14	40	KEY ATTENTION (HID cmd 47, protocol v32): the host asks for the Eden intro's focus
+keyboards/polykybd/features/anim/lang_sparkle.c	dbd2ff71cf03a91b05e55e9fea901c22b33ff691	158	The language-preview sparkles — see features/anim/lang_sparkle.h.
+keyboards/polykybd/features/anim/lang_sparkle.h	02476f6bde002cd264085fc302e5eec5b6f67a9d	11	SPARKLES over a language layout in the first-run tutorial (TUT_LANG_SHOW): a few
+keyboards/polykybd/features/anim/menu_cascade.c	3a825b302cc861995a34c7293c26467b038bb11b	229	The menu cascade — see features/anim/menu_cascade.h.
+keyboards/polykybd/features/anim/menu_cascade.h	928f7f5accc19ada01da21c8773084d9019e5662	36	The menu CASCADE: whenever the language or emoji layer shows new items (the layer
+keyboards/polykybd/features/anim/menu_cascade_rows.h	953c83145caf2b9a56141a94e8fb56f088c0f3ff	23	GENERATED by dev/tools/gen_cascade_rows.py from split72/keyboard.json -- do not edit.
+keyboards/polykybd/features/anim/startup_anim.c	d0b13e9c12e5e1837599c4669282ec2ed0ce9522	1025	Procedural boot animation — see startup_anim.h. split72 only; stubs elsewhere.
+keyboards/polykybd/features/anim/startup_anim.h	ef587c426efbd82390678bed4036d81d5c2b9120	113	One-time procedural boot animation for the PolyKybd split72 keycap OLEDs.
+keyboards/polykybd/features/anim/startup_anim_geom.h	4b9b94467a84f718c8d42c85fc65892d87c2d0b2	341	Auto-generated by tools/startup_anim_demo.py --emit-geom. DO NOT EDIT.
+keyboards/polykybd/features/anim/tutorial.c	3a3918c4ad98024ead387dffb936e0ebff5e0d6e	1049	First-run tutorial renderer — see features/anim/tutorial.h and docs/features/tutorial.md.
+keyboards/polykybd/features/anim/tutorial.h	4dba71352233c88bfb7f672916fbd7c75ad55295	279	First-run tutorial — the guided introduction that follows the Eden intro on a new
+keyboards/polykybd/features/anim/tutorial_names_gen.h	463fc24f697e19d3a37befc7db776ec8ca06937d	215	GENERATED by dev/tools/gen_tutorial_names.py — do not edit by hand.
+keyboards/polykybd/features/anim/tutorial_rgb.c	9c7beb335c408cb516cc3ab959c06a78ebfa527b	299	The key LEDs during the first-run show and the lesson — see features/anim/tutorial_rgb.h.
+keyboards/polykybd/features/anim/tutorial_rgb.h	7232443269002a2478c3c8c948ca0413c77bd5c1	19	The key LEDs during the first-run show and the lesson (round 39):
+keyboards/polykybd/features/emoji/emoji_data.h	222cb0ed76e1eb8c70e1e1771548e97e7e07a646	635	All SMP emoji category font files are generated with -n0x10000.
+keyboards/polykybd/features/emoji/emoji_layer.c	a843ef346d3cd4f8482bc1bd8fcc03e299c0a6a7	797	── State ────────────────────────────────────────────────────────────────────
+keyboards/polykybd/features/emoji/emoji_layer.h	1762e2eab607c54d74eccb23a618a56460be085c	96	── Callers ─────────────────────────────────────────────────────────────────
+keyboards/polykybd/features/hints/os_hints.c	7d82cbd7b743ac05937a828d5741e0c4b81000cb	386	OS-aware keycap shortcut-hint table.
+keyboards/polykybd/features/hints/os_hints.h	0263979051df28cf06c3fc61f1fca62056a243ff	25	The OS-aware shortcut-hint display list for `keycode` under the modifiers in
+keyboards/polykybd/features/hints/tests/os_hints_reference.c	f39a11a02868ad8ea685299d68ae89647a7de192	343	GOLDEN REFERENCE: the OS shortcut-hint table exactly as it stood in
+keyboards/polykybd/features/hints/tests/os_hints_tests.cpp	bf47bbb70b6825db5cf1f096ee653ce4a7c2e536	585	
+keyboards/polykybd/features/modes/ai_mode.c	99eb4ab53ab3a2736c8a281906cfc16692ea3425	725	Firmware binding for AI mode (ai_mode.h): the AI key, the key swallowing, the event
+keyboards/polykybd/features/modes/ai_mode.h	dc7694f85fae20d452fa87e4ddf280705d082041	77	AI mode: the number row 1..9,0 and ESC show the host's agent registry
+keyboards/polykybd/features/modes/midi_legend.c	6521e85c5602ff79e46099748dfa348f17441b0d	229	The display-list ops these legends use (named_glyphs.h has the full set).
+keyboards/polykybd/features/modes/midi_legend.h	11928c07b9ec74f2ab2ca78a6727fa989caf8401	37	Keycap legends for QMK's MIDI keycodes (QK_MIDI_*), MIDI_ADVANCED set.
+keyboards/polykybd/features/modes/mines_mode.c	51c156aab3524fe5cbc05316fc3db6d6421a966e	544	Firmware binding for "Mines" (mines_mode.h): the start gesture, the key handling, the
+keyboards/polykybd/features/modes/mines_mode.h	44ae0ac07d6ded0aee55bc064a24e0c3f6c5c801	44	"Mines": a mine sweeper on the keycaps, one key per cell, reachable only from the
+keyboards/polykybd/fonts/FreeSansBold24pt7b.h	eb7318d7ba74e5d909433cf5eb9fbc98fadadd52	696	
+keyboards/polykybd/fonts/NotoSans_Medium_Base_8pt.h	483a45921d368b167fb999d626159462d6a1cf91	190	GENERATED by fonts/gen-status-fonts.sh — do not hand-edit.
+keyboards/polykybd/fonts/base_font.h	dba9cb3a3dc57ab82a43a0ae61f90d4c02e24dad	283	(at your option) any later version.
+keyboards/polykybd/fonts/flag_fonts.h	9c573aa311ad6ed47a22a14ecd1ef891e6609223	3401	GENERATED by fonts/gen-lang-fonts.sh — do not hand-edit.
+keyboards/polykybd/fonts/generated/arabic_fonts.h	3978385b44bfc9a76d67c7e3e0265f513fb67ffa	1098	tmp/fontconvert_pinned -f /home/user/qmk_firmware/keyboards/polykybd/fonts/noto-sans-arabic/static/NotoSansArabic/NotoSansArabic-Regular.ttf -s 16 -H auto -v _FormsB_ -r 40 65269 65269 65275 65275
+keyboards/polykybd/fonts/generated/armenian_fonts.h	faf4ba87a9df6609a463a489ee056fdc298a203a	485	tmp/fontconvert_pinned -f /home/user/qmk_firmware/keyboards/polykybd/fonts/noto-sans-armenian/NotoSansArmenian-Regular.ttf -s 16 -H auto -v _Armenian_ -r 40 -w 500 1328 1423
+keyboards/polykybd/fonts/generated/bengali_fonts.h	8087a4aefb396a2e7102c254bb30be35de57c1ec	729	tmp/fontconvert_pinned -f /home/user/qmk_firmware/keyboards/polykybd/fonts/noto-sans-bengali/NotoSansBengali-Regular.ttf -s 16 -H auto -v _Bengali_ -r 40 2432 2559
+keyboards/polykybd/fonts/generated/bopomofo_fonts.h	f2a641addfe2afadb23ed3322b371917e4bb52ff	402	tmp/fontconvert_pinned -f /home/user/qmk_firmware/keyboards/polykybd/fonts/noto-sans-tc/NotoSansTC-Regular.ttf -s 16 -H auto -v _Bopomofo_ -r 40 -w 500 12549 12591
+keyboards/polykybd/fonts/generated/canadian_fonts.h	c2f3088e4a17bc16336aa5cd79c2cb843754b1de	3989	tmp/fontconvert_pinned -f /home/user/qmk_firmware/keyboards/polykybd/fonts/noto-sans-canadian-aboriginal/NotoSansCanadianAboriginal-Regular.ttf -s 16 -H auto -v _CanAborig_ -r 40 5121 5749
+keyboards/polykybd/fonts/generated/cherokee_fonts.h	1b77743fbd065695e1de26a90ac185f5f78293cc	491	tmp/fontconvert_pinned -f /home/user/qmk_firmware/keyboards/polykybd/fonts/noto-sans-cherokee/NotoSansCherokee-Regular.ttf -s 13 -H auto -v _Cherokee_ -r 40 5024 5108
+keyboards/polykybd/fonts/generated/devanagari_fonts.h	d9d04fccfec56e4c3a4cef1c32c7ed72d7b241aa	888	tmp/fontconvert_pinned -f /home/user/qmk_firmware/keyboards/polykybd/fonts/noto-sans-devanagari/NotoSansDevanagari-Regular.ttf -s 16 -H auto -v _Deva_ -r 40 2304 2431
+keyboards/polykybd/fonts/generated/emoji_fig_fonts.h	8d5bd91c48d643fe9bb50fe9f6cdd751d2f91807	1332	tmp/fontconvert_pinned -f /home/user/qmk_firmware/keyboards/polykybd/fonts/Noto_CEmoji/NotoColorEmoji-Regular.ttf -s 20 -v _PpSanta_ -g -r 40 -Y 48 -D fs -O 1 -E -b 32 127877 127877
+keyboards/polykybd/fonts/generated/emoji_fonts.h	1b8ce209a5b41c39001450099ccda90d052dcb37	20333	tmp/fontconvert_pinned -f /home/user/qmk_firmware/keyboards/polykybd/fonts/Noto_Emoji/static/NotoEmoji-Medium.ttf -s 20 -v _ToolsBMP_ -r 50 9874 9884
+keyboards/polykybd/fonts/generated/ethiopic_fonts.h	e0e8c6bec6f8c52330aeca911088cbedbc821085	2392	tmp/fontconvert_pinned -f /home/user/qmk_firmware/keyboards/polykybd/fonts/noto-sans-ethiopic/NotoSansEthiopic-Regular.ttf -s 16 -H auto -v _Ethiopic_ -r 40 4608 4988
+keyboards/polykybd/fonts/generated/fontpack_layout.h	631b8f4d68efb64c794fad5ea738a4ca0722eca2	32	AUTO-GENERATED by fonts/generate_fonts.py — do not edit.
+keyboards/polykybd/fonts/generated/georgian_fonts.h	ee06f1ed7ef3b59bf7943551241640f1a5612af5	608	tmp/fontconvert_pinned -f /home/user/qmk_firmware/keyboards/polykybd/fonts/noto-sans-georgian/NotoSansGeorgian-Regular.ttf -s 17 -H auto -v _Georgian_ -r 40 -w 500 4256 4351
+keyboards/polykybd/fonts/generated/gscript_fonts.h	58b486cff6504508f6a199e378416f24cf9db69f	2749	tmp/fontconvert_pinned -f /home/user/qmk_firmware/keyboards/polykybd/fonts/fantasy/NotoSansRunic-Regular.ttf -s 20 -H auto -v _Runes_ -r 30 -Y 40 -F0xE840 -S 16A8, 16D2, 16B2, 16DE, 16D6, 16A0, 16B7, 16BA, 16C1, 16C3, 16B2, 16DA, 16D7, 16BE, 16DF, 16C8, 16B2, 16B1, 16CA, 16CF, 16A2, 16B9, 16B9, 16C9, 16C7, 16C9
+keyboards/polykybd/fonts/generated/hebrew_fonts.h	92598b0d226f6d3e9ed5b6a2967f49845132790c	234	tmp/fontconvert_pinned -f /home/user/qmk_firmware/keyboards/polykybd/fonts/Noto_Sans_Hebrew/static/NotoSansHebrew-Medium.ttf -s 22 -H auto -v _HebrewDots_ -w 400 1456 1479
+keyboards/polykybd/fonts/generated/jp_fonts.h	50cdffd97ac70f405a82c31d9c0fa758947e47e0	1360	tmp/fontconvert_pinned -f /home/user/qmk_firmware/keyboards/polykybd/fonts/noto-sans-jp/NotoSansJP-Regular.ttf -s 15 -H auto -v _Cjk4e2d_ -w 400 20013 20013
+keyboards/polykybd/fonts/generated/kr_fonts.h	15fcd98db4f7b7ba31bae671caefa7ab95f2b518	227	tmp/fontconvert_pinned -f /home/user/qmk_firmware/keyboards/polykybd/fonts/noto-serif-kr/NotoSerifKR-Medium.otf -s 21 -H auto -v _Consonants_ -w 400 4352 4370
+keyboards/polykybd/fonts/generated/lang_flag_glyph.h	64cbdb4634faf53e689c0f93842b40d6171bc85c	20	GENERATED by fonts/gen-lang-fonts.sh — do not hand-edit.
+keyboards/polykybd/fonts/generated/latin_big_fonts.h	54d857aa6f719da60e0986765ac17d9b285caf9c	14897	tmp/fontconvert_pinned -f /home/user/qmk_firmware/keyboards/polykybd/fonts/noto-sans/NotoSans-Regular.ttf -p 33 -H auto -v _BaseM_ -Y 40 -o 983040 -b 32 32 126
+keyboards/polykybd/fonts/generated/latin_fonts.h	edbf0210dfa3175e28ec8a13022cc2adce191151	6239	tmp/fontconvert_pinned -f /home/user/qmk_firmware/keyboards/polykybd/fonts/noto-sans/NotoSans-Regular.ttf -s 14 -H auto -v _Base_ 32 126
+keyboards/polykybd/fonts/generated/symbol_fonts.h	23eb5cd23378d1fc2bd3c35ef26bebc3d087d3c7	8336	tmp/fontconvert_pinned -f /home/user/qmk_firmware/keyboards/polykybd/fonts/Noto_Sans_Symbols_2/NotoSansSymbols2-Regular.ttf -s 20 -H auto -v _SymBmp1_ -r 50 9644 9644 9728 9799
+keyboards/polykybd/fonts/generated/tamil_fonts.h	69ddf7c87155f7b85c14c737069a1180adf79b15	709	tmp/fontconvert_pinned -f /home/user/qmk_firmware/keyboards/polykybd/fonts/noto-sans-tamil/NotoSansTamil-Regular.ttf -s 14 -H auto -v _Tamil_ -r 40 2944 3071
+keyboards/polykybd/fonts/generated/telugu_fonts.h	7d52f3fbbcbac408836e771459c954ad605f1088	761	tmp/fontconvert_pinned -f /home/user/qmk_firmware/keyboards/polykybd/fonts/noto-sans-telugu/NotoSansTelugu-Regular.ttf -s 16 -H auto -v _Telugu_ -r 40 3072 3199
+keyboards/polykybd/fonts/generated/tengwar_fonts.h	fa4f71147f232dac044414357331c9bdb9beb201	352	tmp/fontconvert_pinned -f /home/user/qmk_firmware/keyboards/polykybd/fonts/tengwar/AlcarinTengwar-Regular.otf -s 20 -H auto -v _Tengwar_ -r 30 -Y 40 -F0xE800 -S E002, E013, E00B, E00A, E009, E00E, E012, E016, E01D, E01A, E01E, E022, E01B, E017, E021, E025, E001, E00D, E006, E011, E019, E00F, E005, E007, E015, E003, E000, E004, E008, E00C, E010, E014, E018, E01C, E020, E024
+keyboards/polykybd/fonts/generated/thai_fonts.h	efce76169e578fa681d2615680d1b3a7e54712ca	536	tmp/fontconvert_pinned -f /home/user/qmk_firmware/keyboards/polykybd/fonts/noto-sans-thai/NotoSansThai-Regular.ttf -s 16 -H auto -v _Thai_ -r 40 3584 3711
+keyboards/polykybd/fonts/generated/vietnamese_fonts.h	a5ea562b149d931e8507ab897184eee6c696191d	46	tmp/fontconvert_pinned -f /home/user/qmk_firmware/keyboards/polykybd/fonts/noto-sans/NotoSans-Regular.ttf -s 16 -H auto -v _VietTones_ -r 40 -F0xE1A0 -C -S 25CC 0300, 25CC 0301, 25CC 0303, 25CC 0309, 25CC 0323
+keyboards/polykybd/fonts/gfx_icons.h	518b54ad1055ee61b369f8a7e084487dff9dfdcf	1362	IconsFont: every hand-drawn resident icon, in supplementary private-use plane 16
+keyboards/polykybd/fonts/gfx_used_fonts.h	e3e2c5ea65275a9ad31f89c092e23a5b9ba89aab	61	Functional-minimum fonts compiled into the firmware image. The rest live
+keyboards/polykybd/fonts/gfxfont.h	d6b5361e4edb2fef6aa487ac83d68cbcc0069ba2	49	PolyKybd column-native glyph font structures.
+keyboards/polykybd/fonts/hint_icons.h	5a96a8dfe1e1047018d7d49e0ca963619cbfe33e	138	GENERATED by dev/tools/hint_icons.py, do not hand-edit.
+keyboards/polykybd/fonts/nano_font.h	0385c82b5fdb4c41b28ce4000142c223b3ce6bcd	150	GENERATED by fonts/gen-status-fonts.sh — do not hand-edit.
+keyboards/polykybd/fonts/util_font.h	690516371e8863a1cbb77d842c8fe702e2403ab1	219	GENERATED by fonts/gen-status-fonts.sh — do not hand-edit.
+keyboards/polykybd/keys_com/board_init.c	c7cce03413a426448946e8fbdd7837412ffbcbc3	749	Board init: keyboard_pre_init_user(), keyboard_post_init_user() and its
+keyboards/polykybd/keys_com/custom_keys.c	2ded7afea5ef8ebf405ee95b220d69ff920b898c	442	The PolyKybd settings and utility keycodes: poly_custom_key_action(), called from
+keyboards/polykybd/keys_com/display_sync.c	6aab6afb3bad48e182441b078c5d374ed9e010d0	648	The per-pass display sync and the choice of who draws the keycaps. The master
+keyboards/polykybd/keys_com/housekeeping.c	0e2faee5fa944a1e015d1458c119bd3323514c57	314	Phases of housekeeping_task_user() that need nothing private to poly_keymap.c: the
+keyboards/polykybd/keys_com/key_render_helpers.c	296f90788f909175ac9ffa4e48d2fd67c680dab2	781	Keycap render helpers that update_displays() and kdisp_idle() in poly_keymap.c call:
+keyboards/polykybd/keys_com/keycode_helper.c	4753be3b991aa56991dfd9704bbe355a8972e477	541	The active OS (synced into poly_sync_t.active_os), used to pick OS-aware legends.
+keyboards/polykybd/keys_com/keycode_helper.h	662b7ce30dad6a9872699569f477e46864283e8b	402	A mod-tap's TAP keycode, or `kc` unchanged. ⚠️ Every legend producer must unwrap
+keyboards/polykybd/keys_com/lang_layer.c	ef7ccf95d8faf7e81ed66a9ae81adcabad104418	168	── Region grouping ───────────────────────────────────────────────────────────
+keyboards/polykybd/keys_com/lang_layer.h	e06d959c4cb9abed5c3ae1a8be907572c85b05db	68	── Region-grouped language selection layer (_LL) ─────────────────────────────
+keyboards/polykybd/keys_com/latin_picker.c	d1d2c81d74ca4e098de28d9c8317a95f691facbd	508	The Intl latin-variation picker, split out of poly_keymap.c. See latin_picker.h.
+keyboards/polykybd/keys_com/latin_picker.h	35c81e492b2e6dfb4054e399ec3beccd70986275	35	The Intl latin-variation picker: which variation a target key shows and emits on
+keyboards/polykybd/keys_com/layer_names.c	1bf60e790d5d92602aab218f384b8069123644d2	76	One record per base layout, carrying every width budget a consumer needs.
+keyboards/polykybd/keys_com/layer_names.h	8fac34d46b64b70e2ecc797e5515b3d7adec79d8	54	The ONE place that answers "what is this layer called".
+keyboards/polykybd/keys_com/layers.h	d6919058d100f3773cb1b7fd1a31c1a29232f6c2	19	
+keyboards/polykybd/keys_com/matrix_helper.c	dc44ff980ee5ad98770ee0e8c5cbbeb33768a6cb	73	Both lookups go through poly_keycode_at(), the resolver the key events and the
+keyboards/polykybd/keys_com/matrix_helper.h	e79cc8266aa2c8ecc6cb4c618dd2b9d60d357384	15	
+keyboards/polykybd/keys_com/mru.c	b914ced9293f4aef7f041a291d93e00ec67bdb3a	195	LANG_* enum indices used by s_lang_preset
+keyboards/polykybd/keys_com/mru.h	f122b23949ee444031171d33214704ae955f32a7	73	── Most-Recently-Used lists for the emoji and language selection layers ──────
+keyboards/polykybd/keys_com/poly_combos.c	fcfd51c61509cc9f0c1d78754e5d2a2ce9e43680	553	Runtime combos and tap dance (HID cmd 48, protocol v33). The record format and
+keyboards/polykybd/keys_com/poly_combos.h	129fb853688b7191719c245fef30852c15f33935	60	Runtime combos and tap dance (HID cmd 48, protocol v33): the firmware side of the
+keyboards/polykybd/keys_com/poly_combos_keymap.h	612787535d93298bf1d522537e0b77c7a2704331	16	Included by each variant's keymap.c. QMK compiles keymap.c inside
+keyboards/polykybd/keys_com/poly_keymap.c	99305659a56a1dacff852316a6d21f6ca196c288	1664	Shared PolyKybd keymap logic — compiled for EVERY variant (split72, split42)
+keyboards/polykybd/keys_com/poly_keymap.h	b085f774cf646038dc20302812c1e49f891e618d	189	Public interface of poly_keymap.c — the shared keymap logic compiled for every
+keyboards/polykybd/keys_com/poly_keymap_internal.h	06c18646f03ec268e6b4f05422bc9307cd146545	129	Helpers poly_keymap.c shares with the files split out of it (latin_picker.c,
+keyboards/polykybd/keys_com/poly_macro.c	2e655f3cd5668c6af1281f439763792d0cc9ea3f	473	EECONFIG_BASE_SIZE, via the keymap base
+keyboards/polykybd/keys_com/poly_macro.h	49ff206a1d5fadd5690f851f84146e460f1510f4	180	POLY_MACRO_INCOMPLETE, the wire format
+keyboards/polykybd/keys_com/poly_macro_record.c	cddbbb3a0e5fbf5b8f1d1ee3c4f44db8ec871cf2	273	EECONFIG_BASE_SIZE, via the keymap base
+keyboards/polykybd/keys_com/poly_macro_record.h	5ccae33888b541ff3f8163406da59c6de7a00085	72	Recording a macro ON THE KEYBOARD, with no host app: the state machine, the capture
+keyboards/polykybd/keys_com/poly_os.h	9549a0636d628a5774eaf0354507b13ce3a9a3aa	59	The host-OS identity, split out of state.h so code that only needs to KNOW the
+keyboards/polykybd/keys_com/power.c	3d999744b681183180e41d8a9a30da6f5c77269b	386	Suspend, wake and shutdown: the boot splash's first step, the keycap contrast
+keyboards/polykybd/keys_com/record.c	641aada30769d66e01cc4aaaf75f9b8ed13f84be	729	The key event path: process_record_user() with the handlers it calls, in that
+keyboards/polykybd/keys_com/render_key.c	a6135a57a23d3594303461a61f8057e54cf16693	947	The keycap renderers, split out of poly_keymap.c: render_key(), the menu,
+keyboards/polykybd/keys_com/rgb.c	7f35527d0644331dc784036e1fd2d0bdeef8bc0e	179	The key-matrix LEDs: rgb_matrix_indicators_kb() picks what the LEDs show each frame
+keyboards/polykybd/keys_com/tap_hold.c	5f229e56be2a4faa93a5aa0563d25a687406e330	101	QMK's tap-hold hooks: the tapping term, quick tap term and flow tap term set over
+keyboards/polykybd/keys_com/tutorial_board.c	050793b8a6cd2ca1f4df30bff6821a522a979d43	1467	The first-run tutorial's keyboard side: the callbacks that features/anim/tutorial.c
+keyboards/polykybd/keys_com/uni.h	98c57de7f891bd9ece8c3b766c2eacc37405daf0	603	
+keyboards/polykybd/lang/lang_lut.c	0a8fbe78a3ff766ff2d2105415353ee04c66e206	12075	File content partially generated
+keyboards/polykybd/lang/lang_lut.h	c47a2c32db524cef777dae2d6056aafe633f89e0	261	File content partially generated
+keyboards/polykybd/lang/lang_lut_ext.h	41114e310b1c0411c381f1e498193e52274fb858	41	LATIN_PICK_MAX — the ceiling the assert below checks
+keyboards/polykybd/lang/named_glyphs.h	911d8b3474462a6e0985798bd84c907635614b35	2486	File content partially generated
+keyboards/polykybd/lib/chibios_overrides/USBDv1/hal_usb_lld.c	f4527969a5b4c61fdd4031b922a76c36eb1fc7c9	938	Unless required by applicable law or agreed to in writing, software
+keyboards/polykybd/lib/chibios_overrides/USBDv1/hal_usb_lld.h	0b19beaa3de7bba1228bf18599292ba291f5d27c	459	Unless required by applicable law or agreed to in writing, software
+keyboards/polykybd/lib/chibios_overrides/USBDv1/poly_usb_diag.h	e5a487b4b0f127ed14d6d6a764184d5409560f5a	53	PolyKybd addition to the vendored ChibiOS-Contrib RP2040 USB driver.
+keyboards/polykybd/lib/chibios_overrides/USBDv1/rp2040_usb.h	ee726eee93b240593a3437cfe608a7eab494461f	472	Unless required by applicable law or agreed to in writing, software
+keyboards/polykybd/lib/display/fill_overlay.c	d04a7f53723b2fe424777d165278ba62c2a2b335	610	The overlay decode runs on core1. The old core0 fallback was removed: it had not
+keyboards/polykybd/lib/display/fill_overlay.h	c21b8352da0d079d04a4a7c73e762dd940811def	81	Fills overlay buffer segment with bitmap data and syncs to bridge if needed.
+keyboards/polykybd/lib/display/multicore_exec.c	81962f6ab0a17a1e10ac1f1965a34bfbb5d76331	662	startup_anim_core1_job (the Eden idle keycap job)
+keyboards/polykybd/lib/display/multicore_exec.h	1045aea5e5e04b098461e03f80911c1151e0283a	80	True while core1 still has a previously-dispatched DECOMPRESS or ROI_UPDATE
+keyboards/polykybd/lib/display/oled_helper.c	dc89b403c3d29cfa28587f7485d4c3d31982840d	1168	is_usb_host_side() + the split-link health counters
+keyboards/polykybd/lib/display/oled_helper.h	f2020dcd299ad5fd60a634607087c0b8d988c20c	94	Utility: encode a value as digit glyphs into a char32 (UTF-32) buffer.
+keyboards/polykybd/lib/display/status_idle.c	9550154a70ea015e5f54bdb2f83955e6b02012b9	574	The status panel's idle screen (split72): plasma bands with "Poly Kybd" being typed,
+keyboards/polykybd/lib/display/status_idle.h	a7c5e6a469e3232621ca07cd4c2c1f3de6a830c3	20	The status panel's idle screen (split72): demoscene plasma bands with "Poly Kybd"
+keyboards/polykybd/lib/drivers/crash_record.c	af14ec2cd78615d32768002563433446721dbe0e	579	See crash_record.h for the design.
+keyboards/polykybd/lib/drivers/crash_record.h	69254fef58d5f796c994c7eadeb4e9f654d2796a	231	Crash diagnostics: what a HardFault, an unhandled exception or a watchdog
+keyboards/polykybd/lib/drivers/disp_array.c	8bf6b057c70a84d8eebecb28bce75f28241c1a0b	1480	HINT_MID (\x16) draws the REST of the string from this standalone UI face
+keyboards/polykybd/lib/drivers/disp_array.h	33fc735316366816771c70efac2f60f7f8a9e397	247	The pure lookup + measurement half (kdisp_gfx_glyph / kdisp_gfx_glyph_font
+keyboards/polykybd/lib/drivers/e2prom.c	3488f00a2de6d5dce55a5e1cdfe227ea898648c1	12	
+keyboards/polykybd/lib/drivers/e2prom.h	6fcc82e61e086fa955e26db2b0afae6a66f302f8	13	Retrieves persisted default layer from EEPROM configuration.
+keyboards/polykybd/lib/drivers/fw_staging.c	853ceec1cb192e1b7025d49e5f2219d7e5b6e2f4	1624	IDLE / ERASING / RECEIVING transitions (pure)
+keyboards/polykybd/lib/drivers/fw_staging.h	058c1ec08a0bfc0939f220581f5355fc87b5c590	444	── PolyKybd RP2040 flash map (8 MB external QSPI) ───────────────────────────
+keyboards/polykybd/lib/drivers/helpers.c	d955a2104f7dfba54437bde179066dffdefae9ad	11	
+keyboards/polykybd/lib/drivers/helpers.h	7f4833a5a0a3efe596fbba4bc5074ed341fdcc99	12	
+keyboards/polykybd/lib/drivers/hw_uid.c	afe7e85129160626c9a96923308a8eb302b7c00e	38	
+keyboards/polykybd/lib/drivers/hw_uid.h	28b260becf2d818d01f26c99e984319ea94392d2	26	This half's hardware ID: the 64-bit unique ID of its QSPI flash chip, read with
+keyboards/polykybd/lib/drivers/shift_reg.c	b2ab10926ba7441e7df66445df29bc949a91fca8	144	
+keyboards/polykybd/lib/drivers/shift_reg.h	bfd937834eee525f7b0daf0c8654bd3bf2d6f0c5	40	(at your option) any later version.
+keyboards/polykybd/lib/drivers/spi_helper.c	a8b765762660393d18ebead5fdbb9b04d18efc6f	34	
+keyboards/polykybd/lib/drivers/spi_helper.h	781ce280cd4d4d5e91d9bde71ed287babb939c2a	29	(at your option) any later version.
+keyboards/polykybd/lib/fw_update/fw_apply.c	f80c6ed411c0ee369d55e13956abb6afb94429b1	377	The keyboard side of a firmware apply: the step machine that runs the self-flash one
+keyboards/polykybd/lib/fw_update/fw_apply.h	a41c519a9756e1a84d9f055bb98cd7e5bf922a45	17	The keyboard side of a firmware apply (fw_apply.c). poly_fw_screen(),
+keyboards/polykybd/lib/fw_update/hid_fw_up.c	e3bd79d502fd24ed066fdb9aebc073960d8c6ef0	285	HID report byte offsets
+keyboards/polykybd/lib/fw_update/hid_fw_up.h	e1c508075c6f0057bea9282b2b58f6ea95533e53	18	HID firmware-update command IDs (command byte in the HID report)
+keyboards/polykybd/lib/fw_update/split_fw_up.c	bab95916d3265bcf88f22aceaa3e79d131fe75df	744	fw_chunk_refusal_name for the slave status line
+keyboards/polykybd/lib/fw_update/split_fw_up.h	b5bee2e64b203e33b07710620073ef44e486c219	283	HID firmware update — split link transactions (master → slave)
+keyboards/polykybd/lib/hid/hid_com.c	4a9cdadf734a9306134b1da1d3028aed5caeee33	2245	cmd 30 placement op byte (protocol v26)
+keyboards/polykybd/lib/hid/hid_com.h	d6ac092fcbec9bef551349800e3c6a309e5d1560	49	LANG_TO_UI32 / LANG_TO_UI32_ARR moved to lang/lang_lut.h — they are the
+keyboards/polykybd/lib/hid/hid_fontpack.c	c75c8a494b70cbf4d0fe3545c12d8273dd932d35	258	HID transport for flashing the external-flash "PlyF" font pack to BOTH halves.
+keyboards/polykybd/lib/hid/hid_fontpack.h	efae61aeba349cc34aece3cafc55b86f07f3ddb1	68	stdint/stdbool only — deliberately NOT quantum.h. Nothing here needs it (the one
+keyboards/polykybd/lib/hid/mac_compose.h	d6b5e6359c5e48fa21cb4672454af156b4ceb3e4	13	MacCompose (HID cmd 20 value 6, protocol v38): in QMK's macOS unicode mode, hold
+keyboards/polykybd/lib/hid/poly_pipe.c	8b7731b7c66da6ecf71aa54034a828e0c931f83c	268	Bulk pipe frame parser and the measurement commands. See poly_pipe.h.
+keyboards/polykybd/lib/hid/poly_pipe.h	46f4465ae7ef6ffd520378c0bc0462087873a71d	73	The bulk pipe: a second USB channel next to raw HID, for large transfers.
+keyboards/polykybd/lib/peripherals/ltr559_policy.c	25afc80551f44eb9fa87bb0af6acdfa4d8285429	211	STATUS_DISP_ON / DISP_IDLE flags
+keyboards/polykybd/lib/peripherals/ltr559_policy.h	0f5657f3d4eb3de44739c7dfbd3638f88c0a47cf	37	LTR-559 auto-brightness + idle-inhibit POLICY. The DRIVER is the
+keyboards/polykybd/lib/split_link/bridge_helper.c	463a458e9790099d2d4a6acce3be1a2d6c21094d	228	crash_phase_enter()/leave() around the blocking bridge
+keyboards/polykybd/lib/split_link/bridge_helper.h	4277b71b6230dbbfdd37a25a0cde206edf327846	43	
+keyboards/polykybd/lib/split_link/side.c	704a770dfee090a5e142b26396e81957896db868	40	
+keyboards/polykybd/lib/split_link/side.h	141085ab8b061f340e4571d80f09e14d058eb953	24	
+keyboards/polykybd/lib/split_link/slave_data.c	091233209a4955d7c3d550e26d720c2771825f33	192	uprintf (the crash-test pull diagnostic)
+keyboards/polykybd/lib/split_link/slave_data.h	855dd325fc6b2c094f9a7afdd42f732297c8c3b7	42	USER_SYNC_SLAVE_DATA: the ONE generic slave->master pull channel (see the
+keyboards/polykybd/lib/split_link/split_sync.c	dd9a6131ec06878e17526932d1b5a32f6f4c464f	802	cmd 49 reports forwarded to this half (v35)
+keyboards/polykybd/lib/split_link/split_sync.h	9c3cfcc3ac16fb86b28cb7d78d4427a1741da594	203	MRU_EMOJI_PACKED / MRU_CAP used by mru_sync_t below
+keyboards/polykybd/lib/system/boot_diag.c	1fea32ef69fd03ce9337099ffd4d835064f67632	761	Boot diagnostics — HID-console identification banner + boot-splash progress.
+keyboards/polykybd/lib/system/boot_diag.h	8d1b5d57c4a60585828636205970859f9538cdb1	111	Boot diagnostics — the HID-console identification banner and the per-milestone
+keyboards/polykybd/lib/system/poly_util.c	c7fe9d054cba0d390bb7351a4c9ef972a4323290	146	RP2040 warm-reset fix (QK_REBOOT / soft_reset_keyboard path).
+keyboards/polykybd/lib/system/poly_util.h	ae7545de284dc8d78dbb210c3360308c9c9d34b9	29	
+keyboards/polykybd/lib/system/state.c	2d25ee8cd29fd736dacadc226b77673b59504ed4	855	enum poly_flag — the display-state bits guarding the auto push
+keyboards/polykybd/lib/system/state.h	f36b6e188fdeed4521236f20340cae820f5368dd	937	The idle-timeout presets + the EEPROM bias encoding. A separate, PURE header so
+keyboards/polykybd/lib/system/state_store.c	162ed6104b2b93fbd149c005a5b05f8c9d05783a	237	The PERSISTENCE half of the state module: every function that knows the
+keyboards/polykybd/polykybd.c	8a8808259b6e2c10e2eb31f734bf1a2147076a67	103	QMK's weak is_keyboard_left() hands back split_config.left, which split_pre_init()
+keyboards/polykybd/polykybd.h	5b45ba3e200db4d73ad89a23ca8514539a50143f	31	(at your option) any later version.
+keyboards/polykybd/split42/config.h	89f00cf67710fba8778b8a00340a2b5e2265ae04	218	(at your option) any later version.
+keyboards/polykybd/split42/halconf.h	07b45488558c7e44ecd4f07cfda181845d29de05	53	(at your option) any later version.
+keyboards/polykybd/split42/keymaps/default/config.h	6407f200a138e42c4c83987805baf0556c5a517c	29	+39 latin_ex_wide +1 fmt +20 latin_assign, then +18/+9/+1 for the punctuation targets, +1 glyph_size +1 keymap_layers_fmt +1 idle_style_fmt +1 idle_timeout +1 glyph_place +2 tapping_term/flow_tap_term +1 emj_search_mode +1 tail_fmt +1 auto_shift +1 tail2_fmt +1 keymap_mig_pad +1 keymap_mig
+keyboards/polykybd/split42/keymaps/default/keymap.c	d63f7a5a0d5ffa64e1bfa6539bf6dc18dc13f50a	335	split42 VARIANT DATA ONLY. All shared keymap behaviour lives in
+keyboards/polykybd/split42/mcuconf.h	448fd8f3110adaa803ea1a8da9926bbeadb07f14	120	Unless required by applicable law or agreed to in writing, software
+keyboards/polykybd/split42/split42.c	8cbc62b5c83d61453a511035f84f180b14926dc0	129	key_display[] maps matrix slot LAYOUT_TO_INDEX(r,c) = r*MATRIX_COLS + c = r*6 + c
+keyboards/polykybd/split42/split42.h	5c77de30bff40edacf6b14b65d24c5648cc31604	106	(at your option) any later version.
+keyboards/polykybd/split42/status_oled.c	39a9301ab7ced4d631e27ae0d75ee00fa5227c6e	274	_Nano_ 10px carries BOTH the portrait body text (language code) and the layout
+keyboards/polykybd/split42/status_oled.h	21a5dfbfb4898ffc141b32d9e938895dc9b15f9e	7	
+keyboards/polykybd/split72/config.h	63b0ff067a40edf843e2af6a6cd72d7c117dcb15	329	(at your option) any later version.
+keyboards/polykybd/split72/halconf.h	07b45488558c7e44ecd4f07cfda181845d29de05	53	(at your option) any later version.
+keyboards/polykybd/split72/keymaps/default/config.h	1359da2b20c4af32791bd081bc43b4e06e60fc3e	33	+39 latin_ex_wide +1 fmt +20 latin_assign, then +18/+9/+1 for the punctuation targets, +1 glyph_size +1 keymap_layers_fmt +1 idle_style_fmt +1 idle_timeout +1 glyph_place +2 tapping_term/flow_tap_term +1 emj_search_mode +1 tail_fmt +1 auto_shift +1 tail2_fmt +1 keymap_mig_pad +1 keymap_mig
+keyboards/polykybd/split72/keymaps/default/keymap.c	e522178832820b7b9a721e62e90d305fab991ad4	512	split72 VARIANT DATA ONLY. All shared keymap behaviour lives in
+keyboards/polykybd/split72/mcuconf.h	448fd8f3110adaa803ea1a8da9926bbeadb07f14	120	Unless required by applicable law or agreed to in writing, software
+keyboards/polykybd/split72/split72.c	ab3685d00f980e32eb858f8bb2fecfac30caefc2	113	
+keyboards/polykybd/split72/split72.h	94b6954a4803c9318e5c0d1b35e29e593cd536e6	112	(at your option) any later version.
+keyboards/polykybd/split72/status_oled.c	682f084e0376b45ee41ecbca232bd0d4f4ae74c4	724	_Mid_ (19px) utility font: defined in util_font.h, whose definitions are owned by
+keyboards/polykybd/split72/status_oled.h	21a5dfbfb4898ffc141b32d9e938895dc9b15f9e	7	
+modules/polykybd/polymod_cirque_gestures/polymod_cirque_gesture_fsm.c	b2b073c15d0a9807167ba9d46efdfdd6204a4f22	320	Cirque Pinnacle gesture decision — pure. See polymod_cirque_gesture_fsm.h for why.
+modules/polykybd/polymod_cirque_gestures/polymod_cirque_gesture_fsm.h	b1ca168a4a8640d8378afd1bfbf5cf7a97b5a0a1	303	Cirque Pinnacle gesture decision — PURE (community module polymod_cirque_gestures).
+modules/polykybd/polymod_cirque_gestures/polymod_cirque_gestures.c	ba27bef89559763b262d326f9993495a548c13cf	153	Cirque Pinnacle gesture layer — the ADAPTER (community module polymod_cirque_gestures).
+modules/polykybd/polymod_cirque_gestures/polymod_cirque_gestures.h	31a3615c690722613a77771b56e999b6160e0b8b	54	Cirque Pinnacle gesture layer — absolute mode only (community module
+modules/polykybd/polymod_cirque_gestures/tests/cirque_gesture_tests.cpp	fdbf72e86d98975d8a19980899e5e013b6803cae	793	Cirque gesture decision tests.
+modules/polykybd/polymod_core1/polymod_core1.c	5891300804a4b8d5ef7b1d963ccf9a7341138718	173	time_us_64 (bounded launch deadline)
+modules/polykybd/polymod_core1/polymod_core1.h	9e5308935532c450d4298acdd269b7136f448221	46	
+modules/polykybd/polymod_core1/polymod_core1_fifo.h	eddb71f27f3fa92179cad4baa3a2083f4b12a26d	50	
+modules/polykybd/polymod_core1/polymod_core1_irq.h	daa312946d26bb1946034d2cdd7d44b7c7f431e2	22	
+modules/polykybd/polymod_core1/polymod_core1_owner.c	0d11cf8c1b44d76e68008097a62002af4242bd5d	192	core1 ownership logic. Hardware access goes through the core1_hw_* seam in
+modules/polykybd/polymod_core1/polymod_core1_owner.h	20b5c16c578db13691d89699a046442d8ea4dc44	78	The one owner of core1 at runtime.
+modules/polykybd/polymod_core1/polymod_core1_owner_hw.c	ca0a5868100c2fafdbbb692c48a9d6d0af02256e	52	RP2040 + ChibiOS implementation of the polymod_core1_owner hardware seam.
+modules/polykybd/polymod_core1/tests/core1_owner_tests.cpp	b72acb8c2ccc2beedc462a7a073fab71327a0f10	338	core1_owner holds the rule every core1 bug of 2026-10-07 broke: core1 leaves
+modules/polykybd/polymod_crc32/polymod_crc32.c	8cdb208459714a1e0a40af47081c66fa272ee242	34	
+modules/polykybd/polymod_crc32/polymod_crc32.h	ee7567f7a157966ff779f2e9b275d3e4527a5d8c	13	
+modules/polykybd/polymod_crc32/tests/crc32_tests.cpp	e0cd715ec642aa9dde58cef84175234d5d6d48c4	68	crc32_large() is the one CRC every staged artifact is checked with (the firmware
+modules/polykybd/polymod_ltr559/polymod_ltr559.c	babcb23ee297398158141f9819e5901bdefdcde0	323	LTR-559 ambient-light + proximity driver — see polymod_ltr559.h for the
+modules/polykybd/polymod_ltr559/polymod_ltr559.h	f7680271ffc4b6132840501ddd1267d4f39c3017	86	LTR-559 ambient-light + proximity sensor (Pimoroni breakout, I2C 0x23).
+modules/polykybd/polymod_ltr559/tests/ltr559_mock_i2c.cpp	72011fc4278ad4cc7bd04ad0bbe0112c33506eb2	102	
+modules/polykybd/polymod_ltr559/tests/ltr559_tests.cpp	9e17bec26404b8492cefe86740097a14096c088b	333	Unit tests for the polymod_ltr559 driver. These drive the REAL driver against
+modules/polykybd/polymod_monocypher/monocypher-ed25519.c	1dbcfbb3f118d5343ad8b045e401ba2b4a4311bd	500	Monocypher version 4.0.2
+modules/polykybd/polymod_monocypher/monocypher-ed25519.h	1e6d705da70f4c53a54ecc36eb74a72f486e7957	140	Monocypher version 4.0.2
+modules/polykybd/polymod_monocypher/monocypher.c	d3930fb84cf417b3ef4d6191d841c5fec594f83d	2956	Monocypher version 4.0.2
+modules/polykybd/polymod_monocypher/monocypher.h	765a07ff3f3f0b7ef418fb9f5114003efb58b41e	321	Monocypher version 4.0.2
+modules/polykybd/polymod_monocypher/tests/monocypher_tests.cpp	6e279a5f5f0746b5c6b5165dc672db6c1dcf3ec7	109	Known-answer tests for the vendored Monocypher build — the Ed25519 check that
+modules/polykybd/polymod_oled_i2c_diag/polymod_oled_i2c_diag_hw.c	85afe63fc98dcff5465c47cea45f1587c3efa005	122	Status-OLED I2C writes with a diagnosis attached (community module
+modules/polykybd/polymod_oled_i2c_diag/polymod_oled_i2c_diag_log.c	a47ceb9a57abd1a15d395cda65fa335ea4d0c26c	138	
+modules/polykybd/polymod_oled_i2c_diag/polymod_oled_i2c_diag_log.h	20dfe57960d6354e62dd14e02a63db147aa36898	96	Pure bookkeeping + console wording for status-OLED I2C write failures.
+modules/polykybd/polymod_oled_i2c_diag/tests/oled_i2c_diag_tests.cpp	127d94d1e7b3bc1f13a83d4011dd130c47b608f7	196	
+modules/polykybd/polymod_os_actions/polymod_os_actions.c	135a25cc275120bb715d6e91eb7673eed39854de	89	The standalone googletest harness has no quantum.h; the shim declares the five
+modules/polykybd/polymod_os_actions/polymod_os_actions.h	f0fc78acc022674e37ca2e53b6a916f9a3a1d279	54	OS-semantic action keys: a single keycode that emits the correct key chord for
+modules/polykybd/polymod_os_actions/tests/os_actions_test_shim.h	490204225f077f0f047ec01fef8f645dc75e589d	56	Stand-in for quantum.h in the standalone googletest build (OS_ACTIONS_UNIT_TEST):
+modules/polykybd/polymod_os_actions/tests/os_actions_tests.cpp	38dbb433c5382dde66a6986346ff77b1acea1013	195	Drives the REAL emitter against a recorded mock of the five quantum
+modules/polykybd/polymod_prc/polymod_prc.c	797d808691df3980eac5a4b6687801131f90c7e7	89	Decoder for PRC-coded 1-bit images. See polymod_prc.h; the reference encoder
+modules/polykybd/polymod_prc/polymod_prc.h	9930c9951bec11fb5537a9b7322842f8cb5d5d19	62	PRC: a decoder for 1-bit images, coded with a fixed probability table.
+modules/polykybd/polymod_prc/prc_table_v1.h	19cafe77b701a6950f2310fec3d5389b520c50d5	84	GENERATED by PolyKybdHost tools/train_prc_table.py -- do not edit.
+modules/polykybd/polymod_prc/tests/prc_long_vector.h	d6257b74faa08cedb725c0f188dfe4b37620b93f	76	GENERATED with tools/prc_tool.py -- do not edit. A 72x40 frame of random pixels
+modules/polykybd/polymod_prc/tests/prc_tests.cpp	be3bab16d36870fe0c89a6732685c7affc6d301f	129	Tests for polymod_prc.c — the PRC image decoder.
+modules/polykybd/polymod_prc/tests/prc_vectors.h	4a3e40761224aa894365ad2a40391ba08e5463ca	57	GENERATED by PolyKybdHost tools/gen_prc_vectors.py -- do not edit.
+modules/polykybd/polymod_rle/polymod_rle.c	91c064e4d457485473c0e0039d8b5d334c0591a2	56	
+modules/polykybd/polymod_rle/polymod_rle.h	04d1c4ca56733fe81166ac490171351d472930a1	38	Bit-level run-length encoding used by the PolyKybd firmware to ship

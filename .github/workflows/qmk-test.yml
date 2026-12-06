@@ -315,6 +315,10 @@ jobs:
       - name: Locate station directory
         id: ctnd
         run: |
+          # The rig keeps /tmp between jobs. Clear the files the failure steps
+          # read before anything here can fail, so they never show the log of
+          # an earlier job.
+          rm -f /tmp/hil-test.log /tmp/hil-diagnostics.md
           # Use CTND_DIR env var if set; otherwise find the first candidate
           # that actually has a venv (directory existing is not enough).
           dir="${CTND_DIR:-}"
@@ -354,9 +358,6 @@ jobs:
         # checkout does not have station/ci_sync.py yet: the sync without the
         # lock brings it, and the next job uses it.
         run: |
-          # The rig keeps /tmp between jobs: a failed sync must not leave the
-          # log of an earlier job for the diagnostics step below.
-          rm -f /tmp/hil-test.log
           dir="${{ steps.ctnd.outputs.dir }}"
           if [ -f "$dir/station/ci_sync.py" ]; then
             cd "$dir"
@@ -545,6 +546,10 @@ jobs:
       - name: Locate station directory
         id: ctnd
         run: |
+          # The rig keeps /tmp between jobs. Clear the files the upload and
+          # comment steps read before anything here can fail, so they never
+          # show the report or log of an earlier job.
+          rm -f /tmp/perf-report.json /tmp/perf-report.md /tmp/perf-run.log
           dir="${CTND_DIR:-}"
           if [ -z "$dir" ]; then
             for candidate in /opt/polykybd-ctnd "$HOME/polykybd-ctnd"; do
@@ -576,9 +581,6 @@ jobs:
         # lock brings it, and the next job uses it.
         run: |
           dir="${{ steps.ctnd.outputs.dir }}"
-          # The rig keeps /tmp between jobs: a failed sync must not leave the
-          # report or log of an earlier job for the upload and comment steps below.
-          rm -f /tmp/perf-report.json /tmp/perf-report.md /tmp/perf-run.log
           if [ -f "$dir/station/ci_sync.py" ]; then
             cd "$dir"
             # This job's limit is 15 min: wait 10 min for the lock, so the job

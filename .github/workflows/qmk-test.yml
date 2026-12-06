@@ -354,6 +354,9 @@ jobs:
         # checkout does not have station/ci_sync.py yet: the sync without the
         # lock brings it, and the next job uses it.
         run: |
+          # The rig keeps /tmp between jobs: a failed sync must not leave the
+          # log of an earlier job for the diagnostics step below.
+          rm -f /tmp/hil-test.log
           dir="${{ steps.ctnd.outputs.dir }}"
           if [ -f "$dir/station/ci_sync.py" ]; then
             cd "$dir"
@@ -573,6 +576,9 @@ jobs:
         # lock brings it, and the next job uses it.
         run: |
           dir="${{ steps.ctnd.outputs.dir }}"
+          # The rig keeps /tmp between jobs: a failed sync must not leave the
+          # report of an earlier job for the upload and comment steps below.
+          rm -f /tmp/perf-report.json /tmp/perf-report.md
           if [ -f "$dir/station/ci_sync.py" ]; then
             cd "$dir"
             # This job's limit is 15 min: wait 10 min for the lock, so the job

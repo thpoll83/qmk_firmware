@@ -577,8 +577,8 @@ jobs:
         run: |
           dir="${{ steps.ctnd.outputs.dir }}"
           # The rig keeps /tmp between jobs: a failed sync must not leave the
-          # report of an earlier job for the upload and comment steps below.
-          rm -f /tmp/perf-report.json /tmp/perf-report.md
+          # report or log of an earlier job for the upload and comment steps below.
+          rm -f /tmp/perf-report.json /tmp/perf-report.md /tmp/perf-run.log
           if [ -f "$dir/station/ci_sync.py" ]; then
             cd "$dir"
             # This job's limit is 15 min: wait 10 min for the lock, so the job

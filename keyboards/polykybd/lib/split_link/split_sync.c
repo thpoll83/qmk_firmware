@@ -33,6 +33,10 @@
 #include "features/anim/startup_anim.h"
 #include "side.h"
 #include "bridge_helper.h"   // is_usb_host_side()
+#include "base/keymap_relay.h" // the host answer and the resend of a relayed keymap write
+#include "lib/drivers/fw_staging.h" // fw_staging_fw_up_active(): no keymap resend during a transfer
+#include "split_util.h"      // is_transport_connected()
+#include "transactions.h"    // USER_SYNC_DYNAMIC_KEYMAP_DATA
 #ifdef POLYKYBD_DOOM
 #include "doom/doom_arena.h"
 #include "doom/doom_mirror.h"
@@ -450,6 +454,73 @@ void dynamic_keymap_reset_poly(void) {
     poly_macro_reset_all();   // bodies AND labels — a stale label on a cleared macro
                              // is worse than no label, it names something that is gone
     poly_fl_row_cache_invalidate();
+}
+
+// ── Keymap writes relayed to the slave (base/keymap_relay.h) ────────────────
+// The stored keymap in bytes: the range dynamic_keymap_set_buffer_poly() accepts.
+#define POLY_KEYMAP_STORED_BYTES (DYNAMIC_KEYMAP_UPDATE_MAX_LAYER_COUNT * MATRIX_ROWS * MATRIX_COLS * 2)
+// The data bytes of one id_dynamic_keymap_set_buffer frame: the report without the
+// command, the offset (2) and the size. The slave's handler accepts the same count.
+#define POLY_KEYMAP_RESYNC_CHUNK (RAW_EPSIZE - 4)
+// Wait after a resend frame that was not acknowledged. Not a new value: it is the
+// 1 s the master waits between its other housekeeping retries to the slave
+// (SLAVE_VERSIONS_RETRY_MS in split_fw_up.c).
+#define POLY_KEYMAP_RESYNC_RETRY_MS 1000u
+// Tries per resend frame, as the other housekeeping relays use (display_sync.c).
+#define POLY_KEYMAP_RESYNC_TRIES 3
+_Static_assert(POLY_KEYMAP_STORED_BYTES <= UINT16_MAX, "the resend cursor is a uint16_t");
+_Static_assert(POLY_KEYMAP_RESYNC_CHUNK > 0 && POLY_KEYMAP_RESYNC_CHUNK <= UINT8_MAX,
+               "the set_buffer size field is one byte");
+
+static keymap_resync_t s_keymap_resync;
+static uint32_t        s_keymap_resync_wait_from;
+static bool            s_keymap_resync_waiting;
+
+bool keymap_relay_report(const uint8_t *report, uint8_t report_len) {
+    dynamic_keymap_sync_t sync_data;
+    if (report_len > sizeof(sync_data.commands)) report_len = sizeof(sync_data.commands);
+    memcpy(&sync_data.commands, report, report_len);
+    const uint8_t ack = send_to_bridge(USER_SYNC_DYNAMIC_KEYMAP_DATA, (void *)&sync_data,
+                                       (uint8_t)(sizeof(sync_data.crc32) + report_len), 10);
+    const keymap_relay_verdict_t verdict = keymap_relay_classify(ack, is_transport_connected());
+    if (keymap_relay_needs_resync(verdict)) {
+        keymap_resync_mark(&s_keymap_resync);
+        s_keymap_resync_waiting = false;
+        uprintf("Keymap relay: not acknowledged (ack 0x%02x, link %s); the stored keymap is resent\n",
+                ack, verdict == KEYMAP_RELAY_FAILED ? "up" : "down");
+    }
+    return keymap_relay_host_ok(verdict);
+}
+
+void keymap_relay_tick(void) {
+    uint16_t offset = 0;
+    uint8_t  size   = 0;
+    if (!keymap_resync_next(&s_keymap_resync, POLY_KEYMAP_STORED_BYTES, POLY_KEYMAP_RESYNC_CHUNK, &offset, &size)) return;
+    // Not during a firmware or font-pack transfer: the link carries its chunks, and
+    // an EEPROM write on either half can stall them (fw_staging_fw_up_active()).
+    if (!is_transport_connected() || fw_staging_fw_up_active()) return;
+    if (s_keymap_resync_waiting && timer_elapsed32(s_keymap_resync_wait_from) < POLY_KEYMAP_RESYNC_RETRY_MS) return;
+    s_keymap_resync_waiting = false;
+
+    dynamic_keymap_sync_t msg;
+    memset(&msg, 0, sizeof(msg));
+    msg.commands[0] = id_dynamic_keymap_set_buffer;
+    msg.commands[1] = (uint8_t)(offset >> 8);
+    msg.commands[2] = (uint8_t)(offset & 0xFFu);
+    msg.commands[3] = size;
+    // The same address dynamic_keymap_set_buffer_poly() writes.
+    eeprom_read_block(&msg.commands[4], (const void *)(POLY_EEPROM_CONFIG_END + offset), size);
+    const uint8_t ack = send_to_bridge(USER_SYNC_DYNAMIC_KEYMAP_DATA, &msg,
+                                       (uint8_t)(sizeof(msg.crc32) + 4u + size), POLY_KEYMAP_RESYNC_TRIES);
+    if (!sync_succeeded(ack)) {
+        s_keymap_resync_waiting   = true;
+        s_keymap_resync_wait_from = timer_read32();
+        return;
+    }
+    keymap_resync_acked(&s_keymap_resync, size, POLY_KEYMAP_STORED_BYTES);
+    if (!s_keymap_resync.stale) {
+        uprintf("Keymap relay: the slave has the stored keymap again\n");
+    }
 }
 
 // A keymap reset the master asked for, waiting for the main thread. Written by the

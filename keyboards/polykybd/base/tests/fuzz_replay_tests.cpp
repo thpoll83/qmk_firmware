@@ -49,6 +49,7 @@ const Target kTargets[] = {
     {"ai_events", poly_fuzz_ai_events, 3},
     {"combo_store", poly_fuzz_combo_store, 3},
     {"map_codec", poly_fuzz_map_codec, 5},
+    {"fw_staging", poly_fuzz_fw_staging, 8},
 };
 
 // make test runs from the repository root.

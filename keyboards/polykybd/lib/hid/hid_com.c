@@ -340,9 +340,14 @@ bool legacy_command_kb(uint8_t *data, uint8_t length) {
         default:
             return false;
     }
-    dynamic_keymap_sync_t sync_data;
-    memcpy(&sync_data.commands, data, data_len);
-    send_to_bridge(USER_SYNC_DYNAMIC_KEYMAP_DATA, (void*)&sync_data, sizeof(sync_data.crc32)+data_len, 10);
+    // The slave stores its own copy of the keymap and draws its legends from it. When
+    // the split link is up and the slave did not acknowledge the write, the answer is
+    // id_unhandled (0xFF in data[0]), the failure answer of these commands: the host
+    // sees an error and can send the write again. This half has stored the write, and
+    // keymap_relay_tick() resends the stored keymap to the slave.
+    if (!keymap_relay_report(data, data_len)) {
+        *command_id = id_unhandled;
+    }
     request_disp_refresh();
     raw_hid_send(data, length);
     return true;

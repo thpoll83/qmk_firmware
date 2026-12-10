@@ -316,7 +316,7 @@ enum {
 #define LANG_FLAG_PER_COUNTRY_VERSION 6u
 
 // A user slot shows the flag of the built-in it overrides, or of a built-in from its
-// country (user_lang.c); with neither, a code point no font has, so no flag is drawn.
+// country (user_lang.c); with neither, render_lang_flag_key draws an outline flag.
 #define LANG_FLAG_NONE 0xFFu
 
 static uint8_t lang_flag_glyph(uint8_t idx) {
@@ -332,7 +332,32 @@ static uint8_t lang_flag_glyph(uint8_t idx) {
                : (idx == LANG_JAUS ? (uint8_t)LANG_JAJP : idx);
 }
 
+// The box a flag glyph fills on the keycap (columns 2..54 of the 57 px glyph drawn at
+// FLAG_LEFT_X, rows clipped to the panel). A user slot with no flag draws this box as
+// an outline with the slot number (1..3) in it.
+#define FLAG_BOX_X  BUFFER_X
+#define FLAG_BOX_W  53
+
+static void render_slot_flag(uint8_t slot) {
+    kdisp_fill_rect(FLAG_BOX_X, 0, FLAG_BOX_W, 1);
+    kdisp_fill_rect(FLAG_BOX_X, SCREEN_HEIGHT - 1, FLAG_BOX_W, 1);
+    kdisp_fill_rect(FLAG_BOX_X, 0, 1, SCREEN_HEIGHT);
+    kdisp_fill_rect(FLAG_BOX_X + FLAG_BOX_W - 1, 0, 1, SCREEN_HEIGHT);
+    const uint32_t digit[2] = { (uint32_t)('1' + slot), 0 };
+    int8_t xmin, xmax, ymin, ymax;
+    kdisp_gfx_text_bbox(mid_fonts, 1, digit, &xmin, &xmax, &ymin, &ymax);
+    kdisp_write_gfx_text(mid_fonts, 1,
+                         (int8_t)(FLAG_BOX_X + (FLAG_BOX_W - (xmax - xmin + 1)) / 2 - xmin),
+                         (int8_t)((SCREEN_HEIGHT - (ymax - ymin + 1)) / 2 - ymin), digit);
+}
+
 void render_lang_flag_key(uint8_t idx, const uint32_t* label, uint8_t current_lang) {
+    if (user_lang_is_slot(idx) && lang_flag_glyph(idx) == LANG_FLAG_NONE) {
+        render_slot_flag((uint8_t)(idx - USER_LANG_FIRST));
+        kdisp_write_gfx_vtext(&NotoSans_Regular_Nano_10px7b, LABEL_COL_X, label,
+                              lang_resolve(idx) == current_lang);
+        return;
+    }
     const uint32_t flag_cp = FLAG_CP_BASE + lang_flag_glyph(idx);
     const GFXfont* flag_font = NULL;
     const GFXglyph* g = kdisp_gfx_glyph_font(g_all_fonts, g_all_font_count,

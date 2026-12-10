@@ -20,8 +20,9 @@ language-number rules in `keys_com/user_lang.h`. The DOOM monolith leaves them o
 ## New code or override
 
 - **New code**: no built-in language may have the code. The slot is appended to the
-  cmd 27 list. It shows the flag of a built-in from the same country, or the code
-  text when there is none. It has no IME family and uses en-US legend offsets.
+  cmd 27 list. It shows the flag of a built-in from the same country. With none, the
+  key shows an outline flag (53x40, the box a flag glyph fills) with the slot number
+  1..3 in it and the code beside it, also without a font pack. It has no IME family and uses en-US legend offsets.
 - **Override** (begin flag bit 0): a built-in language must have the code. While the
   slot is filled it replaces that language: cmd 9 with the code selects the slot, the
   language layer's key for the built-in selects the slot, and the cycle key skips the

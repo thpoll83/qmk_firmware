@@ -234,7 +234,7 @@ uint8_t user_lang_list_pairs(uint8_t out[ULANG_SLOTS * 2]) {
 #define CHECK_FIRST_MS     4000u
 #define CHECK_PERIOD_MS    60000u
 #define CHECK_RETRY_MS     2000u
-#define CHECK_AFTER_TRIES  50u     // CHECK refusals after a copy before it starts over
+#define CHECK_AFTER_TRIES  50u     // refused DATA or CHECK messages before the copy starts over
 
 _Static_assert(ULANG_PAGE_BYTES % COPY_CHUNK == 0, "a page is whole copy chunks");
 _Static_assert(sizeof(uint32_t) + 5u + COPY_CHUNK <= sizeof(((dynamic_keymap_sync_t*)0)->commands) + sizeof(uint32_t),
@@ -320,7 +320,14 @@ static void master_copy_pass(void) {
             b[1] = (uint8_t)off;
             b[2] = (uint8_t)len;
             memcpy(&b[3], sector_xip(slot) + off, len);
-            if (!sync_succeeded(send_msg(POLY_KEYMAP_OP_ULANG_DATA, slot, b, (uint8_t)(3u + len)))) return;
+            if (!sync_succeeded(send_msg(POLY_KEYMAP_OP_ULANG_DATA, slot, b, (uint8_t)(3u + len)))) {
+                if (++s_copy_tries >= CHECK_AFTER_TRIES) {   // the other half lost the copy
+                    uprintf("User language %u: the other half refused a chunk; sending it again.\n", (unsigned)slot);
+                    copy_start(slot);
+                }
+                return;
+            }
+            s_copy_tries = 0;
             s_copy_step++;
         }
         return;
@@ -380,13 +387,21 @@ bool user_lang_slave_msg(uint8_t op, const uint8_t* p, uint8_t len) {
             if (s_rx_state != RX_IDLE && s_rx_state != RX_READY) return false;
             set_valid(slot, false);           // before its sector is erased
             s_rx_slot  = slot;
+            s_rx_len   = 0;                   // no chunk taken yet
             s_rx_state = op == POLY_KEYMAP_OP_ULANG_BEGIN ? RX_ERASE : RX_CLEAR;
             return true;
         case POLY_KEYMAP_OP_ULANG_DATA: {
-            if (len < 4u || s_rx_state != RX_READY || slot != s_rx_slot) return false;
+            if (len < 4u || slot != s_rx_slot) return false;
             const uint16_t off = (uint16_t)((p[1] << 8) | p[2]);
             const uint8_t  n   = p[3];
             if (n == 0u || n > COPY_CHUNK || n > len - 4u) return false;
+            // The master sends a chunk again when its ack was lost. The chunk taken last
+            // is acked again without a second write, also after page 0 ended the copy.
+            if ((s_rx_state == RX_PROGRAM || s_rx_state == RX_READY || s_rx_state == RX_IDLE) && s_rx_len != 0u
+                && off == s_rx_off && n == s_rx_len && memcmp(s_rx_buf, &p[4], n) == 0) {
+                return true;
+            }
+            if (s_rx_state != RX_READY) return false;
             if (off + n > ULANG_IMAGE_PAGES * ULANG_PAGE_BYTES || off % ULANG_PAGE_BYTES + n > ULANG_PAGE_BYTES) {
                 return false;
             }

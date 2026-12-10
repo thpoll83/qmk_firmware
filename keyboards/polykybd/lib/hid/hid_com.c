@@ -2314,7 +2314,7 @@ static void hid_cmd_51(uint8_t *data, uint8_t length, const poly_layer_t *local_
         const uint8_t op   = hid_payload_avail(length, 2) > 0 ? data[2] : 0xFFu;
         const uint8_t slot = hid_payload_avail(length, 3) > 0 ? data[3] : 0xFFu;
         uint8_t status = ULANG_ERR_SLOT;
-        uint8_t reply[57];
+        uint8_t reply[3 + 56];   // the read reply: offset, length, up to 56 bytes
         uint8_t reply_len = 0;
         memset(reply, 0, sizeof(reply));
 #ifdef POLY_USER_LANG

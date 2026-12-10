@@ -24,6 +24,7 @@
 #include "base/ime_key_plan.h"              // ime_key_stand_in()
 #include "features/hints/os_hints.h"        // os_hint_for_keycode()
 #include "lang/lang_lut.h"                  // translate_keycode(), LANG_*
+#include "keys_com/user_lang.h"             // user language slots: flags, lang_resolve()
 
 // The resident label fonts, defined by the font headers that poly_keymap.c includes.
 extern const GFXfont NotoSans_Regular_Nano_10px7b;
@@ -314,7 +315,15 @@ enum {
 // FLAG_ALIAS in gen-lang-fonts.sh files it under JP, its home country.)
 #define LANG_FLAG_PER_COUNTRY_VERSION 6u
 
+// A user slot shows the flag of the built-in it overrides, or of a built-in from its
+// country (user_lang.c); with neither, a code point no font has, so no flag is drawn.
+#define LANG_FLAG_NONE 0xFFu
+
 static uint8_t lang_flag_glyph(uint8_t idx) {
+    if (user_lang_is_slot(idx)) {
+        idx = user_lang_flag_lang(idx);
+        if (idx == 0xFF) return LANG_FLAG_NONE;
+    }
     if (idx >= NUM_LANG) {
         return 0;
     }
@@ -352,7 +361,7 @@ void render_lang_flag_key(uint8_t idx, const uint32_t* label, uint8_t current_la
                              flag_cp, 1);   // flags: tight 1px courtyard
         // Language code: vertical, up the right side; inverted bar when selected.
         kdisp_write_gfx_vtext(&NotoSans_Regular_Nano_10px7b, LABEL_COL_X, label,
-                              current_lang == idx);
+                              lang_resolve(idx) == current_lang);
     } else {
         // No font pack flashed: the flag glyphs are pack-only. Show the "ll-CC"
         // code on one centred line in the mid (10px) utility font — readable, and
@@ -363,7 +372,7 @@ void render_lang_flag_key(uint8_t idx, const uint32_t* label, uint8_t current_la
         int8_t w    = (int8_t)(hi - lo);
         int8_t left = (int8_t)(BUFFER_X + (SCREEN_WIDTH - w) / 2);
         kdisp_write_gfx_text(mid_fonts, 1, (int8_t)(left - lo), 24, label);
-        if (current_lang == idx) {
+        if (lang_resolve(idx) == current_lang) {
             kdisp_fill_rect(left, 28, w, 2);   // underline = active language
         }
     }

@@ -660,6 +660,24 @@ reading before you change either one.
     padding, so a host that sends these pairs to it gets no image, not a wrong one.
     The host still sends them only from v40.
 
+  **v41** adds **user language slots** (cmd `51`, `keys_com/user_lang.c`): three keycap
+  languages the host defines at run time. Detail: `docs/features/user-languages.md`.
+  - Ops: 0 info, 1 begin, 2 data, 3 commit, 4 clear, 5 read. The reply has the status
+    (`ULANG_OK` or a `ULANG_ERR_*` reason, `base/user_lang_store.h`) in `data[3]` and
+    the slot in `data[4]`.
+  - Slot `s` is language number `NUM_LANG + s` (161..163). A slot with a new code is
+    appended to the cmd `27` list; a slot that overrides a built-in has that
+    language's code, adds no entry, and takes its place in cmd `9` and on the
+    language layer.
+  - Each slot is one 4 KB flash sector (`FW_USER_LANG_OFFSET`, below the combo store),
+    so `FW_UP_MAX_SIZE` shrank 0x1F3000 -> 0x1F0000.
+  - The copy to the other half runs in housekeeping, not in the commit; info bit 3
+    reports when it matches.
+  - cmd `27` is now built at run time from a generated pair table; the built-in part of
+    the stream is byte-identical to the v40 literals.
+  - Compatibility: a v40 or older keyboard NACKs cmd `51` as unknown, and its cmd `27`
+    list has no slot entries. The DOOM monolith answers info with flags 0.
+
 ## HID protocol (host → firmware)
 - 64-byte raw HID reports; byte 0 = Report ID, byte 1 = Command ID, byte 2+ = payload
 - All responses are prefixed `"P\xNN."` (ACK) or `"P\xNN!"` (NACK)

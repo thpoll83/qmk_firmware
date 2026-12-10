@@ -65,6 +65,7 @@
 #include "poly_macro_record.h"
 #include "lang/lang_lut.h"
 #include "poly_combos.h"
+#include "user_lang.h"           // user language slots (cmd 51): codes, IME family, housekeeping
 #include "keycode_helper.h"
 #include "latin_picker.h"         // the Intl latin-variation picker and remap
 #include "poly_keymap_internal.h"  // helpers shared with the files split out of this one
@@ -480,6 +481,9 @@ void housekeeping_task_user(void) {
         split_sync_drain_keymap_reset();
         // Combos / tap dances the master sent: this half's flash write (cmd 48).
         poly_combos_drain_pending();
+        // User language slots (cmd 51): the other half's flash writes, the master's
+        // copy to it and its periodic check.
+        user_lang_tick();
         // Eden, the chapter 1 tutorial, or the normal sync and render.
         housekeeping_display_tick();
         // The host tutorial (cmd 49): a staged report on the slave, the relay, the
@@ -559,6 +563,7 @@ layer_state_t get_function_layer(layer_state_t def_layer) {
 // to_static_text() below, so route through it rather than keeping a second copy —
 // the status OLED needs the same string the language layer prints under each flag.
 const uint32_t* poly_lang_code(uint8_t lang) {
+    if(user_lang_is_slot(lang)) return user_lang_code_text(lang);   // U"" for an empty slot
     if(lang >= NUM_LANG) return U"";
     const led_t none = {0};
     return to_static_text(kcl_for_lang(lang), none);
@@ -1603,6 +1608,9 @@ void kdisp_idle(uint8_t contrast) {
 // KC_IME's language family. ime_key_record() in record.c calls it. It stays in this
 // file because PolyKybdHost parses it here.
 uint8_t poly_ime_family(uint8_t lang) {
+    // A user slot behaves like the built-in it overrides; one with a new code has no
+    // family (the default below).
+    if (user_lang_is_slot(lang)) lang = user_lang_base(lang);
     switch (lang) {
         case LANG_KOKR: return IME_FAMILY_KOREAN;
         // ja-JP assumes the JIS OS layout, whose Caps key is 英数; ja-US, the same

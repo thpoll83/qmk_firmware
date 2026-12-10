@@ -321,6 +321,11 @@ else
     $(eval TAP_DANCE_ENABLE := yes)
     OPT_DEFS += -DPOLY_RUNTIME_COMBOS
     SRC += keys_com/poly_combos.c
+    # User language slots (HID cmd 51, keys_com/user_lang.c): same reasoning, ~350 B of
+    # RAM per half (a 256 B page buffer and the slot headers). The monolith NACKs every
+    # op but info, which reports no slots.
+    OPT_DEFS += -DPOLY_USER_LANG
+    SRC += keys_com/user_lang.c
     # The host tutorial (HID cmd 49, features/anim/host_tutorial.c): same reasoning, ~180 B of
     # RAM per half. The monolith NACKs cmd 49 as an unknown command, and the host then
     # runs a tutorial with the focus ring only.

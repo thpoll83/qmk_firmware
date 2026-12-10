@@ -8,6 +8,7 @@
 #include "lang/named_glyphs.h"
 #include "base/update.h"
 #include "lib/drivers/disp_array.h"
+#include "user_lang.h"
 
 // ── Region grouping ───────────────────────────────────────────────────────────
 //
@@ -133,7 +134,9 @@ const uint32_t* lang_region_label(uint8_t region) {
 int16_t lang_index_for_keycode(uint16_t keycode) {
     if (keycode >= KC_LANG_MRU_BASE && keycode < KC_LANG_MRU_BASE + MRU_CAP) {
         uint8_t lang = mru_lang_get((uint8_t)(keycode - KC_LANG_MRU_BASE));
-        return (lang == MRU_LANG_EMPTY) ? -1 : (int16_t)lang;
+        // A recent user slot that has since been cleared shows as an empty recent.
+        if (lang == MRU_LANG_EMPTY || (user_lang_is_slot(lang) && !user_lang_filled(lang))) return -1;
+        return (int16_t)lang;
     }
     if (keycode >= KC_LANG_SLOT_BASE && keycode < KC_LANG_SLOT_BASE + LANG_SLOTS_PER_PAGE) {
         uint8_t  slot  = (uint8_t)(keycode - KC_LANG_SLOT_BASE);

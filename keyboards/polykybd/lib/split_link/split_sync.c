@@ -23,6 +23,7 @@
 #include "keys_com/poly_keymap.h"   // poly_fl_row_cache_invalidate()
 #include "keys_com/poly_macro.h"
 #include "keys_com/poly_combos.h"   // cmd 48 records bridged to this half (v33)
+#include "keys_com/user_lang.h"     // cmd 51 user language slots copied to this half (v41)
 #include "base/com.h"
 #include "lib/drivers/disp_array.h"
 #include "base/update.h"
@@ -612,6 +613,16 @@ void user_sync_dynamic_keymap_data_handler(uint8_t in_len, const void* in_data, 
                     if (in_len < sizeof(uint32_t) + 1 + sizeof(uint32_t)) { refused = true; break; }
                     refused = !poly_combos_slave_check((uint32_t)command_data[0] | ((uint32_t)command_data[1] << 8) |
                                                        ((uint32_t)command_data[2] << 16) | ((uint32_t)command_data[3] << 24));
+                    break;
+                case POLY_KEYMAP_OP_ULANG_BEGIN:
+                case POLY_KEYMAP_OP_ULANG_DATA:
+                case POLY_KEYMAP_OP_ULANG_CHECK:
+                case POLY_KEYMAP_OP_ULANG_CLEAR:
+                    // Stored here, written to flash in user_lang_tick(). The length is
+                    // the frame's own (the CRC does not pin it); user_lang_slave_msg()
+                    // checks every field against it.
+                    refused = !user_lang_slave_msg(data->commands[0], command_data,
+                                                   (uint8_t)(in_len - sizeof(uint32_t) - 1u));
                     break;
                 case id_custom_save: //handle the same way
                 case 'P':

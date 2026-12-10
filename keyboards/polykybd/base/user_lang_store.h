@@ -1,0 +1,140 @@
+// Copyright 2026 Thomas Pollak
+// SPDX-License-Identifier: GPL-2.0-or-later
+//
+// User language slots (HID cmd 51, protocol v41): the stored format and its
+// validation. Header-only and pure (no QMK headers), so it is unit-tested on the
+// host (make test:polykybd_user_lang_store). The flash sectors, the lookup and the
+// copy to the other half are in keys_com/user_lang.c.
+//
+// A slot is one 4 KB flash sector at FW_USER_LANG_OFFSET + slot * 4096 (top of the
+// staging region, below the combo store):
+//   page 0 (256 B)   ulang_header_t, then 0xFF
+//   pages 1..14      the legends: ULANG_KEYS x ULANG_VARIANTS cells, each
+//                    ULANG_CELL_WORDS little-endian uint32 codepoints, 0-terminated
+// The header page is programmed LAST, so an interrupted write leaves no valid magic
+// and the slot reads as empty.
+//
+// A cell is up to three codepoints (a letter and up to two combining marks) and a 0.
+// An all-zero cell is an empty legend: the lookup then falls back to en-US, as an
+// empty cell of a built-in language does. Codepoints below U+0020 are refused: in
+// the built-in tables they are legend placement codes (disp_array.c), not text.
+
+#pragma once
+
+#include <stdbool.h>
+#include <stdint.h>
+
+#ifdef __cplusplus
+#    define ULANG_STATIC_ASSERT static_assert
+#else
+#    define ULANG_STATIC_ASSERT _Static_assert
+#endif
+
+#define ULANG_SLOTS        3u
+#define ULANG_KEYS         54u    // ALPHA + NUM + ADDITIONAL (lang/lang_lut.h)
+#define ULANG_VARIANTS     4u     // VAR_SMALL, VAR_SHIFT, VAR_CAPS, VAR_ALTGR
+#define ULANG_CELL_WORDS   4u     // three codepoints and the 0 terminator
+#define ULANG_CELL_BYTES   (ULANG_CELL_WORDS * 4u)
+#define ULANG_CELLS_BYTES  (ULANG_KEYS * ULANG_VARIANTS * ULANG_CELL_BYTES)   // 3456
+#define ULANG_PAGE_BYTES   256u
+#define ULANG_CELLS_OFFSET ULANG_PAGE_BYTES                                   // page 1
+#define ULANG_IMAGE_BYTES  (ULANG_CELLS_OFFSET + ULANG_CELLS_BYTES)           // 3712
+#define ULANG_IMAGE_PAGES  ((ULANG_IMAGE_BYTES + ULANG_PAGE_BYTES - 1u) / ULANG_PAGE_BYTES)
+#define ULANG_SECTOR_BYTES 4096u
+
+ULANG_STATIC_ASSERT(ULANG_IMAGE_BYTES <= ULANG_SECTOR_BYTES, "a slot image fits its sector");
+
+#define ULANG_MAGIC         0x474E4C55u   // "ULNG"
+#define ULANG_VERSION       1u
+#define ULANG_FLAG_OVERRIDE 0x01u         // the slot replaces the built-in language with its code
+#define ULANG_NO_BASE       0xFFu
+
+typedef struct {
+    uint32_t magic;
+    uint16_t version;
+    uint8_t  slot;
+    uint8_t  flags;          // ULANG_FLAG_*
+    char     code[4];        // "deDE": two lower-case, then two upper-case ASCII letters
+    uint8_t  iso_lang;       // ISO 639 index, iso_lang_country.py (cmd 27 list entry)
+    uint8_t  iso_country;    // ISO 3166 index
+    uint8_t  base_lang;      // the built-in it overrides, else ULANG_NO_BASE
+    uint8_t  reserved;
+    uint32_t cells_crc;      // CRC32 of the ULANG_CELLS_BYTES legend bytes
+    uint32_t header_crc;     // CRC32 of the bytes above
+} ulang_header_t;
+
+ULANG_STATIC_ASSERT(sizeof(ulang_header_t) == 24u, "ulang_header_t is 24 bytes");
+
+// Reply status of cmd 51 (data[3]); also the reason a commit was refused.
+#define ULANG_OK            0u
+#define ULANG_ERR_SLOT      1u    // no such slot
+#define ULANG_ERR_STATE     2u    // no upload begun for this slot, or one is in progress elsewhere
+#define ULANG_ERR_OFFSET    3u    // a chunk out of order or past the end
+#define ULANG_ERR_CRC       4u    // the legends do not match the CRC the host sent
+#define ULANG_ERR_CELL      5u    // a legend is not up to three codepoints of U+0020 and above
+#define ULANG_ERR_CODE      6u    // not a "xxYY" code
+#define ULANG_ERR_NO_BASE   7u    // override asked, but no built-in language has this code
+#define ULANG_ERR_TAKEN     8u    // a built-in language or another slot already has this code
+#define ULANG_ERR_FLASH     9u    // the flash did not read back
+#define ULANG_ERR_BUSY      10u   // a firmware update or another flash write is running
+
+// A codepoint a legend may hold: printable, not a surrogate, at most U+10FFFF.
+static inline bool ulang_cp_ok(uint32_t cp) {
+    if (cp < 0x20u || cp == 0x7Fu) return false;
+    if (cp >= 0xD800u && cp <= 0xDFFFu) return false;
+    return cp <= 0x10FFFFu;
+}
+
+// Up to three codepoints packed from the front, then zeros; the last word is 0.
+static inline bool ulang_cell_ok(const uint32_t w[ULANG_CELL_WORDS]) {
+    if (w[ULANG_CELL_WORDS - 1u] != 0u) return false;
+    bool ended = false;
+    for (uint32_t i = 0; i < ULANG_CELL_WORDS - 1u; i++) {
+        if (w[i] == 0u) {
+            ended = true;
+        } else if (ended || !ulang_cp_ok(w[i])) {
+            return false;
+        }
+    }
+    return true;
+}
+
+static inline bool ulang_cells_ok(const uint32_t *cells) {
+    for (uint32_t c = 0; c < ULANG_KEYS * ULANG_VARIANTS; c++) {
+        if (!ulang_cell_ok(&cells[c * ULANG_CELL_WORDS])) return false;
+    }
+    return true;
+}
+
+// "deDE": the form cmd 7 / cmd 9 use for every language.
+static inline bool ulang_code_ok(const char code[4]) {
+    return code[0] >= 'a' && code[0] <= 'z' && code[1] >= 'a' && code[1] <= 'z' &&
+           code[2] >= 'A' && code[2] <= 'Z' && code[3] >= 'A' && code[3] <= 'Z';
+}
+
+static inline uint32_t ulang_code_u32(const char code[4]) {
+    return ((uint32_t)(uint8_t)code[0] << 24) | ((uint32_t)(uint8_t)code[1] << 16) |
+           ((uint32_t)(uint8_t)code[2] << 8) | (uint32_t)(uint8_t)code[3];
+}
+
+// The header fields a valid slot must have, apart from the CRCs (those need the
+// firmware's CRC routine and are checked in user_lang.c).
+static inline bool ulang_header_fields_ok(const ulang_header_t *h, uint8_t slot) {
+    if (h->magic != ULANG_MAGIC || h->version != ULANG_VERSION || h->slot != slot) return false;
+    if ((h->flags & ~ULANG_FLAG_OVERRIDE) != 0u || !ulang_code_ok(h->code)) return false;
+    const bool override = (h->flags & ULANG_FLAG_OVERRIDE) != 0u;
+    return override ? h->base_lang != ULANG_NO_BASE : h->base_lang == ULANG_NO_BASE;
+}
+
+// The offset (in the slot image) and length of message `i` of the copy to the other
+// half: the legend pages first, the header page last, each page in `chunk` bytes.
+// Returns false past the last message. Shared by the master's sender and the tests.
+static inline bool ulang_copy_step(uint32_t i, uint32_t chunk, uint32_t *offset, uint32_t *len) {
+    const uint32_t per_page = ULANG_PAGE_BYTES / chunk;
+    const uint32_t page     = i / per_page;
+    if (page >= ULANG_IMAGE_PAGES) return false;
+    const uint32_t img_page = (page + 1u) % ULANG_IMAGE_PAGES;   // pages 1..N-1, then 0
+    *offset = img_page * ULANG_PAGE_BYTES + (i % per_page) * chunk;
+    *len    = chunk;
+    return true;
+}

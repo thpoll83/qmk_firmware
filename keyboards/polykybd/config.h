@@ -344,7 +344,13 @@ unsigned char poly_unicode_key_mac(void);
 //  v40 cmd 33 `from` OVERLAY_MAP_KEY_BASE + row * MATRIX_COLS + col: an image per
 //      physical key, drawn where the key's keycode has no image. Older firmware ignores
 //      a `from` from 1440 up as padding, so the image stays off there.
-#define PROTOCOL_VERSION 40
+//  v41 cmd 51 (user language slots, keys_com/user_lang.c): op 0 info, 1 begin, 2 data,
+//      3 commit, 4 clear, 5 read. Three slots, language numbers NUM_LANG..NUM_LANG+2,
+//      each 54 keys x 4 legends of up to 3 codepoints, one flash sector each
+//      (FW_USER_LANG_OFFSET), copied to the other half in housekeeping. A slot has a
+//      new code (cmd 27 appends it) or overrides the built-in with its code. Older
+//      firmware NACKs cmd 51; FW_UP_MAX_SIZE shrank to 0x1F0000.
+#define PROTOCOL_VERSION 41
 #define POLY_ANIM_NONE  0
 #define POLY_ANIM_INTRO 1
 #define POLY_ANIM_IDLE  2

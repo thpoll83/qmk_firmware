@@ -753,15 +753,18 @@ static void hid_cmd_9(uint8_t *data, uint8_t length, const poly_layer_t *local_l
         uint8_t* start = &data[HID_DATA_IDX];
         uint32_t decoded = LANG_TO_UI32_ARR(start);
         uint8_t new_lang = local_state->lang;
+        bool matched = true;
 
         // A user slot first: one that overrides a built-in has the built-in's code.
         const uint8_t slot_lang = user_lang_find_code(decoded);
         if (slot_lang != 0xFF) {
             new_lang = slot_lang;
         } else {
+            matched = false;
             for(uint8_t idx=0;idx<NUM_LANG;++idx) {
                 if(decode_lang(idx)==decoded) {
                     new_lang = idx;
+                    matched = true;
                     break;
                 }
             }
@@ -769,7 +772,9 @@ static void hid_cmd_9(uint8_t *data, uint8_t length, const poly_layer_t *local_l
 
         memset(data, 0, length);
         if(new_lang<NUM_LANG || user_lang_filled(new_lang)) {
-            user_lang_selected();
+            // Only a language that was found is a choice: a code with no language
+            // (a slot that is being uploaded) keeps the return to that slot.
+            if (matched) user_lang_selected();
             poly_set_host_lang(new_lang);
             uprintf("Setting lang to %u.\n", new_lang);
             request_disp_refresh();

@@ -11680,18 +11680,27 @@ const uint32_t* translate_keycode_only_shift(uint8_t used_lang, uint16_t keycode
     // in the other case — see shift_preview_redundant above. The Shift CELL is left
     // alone, so translate_keycode() still hands back the real uppercase when Shift is
     // actually held.
-    // A user slot has no bitmap: its preview is dropped when the Shift legend is the
-    // capital of a one-letter base legend (ulang_case_pair).
-    if(used_lang < NUM_LANG && (shift_preview_redundant[used_lang][index >> 3] & (uint8_t)(1u << (index & 7)))) {
+    // A user slot has no bitmap. A key with neither a base nor a Shift legend in the
+    // slot is en-US's key, with en-US's bitmap. Otherwise the preview is dropped when
+    // the Shift legend is the capital of a one-letter base legend (ulang_case_pair),
+    // compared after an empty base legend is taken from en-US.
+    if(used_lang >= NUM_LANG) {
+        const uint32_t* base  = lang_cell(used_lang, index, VAR_SMALL);
+        const uint32_t* glyph = lang_cell(used_lang, index, VAR_SHIFT);
+        if(base == NULL && glyph == NULL) {
+            used_lang = 0;
+        } else {
+            if(base == NULL) base = lang_plane[index][VAR_SMALL];
+            if(glyph != NULL && base != NULL && base[1] == 0 && glyph[1] == 0 && ulang_case_pair(base[0], glyph[0])) {
+                return NULL;
+            }
+            return glyph;
+        }
+    }
+    if(shift_preview_redundant[used_lang][index >> 3] & (uint8_t)(1u << (index & 7))) {
         return NULL;
     }
     const uint32_t* glyph = lang_cell(used_lang, index, VAR_SHIFT);
-    if(used_lang >= NUM_LANG && glyph != NULL) {
-        const uint32_t* base = lang_cell(used_lang, index, VAR_SMALL);
-        if(base != NULL && base[1] == 0 && glyph[1] == 0 && ulang_case_pair(base[0], glyph[0])) {
-            return NULL;
-        }
-    }
     if(glyph==NULL && lang_cell(used_lang, index, VAR_SMALL)==NULL) {
         glyph = lang_plane[index][VAR_SHIFT]; // fully-inherited key: preview the en-US shift
     }

@@ -16,7 +16,8 @@ language-number rules in `keys_com/user_lang.h`. The DOOM monolith leaves them o
   takes its normal legend from en-US, and the slot's Shift and Caps legends still
   apply (en-US fills the empty ones). A key with a normal legend and an empty Shift
   legend shows the normal legend with Shift held. An empty Caps legend means "Caps
-  acts as Shift". An empty AltGr legend shows no AltGr preview.
+  acts as Shift", except on a key with an empty normal legend where en-US has a Caps
+  legend: that key shows the en-US one. An empty AltGr legend shows no AltGr preview.
 - A language code "xxYY" and its ISO 639 and ISO 3166 indexes
   (`lang/iso_lang_country.py`), which the host uses to switch the OS layout.
 

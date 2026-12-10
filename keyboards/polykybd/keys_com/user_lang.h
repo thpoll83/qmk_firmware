@@ -59,6 +59,9 @@ bool user_lang_read(uint8_t slot, uint16_t offset, uint8_t* out, uint8_t n);
 
 // Split handler (other half): the copy messages. false refuses the message.
 bool user_lang_slave_msg(uint8_t op, const uint8_t* payload, uint8_t len);
+// The user or the host chose a language: an upload in progress does not switch back
+// to its slot at COMMIT.
+void user_lang_selected(void);
 
 #else
 
@@ -78,6 +81,7 @@ static inline uint8_t user_lang_list_pairs(uint8_t out[ULANG_SLOTS * 2]) { (void
 static inline bool user_lang_slave_msg(uint8_t op, const uint8_t* payload, uint8_t len) {
     (void)op; (void)payload; (void)len; return false;   // no slots: refused
 }
+static inline void user_lang_selected(void) {}
 
 #endif
 

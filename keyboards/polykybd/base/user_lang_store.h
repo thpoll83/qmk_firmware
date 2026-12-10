@@ -77,7 +77,7 @@ ULANG_STATIC_ASSERT(sizeof(ulang_header_t) == 48u, "ulang_header_t is 48 bytes")
 #define ULANG_ERR_OFFSET    3u    // a chunk out of order or past the end
 #define ULANG_ERR_CRC       4u    // the legends do not match the CRC the host sent
 #define ULANG_ERR_CELL      5u    // a legend is not up to three codepoints of U+0020 and above
-#define ULANG_ERR_CODE      6u    // not a "xxYY" code
+#define ULANG_ERR_CODE      6u    // not a "xxYY" code, or an ISO pair that does not name it
 #define ULANG_ERR_NO_BASE   7u    // override asked, but no built-in language has this code
 #define ULANG_ERR_TAKEN     8u    // a built-in language or another slot already has this code
 #define ULANG_ERR_FLASH     9u    // the flash did not read back
@@ -88,6 +88,25 @@ static inline bool ulang_cp_ok(uint32_t cp) {
     if (cp < 0x20u || cp == 0x7Fu) return false;
     if (cp >= 0xD800u && cp <= 0xDFFFu) return false;
     return cp <= 0x10FFFFu;
+}
+
+// True when `up` is the capital of the small letter `lo`, in Basic Latin, Latin-1,
+// Latin Extended-A, Greek and Cyrillic. A user slot's Shift preview is left out for
+// such a key, as shift_preview_redundant does for a built-in.
+static inline bool ulang_case_pair(uint32_t lo, uint32_t up) {
+    if ((lo >= 0x61u && lo <= 0x7Au) || (lo >= 0xE0u && lo <= 0xFEu && lo != 0xF7u) ||
+        (lo >= 0x3B1u && lo <= 0x3C9u && lo != 0x3C2u) || (lo >= 0x430u && lo <= 0x44Fu)) {
+        return up == lo - 0x20u;
+    }
+    if (lo >= 0x450u && lo <= 0x45Fu) return up == lo - 0x50u;
+    if (lo >= 0x100u && lo <= 0x17Fu) {
+        // Pairs of capital then small; between U+0139 and U+0148 and from U+0179, the
+        // capital is the odd one.
+        const bool odd_small = (lo >= 0x139u && lo <= 0x148u) || lo >= 0x179u;
+        return ((lo & 1u) == (odd_small ? 0u : 1u)) && up == lo - 1u &&
+               lo != 0x131u && lo != 0x138u && lo != 0x149u && lo != 0x17Fu;
+    }
+    return false;
 }
 
 // Up to three codepoints packed from the front, then zeros; the last word is 0.

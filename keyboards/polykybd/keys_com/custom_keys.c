@@ -30,6 +30,7 @@
 static void poly_select_lang(poly_sync_t* local_state, uint8_t li, bool push_mru) {
     // A built-in that a user slot overrides selects the slot (user_lang.h).
     li = lang_resolve(li);
+    user_lang_selected();
     local_state->lang = li;
     if (push_mru) mru_lang_push(li);
     mark_settings_dirty();

@@ -29,6 +29,7 @@
 #include "lib/split_link/split_sync.h"         // dynamic_keymap_sync_t, POLY_KEYMAP_OP_ULANG_*
 #include "lib/system/state.h"                  // access_local_state(), mark_settings_dirty()
 #include "base/update.h"                       // request_disp_refresh()
+#include "mru.h"                               // mru_lang_remove()
 #include "transactions.h"                      // USER_SYNC_DYNAMIC_KEYMAP_DATA
 #include "split_util.h"                        // is_transport_connected()
 #include "hardware/flash.h"
@@ -269,9 +270,12 @@ static uint8_t send_msg(uint8_t op, uint8_t slot, const uint8_t* extra, uint8_t 
     return send_to_bridge(USER_SYNC_DYNAMIC_KEYMAP_DATA, &msg, (uint8_t)(sizeof(uint32_t) + 2u + extra_len), 1);
 }
 
+// CHECK: the header CRC and a filled byte, so an empty slot never matches a filled one
+// whose CRC happens to be 0.
 static uint8_t send_check(uint8_t slot) {
     const uint32_t crc = flashed_crc(slot);
-    const uint8_t  b[4] = {(uint8_t)crc, (uint8_t)(crc >> 8), (uint8_t)(crc >> 16), (uint8_t)(crc >> 24)};
+    const uint8_t  b[5] = {(uint8_t)crc, (uint8_t)(crc >> 8), (uint8_t)(crc >> 16), (uint8_t)(crc >> 24),
+                           (uint8_t)slot_valid(slot)};
     return send_msg(POLY_KEYMAP_OP_ULANG_CHECK, slot, b, sizeof(b));
 }
 
@@ -412,9 +416,9 @@ bool user_lang_slave_msg(uint8_t op, const uint8_t* p, uint8_t len) {
             return true;
         }
         case POLY_KEYMAP_OP_ULANG_CHECK: {
-            if (len < 5u || s_rx_state != RX_IDLE) return false;
+            if (len < 6u || s_rx_state != RX_IDLE) return false;
             const uint32_t crc = (uint32_t)p[1] | ((uint32_t)p[2] << 8) | ((uint32_t)p[3] << 16) | ((uint32_t)p[4] << 24);
-            return crc == flashed_crc(slot);
+            return (p[5] != 0u) == slot_valid(slot) && crc == flashed_crc(slot);
         }
         default:
             return false;
@@ -426,6 +430,7 @@ static void slave_flash_work(void) {
         case RX_ERASE:
             flash_erase_slot(s_rx_slot);
             s_rx_state = RX_READY;
+            request_disp_refresh();          // the slot's keys fall back until the copy ends
             break;
         case RX_CLEAR:
             flash_erase_slot(s_rx_slot);
@@ -490,9 +495,13 @@ uint8_t user_lang_begin(uint8_t slot, uint8_t flags, const char code[4], uint8_t
     }
     if (s_copy_state != COPY_IDLE && s_copy_slot == slot) s_copy_state = COPY_IDLE;   // the copy restarts after the commit
     const uint8_t lang = (uint8_t)(USER_LANG_FIRST + slot);
-    s_up_was_lang      = access_local_state()->lang == lang ? lang : 0xFF;
+    // A repeated BEGIN (the host lost the reply) keeps the language noted by the first.
+    if (s_upload_slot != slot) s_up_was_lang = access_local_state()->lang == lang ? lang : 0xFF;
     const uint8_t old  = slot_valid(slot) ? hdr(slot)->base_lang : ULANG_NO_BASE;
+    // Another code is another language: it is not a recent one.
+    if (slot_valid(slot) && ulang_code_u32(hdr(slot)->code) != c) mru_lang_remove(lang);
     set_valid(slot, false);          // before the erase
+    s_other_ok &= (uint8_t)~(1u << slot);
     leave_slot(slot, old != ULANG_NO_BASE ? old : 0);
     s_upload_slot = slot;
     s_up_next     = 0;
@@ -521,6 +530,7 @@ uint8_t user_lang_chunk(uint8_t slot, uint16_t offset, const uint8_t* bytes, uin
     // A host that lost the reply sends the same chunk again: it is already taken.
     if (n != 0u && offset == s_up_last && offset + n == s_up_next) return ULANG_OK;
     if (offset != s_up_next || n == 0u || offset + n > ULANG_CELLS_BYTES) return ULANG_ERR_OFFSET;
+    if (flash_busy()) return ULANG_ERR_BUSY;     // the host sends the same chunk again
     flash_program_range(slot, ULANG_CELLS_OFFSET + offset, bytes, n);
     s_up_last = offset;
     s_up_next = (uint16_t)(offset + n);
@@ -560,8 +570,14 @@ uint8_t user_lang_commit(uint8_t slot, uint32_t crc) {
     load_slot(slot);
     mark_copy(slot);
     if (!slot_valid(slot)) return ULANG_ERR_FLASH;
-    if (s_up_was_lang != 0xFF) {
-        access_local_state()->lang = s_up_was_lang;
+    poly_sync_t* ls = access_local_state();
+    // Back to the slot when it was selected at BEGIN and nothing else was selected
+    // since; else the selection follows the new slot (an override of the selected
+    // built-in takes its place).
+    const uint8_t now = s_up_was_lang != 0xFF ? s_up_was_lang : lang_resolve(ls->lang);
+    s_up_was_lang = 0xFF;
+    if (now != ls->lang) {
+        ls->lang = now;
         mark_settings_dirty();
     }
     request_disp_refresh();
@@ -576,6 +592,7 @@ uint8_t user_lang_clear(uint8_t slot) {
     if (s_upload_slot == slot) s_upload_slot = 0xFF;
     if (s_copy_state != COPY_IDLE && s_copy_slot == slot) s_copy_state = COPY_IDLE;
     leave_slot(slot, base != ULANG_NO_BASE ? base : 0);
+    mru_lang_remove((uint8_t)(USER_LANG_FIRST + slot));
     flash_erase_slot(slot);
     mark_copy(slot);
     request_disp_refresh();
@@ -595,6 +612,10 @@ bool user_lang_read(uint8_t slot, uint16_t offset, uint8_t* out, uint8_t n) {
     if (slot >= ULANG_SLOTS || !slot_valid(slot) || offset + n > ULANG_CELLS_BYTES) return false;
     memcpy(out, (const uint8_t*)cells_xip(slot) + offset, n);
     return true;
+}
+
+void user_lang_selected(void) {
+    s_up_was_lang = 0xFF;            // a choice made during an upload is kept after it
 }
 
 // ---- Boot and housekeeping ------------------------------------------------------------

@@ -147,6 +147,18 @@ void mru_lang_push(uint8_t lang) {
     if (push_u8(s_lang, MRU_LANG_EMPTY, lang)) mark_changed();
 }
 
+// Drops `lang` from the recents and closes the gap (a cleared or recoded user slot).
+void mru_lang_remove(uint8_t lang) {
+    uint8_t w = 0;
+    bool changed = false;
+    for (uint8_t i = 0; i < MRU_CAP; ++i) {
+        if (s_lang[i] == lang) { changed = true; continue; }
+        s_lang[w++] = s_lang[i];
+    }
+    while (w < MRU_CAP) s_lang[w++] = MRU_LANG_EMPTY;
+    if (changed) mark_changed();
+}
+
 uint8_t mru_lang_get(uint8_t pos) {
     return (pos < MRU_CAP) ? s_lang[pos] : MRU_LANG_EMPTY;
 }

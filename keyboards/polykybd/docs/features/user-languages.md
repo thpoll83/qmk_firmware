@@ -54,7 +54,9 @@ language-number rules in `keys_com/user_lang.h`. The DOOM monolith leaves them o
 ## The host's upload
 
 1. `begin` with the slot, flags, code and ISO indexes. A code that breaks the rules
-   above is refused here, and the slot keeps what it had.
+   above is refused here, and the slot keeps what it had. The ISO indexes must name
+   the code: an override has its built-in's pair, and a new code a pair that no
+   built-in and no other slot has (else `ULANG_ERR_CODE`).
 2. `data` chunks of up to 56 bytes, in order, covering all 3456 legend bytes.
 3. `commit` with the CRC32 of the legend bytes. The keyboard checks the CRC and every
    legend, and answers with a `ULANG_ERR_*` reason when one fails. A refused commit

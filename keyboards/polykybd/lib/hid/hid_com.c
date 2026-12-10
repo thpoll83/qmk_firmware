@@ -769,6 +769,7 @@ static void hid_cmd_9(uint8_t *data, uint8_t length, const poly_layer_t *local_l
 
         memset(data, 0, length);
         if(new_lang<NUM_LANG || user_lang_filled(new_lang)) {
+            user_lang_selected();
             poly_set_host_lang(new_lang);
             uprintf("Setting lang to %u.\n", new_lang);
             request_disp_refresh();
@@ -1365,11 +1366,9 @@ static void hid_cmd_26(uint8_t *data, uint8_t length, const poly_layer_t *local_
     return;
 }
 
-static void hid_cmd_27(uint8_t *data, uint8_t length, const poly_layer_t *local_layer, poly_sync_t *local_state) { //packed lang list: 1 count byte + (ISO 639-1 idx, ISO 3166-1 idx) per lang
-    // One (ISO 639, ISO 3166) index pair per built-in language (lang/iso_lang_country.py),
-    // then one per filled user slot with a new code (cmd 51, protocol v41). A slot that
-    // overrides a built-in has that language's code, so it adds no entry.
-    static const uint8_t k_lang_pairs[NUM_LANG * 2u] = {
+// One (ISO 639, ISO 3166) index pair per built-in language (lang/iso_lang_country.py),
+// for the cmd 27 list and the cmd 51 BEGIN check.
+static const uint8_t k_lang_pairs[NUM_LANG * 2u] = {
         /*[[[cog
         import sys
         sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(cog.inFile)))), "lang"))
@@ -1541,6 +1540,35 @@ static void hid_cmd_27(uint8_t *data, uint8_t length, const poly_layer_t *local_
         0x4a, 0xe8,  // jaUS
         //[[[end]]]
     };
+
+#ifdef POLY_USER_LANG
+// Cmd 51 BEGIN: the ISO pair must name the slot's language in the cmd 27 list. An
+// override has its built-in's pair; a new code has a pair no built-in and no other
+// slot has, so the list never shows one language twice. A code that breaks the code
+// rules passes here: user_lang_begin() reports it (ULANG_ERR_TAKEN, ULANG_ERR_NO_BASE).
+static bool ulang_pair_ok(uint8_t slot, uint8_t flags, const char code[4], uint8_t a, uint8_t b) {
+    const uint32_t c = ulang_code_u32(code);
+    uint8_t builtin = 0xFF, pair_of = 0xFF;
+    for (uint8_t i = 0; i < NUM_LANG; i++) {
+        if (decode_lang(i) == c) builtin = i;
+        if (k_lang_pairs[i * 2u] == a && k_lang_pairs[i * 2u + 1u] == b) pair_of = i;
+    }
+    if (flags & ULANG_FLAG_OVERRIDE) return builtin == 0xFF || pair_of == builtin;
+    if (builtin != 0xFF) return true;
+    if (pair_of != 0xFF) return false;
+    for (uint8_t s = 0; s < ULANG_SLOTS; s++) {
+        ulang_header_t h;
+        bool other;
+        if (s != slot && user_lang_slot_info(s, &h, &other) && h.iso_lang == a && h.iso_country == b) return false;
+    }
+    return true;
+}
+#endif
+
+static void hid_cmd_27(uint8_t *data, uint8_t length, const poly_layer_t *local_layer, poly_sync_t *local_state) { //packed lang list: 1 count byte + (ISO 639-1 idx, ISO 3166-1 idx) per lang
+    // One (ISO 639, ISO 3166) index pair per built-in language (lang/iso_lang_country.py),
+    // then one per filled user slot with a new code (cmd 51, protocol v41). A slot that
+    // overrides a built-in has that language's code, so it adds no entry.
     uint8_t slot_pairs[ULANG_SLOTS * 2u];
     const uint8_t slots = user_lang_list_pairs(slot_pairs);
     const uint16_t total = (uint16_t)(1u + NUM_LANG * 2u + slots * 2u);   // count byte + pairs
@@ -2348,7 +2376,9 @@ static void hid_cmd_51(uint8_t *data, uint8_t length, const poly_layer_t *local_
             }
         } else if (op == 1) {
             if (hid_payload_avail(length, 4) >= 7) {
-                status = user_lang_begin(slot, data[4], (const char *)&data[5], data[9], data[10]);
+                status = ulang_pair_ok(slot, data[4], (const char *)&data[5], data[9], data[10])
+                             ? user_lang_begin(slot, data[4], (const char *)&data[5], data[9], data[10])
+                             : ULANG_ERR_CODE;
             }
         } else if (op == 2) {
             const uint16_t off = (uint16_t)(data[4] | (data[5] << 8));

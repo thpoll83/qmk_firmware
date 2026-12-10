@@ -11403,8 +11403,17 @@ static const int8_t poly_settings [SETTINGS_NUM][NUM_LANG * 4] = {
 };
 
 int8_t get_setting(uint8_t setting, uint8_t lang, uint8_t variation) {
-    // A user slot uses the offsets of the built-in it overrides, or en-US's.
-    return poly_settings[setting][lang_table_lang(lang)*4+variation];
+    // A user slot uses the offsets of the built-in it overrides, or en-US's. Where
+    // that language hides the Shift preview of a letter (it would only repeat the
+    // letter), a slot places it like a number key's: its Shift legend can be any
+    // character, and translate_keycode_only_shift drops the plain capitals.
+    const uint8_t t = lang_table_lang(lang);
+    if (lang >= NUM_LANG && variation == VAR_SHIFT &&
+        (setting == SETTING_LETTER_HOFFSET || setting == SETTING_LETTER_VOFFSET) &&
+        poly_settings[setting][t*4+VAR_SHIFT] == HIDE_KEY) {
+        setting = setting == SETTING_LETTER_HOFFSET ? SETTING_NUM_HOFFSET : SETTING_NUM_VOFFSET;
+    }
+    return poly_settings[setting][t*4+variation];
 }
 
 // Which (language, key) pairs draw a Shift PREVIEW whose glyph is only the base
@@ -11671,11 +11680,18 @@ const uint32_t* translate_keycode_only_shift(uint8_t used_lang, uint16_t keycode
     // in the other case — see shift_preview_redundant above. The Shift CELL is left
     // alone, so translate_keycode() still hands back the real uppercase when Shift is
     // actually held.
-    // A user slot has no bitmap: its preview is always drawn.
+    // A user slot has no bitmap: its preview is dropped when the Shift legend is the
+    // capital of a one-letter base legend (ulang_case_pair).
     if(used_lang < NUM_LANG && (shift_preview_redundant[used_lang][index >> 3] & (uint8_t)(1u << (index & 7)))) {
         return NULL;
     }
     const uint32_t* glyph = lang_cell(used_lang, index, VAR_SHIFT);
+    if(used_lang >= NUM_LANG && glyph != NULL) {
+        const uint32_t* base = lang_cell(used_lang, index, VAR_SMALL);
+        if(base != NULL && base[1] == 0 && glyph[1] == 0 && ulang_case_pair(base[0], glyph[0])) {
+            return NULL;
+        }
+    }
     if(glyph==NULL && lang_cell(used_lang, index, VAR_SMALL)==NULL) {
         glyph = lang_plane[index][VAR_SHIFT]; // fully-inherited key: preview the en-US shift
     }
@@ -11707,13 +11723,18 @@ const uint32_t* translate_keycode(uint8_t used_lang, uint16_t keycode, bool shif
     }
 
     const uint32_t* lower_case = lang_cell(used_lang, index, VAR_SMALL);
+    // A user slot can fill Shift or Caps and leave the base legend empty: only the
+    // empty cells come from en-US. A built-in with an empty base takes the whole key
+    // from en-US.
+    const uint8_t slot_lang = used_lang >= NUM_LANG ? used_lang : 0xFF;
     if(lower_case==NULL) {
         lower_case = lang_plane[index][0]; //english as backup
         used_lang = 0;
     }
 
     if(caps_lock) {
-        const uint32_t* caps_case = lang_cell(used_lang, index, VAR_CAPS);
+        const uint32_t* caps_case = slot_lang != 0xFF ? lang_cell(slot_lang, index, VAR_CAPS) : NULL;
+        if(caps_case==NULL) caps_case = lang_cell(used_lang, index, VAR_CAPS);
         if(caps_case!=NULL) {
             if(!shift) {
                 return caps_case;
@@ -11724,7 +11745,8 @@ const uint32_t* translate_keycode(uint8_t used_lang, uint16_t keycode, bool shif
     }
 
     if(shift) {
-        const uint32_t* upper_case = lang_cell(used_lang, index, VAR_SHIFT);
+        const uint32_t* upper_case = slot_lang != 0xFF ? lang_cell(slot_lang, index, VAR_SHIFT) : NULL;
+        if(upper_case==NULL) upper_case = lang_cell(used_lang, index, VAR_SHIFT);
         if(upper_case!=NULL) {
             return upper_case;
         }

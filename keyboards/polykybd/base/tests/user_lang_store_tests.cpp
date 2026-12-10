@@ -112,6 +112,22 @@ TEST(UserLangHeader, FieldsMustMatchTheSlotAndTheOverrideFlag) {
     EXPECT_FALSE(ulang_header_fields_ok(&h, 0));
 }
 
+TEST(UserLangCase, CapitalOfSmallLetter) {
+    EXPECT_TRUE(ulang_case_pair(U'a', U'A'));
+    EXPECT_TRUE(ulang_case_pair(U'\u00e9', U'\u00c9'));      // é É
+    EXPECT_TRUE(ulang_case_pair(U'\u0101', U'\u0100'));      // ā Ā
+    EXPECT_TRUE(ulang_case_pair(U'\u013e', U'\u013d'));      // ľ Ľ: capital is odd
+    EXPECT_TRUE(ulang_case_pair(U'\u017e', U'\u017d'));      // ž Ž
+    EXPECT_TRUE(ulang_case_pair(U'\u03c9', U'\u03a9'));      // ω Ω
+    EXPECT_TRUE(ulang_case_pair(U'\u0436', U'\u0416'));      // ж Ж
+    EXPECT_TRUE(ulang_case_pair(U'\u0451', U'\u0401'));      // ё Ё
+    EXPECT_FALSE(ulang_case_pair(U'a', U'\u03a9'));           // a Ω: a preview to draw
+    EXPECT_FALSE(ulang_case_pair(U'1', U'!'));
+    EXPECT_FALSE(ulang_case_pair(U'\u00f7', U'\u00d7'));     // ÷ ×: not letters
+    EXPECT_FALSE(ulang_case_pair(U'\u0100', U'\u00ff'));     // a capital is not a small letter
+    EXPECT_FALSE(ulang_case_pair(U'\u0131', U'\u0130'));     // dotless ı: not a plain pair
+}
+
 TEST(UserLangLayout, OneSectorPerSlot) {
     EXPECT_EQ(ULANG_CELLS_BYTES, 3456u);
     EXPECT_EQ(ULANG_IMAGE_BYTES, 3712u);

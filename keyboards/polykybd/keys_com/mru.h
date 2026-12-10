@@ -50,6 +50,7 @@ void     mru_emoji_set_all(const uint16_t codes[MRU_CAP]);
 
 // ── Language recents (LANG_* indices) ────────────────────────────────────────
 void     mru_lang_push(uint8_t lang);
+void     mru_lang_remove(uint8_t lang);
 uint8_t  mru_lang_get(uint8_t pos);   // MRU_LANG_EMPTY if empty
 void     mru_lang_clear(void);
 void     mru_lang_preset(void);

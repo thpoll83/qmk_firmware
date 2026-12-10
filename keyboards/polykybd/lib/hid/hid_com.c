@@ -771,10 +771,11 @@ static void hid_cmd_9(uint8_t *data, uint8_t length, const poly_layer_t *local_l
         }
 
         memset(data, 0, length);
-        if(new_lang<NUM_LANG || user_lang_filled(new_lang)) {
-            // Only a language that was found is a choice: a code with no language
-            // (a slot that is being uploaded) keeps the return to that slot.
-            if (matched) user_lang_selected();
+        // A code with no language (since v41: also a slot that is being uploaded) is
+        // refused, and keeps the return to that slot. Before v41 it was ACKed and the
+        // language did not change.
+        if(matched && (new_lang<NUM_LANG || user_lang_filled(new_lang))) {
+            user_lang_selected();
             poly_set_host_lang(new_lang);
             uprintf("Setting lang to %u.\n", new_lang);
             request_disp_refresh();

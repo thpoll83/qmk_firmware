@@ -673,6 +673,8 @@ reading before you change either one.
     so `FW_UP_MAX_SIZE` shrank 0x1F3000 -> 0x1F0000.
   - The copy to the other half runs in housekeeping, not in the commit; info bit 3
     reports when it matches.
+  - cmd `9` NACKs a code that names no language (before v41 it was ACKed and the
+    language did not change).
   - cmd `27` is now built at run time from a generated pair table; the built-in part of
     the stream is byte-identical to the v40 literals.
   - Compatibility: a v40 or older keyboard NACKs cmd `51` as unknown, and its cmd `27`

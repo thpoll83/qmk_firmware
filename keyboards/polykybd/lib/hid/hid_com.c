@@ -1542,10 +1542,50 @@ static const uint8_t k_lang_pairs[NUM_LANG * 2u] = {
     };
 
 #ifdef POLY_USER_LANG
-// Cmd 51 BEGIN: the ISO pair must name the slot's language in the cmd 27 list. An
-// override has its built-in's pair; a new code has a pair no built-in and no other
-// slot has, so the list never shows one language twice. A code that breaks the code
-// rules passes here: user_lang_begin() reports it (ULANG_ERR_TAKEN, ULANG_ERR_NO_BASE).
+// The frozen ISO 639 and ISO 3166 code lists (lang/iso_lang_country.py), two letters
+// per index, so BEGIN can check that a new code's pair spells that code.
+static const char k_iso_lang[] =
+    /*[[[cog
+    import sys
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(cog.inFile)))), "lang"))
+    from iso_lang_country import LANG_CODES, COUNTRY_CODES
+    for i in range(0, len(LANG_CODES), 24):
+        cog.outl('    "' + "".join(LANG_CODES[i:i + 24]) + '"')
+    cog.outl("    ;")
+    cog.outl("static const char k_iso_country[] =")
+    for i in range(0, len(COUNTRY_CODES), 24):
+        cog.outl('    "' + "".join(COUNTRY_CODES[i:i + 24]) + '"')
+    cog.outl("    ;")
+    ]]]*/
+        "aaabaeafakamanarasavayazbabebgbhbibmbnbobrbscace"
+        "chcocrcscucvcydadedvdzeeeleneoeseteufafffifjfofr"
+        "fygagdglgngugvhahehihohrhthuhyhziaidieigiiikiois"
+        "itiujajvkakgkikjkkklkmknkokrkskukvkwkylalblgliln"
+        "loltlulvmgmhmimkmlmnmrmsmtmynanbndnengnlnnnonrnv"
+        "nyocojomorospapiplpsptqurmrnrorurwsascsdsesgsisk"
+        "slsmsnsosqsrssstsusvswtatetgthtitktltntotrtstttw"
+        "tyugukuruzvevivowawoxhyiyozazhzuhwnhck"
+        ;
+    static const char k_iso_country[] =
+        "ADAEAFAGAIALAMAOAQARASATAUAWAXAZBABBBDBEBFBGBHBI"
+        "BJBLBMBNBOBQBRBSBTBVBWBYBZCACCCDCFCGCHCICKCLCMCN"
+        "COCRCUCVCWCXCYCZDEDJDKDMDODZECEEEGEHERESETFIFJFK"
+        "FMFOFRGAGBGDGEGFGGGHGIGLGMGNGPGQGRGSGTGUGWGYHKHM"
+        "HNHRHTHUIDIEILIMINIOIQIRISITJEJMJOJPKEKGKHKIKMKN"
+        "KPKRKWKYKZLALBLCLILKLRLSLTLULVLYMAMCMDMEMFMGMHMK"
+        "MLMMMNMOMPMQMRMSMTMUMVMWMXMYMZNANCNENFNGNINLNONP"
+        "NRNUNZOMPAPEPFPGPHPKPLPMPNPRPSPTPWPYQARERORSRURW"
+        "SASBSCSDSESGSHSISJSKSLSMSNSOSRSSSTSVSXSYSZTCTDTF"
+        "TGTHTJTKTLTMTNTOTRTTTVTWTZUAUGUMUSUYUZVAVCVEVGVI"
+        "VNVUWFWSYEYTZAZMZW"
+        ;
+    //[[[end]]]
+
+// Cmd 51 BEGIN: the ISO pair must name the slot's code, so the cmd 27 list shows the
+// language that cmd 9 selects. An override has its built-in's pair; a new code the
+// pair that spells it, which no built-in and no other slot has. A code that breaks the
+// code rules passes here: user_lang_begin() reports it (ULANG_ERR_TAKEN,
+// ULANG_ERR_NO_BASE).
 static bool ulang_pair_ok(uint8_t slot, uint8_t flags, const char code[4], uint8_t a, uint8_t b) {
     const uint32_t c = ulang_code_u32(code);
     uint8_t builtin = 0xFF, pair_of = 0xFF;
@@ -1556,6 +1596,10 @@ static bool ulang_pair_ok(uint8_t slot, uint8_t flags, const char code[4], uint8
     if (flags & ULANG_FLAG_OVERRIDE) return builtin == 0xFF || pair_of == builtin;
     if (builtin != 0xFF) return true;
     if (pair_of != 0xFF) return false;
+    if ((size_t)a * 2u + 2u > sizeof(k_iso_lang) - 1u || (size_t)b * 2u + 2u > sizeof(k_iso_country) - 1u ||
+        memcmp(&k_iso_lang[a * 2u], code, 2) != 0 || memcmp(&k_iso_country[b * 2u], code + 2, 2) != 0) {
+        return false;
+    }
     for (uint8_t s = 0; s < ULANG_SLOTS; s++) {
         ulang_header_t h;
         bool other;

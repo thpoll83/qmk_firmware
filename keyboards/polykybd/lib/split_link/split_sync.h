@@ -158,7 +158,7 @@ uint8_t dynamic_keymap_migrate_layers_poly(uint8_t first, uint8_t last, uint16_t
 // (user_lang_tick()); it refuses messages while that work is pending.
 #define POLY_KEYMAP_OP_ULANG_BEGIN  0xB5   // erase the slot's sector for a copy
 #define POLY_KEYMAP_OP_ULANG_DATA   0xB6   // + offset (u16 BE), length, bytes of the slot image
-#define POLY_KEYMAP_OP_ULANG_CHECK  0xB7   // + uint32 LE header CRC (0: empty); ACK when the slave's slot matches
+#define POLY_KEYMAP_OP_ULANG_CHECK  0xB7   // + uint32 LE header CRC (0 when empty), filled byte; ACK when the slave's slot matches both
 #define POLY_KEYMAP_OP_ULANG_CLEAR  0xB8   // erase the slot's sector; the slot is empty
 
 // Push one macro's whole look to the slave. Returns true only on a real ACK -- callers

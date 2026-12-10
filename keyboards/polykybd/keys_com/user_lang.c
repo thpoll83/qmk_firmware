@@ -225,7 +225,8 @@ uint8_t user_lang_list_pairs(uint8_t out[ULANG_SLOTS * 2]) {
 // One slot at a time. Messages (POLY_KEYMAP_OP_ULANG_*, split_sync.h):
 //   BEGIN slot          the other half erases its sector (or CLEAR: erases and stops)
 //   DATA  slot off n …  COPY_CHUNK bytes of the image, legend pages first, header last
-//   CHECK slot crc      ACK when its slot's header CRC is `crc` (0: the slot is empty)
+//   CHECK slot crc f    ACK when its slot is filled (f = 1) or empty (f = 0) as the
+//                       master's is, and a filled slot has the header CRC `crc`
 // A refused message (the other half still writing flash) is sent again on the next
 // pass. After the last DATA the master sends CHECK until it is ACKed, and starts
 // over when the other half reports a different slot.
@@ -498,8 +499,10 @@ uint8_t user_lang_begin(uint8_t slot, uint8_t flags, const char code[4], uint8_t
     // A repeated BEGIN (the host lost the reply) keeps the language noted by the first.
     if (s_upload_slot != slot) s_up_was_lang = access_local_state()->lang == lang ? lang : 0xFF;
     const uint8_t old  = slot_valid(slot) ? hdr(slot)->base_lang : ULANG_NO_BASE;
-    // Another code is another language: it is not a recent one.
-    if (slot_valid(slot) && ulang_code_u32(hdr(slot)->code) != c) mru_lang_remove(lang);
+    // Another code is another language: it is not a recent one. The header's code is
+    // read also when the slot is not valid: an upload that stopped after BEGIN left
+    // its code there, and an erased header (0xFF) never matches.
+    if (memcmp(hdr(slot)->code, code, 4) != 0) mru_lang_remove(lang);
     set_valid(slot, false);          // before the erase
     s_other_ok &= (uint8_t)~(1u << slot);
     leave_slot(slot, old != ULANG_NO_BASE ? old : 0);

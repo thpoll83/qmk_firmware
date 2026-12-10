@@ -54,3 +54,8 @@ language-number rules in `keys_com/user_lang.h`. The DOOM monolith leaves them o
    legend and the code rules, and answers with a `ULANG_ERR_*` reason when one fails.
    A refused commit leaves the slot empty.
 4. `info` bit 3 turns on when the other half holds the same slot.
+
+A repeated request is safe: a chunk sent again with the offset and length of the last
+one taken is answered OK and changes nothing, and a commit sent again for a slot that
+is stored with the same CRC is answered OK. A host (or the HIL rig's `RawHID.send()`)
+that lost a reply can resend it.

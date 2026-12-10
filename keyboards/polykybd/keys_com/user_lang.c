@@ -417,6 +417,7 @@ static void slave_flash_work(void) {
 
 static ulang_header_t s_up_hdr;
 static uint16_t       s_up_next;          // next legend byte expected
+static uint16_t       s_up_last;          // offset of the last chunk taken
 static uint8_t        s_up_was_lang;      // the language to return to after the commit, else 0xFF
 
 static bool flash_busy(void) {
@@ -457,6 +458,7 @@ uint8_t user_lang_begin(uint8_t slot, uint8_t flags, const char code[4], uint8_t
     s_up_hdr.iso_lang    = iso_lang;
     s_up_hdr.iso_country = iso_country;
     s_up_next            = 0;
+    s_up_last            = 0xFFFF;
     memset(s_page, 0xFF, sizeof(s_page));
     flash_erase_slot(slot);
     request_disp_refresh();
@@ -466,6 +468,8 @@ uint8_t user_lang_begin(uint8_t slot, uint8_t flags, const char code[4], uint8_t
 uint8_t user_lang_chunk(uint8_t slot, uint16_t offset, const uint8_t* bytes, uint8_t n) {
     if (slot >= ULANG_SLOTS) return ULANG_ERR_SLOT;
     if (s_upload_slot != slot) return ULANG_ERR_STATE;
+    // A host that lost the reply sends the same chunk again: it is already taken.
+    if (n != 0u && offset == s_up_last && offset + n == s_up_next) return ULANG_OK;
     if (offset != s_up_next || n == 0u || offset + n > ULANG_CELLS_BYTES) return ULANG_ERR_OFFSET;
     for (uint8_t i = 0; i < n; i++) {
         const uint32_t img = ULANG_CELLS_OFFSET + (uint32_t)offset + i;
@@ -475,6 +479,7 @@ uint8_t user_lang_chunk(uint8_t slot, uint16_t offset, const uint8_t* bytes, uin
             memset(s_page, 0xFF, sizeof(s_page));
         }
     }
+    s_up_last = offset;
     s_up_next = (uint16_t)(offset + n);
     return ULANG_OK;
 }
@@ -498,6 +503,8 @@ static uint8_t commit_checks(uint8_t slot, uint32_t crc) {
 
 uint8_t user_lang_commit(uint8_t slot, uint32_t crc) {
     if (slot >= ULANG_SLOTS) return ULANG_ERR_SLOT;
+    // A repeated commit (the host lost the reply) finds the slot stored with this CRC.
+    if (s_upload_slot != slot && s_slot[slot].valid && s_slot[slot].hdr.cells_crc == crc) return ULANG_OK;
     if (s_upload_slot != slot) return ULANG_ERR_STATE;
     if (flash_busy()) return ULANG_ERR_BUSY;
     // The last legend page is part-filled: program it before the checks read it.

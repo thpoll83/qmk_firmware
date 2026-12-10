@@ -556,7 +556,14 @@ uint8_t user_lang_commit(uint8_t slot, uint32_t crc) {
         status = ULANG_ERR_CELL;
     }
     if (status != ULANG_OK) {
-        flash_erase_slot(slot);           // leave no half-written legends behind
+        // Leave no half-written legends behind, but write the header back without its
+        // magic and CRCs: the slot stays empty, and a retry with the same code finds
+        // that code there (BEGIN keeps the slot's recent for the same code).
+        ulang_header_t keep;
+        memcpy(&keep, hdr(slot), sizeof(keep));
+        flash_erase_slot(slot);
+        flash_program_bytes(slot, offsetof(ulang_header_t, version), (const uint8_t*)&keep.version,
+                            offsetof(ulang_header_t, cells_crc) - offsetof(ulang_header_t, version));
         mark_copy(slot);
         return status;
     }

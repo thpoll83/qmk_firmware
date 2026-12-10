@@ -332,23 +332,34 @@ static uint8_t lang_flag_glyph(uint8_t idx) {
                : (idx == LANG_JAUS ? (uint8_t)LANG_JAJP : idx);
 }
 
-// The box a flag glyph fills on the keycap (columns 2..54 of the 57 px glyph drawn at
-// FLAG_LEFT_X, rows clipped to the panel). A user slot with no flag draws this box as
-// an outline with the slot number (1..3) in it.
-#define FLAG_BOX_X  BUFFER_X
-#define FLAG_BOX_W  53
+// A user slot with no matching country flag draws an outline flag with the same wave
+// as the flag glyphs, and its slot number (1..3) in bold italic. Both are generated
+// by dev/tools/gen_slot_flag.py into slot_flag_art.h (about 300 bytes).
+#include "slot_flag_art.h"
+
+static void slot_flag_span(int8_t x, uint8_t a, uint8_t b) {
+    const uint8_t lo = a < b ? a : b, hi = a < b ? b : a;
+    kdisp_fill_rect(x, (int8_t)lo, 1, (int8_t)(hi - lo + 1));
+}
 
 static void render_slot_flag(uint8_t slot) {
-    kdisp_fill_rect(FLAG_BOX_X, 0, FLAG_BOX_W, 1);
-    kdisp_fill_rect(FLAG_BOX_X, SCREEN_HEIGHT - 1, FLAG_BOX_W, 1);
-    kdisp_fill_rect(FLAG_BOX_X, 0, 1, SCREEN_HEIGHT);
-    kdisp_fill_rect(FLAG_BOX_X + FLAG_BOX_W - 1, 0, 1, SCREEN_HEIGHT);
-    const uint32_t digit[2] = { (uint32_t)('1' + slot), 0 };
-    int8_t xmin, xmax, ymin, ymax;
-    kdisp_gfx_text_bbox(mid_fonts, 1, digit, &xmin, &xmax, &ymin, &ymax);
-    kdisp_write_gfx_text(mid_fonts, 1,
-                         (int8_t)(FLAG_BOX_X + (FLAG_BOX_W - (xmax - xmin + 1)) / 2 - xmin),
-                         (int8_t)((SCREEN_HEIGHT - (ymax - ymin + 1)) / 2 - ymin), digit);
+    const int8_t x0 = (int8_t)(BUFFER_X + SLOT_FLAG_X0);
+    for (uint8_t i = 0; i < SLOT_FLAG_W; i++) {
+        const uint8_t j = i ? (uint8_t)(i - 1) : 0;     // joined to the column before
+        slot_flag_span((int8_t)(x0 + i), slot_flag_top[j], slot_flag_top[i]);
+        slot_flag_span((int8_t)(x0 + i), slot_flag_bottom[j], slot_flag_bottom[i]);
+    }
+    slot_flag_span(x0, slot_flag_top[0], slot_flag_bottom[0]);
+    slot_flag_span((int8_t)(x0 + SLOT_FLAG_W - 1), slot_flag_top[SLOT_FLAG_W - 1], slot_flag_bottom[SLOT_FLAG_W - 1]);
+    const slot_digit_t* d = &slot_digits[slot < 3 ? slot : 2];
+    const int8_t dx = (int8_t)(x0 + (SLOT_FLAG_W - d->w) / 2);
+    const int8_t dy = (int8_t)((SCREEN_HEIGHT - d->h) / 2);
+    const uint8_t stride = (uint8_t)((d->w + 7u) / 8u);
+    for (uint8_t y = 0; y < d->h; y++) {
+        for (uint8_t x = 0; x < d->w; x++) {
+            if (d->rows[y * stride + (x >> 3)] & (0x80u >> (x & 7u))) kdisp_fill_rect((int8_t)(dx + x), (int8_t)(dy + y), 1, 1);
+        }
+    }
 }
 
 void render_lang_flag_key(uint8_t idx, const uint32_t* label, uint8_t current_lang) {

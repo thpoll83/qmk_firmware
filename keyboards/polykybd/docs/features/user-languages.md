@@ -21,8 +21,10 @@ language-number rules in `keys_com/user_lang.h`. The DOOM monolith leaves them o
 
 - **New code**: no built-in language may have the code. The slot is appended to the
   cmd 27 list. It shows the flag of a built-in from the same country. With none, the
-  key shows an outline flag (53x40, the box a flag glyph fills) with the slot number
-  1..3 in it and the code beside it, also without a font pack. It has no IME family and uses en-US legend offsets.
+  key shows an outline flag with the wave of the flag glyphs and the slot number 1..3
+  in bold italic, and the code beside it, also without a font pack. Both are generated
+  by `dev/tools/gen_slot_flag.py` into `keys_com/slot_flag_art.h` (`--check` reports a
+  stale header). It has no IME family and uses en-US legend offsets.
 - **Override** (begin flag bit 0): a built-in language must have the code. While the
   slot is filled it replaces that language: cmd 9 with the code selects the slot, the
   language layer's key for the built-in selects the slot, and the cycle key skips the

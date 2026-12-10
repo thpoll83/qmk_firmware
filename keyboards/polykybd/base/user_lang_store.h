@@ -7,12 +7,12 @@
 // copy to the other half are in keys_com/user_lang.c.
 //
 // A slot is one 4 KB flash sector at FW_USER_LANG_OFFSET + slot * 4096 (top of the
-// staging region, below the combo store):
+// staging region, below the combo store), read in place (XIP): no RAM copy.
 //   page 0 (256 B)   ulang_header_t, then 0xFF
 //   pages 1..14      the legends: ULANG_KEYS x ULANG_VARIANTS cells, each
 //                    ULANG_CELL_WORDS little-endian uint32 codepoints, 0-terminated
-// The header page is programmed LAST, so an interrupted write leaves no valid magic
-// and the slot reads as empty.
+// The magic and the CRCs are programmed LAST, so an interrupted write leaves no valid
+// header and the slot reads as empty.
 //
 // A cell is up to three codepoints (a letter and up to two combining marks) and a 0.
 // An all-zero cell is an empty legend: the lookup then falls back to en-US, as an
@@ -49,8 +49,12 @@ ULANG_STATIC_ASSERT(ULANG_IMAGE_BYTES <= ULANG_SECTOR_BYTES, "a slot image fits 
 #define ULANG_FLAG_OVERRIDE 0x01u         // the slot replaces the built-in language with its code
 #define ULANG_NO_BASE       0xFFu
 
+// Page 0 of a slot. BEGIN programs every field except `magic` and the two CRCs (left
+// erased, 0xFF); COMMIT programs those three last. NOR flash only clears bits, so the
+// second program of the page changes nothing else. A slot is valid only with the
+// magic and both CRCs matching.
 typedef struct {
-    uint32_t magic;
+    uint32_t magic;          // ULANG_MAGIC, written by COMMIT
     uint16_t version;
     uint8_t  slot;
     uint8_t  flags;          // ULANG_FLAG_*
@@ -58,12 +62,13 @@ typedef struct {
     uint8_t  iso_lang;       // ISO 639 index, iso_lang_country.py (cmd 27 list entry)
     uint8_t  iso_country;    // ISO 3166 index
     uint8_t  base_lang;      // the built-in it overrides, else ULANG_NO_BASE
-    uint8_t  reserved;
-    uint32_t cells_crc;      // CRC32 of the ULANG_CELLS_BYTES legend bytes
-    uint32_t header_crc;     // CRC32 of the bytes above
+    uint8_t  flag_lang;      // the built-in whose flag it shows, else ULANG_NO_BASE
+    uint32_t code_text[6];   // U"xx-YY", drawn straight from flash
+    uint32_t cells_crc;      // CRC32 of the ULANG_CELLS_BYTES legend bytes, written by COMMIT
+    uint32_t header_crc;     // CRC32 of the bytes above, written by COMMIT
 } ulang_header_t;
 
-ULANG_STATIC_ASSERT(sizeof(ulang_header_t) == 24u, "ulang_header_t is 24 bytes");
+ULANG_STATIC_ASSERT(sizeof(ulang_header_t) == 48u, "ulang_header_t is 48 bytes");
 
 // Reply status of cmd 51 (data[3]); also the reason a commit was refused.
 #define ULANG_OK            0u
@@ -117,12 +122,28 @@ static inline uint32_t ulang_code_u32(const char code[4]) {
            ((uint32_t)(uint8_t)code[2] << 8) | (uint32_t)(uint8_t)code[3];
 }
 
+// U"xx-YY" of a "xxYY" code, the form the status OLED and the language layer draw.
+static inline void ulang_code_text(uint32_t out[6], const char code[4]) {
+    out[0] = (uint8_t)code[0];
+    out[1] = (uint8_t)code[1];
+    out[2] = '-';
+    out[3] = (uint8_t)code[2];
+    out[4] = (uint8_t)code[3];
+    out[5] = 0;
+}
+
 // The header fields a valid slot must have, apart from the CRCs (those need the
 // firmware's CRC routine and are checked in user_lang.c).
 static inline bool ulang_header_fields_ok(const ulang_header_t *h, uint8_t slot) {
     if (h->magic != ULANG_MAGIC || h->version != ULANG_VERSION || h->slot != slot) return false;
     if ((h->flags & ~ULANG_FLAG_OVERRIDE) != 0u || !ulang_code_ok(h->code)) return false;
+    uint32_t text[6];
+    ulang_code_text(text, h->code);
+    for (uint32_t i = 0; i < 6u; i++) {
+        if (h->code_text[i] != text[i]) return false;
+    }
     const bool override = (h->flags & ULANG_FLAG_OVERRIDE) != 0u;
+    if (override && h->flag_lang != h->base_lang) return false;
     return override ? h->base_lang != ULANG_NO_BASE : h->base_lang == ULANG_NO_BASE;
 }
 

@@ -32,11 +32,14 @@ language-number rules in `keys_com/user_lang.h`. The DOOM monolith leaves them o
 ## Storage and the other half
 
 - One 4 KB sector per slot at `FW_USER_LANG_OFFSET` (top of staging, below the combo
-  store): page 0 the header, pages 1..14 the legends. The legends are read from the
-  memory-mapped flash; only the headers are in RAM.
-- Begin erases the sector; each full page is programmed as its chunks arrive; commit
-  programs the header page last. A write that stops early leaves no valid header, so
-  the slot reads as empty. While a slot is being written the board shows the
+  store): page 0 the header (with the "xx-YY" text and the flag), pages 1..14 the
+  legends. Everything is read in place from the memory-mapped flash, as for a built-in
+  language. RAM holds one valid bit per slot.
+- Begin checks the code rules, erases the sector and programs the header without its
+  magic and CRCs. Each chunk is programmed as it arrives, through a 256 B page on the
+  stack that is 0xFF around the new bytes (NOR flash only clears bits). Commit checks
+  the legends and programs the magic and the CRCs last. A write that stops early
+  leaves no valid header, so the slot reads as empty. While a slot is being written the board shows the
   built-in it overrides, or en-US, and returns to the slot after the commit.
 - The other half gets the sector from the master's housekeeping: BEGIN, 32-byte DATA
   messages (legend pages first, the header page last), then CHECK until it matches.
@@ -44,15 +47,17 @@ language-number rules in `keys_com/user_lang.h`. The DOOM monolith leaves them o
   its housekeeping, refusing messages while that is pending. The master checks every
   slot 4 s after boot and then every 60 s, and copies a slot again when the other
   half differs.
-- RAM: about 480 B per half (a 256 B page buffer and the slot headers), split72.
+- RAM: 56 B per half on split72 (valid bits, counters, and the other half's 32-byte
+  copy chunk). A write also uses a 256 B page on the main-loop stack while it runs.
 
 ## The host's upload
 
-1. `begin` with the slot, flags, code and ISO indexes.
+1. `begin` with the slot, flags, code and ISO indexes. A code that breaks the rules
+   above is refused here, and the slot keeps what it had.
 2. `data` chunks of up to 56 bytes, in order, covering all 3456 legend bytes.
-3. `commit` with the CRC32 of the legend bytes. The keyboard checks the CRC, every
-   legend and the code rules, and answers with a `ULANG_ERR_*` reason when one fails.
-   A refused commit leaves the slot empty.
+3. `commit` with the CRC32 of the legend bytes. The keyboard checks the CRC and every
+   legend, and answers with a `ULANG_ERR_*` reason when one fails. A refused commit
+   leaves the slot empty.
 4. `info` bit 3 turns on when the other half holds the same slot.
 
 A repeated request is safe: a chunk sent again with the offset and length of the last

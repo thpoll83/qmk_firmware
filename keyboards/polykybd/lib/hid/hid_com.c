@@ -2299,10 +2299,11 @@ static void hid_cmd_51(uint8_t *data, uint8_t length, const poly_layer_t *local_
         //             index, [16] the overridden built-in (0xFF none), [17..20] legend
         //             CRC32 LE, [21] the slot's language number, [22] largest chunk
         //   1 begin   [4] flags (bit 0 override), [5..8] code "xxYY", [9] ISO 639 index,
-        //             [10] ISO 3166 index. Erases the slot; the board leaves it meanwhile.
+        //             [10] ISO 3166 index. Checks the code rules, then erases the slot;
+        //             the board leaves it meanwhile.
         //   2 data    [4..5] offset LE, [6] length (1..56), [7..] legend bytes, in order
         //   3 commit  [4..7] CRC32 LE of all ULANG_CELLS_BYTES legend bytes. Checks the
-        //             legends and the code, writes the header; the copy to the other
+        //             legends, writes the magic and the CRCs; the copy to the other
         //             half follows in housekeeping (info bit 3 reports it).
         //   4 clear   empties the slot
         //   5 read    [4..5] offset LE, [6] length (1..56); reply [5..6] offset, [7]

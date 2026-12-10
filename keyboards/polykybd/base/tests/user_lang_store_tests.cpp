@@ -55,6 +55,13 @@ TEST(UserLangCell, ErasedFlashIsNotAValidImage) {
     EXPECT_FALSE(ulang_cells_ok(cells.data()));
 }
 
+TEST(UserLangCode, TextIsTheCodeWithADash) {
+    uint32_t t[6];
+    ulang_code_text(t, "kwGB");
+    const uint32_t want[6] = {'k', 'w', '-', 'G', 'B', 0};
+    for (int i = 0; i < 6; i++) EXPECT_EQ(t[i], want[i]);
+}
+
 TEST(UserLangCode, LowerLowerUpperUpper) {
     EXPECT_TRUE(ulang_code_ok("deDE"));
     EXPECT_TRUE(ulang_code_ok("euES"));
@@ -70,8 +77,10 @@ ulang_header_t valid_header(uint8_t slot) {
     h.magic     = ULANG_MAGIC;
     h.version   = ULANG_VERSION;
     h.slot      = slot;
-    std::memcpy(h.code, "euES", 4);
+    std::memcpy(h.code, "kwGB", 4);
     h.base_lang = ULANG_NO_BASE;
+    h.flag_lang = ULANG_NO_BASE;
+    ulang_code_text(h.code_text, h.code);
     return h;
 }
 
@@ -82,6 +91,8 @@ TEST(UserLangHeader, FieldsMustMatchTheSlotAndTheOverrideFlag) {
     h.flags = ULANG_FLAG_OVERRIDE;                         // override needs a base
     EXPECT_FALSE(ulang_header_fields_ok(&h, 2));
     h.base_lang = 1;
+    EXPECT_FALSE(ulang_header_fields_ok(&h, 2));          // an override shows its base's flag
+    h.flag_lang = 1;
     EXPECT_TRUE(ulang_header_fields_ok(&h, 2));
     h.flags = 0;                                           // a base without override
     EXPECT_FALSE(ulang_header_fields_ok(&h, 2));
@@ -92,6 +103,11 @@ TEST(UserLangHeader, FieldsMustMatchTheSlotAndTheOverrideFlag) {
     h.version = ULANG_VERSION + 1;
     EXPECT_FALSE(ulang_header_fields_ok(&h, 0));
     h = valid_header(0);
+    h.code_text[3] = 'X';                                  // text that is not the code
+    EXPECT_FALSE(ulang_header_fields_ok(&h, 0));
+    h = valid_header(0);
+    h.magic = 0xFFFFFFFFu;                                 // begun, never committed
+    EXPECT_FALSE(ulang_header_fields_ok(&h, 0));
     std::memset(&h, 0xFF, sizeof(h));                      // erased sector
     EXPECT_FALSE(ulang_header_fields_ok(&h, 0));
 }

@@ -12,8 +12,11 @@ language-number rules in `keys_com/user_lang.h`. The DOOM monolith leaves them o
 - Each legend is up to three codepoints (a letter and up to two combining marks).
   Codepoints below U+0020 are refused: in the built-in tables those are placement
   codes. There are no per-slot legend offsets.
-- An empty legend falls back to en-US, as an empty cell of a built-in language does.
-  An empty Caps legend means "Caps acts as Shift".
+- Empty legends work as in a built-in language. A key with an empty normal legend
+  takes its normal legend from en-US, and the slot's Shift and Caps legends still
+  apply (en-US fills the empty ones). A key with a normal legend and an empty Shift
+  legend shows the normal legend with Shift held. An empty Caps legend means "Caps
+  acts as Shift". An empty AltGr legend shows no AltGr preview.
 - A language code "xxYY" and its ISO 639 and ISO 3166 indexes
   (`lang/iso_lang_country.py`), which the host uses to switch the OS layout.
 

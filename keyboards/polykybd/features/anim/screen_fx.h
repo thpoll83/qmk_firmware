@@ -23,7 +23,7 @@ void screen_fx_hid(uint8_t *data, uint8_t length);
 
 // Housekeeping, both halves; self-gating (one compare while no effect runs).
 void screen_fx_tick(void);
-// Slave, split-sync receive thread, AFTER the incoming state is copied: the first
-// state after boot gives the request number already handled, so a whole-state resend
-// after a slave reboot does not start an old or expired run again.
-void screen_fx_slave_state(uint8_t incoming_seq);
+// Ends a run whose time is over. On the master it also clears the request in the
+// synced state, unless a newer request waits. Call before the whole-state sync;
+// screen_fx_tick() calls it too.
+void screen_fx_expire(void);

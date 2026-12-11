@@ -35,11 +35,6 @@ typedef struct {
 
 static flake_t  s_fl[FX_FLAKES];
 static uint8_t  s_seen_seq;
-// Slave only: the request number in the first state received after boot. That
-// request was handled before the reboot (or has expired), so it does not start.
-static volatile uint8_t s_base_seq;
-static volatile bool    s_base_ready;
-static bool             s_base_used;
 static bool     s_on;
 static uint32_t s_end;
 static uint32_t s_next;
@@ -176,20 +171,25 @@ static void start(uint16_t secs) {
     s_todo = 0;
 }
 
-static void expire(void) {
+void screen_fx_expire(void) {
     if (!s_on || (int32_t)(timer_read32() - s_end) < 0) return;
     s_on    = false;
     s_todo |= s_shown;   // repainted when the effect may draw again
+    // Master: clear the request in the synced state, without a new sequence number,
+    // so a whole-state resend to a slave that rebooted does not start it again, and
+    // a slave that started late stops now. Not when a newer request waits: the tick
+    // has not seen its fx_seq yet, and clearing it would lose an ACKed start.
+    if (is_keyboard_master()) {
+        poly_sync_t *ls = access_local_state();
+        if (ls->fx_seq == s_seen_seq) {
+            ls->fx_effect = SCREEN_FX_OFF;
+            ls->fx_secs   = 0u;
+        }
+    }
 }
 
 void screen_fx_tick(void) {
     const poly_sync_t *s = get_local_state();
-    if (!is_keyboard_master() && !s_base_used) {
-        if (!s_base_ready) return;   // no state from the master yet
-        __sync_synchronize();
-        s_seen_seq  = s_base_seq;
-        s_base_used = true;
-    }
     if (s->fx_seq != s_seen_seq) {
         s_seen_seq = s->fx_seq;
         if (s->fx_effect == SCREEN_FX_SNOW && s->fx_secs > 0u) {
@@ -199,7 +199,12 @@ void screen_fx_tick(void) {
             s_todo |= s_shown;   // wipe the flakes still shown, and keep what is pending
         }
     }
-    expire();   // also while another owner draws, see below
+    // The master cleared the request (its run ended): end this half's run too.
+    if (s_on && s->fx_effect != SCREEN_FX_SNOW) {
+        s_on    = false;
+        s_todo |= s_shown;
+    }
+    screen_fx_expire();   // also while another owner draws, see below
     if (!s_on && s_todo == 0u) return;
     // Someone else owns the keycaps (idle style, tutorial, firmware prompt, a ripple,
     // Mines, Doom): pause. Keep the record of the keys with a flake: a ripple repaints
@@ -232,18 +237,12 @@ void screen_fx_tick(void) {
 
 static bool can_start(void) { return true; }
 
-void screen_fx_slave_state(uint8_t incoming_seq) {
-    if (s_base_ready) return;
-    s_base_seq = incoming_seq;
-    __sync_synchronize();   // the copied state and s_base_seq before the flag
-    s_base_ready = true;
-}
 
 #else
 
 static uint8_t s_seen_seq;
 void screen_fx_tick(void) { s_seen_seq = get_local_state()->fx_seq; }
-void screen_fx_slave_state(uint8_t incoming_seq) { (void)incoming_seq; }
+void screen_fx_expire(void) {}
 static bool can_start(void) { return false; }   // no board geometry on this variant
 
 #endif

@@ -928,8 +928,9 @@ bool render_menu_key(uint16_t keycode, led_t state, uint8_t current_lang) {
     const int16_t lang_idx = lang_index_for_keycode(keycode);
     if (lang_idx >= 0) {
         draw_mru_top_bar(keycode);
-        render_lang_flag_key((uint8_t)lang_idx, to_static_text(kcl_for_lang((uint8_t)lang_idx), state),
-                             current_lang);
+        // poly_lang_code(): a KCL_ keycode's text for a built-in, the code of a user slot.
+        (void)state;
+        render_lang_flag_key((uint8_t)lang_idx, poly_lang_code((uint8_t)lang_idx), current_lang);
         return true;
     }
     if (keycode == KC_EMJ_PRESET || keycode == KC_LANG_PRESET || keycode == KC_EMJ_CLEAR ||

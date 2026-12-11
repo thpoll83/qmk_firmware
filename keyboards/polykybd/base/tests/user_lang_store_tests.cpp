@@ -1,0 +1,163 @@
+// Copyright 2026 Thomas Pollak
+// SPDX-License-Identifier: GPL-2.0-or-later
+//
+// Tests for base/user_lang_store.h: the legend cells, the language code, the header
+// fields and the order of the copy to the other half (HID cmd 51).
+
+#include "gtest/gtest.h"
+
+#include <cstring>
+#include <set>
+#include <vector>
+
+extern "C" {
+#include "user_lang_store.h"
+}
+
+namespace {
+
+TEST(UserLangCell, EmptyAndUpToThreeCodepoints) {
+    const uint32_t empty[4] = {0, 0, 0, 0};
+    const uint32_t one[4]   = {0x00E4, 0, 0, 0};
+    const uint32_t three[4] = {0x0061, 0x0301, 0x0323, 0};
+    EXPECT_TRUE(ulang_cell_ok(empty));
+    EXPECT_TRUE(ulang_cell_ok(one));
+    EXPECT_TRUE(ulang_cell_ok(three));
+}
+
+TEST(UserLangCell, NoTerminatorOrGapIsRefused) {
+    const uint32_t four[4] = {0x61, 0x62, 0x63, 0x64};   // the last word must be 0
+    const uint32_t gap[4]  = {0x61, 0, 0x62, 0};         // packed from the front
+    const uint32_t lead[4] = {0, 0x61, 0, 0};
+    EXPECT_FALSE(ulang_cell_ok(four));
+    EXPECT_FALSE(ulang_cell_ok(gap));
+    EXPECT_FALSE(ulang_cell_ok(lead));
+}
+
+TEST(UserLangCell, ControlCodesSurrogatesAndOutOfRangeAreRefused) {
+    // Below U+0020 are the built-in tables' placement codes (\b, \x06, ...).
+    for (uint32_t cp : {0x01u, 0x08u, 0x1Fu, 0x7Fu, 0xD800u, 0xDFFFu, 0x110000u, 0xFFFFFFFFu}) {
+        const uint32_t c[4] = {cp, 0, 0, 0};
+        EXPECT_FALSE(ulang_cell_ok(c)) << std::hex << cp;
+    }
+    for (uint32_t cp : {0x20u, 0x7Eu, 0xA0u, 0xD7FFu, 0xE000u, 0x1F600u, 0x10FFFFu}) {
+        const uint32_t c[4] = {cp, 0, 0, 0};
+        EXPECT_TRUE(ulang_cell_ok(c)) << std::hex << cp;
+    }
+}
+
+TEST(UserLangCell, ErasedFlashIsNotAValidImage) {
+    std::vector<uint32_t> cells(ULANG_KEYS * ULANG_VARIANTS * ULANG_CELL_WORDS, 0xFFFFFFFFu);
+    EXPECT_FALSE(ulang_cells_ok(cells.data()));
+    std::fill(cells.begin(), cells.end(), 0u);
+    EXPECT_TRUE(ulang_cells_ok(cells.data()));
+    cells.back() = 0x41;   // the last cell's terminator
+    EXPECT_FALSE(ulang_cells_ok(cells.data()));
+}
+
+TEST(UserLangCode, TextIsTheCodeWithADash) {
+    uint32_t t[6];
+    ulang_code_text(t, "kwGB");
+    const uint32_t want[6] = {'k', 'w', '-', 'G', 'B', 0};
+    for (int i = 0; i < 6; i++) EXPECT_EQ(t[i], want[i]);
+}
+
+TEST(UserLangCode, LowerLowerUpperUpper) {
+    EXPECT_TRUE(ulang_code_ok("deDE"));
+    EXPECT_TRUE(ulang_code_ok("euES"));
+    EXPECT_FALSE(ulang_code_ok("DEde"));
+    EXPECT_FALSE(ulang_code_ok("de-D"));
+    EXPECT_FALSE(ulang_code_ok("de\0E"));
+    EXPECT_EQ(ulang_code_u32("enUS"), 0x656E5553u);   // the form decode_lang() returns
+}
+
+ulang_header_t valid_header(uint8_t slot) {
+    ulang_header_t h;
+    std::memset(&h, 0, sizeof(h));
+    h.magic     = ULANG_MAGIC;
+    h.version   = ULANG_VERSION;
+    h.slot      = slot;
+    std::memcpy(h.code, "kwGB", 4);
+    h.base_lang = ULANG_NO_BASE;
+    h.flag_lang = ULANG_NO_BASE;
+    ulang_code_text(h.code_text, h.code);
+    return h;
+}
+
+TEST(UserLangHeader, FieldsMustMatchTheSlotAndTheOverrideFlag) {
+    ulang_header_t h = valid_header(2);
+    EXPECT_TRUE(ulang_header_fields_ok(&h, 2));
+    EXPECT_FALSE(ulang_header_fields_ok(&h, 1));          // another slot's sector
+    h.flags = ULANG_FLAG_OVERRIDE;                         // override needs a base
+    EXPECT_FALSE(ulang_header_fields_ok(&h, 2));
+    h.base_lang = 1;
+    EXPECT_FALSE(ulang_header_fields_ok(&h, 2));          // an override shows its base's flag
+    h.flag_lang = 1;
+    EXPECT_TRUE(ulang_header_fields_ok(&h, 2));
+    h.flags = 0;                                           // a base without override
+    EXPECT_FALSE(ulang_header_fields_ok(&h, 2));
+    h = valid_header(0);
+    h.flags = 0x80;                                        // unknown flag
+    EXPECT_FALSE(ulang_header_fields_ok(&h, 0));
+    h = valid_header(0);
+    h.version = ULANG_VERSION + 1;
+    EXPECT_FALSE(ulang_header_fields_ok(&h, 0));
+    h = valid_header(0);
+    h.code_text[3] = 'X';                                  // text that is not the code
+    EXPECT_FALSE(ulang_header_fields_ok(&h, 0));
+    h = valid_header(0);
+    h.magic = 0xFFFFFFFFu;                                 // begun, never committed
+    EXPECT_FALSE(ulang_header_fields_ok(&h, 0));
+    std::memset(&h, 0xFF, sizeof(h));                      // erased sector
+    EXPECT_FALSE(ulang_header_fields_ok(&h, 0));
+}
+
+TEST(UserLangCase, CapitalOfSmallLetter) {
+    EXPECT_TRUE(ulang_case_pair(U'a', U'A'));
+    EXPECT_TRUE(ulang_case_pair(U'\u00e9', U'\u00c9'));      // é É
+    EXPECT_TRUE(ulang_case_pair(U'\u0101', U'\u0100'));      // ā Ā
+    EXPECT_TRUE(ulang_case_pair(U'\u013e', U'\u013d'));      // ľ Ľ: capital is odd
+    EXPECT_TRUE(ulang_case_pair(U'\u017e', U'\u017d'));      // ž Ž
+    EXPECT_TRUE(ulang_case_pair(U'\u03c9', U'\u03a9'));      // ω Ω
+    EXPECT_TRUE(ulang_case_pair(U'\u0436', U'\u0416'));      // ж Ж
+    EXPECT_TRUE(ulang_case_pair(U'\u0451', U'\u0401'));      // ё Ё
+    EXPECT_FALSE(ulang_case_pair(U'a', U'\u03a9'));           // a Ω: a preview to draw
+    EXPECT_FALSE(ulang_case_pair(U'1', U'!'));
+    EXPECT_FALSE(ulang_case_pair(U'\u00f7', U'\u00d7'));     // ÷ ×: not letters
+    EXPECT_FALSE(ulang_case_pair(U'\u0100', U'\u00ff'));     // a capital is not a small letter
+    EXPECT_FALSE(ulang_case_pair(U'\u0131', U'\u0130'));     // dotless ı: not a plain pair
+}
+
+TEST(UserLangLayout, OneSectorPerSlot) {
+    EXPECT_EQ(ULANG_CELLS_BYTES, 3456u);
+    EXPECT_EQ(ULANG_IMAGE_BYTES, 3712u);
+    EXPECT_EQ(ULANG_IMAGE_PAGES, 15u);
+    EXPECT_LE(ULANG_IMAGE_PAGES * ULANG_PAGE_BYTES, ULANG_SECTOR_BYTES);
+}
+
+TEST(UserLangCopy, EveryByteOnceHeaderPageLast) {
+    const uint32_t chunk = 32;
+    std::set<uint32_t> seen;
+    uint32_t i = 0, off = 0, len = 0, last_off = 0;
+    while (ulang_copy_step(i, chunk, &off, &len)) {
+        EXPECT_EQ(len, chunk);
+        for (uint32_t b = off; b < off + len; b++) EXPECT_TRUE(seen.insert(b).second) << b;
+        last_off = off;
+        i++;
+    }
+    EXPECT_EQ(i, ULANG_IMAGE_PAGES * (ULANG_PAGE_BYTES / chunk));
+    EXPECT_EQ(seen.size(), ULANG_IMAGE_PAGES * ULANG_PAGE_BYTES);
+    // The first message is the first legend page; the last ones are page 0.
+    ASSERT_TRUE(ulang_copy_step(0, chunk, &off, &len));
+    EXPECT_EQ(off, ULANG_PAGE_BYTES);
+    EXPECT_LT(last_off, ULANG_PAGE_BYTES);
+    // Within a page the offsets rise in order: the receiver accepts no other order.
+    uint32_t prev = 0;
+    for (uint32_t k = 0; k < ULANG_PAGE_BYTES / chunk; k++) {
+        ASSERT_TRUE(ulang_copy_step(k, chunk, &off, &len));
+        if (k) EXPECT_EQ(off, prev + chunk);
+        prev = off;
+    }
+}
+
+}  // namespace

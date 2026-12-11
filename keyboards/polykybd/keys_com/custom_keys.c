@@ -22,11 +22,15 @@
 #include "keycode_helper.h"
 #include "lang_layer.h"
 #include "mru.h"
+#include "user_lang.h"
 #include "poly_keymap_internal.h"
 
 // Pick language `li` from the language layer and close it. `push_mru` puts it on the
 // recents row; the cycle key and the direct per-language selectors do not.
 static void poly_select_lang(poly_sync_t* local_state, uint8_t li, bool push_mru) {
+    // A built-in that a user slot overrides selects the slot (user_lang.h).
+    li = lang_resolve(li);
+    user_lang_selected();
     local_state->lang = li;
     if (push_mru) mru_lang_push(li);
     mark_settings_dirty();
@@ -40,7 +44,7 @@ static bool lang_press_key(uint16_t keycode) {
         case KC_LANG: {
             poly_sync_t* local_state = access_local_state();
             if (IS_LAYER_ON(_LL)) {
-                poly_select_lang(local_state, (uint8_t)((local_state->lang + 1) % NUM_LANG), false);
+                poly_select_lang(local_state, lang_next_selectable(local_state->lang), false);
             }
             else {
                 layer_on(_LL);

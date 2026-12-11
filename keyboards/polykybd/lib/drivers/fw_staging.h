@@ -79,7 +79,15 @@
 // FW_UP_MAX_SIZE 0x1F5000 -> 0x1F3000 (PolyKybdHost hid_fw_up.py mirrors it).
 #define FW_COMBO_STORE_BYTES   8192UL
 #define FW_COMBO_STORE_OFFSET  (FW_HAND_STAMP_OFFSET - FW_COMBO_STORE_BYTES)
-#define FW_UP_MAX_SIZE         0x1F3000UL      // max staged image: staging region, minus the 4 KB header, the apply log, the crash log, the handedness stamp and the combo store
+// Three sectors below the combo store: the user language slots (cmd 51,
+// keys_com/user_lang.c), one 4 KB sector per slot. Cmd 51 BEGIN erases the slot and
+// writes its header, DATA writes the legends, and COMMIT writes the magic that makes
+// the slot valid; an upload that stops before COMMIT leaves the slot empty. Carved out of the staging maximum the same way:
+// FW_UP_MAX_SIZE 0x1F3000 -> 0x1F0000 (PolyKybdHost hid_fw_up.py mirrors it).
+#define FW_USER_LANG_SLOTS     3UL
+#define FW_USER_LANG_BYTES     (FW_USER_LANG_SLOTS * 4096UL)
+#define FW_USER_LANG_OFFSET    (FW_COMBO_STORE_OFFSET - FW_USER_LANG_BYTES)
+#define FW_UP_MAX_SIZE         0x1F0000UL      // max staged image: staging region, minus the 4 KB header, the apply log, the crash log, the handedness stamp, the combo store and the user language slots
 #define FW_STAGING_MAGIC       0xD1F1A51BUL
 
 // Bytes per firmware-update chunk over raw HID.

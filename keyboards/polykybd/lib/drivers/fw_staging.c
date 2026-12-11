@@ -39,8 +39,12 @@ _Static_assert(FW_STAGING_DATA_OFFSET + FW_UP_MAX_SIZE <= FW_APPLY_LOG_OFFSET,
 // stopped being the real wall when they were added. This is that wall. It has to
 // name the lowest carved-out sector, so add a term here whenever another one is
 // carved off, or a raised FW_UP_MAX_SIZE will silently overwrite it.
-_Static_assert(FW_STAGING_DATA_OFFSET + FW_UP_MAX_SIZE <= FW_COMBO_STORE_OFFSET,
-               "a staged image can reach the combo store / handedness stamp / crash archive");
+_Static_assert(FW_STAGING_DATA_OFFSET + FW_UP_MAX_SIZE <= FW_USER_LANG_OFFSET,
+               "a staged image can reach the user language slots / combo store / handedness stamp / crash archive");
+_Static_assert(FW_USER_LANG_OFFSET + FW_USER_LANG_BYTES <= FW_COMBO_STORE_OFFSET,
+               "the user language slots overlap the combo store");
+_Static_assert(FW_USER_LANG_OFFSET % 4096UL == 0,
+               "the user language slots are not sector-aligned; flash_range_erase() requires it");
 _Static_assert(FW_COMBO_STORE_OFFSET + FW_COMBO_STORE_BYTES <= FW_HAND_STAMP_OFFSET,
                "the combo store overlaps the handedness stamp");
 _Static_assert(FW_COMBO_STORE_OFFSET % 4096UL == 0,

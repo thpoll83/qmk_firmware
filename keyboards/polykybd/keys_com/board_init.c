@@ -51,6 +51,7 @@
 #include "lang_layer.h"
 #include "mru.h"
 #include "poly_combos.h"
+#include "keys_com/user_lang.h"
 #include "poly_macro.h"
 #include "poly_keymap_internal.h"
 
@@ -100,6 +101,7 @@ static void post_init_tables(void) {
     // so the banner can report the repair.
     poly_hand_post_init();
     poly_combos_init();   // cmd 48: this half's flash sector into QMK's tables
+    user_lang_init();     // cmd 51: this half's user language slots
     // Labels live in RAM on both halves (the render path reads one per macro keycap per
     // refresh). Each half loads its own EEPROM copy, then the master overwrites the
     // slave's over the link -- so a role swap makes whichever half the host talks to
@@ -253,7 +255,9 @@ static void post_init_split_rpcs(void) {
 // tap terms, Auto Shift, glyph script and size, emoji search mode.
 static void post_init_load_settings(poly_eeconf_t* ee) {
     poly_sync_t* local_state = access_local_state();
-    local_state->lang = ee->lang;
+    // Checked: a stored number past the built-ins is a user slot that may have been
+    // cleared since, and a built-in may now be overridden by a slot (user_lang.h).
+    local_state->lang = lang_resolve(ee->lang);
     local_state->contrast = ee->brightness;
     note_user_brightness(ee->brightness);
     // If host-auto brightness was engaged before the reboot, come up in auto mode

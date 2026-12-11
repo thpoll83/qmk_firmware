@@ -54,6 +54,7 @@
 #include "lib/drivers/crash_record.h"
 #include "lib/display/multicore_exec.h"   // core1_stall_report
 #include "keys_com/poly_combos.h"      // cmd 48 runtime combos / tap dance (v33)
+#include "keys_com/user_lang.h"        // cmd 51 user language slots (v41)
 #include "lib/system/boot_diag.h"        // boot_banner_on_host_probe
 #include "lib/peripherals/ltr559_policy.h"    // poly_ltr559_drives_brightness
 #include "features/modes/ai_mode.h"          // cmd 45 / 46 (protocol v31)
@@ -720,9 +721,13 @@ static void hid_cmd_7(uint8_t *data, uint8_t length, const poly_layer_t *local_l
     // poly_reported_lang(), not local_state->lang: the host switches the OS
     // layout to this answer, and the tutorial may be previewing another one.
     const uint8_t lang = poly_reported_lang();
+    char slot_code[4];
     if (lang < NUM_LANG) {
         memcpy(data, "P\x07.", 3);
         memcpy(data + 3, &k_lang_codes[lang * 4u], 4);
+    } else if (user_lang_code(lang, slot_code)) {   // a user slot (cmd 51)
+        memcpy(data, "P\x07.", 3);
+        memcpy(data + 3, slot_code, 4);
     } else {
         hid_reply(data, 0x07, false);
     }
@@ -748,16 +753,29 @@ static void hid_cmd_9(uint8_t *data, uint8_t length, const poly_layer_t *local_l
         uint8_t* start = &data[HID_DATA_IDX];
         uint32_t decoded = LANG_TO_UI32_ARR(start);
         uint8_t new_lang = local_state->lang;
+        bool matched = true;
 
-        for(uint8_t idx=0;idx<NUM_LANG;++idx) {
-            if(decode_lang(idx)==decoded) {
-                new_lang = idx;
-                break;
+        // A user slot first: one that overrides a built-in has the built-in's code.
+        const uint8_t slot_lang = user_lang_find_code(decoded);
+        if (slot_lang != 0xFF) {
+            new_lang = slot_lang;
+        } else {
+            matched = false;
+            for(uint8_t idx=0;idx<NUM_LANG;++idx) {
+                if(decode_lang(idx)==decoded) {
+                    new_lang = idx;
+                    matched = true;
+                    break;
+                }
             }
         }
 
         memset(data, 0, length);
-        if(new_lang<NUM_LANG) {
+        // A code with no language (since v41: also a slot that is being uploaded) is
+        // refused, and keeps the return to that slot. Before v41 it was ACKed and the
+        // language did not change.
+        if(matched && (new_lang<NUM_LANG || user_lang_filled(new_lang))) {
+            user_lang_selected();
             poly_set_host_lang(new_lang);
             uprintf("Setting lang to %u.\n", new_lang);
             request_disp_refresh();
@@ -1354,45 +1372,276 @@ static void hid_cmd_26(uint8_t *data, uint8_t length, const poly_layer_t *local_
     return;
 }
 
-static void hid_cmd_27(uint8_t *data, uint8_t length, const poly_layer_t *local_layer, poly_sync_t *local_state) { //packed lang list: 1 count byte + (ISO 639-1 idx, ISO 3166-1 idx) per lang
-    memset(data, 0, length);
+// One (ISO 639, ISO 3166) index pair per built-in language (lang/iso_lang_country.py),
+// for the cmd 27 list and the cmd 51 BEGIN check.
+static const uint8_t k_lang_pairs[NUM_LANG * 2u] = {
+        /*[[[cog
+        import sys
+        sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(cog.inFile)))), "lang"))
+        from iso_lang_country import encode_pair
+        for lang in languages:
+            a, b = encode_pair(lang)
+            cog.outl(f"0x{a:02x}, 0x{b:02x},  // {lang}")
+        ]]]*/
+        0x25, 0xe8,  // enUS
+        0x20, 0x38,  // deDE
+        0x2f, 0x4a,  // frFR
+        0x27, 0x43,  // esES
+        0x82, 0xb7,  // ptPT
+        0x48, 0x6d,  // itIT
+        0xa4, 0xe0,  // trTR
+        0x54, 0x79,  // koKR
+        0x4a, 0x71,  // jaJP
+        0x07, 0xc0,  // arSA
+        0x24, 0x58,  // elGR
+        0xaa, 0xe5,  // ukUA
+        0x87, 0xbe,  // ruRU
+        0x0d, 0x23,  // beBY
+        0x50, 0x7c,  // kkKZ
+        0x0e, 0x15,  // bgBG
+        0x80, 0xb2,  // plPL
+        0x86, 0xbc,  // roRO
+        0xb6, 0x2f,  // zhCN
+        0x73, 0xa5,  // nlNL
+        0x38, 0x66,  // heIL
+        0x99, 0xc4,  // svSE
+        0x2c, 0x45,  // fiFI
+        0x74, 0xa6,  // nnNO
+        0x1f, 0x3a,  // daDK
+        0x3d, 0x63,  // huHU
+        0x1b, 0x37,  // csCZ
+        0x3b, 0x61,  // hrHR
+        0x8f, 0xc9,  // skSK
+        0x61, 0x84,  // ltLT
+        0x63, 0x86,  // lvLV
+        0x28, 0x3f,  // etEE
+        0x82, 0x1e,  // ptBR
+        0x95, 0xbd,  // srRS
+        0x67, 0x8f,  // mkMK
+        0x2a, 0x6b,  // faIR
+        0x39, 0x68,  // hiIN
+        0x6a, 0x68,  // mrIN
+        0x71, 0xa7,  // neNP
+        0x69, 0x92,  // mnMN
+        0xab, 0xb1,  // urPK
+        0x25, 0x4c,  // enGB
+        0x27, 0x9c,  // esMX
+        0x20, 0x2a,  // deCH
+        0x2f, 0x13,  // frBE
+        0x2f, 0x25,  // frCA
+        0x9e, 0xd9,  // thTH
+        0x12, 0x68,  // bnIN
+        0x9c, 0x68,  // teIN
+        0x9b, 0x68,  // taIN
+        0xb6, 0xe3,  // zhTW
+        0x4c, 0x4e,  // kaGE
+        0x3e, 0x06,  // hyAM
+        0x41, 0x64,  // idID
+        0x0b, 0x0f,  // azAZ
+        0x47, 0x6c,  // isIS
+        0xae, 0xf0,  // viVN
+        0xb6, 0x5e,  // zhHK
+        0x25, 0x0c,  // enAU
+        0x25, 0xaa,  // enNZ
+        0x66, 0xaa,  // miNZ
+        0x91, 0xf3,  // smWS
+        0x2d, 0x46,  // fjFJ
+        0xa1, 0xb0,  // tlPH
+        0xb8, 0xe8,  // hwUS
+        0x25, 0xf6,  // enZA
+        0x03, 0xf6,  // afZA
+        0x07, 0x40,  // arEG
+        0x9a, 0x72,  // swKE
+        0x05, 0x44,  // amET
+        0xb4, 0xa3,  // yoNG
+        0x25, 0xa3,  // enNG
+        0x07, 0x88,  // arMA
+        0x07, 0x6a,  // arIQ
+        0x57, 0x6a,  // kuIQ
+        0x6b, 0x9d,  // msMY
+        0xac, 0xea,  // uzUZ
+        0x25, 0x25,  // enCA
+        0x27, 0x09,  // esAR
+        0x25, 0xaf,  // enPG
+        0xa8, 0xae,  // tyPF
+        0x27, 0x30,  // esCO
+        0x27, 0xad,  // esPE
+        0x27, 0xed,  // esVE
+        0x27, 0x2d,  // esCL
+        0x27, 0x3e,  // esEC
+        0x27, 0x5a,  // esGT
+        0x27, 0x3c,  // esDO
+        0x27, 0x1c,  // esBO
+        0x27, 0xb9,  // esPY
+        0x27, 0x31,  // esCR
+        0x27, 0xd1,  // esSV
+        0x27, 0x60,  // esHN
+        0x27, 0xac,  // esPA
+        0x27, 0xe9,  // esUY
+        0x27, 0xa4,  // esNI
+        0x20, 0x0b,  // deAT
+        0x73, 0x13,  // nlBE
+        0x16, 0x43,  // caES
+        0x25, 0x65,  // enIE
+        0x15, 0x10,  // bsBA
+        0x2f, 0x2a,  // frCH
+        0x90, 0xc7,  // slSI
+        0x2e, 0x49,  // foFO
+        0x07, 0x01,  // arAE
+        0x07, 0xd3,  // arSY
+        0x07, 0x70,  // arJO
+        0x07, 0x7e,  // arLB
+        0x07, 0xf4,  // arYE
+        0x07, 0x7a,  // arKW
+        0x07, 0xab,  // arOM
+        0x07, 0xb6,  // arPS
+        0x07, 0xba,  // arQA
+        0x07, 0x16,  // arBH
+        0x07, 0x3d,  // arDZ
+        0x07, 0xc3,  // arSD
+        0x07, 0xde,  // arTN
+        0x07, 0x87,  // arLY
+        0x2f, 0x27,  // frCD
+        0x2f, 0x2b,  // frCI
+        0x2f, 0x2e,  // frCM
+        0x2f, 0xcc,  // frSN
+        0x2f, 0x8d,  // frMG
+        0x25, 0x51,  // enGH
+        0x25, 0xe6,  // enUG
+        0x25, 0xf7,  // enZM
+        0x9a, 0xe4,  // swTZ
+        0x82, 0x07,  // ptAO
+        0x82, 0x9e,  // ptMZ
+        0x12, 0x12,  // bnBD
+        0x25, 0x68,  // enIN
+        0x25, 0xb1,  // enPK
+        0x25, 0xb0,  // enPH
+        0x25, 0xc5,  // enSG
+        0x25, 0x81,  // enLK
+        0x5a, 0x73,  // kyKG
+        0x9d, 0xda,  // tgTJ
+        0x25, 0x5b,  // enGU
+        0x25, 0xc1,  // enSB
+        0x25, 0xf1,  // enVU
+        0x25, 0x48,  // enFM
+        0x2f, 0xa0,  // frNC
+        0xa3, 0xdf,  // toTO
+        0x29, 0x43,  // euES
+        0x33, 0x43,  // glES
+        0x84, 0x2a,  // rmCH
+        0x1e, 0x4c,  // cyGB
+        0x31, 0x65,  // gaIE
+        0x6c, 0x98,  // mtMT
+        0x5c, 0x85,  // lbLU
+        0x8c, 0xa6,  // seNO
+        0x34, 0xb9,  // gnPY
+        0x83, 0xad,  // quPE
+        0x0a, 0x1c,  // ayBO
+        0x77, 0xe8,  // nvUS
+        0xb9, 0x9c,  // nhMX
+        0x81, 0x02,  // psAF
+        0x49, 0x25,  // iuCA
+        0x1a, 0x25,  // crCA
+        0xba, 0xe8,  // ckUS
+        0x4a, 0xe8,  // jaUS
+        //[[[end]]]
+    };
+
+#ifdef POLY_USER_LANG
+// The frozen ISO 639 and ISO 3166 code lists (lang/iso_lang_country.py), two letters
+// per index, so BEGIN can check that a new code's pair spells that code.
+static const char k_iso_lang[] =
     /*[[[cog
     import sys
     sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(cog.inFile)))), "lang"))
-    from iso_lang_country import encode_pair
-    # Payload: count, then 2 index bytes per language (see lang/iso_lang_country.py).
-    packed = [len(languages)]
-    for lang in languages:
-        packed += list(encode_pair(lang))
-    CHUNK = RAW_EPSIZE - 3  # 61 payload bytes after the 3-byte "P\x1b." header (RAW_EPSIZE from the top cog block)
-    for off in range(0, len(packed), CHUNK):
-        seg = packed[off:off+CHUNK]
-        # All bytes emitted as \xNN (incl. header) so no literal char ever
-        # follows a hex escape -> avoids C's greedy \x escape swallowing it.
-        lit = "\\x50\\x1b\\x2e" + "".join(f"\\x{b:02x}" for b in seg)
-        cog.outl(f'memcpy(data, "{lit}", {3 + len(seg)});')
-        cog.outl('raw_hid_send(data, length);')
-        if off + CHUNK < len(packed):
-            cog.outl('memset(data, 0, length);')
+    from iso_lang_country import LANG_CODES, COUNTRY_CODES
+    for i in range(0, len(LANG_CODES), 24):
+        cog.outl('    "' + "".join(LANG_CODES[i:i + 24]) + '"')
+    cog.outl("    ;")
+    cog.outl("static const char k_iso_country[] =")
+    for i in range(0, len(COUNTRY_CODES), 24):
+        cog.outl('    "' + "".join(COUNTRY_CODES[i:i + 24]) + '"')
+    cog.outl("    ;")
     ]]]*/
-    memcpy(data, "\x50\x1b\x2e\xa1\x25\xe8\x20\x38\x2f\x4a\x27\x43\x82\xb7\x48\x6d\xa4\xe0\x54\x79\x4a\x71\x07\xc0\x24\x58\xaa\xe5\x87\xbe\x0d\x23\x50\x7c\x0e\x15\x80\xb2\x86\xbc\xb6\x2f\x73\xa5\x38\x66\x99\xc4\x2c\x45\x74\xa6\x1f\x3a\x3d\x63\x1b\x37\x3b\x61\x8f\xc9\x61\x84", 64);
-    raw_hid_send(data, length);
-    memset(data, 0, length);
-    memcpy(data, "\x50\x1b\x2e\x63\x86\x28\x3f\x82\x1e\x95\xbd\x67\x8f\x2a\x6b\x39\x68\x6a\x68\x71\xa7\x69\x92\xab\xb1\x25\x4c\x27\x9c\x20\x2a\x2f\x13\x2f\x25\x9e\xd9\x12\x68\x9c\x68\x9b\x68\xb6\xe3\x4c\x4e\x3e\x06\x41\x64\x0b\x0f\x47\x6c\xae\xf0\xb6\x5e\x25\x0c\x25\xaa\x66", 64);
-    raw_hid_send(data, length);
-    memset(data, 0, length);
-    memcpy(data, "\x50\x1b\x2e\xaa\x91\xf3\x2d\x46\xa1\xb0\xb8\xe8\x25\xf6\x03\xf6\x07\x40\x9a\x72\x05\x44\xb4\xa3\x25\xa3\x07\x88\x07\x6a\x57\x6a\x6b\x9d\xac\xea\x25\x25\x27\x09\x25\xaf\xa8\xae\x27\x30\x27\xad\x27\xed\x27\x2d\x27\x3e\x27\x5a\x27\x3c\x27\x1c\x27\xb9\x27\x31", 64);
-    raw_hid_send(data, length);
-    memset(data, 0, length);
-    memcpy(data, "\x50\x1b\x2e\x27\xd1\x27\x60\x27\xac\x27\xe9\x27\xa4\x20\x0b\x73\x13\x16\x43\x25\x65\x15\x10\x2f\x2a\x90\xc7\x2e\x49\x07\x01\x07\xd3\x07\x70\x07\x7e\x07\xf4\x07\x7a\x07\xab\x07\xb6\x07\xba\x07\x16\x07\x3d\x07\xc3\x07\xde\x07\x87\x2f\x27\x2f\x2b\x2f\x2e\x2f", 64);
-    raw_hid_send(data, length);
-    memset(data, 0, length);
-    memcpy(data, "\x50\x1b\x2e\xcc\x2f\x8d\x25\x51\x25\xe6\x25\xf7\x9a\xe4\x82\x07\x82\x9e\x12\x12\x25\x68\x25\xb1\x25\xb0\x25\xc5\x25\x81\x5a\x73\x9d\xda\x25\x5b\x25\xc1\x25\xf1\x25\x48\x2f\xa0\xa3\xdf\x29\x43\x33\x43\x84\x2a\x1e\x4c\x31\x65\x6c\x98\x5c\x85\x8c\xa6\x34\xb9", 64);
-    raw_hid_send(data, length);
-    memset(data, 0, length);
-    memcpy(data, "\x50\x1b\x2e\x83\xad\x0a\x1c\x77\xe8\xb9\x9c\x81\x02\x49\x25\x1a\x25\xba\xe8\x4a\xe8", 21);
-    raw_hid_send(data, length);
+        "aaabaeafakamanarasavayazbabebgbhbibmbnbobrbscace"
+        "chcocrcscucvcydadedvdzeeeleneoeseteufafffifjfofr"
+        "fygagdglgngugvhahehihohrhthuhyhziaidieigiiikiois"
+        "itiujajvkakgkikjkkklkmknkokrkskukvkwkylalblgliln"
+        "loltlulvmgmhmimkmlmnmrmsmtmynanbndnengnlnnnonrnv"
+        "nyocojomorospapiplpsptqurmrnrorurwsascsdsesgsisk"
+        "slsmsnsosqsrssstsusvswtatetgthtitktltntotrtstttw"
+        "tyugukuruzvevivowawoxhyiyozazhzuhwnhck"
+        ;
+    static const char k_iso_country[] =
+        "ADAEAFAGAIALAMAOAQARASATAUAWAXAZBABBBDBEBFBGBHBI"
+        "BJBLBMBNBOBQBRBSBTBVBWBYBZCACCCDCFCGCHCICKCLCMCN"
+        "COCRCUCVCWCXCYCZDEDJDKDMDODZECEEEGEHERESETFIFJFK"
+        "FMFOFRGAGBGDGEGFGGGHGIGLGMGNGPGQGRGSGTGUGWGYHKHM"
+        "HNHRHTHUIDIEILIMINIOIQIRISITJEJMJOJPKEKGKHKIKMKN"
+        "KPKRKWKYKZLALBLCLILKLRLSLTLULVLYMAMCMDMEMFMGMHMK"
+        "MLMMMNMOMPMQMRMSMTMUMVMWMXMYMZNANCNENFNGNINLNONP"
+        "NRNUNZOMPAPEPFPGPHPKPLPMPNPRPSPTPWPYQARERORSRURW"
+        "SASBSCSDSESGSHSISJSKSLSMSNSOSRSSSTSVSXSYSZTCTDTF"
+        "TGTHTJTKTLTMTNTOTRTTTVTWTZUAUGUMUSUYUZVAVCVEVGVI"
+        "VNVUWFWSYEYTZAZMZW"
+        ;
     //[[[end]]]
+
+// Cmd 51 BEGIN: the ISO pair must name the slot's code, so the cmd 27 list shows the
+// language that cmd 9 selects. An override has its built-in's pair; a new code the
+// pair that spells it, which no built-in and no other slot has. A code that breaks the
+// code rules passes here: user_lang_begin() reports it (ULANG_ERR_TAKEN,
+// ULANG_ERR_NO_BASE).
+static bool ulang_pair_ok(uint8_t slot, uint8_t flags, const char code[4], uint8_t a, uint8_t b) {
+    const uint32_t c = ulang_code_u32(code);
+    uint8_t builtin = 0xFF, pair_of = 0xFF;
+    for (uint8_t i = 0; i < NUM_LANG; i++) {
+        if (decode_lang(i) == c) builtin = i;
+        if (k_lang_pairs[i * 2u] == a && k_lang_pairs[i * 2u + 1u] == b) pair_of = i;
+    }
+    if (flags & ULANG_FLAG_OVERRIDE) return builtin == 0xFF || pair_of == builtin;
+    if (builtin != 0xFF) return true;
+    if (pair_of != 0xFF) return false;
+    if ((size_t)a * 2u + 2u > sizeof(k_iso_lang) - 1u || (size_t)b * 2u + 2u > sizeof(k_iso_country) - 1u ||
+        memcmp(&k_iso_lang[a * 2u], code, 2) != 0 || memcmp(&k_iso_country[b * 2u], code + 2, 2) != 0) {
+        return false;
+    }
+    for (uint8_t s = 0; s < ULANG_SLOTS; s++) {
+        ulang_header_t h;
+        bool other;
+        if (s != slot && user_lang_slot_info(s, &h, &other) && h.iso_lang == a && h.iso_country == b) return false;
+    }
+    return true;
+}
+#endif
+
+static void hid_cmd_27(uint8_t *data, uint8_t length, const poly_layer_t *local_layer, poly_sync_t *local_state) { //packed lang list: 1 count byte + (ISO 639-1 idx, ISO 3166-1 idx) per lang
+    // One (ISO 639, ISO 3166) index pair per built-in language (lang/iso_lang_country.py),
+    // then one per filled user slot with a new code (cmd 51, protocol v41). A slot that
+    // overrides a built-in has that language's code, so it adds no entry.
+    uint8_t slot_pairs[ULANG_SLOTS * 2u];
+    const uint8_t slots = user_lang_list_pairs(slot_pairs);
+    const uint16_t total = (uint16_t)(1u + NUM_LANG * 2u + slots * 2u);   // count byte + pairs
+    // 61 payload bytes per report after the 3-byte "P\x1b." header.
+    const uint8_t chunk = (uint8_t)(RAW_EPSIZE - 3u);
+    for (uint16_t off = 0; off < total; off = (uint16_t)(off + chunk)) {
+        memset(data, 0, length);
+        hid_reply(data, 0x1b, true);
+        const uint16_t n = (uint16_t)((total - off) < chunk ? (total - off) : chunk);
+        for (uint16_t i = 0; i < n; i++) {
+            const uint16_t pos = (uint16_t)(off + i);
+            uint8_t b;
+            if (pos == 0u) {
+                b = (uint8_t)(NUM_LANG + slots);
+            } else if (pos <= NUM_LANG * 2u) {
+                b = k_lang_pairs[pos - 1u];
+            } else {
+                b = slot_pairs[pos - 1u - NUM_LANG * 2u];
+            }
+            data[3u + i] = b;
+        }
+        raw_hid_send(data, length);
+    }
     return;
 }
 
@@ -2119,6 +2368,114 @@ static void hid_cmd_50(uint8_t *data, uint8_t length, const poly_layer_t *local_
     raw_hid_send(data, length);
 }
 
+static void hid_cmd_51(uint8_t *data, uint8_t length, const poly_layer_t *local_layer, poly_sync_t *local_state) { //user language slots (protocol v41+)
+    {
+        // Request: data[2] = op, data[3] = slot (0 .. ULANG_SLOTS-1).
+        //   0 info    reply data[5] slots, [6] keys, [7] variants, [8] words per cell,
+        //             [9] flags (bit 0 available, 1 filled, 2 override, 3 the other
+        //             half matches), [10..13] code, [14] ISO 639 index, [15] ISO 3166
+        //             index, [16] the overridden built-in (0xFF none), [17..20] legend
+        //             CRC32 LE, [21] the slot's language number, [22] largest chunk
+        //   1 begin   [4] flags (bit 0 override), [5..8] code "xxYY", [9] ISO 639 index,
+        //             [10] ISO 3166 index. Checks the code rules, then erases the slot;
+        //             the board leaves it meanwhile.
+        //   2 data    [4..5] offset LE, [6] length (1..56), [7..] legend bytes, in order
+        //   3 commit  [4..7] CRC32 LE of all ULANG_CELLS_BYTES legend bytes. Checks the
+        //             legends, writes the magic and the CRCs; the copy to the other
+        //             half follows in housekeeping (info bit 3 reports it).
+        //   4 clear   empties the slot
+        //   5 read    [4..5] offset LE, [6] length (1..56); reply [5..6] offset, [7]
+        //             length, [8..] the bytes of a filled slot
+        // Reply: data[3] status (ULANG_OK or ULANG_ERR_*, base/user_lang_store.h),
+        // data[4] the slot. Format: base/user_lang_store.h. The DOOM monolith has no
+        // slots: info reports flags 0 and every other op is NACKed.
+        const uint8_t op   = hid_payload_avail(length, 2) > 0 ? data[2] : 0xFFu;
+        const uint8_t slot = hid_payload_avail(length, 3) > 0 ? data[3] : 0xFFu;
+        uint8_t status = ULANG_ERR_SLOT;
+        uint8_t reply[3 + 56];   // the read reply: offset, length, up to 56 bytes
+        uint8_t reply_len = 0;
+        memset(reply, 0, sizeof(reply));
+#ifdef POLY_USER_LANG
+        if (op == 0) {
+            ulang_header_t h;
+            bool other = false;
+            if (slot < ULANG_SLOTS) {
+                const bool filled = user_lang_slot_info(slot, &h, &other);
+                status   = ULANG_OK;
+                reply[0] = ULANG_SLOTS;
+                reply[1] = ULANG_KEYS;
+                reply[2] = ULANG_VARIANTS;
+                reply[3] = ULANG_CELL_WORDS;
+                reply[4] = (uint8_t)(0x01u | (filled ? 0x02u : 0u) |
+                                     (filled && (h.flags & ULANG_FLAG_OVERRIDE) ? 0x04u : 0u) | (other ? 0x08u : 0u));
+                if (filled) {
+                    memcpy(&reply[5], h.code, 4);
+                    reply[9]  = h.iso_lang;
+                    reply[10] = h.iso_country;
+                    reply[11] = h.base_lang;
+                    reply[12] = (uint8_t)h.cells_crc;
+                    reply[13] = (uint8_t)(h.cells_crc >> 8);
+                    reply[14] = (uint8_t)(h.cells_crc >> 16);
+                    reply[15] = (uint8_t)(h.cells_crc >> 24);
+                } else {
+                    reply[11] = ULANG_NO_BASE;
+                }
+                reply[16] = (uint8_t)(USER_LANG_FIRST + slot);
+                reply[17] = 56;
+                reply_len = 18;
+            }
+        } else if (op == 1) {
+            if (hid_payload_avail(length, 4) >= 7) {
+                status = ulang_pair_ok(slot, data[4], (const char *)&data[5], data[9], data[10])
+                             ? user_lang_begin(slot, data[4], (const char *)&data[5], data[9], data[10])
+                             : ULANG_ERR_CODE;
+            }
+        } else if (op == 2) {
+            const uint16_t off = (uint16_t)(data[4] | (data[5] << 8));
+            const uint8_t  n   = hid_payload_avail(length, 6) > 0 ? data[6] : 0;
+            status = ULANG_ERR_OFFSET;
+            if (n >= 1 && n <= 56 && hid_payload_avail(length, 7) >= n) {
+                status = user_lang_chunk(slot, off, &data[7], n);
+            }
+        } else if (op == 3) {
+            if (hid_payload_avail(length, 4) >= 4) {
+                const uint32_t crc = (uint32_t)data[4] | ((uint32_t)data[5] << 8) |
+                                     ((uint32_t)data[6] << 16) | ((uint32_t)data[7] << 24);
+                status = user_lang_commit(slot, crc);
+                uprintf("User language slot %u: commit %s (status %u).\n", (unsigned)slot,
+                        status == ULANG_OK ? "stored" : "REFUSED", (unsigned)status);
+            }
+        } else if (op == 4) {
+            status = user_lang_clear(slot);
+        } else if (op == 5) {
+            const uint16_t off = (uint16_t)(data[4] | (data[5] << 8));
+            const uint8_t  n   = data[6];
+            status = ULANG_ERR_OFFSET;
+            if (n >= 1 && n <= 56 && user_lang_read(slot, off, &reply[3], n)) {
+                status    = ULANG_OK;
+                reply[0]  = (uint8_t)off;
+                reply[1]  = (uint8_t)(off >> 8);
+                reply[2]  = n;
+                reply_len = (uint8_t)(3u + n);
+            }
+        }
+        if (status == ULANG_OK) request_disp_refresh();
+#else
+        if (op == 0 && slot < ULANG_SLOTS) {
+            status    = ULANG_OK;
+            reply_len = 18;          // all zero: flags 0 = not available
+        }
+#endif
+        memset(data, 0, length);
+        hid_reply(data, 0x33, status == ULANG_OK);
+        data[3] = status;
+        data[4] = slot;
+        memcpy(&data[5], reply, reply_len);
+        raw_hid_send(data, length);
+    }
+    return;
+}
+
 static void hid_cmd_unknown(uint8_t *data, uint8_t length, const poly_layer_t *local_layer, poly_sync_t *local_state) {
     if (hid_fw_up_receive(data, length)) {
         return;
@@ -2195,6 +2552,7 @@ static const hid_cmd_t s_hid_cmds[] = {
     [49] = {hid_cmd_49, 0},   // not in the DOOM monolith: NACKed as unknown there
 #endif
     [50] = {hid_cmd_50, 0},
+    [51] = {hid_cmd_51, 0},
 };
 
 void raw_hid_receive(uint8_t *data, uint8_t length) {

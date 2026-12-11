@@ -24,6 +24,7 @@
 #include "base/ime_key_plan.h"              // ime_key_stand_in()
 #include "features/hints/os_hints.h"        // os_hint_for_keycode()
 #include "lang/lang_lut.h"                  // translate_keycode(), LANG_*
+#include "keys_com/user_lang.h"             // user language slots: flags, lang_resolve()
 
 // The resident label fonts, defined by the font headers that poly_keymap.c includes.
 extern const GFXfont NotoSans_Regular_Nano_10px7b;
@@ -314,7 +315,15 @@ enum {
 // FLAG_ALIAS in gen-lang-fonts.sh files it under JP, its home country.)
 #define LANG_FLAG_PER_COUNTRY_VERSION 6u
 
+// A user slot shows the flag of the built-in it overrides, or of a built-in from its
+// country (user_lang.c); with neither, render_lang_flag_key draws an outline flag.
+#define LANG_FLAG_NONE 0xFFu
+
 static uint8_t lang_flag_glyph(uint8_t idx) {
+    if (user_lang_is_slot(idx)) {
+        idx = user_lang_flag_lang(idx);
+        if (idx == 0xFF) return LANG_FLAG_NONE;
+    }
     if (idx >= NUM_LANG) {
         return 0;
     }
@@ -323,7 +332,43 @@ static uint8_t lang_flag_glyph(uint8_t idx) {
                : (idx == LANG_JAUS ? (uint8_t)LANG_JAJP : idx);
 }
 
+// A user slot with no matching country flag draws an outline flag with the same wave
+// as the flag glyphs, and its slot number (1..3) in bold italic. Both are generated
+// by dev/tools/gen_slot_flag.py into slot_flag_art.h (about 300 bytes).
+#include "slot_flag_art.h"
+
+static void slot_flag_span(int8_t x, uint8_t a, uint8_t b) {
+    const uint8_t lo = a < b ? a : b, hi = a < b ? b : a;
+    kdisp_fill_rect(x, (int8_t)lo, 1, (int8_t)(hi - lo + 1));
+}
+
+static void render_slot_flag(uint8_t slot) {
+    const int8_t x0 = (int8_t)(BUFFER_X + SLOT_FLAG_X0);
+    for (uint8_t i = 0; i < SLOT_FLAG_W; i++) {
+        const uint8_t j = i ? (uint8_t)(i - 1) : 0;     // joined to the column before
+        slot_flag_span((int8_t)(x0 + i), slot_flag_top[j], slot_flag_top[i]);
+        slot_flag_span((int8_t)(x0 + i), slot_flag_bottom[j], slot_flag_bottom[i]);
+    }
+    slot_flag_span(x0, slot_flag_top[0], slot_flag_bottom[0]);
+    slot_flag_span((int8_t)(x0 + SLOT_FLAG_W - 1), slot_flag_top[SLOT_FLAG_W - 1], slot_flag_bottom[SLOT_FLAG_W - 1]);
+    const slot_digit_t* d = &slot_digits[slot < 3 ? slot : 2];
+    const int8_t dx = (int8_t)(x0 + (SLOT_FLAG_W - d->w) / 2);
+    const int8_t dy = (int8_t)((SCREEN_HEIGHT - d->h) / 2);
+    const uint8_t stride = (uint8_t)((d->w + 7u) / 8u);
+    for (uint8_t y = 0; y < d->h; y++) {
+        for (uint8_t x = 0; x < d->w; x++) {
+            if (d->rows[y * stride + (x >> 3)] & (0x80u >> (x & 7u))) kdisp_fill_rect((int8_t)(dx + x), (int8_t)(dy + y), 1, 1);
+        }
+    }
+}
+
 void render_lang_flag_key(uint8_t idx, const uint32_t* label, uint8_t current_lang) {
+    if (user_lang_is_slot(idx) && lang_flag_glyph(idx) == LANG_FLAG_NONE) {
+        render_slot_flag((uint8_t)(idx - USER_LANG_FIRST));
+        kdisp_write_gfx_vtext(&NotoSans_Regular_Nano_10px7b, LABEL_COL_X, label,
+                              lang_resolve(idx) == current_lang);
+        return;
+    }
     const uint32_t flag_cp = FLAG_CP_BASE + lang_flag_glyph(idx);
     const GFXfont* flag_font = NULL;
     const GFXglyph* g = kdisp_gfx_glyph_font(g_all_fonts, g_all_font_count,
@@ -352,7 +397,7 @@ void render_lang_flag_key(uint8_t idx, const uint32_t* label, uint8_t current_la
                              flag_cp, 1);   // flags: tight 1px courtyard
         // Language code: vertical, up the right side; inverted bar when selected.
         kdisp_write_gfx_vtext(&NotoSans_Regular_Nano_10px7b, LABEL_COL_X, label,
-                              current_lang == idx);
+                              lang_resolve(idx) == current_lang);
     } else {
         // No font pack flashed: the flag glyphs are pack-only. Show the "ll-CC"
         // code on one centred line in the mid (10px) utility font — readable, and
@@ -363,7 +408,7 @@ void render_lang_flag_key(uint8_t idx, const uint32_t* label, uint8_t current_la
         int8_t w    = (int8_t)(hi - lo);
         int8_t left = (int8_t)(BUFFER_X + (SCREEN_WIDTH - w) / 2);
         kdisp_write_gfx_text(mid_fonts, 1, (int8_t)(left - lo), 24, label);
-        if (current_lang == idx) {
+        if (lang_resolve(idx) == current_lang) {
             kdisp_fill_rect(left, 28, w, 2);   // underline = active language
         }
     }

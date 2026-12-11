@@ -153,6 +153,13 @@ uint8_t dynamic_keymap_migrate_layers_poly(uint8_t first, uint8_t last, uint16_t
 #define POLY_KEYMAP_OP_COMBO_REC    0xB2
 #define POLY_KEYMAP_OP_COMBO_COMMIT 0xB3
 #define POLY_KEYMAP_OP_COMBO_CHECK  0xB4   // + uint32 LE: the master's record CRC; ACK when the slave's flash matches
+// User language slots (cmd 51, keys_com/user_lang.c): [slot] then the op's fields.
+// The slave stores each message and writes its flash in housekeeping
+// (user_lang_tick()); it refuses messages while that work is pending.
+#define POLY_KEYMAP_OP_ULANG_BEGIN  0xB5   // erase the slot's sector for a copy
+#define POLY_KEYMAP_OP_ULANG_DATA   0xB6   // + offset (u16 BE), length, bytes of the slot image
+#define POLY_KEYMAP_OP_ULANG_CHECK  0xB7   // + uint32 LE header CRC (0 when empty), filled byte; ACK when the slave's slot matches both
+#define POLY_KEYMAP_OP_ULANG_CLEAR  0xB8   // erase the slot's sector; the slot is empty
 
 // Push one macro's whole look to the slave. Returns true only on a real ACK -- callers
 // use that to decide whether to keep it queued.

@@ -1,37 +1,66 @@
 # Screen effects (cmd 52, protocol v42)
 
-An animation drawn over every keycap of a half for a limited time, on top of the
-legends. The code is in `features/anim/screen_fx.c`; the wire format is in
-`docs/protocol/protocol-history.md` → v42. split72 only: split42 has no board geometry
-and NACKs a start.
+A particle engine that draws small sprites over every keycap of a half for a limited
+time, on top of the legends. The firmware knows no effect by name. The host sends the
+sprites and the motion in one report; snow, rain and stars are host presets
+(PolyKybdHost `polyhost/services/screen_fx_presets.py`).
 
-## Snow (effect 1)
+- Engine: `features/anim/screen_fx.c`.
+- Request layout, limits, parse and check: `base/screen_fx_plan.c` (unit test
+  `base/tests/screen_fx_plan_tests.cpp`).
+- Wire format: `docs/protocol/protocol-history.md` → v42.
+- split72 only: split42 has no board geometry and NACKs a start.
 
-- Each half keeps 18 flakes in board pixels (the `startup_anim` geometry, where a key's
-  display spans `cx-36..cx+35`, `cy-20..cy+19`; thumb keys are rotated). A flake in a
-  gap between keys is not drawn.
-- One frame every 200 ms at most. A frame redraws only the keys a flake was on or is on
-  now: the key's own legend (`poly_key_repaint_begin()`), then the flakes with a black
-  halo so they stay visible over a legend.
+## The request
+
+| Field | Range | Meaning |
+|---|---|---|
+| `count` | 1..24 | particles per half |
+| `n_sprites`, `sprites` | 1..4 sprites of 8x8 px | 1 bit per pixel, row by row, bit 7 is the left pixel; each particle picks one at random |
+| `vx`, `vy` | -32..32 | quarter pixels per frame; positive `vy` is down |
+| `jitter` | 0..16 | quarter pixels added at random to each particle's speed, per axis, away from 0 |
+| `drift`, `period` | 0..4 px, 4..64 frames | sideways wobble, a triangle wave (`period` is free when `drift` is 0) |
+| `spawn` | top, bottom, left, right, anywhere | where a particle enters; an edge needs a speed onto the board |
+| `life` | 0..255 frames | a particle respawns after this many frames; 0 = when it leaves the board |
+| `flags` | bit 0 halo | a black ring around each sprite pixel, so it shows over a legend |
+| `frame_ms` | 100..1000 | time between frames |
+| `secs` | 1..300 | the run ends by itself after this |
+
+The first frame places every particle anywhere on the board, so an effect does not start
+empty. A particle with `spawn = anywhere` and `life > 0` reappears at a new place, which
+gives twinkling stars.
+
+## Drawing
+
+- Each half keeps its particles in board quarter pixels (the `startup_anim` geometry,
+  where a key's display spans `cx-36..cx+35`, `cy-20..cy+19`; thumb keys are rotated).
+  A particle in a gap between keys is not drawn. Sprites are not rotated.
+- A frame redraws only the keys a particle was on or is on now: the key's own legend
+  (`poly_key_repaint_begin()`, which also draws a physical key's own image, v40), then
+  the sprites.
 - At most 6 keys are redrawn per main-loop pass, so a frame is spread over several
   passes and typing is not held up.
-- The effect pauses while another owner draws the keycaps: the idle style, the
-  tutorial, the firmware prompt, a key ripple, Mines or Doom. It keeps the record of the
-  keys that showed a flake and repaints them when it may draw again, because a ripple
-  repaints only the keys within its radius.
-- The repaint is the legend `update_displays()` draws, including a physical key's own
-  image (v40) where the keycode has none (`tutorial_draw_board_legend()`).
-- Typing does not stop it. It ends after its time (at most `SCREEN_FX_MAX_SECS` = 300 s
-  per start) or on a stop (effect 0), and then redraws the keys that still show a flake.
+- The effect pauses while another owner draws the keycaps: the idle style, the tutorial,
+  the firmware prompt, a key ripple, Mines or Doom. It keeps the record of the keys that
+  showed a particle and repaints them when it may draw again, because a ripple repaints
+  only the keys within its radius.
+- Typing does not stop it. It ends after `secs` or on a stop, and then redraws the keys
+  that still show a particle. RGB lighting does not change.
 
 ## Halves
 
-The master writes the request into `poly_sync_t` (`fx_seq`, `fx_effect`, `fx_secs`).
-Each half sees the new `fx_seq`, seeds its own flakes and runs its own timer. Nothing is
-sent per frame. When the master's run ends, `screen_fx_expire()` sets `fx_effect` and `fx_secs` to 0
-without a new `fx_seq`, unless a newer request waits. `housekeeping_task_user()` calls
-it first in every main-loop pass, also during a firmware transfer, which skips the
-display path; `screen_fx_tick()` calls it before the pause check. A slave that reboots then receives effect 0 and starts nothing, and a slave that
-sees effect 0 during its own run ends it. The state is also sent from other places (HID
-cmds 11 and 12, among others); one of those can still send the old request in the one
-main-loop pass between the end of the run and the clear.
+The master checks the report and sends the same 52-byte request to the other half in
+its own split transaction, `USER_SYNC_FX_DATA`, before it starts anything. When the
+other half is connected and does not acknowledge, neither half starts and the host gets
+a NACK. Each half runs its own particles and its own timer, so nothing is sent per
+frame. The receive handler only records the request (a sequence lock); the main loop's
+`screen_fx_tick()` starts it.
+
+The request is not in `poly_sync_t`, so a whole-state resend never starts an effect
+again. A half that reboots during a run shows no effect for the rest of that run.
+
+## RAM
+
+333 bytes per half in `screen_fx.o` (measured on split72): 24 particles of 8 bytes, the
+running request and the pending request (52 bytes each), and the masks and timers. The
+whole image grows by 352 bytes of RAM; the rest is the new split transaction.

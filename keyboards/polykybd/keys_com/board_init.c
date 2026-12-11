@@ -52,6 +52,7 @@
 #include "mru.h"
 #include "poly_combos.h"
 #include "keys_com/user_lang.h"
+#include "features/anim/screen_fx.h"   // user_sync_fx_data_handler() (cmd 52, v42)
 #include "poly_macro.h"
 #include "poly_keymap_internal.h"
 
@@ -234,6 +235,7 @@ static void post_init_split_rpcs(void) {
     transaction_register_rpc(USER_SYNC_OVERLAY_MAP_DATA,    user_sync_overlay_map_data_handler);
     transaction_register_rpc(USER_SYNC_FLASH_STAGE,         user_sync_flash_stage_handler);
     transaction_register_rpc(USER_SYNC_RESET,               user_sync_reset_handler);
+    transaction_register_rpc(USER_SYNC_FX_DATA,             user_sync_fx_data_handler);   // cmd 52 (v42)
     boot_substep(2, 4);         // the 11 poly RPCs are registered
     slave_data_register();   // USER_SYNC_SLAVE_DATA: LTR-559 sensor pull + the slave crash record
 #ifdef POLY_DUMMY_TXN_TEST

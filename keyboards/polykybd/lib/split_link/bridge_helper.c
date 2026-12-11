@@ -83,6 +83,7 @@ const char* tid_to_str(int8_t tid) {
     case USER_SYNC_OVERLAY_MAP_DATA: return "UserOverlayMap";
     case USER_SYNC_FLASH_STAGE:  return "FlashStage";
     case USER_SYNC_RESET:        return "Reset";
+    case USER_SYNC_FX_DATA:      return "ScreenFx";
     default: return "Not registered";
     }
 }

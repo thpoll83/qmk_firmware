@@ -59,7 +59,7 @@ Keyboard features: keycodes, layers, macros, MIDI, trackpad, tutorial.
 - [`midi.md`](features/midi.md): USB MIDI and the MIDI layer
 - [`mines.md`](features/mines.md): Mines: the idle-screen mine sweeper
 - [`rgb-settings-row.md`](features/rgb-settings-row.md): The settings-layer RGB row
-- [`screen-effects.md`](features/screen-effects.md): Screen effects over the keycaps (snow, cmd 52)
+- [`screen-effects.md`](features/screen-effects.md): Screen effects over the keycaps: a particle engine the host drives (cmd 52)
 - [`trackpad.md`](features/trackpad.md): Cirque trackpad — the PolyKybd gesture layer (split72)
 - [`tutorial.md`](features/tutorial.md): First-run tutorial (split72) — DESIGN
 

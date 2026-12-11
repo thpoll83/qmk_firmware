@@ -337,12 +337,6 @@ typedef struct _poly_sync_t {
     uint8_t  ai_page;
     uint8_t  ai_pages;
     uint8_t  ai_done_seq;
-    // Screen effect (features/anim/screen_fx.h, cmd 52, protocol v42): the master's
-    // latest request. A new fx_seq starts or stops it on each half; each half runs its
-    // own timer of fx_secs. RAM only.
-    uint8_t  fx_seq;
-    uint16_t fx_secs;
-    uint8_t  fx_effect;
     uint8_t  ai_pad;         // keeps the struct a multiple of 4, padding-free
 } poly_sync_t;
 

@@ -45,7 +45,6 @@
 #include "features/modes/mines_mode.h"                   // the idle-screen mine sweeper (hold Hyper while idle)
 #include "features/modes/ai_mode.h"                      // AI mode: agent cards on the number row (KC_AI)
 #include "features/anim/key_attention.h"            // cmd 47: the focus ripple on a key
-#include "features/anim/screen_fx.h"                // cmd 52: screen_fx_expire()
 #include "features/anim/host_tutorial.h"            // cmd 49: the host tutorial (text, spotlight, events)
 #include "features/anim/focus_ring.h"                 // the reusable "point at this key" ripple
 #include "features/anim/menu_cascade.h"             // menu_cascade_hidden()
@@ -367,10 +366,6 @@ void housekeeping_task_user(void) {
     // Optional loop-timing probe (no-op unless POLYKYBD_LOOP_PROFILE). At the very
     // top so it measures the FULL previous iteration — matrix scan, HID, bridge.
     loop_profile_tick();
-    // An expired screen effect is cleared in the synced state every pass, also while
-    // a firmware transfer skips the display path below, because HID cmds 11 and 12 and
-    // other modules send the whole state directly (screen_fx.h).
-    screen_fx_expire();
     // The watchdog is fed HERE and in suspend_power_down_kb() and nowhere else: a
     // main loop that stops reaching housekeeping for CRASH_WATCHDOG_MS is exactly
     // the hang the crash record exists to catch. The LOOP tag closes whatever

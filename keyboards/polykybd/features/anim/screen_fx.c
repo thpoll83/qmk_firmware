@@ -1,12 +1,44 @@
 // Copyright 2026 thpoll83
 // SPDX-License-Identifier: GPL-2.0-or-later
-// Screen effects over the keycaps — see features/anim/screen_fx.h.
+// Screen effects over the keycaps: a particle engine — see features/anim/screen_fx.h.
 
 #include "screen_fx.h"
 #include <string.h>
 #include "quantum.h"
 #include "raw_hid.h"
-#include "lib/system/state.h"       // access_local_state(), get_local_state()
+#include "transactions.h"
+#include "split_util.h"                   // is_transport_connected()
+#include "base/sync_ack.h"                // poly_sync_reply_t, SYNC_ACK, sync_succeeded()
+#include "polymod_crc32.h"                // crc32_1byte()
+#include "lib/split_link/bridge_helper.h" // send_to_bridge()
+#include "lib/system/state.h"             // get_local_state()
+
+// The request waiting for the tick: written by the HID handler (master) or the
+// split-protocol thread (slave), read by the main loop. A sequence lock: odd while a
+// writer copies, so the tick never starts a half-written request.
+static screen_fx_req_t   s_pending;
+static volatile uint8_t  s_pend_seq;
+static uint8_t           s_done_seq;
+
+static void record(const screen_fx_req_t *r) {
+    s_pend_seq = (uint8_t)(s_pend_seq + 1u);   // odd: writing
+    __sync_synchronize();
+    memcpy(&s_pending, r, sizeof s_pending);
+    __sync_synchronize();
+    s_pend_seq = (uint8_t)(s_pend_seq + 1u);   // even: complete
+}
+
+// Copies a new complete request into `out`. False while there is none, or a writer is busy.
+static bool take(screen_fx_req_t *out) {
+    const uint8_t seq = s_pend_seq;
+    if (seq == s_done_seq || (seq & 1u)) return false;
+    __sync_synchronize();
+    memcpy(out, &s_pending, sizeof *out);
+    __sync_synchronize();
+    if (s_pend_seq != seq) return false;   // overwritten while copying: next pass
+    s_done_seq = seq;
+    return true;
+}
 
 #if defined(KEYBOARD_polykybd_split72)
 
@@ -19,35 +51,39 @@
 #include "menu_cascade.h"           // poly_render_live(), poly_slot_visible()
 #include "features/modes/mines_mode.h"   // mines_active()
 
-#define FX_FLAKES        18u    // per half
-#define FX_TICK_MS       200u   // a new frame at most this often (5 fps)
 #define FX_KEYS_PER_PASS 6u     // keys repainted per main-loop pass, so a frame never blocks typing
 #define FX_KEYS          DISP_SLOTS_PER_HALF
+#define FX_MARGIN        12     // px outside the keys where a particle still counts as on the board
+#define Q(px)            ((int16_t)((px) * 4))   // px to quarter pixels
 
 _Static_assert(FX_KEYS <= 64, "the dirty-key masks are 64 bits");
 
 typedef struct {
-    int16_t x, y;      // board pixels (startup_anim geometry)
-    uint8_t vy;        // pixels per frame
-    uint8_t size;      // 1 dot, 2 small cross, 3 star
-    uint8_t phase;     // sideways drift
-} flake_t;
+    int16_t x, y;      // board position in quarter pixels (startup_anim geometry)
+    int8_t  vx, vy;    // quarter pixels per frame
+    uint8_t look;      // bits 0..1 sprite, bits 2..7 wobble phase
+    uint8_t age;       // frames since (re)spawn
+} particle_t;
 
-static flake_t  s_fl[FX_FLAKES];
-static uint8_t  s_seen_seq;
-static bool     s_on;
-static uint32_t s_end;
-static uint32_t s_next;
-static uint32_t s_rng = 0x6D2B79F5u;
-static int16_t  s_x0, s_x1, s_h;   // this half's extent in board pixels
-static uint64_t s_shown;           // keys that show a flake now
-static uint64_t s_todo;            // keys still to repaint for the current frame
+static screen_fx_req_t s_req;        // the running request
+static particle_t      s_p[SCREEN_FX_MAX_COUNT];
+static bool            s_on;
+static uint32_t        s_end;
+static uint32_t        s_next;
+static uint32_t        s_rng = 0x6D2B79F5u;
+static int16_t         s_x0, s_x1, s_h;   // this half's extent in board pixels
+static uint64_t        s_shown;           // keys that show a particle now
+static uint64_t        s_todo;            // keys still to repaint
 
 static uint32_t rnd(void) {   // xorshift32
     s_rng ^= s_rng << 13;
     s_rng ^= s_rng >> 17;
     s_rng ^= s_rng << 5;
     return s_rng;
+}
+
+static int16_t rnd_in(int16_t lo, int16_t hi) {   // lo..hi-1, px
+    return (int16_t)(lo + (int16_t)(rnd() % (uint32_t)(hi > lo ? hi - lo : 1)));
 }
 
 static void extent(void) {
@@ -63,17 +99,50 @@ static void extent(void) {
     s_h = (int16_t)startup_anim_board_h();
 }
 
-static void respawn(flake_t *f, bool anywhere) {
-    f->x     = (int16_t)(s_x0 + (int16_t)(rnd() % (uint32_t)(s_x1 - s_x0)));
-    f->y     = anywhere ? (int16_t)(rnd() % (uint32_t)s_h) : (int16_t)(-(int16_t)(rnd() % 60u));
-    f->size  = (uint8_t)(1u + rnd() % 3u);
-    f->vy    = (uint8_t)(f->size + 1u + rnd() % 2u);   // big flakes fall faster
-    f->phase = (uint8_t)rnd();
+static int8_t with_jitter(int8_t v) {
+    if (v == 0 || s_req.jitter == 0u) return v;
+    const int16_t r = (int16_t)(rnd() % (uint32_t)(s_req.jitter + 1u));
+    const int16_t w = (int16_t)(v > 0 ? v + r : v - r);
+    return (int8_t)(w > 127 ? 127 : (w < -127 ? -127 : w));
 }
 
-// The flake's position in key `g`'s own pixels (0..71, 0..39 on the panel).
-static void to_key(const flake_t *f, const sa_geom_t *g, int16_t *kx, int16_t *ky) {
-    const int16_t dx = (int16_t)(f->x - g->cx), dy = (int16_t)(f->y - g->cy);
+// (Re)place particle `p`. `fill` puts it anywhere on the board (the first frame, so the
+// effect does not start empty); otherwise it enters at the spawn edge.
+static void respawn(particle_t *p, bool fill) {
+    int16_t x = rnd_in(s_x0, s_x1), y = rnd_in(0, s_h);
+    if (!fill) {
+        switch (s_req.spawn) {
+            case SCREEN_FX_SPAWN_TOP:    y = (int16_t)(-8 - rnd_in(0, 60)); break;
+            case SCREEN_FX_SPAWN_BOTTOM: y = (int16_t)(s_h + 8 + rnd_in(0, 60)); break;
+            case SCREEN_FX_SPAWN_LEFT:   x = (int16_t)(s_x0 - 8 - rnd_in(0, 60)); break;
+            case SCREEN_FX_SPAWN_RIGHT:  x = (int16_t)(s_x1 + 8 + rnd_in(0, 60)); break;
+            default: break;   // anywhere
+        }
+    }
+    p->x    = Q(x);
+    p->y    = Q(y);
+    p->vx   = with_jitter(s_req.vx);
+    p->vy   = with_jitter(s_req.vy);
+    p->look = (uint8_t)((rnd() % s_req.n_sprites) | (rnd() & 0xFCu));
+    p->age  = 0;
+}
+
+static bool gone(const particle_t *p) {
+    if (s_req.life && p->age >= s_req.life) return true;
+    const int16_t x = (int16_t)(p->x / 4), y = (int16_t)(p->y / 4);
+    return (p->vy > 0 && y > s_h + FX_MARGIN) || (p->vy < 0 && y < -FX_MARGIN) ||
+           (p->vx > 0 && x > s_x1 + FX_MARGIN) || (p->vx < 0 && x < s_x0 - FX_MARGIN);
+}
+
+// Where particle `p` is drawn, in board pixels (with the wobble).
+static void board_pos(const particle_t *p, int16_t *bx, int16_t *by) {
+    *bx = (int16_t)(p->x / 4 + screen_fx_drift(s_req.drift, s_req.period, (uint8_t)(p->age + (p->look >> 2))));
+    *by = (int16_t)(p->y / 4);
+}
+
+// A board point in key `g`'s own pixels (0..71, 0..39 on the panel).
+static void to_key(int16_t bx, int16_t by, const sa_geom_t *g, int16_t *kx, int16_t *ky) {
+    const int16_t dx = (int16_t)(bx - g->cx), dy = (int16_t)(by - g->cy);
     if (g->rot) {   // the inverse of startup_anim's key-to-board rotation
         *kx = (int16_t)(((dx * g->cosv + dy * g->sinv) >> 7) + 36);
         *ky = (int16_t)(((dy * g->cosv - dx * g->sinv) >> 7) + 20);
@@ -83,48 +152,39 @@ static void to_key(const flake_t *f, const sa_geom_t *g, int16_t *kx, int16_t *k
     }
 }
 
+// The 8x8 sprite centred on (kx, ky) touches the panel.
 static bool on_key(int16_t kx, int16_t ky) {
-    return kx >= -2 && kx < SCREEN_WIDTH + 2 && ky >= -2 && ky < SCREEN_HEIGHT + 2;
+    return kx >= -5 && kx < SCREEN_WIDTH + 5 && ky >= -5 && ky < SCREEN_HEIGHT + 5;
 }
 
 // Keycap coordinates; the buffer's window starts at BUFFER_X. Clipped by kdisp_*.
 static void halo(int16_t x, int16_t y) { kdisp_clear_rect((int8_t)(BUFFER_X + x - 1), (int8_t)(y - 1), 3, 3); }
 static void ink(int16_t x, int16_t y)  { kdisp_fill_rect((int8_t)(BUFFER_X + x), (int8_t)y, 1, 1); }
 
-static void draw_flake(int16_t x, int16_t y, uint8_t size) {
-    if (size == 1u) {
-        halo(x, y);
-        ink(x, y);
-        return;
+static void draw_sprite(int16_t cx, int16_t cy, const uint8_t rows[8]) {
+    const int16_t x0 = (int16_t)(cx - 4), y0 = (int16_t)(cy - 4);
+    // Black first, then the ink: a halo drawn after the ink would cut the sprite.
+    if (s_req.flags & SCREEN_FX_FLAG_HALO) {
+        for (uint8_t r = 0; r < 8u; ++r)
+            for (uint8_t c = 0; c < 8u; ++c)
+                if (rows[r] & (0x80u >> c)) halo((int16_t)(x0 + c), (int16_t)(y0 + r));
     }
-    const int8_t arm = size == 2u ? 1 : 2;
-    // Black first, then the ink: a halo drawn after the ink would cut the flake.
-    for (int8_t d = (int8_t)-arm; d <= arm; ++d) {
-        halo((int16_t)(x + d), y);
-        halo(x, (int16_t)(y + d));
-    }
-    for (int8_t d = (int8_t)-arm; d <= arm; ++d) {
-        ink((int16_t)(x + d), y);
-        ink(x, (int16_t)(y + d));
-    }
-    if (size == 3u) {   // the tips of the diagonals
-        ink((int16_t)(x - 1), (int16_t)(y - 1));
-        ink((int16_t)(x + 1), (int16_t)(y - 1));
-        ink((int16_t)(x - 1), (int16_t)(y + 1));
-        ink((int16_t)(x + 1), (int16_t)(y + 1));
-    }
+    for (uint8_t r = 0; r < 8u; ++r)
+        for (uint8_t c = 0; c < 8u; ++c)
+            if (rows[r] & (0x80u >> c)) ink((int16_t)(x0 + c), (int16_t)(y0 + r));
 }
 
-// Which keys show a flake, with the flakes where they are now.
-static uint64_t keys_with_flakes(void) {
+// Which keys show a particle, with the particles where they are now.
+static uint64_t keys_with_particles(void) {
     const bool right = !is_left_side();
     uint64_t mask = 0;
     for (uint8_t i = 0; i < FX_KEYS; ++i) {
         const sa_geom_t g = startup_anim_key_geom(right, i);
         if (!g.valid || !poly_slot_visible(TUT_SLOT(right ? 1 : 0, i))) continue;
-        for (uint8_t f = 0; f < FX_FLAKES; ++f) {
-            int16_t kx, ky;
-            to_key(&s_fl[f], &g, &kx, &ky);
+        for (uint8_t n = 0; n < s_req.count; ++n) {
+            int16_t bx, by, kx, ky;
+            board_pos(&s_p[n], &bx, &by);
+            to_key(bx, by, &g, &kx, &ky);
             if (on_key(kx, ky)) {
                 mask |= (uint64_t)1u << i;
                 break;
@@ -134,82 +194,64 @@ static uint64_t keys_with_flakes(void) {
     return mask;
 }
 
-// Repaint key `i`: its own legend, then every flake on it (none once the effect ended).
+// Repaint key `i`: its own legend, then every particle on it (none once the effect ended).
 static void repaint(uint8_t i) {
     const bool      right = !is_left_side();
     const sa_geom_t g     = startup_anim_key_geom(right, i);
     poly_key_select(i);
     (void)poly_key_repaint_begin(i, TUT_SLOT(right ? 1 : 0, i));
     if (s_on) {
-        for (uint8_t f = 0; f < FX_FLAKES; ++f) {
-            int16_t kx, ky;
-            to_key(&s_fl[f], &g, &kx, &ky);
-            if (on_key(kx, ky)) draw_flake(kx, ky, s_fl[f].size);
+        for (uint8_t n = 0; n < s_req.count; ++n) {
+            int16_t bx, by, kx, ky;
+            board_pos(&s_p[n], &bx, &by);
+            to_key(bx, by, &g, &kx, &ky);
+            if (on_key(kx, ky)) draw_sprite(kx, ky, s_req.sprites[s_p[n].look & 3u]);
         }
     }
     kdisp_send_window();
 }
 
 static void step(void) {
-    for (uint8_t f = 0; f < FX_FLAKES; ++f) {
-        flake_t *k = &s_fl[f];
-        k->y = (int16_t)(k->y + k->vy);
-        k->phase++;
-        if ((k->phase & 3u) == 0u) k->x = (int16_t)(k->x + ((k->phase & 16u) ? 1 : -1));
-        if (k->y > s_h + 4) respawn(k, false);
+    for (uint8_t n = 0; n < s_req.count; ++n) {
+        particle_t *p = &s_p[n];
+        p->x = (int16_t)(p->x + p->vx);
+        p->y = (int16_t)(p->y + p->vy);
+        if (p->age < 255u) p->age++;
+        if (gone(p)) respawn(p, false);
     }
 }
 
-static void start(uint16_t secs) {
+static void stop(void) {
+    if (!s_on) return;
+    s_on    = false;
+    s_todo |= s_shown;   // wipe the particles still shown, and keep what is pending
+}
+
+static void start(const screen_fx_req_t *r) {
     const uint32_t now = timer_read32();
+    s_req = *r;
     s_rng ^= now ^ (is_left_side() ? 0x9E3779B9u : 0x85EBCA6Bu);
     extent();
-    for (uint8_t f = 0; f < FX_FLAKES; ++f) respawn(&s_fl[f], true);
+    for (uint8_t n = 0; n < s_req.count; ++n) respawn(&s_p[n], true);
+    s_todo |= s_shown;   // a restart repaints what the last run left
     s_on   = true;
-    s_end  = now + (uint32_t)secs * 1000u;
+    s_end  = now + (uint32_t)s_req.secs * 1000u;
     s_next = now;
-    s_todo = 0;
-}
-
-void screen_fx_expire(void) {
-    if (!s_on || (int32_t)(timer_read32() - s_end) < 0) return;
-    s_on    = false;
-    s_todo |= s_shown;   // repainted when the effect may draw again
-    // Master: clear the request in the synced state, without a new sequence number,
-    // so a whole-state resend to a slave that rebooted does not start it again, and
-    // a slave that started late stops now. Not when a newer request waits: the tick
-    // has not seen its fx_seq yet, and clearing it would lose an ACKed start.
-    if (is_keyboard_master()) {
-        poly_sync_t *ls = access_local_state();
-        if (ls->fx_seq == s_seen_seq) {
-            ls->fx_effect = SCREEN_FX_OFF;
-            ls->fx_secs   = 0u;
-        }
-    }
 }
 
 void screen_fx_tick(void) {
-    const poly_sync_t *s = get_local_state();
-    if (s->fx_seq != s_seen_seq) {
-        s_seen_seq = s->fx_seq;
-        if (s->fx_effect == SCREEN_FX_SNOW && s->fx_secs > 0u) {
-            start(s->fx_secs);
-        } else if (s_on) {
-            s_on   = false;
-            s_todo |= s_shown;   // wipe the flakes still shown, and keep what is pending
-        }
+    screen_fx_req_t r;
+    if (take(&r)) {
+        if (r.op == SCREEN_FX_OP_START && screen_fx_valid(&r)) start(&r);
+        else stop();
     }
-    // The master cleared the request (its run ended): end this half's run too.
-    if (s_on && s->fx_effect != SCREEN_FX_SNOW) {
-        s_on    = false;
-        s_todo |= s_shown;
-    }
-    screen_fx_expire();   // also while another owner draws, see below
+    if (s_on && (int32_t)(timer_read32() - s_end) >= 0) stop();
     if (!s_on && s_todo == 0u) return;
     // Someone else owns the keycaps (idle style, tutorial, firmware prompt, a ripple,
-    // Mines, Doom): pause. Keep the record of the keys with a flake: a ripple repaints
+    // Mines, Doom): pause. Keep the record of the keys with a particle: a ripple repaints
     // only the keys within its radius, so the others are repainted when the effect may
     // draw again.
+    const poly_sync_t *s = get_local_state();
     if (!poly_render_live() || tutorial_active() || s->fw_confirm || poly_focus_active() ||
         mines_active() || s->doom_ctl) {
         s_todo |= s_shown;
@@ -218,10 +260,10 @@ void screen_fx_tick(void) {
     const uint32_t now = timer_read32();
     if (s_on && s_todo == 0u) {
         if ((int32_t)(now - s_next) < 0) return;
-        s_next = now + FX_TICK_MS;
+        s_next = now + s_req.frame_ms;
         step();
-        const uint64_t now_shown = keys_with_flakes();
-        s_todo  = s_shown | now_shown;   // where a flake was, and where one is now
+        const uint64_t now_shown = keys_with_particles();
+        s_todo  = s_shown | now_shown;   // where a particle was, and where one is now
         s_shown = now_shown;
     }
     uint8_t done = 0;
@@ -237,12 +279,12 @@ void screen_fx_tick(void) {
 
 static bool can_start(void) { return true; }
 
-
 #else
 
-static uint8_t s_seen_seq;
-void screen_fx_tick(void) { s_seen_seq = get_local_state()->fx_seq; }
-void screen_fx_expire(void) {}
+void screen_fx_tick(void) {
+    screen_fx_req_t r;
+    (void)take(&r);   // nothing to draw on this variant
+}
 static bool can_start(void) { return false; }   // no board geometry on this variant
 
 #endif
@@ -256,19 +298,35 @@ static void reply(uint8_t *data, uint8_t length, bool ok) {
 }
 
 void screen_fx_hid(uint8_t *data, uint8_t length) {
-    // Parse and validate the whole report before anything changes.
-    const uint8_t  effect = length > 2 ? data[2] : 0xFFu;
-    const uint16_t secs   = length > 4 ? (uint16_t)(data[3] | (data[4] << 8)) : 0u;
-    const bool ok = effect == SCREEN_FX_OFF ||
-                    (effect == SCREEN_FX_SNOW && can_start() && secs >= 1u && secs <= SCREEN_FX_MAX_SECS);
-    if (!ok) {
-        uprintf("fx: refused effect %u for %u s\n", (unsigned)effect, (unsigned)secs);
-        reply(data, length, false);
+    // Parse and check the whole report before anything changes.
+    screen_fx_req_t r;
+    bool ok = screen_fx_parse(data, length, &r) && (r.op == SCREEN_FX_OP_STOP || can_start());
+    if (ok && is_transport_connected()) {
+        // The other half gets the same request, or neither half starts it.
+        ok = sync_succeeded(send_to_bridge(USER_SYNC_FX_DATA, &r, sizeof r, 10));
+        if (!ok) uprintf("fx: the other half did not take the request\n");
+    } else if (!ok) {
+        uprintf("fx: refused op %u\n", (unsigned)(length > 2 ? data[2] : 0xFFu));
+    }
+    if (ok) record(&r);
+    reply(data, length, ok);
+}
+
+void user_sync_fx_data_handler(uint8_t in_len, const void *in_data, uint8_t out_len, void *out_data) {
+    if (!(in_len == sizeof(screen_fx_req_t) && in_data != NULL &&
+          out_len == sizeof(poly_sync_reply_t) && out_data != NULL)) {
         return;
     }
-    poly_sync_t *ls = access_local_state();
-    ls->fx_effect = effect;
-    ls->fx_secs   = effect == SCREEN_FX_OFF ? 0u : secs;
-    ls->fx_seq    = (uint8_t)(ls->fx_seq + 1u) ? (uint8_t)(ls->fx_seq + 1u) : 1u;
-    reply(data, length, true);
+    const screen_fx_req_t *r = (const screen_fx_req_t *)in_data;
+    if (crc32_1byte(&((const uint8_t *)in_data)[4], in_len - 4, 0) != r->crc32) {
+        ((poly_sync_reply_t *)out_data)->ack = SYNC_CRC32_ERR;
+        return;
+    }
+    // Record only. This runs on the split-protocol thread; the main loop's tick starts it.
+    if (!screen_fx_valid(r)) {
+        ((poly_sync_reply_t *)out_data)->ack = SYNC_NACK_REFUSED;
+        return;
+    }
+    record(r);
+    ((poly_sync_reply_t *)out_data)->ack = SYNC_ACK;
 }

@@ -29,9 +29,9 @@ and NACKs a start.
 The master writes the request into `poly_sync_t` (`fx_seq`, `fx_effect`, `fx_secs`).
 Each half sees the new `fx_seq`, seeds its own flakes and runs its own timer. Nothing is
 sent per frame. When the master's run ends, `screen_fx_expire()` sets `fx_effect` and `fx_secs` to 0
-without a new `fx_seq`, unless a newer request waits. `housekeeping_display_tick()`
-calls it before any whole-state sync, and `screen_fx_tick()` calls it before the pause
-check. A slave that reboots then receives effect 0 and starts nothing, and a slave that
+without a new `fx_seq`, unless a newer request waits. `housekeeping_task_user()` calls
+it first in every main-loop pass, also during a firmware transfer, which skips the
+display path; `screen_fx_tick()` calls it before the pause check. A slave that reboots then receives effect 0 and starts nothing, and a slave that
 sees effect 0 during its own run ends it. The state is also sent from other places (HID
 cmds 11 and 12, among others); one of those can still send the old request in the one
 main-loop pass between the end of the run and the clear.

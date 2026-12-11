@@ -24,6 +24,6 @@ void screen_fx_hid(uint8_t *data, uint8_t length);
 // Housekeeping, both halves; self-gating (one compare while no effect runs).
 void screen_fx_tick(void);
 // Ends a run whose time is over. On the master it also clears the request in the
-// synced state, unless a newer request waits. Call before the whole-state sync;
-// screen_fx_tick() calls it too.
+// synced state, unless a newer request waits. housekeeping_task_user() calls it first
+// in every pass, before the firmware-transfer gate; screen_fx_tick() calls it too.
 void screen_fx_expire(void);

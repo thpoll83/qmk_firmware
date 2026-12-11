@@ -21,7 +21,7 @@ sprites and the motion in one report; snow, rain and stars are host presets
 | `jitter` | 0..16 | quarter pixels added at random to each particle's speed, per axis, away from 0 |
 | `drift`, `period` | 0..4 px, 4..64 frames | sideways wobble, a triangle wave (`period` is free when `drift` is 0) |
 | `spawn` | top, bottom, left, right, anywhere, burst | where a particle enters; an edge needs a speed onto the board (a top spawn may use gravity instead) |
-| `gravity` | 0..4 | quarter pixels per frame added to every particle's `vy` each frame |
+| `gravity` | 0..4 | quarter pixels per frame added to every particle's `vy` each frame; a bottom spawn with gravity starts 8 px below the board and needs `vy`² ≥ 384 × `gravity` (a rise of 48 px) |
 | `life` | 0..255 frames | a particle respawns after this many frames; 0 = when it leaves the board |
 | `flags` | bit 0 halo | a black ring around each sprite pixel, so it shows over a legend |
 | `frame_ms` | 100..1000 | time between frames |

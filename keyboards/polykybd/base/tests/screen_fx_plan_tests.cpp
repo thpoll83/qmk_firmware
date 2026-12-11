@@ -172,6 +172,22 @@ TEST(ScreenFxPlan, GravityPullsATopSpawnOntoTheBoard) {
     EXPECT_FALSE(parse(d));
 }
 
+TEST(ScreenFxPlan, ABottomSpawnWithGravityMustRiseOntoTheBoard) {
+    auto d = snow();
+    d[10] = SCREEN_FX_SPAWN_BOTTOM;
+    d[13] = 1;                       // gravity: needs vy^2 >= 384
+    d[6]  = (uint8_t)-19;            // 361
+    EXPECT_FALSE(parse(d));
+    d[6]  = (uint8_t)-20;            // 400
+    EXPECT_TRUE(parse(d));
+    d[13] = 4;                       // needs 1536: more than 32^2
+    d[6]  = (uint8_t)-32;
+    EXPECT_FALSE(parse(d));
+    d[13] = 0;                       // no gravity: any upward speed
+    d[6]  = (uint8_t)-1;
+    EXPECT_TRUE(parse(d));
+}
+
 TEST(ScreenFxPlan, ARefusalLeavesTheOutputAlone) {
     screen_fx_req_t r;
     memset(&r, 0xAB, sizeof r);

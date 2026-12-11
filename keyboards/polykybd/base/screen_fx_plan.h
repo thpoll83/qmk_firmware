@@ -26,6 +26,9 @@
 #define SCREEN_FX_MIN_PERIOD   4u     // frames per wobble
 #define SCREEN_FX_MAX_PERIOD   64u
 #define SCREEN_FX_MAX_GRAVITY  4u     // quarter pixels per frame added to vy every frame (1 px)
+// A bottom spawn with gravity starts 8 px below the board and must rise at least this far
+// (8 px to the board plus one key height), or gravity turns it back before it shows.
+#define SCREEN_FX_MIN_RISE_PX  48
 
 enum screen_fx_spawn {
     SCREEN_FX_SPAWN_TOP = 0,      // needs vy > 0

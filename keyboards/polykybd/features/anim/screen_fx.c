@@ -113,7 +113,9 @@ static void respawn(particle_t *p, bool fill) {
     if (!fill) {
         switch (s_req.spawn) {
             case SCREEN_FX_SPAWN_TOP:    y = (int16_t)(-8 - rnd_in(0, 60)); break;
-            case SCREEN_FX_SPAWN_BOTTOM: y = (int16_t)(s_h + 8 + rnd_in(0, 60)); break;
+            case SCREEN_FX_SPAWN_BOTTOM:   // with gravity, just below the board: it must rise in
+                y = (int16_t)(s_h + 8 + (s_req.gravity ? 0 : rnd_in(0, 60)));
+                break;
             case SCREEN_FX_SPAWN_LEFT:   x = (int16_t)(s_x0 - 8 - rnd_in(0, 60)); break;
             case SCREEN_FX_SPAWN_RIGHT:  x = (int16_t)(s_x1 + 8 + rnd_in(0, 60)); break;
             default: break;   // anywhere

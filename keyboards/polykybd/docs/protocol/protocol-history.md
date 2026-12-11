@@ -688,7 +688,8 @@ reading before you change either one.
     `[9]` period 4..64 frames (when drift > 0), `[10]` spawn (0 top, 1 bottom, 2 left,
     3 right, 4 anywhere, 5 burst; an edge needs a speed onto the board, a burst needs
     vx > 0 and life > 0), `[11]` life 0..255 frames, `[12]` flags (bit 0 halo),
-    `[13]` gravity 0..4 (quarter px per frame added to vy each frame), `[14..15]` seconds 1..300 and
+    `[13]` gravity 0..4 (quarter px per frame added to vy each frame; a bottom spawn with
+    gravity needs vy² ≥ 384 × gravity), `[14..15]` seconds 1..300 and
     `[16..17]` frame ms 100..1000 (little-endian), `[18..49]` four sprites of 8 rows,
     bit 7 is the left pixel. Stop: `[2]` 0. The whole report is checked
     (`base/screen_fx_plan.c`) before anything changes; split42 NACKs a start.

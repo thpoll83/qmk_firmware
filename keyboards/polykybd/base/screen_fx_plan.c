@@ -33,7 +33,10 @@ bool screen_fx_valid(const screen_fx_req_t *r) {
     // respawns in the same pass, unseen. Gravity pulls a top spawn onto the board too.
     switch (r->spawn) {
         case SCREEN_FX_SPAWN_TOP:      return r->vy > 0 || (r->vy == 0 && r->gravity > 0u);
-        case SCREEN_FX_SPAWN_BOTTOM:   return r->vy < 0;
+        case SCREEN_FX_SPAWN_BOTTOM:   // rise = vy^2 / (2 * gravity), in quarter pixels
+            return r->vy < 0 && (r->gravity == 0u ||
+                                 (int32_t)r->vy * r->vy >=
+                                     2 * (int32_t)r->gravity * 4 * SCREEN_FX_MIN_RISE_PX);
         case SCREEN_FX_SPAWN_LEFT:     return r->vx > 0;
         case SCREEN_FX_SPAWN_RIGHT:    return r->vx < 0;
         case SCREEN_FX_SPAWN_ANYWHERE: return true;

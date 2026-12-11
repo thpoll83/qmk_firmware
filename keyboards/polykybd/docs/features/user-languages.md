@@ -29,6 +29,19 @@ language-number rules in `keys_com/user_lang.h`. The DOOM monolith leaves them o
   in bold italic, and the code beside it, also without a font pack. Both are generated
   by `dev/tools/gen_slot_flag.py` into `keys_com/slot_flag_art.h` (`--check` reports a
   stale header). It has no IME family and uses en-US legend offsets.
+  It is on no region tab. The language layer shows it on a user language key
+  (`LUSER(n)`, `keys_com/lang_layer.c`): key n shows slot n when it holds a
+  language that is not an override, and is blank and inert otherwise. The key is fixed
+  to its slot on purpose: while a slot uploads, the halves disagree on it, and a count
+  of filled slots would make a key show one language and select another. For the same
+  reason the master treats the key as empty until the other half's copy of the slot
+  matched a CHECK (`user_lang_halves_agree()`): after a commit that replaces a slot,
+  and for the first 4 s after boot, the key does nothing. split72 has
+  three, in the left outer column below the page arrow; split42 has two (slots 0 and
+  1), in the left thumb row beside `KC_BASE`, so slot 2 is reached there by its code
+  or the cycle key.
+  The keycodes are the last three of the slot range (`LANG_USER_KEY_OFFSET`), so no
+  other keycode moved.
 - **Override** (begin flag bit 0): a built-in language must have the code. While the
   slot is filled it replaces that language: cmd 9 with the code selects the slot, the
   language layer's key for the built-in selects the slot, and the cycle key skips the

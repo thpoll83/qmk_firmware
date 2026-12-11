@@ -298,6 +298,16 @@ static void copy_start(uint8_t slot) {
     s_other_ok  &= (uint8_t)~(1u << slot);
 }
 
+// The other half's copy of `slot` matched: the user language keys on the master's half
+// draw it from now on (user_lang_halves_agree()), so redraw when that changes.
+static void other_ok_set(uint8_t slot) {
+    const uint8_t bit = (uint8_t)(1u << slot);
+    if (!(s_other_ok & bit)) {
+        s_other_ok |= bit;
+        request_disp_refresh();
+    }
+}
+
 static void master_copy_pass(void) {
     if (s_copy_state == COPY_IDLE) {
         for (uint8_t s = 0; s < ULANG_SLOTS; s++) {
@@ -348,7 +358,7 @@ static void master_copy_pass(void) {
     }
     // COPY_CHECK: the other half writes its last chunk and checks the slot.
     if (sync_succeeded(send_check(slot))) {
-        s_other_ok  |= (uint8_t)(1u << slot);
+        other_ok_set(slot);
         s_copy_state = COPY_IDLE;
         ULANG_HIL_LOG("User language copy %lu ms: slot %u matches\n", (unsigned long)timer_read32(),
                       (unsigned)slot);
@@ -368,7 +378,7 @@ static void master_periodic_check(void) {
         if (s == s_upload_slot) continue;
         const uint8_t ack = send_check(s);
         if (sync_succeeded(ack)) {
-            s_other_ok |= (uint8_t)(1u << s);
+            other_ok_set(s);
         } else if (ack == SYNC_NACK_REFUSED) {
             s_other_ok &= (uint8_t)~(1u << s);
             mark_copy(s);
@@ -628,10 +638,24 @@ uint8_t user_lang_clear(uint8_t slot) {
     return ULANG_OK;
 }
 
+// The master's view: the other half's copy of the slot matched the last CHECK, and no
+// copy is pending or running for it.
+static bool other_half_matches(uint8_t slot) {
+    return ((s_other_ok >> slot) & 1u) && !((s_need_copy >> slot) & 1u) &&
+           !(s_copy_state != COPY_IDLE && s_copy_slot == slot);
+}
+
+bool user_lang_halves_agree(uint8_t lang) {
+    if (!user_lang_is_slot(lang)) return true;
+    // A slave draws from its own copy and does not act on key presses; a half with no
+    // link has no other copy to differ from.
+    if (!is_keyboard_master() || !is_transport_connected()) return true;
+    return other_half_matches((uint8_t)(lang - USER_LANG_FIRST));
+}
+
 bool user_lang_slot_info(uint8_t slot, ulang_header_t* out, bool* other_half) {
     if (slot >= ULANG_SLOTS) return false;
-    *other_half = ((s_other_ok >> slot) & 1u) && !((s_need_copy >> slot) & 1u) &&
-                  !(s_copy_state != COPY_IDLE && s_copy_slot == slot);
+    *other_half = other_half_matches(slot);
     if (!slot_valid(slot)) return false;
     memcpy(out, hdr(slot), sizeof(*out));
     return true;

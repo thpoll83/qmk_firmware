@@ -54,6 +54,11 @@ uint8_t user_lang_clear(uint8_t slot);
 // The slot's header when it is filled (false: empty). `other_half` is set when the
 // other half's copy is confirmed to match this half's.
 bool user_lang_slot_info(uint8_t slot, ulang_header_t* out, bool* other_half);
+// On the master with the other half connected: true once the other half's copy of the
+// slot matched a CHECK (copied, nothing pending). True everywhere else, and for a
+// built-in. A key that shows a slot is inert until then, so its display (drawn by the
+// half it sits on) and the language the master selects cannot differ.
+bool user_lang_halves_agree(uint8_t lang);
 // `n` legend bytes from `offset` (0 .. ULANG_CELLS_BYTES) of a filled slot.
 bool user_lang_read(uint8_t slot, uint16_t offset, uint8_t* out, uint8_t n);
 
@@ -68,6 +73,7 @@ void user_lang_selected(void);
 static inline void user_lang_init(void) {}
 static inline void user_lang_tick(void) {}
 static inline bool user_lang_filled(uint8_t lang) { (void)lang; return false; }
+static inline bool user_lang_halves_agree(uint8_t lang) { (void)lang; return true; }
 static inline uint8_t user_lang_override_of(uint8_t builtin) { (void)builtin; return 0xFF; }
 static inline uint8_t user_lang_base(uint8_t lang) { (void)lang; return 0xFF; }
 static inline uint8_t user_lang_flag_lang(uint8_t lang) { (void)lang; return 0xFF; }

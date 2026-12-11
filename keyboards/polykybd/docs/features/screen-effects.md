@@ -34,7 +34,8 @@ gives twinkling stars.
 
 - Each half keeps its particles in board quarter pixels (the `startup_anim` geometry,
   where a key's display spans `cx-36..cx+35`, `cy-20..cy+19`; thumb keys are rotated).
-  A particle in a gap between keys is not drawn. Sprites are not rotated.
+  A particle in a gap between keys is not drawn. Sprites are not rotated. A key a
+  tutorial or spotlight hides shows no sprite.
 - A frame redraws only the keys a particle was on or is on now: the key's own legend
   (`poly_key_repaint_begin()`, which also draws a physical key's own image, v40), then
   the sprites.
@@ -51,8 +52,10 @@ gives twinkling stars.
 
 The master checks the report and sends the same 52-byte request to the other half in
 its own split transaction, `USER_SYNC_FX_DATA`, before it starts anything. When the
-other half is connected and does not acknowledge, neither half starts and the host gets
-a NACK. Each half runs its own particles and its own timer, so nothing is sent per
+other half is connected and does not acknowledge, the master does not start and the host
+gets a NACK. A lost reply does not prove that the other half refused, so the master then
+sends it a stop as well. If that stop also gets no answer, the other half can run the
+effect alone until its time ends. Each half runs its own particles and its own timer, so nothing is sent per
 frame. The receive handler only records the request (a sequence lock); the main loop's
 `screen_fx_tick()` starts it.
 

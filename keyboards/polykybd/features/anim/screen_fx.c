@@ -61,8 +61,8 @@ _Static_assert(FX_KEYS <= 64, "the dirty-key masks are 64 bits");
 typedef struct {
     int16_t x, y;      // board position in quarter pixels (startup_anim geometry)
     int8_t  vx, vy;    // quarter pixels per frame
-    uint8_t look;      // bits 0..1 sprite, bits 2..7 wobble phase
-    uint8_t age;       // frames since (re)spawn
+    uint8_t look;      // bits 0..1 sprite, bits 2..7 wobble phase, 0..period-1 (period <= 64)
+    uint8_t age;       // frames since (re)spawn, up to 255 (for `life`)
 } particle_t;
 
 static screen_fx_req_t s_req;        // the running request
@@ -123,7 +123,8 @@ static void respawn(particle_t *p, bool fill) {
     p->y    = Q(y);
     p->vx   = with_jitter(s_req.vx);
     p->vy   = with_jitter(s_req.vy);
-    p->look = (uint8_t)((rnd() % s_req.n_sprites) | (rnd() & 0xFCu));
+    const uint8_t phase = s_req.period ? (uint8_t)(rnd() % s_req.period) : 0u;
+    p->look = (uint8_t)((rnd() % s_req.n_sprites) | (uint8_t)(phase << 2));
     p->age  = 0;
 }
 
@@ -136,7 +137,7 @@ static bool gone(const particle_t *p) {
 
 // Where particle `p` is drawn, in board pixels (with the wobble).
 static void board_pos(const particle_t *p, int16_t *bx, int16_t *by) {
-    *bx = (int16_t)(p->x / 4 + screen_fx_drift(s_req.drift, s_req.period, (uint8_t)(p->age + (p->look >> 2))));
+    *bx = (int16_t)(p->x / 4 + screen_fx_drift(s_req.drift, s_req.period, (uint8_t)(p->look >> 2)));
     *by = (int16_t)(p->y / 4);
 }
 
@@ -199,8 +200,10 @@ static void repaint(uint8_t i) {
     const bool      right = !is_left_side();
     const sa_geom_t g     = startup_anim_key_geom(right, i);
     poly_key_select(i);
-    (void)poly_key_repaint_begin(i, TUT_SLOT(right ? 1 : 0, i));
-    if (s_on) {
+    // False for a key that is not rendered (a tutorial or spotlight hides it): its
+    // buffer is blank, and a sprite must not appear on it.
+    const bool shown = poly_key_repaint_begin(i, TUT_SLOT(right ? 1 : 0, i));
+    if (s_on && shown) {
         for (uint8_t n = 0; n < s_req.count; ++n) {
             int16_t bx, by, kx, ky;
             board_pos(&s_p[n], &bx, &by);
@@ -217,6 +220,10 @@ static void step(void) {
         p->x = (int16_t)(p->x + p->vx);
         p->y = (int16_t)(p->y + p->vy);
         if (p->age < 255u) p->age++;
+        if (s_req.period) {   // the wobble keeps going for a particle that never respawns
+            const uint8_t phase = (uint8_t)(((p->look >> 2) + 1u) % s_req.period);
+            p->look = (uint8_t)((p->look & 3u) | (uint8_t)(phase << 2));
+        }
         if (gone(p)) respawn(p, false);
     }
 }
@@ -233,7 +240,11 @@ static void start(const screen_fx_req_t *r) {
     s_rng ^= now ^ (is_left_side() ? 0x9E3779B9u : 0x85EBCA6Bu);
     extent();
     for (uint8_t n = 0; n < s_req.count; ++n) respawn(&s_p[n], true);
-    s_todo |= s_shown;   // a restart repaints what the last run left
+    // A restart repaints what the last run left, and records where the new particles
+    // are, so a key a pending repaint draws with a new sprite is also cleared later.
+    const uint64_t now_shown = keys_with_particles();
+    s_todo |= s_shown | now_shown;
+    s_shown = now_shown;
     s_on   = true;
     s_end  = now + (uint32_t)s_req.secs * 1000u;
     s_next = now;
@@ -302,9 +313,19 @@ void screen_fx_hid(uint8_t *data, uint8_t length) {
     screen_fx_req_t r;
     bool ok = screen_fx_parse(data, length, &r) && (r.op == SCREEN_FX_OP_STOP || can_start());
     if (ok && is_transport_connected()) {
-        // The other half gets the same request, or neither half starts it.
+        // The other half gets the same request, or this half does not start it. A lost
+        // reply does not prove the other half refused: it may have recorded the start.
+        // So after a failed start, send it a stop as well (best effort).
         ok = sync_succeeded(send_to_bridge(USER_SYNC_FX_DATA, &r, sizeof r, 10));
-        if (!ok) uprintf("fx: the other half did not take the request\n");
+        if (!ok) {
+            uprintf("fx: the other half did not confirm the request\n");
+            if (r.op == SCREEN_FX_OP_START) {
+                screen_fx_req_t off;
+                memset(&off, 0, sizeof off);
+                off.op = SCREEN_FX_OP_STOP;
+                (void)send_to_bridge(USER_SYNC_FX_DATA, &off, sizeof off, 3);
+            }
+        }
     } else if (!ok) {
         uprintf("fx: refused op %u\n", (unsigned)(length > 2 ? data[2] : 0xFFu));
     }

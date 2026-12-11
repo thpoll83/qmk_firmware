@@ -34,6 +34,7 @@ TEST_LIST += polykybd_fw_stage
 TEST_LIST += polykybd_mines_plan
 TEST_LIST += polykybd_ai_events
 TEST_LIST += polykybd_attn_guide
+TEST_LIST += polykybd_screen_fx_plan
 TEST_LIST += polykybd_host_tutorial_plan
 TEST_LIST += polykybd_idle_style
 TEST_LIST += polykybd_emoji_dict

@@ -477,7 +477,8 @@ void tutorial_draw_board_legend(uint8_t slot) {
         }
     } else if (r % MATRIX_ROWS_PER_SIDE == MATRIX_ROWS_PER_SIDE - 1 &&
                !(display_overlays && !add_lang && !tutorial_active() &&
-                 overlay_present(keycode, mods))) {
+                 (overlay_present(keycode, mods) ||
+                  (!settings_more_hidden(keycode) && key_overlay_present(r, c))))) {
         draw_legend_cx_cy(text, 23, KDISP_CY_DEFAULT);   // thumb row: centred
     } else {
         kdisp_write_gfx_text_cy(g_all_fonts, g_all_font_count, BUFFER_X, 23, text,
@@ -492,7 +493,10 @@ void tutorial_draw_board_legend(uint8_t slot) {
     if (!add_lang && !tutorial_active()) {
         const uint32_t *hint = NULL;
         if (display_overlays) {
-            if (!copy_overlay_to_buffer(keycode, mods)) {
+            // v40: the physical key's own image where the keycode has none, as in
+            // update_displays(). A hidden advanced settings key stays blank.
+            if (!copy_overlay_to_buffer(keycode, mods) &&
+                (settings_more_hidden(keycode) || !copy_key_overlay_to_buffer(r, c))) {
                 hint = keycode_to_disp_overlay(keycode);
             }
         } else {

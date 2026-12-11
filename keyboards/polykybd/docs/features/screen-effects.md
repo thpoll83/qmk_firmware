@@ -1,0 +1,76 @@
+# Screen effects (cmd 52, protocol v42)
+
+A particle engine that draws small sprites over every keycap of a half for a limited
+time, on top of the legends. The firmware knows no effect by name. The host sends the
+sprites and the motion in one report; snow, rain and stars are host presets
+(PolyKybdHost `polyhost/services/screen_fx_presets.py`).
+
+- Engine: `features/anim/screen_fx.c`.
+- Request layout, limits, parse and check: `base/screen_fx_plan.c` (unit test
+  `base/tests/screen_fx_plan_tests.cpp`).
+- Wire format: `docs/protocol/protocol-history.md` → v42.
+- split72 only: split42 has no board geometry and NACKs a start.
+
+## The request
+
+| Field | Range | Meaning |
+|---|---|---|
+| `count` | 1..24 | particles per half |
+| `n_sprites`, `sprites` | 1..4 sprites of 8x8 px | 1 bit per pixel, row by row, bit 7 is the left pixel; each particle picks one at random |
+| `vx`, `vy` | -32..32 | quarter pixels per frame; positive `vy` is down (burst: `vx` is the speed, > 0, and `vy` a constant drift) |
+| `jitter` | 0..16 | quarter pixels added at random to each particle's speed, per axis, away from 0 |
+| `drift`, `period` | 0..4 px, 4..64 frames | sideways wobble, a triangle wave (`period` is free when `drift` is 0) |
+| `spawn` | top, bottom, left, right, anywhere, burst | where a particle enters; an edge needs a speed onto the board (a top spawn may use gravity instead) |
+| `gravity` | 0..4 | quarter pixels per frame added to every particle's `vy` each frame; a bottom spawn with gravity starts 8 px below the board and needs `vy`² ≥ 384 × `gravity` (a rise of 48 px) |
+| `life` | 0..255 frames | a particle respawns after this many frames; 0 = when it leaves the board |
+| `flags` | bit 0 halo | a black ring around each sprite pixel, so it shows over a legend |
+| `frame_ms` | 100..1000 | time between frames |
+| `secs` | 1..300 | the run ends by itself after this |
+
+The first frame places every particle anywhere on the board, so an effect does not start
+empty. A particle with `spawn = anywhere` and `life > 0` reappears at a new place, which
+gives twinkling stars.
+
+A **burst** (fireworks) starts every particle at one random point in the upper two
+thirds of the half, each in one of 16 directions at speed `vx` plus jitter. `life` is
+required: a spark whose life is over, or that leaves the board, is hidden until every
+spark of the burst is over, and then a new burst starts at a new point. With gravity the
+sparks fall in arcs. Each half runs its own bursts.
+
+## Drawing
+
+- Each half keeps its particles in board quarter pixels (the `startup_anim` geometry,
+  where a key's display spans `cx-36..cx+35`, `cy-20..cy+19`; thumb keys are rotated).
+  A particle in a gap between keys is not drawn. Sprites are not rotated. A key a
+  tutorial or spotlight hides shows no sprite.
+- A frame redraws only the keys a particle was on or is on now: the key's own legend
+  (`poly_key_repaint_begin()`, which also draws a physical key's own image, v40), then
+  the sprites.
+- At most 6 keys are redrawn per main-loop pass, so a frame is spread over several
+  passes and typing is not held up.
+- The effect pauses while another owner draws the keycaps: the idle style, the tutorial,
+  the firmware prompt, a key ripple, Mines or Doom. It keeps the record of the keys that
+  showed a particle and repaints them when it may draw again, because a ripple repaints
+  only the keys within its radius.
+- Typing does not stop it. It ends after `secs` or on a stop, and then redraws the keys
+  that still show a particle. RGB lighting does not change.
+
+## Halves
+
+The master checks the report and sends the same 52-byte request to the other half in
+its own split transaction, `USER_SYNC_FX_DATA`, before it starts anything. When the
+other half is connected and does not acknowledge, the master does not start and the host
+gets a NACK. A lost reply does not prove that the other half refused, so the master then
+sends it a stop as well. If that stop also gets no answer, the other half can run the
+effect alone until its time ends. Each half runs its own particles and its own timer, so nothing is sent per
+frame. The receive handler only records the request (a sequence lock); the main loop's
+`screen_fx_tick()` starts it.
+
+The request is not in `poly_sync_t`, so a whole-state resend never starts an effect
+again. A half that reboots during a run shows no effect for the rest of that run.
+
+## RAM
+
+333 bytes per half in `screen_fx.o` (measured on split72): 24 particles of 8 bytes, the
+running request and the pending request (52 bytes each), and the masks and timers. The
+whole image grows by 352 bytes of RAM; the rest is the new split transaction.

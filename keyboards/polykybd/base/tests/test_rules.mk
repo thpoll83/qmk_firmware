@@ -424,6 +424,15 @@ polykybd_attn_guide_SRC := \
 polykybd_attn_guide_INC := \
 	$(POLY_BASE_PATH)
 
+# screen_fx_plan.c is the pure part of cmd 52 (SCREEN EFFECTS): the request layout, the
+# parse and check, and the wobble. The engine is features/anim/screen_fx.c.
+polykybd_screen_fx_plan_SRC := \
+	$(POLY_BASE_PATH)/screen_fx_plan.c \
+	$(POLY_BASE_PATH)/tests/screen_fx_plan_tests.cpp
+
+polykybd_screen_fx_plan_INC := \
+	$(POLY_BASE_PATH)
+
 # host_tutorial_plan.c is the pure part of cmd 49 (HOST TUTORIAL): text, spotlight
 # and condition parsing, the matching and the watchdog. The binding is features/anim/host_tutorial.c.
 polykybd_host_tutorial_plan_SRC := \

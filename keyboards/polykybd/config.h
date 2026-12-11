@@ -86,7 +86,9 @@ unsigned char poly_unicode_key_mac(void);
 #else
 #    define POLY_DUMMY_TXN
 #endif
-#define SPLIT_TRANSACTION_IDS_USER USER_SYNC_POLY_DATA, USER_SYNC_LAYER_DATA, USER_SYNC_LASTKEY_DATA, USER_SYNC_LATIN_EX_DATA, USER_SYNC_OVERLAY_DATA, USER_SYNC_COMPRESSED_DATA, USER_SYNC_ROI_DATA, USER_SYNC_DYNAMIC_KEYMAP_DATA, USER_SYNC_OVERLAY_MAP_DATA, USER_SYNC_FLASH_STAGE, USER_SYNC_RESET POLY_LTR559_TXN POLY_DUMMY_TXN
+#define SPLIT_TRANSACTION_IDS_USER USER_SYNC_POLY_DATA, USER_SYNC_LAYER_DATA, USER_SYNC_LASTKEY_DATA, USER_SYNC_LATIN_EX_DATA, USER_SYNC_OVERLAY_DATA, USER_SYNC_COMPRESSED_DATA, USER_SYNC_ROI_DATA, USER_SYNC_DYNAMIC_KEYMAP_DATA, USER_SYNC_OVERLAY_MAP_DATA, USER_SYNC_FLASH_STAGE, USER_SYNC_RESET POLY_LTR559_TXN POLY_DUMMY_TXN, USER_SYNC_FX_DATA
+// ⚠️ Append new IDs at the END: a split firmware update has an old and a new half talking
+// to each other, and an ID that moves reaches the wrong handler on the old half.
 
 // No EE_HANDS. Handedness is the flash stamp (base/hand_stamp.h), which is why:
 // EE_HANDS keeps the marker in the emulated EEPROM, and QMK's wear-levelling
@@ -350,7 +352,7 @@ unsigned char poly_unicode_key_mac(void);
 //      (FW_USER_LANG_OFFSET), copied to the other half in housekeeping. A slot has a
 //      new code (cmd 27 appends it) or overrides the built-in with its code. Older
 //      firmware NACKs cmd 51; FW_UP_MAX_SIZE shrank to 0x1F0000.
-#define PROTOCOL_VERSION 41
+#define PROTOCOL_VERSION 42
 #define POLY_ANIM_NONE  0
 #define POLY_ANIM_INTRO 1
 #define POLY_ANIM_IDLE  2

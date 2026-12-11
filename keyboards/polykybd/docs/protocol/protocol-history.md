@@ -680,6 +680,27 @@ reading before you change either one.
   - Compatibility: a v40 or older keyboard NACKs cmd `51` as unknown, and its cmd `27`
     list has no slot entries. The DOOM monolith answers info with flags 0.
 
+  **v42** adds **screen effects** (cmd `52`, `features/anim/screen_fx.c`): a particle
+  engine that draws 8x8 sprites over every keycap of a half for a limited time. The
+  firmware knows no effect by name; the host sends the sprites and the motion.
+  - Start, one report: `[2]` 1, `[3]` count 1..24, `[4]` sprites 1..4, `[5]` vx and `[6]`
+    vy (signed, quarter px per frame, -32..32), `[7]` jitter 0..16, `[8]` drift 0..4 px,
+    `[9]` period 4..64 frames (when drift > 0), `[10]` spawn (0 top, 1 bottom, 2 left,
+    3 right, 4 anywhere, 5 burst; an edge needs a speed onto the board, a burst needs
+    vx > 0 and life > 0), `[11]` life 0..255 frames, `[12]` flags (bit 0 halo),
+    `[13]` gravity 0..4 (quarter px per frame added to vy each frame; a bottom spawn with
+    gravity needs vy² ≥ 384 × gravity), `[14..15]` seconds 1..300 and
+    `[16..17]` frame ms 100..1000 (little-endian), `[18..49]` four sprites of 8 rows,
+    bit 7 is the left pixel. Stop: `[2]` 0. The whole report is checked
+    (`base/screen_fx_plan.c`) before anything changes; split42 NACKs a start.
+  - The master sends the request to the other half in its own split transaction,
+    `USER_SYNC_FX_DATA`, and NACKs when the connected half does not acknowledge (it then
+    sends that half a stop, because a lost reply does not prove a refusal; if that stop
+    also gets no answer, the other half can run the effect alone until its time ends). Each
+    half runs its own particles and timer, so nothing is sent per frame. Not in
+    `poly_sync_t`.
+  - Compatibility: a v41 or older keyboard NACKs cmd `52` as unknown.
+
 ## HID protocol (host → firmware)
 - 64-byte raw HID reports; byte 0 = Report ID, byte 1 = Command ID, byte 2+ = payload
 - All responses are prefixed `"P\xNN."` (ACK) or `"P\xNN!"` (NACK)

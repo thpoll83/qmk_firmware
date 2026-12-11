@@ -38,6 +38,7 @@
 #include "features/anim/demo_mode.h"         // demo_display_mods()
 #include "features/anim/menu_cascade.h"      // menu_cascade_tick()
 #include "features/anim/lang_sparkle.h"      // lang_sparkle_tick()
+#include "features/anim/screen_fx.h"        // screen_fx_tick()
 #include "features/emoji/emoji_layer.h"      // emj_active_category(), emj_search_export()
 #include "features/modes/midi_legend.h"      // midi_cfg_pack()
 
@@ -644,5 +645,6 @@ void housekeeping_display_tick(void) {
         // After the render, so a change it just drew has already started the cascade.
         menu_cascade_tick();
         lang_sparkle_tick();   // the language preview's twinkles; self-gating
+        screen_fx_tick();      // cmd 52 effects over the keycaps; self-gating
     }
 }

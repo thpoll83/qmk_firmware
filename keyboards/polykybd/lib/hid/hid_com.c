@@ -59,6 +59,7 @@
 #include "lib/peripherals/ltr559_policy.h"    // poly_ltr559_drives_brightness
 #include "features/modes/ai_mode.h"          // cmd 45 / 46 (protocol v31)
 #include "features/anim/key_attention.h"   // cmd 47 (protocol v32)
+#include "features/anim/screen_fx.h"       // cmd 52 (protocol v42)
 #include "features/anim/host_tutorial.h"   // cmd 49 (protocol v35)
 
 
@@ -2499,6 +2500,12 @@ typedef struct {
     uint8_t    flags;
 } hid_cmd_t;
 
+static void hid_cmd_52(uint8_t *data, uint8_t length, const poly_layer_t *local_layer, poly_sync_t *local_state) { //screen effect over the keycaps (protocol v42+)
+    (void)local_layer;
+    (void)local_state;
+    screen_fx_hid(data, length);
+}
+
 // The command is part of a bulk overlay or mapping burst (see raw_hid_receive()).
 #define HID_CMD_OVERLAY_BURST 0x01u
 
@@ -2553,6 +2560,7 @@ static const hid_cmd_t s_hid_cmds[] = {
 #endif
     [50] = {hid_cmd_50, 0},
     [51] = {hid_cmd_51, 0},
+    [52] = {hid_cmd_52, 0},
 };
 
 void raw_hid_receive(uint8_t *data, uint8_t length) {

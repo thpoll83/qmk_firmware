@@ -693,7 +693,8 @@ reading before you change either one.
     (`base/screen_fx_plan.c`) before anything changes; split42 NACKs a start.
   - The master sends the request to the other half in its own split transaction,
     `USER_SYNC_FX_DATA`, and NACKs when the connected half does not acknowledge (it then
-    sends that half a stop, because a lost reply does not prove a refusal). Each
+    sends that half a stop, because a lost reply does not prove a refusal; if that stop
+    also gets no answer, the other half can run the effect alone until its time ends). Each
     half runs its own particles and timer, so nothing is sent per frame. Not in
     `poly_sync_t`.
   - Compatibility: a v41 or older keyboard NACKs cmd `52` as unknown.

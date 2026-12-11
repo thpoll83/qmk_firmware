@@ -369,7 +369,8 @@ const uint16_t keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     //   row 2  left 12..17 right 18..23
     //   row 3  left 24..30 right 31..37
     // The left outer column below the page arrow holds the user language keys
-    // (LUSER): each shows a filled user language that is not an override, else blank.
+    // (LUSER(n) = slot n): each shows its slot's language unless the slot is empty
+    // or an override, else blank.
     [_LL] = LAYOUT_left_right_stacked(
         KC_LANG_PAGE_PREV, LCAT(0),    LCAT(1),    LCAT(2),    LCAT(3),    LCAT(4),    LCAT(5),
         LUSER(0),          LSLOT(0),   LSLOT(1),   LSLOT(2),   LSLOT(3),   LSLOT(4),   LSLOT(5),

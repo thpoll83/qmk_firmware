@@ -392,8 +392,8 @@ static_assert((int)KCL_TAIL_LAST <= 0x7FFF, "QK_USER keycodes exceed QK_USER_MAX
 #define LCAT(n)        ((uint16_t)((uint16_t)KC_LANG_CAT_BASE  + (uint16_t)(n)))
 #define LSLOT(n)       ((uint16_t)((uint16_t)KC_LANG_SLOT_BASE + (uint16_t)(n)))
 #define LMRU(n)        ((uint16_t)((uint16_t)KC_LANG_MRU_BASE  + (uint16_t)(n)))
-// User language keys: key n shows the n-th filled user language slot that is not an
-// override (an override is reached through the built-in it replaces). They take the
+// User language keys: key n shows user language slot n when it holds a language that
+// is not an override (an override is reached through the built-in it replaces). They take the
 // last three keycodes of the slot range, which the region pages never reach
 // (LANG_SLOTS_PER_PAGE, checked in lang_layer.c), so no keycode after them moves.
 #define LANG_USER_KEYS        3

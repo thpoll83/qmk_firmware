@@ -143,12 +143,13 @@ int16_t lang_index_for_keycode(uint16_t keycode) {
         return (int16_t)lang;
     }
     if (keycode >= LUSER(0) && keycode < LUSER(LANG_USER_KEYS)) {
-        // The n-th filled user slot that is not an override; blank and inert otherwise.
-        uint8_t n = (uint8_t)(keycode - LUSER(0));
-        for (uint8_t lang = USER_LANG_FIRST; lang < USER_LANG_END; lang++) {
-            if (user_lang_filled(lang) && user_lang_base(lang) == 0xFF && n-- == 0) return (int16_t)lang;
-        }
-        return -1;
+        // Key n is slot n, when it holds a language that is not an override; blank and
+        // inert otherwise. A fixed slot, not "the n-th filled one": while a slot is
+        // uploading the halves disagree on it, and a count would then make a key show one
+        // language on its display and select another on the master.
+        const uint8_t lang = (uint8_t)(USER_LANG_FIRST + (keycode - LUSER(0)));
+        return (lang < USER_LANG_END && user_lang_filled(lang) && user_lang_base(lang) == 0xFF)
+                   ? (int16_t)lang : -1;
     }
     if (keycode >= KC_LANG_SLOT_BASE && keycode < KC_LANG_SLOT_BASE + LANG_SLOTS_PER_PAGE) {
         uint8_t  slot  = (uint8_t)(keycode - KC_LANG_SLOT_BASE);

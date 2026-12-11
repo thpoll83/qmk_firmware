@@ -2566,6 +2566,7 @@ void raw_hid_receive(uint8_t *data, uint8_t length) {
 #endif
 
     if(data[0] == id_custom_save || data[0] == 'P') {
+        hid_usb_watch_note_cmd(data[1]);
         // Doom easter egg: while game mode has borrowed the overlay pool as
         // game memory, drop the pool-writing bulk commands (all ACKless — a
         // reply here would inject a stale report into the host's read stream).
@@ -2601,3 +2602,85 @@ void raw_hid_receive(uint8_t *data, uint8_t length) {
     }
     #endif
 }
+
+#ifdef POLYKYBD_HIL
+// ---- HIL-only watch on the raw HID reply endpoint -------------------------------------
+//
+// QMK's send_raw_hid() discards the result of usb_endpoint_in_send(), which returns
+// false without sending when the driver is not USB_ACTIVE. After one send times out,
+// the endpoint's timed_out flag makes every later send wait 0 ms (cleared by the next
+// completed IN transfer). A reply queued behind an IN transfer that never completes
+// waits in the queue. None of this prints anything, so the watch below does.
+// usb_report_handling.h (via usb_driver.h) declares `const` return types, which this
+// keyboard's -Werror=ignored-qualifiers refuses; QMK's own sources do not enable it.
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wignored-qualifiers"
+#include "usb_driver.h"
+#pragma GCC diagnostic pop
+#include "usb_endpoints.h"
+extern usb_endpoint_in_t usb_endpoints_in[USB_ENDPOINT_IN_COUNT];
+
+#define RAW_WATCH_STUCK_MS 200u
+
+typedef struct {
+    uint8_t state;       // usbGetDriverStateI()
+    bool    timed_out;   // the raw IN endpoint's flag
+    bool    sending;     // an IN transfer is in progress
+    bool    queued;      // the output queue holds a report
+} raw_watch_t;
+
+static raw_watch_t raw_watch_read(void) {
+    usb_endpoint_in_t* ep = &usb_endpoints_in[USB_ENDPOINT_IN_RAW];
+    raw_watch_t w;
+    osalSysLock();
+    w.state     = (uint8_t)usbGetDriverStateI(&USB_DRIVER);
+    w.timed_out = ep->timed_out;
+    w.sending   = w.state == USB_ACTIVE && usbGetTransmitStatusI(&USB_DRIVER, RAW_IN_EPNUM);
+    w.queued    = !obqIsEmptyI(&ep->obqueue);
+    osalSysUnlock();
+    return w;
+}
+
+#define RAW_WATCH_NO_CMD 0xFFFFu
+
+static void raw_watch_print(const char* what, uint16_t cmd, const raw_watch_t* w) {
+    uprintf("USB watch %lu ms: %s", (unsigned long)timer_read32(), what);
+    if (cmd != RAW_WATCH_NO_CMD) uprintf(" %u", (unsigned)cmd);
+    uprintf(": state=%u%s timed_out=%u sending=%u queued=%u\n", (unsigned)w->state,
+            w->state == USB_ACTIVE ? " (active)" : "", (unsigned)w->timed_out,
+            (unsigned)w->sending, (unsigned)w->queued);
+}
+
+void hid_usb_watch_tick(void) {
+    static uint8_t  s_last  = 0xFF;   // state | timed_out << 7; 0xFF before the first read
+    static uint32_t s_busy0 = 0;      // when sending or queued was first seen
+    static bool     s_busy  = false;
+    static bool     s_stuck = false;
+    if (!is_keyboard_master()) return;
+    const raw_watch_t w   = raw_watch_read();
+    const uint8_t     key = (uint8_t)(w.state | (w.timed_out ? 0x80u : 0u));
+    if (key != s_last) {
+        raw_watch_print(s_last == 0xFF ? "start" : "changed", RAW_WATCH_NO_CMD, &w);
+        s_last = key;
+    }
+    const bool busy = w.sending || w.queued;
+    if (busy && !s_busy) s_busy0 = timer_read32();
+    if (busy && !s_stuck && timer_elapsed32(s_busy0) >= RAW_WATCH_STUCK_MS) {
+        s_stuck = true;
+        raw_watch_print("reply endpoint busy for 200 ms", RAW_WATCH_NO_CMD, &w);
+    }
+    if (!busy && s_stuck) {
+        s_stuck = false;
+        uprintf("USB watch %lu ms: reply endpoint free after %lu ms\n",
+                (unsigned long)timer_read32(), (unsigned long)timer_elapsed32(s_busy0));
+    }
+    s_busy = busy;
+}
+
+void hid_usb_watch_note_cmd(uint8_t cmd) {
+    const raw_watch_t w = raw_watch_read();
+    if (w.state == USB_ACTIVE && !w.timed_out) return;
+    raw_watch_print("reply to cmd", cmd, &w);
+}
+#endif
+

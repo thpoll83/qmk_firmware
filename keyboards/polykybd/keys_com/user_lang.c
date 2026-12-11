@@ -280,7 +280,16 @@ static uint8_t send_check(uint8_t slot) {
     return send_msg(POLY_KEYMAP_OP_ULANG_CHECK, slot, b, sizeof(b));
 }
 
+// HIL builds: one console line per check and per copy, with the time it took, to
+// line it up with the USB watch lines (hid_com.c) when a host reply goes missing.
+#ifdef POLYKYBD_HIL
+#    define ULANG_HIL_LOG(...) uprintf(__VA_ARGS__)
+#else
+#    define ULANG_HIL_LOG(...) ((void)0)
+#endif
+
 static void copy_start(uint8_t slot) {
+    ULANG_HIL_LOG("User language copy %lu ms: slot %u starts\n", (unsigned long)timer_read32(), (unsigned)slot);
     s_copy_state = COPY_BEGIN;
     s_copy_slot  = slot;
     s_copy_step  = 0;
@@ -341,6 +350,8 @@ static void master_copy_pass(void) {
     if (sync_succeeded(send_check(slot))) {
         s_other_ok  |= (uint8_t)(1u << slot);
         s_copy_state = COPY_IDLE;
+        ULANG_HIL_LOG("User language copy %lu ms: slot %u matches\n", (unsigned long)timer_read32(),
+                      (unsigned)slot);
         return;
     }
     if (++s_copy_tries >= CHECK_AFTER_TRIES) {
@@ -352,6 +363,7 @@ static void master_copy_pass(void) {
 static void master_periodic_check(void) {
     if (s_copy_state != COPY_IDLE) return;
     if (timer_read32() - s_next_check > 0x80000000u) return;   // not yet due
+    const uint32_t t0 = timer_read32();
     for (uint8_t s = 0; s < ULANG_SLOTS; s++) {
         if (s == s_upload_slot) continue;
         const uint8_t ack = send_check(s);
@@ -362,10 +374,17 @@ static void master_periodic_check(void) {
             mark_copy(s);
         } else {
             s_next_check = timer_read32() + CHECK_RETRY_MS;   // the link dropped
+            ULANG_HIL_LOG("User language check %lu ms: slot %u link dropped (ack %u) after %lu ms\n",
+                          (unsigned long)t0, (unsigned)s, (unsigned)ack,
+                          (unsigned long)timer_elapsed32(t0));
             return;
         }
     }
     s_next_check = timer_read32() + CHECK_PERIOD_MS;
+    ULANG_HIL_LOG("User language check %lu ms: matched 0x%x, copy 0x%x, %lu ms\n",
+                  (unsigned long)t0, (unsigned)s_other_ok, (unsigned)s_need_copy,
+                  (unsigned long)timer_elapsed32(t0));
+    (void)t0;   // used only by the HIL log lines
 }
 
 // ---- The other half --------------------------------------------------------------------

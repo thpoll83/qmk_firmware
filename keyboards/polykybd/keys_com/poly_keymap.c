@@ -66,6 +66,7 @@
 #include "lang/lang_lut.h"
 #include "poly_combos.h"
 #include "user_lang.h"           // user language slots (cmd 51): codes, IME family, housekeeping
+#include "lib/hid/hid_com.h"     // hid_usb_watch_tick() (HIL builds)
 #include "keycode_helper.h"
 #include "latin_picker.h"         // the Intl latin-variation picker and remap
 #include "poly_keymap_internal.h"  // helpers shared with the files split out of this one
@@ -484,6 +485,8 @@ void housekeeping_task_user(void) {
         // User language slots (cmd 51): the other half's flash writes, the master's
         // copy to it and its periodic check.
         user_lang_tick();
+        // HIL builds: console lines when the raw HID reply endpoint changes state.
+        hid_usb_watch_tick();
         // Eden, the chapter 1 tutorial, or the normal sync and render.
         housekeeping_display_tick();
         // The host tutorial (cmd 49): a staged report on the slave, the relay, the

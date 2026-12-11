@@ -128,10 +128,38 @@ static void respawn(particle_t *p, bool fill) {
     p->age  = 0;
 }
 
+// cos(2*pi*k/16) * 64; sin is the same table 4 entries back.
+static const int8_t k_cos16[16] = {64, 59, 45, 24, 0, -24, -45, -59, -64, -59, -45, -24, 0, 24, 45, 59};
+
+static bool is_burst(void) { return s_req.spawn == SCREEN_FX_SPAWN_BURST; }
+
+// A burst particle whose life is over waits, unseen, for the next burst.
+static bool hidden(const particle_t *p) { return is_burst() && p->age >= s_req.life; }
+
+// Every particle from one random point in the upper two thirds of this half, each in a
+// random direction at speed vx plus jitter (plus vy, a constant drift).
+static void new_burst(void) {
+    const int16_t cx = rnd_in((int16_t)(s_x0 + 30), (int16_t)(s_x1 - 30));
+    const int16_t cy = rnd_in((int16_t)(s_h / 6), (int16_t)(s_h * 2 / 3));
+    for (uint8_t n = 0; n < s_req.count; ++n) {
+        particle_t   *p   = &s_p[n];
+        const uint8_t k   = (uint8_t)(rnd() & 15u);
+        const int16_t spd = with_jitter(s_req.vx);
+        p->x    = Q(cx);
+        p->y    = Q(cy);
+        p->vx   = (int8_t)((spd * k_cos16[k]) / 64);
+        p->vy   = (int8_t)((spd * k_cos16[(k + 12u) & 15u]) / 64 + s_req.vy);
+        p->look = (uint8_t)(rnd() % s_req.n_sprites);
+        p->age  = 0;
+    }
+}
+
 static bool gone(const particle_t *p) {
     if (s_req.life && p->age >= s_req.life) return true;
     const int16_t x = (int16_t)(p->x / 4), y = (int16_t)(p->y / 4);
-    return (p->vy > 0 && y > s_h + FX_MARGIN) || (p->vy < 0 && y < -FX_MARGIN) ||
+    // With gravity a particle going up comes back, so leaving at the top does not count.
+    return (p->vy > 0 && y > s_h + FX_MARGIN) ||
+           (p->vy < 0 && y < -FX_MARGIN && s_req.gravity == 0u) ||
            (p->vx > 0 && x > s_x1 + FX_MARGIN) || (p->vx < 0 && x < s_x0 - FX_MARGIN);
 }
 
@@ -184,6 +212,7 @@ static uint64_t keys_with_particles(void) {
         if (!g.valid || !poly_slot_visible(TUT_SLOT(right ? 1 : 0, i))) continue;
         for (uint8_t n = 0; n < s_req.count; ++n) {
             int16_t bx, by, kx, ky;
+            if (hidden(&s_p[n])) continue;
             board_pos(&s_p[n], &bx, &by);
             to_key(bx, by, &g, &kx, &ky);
             if (on_key(kx, ky)) {
@@ -206,6 +235,7 @@ static void repaint(uint8_t i) {
     if (s_on && shown) {
         for (uint8_t n = 0; n < s_req.count; ++n) {
             int16_t bx, by, kx, ky;
+            if (hidden(&s_p[n])) continue;
             board_pos(&s_p[n], &bx, &by);
             to_key(bx, by, &g, &kx, &ky);
             if (on_key(kx, ky)) draw_sprite(kx, ky, s_req.sprites[s_p[n].look & 3u]);
@@ -217,14 +247,29 @@ static void repaint(uint8_t i) {
 static void step(void) {
     for (uint8_t n = 0; n < s_req.count; ++n) {
         particle_t *p = &s_p[n];
+        if (hidden(p)) continue;
         p->x = (int16_t)(p->x + p->vx);
         p->y = (int16_t)(p->y + p->vy);
+        if (s_req.gravity) {   // falling speed grows by `gravity` every frame
+            const int16_t vy = (int16_t)(p->vy + s_req.gravity);
+            p->vy = (int8_t)(vy > 127 ? 127 : vy);
+        }
         if (p->age < 255u) p->age++;
         if (s_req.period) {   // the wobble keeps going for a particle that never respawns
             const uint8_t phase = (uint8_t)(((p->look >> 2) + 1u) % s_req.period);
             p->look = (uint8_t)((p->look & 3u) | (uint8_t)(phase << 2));
         }
-        if (gone(p)) respawn(p, false);
+        if (is_burst()) {
+            // Off the board ends a spark early; it waits for the next burst.
+            if (gone(p)) p->age = s_req.life;
+        } else if (gone(p)) {
+            respawn(p, false);
+        }
+    }
+    if (is_burst()) {   // the next burst once every spark of this one is over
+        uint8_t n = 0;
+        while (n < s_req.count && hidden(&s_p[n])) ++n;
+        if (n == s_req.count) new_burst();
     }
 }
 
@@ -239,7 +284,11 @@ static void start(const screen_fx_req_t *r) {
     s_req = *r;
     s_rng ^= now ^ (is_left_side() ? 0x9E3779B9u : 0x85EBCA6Bu);
     extent();
-    for (uint8_t n = 0; n < s_req.count; ++n) respawn(&s_p[n], true);
+    if (is_burst()) {
+        new_burst();
+    } else {
+        for (uint8_t n = 0; n < s_req.count; ++n) respawn(&s_p[n], true);
+    }
     // A restart repaints what the last run left, and records where the new particles
     // are, so a key a pending repaint draws with a new sprite is also cleared later.
     const uint64_t now_shown = keys_with_particles();

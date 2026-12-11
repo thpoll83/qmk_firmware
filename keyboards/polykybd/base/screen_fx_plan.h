@@ -25,6 +25,7 @@
 #define SCREEN_FX_MAX_DRIFT    4u     // px of sideways wobble
 #define SCREEN_FX_MIN_PERIOD   4u     // frames per wobble
 #define SCREEN_FX_MAX_PERIOD   64u
+#define SCREEN_FX_MAX_GRAVITY  4u     // quarter pixels per frame added to vy every frame (1 px)
 
 enum screen_fx_spawn {
     SCREEN_FX_SPAWN_TOP = 0,      // needs vy > 0
@@ -32,6 +33,9 @@ enum screen_fx_spawn {
     SCREEN_FX_SPAWN_LEFT,         // needs vx > 0
     SCREEN_FX_SPAWN_RIGHT,        // needs vx < 0
     SCREEN_FX_SPAWN_ANYWHERE,     // a new random place; with life > 0 for twinkling
+    SCREEN_FX_SPAWN_BURST,        // all from one random point, each in a random direction at
+                                  // speed vx (> 0) plus jitter; needs life > 0. When every
+                                  // particle's life is over, a new burst starts elsewhere.
     SCREEN_FX_SPAWN_COUNT
 };
 
@@ -44,7 +48,7 @@ typedef struct {
     uint8_t  op;             // [2]  SCREEN_FX_OP_*
     uint8_t  count;          // [3]  particles, 1..SCREEN_FX_MAX_COUNT
     uint8_t  n_sprites;      // [4]  1..SCREEN_FX_MAX_SPRITES; a particle picks one at random
-    int8_t   vx;             // [5]  quarter px per frame, -MAX_SPEED..MAX_SPEED
+    int8_t   vx;             // [5]  quarter px per frame, -MAX_SPEED..MAX_SPEED (burst: the speed, > 0)
     int8_t   vy;             // [6]  (positive is down)
     uint8_t  jitter;         // [7]  0..MAX_JITTER added to each particle's speed, per axis
     uint8_t  drift;          // [8]  0..MAX_DRIFT px of sideways wobble
@@ -52,7 +56,7 @@ typedef struct {
     uint8_t  spawn;          // [10] screen_fx_spawn
     uint8_t  life;           // [11] frames until a particle respawns; 0 = until it leaves
     uint8_t  flags;          // [12] SCREEN_FX_FLAG_*
-    uint8_t  reserved;       // [13] 0
+    uint8_t  gravity;        // [13] 0..MAX_GRAVITY quarter px per frame added to vy each frame
     uint16_t secs;           // [14..15] 1..SCREEN_FX_MAX_SECS
     uint16_t frame_ms;       // [16..17] MIN_FRAME_MS..MAX_FRAME_MS
     uint8_t  sprites[SCREEN_FX_MAX_SPRITES][8];   // [18..49] row by row, bit 7 = left pixel

@@ -8,7 +8,7 @@
 // Byte offsets in the HID report.
 enum {
     IDX_OP = 2, IDX_COUNT, IDX_NSPRITES, IDX_VX, IDX_VY, IDX_JITTER, IDX_DRIFT, IDX_PERIOD,
-    IDX_SPAWN, IDX_LIFE, IDX_FLAGS, IDX_RESERVED, IDX_SECS, IDX_FRAME = IDX_SECS + 2,
+    IDX_SPAWN, IDX_LIFE, IDX_FLAGS, IDX_GRAVITY, IDX_SECS, IDX_FRAME = IDX_SECS + 2,
     IDX_SPRITES = IDX_FRAME + 2,
     REPORT_END  = IDX_SPRITES + SCREEN_FX_MAX_SPRITES * 8,
 };
@@ -26,17 +26,18 @@ bool screen_fx_valid(const screen_fx_req_t *r) {
     if (r->jitter > SCREEN_FX_MAX_JITTER || r->drift > SCREEN_FX_MAX_DRIFT) return false;
     if (r->drift > 0u && (r->period < SCREEN_FX_MIN_PERIOD || r->period > SCREEN_FX_MAX_PERIOD)) return false;
     if (r->flags & (uint8_t)~SCREEN_FX_FLAG_HALO) return false;
-    if (r->reserved != 0u) return false;
+    if (r->gravity > SCREEN_FX_MAX_GRAVITY) return false;
     if (r->secs < 1u || r->secs > SCREEN_FX_MAX_SECS) return false;
     if (r->frame_ms < SCREEN_FX_MIN_FRAME_MS || r->frame_ms > SCREEN_FX_MAX_FRAME_MS) return false;
     // An edge spawn must move onto the board, or every particle leaves at once and
-    // respawns in the same pass, unseen.
+    // respawns in the same pass, unseen. Gravity pulls a top spawn onto the board too.
     switch (r->spawn) {
-        case SCREEN_FX_SPAWN_TOP:      return r->vy > 0;
+        case SCREEN_FX_SPAWN_TOP:      return r->vy > 0 || (r->vy == 0 && r->gravity > 0u);
         case SCREEN_FX_SPAWN_BOTTOM:   return r->vy < 0;
         case SCREEN_FX_SPAWN_LEFT:     return r->vx > 0;
         case SCREEN_FX_SPAWN_RIGHT:    return r->vx < 0;
         case SCREEN_FX_SPAWN_ANYWHERE: return true;
+        case SCREEN_FX_SPAWN_BURST:    return r->vx > 0 && r->life > 0u;
         default:                       return false;
     }
 }
@@ -61,7 +62,7 @@ bool screen_fx_parse(const uint8_t *data, uint8_t length, screen_fx_req_t *out) 
     r.spawn     = data[IDX_SPAWN];
     r.life      = data[IDX_LIFE];
     r.flags     = data[IDX_FLAGS];
-    r.reserved  = data[IDX_RESERVED];
+    r.gravity   = data[IDX_GRAVITY];
     r.secs      = (uint16_t)(data[IDX_SECS] | (data[IDX_SECS + 1] << 8));
     r.frame_ms  = (uint16_t)(data[IDX_FRAME] | (data[IDX_FRAME + 1] << 8));
     memcpy(r.sprites, &data[IDX_SPRITES], sizeof r.sprites);

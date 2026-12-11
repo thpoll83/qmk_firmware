@@ -92,7 +92,7 @@ TEST(ScreenFxPlan, LimitsAtTheirBoundaries) {
         {8, 4, 5},                              // drift
         {9, 4, 3}, {9, 64, 65},                 // period, with drift on
         {12, 1, 2},                             // flags
-        {13, 0, 1},                             // reserved
+        {13, 4, 5},                             // gravity
         {14, 1, 0},                             // secs low byte (high byte 0)
         {16, 100, 99},                          // frame_ms low byte (high byte 0)
     };
@@ -130,6 +130,7 @@ TEST(ScreenFxPlan, AnEdgeSpawnMustMoveOntoTheBoard) {
         {SCREEN_FX_SPAWN_LEFT, 4, 0, true},    {SCREEN_FX_SPAWN_LEFT, -4, 0, false},
         {SCREEN_FX_SPAWN_RIGHT, -4, 0, true},  {SCREEN_FX_SPAWN_RIGHT, 4, 0, false},
         {SCREEN_FX_SPAWN_ANYWHERE, 0, 0, true}, {SCREEN_FX_SPAWN_COUNT, 0, 4, false},
+        {SCREEN_FX_SPAWN_BURST, 4, 0, false},   // life is 0 in the base request
     };
     for (const auto &c : cases) {
         auto d = snow();
@@ -138,6 +139,37 @@ TEST(ScreenFxPlan, AnEdgeSpawnMustMoveOntoTheBoard) {
         d[6]  = (uint8_t)c.vy;
         EXPECT_EQ(parse(d), c.ok) << "spawn " << int(c.spawn) << " v " << int(c.vx) << "," << int(c.vy);
     }
+}
+
+TEST(ScreenFxPlan, ABurstNeedsASpeedAndALife) {
+    auto d = snow();
+    d[10] = SCREEN_FX_SPAWN_BURST;
+    d[5]  = 10;   // speed
+    d[6]  = 0;
+    d[11] = 12;   // life
+    d[13] = 1;    // gravity
+    screen_fx_req_t r;
+    ASSERT_TRUE(parse(d, &r));
+    EXPECT_EQ(r.spawn, SCREEN_FX_SPAWN_BURST);
+    EXPECT_EQ(r.gravity, 1);
+    auto no_life = d;
+    no_life[11] = 0;
+    EXPECT_FALSE(parse(no_life));
+    for (int8_t vx : {0, -4}) {
+        auto e = d;
+        e[5] = (uint8_t)vx;
+        EXPECT_FALSE(parse(e)) << int(vx);
+    }
+}
+
+TEST(ScreenFxPlan, GravityPullsATopSpawnOntoTheBoard) {
+    auto d = snow();
+    d[6]  = 0;    // vy
+    EXPECT_FALSE(parse(d));
+    d[13] = 1;    // gravity
+    EXPECT_TRUE(parse(d));
+    d[6] = (uint8_t)-4;   // moving up: still refused
+    EXPECT_FALSE(parse(d));
 }
 
 TEST(ScreenFxPlan, ARefusalLeavesTheOutputAlone) {

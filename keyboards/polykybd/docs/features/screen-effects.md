@@ -17,10 +17,11 @@ sprites and the motion in one report; snow, rain and stars are host presets
 |---|---|---|
 | `count` | 1..24 | particles per half |
 | `n_sprites`, `sprites` | 1..4 sprites of 8x8 px | 1 bit per pixel, row by row, bit 7 is the left pixel; each particle picks one at random |
-| `vx`, `vy` | -32..32 | quarter pixels per frame; positive `vy` is down |
+| `vx`, `vy` | -32..32 | quarter pixels per frame; positive `vy` is down (burst: `vx` is the speed, > 0, and `vy` a constant drift) |
 | `jitter` | 0..16 | quarter pixels added at random to each particle's speed, per axis, away from 0 |
 | `drift`, `period` | 0..4 px, 4..64 frames | sideways wobble, a triangle wave (`period` is free when `drift` is 0) |
-| `spawn` | top, bottom, left, right, anywhere | where a particle enters; an edge needs a speed onto the board |
+| `spawn` | top, bottom, left, right, anywhere, burst | where a particle enters; an edge needs a speed onto the board (a top spawn may use gravity instead) |
+| `gravity` | 0..4 | quarter pixels per frame added to every particle's `vy` each frame |
 | `life` | 0..255 frames | a particle respawns after this many frames; 0 = when it leaves the board |
 | `flags` | bit 0 halo | a black ring around each sprite pixel, so it shows over a legend |
 | `frame_ms` | 100..1000 | time between frames |
@@ -29,6 +30,12 @@ sprites and the motion in one report; snow, rain and stars are host presets
 The first frame places every particle anywhere on the board, so an effect does not start
 empty. A particle with `spawn = anywhere` and `life > 0` reappears at a new place, which
 gives twinkling stars.
+
+A **burst** (fireworks) starts every particle at one random point in the upper two
+thirds of the half, each in one of 16 directions at speed `vx` plus jitter. `life` is
+required: a spark whose life is over, or that leaves the board, is hidden until every
+spark of the burst is over, and then a new burst starts at a new point. With gravity the
+sparks fall in arcs. Each half runs its own bursts.
 
 ## Drawing
 

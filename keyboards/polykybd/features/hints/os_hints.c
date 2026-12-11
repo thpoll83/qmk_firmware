@@ -127,6 +127,7 @@ const uint32_t* os_hint_for_keycode(uint16_t keycode, uint8_t mods_raw, uint8_t 
     // The two host-detected Linux desktops (GNOME/KDE) behave as Linux here, but a
     // few Super-key hints differ between them — see the Super (GUI) switch below.
     const bool gnome = (active_os == POLY_OS_LINUX_GNOME);
+    const bool kde = (active_os == POLY_OS_LINUX_KDE);
     const bool win_or_unknown = (active_os == POLY_OS_WINDOWS || active_os == POLY_OS_UNKNOWN);
     const bool linux_any = (active_os == POLY_OS_LINUX
                             || active_os == POLY_OS_LINUX_GNOME
@@ -203,7 +204,8 @@ const uint32_t* os_hint_for_keycode(uint16_t keycode, uint8_t mods_raw, uint8_t 
                 if (win_or_unknown) return ICON_HINT_SEARCH;
                 break;
             // Windows-only Super-chords (wave C). These have no standard GNOME/KDE
-            // equivalent, so they are gated on win_or_unknown only. Dictation (Win+H)
+            // equivalent, so they are gated on win_or_unknown only (except Super+V,
+            // which KDE binds too). Dictation (Win+H)
             // is Windows-specific: macOS triggers it with a double-tap Fn/Ctrl (not a
             // GUI+letter chord the hint engine can preview), and Linux/Android bind no
             // standard dictation chord.
@@ -227,7 +229,9 @@ const uint32_t* os_hint_for_keycode(uint16_t keycode, uint8_t mods_raw, uint8_t 
                 if (win_or_unknown) return ICON_HINT_CAST;          // Win+K cast
                 break;
             case KC_V:
-                if (win_or_unknown) return ICON_HINT_CLIP_HISTORY;  // Win+V clipboard history
+                // Win+V clipboard history; KDE Plasma binds Meta+V to its clipboard
+                // popup (Klipper). GNOME binds Super+V to the notification list.
+                if (win_or_unknown || kde) return ICON_HINT_CLIP_HISTORY;
                 break;
             case KC_X:
                 if (win_or_unknown) return ICON_HINT_QUICK_MENU;    // Win+X quick-link menu

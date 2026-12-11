@@ -539,9 +539,6 @@ void poly_arm_tutorial_after_intro(void) {
 // tutorial, or the normal path. In this file with s_tutorial_armed, which the Eden
 // finish edge reads.
 void housekeeping_display_tick(void) {
-    // Before any whole-state sync below: an expired screen effect is retired in the
-    // state first, so the sync cannot send the old request again.
-    screen_fx_expire();
     // One-time startup animation: render a frame while active (both halves
     // render their own keycaps). On the finishing edge, persist the "played"
     // marker and request a normal refresh so the base legends come back. Gated

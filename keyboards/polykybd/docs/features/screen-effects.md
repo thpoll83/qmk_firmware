@@ -28,6 +28,8 @@ and NACKs a start.
 
 The master writes the request into `poly_sync_t` (`fx_seq`, `fx_effect`, `fx_secs`).
 Each half sees the new `fx_seq`, seeds its own flakes and runs its own timer. Nothing is
-sent per frame. When its timer ends, the master sets `fx_effect` to 0 and `fx_secs` to 0
-without a new `fx_seq`. A slave that reboots later gets that state in a whole-state
-resend and does not start the snow again.
+sent per frame. A slave that reboots takes the `fx_seq` in the first state it receives as already
+handled (`screen_fx_slave_state()`, called by the split-sync receive handler after the
+copy). So a whole-state resend after the reboot, from any of the send sites, does not
+start an old or expired run again. The cost: a slave that reboots during a run shows no
+snow on its half for the rest of that run.

@@ -45,6 +45,7 @@
 #endif
 #include "keys_com/matrix_helper.h"
 #include "lib/system/poly_util.h"
+#include "features/anim/screen_fx.h"   // screen_fx_slave_state()
 
 void rgb_matrix_update_pwm_buffers(void);
 
@@ -145,6 +146,7 @@ void user_sync_poly_data_handler(uint8_t in_len, const void* in_data, uint8_t ou
                         memcmp(incoming->ai_state, current->ai_state, sizeof(incoming->ai_state)) != 0 ||
                         memcmp(incoming->ai_slot, current->ai_slot, sizeof(incoming->ai_slot)) != 0));
     copy_local_state(incoming);
+    screen_fx_slave_state(incoming->fx_seq);   // the first state after boot: nothing new to start
     if (doom_ctl_changed || fw_confirm_changed || glyph_size_changed || mines_changed || ai_changed) {
         request_disp_refresh();
     }

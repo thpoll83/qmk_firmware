@@ -350,7 +350,7 @@ unsigned char poly_unicode_key_mac(void);
 //      (FW_USER_LANG_OFFSET), copied to the other half in housekeeping. A slot has a
 //      new code (cmd 27 appends it) or overrides the built-in with its code. Older
 //      firmware NACKs cmd 51; FW_UP_MAX_SIZE shrank to 0x1F0000.
-#define PROTOCOL_VERSION 41
+#define PROTOCOL_VERSION 42
 #define POLY_ANIM_NONE  0
 #define POLY_ANIM_INTRO 1
 #define POLY_ANIM_IDLE  2

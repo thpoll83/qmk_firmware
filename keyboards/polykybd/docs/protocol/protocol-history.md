@@ -680,6 +680,18 @@ reading before you change either one.
   - Compatibility: a v40 or older keyboard NACKs cmd `51` as unknown, and its cmd `27`
     list has no slot entries. The DOOM monolith answers info with flags 0.
 
+  **v42** adds **screen effects** (cmd `52`, `features/anim/screen_fx.c`): an animation
+  drawn over every keycap of a half for a limited time, on top of the legends.
+  - Payload: `[2]` effect (0 stops, 1 snow), `[3..4]` seconds, little-endian,
+    1..`SCREEN_FX_MAX_SECS` (300) for a start. Anything else is NACKed before state
+    changes. split42 NACKs a start (no board geometry) and ACKs a stop.
+  - The master writes `fx_seq`, `fx_effect` and `fx_secs` into `poly_sync_t`; each half
+    runs its own flakes and timer, so nothing is sent per frame.
+  - Snow redraws only the keys a flake was or is on, at most 5 frames a second and 6
+    keys per main-loop pass. It pauses while the idle style, the tutorial, the firmware
+    prompt or a key ripple owns the keycaps, and ends by itself after the time.
+  - Compatibility: a v41 or older keyboard NACKs cmd `52` as unknown.
+
 ## HID protocol (host → firmware)
 - 64-byte raw HID reports; byte 0 = Report ID, byte 1 = Command ID, byte 2+ = payload
 - All responses are prefixed `"P\xNN."` (ACK) or `"P\xNN!"` (NACK)

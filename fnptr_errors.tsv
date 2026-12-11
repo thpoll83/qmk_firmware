@@ -1,0 +1,8 @@
+#variant	file	error	files_with_errors
+split42	keyboards/polykybd/features/modes/ai_mode.c	1 clang error(s), first: invalid output constraint '=d' in asm at lib/lib8tion/trig8.h:197	lib/lib8tion/trig8.h
+split42	quantum/rgb_matrix/rgb_matrix.c	3 clang error(s), first: invalid output constraint '=d' in asm at lib/lib8tion/trig8.h:197	lib/lib8tion/trig8.h quantum/rgb_matrix/animations/pixel_flow_anim.h
+split42	tmk_core/protocol/chibios/usb_endpoints.c	13 clang error(s), first: expected expression at tmk_core/protocol/chibios/usb_endpoints.c:15	tmk_core/protocol/chibios/usb_endpoints.c
+split72	drivers/sensors/cirque_pinnacle_gestures.c	1 clang error(s), first: invalid output constraint '=d' in asm at lib/lib8tion/trig8.h:197	lib/lib8tion/trig8.h
+split72	keyboards/polykybd/features/modes/ai_mode.c	1 clang error(s), first: invalid output constraint '=d' in asm at lib/lib8tion/trig8.h:197	lib/lib8tion/trig8.h
+split72	quantum/rgb_matrix/rgb_matrix.c	3 clang error(s), first: invalid output constraint '=d' in asm at lib/lib8tion/trig8.h:197	lib/lib8tion/trig8.h quantum/rgb_matrix/animations/pixel_flow_anim.h
+split72	tmk_core/protocol/chibios/usb_endpoints.c	13 clang error(s), first: expected expression at tmk_core/protocol/chibios/usb_endpoints.c:15	tmk_core/protocol/chibios/usb_endpoints.c

@@ -628,10 +628,24 @@ uint8_t user_lang_clear(uint8_t slot) {
     return ULANG_OK;
 }
 
+// The master's view: the other half's copy of the slot matched the last CHECK, and no
+// copy is pending or running for it.
+static bool other_half_matches(uint8_t slot) {
+    return ((s_other_ok >> slot) & 1u) && !((s_need_copy >> slot) & 1u) &&
+           !(s_copy_state != COPY_IDLE && s_copy_slot == slot);
+}
+
+bool user_lang_halves_agree(uint8_t lang) {
+    if (!user_lang_is_slot(lang)) return true;
+    // A slave draws from its own copy and does not act on key presses; a half with no
+    // link has no other copy to differ from.
+    if (!is_keyboard_master() || !is_transport_connected()) return true;
+    return other_half_matches((uint8_t)(lang - USER_LANG_FIRST));
+}
+
 bool user_lang_slot_info(uint8_t slot, ulang_header_t* out, bool* other_half) {
     if (slot >= ULANG_SLOTS) return false;
-    *other_half = ((s_other_ok >> slot) & 1u) && !((s_need_copy >> slot) & 1u) &&
-                  !(s_copy_state != COPY_IDLE && s_copy_slot == slot);
+    *other_half = other_half_matches(slot);
     if (!slot_valid(slot)) return false;
     memcpy(out, hdr(slot), sizeof(*out));
     return true;

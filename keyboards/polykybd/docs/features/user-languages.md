@@ -33,7 +33,10 @@ language-number rules in `keys_com/user_lang.h`. The DOOM monolith leaves them o
   (`LUSER(n)`, `keys_com/lang_layer.c`): key n shows slot n when it holds a
   language that is not an override, and is blank and inert otherwise. The key is fixed
   to its slot on purpose: while a slot uploads, the halves disagree on it, and a count
-  of filled slots would make a key show one language and select another. split72 has
+  of filled slots would make a key show one language and select another. For the same
+  reason the master treats the key as empty until the other half's copy of the slot
+  matched a CHECK (`user_lang_halves_agree()`): after a commit that replaces a slot,
+  and for the first 4 s after boot, the key does nothing. split72 has
   three, in the left outer column below the page arrow; split42 has two (slots 0 and
   1), in the left thumb row beside `KC_BASE`, so slot 2 is reached there by its code
   or the cycle key.

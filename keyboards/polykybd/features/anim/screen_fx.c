@@ -171,6 +171,19 @@ static void start(uint16_t secs) {
     s_todo = 0;
 }
 
+void screen_fx_expire(void) {
+    if (!s_on || (int32_t)(timer_read32() - s_end) < 0) return;
+    s_on    = false;
+    s_todo |= s_shown;   // repainted when the effect may draw again
+    // Retire the request in the synced state without a new sequence number, so a
+    // whole-state resend to a slave that rebooted does not start the run again.
+    if (is_keyboard_master()) {
+        poly_sync_t *ls = access_local_state();
+        ls->fx_effect   = SCREEN_FX_OFF;
+        ls->fx_secs     = 0u;
+    }
+}
+
 void screen_fx_tick(void) {
     const poly_sync_t *s = get_local_state();
     if (s->fx_seq != s_seen_seq) {
@@ -182,6 +195,7 @@ void screen_fx_tick(void) {
             s_todo |= s_shown;   // wipe the flakes still shown, and keep what is pending
         }
     }
+    screen_fx_expire();   // also while another owner draws, see below
     if (!s_on && s_todo == 0u) return;
     // Someone else owns the keycaps (idle style, tutorial, firmware prompt, a ripple,
     // Mines, Doom): pause. Keep the record of the keys with a flake: a ripple repaints
@@ -193,17 +207,6 @@ void screen_fx_tick(void) {
         return;
     }
     const uint32_t now = timer_read32();
-    if (s_on && (int32_t)(now - s_end) >= 0) {
-        s_on    = false;
-        s_todo |= s_shown;
-        // Retire the request in the synced state without a new sequence number, so a
-        // whole-state resend to a slave that rebooted does not start the run again.
-        if (is_keyboard_master()) {
-            poly_sync_t *ls = access_local_state();
-            ls->fx_effect   = SCREEN_FX_OFF;
-            ls->fx_secs     = 0u;
-        }
-    }
     if (s_on && s_todo == 0u) {
         if ((int32_t)(now - s_next) < 0) return;
         s_next = now + FX_TICK_MS;
@@ -229,6 +232,7 @@ static bool can_start(void) { return true; }
 
 static uint8_t s_seen_seq;
 void screen_fx_tick(void) { s_seen_seq = get_local_state()->fx_seq; }
+void screen_fx_expire(void) {}
 static bool can_start(void) { return false; }   // no board geometry on this variant
 
 #endif

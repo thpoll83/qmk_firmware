@@ -17,6 +17,7 @@
 #include "tutorial.h"               // tutorial_active()
 #include "focus_ring.h"             // poly_key_select / poly_key_repaint_begin, poly_focus_active
 #include "menu_cascade.h"           // poly_render_live(), poly_slot_visible()
+#include "features/modes/mines_mode.h"   // mines_active()
 
 #define FX_FLAKES        18u    // per half
 #define FX_TICK_MS       200u   // a new frame at most this often (5 fps)
@@ -178,21 +179,30 @@ void screen_fx_tick(void) {
             start(s->fx_secs);
         } else if (s_on) {
             s_on   = false;
-            s_todo = s_shown;   // wipe the flakes still shown
+            s_todo |= s_shown;   // wipe the flakes still shown, and keep what is pending
         }
     }
     if (!s_on && s_todo == 0u) return;
-    // Someone else owns the keycaps (idle style, tutorial, firmware prompt, a ripple):
-    // pause, and forget what was shown, because the owner repaints those keys.
-    if (!poly_render_live() || tutorial_active() || s->fw_confirm || poly_focus_active()) {
-        s_shown = 0;
-        s_todo  = 0;
+    // Someone else owns the keycaps (idle style, tutorial, firmware prompt, a ripple,
+    // Mines, Doom): pause. Keep the record of the keys with a flake: a ripple repaints
+    // only the keys within its radius, so the others are repainted when the effect may
+    // draw again.
+    if (!poly_render_live() || tutorial_active() || s->fw_confirm || poly_focus_active() ||
+        mines_active() || s->doom_ctl) {
+        s_todo |= s_shown;
         return;
     }
     const uint32_t now = timer_read32();
     if (s_on && (int32_t)(now - s_end) >= 0) {
-        s_on   = false;
-        s_todo = s_shown;
+        s_on    = false;
+        s_todo |= s_shown;
+        // Retire the request in the synced state without a new sequence number, so a
+        // whole-state resend to a slave that rebooted does not start the run again.
+        if (is_keyboard_master()) {
+            poly_sync_t *ls = access_local_state();
+            ls->fx_effect   = SCREEN_FX_OFF;
+            ls->fx_secs     = 0u;
+        }
     }
     if (s_on && s_todo == 0u) {
         if ((int32_t)(now - s_next) < 0) return;

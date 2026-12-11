@@ -71,6 +71,10 @@ static const uint32_t *const REGION_LABELS[NUM_LANG_REGIONS] = {
     U"Oceania",
 };
 
+_Static_assert(LANG_SLOTS_PER_PAGE <= LANG_USER_KEY_OFFSET,
+               "the region pages must not reach the user language keys");
+_Static_assert(LANG_USER_KEYS >= ULANG_SLOTS, "one user language key per slot");
+
 static uint8_t s_region = 0;
 static uint8_t s_page   = 0;
 
@@ -137,6 +141,14 @@ int16_t lang_index_for_keycode(uint16_t keycode) {
         // A recent user slot that has since been cleared shows as an empty recent.
         if (lang == MRU_LANG_EMPTY || (user_lang_is_slot(lang) && !user_lang_filled(lang))) return -1;
         return (int16_t)lang;
+    }
+    if (keycode >= LUSER(0) && keycode < LUSER(LANG_USER_KEYS)) {
+        // The n-th filled user slot that is not an override; blank and inert otherwise.
+        uint8_t n = (uint8_t)(keycode - LUSER(0));
+        for (uint8_t lang = USER_LANG_FIRST; lang < USER_LANG_END; lang++) {
+            if (user_lang_filled(lang) && user_lang_base(lang) == 0xFF && n-- == 0) return (int16_t)lang;
+        }
+        return -1;
     }
     if (keycode >= KC_LANG_SLOT_BASE && keycode < KC_LANG_SLOT_BASE + LANG_SLOTS_PER_PAGE) {
         uint8_t  slot  = (uint8_t)(keycode - KC_LANG_SLOT_BASE);

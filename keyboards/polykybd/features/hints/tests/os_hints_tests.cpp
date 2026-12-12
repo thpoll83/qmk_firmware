@@ -91,12 +91,16 @@ bool is_app_chord(uint16_t kc, uint8_t mods_raw, uint8_t os_packed) {
 // overlays that have them draw them, and the built-in table answers nothing.
 bool is_app_key(uint16_t kc) { return kc == KC_F2 || kc == KC_F5; }
 
-// macOS chords added after the extraction, so the frozen reference lacks them.
-// Returns the icon the chord must show, or nullptr for any other chord. Written
-// out independently of os_hints.c so the two can disagree.
+// Chords added after the extraction, so the frozen reference lacks them: the macOS
+// chords, and KDE's Meta+V clipboard popup. Returns the icon the chord must show, or
+// nullptr for any other chord. Written out independently of os_hints.c so the two
+// can disagree.
 const uint32_t* added_chord_icon(uint16_t kc, uint8_t mods_raw, uint8_t os_packed) {
-    if ((os_packed & POLY_OS_VALUE_MASK) != POLY_OS_MACOS) return nullptr;
     const uint8_t m = static_cast<uint8_t>((mods_raw | (mods_raw >> 4)) & 0x0F);
+    if ((os_packed & POLY_OS_VALUE_MASK) == POLY_OS_LINUX_KDE) {
+        return (kc == KC_V && m == MOD_LGUI) ? reinterpret_cast<const uint32_t*>(ICON_HINT_CLIP_HISTORY) : nullptr;
+    }
+    if ((os_packed & POLY_OS_VALUE_MASK) != POLY_OS_MACOS) return nullptr;
     struct Added { uint16_t kc; uint8_t mods; const uint32_t* icon; };
     static const Added kAdded[] = {
         {KC_3,     MOD_LGUI | MOD_LSFT, reinterpret_cast<const uint32_t*>(ICON_HINT_SCREENSHOT)},

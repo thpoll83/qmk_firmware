@@ -144,7 +144,12 @@ jobs:
           args: bash keyboards/polykybd/doom/pack/build_pack.sh
 
       - name: Install ARM binutils
-        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends binutils-arm-none-eabi
+        run: |
+          # packages.microsoft.com is an apt source on the runner image that this job does
+          # not use; it answers 403 at times and apt-get update then exits 100.
+          grep -l packages.microsoft.com /etc/apt/sources.list.d/* 2>/dev/null | xargs -r sudo rm -f
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends binutils-arm-none-eabi
 
       - name: Extract .bin from ELF
         run: |

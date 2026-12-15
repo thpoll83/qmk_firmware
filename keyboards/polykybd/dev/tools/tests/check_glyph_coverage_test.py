@@ -113,6 +113,17 @@ class RealTreeTest(unittest.TestCase):
         self.assertEqual(len(cells) % 4, 0)
         self.assertGreater(len(cells), 178 * 4 * 40)
 
+    def test_the_os_legend_table_parses(self):
+        """Every row of the generated table is read, so a pattern that stops matching
+        cannot hide an override glyph from the coverage check."""
+        lut = pathlib.Path(cgc.KB) / "lang" / "lang_lut.c"
+        src = lut.read_text(encoding="utf-8")
+        start = src.rindex("static const os_legend_t os_legends[]")  # the generated table, not the cog source
+        rows = src[start:src.index("};", start)].count("{LANG_")
+        cells = list(cgc.os_legend_cells(str(lut)))
+        self.assertGreater(rows, 0)
+        self.assertEqual(len(cells), rows)
+
     def test_every_legend_codepoint_is_in_a_font(self):
         gaps, _ = cgc.find_gaps()
         self.assertEqual(gaps, [], "\n".join(f"U+{cp:04X} {lang} {key} ({col})"

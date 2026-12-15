@@ -108,4 +108,7 @@ nothing without a font pack; check with `PolyKybdHost/tools/gfx_font.py` against
 ## Subfolders
 
 - [`scripts/`](scripts/): the scripts that edit `lang_lut.xlsx`.
+- `os_legends.json`: legends that differ by host OS, applied over the workbook
+  ([`docs/lang/os-legends.md`](../docs/lang/os-legends.md)). cog reads it with the
+  workbook when it regenerates `lang_lut.c`.
 - [`tests/`](tests/): `shift_preview_test.py`.

@@ -68,6 +68,7 @@ Keyboard features: keycodes, layers, macros, MIDI, trackpad, tutorial.
 Research notes for new keyboard languages.
 
 - [`future-languages.md`](lang/future-languages.md): Future keyboard-layout languages — research notes
+- [`os-legends.md`](lang/os-legends.md): Keycap legends per host OS — `lang/os_legends.json`, its entries and the 2026-12 audit
 - [`language-market-analysis.md`](lang/language-market-analysis.md): PolyKybd Layout Market Analysis — Ranking Layouts by *Computer Users*, Not Speakers
 
 ## design/

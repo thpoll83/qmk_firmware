@@ -239,16 +239,36 @@ def lut_cells(path):
         raise CoverageError(f"no LUT cells parsed from {path}")
 
 
+def os_legend_cells(path):
+    """Yield (keycode name, language, column, cell source) for every OS legend override
+    (the os_legends table cog writes from lang/os_legends.json)."""
+    with open(path, encoding="utf-8") as f:
+        src = f.read()
+    start = src.rindex("static const os_legend_t os_legends[]")  # the generated table, not the cog source
+    end = src.index("};", start)
+    for line in src[start:end].splitlines():
+        m = re.match(r"\s*\{LANG_(\w{4}), \w+, \d+, VAR_(\w+), (.*)\},\s*/\*\s*(\w+)\s*\*/", line)
+        if m:
+            lang = f"{m.group(1)[:2].lower()}-{m.group(1)[2:]}"
+            col = {"SMALL": "base", "SHIFT": "shift", "CAPS": "caps", "ALTGR": "altgr"}[m.group(2)]
+            yield m.group(4), lang, col, m.group(3)
+
+
 def find_gaps(kb=KB):
     """[(codepoint, language, keycode, column)] for every legend codepoint no font has."""
     table = load_font_table(kb)
     defs = load_named_glyphs([os.path.join(kb, "lang", "named_glyphs.h")])
     gaps, langs = [], set()
-    for key, lang, col, cell in lut_cells(os.path.join(kb, "lang", "lang_lut.c")):
+    lut = os.path.join(kb, "lang", "lang_lut.c")
+    for key, lang, col, cell in lut_cells(lut):
         langs.add(lang)
         for cp in drawn_codepoints(expand_cell(cell, defs)):
             if font_for(table, cp) is None:
                 gaps.append((cp, lang, key, col))
+    for key, lang, col, cell in os_legend_cells(lut):
+        for cp in drawn_codepoints(expand_cell(cell, defs)):
+            if font_for(table, cp) is None:
+                gaps.append((cp, lang, key, f"{col}, OS override"))
     return gaps, langs
 
 

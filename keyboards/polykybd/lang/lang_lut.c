@@ -12889,11 +12889,12 @@ typedef struct {
         # literals separated by spaces, and every name is in named_glyphs.
         _expr = r'(?:[uU]"(?:[^"\\\n]|\\.)*"|[A-Za-z_]\w*)'
         if re.fullmatch(rf"\s*{_expr}(?:\s+{_expr})*\s*", text):
-            _names = re.findall(r'[uU]"(?:[^"\\\n]|\\.)*"|([A-Za-z_]\w*)', text)
-            if all(n == "" or n in named_glyphs for n in _names):
-                # The firmware strings are 32-bit: a u"..." literal becomes U"...",
-                # as make_key does for the workbook.
-                return re.sub(r'(?<![\w"])u"', 'U"', text.strip())
+            _tokens = re.findall(_expr, text)
+            if all(t[:2] in ('u"', 'U"') or t in named_glyphs for t in _tokens):
+                # One space between tokens, so a generated row stays on one line. The
+                # firmware strings are 32-bit: a u"..." literal becomes U"...", as
+                # make_key does for the workbook; only the prefix changes.
+                return " ".join("U" + t[1:] if t[:2] == 'u"' else t for t in _tokens)
         if re.fullmatch(r"[A-Z][A-Z0-9_]+", text):
             # A glyph name not in named_glyphs is a typo: it would draw its letters.
             raise AssertionError(f"os_legends.yaml: {text} is not a named glyph")

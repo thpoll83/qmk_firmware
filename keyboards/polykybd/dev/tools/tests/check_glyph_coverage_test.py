@@ -13,6 +13,7 @@ Run: python3 -m unittest discover -s keyboards/polykybd/dev/tools/tests -p '*_te
 
 import importlib.util
 import pathlib
+import re
 import unittest
 
 HERE = pathlib.Path(__file__).resolve().parent
@@ -119,7 +120,8 @@ class RealTreeTest(unittest.TestCase):
         lut = pathlib.Path(cgc.KB) / "lang" / "lang_lut.c"
         src = lut.read_text(encoding="utf-8")
         start = src.rindex("static const os_legend_t os_legends[]")  # the generated table, not the cog source
-        rows = src[start:src.index("\n};", start)].count("{LANG_")
+        # Lines that start a row: a cell's text may itself contain "{LANG_".
+        rows = len(re.findall(r"^\s*\{LANG_", src[start:src.index("\n};", start)], re.M))
         cells = list(cgc.os_legend_cells(str(lut)))
         self.assertGreater(rows, 0)
         self.assertEqual(len(cells), rows)

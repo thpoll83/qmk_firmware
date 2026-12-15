@@ -39,8 +39,9 @@ Adding a language therefore = three things:
   (v7, not yet released).
 - The uncased scripts put the base letter in `VAR_CAPS` too, so Caps Lock does not show
   the Shift legend.
-- Sindhi: Shift+3..6 all type hamza ء in xkb `pk(snd)`, and the keycaps show that. The
-  Shift ٽ on T is lifted 4 px so it does not touch the AltGr ة.
+- Sindhi: Shift+3..6 all type hamza ء in xkb `pk(snd)`, and the keycaps show that.
+- Positions for sd-PK, ug-CN, ks-IN and yi-IL were set in the keycap tuner. They are in
+  `TUNED` in the generator: 8 nudged sd-PK cells and 12 category offsets.
 - yi-IL inherits he-IL's clipped AltGr legend on the backslash key (9 px out of bounds).
 
 ## 2026-12 Gujarati (gu-IN) and Punjabi (pa-IN) — IMPLEMENTED

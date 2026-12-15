@@ -3865,7 +3865,7 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  as-IN    */  BENG_DC_09C2,                 BENGALI_098A,                 BENG_DC_09C2,                 NULL,
     /*  ti-ER    */  ETHIOPIC_1270,                ETHIOPIC_1320,                ETHIOPIC_1270,                NULL,
     /*  ti-ET    */  ETHIOPIC_1270,                ETHIOPIC_1320,                ETHIOPIC_1270,                NULL,
-    /*  sd-PK    */  ARABIC_TEH,                   U"\f\f" ARABIC_067D,          ARABIC_TEH,                   ARABIC_TEH_MARBUTA,
+    /*  sd-PK    */  U"\f\f\f" ARABIC_TEH,         U"\b\b\b" ARABIC_067D,        U"\f\f\f" ARABIC_TEH,         ARABIC_TEH_MARBUTA,
     /*  ug-CN    */  ARABIC_TEH,                   NULL,                         ARABIC_TEH,                   NULL,
     /*  ks-IN    */  ARABIC_TTEH,                  ARABIC_THEH,                  ARABIC_TTEH,                  NULL,
     /*  yi-IL    */  HEBREW_ALEF,                  NULL,                         NULL,                         HEBREW_UPPER_DOT
@@ -4243,7 +4243,7 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  as-IN    */  BENGALI_09A8,                 NULL,                         BENGALI_09A8,                 NULL,
     /*  ti-ER    */  ETHIOPIC_1238,                ETHIOPIC_1268,                ETHIOPIC_1238,                NULL,
     /*  ti-ET    */  ETHIOPIC_1238,                ETHIOPIC_1268,                ETHIOPIC_1238,                NULL,
-    /*  sd-PK    */  ARABIC_0680,                  ARABIC_HAMZA,                 ARABIC_0680,                  ARABIC_WAW_HAMZA_A,
+    /*  sd-PK    */  U"\f\f\f" ARABIC_0680,        ARABIC_HAMZA,                 U"\f\f\f" ARABIC_0680,        ARABIC_WAW_HAMZA_A,
     /*  ug-CN    */  ARABIC_06C8,                  NULL,                         ARABIC_06C8,                  NULL,
     /*  ks-IN    */  ARABIC_SEEN,                  NULL,                         ARABIC_SEEN,                  NULL,
     /*  yi-IL    */  HEBREW_HE,                    NULL,                         NULL,                         NULL
@@ -8401,7 +8401,7 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  as-IN    */  BENGALI_09A1,                 BENGALI_09A2,                 BENGALI_09A1,                 NULL,
     /*  ti-ER    */  NULL,                         NULL,                         NULL,                         NULL,
     /*  ti-ET    */  NULL,                         NULL,                         NULL,                         NULL,
-    /*  sd-PK    */  ARABIC_0687,                  ARABIC_0683,                  ARABIC_0687,                  NULL,
+    /*  sd-PK    */  U"\f\f\f\f" ARABIC_0687,      U"\f\f\f" ARABIC_0683,        U"\f\f\f\f" ARABIC_0687,      NULL,
     /*  ug-CN    */  U"]",                         DBL_ANGLE_QMARK_R,            U"]",                         NULL,
     /*  ks-IN    */  U"]",                         U"}",                         U"]",                         NULL,
     /*  yi-IL    */  U"[",                         U"{",                         U"[",                         HEBREW_QAMATS_QATAN
@@ -8590,7 +8590,7 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  as-IN    */  BENG_DC_09BC,                 BENGALI_099E,                 BENG_DC_09BC,                 NULL,
     /*  ti-ER    */  NULL,                         NULL,                         NULL,                         NULL,
     /*  ti-ET    */  NULL,                         NULL,                         NULL,                         NULL,
-    /*  sd-PK    */  ARABIC_TCHEH,                 ARABIC_0684,                  ARABIC_TCHEH,                 NULL,
+    /*  sd-PK    */  U"\f\f\f\f" ARABIC_TCHEH,     U"\f\f\f\f" ARABIC_0684,      U"\f\f\f\f" ARABIC_TCHEH,     NULL,
     /*  ug-CN    */  U"[",                         DBL_ANGLE_QMARK_L,            U"[",                         NULL,
     /*  ks-IN    */  U"[",                         U"{",                         U"[",                         NULL,
     /*  yi-IL    */  U"]",                         U"}",                         U"]",                         NULL
@@ -9346,7 +9346,7 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  as-IN    */  BENGALI_099F,                 BENGALI_09A0,                 BENGALI_099F,                 NULL,
     /*  ti-ER    */  ETHIOPIC_1366,                ETHIOPIC_1365,                ETHIOPIC_1366,                NULL,
     /*  ti-ET    */  ETHIOPIC_1366,                ETHIOPIC_1365,                ETHIOPIC_1366,                NULL,
-    /*  sd-PK    */  ARABIC_06B1,                  ARABIC_TATWEEL,               ARABIC_06B1,                  NULL,
+    /*  sd-PK    */  ARABIC_06B1,                  U"\x06\x06\x06\x06\x06" ARABIC_TATWEEL,ARABIC_06B1,                  NULL,
     /*  ug-CN    */  U"'",                         QUOTE,                        U"'",                         NULL,
     /*  ks-IN    */  U"'",                         QUOTE,                        U"'",                         NULL,
     /*  yi-IL    */  COMMA,                        QUOTE,                        NULL,                         NULL
@@ -10528,9 +10528,9 @@ static const int8_t poly_settings [SETTINGS_NUM][NUM_LANG * 4] = {
 		/*  as-IN*/  0,40,0,52,
 		/*  ti-ER*/  0,42,0,52,
 		/*  ti-ET*/  0,42,0,52,
-		/*  sd-PK*/  0,32,0,52,
+		/*  sd-PK*/  0,36,0,63,
 		/*  ug-CN*/  0,42,0,52,
-		/*  ks-IN*/  0,32,0,52,
+		/*  ks-IN*/  0,38,0,52,
 		/*  yi-IL*/  0,29,0,52
 	},
 	// {letter.voffset}
@@ -10718,7 +10718,7 @@ static const int8_t poly_settings [SETTINGS_NUM][NUM_LANG * 4] = {
 		/*  as-IN*/  0,0,0,12,
 		/*  ti-ER*/  0,0,0,12,
 		/*  ti-ET*/  0,0,0,12,
-		/*  sd-PK*/  0,4,0,12,
+		/*  sd-PK*/  1,5,0,12,
 		/*  ug-CN*/  0,0,0,12,
 		/*  ks-IN*/  0,4,0,12,
 		/*  yi-IL*/  0,0,0,0
@@ -10908,10 +10908,10 @@ static const int8_t poly_settings [SETTINGS_NUM][NUM_LANG * 4] = {
 		/*  as-IN*/  0,28,0,52,
 		/*  ti-ER*/  0,27,0,52,
 		/*  ti-ET*/  0,27,0,52,
-		/*  sd-PK*/  0,27,0,55,
-		/*  ug-CN*/  0,27,0,52,
+		/*  sd-PK*/  0,27,0,60,
+		/*  ug-CN*/  0,30,0,52,
 		/*  ks-IN*/  0,27,0,55,
-		/*  yi-IL*/  0,27,0,52
+		/*  yi-IL*/  0,27,0,56
 	},
 	// {num.voffset}
 	{
@@ -11288,10 +11288,10 @@ static const int8_t poly_settings [SETTINGS_NUM][NUM_LANG * 4] = {
 		/*  as-IN*/  0,40,0,52,
 		/*  ti-ER*/  0,42,0,52,
 		/*  ti-ET*/  0,42,0,52,
-		/*  sd-PK*/  0,42,0,52,
-		/*  ug-CN*/  0,42,0,52,
+		/*  sd-PK*/  0,33,0,62,
+		/*  ug-CN*/  0,44,0,52,
 		/*  ks-IN*/  0,42,0,52,
-		/*  yi-IL*/  0,29,0,54
+		/*  yi-IL*/  0,29,0,58
 	},
 	// {sym.voffset}
 	{

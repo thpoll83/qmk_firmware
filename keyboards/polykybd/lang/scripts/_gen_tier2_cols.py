@@ -168,14 +168,55 @@ def cldr_uncased(lang):
     return keys
 
 
-def sd_pk():
-    col = uncased_column(load_xkb("pk", "snd"), "ur-PK")
-    # Shift ٽ sits right above AltGr ة: lift ٽ 4 px so the two do not touch
-    # (oled_preview --channels)
-    q = list(col[ROW["KC_T"]])
-    q[1] = S(r'U"\f\f" ' + q[1][1])
-    col[ROW["KC_T"]] = q
+# Positions set by the maintainer in the keycap tuner (PolyKybdHost/tools/
+# gen_keycap_tuner.py, 2026-12-15). Cells: (key, variant) -> token. Offsets:
+# (category, variant, axis) -> value, in the settings rows the tuner edits.
+TUNED = {
+    "sd-PK": {
+        "cells": {
+            ("KC_T", "base"): r'U"\f\f\f" ARABIC_TEH',
+            ("KC_T", "shift"): r'U"\b\b\b" ARABIC_067D',
+            ("KC_LBRC", "base"): r'U"\f\f\f\f" ARABIC_0687',
+            ("KC_LBRC", "shift"): r'U"\f\f\f" ARABIC_0683',
+            ("KC_RBRC", "base"): r'U"\f\f\f\f" ARABIC_TCHEH',
+            ("KC_RBRC", "shift"): r'U"\f\f\f\f" ARABIC_0684',
+            ("KC_QUOTE", "shift"): r'U"\x06\x06\x06\x06\x06" ARABIC_TATWEEL',
+            ("KC_V", "base"): r'U"\f\f\f" ARABIC_0680',
+        },
+        "offsets": {
+            ("letter", "small", "V"): 1, ("letter", "shift", "H"): 36,
+            ("letter", "shift", "V"): 5, ("letter", "altgr", "H"): 63,
+            ("num", "altgr", "H"): 60,
+            ("sym", "shift", "H"): 33, ("sym", "altgr", "H"): 62,
+        },
+    },
+    "ug-CN": {"offsets": {("num", "shift", "H"): 30, ("sym", "shift", "H"): 44}},
+    "ks-IN": {"offsets": {("letter", "shift", "H"): 38}},
+    "yi-IL": {"offsets": {("num", "altgr", "H"): 56, ("sym", "altgr", "H"): 58}},
+}
+VAR = {"base": 0, "small": 0, "shift": 1, "caps": 2, "altgr": 3}
+SET_ROW = {("letter", "H"): 56, ("letter", "V"): 57, ("num", "H"): 58,
+           ("num", "V"): 59, ("sym", "H"): 60, ("sym", "V"): 61}
+
+
+def tuned(lang, col):
+    t = TUNED.get(lang, {})
+    for (kc, var), tok in t.get("cells", {}).items():
+        q = list(col[ROW[kc]])
+        if var == "base" and q[2] == q[0]:
+            q[2] = S(tok)            # uncased: Caps Lock draws the base letter too
+        q[VAR[var]] = S(tok)
+        col[ROW[kc]] = q
+    for (cat, var, axis), v in t.get("offsets", {}).items():
+        r = SET_ROW[(cat, axis)]
+        q = list(col[r])
+        q[VAR[var]] = N(v)
+        col[r] = q
     return col
+
+
+def sd_pk():
+    return uncased_column(load_xkb("pk", "snd"), "ur-PK")
 
 
 def as_in():
@@ -196,6 +237,7 @@ SPEC = {
     "ks-IN": t1.clone("ur-PK"),
     "yi-IL": t1.clone("he-IL"),
 }
+SPEC = {lang: tuned(lang, col) for lang, col in SPEC.items()}
 ORDER = list(SPEC)
 
 if __name__ == "__main__":

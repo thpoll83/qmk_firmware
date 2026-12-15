@@ -16,6 +16,31 @@ Adding a language therefore = three things:
 
 ---
 
+## 2026-12 Gujarati (gu-IN) and Punjabi (pa-IN) — IMPLEMENTED
+
+`NUM_LANG` 178 → 180. Generator: `lang/scripts/_gen_indic_cols.py`. Both languages
+use InScript, so each column is hi-IN with every Devanagari codepoint moved into the
+target block (Gujarati +0x180, Gurmukhi +0x100), the same method as bn-IN, te-IN and
+ta-IN.
+
+- New fonts: `_Gujarati_` (U+0A80..0AFF) and `_Gurmukhi_` (U+0A00..0A7F) from Noto
+  Sans Gujarati and Noto Sans Gurmukhi, plus `_GujaratiMatra_` (PUA 0xE1C0, 20 marks)
+  and `_GurmukhiMatra_` (PUA 0xE1E0, 18 marks) for the combining marks on a dotted
+  circle. They are in the `asia` bundle (v3 → v4, 70,044 → 84,128 B).
+- A codepoint that does not exist in the target block is dropped. Where a key loses
+  its base letter it shows en-US: Z on both, and ` \ = on Punjabi. Several Shift
+  legends are empty for the same reason (Gujarati B J V /, Punjabi 1 2 V , /).
+- hi-IN's AltGr nukta hints are not copied: the Windows Gujarati and Punjabi layouts
+  have no bare nukta on AltGr.
+- Punjabi overrides from the CLDR Windows layout: X = tippi ੰ / bindi ਂ, Shift+B = ੲ,
+  AltGr+B = ੳ, Shift+J = ੜ, Shift+4 = addak ੱ, AltGr+H = ਫ਼, AltGr+K = ਖ਼.
+- Not drawn: the Windows number-row Shift conjuncts (੍ਵ ੍ਯ and similar). They are two
+  or more codepoints each.
+- The number row shows the native digits on the base layer, as hi-IN does (xkb
+  `in(guj)`, `in(guru)`). The Windows layouts type ASCII digits there and the native
+  digits on AltGr.
+- Both reuse the IN flag. Settings rows are copied from bn-IN (`letter.altgrhalf` 1).
+
 ## 2026-12 tier 1 batch: 17 Latin and Cyrillic locales, no new font — IMPLEMENTED
 
 `NUM_LANG` 161 → 178. Generator: `lang/scripts/_gen_tier1_cols.py`. Every codepoint
@@ -55,16 +80,16 @@ new flags: AL MD TM SO RW).
     instead of `<` `>`, nothing on `KC_NONUS_HASH`, and lowercase å in `VAR_CAPS`.
   - fr-FR: `U_WITH_GRAVE` (Ù) on the base of the ù key.
 
-### Room left for languages (measured 2026-12-15, after this batch)
+### Room left for languages (measured 2026-12-15, after gu-IN and pa-IN)
 
 | Limit | Used | Max | Left |
 |---|---|---|---|
-| Language keycodes: the tail after `KC_IME` (0x7FA8) must end at or below 0x7FFF | 18 (KCL_JAUS..KCL_SUID) | 87 | 69 languages (247 in total) |
-| Language numbers: `NUM_LANG + ULANG_SLOTS <= 255` | 178 + 3 | 255 | 74 |
-| Firmware image (split72, text + data) | 619 KB | 2 MB partition | about 1.4 MB; one Latin column costs about 1 KB |
+| Language keycodes: the tail after `KC_IME` (0x7FA8) must end at or below 0x7FFF | 20 (KCL_JAUS..KCL_PAIN) | 87 | 67 languages (247 in total) |
+| Language numbers: `NUM_LANG + ULANG_SLOTS <= 255` | 180 + 3 | 255 | 72 |
+| Firmware image (split72, text + data) | 622 KB | 2 MB partition | about 1.4 MB; one Latin column costs about 1 KB, one Indic column about 1.5 KB |
 | Flags font: the glyph bitmap offset is 16 bits | last flag starts at 53,466 B | 65,535 B | 30 new flags (399 B each) |
 | `flags` bundle slot | 55,000 B | 131,072 B | about 190 new flags, but only with a second flags font or a wider offset |
-| `asia` bundle slot (Indic fonts) | 70,044 B | 131,072 B | 61 KB; one Indic script is 10–13 KB |
+| `asia` bundle slot (Indic fonts) | 84,128 B | 131,072 B | 46 KB; Gujarati and Gurmukhi took 7 KB each with their marks |
 
 The flags font runs out first if more than 30 new languages need a new country flag;
 otherwise the keycode tail does. Any keycode appended after the tail later shares the

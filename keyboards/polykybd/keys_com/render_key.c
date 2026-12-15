@@ -135,6 +135,19 @@ static bool draw_macro_mark(const GFXfont* const* fonts, uint8_t count,
 // True if `s` is a single bare combining mark (ignoring positioning control codes) —
 // e.g. the Devanagari/Bengali nukta used as an AltGr "+nukta" hint. Drawn on its own
 // such a mark is invisible, so the AltGr-held view composes it onto the base glyph.
+// A cell that STARTS with \x10 (HINT_SMALL) is a preview: the tuner's per-cell ½
+// box shrinks a Shift or AltGr hint that does not fit at full size, and the 2px
+// nudges right after it place that small hint. When the modifier is held, the same
+// cell is the legend, and it must draw full size at the legend position. So the
+// held view skips the \x10 and the nudges that follow it. A \x10 later in a cell,
+// and a ½ on the base cell, are drawn as they are.
+static const uint32_t* skip_preview_prefix(const uint32_t* s) {
+    if (s == NULL || s[0] != U'\x10') return s;
+    ++s;
+    while (*s == U'\f' || *s == U'\b' || *s == U'\x05' || *s == U'\x06') ++s;
+    return s;
+}
+
 static bool altgr_is_bare_combining(const uint32_t* s) {
     uint32_t cp = 0;
     for (; *s; ++s) {
@@ -383,7 +396,8 @@ bool render_key(uint16_t keycode, led_t state, uint8_t mods) {
     }
 
     if (mods & MOD_RALT) {
-        const uint32_t* letter = translate_keycode_only_altgr(local_state->lang, keycode);
+        const uint32_t* letter = skip_preview_prefix(
+            translate_keycode_only_altgr(local_state->lang, keycode));
         if (letter != NULL) {
             // Draw it WHERE THE RESTING VIEW DRAWS THE HINT: this key's own category
             // and its VAR_ALTGR offsets, so holding AltGr enlarges the glyph in place
@@ -482,6 +496,12 @@ bool render_key(uint16_t keycode, led_t state, uint8_t mods) {
 
     //translate to current language
     const uint32_t* letter = translate_keycode(local_state->lang, keycode, shift, state.caps_lock);
+    // Shift held, or Caps Lock on a key with no caps cell: the legend is the Shift
+    // cell, so drop its preview-only prefix (skip_preview_prefix).
+    if (letter != NULL && (shift || state.caps_lock)
+        && letter != translate_keycode(local_state->lang, keycode, false, false)) {
+        letter = skip_preview_prefix(letter);
+    }
     if (letter != NULL) {
         int8_t v_set;
         int8_t h_set;

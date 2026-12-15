@@ -1,0 +1,584 @@
+{
+ "id": "com.apple.keylayout.Yoruba",
+ "kbd_type": 198,
+ "keys": [
+  {
+   "iso": "E00",
+   "us": "`",
+   "base": "`",
+   "shift": "~",
+   "option": "DEAD:`",
+   "shift+option": "̃",
+   "caps": "`"
+  },
+  {
+   "iso": "E01",
+   "us": "1",
+   "base": "1",
+   "shift": "!",
+   "option": "¡",
+   "shift+option": "⁄",
+   "caps": "1"
+  },
+  {
+   "iso": "E02",
+   "us": "2",
+   "base": "2",
+   "shift": "@",
+   "option": "™",
+   "shift+option": "€",
+   "caps": "2"
+  },
+  {
+   "iso": "E03",
+   "us": "3",
+   "base": "3",
+   "shift": "#",
+   "option": "£",
+   "shift+option": "‹",
+   "caps": "3"
+  },
+  {
+   "iso": "E04",
+   "us": "4",
+   "base": "4",
+   "shift": "$",
+   "option": "¢",
+   "shift+option": "›",
+   "caps": "4"
+  },
+  {
+   "iso": "E05",
+   "us": "5",
+   "base": "5",
+   "shift": "%",
+   "option": "∞",
+   "shift+option": "",
+   "caps": "5"
+  },
+  {
+   "iso": "E06",
+   "us": "6",
+   "base": "6",
+   "shift": "&",
+   "option": "DEAD:ˆ",
+   "shift+option": "ˆ",
+   "caps": "I"
+  },
+  {
+   "iso": "E07",
+   "us": "7",
+   "base": "7",
+   "shift": "&",
+   "option": "¶",
+   "shift+option": "‡",
+   "caps": "7"
+  },
+  {
+   "iso": "E08",
+   "us": "8",
+   "base": "8",
+   "shift": "*",
+   "option": "•",
+   "shift+option": "°",
+   "caps": "8"
+  },
+  {
+   "iso": "E09",
+   "us": "9",
+   "base": "9",
+   "shift": "(",
+   "option": "ª",
+   "shift+option": "·",
+   "caps": "9"
+  },
+  {
+   "iso": "E10",
+   "us": "0",
+   "base": "0",
+   "shift": ")",
+   "option": "º",
+   "shift+option": "‚",
+   "caps": "0"
+  },
+  {
+   "iso": "E11",
+   "us": "-",
+   "base": "-",
+   "shift": "_",
+   "option": "–",
+   "shift+option": "—",
+   "caps": "-"
+  },
+  {
+   "iso": "E12",
+   "us": "=",
+   "base": "=",
+   "shift": "+",
+   "option": "≠",
+   "shift+option": "±",
+   "caps": "="
+  },
+  {
+   "iso": "D01",
+   "us": "Q",
+   "base": "q",
+   "shift": "Q",
+   "option": "",
+   "shift+option": "",
+   "caps": "Q"
+  },
+  {
+   "iso": "D02",
+   "us": "W",
+   "base": "w",
+   "shift": "W",
+   "option": "ɛ",
+   "shift+option": "Ɛ",
+   "caps": "W"
+  },
+  {
+   "iso": "D03",
+   "us": "E",
+   "base": "e",
+   "shift": "E",
+   "option": "ẹ",
+   "shift+option": "Ẹ",
+   "caps": "E"
+  },
+  {
+   "iso": "D04",
+   "us": "R",
+   "base": "r",
+   "shift": "R",
+   "option": "®",
+   "shift+option": "‰",
+   "caps": "R"
+  },
+  {
+   "iso": "D05",
+   "us": "T",
+   "base": "t",
+   "shift": "T",
+   "option": "†",
+   "shift+option": "ˇ",
+   "caps": "T"
+  },
+  {
+   "iso": "D06",
+   "us": "Y",
+   "base": "y",
+   "shift": "Y",
+   "option": "¥",
+   "shift+option": "",
+   "caps": "Y"
+  },
+  {
+   "iso": "D07",
+   "us": "U",
+   "base": "u",
+   "shift": "U",
+   "option": "",
+   "shift+option": "",
+   "caps": "U"
+  },
+  {
+   "iso": "D08",
+   "us": "I",
+   "base": "i",
+   "shift": "I",
+   "option": "ɔ",
+   "shift+option": "Ɔ",
+   "caps": "I"
+  },
+  {
+   "iso": "D09",
+   "us": "O",
+   "base": "o",
+   "shift": "O",
+   "option": "ọ",
+   "shift+option": "Ọ",
+   "caps": "O"
+  },
+  {
+   "iso": "D10",
+   "us": "P",
+   "base": "p",
+   "shift": "P",
+   "option": "",
+   "shift+option": "",
+   "caps": "P"
+  },
+  {
+   "iso": "D11",
+   "us": "[",
+   "base": "DEAD:´",
+   "shift": "DEAD:.́ ",
+   "option": "“",
+   "shift+option": "”",
+   "caps": "["
+  },
+  {
+   "iso": "D12",
+   "us": "]",
+   "base": "DEAD:`",
+   "shift": "DEAD:.̀ ",
+   "option": "‘",
+   "shift+option": "’",
+   "caps": "]"
+  },
+  {
+   "iso": "C12",
+   "us": "\\",
+   "base": "\\",
+   "shift": "|",
+   "option": "«",
+   "shift+option": "»",
+   "caps": "\\"
+  },
+  {
+   "iso": "C01",
+   "us": "A",
+   "base": "a",
+   "shift": "A",
+   "option": "DEAD:¯ ",
+   "shift+option": "",
+   "caps": "A"
+  },
+  {
+   "iso": "C02",
+   "us": "S",
+   "base": "s",
+   "shift": "S",
+   "option": "ṣ",
+   "shift+option": "Ṣ",
+   "caps": "S"
+  },
+  {
+   "iso": "C03",
+   "us": "D",
+   "base": "d",
+   "shift": "D",
+   "option": "∂",
+   "shift+option": "",
+   "caps": "D"
+  },
+  {
+   "iso": "C04",
+   "us": "F",
+   "base": "f",
+   "shift": "F",
+   "option": "ƒ",
+   "shift+option": "",
+   "caps": "F"
+  },
+  {
+   "iso": "C05",
+   "us": "G",
+   "base": "g",
+   "shift": "G",
+   "option": "©",
+   "shift+option": "˝",
+   "caps": "G"
+  },
+  {
+   "iso": "C06",
+   "us": "H",
+   "base": "h",
+   "shift": "H",
+   "option": "˙",
+   "shift+option": "",
+   "caps": "H"
+  },
+  {
+   "iso": "C07",
+   "us": "J",
+   "base": "j",
+   "shift": "J",
+   "option": "∆",
+   "shift+option": "",
+   "caps": "J"
+  },
+  {
+   "iso": "C08",
+   "us": "K",
+   "base": "k",
+   "shift": "K",
+   "option": "˚",
+   "shift+option": "",
+   "caps": "K"
+  },
+  {
+   "iso": "C09",
+   "us": "L",
+   "base": "l",
+   "shift": "L",
+   "option": "",
+   "shift+option": "",
+   "caps": "L"
+  },
+  {
+   "iso": "C10",
+   "us": ";",
+   "base": ";",
+   "shift": ":",
+   "option": "…",
+   "shift+option": "",
+   "caps": ";"
+  },
+  {
+   "iso": "C11",
+   "us": "'",
+   "base": "'",
+   "shift": "\"",
+   "option": "",
+   "shift+option": "",
+   "caps": "'"
+  },
+  {
+   "iso": "B00",
+   "us": "ISO<>",
+   "base": "§",
+   "shift": "±",
+   "option": "§",
+   "shift+option": "±",
+   "caps": "§"
+  },
+  {
+   "iso": "B01",
+   "us": "Z",
+   "base": "z",
+   "shift": "Z",
+   "option": "Ω",
+   "shift+option": "¸",
+   "caps": "Z"
+  },
+  {
+   "iso": "B02",
+   "us": "X",
+   "base": "x",
+   "shift": "X",
+   "option": "≈",
+   "shift+option": "˛",
+   "caps": "X"
+  },
+  {
+   "iso": "B03",
+   "us": "C",
+   "base": "c",
+   "shift": "C",
+   "option": "ç",
+   "shift+option": "Ç",
+   "caps": "C"
+  },
+  {
+   "iso": "B04",
+   "us": "V",
+   "base": "v",
+   "shift": "V",
+   "option": "DEAD:ˇ ",
+   "shift+option": "◊",
+   "caps": "V"
+  },
+  {
+   "iso": "B05",
+   "us": "B",
+   "base": "b",
+   "shift": "B",
+   "option": "∫",
+   "shift+option": "",
+   "caps": "B"
+  },
+  {
+   "iso": "B06",
+   "us": "N",
+   "base": "n",
+   "shift": "N",
+   "option": "ŋ",
+   "shift+option": "Ŋ",
+   "caps": "N"
+  },
+  {
+   "iso": "B07",
+   "us": "M",
+   "base": "m",
+   "shift": "M",
+   "option": "",
+   "shift+option": "",
+   "caps": "M"
+  },
+  {
+   "iso": "B08",
+   "us": ",",
+   "base": ",",
+   "shift": "<",
+   "option": "≤",
+   "shift+option": "¯",
+   "caps": ","
+  },
+  {
+   "iso": "B09",
+   "us": ".",
+   "base": ".",
+   "shift": ">",
+   "option": "≥",
+   "shift+option": "˘",
+   "caps": "."
+  },
+  {
+   "iso": "B10",
+   "us": "/",
+   "base": "/",
+   "shift": "?",
+   "option": "÷",
+   "shift+option": "¿",
+   "caps": "/"
+  }
+ ],
+ "dead_keys": [
+  {
+   "dead_key": "option+` (E00)",
+   "results": {
+    "E/base": "è",
+    "E/shift": "È",
+    "U/base": "ù",
+    "U/shift": "Ù",
+    "I/base": "ì",
+    "I/shift": "Ì",
+    "O/base": "ò",
+    "O/shift": "Ò",
+    "[/base": "`",
+    "[/shift": "`",
+    "]/base": "`",
+    "]/shift": "`",
+    "A/base": "à",
+    "A/shift": "À",
+    "N/base": "ǹ",
+    "N/shift": "Ǹ"
+   }
+  },
+  {
+   "dead_key": "option+6 (E06)",
+   "results": {
+    "E/base": "ê",
+    "E/shift": "Ê",
+    "O/base": "ô",
+    "O/shift": "Ô",
+    "[/base": "ˆ",
+    "[/shift": "ˆ",
+    "]/base": "ˆ",
+    "]/shift": "ˆ"
+   }
+  },
+  {
+   "dead_key": "base+[ (D11)",
+   "results": {
+    "E/base": "é",
+    "E/shift": "É",
+    "U/base": "ú",
+    "U/shift": "Ú",
+    "I/base": "í",
+    "I/shift": "Í",
+    "O/base": "ó",
+    "O/shift": "Ó",
+    "[/base": "´",
+    "[/shift": "´",
+    "]/base": "´",
+    "]/shift": "´",
+    "A/base": "á",
+    "A/shift": "Á",
+    "N/base": "ń",
+    "N/shift": "Ń"
+   }
+  },
+  {
+   "dead_key": "shift+[ (D11)",
+   "results": {
+    "E/base": "ẹ́",
+    "E/shift": "Ẹ́",
+    "O/base": "ọ́",
+    "O/shift": "Ọ́",
+    "[/base": ".́",
+    "[/shift": ".́",
+    "]/base": ".́",
+    "]/shift": ".́"
+   }
+  },
+  {
+   "dead_key": "base+] (D12)",
+   "results": {
+    "E/base": "è",
+    "E/shift": "È",
+    "U/base": "ù",
+    "U/shift": "Ù",
+    "I/base": "ì",
+    "I/shift": "Ì",
+    "O/base": "ò",
+    "O/shift": "Ò",
+    "[/base": "`",
+    "[/shift": "`",
+    "]/base": "`",
+    "]/shift": "`",
+    "A/base": "à",
+    "A/shift": "À",
+    "N/base": "ǹ",
+    "N/shift": "Ǹ"
+   }
+  },
+  {
+   "dead_key": "shift+] (D12)",
+   "results": {
+    "E/base": "ẹ̀",
+    "E/shift": "Ẹ̀",
+    "O/base": "ọ̀",
+    "O/shift": "Ọ̀",
+    "[/base": ".̀",
+    "[/shift": ".̀",
+    "]/base": ".̀",
+    "]/shift": ".̀"
+   }
+  },
+  {
+   "dead_key": "option+A (C01)",
+   "results": {
+    "E/base": "ē",
+    "E/shift": "Ē",
+    "U/base": "ū",
+    "U/shift": "Ū",
+    "I/base": "ī",
+    "I/shift": "Ī",
+    "O/base": "ō",
+    "O/shift": "Ō",
+    "[/base": "¯",
+    "[/shift": "¯",
+    "]/base": "¯",
+    "]/shift": "¯",
+    "A/base": "ā",
+    "A/shift": "Ā",
+    "N/base": "n̄",
+    "N/shift": "N̄"
+   }
+  },
+  {
+   "dead_key": "option+V (B04)",
+   "results": {
+    "E/base": "ě",
+    "E/shift": "Ě",
+    "U/base": "ǔ",
+    "U/shift": "Ǔ",
+    "I/base": "ǐ",
+    "I/shift": "Ǐ",
+    "O/base": "ǒ",
+    "O/shift": "Ǒ",
+    "[/base": "ˇ",
+    "[/shift": "ˇ",
+    "]/base": "ˇ",
+    "]/shift": "ˇ",
+    "A/base": "ǎ",
+    "A/shift": "Ǎ",
+    "N/base": "ň",
+    "N/shift": "Ň"
+   }
+  }
+ ]
+}

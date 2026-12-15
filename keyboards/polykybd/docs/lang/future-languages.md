@@ -30,10 +30,15 @@ new flags: AL MD TM SO RW).
 | clone | ro-MD ← ro-RO, nb-NO ← nn-NO, br-FR ← fr-FR | the OS layout these locales use |
 | fold (US QWERTY) | zu-ZA xh-ZA so-SO rw-RW ← sw-KE, jv-ID su-ID ← id-ID | |
 
-- ⚠️ **Hausa and Igbo: Windows and xkb disagree.** Windows keeps the US letters and
-  puts ɓ ɗ ƙ ƴ (Hausa) and ị ọ ụ ṅ (Igbo) on AltGr. xkb `ng(hausa)` and `ng(igbo)`
-  replace base letters instead (Hausa W → ü, Igbo Q → ị). The firmware draws the
-  Windows layout, so a Linux user on the xkb variant sees wrong legends on those keys.
+- ⚠️ **Hausa and Igbo: Windows and macOS agree, xkb does not.** Windows AltGr and
+  macOS Option both put ɓ ɗ ƙ ƴ (Hausa) on B D K Y and ị ụ ọ ṅ (Igbo) on I U O N
+  (`lang/layouts/{ha,ig}-osx.json`, dumped on macOS 26.7.3). The firmware draws these.
+  - xkb `ng(igbo)` puts ị ṅ ụ ọ on the base of Q X ; [ instead, so a Linux user sees
+    wrong legends on those 4 keys.
+  - xkb `ng(hausa)` has no ɓ or ƙ. The host does not select it for ha-NG.
+  - macOS Hausa types ʼ (U+02BC) on the base of the `'` key, Windows types `'`.
+  - macOS Igbo has no tone-marked letters on Option; tones are dead keys (Option+E
+    acute, Option+` grave, Option+A macron).
 - Bashkir: the number row holds letters. xkb `ru(bak)` has the digits on AltGr, Windows
   has none. The digits are drawn as AltGr hints.
 - Igbo's Windows AltGr also produces tone-marked vowels (ọ́ ụ̀ …). They are two

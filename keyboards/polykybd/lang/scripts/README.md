@@ -52,6 +52,10 @@ entry byte for byte, so the cached formula results that cog reads stay intact.
 - `dl-layouts.sh`: downloads CLDR release-42 keyboard XML files into `lang/layouts/`
   (today `chr-windows`, `chr-osx`, `iu-osx`). Add a layout as a
   `<locale>:<platform>` entry in `LAYOUTS`.
+- `dump_macos_layout.py`: runs on macOS and writes what each key of an installed
+  layout types (base, Shift, Option, Shift+Option, Caps, dead keys) as JSON. Use it
+  for a macOS layout that CLDR does not have. Run it on a GitHub `macos-latest`
+  runner when no Mac is at hand. `lang/layouts/{ha,ig,yo}-osx.json` come from it.
 
 ## Core concepts
 

@@ -121,6 +121,11 @@ TEST(UserLangCase, CapitalOfSmallLetter) {
     EXPECT_TRUE(ulang_case_pair(U'\u03c9', U'\u03a9'));      // ω Ω
     EXPECT_TRUE(ulang_case_pair(U'\u0436', U'\u0416'));      // ж Ж
     EXPECT_TRUE(ulang_case_pair(U'\u0451', U'\u0401'));      // ё Ё
+    EXPECT_TRUE(ulang_case_pair(U'\u1ecd', U'\u1ecc'));      // ọ Ọ
+    EXPECT_TRUE(ulang_case_pair(U'\u1e45', U'\u1e44'));      // ṅ Ṅ
+    EXPECT_TRUE(ulang_case_pair(U'\u1eff', U'\u1efe'));      // ỿ Ỿ: last pair of the block
+    EXPECT_FALSE(ulang_case_pair(U'\u1e9b', U'\u1e9a'));     // ẛ ẚ: not a pair
+    EXPECT_FALSE(ulang_case_pair(U'\u1ecc', U'\u1ecb'));     // a capital is not a small letter
     EXPECT_FALSE(ulang_case_pair(U'a', U'\u03a9'));           // a Ω: a preview to draw
     EXPECT_FALSE(ulang_case_pair(U'1', U'!'));
     EXPECT_FALSE(ulang_case_pair(U'\u00f7', U'\u00d7'));     // ÷ ×: not letters

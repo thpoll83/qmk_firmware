@@ -19,12 +19,18 @@ characters on Windows, macOS and Linux, so one set cannot be right everywhere.
 - `cog -r lang/lang_lut.c` writes the `os_legends` table. `linux` covers
   `POLY_OS_LINUX`, `POLY_OS_LINUX_GNOME` and `POLY_OS_LINUX_KDE`. Android and an
   unknown OS keep the workbook legends.
+- The OS is `active_os`: a manual pin (`KC_OS_SET_*`), else the OS the host app sends
+  (cmd 29), else QMK USB detection (`process_detected_host_os_kb()`). So the overrides
+  work without the host app. USB detection reports Android as Linux, so an Android
+  device gets the Linux legends unless Android is pinned. The last OS is stored in
+  EEPROM and is used from boot.
 - `lang_cell()` checks the table before `lang_plane`, so `translate_keycode()`, the
   Shift preview and the AltGr hint all use the override. The keycaps redraw when the
   active OS changes (`master_state_sync_tick()`).
 - Where an override replaces a base or Shift legend, `translate_keycode_only_shift()`
   decides at run time whether the Shift preview is only the other case of the base
-  letter. `shift_preview_redundant` is built from the workbook and does not know the
+  letter. `ulang_case_pair()` decides; it covers Latin Extended Additional
+  (ọ Ọ, ụ Ụ, ṅ Ṅ) for the Igbo and Yoruba overrides. `shift_preview_redundant` is built from the workbook and does not know the
   override.
 - cog fails on an unknown language, OS, keycode or cell name, and on a value that looks
   like a glyph name but is not in `named_glyphs.h`. It also fails on a

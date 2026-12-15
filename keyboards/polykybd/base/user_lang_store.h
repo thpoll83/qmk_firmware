@@ -91,7 +91,7 @@ static inline bool ulang_cp_ok(uint32_t cp) {
 }
 
 // True when `up` is the capital of the small letter `lo`, in Basic Latin, Latin-1,
-// Latin Extended-A, Greek and Cyrillic. A user slot's Shift preview is left out for
+// Latin Extended-A, Latin Extended Additional, Greek and Cyrillic. A user slot's Shift preview is left out for
 // such a key, as shift_preview_redundant does for a built-in.
 static inline bool ulang_case_pair(uint32_t lo, uint32_t up) {
     if ((lo >= 0x61u && lo <= 0x7Au) || (lo >= 0xE0u && lo <= 0xFEu && lo != 0xF7u) ||
@@ -105,6 +105,11 @@ static inline bool ulang_case_pair(uint32_t lo, uint32_t up) {
         const bool odd_small = (lo >= 0x139u && lo <= 0x148u) || lo >= 0x179u;
         return ((lo & 1u) == (odd_small ? 0u : 1u)) && up == lo - 1u &&
                lo != 0x131u && lo != 0x138u && lo != 0x149u && lo != 0x17Fu;
+    }
+    // Latin Extended Additional (ạ ọ ụ ṅ ẹ ṣ ...): capital even, small odd. U+1E96 to
+    // U+1E9F have no plain pairs.
+    if ((lo >= 0x1E01u && lo <= 0x1E95u) || (lo >= 0x1EA1u && lo <= 0x1EFFu)) {
+        return (lo & 1u) == 1u && up == lo - 1u;
     }
     return false;
 }

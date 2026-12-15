@@ -149,6 +149,7 @@ static_assert((int)LANG_CKUS == (int)(KCL_CKUS - KCL_ENUS), "KCL_/LANG_ enum ord
 // KC_IME (keycode_helper.h), so the identity above holds for the first
 // KCL_FROZEN_COUNT only. These two convert in both directions for every language.
 static_assert((int)LANG_JAUS == KCL_FROZEN_COUNT + (int)(KCL_JAUS - KCL_TAIL_FIRST), "KCL_ tail / LANG_ order drift");
+static_assert((int)LANG_SUID == KCL_FROZEN_COUNT + (int)(KCL_SUID - KCL_TAIL_FIRST), "KCL_ tail / LANG_ order drift");
 static_assert((int)(KCL_TAIL_LAST - KCL_TAIL_FIRST) == NUM_LANG - KCL_FROZEN_COUNT - 1, "KCL_ tail length != NUM_LANG");
 
 uint16_t kcl_for_lang(uint8_t lang) {
@@ -937,6 +938,23 @@ const uint32_t* to_static_text(uint16_t keycode, led_t state) {
                 U"cr-CA",
                 U"ck-US",
                 U"ja-US",
+                U"sq-AL",
+                U"br-FR",
+                U"ro-MD",
+                U"nb-NO",
+                U"tk-TM",
+                U"tt-RU",
+                U"ba-RU",
+                U"ku-TR",
+                U"ha-NG",
+                U"ig-NG",
+                U"zu-ZA",
+                U"xh-ZA",
+                U"so-SO",
+                U"wo-SN",
+                U"rw-RW",
+                U"jv-ID",
+                U"su-ID",
                 //[[[end]]]
             };
             return lang_code[kcl_lang_index(keycode)];

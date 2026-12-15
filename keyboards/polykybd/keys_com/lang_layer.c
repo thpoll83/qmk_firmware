@@ -24,7 +24,7 @@
 // enum (= GET_LANG_LIST) order — matching the host's stable sort.
 
 static const uint8_t REGION_OFFSET[NUM_LANG_REGIONS + 1] = {
-    0, 29, 75, 94, 117, 147, 161,
+    0, 29, 81, 101, 131, 164, 178,
 };
 
 static const uint8_t REGION_LANGS[NUM_LANG] = {
@@ -33,28 +33,32 @@ static const uint8_t REGION_LANGS[NUM_LANG] = {
     //                en-US nv-US ck-US es-UY es-VE
      78,  88, 153,  32,  45,  77, 157, 158,  84,  81,  90,  87,  85,  86,  92,  42,
     155,  95,  93,  82, 152,  89, 151,  91,   0, 154, 159,  94,  83,
-    // Europe (46): de-AT bs-BA fr-BE nl-BE bg-BG be-BY de-CH fr-CH rm-CH cs-CZ de-DE da-DK
-    //              et-EE es-ES ca-ES eu-ES gl-ES fi-FI fo-FO fr-FR en-GB cy-GB el-GR hr-HR
-    //              hu-HU en-IE ga-IE is-IS it-IT lt-LT lb-LU lv-LV mk-MK mt-MT nl-NL nn-NO
-    //              se-NO pl-PL pt-PT ro-RO sr-RS ru-RU sv-SE sl-SI sk-SK uk-UA
-     96, 100,  44,  97,  15,  13,  43, 101, 145,  26,   1,  24,  31,   3,  98, 143,
-    144,  22, 103,   2,  41, 146,  10,  27,  25,  99, 147,  55,   5,  29, 149,  30,
-     34, 148,  19,  23, 150,  16,   4,  17,  33,  12,  21, 102,  28,  11,
-    // Middle East & Caucasus (19): ar-AE hy-AM az-AZ ar-BH ka-GE he-IL ar-IQ ku-IQ fa-IR ar-JO
-    //                              ar-KW ar-LB ar-OM ar-PS ar-QA ar-SA ar-SY tr-TR ar-YE
+    // Europe (52): sq-AL de-AT bs-BA fr-BE nl-BE bg-BG be-BY de-CH fr-CH rm-CH cs-CZ de-DE
+    //              da-DK et-EE es-ES ca-ES eu-ES gl-ES fi-FI fo-FO fr-FR br-FR en-GB cy-GB
+    //              el-GR hr-HR hu-HU en-IE ga-IE is-IS it-IT lt-LT lb-LU lv-LV ro-MD mk-MK
+    //              mt-MT nl-NL nn-NO se-NO nb-NO pl-PL pt-PT ro-RO sr-RS ru-RU tt-RU ba-RU
+    //              sv-SE sl-SI sk-SK uk-UA
+    161,  96, 100,  44,  97,  15,  13,  43, 101, 145,  26,   1,  24,  31,   3,  98,
+    143, 144,  22, 103,   2, 162,  41, 146,  10,  27,  25,  99, 147,  55,   5,  29,
+    149,  30, 163,  34, 148,  19,  23, 150, 164,  16,   4,  17,  33,  12, 166, 167,
+     21, 102,  28,  11,
+    // Middle East & Caucasus (20): ar-AE hy-AM az-AZ ar-BH ka-GE he-IL ar-IQ ku-IQ fa-IR ar-JO
+    //                              ar-KW ar-LB ar-OM ar-PS ar-QA ar-SA ar-SY tr-TR ku-TR ar-YE
     104,  52,  54, 113,  51,  20,  73,  74,  35, 106, 109, 107, 110, 111, 112,   9,
-    105,   6, 108,
-    // Africa (23): pt-AO fr-CD fr-CI fr-CM ar-DZ ar-EG am-ET en-GH sw-KE ar-LY ar-MA fr-MG
-    //              pt-MZ yo-NG en-NG ar-SD fr-SN ar-TN sw-TZ en-UG en-ZA af-ZA en-ZM
-    127, 118, 119, 120, 114,  67,  69, 123,  68, 117,  72, 122, 128,  70,  71, 115,
-    121, 116, 126, 124,  65,  66, 125,
-    // Asia (30): ps-AF bn-BD zh-CN zh-HK id-ID hi-IN mr-IN bn-IN te-IN ta-IN en-IN ja-JP ja-US
-    //            ky-KG ko-KR kk-KZ en-LK mn-MN ms-MY ne-NP tl-PH en-PH ur-PK en-PK en-SG th-TH
-    //            tg-TJ zh-TW uz-UZ vi-VN
+    105,   6, 168, 108,
+    // Africa (30): pt-AO fr-CD fr-CI fr-CM ar-DZ ar-EG am-ET en-GH sw-KE ar-LY ar-MA fr-MG
+    //              pt-MZ yo-NG en-NG ha-NG ig-NG rw-RW ar-SD fr-SN wo-SN so-SO ar-TN sw-TZ
+    //              en-UG en-ZA af-ZA zu-ZA xh-ZA en-ZM
+    127, 118, 119, 120, 114,  67,  69, 123,  68, 117,  72, 122, 128,  70,  71, 169,
+    170, 175, 115, 121, 174, 173, 116, 126, 124,  65,  66, 171, 172, 125,
+    // Asia (33): ps-AF bn-BD zh-CN zh-HK id-ID jv-ID su-ID hi-IN mr-IN bn-IN te-IN ta-IN en-IN
+    //            ja-JP ja-US ky-KG ko-KR kk-KZ en-LK mn-MN ms-MY ne-NP tl-PH en-PH ur-PK en-PK
+    //            en-SG th-TH tg-TJ tk-TM zh-TW uz-UZ vi-VN
     // (ja-US sorts as JP, beside ja-JP: US names its OS keyboard layout, not
     //  the place; LANG_HOME_COUNTRY on the host.)
-    156, 129,  18,  57,  53,  36,  37,  47,  48,  49, 130,   8, 160, 135,   7,  14,
-    134,  39,  75,  38,  63, 132,  40, 131, 133,  46, 136,  50,  76,  56,
+    156, 129,  18,  57,  53, 176, 177,  36,  37,  47,  48,  49, 130,   8, 160, 135,
+      7,  14, 134,  39,  75,  38,  63, 132,  40, 131, 133,  46, 136, 165,  50,  76,
+     56,
     // Oceania (14): en-AU fj-FJ en-FM en-GU fr-NC en-NZ mi-NZ ty-PF en-PG en-SB to-TO hw-US
     //               en-VU sm-WS
     // (hw-US: geographic override — Hawaiian is Polynesian, despite the US

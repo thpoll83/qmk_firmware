@@ -16,6 +16,44 @@ Adding a language therefore = three things:
 
 ---
 
+## 2026-12 tier 1 batch: 17 Latin and Cyrillic locales, no new font — IMPLEMENTED
+
+`NUM_LANG` 161 → 178. Generator: `lang/scripts/_gen_tier1_cols.py`. Every codepoint
+was already in a resident font (`_Cyrillic_`, `_Schwa_`, `_LatinExtB_`,
+`_LatinExtAdd_`, `_CurrencySigns_`), so only the `flags` bundle changed (v6 → v7, five
+new flags: AL MD TM SO RW).
+
+| Kind | Locales | Source |
+|---|---|---|
+| new column | sq-AL tk-TM tt-RU ba-RU ha-NG ig-NG wo-SN | CLDR Windows layout (`lang/layouts/<lang>-windows.xml`) |
+| new column | ku-TR | xkb `tr(ku)` on top of tr-TR (Windows has no Kurmanji layout) |
+| clone | ro-MD ← ro-RO, nb-NO ← nn-NO, br-FR ← fr-FR | the OS layout these locales use |
+| fold (US QWERTY) | zu-ZA xh-ZA so-SO rw-RW ← sw-KE, jv-ID su-ID ← id-ID | |
+
+- ⚠️ **Hausa and Igbo: Windows and xkb disagree.** Windows keeps the US letters and
+  puts ɓ ɗ ƙ ƴ (Hausa) and ị ọ ụ ṅ (Igbo) on AltGr. xkb `ng(hausa)` and `ng(igbo)`
+  replace base letters instead (Hausa W → ü, Igbo Q → ị). The firmware draws the
+  Windows layout, so a Linux user on the xkb variant sees wrong legends on those keys.
+- Bashkir: the number row holds letters. xkb `ru(bak)` has the digits on AltGr, Windows
+  has none. The digits are drawn as AltGr hints.
+- Igbo's Windows AltGr also produces tone-marked vowels (ọ́ ụ̀ …). They are two
+  codepoints each and are not drawn.
+- The CLDR Windows file reports the key left of Enter as `C12`. The generator writes it
+  to both `KC_BACKSLASH` and `KC_NONUS_HASH`.
+
+### Room left for languages (measured 2026-12-15, after this batch)
+
+| Limit | Used | Max | Left |
+|---|---|---|---|
+| Language keycodes: the tail after `KC_IME` (0x7FA8) must end at or below 0x7FFF | 18 (KCL_JAUS..KCL_SUID) | 87 | 69 languages (247 in total) |
+| Language numbers: `NUM_LANG + ULANG_SLOTS <= 255` | 178 + 3 | 255 | 74 |
+| Firmware image (split72, text + data) | 619 KB | 2 MB partition | about 1.4 MB; one Latin column costs about 1 KB |
+| `flags` bundle slot | 55,000 B | 131,072 B | about 190 new flags (about 400 B each) |
+| `asia` bundle slot (Indic fonts) | 70,044 B | 131,072 B | 61 KB; one Indic script is 10–13 KB |
+
+The keycode tail is the first limit to run out. Any keycode appended after the tail
+later shares the same 0x7FA9..0x7FFF range.
+
 ## 2026-10 Japanese: romaji first, and ja-US for the 101-key OS layout — IMPLEMENTED
 
 Most Japanese typists use romaji input, so the Latin key is the one they press.

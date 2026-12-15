@@ -29,6 +29,14 @@ LAYOUTS=(
   "chr:windows"   # Cherokee Nation — direct 1:1 syllabary (the one to match)
   "chr:osx"       # Cherokee Phonetic — for reference (Latin + transforms)
   "iu:osx"        # Inuktitut syllabics — cross-check vs xkb ca(ike)
+  # 2026-12 tier 1 batch (_gen_tier1_cols.py reads these)
+  "sq:windows"    # Albanian (QWERTZ)
+  "tk:windows"    # Turkmen
+  "tt:windows"    # Tatar
+  "ba:windows"    # Bashkir
+  "ha:windows"    # Hausa: US + AltGr hook letters (xkb ng(hausa) moves base keys instead)
+  "ig:windows"    # Igbo: US + AltGr dot-below letters (xkb ng(igbo) moves base keys instead)
+  "wo:windows"    # Wolof (AZERTY)
 )
 
 ok=0 miss=0

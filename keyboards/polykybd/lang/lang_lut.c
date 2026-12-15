@@ -12886,12 +12886,17 @@ typedef struct {
         # \U with 8 digits: a \x escape would run into a following hex-digit letter.
         if text == "":
             return "NULL"
-        if text.startswith('U"') or text in named_glyphs or len(text.split()) > 1:
+        _tokens = text.split()
+        if text.startswith('U"') or all(t in named_glyphs or t[:2] in ('u"', 'U"') for t in _tokens):
             return text
         if re.fullmatch(r"[A-Z][A-Z0-9_]+", text):
             # A glyph name not in named_glyphs is a typo: it would draw its letters.
             raise AssertionError(f"os_legends.json: {text} is not a named glyph")
-        body = "".join(c if 0x20 <= ord(c) < 0x7F and c not in '"\\' else f"\\U{ord(c):08X}" for c in text)
+        # C11 allows no \U for " \\ or a control character: those take ordinary escapes.
+        body = "".join(c if 0x20 <= ord(c) < 0x7F and c not in '"\\' else
+                       "\\" + c if c in '"\\' else
+                       f"\\{ord(c):03o}" if ord(c) < 0x20 else  # octal: at most 3 digits, so a following digit stays text
+                       f"\\U{ord(c):08X}" for c in text)
         return f'U"{body}"'
 
     _rows = []
@@ -12956,18 +12961,20 @@ static const os_legend_t os_legends[] = {
     {LANG_YONG, OS_LEGEND_WINDOWS, 29, VAR_ALTGR, NULL},  /* KC_4 */
     {LANG_YONG, OS_LEGEND_MACOS, 31, VAR_SMALL, U"6"},  /* KC_6 */
     {LANG_YONG, OS_LEGEND_MACOS, 31, VAR_SHIFT, U"&"},  /* KC_6 */
+    {LANG_YONG, OS_LEGEND_MACOS, 31, VAR_CAPS, U"I"},  /* KC_6 */
     {LANG_YONG, OS_LEGEND_MACOS, 43, VAR_SMALL, ACUTE_ACCENT},  /* KC_LBRC */
     {LANG_YONG, OS_LEGEND_MACOS, 43, VAR_SHIFT, NULL},  /* KC_LBRC */
-    {LANG_YONG, OS_LEGEND_MACOS, 43, VAR_CAPS, NULL},  /* KC_LBRC */
+    {LANG_YONG, OS_LEGEND_MACOS, 43, VAR_CAPS, U"["},  /* KC_LBRC */
     {LANG_YONG, OS_LEGEND_MACOS, 44, VAR_SMALL, GRAVE_ACCENT},  /* KC_RBRC */
     {LANG_YONG, OS_LEGEND_MACOS, 44, VAR_SHIFT, NULL},  /* KC_RBRC */
-    {LANG_YONG, OS_LEGEND_MACOS, 44, VAR_CAPS, NULL},  /* KC_RBRC */
+    {LANG_YONG, OS_LEGEND_MACOS, 44, VAR_CAPS, U"]"},  /* KC_RBRC */
     {LANG_HANG, OS_LEGEND_LINUX, 1, VAR_ALTGR, NULL},  /* KC_B */
     {LANG_HANG, OS_LEGEND_LINUX, 3, VAR_ALTGR, NULL},  /* KC_D */
     {LANG_HANG, OS_LEGEND_LINUX, 10, VAR_ALTGR, NULL},  /* KC_K */
     {LANG_HANG, OS_LEGEND_LINUX, 24, VAR_ALTGR, NULL},  /* KC_Y */
     {LANG_HANG, OS_LEGEND_LINUX, 29, VAR_SMALL, U"4"},  /* KC_4 */
     {LANG_HANG, OS_LEGEND_LINUX, 29, VAR_SHIFT, NAIRA_SIGN},  /* KC_4 */
+    {LANG_HANG, OS_LEGEND_LINUX, 29, VAR_CAPS, U"4"},  /* KC_4 */
     {LANG_HANG, OS_LEGEND_LINUX, 29, VAR_ALTGR, U"$"},  /* KC_4 */
     {LANG_HANG, OS_LEGEND_LINUX, 30, VAR_ALTGR, NULL},  /* KC_5 */
     {LANG_HANG, OS_LEGEND_MACOS, 30, VAR_ALTGR, NULL},  /* KC_5 */
@@ -12978,7 +12985,7 @@ static const os_legend_t os_legends[] = {
     {LANG_HANG, OS_LEGEND_LINUX, 47, VAR_ALTGR, NULL},  /* KC_SEMICOLON */
     {LANG_HANG, OS_LEGEND_MACOS, 47, VAR_ALTGR, NULL},  /* KC_SEMICOLON */
     {LANG_HANG, OS_LEGEND_MACOS, 48, VAR_SMALL, PUNCT_2019},  /* KC_QUOTE */
-    {LANG_HANG, OS_LEGEND_MACOS, 48, VAR_CAPS, NULL},  /* KC_QUOTE */
+    {LANG_HANG, OS_LEGEND_MACOS, 48, VAR_CAPS, PUNCT_2019},  /* KC_QUOTE */
     {LANG_HANG, OS_LEGEND_LINUX, 48, VAR_ALTGR, NULL},  /* KC_QUOTE */
     {LANG_HANG, OS_LEGEND_MACOS, 48, VAR_ALTGR, NULL},  /* KC_QUOTE */
     {LANG_IGNG, OS_LEGEND_LINUX, 8, VAR_ALTGR, NULL},  /* KC_I */
@@ -12995,11 +13002,13 @@ static const os_legend_t os_legends[] = {
     {LANG_IGNG, OS_LEGEND_LINUX, 23, VAR_ALTGR, U"x"},  /* KC_X */
     {LANG_IGNG, OS_LEGEND_LINUX, 29, VAR_SMALL, U"4"},  /* KC_4 */
     {LANG_IGNG, OS_LEGEND_LINUX, 29, VAR_SHIFT, NAIRA_SIGN},  /* KC_4 */
+    {LANG_IGNG, OS_LEGEND_LINUX, 29, VAR_CAPS, U"4"},  /* KC_4 */
     {LANG_IGNG, OS_LEGEND_LINUX, 29, VAR_ALTGR, U"$"},  /* KC_4 */
     {LANG_IGNG, OS_LEGEND_LINUX, 30, VAR_ALTGR, NULL},  /* KC_5 */
     {LANG_IGNG, OS_LEGEND_MACOS, 30, VAR_ALTGR, NULL},  /* KC_5 */
     {LANG_IGNG, OS_LEGEND_MACOS, 31, VAR_SMALL, U"6"},  /* KC_6 */
     {LANG_IGNG, OS_LEGEND_MACOS, 31, VAR_SHIFT, U"&"},  /* KC_6 */
+    {LANG_IGNG, OS_LEGEND_MACOS, 31, VAR_CAPS, U"I"},  /* KC_6 */
     {LANG_IGNG, OS_LEGEND_LINUX, 34, VAR_ALTGR, NULL},  /* KC_9 */
     {LANG_IGNG, OS_LEGEND_MACOS, 34, VAR_ALTGR, NULL},  /* KC_9 */
     {LANG_IGNG, OS_LEGEND_LINUX, 35, VAR_ALTGR, NULL},  /* KC_0 */

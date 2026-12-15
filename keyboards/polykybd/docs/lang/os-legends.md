@@ -8,8 +8,14 @@ characters on Windows, macOS and Linux, so one set cannot be right everywhere.
 
 - `lang/os_legends.json` maps language → OS (`linux`, `macos`, `windows`) → keycode →
   cell (`base`, `shift`, `caps`, `altgr`). A cell value is plain text, a named glyph
-  from `named_glyphs.h`, or a `U"..."` literal, as in the workbook. `""` clears the
-  cell. Keys that start with `_` are notes and are skipped.
+  from `named_glyphs.h`, or a `U"..."` literal, as in the workbook. Several glyph names
+  or literals separated by spaces are joined, as in the workbook; any other text is
+  drawn as written. `""` clears the cell. Keys that start with `_` are notes and are
+  skipped.
+- An empty `caps` cell makes Caps Lock act as Shift on that key. A `base` entry on a key
+  whose workbook base cell is empty stops the key from taking its cells from en-US, so
+  give it a `caps` entry too when Caps Lock does not type the Shift character (a digit
+  or punctuation key).
 - `cog -r lang/lang_lut.c` writes the `os_legends` table. `linux` covers
   `POLY_OS_LINUX`, `POLY_OS_LINUX_GNOME` and `POLY_OS_LINUX_KDE`. Android and an
   unknown OS keep the workbook legends.
@@ -20,7 +26,8 @@ characters on Windows, macOS and Linux, so one set cannot be right everywhere.
   decides at run time whether the Shift preview is only the other case of the base
   letter. `shift_preview_redundant` is built from the workbook and does not know the
   override.
-- cog fails on an unknown language, OS, keycode or cell name. It also fails on a
+- cog fails on an unknown language, OS, keycode or cell name, and on a value that looks
+  like a glyph name but is not in `named_glyphs.h`. It also fails on a
   `shift` or `caps` entry for a key whose workbook base cell is empty, without a `base`
   entry: `translate_keycode()` takes such a key from en-US and would never read it.
 - `dev/tools/check_glyph_coverage.py` checks the override glyphs too.
@@ -35,11 +42,11 @@ layout the host selects (`polyhost/input/xkb_variants.py`).
 | Language | OS | Change |
 |---|---|---|
 | ig-NG | Linux | xkb `ng(igbo)`: ị ṅ ụ ọ on the base of Q X ; [, the replaced characters on AltGr; no AltGr letters on I U O N; Shift+4 ₦, AltGr+4 $ |
-| ig-NG | macOS | Shift+6 types & (Apple's table) |
+| ig-NG | macOS | Shift+6 types &, Caps Lock+6 types I (Apple's table) |
 | ha-NG | Linux | the host selects plain `ng` (`ng(hausa)` has no ɓ or ƙ): no AltGr letters; Shift+4 ₦, AltGr+4 $ |
-| ha-NG | macOS | the ' key types ʼ (U+02BC); no font has it, so the legend is ’ |
+| ha-NG | macOS | the ' key types ʼ (U+02BC), also with Caps Lock; no font has it, so the legend is ’ |
 | yo-NG | Windows | the column follows xkb `ng(yoruba)`. Windows Yoruba is US QWERTY: q x v on Q X V, $ on Shift+4; ẹ ọ ṣ come from the `\` dead key |
-| yo-NG | macOS | US QWERTY with ẹ ọ ṣ on Option+E O S; [ and ] are the acute and grave tone dead keys; Shift+6 types & |
+| yo-NG | macOS | US QWERTY with ẹ ọ ṣ on Option+E O S; [ and ] are the acute and grave tone dead keys, and type [ ] with Caps Lock; Shift+6 types &, Caps Lock+6 types I |
 | ha-NG ig-NG | macOS | no AltGr hint on 5 9 0 ; ': Option types Apple's symbols there, not € ‘ ’ ¶ |
 
 ## Audit of the other languages (2026-12)

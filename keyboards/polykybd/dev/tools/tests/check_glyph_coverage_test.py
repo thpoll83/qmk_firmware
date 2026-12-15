@@ -119,7 +119,7 @@ class RealTreeTest(unittest.TestCase):
         lut = pathlib.Path(cgc.KB) / "lang" / "lang_lut.c"
         src = lut.read_text(encoding="utf-8")
         start = src.rindex("static const os_legend_t os_legends[]")  # the generated table, not the cog source
-        rows = src[start:src.index("};", start)].count("{LANG_")
+        rows = src[start:src.index("\n};", start)].count("{LANG_")
         cells = list(cgc.os_legend_cells(str(lut)))
         self.assertGreater(rows, 0)
         self.assertEqual(len(cells), rows)

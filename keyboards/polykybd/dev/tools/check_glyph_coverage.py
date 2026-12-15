@@ -245,7 +245,7 @@ def os_legend_cells(path):
     with open(path, encoding="utf-8") as f:
         src = f.read()
     start = src.rindex("static const os_legend_t os_legends[]")  # the generated table, not the cog source
-    end = src.index("};", start)
+    end = src.index("\n};", start)  # the line that closes the table, not "};" inside a cell
     for line in src[start:end].splitlines():
         m = re.match(r"\s*\{LANG_(\w{4}), \w+, \d+, VAR_(\w+), (.*)\},\s*/\*\s*(\w+)\s*\*/", line)
         if m:

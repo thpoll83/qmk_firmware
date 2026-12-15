@@ -37,7 +37,7 @@ LAYOUTS=(
   "ha:windows"    # Hausa: US + AltGr hook letters (xkb ng(hausa) moves base keys instead)
   "ig:windows"    # Igbo: US + AltGr dot-below letters (xkb ng(igbo) moves base keys instead)
   "wo:windows"    # Wolof (AZERTY)
-  # lang/os_legends.json (docs/lang/os-legends.md)
+  # lang/os_legends.yaml (docs/lang/os-legends.md)
   "yo:windows"    # Yoruba: US + \ dead key for ẹ ọ ṣ (the yo-NG column follows xkb ng(yoruba))
 )
 

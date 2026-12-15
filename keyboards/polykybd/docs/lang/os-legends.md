@@ -2,16 +2,19 @@
 
 `lang_lut.xlsx` has one legend set per language. Some layouts type different
 characters on Windows, macOS and Linux, so one set cannot be right everywhere.
-`lang/os_legends.json` replaces single cells while the keyboard runs on one OS.
+`lang/os_legends.yaml` replaces single cells while the keyboard runs on one OS.
 
 ## How it works
 
-- `lang/os_legends.json` maps language → OS (`linux`, `macos`, `windows`) → keycode →
+- `lang/os_legends.yaml` maps language → OS (`linux`, `macos`, `windows`) → keycode →
   cell (`base`, `shift`, `caps`, `altgr`). A cell value is plain text, a named glyph
   from `named_glyphs.h`, or a `U"..."` literal, as in the workbook. Several glyph names
   or literals separated by spaces are joined, as in the workbook; any other text is
-  drawn as written. `""` clears the cell. Keys that start with `_` are notes and are
-  skipped.
+  drawn as written. `""` clears the cell. The reason for each OS block is a comment
+  above it.
+- Quote every value. YAML reads an unquoted `4` as a number and `~` as null, and cog
+  fails on a value that is not a string. `&`, `[` and `*` at the start of a value are
+  YAML syntax.
 - An empty `caps` cell makes Caps Lock act as Shift on that key. A `base` entry on a key
   whose workbook base cell is empty stops the key from taking its cells from en-US, so
   give it a `caps` entry too when Caps Lock does not type the Shift character (a digit

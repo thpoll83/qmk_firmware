@@ -12852,7 +12852,7 @@ static const uint8_t shift_preview_redundant[NUM_LANG][7] = {
 //[[[end]]]
 
 // Legends the active OS types differently from the lang_plane column, from
-// lang/os_legends.json (sources: docs/lang/os-legends.md). An entry replaces one cell
+// lang/os_legends.yaml (sources: docs/lang/os-legends.md). An entry replaces one cell
 // while the keyboard runs on an OS in os_mask; a NULL glyph clears the cell. The
 // table is sorted by lang, so the lookup stops at the first entry past the language.
 _Static_assert(POLY_OS_COUNT <= 8, "os_legend_t.os_mask holds one bit per enum poly_os value");
@@ -12867,11 +12867,11 @@ typedef struct {
     const uint32_t* glyph;
 } os_legend_t;
 /*[[[cog
-    import json
     import re
-    _json = os.path.join(os.path.abspath(os.path.dirname(cog.inFile)), "os_legends.json")
-    with open(_json, encoding="utf-8") as _f:
-        _ov = json.load(_f)
+    import yaml
+    _src = os.path.join(os.path.abspath(os.path.dirname(cog.inFile)), "os_legends.yaml")
+    with open(_src, encoding="utf-8") as _f:
+        _ov = yaml.safe_load(_f) or {}
     _key_rows = []
     _r = 2
     while not str(sheet.cell(row=_r, column=1).value).startswith("{"):
@@ -12896,7 +12896,7 @@ typedef struct {
                 return re.sub(r'(?<![\w"])u"', 'U"', text.strip())
         if re.fullmatch(r"[A-Z][A-Z0-9_]+", text):
             # A glyph name not in named_glyphs is a typo: it would draw its letters.
-            raise AssertionError(f"os_legends.json: {text} is not a named glyph")
+            raise AssertionError(f"os_legends.yaml: {text} is not a named glyph")
         # A quote and a backslash get a backslash. C11 allows no universal character
         # name below U+00A0, so control characters (C0, DEL, C1) get an octal escape:
         # at most 3 digits, so a following digit stays text. \U has 8 digits for the
@@ -12909,18 +12909,14 @@ typedef struct {
 
     _rows = []
     for _lang, _per_os in _ov.items():
-        if _lang.startswith("_"):
-            continue
         if _lang not in _lang_idx:
-            raise AssertionError(f"os_legends.json: unknown language {_lang}")
+            raise AssertionError(f"os_legends.yaml: unknown language {_lang}")
         for _os, _keys in _per_os.items():
             if _os not in _os_mask:
-                raise AssertionError(f"os_legends.json: {_lang}: unknown OS {_os}")
+                raise AssertionError(f"os_legends.yaml: {_lang}: unknown OS {_os}")
             for _key, _cells in _keys.items():
-                if _key.startswith("_"):
-                    continue
                 if _key not in _key_rows:
-                    raise AssertionError(f"os_legends.json: {_lang}/{_os}: unknown key {_key}")
+                    raise AssertionError(f"os_legends.yaml: {_lang}/{_os}: unknown key {_key}")
                 _row = _key_rows.index(_key)
                 _base = sheet.cell(row=2 + _row, column=2 + _lang_idx[_lang]*4).value
                 # translate_keycode() takes the whole key from en-US when the base cell
@@ -12929,11 +12925,15 @@ typedef struct {
                 # the entry clears it ("").
                 _no_base = _cells.get("base") == "" or (not _base and "base" not in _cells)
                 if _no_base and any(_cells.get(v) for v in ("shift", "caps")):
-                    raise AssertionError(f"os_legends.json: {_lang}/{_os}/{_key}: the key has no base "
+                    raise AssertionError(f"os_legends.yaml: {_lang}/{_os}/{_key}: the key has no base "
                                          f"legend, so it is drawn from en-US and a shift/caps entry needs a base entry too")
                 for _var, _text in _cells.items():
                     if _var not in _variant:
-                        raise AssertionError(f"os_legends.json: {_lang}/{_os}/{_key}: unknown cell {_var}")
+                        raise AssertionError(f"os_legends.yaml: {_lang}/{_os}/{_key}: unknown cell {_var}")
+                    if not isinstance(_text, str):
+                        # YAML reads an unquoted 4 as a number and an unquoted ~ as null.
+                        raise AssertionError(f"os_legends.yaml: {_lang}/{_os}/{_key}/{_var}: {_text!r} is not "
+                                             f"a string, quote it")
                     _rows.append((_lang_idx[_lang], _row, _variant[_var][1], _os_mask[_os], _key,
                                   _variant[_var][0], _os_cell(_text)))
     _rows.sort()

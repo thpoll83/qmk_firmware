@@ -1,0 +1,82 @@
+# Legends that differ by host OS. lang_lut.xlsx holds one legend set per language; an
+# entry here replaces one cell of it while the keyboard runs on that OS. Levels:
+# language, then linux | macos | windows, then the keycode, then base | shift | caps |
+# altgr. A value is plain text, a named glyph from named_glyphs.h, or a U"..." literal,
+# or several of these separated by spaces (as in the workbook); other text is drawn as
+# written. "" clears the cell. cog -r lang/lang_lut.c writes the C table. Quote every
+# value: an unquoted 4 is a number, & and [ are YAML syntax. Sources and reasons:
+# docs/lang/os-legends.md.
+
+ha-NG:
+  linux:
+    # The host selects xkb ng, which has no AltGr letters (ng(hausa) has no ɓ or ƙ).
+    # Shift+4 is ₦, AltGr+4 is $.
+    KC_B: {altgr: ""}
+    KC_D: {altgr: ""}
+    KC_K: {altgr: ""}
+    KC_Y: {altgr: ""}
+    KC_4: {base: "4", shift: "NAIRA_SIGN", caps: "4", altgr: "$"}
+    KC_5: {altgr: ""}
+    KC_9: {altgr: ""}
+    KC_0: {altgr: ""}
+    KC_SEMICOLON: {altgr: ""}
+    KC_QUOTE: {altgr: ""}
+  macos:
+    # Apple Hausa types ʼ (U+02BC) on the ' key, also with Caps Lock; the fonts have no
+    # U+02BC, so the legend is the same-looking ’. Option on 5 9 0 ; ' types Apple's
+    # symbols, not € ‘ ’ ¶ ’.
+    KC_QUOTE: {base: "PUNCT_2019", caps: "PUNCT_2019", altgr: ""}
+    KC_5: {altgr: ""}
+    KC_9: {altgr: ""}
+    KC_0: {altgr: ""}
+    KC_SEMICOLON: {altgr: ""}
+
+ig-NG:
+  linux:
+    # xkb ng(igbo) puts ị ṅ ụ ọ on the base layer of Q X ; [ and the replaced characters
+    # on AltGr. Shift+4 is ₦, AltGr+4 is $.
+    KC_Q: {base: "LATIN_1ECB", shift: "Ị", caps: "", altgr: "q"}
+    KC_X: {base: "LATIN_1E45", shift: "Ṅ", caps: "", altgr: "x"}
+    KC_SEMICOLON: {base: "LATIN_1EE5", shift: "Ụ", caps: "", altgr: ";"}
+    KC_LBRC: {base: "LATIN_1ECD", shift: "Ọ", caps: "", altgr: "["}
+    KC_I: {altgr: ""}
+    KC_U: {altgr: ""}
+    KC_O: {altgr: ""}
+    KC_N: {altgr: ""}
+    KC_4: {base: "4", shift: "NAIRA_SIGN", caps: "4", altgr: "$"}
+    KC_5: {altgr: ""}
+    KC_9: {altgr: ""}
+    KC_0: {altgr: ""}
+    KC_QUOTE: {altgr: ""}
+  macos:
+    # Apple Igbo types & on Shift+6, and I on Caps Lock+6 (Apple's layout does this).
+    # Option on 5 9 0 ; ' types Apple's symbols, not € ‘ ’ ¶ ´.
+    KC_6: {base: "6", shift: "&", caps: "I"}
+    KC_5: {altgr: ""}
+    KC_9: {altgr: ""}
+    KC_0: {altgr: ""}
+    KC_SEMICOLON: {altgr: ""}
+    KC_QUOTE: {altgr: ""}
+
+yo-NG:
+  windows:
+    # The column follows xkb ng(yoruba). Windows Yoruba is US QWERTY: ẹ ọ ṣ come from
+    # the \ dead key, Shift+4 is $.
+    KC_Q: {base: "q", shift: "Q", altgr: ""}
+    KC_X: {base: "x", shift: "X", altgr: ""}
+    KC_V: {base: "v", shift: "V", altgr: ""}
+    KC_4: {shift: "$", altgr: ""}
+  macos:
+    # Apple Yoruba is US QWERTY with ẹ ọ ṣ on Option+E O S, and the [ ] keys are the
+    # acute and grave tone dead keys; Caps Lock on them types [ ]. Shift+6 types &, Caps
+    # Lock+6 types I (Apple's layout does this).
+    KC_Q: {base: "q", shift: "Q", altgr: ""}
+    KC_X: {base: "x", shift: "X", altgr: ""}
+    KC_V: {base: "v", shift: "V", altgr: ""}
+    KC_4: {shift: "$", altgr: ""}
+    KC_E: {altgr: "LATIN_1EB9"}
+    KC_O: {altgr: "LATIN_1ECD"}
+    KC_S: {altgr: "LATIN_1E63"}
+    KC_LBRC: {base: "ACUTE_ACCENT", shift: "", caps: "["}
+    KC_RBRC: {base: "GRAVE_ACCENT", shift: "", caps: "]"}
+    KC_6: {base: "6", shift: "&", caps: "I"}

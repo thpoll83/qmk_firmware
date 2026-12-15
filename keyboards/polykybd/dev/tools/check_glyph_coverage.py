@@ -241,7 +241,7 @@ def lut_cells(path):
 
 def os_legend_cells(path):
     """Yield (keycode name, language, column, cell source) for every OS legend override
-    (the os_legends table cog writes from lang/os_legends.json)."""
+    (the os_legends table cog writes from lang/os_legends.yaml)."""
     with open(path, encoding="utf-8") as f:
         src = f.read()
     start = src.rindex("static const os_legend_t os_legends[]")  # the generated table, not the cog source

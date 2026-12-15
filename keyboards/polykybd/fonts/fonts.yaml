@@ -20,6 +20,8 @@ sources:
   noto-sans-devanagari: fonts/noto-sans-devanagari/NotoSansDevanagari-Regular.ttf
   noto-sans-bengali:   fonts/noto-sans-bengali/NotoSansBengali-Regular.ttf
   noto-sans-telugu:    fonts/noto-sans-telugu/NotoSansTelugu-Regular.ttf
+  noto-sans-gujarati:  fonts/noto-sans-gujarati/NotoSansGujarati-Regular.ttf
+  noto-sans-gurmukhi:  fonts/noto-sans-gurmukhi/NotoSansGurmukhi-Regular.ttf
   noto-sans-tamil:     fonts/noto-sans-tamil/NotoSansTamil-Regular.ttf
   noto-sans-thai:      fonts/noto-sans-thai/NotoSansThai-Regular.ttf
   noto-sans-georgian:  fonts/noto-sans-georgian/NotoSansGeorgian-Regular.ttf
@@ -137,7 +139,8 @@ bundles:
     - {id: syllabic, slot_kb: 96,   categories: [canadian, cherokee]}
     - {id: asia,     slot_kb: 128,  categories: [jp, kr, bopomofo, devanagari,
                                                  bengali, telugu, tamil, thai,
-                                                 vietnamese, georgian, armenian]}
+                                                 vietnamese, georgian, armenian,
+                                                 gujarati, gurmukhi]}
     - {id: flags,    slot_kb: 128,  pack_extra: [NotoColorEmoji_Regular_LangFlags_20pt7b]}
     # emoji was the trailing `rest` bundle; the append-only `fantasy` bundle now
     # takes the tail, so emoji gets a fixed, generous slot (768 KB ≈ 3.4× its
@@ -245,6 +248,12 @@ categories:
   telugu:
     output: telugu_fonts.h
     defaults: {source: noto-sans-telugu, size: 16, render_height: 40, hinting: auto}
+  gujarati:
+    output: gujarati_fonts.h
+    defaults: {source: noto-sans-gujarati, size: 16, render_height: 40, hinting: auto}
+  gurmukhi:
+    output: gurmukhi_fonts.h
+    defaults: {source: noto-sans-gurmukhi, size: 16, render_height: 40, hinting: auto}
   tamil:
     output: tamil_fonts.h
     defaults: {source: noto-sans-tamil, size: 14, render_height: 40, hinting: auto}
@@ -626,3 +635,13 @@ fonts:
   # font's index moves. Bumps the symbol bundle.
   - {category: symbols, variant: _ArrowsC_, bits: 32, ranges: [[0x1f800, 0x1f80b], [0x1f810, 0x1f847], [0x1f850, 0x1f859], [0x1f860, 0x1f887], [0x1f890, 0x1f89b], [0x1f8a0, 0x1f8ab], [0x1f8b0, 0x1f8b1]]}
   - {category: symbols, variant: _ArrowsB_, ranges: [[0x2b00, 0x2b0d], [0x2b4d, 0x2b4d], [0x2b60, 0x2b6e], [0x2b76, 0x2b7d], [0x2b7f, 0x2b8b], [0x2b8d, 0x2b8d], [0x2b8f, 0x2b95], [0x2b98, 0x2b9f], [0x2ba1, 0x2bb9]]}
+
+  # Gujarati (gu-IN) and Gurmukhi (pa-IN) for the 2026-12 Indic batch, InScript
+  # layouts (lang/scripts/_gen_indic_cols.py). Last in the list (see the _Mayan_
+  # note), so no other font's index moves. Both are in the asia bundle. The Matra
+  # fonts draw each combining mark on a dotted circle U+25CC (fontconvert -C), one
+  # glyph per mark in block order, at PUA 0xE1C0 (Gujarati) and 0xE1E0 (Gurmukhi).
+  - {category: gujarati, variant: _Gujarati_, ranges: [[0xa80, 0xaff]], note: 'Gujarati block for gu-IN InScript.'}
+  - {category: gujarati, variant: _GujaratiMatra_, extra_args: ['-F0xE1C0', '-C'], sequence: '25CC 0A81, 25CC 0A82, 25CC 0A83, 25CC 0ABC, 25CC 0ABE, 25CC 0ABF, 25CC 0AC0, 25CC 0AC1, 25CC 0AC2, 25CC 0AC3, 25CC 0AC4, 25CC 0AC5, 25CC 0AC7, 25CC 0AC8, 25CC 0AC9, 25CC 0ACB, 25CC 0ACC, 25CC 0ACD, 25CC 0AE2, 25CC 0AE3'}
+  - {category: gurmukhi, variant: _Gurmukhi_, ranges: [[0xa00, 0xa7f]], note: 'Gurmukhi block for pa-IN InScript.'}
+  - {category: gurmukhi, variant: _GurmukhiMatra_, extra_args: ['-F0xE1E0', '-C'], sequence: '25CC 0A01, 25CC 0A02, 25CC 0A03, 25CC 0A3C, 25CC 0A3E, 25CC 0A3F, 25CC 0A40, 25CC 0A41, 25CC 0A42, 25CC 0A47, 25CC 0A48, 25CC 0A4B, 25CC 0A4C, 25CC 0A4D, 25CC 0A51, 25CC 0A70, 25CC 0A71, 25CC 0A75'}

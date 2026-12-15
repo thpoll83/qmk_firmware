@@ -217,6 +217,8 @@ enum lang_layer {
     LANG_RWRW,
     LANG_JVID,
     LANG_SUID,
+    LANG_GUIN,
+    LANG_PAIN,
     //[[[end]]]
     NUM_LANG };
 

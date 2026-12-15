@@ -9,6 +9,8 @@
 #include "generated/devanagari_fonts.h"
 #include "generated/bengali_fonts.h"
 #include "generated/telugu_fonts.h"
+#include "generated/gujarati_fonts.h"
+#include "generated/gurmukhi_fonts.h"
 #include "generated/tamil_fonts.h"
 #include "generated/thai_fonts.h"
 #include "generated/georgian_fonts.h"

@@ -24,7 +24,7 @@
 // enum (= GET_LANG_LIST) order — matching the host's stable sort.
 
 static const uint8_t REGION_OFFSET[NUM_LANG_REGIONS + 1] = {
-    0, 29, 81, 101, 131, 164, 178,
+    0, 29, 81, 101, 131, 166, 180,
 };
 
 static const uint8_t REGION_LANGS[NUM_LANG] = {
@@ -51,14 +51,14 @@ static const uint8_t REGION_LANGS[NUM_LANG] = {
     //              en-UG en-ZA af-ZA zu-ZA xh-ZA en-ZM
     127, 118, 119, 120, 114,  67,  69, 123,  68, 117,  72, 122, 128,  70,  71, 169,
     170, 175, 115, 121, 174, 173, 116, 126, 124,  65,  66, 171, 172, 125,
-    // Asia (33): ps-AF bn-BD zh-CN zh-HK id-ID jv-ID su-ID hi-IN mr-IN bn-IN te-IN ta-IN en-IN
-    //            ja-JP ja-US ky-KG ko-KR kk-KZ en-LK mn-MN ms-MY ne-NP tl-PH en-PH ur-PK en-PK
-    //            en-SG th-TH tg-TJ tk-TM zh-TW uz-UZ vi-VN
+    // Asia (35): ps-AF bn-BD zh-CN zh-HK id-ID jv-ID su-ID hi-IN mr-IN bn-IN te-IN ta-IN en-IN
+    //            gu-IN pa-IN ja-JP ja-US ky-KG ko-KR kk-KZ en-LK mn-MN ms-MY ne-NP tl-PH en-PH
+    //            ur-PK en-PK en-SG th-TH tg-TJ tk-TM zh-TW uz-UZ vi-VN
     // (ja-US sorts as JP, beside ja-JP: US names its OS keyboard layout, not
     //  the place; LANG_HOME_COUNTRY on the host.)
-    156, 129,  18,  57,  53, 176, 177,  36,  37,  47,  48,  49, 130,   8, 160, 135,
-      7,  14, 134,  39,  75,  38,  63, 132,  40, 131, 133,  46, 136, 165,  50,  76,
-     56,
+    156, 129,  18,  57,  53, 176, 177,  36,  37,  47,  48,  49, 130, 178, 179,   8,
+    160, 135,   7,  14, 134,  39,  75,  38,  63, 132,  40, 131, 133,  46, 136, 165,
+     50,  76,  56,
     // Oceania (14): en-AU fj-FJ en-FM en-GU fr-NC en-NZ mi-NZ ty-PF en-PG en-SB to-TO hw-US
     //               en-VU sm-WS
     // (hw-US: geographic override — Hawaiian is Polynesian, despite the US

@@ -43,6 +43,10 @@ entry byte for byte, so the cached formula results that cog reads stay intact.
   against a template column, so a key whose text is unchanged keeps the template's
   cell and its nudges. Finds `lang_lut.xlsx` beside the script; writes
   `/tmp/tier1_cols.json` and `/tmp/tier1_named.json`.
+- `_gen_indic_cols.py`: gu-IN and pa-IN (2026-12). Moves hi-IN's InScript cells into
+  the Gujarati and Gurmukhi blocks, drops codepoints the target block does not have,
+  and applies the Punjabi CLDR Windows overrides. Imports `_gen_tier1_cols.py` for
+  the sheet helpers; writes `/tmp/indic_cols.json` and `/tmp/indic_named.json`.
 - `_gen_region_tables.py`: prints the `REGION_OFFSET` / `REGION_LANGS` C block for
   `keys_com/lang_layer.c`, from the `key_lut` language order and the host's
   `lang_regions.py`. Paste the output into `lang_layer.c`.

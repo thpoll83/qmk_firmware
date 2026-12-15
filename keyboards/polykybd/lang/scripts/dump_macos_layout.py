@@ -147,6 +147,7 @@ def main(names):
         with open(sid.rsplit(".", 1)[-1] + ".json", "w", encoding="utf-8") as f:
             json.dump({"id": sid, "kbd_type": KBD_TYPE, "keys": keys, "dead_keys": comps},
                       f, ensure_ascii=False, indent=1)
+            f.write("\n")
     CF.CFRelease(arr)
     print("matched:", found or "nothing")
     return 0 if found else 1

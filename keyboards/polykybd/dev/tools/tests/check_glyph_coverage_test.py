@@ -33,6 +33,10 @@ class DecodeTest(unittest.TestCase):
         self.assertEqual(cgc.decode_literal(r"\x2014"), [0x2014])
         self.assertEqual(cgc.decode_literal(r"\f\r\v\\\""), [12, 13, 11, 92, 34])
         self.assertEqual(cgc.decode_literal(r"\U0001F600"), [0x1F600])
+        self.assertEqual(cgc.decode_literal(r"\101"), [65])               # octal: up to 3 digits
+        self.assertEqual(cgc.decode_literal(r"\033"), [27])
+        self.assertEqual(cgc.decode_literal(r"\0121"), [10, ord("1")])   # the 4th digit is text
+        self.assertEqual(cgc.decode_literal(r"x\0"), [ord("x"), 0])
 
     def test_unknown_escape_is_an_error_not_a_skip(self):
         with self.assertRaises(cgc.CoverageError):

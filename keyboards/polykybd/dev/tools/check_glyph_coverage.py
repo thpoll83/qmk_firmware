@@ -122,7 +122,7 @@ def font_for(table, cp):
 def decode_literal(body):
     """Codepoints of the contents of one U"..." literal (C escapes resolved)."""
     out, i = [], 0
-    simple = {"f": 12, "r": 13, "v": 11, "n": 10, "t": 9, "a": 7, "b": 8, "\\": 92, '"': 34, "'": 39, "?": 63, "0": 0}
+    simple = {"f": 12, "r": 13, "v": 11, "n": 10, "t": 9, "a": 7, "b": 8, "\\": 92, '"': 34, "'": 39, "?": 63}
     while i < len(body):
         c = body[i]
         if c != "\\":
@@ -135,6 +135,13 @@ def decode_literal(body):
             while j < len(body) and body[j] in "0123456789abcdefABCDEF":
                 j += 1
             out.append(int(body[i + 2:j], 16))
+            i = j
+        elif n in "01234567":
+            # Octal: one to three digits, as C reads them (lang_lut.c writes \012).
+            j = i + 1
+            while j < len(body) and j < i + 4 and body[j] in "01234567":
+                j += 1
+            out.append(int(body[i + 1:j], 8))
             i = j
         elif n in "uU":
             k = 6 if n == "u" else 10

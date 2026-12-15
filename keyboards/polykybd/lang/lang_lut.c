@@ -12868,6 +12868,7 @@ typedef struct {
 } os_legend_t;
 /*[[[cog
     import json
+    import re
     _json = os.path.join(os.path.abspath(os.path.dirname(cog.inFile)), "os_legends.json")
     with open(_json, encoding="utf-8") as _f:
         _ov = json.load(_f)
@@ -12887,6 +12888,9 @@ typedef struct {
             return "NULL"
         if text.startswith('U"') or text in named_glyphs or len(text.split()) > 1:
             return text
+        if re.fullmatch(r"[A-Z][A-Z0-9_]+", text):
+            # A glyph name not in named_glyphs is a typo: it would draw its letters.
+            raise AssertionError(f"os_legends.json: {text} is not a named glyph")
         body = "".join(c if 0x20 <= ord(c) < 0x7F and c not in '"\\' else f"\\U{ord(c):08X}" for c in text)
         return f'U"{body}"'
 

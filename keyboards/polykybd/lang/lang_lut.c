@@ -3368,7 +3368,7 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  yi-IL    */  U"/",                         U"<",                         NULL,                         HEBREW_QAMATS,
     /*  kn-IN    */  KNDA_DC_0CCC,                 KANNADA_0C94,                 KNDA_DC_0CCC,                 NULL,
     /*  ml-IN    */  U"\f" MLYM_DC_0D4C,           U"\x05\x05\x05\x05" MALAYALAM_0D14,U"\f" MLYM_DC_0D4C,           NULL,
-    /*  or-IN    */  ORYA_DC_0B4C,                 NULL,                         ORYA_DC_0B4C,                 NULL,
+    /*  or-IN    */  ORYA_DC_0B4C,                 U"\x10\x05\x05\x05\x05\x05\x05\x05\x06\x06\x06\x06\x06\x06\x06\x06" ORIYA_0B14,ORYA_DC_0B4C,                 NULL,
     /*  si-LK    */  SINH_DC_0DD4,                 SINH_DC_0DD6,                 SINH_DC_0DD4,                 SINH_DC_0DDE
     },
     {/* KC_R: */

@@ -195,7 +195,8 @@ TUNED = {
     "or-IN": {
         "cells": {
             ("KC_EQUAL", "base"): r'U"\b\b" ORYA_DC_0B43',
-            ("KC_Q", "shift"): None,
+            # ½ size (\x10): the full-size AU did not fit beside the base
+            ("KC_Q", "shift"): r'U"\x10\x05\x05\x05\x05\x05\x05\x05\x06\x06\x06\x06\x06\x06\x06\x06" ORIYA_0B14',
         },
         "offsets": {("letter", "altgr", "H"): 58},
     },

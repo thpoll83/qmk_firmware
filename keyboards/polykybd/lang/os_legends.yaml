@@ -107,3 +107,46 @@ ug-CN:
     KC_RBRC: {shift: ""}
     KC_COMMA: {shift: "›"}
     KC_DOT: {shift: "‹"}
+
+kn-IN:
+  linux:
+    # The host selects xkb in(kan). It types visarga ಃ on the base of - and @ on
+    # Shift+/, and has no candrabindu on Shift+X and no AltGr marks on = W S, which
+    # the Windows layout has (xkeyboard-config 2.41).
+    KC_MINUS: {base: "KNDA_DC_0C83", shift: "", caps: "KNDA_DC_0C83"}
+    KC_SLASH: {shift: "@"}
+    KC_X: {shift: ""}
+    KC_EQUAL: {altgr: ""}
+    KC_W: {altgr: ""}
+    KC_S: {altgr: ""}
+
+ml-IN:
+  linux:
+    # The host selects xkb in(mal). It has none of the Windows chillu letters on
+    # Shift+V X . 6 8 (it types a zero-width joiner on Shift+.), and the Shift legends
+    # of 1 2 6 8 / are the ASCII ones. AltGr+Q types nothing. The base of ] is a
+    # zero-width joiner there, so the key keeps the Windows legend ർ.
+    KC_V: {shift: ""}
+    KC_X: {shift: ""}
+    KC_DOT: {shift: ""}
+    KC_1: {shift: "!"}
+    KC_2: {shift: "@"}
+    KC_6: {shift: "^"}
+    KC_8: {shift: "*"}
+    KC_SLASH: {shift: "?"}
+    KC_Q: {altgr: ""}
+
+or-IN:
+  linux:
+    # The host selects xkb in(ori), plain InScript: ଵ on B, nothing on Z, ଯ and @ on
+    # /, visarga ଃ on the base of -, and no AltGr legends. Windows Odia puts ୱ on B,
+    # ୟ ୱ on Z and ୟ ଯ on /.
+    KC_B: {base: "ORIYA_0B35", caps: "ORIYA_0B35", altgr: ""}
+    KC_Z: {base: ""}
+    KC_SLASH: {base: "ORIYA_0B2F", shift: "@", caps: "ORIYA_0B2F"}
+    KC_MINUS: {base: "ORYA_DC_0B03", shift: "", caps: "ORYA_DC_0B03"}
+    KC_EQUAL: {altgr: ""}
+    KC_R: {altgr: ""}
+    KC_F: {altgr: ""}
+    KC_LBRC: {altgr: ""}
+    KC_X: {altgr: ""}

@@ -1,0 +1,133 @@
+#!/usr/bin/env python3
+"""Generate key_lut columns + named-glyph additions for tier 3a:
+kn-IN (Kannada), ml-IN (Malayalam), or-IN (Odia) and si-LK (Sinhala).
+
+kn-IN, ml-IN, or-IN: InScript, the same method as gu-IN and pa-IN
+(_gen_indic_cols.py). hi-IN's key cells move into the target block, then the
+CLDR Windows layout (lang/layouts/{kn,ml,or}-windows.xml) overrides the keys
+where it puts a different single letter. The Windows layouts type the native
+digits on AltGr, which the base layer already shows, so those AltGr cells are
+dropped as duplicates.
+
+si-LK: Sinhala has no InScript layout. The column is the Windows Sinhala layout
+(Wijesekara, lang/layouts/si-windows.xml) as it is: base, Shift and AltGr.
+xkb has only a phonetic Sinhala layout (lk(sin_phonetic)). A legend of more
+than one codepoint (the yansaya and rakaransaya conjuncts, ළු) or a zero-width
+joiner is not drawn.
+
+Combining marks are drawn on a dotted circle from the _KannadaMatra_,
+_MalayalamMatra_, _OriyaMatra_ and _SinhalaMatra_ fonts at PUA 0xE200, 0xE220,
+0xE240 and 0xE260. Each font holds every mark of its block in block order, so
+the PUA value is the mark's index in the block's mark list.
+
+Settings rows 56-70 come from bn-IN (the Indic clone settings, with
+letter.altgrhalf = 1).
+
+Outputs: /tmp/tier3a_cols.json (for _patch_xlsx.py),
+         /tmp/tier3a_named.json (for _patch_named_glyphs.py)
+"""
+import json
+import os
+import sys
+import unicodedata
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import _gen_tier1_cols as t1                      # noqa: E402
+import _gen_tier2_cols as t2                      # noqa: E402
+import _gen_indic_cols as ind                     # noqa: E402
+
+S = t1.S
+
+
+def block_marks(lo, hi):
+    return [cp for cp in range(lo, hi + 1)
+            if unicodedata.category(chr(cp)).startswith("M")]
+
+
+# lang -> (letter prefix, mark prefix, block offset from Devanagari, PUA base,
+#          marks in fonts.yaml sequence order). Sinhala's offset is unused.
+NEW_SCRIPTS = {
+    "kn-IN": ("KANNADA", "KNDA_DC", 0x380, 0xE200, block_marks(0xC80, 0xCFF)),
+    "ml-IN": ("MALAYALAM", "MLYM_DC", 0x400, 0xE220, block_marks(0xD00, 0xD7F)),
+    "or-IN": ("ORIYA", "ORYA_DC", 0x200, 0xE240, block_marks(0xB00, 0xB7F)),
+    "si-LK": ("SINHALA", "SINH_DC", None, 0xE260, block_marks(0xD80, 0xDFF)),
+}
+ind.SCRIPTS.update(NEW_SCRIPTS)
+
+# CLDR Windows keys that differ from the moved hi-IN cell:
+# kc -> {slot: codepoint or None}; slots 0 base, 1 Shift, 3 AltGr.
+ind.OVERRIDES.update({
+    "kn-IN": {
+        "KC_EQUAL": {3: 0xCC4},             # vocalic rr sign (E12)
+        "KC_W": {3: 0xCD6},                 # ai length mark (D02)
+        "KC_S": {3: 0xCD5},                 # length mark (C02)
+    },
+    "ml-IN": {
+        "KC_RBRC": {0: 0xD7C},              # chillu rr (D12)
+        "KC_V": {1: 0xD7B},                 # chillu n (B04)
+        "KC_X": {1: 0xD7A},                 # chillu nn (B02)
+        "KC_DOT": {1: 0xD7D},               # chillu l (B09)
+        "KC_6": {1: 0xD7F},                 # chillu k (E06)
+        "KC_8": {1: 0xD7E},                 # chillu ll (E08)
+        "KC_Q": {3: 0xD57},                 # au length mark (D01)
+    },
+    "or-IN": {
+        "KC_B": {0: 0xB71, 3: 0xB35},       # wa; va on AltGr (B05)
+        "KC_Z": {0: 0xB5F, 1: 0xB71},       # yya, wa (B01)
+        "KC_SLASH": {0: 0xB5F, 1: 0xB2F},   # yya, ya (B10)
+        "KC_EQUAL": {3: 0xB44},             # vocalic rr sign (E12)
+        "KC_R": {3: 0xB63},                 # vocalic ll sign (D04)
+        "KC_F": {3: 0xB62},                 # vocalic l sign (C04)
+        "KC_LBRC": {3: 0xB5C},              # rra (D11)
+        "KC_X": {3: 0xB70},                 # isshar (B02)
+        # Windows also has the double danda U+0965 on AltGr+. (B09); hi-IN has
+        # no glyph name for it, and Shift+. already shows the danda.
+    },
+})
+
+
+def si_cell(ch):
+    """One Sinhala-layout legend as a cell, or None when it is not drawable."""
+    if not ch or len(ch) != 1:
+        return None
+    cp = ord(ch)
+    if unicodedata.category(ch) in ("Cf", "Zs", "Cc"):
+        return None
+    if 0xD80 <= cp <= 0xDFF:
+        return S(ind.glyph_name("si-LK", cp))
+    return t2.cell(ch, False)
+
+
+def si_column():
+    out = {}
+    for kc, (b, s, a) in t2.cldr_uncased("si").items():
+        bc, sc, ac = si_cell(b), si_cell(s), si_cell(a)
+        if sc is not None and t1.cell_text(sc) == t1.cell_text(bc):
+            sc = None
+        if ac is not None and t1.cell_text(ac) in (t1.cell_text(bc),
+                                                   t1.cell_text(sc)):
+            ac = None
+        if bc is None:
+            # The key shows en-US. Only ` (grave, AltGr) is lost: the base
+            # and Shift there are rakaransaya and repaya conjuncts.
+            continue
+        out[t1.ROW[kc]] = [bc, sc, bc, ac]
+    out.update(t1.raw_col("bn-IN", 56, t1.LAST_ROW))
+    return out
+
+
+ORDER = list(NEW_SCRIPTS)
+
+if __name__ == "__main__":
+    taken = [n for n in ORDER if n in t1.LANGS]
+    if taken:
+        sys.exit(f"already in the sheet: {taken} (start from the clean xlsx)")
+    cols = {n: ind.column(n) for n in ORDER if n != "si-LK"}
+    cols["si-LK"] = si_column()
+    spec = {n: {str(r): v for r, v in cols[n].items()} for n in ORDER}
+    named = ind.NEW_NAMED + t1.NEW_NAMED
+    json.dump(spec, open("/tmp/tier3a_cols.json", "w"), indent=1,
+              ensure_ascii=False)
+    json.dump(named, open("/tmp/tier3a_named.json", "w"), indent=1)
+    print("order:", ",".join(ORDER))
+    print(f"{len(ORDER)} languages, {len(named)} new named glyphs")

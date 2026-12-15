@@ -61,6 +61,9 @@ layout the host selects (`polyhost/input/xkb_variants.py`).
 | ha-NG ig-NG | macOS | no AltGr hint on 5 9 0 ; ': Option types Apple's symbols there, not € ‘ ’ ¶ |
 | as-IN | Linux | xkb has no Assamese InScript layout and the host selects `in(ben)`: র on J and ব on B, not ৰ and ৱ; ঢ় on Shift+J |
 | ug-CN | Linux | xkb `cn(ug)`: no لا on Shift+L, no » « on Shift+[ ], and — › ‹ on Shift+- , . instead of _ > < |
+| kn-IN | Linux | xkb `in(kan)`: visarga ಃ on the base of -, @ on Shift+/, no candrabindu on Shift+X and no AltGr marks |
+| ml-IN | Linux | xkb `in(mal)`: no chillu letters on Shift+V X . 6 8, ASCII Shift legends on 1 2 6 8 /, nothing on AltGr+Q |
+| or-IN | Linux | xkb `in(ori)`: ଵ on B, nothing on Z, ଯ @ on /, visarga ଃ on the base of -, no AltGr legends |
 | yi-IL | Linux | xkb `il` adds the Yiddish digraphs װ on AltGr+Y and ױ on AltGr+G. Windows Hebrew has only ײ on AltGr+H |
 
 ## Audit of the other languages (2026-12)

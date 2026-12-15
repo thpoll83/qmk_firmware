@@ -1,6 +1,6 @@
 {
   "abi_version": 2,
-  "layout_version": 4,
+  "layout_version": 5,
   "region_size": 2097152,
   "dir_offset": 0,
   "dir_size": 4096,
@@ -220,9 +220,9 @@
       "id": "asia",
       "index": 3,
       "slot_offset": 299008,
-      "slot_size": 131072,
-      "total_size": 84128,
-      "font_count": 28,
+      "slot_size": 262144,
+      "total_size": 122764,
+      "font_count": 36,
       "fonts": [
         {
           "all_fonts_index": 52,
@@ -391,13 +391,61 @@
           "symbol": "NotoSansGurmukhi_Regular_GurmukhiMatra_16pt7b",
           "first": 57824,
           "last": 57841
+        },
+        {
+          "all_fonts_index": 195,
+          "symbol": "NotoSansKannada_Regular_Kannada_16pt16b",
+          "first": 3200,
+          "last": 3327
+        },
+        {
+          "all_fonts_index": 196,
+          "symbol": "NotoSansKannada_Regular_KannadaMatra_16pt7b",
+          "first": 57856,
+          "last": 57878
+        },
+        {
+          "all_fonts_index": 197,
+          "symbol": "NotoSansMalayalam_Regular_Malayalam_14pt16b",
+          "first": 3328,
+          "last": 3455
+        },
+        {
+          "all_fonts_index": 198,
+          "symbol": "NotoSansMalayalam_Regular_MalayalamMatra_14pt7b",
+          "first": 57888,
+          "last": 57910
+        },
+        {
+          "all_fonts_index": 199,
+          "symbol": "NotoSansOriya_Regular_Oriya_16pt16b",
+          "first": 2816,
+          "last": 2943
+        },
+        {
+          "all_fonts_index": 200,
+          "symbol": "NotoSansOriya_Regular_OriyaMatra_16pt7b",
+          "first": 57920,
+          "last": 57940
+        },
+        {
+          "all_fonts_index": 201,
+          "symbol": "NotoSansSinhala_Regular_Sinhala_16pt16b",
+          "first": 3456,
+          "last": 3583
+        },
+        {
+          "all_fonts_index": 202,
+          "symbol": "NotoSansSinhala_Regular_SinhalaMatra_16pt7b",
+          "first": 57952,
+          "last": 57972
         }
       ]
     },
     {
       "id": "flags",
       "index": 4,
-      "slot_offset": 430080,
+      "slot_offset": 561152,
       "slot_size": 131072,
       "total_size": 55812,
       "font_count": 1,
@@ -413,7 +461,7 @@
     {
       "id": "emoji",
       "index": 5,
-      "slot_offset": 561152,
+      "slot_offset": 692224,
       "slot_size": 393216,
       "total_size": 220628,
       "font_count": 77,
@@ -885,7 +933,7 @@
     {
       "id": "fantasy",
       "index": 6,
-      "slot_offset": 1085440,
+      "slot_offset": 1216512,
       "slot_size": 131072,
       "total_size": 32564,
       "font_count": 13,
@@ -973,8 +1021,8 @@
     {
       "id": "latinbig",
       "index": 7,
-      "slot_offset": 1216512,
-      "slot_size": 356352,
+      "slot_offset": 1347584,
+      "slot_size": 225280,
       "total_size": 162528,
       "font_count": 24,
       "fonts": [
@@ -1137,7 +1185,7 @@
       "id": "emojidict",
       "index": 9,
       "kind": "emojidict",
-      "slot_offset": 954368,
+      "slot_offset": 1085440,
       "slot_size": 131072
     }
   ]

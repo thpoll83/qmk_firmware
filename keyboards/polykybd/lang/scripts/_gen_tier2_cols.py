@@ -157,9 +157,17 @@ def cldr_uncased(lang):
         maps[km.get("modifiers") or "base"] = {e.get("iso"): re.sub(
             r"\\u\{([0-9A-Fa-f]+)\}", lambda m: chr(int(m.group(1), 16)),
             e.get("to")) for e in km.iter("map")}
-    pick = lambda pre: next((v for k, v in maps.items()
-                             if k.split("+")[0] == pre and "ctrl" not in k
-                             and not (pre == "altR" and "shift" in k)), {})
+    # A modifiers value lists alternatives separated by spaces
+    # ("altR+caps? ctrl+alt+caps?"); a map matches when one alternative starts
+    # with `pre` and has no ctrl (and, for AltGr, no shift).
+    def pick(pre):
+        for k, v in maps.items():
+            for alt in k.split():
+                parts = alt.split("+")
+                if (parts[0] == pre and "ctrl" not in parts
+                        and not (pre == "altR" and "shift" in parts)):
+                    return v
+        return {}
     shift, altgr = pick("shift"), pick("altR")
     # A two-letter output the keycap can draw as one presentation-form glyph.
     lig = {"\u0644\u0627": "\ufefb"}        # لا -> ARABIC_LAM_ALEF (Uyghur Shift+L)

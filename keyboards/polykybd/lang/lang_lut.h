@@ -226,6 +226,10 @@ enum lang_layer {
     LANG_UGCN,
     LANG_KSIN,
     LANG_YIIL,
+    LANG_KNIN,
+    LANG_MLIN,
+    LANG_ORIN,
+    LANG_SILK,
     //[[[end]]]
     NUM_LANG };
 

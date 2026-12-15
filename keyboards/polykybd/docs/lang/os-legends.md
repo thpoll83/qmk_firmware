@@ -64,6 +64,7 @@ layout the host selects (`polyhost/input/xkb_variants.py`).
 | kn-IN | Linux | xkb `in(kan)`: visarga ಃ on the base of -, @ on Shift+/, no candrabindu on Shift+X and no AltGr marks |
 | ml-IN | Linux | xkb `in(mal)`: no chillu letters on Shift+V X . 6 8, ASCII Shift legends on 1 2 6 8 /, nothing on AltGr+Q |
 | or-IN | Linux | xkb `in(ori)`: ଵ on B, nothing on Z, ଯ @ on /, visarga ଃ on the base of -, no AltGr legends |
+| si-LK | Linux | xkb has no Wijesekara layout; the host selects `lk(sin_phonetic)`, phonetic: 44 keys get their own Linux legends (letters on their Latin sound keys, US digits and punctuation). The generator writes the block |
 | yi-IL | Linux | xkb `il` adds the Yiddish digraphs װ on AltGr+Y and ױ on AltGr+G. Windows Hebrew has only ײ on AltGr+H |
 
 ## Audit of the other languages (2026-12)

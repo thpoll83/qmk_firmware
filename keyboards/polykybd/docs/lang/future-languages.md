@@ -37,6 +37,10 @@ Adding a language therefore = three things:
   AltGr; the base layer already shows them, so those AltGr legends are not drawn.
 - si-LK leaves out legends of more than one codepoint (yansaya and rakaransaya, ළු) and
   the zero-width joiners. Its grave key shows en-US.
+- si-LK on Linux: xkb has only the phonetic `lk(sin_phonetic)`. `si_linux()` in the
+  generator compares it with the Windows column and writes the `os_legends.yaml` block:
+  44 keys with all four legends. Linux kn-IN, ml-IN and or-IN legends follow `in(kan)`,
+  `in(mal)` and `in(ori)`.
 - `_gen_tier2_cols.cldr_uncased()` now reads a CLDR AltGr map whose modifiers list
   `ctrl+alt` as an alternative ("altR+caps? ctrl+alt+caps?"). ug-CN has no AltGr map,
   so its column does not change.

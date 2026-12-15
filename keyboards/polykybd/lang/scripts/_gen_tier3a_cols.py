@@ -116,6 +116,48 @@ def si_column():
     return out
 
 
+# US QWERTY (base, Shift) for the keys xkb lk(sin_phonetic) takes from "us".
+US = {**{f"KC_{c}": (c.lower(), c) for c in "ABCDEFGHIJKLMNOPQRSTUVWXYZ"},
+      **{f"KC_{d}": (d, sh) for d, sh in zip("1234567890", "!@#$%^&*()")},
+      "KC_MINUS": ("-", "_"), "KC_EQUAL": ("=", "+"), "KC_LBRC": ("[", "{"),
+      "KC_RBRC": ("]", "}"), "KC_BACKSLASH": ("\\", "|"),
+      "KC_NONUS_HASH": ("\\", "|"), "KC_SEMICOLON": (";", ":"),
+      "KC_QUOTE": ("'", '"'), "KC_GRAVE": ("`", "~"), "KC_COMMA": (",", "<"),
+      "KC_DOT": (".", ">"), "KC_SLASH": ("/", "?")}
+# Keys whose base and Shift are "any" in lk(sin_phonetic): they keep the US ones.
+XKB_ANY = ("KC_COMMA", "KC_DOT", "KC_SLASH")
+
+
+def si_linux(win):
+    """The Linux legends of si-LK as os_legends.yaml entries: xkb
+    lk(sin_phonetic), the layout the host selects there. Every key whose legends
+    differ from the Windows column `win` gets all four cells."""
+    xkb = t2.load_xkb("lk", "sin_phonetic")
+    text = lambda c: t1.cell_text(c) if c else ""
+    out = {}
+    for kc, (ub, us) in US.items():
+        r = t1.ROW.get(kc)
+        if r is None:
+            continue
+        b, s, a = xkb.get(kc, (None, None, None))
+        if kc in XKB_ANY or kc not in xkb:
+            b, s = ub, us
+        bc, sc, ac = si_cell(b), si_cell(s), si_cell(a)
+        if sc is not None and text(sc) == text(bc):
+            sc = None
+        if ac is not None and text(ac) in (text(bc), text(sc)):
+            ac = None
+        quad = [bc, sc, bc, ac]
+        have = win.get(r, [None] * 4)
+        if have[0] is None:                  # the key shows en-US
+            have = [S(ub), S(us), S(ub), None]
+        if [text(c) for c in quad] != [text(c) for c in have]:
+            # The cell token: a glyph name (marks are PUA glyphs) or the text.
+            out[kc] = dict(zip(("base", "shift", "caps", "altgr"),
+                               [c[1] if c else "" for c in quad]))
+    return out
+
+
 ORDER = list(NEW_SCRIPTS)
 
 if __name__ == "__main__":
@@ -125,6 +167,13 @@ if __name__ == "__main__":
     cols = {n: ind.column(n) for n in ORDER if n != "si-LK"}
     cols["si-LK"] = si_column()
     spec = {n: {str(r): v for r, v in cols[n].items()} for n in ORDER}
+    linux = si_linux(cols["si-LK"])
+    with open("/tmp/tier3a_si_linux.yaml", "w") as f:
+        for kc, q in linux.items():
+            cells = ", ".join(f"{k}: {json.dumps(v, ensure_ascii=False)}"
+                              for k, v in q.items())
+            f.write(f"    {kc}: {{{cells}}}\n")
+    print(f"si-LK Linux: {len(linux)} keys differ from Windows")
     named = ind.NEW_NAMED + t1.NEW_NAMED
     json.dump(spec, open("/tmp/tier3a_cols.json", "w"), indent=1,
               ensure_ascii=False)

@@ -155,7 +155,8 @@ def make_cell(ch, base_slot):
     if ch is None:
         return None
     if base_slot and ch.isdigit():
-        return N(int(ch))
+        # cog's make_key treats a numeric 0 as empty (NULL): write zero by name.
+        return S("ZERO") if ch == "0" else N(int(ch))
     if ch in ASCII_NAME:
         return S(ASCII_NAME[ch])
     if ord(ch) < 0x80:
@@ -163,11 +164,24 @@ def make_cell(ch, base_slot):
     return S(name_for(ch))
 
 
-def quad_for(b, s, a):
-    """[VAR_SMALL, VAR_SHIFT, VAR_CAPS, VAR_ALTGR] for one key's characters."""
+_NO_CAPS = object()
+
+
+def quad_for(b, s, a, c=_NO_CAPS):
+    """[VAR_SMALL, VAR_SHIFT, VAR_CAPS, VAR_ALTGR] for one key's characters.
+
+    `c` is what the layout types with Caps Lock on, when the source says so.
+    translate_keycode() shows an empty VAR_CAPS as the Shift legend (and
+    Caps+Shift as the base); a filled VAR_CAPS is shown as it is (and
+    Caps+Shift as the Shift legend)."""
     if a in ("", None) or a in (b, s):
         a = None
-    caps = None if (b and b.isalpha()) else make_cell(b, True)
+    if c is _NO_CAPS:
+        caps = None if (b and b.isalpha()) else make_cell(b, True)
+    elif c in ("", None) or (c == s and c != b):
+        caps = None
+    else:
+        caps = make_cell(c, True)
     return [make_cell(b, True), make_cell(s, False), caps, make_cell(a, False)]
 
 
@@ -218,6 +232,7 @@ def load_cldr(lang):
             r"\\u\{([0-9A-Fa-f]+)\}", lambda m: chr(int(m.group(1), 16)),
             e.get("to")) for e in km.iter("map")}
     shift = maps["shift"]
+    caps = maps.get("caps", {})
     altgr = next(v for k, v in maps.items()
                  if k.startswith("altR") and "shift" not in k)
     keys = {}
@@ -228,18 +243,19 @@ def load_cldr(lang):
         if a and (len(a) != 1 or unicodedata.category(a).startswith("M")):
             a = None                          # combining sequences: not drawable
         for kc in ISO[iso]:
-            keys[kc] = (b, shift.get(iso), a)
+            keys[kc] = (b, shift.get(iso), a, caps.get(iso, b))
     return keys
 
 
 def diff_column(keys_from, settings_from, chars):
-    """keys_from's keys, re-written where `chars` (kc -> (b, s, a)) differ."""
+    """keys_from's keys, re-written where `chars` (kc -> (b, s, a[, caps]))
+    differ."""
     tmpl = raw_col(keys_from, 2, 55) if keys_from else {}
     out = dict(tmpl)
-    for kc, (b, s, a) in chars.items():
+    for kc, chs in chars.items():
         r = ROW[kc]
         old = effective(tmpl, r)
-        new = quad_for(b, s, a)
+        new = quad_for(*chs)
         if [cell_text(x) for x in new] == [cell_text(x) for x in old]:
             continue
         # keep the template's cell (and its nudges) wherever the text matches
@@ -267,16 +283,66 @@ BA_DIGITS = {f"KC_{d}": d for d in "1234567890"}
 def bashkir():
     keys = load_cldr("ba")
     for kc, d in BA_DIGITS.items():
-        b, s, _ = keys[kc]
-        keys[kc] = (b, s, d)
+        b, s, a, c = keys[kc]
+        keys[kc] = (b, s, a or d, c)          # keep Windows' AltGr+8 = ₽
     return keys
+
+
+def clone_fixed(src, fixes):
+    """A clone of `src` with some rows replaced: kc -> (b, s, altgr[, caps]).
+
+    The fixes correct legends the source column has wrong against the CLDR
+    Windows layout. Only the new column is changed here; the source column is
+    an existing language and is left as it is."""
+    col = clone(src)
+    for kc, chs in fixes.items():
+        col[ROW[kc]] = chs if isinstance(chs, list) else quad_for(*chs)
+    return col
+
+
+# ro-RO writes s and t with a cedilla, and its VAR_CAPS holds letters (ă in
+# lowercase), so Caps Lock shows the wrong case. Windows Romanian (Standard)
+# and xkb ro use the comma-below letters ș ț.
+RO_COMMA_BELOW = {"LATIN_015F": "\u0219", "LATIN_015E": "\u0218",
+                  "LATIN_0163": "\u021b", "LATIN_0162": "\u021a"}
+
+
+def ro_md():
+    col = clone("ro-RO")
+    for kc in ("KC_LBRC", "KC_RBRC", "KC_BACKSLASH", "KC_SEMICOLON", "KC_QUOTE"):
+        q = list(col[ROW[kc]])
+        q = [S(name_for(RO_COMMA_BELOW[x[1]])) if x and x[1] in RO_COMMA_BELOW
+             else x for x in q]
+        q[2] = None                           # letters: Caps inverts Shift
+        col[ROW[kc]] = q
+    return col
+
+
+def br_fr():
+    """fr-FR shows Ù (U_WITH_GRAVE) on the base of the ù key."""
+    col = clone("fr-FR")
+    q = list(col[ROW["KC_QUOTE"]])
+    q[0] = S('U"\\f" U_WITH_GRAVE_SMALL')
+    col[ROW["KC_QUOTE"]] = q
+    return col
+
+
+# nn-NO has the base and Shift letters of O-slash and AE swapped, the C12
+# legends on B00, and lowercase å in VAR_CAPS.
+NB_NO_FIXES = {
+    "KC_LBRC": ("\u00e5", "\u00c5", None, None),
+    "KC_SEMICOLON": ("\u00f8", "\u00d8", None, None),
+    "KC_QUOTE": ("\u00e6", "\u00c6", None, None),
+    "KC_NONUS_BACKSLASH": ("<", ">", None),
+    "KC_NONUS_HASH": ("'", "*", None),
+}
 
 
 SPEC = {
     "sq-AL": diff_column("de-DE", "de-DE", load_cldr("sq")),
-    "br-FR": clone("fr-FR"),
-    "ro-MD": clone("ro-RO"),
-    "nb-NO": clone("nn-NO"),
+    "br-FR": br_fr(),
+    "ro-MD": ro_md(),
+    "nb-NO": clone_fixed("nn-NO", NB_NO_FIXES),
     "tk-TM": diff_column(None, "yo-NG", load_cldr("tk")),
     "tt-RU": diff_column("ru-RU", "ru-RU", load_cldr("tt")),
     "ba-RU": diff_column("ru-RU", "ru-RU", bashkir()),

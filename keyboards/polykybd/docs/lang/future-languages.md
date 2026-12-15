@@ -65,6 +65,15 @@ new flags: AL MD TM SO RW).
   codepoints each and are not drawn.
 - The CLDR Windows file reports the key left of Enter as `C12`. The generator writes it
   to both `KC_BACKSLASH` and `KC_NONUS_HASH`.
+- Caps Lock legends come from the CLDR `caps` key map. An empty `VAR_CAPS` cell makes
+  Caps Lock show the Shift legend; a filled one is shown as it is.
+- ⚠️ Three source columns have legends that disagree with the CLDR Windows layout. The
+  clones are corrected, the source columns are not changed:
+  - ro-RO: ş ţ with a cedilla (Windows Romanian Standard and xkb `ro` use ș ț), and
+    lowercase ă in `VAR_CAPS`.
+  - nn-NO: base and Shift swapped on Ø and Æ, the `'` `*` legends on `KC_NONUS_BACKSLASH`
+    instead of `<` `>`, nothing on `KC_NONUS_HASH`, and lowercase å in `VAR_CAPS`.
+  - fr-FR: `U_WITH_GRAVE` (Ù) on the base of the ù key.
 
 ### Room left for languages (measured 2026-12-15, after gu-IN and pa-IN)
 
@@ -73,11 +82,13 @@ new flags: AL MD TM SO RW).
 | Language keycodes: the tail after `KC_IME` (0x7FA8) must end at or below 0x7FFF | 20 (KCL_JAUS..KCL_PAIN) | 87 | 67 languages (247 in total) |
 | Language numbers: `NUM_LANG + ULANG_SLOTS <= 255` | 180 + 3 | 255 | 72 |
 | Firmware image (split72, text + data) | 622 KB | 2 MB partition | about 1.4 MB; one Latin column costs about 1 KB, one Indic column about 1.5 KB |
-| `flags` bundle slot | 55,000 B | 131,072 B | about 190 new flags (about 400 B each) |
+| Flags font: the glyph bitmap offset is 16 bits | last flag starts at 53,466 B | 65,535 B | 30 new flags (399 B each) |
+| `flags` bundle slot | 55,000 B | 131,072 B | about 190 new flags, but only with a second flags font or a wider offset |
 | `asia` bundle slot (Indic fonts) | 84,128 B | 131,072 B | 46 KB; Gujarati and Gurmukhi took 7 KB each with their marks |
 
-The keycode tail is the first limit to run out. Any keycode appended after the tail
-later shares the same 0x7FA9..0x7FFF range.
+The flags font runs out first if more than 30 new languages need a new country flag;
+otherwise the keycode tail does. Any keycode appended after the tail later shares the
+same 0x7FA9..0x7FFF range.
 
 ## 2026-10 Japanese: romaji first, and ja-US for the 101-key OS layout — IMPLEMENTED
 

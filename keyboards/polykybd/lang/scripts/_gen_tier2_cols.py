@@ -217,7 +217,7 @@ def tuned(lang, col):
         q = list(col.get(ROW[kc], [None] * 4))
         if var == "base" and q[2] == q[0]:
             q[2] = S(tok)            # uncased: Caps Lock draws the base letter too
-        q[VAR[var]] = S(tok)
+        q[VAR[var]] = None if tok is None else S(tok)   # None: the tuner's drop
         col[ROW[kc]] = q
     for (cat, var, axis), v in t.get("offsets", {}).items():
         r = SET_ROW[(cat, axis)]

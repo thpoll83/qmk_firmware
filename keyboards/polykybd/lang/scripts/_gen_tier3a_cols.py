@@ -158,10 +158,64 @@ def si_linux(win):
     return out
 
 
-# Positions set by the maintainer in the keycap tuner, in the format of
-# _gen_tier2_cols.TUNED: "cells" (key, variant) -> token, "offsets"
-# (category, variant, axis) -> value, "altgrhalf" category -> 0|1.
-TUNED = {}
+# Positions set by the maintainer in the keycap tuner (2026-12-15), in the format
+# of _gen_tier2_cols.TUNED: "cells" (key, variant) -> token (None drops the
+# cell), "offsets" (category, variant, axis) -> value, "altgrhalf" category -> 0|1.
+TUNED = {
+    "kn-IN": {
+        "cells": {
+            ("KC_W", "shift"): r'U"\b\b\b\b\b\b\b" KANNADA_0C90',
+            ("KC_W", "altgr"): r'U"\x06\x06\x06" KNDA_DC_0CD6',
+            ("KC_T", "shift"): r'U"\x05\x05\x05\x05\x05" KANNADA_0C8A',
+            ("KC_A", "base"): r'U"\b" KNDA_DC_0CCB',
+            ("KC_A", "shift"): r'U"\x05\x05\x05\x05\x05\x05" KANNADA_0C93',
+            ("KC_S", "shift"): r'U"\b\b\b\b\b" KANNADA_0C8F',
+            ("KC_S", "altgr"): r'U"\x05\x05\x06\x06" KNDA_DC_0CD5',
+        },
+        "offsets": {("letter", "shift", "H"): 47, ("num", "shift", "H"): 47,
+                    ("sym", "shift", "H"): 47},
+        "altgrhalf": {"sym": 1},
+    },
+    "ml-IN": {
+        "cells": {
+            ("KC_Q", "base"): r'U"\f" MLYM_DC_0D4C',
+            ("KC_Q", "shift"): r'U"\x05\x05\x05\x05" MALAYALAM_0D14',
+            ("KC_Q", "altgr"): None,
+            ("KC_W", "base"): r'U"\f" MLYM_DC_0D48',
+            ("KC_W", "shift"): r'U"\x05\x05\x05" MALAYALAM_0D10',
+            ("KC_R", "shift"): r'U"\x05\x05\x05\x05\x05" MALAYALAM_0D08',
+            ("KC_T", "base"): r'U"\f\f" MLYM_DC_0D42',
+            ("KC_T", "shift"): r'U"\x05\x05\x05\x05\x05" MALAYALAM_0D0A',
+            ("KC_Z", "base"): r'U"\f\f\f" MLYM_DC_0D46',
+            ("KC_Z", "shift"): r'U"\x05\x05\x05\x05\x05" MALAYALAM_0D0E',
+        },
+        "offsets": {("letter", "shift", "H"): 45, ("num", "shift", "H"): 45,
+                    ("sym", "shift", "H"): 45},
+    },
+    "or-IN": {
+        "cells": {
+            ("KC_EQUAL", "base"): r'U"\b\b" ORYA_DC_0B43',
+            ("KC_Q", "shift"): None,
+        },
+        "offsets": {("letter", "altgr", "H"): 58},
+    },
+    "si-LK": {
+        "cells": {
+            ("KC_W", "shift"): r'U"\b\b" SINHALA_0D8B',
+            ("KC_R", "shift"): r'U"\b\b\b" SINHALA_0D8D',
+            ("KC_I", "shift"): r'U"\x06" SINHALA_0DC2',
+            ("KC_O", "shift"): r'U"\b\b\b" SINHALA_0DB0',
+            ("KC_A", "shift"): r'U"\b\b\b" SINH_DC_0DDF',
+            ("KC_F", "shift"): r'U"\x06\x06\x06\x06" SINHALA_0DC6',
+            ("KC_X", "shift"): r'U"\x06" SINH_DC_0D83',
+        },
+        "offsets": {("letter", "shift", "H"): 33, ("letter", "altgr", "H"): 57,
+                    ("letter", "altgr", "V"): 18, ("num", "altgr", "H"): 60,
+                    ("num", "altgr", "V"): 16, ("sym", "shift", "H"): 22,
+                    ("sym", "altgr", "H"): 55, ("sym", "altgr", "V"): 16},
+        "altgrhalf": {"sym": 1},
+    },
+}
 
 
 ORDER = list(NEW_SCRIPTS)

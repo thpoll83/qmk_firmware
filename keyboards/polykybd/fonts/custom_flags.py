@@ -18,7 +18,7 @@ import sys
 W, H = 57, 54                       # the emoji flag glyph size
 X0, Y0, X1, Y1 = 2, 7, 54, 46       # the box the emoji flags fill
 X_ADVANCE, X_OFFSET, Y_OFFSET = 57, 0, -42
-MENORAH = (3, 22, 11)              # yi: branch spacing, top row, stem length
+MENORAH = (4, 20, 14)              # yi: branch spacing, top row, stem length
 
 
 def _blank():

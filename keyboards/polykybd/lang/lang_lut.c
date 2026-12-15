@@ -12924,10 +12924,13 @@ typedef struct {
                 _row = _key_rows.index(_key)
                 _base = sheet.cell(row=2 + _row, column=2 + _lang_idx[_lang]*4).value
                 # translate_keycode() takes the whole key from en-US when the base cell
-                # is empty, so a Shift or Caps override there needs a base override too.
-                if not _base and "base" not in _cells and ({"shift", "caps"} & set(_cells)):
-                    raise AssertionError(f"os_legends.json: {_lang}/{_os}/{_key}: the column has no base "
-                                         f"legend here, so a shift/caps entry needs a base entry too")
+                # is empty, so a Shift or Caps override there would never be drawn. The
+                # base is empty when the column has none and no entry sets one, or when
+                # the entry clears it ("").
+                _no_base = _cells.get("base") == "" or (not _base and "base" not in _cells)
+                if _no_base and any(_cells.get(v) for v in ("shift", "caps")):
+                    raise AssertionError(f"os_legends.json: {_lang}/{_os}/{_key}: the key has no base "
+                                         f"legend, so it is drawn from en-US and a shift/caps entry needs a base entry too")
                 for _var, _text in _cells.items():
                     if _var not in _variant:
                         raise AssertionError(f"os_legends.json: {_lang}/{_os}/{_key}: unknown cell {_var}")
@@ -13098,8 +13101,9 @@ const uint32_t* translate_keycode_only_shift(uint8_t used_lang, uint16_t keycode
         const uint32_t* base  = lang_cell(used_lang, index, VAR_SMALL);
         const uint32_t* glyph = lang_cell(used_lang, index, VAR_SHIFT);
         if(base == NULL) {
-            base = lang_plane[index][VAR_SMALL];
-            if(glyph == NULL) glyph = lang_plane[index][VAR_SHIFT];
+            // translate_keycode() draws the whole en-US key, Shift legend included.
+            base  = lang_plane[index][VAR_SMALL];
+            glyph = lang_plane[index][VAR_SHIFT];
         }
         if(glyph != NULL && base != NULL && base[1] == 0 && glyph[1] == 0 && ulang_case_pair(base[0], glyph[0])) {
             return NULL;

@@ -32,6 +32,8 @@ characters on Windows, macOS and Linux, so one set cannot be right everywhere.
   letter. `ulang_case_pair()` decides; it covers Latin Extended Additional
   (ọ Ọ, ụ Ụ, ṅ Ṅ) for the Igbo and Yoruba overrides. `shift_preview_redundant` is built from the workbook and does not know the
   override.
+- A key whose base legend is empty (`"base": ""`, or no base in the column and no
+  `base` entry) is drawn from en-US, all four legends of it.
 - cog fails on an unknown language, OS, keycode or cell name, and on a value that looks
   like a glyph name but is not in `named_glyphs.h`. It also fails on a
   `shift` or `caps` entry for a key whose workbook base cell is empty, without a `base`

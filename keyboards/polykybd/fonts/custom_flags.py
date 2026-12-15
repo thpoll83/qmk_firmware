@@ -18,6 +18,7 @@ import sys
 W, H = 57, 54                       # the emoji flag glyph size
 X0, Y0, X1, Y1 = 2, 7, 54, 46       # the box the emoji flags fill
 X_ADVANCE, X_OFFSET, Y_OFFSET = 57, 0, -42
+MENORAH = (3, 22, 11)              # yi: branch spacing, top row, stem length
 
 
 def _blank():
@@ -49,7 +50,7 @@ def _yiddish(base):
                 px[y][x] = base[sy][sx]
     # 2) the menorah, drawn into a mask first
     mask = set()
-    top = 20
+    step, top, height = MENORAH   # branch spacing, top row, stem length
 
     def v(x, y0, y1):
         mask.update((x, y) for y in range(y0, y1 + 1))
@@ -57,20 +58,21 @@ def _yiddish(base):
     def h(x0, x1, y):
         mask.update((x, y) for x in range(x0, x1 + 1))
 
-    arm_y = top + 4
-    for d in (12, 8, 4):
+    arm_y = top + step
+    for d in (3 * step, 2 * step, step):
         ry = d * 0.55
         for i in range(181):
             a = math.radians(i)
             mask.add((round(cx + d * math.cos(a)), round(arm_y + ry * math.sin(a))))
         v(cx - d, top + 1, arm_y)
         v(cx + d, top + 1, arm_y)
-    for d in (12, 8, 4, 0):
+    cup = 1 if step >= 4 else 0       # 3 px cups only where they do not touch
+    for d in (3 * step, 2 * step, step, 0):
         for s in ((-1, 1) if d else (1,)):
-            h(cx + s * d - 1, cx + s * d + 1, top)
-    v(cx, top, top + 14)
-    h(cx - 2, cx + 2, top + 14)
-    h(cx - 4, cx + 4, top + 15)
+            h(cx + s * d - cup, cx + s * d + cup, top)
+    v(cx, top, top + height)
+    h(cx - 2, cx + 2, top + height)
+    h(cx - 4, cx + 4, top + height + 1)
     # 3) a 1 px lit margin around the menorah, then the menorah itself, both
     #    moved with the wave
     for (x, y) in mask:

@@ -158,6 +158,12 @@ def si_linux(win):
     return out
 
 
+# Positions set by the maintainer in the keycap tuner, in the format of
+# _gen_tier2_cols.TUNED: "cells" (key, variant) -> token, "offsets"
+# (category, variant, axis) -> value, "altgrhalf" category -> 0|1.
+TUNED = {}
+
+
 ORDER = list(NEW_SCRIPTS)
 
 if __name__ == "__main__":
@@ -166,6 +172,8 @@ if __name__ == "__main__":
         sys.exit(f"already in the sheet: {taken} (start from the clean xlsx)")
     cols = {n: ind.column(n) for n in ORDER if n != "si-LK"}
     cols["si-LK"] = si_column()
+    t2.TUNED.update(TUNED)
+    cols = {n: t2.tuned(n, c) for n, c in cols.items()}
     spec = {n: {str(r): v for r, v in cols[n].items()} for n in ORDER}
     linux = si_linux(cols["si-LK"])
     with open("/tmp/tier3a_si_linux.yaml", "w") as f:

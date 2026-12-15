@@ -208,12 +208,13 @@ TUNED = {
 VAR = {"base": 0, "small": 0, "shift": 1, "caps": 2, "altgr": 3}
 SET_ROW = {("letter", "H"): 56, ("letter", "V"): 57, ("num", "H"): 58,
            ("num", "V"): 59, ("sym", "H"): 60, ("sym", "V"): 61}
+HALF_ROW = {"letter": 62, "num": 63, "sym": 64}      # {<cat>.altgrhalf}, VAR_ALTGR
 
 
 def tuned(lang, col):
     t = TUNED.get(lang, {})
     for (kc, var), tok in t.get("cells", {}).items():
-        q = list(col[ROW[kc]])
+        q = list(col.get(ROW[kc], [None] * 4))
         if var == "base" and q[2] == q[0]:
             q[2] = S(tok)            # uncased: Caps Lock draws the base letter too
         q[VAR[var]] = S(tok)
@@ -222,6 +223,11 @@ def tuned(lang, col):
         r = SET_ROW[(cat, axis)]
         q = list(col[r])
         q[VAR[var]] = N(v)
+        col[r] = q
+    for cat, v in t.get("altgrhalf", {}).items():   # the tuner's 0 clears the cell
+        r = HALF_ROW[cat]
+        q = list(col.get(r, [None] * 4))
+        q[VAR["altgr"]] = N(v) if v else None
         col[r] = q
     return col
 

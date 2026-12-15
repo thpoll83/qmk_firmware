@@ -714,6 +714,23 @@ static void hid_cmd_7(uint8_t *data, uint8_t length, const poly_layer_t *local_l
         "crCA"
         "ckUS"
         "jaUS"
+        "sqAL"
+        "brFR"
+        "roMD"
+        "nbNO"
+        "tkTM"
+        "ttRU"
+        "baRU"
+        "kuTR"
+        "haNG"
+        "igNG"
+        "zuZA"
+        "xhZA"
+        "soSO"
+        "woSN"
+        "rwRW"
+        "jvID"
+        "suID"
         //[[[end]]]
         ;
     _Static_assert(sizeof(k_lang_codes) == NUM_LANG * 4u + 1u,
@@ -1545,6 +1562,23 @@ static const uint8_t k_lang_pairs[NUM_LANG * 2u] = {
         0x1a, 0x25,  // crCA
         0xba, 0xe8,  // ckUS
         0x4a, 0xe8,  // jaUS
+        0x94, 0x05,  // sqAL
+        0x14, 0x4a,  // brFR
+        0x86, 0x8a,  // roMD
+        0x6f, 0xa6,  // nbNO
+        0xa0, 0xdd,  // tkTM
+        0xa6, 0xbe,  // ttRU
+        0x0c, 0xbe,  // baRU
+        0x57, 0xe0,  // kuTR
+        0x37, 0xa3,  // haNG
+        0x43, 0xa3,  // igNG
+        0xb7, 0xf6,  // zuZA
+        0xb2, 0xf6,  // xhZA
+        0x93, 0xcd,  // soSO
+        0xb1, 0xcc,  // woSN
+        0x88, 0xbf,  // rwRW
+        0x4b, 0x64,  // jvID
+        0x98, 0x64,  // suID
         //[[[end]]]
     };
 

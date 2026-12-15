@@ -200,6 +200,23 @@ enum lang_layer {
     LANG_CRCA,
     LANG_CKUS,
     LANG_JAUS,
+    LANG_SQAL,
+    LANG_BRFR,
+    LANG_ROMD,
+    LANG_NBNO,
+    LANG_TKTM,
+    LANG_TTRU,
+    LANG_BARU,
+    LANG_KUTR,
+    LANG_HANG,
+    LANG_IGNG,
+    LANG_ZUZA,
+    LANG_XHZA,
+    LANG_SOSO,
+    LANG_WOSN,
+    LANG_RWRW,
+    LANG_JVID,
+    LANG_SUID,
     //[[[end]]]
     NUM_LANG };
 

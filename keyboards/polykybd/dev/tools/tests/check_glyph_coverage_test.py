@@ -13,6 +13,7 @@ Run: python3 -m unittest discover -s keyboards/polykybd/dev/tools/tests -p '*_te
 
 import importlib.util
 import pathlib
+import re
 import unittest
 
 HERE = pathlib.Path(__file__).resolve().parent
@@ -32,6 +33,10 @@ class DecodeTest(unittest.TestCase):
         self.assertEqual(cgc.decode_literal(r"\x2014"), [0x2014])
         self.assertEqual(cgc.decode_literal(r"\f\r\v\\\""), [12, 13, 11, 92, 34])
         self.assertEqual(cgc.decode_literal(r"\U0001F600"), [0x1F600])
+        self.assertEqual(cgc.decode_literal(r"\101"), [65])               # octal: up to 3 digits
+        self.assertEqual(cgc.decode_literal(r"\033"), [27])
+        self.assertEqual(cgc.decode_literal(r"\0121"), [10, ord("1")])   # the 4th digit is text
+        self.assertEqual(cgc.decode_literal(r"x\0"), [ord("x"), 0])
 
     def test_unknown_escape_is_an_error_not_a_skip(self):
         with self.assertRaises(cgc.CoverageError):
@@ -112,6 +117,18 @@ class RealTreeTest(unittest.TestCase):
         self.assertEqual(len(langs), 180)   # NUM_LANG: update when a language is added
         self.assertEqual(len(cells) % 4, 0)
         self.assertGreater(len(cells), 180 * 4 * 40)
+
+    def test_the_os_legend_table_parses(self):
+        """Every row of the generated table is read, so a pattern that stops matching
+        cannot hide an override glyph from the coverage check."""
+        lut = pathlib.Path(cgc.KB) / "lang" / "lang_lut.c"
+        src = lut.read_text(encoding="utf-8")
+        start = src.rindex("static const os_legend_t os_legends[]")  # the generated table, not the cog source
+        # Lines that start a row: a cell's text may itself contain "{LANG_".
+        rows = len(re.findall(r"^\s*\{LANG_", src[start:src.index("\n};", start)], re.M))
+        cells = list(cgc.os_legend_cells(str(lut)))
+        self.assertGreater(rows, 0)
+        self.assertEqual(len(cells), rows)
 
     def test_every_legend_codepoint_is_in_a_font(self):
         gaps, _ = cgc.find_gaps()

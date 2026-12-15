@@ -57,9 +57,10 @@ new flags: AL MD TM SO RW).
 
 - ⚠️ **Hausa and Igbo: Windows and macOS agree, xkb does not.** Windows AltGr and
   macOS Option both put ɓ ɗ ƙ ƴ (Hausa) on B D K Y and ị ụ ọ ṅ (Igbo) on I U O N
-  (`lang/layouts/{ha,ig}-osx.json`, dumped on macOS 26.7.3). The firmware draws these.
-  - xkb `ng(igbo)` puts ị ṅ ụ ọ on the base of Q X ; [ instead, so a Linux user sees
-    wrong legends on those 4 keys.
+  (`lang/layouts/{ha,ig}-osx.json`, dumped on macOS 26.7.3). The firmware draws these;
+  `lang/os_legends.yaml` changes the legends on Linux and macOS
+  ([`os-legends.md`](os-legends.md)).
+  - xkb `ng(igbo)` puts ị ṅ ụ ọ on the base of Q X ; [ instead.
   - xkb `ng(hausa)` has no ɓ or ƙ. The host does not select it for ha-NG.
   - macOS Hausa types ʼ (U+02BC) on the base of the `'` key, Windows types `'`.
   - macOS Igbo has no tone-marked letters on Option; tones are dead keys (Option+E

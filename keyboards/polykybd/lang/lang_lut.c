@@ -12991,10 +12991,218 @@ static const uint8_t shift_preview_redundant[NUM_LANG][7] = {
 };
 //[[[end]]]
 
+// Legends the active OS types differently from the lang_plane column, from
+// lang/os_legends.yaml (sources: docs/lang/os-legends.md). An entry replaces one cell
+// while the keyboard runs on an OS in os_mask; a NULL glyph clears the cell. The
+// table is sorted by lang, so the lookup stops at the first entry past the language.
+_Static_assert(POLY_OS_COUNT <= 8, "os_legend_t.os_mask holds one bit per enum poly_os value");
+#define OS_LEGEND_WINDOWS (1u << POLY_OS_WINDOWS)
+#define OS_LEGEND_MACOS   (1u << POLY_OS_MACOS)
+#define OS_LEGEND_LINUX   ((1u << POLY_OS_LINUX) | (1u << POLY_OS_LINUX_GNOME) | (1u << POLY_OS_LINUX_KDE))
+typedef struct {
+    uint8_t lang;
+    uint8_t os_mask;
+    uint8_t index;    // lang_plane row
+    uint8_t variant;  // enum variation_index
+    const uint32_t* glyph;
+} os_legend_t;
+/*[[[cog
+    import re
+    import yaml
+    _src = os.path.join(os.path.abspath(os.path.dirname(cog.inFile)), "os_legends.yaml")
+    with open(_src, encoding="utf-8") as _f:
+        _ov = yaml.safe_load(_f) or {}
+    _key_rows = []
+    _r = 2
+    while not str(sheet.cell(row=_r, column=1).value).startswith("{"):
+        _key_rows.append(sheet.cell(row=_r, column=1).value)
+        _r += 1
+    _lang_idx = {v: k for k, v in lang_dict.items()}
+    _os_mask = {"linux": "OS_LEGEND_LINUX", "macos": "OS_LEGEND_MACOS", "windows": "OS_LEGEND_WINDOWS"}
+    _variant = {"base": ("VAR_SMALL", 0), "shift": ("VAR_SHIFT", 1), "caps": ("VAR_CAPS", 2), "altgr": ("VAR_ALTGR", 3)}
+
+    def _os_cell(text):
+        # The same cell syntax as lang_lut.xlsx (make_key), plus plain Unicode text.
+        if text == "":
+            return "NULL"
+        # C as written only when the whole value is glyph names and u"..."/U"..."
+        # literals separated by spaces, and every name is in named_glyphs.
+        _expr = r'(?:[uU]"(?:[^"\\\n]|\\.)*"|[A-Za-z_]\w*)'
+        if re.fullmatch(rf"\s*{_expr}(?:\s+{_expr})*\s*", text):
+            _tokens = re.findall(_expr, text)
+            if all(t[:2] in ('u"', 'U"') or t in named_glyphs for t in _tokens):
+                # One space between tokens, so a generated row stays on one line. The
+                # firmware strings are 32-bit: a u"..." literal becomes U"...", as
+                # make_key does for the workbook; only the prefix changes.
+                return " ".join("U" + t[1:] if t[:2] == 'u"' else t for t in _tokens)
+        if re.fullmatch(r"[A-Z][A-Z0-9_]+", text):
+            # A glyph name not in named_glyphs is a typo: it would draw its letters.
+            raise AssertionError(f"os_legends.yaml: {text} is not a named glyph")
+        # A quote and a backslash get a backslash. C11 allows no universal character
+        # name below U+00A0, so control characters (C0, DEL, C1) get an octal escape:
+        # at most 3 digits, so a following digit stays text. \U has 8 digits for the
+        # same reason.
+        body = "".join(c if 0x20 <= ord(c) < 0x7F and c not in '"\\' else
+                       "\\" + c if c in '"\\' else
+                       f"\\{ord(c):03o}" if ord(c) < 0xA0 else
+                       f"\\U{ord(c):08X}" for c in text)
+        return f'U"{body}"'
+
+    _rows = []
+    for _lang, _per_os in _ov.items():
+        if _lang not in _lang_idx:
+            raise AssertionError(f"os_legends.yaml: unknown language {_lang}")
+        for _os, _keys in _per_os.items():
+            if _os not in _os_mask:
+                raise AssertionError(f"os_legends.yaml: {_lang}: unknown OS {_os}")
+            for _key, _cells in _keys.items():
+                if _key not in _key_rows:
+                    raise AssertionError(f"os_legends.yaml: {_lang}/{_os}: unknown key {_key}")
+                _row = _key_rows.index(_key)
+                _base = sheet.cell(row=2 + _row, column=2 + _lang_idx[_lang]*4).value
+                # translate_keycode() takes the whole key from en-US when the base cell
+                # is empty, so a Shift or Caps override there would never be drawn. The
+                # base is empty when the column has none and no entry sets one, or when
+                # the entry clears it ("").
+                _no_base = _cells.get("base") == "" or (not _base and "base" not in _cells)
+                if _no_base and any(_cells.get(v) for v in ("shift", "caps")):
+                    raise AssertionError(f"os_legends.yaml: {_lang}/{_os}/{_key}: the key has no base "
+                                         f"legend, so it is drawn from en-US and a shift/caps entry needs a base entry too")
+                for _var, _text in _cells.items():
+                    if _var not in _variant:
+                        raise AssertionError(f"os_legends.yaml: {_lang}/{_os}/{_key}: unknown cell {_var}")
+                    if not isinstance(_text, str):
+                        # YAML reads an unquoted 4 as a number and an unquoted ~ as null.
+                        raise AssertionError(f"os_legends.yaml: {_lang}/{_os}/{_key}/{_var}: {_text!r} is not "
+                                             f"a string, quote it")
+                    _rows.append((_lang_idx[_lang], _row, _variant[_var][1], _os_mask[_os], _key,
+                                  _variant[_var][0], _os_cell(_text)))
+    _rows.sort()
+    cog.outl("static const os_legend_t os_legends[] = {")
+    for _l, _row, _v, _mask, _key, _var, _cell in _rows:
+        _code = lang_dict[_l].replace("-", "").upper()
+        cog.outl(f"    {{LANG_{_code}, {_mask}, {_row}, {_var}, {_cell}}},  /" + f"* {_key} *" + "/")
+    cog.outl("};")
+    cog.msg(f"OS legend overrides: {len(_rows)}")
+]]]*/
+static const os_legend_t os_legends[] = {
+    {LANG_YONG, OS_LEGEND_MACOS, 4, VAR_ALTGR, LATIN_1EB9},  /* KC_E */
+    {LANG_YONG, OS_LEGEND_MACOS, 14, VAR_ALTGR, LATIN_1ECD},  /* KC_O */
+    {LANG_YONG, OS_LEGEND_MACOS, 16, VAR_SMALL, U"q"},  /* KC_Q */
+    {LANG_YONG, OS_LEGEND_WINDOWS, 16, VAR_SMALL, U"q"},  /* KC_Q */
+    {LANG_YONG, OS_LEGEND_MACOS, 16, VAR_SHIFT, U"Q"},  /* KC_Q */
+    {LANG_YONG, OS_LEGEND_WINDOWS, 16, VAR_SHIFT, U"Q"},  /* KC_Q */
+    {LANG_YONG, OS_LEGEND_MACOS, 16, VAR_ALTGR, NULL},  /* KC_Q */
+    {LANG_YONG, OS_LEGEND_WINDOWS, 16, VAR_ALTGR, NULL},  /* KC_Q */
+    {LANG_YONG, OS_LEGEND_MACOS, 18, VAR_ALTGR, LATIN_1E63},  /* KC_S */
+    {LANG_YONG, OS_LEGEND_MACOS, 21, VAR_SMALL, U"v"},  /* KC_V */
+    {LANG_YONG, OS_LEGEND_WINDOWS, 21, VAR_SMALL, U"v"},  /* KC_V */
+    {LANG_YONG, OS_LEGEND_MACOS, 21, VAR_SHIFT, U"V"},  /* KC_V */
+    {LANG_YONG, OS_LEGEND_WINDOWS, 21, VAR_SHIFT, U"V"},  /* KC_V */
+    {LANG_YONG, OS_LEGEND_MACOS, 21, VAR_ALTGR, NULL},  /* KC_V */
+    {LANG_YONG, OS_LEGEND_WINDOWS, 21, VAR_ALTGR, NULL},  /* KC_V */
+    {LANG_YONG, OS_LEGEND_MACOS, 23, VAR_SMALL, U"x"},  /* KC_X */
+    {LANG_YONG, OS_LEGEND_WINDOWS, 23, VAR_SMALL, U"x"},  /* KC_X */
+    {LANG_YONG, OS_LEGEND_MACOS, 23, VAR_SHIFT, U"X"},  /* KC_X */
+    {LANG_YONG, OS_LEGEND_WINDOWS, 23, VAR_SHIFT, U"X"},  /* KC_X */
+    {LANG_YONG, OS_LEGEND_MACOS, 23, VAR_ALTGR, NULL},  /* KC_X */
+    {LANG_YONG, OS_LEGEND_WINDOWS, 23, VAR_ALTGR, NULL},  /* KC_X */
+    {LANG_YONG, OS_LEGEND_MACOS, 29, VAR_SHIFT, U"$"},  /* KC_4 */
+    {LANG_YONG, OS_LEGEND_WINDOWS, 29, VAR_SHIFT, U"$"},  /* KC_4 */
+    {LANG_YONG, OS_LEGEND_MACOS, 29, VAR_ALTGR, NULL},  /* KC_4 */
+    {LANG_YONG, OS_LEGEND_WINDOWS, 29, VAR_ALTGR, NULL},  /* KC_4 */
+    {LANG_YONG, OS_LEGEND_MACOS, 31, VAR_SMALL, U"6"},  /* KC_6 */
+    {LANG_YONG, OS_LEGEND_MACOS, 31, VAR_SHIFT, U"&"},  /* KC_6 */
+    {LANG_YONG, OS_LEGEND_MACOS, 31, VAR_CAPS, U"I"},  /* KC_6 */
+    {LANG_YONG, OS_LEGEND_MACOS, 43, VAR_SMALL, ACUTE_ACCENT},  /* KC_LBRC */
+    {LANG_YONG, OS_LEGEND_MACOS, 43, VAR_SHIFT, NULL},  /* KC_LBRC */
+    {LANG_YONG, OS_LEGEND_MACOS, 43, VAR_CAPS, U"["},  /* KC_LBRC */
+    {LANG_YONG, OS_LEGEND_MACOS, 44, VAR_SMALL, GRAVE_ACCENT},  /* KC_RBRC */
+    {LANG_YONG, OS_LEGEND_MACOS, 44, VAR_SHIFT, NULL},  /* KC_RBRC */
+    {LANG_YONG, OS_LEGEND_MACOS, 44, VAR_CAPS, U"]"},  /* KC_RBRC */
+    {LANG_HANG, OS_LEGEND_LINUX, 1, VAR_ALTGR, NULL},  /* KC_B */
+    {LANG_HANG, OS_LEGEND_LINUX, 3, VAR_ALTGR, NULL},  /* KC_D */
+    {LANG_HANG, OS_LEGEND_LINUX, 10, VAR_ALTGR, NULL},  /* KC_K */
+    {LANG_HANG, OS_LEGEND_LINUX, 24, VAR_ALTGR, NULL},  /* KC_Y */
+    {LANG_HANG, OS_LEGEND_LINUX, 29, VAR_SMALL, U"4"},  /* KC_4 */
+    {LANG_HANG, OS_LEGEND_LINUX, 29, VAR_SHIFT, NAIRA_SIGN},  /* KC_4 */
+    {LANG_HANG, OS_LEGEND_LINUX, 29, VAR_CAPS, U"4"},  /* KC_4 */
+    {LANG_HANG, OS_LEGEND_LINUX, 29, VAR_ALTGR, U"$"},  /* KC_4 */
+    {LANG_HANG, OS_LEGEND_LINUX, 30, VAR_ALTGR, NULL},  /* KC_5 */
+    {LANG_HANG, OS_LEGEND_MACOS, 30, VAR_ALTGR, NULL},  /* KC_5 */
+    {LANG_HANG, OS_LEGEND_LINUX, 34, VAR_ALTGR, NULL},  /* KC_9 */
+    {LANG_HANG, OS_LEGEND_MACOS, 34, VAR_ALTGR, NULL},  /* KC_9 */
+    {LANG_HANG, OS_LEGEND_LINUX, 35, VAR_ALTGR, NULL},  /* KC_0 */
+    {LANG_HANG, OS_LEGEND_MACOS, 35, VAR_ALTGR, NULL},  /* KC_0 */
+    {LANG_HANG, OS_LEGEND_LINUX, 47, VAR_ALTGR, NULL},  /* KC_SEMICOLON */
+    {LANG_HANG, OS_LEGEND_MACOS, 47, VAR_ALTGR, NULL},  /* KC_SEMICOLON */
+    {LANG_HANG, OS_LEGEND_MACOS, 48, VAR_SMALL, PUNCT_2019},  /* KC_QUOTE */
+    {LANG_HANG, OS_LEGEND_MACOS, 48, VAR_CAPS, PUNCT_2019},  /* KC_QUOTE */
+    {LANG_HANG, OS_LEGEND_LINUX, 48, VAR_ALTGR, NULL},  /* KC_QUOTE */
+    {LANG_HANG, OS_LEGEND_MACOS, 48, VAR_ALTGR, NULL},  /* KC_QUOTE */
+    {LANG_IGNG, OS_LEGEND_LINUX, 8, VAR_ALTGR, NULL},  /* KC_I */
+    {LANG_IGNG, OS_LEGEND_LINUX, 13, VAR_ALTGR, NULL},  /* KC_N */
+    {LANG_IGNG, OS_LEGEND_LINUX, 14, VAR_ALTGR, NULL},  /* KC_O */
+    {LANG_IGNG, OS_LEGEND_LINUX, 16, VAR_SMALL, LATIN_1ECB},  /* KC_Q */
+    {LANG_IGNG, OS_LEGEND_LINUX, 16, VAR_SHIFT, U"\U00001ECA"},  /* KC_Q */
+    {LANG_IGNG, OS_LEGEND_LINUX, 16, VAR_CAPS, NULL},  /* KC_Q */
+    {LANG_IGNG, OS_LEGEND_LINUX, 16, VAR_ALTGR, U"q"},  /* KC_Q */
+    {LANG_IGNG, OS_LEGEND_LINUX, 20, VAR_ALTGR, NULL},  /* KC_U */
+    {LANG_IGNG, OS_LEGEND_LINUX, 23, VAR_SMALL, LATIN_1E45},  /* KC_X */
+    {LANG_IGNG, OS_LEGEND_LINUX, 23, VAR_SHIFT, U"\U00001E44"},  /* KC_X */
+    {LANG_IGNG, OS_LEGEND_LINUX, 23, VAR_CAPS, NULL},  /* KC_X */
+    {LANG_IGNG, OS_LEGEND_LINUX, 23, VAR_ALTGR, U"x"},  /* KC_X */
+    {LANG_IGNG, OS_LEGEND_LINUX, 29, VAR_SMALL, U"4"},  /* KC_4 */
+    {LANG_IGNG, OS_LEGEND_LINUX, 29, VAR_SHIFT, NAIRA_SIGN},  /* KC_4 */
+    {LANG_IGNG, OS_LEGEND_LINUX, 29, VAR_CAPS, U"4"},  /* KC_4 */
+    {LANG_IGNG, OS_LEGEND_LINUX, 29, VAR_ALTGR, U"$"},  /* KC_4 */
+    {LANG_IGNG, OS_LEGEND_LINUX, 30, VAR_ALTGR, NULL},  /* KC_5 */
+    {LANG_IGNG, OS_LEGEND_MACOS, 30, VAR_ALTGR, NULL},  /* KC_5 */
+    {LANG_IGNG, OS_LEGEND_MACOS, 31, VAR_SMALL, U"6"},  /* KC_6 */
+    {LANG_IGNG, OS_LEGEND_MACOS, 31, VAR_SHIFT, U"&"},  /* KC_6 */
+    {LANG_IGNG, OS_LEGEND_MACOS, 31, VAR_CAPS, U"I"},  /* KC_6 */
+    {LANG_IGNG, OS_LEGEND_LINUX, 34, VAR_ALTGR, NULL},  /* KC_9 */
+    {LANG_IGNG, OS_LEGEND_MACOS, 34, VAR_ALTGR, NULL},  /* KC_9 */
+    {LANG_IGNG, OS_LEGEND_LINUX, 35, VAR_ALTGR, NULL},  /* KC_0 */
+    {LANG_IGNG, OS_LEGEND_MACOS, 35, VAR_ALTGR, NULL},  /* KC_0 */
+    {LANG_IGNG, OS_LEGEND_LINUX, 43, VAR_SMALL, LATIN_1ECD},  /* KC_LBRC */
+    {LANG_IGNG, OS_LEGEND_LINUX, 43, VAR_SHIFT, U"\U00001ECC"},  /* KC_LBRC */
+    {LANG_IGNG, OS_LEGEND_LINUX, 43, VAR_CAPS, NULL},  /* KC_LBRC */
+    {LANG_IGNG, OS_LEGEND_LINUX, 43, VAR_ALTGR, U"["},  /* KC_LBRC */
+    {LANG_IGNG, OS_LEGEND_LINUX, 47, VAR_SMALL, LATIN_1EE5},  /* KC_SEMICOLON */
+    {LANG_IGNG, OS_LEGEND_LINUX, 47, VAR_SHIFT, U"\U00001EE4"},  /* KC_SEMICOLON */
+    {LANG_IGNG, OS_LEGEND_LINUX, 47, VAR_CAPS, NULL},  /* KC_SEMICOLON */
+    {LANG_IGNG, OS_LEGEND_LINUX, 47, VAR_ALTGR, U";"},  /* KC_SEMICOLON */
+    {LANG_IGNG, OS_LEGEND_MACOS, 47, VAR_ALTGR, NULL},  /* KC_SEMICOLON */
+    {LANG_IGNG, OS_LEGEND_LINUX, 48, VAR_ALTGR, NULL},  /* KC_QUOTE */
+    {LANG_IGNG, OS_LEGEND_MACOS, 48, VAR_ALTGR, NULL},  /* KC_QUOTE */
+};
+//[[[end]]]
+
+// The OS override for one built-in cell: true and *glyph set when one applies.
+static bool os_legend(uint8_t used_lang, uint16_t index, uint8_t variant, const uint32_t** glyph) {
+    const uint8_t os = get_local_state()->active_os & POLY_OS_VALUE_MASK;
+    if (os >= 8) return false;
+    const uint8_t bit = (uint8_t)(1u << os);
+    for (uint16_t i = 0; i < sizeof(os_legends) / sizeof(os_legends[0]); i++) {
+        const os_legend_t* e = &os_legends[i];
+        if (e->lang > used_lang) break;
+        if (e->lang == used_lang && e->index == index && e->variant == variant && (e->os_mask & bit)) {
+            *glyph = e->glyph;
+            return true;
+        }
+    }
+    return false;
+}
+
 // One legend cell of a built-in language or a user slot (user_lang.h); NULL is an
 // empty cell, which the callers below fill from en-US.
 static const uint32_t* lang_cell(uint8_t used_lang, uint16_t index, uint8_t variant) {
-    if (used_lang < NUM_LANG) return lang_plane[index][used_lang*4 + variant];
+    if (used_lang < NUM_LANG) {
+        const uint32_t* glyph;
+        if (os_legend(used_lang, index, variant, &glyph)) return glyph;
+        return lang_plane[index][used_lang*4 + variant];
+    }
     return user_lang_cell(used_lang, (uint8_t)index, variant);
 }
 
@@ -13026,6 +13234,22 @@ const uint32_t* translate_keycode_only_shift(uint8_t used_lang, uint16_t keycode
             }
             return glyph;
         }
+    }
+    // shift_preview_redundant is built from the lang_plane column. Where an OS
+    // override replaces the base or Shift legend, decide it from the cells drawn.
+    const uint32_t* os_glyph;
+    if(os_legend(used_lang, index, VAR_SMALL, &os_glyph) || os_legend(used_lang, index, VAR_SHIFT, &os_glyph)) {
+        const uint32_t* base  = lang_cell(used_lang, index, VAR_SMALL);
+        const uint32_t* glyph = lang_cell(used_lang, index, VAR_SHIFT);
+        if(base == NULL) {
+            // translate_keycode() draws the whole en-US key, Shift legend included.
+            base  = lang_plane[index][VAR_SMALL];
+            glyph = lang_plane[index][VAR_SHIFT];
+        }
+        if(glyph != NULL && base != NULL && base[1] == 0 && glyph[1] == 0 && ulang_case_pair(base[0], glyph[0])) {
+            return NULL;
+        }
+        return glyph;
     }
     if(shift_preview_redundant[used_lang][index >> 3] & (uint8_t)(1u << (index & 7))) {
         return NULL;

@@ -291,6 +291,13 @@ flashes all stale bundles, `flash <id>` force-flashes one).
   split42's layout name — see the 32 px width-budget note below). The Base
   headers previously had **no generator at all** (hand-made from a long-gone local
   `NotoSans-Medium.ttf`); `gen-lang-fonts.sh` now owns only the flag font.
+  - A language with no country flag of its own gets a drawn flag:
+    `fonts/custom_flags.py` (`FLAGS`, today only `yi` for yi-IL). `gen-lang-fonts.sh`
+    appends each drawn glyph after the emoji flags, so the emoji glyph indices do not
+    move, and lists its id under `custom` in `lang_flags.json`. The host shows
+    `polyhost/res/flags/custom-<id>.png` for it in the language menu. To check a drawn
+    flag, `python fonts/custom_flags.py png <id> fonts/flag_fonts.h out.png 8` decodes
+    it from the header.
   - ⚠️ **These four are built `-Hauto` (grid-fitted) and sized with `-p` (pixels),
     and that is load-bearing — do not regenerate them with plain `-s`.** NotoSans
     ships as a variable font with **no hinting bytecode** (`maxSizeOfInstructions

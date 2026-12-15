@@ -270,7 +270,14 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  jv-ID    */  NULL,                         NULL,                         NULL,                         NULL,
     /*  su-ID    */  NULL,                         NULL,                         NULL,                         NULL,
     /*  gu-IN    */  GUJR_DC_0ACB,                 GUJARATI_0A93,                GUJR_DC_0ACB,                 NULL,
-    /*  pa-IN    */  GURU_DC_0A4B,                 GURMUKHI_0A13,                GURU_DC_0A4B,                 NULL
+    /*  pa-IN    */  GURU_DC_0A4B,                 GURMUKHI_0A13,                GURU_DC_0A4B,                 NULL,
+    /*  as-IN    */  BENG_DC_09CB,                 BENGALI_0993,                 BENG_DC_09CB,                 NULL,
+    /*  ti-ER    */  ETHIOPIC_12A0,                NULL,                         ETHIOPIC_12A0,                NULL,
+    /*  ti-ET    */  ETHIOPIC_12A0,                NULL,                         ETHIOPIC_12A0,                NULL,
+    /*  sd-PK    */  ARABIC_ALEF,                  ARABIC_ALEF_MADDA_A,          ARABIC_ALEF,                  ARABIC_ALEF_MAKSURA,
+    /*  ug-CN    */  ARABIC_HEH_DOACHASHMEE,       NULL,                         ARABIC_HEH_DOACHASHMEE,       NULL,
+    /*  ks-IN    */  ARABIC_MEEM,                  ARABIC_JEH,                   ARABIC_MEEM,                  NULL,
+    /*  yi-IL    */  HEBREW_SHIN,                  NULL,                         NULL,                         NULL
     },
     {/* KC_B: */
     /*  en-US    */  U"b",                         U"B",                         NULL,                         NULL,
@@ -452,7 +459,14 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  jv-ID    */  NULL,                         NULL,                         NULL,                         NULL,
     /*  su-ID    */  NULL,                         NULL,                         NULL,                         NULL,
     /*  gu-IN    */  GUJARATI_0AB5,                NULL,                         GUJARATI_0AB5,                NULL,
-    /*  pa-IN    */  GURMUKHI_0A35,                GURMUKHI_0A72,                GURMUKHI_0A35,                GURMUKHI_0A73
+    /*  pa-IN    */  GURMUKHI_0A35,                GURMUKHI_0A72,                GURMUKHI_0A35,                GURMUKHI_0A73,
+    /*  as-IN    */  BENGALI_09F1,                 NULL,                         BENGALI_09F1,                 NULL,
+    /*  ti-ER    */  ETHIOPIC_1260,                NULL,                         ETHIOPIC_1260,                NULL,
+    /*  ti-ET    */  ETHIOPIC_1260,                NULL,                         ETHIOPIC_1260,                NULL,
+    /*  sd-PK    */  ARABIC_BEH,                   ARABIC_067B,                  ARABIC_BEH,                   NULL,
+    /*  ug-CN    */  ARABIC_BEH,                   NULL,                         ARABIC_BEH,                   NULL,
+    /*  ks-IN    */  ARABIC_SHEEN,                 ARABIC_WAW_HAMZA_A,           ARABIC_SHEEN,                 NULL,
+    /*  yi-IL    */  HEBREW_NUN,                   NULL,                         NULL,                         NULL
     },
     {/* KC_C: */
     /*  en-US    */  U"c",                         U"C",                         NULL,                         NULL,
@@ -634,7 +648,14 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  jv-ID    */  NULL,                         NULL,                         NULL,                         NULL,
     /*  su-ID    */  NULL,                         NULL,                         NULL,                         NULL,
     /*  gu-IN    */  GUJARATI_0AAE,                GUJARATI_0AA3,                GUJARATI_0AAE,                NULL,
-    /*  pa-IN    */  GURMUKHI_0A2E,                GURMUKHI_0A23,                GURMUKHI_0A2E,                NULL
+    /*  pa-IN    */  GURMUKHI_0A2E,                GURMUKHI_0A23,                GURMUKHI_0A2E,                NULL,
+    /*  as-IN    */  BENGALI_09AE,                 BENGALI_09A3,                 BENGALI_09AE,                 NULL,
+    /*  ti-ER    */  ETHIOPIC_1278,                NULL,                         ETHIOPIC_1278,                NULL,
+    /*  ti-ET    */  ETHIOPIC_1278,                NULL,                         ETHIOPIC_1278,                NULL,
+    /*  sd-PK    */  ARABIC_TAH,                   ARABIC_ZAH,                   ARABIC_TAH,                   NULL,
+    /*  ug-CN    */  ARABIC_GHAIN,                 NULL,                         ARABIC_GHAIN,                 NULL,
+    /*  ks-IN    */  ARABIC_YEH_BARREE,            ARABIC_YEH_BARREE_HAMZA,      ARABIC_YEH_BARREE,            NULL,
+    /*  yi-IL    */  HEBREW_BET,                   NULL,                         NULL,                         NULL
     },
     {/* KC_D: */
     /*  en-US    */  U"d",                         U"D",                         NULL,                         NULL,
@@ -816,7 +837,14 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  jv-ID    */  NULL,                         NULL,                         NULL,                         NULL,
     /*  su-ID    */  NULL,                         NULL,                         NULL,                         NULL,
     /*  gu-IN    */  GUJR_DC_0ACD,                 GUJARATI_0A85,                GUJR_DC_0ACD,                 NULL,
-    /*  pa-IN    */  GURU_DC_0A4D,                 GURMUKHI_0A05,                GURU_DC_0A4D,                 NULL
+    /*  pa-IN    */  GURU_DC_0A4D,                 GURMUKHI_0A05,                GURU_DC_0A4D,                 NULL,
+    /*  as-IN    */  BENG_DC_09CD,                 BENGALI_0985,                 BENG_DC_09CD,                 NULL,
+    /*  ti-ER    */  ETHIOPIC_12F0,                ETHIOPIC_12F8,                ETHIOPIC_12F0,                NULL,
+    /*  ti-ET    */  ETHIOPIC_12F0,                ETHIOPIC_12F8,                ETHIOPIC_12F0,                NULL,
+    /*  sd-PK    */  ARABIC_DAL,                   ARABIC_068A,                  ARABIC_DAL,                   NULL,
+    /*  ug-CN    */  ARABIC_DAL,                   ARABIC_JEH,                   ARABIC_DAL,                   NULL,
+    /*  ks-IN    */  ARABIC_REH,                   ARABIC_RREH,                  ARABIC_REH,                   NULL,
+    /*  yi-IL    */  HEBREW_GIMEL,                 NULL,                         NULL,                         NULL
     },
     {/* KC_E: */
     /*  en-US    */  U"e",                         U"E",                         NULL,                         NULL,
@@ -998,7 +1026,14 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  jv-ID    */  NULL,                         NULL,                         NULL,                         NULL,
     /*  su-ID    */  NULL,                         NULL,                         NULL,                         NULL,
     /*  gu-IN    */  GUJR_DC_0ABE,                 GUJARATI_0A86,                GUJR_DC_0ABE,                 NULL,
-    /*  pa-IN    */  GURU_DC_0A3E,                 GURMUKHI_0A06,                GURU_DC_0A3E,                 NULL
+    /*  pa-IN    */  GURU_DC_0A3E,                 GURMUKHI_0A06,                GURU_DC_0A3E,                 NULL,
+    /*  as-IN    */  BENG_DC_09BE,                 BENGALI_0986,                 BENG_DC_09BE,                 NULL,
+    /*  ti-ER    */  ETHIOPIC_12A4,                NULL,                         ETHIOPIC_12A4,                NULL,
+    /*  ti-ET    */  ETHIOPIC_12A4,                NULL,                         ETHIOPIC_12A4,                NULL,
+    /*  sd-PK    */  ARABIC_YEH,                   ARABIC_KASRA,                 ARABIC_YEH,                   NULL,
+    /*  ug-CN    */  ARABIC_06D0,                  NULL,                         ARABIC_06D0,                  NULL,
+    /*  ks-IN    */  ARABIC_HEH_DOACHASHMEE,       ARABIC_THAL,                  ARABIC_HEH_DOACHASHMEE,       NULL,
+    /*  yi-IL    */  HEBREW_QOF,                   NULL,                         NULL,                         EURO_SIGN
     },
     {/* KC_F: */
     /*  en-US    */  U"f",                         U"F",                         NULL,                         NULL,
@@ -1180,7 +1215,14 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  jv-ID    */  NULL,                         NULL,                         NULL,                         NULL,
     /*  su-ID    */  NULL,                         NULL,                         NULL,                         NULL,
     /*  gu-IN    */  GUJR_DC_0ABF,                 GUJARATI_0A87,                GUJR_DC_0ABF,                 NULL,
-    /*  pa-IN    */  GURU_DC_0A3F,                 GURMUKHI_0A07,                GURU_DC_0A3F,                 NULL
+    /*  pa-IN    */  GURU_DC_0A3F,                 GURMUKHI_0A07,                GURU_DC_0A3F,                 NULL,
+    /*  as-IN    */  BENG_DC_09BF,                 BENGALI_0987,                 BENG_DC_09BF,                 NULL,
+    /*  ti-ER    */  ETHIOPIC_1348,                NULL,                         ETHIOPIC_1348,                NULL,
+    /*  ti-ET    */  ETHIOPIC_1348,                NULL,                         ETHIOPIC_1348,                NULL,
+    /*  sd-PK    */  ARABIC_FEH,                   ARABIC_06A6,                  ARABIC_FEH,                   NULL,
+    /*  ug-CN    */  ARABIC_ALEF,                  ARABIC_FEH,                   ARABIC_ALEF,                  NULL,
+    /*  ks-IN    */  ARABIC_NOON,                  ARABIC_NOON_GHUNNA,           ARABIC_NOON,                  NULL,
+    /*  yi-IL    */  HEBREW_KAF,                   NULL,                         NULL,                         NULL
     },
     {/* KC_G: */
     /*  en-US    */  U"g",                         U"G",                         NULL,                         NULL,
@@ -1362,7 +1404,14 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  jv-ID    */  NULL,                         NULL,                         NULL,                         NULL,
     /*  su-ID    */  NULL,                         NULL,                         NULL,                         NULL,
     /*  gu-IN    */  GUJR_DC_0AC1,                 GUJARATI_0A89,                GUJR_DC_0AC1,                 NULL,
-    /*  pa-IN    */  GURU_DC_0A41,                 GURMUKHI_0A09,                GURU_DC_0A41,                 NULL
+    /*  pa-IN    */  GURU_DC_0A41,                 GURMUKHI_0A09,                GURU_DC_0A41,                 NULL,
+    /*  as-IN    */  BENG_DC_09C1,                 BENGALI_0989,                 BENG_DC_09C1,                 NULL,
+    /*  ti-ER    */  ETHIOPIC_1308,                ETHIOPIC_1318,                ETHIOPIC_1308,                NULL,
+    /*  ti-ET    */  ETHIOPIC_1308,                ETHIOPIC_1318,                ETHIOPIC_1308,                NULL,
+    /*  sd-PK    */  ARABIC_GAF,                   NULL,                         ARABIC_GAF,                   NULL,
+    /*  ug-CN    */  ARABIC_AE,                    ARABIC_GAF,                   ARABIC_AE,                    NULL,
+    /*  ks-IN    */  ARABIC_LAM,                   ARABIC_HEH_GOAL_HAMZA,        ARABIC_LAM,                   NULL,
+    /*  yi-IL    */  HEBREW_AYIN,                  HEBREW_GERESH,                NULL,                         NULL
     },
     {/* KC_H: */
     /*  en-US    */  U"h",                         U"H",                         NULL,                         NULL,
@@ -1544,7 +1593,14 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  jv-ID    */  NULL,                         NULL,                         NULL,                         NULL,
     /*  su-ID    */  NULL,                         NULL,                         NULL,                         NULL,
     /*  gu-IN    */  GUJARATI_0AAA,                GUJARATI_0AAB,                GUJARATI_0AAA,                NULL,
-    /*  pa-IN    */  GURMUKHI_0A2A,                GURMUKHI_0A2B,                GURMUKHI_0A2A,                GURMUKHI_0A5E
+    /*  pa-IN    */  GURMUKHI_0A2A,                GURMUKHI_0A2B,                GURMUKHI_0A2A,                GURMUKHI_0A5E,
+    /*  as-IN    */  BENGALI_09AA,                 BENGALI_09AB,                 BENGALI_09AA,                 NULL,
+    /*  ti-ER    */  ETHIOPIC_1200,                ETHIOPIC_1210,                ETHIOPIC_1200,                NULL,
+    /*  ti-ET    */  ETHIOPIC_1200,                ETHIOPIC_1210,                ETHIOPIC_1200,                NULL,
+    /*  sd-PK    */  ARABIC_HEH,                   ARABIC_HAH,                   ARABIC_HEH,                   ARABIC_HEH_GOAL,
+    /*  ug-CN    */  ARABIC_ALEF_MAKSURA,          ARABIC_KHAH,                  ARABIC_ALEF_MAKSURA,          NULL,
+    /*  ks-IN    */  ARABIC_HEH_GOAL,              ARABIC_HAMZA,                 ARABIC_HEH_GOAL,              NULL,
+    /*  yi-IL    */  HEBREW_YOD,                   NULL,                         NULL,                         YIDDISH_YOD_DBL
     },
     {/* KC_I: */
     /*  en-US    */  U"i",                         U"I",                         NULL,                         NULL,
@@ -1726,7 +1782,14 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  jv-ID    */  NULL,                         NULL,                         NULL,                         NULL,
     /*  su-ID    */  NULL,                         NULL,                         NULL,                         NULL,
     /*  gu-IN    */  GUJARATI_0A97,                GUJARATI_0A98,                GUJARATI_0A97,                NULL,
-    /*  pa-IN    */  GURMUKHI_0A17,                GURMUKHI_0A18,                GURMUKHI_0A17,                NULL
+    /*  pa-IN    */  GURMUKHI_0A17,                GURMUKHI_0A18,                GURMUKHI_0A17,                NULL,
+    /*  as-IN    */  BENGALI_0997,                 BENGALI_0998,                 BENGALI_0997,                 NULL,
+    /*  ti-ER    */  ETHIOPIC_12A2,                NULL,                         ETHIOPIC_12A2,                NULL,
+    /*  ti-ET    */  ETHIOPIC_12A2,                NULL,                         ETHIOPIC_12A2,                NULL,
+    /*  sd-PK    */  ARABIC_06B3,                  ARABIC_HEH_DOACHASHMEE,       ARABIC_06B3,                  NULL,
+    /*  ug-CN    */  ARABIC_06AD,                  NULL,                         ARABIC_06AD,                  NULL,
+    /*  ks-IN    */  ARABIC_BEH,                   ARABIC_TATWEEL,               ARABIC_BEH,                   NULL,
+    /*  yi-IL    */  HEBREW_NUN_FINAL,             NULL,                         NULL,                         HEBREW_HOLAM
     },
     {/* KC_J: */
     /*  en-US    */  U"j",                         U"J",                         NULL,                         NULL,
@@ -1908,7 +1971,14 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  jv-ID    */  NULL,                         NULL,                         NULL,                         NULL,
     /*  su-ID    */  NULL,                         NULL,                         NULL,                         NULL,
     /*  gu-IN    */  GUJARATI_0AB0,                NULL,                         GUJARATI_0AB0,                NULL,
-    /*  pa-IN    */  GURMUKHI_0A30,                GURMUKHI_0A5C,                GURMUKHI_0A30,                NULL
+    /*  pa-IN    */  GURMUKHI_0A30,                GURMUKHI_0A5C,                GURMUKHI_0A30,                NULL,
+    /*  as-IN    */  BENGALI_09F0,                 NULL,                         BENGALI_09F0,                 NULL,
+    /*  ti-ER    */  ETHIOPIC_1300,                NULL,                         ETHIOPIC_1300,                NULL,
+    /*  ti-ET    */  ETHIOPIC_1300,                NULL,                         ETHIOPIC_1300,                NULL,
+    /*  sd-PK    */  ARABIC_JEEM,                  NULL,                         ARABIC_JEEM,                  NULL,
+    /*  ug-CN    */  ARABIC_QAF,                   ARABIC_JEEM,                  ARABIC_QAF,                   NULL,
+    /*  ks-IN    */  ARABIC_ALEF,                  ARABIC_ALEF_MADDA_A,          ARABIC_ALEF,                  NULL,
+    /*  yi-IL    */  HEBREW_HET,                   NULL,                         NULL,                         YIDDISH_VAV_YOD
     },
     {/* KC_K: */
     /*  en-US    */  U"k",                         U"K",                         NULL,                         NULL,
@@ -2090,7 +2160,14 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  jv-ID    */  NULL,                         NULL,                         NULL,                         NULL,
     /*  su-ID    */  NULL,                         NULL,                         NULL,                         NULL,
     /*  gu-IN    */  GUJARATI_0A95,                GUJARATI_0A96,                GUJARATI_0A95,                NULL,
-    /*  pa-IN    */  GURMUKHI_0A15,                GURMUKHI_0A16,                GURMUKHI_0A15,                GURMUKHI_0A59
+    /*  pa-IN    */  GURMUKHI_0A15,                GURMUKHI_0A16,                GURMUKHI_0A15,                GURMUKHI_0A59,
+    /*  as-IN    */  BENGALI_0995,                 BENGALI_0996,                 BENGALI_0995,                 NULL,
+    /*  ti-ER    */  ETHIOPIC_12A8,                ETHIOPIC_12B8,                ETHIOPIC_12A8,                NULL,
+    /*  ti-ET    */  ETHIOPIC_12A8,                ETHIOPIC_12B8,                ETHIOPIC_12A8,                NULL,
+    /*  sd-PK    */  ARABIC_06AA,                  ARABIC_06E1,                  ARABIC_06AA,                  NULL,
+    /*  ug-CN    */  ARABIC_KAF,                   ARABIC_OE,                    ARABIC_KAF,                   NULL,
+    /*  ks-IN    */  ARABIC_KEHEH,                 ARABIC_GAF,                   ARABIC_KEHEH,                 NULL,
+    /*  yi-IL    */  HEBREW_LAMED,                 NULL,                         NULL,                         NULL
     },
     {/* KC_L: */
     /*  en-US    */  U"l",                         U"L",                         NULL,                         NULL,
@@ -2272,7 +2349,14 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  jv-ID    */  NULL,                         NULL,                         NULL,                         NULL,
     /*  su-ID    */  NULL,                         NULL,                         NULL,                         NULL,
     /*  gu-IN    */  GUJARATI_0AA4,                GUJARATI_0AA5,                GUJARATI_0AA4,                NULL,
-    /*  pa-IN    */  GURMUKHI_0A24,                GURMUKHI_0A25,                GURMUKHI_0A24,                NULL
+    /*  pa-IN    */  GURMUKHI_0A24,                GURMUKHI_0A25,                GURMUKHI_0A24,                NULL,
+    /*  as-IN    */  BENGALI_09A4,                 BENGALI_09A5,                 BENGALI_09A4,                 NULL,
+    /*  ti-ER    */  ETHIOPIC_1208,                NULL,                         ETHIOPIC_1208,                NULL,
+    /*  ti-ET    */  ETHIOPIC_1208,                NULL,                         ETHIOPIC_1208,                NULL,
+    /*  sd-PK    */  ARABIC_LAM,                   U":",                         ARABIC_LAM,                   NULL,
+    /*  ug-CN    */  ARABIC_LAM,                   NULL,                         ARABIC_LAM,                   NULL,
+    /*  ks-IN    */  ARABIC_FARSI_YEH,             ARABIC_YEH,                   ARABIC_FARSI_YEH,             NULL,
+    /*  yi-IL    */  HEBREW_KAF_FINAL,             NULL,                         NULL,                         NULL
     },
     {/* KC_M: */
     /*  en-US    */  U"m",                         U"M",                         NULL,                         NULL,
@@ -2454,7 +2538,14 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  jv-ID    */  NULL,                         NULL,                         NULL,                         NULL,
     /*  su-ID    */  NULL,                         NULL,                         NULL,                         NULL,
     /*  gu-IN    */  GUJARATI_0AB8,                GUJARATI_0AB6,                GUJARATI_0AB8,                NULL,
-    /*  pa-IN    */  GURMUKHI_0A38,                GURMUKHI_0A36,                GURMUKHI_0A38,                NULL
+    /*  pa-IN    */  GURMUKHI_0A38,                GURMUKHI_0A36,                GURMUKHI_0A38,                NULL,
+    /*  as-IN    */  BENGALI_09B8,                 BENGALI_09B6,                 BENGALI_09B8,                 NULL,
+    /*  ti-ER    */  ETHIOPIC_1218,                NULL,                         ETHIOPIC_1218,                NULL,
+    /*  ti-ET    */  ETHIOPIC_1218,                NULL,                         ETHIOPIC_1218,                NULL,
+    /*  sd-PK    */  ARABIC_MEEM,                  ARABIC_06FE,                  ARABIC_MEEM,                  NULL,
+    /*  ug-CN    */  ARABIC_MEEM,                  NULL,                         ARABIC_MEEM,                  NULL,
+    /*  ks-IN    */  ARABIC_AIN,                   NULL,                         ARABIC_AIN,                   NULL,
+    /*  yi-IL    */  HEBREW_TSADI,                 NULL,                         NULL,                         NULL
     },
     {/* KC_N: */
     /*  en-US    */  U"n",                         U"N",                         NULL,                         NULL,
@@ -2636,7 +2727,14 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  jv-ID    */  NULL,                         NULL,                         NULL,                         NULL,
     /*  su-ID    */  NULL,                         NULL,                         NULL,                         NULL,
     /*  gu-IN    */  GUJARATI_0AB2,                GUJARATI_0AB3,                GUJARATI_0AB2,                NULL,
-    /*  pa-IN    */  GURMUKHI_0A32,                GURMUKHI_0A33,                GURMUKHI_0A32,                NULL
+    /*  pa-IN    */  GURMUKHI_0A32,                GURMUKHI_0A33,                GURMUKHI_0A32,                NULL,
+    /*  as-IN    */  BENGALI_09B2,                 NULL,                         BENGALI_09B2,                 NULL,
+    /*  ti-ER    */  ETHIOPIC_1290,                ETHIOPIC_1298,                ETHIOPIC_1290,                NULL,
+    /*  ti-ET    */  ETHIOPIC_1290,                ETHIOPIC_1298,                ETHIOPIC_1290,                NULL,
+    /*  sd-PK    */  ARABIC_NOON,                  ARABIC_06BB,                  ARABIC_NOON,                  NULL,
+    /*  ug-CN    */  ARABIC_NOON,                  NULL,                         ARABIC_NOON,                  NULL,
+    /*  ks-IN    */  ARABIC_GHAIN,                 ARABIC_YEH_HAMZA_A,           ARABIC_GHAIN,                 NULL,
+    /*  yi-IL    */  HEBREW_MEM,                   NULL,                         NULL,                         NULL
     },
     {/* KC_O: */
     /*  en-US    */  U"o",                         U"O",                         NULL,                         NULL,
@@ -2818,7 +2916,14 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  jv-ID    */  NULL,                         NULL,                         NULL,                         NULL,
     /*  su-ID    */  NULL,                         NULL,                         NULL,                         NULL,
     /*  gu-IN    */  GUJARATI_0AA6,                GUJARATI_0AA7,                GUJARATI_0AA6,                NULL,
-    /*  pa-IN    */  GURMUKHI_0A26,                GURMUKHI_0A27,                GURMUKHI_0A26,                NULL
+    /*  pa-IN    */  GURMUKHI_0A26,                GURMUKHI_0A27,                GURMUKHI_0A26,                NULL,
+    /*  as-IN    */  BENGALI_09A6,                 BENGALI_09A7,                 BENGALI_09A6,                 NULL,
+    /*  ti-ER    */  ETHIOPIC_12A6,                NULL,                         ETHIOPIC_12A6,                NULL,
+    /*  ti-ET    */  ETHIOPIC_12A6,                NULL,                         ETHIOPIC_12A6,                NULL,
+    /*  sd-PK    */  ARABIC_WAW,                   U"\v" ARABIC_DAMMA,           ARABIC_WAW,                   NULL,
+    /*  ug-CN    */  ARABIC_WAW,                   NULL,                         ARABIC_WAW,                   NULL,
+    /*  ks-IN    */  ARABIC_JEEM,                  ARABIC_TCHEH,                 ARABIC_JEEM,                  NULL,
+    /*  yi-IL    */  HEBREW_MEM_FINAL,             HEBREW_DAGESH,                NULL,                         HEBREW_HOLAM_HASER
     },
     {/* KC_P: */
     /*  en-US    */  U"p",                         U"P",                         NULL,                         NULL,
@@ -3000,7 +3105,14 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  jv-ID    */  NULL,                         NULL,                         NULL,                         NULL,
     /*  su-ID    */  NULL,                         NULL,                         NULL,                         NULL,
     /*  gu-IN    */  GUJARATI_0A9C,                GUJARATI_0A9D,                GUJARATI_0A9C,                NULL,
-    /*  pa-IN    */  GURMUKHI_0A1C,                GURMUKHI_0A1D,                GURMUKHI_0A1C,                NULL
+    /*  pa-IN    */  GURMUKHI_0A1C,                GURMUKHI_0A1D,                GURMUKHI_0A1C,                NULL,
+    /*  as-IN    */  BENGALI_099C,                 BENGALI_099D,                 BENGALI_099C,                 NULL,
+    /*  ti-ER    */  ETHIOPIC_1350,                ETHIOPIC_1330,                ETHIOPIC_1350,                NULL,
+    /*  ti-ET    */  ETHIOPIC_1350,                ETHIOPIC_1330,                ETHIOPIC_1350,                NULL,
+    /*  sd-PK    */  ARABIC_PEH,                   ARABIC_06A6,                  ARABIC_PEH,                   NULL,
+    /*  ug-CN    */  ARABIC_PEH,                   NULL,                         ARABIC_PEH,                   NULL,
+    /*  ks-IN    */  ARABIC_HAH,                   ARABIC_KHAH,                  ARABIC_HAH,                   NULL,
+    /*  yi-IL    */  HEBREW_PE,                    NULL,                         NULL,                         HEBREW_METEG
     },
     {/* KC_Q: */
     /*  en-US    */  U"q",                         U"Q",                         NULL,                         NULL,
@@ -3182,7 +3294,14 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  jv-ID    */  NULL,                         NULL,                         NULL,                         NULL,
     /*  su-ID    */  NULL,                         NULL,                         NULL,                         NULL,
     /*  gu-IN    */  GUJR_DC_0ACC,                 GUJARATI_0A94,                GUJR_DC_0ACC,                 NULL,
-    /*  pa-IN    */  GURU_DC_0A4C,                 GURMUKHI_0A14,                GURU_DC_0A4C,                 NULL
+    /*  pa-IN    */  GURU_DC_0A4C,                 GURMUKHI_0A14,                GURU_DC_0A4C,                 NULL,
+    /*  as-IN    */  BENG_DC_09CC,                 BENGALI_0994,                 BENG_DC_09CC,                 NULL,
+    /*  ti-ER    */  ETHIOPIC_1240,                ETHIOPIC_1250,                ETHIOPIC_1240,                NULL,
+    /*  ti-ET    */  ETHIOPIC_1240,                ETHIOPIC_1250,                ETHIOPIC_1240,                NULL,
+    /*  sd-PK    */  ARABIC_QAF,                   U"\v" ARABIC_FATHA,           ARABIC_QAF,                   NULL,
+    /*  ug-CN    */  ARABIC_TCHEH,                 NULL,                         ARABIC_TCHEH,                 NULL,
+    /*  ks-IN    */  ARABIC_TAH,                   ARABIC_ZAH,                   ARABIC_TAH,                   NULL,
+    /*  yi-IL    */  U"/",                         U"<",                         NULL,                         HEBREW_QAMATS
     },
     {/* KC_R: */
     /*  en-US    */  U"r",                         U"R",                         NULL,                         NULL,
@@ -3364,7 +3483,14 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  jv-ID    */  NULL,                         NULL,                         NULL,                         NULL,
     /*  su-ID    */  NULL,                         NULL,                         NULL,                         NULL,
     /*  gu-IN    */  GUJR_DC_0AC0,                 GUJARATI_0A88,                GUJR_DC_0AC0,                 NULL,
-    /*  pa-IN    */  GURU_DC_0A40,                 GURMUKHI_0A08,                GURU_DC_0A40,                 NULL
+    /*  pa-IN    */  GURU_DC_0A40,                 GURMUKHI_0A08,                GURU_DC_0A40,                 NULL,
+    /*  as-IN    */  BENG_DC_09C0,                 BENGALI_0988,                 BENG_DC_09C0,                 NULL,
+    /*  ti-ER    */  ETHIOPIC_1228,                NULL,                         ETHIOPIC_1228,                NULL,
+    /*  ti-ET    */  ETHIOPIC_1228,                NULL,                         ETHIOPIC_1228,                NULL,
+    /*  sd-PK    */  ARABIC_REH,                   ARABIC_0699,                  ARABIC_REH,                   NULL,
+    /*  ug-CN    */  ARABIC_REH,                   NULL,                         ARABIC_REH,                   NULL,
+    /*  ks-IN    */  ARABIC_DAL,                   ARABIC_DDAL,                  ARABIC_DAL,                   NULL,
+    /*  yi-IL    */  HEBREW_RESH,                  NULL,                         NULL,                         HEBREW_SIN_DOT
     },
     {/* KC_S: */
     /*  en-US    */  U"s",                         U"S",                         NULL,                         NULL,
@@ -3546,7 +3672,14 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  jv-ID    */  NULL,                         NULL,                         NULL,                         NULL,
     /*  su-ID    */  NULL,                         NULL,                         NULL,                         NULL,
     /*  gu-IN    */  GUJR_DC_0AC7,                 GUJARATI_0A8F,                GUJR_DC_0AC7,                 NULL,
-    /*  pa-IN    */  GURU_DC_0A47,                 GURMUKHI_0A0F,                GURU_DC_0A47,                 NULL
+    /*  pa-IN    */  GURU_DC_0A47,                 GURMUKHI_0A0F,                GURU_DC_0A47,                 NULL,
+    /*  as-IN    */  BENG_DC_09C7,                 BENGALI_098F,                 BENG_DC_09C7,                 NULL,
+    /*  ti-ER    */  ETHIOPIC_1230,                ETHIOPIC_1220,                ETHIOPIC_1230,                NULL,
+    /*  ti-ET    */  ETHIOPIC_1230,                ETHIOPIC_1220,                ETHIOPIC_1230,                NULL,
+    /*  sd-PK    */  ARABIC_SEEN,                  ARABIC_SHEEN,                 ARABIC_SEEN,                  NULL,
+    /*  ug-CN    */  ARABIC_SEEN,                  NULL,                         ARABIC_SEEN,                  NULL,
+    /*  ks-IN    */  ARABIC_WAW,                   ARABIC_ZAIN,                  ARABIC_WAW,                   NULL,
+    /*  yi-IL    */  HEBREW_DALET,                 NULL,                         NULL,                         NULL
     },
     {/* KC_T: */
     /*  en-US    */  U"t",                         U"T",                         NULL,                         NULL,
@@ -3728,7 +3861,14 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  jv-ID    */  NULL,                         NULL,                         NULL,                         NULL,
     /*  su-ID    */  NULL,                         NULL,                         NULL,                         NULL,
     /*  gu-IN    */  GUJR_DC_0AC2,                 GUJARATI_0A8A,                GUJR_DC_0AC2,                 NULL,
-    /*  pa-IN    */  GURU_DC_0A42,                 GURMUKHI_0A0A,                GURU_DC_0A42,                 NULL
+    /*  pa-IN    */  GURU_DC_0A42,                 GURMUKHI_0A0A,                GURU_DC_0A42,                 NULL,
+    /*  as-IN    */  BENG_DC_09C2,                 BENGALI_098A,                 BENG_DC_09C2,                 NULL,
+    /*  ti-ER    */  ETHIOPIC_1270,                ETHIOPIC_1320,                ETHIOPIC_1270,                NULL,
+    /*  ti-ET    */  ETHIOPIC_1270,                ETHIOPIC_1320,                ETHIOPIC_1270,                NULL,
+    /*  sd-PK    */  ARABIC_TEH,                   U"\f\f" ARABIC_067D,          ARABIC_TEH,                   ARABIC_TEH_MARBUTA,
+    /*  ug-CN    */  ARABIC_TEH,                   NULL,                         ARABIC_TEH,                   NULL,
+    /*  ks-IN    */  ARABIC_TTEH,                  ARABIC_THEH,                  ARABIC_TTEH,                  NULL,
+    /*  yi-IL    */  HEBREW_ALEF,                  NULL,                         NULL,                         HEBREW_UPPER_DOT
     },
     {/* KC_U: */
     /*  en-US    */  U"u",                         U"U",                         NULL,                         NULL,
@@ -3910,7 +4050,14 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  jv-ID    */  NULL,                         NULL,                         NULL,                         NULL,
     /*  su-ID    */  NULL,                         NULL,                         NULL,                         NULL,
     /*  gu-IN    */  GUJARATI_0AB9,                GUJARATI_0A99,                GUJARATI_0AB9,                NULL,
-    /*  pa-IN    */  GURMUKHI_0A39,                GURMUKHI_0A19,                GURMUKHI_0A39,                NULL
+    /*  pa-IN    */  GURMUKHI_0A39,                GURMUKHI_0A19,                GURMUKHI_0A39,                NULL,
+    /*  as-IN    */  BENGALI_09B9,                 BENGALI_0999,                 BENGALI_09B9,                 NULL,
+    /*  ti-ER    */  ETHIOPIC_12A1,                NULL,                         ETHIOPIC_12A1,                NULL,
+    /*  ti-ET    */  ETHIOPIC_12A1,                NULL,                         ETHIOPIC_12A1,                NULL,
+    /*  sd-PK    */  ARABIC_AIN,                   ARABIC_GHAIN,                 ARABIC_AIN,                   NULL,
+    /*  ug-CN    */  ARABIC_06C7,                  NULL,                         ARABIC_06C7,                  NULL,
+    /*  ks-IN    */  ARABIC_TEH,                   ARABIC_TEH_MARBUTA_GOAL,      ARABIC_TEH,                   NULL,
+    /*  yi-IL    */  HEBREW_VAV,                   NULL,                         NULL,                         YIDDISH_VAV_DBL
     },
     {/* KC_V: */
     /*  en-US    */  U"v",                         U"V",                         NULL,                         NULL,
@@ -4092,7 +4239,14 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  jv-ID    */  NULL,                         NULL,                         NULL,                         NULL,
     /*  su-ID    */  NULL,                         NULL,                         NULL,                         NULL,
     /*  gu-IN    */  GUJARATI_0AA8,                NULL,                         GUJARATI_0AA8,                NULL,
-    /*  pa-IN    */  GURMUKHI_0A28,                NULL,                         GURMUKHI_0A28,                NULL
+    /*  pa-IN    */  GURMUKHI_0A28,                NULL,                         GURMUKHI_0A28,                NULL,
+    /*  as-IN    */  BENGALI_09A8,                 NULL,                         BENGALI_09A8,                 NULL,
+    /*  ti-ER    */  ETHIOPIC_1238,                ETHIOPIC_1268,                ETHIOPIC_1238,                NULL,
+    /*  ti-ET    */  ETHIOPIC_1238,                ETHIOPIC_1268,                ETHIOPIC_1238,                NULL,
+    /*  sd-PK    */  ARABIC_0680,                  ARABIC_HAMZA,                 ARABIC_0680,                  ARABIC_WAW_HAMZA_A,
+    /*  ug-CN    */  ARABIC_06C8,                  NULL,                         ARABIC_06C8,                  NULL,
+    /*  ks-IN    */  ARABIC_SEEN,                  NULL,                         ARABIC_SEEN,                  NULL,
+    /*  yi-IL    */  HEBREW_HE,                    NULL,                         NULL,                         NULL
     },
     {/* KC_W: */
     /*  en-US    */  U"w",                         U"W",                         NULL,                         NULL,
@@ -4274,7 +4428,14 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  jv-ID    */  NULL,                         NULL,                         NULL,                         NULL,
     /*  su-ID    */  NULL,                         NULL,                         NULL,                         NULL,
     /*  gu-IN    */  GUJR_DC_0AC8,                 GUJARATI_0A90,                GUJR_DC_0AC8,                 NULL,
-    /*  pa-IN    */  GURU_DC_0A48,                 GURMUKHI_0A10,                GURU_DC_0A48,                 NULL
+    /*  pa-IN    */  GURU_DC_0A48,                 GURMUKHI_0A10,                GURU_DC_0A48,                 NULL,
+    /*  as-IN    */  BENG_DC_09C8,                 BENGALI_0990,                 BENG_DC_09C8,                 NULL,
+    /*  ti-ER    */  ETHIOPIC_12C8,                NULL,                         ETHIOPIC_12C8,                NULL,
+    /*  ti-ET    */  ETHIOPIC_12C8,                NULL,                         ETHIOPIC_12C8,                NULL,
+    /*  sd-PK    */  ARABIC_SAD,                   ARABIC_DAD,                   ARABIC_SAD,                   NULL,
+    /*  ug-CN    */  ARABIC_06CB,                  NULL,                         ARABIC_06CB,                  NULL,
+    /*  ks-IN    */  ARABIC_SAD,                   ARABIC_DAD,                   ARABIC_SAD,                   NULL,
+    /*  yi-IL    */  U"'",                         U">",                         NULL,                         HEBREW_SHIN_DOT
     },
     {/* KC_X: */
     /*  en-US    */  U"x",                         U"X",                         NULL,                         NULL,
@@ -4456,7 +4617,14 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  jv-ID    */  NULL,                         NULL,                         NULL,                         NULL,
     /*  su-ID    */  NULL,                         NULL,                         NULL,                         NULL,
     /*  gu-IN    */  GUJR_DC_0A82,                 GUJR_DC_0A81,                 GUJR_DC_0A82,                 NULL,
-    /*  pa-IN    */  GURU_DC_0A70,                 GURU_DC_0A02,                 GURU_DC_0A70,                 NULL
+    /*  pa-IN    */  GURU_DC_0A70,                 GURU_DC_0A02,                 GURU_DC_0A70,                 NULL,
+    /*  as-IN    */  BENG_DC_0982,                 BENG_DC_0981,                 BENG_DC_0982,                 NULL,
+    /*  ti-ER    */  ETHIOPIC_12A0,                ETHIOPIC_12D0,                ETHIOPIC_12A0,                NULL,
+    /*  ti-ET    */  ETHIOPIC_12A0,                ETHIOPIC_12D0,                ETHIOPIC_12A0,                NULL,
+    /*  sd-PK    */  ARABIC_KHAH,                  U"\v" ARABIC_SHADDA,          ARABIC_KHAH,                  NULL,
+    /*  ug-CN    */  ARABIC_SHEEN,                 NULL,                         ARABIC_SHEEN,                 NULL,
+    /*  ks-IN    */  ARABIC_FEH,                   NULL,                         ARABIC_FEH,                   NULL,
+    /*  yi-IL    */  HEBREW_SAMEKH,                NULL,                         NULL,                         NULL
     },
     {/* KC_Y: */
     /*  en-US    */  U"y",                         U"Y",                         NULL,                         NULL,
@@ -4638,7 +4806,14 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  jv-ID    */  NULL,                         NULL,                         NULL,                         NULL,
     /*  su-ID    */  NULL,                         NULL,                         NULL,                         NULL,
     /*  gu-IN    */  GUJARATI_0AAC,                GUJARATI_0AAD,                GUJARATI_0AAC,                NULL,
-    /*  pa-IN    */  GURMUKHI_0A2C,                GURMUKHI_0A2D,                GURMUKHI_0A2C,                NULL
+    /*  pa-IN    */  GURMUKHI_0A2C,                GURMUKHI_0A2D,                GURMUKHI_0A2C,                NULL,
+    /*  as-IN    */  BENGALI_09AC,                 BENGALI_09AD,                 BENGALI_09AC,                 NULL,
+    /*  ti-ER    */  ETHIOPIC_12E8,                NULL,                         ETHIOPIC_12E8,                NULL,
+    /*  ti-ET    */  ETHIOPIC_12E8,                NULL,                         ETHIOPIC_12E8,                NULL,
+    /*  sd-PK    */  ARABIC_067F,                  ARABIC_THEH,                  ARABIC_067F,                  NULL,
+    /*  ug-CN    */  ARABIC_YEH,                   NULL,                         ARABIC_YEH,                   NULL,
+    /*  ks-IN    */  ARABIC_PEH,                   ARABIC_SHADDA,                ARABIC_PEH,                   NULL,
+    /*  yi-IL    */  HEBREW_TET,                   NULL,                         NULL,                         HEBREW_LOWER_DOT
     },
     {/* KC_Z: */
     /*  en-US    */  U"z",                         U"Z",                         NULL,                         NULL,
@@ -4820,7 +4995,14 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  jv-ID    */  NULL,                         NULL,                         NULL,                         NULL,
     /*  su-ID    */  NULL,                         NULL,                         NULL,                         NULL,
     /*  gu-IN    */  NULL,                         NULL,                         NULL,                         NULL,
-    /*  pa-IN    */  NULL,                         NULL,                         NULL,                         NULL
+    /*  pa-IN    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  as-IN    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  ti-ER    */  ETHIOPIC_12D8,                ETHIOPIC_12E0,                ETHIOPIC_12D8,                NULL,
+    /*  ti-ET    */  ETHIOPIC_12D8,                ETHIOPIC_12E0,                ETHIOPIC_12D8,                NULL,
+    /*  sd-PK    */  ARABIC_ZAIN,                  ARABIC_THAL,                  ARABIC_ZAIN,                  NULL,
+    /*  ug-CN    */  ARABIC_ZAIN,                  NULL,                         ARABIC_ZAIN,                  NULL,
+    /*  ks-IN    */  ARABIC_QAF,                   NULL,                         ARABIC_QAF,                   NULL,
+    /*  yi-IL    */  HEBREW_ZAYIN,                 NULL,                         NULL,                         NULL
     },
     {/* KC_1: */
     /*  en-US    */  U"1",                         U"!",                         U"1",                         NULL,
@@ -5002,7 +5184,14 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  jv-ID    */  NULL,                         NULL,                         NULL,                         NULL,
     /*  su-ID    */  NULL,                         NULL,                         NULL,                         NULL,
     /*  gu-IN    */  GUJARATI_0AE7,                GUJARATI_0A8D,                GUJARATI_0AE7,                NULL,
-    /*  pa-IN    */  GURMUKHI_0A67,                NULL,                         GURMUKHI_0A67,                NULL
+    /*  pa-IN    */  GURMUKHI_0A67,                NULL,                         GURMUKHI_0A67,                NULL,
+    /*  as-IN    */  BENGALI_09E7,                 NULL,                         BENGALI_09E7,                 NULL,
+    /*  ti-ER    */  U"1",                         U"!",                         U"1",                         ETHIOPIC_1369,
+    /*  ti-ET    */  U"1",                         U"!",                         U"1",                         ETHIOPIC_1369,
+    /*  sd-PK    */  U"1",                         U"!",                         U"1",                         NULL,
+    /*  ug-CN    */  U"1",                         U"!",                         U"1",                         NULL,
+    /*  ks-IN    */  U"1",                         U"!",                         U"1",                         ARABIC_EXT_INDIC_1,
+    /*  yi-IL    */  U"1",                         U"!",                         NULL,                         HEBREW_HATAF_QAMATS
     },
     {/* KC_2: */
     /*  en-US    */  U"2",                         U"@",                         U"2",                         NULL,
@@ -5184,7 +5373,14 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  jv-ID    */  NULL,                         NULL,                         NULL,                         NULL,
     /*  su-ID    */  NULL,                         NULL,                         NULL,                         NULL,
     /*  gu-IN    */  GUJARATI_0AE8,                GUJR_DC_0AC5,                 GUJARATI_0AE8,                NULL,
-    /*  pa-IN    */  GURMUKHI_0A68,                NULL,                         GURMUKHI_0A68,                NULL
+    /*  pa-IN    */  GURMUKHI_0A68,                NULL,                         GURMUKHI_0A68,                NULL,
+    /*  as-IN    */  BENGALI_09E8,                 NULL,                         BENGALI_09E8,                 NULL,
+    /*  ti-ER    */  U"2",                         U"@",                         U"2",                         ETHIOPIC_136A,
+    /*  ti-ET    */  U"2",                         U"@",                         U"2",                         ETHIOPIC_136A,
+    /*  sd-PK    */  U"2",                         U"\v" ARABIC_0670,            U"2",                         NULL,
+    /*  ug-CN    */  U"2",                         U"@",                         U"2",                         NULL,
+    /*  ks-IN    */  U"2",                         U"@",                         U"2",                         ARABIC_EXT_INDIC_2,
+    /*  yi-IL    */  U"2",                         U"@",                         NULL,                         HEBREW_HATAF_PATAH
     },
     {/* KC_3: */
     /*  en-US    */  U"3",                         U"#",                         U"3",                         NULL,
@@ -5366,7 +5562,14 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  jv-ID    */  NULL,                         NULL,                         NULL,                         NULL,
     /*  su-ID    */  NULL,                         NULL,                         NULL,                         NULL,
     /*  gu-IN    */  GUJARATI_0AE9,                U"#",                         GUJARATI_0AE9,                NULL,
-    /*  pa-IN    */  GURMUKHI_0A69,                U"#",                         GURMUKHI_0A69,                NULL
+    /*  pa-IN    */  GURMUKHI_0A69,                U"#",                         GURMUKHI_0A69,                NULL,
+    /*  as-IN    */  BENGALI_09E9,                 U"#",                         BENGALI_09E9,                 NULL,
+    /*  ti-ER    */  U"3",                         U"#",                         U"3",                         ETHIOPIC_136B,
+    /*  ti-ET    */  U"3",                         U"#",                         U"3",                         ETHIOPIC_136B,
+    /*  sd-PK    */  U"3",                         ARABIC_HAMZA,                 U"3",                         NULL,
+    /*  ug-CN    */  U"3",                         U"#",                         U"3",                         NULL,
+    /*  ks-IN    */  U"3",                         U"#",                         U"3",                         ARABIC_EXT_INDIC_3,
+    /*  yi-IL    */  U"3",                         U"#",                         NULL,                         HEBREW_SEGOL
     },
     {/* KC_4: */
     /*  en-US    */  U"4",                         U"$",                         U"4",                         NULL,
@@ -5548,7 +5751,14 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  jv-ID    */  NULL,                         NULL,                         NULL,                         NULL,
     /*  su-ID    */  NULL,                         NULL,                         NULL,                         NULL,
     /*  gu-IN    */  GUJARATI_0AEA,                U"$",                         GUJARATI_0AEA,                NULL,
-    /*  pa-IN    */  GURMUKHI_0A6A,                GURU_DC_0A71,                 GURMUKHI_0A6A,                NULL
+    /*  pa-IN    */  GURMUKHI_0A6A,                GURU_DC_0A71,                 GURMUKHI_0A6A,                NULL,
+    /*  as-IN    */  BENGALI_09EA,                 U"$",                         BENGALI_09EA,                 NULL,
+    /*  ti-ER    */  U"4",                         U"$",                         U"4",                         ETHIOPIC_136C,
+    /*  ti-ET    */  U"4",                         U"$",                         U"4",                         ETHIOPIC_136C,
+    /*  sd-PK    */  U"4",                         ARABIC_HAMZA,                 U"4",                         NULL,
+    /*  ug-CN    */  U"4",                         U"$",                         U"4",                         NULL,
+    /*  ks-IN    */  U"4",                         U"$",                         U"4",                         ARABIC_EXT_INDIC_4,
+    /*  yi-IL    */  U"4",                         U"$",                         NULL,                         U"\xb" NEW_SHEQEL_SIGN
     },
     {/* KC_5: */
     /*  en-US    */  U"5",                         U"%",                         U"5",                         NULL,
@@ -5730,7 +5940,14 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  jv-ID    */  NULL,                         NULL,                         NULL,                         NULL,
     /*  su-ID    */  NULL,                         NULL,                         NULL,                         NULL,
     /*  gu-IN    */  GUJARATI_0AEB,                U"%",                         GUJARATI_0AEB,                NULL,
-    /*  pa-IN    */  GURMUKHI_0A6B,                U"%",                         GURMUKHI_0A6B,                NULL
+    /*  pa-IN    */  GURMUKHI_0A6B,                U"%",                         GURMUKHI_0A6B,                NULL,
+    /*  as-IN    */  BENGALI_09EB,                 U"%",                         BENGALI_09EB,                 NULL,
+    /*  ti-ER    */  U"5",                         U"%",                         U"5",                         ETHIOPIC_136D,
+    /*  ti-ET    */  U"5",                         U"%",                         U"5",                         ETHIOPIC_136D,
+    /*  sd-PK    */  U"5",                         ARABIC_HAMZA,                 U"5",                         ARMENIAN_2026,
+    /*  ug-CN    */  U"5",                         U"%",                         U"5",                         NULL,
+    /*  ks-IN    */  U"5",                         NULL,                         U"5",                         ARABIC_EXT_INDIC_5,
+    /*  yi-IL    */  U"5",                         U"%",                         NULL,                         HEBREW_TSERE
     },
     {/* KC_6: */
     /*  en-US    */  U"6",                         U"^",                         U"6",                         NULL,
@@ -5912,7 +6129,14 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  jv-ID    */  NULL,                         NULL,                         NULL,                         NULL,
     /*  su-ID    */  NULL,                         NULL,                         NULL,                         NULL,
     /*  gu-IN    */  GUJARATI_0AEC,                U"^",                         GUJARATI_0AEC,                NULL,
-    /*  pa-IN    */  GURMUKHI_0A6C,                U"^",                         GURMUKHI_0A6C,                NULL
+    /*  pa-IN    */  GURMUKHI_0A6C,                U"^",                         GURMUKHI_0A6C,                NULL,
+    /*  as-IN    */  BENGALI_09EC,                 U"^",                         BENGALI_09EC,                 NULL,
+    /*  ti-ER    */  U"6",                         U"^",                         U"6",                         ETHIOPIC_136E,
+    /*  ti-ET    */  U"6",                         U"^",                         U"6",                         ETHIOPIC_136E,
+    /*  sd-PK    */  U"6",                         ARABIC_HAMZA,                 U"6",                         PUNCT_2022,
+    /*  ug-CN    */  U"6",                         U"^",                         U"6",                         NULL,
+    /*  ks-IN    */  U"6",                         U"^",                         U"6",                         ARABIC_EXT_INDIC_6,
+    /*  yi-IL    */  U"6",                         U"^",                         NULL,                         HEBREW_SEGOL
     },
     {/* KC_7: */
     /*  en-US    */  U"7",                         U"&",                         U"7",                         NULL,
@@ -6094,7 +6318,14 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  jv-ID    */  NULL,                         NULL,                         NULL,                         NULL,
     /*  su-ID    */  NULL,                         NULL,                         NULL,                         NULL,
     /*  gu-IN    */  GUJARATI_0AED,                U"&",                         GUJARATI_0AED,                NULL,
-    /*  pa-IN    */  GURMUKHI_0A6D,                U"&",                         GURMUKHI_0A6D,                NULL
+    /*  pa-IN    */  GURMUKHI_0A6D,                U"&",                         GURMUKHI_0A6D,                NULL,
+    /*  as-IN    */  BENGALI_09ED,                 U"&",                         BENGALI_09ED,                 NULL,
+    /*  ti-ER    */  U"7",                         U"&",                         U"7",                         ETHIOPIC_136F,
+    /*  ti-ET    */  U"7",                         U"&",                         U"7",                         ETHIOPIC_136F,
+    /*  sd-PK    */  U"7",                         ARABIC_06FD,                  U"7",                         NULL,
+    /*  ug-CN    */  U"7",                         U"&",                         U"7",                         NULL,
+    /*  ks-IN    */  U"7",                         NULL,                         U"7",                         ARABIC_EXT_INDIC_7,
+    /*  yi-IL    */  U"7",                         U"&",                         NULL,                         HEBREW_SHEVA
     },
     {/* KC_8: */
     /*  en-US    */  U"8",                         U"*",                         U"8",                         NULL,
@@ -6276,7 +6507,14 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  jv-ID    */  NULL,                         NULL,                         NULL,                         NULL,
     /*  su-ID    */  NULL,                         NULL,                         NULL,                         NULL,
     /*  gu-IN    */  GUJARATI_0AEE,                U"*",                         GUJARATI_0AEE,                NULL,
-    /*  pa-IN    */  GURMUKHI_0A6E,                U"*",                         GURMUKHI_0A6E,                NULL
+    /*  pa-IN    */  GURMUKHI_0A6E,                U"*",                         GURMUKHI_0A6E,                NULL,
+    /*  as-IN    */  BENGALI_09EE,                 U"*",                         BENGALI_09EE,                 NULL,
+    /*  ti-ER    */  U"8",                         U"*",                         U"8",                         ETHIOPIC_1370,
+    /*  ti-ET    */  U"8",                         U"*",                         U"8",                         ETHIOPIC_1370,
+    /*  sd-PK    */  U"8",                         U"*",                         U"8",                         NULL,
+    /*  ug-CN    */  U"8",                         U"*",                         U"8",                         NULL,
+    /*  ks-IN    */  U"8",                         NULL,                         U"8",                         ARABIC_EXT_INDIC_8,
+    /*  yi-IL    */  U"8",                         U"*",                         NULL,                         HEBREW_QAMATS_QATAN
     },
     {/* KC_9: */
     /*  en-US    */  U"9",                         U"(",                         U"9",                         NULL,
@@ -6458,7 +6696,14 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  jv-ID    */  NULL,                         NULL,                         NULL,                         NULL,
     /*  su-ID    */  NULL,                         NULL,                         NULL,                         NULL,
     /*  gu-IN    */  GUJARATI_0AEF,                U"(",                         GUJARATI_0AEF,                NULL,
-    /*  pa-IN    */  GURMUKHI_0A6F,                U"(",                         GURMUKHI_0A6F,                NULL
+    /*  pa-IN    */  GURMUKHI_0A6F,                U"(",                         GURMUKHI_0A6F,                NULL,
+    /*  as-IN    */  BENGALI_09EF,                 U"(",                         BENGALI_09EF,                 NULL,
+    /*  ti-ER    */  U"9",                         U"(",                         U"9",                         ETHIOPIC_1371,
+    /*  ti-ET    */  U"9",                         U"(",                         U"9",                         ETHIOPIC_1371,
+    /*  sd-PK    */  U"9",                         U")",                         U"9",                         NULL,
+    /*  ug-CN    */  U"9",                         U")",                         U"9",                         NULL,
+    /*  ks-IN    */  U"9",                         U")",                         U"9",                         ARABIC_EXT_INDIC_9,
+    /*  yi-IL    */  U"9",                         U"(",                         NULL,                         HEBREW_PATAH
     },
     {/* KC_0: */
     /*  en-US    */  ZERO,                         U")",                         ZERO,                         NULL,
@@ -6640,7 +6885,14 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  jv-ID    */  NULL,                         NULL,                         NULL,                         NULL,
     /*  su-ID    */  NULL,                         NULL,                         NULL,                         NULL,
     /*  gu-IN    */  GUJARATI_0AE6,                U")",                         GUJARATI_0AE6,                NULL,
-    /*  pa-IN    */  GURMUKHI_0A66,                U")",                         GURMUKHI_0A66,                NULL
+    /*  pa-IN    */  GURMUKHI_0A66,                U")",                         GURMUKHI_0A66,                NULL,
+    /*  as-IN    */  BENGALI_09E6,                 U")",                         BENGALI_09E6,                 NULL,
+    /*  ti-ER    */  ZERO,                         U")",                         ZERO,                         ETHIOPIC_137B,
+    /*  ti-ET    */  ZERO,                         U")",                         ZERO,                         ETHIOPIC_137B,
+    /*  sd-PK    */  ZERO,                         U"(",                         ZERO,                         NULL,
+    /*  ug-CN    */  ZERO,                         U"(",                         ZERO,                         NULL,
+    /*  ks-IN    */  ZERO,                         U"(",                         ZERO,                         ARABIC_EXT_INDIC_0,
+    /*  yi-IL    */  ZERO,                         U")",                         NULL,                         HEBREW_QUBUTS
     },
     {/* KC_ENTER: */
     /*  en-US    */  ARROWS_RETURN,                NULL,                         NULL,                         NULL,
@@ -6822,7 +7074,14 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  jv-ID    */  NULL,                         NULL,                         NULL,                         NULL,
     /*  su-ID    */  NULL,                         NULL,                         NULL,                         NULL,
     /*  gu-IN    */  NULL,                         NULL,                         NULL,                         NULL,
-    /*  pa-IN    */  NULL,                         NULL,                         NULL,                         NULL
+    /*  pa-IN    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  as-IN    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  ti-ER    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  ti-ET    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  sd-PK    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  ug-CN    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  ks-IN    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  yi-IL    */  NULL,                         NULL,                         NULL,                         NULL
     },
     {/* KC_ESCAPE: */
     /*  en-US    */  U"Esc",                       NULL,                         NULL,                         NULL,
@@ -7004,7 +7263,14 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  jv-ID    */  NULL,                         NULL,                         NULL,                         NULL,
     /*  su-ID    */  NULL,                         NULL,                         NULL,                         NULL,
     /*  gu-IN    */  NULL,                         NULL,                         NULL,                         NULL,
-    /*  pa-IN    */  NULL,                         NULL,                         NULL,                         NULL
+    /*  pa-IN    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  as-IN    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  ti-ER    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  ti-ET    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  sd-PK    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  ug-CN    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  ks-IN    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  yi-IL    */  NULL,                         NULL,                         NULL,                         NULL
     },
     {/* KC_BACKSPACE: */
     /*  en-US    */  TECHNICAL_ERASELEFT,          NULL,                         NULL,                         NULL,
@@ -7186,7 +7452,14 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  jv-ID    */  NULL,                         NULL,                         NULL,                         NULL,
     /*  su-ID    */  NULL,                         NULL,                         NULL,                         NULL,
     /*  gu-IN    */  NULL,                         NULL,                         NULL,                         NULL,
-    /*  pa-IN    */  NULL,                         NULL,                         NULL,                         NULL
+    /*  pa-IN    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  as-IN    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  ti-ER    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  ti-ET    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  sd-PK    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  ug-CN    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  ks-IN    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  yi-IL    */  NULL,                         NULL,                         NULL,                         NULL
     },
     {/* KC_TAB: */
     /*  en-US    */  ARROWS_TAB,                   NULL,                         NULL,                         NULL,
@@ -7368,7 +7641,14 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  jv-ID    */  NULL,                         NULL,                         NULL,                         NULL,
     /*  su-ID    */  NULL,                         NULL,                         NULL,                         NULL,
     /*  gu-IN    */  NULL,                         NULL,                         NULL,                         NULL,
-    /*  pa-IN    */  NULL,                         NULL,                         NULL,                         NULL
+    /*  pa-IN    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  as-IN    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  ti-ER    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  ti-ET    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  sd-PK    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  ug-CN    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  ks-IN    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  yi-IL    */  NULL,                         NULL,                         NULL,                         NULL
     },
     {/* KC_SPACE: */
     /*  en-US    */  ICON_SPACE,                   NULL,                         NULL,                         NULL,
@@ -7550,7 +7830,14 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  jv-ID    */  NULL,                         NULL,                         NULL,                         NULL,
     /*  su-ID    */  NULL,                         NULL,                         NULL,                         NULL,
     /*  gu-IN    */  NULL,                         NULL,                         NULL,                         NULL,
-    /*  pa-IN    */  NULL,                         NULL,                         NULL,                         NULL
+    /*  pa-IN    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  as-IN    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  ti-ER    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  ti-ET    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  sd-PK    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  ug-CN    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  ks-IN    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  yi-IL    */  NULL,                         NULL,                         NULL,                         NULL
     },
     {/* KC_MINUS: */
     /*  en-US    */  U"-",                         U"_",                         U"-",                         NULL,
@@ -7732,7 +8019,14 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  jv-ID    */  NULL,                         NULL,                         NULL,                         NULL,
     /*  su-ID    */  NULL,                         NULL,                         NULL,                         NULL,
     /*  gu-IN    */  U"-",                         GUJR_DC_0A83,                 U"-",                         NULL,
-    /*  pa-IN    */  U"-",                         GURU_DC_0A03,                 U"-",                         NULL
+    /*  pa-IN    */  U"-",                         GURU_DC_0A03,                 U"-",                         NULL,
+    /*  as-IN    */  U"-",                         BENG_DC_0983,                 U"-",                         NULL,
+    /*  ti-ER    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  ti-ET    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  sd-PK    */  ARABIC_068F,                  U"_",                         ARABIC_068F,                  U"-",
+    /*  ug-CN    */  U"-",                         U"_",                         U"-",                         NULL,
+    /*  ks-IN    */  U"-",                         U"_",                         U"-",                         NULL,
+    /*  yi-IL    */  U"-",                         U"_",                         U"-",                         HEBREW_RAFE
     },
     {/* KC_EQUAL: */
     /*  en-US    */  EQUALS,                       U"+",                         EQUALS,                       NULL,
@@ -7914,7 +8208,14 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  jv-ID    */  NULL,                         NULL,                         NULL,                         NULL,
     /*  su-ID    */  NULL,                         NULL,                         NULL,                         NULL,
     /*  gu-IN    */  GUJR_DC_0AC3,                 GUJARATI_0A8B,                GUJR_DC_0AC3,                 NULL,
-    /*  pa-IN    */  NULL,                         NULL,                         NULL,                         NULL
+    /*  pa-IN    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  as-IN    */  BENG_DC_09C3,                 BENGALI_098B,                 BENG_DC_09C3,                 NULL,
+    /*  ti-ER    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  ti-ET    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  sd-PK    */  ARABIC_068C,                  U"+",                         ARABIC_068C,                  EQUALS,
+    /*  ug-CN    */  EQUALS,                       U"+",                         EQUALS,                       NULL,
+    /*  ks-IN    */  U"=",                         U"+",                         U"=",                         NULL,
+    /*  yi-IL    */  EQUALS,                       U"+",                         EQUALS,                       HEBREW_MAQAF
     },
     {/* KC_LBRC: */
     /*  en-US    */  U"[",                         U"{",                         U"[",                         NULL,
@@ -8096,7 +8397,14 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  jv-ID    */  NULL,                         NULL,                         NULL,                         NULL,
     /*  su-ID    */  NULL,                         NULL,                         NULL,                         NULL,
     /*  gu-IN    */  GUJARATI_0AA1,                GUJARATI_0AA2,                GUJARATI_0AA1,                NULL,
-    /*  pa-IN    */  GURMUKHI_0A21,                GURMUKHI_0A22,                GURMUKHI_0A21,                NULL
+    /*  pa-IN    */  GURMUKHI_0A21,                GURMUKHI_0A22,                GURMUKHI_0A21,                NULL,
+    /*  as-IN    */  BENGALI_09A1,                 BENGALI_09A2,                 BENGALI_09A1,                 NULL,
+    /*  ti-ER    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  ti-ET    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  sd-PK    */  ARABIC_0687,                  ARABIC_0683,                  ARABIC_0687,                  NULL,
+    /*  ug-CN    */  U"]",                         DBL_ANGLE_QMARK_R,            U"]",                         NULL,
+    /*  ks-IN    */  U"]",                         U"}",                         U"]",                         NULL,
+    /*  yi-IL    */  U"[",                         U"{",                         U"[",                         HEBREW_QAMATS_QATAN
     },
     {/* KC_RBRC: */
     /*  en-US    */  U"]",                         U"}",                         U"]",                         NULL,
@@ -8278,7 +8586,14 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  jv-ID    */  NULL,                         NULL,                         NULL,                         NULL,
     /*  su-ID    */  NULL,                         NULL,                         NULL,                         NULL,
     /*  gu-IN    */  GUJR_DC_0ABC,                 GUJARATI_0A9E,                GUJR_DC_0ABC,                 NULL,
-    /*  pa-IN    */  GURU_DC_0A3C,                 GURMUKHI_0A1E,                GURU_DC_0A3C,                 NULL
+    /*  pa-IN    */  GURU_DC_0A3C,                 GURMUKHI_0A1E,                GURU_DC_0A3C,                 NULL,
+    /*  as-IN    */  BENG_DC_09BC,                 BENGALI_099E,                 BENG_DC_09BC,                 NULL,
+    /*  ti-ER    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  ti-ET    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  sd-PK    */  ARABIC_TCHEH,                 ARABIC_0684,                  ARABIC_TCHEH,                 NULL,
+    /*  ug-CN    */  U"[",                         DBL_ANGLE_QMARK_L,            U"[",                         NULL,
+    /*  ks-IN    */  U"[",                         U"{",                         U"[",                         NULL,
+    /*  yi-IL    */  U"]",                         U"}",                         U"]",                         NULL
     },
     {/* KC_BACKSLASH: */
     /*  en-US    */  BACKSLASH,                    U"|",                         BACKSLASH,                    NULL,
@@ -8460,7 +8775,14 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  jv-ID    */  NULL,                         NULL,                         NULL,                         NULL,
     /*  su-ID    */  NULL,                         NULL,                         NULL,                         NULL,
     /*  gu-IN    */  GUJR_DC_0AC9,                 GUJARATI_0A91,                GUJR_DC_0AC9,                 NULL,
-    /*  pa-IN    */  NULL,                         NULL,                         NULL,                         NULL
+    /*  pa-IN    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  as-IN    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  ti-ER    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  ti-ET    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  sd-PK    */  ARABIC_068D,                  ARABIC_067A,                  ARABIC_068D,                  U"|",
+    /*  ug-CN    */  BACKSLASH,                    U"|",                         BACKSLASH,                    NULL,
+    /*  ks-IN    */  BACKSLASH,                    U"|",                         BACKSLASH,                    NULL,
+    /*  yi-IL    */  BACKSLASH,                    U"|",                         BACKSLASH,                    HEBREW_PASEQ
     },
     {/* KC_NONUS_HASH: */
     /*  en-US    */  U"#",                         U"~",                         U"#",                         NULL,
@@ -8642,7 +8964,14 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  jv-ID    */  NULL,                         NULL,                         NULL,                         NULL,
     /*  su-ID    */  NULL,                         NULL,                         NULL,                         NULL,
     /*  gu-IN    */  NULL,                         NULL,                         NULL,                         NULL,
-    /*  pa-IN    */  NULL,                         NULL,                         NULL,                         NULL
+    /*  pa-IN    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  as-IN    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  ti-ER    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  ti-ET    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  sd-PK    */  ARABIC_068D,                  ARABIC_067A,                  ARABIC_068D,                  U"|",
+    /*  ug-CN    */  BACKSLASH,                    U"|",                         BACKSLASH,                    NULL,
+    /*  ks-IN    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  yi-IL    */  U"#",                         U"~",                         U"#",                         NULL
     },
     {/* KC_SEMICOLON: */
     /*  en-US    */  U";",                         U":",                         U";",                         NULL,
@@ -8824,7 +9153,14 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  jv-ID    */  NULL,                         NULL,                         NULL,                         NULL,
     /*  su-ID    */  NULL,                         NULL,                         NULL,                         NULL,
     /*  gu-IN    */  GUJARATI_0A9A,                GUJARATI_0A9B,                GUJARATI_0A9A,                NULL,
-    /*  pa-IN    */  GURMUKHI_0A1A,                GURMUKHI_0A1B,                GURMUKHI_0A1A,                NULL
+    /*  pa-IN    */  GURMUKHI_0A1A,                GURMUKHI_0A1B,                GURMUKHI_0A1A,                NULL,
+    /*  as-IN    */  BENGALI_099A,                 BENGALI_099B,                 BENGALI_099A,                 NULL,
+    /*  ti-ER    */  ETHIOPIC_1362,                ETHIOPIC_1361,                ETHIOPIC_1362,                NULL,
+    /*  ti-ET    */  ETHIOPIC_1362,                ETHIOPIC_1361,                ETHIOPIC_1362,                NULL,
+    /*  sd-PK    */  ARABIC_KEHEH,                 ARABIC_SEMICOLON,             ARABIC_KEHEH,                 NULL,
+    /*  ug-CN    */  ARABIC_SEMICOLON,             U":",                         ARABIC_SEMICOLON,             NULL,
+    /*  ks-IN    */  ARABIC_SEMICOLON,             U":",                         ARABIC_SEMICOLON,             NULL,
+    /*  yi-IL    */  HEBREW_PE_FINAL,              U":",                         NULL,                         HEBREW_SOFPASUQ
     },
     {/* KC_QUOTE: */
     /*  en-US    */  U"'",                         QUOTE,                        U"'",                         NULL,
@@ -9006,7 +9342,14 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  jv-ID    */  NULL,                         NULL,                         NULL,                         NULL,
     /*  su-ID    */  NULL,                         NULL,                         NULL,                         NULL,
     /*  gu-IN    */  GUJARATI_0A9F,                GUJARATI_0AA0,                GUJARATI_0A9F,                NULL,
-    /*  pa-IN    */  GURMUKHI_0A1F,                GURMUKHI_0A20,                GURMUKHI_0A1F,                NULL
+    /*  pa-IN    */  GURMUKHI_0A1F,                GURMUKHI_0A20,                GURMUKHI_0A1F,                NULL,
+    /*  as-IN    */  BENGALI_099F,                 BENGALI_09A0,                 BENGALI_099F,                 NULL,
+    /*  ti-ER    */  ETHIOPIC_1366,                ETHIOPIC_1365,                ETHIOPIC_1366,                NULL,
+    /*  ti-ET    */  ETHIOPIC_1366,                ETHIOPIC_1365,                ETHIOPIC_1366,                NULL,
+    /*  sd-PK    */  ARABIC_06B1,                  ARABIC_TATWEEL,               ARABIC_06B1,                  NULL,
+    /*  ug-CN    */  U"'",                         QUOTE,                        U"'",                         NULL,
+    /*  ks-IN    */  U"'",                         QUOTE,                        U"'",                         NULL,
+    /*  yi-IL    */  COMMA,                        QUOTE,                        NULL,                         NULL
     },
     {/* KC_GRAVE: */
     /*  en-US    */  GRAVE_ACCENT,                 U"~",                         GRAVE_ACCENT,                 NULL,
@@ -9188,7 +9531,14 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  jv-ID    */  NULL,                         NULL,                         NULL,                         NULL,
     /*  su-ID    */  NULL,                         NULL,                         NULL,                         NULL,
     /*  gu-IN    */  NULL,                         NULL,                         NULL,                         NULL,
-    /*  pa-IN    */  NULL,                         NULL,                         NULL,                         NULL
+    /*  pa-IN    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  as-IN    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  ti-ER    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  ti-ET    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  sd-PK    */  PUNCT_2019,                   PUNCT_2018,                   PUNCT_2019,                   NULL,
+    /*  ug-CN    */  GRAVE_ACCENT,                 U"~",                         GRAVE_ACCENT,                 NULL,
+    /*  ks-IN    */  U"`",                         U"~",                         U"`",                         NULL,
+    /*  yi-IL    */  U";",                         U"~",                         NULL,                         U"\f\f\f\f\f\f" HEBREW_HATAF_SEGOL
     },
     {/* KC_COMMA: */
     /*  en-US    */  COMMA,                        U"<",                         COMMA,                        NULL,
@@ -9370,7 +9720,14 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  jv-ID    */  NULL,                         NULL,                         NULL,                         NULL,
     /*  su-ID    */  NULL,                         NULL,                         NULL,                         NULL,
     /*  gu-IN    */  U",",                         GUJARATI_0AB7,                U",",                         NULL,
-    /*  pa-IN    */  U",",                         NULL,                         U",",                         NULL
+    /*  pa-IN    */  U",",                         NULL,                         U",",                         NULL,
+    /*  as-IN    */  U",",                         BENGALI_09B7,                 U",",                         NULL,
+    /*  ti-ER    */  ETHIOPIC_1363,                NULL,                         ETHIOPIC_1363,                NULL,
+    /*  ti-ET    */  ETHIOPIC_1363,                NULL,                         ETHIOPIC_1363,                NULL,
+    /*  sd-PK    */  ARABIC_COMMA,                 PUNCT_201C,                   ARABIC_COMMA,                 NULL,
+    /*  ug-CN    */  ARABIC_COMMA,                 U">",                         ARABIC_COMMA,                 NULL,
+    /*  ks-IN    */  ARABIC_COMMA,                 U">",                         ARABIC_COMMA,                 NULL,
+    /*  yi-IL    */  HEBREW_TAV,                   NULL,                         NULL,                         NULL
     },
     {/* KC_DOT: */
     /*  en-US    */  U".",                         U">",                         U".",                         NULL,
@@ -9552,7 +9909,14 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  jv-ID    */  NULL,                         NULL,                         NULL,                         NULL,
     /*  su-ID    */  NULL,                         NULL,                         NULL,                         NULL,
     /*  gu-IN    */  U".",                         DEVANAGARI_0964,              U".",                         NULL,
-    /*  pa-IN    */  U".",                         DEVANAGARI_0964,              U".",                         NULL
+    /*  pa-IN    */  U".",                         DEVANAGARI_0964,              U".",                         NULL,
+    /*  as-IN    */  U".",                         NULL,                         U".",                         NULL,
+    /*  ti-ER    */  ETHIOPIC_1364,                NULL,                         ETHIOPIC_1364,                NULL,
+    /*  ti-ET    */  ETHIOPIC_1364,                NULL,                         ETHIOPIC_1364,                NULL,
+    /*  sd-PK    */  U".",                         PUNCT_201D,                   U".",                         ARABIC_FULL_STOP,
+    /*  ug-CN    */  U".",                         U"<",                         U".",                         NULL,
+    /*  ks-IN    */  ARABIC_FULL_STOP,             U"<",                         ARABIC_FULL_STOP,             NULL,
+    /*  yi-IL    */  HEBREW_TSADI_FINAL,           U"\f\f\f\f" HEBREW_NUNHAFUKHA,NULL,                         NULL
     },
     {/* KC_SLASH: */
     /*  en-US    */  U"/",                         U"?",                         U"/",                         NULL,
@@ -9734,7 +10098,14 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  jv-ID    */  NULL,                         NULL,                         NULL,                         NULL,
     /*  su-ID    */  NULL,                         NULL,                         NULL,                         NULL,
     /*  gu-IN    */  GUJARATI_0AAF,                NULL,                         GUJARATI_0AAF,                NULL,
-    /*  pa-IN    */  GURMUKHI_0A2F,                NULL,                         GURMUKHI_0A2F,                NULL
+    /*  pa-IN    */  GURMUKHI_0A2F,                NULL,                         GURMUKHI_0A2F,                NULL,
+    /*  as-IN    */  BENGALI_09AF,                 BENGALI_09DF,                 BENGALI_09AF,                 NULL,
+    /*  ti-ER    */  ETHIOPIC_1367,                U"?",                         ETHIOPIC_1367,                NULL,
+    /*  ti-ET    */  ETHIOPIC_1367,                U"?",                         ETHIOPIC_1367,                NULL,
+    /*  sd-PK    */  ARABIC_YEH_HAMZA_A,           ARABIC_QMARK,                 ARABIC_YEH_HAMZA_A,           U"/",
+    /*  ug-CN    */  ARABIC_YEH_HAMZA_A,           ARABIC_QMARK,                 ARABIC_YEH_HAMZA_A,           NULL,
+    /*  ks-IN    */  U"/",                         ARABIC_QMARK,                 U"/",                         NULL,
+    /*  yi-IL    */  U".",                         U"?",                         NULL,                         NULL
     },
     {/* KC_NONUS_BACKSLASH: */
     /*  en-US    */  U"<",                         U">",                         U"<",                         NULL,
@@ -9916,7 +10287,14 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  jv-ID    */  NULL,                         NULL,                         NULL,                         NULL,
     /*  su-ID    */  NULL,                         NULL,                         NULL,                         NULL,
     /*  gu-IN    */  NULL,                         NULL,                         NULL,                         NULL,
-    /*  pa-IN    */  NULL,                         NULL,                         NULL,                         NULL
+    /*  pa-IN    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  as-IN    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  ti-ER    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  ti-ET    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  sd-PK    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  ug-CN    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  ks-IN    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  yi-IL    */  BACKSLASH,                    U"|",                         NULL,                         NULL
     },
     //[[[end]]]
 };
@@ -10146,7 +10524,14 @@ static const int8_t poly_settings [SETTINGS_NUM][NUM_LANG * 4] = {
 		/*  jv-ID*/  0,-128,0,0,
 		/*  su-ID*/  0,-128,0,0,
 		/*  gu-IN*/  0,40,0,52,
-		/*  pa-IN*/  0,40,0,52
+		/*  pa-IN*/  0,40,0,52,
+		/*  as-IN*/  0,40,0,52,
+		/*  ti-ER*/  0,42,0,52,
+		/*  ti-ET*/  0,42,0,52,
+		/*  sd-PK*/  0,32,0,52,
+		/*  ug-CN*/  0,42,0,52,
+		/*  ks-IN*/  0,32,0,52,
+		/*  yi-IL*/  0,29,0,52
 	},
 	// {letter.voffset}
 	{
@@ -10329,7 +10714,14 @@ static const int8_t poly_settings [SETTINGS_NUM][NUM_LANG * 4] = {
 		/*  jv-ID*/  0,-128,0,0,
 		/*  su-ID*/  0,-128,0,0,
 		/*  gu-IN*/  0,0,0,12,
-		/*  pa-IN*/  0,0,0,12
+		/*  pa-IN*/  0,0,0,12,
+		/*  as-IN*/  0,0,0,12,
+		/*  ti-ER*/  0,0,0,12,
+		/*  ti-ET*/  0,0,0,12,
+		/*  sd-PK*/  0,4,0,12,
+		/*  ug-CN*/  0,0,0,12,
+		/*  ks-IN*/  0,4,0,12,
+		/*  yi-IL*/  0,0,0,0
 	},
 	// {num.hoffset}
 	{
@@ -10512,7 +10904,14 @@ static const int8_t poly_settings [SETTINGS_NUM][NUM_LANG * 4] = {
 		/*  jv-ID*/  0,35,0,0,
 		/*  su-ID*/  0,35,0,0,
 		/*  gu-IN*/  0,28,0,52,
-		/*  pa-IN*/  0,28,0,52
+		/*  pa-IN*/  0,28,0,52,
+		/*  as-IN*/  0,28,0,52,
+		/*  ti-ER*/  0,27,0,52,
+		/*  ti-ET*/  0,27,0,52,
+		/*  sd-PK*/  0,27,0,55,
+		/*  ug-CN*/  0,27,0,52,
+		/*  ks-IN*/  0,27,0,55,
+		/*  yi-IL*/  0,27,0,52
 	},
 	// {num.voffset}
 	{
@@ -10695,7 +11094,14 @@ static const int8_t poly_settings [SETTINGS_NUM][NUM_LANG * 4] = {
 		/*  jv-ID*/  0,0,0,0,
 		/*  su-ID*/  0,0,0,0,
 		/*  gu-IN*/  0,0,0,12,
-		/*  pa-IN*/  0,0,0,12
+		/*  pa-IN*/  0,0,0,12,
+		/*  as-IN*/  0,0,0,12,
+		/*  ti-ER*/  0,0,0,12,
+		/*  ti-ET*/  0,0,0,12,
+		/*  sd-PK*/  0,0,0,14,
+		/*  ug-CN*/  0,0,0,12,
+		/*  ks-IN*/  0,0,0,14,
+		/*  yi-IL*/  0,0,0,0
 	},
 	// {sym.hoffset}
 	{
@@ -10878,7 +11284,14 @@ static const int8_t poly_settings [SETTINGS_NUM][NUM_LANG * 4] = {
 		/*  jv-ID*/  0,35,0,0,
 		/*  su-ID*/  0,35,0,0,
 		/*  gu-IN*/  0,40,0,52,
-		/*  pa-IN*/  0,40,0,52
+		/*  pa-IN*/  0,40,0,52,
+		/*  as-IN*/  0,40,0,52,
+		/*  ti-ER*/  0,42,0,52,
+		/*  ti-ET*/  0,42,0,52,
+		/*  sd-PK*/  0,42,0,52,
+		/*  ug-CN*/  0,42,0,52,
+		/*  ks-IN*/  0,42,0,52,
+		/*  yi-IL*/  0,29,0,54
 	},
 	// {sym.voffset}
 	{
@@ -11061,7 +11474,14 @@ static const int8_t poly_settings [SETTINGS_NUM][NUM_LANG * 4] = {
 		/*  jv-ID*/  0,0,0,0,
 		/*  su-ID*/  0,0,0,0,
 		/*  gu-IN*/  0,0,0,12,
-		/*  pa-IN*/  0,0,0,12
+		/*  pa-IN*/  0,0,0,12,
+		/*  as-IN*/  0,0,0,12,
+		/*  ti-ER*/  0,0,0,12,
+		/*  ti-ET*/  0,0,0,12,
+		/*  sd-PK*/  0,0,0,12,
+		/*  ug-CN*/  0,0,0,12,
+		/*  ks-IN*/  0,0,0,12,
+		/*  yi-IL*/  0,0,0,0
 	},
 	// {letter.altgrhalf}
 	{
@@ -11244,7 +11664,14 @@ static const int8_t poly_settings [SETTINGS_NUM][NUM_LANG * 4] = {
 		/*  jv-ID*/  0,0,0,0,
 		/*  su-ID*/  0,0,0,0,
 		/*  gu-IN*/  0,0,0,1,
-		/*  pa-IN*/  0,0,0,1
+		/*  pa-IN*/  0,0,0,1,
+		/*  as-IN*/  0,0,0,1,
+		/*  ti-ER*/  0,0,0,0,
+		/*  ti-ET*/  0,0,0,0,
+		/*  sd-PK*/  0,0,0,1,
+		/*  ug-CN*/  0,0,0,1,
+		/*  ks-IN*/  0,0,0,1,
+		/*  yi-IL*/  0,0,0,0
 	},
 	// {num.altgrhalf}
 	{
@@ -11427,7 +11854,14 @@ static const int8_t poly_settings [SETTINGS_NUM][NUM_LANG * 4] = {
 		/*  jv-ID*/  0,0,0,0,
 		/*  su-ID*/  0,0,0,0,
 		/*  gu-IN*/  0,0,0,0,
-		/*  pa-IN*/  0,0,0,0
+		/*  pa-IN*/  0,0,0,0,
+		/*  as-IN*/  0,0,0,0,
+		/*  ti-ER*/  0,0,0,0,
+		/*  ti-ET*/  0,0,0,0,
+		/*  sd-PK*/  0,0,0,0,
+		/*  ug-CN*/  0,0,0,0,
+		/*  ks-IN*/  0,0,0,0,
+		/*  yi-IL*/  0,0,0,0
 	},
 	// {sym.altgrhalf}
 	{
@@ -11610,7 +12044,14 @@ static const int8_t poly_settings [SETTINGS_NUM][NUM_LANG * 4] = {
 		/*  jv-ID*/  0,0,0,0,
 		/*  su-ID*/  0,0,0,0,
 		/*  gu-IN*/  0,0,0,0,
-		/*  pa-IN*/  0,0,0,0
+		/*  pa-IN*/  0,0,0,0,
+		/*  as-IN*/  0,0,0,0,
+		/*  ti-ER*/  0,0,0,0,
+		/*  ti-ET*/  0,0,0,0,
+		/*  sd-PK*/  0,0,0,0,
+		/*  ug-CN*/  0,0,0,0,
+		/*  ks-IN*/  0,0,0,0,
+		/*  yi-IL*/  0,0,0,0
 	},
 	// {letter.heldhoffset}
 	{
@@ -11793,7 +12234,14 @@ static const int8_t poly_settings [SETTINGS_NUM][NUM_LANG * 4] = {
 		/*  jv-ID*/  0,0,0,-56,
 		/*  su-ID*/  0,0,0,-56,
 		/*  gu-IN*/  0,0,0,-56,
-		/*  pa-IN*/  0,0,0,-56
+		/*  pa-IN*/  0,0,0,-56,
+		/*  as-IN*/  0,0,0,-56,
+		/*  ti-ER*/  0,0,0,-56,
+		/*  ti-ET*/  0,0,0,-56,
+		/*  sd-PK*/  0,0,0,-56,
+		/*  ug-CN*/  0,0,0,-56,
+		/*  ks-IN*/  0,0,0,-56,
+		/*  yi-IL*/  0,0,0,-56
 	},
 	// {letter.heldvoffset}
 	{
@@ -11976,7 +12424,14 @@ static const int8_t poly_settings [SETTINGS_NUM][NUM_LANG * 4] = {
 		/*  jv-ID*/  0,0,0,-15,
 		/*  su-ID*/  0,0,0,-15,
 		/*  gu-IN*/  0,0,0,-15,
-		/*  pa-IN*/  0,0,0,-15
+		/*  pa-IN*/  0,0,0,-15,
+		/*  as-IN*/  0,0,0,-15,
+		/*  ti-ER*/  0,0,0,-15,
+		/*  ti-ET*/  0,0,0,-15,
+		/*  sd-PK*/  0,0,0,-15,
+		/*  ug-CN*/  0,0,0,-15,
+		/*  ks-IN*/  0,0,0,-15,
+		/*  yi-IL*/  0,0,0,-15
 	},
 	// {num.heldhoffset}
 	{
@@ -12159,7 +12614,14 @@ static const int8_t poly_settings [SETTINGS_NUM][NUM_LANG * 4] = {
 		/*  jv-ID*/  0,0,0,-56,
 		/*  su-ID*/  0,0,0,-56,
 		/*  gu-IN*/  0,0,0,-56,
-		/*  pa-IN*/  0,0,0,-56
+		/*  pa-IN*/  0,0,0,-56,
+		/*  as-IN*/  0,0,0,-56,
+		/*  ti-ER*/  0,0,0,-56,
+		/*  ti-ET*/  0,0,0,-56,
+		/*  sd-PK*/  0,0,0,-56,
+		/*  ug-CN*/  0,0,0,-56,
+		/*  ks-IN*/  0,0,0,-56,
+		/*  yi-IL*/  0,0,0,-56
 	},
 	// {num.heldvoffset}
 	{
@@ -12342,7 +12804,14 @@ static const int8_t poly_settings [SETTINGS_NUM][NUM_LANG * 4] = {
 		/*  jv-ID*/  0,0,0,-13,
 		/*  su-ID*/  0,0,0,-13,
 		/*  gu-IN*/  0,0,0,-13,
-		/*  pa-IN*/  0,0,0,-13
+		/*  pa-IN*/  0,0,0,-13,
+		/*  as-IN*/  0,0,0,-13,
+		/*  ti-ER*/  0,0,0,-13,
+		/*  ti-ET*/  0,0,0,-13,
+		/*  sd-PK*/  0,0,0,-13,
+		/*  ug-CN*/  0,0,0,-13,
+		/*  ks-IN*/  0,0,0,-13,
+		/*  yi-IL*/  0,0,0,-13
 	},
 	// {sym.heldhoffset}
 	{
@@ -12525,7 +12994,14 @@ static const int8_t poly_settings [SETTINGS_NUM][NUM_LANG * 4] = {
 		/*  jv-ID*/  0,0,0,-56,
 		/*  su-ID*/  0,0,0,-56,
 		/*  gu-IN*/  0,0,0,-56,
-		/*  pa-IN*/  0,0,0,-56
+		/*  pa-IN*/  0,0,0,-56,
+		/*  as-IN*/  0,0,0,-56,
+		/*  ti-ER*/  0,0,0,-56,
+		/*  ti-ET*/  0,0,0,-56,
+		/*  sd-PK*/  0,0,0,-56,
+		/*  ug-CN*/  0,0,0,-56,
+		/*  ks-IN*/  0,0,0,-56,
+		/*  yi-IL*/  0,0,0,-56
 	},
 	// {sym.heldvoffset}
 	{
@@ -12708,7 +13184,14 @@ static const int8_t poly_settings [SETTINGS_NUM][NUM_LANG * 4] = {
 		/*  jv-ID*/  0,0,0,-15,
 		/*  su-ID*/  0,0,0,-15,
 		/*  gu-IN*/  0,0,0,-15,
-		/*  pa-IN*/  0,0,0,-15
+		/*  pa-IN*/  0,0,0,-15,
+		/*  as-IN*/  0,0,0,-15,
+		/*  ti-ER*/  0,0,0,-15,
+		/*  ti-ET*/  0,0,0,-15,
+		/*  sd-PK*/  0,0,0,-15,
+		/*  ug-CN*/  0,0,0,-15,
+		/*  ks-IN*/  0,0,0,-15,
+		/*  yi-IL*/  0,0,0,-15
 	}
 //[[[end]]]
 };
@@ -12988,6 +13471,13 @@ static const uint8_t shift_preview_redundant[NUM_LANG][7] = {
     {0xFF, 0xFF, 0xFF, 0x03, 0x00, 0x00, 0x00},  /* su-ID */
     {0x00, 0x00, 0x00, 0x02, 0x00, 0x00, 0x00},  /* gu-IN */
     {0x00, 0x00, 0x00, 0x02, 0x00, 0x00, 0x00},  /* pa-IN */
+    {0x00, 0x00, 0x00, 0x02, 0x00, 0x00, 0x00},  /* as-IN */
+    {0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00},  /* ti-ER */
+    {0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00},  /* ti-ET */
+    {0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00},  /* sd-PK */
+    {0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00},  /* ug-CN */
+    {0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00},  /* ks-IN */
+    {0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00},  /* yi-IL */
 };
 //[[[end]]]
 
@@ -13176,6 +13666,12 @@ static const os_legend_t os_legends[] = {
     {LANG_IGNG, OS_LEGEND_MACOS, 47, VAR_ALTGR, NULL},  /* KC_SEMICOLON */
     {LANG_IGNG, OS_LEGEND_LINUX, 48, VAR_ALTGR, NULL},  /* KC_QUOTE */
     {LANG_IGNG, OS_LEGEND_MACOS, 48, VAR_ALTGR, NULL},  /* KC_QUOTE */
+    {LANG_ASIN, OS_LEGEND_LINUX, 1, VAR_SMALL, BENGALI_09AC},  /* KC_B */
+    {LANG_ASIN, OS_LEGEND_LINUX, 1, VAR_CAPS, BENGALI_09AC},  /* KC_B */
+    {LANG_ASIN, OS_LEGEND_LINUX, 9, VAR_SMALL, BENGALI_09B0},  /* KC_J */
+    {LANG_ASIN, OS_LEGEND_LINUX, 9, VAR_CAPS, BENGALI_09B0},  /* KC_J */
+    {LANG_YIIL, OS_LEGEND_LINUX, 6, VAR_ALTGR, U"\U000005F1"},  /* KC_G */
+    {LANG_YIIL, OS_LEGEND_LINUX, 24, VAR_ALTGR, U"\U000005F0"},  /* KC_Y */
 };
 //[[[end]]]
 
@@ -13667,6 +14163,13 @@ static uint32_t lang_uint32 [] = {
     LANGSTR_TO_UI32("suID"),
     LANGSTR_TO_UI32("guIN"),
     LANGSTR_TO_UI32("paIN"),
+    LANGSTR_TO_UI32("asIN"),
+    LANGSTR_TO_UI32("tiER"),
+    LANGSTR_TO_UI32("tiET"),
+    LANGSTR_TO_UI32("sdPK"),
+    LANGSTR_TO_UI32("ugCN"),
+    LANGSTR_TO_UI32("ksIN"),
+    LANGSTR_TO_UI32("yiIL"),
     //[[[end]]]
 };
 

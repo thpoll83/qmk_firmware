@@ -37,6 +37,8 @@ LAYOUTS=(
   "ha:windows"    # Hausa: US + AltGr hook letters (xkb ng(hausa) moves base keys instead)
   "ig:windows"    # Igbo: US + AltGr dot-below letters (xkb ng(igbo) moves base keys instead)
   "wo:windows"    # Wolof (AZERTY)
+  # 2026-12 tier 2 batch (_gen_tier2_cols.py reads these)
+  "ug:windows"    # Uyghur
   # lang/os_legends.yaml (docs/lang/os-legends.md)
   "yo:windows"    # Yoruba: US + \ dead key for ẹ ọ ṣ (the yo-NG column follows xkb ng(yoruba))
 )

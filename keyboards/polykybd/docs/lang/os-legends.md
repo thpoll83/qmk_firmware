@@ -59,6 +59,8 @@ layout the host selects (`polyhost/input/xkb_variants.py`).
 | yo-NG | Windows | the column follows xkb `ng(yoruba)`. Windows Yoruba is US QWERTY: q x v on Q X V, $ on Shift+4; ẹ ọ ṣ come from the `\` dead key |
 | yo-NG | macOS | US QWERTY with ẹ ọ ṣ on Option+E O S; [ and ] are the acute and grave tone dead keys, and type [ ] with Caps Lock; Shift+6 types &, Caps Lock+6 types I |
 | ha-NG ig-NG | macOS | no AltGr hint on 5 9 0 ; ': Option types Apple's symbols there, not € ‘ ’ ¶ |
+| as-IN | Linux | xkb has no Assamese InScript layout and the host selects `in(ben)`: র on J and ব on B, not ৰ and ৱ |
+| yi-IL | Linux | xkb `il` adds the Yiddish digraphs װ on AltGr+Y and ױ on AltGr+G. Windows Hebrew has only ײ on AltGr+H |
 
 ## Audit of the other languages (2026-12)
 

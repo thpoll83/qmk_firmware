@@ -151,6 +151,7 @@ static_assert((int)LANG_CKUS == (int)(KCL_CKUS - KCL_ENUS), "KCL_/LANG_ enum ord
 static_assert((int)LANG_JAUS == KCL_FROZEN_COUNT + (int)(KCL_JAUS - KCL_TAIL_FIRST), "KCL_ tail / LANG_ order drift");
 static_assert((int)LANG_SUID == KCL_FROZEN_COUNT + (int)(KCL_SUID - KCL_TAIL_FIRST), "KCL_ tail / LANG_ order drift");
 static_assert((int)LANG_PAIN == KCL_FROZEN_COUNT + (int)(KCL_PAIN - KCL_TAIL_FIRST), "KCL_ tail / LANG_ order drift");
+static_assert((int)LANG_YIIL == KCL_FROZEN_COUNT + (int)(KCL_YIIL - KCL_TAIL_FIRST), "KCL_ tail / LANG_ order drift");
 static_assert((int)(KCL_TAIL_LAST - KCL_TAIL_FIRST) == NUM_LANG - KCL_FROZEN_COUNT - 1, "KCL_ tail length != NUM_LANG");
 
 uint16_t kcl_for_lang(uint8_t lang) {
@@ -958,6 +959,13 @@ const uint32_t* to_static_text(uint16_t keycode, led_t state) {
                 U"su-ID",
                 U"gu-IN",
                 U"pa-IN",
+                U"as-IN",
+                U"ti-ER",
+                U"ti-ET",
+                U"sd-PK",
+                U"ug-CN",
+                U"ks-IN",
+                U"yi-IL",
                 //[[[end]]]
             };
             return lang_code[kcl_lang_index(keycode)];

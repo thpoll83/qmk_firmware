@@ -1,7 +1,7 @@
 {
   "abi_version": 2,
-  "font_count": 172,
-  "total_size": 734240,
+  "font_count": 173,
+  "total_size": 737036,
   "fonts": [
     {
       "all_fonts_index": 2,
@@ -1025,12 +1025,18 @@
     },
     {
       "all_fonts_index": 194,
+      "symbol": "NotoSansArabic_Regular_SindUyg_16pt16b",
+      "first": 1648,
+      "last": 1790
+    },
+    {
+      "all_fonts_index": 195,
       "symbol": "NotoColorEmoji_Regular_LangFlags_20pt7b",
       "first": 57344,
       "last": 57478
     },
     {
-      "all_fonts_index": 195,
+      "all_fonts_index": 196,
       "symbol": "PolyHintIcons",
       "first": 1048832,
       "last": 1048887

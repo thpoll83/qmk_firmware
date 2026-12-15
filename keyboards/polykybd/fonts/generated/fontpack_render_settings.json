@@ -1762,6 +1762,14 @@
       "composite": true,
       "seq_first": 57824,
       "source_file": "NotoSansGurmukhi-Regular.ttf"
+    },
+    "194": {
+      "size": 16,
+      "hinting": "auto",
+      "variant": "_SindUyg_",
+      "render_height": 40,
+      "source": "noto-sans-arabic",
+      "source_file": "NotoSansArabic-Regular.ttf"
     }
   }
 }

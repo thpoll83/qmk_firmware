@@ -16,6 +16,33 @@ Adding a language therefore = three things:
 
 ---
 
+## 2026-12 tier 2 batch: as-IN ti-ER ti-ET sd-PK ug-CN ks-IN yi-IL — IMPLEMENTED
+
+`NUM_LANG` 180 → 187. Generator: `lang/scripts/_gen_tier2_cols.py`.
+
+| Locale | Kind | Source |
+|---|---|---|
+| as-IN | bn-IN clone + 2 keys | Windows Assamese InScript: ৰ on the base of J, ৱ on B |
+| ti-ER ti-ET | am-ET clone | the OS layouts type Ge'ez the same way for Tigrinya |
+| sd-PK | new column | xkb `pk(snd)`, settings from ur-PK |
+| ug-CN | new column | CLDR Windows Uyghur (`lang/layouts/ug-windows.xml`), settings from fa-IR |
+| ks-IN | ur-PK clone | no OS layout types the Kashmiri letters (ۄ ؠ ٲ); they are not drawn |
+| yi-IL | he-IL clone | Hebrew layout; the Linux digraphs are in `lang/os_legends.yaml` |
+
+- New font: `_SindUyg_` (22 Arabic-block ranges, Noto Sans Arabic) at the end of
+  `fonts.yaml`, in the `mideast` bundle (v3 → v4, 41,428 B).
+- The host selects `in(ben)` for as-IN, `in(urd-winkeys)` for ks-IN, `pk(snd)` and
+  `cn(ug)` (`polyhost/input/xkb_variants.py`). Eritrea has no layout of its own on any
+  OS: the host maps `er` to the Ethiopian one.
+- yi-IL has no country flag. Its flag is drawn by `fonts/custom_flags.py`: the Israel
+  flag glyph with the star replaced by a menorah. The `flags` bundle also gets ER
+  (v7, not yet released).
+- The uncased scripts put the base letter in `VAR_CAPS` too, so Caps Lock does not show
+  the Shift legend.
+- Sindhi: Shift+3..6 all type hamza ء in xkb `pk(snd)`, and the keycaps show that. The
+  Shift ٽ on T is lifted 4 px so it does not touch the AltGr ة.
+- yi-IL inherits he-IL's clipped AltGr legend on the backslash key (9 px out of bounds).
+
 ## 2026-12 Gujarati (gu-IN) and Punjabi (pa-IN) — IMPLEMENTED
 
 `NUM_LANG` 178 → 180. Generator: `lang/scripts/_gen_indic_cols.py`. Both languages
@@ -81,16 +108,17 @@ new flags: AL MD TM SO RW).
     instead of `<` `>`, nothing on `KC_NONUS_HASH`, and lowercase å in `VAR_CAPS`.
   - fr-FR: `U_WITH_GRAVE` (Ù) on the base of the ù key.
 
-### Room left for languages (measured 2026-12-15, after gu-IN and pa-IN)
+### Room left for languages (measured 2026-12-15, after the tier 2 batch)
 
 | Limit | Used | Max | Left |
 |---|---|---|---|
-| Language keycodes: the tail after `KC_IME` (0x7FA8) must end at or below 0x7FFF | 20 (KCL_JAUS..KCL_PAIN) | 87 | 67 languages (247 in total) |
-| Language numbers: `NUM_LANG + ULANG_SLOTS <= 255` | 180 + 3 | 255 | 72 |
-| Firmware image (split72, text + data) | 622 KB | 2 MB partition | about 1.4 MB; one Latin column costs about 1 KB, one Indic column about 1.5 KB |
-| Flags font: the glyph bitmap offset is 16 bits | last flag starts at 53,466 B | 65,535 B | 30 new flags (399 B each) |
-| `flags` bundle slot | 55,000 B | 131,072 B | about 190 new flags, but only with a second flags font or a wider offset |
+| Language keycodes: the tail after `KC_IME` (0x7FA8) must end at or below 0x7FFF | 27 (KCL_JAUS..KCL_YIIL) | 87 | 60 languages (247 in total) |
+| Language numbers: `NUM_LANG + ULANG_SLOTS <= 255` | 187 + 3 | 255 | 65 |
+| Firmware image (split72, text + data) | 630 KB | 2 MB partition | about 1.4 MB; one Latin column costs about 1 KB, one Indic column about 1.5 KB |
+| Flags font: the glyph bitmap offset is 16 bits | last flag starts at 54,264 B | 65,535 B | 28 new flags (399 B each) |
+| `flags` bundle slot | 55,812 B | 131,072 B | about 190 new flags, but only with a second flags font or a wider offset |
 | `asia` bundle slot (Indic fonts) | 84,128 B | 131,072 B | 46 KB; Gujarati and Gurmukhi took 7 KB each with their marks |
+| `mideast` bundle slot | 41,428 B | 98,304 B | 55 KB |
 
 The flags font runs out first if more than 30 new languages need a new country flag;
 otherwise the keycode tail does. Any keycode appended after the tail later shares the

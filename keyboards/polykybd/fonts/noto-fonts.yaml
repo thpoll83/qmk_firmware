@@ -38,6 +38,12 @@ fonts:
   - name: Noto Sans Telugu
     url: https://raw.githubusercontent.com/google/fonts/main/ofl/notosanstelugu/NotoSansTelugu%5Bwdth%2Cwght%5D.ttf
     dest: noto-sans-telugu/NotoSansTelugu-Regular.ttf
+  - name: Noto Sans Gujarati
+    url: https://raw.githubusercontent.com/google/fonts/main/ofl/notosansgujarati/NotoSansGujarati%5Bwdth%2Cwght%5D.ttf
+    dest: noto-sans-gujarati/NotoSansGujarati-Regular.ttf
+  - name: Noto Sans Gurmukhi
+    url: https://raw.githubusercontent.com/google/fonts/main/ofl/notosansgurmukhi/NotoSansGurmukhi%5Bwdth%2Cwght%5D.ttf
+    dest: noto-sans-gurmukhi/NotoSansGurmukhi-Regular.ttf
   - name: Noto Sans Tamil
     url: https://raw.githubusercontent.com/google/fonts/main/ofl/notosanstamil/NotoSansTamil%5Bwdth%2Cwght%5D.ttf
     dest: noto-sans-tamil/NotoSansTamil-Regular.ttf

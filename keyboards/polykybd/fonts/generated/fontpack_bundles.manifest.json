@@ -215,8 +215,8 @@
       "index": 3,
       "slot_offset": 299008,
       "slot_size": 131072,
-      "total_size": 70044,
-      "font_count": 24,
+      "total_size": 84128,
+      "font_count": 28,
       "fonts": [
         {
           "all_fonts_index": 52,
@@ -361,6 +361,30 @@
           "symbol": "NotoSerifKR_Medium_Vowels_21pt16b",
           "first": 4449,
           "last": 4469
+        },
+        {
+          "all_fonts_index": 190,
+          "symbol": "NotoSansGujarati_Regular_Gujarati_16pt16b",
+          "first": 2688,
+          "last": 2815
+        },
+        {
+          "all_fonts_index": 191,
+          "symbol": "NotoSansGujarati_Regular_GujaratiMatra_16pt7b",
+          "first": 57792,
+          "last": 57811
+        },
+        {
+          "all_fonts_index": 192,
+          "symbol": "NotoSansGurmukhi_Regular_Gurmukhi_16pt16b",
+          "first": 2560,
+          "last": 2687
+        },
+        {
+          "all_fonts_index": 193,
+          "symbol": "NotoSansGurmukhi_Regular_GurmukhiMatra_16pt7b",
+          "first": 57824,
+          "last": 57841
         }
       ]
     },

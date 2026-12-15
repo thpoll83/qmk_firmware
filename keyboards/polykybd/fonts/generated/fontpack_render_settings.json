@@ -1724,6 +1724,44 @@
       "render_height": 50,
       "source": "noto-sans-symbols2",
       "source_file": "NotoSansSymbols2-Regular.ttf"
+    },
+    "190": {
+      "size": 16,
+      "hinting": "auto",
+      "variant": "_Gujarati_",
+      "render_height": 40,
+      "source": "noto-sans-gujarati",
+      "source_file": "NotoSansGujarati-Regular.ttf"
+    },
+    "191": {
+      "size": 16,
+      "hinting": "auto",
+      "variant": "_GujaratiMatra_",
+      "render_height": 40,
+      "source": "noto-sans-gujarati",
+      "sequence": "25CC 0A81, 25CC 0A82, 25CC 0A83, 25CC 0ABC, 25CC 0ABE, 25CC 0ABF, 25CC 0AC0, 25CC 0AC1, 25CC 0AC2, 25CC 0AC3, 25CC 0AC4, 25CC 0AC5, 25CC 0AC7, 25CC 0AC8, 25CC 0AC9, 25CC 0ACB, 25CC 0ACC, 25CC 0ACD, 25CC 0AE2, 25CC 0AE3",
+      "composite": true,
+      "seq_first": 57792,
+      "source_file": "NotoSansGujarati-Regular.ttf"
+    },
+    "192": {
+      "size": 16,
+      "hinting": "auto",
+      "variant": "_Gurmukhi_",
+      "render_height": 40,
+      "source": "noto-sans-gurmukhi",
+      "source_file": "NotoSansGurmukhi-Regular.ttf"
+    },
+    "193": {
+      "size": 16,
+      "hinting": "auto",
+      "variant": "_GurmukhiMatra_",
+      "render_height": 40,
+      "source": "noto-sans-gurmukhi",
+      "sequence": "25CC 0A01, 25CC 0A02, 25CC 0A03, 25CC 0A3C, 25CC 0A3E, 25CC 0A3F, 25CC 0A40, 25CC 0A41, 25CC 0A42, 25CC 0A47, 25CC 0A48, 25CC 0A4B, 25CC 0A4C, 25CC 0A4D, 25CC 0A51, 25CC 0A70, 25CC 0A71, 25CC 0A75",
+      "composite": true,
+      "seq_first": 57824,
+      "source_file": "NotoSansGurmukhi-Regular.ttf"
     }
   }
 }

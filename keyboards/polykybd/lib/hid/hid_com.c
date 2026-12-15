@@ -731,6 +731,8 @@ static void hid_cmd_7(uint8_t *data, uint8_t length, const poly_layer_t *local_l
         "rwRW"
         "jvID"
         "suID"
+        "guIN"
+        "paIN"
         //[[[end]]]
         ;
     _Static_assert(sizeof(k_lang_codes) == NUM_LANG * 4u + 1u,
@@ -1579,6 +1581,8 @@ static const uint8_t k_lang_pairs[NUM_LANG * 2u] = {
         0x88, 0xbf,  // rwRW
         0x4b, 0x64,  // jvID
         0x98, 0x64,  // suID
+        0x35, 0x68,  // guIN
+        0x7e, 0x68,  // paIN
         //[[[end]]]
     };
 

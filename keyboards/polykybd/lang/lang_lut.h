@@ -219,6 +219,13 @@ enum lang_layer {
     LANG_SUID,
     LANG_GUIN,
     LANG_PAIN,
+    LANG_ASIN,
+    LANG_TIER,
+    LANG_TIET,
+    LANG_SDPK,
+    LANG_UGCN,
+    LANG_KSIN,
+    LANG_YIIL,
     //[[[end]]]
     NUM_LANG };
 

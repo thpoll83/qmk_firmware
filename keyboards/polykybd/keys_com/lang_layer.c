@@ -24,7 +24,7 @@
 // enum (= GET_LANG_LIST) order — matching the host's stable sort.
 
 static const uint8_t REGION_OFFSET[NUM_LANG_REGIONS + 1] = {
-    0, 29, 81, 101, 131, 166, 180,
+    0, 29, 81, 102, 134, 173, 187,
 };
 
 static const uint8_t REGION_LANGS[NUM_LANG] = {
@@ -42,27 +42,24 @@ static const uint8_t REGION_LANGS[NUM_LANG] = {
     143, 144,  22, 103,   2, 162,  41, 146,  10,  27,  25,  99, 147,  55,   5,  29,
     149,  30, 163,  34, 148,  19,  23, 150, 164,  16,   4,  17,  33,  12, 166, 167,
      21, 102,  28,  11,
-    // Middle East & Caucasus (20): ar-AE hy-AM az-AZ ar-BH ka-GE he-IL ar-IQ ku-IQ fa-IR ar-JO
-    //                              ar-KW ar-LB ar-OM ar-PS ar-QA ar-SA ar-SY tr-TR ku-TR ar-YE
-    104,  52,  54, 113,  51,  20,  73,  74,  35, 106, 109, 107, 110, 111, 112,   9,
-    105,   6, 168, 108,
-    // Africa (30): pt-AO fr-CD fr-CI fr-CM ar-DZ ar-EG am-ET en-GH sw-KE ar-LY ar-MA fr-MG
-    //              pt-MZ yo-NG en-NG ha-NG ig-NG rw-RW ar-SD fr-SN wo-SN so-SO ar-TN sw-TZ
-    //              en-UG en-ZA af-ZA zu-ZA xh-ZA en-ZM
-    127, 118, 119, 120, 114,  67,  69, 123,  68, 117,  72, 122, 128,  70,  71, 169,
-    170, 175, 115, 121, 174, 173, 116, 126, 124,  65,  66, 171, 172, 125,
-    // Asia (35): ps-AF bn-BD zh-CN zh-HK id-ID jv-ID su-ID hi-IN mr-IN bn-IN te-IN ta-IN en-IN
-    //            gu-IN pa-IN ja-JP ja-US ky-KG ko-KR kk-KZ en-LK mn-MN ms-MY ne-NP tl-PH en-PH
-    //            ur-PK en-PK en-SG th-TH tg-TJ tk-TM zh-TW uz-UZ vi-VN
-    // (ja-US sorts as JP, beside ja-JP: US names its OS keyboard layout, not
-    //  the place; LANG_HOME_COUNTRY on the host.)
-    156, 129,  18,  57,  53, 176, 177,  36,  37,  47,  48,  49, 130, 178, 179,   8,
-    160, 135,   7,  14, 134,  39,  75,  38,  63, 132,  40, 131, 133,  46, 136, 165,
-     50,  76,  56,
+    // Middle East & Caucasus (21): ar-AE hy-AM az-AZ ar-BH ka-GE he-IL yi-IL ar-IQ ku-IQ fa-IR
+    //                              ar-JO ar-KW ar-LB ar-OM ar-PS ar-QA ar-SA ar-SY tr-TR ku-TR
+    //                              ar-YE
+    104,  52,  54, 113,  51,  20, 186,  73,  74,  35, 106, 109, 107, 110, 111, 112,
+      9, 105,   6, 168, 108,
+    // Africa (32): pt-AO fr-CD fr-CI fr-CM ar-DZ ar-EG ti-ER am-ET ti-ET en-GH sw-KE ar-LY
+    //              ar-MA fr-MG pt-MZ yo-NG en-NG ha-NG ig-NG rw-RW ar-SD fr-SN wo-SN so-SO
+    //              ar-TN sw-TZ en-UG en-ZA af-ZA zu-ZA xh-ZA en-ZM
+    127, 118, 119, 120, 114,  67, 181,  69, 182, 123,  68, 117,  72, 122, 128,  70,
+     71, 169, 170, 175, 115, 121, 174, 173, 116, 126, 124,  65,  66, 171, 172, 125,
+    // Asia (39): ps-AF bn-BD zh-CN ug-CN zh-HK id-ID jv-ID su-ID hi-IN mr-IN bn-IN te-IN ta-IN
+    //            en-IN gu-IN pa-IN as-IN ks-IN ja-JP ja-US ky-KG ko-KR kk-KZ en-LK mn-MN ms-MY
+    //            ne-NP tl-PH en-PH ur-PK en-PK sd-PK en-SG th-TH tg-TJ tk-TM zh-TW uz-UZ vi-VN
+    156, 129,  18, 184,  57,  53, 176, 177,  36,  37,  47,  48,  49, 130, 178, 179,
+    180, 185,   8, 160, 135,   7,  14, 134,  39,  75,  38,  63, 132,  40, 131, 183,
+    133,  46, 136, 165,  50,  76,  56,
     // Oceania (14): en-AU fj-FJ en-FM en-GU fr-NC en-NZ mi-NZ ty-PF en-PG en-SB to-TO hw-US
     //               en-VU sm-WS
-    // (hw-US: geographic override — Hawaiian is Polynesian, despite the US
-    //  country code; mirrored by LANG_REGION_OVERRIDE on the host.)
      58,  62, 140, 137, 141,  59,  60,  80,  79, 138, 142,  64, 139,  61,
 };
 

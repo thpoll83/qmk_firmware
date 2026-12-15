@@ -348,7 +348,7 @@ enum my_keycodes {
     /*[[[cog
         cog.out(", ".join(f"KCL_{lang}" for lang in languages[160:]) + ",")
     ]]]*/
-    KCL_JAUS, KCL_SQAL, KCL_BRFR, KCL_ROMD, KCL_NBNO, KCL_TKTM, KCL_TTRU, KCL_BARU, KCL_KUTR, KCL_HANG, KCL_IGNG, KCL_ZUZA, KCL_XHZA, KCL_SOSO, KCL_WOSN, KCL_RWRW, KCL_JVID, KCL_SUID, KCL_GUIN, KCL_PAIN,
+    KCL_JAUS, KCL_SQAL, KCL_BRFR, KCL_ROMD, KCL_NBNO, KCL_TKTM, KCL_TTRU, KCL_BARU, KCL_KUTR, KCL_HANG, KCL_IGNG, KCL_ZUZA, KCL_XHZA, KCL_SOSO, KCL_WOSN, KCL_RWRW, KCL_JVID, KCL_SUID, KCL_GUIN, KCL_PAIN, KCL_ASIN, KCL_TIER, KCL_TIET, KCL_SDPK, KCL_UGCN, KCL_KSIN, KCL_YIIL,
     //[[[end]]]
 };
 #define KCL_FROZEN_COUNT 160
@@ -357,7 +357,7 @@ enum my_keycodes {
     cog.outl(f"#define KCL_TAIL_LAST  KCL_{languages[-1]}")
 ]]]*/
 #define KCL_TAIL_FIRST KCL_JAUS
-#define KCL_TAIL_LAST  KCL_PAIN
+#define KCL_TAIL_LAST  KCL_YIIL
 //[[[end]]]
 // Pin the values a stored keymap carries, so a new language that lands in the
 // frozen block by mistake is a build error instead of a silent repoint.

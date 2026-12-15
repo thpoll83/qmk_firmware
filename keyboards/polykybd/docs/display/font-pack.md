@@ -295,9 +295,10 @@ flashes all stale bundles, `flash <id>` force-flashes one).
     `fonts/custom_flags.py` (`FLAGS`, today only `yi` for yi-IL). `gen-lang-fonts.sh`
     appends each drawn glyph after the emoji flags, so the emoji glyph indices do not
     move, and lists its id under `custom` in `lang_flags.json`. The host shows
-    `polyhost/res/flags/custom-<id>.png` for it in the language menu. To check a drawn
-    flag, `python fonts/custom_flags.py png <id> fonts/flag_fonts.h out.png 8` decodes
-    it from the header.
+    `polyhost/res/flags/custom-<id>.png` for it in the language menu. To preview a
+    drawing, run `python fonts/custom_flags.py png <id> fonts/flag_fonts.h out.png 8`
+    from `keyboards/polykybd`. It draws the flag again from the country flag in the
+    header; it does not read the glyph that `append` stored.
   - ⚠️ **These four are built `-Hauto` (grid-fitted) and sized with `-p` (pixels),
     and that is load-bearing — do not regenerate them with plain `-s`.** NotoSans
     ships as a variable font with **no hinting bytecode** (`maxSizeOfInstructions

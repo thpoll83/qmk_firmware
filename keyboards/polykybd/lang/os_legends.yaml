@@ -84,8 +84,9 @@ yo-NG:
 as-IN:
   linux:
     # xkb has no Assamese InScript layout; the host selects in(ben), Bengali InScript,
-    # which types র on J and ব on B where Windows Assamese types ৰ and ৱ.
-    KC_J: {base: "BENGALI_09B0", caps: "BENGALI_09B0"}
+    # which types র on J and ব on B where Windows Assamese types ৰ and ৱ, and ঢ় on
+    # Shift+J.
+    KC_J: {base: "BENGALI_09B0", shift: "\u09DD", caps: "BENGALI_09B0"}
     KC_B: {base: "BENGALI_09AC", caps: "BENGALI_09AC"}
 
 yi-IL:
@@ -94,3 +95,15 @@ yi-IL:
     # has only ײ on AltGr+H, which the workbook column (a he-IL clone) already shows.
     KC_Y: {altgr: "װ"}
     KC_G: {altgr: "ױ"}
+
+ug-CN:
+  linux:
+    # The host selects xkb cn(ug). Its letters match the Windows Uyghur layout, but
+    # six Shift legends differ: no لا on L and no » « on [ ], and — › ‹ instead of
+    # _ > < on - , . (xkeyboard-config 2.41).
+    KC_L: {shift: ""}
+    KC_MINUS: {shift: "—"}
+    KC_LBRC: {shift: ""}
+    KC_RBRC: {shift: ""}
+    KC_COMMA: {shift: "›"}
+    KC_DOT: {shift: "‹"}

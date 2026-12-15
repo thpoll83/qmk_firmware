@@ -121,7 +121,7 @@ new flags: AL MD TM SO RW).
 | `asia` bundle slot (Indic fonts) | 84,128 B | 131,072 B | 46 KB; Gujarati and Gurmukhi took 7 KB each with their marks |
 | `mideast` bundle slot | 41,428 B | 98,304 B | 55 KB |
 
-The flags font runs out first if more than 30 new languages need a new country flag;
+The flags font runs out first if more than 28 new languages need a new country flag;
 otherwise the keycode tail does. Any keycode appended after the tail later shares the
 same 0x7FA9..0x7FFF range.
 

@@ -161,10 +161,13 @@ def cldr_uncased(lang):
                              if k.split("+")[0] == pre and "ctrl" not in k
                              and not (pre == "altR" and "shift" in k)), {})
     shift, altgr = pick("shift"), pick("altR")
+    # A two-letter output the keycap can draw as one presentation-form glyph.
+    lig = {"\u0644\u0627": "\ufefb"}        # لا -> ARABIC_LAM_ALEF (Uyghur Shift+L)
+    fix = lambda v: lig.get(v, v)
     keys = {}
     for iso, b in maps["base"].items():
         for kc in ISO.get(iso, []):
-            keys[kc] = (b, shift.get(iso), altgr.get(iso))
+            keys[kc] = (fix(b), fix(shift.get(iso)), fix(altgr.get(iso)))
     return keys
 
 

@@ -2354,7 +2354,7 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  ti-ER    */  ETHIOPIC_1208,                NULL,                         ETHIOPIC_1208,                NULL,
     /*  ti-ET    */  ETHIOPIC_1208,                NULL,                         ETHIOPIC_1208,                NULL,
     /*  sd-PK    */  ARABIC_LAM,                   U":",                         ARABIC_LAM,                   NULL,
-    /*  ug-CN    */  ARABIC_LAM,                   NULL,                         ARABIC_LAM,                   NULL,
+    /*  ug-CN    */  ARABIC_LAM,                   ARABIC_LAM_ALEF,              ARABIC_LAM,                   NULL,
     /*  ks-IN    */  ARABIC_FARSI_YEH,             ARABIC_YEH,                   ARABIC_FARSI_YEH,             NULL,
     /*  yi-IL    */  HEBREW_KAF_FINAL,             NULL,                         NULL,                         NULL
     },
@@ -13669,7 +13669,14 @@ static const os_legend_t os_legends[] = {
     {LANG_ASIN, OS_LEGEND_LINUX, 1, VAR_SMALL, BENGALI_09AC},  /* KC_B */
     {LANG_ASIN, OS_LEGEND_LINUX, 1, VAR_CAPS, BENGALI_09AC},  /* KC_B */
     {LANG_ASIN, OS_LEGEND_LINUX, 9, VAR_SMALL, BENGALI_09B0},  /* KC_J */
+    {LANG_ASIN, OS_LEGEND_LINUX, 9, VAR_SHIFT, U"\U000009DD"},  /* KC_J */
     {LANG_ASIN, OS_LEGEND_LINUX, 9, VAR_CAPS, BENGALI_09B0},  /* KC_J */
+    {LANG_UGCN, OS_LEGEND_LINUX, 11, VAR_SHIFT, NULL},  /* KC_L */
+    {LANG_UGCN, OS_LEGEND_LINUX, 41, VAR_SHIFT, U"\U00002014"},  /* KC_MINUS */
+    {LANG_UGCN, OS_LEGEND_LINUX, 43, VAR_SHIFT, NULL},  /* KC_LBRC */
+    {LANG_UGCN, OS_LEGEND_LINUX, 44, VAR_SHIFT, NULL},  /* KC_RBRC */
+    {LANG_UGCN, OS_LEGEND_LINUX, 50, VAR_SHIFT, U"\U0000203A"},  /* KC_COMMA */
+    {LANG_UGCN, OS_LEGEND_LINUX, 51, VAR_SHIFT, U"\U00002039"},  /* KC_DOT */
     {LANG_YIIL, OS_LEGEND_LINUX, 6, VAR_ALTGR, U"\U000005F1"},  /* KC_G */
     {LANG_YIIL, OS_LEGEND_LINUX, 24, VAR_ALTGR, U"\U000005F0"},  /* KC_Y */
 };

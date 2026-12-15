@@ -12883,19 +12883,27 @@ typedef struct {
 
     def _os_cell(text):
         # The same cell syntax as lang_lut.xlsx (make_key), plus plain Unicode text.
-        # \U with 8 digits: a \x escape would run into a following hex-digit letter.
         if text == "":
             return "NULL"
-        _tokens = text.split()
-        if text.startswith('U"') or all(t in named_glyphs or t[:2] in ('u"', 'U"') for t in _tokens):
-            return text
+        # C as written only when the whole value is glyph names and u"..."/U"..."
+        # literals separated by spaces, and every name is in named_glyphs.
+        _expr = r'(?:[uU]"(?:[^"\\\n]|\\.)*"|[A-Za-z_]\w*)'
+        if re.fullmatch(rf"\s*{_expr}(?:\s+{_expr})*\s*", text):
+            _names = re.findall(r'[uU]"(?:[^"\\\n]|\\.)*"|([A-Za-z_]\w*)', text)
+            if all(n == "" or n in named_glyphs for n in _names):
+                # The firmware strings are 32-bit: a u"..." literal becomes U"...",
+                # as make_key does for the workbook.
+                return re.sub(r'(?<![\w"])u"', 'U"', text.strip())
         if re.fullmatch(r"[A-Z][A-Z0-9_]+", text):
             # A glyph name not in named_glyphs is a typo: it would draw its letters.
             raise AssertionError(f"os_legends.json: {text} is not a named glyph")
-        # C11 allows no \U for " \\ or a control character: those take ordinary escapes.
+        # A quote and a backslash get a backslash. C11 allows no universal character
+        # name below U+00A0, so control characters (C0, DEL, C1) get an octal escape:
+        # at most 3 digits, so a following digit stays text. \U has 8 digits for the
+        # same reason.
         body = "".join(c if 0x20 <= ord(c) < 0x7F and c not in '"\\' else
                        "\\" + c if c in '"\\' else
-                       f"\\{ord(c):03o}" if ord(c) < 0x20 else  # octal: at most 3 digits, so a following digit stays text
+                       f"\\{ord(c):03o}" if ord(c) < 0xA0 else
                        f"\\U{ord(c):08X}" for c in text)
         return f'U"{body}"'
 

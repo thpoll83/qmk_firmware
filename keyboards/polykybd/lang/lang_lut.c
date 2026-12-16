@@ -14604,7 +14604,8 @@ static const uint8_t shift_preview_redundant[NUM_LANG][7] = {
 // Legends the active OS types differently from the lang_plane column, from
 // lang/os_legends.yaml (sources: docs/lang/os-legends.md). An entry replaces one cell
 // while the keyboard runs on an OS in os_mask; a NULL glyph clears the cell. The
-// table is sorted by lang, so the lookup stops at the first entry past the language.
+// table is sorted by lang, and os_legend_start[] gives each language's first entry, so
+// the lookup scans only that language's entries.
 _Static_assert(POLY_OS_COUNT <= 8, "os_legend_t.os_mask holds one bit per enum poly_os value");
 #define OS_LEGEND_WINDOWS (1u << POLY_OS_WINDOWS)
 #define OS_LEGEND_MACOS   (1u << POLY_OS_MACOS)
@@ -14692,6 +14693,18 @@ typedef struct {
     for _l, _row, _v, _mask, _key, _var, _cell in _rows:
         _code = lang_dict[_l].replace("-", "").upper()
         cog.outl(f"    {{LANG_{_code}, {_mask}, {_row}, {_var}, {_cell}}},  /" + f"* {_key} *" + "/")
+    cog.outl("};")
+    # Where each language's entries start, so a lookup scans only its own entries.
+    # A scan from the table start cost a language late in the order the whole table
+    # (~1,360 entries, ~16 KB of flash) per cell, on every keycap drawn.
+    _start, _i = [], 0
+    for _l in range(len(lang_dict) + 1):
+        while _i < len(_rows) and _rows[_i][0] < _l:
+            _i += 1
+        _start.append(_i)
+    cog.outl("static const uint16_t os_legend_start[NUM_LANG + 1] = {")
+    for _k in range(0, len(_start), 16):
+        cog.outl("    " + ", ".join(str(_v) for _v in _start[_k:_k + 16]) + ",")
     cog.outl("};")
     cog.msg(f"OS legend overrides: {len(_rows)}")
 ]]]*/
@@ -15661,6 +15674,21 @@ static const os_legend_t os_legends[] = {
     {LANG_SEFI, OS_LEGEND_LINUX, 49, VAR_CAPS, U"|"},  /* KC_GRAVE */
     {LANG_SEFI, OS_LEGEND_LINUX, 49, VAR_ALTGR, U"`"},  /* KC_GRAVE */
 };
+static const uint16_t os_legend_start[NUM_LANG + 1] = {
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 34, 34, 34, 34, 34, 34, 34, 34, 34,
+    34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34,
+    34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34,
+    34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34,
+    34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34,
+    34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34,
+    34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 54, 90, 90, 90, 90, 90,
+    90, 90, 90, 90, 90, 95, 95, 95, 95, 101, 101, 103, 112, 121, 138, 314,
+    482, 570, 702, 898, 910, 942, 942, 942, 942, 950, 957, 964,
+};
 //[[[end]]]
 
 // The OS override for one built-in cell: true and *glyph set when one applies.
@@ -15668,10 +15696,9 @@ static bool os_legend(uint8_t used_lang, uint16_t index, uint8_t variant, const 
     const uint8_t os = get_local_state()->active_os & POLY_OS_VALUE_MASK;
     if (os >= 8) return false;
     const uint8_t bit = (uint8_t)(1u << os);
-    for (uint16_t i = 0; i < sizeof(os_legends) / sizeof(os_legends[0]); i++) {
+    for (uint16_t i = os_legend_start[used_lang]; i < os_legend_start[used_lang + 1]; i++) {
         const os_legend_t* e = &os_legends[i];
-        if (e->lang > used_lang) break;
-        if (e->lang == used_lang && e->index == index && e->variant == variant && (e->os_mask & bit)) {
+        if (e->index == index && e->variant == variant && (e->os_mask & bit)) {
             *glyph = e->glyph;
             return true;
         }

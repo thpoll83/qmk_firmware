@@ -55,10 +55,10 @@ static bool take(screen_fx_req_t *out) {
 #define FX_KEYS          DISP_SLOTS_PER_HALF
 #define FX_MARGIN        12     // px outside the keys where a particle still counts as on the board
 #define Q(px)            ((int16_t)((px) * 4))   // px to quarter pixels
-// Per-key mode: one key cell, the panel plus 4 px on each side, so a sprite has left
-// the panel before it wraps around and comes back on the other side.
-#define FX_CELL_W        (SCREEN_WIDTH + 8)
-#define FX_CELL_H        (SCREEN_HEIGHT + 8)
+// Per-key mode: one key cell, the panel plus half the largest sprite on each side (4 px,
+// 8 px at 2x, 16 px at 4x), so a sprite has left the panel before it wraps around.
+#define FX_CELL_W        ((int16_t)(SCREEN_WIDTH + 2 * s_half))
+#define FX_CELL_H        ((int16_t)(SCREEN_HEIGHT + 2 * s_half))
 
 _Static_assert(FX_KEYS <= 64, "the dirty-key masks are 64 bits");
 
@@ -78,6 +78,8 @@ static uint32_t        s_rng = 0x6D2B79F5u;
 static int16_t         s_x0, s_x1, s_h;   // this half's extent in board pixels
 static uint64_t        s_shown;           // keys that show a particle now
 static uint64_t        s_todo;            // keys still to repaint
+static int16_t         s_half = 4;        // half the largest sprite, px (8 at 2x, 16 at 4x)
+static uint16_t        s_epx[SCREEN_FX_MAX_SPRITES][16];   // EPX 2x of the scaled sprites
 
 static uint32_t rnd(void) {   // xorshift32
     s_rng ^= s_rng << 13;
@@ -203,30 +205,54 @@ static void key_pos(const particle_t *p, uint8_t i, uint8_t n, int16_t *kx, int1
     const uint16_t h = (uint16_t)((uint16_t)(i * 131u + n * 37u + 11u) * 40503u);
     int16_t bx, by;
     board_pos(p, &bx, &by);
-    *kx = (int16_t)(wrap((int16_t)(bx + (int16_t)(h % FX_CELL_W)), FX_CELL_W) - 4);
-    *ky = (int16_t)(wrap((int16_t)(by + (int16_t)((h >> 7) % FX_CELL_H)), FX_CELL_H) - 4);
+    *kx = (int16_t)(wrap((int16_t)(bx + (int16_t)(h % FX_CELL_W)), FX_CELL_W) - s_half);
+    *ky = (int16_t)(wrap((int16_t)(by + (int16_t)((h >> 7) % FX_CELL_H)), FX_CELL_H) - s_half);
 }
 
-// The 8x8 sprite centred on (kx, ky) touches the panel.
+// A sprite centred on (kx, ky), as large as the largest one, touches the panel.
 static bool on_key(int16_t kx, int16_t ky) {
-    return kx >= -5 && kx < SCREEN_WIDTH + 5 && ky >= -5 && ky < SCREEN_HEIGHT + 5;
+    const int16_t m = (int16_t)(s_half + 1);
+    return kx >= -m && kx < SCREEN_WIDTH + m && ky >= -m && ky < SCREEN_HEIGHT + m;
 }
 
 // Keycap coordinates; the buffer's window starts at BUFFER_X. Clipped by kdisp_*.
-static void halo(int16_t x, int16_t y) { kdisp_clear_rect((int8_t)(BUFFER_X + x - 1), (int8_t)(y - 1), 3, 3); }
-static void ink(int16_t x, int16_t y)  { kdisp_fill_rect((int8_t)(BUFFER_X + x), (int8_t)y, 1, 1); }
+// One sprite pixel at key pixel (x, y), `sc` px square. A block off the panel is skipped
+// before it reaches kdisp: BUFFER_X + x is an int8_t, and a 4x sprite at the right edge
+// would wrap it.
+static bool off_panel(int16_t x, int16_t y, int8_t sc) {
+    return x + sc < -1 || x > SCREEN_WIDTH || y + sc < -1 || y > SCREEN_HEIGHT;
+}
+static void halo(int16_t x, int16_t y, int8_t sc) {
+    if (off_panel(x, y, sc)) return;
+    kdisp_clear_rect((int8_t)(BUFFER_X + x - 1), (int8_t)(y - 1), (int8_t)(sc + 2), (int8_t)(sc + 2));
+}
+static void ink(int16_t x, int16_t y, int8_t sc) {
+    if (off_panel(x, y, sc)) return;
+    kdisp_fill_rect((int8_t)(BUFFER_X + x), (int8_t)y, sc, sc);
+}
 
-static void draw_sprite(int16_t cx, int16_t cy, const uint8_t rows[8]) {
-    const int16_t x0 = (int16_t)(cx - 4), y0 = (int16_t)(cy - 4);
+// Pixel (c, r) of sprite `s` in its source bitmap: 8x8, or 16x16 for an EPX sprite.
+static bool lit(uint8_t s, bool epx, uint8_t c, uint8_t r) {
+    return epx ? (s_epx[s][r] & (0x8000u >> c)) != 0 : (s_req.sprites[s][r] & (0x80u >> c)) != 0;
+}
+
+// Sprite `s` centred on (cx, cy): 8x8 px, or 16x16 / 32x32 px when it is scaled.
+static void draw_sprite(int16_t cx, int16_t cy, uint8_t s) {
+    const bool    big  = (s_req.flags & SCREEN_FX_FLAG_DOUBLE(s)) != 0;
+    const bool    epx  = big && (s_req.flags & SCREEN_FX_FLAG_EPX);
+    const int8_t  size = (int8_t)(big ? ((s_req.flags & SCREEN_FX_FLAG_QUAD) ? 32 : 16) : 8);
+    const uint8_t n    = epx ? 16u : 8u;           // source pixels per row
+    const int8_t  sc   = (int8_t)(size / n);       // screen pixels per source pixel
+    const int16_t x0 = (int16_t)(cx - size / 2), y0 = (int16_t)(cy - size / 2);
     // Black first, then the ink: a halo drawn after the ink would cut the sprite.
     if (s_req.flags & SCREEN_FX_FLAG_HALO) {
-        for (uint8_t r = 0; r < 8u; ++r)
-            for (uint8_t c = 0; c < 8u; ++c)
-                if (rows[r] & (0x80u >> c)) halo((int16_t)(x0 + c), (int16_t)(y0 + r));
+        for (uint8_t r = 0; r < n; ++r)
+            for (uint8_t c = 0; c < n; ++c)
+                if (lit(s, epx, c, r)) halo((int16_t)(x0 + c * sc), (int16_t)(y0 + r * sc), sc);
     }
-    for (uint8_t r = 0; r < 8u; ++r)
-        for (uint8_t c = 0; c < 8u; ++c)
-            if (rows[r] & (0x80u >> c)) ink((int16_t)(x0 + c), (int16_t)(y0 + r));
+    for (uint8_t r = 0; r < n; ++r)
+        for (uint8_t c = 0; c < n; ++c)
+            if (lit(s, epx, c, r)) ink((int16_t)(x0 + c * sc), (int16_t)(y0 + r * sc), sc);
 }
 
 // Which keys show a particle, with the particles where they are now.
@@ -254,27 +280,42 @@ static uint64_t keys_with_particles(void) {
     return mask;
 }
 
+// Someone else owns the keycaps (idle style, tutorial, firmware prompt, a ripple,
+// Mines, Doom): the effect pauses.
+static bool paused(void) {
+    const poly_sync_t *s = get_local_state();
+    return !poly_render_live() || tutorial_active() || s->fw_confirm || poly_focus_active() ||
+           mines_active() || s->doom_ctl;
+}
+
+// Every particle on key `i`, into the selected key's buffer. True when one was drawn.
+static bool draw_particles(uint8_t i) {
+    bool drawn = false;
+    const sa_geom_t g = startup_anim_key_geom(!is_left_side(), i);
+    for (uint8_t n = 0; n < s_req.count; ++n) {
+        int16_t bx, by, kx, ky;
+        if (hidden(&s_p[n])) continue;
+        if (per_key()) {
+            key_pos(&s_p[n], i, n, &kx, &ky);
+        } else {
+            board_pos(&s_p[n], &bx, &by);
+            to_key(bx, by, &g, &kx, &ky);
+        }
+        if (on_key(kx, ky)) {
+            draw_sprite(kx, ky, (uint8_t)(s_p[n].look & 3u));
+            drawn = true;
+        }
+    }
+    return drawn;
+}
+
 // Repaint key `i`: its own legend, then every particle on it (none once the effect ended).
 static void repaint(uint8_t i) {
-    const bool      right = !is_left_side();
-    const sa_geom_t g     = startup_anim_key_geom(right, i);
     poly_key_select(i);
     // False for a key that is not rendered (a tutorial or spotlight hides it): its
     // buffer is blank, and a sprite must not appear on it.
-    const bool shown = poly_key_repaint_begin(i, TUT_SLOT(right ? 1 : 0, i));
-    if (s_on && shown) {
-        for (uint8_t n = 0; n < s_req.count; ++n) {
-            int16_t bx, by, kx, ky;
-            if (hidden(&s_p[n])) continue;
-            if (per_key()) {
-                key_pos(&s_p[n], i, n, &kx, &ky);
-            } else {
-                board_pos(&s_p[n], &bx, &by);
-                to_key(bx, by, &g, &kx, &ky);
-            }
-            if (on_key(kx, ky)) draw_sprite(kx, ky, s_req.sprites[s_p[n].look & 3u]);
-        }
-    }
+    const bool shown = poly_key_repaint_begin(i, TUT_SLOT(!is_left_side() ? 1 : 0, i));
+    if (s_on && shown) (void)draw_particles(i);
     kdisp_send_window();
 }
 
@@ -320,6 +361,11 @@ static void stop(void) {
 static void start(const screen_fx_req_t *r) {
     const uint32_t now = timer_read32();
     s_req = *r;
+    s_half = !(s_req.flags & SCREEN_FX_FLAGS_DOUBLE) ? 4 : (s_req.flags & SCREEN_FX_FLAG_QUAD) ? 16 : 8;
+    if (s_req.flags & SCREEN_FX_FLAG_EPX) {   // once per start, not per draw
+        for (uint8_t n = 0; n < s_req.n_sprites; ++n)
+            if (s_req.flags & SCREEN_FX_FLAG_DOUBLE(n)) screen_fx_epx2(s_req.sprites[n], s_epx[n]);
+    }
     s_rng ^= now ^ (is_left_side() ? 0x9E3779B9u : 0x85EBCA6Bu);
     extent();
     if (is_burst()) {
@@ -337,21 +383,32 @@ static void start(const screen_fx_req_t *r) {
     s_next = now;
 }
 
-void screen_fx_tick(void) {
+// A new request (a start, or a stop) takes effect.
+static void apply_pending(void) {
     screen_fx_req_t r;
     if (take(&r)) {
         if (r.op == SCREEN_FX_OP_START && screen_fx_valid(&r)) start(&r);
         else stop();
     }
+}
+
+void screen_fx_overlay(uint8_t disp_idx) {
+    // A stop that arrived since the last tick counts already: a flash sends one just
+    // before the full redraw that has to show the plain legends.
+    apply_pending();
+    if (!s_on || disp_idx >= FX_KEYS || paused()) return;
+    // Recorded, so a stop before the next frame also wipes this key (a key a spotlight
+    // revealed between two frames is not in s_shown yet).
+    if (draw_particles(disp_idx)) s_shown |= (uint64_t)1u << disp_idx;
+}
+
+void screen_fx_tick(void) {
+    apply_pending();
     if (s_on && (int32_t)(timer_read32() - s_end) >= 0) stop();
     if (!s_on && s_todo == 0u) return;
-    // Someone else owns the keycaps (idle style, tutorial, firmware prompt, a ripple,
-    // Mines, Doom): pause. Keep the record of the keys with a particle: a ripple repaints
-    // only the keys within its radius, so the others are repainted when the effect may
-    // draw again.
-    const poly_sync_t *s = get_local_state();
-    if (!poly_render_live() || tutorial_active() || s->fw_confirm || poly_focus_active() ||
-        mines_active() || s->doom_ctl) {
+    // Paused: keep the record of the keys with a particle. A ripple repaints only the
+    // keys within its radius, so the others are repainted when the effect may draw again.
+    if (paused()) {
         s_todo |= s_shown;
         return;
     }
@@ -377,13 +434,49 @@ void screen_fx_tick(void) {
 
 static bool can_start(void) { return true; }
 
+// Repaint every key still showing a particle, now (the effect is stopped).
+static void wipe_all(void) {
+    for (uint8_t i = 0; i < FX_KEYS && s_todo != 0u; ++i) {
+        const uint64_t bit = (uint64_t)1u << i;
+        if (!(s_todo & bit)) continue;
+        s_todo &= ~bit;
+        repaint(i);
+    }
+    s_shown = 0;
+}
+
+void screen_fx_flash_tick(void) {
+    // A start or stop recorded meanwhile, then this half's own stop: the flash halts the
+    // normal tick, so a running effect would freeze. This also covers a half that missed
+    // the master's stop, or took it after its last redraw.
+    apply_pending();
+    stop();
+    // One key per pass: the flash needs the split link, and display work delays it.
+    for (uint8_t i = 0; i < FX_KEYS && s_todo != 0u; ++i) {
+        const uint64_t bit = (uint64_t)1u << i;
+        if (!(s_todo & bit)) continue;
+        s_todo &= ~bit;
+        repaint(i);
+        break;
+    }
+    if (s_todo == 0u) s_shown = 0;
+}
+
 #else
+
+void screen_fx_overlay(uint8_t disp_idx) { (void)disp_idx; }
 
 void screen_fx_tick(void) {
     screen_fx_req_t r;
     (void)take(&r);   // nothing to draw on this variant
 }
 static bool can_start(void) { return false; }   // no board geometry on this variant
+static void stop(void) {}       // nothing runs on this variant
+static void wipe_all(void) {}
+void screen_fx_flash_tick(void) {
+    screen_fx_req_t r;
+    (void)take(&r);
+}
 
 #endif
 
@@ -421,6 +514,23 @@ void screen_fx_hid(uint8_t *data, uint8_t length) {
     }
     if (ok) record(&r);
     reply(data, length, ok);
+}
+
+void screen_fx_stop_for_flash(void) {
+    screen_fx_req_t off;
+    memset(&off, 0, sizeof off);
+    off.op = SCREEN_FX_OP_STOP;
+    // Also when nothing runs here: a start can still be pending on either half. The
+    // other half first; it also stops itself once its staging runs
+    // (screen_fx_flash_tick()), so a lost stop costs nothing.
+    if (is_transport_connected()) (void)send_to_bridge(USER_SYNC_FX_DATA, &off, sizeof off, 3);
+    // This half: take the stop (it replaces a pending start) and clear the keys now,
+    // not through the legend redraw, which can be deferred or split over two passes.
+    record(&off);
+    screen_fx_req_t r;
+    (void)take(&r);   // consumes a pending start; stop() below holds either way
+    stop();
+    wipe_all();
 }
 
 void user_sync_fx_data_handler(uint8_t in_len, const void *in_data, uint8_t out_len, void *out_data) {

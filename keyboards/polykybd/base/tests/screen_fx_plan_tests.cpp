@@ -91,7 +91,7 @@ TEST(ScreenFxPlan, LimitsAtTheirBoundaries) {
         {7, 16, 17},                            // jitter
         {8, 4, 5},                              // drift
         {9, 4, 3}, {9, 64, 65},                 // period, with drift on
-        {12, 1, 4}, {12, 1, 0x81},              // flags (2 = per key, its own test)
+        {12, 1, 4}, {12, 0x11, 0x21},           // flags (2 per key, 0x10.. double: own tests)
         {13, 4, 5},                             // gravity
         {14, 1, 0},                             // secs low byte (high byte 0)
         {16, 100, 99},                          // frame_ms low byte (high byte 0)
@@ -143,6 +143,67 @@ TEST(ScreenFxPlan, PerKeyNeedsSpawnAnywhere) {
         e[12] = SCREEN_FX_FLAG_PER_KEY;
         EXPECT_FALSE(parse(e)) << "spawn " << int(c.spawn);
     }
+}
+
+TEST(ScreenFxPlan, DoubleSizeOnlyForSpritesTheRequestHas) {
+    auto d = snow();   // one sprite
+    d[12] = SCREEN_FX_FLAG_HALO | SCREEN_FX_FLAG_DOUBLE(0);
+    screen_fx_req_t r;
+    ASSERT_TRUE(parse(d, &r));
+    EXPECT_EQ(r.flags, 0x11);
+    d[12] = SCREEN_FX_FLAG_DOUBLE(1);   // sprite 1 does not exist
+    EXPECT_FALSE(parse(d));
+    d[4]  = 4;                          // four sprites: every double bit is allowed
+    d[12] = SCREEN_FX_FLAGS_DOUBLE | SCREEN_FX_FLAG_HALO;
+    EXPECT_TRUE(parse(d));
+    d[4]  = 3;
+    EXPECT_FALSE(parse(d));             // bit 7 is sprite 3
+    d[12] = (uint8_t)(SCREEN_FX_FLAG_DOUBLE(0) | SCREEN_FX_FLAG_DOUBLE(2));
+    EXPECT_TRUE(parse(d));
+}
+
+TEST(ScreenFxPlan, FourTimesAndEpxNeedAScaledSprite) {
+    auto d = snow();
+    const uint8_t flags[] = {SCREEN_FX_FLAG_QUAD, SCREEN_FX_FLAG_EPX,
+                             SCREEN_FX_FLAG_QUAD | SCREEN_FX_FLAG_EPX};
+    for (uint8_t f : flags) {
+        d[12] = f;
+        EXPECT_FALSE(parse(d)) << int(f);
+        d[12] = (uint8_t)(f | SCREEN_FX_FLAG_DOUBLE(0));
+        EXPECT_TRUE(parse(d)) << int(f);
+    }
+}
+
+TEST(ScreenFxPlan, EpxDoublesALonePixel) {
+    const uint8_t in[8] = {0, 0, 0, 0x10, 0, 0, 0, 0};   // (3, 3)
+    uint16_t out[16];
+    screen_fx_epx2(in, out);
+    for (int y = 0; y < 16; ++y) {
+        EXPECT_EQ(out[y], (y == 6 || y == 7) ? 0x0300 : 0) << "row " << y;
+    }
+}
+
+TEST(ScreenFxPlan, EpxRoundsAnInnerCorner) {
+    // X .      XX ..       XX ..
+    // X X  ->  XX ..  EPX: XX X.   (the dark corner pixel takes its two lit neighbours'
+    //          XX XX       XX XX    colour on the shared side)
+    //          XX XX       XX XX
+    const uint8_t in[8] = {0x80, 0xC0, 0, 0, 0, 0, 0, 0};
+    uint16_t out[16];
+    screen_fx_epx2(in, out);
+    EXPECT_EQ(out[0], 0xC000);
+    EXPECT_EQ(out[1], 0xE000);
+    EXPECT_EQ(out[2], 0xF000);
+    EXPECT_EQ(out[3], 0xF000);
+    for (int y = 4; y < 16; ++y) EXPECT_EQ(out[y], 0) << "row " << y;
+}
+
+TEST(ScreenFxPlan, EpxKeepsAFullBlock) {
+    uint8_t in[8];
+    for (auto &r : in) r = 0xFF;
+    uint16_t out[16];
+    screen_fx_epx2(in, out);
+    for (int y = 0; y < 16; ++y) EXPECT_EQ(out[y], 0xFFFF) << "row " << y;
 }
 
 TEST(ScreenFxPlan, PeriodIsFreeWithoutDrift) {

@@ -70,7 +70,8 @@ The master checks the report and sends the same 52-byte request to the other hal
 its own split transaction, `USER_SYNC_FX_DATA`, before it starts anything. When the
 other half is connected and does not acknowledge, the master does not start and the host
 gets a NACK. A lost reply does not prove that the other half refused, so the master then
-sends it a stop as well. If that stop also gets no answer, the other half can run the
+sends it a stop as well, unless the other half answered with a refusal (it recorded
+nothing and keeps any effect it runs). If that stop also gets no answer, the other half can run the
 effect alone until its time ends. Each half runs its own particles and its own timer, so nothing is sent per
 frame. The receive handler only records the request (a sequence lock); the main loop's
 `screen_fx_tick()` starts it.

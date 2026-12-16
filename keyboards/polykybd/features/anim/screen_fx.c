@@ -402,11 +402,14 @@ void screen_fx_hid(uint8_t *data, uint8_t length) {
     if (ok && is_transport_connected()) {
         // The other half gets the same request, or this half does not start it. A lost
         // reply does not prove the other half refused: it may have recorded the start.
-        // So after a failed start, send it a stop as well (best effort).
-        ok = sync_succeeded(send_to_bridge(USER_SYNC_FX_DATA, &r, sizeof r, 10));
+        // So after a failed start, send it a stop as well (best effort). Not after a
+        // refusal: that half recorded nothing, and a stop would end the effect it is
+        // still running (an older v42 half refuses count > 24 and per key).
+        const uint8_t ack = send_to_bridge(USER_SYNC_FX_DATA, &r, sizeof r, 10);
+        ok = sync_succeeded(ack);
         if (!ok) {
             uprintf("fx: the other half did not confirm the request\n");
-            if (r.op == SCREEN_FX_OP_START) {
+            if (r.op == SCREEN_FX_OP_START && ack != SYNC_NACK_REFUSED) {
                 screen_fx_req_t off;
                 memset(&off, 0, sizeof off);
                 off.op = SCREEN_FX_OP_STOP;

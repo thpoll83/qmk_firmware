@@ -23,7 +23,7 @@ sprites and the motion in one report; snow, rain and stars are host presets
 | `spawn` | top, bottom, left, right, anywhere, burst | where a particle enters; an edge needs a speed onto the board (a top spawn may use gravity instead) |
 | `gravity` | 0..4 | quarter pixels per frame added to every particle's `vy` each frame; a bottom spawn with gravity starts 8 px below the board and needs `vy`² ≥ 384 × `gravity` (a rise of 48 px) |
 | `life` | 0..255 frames | a particle respawns after this many frames; 0 = when it leaves the board |
-| `flags` | bit 0 halo, bit 1 per key, bits 4..7 double size | halo: a black ring around each sprite pixel, so it shows over a legend; per key: see below; bit 4 + n draws sprite n at double size (each pixel 2x2, 16x16 px), only for a sprite the request has |
+| `flags` | bit 0 halo, bit 1 per key, bit 2 4x, bit 3 EPX, bits 4..7 scaled sprites | halo: a black ring around each sprite pixel, so it shows over a legend; per key: see below; bit 4 + n scales sprite n (only a sprite the request has), 2x or with bit 2 4x; bit 3 smooths the scaled sprites with EPX; bits 2 and 3 need a scaled sprite |
 | `frame_ms` | 100..1000 | time between frames |
 | `secs` | 1..300 | the run ends by itself after this |
 
@@ -45,10 +45,18 @@ and particle numbers, so neighbouring keys do not show the same picture. Positio
 key pixels, so on a rotated thumb key the motion follows the keycap. A sprite does not
 cross from one key into the next. `life` places a particle anew in the cell.
 
-A **double-size** sprite (flags bit 4 + n for sprite n) draws each pixel as a 2x2 block,
-so an 8x8 sprite covers 16x16 px; its halo is 4x4 per pixel. Small and large sprites can
-be mixed in one effect, for example near and far snowflakes. With any double-size
-sprite, a per-key cell grows to the panel plus 8 px on each side.
+A **scaled** sprite (flags bit 4 + n for sprite n) covers 16x16 px, or 32x32 px with
+bit 2 (4x). All scaled sprites of one effect have the same size; small and scaled sprites
+can be mixed, for example near and far snowflakes. The halo is one pixel around each
+block. With any scaled sprite, a per-key cell grows to the panel plus half the scaled
+size on each side (8 or 16 px).
+
+Bit 3 scales with **EPX** (Scale2x) instead of plain pixel doubling: a dark pixel between
+two lit neighbours on one corner takes their colour on that side, so diagonal edges step
+by half a source pixel. A neighbour outside the sprite repeats the edge pixel. At 4x the
+EPX 2x picture is doubled. `start()` computes the EPX picture of each scaled sprite once
+(`screen_fx_epx2()` in `base/screen_fx_plan.c`) into a 128-byte table (4 sprites x 16 rows
+x 2 bytes), so a frame only reads it.
 
 ## Drawing
 
@@ -96,8 +104,9 @@ again. A half that reboots during a run shows no effect for the rest of that run
 
 ## RAM
 
-525 bytes per half in `screen_fx.o` (measured on split72): 48 particles of 8 bytes (384), the
-running request and the pending request (52 bytes each), and the masks and timers. The
+655 bytes per half in `screen_fx.o` (measured on split72): 48 particles of 8 bytes (384), the
+EPX table (128), the running request and the pending request (52 bytes each), and the
+masks and timers. The
 first version, with 24 particles, grew the whole image by 352 bytes of RAM, which
 includes the new split transaction; 48 particles add 192 more. Per-key mode uses no RAM:
 each key's offsets are computed when drawn.

@@ -160,10 +160,50 @@ TEST(ScreenFxPlan, DoubleSizeOnlyForSpritesTheRequestHas) {
     EXPECT_FALSE(parse(d));             // bit 7 is sprite 3
     d[12] = (uint8_t)(SCREEN_FX_FLAG_DOUBLE(0) | SCREEN_FX_FLAG_DOUBLE(2));
     EXPECT_TRUE(parse(d));
-    d[12] = 0x04;                       // bits 2 and 3 stay unknown
-    EXPECT_FALSE(parse(d));
-    d[12] = 0x08;
-    EXPECT_FALSE(parse(d));
+}
+
+TEST(ScreenFxPlan, FourTimesAndEpxNeedAScaledSprite) {
+    auto d = snow();
+    const uint8_t flags[] = {SCREEN_FX_FLAG_QUAD, SCREEN_FX_FLAG_EPX,
+                             SCREEN_FX_FLAG_QUAD | SCREEN_FX_FLAG_EPX};
+    for (uint8_t f : flags) {
+        d[12] = f;
+        EXPECT_FALSE(parse(d)) << int(f);
+        d[12] = (uint8_t)(f | SCREEN_FX_FLAG_DOUBLE(0));
+        EXPECT_TRUE(parse(d)) << int(f);
+    }
+}
+
+TEST(ScreenFxPlan, EpxDoublesALonePixel) {
+    const uint8_t in[8] = {0, 0, 0, 0x10, 0, 0, 0, 0};   // (3, 3)
+    uint16_t out[16];
+    screen_fx_epx2(in, out);
+    for (int y = 0; y < 16; ++y) {
+        EXPECT_EQ(out[y], (y == 6 || y == 7) ? 0x0300 : 0) << "row " << y;
+    }
+}
+
+TEST(ScreenFxPlan, EpxRoundsAnInnerCorner) {
+    // X .      XX ..       XX ..
+    // X X  ->  XX ..  EPX: XX X.   (the dark corner pixel takes its two lit neighbours'
+    //          XX XX       XX XX    colour on the shared side)
+    //          XX XX       XX XX
+    const uint8_t in[8] = {0x80, 0xC0, 0, 0, 0, 0, 0, 0};
+    uint16_t out[16];
+    screen_fx_epx2(in, out);
+    EXPECT_EQ(out[0], 0xC000);
+    EXPECT_EQ(out[1], 0xE000);
+    EXPECT_EQ(out[2], 0xF000);
+    EXPECT_EQ(out[3], 0xF000);
+    for (int y = 4; y < 16; ++y) EXPECT_EQ(out[y], 0) << "row " << y;
+}
+
+TEST(ScreenFxPlan, EpxKeepsAFullBlock) {
+    uint8_t in[8];
+    for (auto &r : in) r = 0xFF;
+    uint16_t out[16];
+    screen_fx_epx2(in, out);
+    for (int y = 0; y < 16; ++y) EXPECT_EQ(out[y], 0xFFFF) << "row " << y;
 }
 
 TEST(ScreenFxPlan, PeriodIsFreeWithoutDrift) {

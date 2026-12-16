@@ -48,11 +48,17 @@ enum screen_fx_spawn {
 // are key pixels, so the speeds point the same way on a rotated thumb key. Needs spawn
 // ANYWHERE: there is no board edge to enter from.
 #define SCREEN_FX_FLAG_PER_KEY 0x02u
-// Bits 4..7: sprite 0..3 is drawn at double size, each pixel as 2x2 (16x16 px). Only
-// for a sprite the request has (n_sprites).
+// Bit 2: the scaled sprites (bits 4..7) are 4x (32x32 px) instead of 2x.
+// Bit 3: the scaled sprites use EPX instead of plain pixel doubling: diagonal edges get
+// steps of half the size. At 4x the EPX 2x picture is doubled. Bits 2 and 3 need at
+// least one scaled sprite.
+#define SCREEN_FX_FLAG_QUAD    0x04u
+#define SCREEN_FX_FLAG_EPX     0x08u
+// Bits 4..7: sprite 0..3 is scaled (2x, 16x16 px; 4x with bit 2). Only for a sprite the
+// request has (n_sprites).
 #define SCREEN_FX_FLAG_DOUBLE(n) ((uint8_t)(0x10u << (n)))
 #define SCREEN_FX_FLAGS_DOUBLE   0xF0u
-#define SCREEN_FX_FLAGS_KNOWN    (SCREEN_FX_FLAG_HALO | SCREEN_FX_FLAG_PER_KEY | SCREEN_FX_FLAGS_DOUBLE)
+#define SCREEN_FX_FLAGS_KNOWN    0xFFu
 
 // The request, as cmd 52 carries it from byte [2] on (after the 4 CRC bytes here) and
 // as USER_SYNC_FX_DATA sends it to the other half. Little-endian, padding-free.
@@ -84,6 +90,10 @@ bool screen_fx_parse(const uint8_t *data, uint8_t length, screen_fx_req_t *out);
 
 // The same checks on a request that came another way (the split transaction).
 bool screen_fx_valid(const screen_fx_req_t *r);
+
+// EPX (Scale2x): an 8x8 sprite (bit 7 = left pixel) to 16x16, bit 15 = left pixel. A
+// neighbour outside the sprite repeats the edge pixel.
+void screen_fx_epx2(const uint8_t in[8], uint16_t out[16]);
 
 // Sideways wobble in px for a particle of `age` frames: a triangle wave from -drift to
 // +drift over `period` frames. 0 when drift is 0.

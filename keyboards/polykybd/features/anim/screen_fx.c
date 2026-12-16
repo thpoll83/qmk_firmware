@@ -55,8 +55,8 @@ static bool take(screen_fx_req_t *out) {
 #define FX_KEYS          DISP_SLOTS_PER_HALF
 #define FX_MARGIN        12     // px outside the keys where a particle still counts as on the board
 #define Q(px)            ((int16_t)((px) * 4))   // px to quarter pixels
-// Per-key mode: one key cell, the panel plus half a sprite on each side (4 px, 8 px with
-// a double-size sprite), so a sprite has left the panel before it wraps around.
+// Per-key mode: one key cell, the panel plus half the largest sprite on each side (4 px,
+// 8 px at 2x, 16 px at 4x), so a sprite has left the panel before it wraps around.
 #define FX_CELL_W        ((int16_t)(SCREEN_WIDTH + 2 * s_half))
 #define FX_CELL_H        ((int16_t)(SCREEN_HEIGHT + 2 * s_half))
 
@@ -78,7 +78,8 @@ static uint32_t        s_rng = 0x6D2B79F5u;
 static int16_t         s_x0, s_x1, s_h;   // this half's extent in board pixels
 static uint64_t        s_shown;           // keys that show a particle now
 static uint64_t        s_todo;            // keys still to repaint
-static int16_t         s_half = 4;        // half the largest sprite, px (8 with a double one)
+static int16_t         s_half = 4;        // half the largest sprite, px (8 at 2x, 16 at 4x)
+static uint16_t        s_epx[SCREEN_FX_MAX_SPRITES][16];   // EPX 2x of the scaled sprites
 
 static uint32_t rnd(void) {   // xorshift32
     s_rng ^= s_rng << 13;
@@ -215,26 +216,43 @@ static bool on_key(int16_t kx, int16_t ky) {
 }
 
 // Keycap coordinates; the buffer's window starts at BUFFER_X. Clipped by kdisp_*.
-// One sprite pixel at (x, y), `sc` px square (1, or 2 at double size).
+// One sprite pixel at key pixel (x, y), `sc` px square. A block off the panel is skipped
+// before it reaches kdisp: BUFFER_X + x is an int8_t, and a 4x sprite at the right edge
+// would wrap it.
+static bool off_panel(int16_t x, int16_t y, int8_t sc) {
+    return x + sc < -1 || x > SCREEN_WIDTH || y + sc < -1 || y > SCREEN_HEIGHT;
+}
 static void halo(int16_t x, int16_t y, int8_t sc) {
+    if (off_panel(x, y, sc)) return;
     kdisp_clear_rect((int8_t)(BUFFER_X + x - 1), (int8_t)(y - 1), (int8_t)(sc + 2), (int8_t)(sc + 2));
 }
-static void ink(int16_t x, int16_t y, int8_t sc) { kdisp_fill_rect((int8_t)(BUFFER_X + x), (int8_t)y, sc, sc); }
+static void ink(int16_t x, int16_t y, int8_t sc) {
+    if (off_panel(x, y, sc)) return;
+    kdisp_fill_rect((int8_t)(BUFFER_X + x), (int8_t)y, sc, sc);
+}
 
-// Sprite `s` centred on (cx, cy): 8x8 px, or 16x16 px when its double-size bit is set.
+// Pixel (c, r) of sprite `s` in its source bitmap: 8x8, or 16x16 for an EPX sprite.
+static bool lit(uint8_t s, bool epx, uint8_t c, uint8_t r) {
+    return epx ? (s_epx[s][r] & (0x8000u >> c)) != 0 : (s_req.sprites[s][r] & (0x80u >> c)) != 0;
+}
+
+// Sprite `s` centred on (cx, cy): 8x8 px, or 16x16 / 32x32 px when it is scaled.
 static void draw_sprite(int16_t cx, int16_t cy, uint8_t s) {
-    const uint8_t *rows = s_req.sprites[s];
-    const int8_t   sc   = (s_req.flags & SCREEN_FX_FLAG_DOUBLE(s)) ? 2 : 1;
-    const int16_t  x0 = (int16_t)(cx - 4 * sc), y0 = (int16_t)(cy - 4 * sc);
+    const bool    big  = (s_req.flags & SCREEN_FX_FLAG_DOUBLE(s)) != 0;
+    const bool    epx  = big && (s_req.flags & SCREEN_FX_FLAG_EPX);
+    const int8_t  size = (int8_t)(big ? ((s_req.flags & SCREEN_FX_FLAG_QUAD) ? 32 : 16) : 8);
+    const uint8_t n    = epx ? 16u : 8u;           // source pixels per row
+    const int8_t  sc   = (int8_t)(size / n);       // screen pixels per source pixel
+    const int16_t x0 = (int16_t)(cx - size / 2), y0 = (int16_t)(cy - size / 2);
     // Black first, then the ink: a halo drawn after the ink would cut the sprite.
     if (s_req.flags & SCREEN_FX_FLAG_HALO) {
-        for (uint8_t r = 0; r < 8u; ++r)
-            for (uint8_t c = 0; c < 8u; ++c)
-                if (rows[r] & (0x80u >> c)) halo((int16_t)(x0 + c * sc), (int16_t)(y0 + r * sc), sc);
+        for (uint8_t r = 0; r < n; ++r)
+            for (uint8_t c = 0; c < n; ++c)
+                if (lit(s, epx, c, r)) halo((int16_t)(x0 + c * sc), (int16_t)(y0 + r * sc), sc);
     }
-    for (uint8_t r = 0; r < 8u; ++r)
-        for (uint8_t c = 0; c < 8u; ++c)
-            if (rows[r] & (0x80u >> c)) ink((int16_t)(x0 + c * sc), (int16_t)(y0 + r * sc), sc);
+    for (uint8_t r = 0; r < n; ++r)
+        for (uint8_t c = 0; c < n; ++c)
+            if (lit(s, epx, c, r)) ink((int16_t)(x0 + c * sc), (int16_t)(y0 + r * sc), sc);
 }
 
 // Which keys show a particle, with the particles where they are now.
@@ -338,7 +356,11 @@ static void stop(void) {
 static void start(const screen_fx_req_t *r) {
     const uint32_t now = timer_read32();
     s_req = *r;
-    s_half = (s_req.flags & SCREEN_FX_FLAGS_DOUBLE) ? 8 : 4;
+    s_half = !(s_req.flags & SCREEN_FX_FLAGS_DOUBLE) ? 4 : (s_req.flags & SCREEN_FX_FLAG_QUAD) ? 16 : 8;
+    if (s_req.flags & SCREEN_FX_FLAG_EPX) {   // once per start, not per draw
+        for (uint8_t n = 0; n < s_req.n_sprites; ++n)
+            if (s_req.flags & SCREEN_FX_FLAG_DOUBLE(n)) screen_fx_epx2(s_req.sprites[n], s_epx[n]);
+    }
     s_rng ^= now ^ (is_left_side() ? 0x9E3779B9u : 0x85EBCA6Bu);
     extent();
     if (is_burst()) {

@@ -717,8 +717,12 @@ reading before you change either one.
     pack (220,628 B) and the old latinbig pack (162,528 B) are larger than the flags and
     fantasy slots (128 KB), and the dictionary loader refuses a pack that has fonts.
   - Older firmware refuses an asia bundle over 128 KB at BEGIN, so the host sends one only
-    to v43 or later. While the asia bundle stays within 128 KB (tier 3a: 127,252 B), every
-    firmware takes it.
+    to v43 or later. While the asia bundle stays within 128 KB (tier 3a: 122,764 B after
+    the shadowed-glyph prune), every firmware takes it.
+  - A downgrade below v43 does not restore the old layout. A bundle header has no bundle
+    id, so older firmware can accept a v5 bundle it finds at another slot's address (for
+    example the flags pack at the old emoji start) and report its version for that slot.
+    After a downgrade run `polyctl fontpack sync --force`, which flashes every bundle.
 
 ## HID protocol (host → firmware)
 - 64-byte raw HID reports; byte 0 = Report ID, byte 1 = Command ID, byte 2+ = payload

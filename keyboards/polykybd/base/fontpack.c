@@ -171,7 +171,9 @@ bool fontpack_load_at(const uint8_t *base) {
 }
 
 void fontpack_assemble(const GFXfont *const *resident, uint8_t n_resident) {
+#if FONTPACK_MAX_FONTS < 255   // a uint8_t cannot exceed 255
     if (n_resident > FONTPACK_MAX_FONTS) n_resident = FONTPACK_MAX_FONTS;
+#endif
     s_resident   = resident;
     s_resident_n = n_resident;
     uint8_t k = 0;

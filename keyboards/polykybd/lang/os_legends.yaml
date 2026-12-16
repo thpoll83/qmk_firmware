@@ -140,7 +140,7 @@ or-IN:
   linux:
     # The host selects xkb in(ori), plain InScript: ଵ on B, nothing on Z, ଯ and @ on
     # /, visarga ଃ on the base of -, and no AltGr legends. Windows Odia puts ୱ on B,
-    # ୟ ୱ on Z and ୟ ଯ on /.
+    # ୟ ୱ on Z, ୟ ଯ on / and । ॥ on Shift and AltGr of the period key.
     KC_B: {base: "ORIYA_0B35", caps: "ORIYA_0B35", altgr: ""}
     KC_Z: {base: ""}
     KC_SLASH: {base: "ORIYA_0B2F", shift: "@", caps: "ORIYA_0B2F"}
@@ -150,6 +150,7 @@ or-IN:
     KC_F: {altgr: ""}
     KC_LBRC: {altgr: ""}
     KC_X: {altgr: ""}
+    KC_DOT: {shift: "", altgr: ""}
 
 si-LK:
   linux:

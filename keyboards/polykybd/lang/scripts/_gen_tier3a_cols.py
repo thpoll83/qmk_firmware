@@ -80,10 +80,17 @@ ind.OVERRIDES.update({
         "KC_F": {3: 0xB62},                 # vocalic l sign (C04)
         "KC_LBRC": {3: 0xB5C},              # rra (D11)
         "KC_X": {3: 0xB70},                 # isshar (B02)
-        # Windows also has the double danda U+0965 on AltGr+. (B09); hi-IN has
-        # no glyph name for it, and Shift+. already shows the danda.
+        "KC_DOT": {3: 0x965},               # double danda (B09)
     },
 })
+# The double danda has no glyph name yet (glyph_name() returns the Devanagari
+# name for U+0964/U+0965 without defining it); the Devanagari font draws it.
+if "DEVANAGARI_0965" not in t1.NAMED:
+    t1.NAMED["DEVANAGARI_0965"] = "\u0965"
+    t1.NEW_NAMED.append(["DEVANAGARI_0965", "965"])
+# Keys whose Windows legend is ASCII, not a letter of the script:
+# lang -> {kc: {slot: character}}.
+ASCII = {"kn-IN": {"KC_DOT": {1: "|"}}}         # Windows Kannada Shift+. (B09)
 
 
 def si_cell(ch):
@@ -100,6 +107,7 @@ def si_cell(ch):
 
 def si_column():
     out = {}
+    caps = si_caps()
     for kc, (b, s, a) in t2.cldr_uncased("si").items():
         bc, sc, ac = si_cell(b), si_cell(s), si_cell(a)
         if sc is not None and t1.cell_text(sc) == t1.cell_text(bc):
@@ -111,9 +119,26 @@ def si_column():
             # The key shows en-US. Only ` (grave, AltGr) is lost: the base
             # and Shift there are rakaransaya and repaya conjuncts.
             continue
-        out[t1.ROW[kc]] = [bc, sc, bc, ac]
+        # Windows Sinhala types Latin with Caps Lock on (the "caps" map), so
+        # VAR_CAPS shows that letter. Caps+Shift has no cell of its own.
+        cc = si_cell(caps.get(kc)) if caps.get(kc) else bc
+        out[t1.ROW[kc]] = [bc, sc, cc, ac]
     out.update(t1.raw_col("bn-IN", 56, t1.LAST_ROW))
     return out
+
+
+def si_caps():
+    """kc -> the character Windows Sinhala types with Caps Lock on."""
+    import xml.etree.ElementTree as ET
+    root = ET.parse(os.path.join(t1.LAYOUTS, "si-windows.xml")).getroot()
+    for km in root.iter("keyMap"):
+        if km.get("modifiers") == "caps":
+            out = {}
+            for e in km.iter("map"):
+                for kc in t2.ISO.get(e.get("iso"), []):
+                    out[kc] = e.get("to")
+            return out
+    return {}
 
 
 # US QWERTY (base, Shift) for the keys xkb lk(sin_phonetic) takes from "us".
@@ -226,6 +251,10 @@ if __name__ == "__main__":
     if taken:
         sys.exit(f"already in the sheet: {taken} (start from the clean xlsx)")
     cols = {n: ind.column(n) for n in ORDER if n != "si-LK"}
+    for lang, keys in ASCII.items():
+        for kc, slots in keys.items():
+            for slot, ch in slots.items():
+                cols[lang][t1.ROW[kc]][slot] = t1.make_cell(ch, False)
     cols["si-LK"] = si_column()
     t2.TUNED.update(TUNED)
     cols = {n: t2.tuned(n, c) for n, c in cols.items()}

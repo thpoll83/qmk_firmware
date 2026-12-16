@@ -2442,6 +2442,7 @@
 #define SINHALA_0D9C                	U"\xD9C"
 #define SINHALA_0D9D                	U"\xD9D"
 #define SINHALA_0D9F                	U"\xD9F"
+#define DEVANAGARI_0965             	U"\x965"
 //[[[end]]]
 
 // The two layer-key marks, resident in IconsFont beside ICON_LAYER. Defined here

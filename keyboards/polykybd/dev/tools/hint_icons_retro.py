@@ -490,6 +490,18 @@ ICONS["snip_clip"] = ICONS["snip"]
 ICONS["force_quit"] = ICONS["close"]
 ICONS["log_out"] = ICONS["lock"]
 ICONS["app_expose"] = ICONS["window_switch"]
+# KDE Plasma (2026-12): placeholders for the style-D drawings in hint_icons_stage.py
+ICONS["snap_top"] = ICONS["snap_left"]
+ICONS["snap_bottom"] = ICONS["snap_right"]
+ICONS["restore"] = ICONS["maximize"]
+ICONS["overview"] = ICONS["window_switch"]
+ICONS["grid_view"] = ICONS["window_switch"]
+ICONS["activities"] = ICONS["minimize_all"]
+ICONS["move_screen_left"] = ICONS["snap_left"]
+ICONS["move_screen_right"] = ICONS["snap_right"]
+ICONS["record_region"] = ICONS["snip"]
+ICONS["record_window"] = ICONS["screen_record"]
+ICONS["screenshot_window"] = ICONS["screenshot"]
 
 
 def render(name):

@@ -26,6 +26,13 @@ sources:
   noto-sans-malayalam: fonts/noto-sans-malayalam/NotoSansMalayalam-Regular.ttf
   noto-sans-oriya:     fonts/noto-sans-oriya/NotoSansOriya-Regular.ttf
   noto-sans-sinhala:   fonts/noto-sans-sinhala/NotoSansSinhala-Regular.ttf
+  noto-sans-khmer:     fonts/noto-sans-khmer/NotoSansKhmer-Regular.ttf
+  noto-sans-lao:       fonts/noto-sans-lao/NotoSansLao-Regular.ttf
+  noto-sans-myanmar:   fonts/noto-sans-myanmar/NotoSansMyanmar-Regular.ttf
+  noto-serif-tibetan:  fonts/noto-serif-tibetan/NotoSerifTibetan-Regular.ttf
+  noto-sans-thaana:    fonts/noto-sans-thaana/NotoSansThaana-Regular.ttf
+  noto-sans-tifinagh:  fonts/noto-sans-tifinagh/NotoSansTifinagh-Regular.ttf
+  noto-sans-nko:       fonts/noto-sans-nko/NotoSansNKo-Regular.ttf
   noto-sans-tamil:     fonts/noto-sans-tamil/NotoSansTamil-Regular.ttf
   noto-sans-thai:      fonts/noto-sans-thai/NotoSansThai-Regular.ttf
   noto-sans-georgian:  fonts/noto-sans-georgian/NotoSansGeorgian-Regular.ttf
@@ -139,7 +146,7 @@ bundles:
   # so it is NOT a bundle here — only non-resident pack fonts get bundles.
   list:
     - {id: symbol,   slot_kb: 96,   categories: [symbols], pack_extra: [PolyHintIcons]}
-    - {id: mideast,  slot_kb: 96,   categories: [arabic, hebrew, ethiopic]}
+    - {id: mideast,  slot_kb: 96,   categories: [arabic, hebrew, ethiopic, tifinagh, nko]}
     - {id: syllabic, slot_kb: 96,   categories: [canadian, cherokee]}
     # Layout v5: asia 128 -> 256 KB for the tier 3 Indic and Southeast Asian
     # scripts (about 99 KB). flags, emoji, emojidict, fantasy and latinbig each
@@ -149,7 +156,9 @@ bundles:
                                                  bengali, telugu, tamil, thai,
                                                  vietnamese, georgian, armenian,
                                                  gujarati, gurmukhi, kannada,
-                                                 malayalam, oriya, sinhala]}
+                                                 malayalam, oriya, sinhala,
+                                                 khmer, lao, myanmar, tibetan,
+                                                 thaana]}
     - {id: flags,    slot_kb: 128,  pack_extra: [NotoColorEmoji_Regular_LangFlags_20pt7b]}
     # emoji was the trailing `rest` bundle; the append-only `fantasy` bundle now
     # takes the tail, so emoji gets a fixed, generous slot (768 KB ≈ 3.4× its
@@ -275,6 +284,27 @@ categories:
   sinhala:
     output: sinhala_fonts.h
     defaults: {source: noto-sans-sinhala, size: 16, render_height: 40, hinting: auto}
+  khmer:
+    output: khmer_fonts.h
+    defaults: {source: noto-sans-khmer, size: 16, render_height: 40, hinting: auto}
+  lao:
+    output: lao_fonts.h
+    defaults: {source: noto-sans-lao, size: 16, render_height: 40, hinting: auto}
+  myanmar:
+    output: myanmar_fonts.h
+    defaults: {source: noto-sans-myanmar, size: 12, render_height: 40, hinting: auto}
+  tibetan:
+    output: tibetan_fonts.h
+    defaults: {source: noto-serif-tibetan, size: 16, render_height: 40, hinting: auto}
+  thaana:
+    output: thaana_fonts.h
+    defaults: {source: noto-sans-thaana, size: 16, render_height: 40, hinting: auto}
+  tifinagh:
+    output: tifinagh_fonts.h
+    defaults: {source: noto-sans-tifinagh, size: 16, render_height: 40, hinting: auto}
+  nko:
+    output: nko_fonts.h
+    defaults: {source: noto-sans-nko, size: 16, render_height: 40, hinting: auto}
   tamil:
     output: tamil_fonts.h
     defaults: {source: noto-sans-tamil, size: 14, render_height: 40, hinting: auto}
@@ -387,7 +417,7 @@ fonts:
   - {category: emoji, variant: _Zodiac_, ranges: [[0x2648, 0x2653]], note: 'Cat 6 addition: zodiac signs ♈-♓ (BMP 0x2648-0x2653, NotoEmoji). Stays separate (NotoEmoji); the Symbols2 ranges _SymBmp1_/_SymBmp2_ are split around this island.'}
   - {category: emoji, variant: _EmjLayer_, bits: 32, ranges: [[0x1f600, 0x1f600]], note: 'Grinning face 😀 (U+1F600) — the emoji-layer indicator on the default layer (TO(_EMJ) in keycode_helper.c). Kept resident (index.resident_fonts) so it renders with no pack; also present in _Emojis0_ but resident wins.'}
   - {category: latin, variant: _LatinExtB_, render_height: 44, ranges: [[0x180, 0x24f]], note: 'Latin Extended-B (0x0180-0x024F) — emoji-layer "Latin" tab (cat 11). Latin Extended-A (0x0100-0x017E) is already covered by _SupAndExtA_ above.'}
-  - {category: latin, variant: _Schwa_, render_height: 44, ranges: [[0x253, 0x253], [0x257, 0x257], [0x259, 0x259], [0x260, 0x260], [0x272, 0x272], [0x288, 0x288], [0x28b, 0x28b]], note: 'IPA Extensions pick-ups. Latin small letter schwa (U+0259) for Azerbaijani az-AZ (capital schwa Ə U+018F is already in _LatinExtB_), plus the six LOWERCASE African-reference hook letters ɓ ɗ ɠ ɲ ʈ ʋ. Those six are the only hooks not already resident: their capitals and the rest of the pairs sit in _LatinExtB_ (0x180-0x24F), but Unicode put these lowercase forms in IPA Extensions instead, so without them the picker could offer a hook in one case only. Discrete ranges rather than the whole 0x250-0x2AF block: the rest of IPA is not a variation of any ASCII letter, so it would be pure weight. The span 0x253..0x28B still costs its 57 contiguous records.'}
+  - {category: latin, variant: _Schwa_, render_height: 44, ranges: [[0x253, 0x253], [0x257, 0x257], [0x259, 0x259], [0x260, 0x260], [0x272, 0x272], [0x288, 0x288], [0x28b, 0x28b], [0x292, 0x292]], note: 'IPA Extensions pick-ups. Latin small letter schwa (U+0259) for Azerbaijani az-AZ (capital schwa Ə U+018F is already in _LatinExtB_), plus the six LOWERCASE African-reference hook letters ɓ ɗ ɠ ɲ ʈ ʋ. Those six are the only hooks not already resident: their capitals and the rest of the pairs sit in _LatinExtB_ (0x180-0x24F), but Unicode put these lowercase forms in IPA Extensions instead, so without them the picker could offer a hook in one case only. Discrete ranges rather than the whole 0x250-0x2AF block: the rest of IPA is not a variation of any ASCII letter, so it would be pure weight. The span 0x253..0x28B still costs its 57 contiguous records. ʒ (U+0292, ezh) is the AltGr+Z legend of the Sami Extended layouts (se-SE, se-FI); it costs 7 more records and is not mirrored into _SchwaM_/_SchwaL_, so latinbig is not reshipped (as for the currency signs).'}
   - {category: latin, variant: _SupAndExtA_, render_height: 44, ranges: [[0xa1, 0x17e]]}
   - {category: emoji, variant: _EmjTravelBMP_, ranges: [[0x2708, 0x2708]], note: 'Cat 8: travel — BMP 0x2708 + SMP 0x1F680-0x1F6C5 (extended to include shower/bath/transit)'}
   - {category: latin, variant: _CurrencySigns_, ranges: [[0x2013, 0x2014], [0x2018, 0x201a], [0x201c, 0x201e], [0x2020, 0x2022], [0x2024, 0x2024], [0x2026, 0x2026], [0x2030, 0x2030], [0x2032, 0x2033], [0x2039, 0x203a], [0x2044, 0x2044], [0x2070, 0x2071], [0x2074, 0x208e], [0x20a0, 0x20a5], [0x20a7, 0x20c0], [0x2103, 0x2103], [0x2109, 0x2109], [0x2113, 0x2113], [0x2116, 0x2117], [0x2120, 0x2120], [0x2122, 0x2122], [0x212e, 0x212e], [0x2150, 0x215f], [0x2189, 0x2189]], note: 'Emoji picker Symbols tab (cat 10, 2026-10-30): – ‘ ‚ “ ” „ † ‡ • ‰ ′ ″ ‹ › superscripts ⁰ⁱ⁴-⁹⁺⁻⁼⁽⁾ⁿ, subscripts ₀-₉₊₋₌₍₎, every currency sign in U+20A0-20C0 but ₦ (in _Naira_), ℃ ℉ ℓ ℗ ℠ ™ ℮, the fraction slash ⁄ and every vulgar fraction ⅐-⅟ ↉. No pack font covers any of them, so they change no bundle. The span grew from 0x2116 to 0x2189 (115 more records). Earlier: Added ₱ peso (20B1, en-PH/tl-PH), ₼ manat (20BC, az-AZ), ₽ ruble (20BD, ru-RU). Also carries four General Punctuation legends no other font had: — em dash (2014, hy-AM Shift), ’ right quote (2019, ro-RO AltGr), ․ one-dot leader (2024, hy-AM Caps), … ellipsis (2026, hy-AM Shift). A missing legend glyph HardFaulted the board before the fallback fix (2026-10-01); dev/tools/check_glyph_coverage.py now fails on any such gap. They live here, not in a new variant, because a new resident font shifts the font-pack indices. Cost: the span now starts at 0x2014, about 150 more gap records. Deliberately NOT mirrored into the latinbig _CurrencySignsM_/_CurrencySignsL_ entries: glyph_size_remap() is all-or-nothing, so a legend holding one of them draws at the 27 px face, and mirroring would reship latinbig.plyf for four punctuation marks.'}
@@ -680,3 +710,22 @@ fonts:
   - {category: oriya, variant: _OriyaMatra_, extra_args: ['-F0xE240', '-C'], sequence: '25CC 0B01, 25CC 0B02, 25CC 0B03, 25CC 0B3C, 25CC 0B3E, 25CC 0B3F, 25CC 0B40, 25CC 0B41, 25CC 0B42, 25CC 0B43, 25CC 0B44, 25CC 0B47, 25CC 0B48, 25CC 0B4B, 25CC 0B4C, 25CC 0B4D, 25CC 0B55, 25CC 0B56, 25CC 0B57, 25CC 0B62, 25CC 0B63'}
   - {category: sinhala, variant: _Sinhala_, ranges: [[0xd80, 0xdff]], note: 'Sinhala block for si-LK (Windows Wijesekara).'}
   - {category: sinhala, variant: _SinhalaMatra_, extra_args: ['-F0xE260', '-C'], sequence: '25CC 0D81, 25CC 0D82, 25CC 0D83, 25CC 0DCA, 25CC 0DCF, 25CC 0DD0, 25CC 0DD1, 25CC 0DD2, 25CC 0DD3, 25CC 0DD4, 25CC 0DD6, 25CC 0DD8, 25CC 0DD9, 25CC 0DDA, 25CC 0DDB, 25CC 0DDC, 25CC 0DDD, 25CC 0DDE, 25CC 0DDF, 25CC 0DF2, 25CC 0DF3'}
+
+  # Khmer (km-KH), Lao (lo-LA), Burmese (my-MM), Tibetan (bo-CN, dz-BT), Dhivehi
+  # (dv-MV), tier 3b, in the asia bundle; Tifinagh (zg-MA) and N'Ko (nq-GN) in the
+  # mideast bundle (lang/scripts/_gen_tier3b_cols.py). Each Matra font draws the
+  # combining marks the layouts use on a dotted circle U+25CC, in codepoint order.
+  - {category: khmer, variant: _Khmer_, ranges: [[0x1780, 0x17ff]], note: 'Khmer block for km-KH (Windows Khmer).'}
+  - {category: khmer, variant: _KhmerMatra_, extra_args: ['-F0xE280', '-C'], sequence: '25CC 17B6, 25CC 17B7, 25CC 17B8, 25CC 17B9, 25CC 17BA, 25CC 17BB, 25CC 17BC, 25CC 17BD, 25CC 17BE, 25CC 17BF, 25CC 17C0, 25CC 17C1, 25CC 17C2, 25CC 17C3, 25CC 17C4, 25CC 17C5, 25CC 17C6, 25CC 17C7, 25CC 17C8, 25CC 17C9, 25CC 17CA, 25CC 17CB, 25CC 17CC, 25CC 17CD, 25CC 17CE, 25CC 17CF, 25CC 17D0, 25CC 17D1, 25CC 17D2, 25CC 17DD'}
+  - {category: lao, variant: _Lao_, ranges: [[0xe80, 0xeff]], note: 'Lao block for lo-LA (Windows Lao).'}
+  - {category: lao, variant: _LaoMatra_, extra_args: ['-F0xE2A0', '-C'], sequence: '25CC 0EB1, 25CC 0EB4, 25CC 0EB5, 25CC 0EB6, 25CC 0EB7, 25CC 0EB8, 25CC 0EB9, 25CC 0EBB, 25CC 0EBC, 25CC 0EC8, 25CC 0EC9, 25CC 0ECA, 25CC 0ECB, 25CC 0ECC, 25CC 0ECD'}
+  - {category: myanmar, variant: _Myanmar_, ranges: [[0x1000, 0x109f]], note: 'Myanmar block for my-MM (Windows Myanmar).'}
+  - {category: myanmar, variant: _MyanmarMatra_, extra_args: ['-F0xE2C0', '-C'], sequence: '25CC 102B, 25CC 102C, 25CC 102D, 25CC 102E, 25CC 102F, 25CC 1030, 25CC 1031, 25CC 1032, 25CC 1036, 25CC 1037, 25CC 1038, 25CC 1039, 25CC 103A, 25CC 103B, 25CC 103C, 25CC 103D, 25CC 103E'}
+  - {category: tibetan, variant: _Tibetan_, ranges: [[0xf00, 0xfff]], note: 'Tibetan block for bo-CN (Windows Tibetan PRC) and dz-BT (Windows Dzongkha).'}
+  - {category: tibetan, variant: _TibetanMatra_, extra_args: ['-F0xE2E0', '-C'], sequence: '25CC 0F18, 25CC 0F19, 25CC 0F35, 25CC 0F37, 25CC 0F39, 25CC 0F3E, 25CC 0F3F, 25CC 0F71, 25CC 0F72, 25CC 0F74, 25CC 0F7A, 25CC 0F7B, 25CC 0F7C, 25CC 0F7D, 25CC 0F7E, 25CC 0F7F, 25CC 0F80, 25CC 0F83, 25CC 0F84, 25CC 0F86, 25CC 0F87, 25CC 0F90, 25CC 0F91, 25CC 0F92, 25CC 0F94, 25CC 0F95, 25CC 0F96, 25CC 0F97, 25CC 0F99, 25CC 0F9F, 25CC 0FA0, 25CC 0FA1, 25CC 0FA3, 25CC 0FA4, 25CC 0FA5, 25CC 0FA6, 25CC 0FA8, 25CC 0FA9, 25CC 0FAA, 25CC 0FAB, 25CC 0FAD, 25CC 0FAE, 25CC 0FAF, 25CC 0FB0, 25CC 0FB1, 25CC 0FB2, 25CC 0FB3, 25CC 0FB4, 25CC 0FB6, 25CC 0FB7, 25CC 0FB8, 25CC 0FBA, 25CC 0FBB, 25CC 0FBC'}
+  - {category: thaana, variant: _Thaana_, ranges: [[0x780, 0x7bf]], note: 'Thaana block for dv-MV (Windows Divehi Phonetic).'}
+  - {category: thaana, variant: _ThaanaMatra_, extra_args: ['-F0xE320', '-C'], sequence: '25CC 07A6, 25CC 07A7, 25CC 07A8, 25CC 07A9, 25CC 07AA, 25CC 07AB, 25CC 07AC, 25CC 07AD, 25CC 07AE, 25CC 07AF, 25CC 07B0'}
+  - {category: tifinagh, variant: _Tifinagh_, ranges: [[0x2d30, 0x2d7f]], note: 'Tifinagh block for zg-MA (xkb ma(tifinagh)).'}
+  - {category: nko, variant: _NKo_, ranges: [[0x7c0, 0x7ff]], note: 'N’Ko block for nq-GN (xkb gn).'}
+  - {category: nko, variant: _NKoQuote_, ranges: [[0x2e1c, 0x2e1d]], note: 'The N’Ko quotation marks ⸜ ⸝ on AltGr+4 and AltGr+5 of nq-GN.'}
+  - {category: nko, variant: _NKoMatra_, extra_args: ['-F0xE340', '-C'], sequence: '25CC 07EB, 25CC 07EC, 25CC 07ED, 25CC 07EE, 25CC 07EF, 25CC 07F1, 25CC 07F3'}

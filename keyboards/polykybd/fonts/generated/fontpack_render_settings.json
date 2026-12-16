@@ -1846,6 +1846,136 @@
       "composite": true,
       "seq_first": 57952,
       "source_file": "NotoSansSinhala-Regular.ttf"
+    },
+    "203": {
+      "size": 16,
+      "hinting": "auto",
+      "variant": "_Khmer_",
+      "render_height": 40,
+      "source": "noto-sans-khmer",
+      "source_file": "NotoSansKhmer-Regular.ttf"
+    },
+    "204": {
+      "size": 16,
+      "hinting": "auto",
+      "variant": "_KhmerMatra_",
+      "render_height": 40,
+      "source": "noto-sans-khmer",
+      "sequence": "25CC 17B6, 25CC 17B7, 25CC 17B8, 25CC 17B9, 25CC 17BA, 25CC 17BB, 25CC 17BC, 25CC 17BD, 25CC 17BE, 25CC 17BF, 25CC 17C0, 25CC 17C1, 25CC 17C2, 25CC 17C3, 25CC 17C4, 25CC 17C5, 25CC 17C6, 25CC 17C7, 25CC 17C8, 25CC 17C9, 25CC 17CA, 25CC 17CB, 25CC 17CC, 25CC 17CD, 25CC 17CE, 25CC 17CF, 25CC 17D0, 25CC 17D1, 25CC 17D2, 25CC 17DD",
+      "composite": true,
+      "seq_first": 57984,
+      "source_file": "NotoSansKhmer-Regular.ttf"
+    },
+    "205": {
+      "size": 16,
+      "hinting": "auto",
+      "variant": "_Lao_",
+      "render_height": 40,
+      "source": "noto-sans-lao",
+      "source_file": "NotoSansLao-Regular.ttf"
+    },
+    "206": {
+      "size": 16,
+      "hinting": "auto",
+      "variant": "_LaoMatra_",
+      "render_height": 40,
+      "source": "noto-sans-lao",
+      "sequence": "25CC 0EB1, 25CC 0EB4, 25CC 0EB5, 25CC 0EB6, 25CC 0EB7, 25CC 0EB8, 25CC 0EB9, 25CC 0EBB, 25CC 0EBC, 25CC 0EC8, 25CC 0EC9, 25CC 0ECA, 25CC 0ECB, 25CC 0ECC, 25CC 0ECD",
+      "composite": true,
+      "seq_first": 58016,
+      "source_file": "NotoSansLao-Regular.ttf"
+    },
+    "207": {
+      "size": 12,
+      "hinting": "auto",
+      "variant": "_Myanmar_",
+      "render_height": 40,
+      "source": "noto-sans-myanmar",
+      "source_file": "NotoSansMyanmar-Regular.ttf"
+    },
+    "208": {
+      "size": 12,
+      "hinting": "auto",
+      "variant": "_MyanmarMatra_",
+      "render_height": 40,
+      "source": "noto-sans-myanmar",
+      "sequence": "25CC 102B, 25CC 102C, 25CC 102D, 25CC 102E, 25CC 102F, 25CC 1030, 25CC 1031, 25CC 1032, 25CC 1036, 25CC 1037, 25CC 1038, 25CC 1039, 25CC 103A, 25CC 103B, 25CC 103C, 25CC 103D, 25CC 103E",
+      "composite": true,
+      "seq_first": 58048,
+      "source_file": "NotoSansMyanmar-Regular.ttf"
+    },
+    "209": {
+      "size": 16,
+      "hinting": "auto",
+      "variant": "_Tibetan_",
+      "render_height": 40,
+      "source": "noto-serif-tibetan",
+      "source_file": "NotoSerifTibetan-Regular.ttf"
+    },
+    "210": {
+      "size": 16,
+      "hinting": "auto",
+      "variant": "_TibetanMatra_",
+      "render_height": 40,
+      "source": "noto-serif-tibetan",
+      "sequence": "25CC 0F18, 25CC 0F19, 25CC 0F35, 25CC 0F37, 25CC 0F39, 25CC 0F3E, 25CC 0F3F, 25CC 0F71, 25CC 0F72, 25CC 0F74, 25CC 0F7A, 25CC 0F7B, 25CC 0F7C, 25CC 0F7D, 25CC 0F7E, 25CC 0F7F, 25CC 0F80, 25CC 0F83, 25CC 0F84, 25CC 0F86, 25CC 0F87, 25CC 0F90, 25CC 0F91, 25CC 0F92, 25CC 0F94, 25CC 0F95, 25CC 0F96, 25CC 0F97, 25CC 0F99, 25CC 0F9F, 25CC 0FA0, 25CC 0FA1, 25CC 0FA3, 25CC 0FA4, 25CC 0FA5, 25CC 0FA6, 25CC 0FA8, 25CC 0FA9, 25CC 0FAA, 25CC 0FAB, 25CC 0FAD, 25CC 0FAE, 25CC 0FAF, 25CC 0FB0, 25CC 0FB1, 25CC 0FB2, 25CC 0FB3, 25CC 0FB4, 25CC 0FB6, 25CC 0FB7, 25CC 0FB8, 25CC 0FBA, 25CC 0FBB, 25CC 0FBC",
+      "composite": true,
+      "seq_first": 58080,
+      "source_file": "NotoSerifTibetan-Regular.ttf"
+    },
+    "211": {
+      "size": 16,
+      "hinting": "auto",
+      "variant": "_Thaana_",
+      "render_height": 40,
+      "source": "noto-sans-thaana",
+      "source_file": "NotoSansThaana-Regular.ttf"
+    },
+    "212": {
+      "size": 16,
+      "hinting": "auto",
+      "variant": "_ThaanaMatra_",
+      "render_height": 40,
+      "source": "noto-sans-thaana",
+      "sequence": "25CC 07A6, 25CC 07A7, 25CC 07A8, 25CC 07A9, 25CC 07AA, 25CC 07AB, 25CC 07AC, 25CC 07AD, 25CC 07AE, 25CC 07AF, 25CC 07B0",
+      "composite": true,
+      "seq_first": 58144,
+      "source_file": "NotoSansThaana-Regular.ttf"
+    },
+    "213": {
+      "size": 16,
+      "hinting": "auto",
+      "variant": "_Tifinagh_",
+      "render_height": 40,
+      "source": "noto-sans-tifinagh",
+      "source_file": "NotoSansTifinagh-Regular.ttf"
+    },
+    "214": {
+      "size": 16,
+      "hinting": "auto",
+      "variant": "_NKo_",
+      "render_height": 40,
+      "source": "noto-sans-nko",
+      "source_file": "NotoSansNKo-Regular.ttf"
+    },
+    "215": {
+      "size": 16,
+      "hinting": "auto",
+      "variant": "_NKoQuote_",
+      "render_height": 40,
+      "source": "noto-sans-nko",
+      "source_file": "NotoSansNKo-Regular.ttf"
+    },
+    "216": {
+      "size": 16,
+      "hinting": "auto",
+      "variant": "_NKoMatra_",
+      "render_height": 40,
+      "source": "noto-sans-nko",
+      "sequence": "25CC 07EB, 25CC 07EC, 25CC 07ED, 25CC 07EE, 25CC 07EF, 25CC 07F1, 25CC 07F3",
+      "composite": true,
+      "seq_first": 58176,
+      "source_file": "NotoSansNKo-Regular.ttf"
     }
   }
 }

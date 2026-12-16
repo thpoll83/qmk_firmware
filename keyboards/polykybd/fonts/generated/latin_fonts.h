@@ -1463,10 +1463,10 @@ const GFXfont NotoSans_Regular_LatinExtB_14pt16b PROGMEM = {
 
 // Approx. 11815 bytes
 
-// /tmp/fontconvert_pinned -f /home/user/qmk_firmware/keyboards/polykybd/fonts/noto-sans/NotoSans-Regular.ttf -s 14 -H auto -v _Schwa_ -r 44 595 595 599 599 601 601 608 608 626 626 648 648 651 651 
+// /tmp/fontconvert_pinned -f /home/user/qmk_firmware/keyboards/polykybd/fonts/noto-sans/NotoSans-Regular.ttf -s 14 -H auto -v _Schwa_ -r 44 595 595 599 599 601 601 608 608 626 626 648 648 651 651 658 658 
 // Visualize your font via https://tchapi.github.io/Adafruit-GFX-Font-Customiser
 
-/* num ranges: 7 */
+/* num ranges: 8 */
 const uint8_t NotoSans_Regular_Schwa_14pt16bBitmaps[] PROGMEM = {
   /* range 0 (0x253 - 0x253): */  0xFE, 0xFF, 0x1F, 0xFF, 0xFF, 0x1F, 0xFF, 0xFF, 0x0F, 0x03, 0x03, 0x06,
   0x83, 0x01, 0x0C, 0xC0, 0x00, 0x18, 0xC0, 0x00, 0x18, 0xC0, 0x00, 0x18,
@@ -1498,6 +1498,11 @@ const uint8_t NotoSans_Regular_Schwa_14pt16bBitmaps[] PROGMEM = {
   /* range 6 (0x28b - 0x28b): */  , 0xFF, 0x0F, 0xFF,
   0x3F, 0xFF, 0x3F, 0x00, 0x70, 0x00, 0x60, 0x00, 0x60, 0x00, 0x60, 0x03,
   0x70, 0x03, 0x38, 0x07, 0x3E, 0xFF, 0x1F, 0xFE, 0x07, 0xFC, 0x01
+  /* range 7 (0x292 - 0x292): */  , 0x00,
+  0x00, 0x18, 0x03, 0x00, 0x18, 0x03, 0x00, 0x30, 0x03, 0x06, 0x30, 0x03,
+  0x07, 0x30, 0xC3, 0x07, 0x30, 0xE3, 0x06, 0x30, 0x73, 0x06, 0x30, 0x3F,
+  0x0E, 0x38, 0x1F, 0x1C, 0x1C, 0x0F, 0xFC, 0x1F, 0x03, 0xF8, 0x0F, 0x00,
+  0xE0, 0x03
  };
 
 const GFXglyph NotoSans_Regular_Schwa_14pt16bGlyphs[] PROGMEM = {
@@ -1564,17 +1569,25 @@ const GFXglyph NotoSans_Regular_Schwa_14pt16bGlyphs[] PROGMEM = {
   {     0,   0,   0,   0,    0,    0 },   // 0x289 (skip)
   {     0,   0,   0,   0,    0,    0 },   // 0x28A (skip)
 // bmpOff,   w,   h,xAdv, xOff, yOff      range 6 (0x28b - 0x28b)
-  {   261,  13,  15,  17,    2,  -14 } }; // 0x28B uni028B  (#6)
+  {   261,  13,  15,  17,    2,  -14 },   // 0x28B uni028B  (#6)
+  {     0,   0,   0,   0,    0,    0 },   // 0x28C (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x28D (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x28E (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x28F (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x290 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x291 (skip)
+// bmpOff,   w,   h,xAdv, xOff, yOff      range 7 (0x292 - 0x292)
+  {   287,  13,  22,  14,    0,  -14 } }; // 0x292 uni0292  (#7)
 
 const GFXfont NotoSans_Regular_Schwa_14pt16b PROGMEM = {
   (uint8_t  *)NotoSans_Regular_Schwa_14pt16bBitmaps,
   (GFXglyph *)NotoSans_Regular_Schwa_14pt16bGlyphs,
   0x253, // first
-  0x28B, // last
+  0x292, // last
   44   //height
  };
 
-// Approx. 693 bytes
+// Approx. 781 bytes
 
 // /tmp/fontconvert_pinned -f /home/user/qmk_firmware/keyboards/polykybd/fonts/noto-sans/NotoSans-Regular.ttf -s 14 -H auto -v _SupAndExtA_ -r 44 161 382 
 // Visualize your font via https://tchapi.github.io/Adafruit-GFX-Font-Customiser

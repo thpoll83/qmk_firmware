@@ -1,7 +1,7 @@
 {
   "abi_version": 2,
-  "font_count": 181,
-  "total_size": 776484,
+  "font_count": 195,
+  "total_size": 829752,
   "fonts": [
     {
       "all_fonts_index": 2,
@@ -1079,12 +1079,96 @@
     },
     {
       "all_fonts_index": 203,
-      "symbol": "NotoColorEmoji_Regular_LangFlags_20pt7b",
-      "first": 57344,
-      "last": 57480
+      "symbol": "NotoSansKhmer_Regular_Khmer_16pt16b",
+      "first": 6016,
+      "last": 6143
     },
     {
       "all_fonts_index": 204,
+      "symbol": "NotoSansKhmer_Regular_KhmerMatra_16pt7b",
+      "first": 57984,
+      "last": 58013
+    },
+    {
+      "all_fonts_index": 205,
+      "symbol": "NotoSansLao_Regular_Lao_16pt16b",
+      "first": 3712,
+      "last": 3839
+    },
+    {
+      "all_fonts_index": 206,
+      "symbol": "NotoSansLao_Regular_LaoMatra_16pt7b",
+      "first": 58016,
+      "last": 58030
+    },
+    {
+      "all_fonts_index": 207,
+      "symbol": "NotoSansMyanmar_Regular_Myanmar_12pt16b",
+      "first": 4096,
+      "last": 4255
+    },
+    {
+      "all_fonts_index": 208,
+      "symbol": "NotoSansMyanmar_Regular_MyanmarMatra_12pt7b",
+      "first": 58048,
+      "last": 58064
+    },
+    {
+      "all_fonts_index": 209,
+      "symbol": "NotoSerifTibetan_Regular_Tibetan_16pt16b",
+      "first": 3840,
+      "last": 4095
+    },
+    {
+      "all_fonts_index": 210,
+      "symbol": "NotoSerifTibetan_Regular_TibetanMatra_16pt7b",
+      "first": 58080,
+      "last": 58133
+    },
+    {
+      "all_fonts_index": 211,
+      "symbol": "NotoSansThaana_Regular_Thaana_16pt16b",
+      "first": 1920,
+      "last": 1983
+    },
+    {
+      "all_fonts_index": 212,
+      "symbol": "NotoSansThaana_Regular_ThaanaMatra_16pt7b",
+      "first": 58144,
+      "last": 58154
+    },
+    {
+      "all_fonts_index": 213,
+      "symbol": "NotoSansTifinagh_Regular_Tifinagh_16pt16b",
+      "first": 11568,
+      "last": 11647
+    },
+    {
+      "all_fonts_index": 214,
+      "symbol": "NotoSansNKo_Regular_NKo_16pt16b",
+      "first": 1984,
+      "last": 2047
+    },
+    {
+      "all_fonts_index": 215,
+      "symbol": "NotoSansNKo_Regular_NKoQuote_16pt16b",
+      "first": 11804,
+      "last": 11805
+    },
+    {
+      "all_fonts_index": 216,
+      "symbol": "NotoSansNKo_Regular_NKoMatra_16pt7b",
+      "first": 58176,
+      "last": 58182
+    },
+    {
+      "all_fonts_index": 217,
+      "symbol": "NotoColorEmoji_Regular_LangFlags_20pt7b",
+      "first": 57344,
+      "last": 57488
+    },
+    {
+      "all_fonts_index": 218,
       "symbol": "PolyHintIcons",
       "first": 1048832,
       "last": 1048887

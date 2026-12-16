@@ -56,6 +56,27 @@ fonts:
   - name: Noto Sans Sinhala
     url: https://raw.githubusercontent.com/google/fonts/main/ofl/notosanssinhala/NotoSansSinhala%5Bwdth%2Cwght%5D.ttf
     dest: noto-sans-sinhala/NotoSansSinhala-Regular.ttf
+  - name: Noto Sans Khmer
+    url: https://raw.githubusercontent.com/google/fonts/main/ofl/notosanskhmer/NotoSansKhmer%5Bwdth%2Cwght%5D.ttf
+    dest: noto-sans-khmer/NotoSansKhmer-Regular.ttf
+  - name: Noto Sans Lao
+    url: https://raw.githubusercontent.com/google/fonts/main/ofl/notosanslao/NotoSansLao%5Bwdth%2Cwght%5D.ttf
+    dest: noto-sans-lao/NotoSansLao-Regular.ttf
+  - name: Noto Sans Myanmar
+    url: https://raw.githubusercontent.com/google/fonts/main/ofl/notosansmyanmar/NotoSansMyanmar%5Bwdth%2Cwght%5D.ttf
+    dest: noto-sans-myanmar/NotoSansMyanmar-Regular.ttf
+  - name: Noto Serif Tibetan
+    url: https://raw.githubusercontent.com/google/fonts/main/ofl/notoseriftibetan/NotoSerifTibetan%5Bwght%5D.ttf
+    dest: noto-serif-tibetan/NotoSerifTibetan-Regular.ttf
+  - name: Noto Sans Thaana
+    url: https://raw.githubusercontent.com/google/fonts/main/ofl/notosansthaana/NotoSansThaana%5Bwght%5D.ttf
+    dest: noto-sans-thaana/NotoSansThaana-Regular.ttf
+  - name: Noto Sans Tifinagh
+    url: https://raw.githubusercontent.com/google/fonts/main/ofl/notosanstifinagh/NotoSansTifinagh-Regular.ttf
+    dest: noto-sans-tifinagh/NotoSansTifinagh-Regular.ttf
+  - name: Noto Sans NKo
+    url: https://raw.githubusercontent.com/google/fonts/main/ofl/notosansnko/NotoSansNKo-Regular.ttf
+    dest: noto-sans-nko/NotoSansNKo-Regular.ttf
   - name: Noto Sans Tamil
     url: https://raw.githubusercontent.com/google/fonts/main/ofl/notosanstamil/NotoSansTamil%5Bwdth%2Cwght%5D.ttf
     dest: noto-sans-tamil/NotoSansTamil-Regular.ttf

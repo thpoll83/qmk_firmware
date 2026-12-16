@@ -204,3 +204,198 @@ si-LK:
     KC_QUOTE: {base: "'", shift: "QUOTE", caps: "'", altgr: ""}
     KC_COMMA: {base: "COMMA", shift: "<", caps: "COMMA", altgr: "SINH_DC_0DCA"}
     KC_DOT: {base: ".", shift: ">", caps: ".", altgr: "SINHALA_0DF4"}
+
+km-KH:
+  linux:
+    # The host selects xkb kh. Every key whose legends differ from the Windows
+    # column is listed with all four legends; lang/scripts/_gen_tier3b_cols.py writes
+    # this block (linux). xkeyboard-config 2.41.
+    KC_A: {base: "KHMR_DC_17B6", shift: "", caps: "KHMR_DC_17B6", altgr: ""}
+    KC_B: {base: "KHMER_1794", shift: "KHMER_1796", caps: "KHMER_1794", altgr: "KHMER_179E"}
+    KC_C: {base: "KHMER_1785", shift: "KHMER_1787", caps: "KHMER_1785", altgr: ""}
+    KC_G: {base: "KHMER_1784", shift: "KHMER_17A2", caps: "KHMER_1784", altgr: ""}
+    KC_I: {base: "KHMR_DC_17B7", shift: "U\"\\b\\b\" KHMR_DC_17B8", caps: "KHMR_DC_17B7", altgr: "KHMER_17A6"}
+    KC_J: {base: "KHMR_DC_17D2", shift: "KHMER_1789", caps: "KHMR_DC_17D2", altgr: ""}
+    KC_K: {base: "KHMER_1780", shift: "KHMER_1782", caps: "KHMER_1780", altgr: "KHMER_179D"}
+    KC_L: {base: "KHMER_179B", shift: "KHMER_17A1", caps: "KHMER_179B", altgr: ""}
+    KC_M: {base: "KHMER_1798", shift: "KHMR_DC_17C6", caps: "KHMER_1798", altgr: ""}
+    KC_N: {base: "KHMER_1793", shift: "U\"\\b\\b\\b\" KHMER_178E", caps: "KHMER_1793", altgr: ""}
+    KC_P: {base: "KHMER_1795", shift: "KHMER_1797", caps: "KHMER_1795", altgr: "KHMER_17B0"}
+    KC_Q: {base: "KHMER_1786", shift: "KHMER_1788", caps: "KHMER_1786", altgr: "KHMER_17DC"}
+    KC_S: {base: "KHMER_179F", shift: "KHMR_DC_17C3", caps: "KHMER_179F", altgr: ""}
+    KC_T: {base: "KHMER_178F", shift: "U\"\\b\\b\" KHMER_1791", caps: "KHMER_178F", altgr: "KHMER_17A8"}
+    KC_U: {base: "KHMR_DC_17BB", shift: "U\"\\b\\b\" KHMR_DC_17BC", caps: "KHMR_DC_17BB", altgr: ""}
+    KC_V: {base: "KHMER_179C", shift: "", caps: "KHMER_179C", altgr: ""}
+    KC_W: {base: "KHMR_DC_17B9", shift: "KHMR_DC_17BA", caps: "KHMR_DC_17B9", altgr: "KHMR_DC_17DD"}
+    KC_X: {base: "KHMER_1781", shift: "KHMER_1783", caps: "KHMER_1781", altgr: ""}
+    KC_Z: {base: "KHMER_178B", shift: "KHMER_178D", caps: "KHMER_178B", altgr: ""}
+    KC_1: {base: "KHMER_17E1", shift: "!", caps: "KHMER_17E1", altgr: ""}
+    KC_2: {base: "KHMER_17E2", shift: "KHMER_17D7", caps: "KHMER_17E2", altgr: "@"}
+    KC_3: {base: "KHMER_17E3", shift: "QUOTE", caps: "KHMER_17E3", altgr: "KHMR_DC_17D1"}
+    KC_4: {base: "KHMER_17E4", shift: "KHMER_17DB", caps: "KHMER_17E4", altgr: "$"}
+    KC_5: {base: "KHMER_17E5", shift: "%", caps: "KHMER_17E5", altgr: "EURO_SIGN"}
+    KC_6: {base: "KHMER_17E6", shift: "KHMR_DC_17CD", caps: "KHMER_17E6", altgr: "KHMER_17D9"}
+    KC_7: {base: "KHMER_17E7", shift: "KHMR_DC_17D0", caps: "KHMER_17E7", altgr: "KHMER_17DA"}
+    KC_8: {base: "KHMER_17E8", shift: "KHMR_DC_17CF", caps: "KHMER_17E8", altgr: "*"}
+    KC_9: {base: "KHMER_17E9", shift: "(", caps: "KHMER_17E9", altgr: "{"}
+    KC_0: {base: "KHMER_17E0", shift: ")", caps: "KHMER_17E0", altgr: "}"}
+    KC_MINUS: {base: "KHMER_17A5", shift: "KHMR_DC_17CC", caps: "KHMER_17A5", altgr: "x"}
+    KC_EQUAL: {base: "KHMER_17B2", shift: "EQUALS", caps: "KHMER_17B2", altgr: "KHMR_DC_17CE"}
+    KC_LBRC: {base: "KHMR_DC_17C0", shift: "KHMR_DC_17BF", caps: "KHMR_DC_17C0", altgr: "KHMER_17A9"}
+    KC_RBRC: {base: "KHMER_17AA", shift: "KHMER_17A7", caps: "KHMER_17AA", altgr: "KHMER_17B3"}
+    KC_BACKSLASH: {base: "KHMER_17AE", shift: "KHMER_17AD", caps: "KHMER_17AE", altgr: "BACKSLASH"}
+    KC_NONUS_HASH: {base: "KHMER_17AE", shift: "KHMER_17AD", caps: "KHMER_17AE", altgr: "BACKSLASH"}
+    KC_SEMICOLON: {base: "KHMR_DC_17BE", shift: "", caps: "KHMR_DC_17BE", altgr: "KHMER_17D6"}
+    KC_QUOTE: {base: "KHMR_DC_17CB", shift: "KHMR_DC_17C9", caps: "KHMR_DC_17CB", altgr: "KHMR_DC_17C8"}
+    KC_GRAVE: {base: "", shift: "", caps: "", altgr: ""}
+    KC_COMMA: {base: "", shift: "", caps: "", altgr: "COMMA"}
+    KC_DOT: {base: "KHMER_17D4", shift: "KHMER_17D5", caps: "KHMER_17D4", altgr: "."}
+    KC_SLASH: {base: "KHMR_DC_17CA", shift: "?", caps: "KHMR_DC_17CA", altgr: "/"}
+
+lo-LA:
+  linux:
+    # The host selects xkb la. Every key whose legends differ from the Windows
+    # column is listed with all four legends; lang/scripts/_gen_tier3b_cols.py writes
+    # this block (linux). xkeyboard-config 2.41.
+    KC_E: {base: "LAO_0EB3", shift: "", caps: "LAO_0EB3", altgr: ""}
+    KC_I: {base: "LAO_0EA3", shift: "LAO_0EAE", caps: "LAO_0EA3", altgr: ""}
+    KC_O: {base: "LAO_0E99", shift: "", caps: "LAO_0E99", altgr: ""}
+    KC_V: {base: "LAO_0EAD", shift: "", caps: "LAO_0EAD", altgr: ""}
+    KC_W: {base: "LAO_0EC4", shift: "LAO_0ED0", caps: "LAO_0EC4", altgr: ""}
+    KC_1: {base: "LAO_0EA2", shift: "LAO_0ED1", caps: "LAO_0EA2", altgr: ""}
+    KC_2: {base: "LAO_0E9F", shift: "LAO_0ED2", caps: "LAO_0E9F", altgr: ""}
+    KC_3: {base: "LAO_0EC2", shift: "LAO_0ED3", caps: "LAO_0EC2", altgr: ""}
+    KC_4: {base: "LAO_0E96", shift: "LAO_0ED4", caps: "LAO_0E96", altgr: ""}
+    KC_5: {base: "LAOO_DC_0EB8", shift: "LAOO_DC_0ECC", caps: "LAOO_DC_0EB8", altgr: ""}
+    KC_6: {base: "LAOO_DC_0EB9", shift: "LAOO_DC_0EBC", caps: "LAOO_DC_0EB9", altgr: ""}
+    KC_7: {base: "LAO_0E84", shift: "LAO_0ED5", caps: "LAO_0E84", altgr: ""}
+    KC_8: {base: "LAO_0E95", shift: "LAO_0ED6", caps: "LAO_0E95", altgr: ""}
+    KC_9: {base: "LAO_0E88", shift: "LAO_0ED7", caps: "LAO_0E88", altgr: ""}
+    KC_0: {base: "LAO_0E82", shift: "LAO_0ED8", caps: "LAO_0E82", altgr: ""}
+    KC_MINUS: {base: "LAO_0E8A", shift: "LAO_0ED9", caps: "LAO_0E8A", altgr: ""}
+    KC_RBRC: {base: "LAO_0EA5", shift: "}", caps: "LAO_0EA5", altgr: ""}
+    KC_BACKSLASH: {base: "LAO_0EDC", shift: "LAO_0EDD", caps: "LAO_0EDC", altgr: ""}
+    KC_NONUS_HASH: {base: "LAO_0EDC", shift: "LAO_0EDD", caps: "LAO_0EDC", altgr: ""}
+    KC_GRAVE: {base: "", shift: "", caps: "", altgr: ""}
+    KC_COMMA: {base: "LAO_0EA1", shift: "GRAVE_ACCENT", caps: "LAO_0EA1", altgr: ""}
+
+my-MM:
+  linux:
+    # The host selects xkb mm. Every key whose legends differ from the Windows
+    # column is listed with all four legends; lang/scripts/_gen_tier3b_cols.py writes
+    # this block (linux). xkeyboard-config 2.41.
+    KC_4: {base: "MYANMAR_1044", shift: "$", caps: "MYANMAR_1044", altgr: "4"}
+    KC_5: {base: "MYANMAR_1045", shift: "%", caps: "MYANMAR_1045", altgr: "5"}
+    KC_6: {base: "MYANMAR_1046", shift: "^", caps: "MYANMAR_1046", altgr: "6"}
+    KC_BACKSLASH: {base: "MYANMAR_104F", shift: "BACKSLASH", caps: "MYANMAR_104F", altgr: "BACKSLASH"}
+    KC_NONUS_HASH: {base: "MYANMAR_104F", shift: "BACKSLASH", caps: "MYANMAR_104F", altgr: "BACKSLASH"}
+    KC_GRAVE: {base: "GRAVE_ACCENT", shift: "MYANMAR_100E", caps: "GRAVE_ACCENT", altgr: "GRAVE_ACCENT"}
+
+bo-CN:
+  linux:
+    # The host selects xkb cn(tib), which differs from Windows Tibetan (PRC) on every
+    # key. Every key whose legends differ from the Windows
+    # column is listed with all four legends; lang/scripts/_gen_tier3b_cols.py writes
+    # this block (linux). xkeyboard-config 2.41.
+    KC_A: {base: "TIBETAN_0F60", shift: "TIBT_DC_0F71", caps: "TIBETAN_0F60", altgr: "TIBT_DC_0FB0"}
+    KC_B: {base: "TIBETAN_0F54", shift: "TIBT_DC_0F86", caps: "TIBETAN_0F54", altgr: "TIBT_DC_0FA4"}
+    KC_C: {base: "TIBETAN_0F40", shift: "TIBETAN_0F69", caps: "TIBETAN_0F40", altgr: "TIBT_DC_0F90"}
+    KC_D: {base: "TIBETAN_0F51", shift: "TIBETAN_0F4C", caps: "TIBETAN_0F51", altgr: "TIBT_DC_0FA1"}
+    KC_E: {base: "TIBT_DC_0F7A", shift: "TIBETAN_0F17", caps: "TIBT_DC_0F7A", altgr: "TIBT_DC_0F7B"}
+    KC_F: {base: "TIBETAN_0F56", shift: "TIBT_DC_0F3E", caps: "TIBETAN_0F56", altgr: "TIBT_DC_0FA6"}
+    KC_G: {base: "TIBETAN_0F44", shift: "TIBT_DC_0F3F", caps: "TIBETAN_0F44", altgr: "TIBT_DC_0F94"}
+    KC_H: {base: "TIBETAN_0F58", shift: "TIBETAN_0FCF", caps: "TIBETAN_0F58", altgr: "TIBT_DC_0FA8"}
+    KC_I: {base: "TIBT_DC_0F72", shift: "TIBT_DC_0F19", caps: "TIBT_DC_0F72", altgr: "TIBT_DC_0F80"}
+    KC_J: {base: "TIBETAN_0F0B", shift: "TIBETAN_0F02", caps: "TIBETAN_0F0B", altgr: "TIBT_DC_0F84"}
+    KC_K: {base: "TIBETAN_0F42", shift: "TIBETAN_0F03", caps: "TIBETAN_0F42", altgr: "TIBT_DC_0F92"}
+    KC_L: {base: "TIBETAN_0F63", shift: "TIBETAN_0F06", caps: "TIBETAN_0F63", altgr: "TIBT_DC_0FB3"}
+    KC_M: {base: "", shift: "", caps: "", altgr: "TIBETAN_0F85"}
+    KC_N: {base: "TIBETAN_0F53", shift: "TIBETAN_0F4E", caps: "TIBETAN_0F53", altgr: "TIBT_DC_0FA3"}
+    KC_O: {base: "TIBT_DC_0F7C", shift: "TIBETAN_0F1A", caps: "TIBT_DC_0F7C", altgr: "TIBT_DC_0F7D"}
+    KC_P: {base: "TIBETAN_0F55", shift: "TIBETAN_0F1B", caps: "TIBETAN_0F55", altgr: "TIBT_DC_0FA5"}
+    KC_Q: {base: "TIBETAN_0F45", shift: "TIBETAN_0F15", caps: "TIBETAN_0F45", altgr: "TIBT_DC_0F95"}
+    KC_R: {base: "TIBETAN_0F62", shift: "TIBT_DC_0FBC", caps: "TIBETAN_0F62", altgr: "TIBT_DC_0FB2"}
+    KC_S: {base: "TIBETAN_0F66", shift: "TIBETAN_0F1F", caps: "TIBETAN_0F66", altgr: "TIBT_DC_0FB6"}
+    KC_T: {base: "TIBETAN_0F4F", shift: "TIBETAN_0F4A", caps: "TIBETAN_0F4F", altgr: "TIBT_DC_0F9F"}
+    KC_U: {base: "TIBT_DC_0F74", shift: "TIBT_DC_0F18", caps: "TIBT_DC_0F74", altgr: "TIBT_DC_0FAD"}
+    KC_V: {base: "TIBETAN_0F41", shift: "TIBT_DC_0F87", caps: "TIBETAN_0F41", altgr: "TIBT_DC_0F91"}
+    KC_W: {base: "TIBETAN_0F46", shift: "TIBETAN_0F16", caps: "TIBETAN_0F46", altgr: "TIBT_DC_0F96"}
+    KC_X: {base: "TIBETAN_0F64", shift: "TIBETAN_0F65", caps: "TIBETAN_0F64", altgr: "TIBT_DC_0FB4"}
+    KC_Y: {base: "TIBETAN_0F61", shift: "TIBT_DC_0FBB", caps: "TIBETAN_0F61", altgr: "TIBT_DC_0FB1"}
+    KC_Z: {base: "TIBETAN_0F5F", shift: "TIBETAN_0F34", caps: "TIBETAN_0F5F", altgr: "TIBT_DC_0FAF"}
+    KC_1: {base: "TIBETAN_0F21", shift: "TIBETAN_0F2A", caps: "TIBETAN_0F21", altgr: "TIBETAN_0F04"}
+    KC_2: {base: "TIBETAN_0F22", shift: "TIBETAN_0F2B", caps: "TIBETAN_0F22", altgr: "TIBETAN_0F05"}
+    KC_3: {base: "TIBETAN_0F23", shift: "TIBETAN_0F2C", caps: "TIBETAN_0F23", altgr: "TIBT_DC_0F7E"}
+    KC_4: {base: "TIBETAN_0F24", shift: "TIBETAN_0F2D", caps: "TIBETAN_0F24", altgr: "TIBT_DC_0F83"}
+    KC_5: {base: "TIBETAN_0F25", shift: "TIBETAN_0F2E", caps: "TIBETAN_0F25", altgr: "TIBT_DC_0F37"}
+    KC_6: {base: "TIBETAN_0F26", shift: "TIBETAN_0F2F", caps: "TIBETAN_0F26", altgr: "TIBT_DC_0F35"}
+    KC_7: {base: "TIBETAN_0F27", shift: "TIBETAN_0F30", caps: "TIBETAN_0F27", altgr: "TIBT_DC_0F7F"}
+    KC_8: {base: "TIBETAN_0F28", shift: "TIBETAN_0F31", caps: "TIBETAN_0F28", altgr: "TIBETAN_0F14"}
+    KC_9: {base: "TIBETAN_0F29", shift: "TIBETAN_0F32", caps: "TIBETAN_0F29", altgr: "TIBETAN_0F11"}
+    KC_0: {base: "TIBETAN_0F20", shift: "TIBETAN_0F33", caps: "TIBETAN_0F20", altgr: "TIBETAN_0F08"}
+    KC_MINUS: {base: "TIBETAN_0F67", shift: "U\"\\x10\\x06\\x06\\x06\\x06\" TIBETAN_0F3C", caps: "TIBETAN_0F67", altgr: "TIBT_DC_0FB7"}
+    KC_EQUAL: {base: "TIBETAN_0F5D", shift: "U\"\\x10\\x06\\x06\\x06\\x06\" TIBETAN_0F3D", caps: "TIBETAN_0F5D", altgr: "TIBT_DC_0FBA"}
+    KC_LBRC: {base: "TIBETAN_0F59", shift: "TIBETAN_0F1C", caps: "TIBETAN_0F59", altgr: "TIBT_DC_0FA9"}
+    KC_RBRC: {base: "TIBETAN_0F5A", shift: "TIBETAN_0F1D", caps: "TIBETAN_0F5A", altgr: "TIBT_DC_0FAA"}
+    KC_BACKSLASH: {base: "TIBETAN_0F5B", shift: "TIBETAN_0F1E", caps: "TIBETAN_0F5B", altgr: "TIBT_DC_0FAB"}
+    KC_NONUS_HASH: {base: "TIBETAN_0F5B", shift: "TIBETAN_0F1E", caps: "TIBETAN_0F5B", altgr: "TIBT_DC_0FAB"}
+    KC_SEMICOLON: {base: "TIBETAN_0F5E", shift: "TIBETAN_0F07", caps: "TIBETAN_0F5E", altgr: "TIBT_DC_0FAE"}
+    KC_QUOTE: {base: "TIBETAN_0F0D", shift: "TIBETAN_0F38", caps: "TIBETAN_0F0D", altgr: "TIBETAN_0F0E"}
+    KC_GRAVE: {base: "TIBETAN_0F68", shift: "TIBETAN_0F01", caps: "TIBETAN_0F68", altgr: "TIBT_DC_0FB8"}
+    KC_COMMA: {base: "TIBETAN_0F50", shift: "TIBETAN_0F4B", caps: "TIBETAN_0F50", altgr: "TIBT_DC_0FA0"}
+    KC_DOT: {base: "TIBETAN_0F47", shift: "TIBETAN_0F3A", caps: "TIBETAN_0F47", altgr: "TIBT_DC_0F97"}
+    KC_SLASH: {base: "TIBETAN_0F49", shift: "TIBETAN_0F3B", caps: "TIBETAN_0F49", altgr: "TIBT_DC_0F99"}
+
+dz-BT:
+  linux:
+    # The host selects xkb bt. Every key whose legends differ from the Windows
+    # column is listed with all four legends; lang/scripts/_gen_tier3b_cols.py writes
+    # this block (linux). xkeyboard-config 2.41.
+    KC_G: {base: "TIBETAN_0F54", shift: "", caps: "TIBETAN_0F54", altgr: "PUNCT_2039"}
+    KC_H: {base: "TIBETAN_0F55", shift: "", caps: "TIBETAN_0F55", altgr: "PUNCT_203A"}
+
+dv-MV:
+  linux:
+    # The host selects xkb mv. Every key whose legends differ from the Windows
+    # column is listed with all four legends; lang/scripts/_gen_tier3b_cols.py writes
+    # this block (linux). xkeyboard-config 2.41.
+    KC_9: {base: "9", shift: "(", caps: "9", altgr: ""}
+    KC_0: {base: "0", shift: ")", caps: "0", altgr: ""}
+    KC_LBRC: {base: "[", shift: "{", caps: "[", altgr: ""}
+    KC_RBRC: {base: "]", shift: "}", caps: "]", altgr: ""}
+    KC_SEMICOLON: {base: ";", shift: ":", caps: ";", altgr: ""}
+    KC_COMMA: {base: "ARABIC_COMMA", shift: "<", caps: "ARABIC_COMMA", altgr: ""}
+    KC_DOT: {base: ".", shift: ">", caps: ".", altgr: ""}
+
+gd-GB:
+  linux:
+    # The host selects xkb gb(gla): grave vowels on AltGr, where Windows Scottish Gaelic has
+    # acute ones, and the UK grave key.
+    # lang/scripts/_gen_tier3b_cols.py writes this block (LINUX_LATIN).
+    KC_A: {altgr: "à"}
+    KC_E: {altgr: "è"}
+    KC_I: {altgr: "ì"}
+    KC_O: {altgr: "ò"}
+    KC_U: {altgr: "ù"}
+    KC_Y: {altgr: ""}
+    KC_GRAVE: {shift: "¬", altgr: "|"}
+
+se-SE:
+  linux:
+    # The host selects xkb se(smi): ± on AltGr+-, | § on the key left of 1, and no AltGr
+    # legend on å and ŋ.
+    # lang/scripts/_gen_tier3b_cols.py writes this block (LINUX_LATIN).
+    KC_MINUS: {altgr: "±"}
+    KC_LBRC: {altgr: ""}
+    KC_RBRC: {altgr: ""}
+    KC_GRAVE: {base: "|", shift: "§", caps: "|", altgr: "`"}
+
+se-FI:
+  linux:
+    # The host selects xkb fi(smi): ± on AltGr+-, | § on the key left of 1, and no AltGr
+    # legend on å and ŋ.
+    # lang/scripts/_gen_tier3b_cols.py writes this block (LINUX_LATIN).
+    KC_MINUS: {altgr: "±"}
+    KC_LBRC: {altgr: ""}
+    KC_RBRC: {altgr: ""}
+    KC_GRAVE: {base: "|", shift: "§", caps: "|", altgr: "`"}

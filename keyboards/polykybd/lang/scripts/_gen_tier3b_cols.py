@@ -228,7 +228,9 @@ def linux(lang, win):
         r = t1.ROW.get(kc)
         if r is None:
             continue
-        b, s, a = xkb.get(kc, (ub, us, None))
+        # A key the layout does not define keeps xkb "pc": US base and Shift, and
+        # on LSGT also | on AltGr (level3), which every layout here enables.
+        b, s, a = xkb.get(kc, (ub, us, "|" if kc == "KC_NONUS_BACKSLASH" else None))
         bc, sc, ac = cell(b), cell(s), cell(a)
         if sc is not None and text(sc) == text(bc):
             sc = None

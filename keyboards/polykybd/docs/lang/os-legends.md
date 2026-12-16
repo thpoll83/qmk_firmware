@@ -96,8 +96,8 @@ These are workbook errors on every OS. They are not OS cases:
 
 - it-IT: the 5 key shows 4.
 - cs-CZ: the 2 key shows ĕ (U+0115); every OS types ě (U+011B).
-- da-DK, nn-NO and nb-NO: the base legends are capitals. (The swapped ø and æ of da-DK
-  were fixed in firmware 1.19.0.)
+- da-DK and nn-NO: the base legends of ø and æ are capitals. (The swapped ø and æ of
+  da-DK were fixed in firmware 1.19.0.)
 - de-DE, sv-SE, fi-FI (the key right of 0 or ß) and nl-NL (the key right of ;): base
   ` and Shift ´ are swapped.
 - hu-HU: the Shift legends of the number row are the US ones.

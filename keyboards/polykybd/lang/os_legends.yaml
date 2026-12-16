@@ -251,6 +251,7 @@ km-KH:
     KC_COMMA: {base: "", shift: "", caps: "", altgr: "COMMA"}
     KC_DOT: {base: "KHMER_17D4", shift: "KHMER_17D5", caps: "KHMER_17D4", altgr: "."}
     KC_SLASH: {base: "KHMR_DC_17CA", shift: "?", caps: "KHMR_DC_17CA", altgr: "/"}
+    KC_NONUS_BACKSLASH: {base: "<", shift: ">", caps: "<", altgr: "|"}
 
 lo-LA:
   linux:
@@ -278,6 +279,7 @@ lo-LA:
     KC_NONUS_HASH: {base: "LAO_0EDC", shift: "LAO_0EDD", caps: "LAO_0EDC", altgr: ""}
     KC_GRAVE: {base: "", shift: "", caps: "", altgr: ""}
     KC_COMMA: {base: "LAO_0EA1", shift: "GRAVE_ACCENT", caps: "LAO_0EA1", altgr: ""}
+    KC_NONUS_BACKSLASH: {base: "<", shift: ">", caps: "<", altgr: "|"}
 
 my-MM:
   linux:
@@ -316,7 +318,7 @@ my-MM:
     KC_BACKSLASH: {base: "MYANMAR_104F", shift: "BACKSLASH", caps: "MYANMAR_104F", altgr: "BACKSLASH"}
     KC_NONUS_HASH: {base: "MYANMAR_104F", shift: "BACKSLASH", caps: "MYANMAR_104F", altgr: "BACKSLASH"}
     KC_GRAVE: {base: "GRAVE_ACCENT", shift: "MYANMAR_100E", caps: "GRAVE_ACCENT", altgr: "GRAVE_ACCENT"}
-    KC_NONUS_BACKSLASH: {base: "<", shift: ">", caps: "<", altgr: ""}
+    KC_NONUS_BACKSLASH: {base: "<", shift: ">", caps: "<", altgr: "|"}
 
 bo-CN:
   linux:
@@ -372,6 +374,7 @@ bo-CN:
     KC_COMMA: {base: "TIBETAN_0F50", shift: "TIBETAN_0F4B", caps: "TIBETAN_0F50", altgr: "TIBT_DC_0FA0"}
     KC_DOT: {base: "TIBETAN_0F47", shift: "TIBETAN_0F3A", caps: "TIBETAN_0F47", altgr: "TIBT_DC_0F97"}
     KC_SLASH: {base: "TIBETAN_0F49", shift: "TIBETAN_0F3B", caps: "TIBETAN_0F49", altgr: "TIBT_DC_0F99"}
+    KC_NONUS_BACKSLASH: {base: "<", shift: ">", caps: "<", altgr: "|"}
 
 dz-BT:
   linux:

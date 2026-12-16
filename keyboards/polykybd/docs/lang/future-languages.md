@@ -16,6 +16,35 @@ Adding a language therefore = three things:
 
 ---
 
+## 2026-12 tier 3a batch: kn-IN ml-IN or-IN si-LK — IMPLEMENTED
+
+`NUM_LANG` 187 → 191. Generator: `lang/scripts/_gen_tier3a_cols.py`.
+
+| Locale | Kind | Source |
+|---|---|---|
+| kn-IN | InScript, hi-IN moved +0x380 | Windows Kannada (`lang/layouts/kn-windows.xml`): 3 AltGr marks |
+| ml-IN | InScript, hi-IN moved +0x400 | Windows Malayalam: the chillu letters ർ ൻ ൺ ൽ ൿ ൾ, ൗ on AltGr+Q |
+| or-IN | InScript, hi-IN moved +0x200 | Windows Odia: ୱ on B, ୟ on Z and /, 5 AltGr legends |
+| si-LK | new column | Windows Sinhala (Wijesekara, `lang/layouts/si-windows.xml`) with its AltGr layer |
+
+- Fonts: Noto Sans Kannada, Malayalam, Oriya and Sinhala, each with a `Matra` font that
+  draws every combining mark of the block on a dotted circle, at PUA 0xE200, 0xE220,
+  0xE240 and 0xE260. Malayalam is rendered at 14 pt (like Tamil): at 16 pt its wide
+  letters overlap on 8 keys.
+- The fonts are in the `asia` bundle (v4 → v5, 84,128 → 127,252 B). Font-pack layout v5
+  (`PROTOCOL_VERSION` 43) grows the asia slot to 256 KB for the tier 3 scripts.
+- Settings rows come from bn-IN. The Windows Indic layouts type the native digits on
+  AltGr; the base layer already shows them, so those AltGr legends are not drawn.
+- si-LK leaves out legends of more than one codepoint (yansaya and rakaransaya, ළු) and
+  the zero-width joiners. Its grave key shows en-US.
+- si-LK on Linux: xkb has only the phonetic `lk(sin_phonetic)`. `si_linux()` in the
+  generator compares it with the Windows column and writes the `os_legends.yaml` block:
+  44 keys with all four legends. Linux kn-IN, ml-IN and or-IN legends follow `in(kan)`,
+  `in(mal)` and `in(ori)`.
+- `_gen_tier2_cols.cldr_uncased()` now reads a CLDR AltGr map whose modifiers list
+  `ctrl+alt` as an alternative ("altR+caps? ctrl+alt+caps?"). ug-CN has no AltGr map,
+  so its column does not change.
+
 ## 2026-12 tier 2 batch: as-IN ti-ER ti-ET sd-PK ug-CN ks-IN yi-IL — IMPLEMENTED
 
 `NUM_LANG` 180 → 187. Generator: `lang/scripts/_gen_tier2_cols.py`.
@@ -109,17 +138,17 @@ new flags: AL MD TM SO RW).
     instead of `<` `>`, nothing on `KC_NONUS_HASH`, and lowercase å in `VAR_CAPS`.
   - fr-FR: `U_WITH_GRAVE` (Ù) on the base of the ù key.
 
-### Room left for languages (measured 2026-12-15, after the tier 2 batch)
+### Room left for languages (measured 2026-12-15, after the tier 3a batch)
 
 | Limit | Used | Max | Left |
 |---|---|---|---|
-| Language keycodes: the tail after `KC_IME` (0x7FA8) must end at or below 0x7FFF | 27 (KCL_JAUS..KCL_YIIL) | 87 | 60 languages (247 in total) |
-| Language numbers: `NUM_LANG + ULANG_SLOTS <= 255` | 187 + 3 | 255 | 65 |
-| Firmware image (split72, text + data) | 630 KB | 2 MB partition | about 1.4 MB; one Latin column costs about 1 KB, one Indic column about 1.5 KB |
+| Language keycodes: the tail after `KC_IME` (0x7FA8) must end at or below 0x7FFF | 31 (KCL_JAUS..KCL_SILK) | 87 | 56 languages (247 in total) |
+| Language numbers: `NUM_LANG + ULANG_SLOTS <= 255` | 191 + 3 | 255 | 61 |
+| Firmware image (split72, text + data) | 637 KB | 2 MB partition | about 1.4 MB; one Latin column costs about 1 KB, one Indic column about 1.5 KB |
 | Flags font: the glyph bitmap offset is 16 bits | last flag starts at 54,264 B | 65,535 B | 28 new flags (399 B each) |
 | `flags` bundle slot | 55,812 B | 131,072 B | about 190 new flags, but only with a second flags font or a wider offset |
-| `asia` bundle slot (Indic fonts) | 84,128 B | 131,072 B | 46 KB; Gujarati and Gurmukhi took 7 KB each with their marks |
-| `mideast` bundle slot | 41,428 B | 98,304 B | 55 KB |
+| `asia` bundle slot (Indic and Southeast Asian fonts, layout v5) | 127,252 B | 262,144 B | 132 KB; tier 3b (Khmer, Lao, Burmese, Tibetan, Thaana) needs about 49 KB |
+| `mideast` bundle slot | 41,428 B | 98,304 B | 55 KB; tier 3b puts Tifinagh and N'Ko here (about 7 KB) |
 
 The flags font runs out first if more than 28 new languages need a new country flag;
 otherwise the keycode tail does. Any keycode appended after the tail later shares the

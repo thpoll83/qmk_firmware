@@ -22,6 +22,10 @@ sources:
   noto-sans-telugu:    fonts/noto-sans-telugu/NotoSansTelugu-Regular.ttf
   noto-sans-gujarati:  fonts/noto-sans-gujarati/NotoSansGujarati-Regular.ttf
   noto-sans-gurmukhi:  fonts/noto-sans-gurmukhi/NotoSansGurmukhi-Regular.ttf
+  noto-sans-kannada:   fonts/noto-sans-kannada/NotoSansKannada-Regular.ttf
+  noto-sans-malayalam: fonts/noto-sans-malayalam/NotoSansMalayalam-Regular.ttf
+  noto-sans-oriya:     fonts/noto-sans-oriya/NotoSansOriya-Regular.ttf
+  noto-sans-sinhala:   fonts/noto-sans-sinhala/NotoSansSinhala-Regular.ttf
   noto-sans-tamil:     fonts/noto-sans-tamil/NotoSansTamil-Regular.ttf
   noto-sans-thai:      fonts/noto-sans-thai/NotoSansThai-Regular.ttf
   noto-sans-georgian:  fonts/noto-sans-georgian/NotoSansGeorgian-Regular.ttf
@@ -127,7 +131,7 @@ index:
 # pack_extra symbol for the standalone flags); generate_fonts.py fails the build
 # if a bundle overflows its slot. Slot sizes are KB, multiples of 4 (sector).
 bundles:
-  layout_version: 4
+  layout_version: 5
   region_kb: 2048          # 2 MB fontpack window (FW_RESOURCE_OFFSET .. +2 MB)
   dir_sectors: 1           # 4 KB directory sector at the region base
   # NB: the `latin` category is resident: true (compiled into the firmware, the
@@ -137,10 +141,15 @@ bundles:
     - {id: symbol,   slot_kb: 96,   categories: [symbols], pack_extra: [PolyHintIcons]}
     - {id: mideast,  slot_kb: 96,   categories: [arabic, hebrew, ethiopic]}
     - {id: syllabic, slot_kb: 96,   categories: [canadian, cherokee]}
-    - {id: asia,     slot_kb: 128,  categories: [jp, kr, bopomofo, devanagari,
+    # Layout v5: asia 128 -> 256 KB for the tier 3 Indic and Southeast Asian
+    # scripts (about 99 KB). flags, emoji, emojidict, fantasy and latinbig each
+    # start 128 KB later, so a keyboard re-flashes them once; latinbig gives the
+    # 128 KB (348 -> 220 KB), so icons does not move.
+    - {id: asia,     slot_kb: 256,  categories: [jp, kr, bopomofo, devanagari,
                                                  bengali, telugu, tamil, thai,
                                                  vietnamese, georgian, armenian,
-                                                 gujarati, gurmukhi]}
+                                                 gujarati, gurmukhi, kannada,
+                                                 malayalam, oriya, sinhala]}
     - {id: flags,    slot_kb: 128,  pack_extra: [NotoColorEmoji_Regular_LangFlags_20pt7b]}
     # emoji was the trailing `rest` bundle; the append-only `fantasy` bundle now
     # takes the tail, so emoji gets a fixed, generous slot (768 KB ≈ 3.4× its
@@ -166,7 +175,7 @@ bundles:
     # further size is ever added. Layout v2 shrank it from the tail (604 KB) to
     # 348 KB, still ~2.2x its ~159 KB, so the icon library could take the tail;
     # its OFFSET is unchanged, so a deployed latinbig.plyf stays valid.
-    - {id: latinbig, slot_kb: 348,  categories: [latinbig]}
+    - {id: latinbig, slot_kb: 220,  categories: [latinbig]}
     # Overlay icon library (HID cmd 42, protocol v20; docs/design/overlay-icon-library.md).
     # kind: icons = a PlyI bundle the HOST builds from its overlay templates. It
     # carries no fonts, so this build emits no .plyf for it: the entry only
@@ -174,7 +183,7 @@ bundles:
     - {id: icons,    slot_kb: rest, kind: icons}
     # Emoji search dictionary (docs/features/emoji-search.md): a data-only PlyF the host
     # builds with features/emoji/emoji_dict.py. Placed inside emoji's 512 KB reserve.
-    - {id: emojidict, slot_kb: 128, offset_kb: 932, kind: emojidict}
+    - {id: emojidict, slot_kb: 128, offset_kb: 1060, kind: emojidict}
 
 # Each category -> one generated header, with defaults inherited by its fonts.
 categories:
@@ -254,6 +263,18 @@ categories:
   gurmukhi:
     output: gurmukhi_fonts.h
     defaults: {source: noto-sans-gurmukhi, size: 16, render_height: 40, hinting: auto}
+  kannada:
+    output: kannada_fonts.h
+    defaults: {source: noto-sans-kannada, size: 16, render_height: 40, hinting: auto}
+  malayalam:
+    output: malayalam_fonts.h
+    defaults: {source: noto-sans-malayalam, size: 14, render_height: 40, hinting: auto}
+  oriya:
+    output: oriya_fonts.h
+    defaults: {source: noto-sans-oriya, size: 16, render_height: 40, hinting: auto}
+  sinhala:
+    output: sinhala_fonts.h
+    defaults: {source: noto-sans-sinhala, size: 16, render_height: 40, hinting: auto}
   tamil:
     output: tamil_fonts.h
     defaults: {source: noto-sans-tamil, size: 14, render_height: 40, hinting: auto}
@@ -646,3 +667,16 @@ fonts:
   - {category: gurmukhi, variant: _Gurmukhi_, ranges: [[0xa00, 0xa7f]], note: 'Gurmukhi block for pa-IN InScript.'}
   - {category: gurmukhi, variant: _GurmukhiMatra_, extra_args: ['-F0xE1E0', '-C'], sequence: '25CC 0A01, 25CC 0A02, 25CC 0A03, 25CC 0A3C, 25CC 0A3E, 25CC 0A3F, 25CC 0A40, 25CC 0A41, 25CC 0A42, 25CC 0A47, 25CC 0A48, 25CC 0A4B, 25CC 0A4C, 25CC 0A4D, 25CC 0A51, 25CC 0A70, 25CC 0A71, 25CC 0A75'}
   - {category: arabic, variant: _SindUyg_, ranges: [[0x670, 0x670], [0x67a, 0x67b], [0x67d, 0x67d], [0x67f, 0x680], [0x683, 0x684], [0x687, 0x687], [0x68a, 0x68a], [0x68c, 0x68d], [0x68f, 0x68f], [0x699, 0x699], [0x6a6, 0x6a6], [0x6aa, 0x6aa], [0x6ad, 0x6ad], [0x6b1, 0x6b1], [0x6b3, 0x6b3], [0x6bb, 0x6bb], [0x6c8, 0x6c8], [0x6cb, 0x6cb], [0x6e1, 0x6e1], [0x6fd, 0x6fe]], note: 'Sindhi (xkb pk(snd)) and Uyghur (Windows) letters beyond the Perso-Arabic, Sorani and Pashto sets: ٰ ٺ ٻ ٽ ٿ ڀ ڃ ڄ ڇ ڊ ڌ ڍ ڏ ڙ ڦ ڪ ڭ ڱ ڳ ڻ ۈ ۋ ۡ ۽ ۾.'}
+
+  # Kannada (kn-IN), Malayalam (ml-IN), Odia (or-IN) and Sinhala (si-LK), tier 3a
+  # (lang/scripts/_gen_tier3a_cols.py). Last in the list, in the asia bundle. Each
+  # Matra font draws every combining mark of its block on a dotted circle U+25CC,
+  # in block order, at PUA 0xE200, 0xE220, 0xE240 and 0xE260.
+  - {category: kannada, variant: _Kannada_, ranges: [[0xc80, 0xcff]], note: 'Kannada block for kn-IN InScript.'}
+  - {category: kannada, variant: _KannadaMatra_, extra_args: ['-F0xE200', '-C'], sequence: '25CC 0C81, 25CC 0C82, 25CC 0C83, 25CC 0CBC, 25CC 0CBE, 25CC 0CBF, 25CC 0CC0, 25CC 0CC1, 25CC 0CC2, 25CC 0CC3, 25CC 0CC4, 25CC 0CC6, 25CC 0CC7, 25CC 0CC8, 25CC 0CCA, 25CC 0CCB, 25CC 0CCC, 25CC 0CCD, 25CC 0CD5, 25CC 0CD6, 25CC 0CE2, 25CC 0CE3, 25CC 0CF3'}
+  - {category: malayalam, variant: _Malayalam_, ranges: [[0xd00, 0xd7f]], note: 'Malayalam block for ml-IN InScript.'}
+  - {category: malayalam, variant: _MalayalamMatra_, extra_args: ['-F0xE220', '-C'], sequence: '25CC 0D00, 25CC 0D01, 25CC 0D02, 25CC 0D03, 25CC 0D3B, 25CC 0D3C, 25CC 0D3E, 25CC 0D3F, 25CC 0D40, 25CC 0D41, 25CC 0D42, 25CC 0D43, 25CC 0D44, 25CC 0D46, 25CC 0D47, 25CC 0D48, 25CC 0D4A, 25CC 0D4B, 25CC 0D4C, 25CC 0D4D, 25CC 0D57, 25CC 0D62, 25CC 0D63'}
+  - {category: oriya, variant: _Oriya_, ranges: [[0xb00, 0xb7f]], note: 'Odia block for or-IN InScript.'}
+  - {category: oriya, variant: _OriyaMatra_, extra_args: ['-F0xE240', '-C'], sequence: '25CC 0B01, 25CC 0B02, 25CC 0B03, 25CC 0B3C, 25CC 0B3E, 25CC 0B3F, 25CC 0B40, 25CC 0B41, 25CC 0B42, 25CC 0B43, 25CC 0B44, 25CC 0B47, 25CC 0B48, 25CC 0B4B, 25CC 0B4C, 25CC 0B4D, 25CC 0B55, 25CC 0B56, 25CC 0B57, 25CC 0B62, 25CC 0B63'}
+  - {category: sinhala, variant: _Sinhala_, ranges: [[0xd80, 0xdff]], note: 'Sinhala block for si-LK (Windows Wijesekara).'}
+  - {category: sinhala, variant: _SinhalaMatra_, extra_args: ['-F0xE260', '-C'], sequence: '25CC 0D81, 25CC 0D82, 25CC 0D83, 25CC 0DCA, 25CC 0DCF, 25CC 0DD0, 25CC 0DD1, 25CC 0DD2, 25CC 0DD3, 25CC 0DD4, 25CC 0DD6, 25CC 0DD8, 25CC 0DD9, 25CC 0DDA, 25CC 0DDB, 25CC 0DDC, 25CC 0DDD, 25CC 0DDE, 25CC 0DDF, 25CC 0DF2, 25CC 0DF3'}

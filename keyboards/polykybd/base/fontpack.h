@@ -5,10 +5,12 @@
 #include <stdint.h>
 #include "fonts/gfxfont.h"
 
-// Upper bound on resident + pack fonts. RAM cost: FONTPACK_MAX_FONTS * (20 + 4)
-// bytes of static state (~4.8 KB at 200). Current need is ~14 resident + ~119
-// pack = 133.
-#define FONTPACK_MAX_FONTS 200
+// Upper bound on resident + pack fonts. RAM cost: FONTPACK_MAX_FONTS * (20 + 2 + 4)
+// bytes of static state (~6.6 KB at 255). The counters are uint8_t, so 255 is the
+// most without a type change. At 200, tier 3a's 24 resident + 181 pack fonts did
+// not fit: fontpack_assemble() cut the last 5 (dev/tools/tests/
+// fontpack_capacity_test.py now fails on that).
+#define FONTPACK_MAX_FONTS 255
 
 // ── PolyKybd "PlyF" font pack — on-flash format (position-independent) ───────
 //

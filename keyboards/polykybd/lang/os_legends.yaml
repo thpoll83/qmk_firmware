@@ -107,3 +107,100 @@ ug-CN:
     KC_RBRC: {shift: ""}
     KC_COMMA: {shift: "›"}
     KC_DOT: {shift: "‹"}
+
+kn-IN:
+  linux:
+    # The host selects xkb in(kan). It types visarga ಃ on the base of - and @ on
+    # Shift+/, and has no candrabindu on Shift+X, no | on Shift+. and no AltGr marks
+    # on = W S, which the Windows layout has (xkeyboard-config 2.41).
+    KC_MINUS: {base: "KNDA_DC_0C83", shift: "", caps: "KNDA_DC_0C83"}
+    KC_SLASH: {shift: "@"}
+    KC_X: {shift: ""}
+    KC_DOT: {shift: ""}
+    KC_EQUAL: {altgr: ""}
+    KC_W: {altgr: ""}
+    KC_S: {altgr: ""}
+
+ml-IN:
+  linux:
+    # The host selects xkb in(mal). It has none of the Windows chillu letters on
+    # Shift+V X . 6 8 (it types a zero-width joiner on Shift+.), and the Shift legends
+    # of 1 2 6 8 / are the ASCII ones. AltGr+Q types nothing. The base of ] is a
+    # zero-width joiner there, so the key keeps the Windows legend ർ.
+    KC_V: {shift: ""}
+    KC_X: {shift: ""}
+    KC_DOT: {shift: ""}
+    KC_1: {shift: "!"}
+    KC_2: {shift: "@"}
+    KC_6: {shift: "^"}
+    KC_8: {shift: "*"}
+    KC_SLASH: {shift: "?"}
+    KC_Q: {altgr: ""}
+
+or-IN:
+  linux:
+    # The host selects xkb in(ori), plain InScript: ଵ on B, nothing on Z, ଯ and @ on
+    # /, visarga ଃ on the base of -, and no AltGr legends. Windows Odia puts ୱ on B,
+    # ୟ ୱ on Z, ୟ ଯ on / and । ॥ on Shift and AltGr of the period key.
+    KC_B: {base: "ORIYA_0B35", caps: "ORIYA_0B35", altgr: ""}
+    KC_Z: {base: ""}
+    KC_SLASH: {base: "ORIYA_0B2F", shift: "@", caps: "ORIYA_0B2F"}
+    KC_MINUS: {base: "ORYA_DC_0B03", shift: "", caps: "ORYA_DC_0B03"}
+    KC_EQUAL: {altgr: ""}
+    KC_R: {altgr: ""}
+    KC_F: {altgr: ""}
+    KC_LBRC: {altgr: ""}
+    KC_X: {altgr: ""}
+    KC_DOT: {shift: "", altgr: ""}
+
+si-LK:
+  linux:
+    # xkb has no Wijesekara layout. The host selects lk(sin_phonetic), which puts the
+    # Sinhala letters on their Latin sound keys (අ on A, ක on K) and keeps the US
+    # digits and punctuation. Every key that differs from the Windows column is listed
+    # with all four legends; lang/scripts/_gen_tier3a_cols.py writes this block
+    # (si_linux). xkeyboard-config 2.41.
+    KC_A: {base: "SINHALA_0D85", shift: "SINHALA_0D86", caps: "SINHALA_0D85", altgr: "SINH_DC_0DCA"}
+    KC_B: {base: "SINHALA_0DB6", shift: "SINHALA_0DB7", caps: "SINHALA_0DB6", altgr: ""}
+    KC_C: {base: "SINHALA_0DA0", shift: "SINHALA_0DA1", caps: "SINHALA_0DA0", altgr: ""}
+    KC_D: {base: "SINHALA_0DAF", shift: "SINHALA_0DB0", caps: "SINHALA_0DAF", altgr: "SINHALA_0DA9"}
+    KC_E: {base: "SINHALA_0D91", shift: "SINHALA_0D92", caps: "SINHALA_0D91", altgr: "SINH_DC_0DD9"}
+    KC_F: {base: "SINHALA_0DC6", shift: "", caps: "SINHALA_0DC6", altgr: "SINH_DC_0DDB"}
+    KC_G: {base: "SINHALA_0D9C", shift: "SINHALA_0D9D", caps: "SINHALA_0D9C", altgr: "SINHALA_0D9F"}
+    KC_H: {base: "SINHALA_0DC4", shift: "SINH_DC_0D83", caps: "SINHALA_0DC4", altgr: "SINH_DC_0DDE"}
+    KC_I: {base: "SINHALA_0D89", shift: "SINHALA_0D8A", caps: "SINHALA_0D89", altgr: "SINH_DC_0DD2"}
+    KC_J: {base: "SINHALA_0DA2", shift: "SINHALA_0DA3", caps: "SINHALA_0DA2", altgr: "SINHALA_0DA6"}
+    KC_K: {base: "SINHALA_0D9A", shift: "SINHALA_0D9B", caps: "SINHALA_0D9A", altgr: "SINHALA_0D8F"}
+    KC_L: {base: "SINHALA_0DBD", shift: "SINHALA_0DC5", caps: "SINHALA_0DBD", altgr: "SINH_DC_0DDF"}
+    KC_M: {base: "SINHALA_0DB8", shift: "SINHALA_0DB9", caps: "SINHALA_0DB8", altgr: ""}
+    KC_N: {base: "SINHALA_0DB1", shift: "SINHALA_0DAB", caps: "SINHALA_0DB1", altgr: "SINH_DC_0D82"}
+    KC_O: {base: "SINHALA_0D94", shift: "SINHALA_0D95", caps: "SINHALA_0D94", altgr: "SINH_DC_0DDC"}
+    KC_P: {base: "SINHALA_0DB4", shift: "SINHALA_0DB5", caps: "SINHALA_0DB4", altgr: ""}
+    KC_Q: {base: "SINHALA_0D8D", shift: "SINHALA_0D8E", caps: "SINHALA_0D8D", altgr: "SINH_DC_0DD8"}
+    KC_R: {base: "SINHALA_0DBB", shift: "SINH_DC_0DCA", caps: "SINHALA_0DBB", altgr: ""}
+    KC_S: {base: "SINHALA_0DC3", shift: "SINHALA_0DC1", caps: "SINHALA_0DC3", altgr: "SINHALA_0DC2"}
+    KC_T: {base: "SINHALA_0DAD", shift: "SINHALA_0DAE", caps: "SINHALA_0DAD", altgr: "SINHALA_0DA7"}
+    KC_U: {base: "SINHALA_0D8B", shift: "SINHALA_0D8C", caps: "SINHALA_0D8B", altgr: "SINH_DC_0DD4"}
+    KC_V: {base: "SINHALA_0DC0", shift: "", caps: "SINHALA_0DC0", altgr: ""}
+    KC_W: {base: "SINHALA_0D87", shift: "SINHALA_0D88", caps: "SINHALA_0D87", altgr: "SINH_DC_0DD0"}
+    KC_X: {base: "SINHALA_0DB3", shift: "SINHALA_0DAC", caps: "SINHALA_0DB3", altgr: ""}
+    KC_Y: {base: "SINHALA_0DBA", shift: "SINH_DC_0DCA", caps: "SINHALA_0DBA", altgr: ""}
+    KC_Z: {base: "SINHALA_0DA4", shift: "SINHALA_0DA5", caps: "SINHALA_0DA4", altgr: ""}
+    KC_1: {base: "1", shift: "!", caps: "1", altgr: ""}
+    KC_2: {base: "2", shift: "@", caps: "2", altgr: ""}
+    KC_3: {base: "3", shift: "#", caps: "3", altgr: ""}
+    KC_4: {base: "4", shift: "$", caps: "4", altgr: ""}
+    KC_5: {base: "5", shift: "%", caps: "5", altgr: ""}
+    KC_6: {base: "6", shift: "^", caps: "6", altgr: ""}
+    KC_7: {base: "7", shift: "&", caps: "7", altgr: ""}
+    KC_8: {base: "8", shift: "*", caps: "8", altgr: ""}
+    KC_9: {base: "9", shift: "(", caps: "9", altgr: ""}
+    KC_0: {base: "0", shift: ")", caps: "0", altgr: ""}
+    KC_MINUS: {base: "-", shift: "_", caps: "-", altgr: ""}
+    KC_EQUAL: {base: "EQUALS", shift: "+", caps: "EQUALS", altgr: ""}
+    KC_LBRC: {base: "[", shift: "{", caps: "[", altgr: ""}
+    KC_RBRC: {base: "]", shift: "}", caps: "]", altgr: ""}
+    KC_SEMICOLON: {base: ";", shift: ":", caps: ";", altgr: ""}
+    KC_QUOTE: {base: "'", shift: "QUOTE", caps: "'", altgr: ""}
+    KC_COMMA: {base: "COMMA", shift: "<", caps: "COMMA", altgr: "SINH_DC_0DCA"}
+    KC_DOT: {base: ".", shift: ">", caps: ".", altgr: "SINHALA_0DF4"}

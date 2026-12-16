@@ -277,7 +277,11 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  sd-PK    */  ARABIC_ALEF,                  ARABIC_ALEF_MADDA_A,          ARABIC_ALEF,                  ARABIC_ALEF_MAKSURA,
     /*  ug-CN    */  ARABIC_HEH_DOACHASHMEE,       NULL,                         ARABIC_HEH_DOACHASHMEE,       NULL,
     /*  ks-IN    */  ARABIC_MEEM,                  ARABIC_JEH,                   ARABIC_MEEM,                  NULL,
-    /*  yi-IL    */  HEBREW_SHIN,                  NULL,                         NULL,                         NULL
+    /*  yi-IL    */  HEBREW_SHIN,                  NULL,                         NULL,                         NULL,
+    /*  kn-IN    */  U"\b" KNDA_DC_0CCB,           U"\x05\x05\x05\x05\x05\x05" KANNADA_0C93,U"\b" KNDA_DC_0CCB,           NULL,
+    /*  ml-IN    */  MLYM_DC_0D4B,                 MALAYALAM_0D13,               MLYM_DC_0D4B,                 NULL,
+    /*  or-IN    */  ORYA_DC_0B4B,                 ORIYA_0B13,                   ORYA_DC_0B4B,                 NULL,
+    /*  si-LK    */  SINH_DC_0DCA,                 U"\b\b\b" SINH_DC_0DDF,       U"a",                         SINH_DC_0DF3
     },
     {/* KC_B: */
     /*  en-US    */  U"b",                         U"B",                         NULL,                         NULL,
@@ -466,7 +470,11 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  sd-PK    */  ARABIC_BEH,                   ARABIC_067B,                  ARABIC_BEH,                   NULL,
     /*  ug-CN    */  ARABIC_BEH,                   NULL,                         ARABIC_BEH,                   NULL,
     /*  ks-IN    */  ARABIC_SHEEN,                 ARABIC_WAW_HAMZA_A,           ARABIC_SHEEN,                 NULL,
-    /*  yi-IL    */  HEBREW_NUN,                   NULL,                         NULL,                         NULL
+    /*  yi-IL    */  HEBREW_NUN,                   NULL,                         NULL,                         NULL,
+    /*  kn-IN    */  KANNADA_0CB5,                 NULL,                         KANNADA_0CB5,                 NULL,
+    /*  ml-IN    */  MALAYALAM_0D35,               MALAYALAM_0D34,               MALAYALAM_0D35,               NULL,
+    /*  or-IN    */  ORIYA_0B71,                   NULL,                         ORIYA_0B71,                   ORIYA_0B35,
+    /*  si-LK    */  SINHALA_0D89,                 SINHALA_0D8A,                 U"b",                         SINHALA_0D90
     },
     {/* KC_C: */
     /*  en-US    */  U"c",                         U"C",                         NULL,                         NULL,
@@ -655,7 +663,11 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  sd-PK    */  ARABIC_TAH,                   ARABIC_ZAH,                   ARABIC_TAH,                   NULL,
     /*  ug-CN    */  ARABIC_GHAIN,                 NULL,                         ARABIC_GHAIN,                 NULL,
     /*  ks-IN    */  ARABIC_YEH_BARREE,            ARABIC_YEH_BARREE_HAMZA,      ARABIC_YEH_BARREE,            NULL,
-    /*  yi-IL    */  HEBREW_BET,                   NULL,                         NULL,                         NULL
+    /*  yi-IL    */  HEBREW_BET,                   NULL,                         NULL,                         NULL,
+    /*  kn-IN    */  KANNADA_0CAE,                 KANNADA_0CA3,                 KANNADA_0CAE,                 NULL,
+    /*  ml-IN    */  MALAYALAM_0D2E,               MALAYALAM_0D23,               MALAYALAM_0D2E,               NULL,
+    /*  or-IN    */  ORIYA_0B2E,                   ORIYA_0B23,                   ORIYA_0B2E,                   NULL,
+    /*  si-LK    */  SINHALA_0DA2,                 SINHALA_0DA3,                 U"c",                         SINHALA_0DA6
     },
     {/* KC_D: */
     /*  en-US    */  U"d",                         U"D",                         NULL,                         NULL,
@@ -844,7 +856,11 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  sd-PK    */  ARABIC_DAL,                   ARABIC_068A,                  ARABIC_DAL,                   NULL,
     /*  ug-CN    */  ARABIC_DAL,                   ARABIC_JEH,                   ARABIC_DAL,                   NULL,
     /*  ks-IN    */  ARABIC_REH,                   ARABIC_RREH,                  ARABIC_REH,                   NULL,
-    /*  yi-IL    */  HEBREW_GIMEL,                 NULL,                         NULL,                         NULL
+    /*  yi-IL    */  HEBREW_GIMEL,                 NULL,                         NULL,                         NULL,
+    /*  kn-IN    */  KNDA_DC_0CCD,                 KANNADA_0C85,                 KNDA_DC_0CCD,                 NULL,
+    /*  ml-IN    */  MLYM_DC_0D4D,                 MALAYALAM_0D05,               MLYM_DC_0D4D,                 NULL,
+    /*  or-IN    */  ORYA_DC_0B4D,                 ORIYA_0B05,                   ORYA_DC_0B4D,                 NULL,
+    /*  si-LK    */  SINH_DC_0DCF,                 SINH_DC_0DD8,                 U"d",                         SINH_DC_0DF2
     },
     {/* KC_E: */
     /*  en-US    */  U"e",                         U"E",                         NULL,                         NULL,
@@ -1033,7 +1049,11 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  sd-PK    */  ARABIC_YEH,                   ARABIC_KASRA,                 ARABIC_YEH,                   NULL,
     /*  ug-CN    */  ARABIC_06D0,                  NULL,                         ARABIC_06D0,                  NULL,
     /*  ks-IN    */  ARABIC_HEH_DOACHASHMEE,       ARABIC_THAL,                  ARABIC_HEH_DOACHASHMEE,       NULL,
-    /*  yi-IL    */  HEBREW_QOF,                   NULL,                         NULL,                         EURO_SIGN
+    /*  yi-IL    */  HEBREW_QOF,                   NULL,                         NULL,                         EURO_SIGN,
+    /*  kn-IN    */  KNDA_DC_0CBE,                 KANNADA_0C86,                 KNDA_DC_0CBE,                 NULL,
+    /*  ml-IN    */  MLYM_DC_0D3E,                 MALAYALAM_0D06,               MLYM_DC_0D3E,                 NULL,
+    /*  or-IN    */  ORYA_DC_0B3E,                 ORIYA_0B06,                   ORYA_DC_0B3E,                 NULL,
+    /*  si-LK    */  SINH_DC_0DD0,                 SINH_DC_0DD1,                 U"e",                         SINH_DC_0DDB
     },
     {/* KC_F: */
     /*  en-US    */  U"f",                         U"F",                         NULL,                         NULL,
@@ -1222,7 +1242,11 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  sd-PK    */  ARABIC_FEH,                   ARABIC_06A6,                  ARABIC_FEH,                   NULL,
     /*  ug-CN    */  ARABIC_ALEF,                  ARABIC_FEH,                   ARABIC_ALEF,                  NULL,
     /*  ks-IN    */  ARABIC_NOON,                  ARABIC_NOON_GHUNNA,           ARABIC_NOON,                  NULL,
-    /*  yi-IL    */  HEBREW_KAF,                   NULL,                         NULL,                         NULL
+    /*  yi-IL    */  HEBREW_KAF,                   NULL,                         NULL,                         NULL,
+    /*  kn-IN    */  KNDA_DC_0CBF,                 KANNADA_0C87,                 KNDA_DC_0CBF,                 NULL,
+    /*  ml-IN    */  MLYM_DC_0D3F,                 MALAYALAM_0D07,               MLYM_DC_0D3F,                 NULL,
+    /*  or-IN    */  ORYA_DC_0B3F,                 ORIYA_0B07,                   ORYA_DC_0B3F,                 ORYA_DC_0B62,
+    /*  si-LK    */  SINH_DC_0DD9,                 U"\x06\x06\x06\x06" SINHALA_0DC6,U"f",                         SINHALA_0D86
     },
     {/* KC_G: */
     /*  en-US    */  U"g",                         U"G",                         NULL,                         NULL,
@@ -1411,7 +1435,11 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  sd-PK    */  ARABIC_GAF,                   NULL,                         ARABIC_GAF,                   NULL,
     /*  ug-CN    */  ARABIC_AE,                    ARABIC_GAF,                   ARABIC_AE,                    NULL,
     /*  ks-IN    */  ARABIC_LAM,                   ARABIC_HEH_GOAL_HAMZA,        ARABIC_LAM,                   NULL,
-    /*  yi-IL    */  HEBREW_AYIN,                  HEBREW_GERESH,                NULL,                         NULL
+    /*  yi-IL    */  HEBREW_AYIN,                  HEBREW_GERESH,                NULL,                         NULL,
+    /*  kn-IN    */  KNDA_DC_0CC1,                 KANNADA_0C89,                 KNDA_DC_0CC1,                 NULL,
+    /*  ml-IN    */  MLYM_DC_0D41,                 MALAYALAM_0D09,               MLYM_DC_0D41,                 NULL,
+    /*  or-IN    */  ORYA_DC_0B41,                 ORIYA_0B09,                   ORYA_DC_0B41,                 NULL,
+    /*  si-LK    */  SINHALA_0DA7,                 SINHALA_0DA8,                 U"g",                         SINHALA_0D87
     },
     {/* KC_H: */
     /*  en-US    */  U"h",                         U"H",                         NULL,                         NULL,
@@ -1600,7 +1628,11 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  sd-PK    */  ARABIC_HEH,                   ARABIC_HAH,                   ARABIC_HEH,                   ARABIC_HEH_GOAL,
     /*  ug-CN    */  ARABIC_ALEF_MAKSURA,          ARABIC_KHAH,                  ARABIC_ALEF_MAKSURA,          NULL,
     /*  ks-IN    */  ARABIC_HEH_GOAL,              ARABIC_HAMZA,                 ARABIC_HEH_GOAL,              NULL,
-    /*  yi-IL    */  HEBREW_YOD,                   NULL,                         NULL,                         YIDDISH_YOD_DBL
+    /*  yi-IL    */  HEBREW_YOD,                   NULL,                         NULL,                         YIDDISH_YOD_DBL,
+    /*  kn-IN    */  KANNADA_0CAA,                 KANNADA_0CAB,                 KANNADA_0CAA,                 NULL,
+    /*  ml-IN    */  MALAYALAM_0D2A,               MALAYALAM_0D2B,               MALAYALAM_0D2A,               NULL,
+    /*  or-IN    */  ORIYA_0B2A,                   ORIYA_0B2B,                   ORIYA_0B2A,                   NULL,
+    /*  si-LK    */  SINHALA_0DBA,                 NULL,                         U"h",                         SINHALA_0D88
     },
     {/* KC_I: */
     /*  en-US    */  U"i",                         U"I",                         NULL,                         NULL,
@@ -1789,7 +1821,11 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  sd-PK    */  ARABIC_06B3,                  ARABIC_HEH_DOACHASHMEE,       ARABIC_06B3,                  NULL,
     /*  ug-CN    */  ARABIC_06AD,                  NULL,                         ARABIC_06AD,                  NULL,
     /*  ks-IN    */  ARABIC_BEH,                   ARABIC_TATWEEL,               ARABIC_BEH,                   NULL,
-    /*  yi-IL    */  HEBREW_NUN_FINAL,             NULL,                         NULL,                         HEBREW_HOLAM
+    /*  yi-IL    */  HEBREW_NUN_FINAL,             NULL,                         NULL,                         HEBREW_HOLAM,
+    /*  kn-IN    */  KANNADA_0C97,                 KANNADA_0C98,                 KANNADA_0C97,                 NULL,
+    /*  ml-IN    */  MALAYALAM_0D17,               MALAYALAM_0D18,               MALAYALAM_0D17,               NULL,
+    /*  or-IN    */  ORIYA_0B17,                   ORIYA_0B18,                   ORIYA_0B17,                   NULL,
+    /*  si-LK    */  SINHALA_0DC3,                 U"\x06" SINHALA_0DC2,         U"i",                         NULL
     },
     {/* KC_J: */
     /*  en-US    */  U"j",                         U"J",                         NULL,                         NULL,
@@ -1978,7 +2014,11 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  sd-PK    */  ARABIC_JEEM,                  NULL,                         ARABIC_JEEM,                  NULL,
     /*  ug-CN    */  ARABIC_QAF,                   ARABIC_JEEM,                  ARABIC_QAF,                   NULL,
     /*  ks-IN    */  ARABIC_ALEF,                  ARABIC_ALEF_MADDA_A,          ARABIC_ALEF,                  NULL,
-    /*  yi-IL    */  HEBREW_HET,                   NULL,                         NULL,                         YIDDISH_VAV_YOD
+    /*  yi-IL    */  HEBREW_HET,                   NULL,                         NULL,                         YIDDISH_VAV_YOD,
+    /*  kn-IN    */  KANNADA_0CB0,                 KANNADA_0CB1,                 KANNADA_0CB0,                 NULL,
+    /*  ml-IN    */  MALAYALAM_0D30,               MALAYALAM_0D31,               MALAYALAM_0D30,               NULL,
+    /*  or-IN    */  ORIYA_0B30,                   NULL,                         ORIYA_0B30,                   NULL,
+    /*  si-LK    */  SINHALA_0DC0,                 NULL,                         U"j",                         NULL
     },
     {/* KC_K: */
     /*  en-US    */  U"k",                         U"K",                         NULL,                         NULL,
@@ -2167,7 +2207,11 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  sd-PK    */  ARABIC_06AA,                  ARABIC_06E1,                  ARABIC_06AA,                  NULL,
     /*  ug-CN    */  ARABIC_KAF,                   ARABIC_OE,                    ARABIC_KAF,                   NULL,
     /*  ks-IN    */  ARABIC_KEHEH,                 ARABIC_GAF,                   ARABIC_KEHEH,                 NULL,
-    /*  yi-IL    */  HEBREW_LAMED,                 NULL,                         NULL,                         NULL
+    /*  yi-IL    */  HEBREW_LAMED,                 NULL,                         NULL,                         NULL,
+    /*  kn-IN    */  KANNADA_0C95,                 KANNADA_0C96,                 KANNADA_0C95,                 NULL,
+    /*  ml-IN    */  MALAYALAM_0D15,               MALAYALAM_0D16,               MALAYALAM_0D15,               NULL,
+    /*  or-IN    */  ORIYA_0B15,                   ORIYA_0B16,                   ORIYA_0B15,                   NULL,
+    /*  si-LK    */  SINHALA_0DB1,                 SINHALA_0DAB,                 U"k",                         SINHALA_0D93
     },
     {/* KC_L: */
     /*  en-US    */  U"l",                         U"L",                         NULL,                         NULL,
@@ -2356,7 +2400,11 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  sd-PK    */  ARABIC_LAM,                   U":",                         ARABIC_LAM,                   NULL,
     /*  ug-CN    */  ARABIC_LAM,                   ARABIC_LAM_ALEF,              ARABIC_LAM,                   NULL,
     /*  ks-IN    */  ARABIC_FARSI_YEH,             ARABIC_YEH,                   ARABIC_FARSI_YEH,             NULL,
-    /*  yi-IL    */  HEBREW_KAF_FINAL,             NULL,                         NULL,                         NULL
+    /*  yi-IL    */  HEBREW_KAF_FINAL,             NULL,                         NULL,                         NULL,
+    /*  kn-IN    */  KANNADA_0CA4,                 KANNADA_0CA5,                 KANNADA_0CA4,                 NULL,
+    /*  ml-IN    */  MALAYALAM_0D24,               MALAYALAM_0D25,               MALAYALAM_0D24,               NULL,
+    /*  or-IN    */  ORIYA_0B24,                   ORIYA_0B25,                   ORIYA_0B24,                   NULL,
+    /*  si-LK    */  SINHALA_0D9A,                 SINHALA_0D9B,                 U"l",                         SINHALA_0D95
     },
     {/* KC_M: */
     /*  en-US    */  U"m",                         U"M",                         NULL,                         NULL,
@@ -2545,7 +2593,11 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  sd-PK    */  ARABIC_MEEM,                  ARABIC_06FE,                  ARABIC_MEEM,                  NULL,
     /*  ug-CN    */  ARABIC_MEEM,                  NULL,                         ARABIC_MEEM,                  NULL,
     /*  ks-IN    */  ARABIC_AIN,                   NULL,                         ARABIC_AIN,                   NULL,
-    /*  yi-IL    */  HEBREW_TSADI,                 NULL,                         NULL,                         NULL
+    /*  yi-IL    */  HEBREW_TSADI,                 NULL,                         NULL,                         NULL,
+    /*  kn-IN    */  KANNADA_0CB8,                 KANNADA_0CB6,                 KANNADA_0CB8,                 NULL,
+    /*  ml-IN    */  MALAYALAM_0D38,               MALAYALAM_0D36,               MALAYALAM_0D38,               NULL,
+    /*  or-IN    */  ORIYA_0B38,                   ORIYA_0B36,                   ORIYA_0B38,                   NULL,
+    /*  si-LK    */  SINHALA_0DB4,                 SINHALA_0DB5,                 U"m",                         NULL
     },
     {/* KC_N: */
     /*  en-US    */  U"n",                         U"N",                         NULL,                         NULL,
@@ -2734,7 +2786,11 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  sd-PK    */  ARABIC_NOON,                  ARABIC_06BB,                  ARABIC_NOON,                  NULL,
     /*  ug-CN    */  ARABIC_NOON,                  NULL,                         ARABIC_NOON,                  NULL,
     /*  ks-IN    */  ARABIC_GHAIN,                 ARABIC_YEH_HAMZA_A,           ARABIC_GHAIN,                 NULL,
-    /*  yi-IL    */  HEBREW_MEM,                   NULL,                         NULL,                         NULL
+    /*  yi-IL    */  HEBREW_MEM,                   NULL,                         NULL,                         NULL,
+    /*  kn-IN    */  KANNADA_0CB2,                 KANNADA_0CB3,                 KANNADA_0CB2,                 NULL,
+    /*  ml-IN    */  MALAYALAM_0D32,               MALAYALAM_0D33,               MALAYALAM_0D32,               NULL,
+    /*  or-IN    */  ORIYA_0B32,                   ORIYA_0B33,                   ORIYA_0B32,                   NULL,
+    /*  si-LK    */  SINHALA_0DB6,                 SINHALA_0DB7,                 U"n",                         NULL
     },
     {/* KC_O: */
     /*  en-US    */  U"o",                         U"O",                         NULL,                         NULL,
@@ -2923,7 +2979,11 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  sd-PK    */  ARABIC_WAW,                   U"\v" ARABIC_DAMMA,           ARABIC_WAW,                   NULL,
     /*  ug-CN    */  ARABIC_WAW,                   NULL,                         ARABIC_WAW,                   NULL,
     /*  ks-IN    */  ARABIC_JEEM,                  ARABIC_TCHEH,                 ARABIC_JEEM,                  NULL,
-    /*  yi-IL    */  HEBREW_MEM_FINAL,             HEBREW_DAGESH,                NULL,                         HEBREW_HOLAM_HASER
+    /*  yi-IL    */  HEBREW_MEM_FINAL,             HEBREW_DAGESH,                NULL,                         HEBREW_HOLAM_HASER,
+    /*  kn-IN    */  KANNADA_0CA6,                 KANNADA_0CA7,                 KANNADA_0CA6,                 NULL,
+    /*  ml-IN    */  MALAYALAM_0D26,               MALAYALAM_0D27,               MALAYALAM_0D26,               NULL,
+    /*  or-IN    */  ORIYA_0B26,                   ORIYA_0B27,                   ORIYA_0B26,                   NULL,
+    /*  si-LK    */  SINHALA_0DAF,                 U"\b\b\b" SINHALA_0DB0,       U"o",                         SINHALA_0DB3
     },
     {/* KC_P: */
     /*  en-US    */  U"p",                         U"P",                         NULL,                         NULL,
@@ -3112,7 +3172,11 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  sd-PK    */  ARABIC_PEH,                   ARABIC_06A6,                  ARABIC_PEH,                   NULL,
     /*  ug-CN    */  ARABIC_PEH,                   NULL,                         ARABIC_PEH,                   NULL,
     /*  ks-IN    */  ARABIC_HAH,                   ARABIC_KHAH,                  ARABIC_HAH,                   NULL,
-    /*  yi-IL    */  HEBREW_PE,                    NULL,                         NULL,                         HEBREW_METEG
+    /*  yi-IL    */  HEBREW_PE,                    NULL,                         NULL,                         HEBREW_METEG,
+    /*  kn-IN    */  KANNADA_0C9C,                 KANNADA_0C9D,                 KANNADA_0C9C,                 NULL,
+    /*  ml-IN    */  MALAYALAM_0D1C,               MALAYALAM_0D1D,               MALAYALAM_0D1C,               NULL,
+    /*  or-IN    */  ORIYA_0B1C,                   ORIYA_0B1D,                   ORIYA_0B1C,                   NULL,
+    /*  si-LK    */  SINHALA_0DA0,                 SINHALA_0DA1,                 U"p",                         NULL
     },
     {/* KC_Q: */
     /*  en-US    */  U"q",                         U"Q",                         NULL,                         NULL,
@@ -3301,7 +3365,11 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  sd-PK    */  ARABIC_QAF,                   U"\v" ARABIC_FATHA,           ARABIC_QAF,                   NULL,
     /*  ug-CN    */  ARABIC_TCHEH,                 NULL,                         ARABIC_TCHEH,                 NULL,
     /*  ks-IN    */  ARABIC_TAH,                   ARABIC_ZAH,                   ARABIC_TAH,                   NULL,
-    /*  yi-IL    */  U"/",                         U"<",                         NULL,                         HEBREW_QAMATS
+    /*  yi-IL    */  U"/",                         U"<",                         NULL,                         HEBREW_QAMATS,
+    /*  kn-IN    */  KNDA_DC_0CCC,                 KANNADA_0C94,                 KNDA_DC_0CCC,                 NULL,
+    /*  ml-IN    */  U"\f" MLYM_DC_0D4C,           U"\x05\x05\x05\x05" MALAYALAM_0D14,U"\f" MLYM_DC_0D4C,           NULL,
+    /*  or-IN    */  ORYA_DC_0B4C,                 U"\x10\x05\x05\x05\x05\x05\x05\x05\x06\x06\x06\x06\x06\x06\x06\x06" ORIYA_0B14,ORYA_DC_0B4C,                 NULL,
+    /*  si-LK    */  SINH_DC_0DD4,                 SINH_DC_0DD6,                 U"q",                         SINH_DC_0DDE
     },
     {/* KC_R: */
     /*  en-US    */  U"r",                         U"R",                         NULL,                         NULL,
@@ -3490,7 +3558,11 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  sd-PK    */  ARABIC_REH,                   ARABIC_0699,                  ARABIC_REH,                   NULL,
     /*  ug-CN    */  ARABIC_REH,                   NULL,                         ARABIC_REH,                   NULL,
     /*  ks-IN    */  ARABIC_DAL,                   ARABIC_DDAL,                  ARABIC_DAL,                   NULL,
-    /*  yi-IL    */  HEBREW_RESH,                  NULL,                         NULL,                         HEBREW_SIN_DOT
+    /*  yi-IL    */  HEBREW_RESH,                  NULL,                         NULL,                         HEBREW_SIN_DOT,
+    /*  kn-IN    */  KNDA_DC_0CC0,                 KANNADA_0C88,                 KNDA_DC_0CC0,                 NULL,
+    /*  ml-IN    */  MLYM_DC_0D40,                 U"\x05\x05\x05\x05\x05" MALAYALAM_0D08,MLYM_DC_0D40,                 NULL,
+    /*  or-IN    */  ORYA_DC_0B40,                 ORIYA_0B08,                   ORYA_DC_0B40,                 ORYA_DC_0B63,
+    /*  si-LK    */  SINHALA_0DBB,                 U"\b\b\b" SINHALA_0D8D,       U"r",                         SINH_DC_0DDA
     },
     {/* KC_S: */
     /*  en-US    */  U"s",                         U"S",                         NULL,                         NULL,
@@ -3679,7 +3751,11 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  sd-PK    */  ARABIC_SEEN,                  ARABIC_SHEEN,                 ARABIC_SEEN,                  NULL,
     /*  ug-CN    */  ARABIC_SEEN,                  NULL,                         ARABIC_SEEN,                  NULL,
     /*  ks-IN    */  ARABIC_WAW,                   ARABIC_ZAIN,                  ARABIC_WAW,                   NULL,
-    /*  yi-IL    */  HEBREW_DALET,                 NULL,                         NULL,                         NULL
+    /*  yi-IL    */  HEBREW_DALET,                 NULL,                         NULL,                         NULL,
+    /*  kn-IN    */  KNDA_DC_0CC7,                 U"\b\b\b\b\b" KANNADA_0C8F,   KNDA_DC_0CC7,                 U"\x05\x05\x06\x06" KNDA_DC_0CD5,
+    /*  ml-IN    */  MLYM_DC_0D47,                 MALAYALAM_0D0F,               MLYM_DC_0D47,                 NULL,
+    /*  or-IN    */  ORYA_DC_0B47,                 ORIYA_0B0F,                   ORYA_DC_0B47,                 NULL,
+    /*  si-LK    */  SINH_DC_0DD2,                 SINH_DC_0DD3,                 U"s",                         SINH_DC_0DDD
     },
     {/* KC_T: */
     /*  en-US    */  U"t",                         U"T",                         NULL,                         NULL,
@@ -3868,7 +3944,11 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  sd-PK    */  U"\f\f\f" ARABIC_TEH,         U"\b\b\b" ARABIC_067D,        U"\f\f\f" ARABIC_TEH,         ARABIC_TEH_MARBUTA,
     /*  ug-CN    */  ARABIC_TEH,                   NULL,                         ARABIC_TEH,                   NULL,
     /*  ks-IN    */  ARABIC_TTEH,                  ARABIC_THEH,                  ARABIC_TTEH,                  NULL,
-    /*  yi-IL    */  HEBREW_ALEF,                  NULL,                         NULL,                         HEBREW_UPPER_DOT
+    /*  yi-IL    */  HEBREW_ALEF,                  NULL,                         NULL,                         HEBREW_UPPER_DOT,
+    /*  kn-IN    */  KNDA_DC_0CC2,                 U"\x05\x05\x05\x05\x05" KANNADA_0C8A,KNDA_DC_0CC2,                 NULL,
+    /*  ml-IN    */  U"\f\f" MLYM_DC_0D42,         U"\x05\x05\x05\x05\x05" MALAYALAM_0D0A,U"\f\f" MLYM_DC_0D42,         NULL,
+    /*  or-IN    */  ORYA_DC_0B42,                 ORIYA_0B0A,                   ORYA_DC_0B42,                 NULL,
+    /*  si-LK    */  SINHALA_0D91,                 SINHALA_0D94,                 U"t",                         SINHALA_0D92
     },
     {/* KC_U: */
     /*  en-US    */  U"u",                         U"U",                         NULL,                         NULL,
@@ -4057,7 +4137,11 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  sd-PK    */  ARABIC_AIN,                   ARABIC_GHAIN,                 ARABIC_AIN,                   NULL,
     /*  ug-CN    */  ARABIC_06C7,                  NULL,                         ARABIC_06C7,                  NULL,
     /*  ks-IN    */  ARABIC_TEH,                   ARABIC_TEH_MARBUTA_GOAL,      ARABIC_TEH,                   NULL,
-    /*  yi-IL    */  HEBREW_VAV,                   NULL,                         NULL,                         YIDDISH_VAV_DBL
+    /*  yi-IL    */  HEBREW_VAV,                   NULL,                         NULL,                         YIDDISH_VAV_DBL,
+    /*  kn-IN    */  KANNADA_0CB9,                 KANNADA_0C99,                 KANNADA_0CB9,                 NULL,
+    /*  ml-IN    */  MALAYALAM_0D39,               MALAYALAM_0D19,               MALAYALAM_0D39,               NULL,
+    /*  or-IN    */  ORIYA_0B39,                   ORIYA_0B19,                   ORIYA_0B39,                   NULL,
+    /*  si-LK    */  SINHALA_0DB8,                 SINHALA_0DB9,                 U"u",                         NULL
     },
     {/* KC_V: */
     /*  en-US    */  U"v",                         U"V",                         NULL,                         NULL,
@@ -4246,7 +4330,11 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  sd-PK    */  U"\f\f\f" ARABIC_0680,        ARABIC_HAMZA,                 U"\f\f\f" ARABIC_0680,        ARABIC_WAW_HAMZA_A,
     /*  ug-CN    */  ARABIC_06C8,                  NULL,                         ARABIC_06C8,                  NULL,
     /*  ks-IN    */  ARABIC_SEEN,                  NULL,                         ARABIC_SEEN,                  NULL,
-    /*  yi-IL    */  HEBREW_HE,                    NULL,                         NULL,                         NULL
+    /*  yi-IL    */  HEBREW_HE,                    NULL,                         NULL,                         NULL,
+    /*  kn-IN    */  KANNADA_0CA8,                 NULL,                         KANNADA_0CA8,                 NULL,
+    /*  ml-IN    */  MALAYALAM_0D28,               MALAYALAM_0D7B,               MALAYALAM_0D28,               NULL,
+    /*  or-IN    */  ORIYA_0B28,                   NULL,                         ORIYA_0B28,                   NULL,
+    /*  si-LK    */  SINHALA_0DA9,                 SINHALA_0DAA,                 U"v",                         SINHALA_0DAC
     },
     {/* KC_W: */
     /*  en-US    */  U"w",                         U"W",                         NULL,                         NULL,
@@ -4435,7 +4523,11 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  sd-PK    */  ARABIC_SAD,                   ARABIC_DAD,                   ARABIC_SAD,                   NULL,
     /*  ug-CN    */  ARABIC_06CB,                  NULL,                         ARABIC_06CB,                  NULL,
     /*  ks-IN    */  ARABIC_SAD,                   ARABIC_DAD,                   ARABIC_SAD,                   NULL,
-    /*  yi-IL    */  U"'",                         U">",                         NULL,                         HEBREW_SHIN_DOT
+    /*  yi-IL    */  U"'",                         U">",                         NULL,                         HEBREW_SHIN_DOT,
+    /*  kn-IN    */  KNDA_DC_0CC8,                 U"\b\b\b\b\b\b\b" KANNADA_0C90,KNDA_DC_0CC8,                 U"\x06\x06\x06" KNDA_DC_0CD6,
+    /*  ml-IN    */  U"\f" MLYM_DC_0D48,           U"\x05\x05\x05" MALAYALAM_0D10,U"\f" MLYM_DC_0D48,           NULL,
+    /*  or-IN    */  ORYA_DC_0B48,                 ORIYA_0B10,                   ORYA_DC_0B48,                 NULL,
+    /*  si-LK    */  SINHALA_0D85,                 U"\b\b" SINHALA_0D8B,         U"w",                         SINH_DC_0DDC
     },
     {/* KC_X: */
     /*  en-US    */  U"x",                         U"X",                         NULL,                         NULL,
@@ -4624,7 +4716,11 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  sd-PK    */  ARABIC_KHAH,                  U"\v" ARABIC_SHADDA,          ARABIC_KHAH,                  NULL,
     /*  ug-CN    */  ARABIC_SHEEN,                 NULL,                         ARABIC_SHEEN,                 NULL,
     /*  ks-IN    */  ARABIC_FEH,                   NULL,                         ARABIC_FEH,                   NULL,
-    /*  yi-IL    */  HEBREW_SAMEKH,                NULL,                         NULL,                         NULL
+    /*  yi-IL    */  HEBREW_SAMEKH,                NULL,                         NULL,                         NULL,
+    /*  kn-IN    */  KNDA_DC_0C82,                 KNDA_DC_0C81,                 KNDA_DC_0C82,                 NULL,
+    /*  ml-IN    */  MLYM_DC_0D02,                 MALAYALAM_0D7A,               MLYM_DC_0D02,                 NULL,
+    /*  or-IN    */  ORYA_DC_0B02,                 ORYA_DC_0B01,                 ORYA_DC_0B02,                 ORIYA_0B70,
+    /*  si-LK    */  SINH_DC_0D82,                 U"\x06" SINH_DC_0D83,         U"x",                         SINHALA_0D9E
     },
     {/* KC_Y: */
     /*  en-US    */  U"y",                         U"Y",                         NULL,                         NULL,
@@ -4813,7 +4909,11 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  sd-PK    */  ARABIC_067F,                  ARABIC_THEH,                  ARABIC_067F,                  NULL,
     /*  ug-CN    */  ARABIC_YEH,                   NULL,                         ARABIC_YEH,                   NULL,
     /*  ks-IN    */  ARABIC_PEH,                   ARABIC_SHADDA,                ARABIC_PEH,                   NULL,
-    /*  yi-IL    */  HEBREW_TET,                   NULL,                         NULL,                         HEBREW_LOWER_DOT
+    /*  yi-IL    */  HEBREW_TET,                   NULL,                         NULL,                         HEBREW_LOWER_DOT,
+    /*  kn-IN    */  KANNADA_0CAC,                 KANNADA_0CAD,                 KANNADA_0CAC,                 NULL,
+    /*  ml-IN    */  MALAYALAM_0D2C,               MALAYALAM_0D2D,               MALAYALAM_0D2C,               NULL,
+    /*  or-IN    */  ORIYA_0B2C,                   ORIYA_0B2D,                   ORIYA_0B2C,                   NULL,
+    /*  si-LK    */  SINHALA_0DC4,                 SINHALA_0DC1,                 U"y",                         SINHALA_0D8E
     },
     {/* KC_Z: */
     /*  en-US    */  U"z",                         U"Z",                         NULL,                         NULL,
@@ -5002,7 +5102,11 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  sd-PK    */  ARABIC_ZAIN,                  ARABIC_THAL,                  ARABIC_ZAIN,                  NULL,
     /*  ug-CN    */  ARABIC_ZAIN,                  NULL,                         ARABIC_ZAIN,                  NULL,
     /*  ks-IN    */  ARABIC_QAF,                   NULL,                         ARABIC_QAF,                   NULL,
-    /*  yi-IL    */  HEBREW_ZAYIN,                 NULL,                         NULL,                         NULL
+    /*  yi-IL    */  HEBREW_ZAYIN,                 NULL,                         NULL,                         NULL,
+    /*  kn-IN    */  KNDA_DC_0CC6,                 KANNADA_0C8E,                 KNDA_DC_0CC6,                 NULL,
+    /*  ml-IN    */  U"\f\f\f" MLYM_DC_0D46,       U"\x05\x05\x05\x05\x05" MALAYALAM_0D0E,U"\f\f\f" MLYM_DC_0D46,       NULL,
+    /*  or-IN    */  ORIYA_0B5F,                   ORIYA_0B71,                   ORIYA_0B5F,                   NULL,
+    /*  si-LK    */  U"'",                         QUOTE,                        U"z",                         SINHALA_0D8C
     },
     {/* KC_1: */
     /*  en-US    */  U"1",                         U"!",                         U"1",                         NULL,
@@ -5191,7 +5295,11 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  sd-PK    */  U"1",                         U"!",                         U"1",                         NULL,
     /*  ug-CN    */  U"1",                         U"!",                         U"1",                         NULL,
     /*  ks-IN    */  U"1",                         U"!",                         U"1",                         ARABIC_EXT_INDIC_1,
-    /*  yi-IL    */  U"1",                         U"!",                         NULL,                         HEBREW_HATAF_QAMATS
+    /*  yi-IL    */  U"1",                         U"!",                         NULL,                         HEBREW_HATAF_QAMATS,
+    /*  kn-IN    */  KANNADA_0CE7,                 NULL,                         KANNADA_0CE7,                 NULL,
+    /*  ml-IN    */  MALAYALAM_0D67,               NULL,                         MALAYALAM_0D67,               NULL,
+    /*  or-IN    */  ORIYA_0B67,                   NULL,                         ORIYA_0B67,                   NULL,
+    /*  si-LK    */  U"1",                         U"!",                         U"1",                         INVERTED_EMARK
     },
     {/* KC_2: */
     /*  en-US    */  U"2",                         U"@",                         U"2",                         NULL,
@@ -5380,7 +5488,11 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  sd-PK    */  U"2",                         U"\v" ARABIC_0670,            U"2",                         NULL,
     /*  ug-CN    */  U"2",                         U"@",                         U"2",                         NULL,
     /*  ks-IN    */  U"2",                         U"@",                         U"2",                         ARABIC_EXT_INDIC_2,
-    /*  yi-IL    */  U"2",                         U"@",                         NULL,                         HEBREW_HATAF_PATAH
+    /*  yi-IL    */  U"2",                         U"@",                         NULL,                         HEBREW_HATAF_PATAH,
+    /*  kn-IN    */  KANNADA_0CE8,                 NULL,                         KANNADA_0CE8,                 NULL,
+    /*  ml-IN    */  MALAYALAM_0D68,               NULL,                         MALAYALAM_0D68,               NULL,
+    /*  or-IN    */  ORIYA_0B68,                   NULL,                         ORIYA_0B68,                   NULL,
+    /*  si-LK    */  U"2",                         U"@",                         U"2",                         SUPER_SCRIPT_2
     },
     {/* KC_3: */
     /*  en-US    */  U"3",                         U"#",                         U"3",                         NULL,
@@ -5569,7 +5681,11 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  sd-PK    */  U"3",                         ARABIC_HAMZA,                 U"3",                         NULL,
     /*  ug-CN    */  U"3",                         U"#",                         U"3",                         NULL,
     /*  ks-IN    */  U"3",                         U"#",                         U"3",                         ARABIC_EXT_INDIC_3,
-    /*  yi-IL    */  U"3",                         U"#",                         NULL,                         HEBREW_SEGOL
+    /*  yi-IL    */  U"3",                         U"#",                         NULL,                         HEBREW_SEGOL,
+    /*  kn-IN    */  KANNADA_0CE9,                 U"#",                         KANNADA_0CE9,                 NULL,
+    /*  ml-IN    */  MALAYALAM_0D69,               U"#",                         MALAYALAM_0D69,               NULL,
+    /*  or-IN    */  ORIYA_0B69,                   U"#",                         ORIYA_0B69,                   NULL,
+    /*  si-LK    */  U"3",                         U"#",                         U"3",                         SUPER_SCRIPT_3
     },
     {/* KC_4: */
     /*  en-US    */  U"4",                         U"$",                         U"4",                         NULL,
@@ -5758,7 +5874,11 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  sd-PK    */  U"4",                         ARABIC_HAMZA,                 U"4",                         NULL,
     /*  ug-CN    */  U"4",                         U"$",                         U"4",                         NULL,
     /*  ks-IN    */  U"4",                         U"$",                         U"4",                         ARABIC_EXT_INDIC_4,
-    /*  yi-IL    */  U"4",                         U"$",                         NULL,                         U"\xb" NEW_SHEQEL_SIGN
+    /*  yi-IL    */  U"4",                         U"$",                         NULL,                         U"\xb" NEW_SHEQEL_SIGN,
+    /*  kn-IN    */  KANNADA_0CEA,                 U"$",                         KANNADA_0CEA,                 NULL,
+    /*  ml-IN    */  MALAYALAM_0D6A,               U"$",                         MALAYALAM_0D6A,               NULL,
+    /*  or-IN    */  ORIYA_0B6A,                   U"$",                         ORIYA_0B6A,                   NULL,
+    /*  si-LK    */  U"4",                         U"$",                         U"4",                         CURRENCY_SIGN
     },
     {/* KC_5: */
     /*  en-US    */  U"5",                         U"%",                         U"5",                         NULL,
@@ -5947,7 +6067,11 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  sd-PK    */  U"5",                         ARABIC_HAMZA,                 U"5",                         ARMENIAN_2026,
     /*  ug-CN    */  U"5",                         U"%",                         U"5",                         NULL,
     /*  ks-IN    */  U"5",                         NULL,                         U"5",                         ARABIC_EXT_INDIC_5,
-    /*  yi-IL    */  U"5",                         U"%",                         NULL,                         HEBREW_TSERE
+    /*  yi-IL    */  U"5",                         U"%",                         NULL,                         HEBREW_TSERE,
+    /*  kn-IN    */  KANNADA_0CEB,                 U"%",                         KANNADA_0CEB,                 NULL,
+    /*  ml-IN    */  MALAYALAM_0D6B,               U"%",                         MALAYALAM_0D6B,               NULL,
+    /*  or-IN    */  ORIYA_0B6B,                   U"%",                         ORIYA_0B6B,                   NULL,
+    /*  si-LK    */  U"5",                         U"%",                         U"5",                         EURO_SIGN
     },
     {/* KC_6: */
     /*  en-US    */  U"6",                         U"^",                         U"6",                         NULL,
@@ -6136,7 +6260,11 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  sd-PK    */  U"6",                         ARABIC_HAMZA,                 U"6",                         PUNCT_2022,
     /*  ug-CN    */  U"6",                         U"^",                         U"6",                         NULL,
     /*  ks-IN    */  U"6",                         U"^",                         U"6",                         ARABIC_EXT_INDIC_6,
-    /*  yi-IL    */  U"6",                         U"^",                         NULL,                         HEBREW_SEGOL
+    /*  yi-IL    */  U"6",                         U"^",                         NULL,                         HEBREW_SEGOL,
+    /*  kn-IN    */  KANNADA_0CEC,                 U"^",                         KANNADA_0CEC,                 NULL,
+    /*  ml-IN    */  MALAYALAM_0D6C,               MALAYALAM_0D7F,               MALAYALAM_0D6C,               NULL,
+    /*  or-IN    */  ORIYA_0B6C,                   U"^",                         ORIYA_0B6C,                   NULL,
+    /*  si-LK    */  U"6",                         U"^",                         U"6",                         QUATER_SIGN
     },
     {/* KC_7: */
     /*  en-US    */  U"7",                         U"&",                         U"7",                         NULL,
@@ -6325,7 +6453,11 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  sd-PK    */  U"7",                         ARABIC_06FD,                  U"7",                         NULL,
     /*  ug-CN    */  U"7",                         U"&",                         U"7",                         NULL,
     /*  ks-IN    */  U"7",                         NULL,                         U"7",                         ARABIC_EXT_INDIC_7,
-    /*  yi-IL    */  U"7",                         U"&",                         NULL,                         HEBREW_SHEVA
+    /*  yi-IL    */  U"7",                         U"&",                         NULL,                         HEBREW_SHEVA,
+    /*  kn-IN    */  KANNADA_0CED,                 U"&",                         KANNADA_0CED,                 NULL,
+    /*  ml-IN    */  MALAYALAM_0D6D,               U"&",                         MALAYALAM_0D6D,               NULL,
+    /*  or-IN    */  ORIYA_0B6D,                   U"&",                         ORIYA_0B6D,                   NULL,
+    /*  si-LK    */  U"7",                         U"&",                         U"7",                         HALF_SIGN
     },
     {/* KC_8: */
     /*  en-US    */  U"8",                         U"*",                         U"8",                         NULL,
@@ -6514,7 +6646,11 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  sd-PK    */  U"8",                         U"*",                         U"8",                         NULL,
     /*  ug-CN    */  U"8",                         U"*",                         U"8",                         NULL,
     /*  ks-IN    */  U"8",                         NULL,                         U"8",                         ARABIC_EXT_INDIC_8,
-    /*  yi-IL    */  U"8",                         U"*",                         NULL,                         HEBREW_QAMATS_QATAN
+    /*  yi-IL    */  U"8",                         U"*",                         NULL,                         HEBREW_QAMATS_QATAN,
+    /*  kn-IN    */  KANNADA_0CEE,                 U"*",                         KANNADA_0CEE,                 NULL,
+    /*  ml-IN    */  MALAYALAM_0D6E,               MALAYALAM_0D7E,               MALAYALAM_0D6E,               NULL,
+    /*  or-IN    */  ORIYA_0B6E,                   U"*",                         ORIYA_0B6E,                   NULL,
+    /*  si-LK    */  U"8",                         U"*",                         U"8",                         THREE_QUATER_SIGN
     },
     {/* KC_9: */
     /*  en-US    */  U"9",                         U"(",                         U"9",                         NULL,
@@ -6703,7 +6839,11 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  sd-PK    */  U"9",                         U")",                         U"9",                         NULL,
     /*  ug-CN    */  U"9",                         U")",                         U"9",                         NULL,
     /*  ks-IN    */  U"9",                         U")",                         U"9",                         ARABIC_EXT_INDIC_9,
-    /*  yi-IL    */  U"9",                         U"(",                         NULL,                         HEBREW_PATAH
+    /*  yi-IL    */  U"9",                         U"(",                         NULL,                         HEBREW_PATAH,
+    /*  kn-IN    */  KANNADA_0CEF,                 U"(",                         KANNADA_0CEF,                 NULL,
+    /*  ml-IN    */  MALAYALAM_0D6F,               U"(",                         MALAYALAM_0D6F,               NULL,
+    /*  or-IN    */  ORIYA_0B6F,                   U"(",                         ORIYA_0B6F,                   NULL,
+    /*  si-LK    */  U"9",                         U"(",                         U"9",                         PUNCT_2018
     },
     {/* KC_0: */
     /*  en-US    */  ZERO,                         U")",                         ZERO,                         NULL,
@@ -6892,7 +7032,11 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  sd-PK    */  ZERO,                         U"(",                         ZERO,                         NULL,
     /*  ug-CN    */  ZERO,                         U"(",                         ZERO,                         NULL,
     /*  ks-IN    */  ZERO,                         U"(",                         ZERO,                         ARABIC_EXT_INDIC_0,
-    /*  yi-IL    */  ZERO,                         U")",                         NULL,                         HEBREW_QUBUTS
+    /*  yi-IL    */  ZERO,                         U")",                         NULL,                         HEBREW_QUBUTS,
+    /*  kn-IN    */  KANNADA_0CE6,                 U")",                         KANNADA_0CE6,                 NULL,
+    /*  ml-IN    */  MALAYALAM_0D66,               U")",                         MALAYALAM_0D66,               NULL,
+    /*  or-IN    */  ORIYA_0B66,                   U")",                         ORIYA_0B66,                   NULL,
+    /*  si-LK    */  U"0",                         U")",                         U"0",                         PUNCT_2019
     },
     {/* KC_ENTER: */
     /*  en-US    */  ARROWS_RETURN,                NULL,                         NULL,                         NULL,
@@ -7081,7 +7225,11 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  sd-PK    */  NULL,                         NULL,                         NULL,                         NULL,
     /*  ug-CN    */  NULL,                         NULL,                         NULL,                         NULL,
     /*  ks-IN    */  NULL,                         NULL,                         NULL,                         NULL,
-    /*  yi-IL    */  NULL,                         NULL,                         NULL,                         NULL
+    /*  yi-IL    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  kn-IN    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  ml-IN    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  or-IN    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  si-LK    */  NULL,                         NULL,                         NULL,                         NULL
     },
     {/* KC_ESCAPE: */
     /*  en-US    */  U"Esc",                       NULL,                         NULL,                         NULL,
@@ -7270,7 +7418,11 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  sd-PK    */  NULL,                         NULL,                         NULL,                         NULL,
     /*  ug-CN    */  NULL,                         NULL,                         NULL,                         NULL,
     /*  ks-IN    */  NULL,                         NULL,                         NULL,                         NULL,
-    /*  yi-IL    */  NULL,                         NULL,                         NULL,                         NULL
+    /*  yi-IL    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  kn-IN    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  ml-IN    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  or-IN    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  si-LK    */  NULL,                         NULL,                         NULL,                         NULL
     },
     {/* KC_BACKSPACE: */
     /*  en-US    */  TECHNICAL_ERASELEFT,          NULL,                         NULL,                         NULL,
@@ -7459,7 +7611,11 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  sd-PK    */  NULL,                         NULL,                         NULL,                         NULL,
     /*  ug-CN    */  NULL,                         NULL,                         NULL,                         NULL,
     /*  ks-IN    */  NULL,                         NULL,                         NULL,                         NULL,
-    /*  yi-IL    */  NULL,                         NULL,                         NULL,                         NULL
+    /*  yi-IL    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  kn-IN    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  ml-IN    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  or-IN    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  si-LK    */  NULL,                         NULL,                         NULL,                         NULL
     },
     {/* KC_TAB: */
     /*  en-US    */  ARROWS_TAB,                   NULL,                         NULL,                         NULL,
@@ -7648,7 +7804,11 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  sd-PK    */  NULL,                         NULL,                         NULL,                         NULL,
     /*  ug-CN    */  NULL,                         NULL,                         NULL,                         NULL,
     /*  ks-IN    */  NULL,                         NULL,                         NULL,                         NULL,
-    /*  yi-IL    */  NULL,                         NULL,                         NULL,                         NULL
+    /*  yi-IL    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  kn-IN    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  ml-IN    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  or-IN    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  si-LK    */  NULL,                         NULL,                         NULL,                         NULL
     },
     {/* KC_SPACE: */
     /*  en-US    */  ICON_SPACE,                   NULL,                         NULL,                         NULL,
@@ -7837,7 +7997,11 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  sd-PK    */  NULL,                         NULL,                         NULL,                         NULL,
     /*  ug-CN    */  NULL,                         NULL,                         NULL,                         NULL,
     /*  ks-IN    */  NULL,                         NULL,                         NULL,                         NULL,
-    /*  yi-IL    */  NULL,                         NULL,                         NULL,                         NULL
+    /*  yi-IL    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  kn-IN    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  ml-IN    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  or-IN    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  si-LK    */  NULL,                         NULL,                         NULL,                         NULL
     },
     {/* KC_MINUS: */
     /*  en-US    */  U"-",                         U"_",                         U"-",                         NULL,
@@ -8026,7 +8190,11 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  sd-PK    */  ARABIC_068F,                  U"_",                         ARABIC_068F,                  U"-",
     /*  ug-CN    */  U"-",                         U"_",                         U"-",                         NULL,
     /*  ks-IN    */  U"-",                         U"_",                         U"-",                         NULL,
-    /*  yi-IL    */  U"-",                         U"_",                         U"-",                         HEBREW_RAFE
+    /*  yi-IL    */  U"-",                         U"_",                         U"-",                         HEBREW_RAFE,
+    /*  kn-IN    */  U"-",                         KNDA_DC_0C83,                 U"-",                         NULL,
+    /*  ml-IN    */  U"-",                         MLYM_DC_0D03,                 U"-",                         NULL,
+    /*  or-IN    */  U"-",                         ORYA_DC_0B03,                 U"-",                         NULL,
+    /*  si-LK    */  U"-",                         U"_",                         U"-",                         YEN_SIGN
     },
     {/* KC_EQUAL: */
     /*  en-US    */  EQUALS,                       U"+",                         EQUALS,                       NULL,
@@ -8215,7 +8383,11 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  sd-PK    */  ARABIC_068C,                  U"+",                         ARABIC_068C,                  EQUALS,
     /*  ug-CN    */  EQUALS,                       U"+",                         EQUALS,                       NULL,
     /*  ks-IN    */  U"=",                         U"+",                         U"=",                         NULL,
-    /*  yi-IL    */  EQUALS,                       U"+",                         EQUALS,                       HEBREW_MAQAF
+    /*  yi-IL    */  EQUALS,                       U"+",                         EQUALS,                       HEBREW_MAQAF,
+    /*  kn-IN    */  KNDA_DC_0CC3,                 KANNADA_0C8B,                 KNDA_DC_0CC3,                 KNDA_DC_0CC4,
+    /*  ml-IN    */  MLYM_DC_0D43,                 MALAYALAM_0D0B,               MLYM_DC_0D43,                 NULL,
+    /*  or-IN    */  U"\b\b" ORYA_DC_0B43,         ORIYA_0B0B,                   U"\b\b" ORYA_DC_0B43,         ORYA_DC_0B44,
+    /*  si-LK    */  EQUALS,                       U"+",                         EQUALS,                       MUL_SIGN
     },
     {/* KC_LBRC: */
     /*  en-US    */  U"[",                         U"{",                         U"[",                         NULL,
@@ -8404,7 +8576,11 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  sd-PK    */  U"\f\f\f\f" ARABIC_0687,      U"\f\f\f" ARABIC_0683,        U"\f\f\f\f" ARABIC_0687,      NULL,
     /*  ug-CN    */  U"]",                         DBL_ANGLE_QMARK_R,            U"]",                         NULL,
     /*  ks-IN    */  U"]",                         U"}",                         U"]",                         NULL,
-    /*  yi-IL    */  U"[",                         U"{",                         U"[",                         HEBREW_QAMATS_QATAN
+    /*  yi-IL    */  U"[",                         U"{",                         U"[",                         HEBREW_QAMATS_QATAN,
+    /*  kn-IN    */  KANNADA_0CA1,                 KANNADA_0CA2,                 KANNADA_0CA1,                 NULL,
+    /*  ml-IN    */  MALAYALAM_0D21,               MALAYALAM_0D22,               MALAYALAM_0D21,               NULL,
+    /*  or-IN    */  ORIYA_0B21,                   ORIYA_0B22,                   ORIYA_0B21,                   ORIYA_0B5C,
+    /*  si-LK    */  SINHALA_0DA4,                 SINHALA_0DA5,                 U"[",                         U"["
     },
     {/* KC_RBRC: */
     /*  en-US    */  U"]",                         U"}",                         U"]",                         NULL,
@@ -8593,7 +8769,11 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  sd-PK    */  U"\f\f\f\f" ARABIC_TCHEH,     U"\f\f\f\f" ARABIC_0684,      U"\f\f\f\f" ARABIC_TCHEH,     NULL,
     /*  ug-CN    */  U"[",                         DBL_ANGLE_QMARK_L,            U"[",                         NULL,
     /*  ks-IN    */  U"[",                         U"{",                         U"[",                         NULL,
-    /*  yi-IL    */  U"]",                         U"}",                         U"]",                         NULL
+    /*  yi-IL    */  U"]",                         U"}",                         U"]",                         NULL,
+    /*  kn-IN    */  KNDA_DC_0CBC,                 KANNADA_0C9E,                 KNDA_DC_0CBC,                 NULL,
+    /*  ml-IN    */  MALAYALAM_0D7C,               MALAYALAM_0D1E,               MALAYALAM_0D7C,               NULL,
+    /*  or-IN    */  ORYA_DC_0B3C,                 ORIYA_0B1E,                   ORYA_DC_0B3C,                 NULL,
+    /*  si-LK    */  U";",                         U":",                         U"]",                         U"]"
     },
     {/* KC_BACKSLASH: */
     /*  en-US    */  BACKSLASH,                    U"|",                         BACKSLASH,                    NULL,
@@ -8782,7 +8962,11 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  sd-PK    */  ARABIC_068D,                  ARABIC_067A,                  ARABIC_068D,                  U"|",
     /*  ug-CN    */  BACKSLASH,                    U"|",                         BACKSLASH,                    NULL,
     /*  ks-IN    */  BACKSLASH,                    U"|",                         BACKSLASH,                    NULL,
-    /*  yi-IL    */  BACKSLASH,                    U"|",                         BACKSLASH,                    HEBREW_PASEQ
+    /*  yi-IL    */  BACKSLASH,                    U"|",                         BACKSLASH,                    HEBREW_PASEQ,
+    /*  kn-IN    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  ml-IN    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  or-IN    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  si-LK    */  NULL,                         NULL,                         NULL,                         NULL
     },
     {/* KC_NONUS_HASH: */
     /*  en-US    */  U"#",                         U"~",                         U"#",                         NULL,
@@ -8971,7 +9155,11 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  sd-PK    */  ARABIC_068D,                  ARABIC_067A,                  ARABIC_068D,                  U"|",
     /*  ug-CN    */  BACKSLASH,                    U"|",                         BACKSLASH,                    NULL,
     /*  ks-IN    */  NULL,                         NULL,                         NULL,                         NULL,
-    /*  yi-IL    */  U"#",                         U"~",                         U"#",                         NULL
+    /*  yi-IL    */  U"#",                         U"~",                         U"#",                         NULL,
+    /*  kn-IN    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  ml-IN    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  or-IN    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  si-LK    */  NULL,                         NULL,                         NULL,                         NULL
     },
     {/* KC_SEMICOLON: */
     /*  en-US    */  U";",                         U":",                         U";",                         NULL,
@@ -9160,7 +9348,11 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  sd-PK    */  ARABIC_KEHEH,                 ARABIC_SEMICOLON,             ARABIC_KEHEH,                 NULL,
     /*  ug-CN    */  ARABIC_SEMICOLON,             U":",                         ARABIC_SEMICOLON,             NULL,
     /*  ks-IN    */  ARABIC_SEMICOLON,             U":",                         ARABIC_SEMICOLON,             NULL,
-    /*  yi-IL    */  HEBREW_PE_FINAL,              U":",                         NULL,                         HEBREW_SOFPASUQ
+    /*  yi-IL    */  HEBREW_PE_FINAL,              U":",                         NULL,                         HEBREW_SOFPASUQ,
+    /*  kn-IN    */  KANNADA_0C9A,                 KANNADA_0C9B,                 KANNADA_0C9A,                 NULL,
+    /*  ml-IN    */  MALAYALAM_0D1A,               MALAYALAM_0D1B,               MALAYALAM_0D1A,               NULL,
+    /*  or-IN    */  ORIYA_0B1A,                   ORIYA_0B1B,                   ORIYA_0B1A,                   NULL,
+    /*  si-LK    */  SINHALA_0DAD,                 SINHALA_0DAE,                 U";",                         SINHALA_0D96
     },
     {/* KC_QUOTE: */
     /*  en-US    */  U"'",                         QUOTE,                        U"'",                         NULL,
@@ -9349,7 +9541,11 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  sd-PK    */  ARABIC_06B1,                  U"\x06\x06\x06\x06\x06" ARABIC_TATWEEL,ARABIC_06B1,                  NULL,
     /*  ug-CN    */  U"'",                         QUOTE,                        U"'",                         NULL,
     /*  ks-IN    */  U"'",                         QUOTE,                        U"'",                         NULL,
-    /*  yi-IL    */  COMMA,                        QUOTE,                        NULL,                         NULL
+    /*  yi-IL    */  COMMA,                        QUOTE,                        NULL,                         NULL,
+    /*  kn-IN    */  KANNADA_0C9F,                 KANNADA_0CA0,                 KANNADA_0C9F,                 NULL,
+    /*  ml-IN    */  MALAYALAM_0D1F,               MALAYALAM_0D20,               MALAYALAM_0D1F,               NULL,
+    /*  or-IN    */  ORIYA_0B1F,                   ORIYA_0B20,                   ORIYA_0B1F,                   NULL,
+    /*  si-LK    */  U".",                         COMMA,                        U".",                         SINHALA_0DF4
     },
     {/* KC_GRAVE: */
     /*  en-US    */  GRAVE_ACCENT,                 U"~",                         GRAVE_ACCENT,                 NULL,
@@ -9538,7 +9734,11 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  sd-PK    */  PUNCT_2019,                   PUNCT_2018,                   PUNCT_2019,                   NULL,
     /*  ug-CN    */  GRAVE_ACCENT,                 U"~",                         GRAVE_ACCENT,                 NULL,
     /*  ks-IN    */  U"`",                         U"~",                         U"`",                         NULL,
-    /*  yi-IL    */  U";",                         U"~",                         NULL,                         U"\f\f\f\f\f\f" HEBREW_HATAF_SEGOL
+    /*  yi-IL    */  U";",                         U"~",                         NULL,                         U"\f\f\f\f\f\f" HEBREW_HATAF_SEGOL,
+    /*  kn-IN    */  KNDA_DC_0CCA,                 KANNADA_0C92,                 KNDA_DC_0CCA,                 NULL,
+    /*  ml-IN    */  MLYM_DC_0D4A,                 MALAYALAM_0D12,               MLYM_DC_0D4A,                 NULL,
+    /*  or-IN    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  si-LK    */  NULL,                         NULL,                         NULL,                         NULL
     },
     {/* KC_COMMA: */
     /*  en-US    */  COMMA,                        U"<",                         COMMA,                        NULL,
@@ -9727,7 +9927,11 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  sd-PK    */  ARABIC_COMMA,                 PUNCT_201C,                   ARABIC_COMMA,                 NULL,
     /*  ug-CN    */  ARABIC_COMMA,                 U">",                         ARABIC_COMMA,                 NULL,
     /*  ks-IN    */  ARABIC_COMMA,                 U">",                         ARABIC_COMMA,                 NULL,
-    /*  yi-IL    */  HEBREW_TAV,                   NULL,                         NULL,                         NULL
+    /*  yi-IL    */  HEBREW_TAV,                   NULL,                         NULL,                         NULL,
+    /*  kn-IN    */  U",",                         KANNADA_0CB7,                 U",",                         NULL,
+    /*  ml-IN    */  U",",                         MALAYALAM_0D37,               U",",                         NULL,
+    /*  or-IN    */  U",",                         ORIYA_0B37,                   U",",                         NULL,
+    /*  si-LK    */  SINHALA_0DBD,                 SINHALA_0DC5,                 COMMA,                        SINHALA_0D8F
     },
     {/* KC_DOT: */
     /*  en-US    */  U".",                         U">",                         U".",                         NULL,
@@ -9916,7 +10120,11 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  sd-PK    */  U".",                         PUNCT_201D,                   U".",                         ARABIC_FULL_STOP,
     /*  ug-CN    */  U".",                         U"<",                         U".",                         NULL,
     /*  ks-IN    */  ARABIC_FULL_STOP,             U"<",                         ARABIC_FULL_STOP,             NULL,
-    /*  yi-IL    */  HEBREW_TSADI_FINAL,           U"\f\f\f\f" HEBREW_NUNHAFUKHA,NULL,                         NULL
+    /*  yi-IL    */  HEBREW_TSADI_FINAL,           U"\f\f\f\f" HEBREW_NUNHAFUKHA,NULL,                         NULL,
+    /*  kn-IN    */  U".",                         U"|",                         U".",                         NULL,
+    /*  ml-IN    */  U".",                         MALAYALAM_0D7D,               U".",                         NULL,
+    /*  or-IN    */  U".",                         DEVANAGARI_0964,              U".",                         DEVANAGARI_0965,
+    /*  si-LK    */  SINHALA_0D9C,                 SINHALA_0D9D,                 U".",                         SINHALA_0D9F
     },
     {/* KC_SLASH: */
     /*  en-US    */  U"/",                         U"?",                         U"/",                         NULL,
@@ -10105,7 +10313,11 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  sd-PK    */  ARABIC_YEH_HAMZA_A,           ARABIC_QMARK,                 ARABIC_YEH_HAMZA_A,           U"/",
     /*  ug-CN    */  ARABIC_YEH_HAMZA_A,           ARABIC_QMARK,                 ARABIC_YEH_HAMZA_A,           NULL,
     /*  ks-IN    */  U"/",                         ARABIC_QMARK,                 U"/",                         NULL,
-    /*  yi-IL    */  U".",                         U"?",                         NULL,                         NULL
+    /*  yi-IL    */  U".",                         U"?",                         NULL,                         NULL,
+    /*  kn-IN    */  KANNADA_0CAF,                 NULL,                         KANNADA_0CAF,                 NULL,
+    /*  ml-IN    */  MALAYALAM_0D2F,               MALAYALAM_0D5F,               MALAYALAM_0D2F,               NULL,
+    /*  or-IN    */  ORIYA_0B5F,                   ORIYA_0B2F,                   ORIYA_0B5F,                   NULL,
+    /*  si-LK    */  U"/",                         U"?",                         U"/",                         NULL
     },
     {/* KC_NONUS_BACKSLASH: */
     /*  en-US    */  U"<",                         U">",                         U"<",                         NULL,
@@ -10294,7 +10506,11 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  sd-PK    */  NULL,                         NULL,                         NULL,                         NULL,
     /*  ug-CN    */  NULL,                         NULL,                         NULL,                         NULL,
     /*  ks-IN    */  NULL,                         NULL,                         NULL,                         NULL,
-    /*  yi-IL    */  BACKSLASH,                    U"|",                         NULL,                         NULL
+    /*  yi-IL    */  BACKSLASH,                    U"|",                         NULL,                         NULL,
+    /*  kn-IN    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  ml-IN    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  or-IN    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  si-LK    */  NULL,                         NULL,                         NULL,                         NULL
     },
     //[[[end]]]
 };
@@ -10531,7 +10747,11 @@ static const int8_t poly_settings [SETTINGS_NUM][NUM_LANG * 4] = {
 		/*  sd-PK*/  0,36,0,63,
 		/*  ug-CN*/  0,42,0,52,
 		/*  ks-IN*/  0,38,0,52,
-		/*  yi-IL*/  0,29,0,52
+		/*  yi-IL*/  0,29,0,52,
+		/*  kn-IN*/  0,47,0,52,
+		/*  ml-IN*/  0,45,0,52,
+		/*  or-IN*/  0,40,0,58,
+		/*  si-LK*/  0,33,0,57
 	},
 	// {letter.voffset}
 	{
@@ -10721,7 +10941,11 @@ static const int8_t poly_settings [SETTINGS_NUM][NUM_LANG * 4] = {
 		/*  sd-PK*/  1,5,0,12,
 		/*  ug-CN*/  0,0,0,12,
 		/*  ks-IN*/  0,4,0,12,
-		/*  yi-IL*/  0,0,0,0
+		/*  yi-IL*/  0,0,0,0,
+		/*  kn-IN*/  0,0,0,12,
+		/*  ml-IN*/  0,0,0,12,
+		/*  or-IN*/  0,0,0,12,
+		/*  si-LK*/  0,0,0,18
 	},
 	// {num.hoffset}
 	{
@@ -10911,7 +11135,11 @@ static const int8_t poly_settings [SETTINGS_NUM][NUM_LANG * 4] = {
 		/*  sd-PK*/  0,27,0,60,
 		/*  ug-CN*/  0,30,0,52,
 		/*  ks-IN*/  0,27,0,55,
-		/*  yi-IL*/  0,27,0,56
+		/*  yi-IL*/  0,27,0,56,
+		/*  kn-IN*/  0,47,0,52,
+		/*  ml-IN*/  0,45,0,52,
+		/*  or-IN*/  0,28,0,52,
+		/*  si-LK*/  0,28,0,60
 	},
 	// {num.voffset}
 	{
@@ -11101,7 +11329,11 @@ static const int8_t poly_settings [SETTINGS_NUM][NUM_LANG * 4] = {
 		/*  sd-PK*/  0,0,0,14,
 		/*  ug-CN*/  0,0,0,12,
 		/*  ks-IN*/  0,0,0,14,
-		/*  yi-IL*/  0,0,0,0
+		/*  yi-IL*/  0,0,0,0,
+		/*  kn-IN*/  0,0,0,12,
+		/*  ml-IN*/  0,0,0,12,
+		/*  or-IN*/  0,0,0,12,
+		/*  si-LK*/  0,0,0,16
 	},
 	// {sym.hoffset}
 	{
@@ -11291,7 +11523,11 @@ static const int8_t poly_settings [SETTINGS_NUM][NUM_LANG * 4] = {
 		/*  sd-PK*/  0,33,0,62,
 		/*  ug-CN*/  0,44,0,52,
 		/*  ks-IN*/  0,42,0,52,
-		/*  yi-IL*/  0,29,0,58
+		/*  yi-IL*/  0,29,0,58,
+		/*  kn-IN*/  0,47,0,52,
+		/*  ml-IN*/  0,45,0,52,
+		/*  or-IN*/  0,40,0,52,
+		/*  si-LK*/  0,22,0,55
 	},
 	// {sym.voffset}
 	{
@@ -11481,7 +11717,11 @@ static const int8_t poly_settings [SETTINGS_NUM][NUM_LANG * 4] = {
 		/*  sd-PK*/  0,0,0,12,
 		/*  ug-CN*/  0,0,0,12,
 		/*  ks-IN*/  0,0,0,12,
-		/*  yi-IL*/  0,0,0,0
+		/*  yi-IL*/  0,0,0,0,
+		/*  kn-IN*/  0,0,0,12,
+		/*  ml-IN*/  0,0,0,12,
+		/*  or-IN*/  0,0,0,12,
+		/*  si-LK*/  0,0,0,16
 	},
 	// {letter.altgrhalf}
 	{
@@ -11671,7 +11911,11 @@ static const int8_t poly_settings [SETTINGS_NUM][NUM_LANG * 4] = {
 		/*  sd-PK*/  0,0,0,1,
 		/*  ug-CN*/  0,0,0,1,
 		/*  ks-IN*/  0,0,0,1,
-		/*  yi-IL*/  0,0,0,0
+		/*  yi-IL*/  0,0,0,0,
+		/*  kn-IN*/  0,0,0,1,
+		/*  ml-IN*/  0,0,0,1,
+		/*  or-IN*/  0,0,0,1,
+		/*  si-LK*/  0,0,0,1
 	},
 	// {num.altgrhalf}
 	{
@@ -11861,7 +12105,11 @@ static const int8_t poly_settings [SETTINGS_NUM][NUM_LANG * 4] = {
 		/*  sd-PK*/  0,0,0,0,
 		/*  ug-CN*/  0,0,0,0,
 		/*  ks-IN*/  0,0,0,0,
-		/*  yi-IL*/  0,0,0,0
+		/*  yi-IL*/  0,0,0,0,
+		/*  kn-IN*/  0,0,0,0,
+		/*  ml-IN*/  0,0,0,0,
+		/*  or-IN*/  0,0,0,0,
+		/*  si-LK*/  0,0,0,0
 	},
 	// {sym.altgrhalf}
 	{
@@ -12051,7 +12299,11 @@ static const int8_t poly_settings [SETTINGS_NUM][NUM_LANG * 4] = {
 		/*  sd-PK*/  0,0,0,0,
 		/*  ug-CN*/  0,0,0,0,
 		/*  ks-IN*/  0,0,0,0,
-		/*  yi-IL*/  0,0,0,0
+		/*  yi-IL*/  0,0,0,0,
+		/*  kn-IN*/  0,0,0,1,
+		/*  ml-IN*/  0,0,0,0,
+		/*  or-IN*/  0,0,0,0,
+		/*  si-LK*/  0,0,0,1
 	},
 	// {letter.heldhoffset}
 	{
@@ -12241,7 +12493,11 @@ static const int8_t poly_settings [SETTINGS_NUM][NUM_LANG * 4] = {
 		/*  sd-PK*/  0,0,0,-56,
 		/*  ug-CN*/  0,0,0,-56,
 		/*  ks-IN*/  0,0,0,-56,
-		/*  yi-IL*/  0,0,0,-56
+		/*  yi-IL*/  0,0,0,-56,
+		/*  kn-IN*/  0,0,0,-56,
+		/*  ml-IN*/  0,0,0,-56,
+		/*  or-IN*/  0,0,0,-56,
+		/*  si-LK*/  0,0,0,-56
 	},
 	// {letter.heldvoffset}
 	{
@@ -12431,7 +12687,11 @@ static const int8_t poly_settings [SETTINGS_NUM][NUM_LANG * 4] = {
 		/*  sd-PK*/  0,0,0,-15,
 		/*  ug-CN*/  0,0,0,-15,
 		/*  ks-IN*/  0,0,0,-15,
-		/*  yi-IL*/  0,0,0,-15
+		/*  yi-IL*/  0,0,0,-15,
+		/*  kn-IN*/  0,0,0,-15,
+		/*  ml-IN*/  0,0,0,-15,
+		/*  or-IN*/  0,0,0,-15,
+		/*  si-LK*/  0,0,0,-15
 	},
 	// {num.heldhoffset}
 	{
@@ -12621,7 +12881,11 @@ static const int8_t poly_settings [SETTINGS_NUM][NUM_LANG * 4] = {
 		/*  sd-PK*/  0,0,0,-56,
 		/*  ug-CN*/  0,0,0,-56,
 		/*  ks-IN*/  0,0,0,-56,
-		/*  yi-IL*/  0,0,0,-56
+		/*  yi-IL*/  0,0,0,-56,
+		/*  kn-IN*/  0,0,0,-56,
+		/*  ml-IN*/  0,0,0,-56,
+		/*  or-IN*/  0,0,0,-56,
+		/*  si-LK*/  0,0,0,-56
 	},
 	// {num.heldvoffset}
 	{
@@ -12811,7 +13075,11 @@ static const int8_t poly_settings [SETTINGS_NUM][NUM_LANG * 4] = {
 		/*  sd-PK*/  0,0,0,-13,
 		/*  ug-CN*/  0,0,0,-13,
 		/*  ks-IN*/  0,0,0,-13,
-		/*  yi-IL*/  0,0,0,-13
+		/*  yi-IL*/  0,0,0,-13,
+		/*  kn-IN*/  0,0,0,-13,
+		/*  ml-IN*/  0,0,0,-13,
+		/*  or-IN*/  0,0,0,-13,
+		/*  si-LK*/  0,0,0,-13
 	},
 	// {sym.heldhoffset}
 	{
@@ -13001,7 +13269,11 @@ static const int8_t poly_settings [SETTINGS_NUM][NUM_LANG * 4] = {
 		/*  sd-PK*/  0,0,0,-56,
 		/*  ug-CN*/  0,0,0,-56,
 		/*  ks-IN*/  0,0,0,-56,
-		/*  yi-IL*/  0,0,0,-56
+		/*  yi-IL*/  0,0,0,-56,
+		/*  kn-IN*/  0,0,0,-56,
+		/*  ml-IN*/  0,0,0,-56,
+		/*  or-IN*/  0,0,0,-56,
+		/*  si-LK*/  0,0,0,-56
 	},
 	// {sym.heldvoffset}
 	{
@@ -13191,7 +13463,11 @@ static const int8_t poly_settings [SETTINGS_NUM][NUM_LANG * 4] = {
 		/*  sd-PK*/  0,0,0,-15,
 		/*  ug-CN*/  0,0,0,-15,
 		/*  ks-IN*/  0,0,0,-15,
-		/*  yi-IL*/  0,0,0,-15
+		/*  yi-IL*/  0,0,0,-15,
+		/*  kn-IN*/  0,0,0,-15,
+		/*  ml-IN*/  0,0,0,-15,
+		/*  or-IN*/  0,0,0,-15,
+		/*  si-LK*/  0,0,0,-15
 	}
 //[[[end]]]
 };
@@ -13478,6 +13754,10 @@ static const uint8_t shift_preview_redundant[NUM_LANG][7] = {
     {0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00},  /* ug-CN */
     {0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00},  /* ks-IN */
     {0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00},  /* yi-IL */
+    {0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00},  /* kn-IN */
+    {0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00},  /* ml-IN */
+    {0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00},  /* or-IN */
+    {0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00},  /* si-LK */
 };
 //[[[end]]]
 
@@ -13679,6 +13959,217 @@ static const os_legend_t os_legends[] = {
     {LANG_UGCN, OS_LEGEND_LINUX, 51, VAR_SHIFT, U"\U00002039"},  /* KC_DOT */
     {LANG_YIIL, OS_LEGEND_LINUX, 6, VAR_ALTGR, U"\U000005F1"},  /* KC_G */
     {LANG_YIIL, OS_LEGEND_LINUX, 24, VAR_ALTGR, U"\U000005F0"},  /* KC_Y */
+    {LANG_KNIN, OS_LEGEND_LINUX, 18, VAR_ALTGR, NULL},  /* KC_S */
+    {LANG_KNIN, OS_LEGEND_LINUX, 22, VAR_ALTGR, NULL},  /* KC_W */
+    {LANG_KNIN, OS_LEGEND_LINUX, 23, VAR_SHIFT, NULL},  /* KC_X */
+    {LANG_KNIN, OS_LEGEND_LINUX, 41, VAR_SMALL, KNDA_DC_0C83},  /* KC_MINUS */
+    {LANG_KNIN, OS_LEGEND_LINUX, 41, VAR_SHIFT, NULL},  /* KC_MINUS */
+    {LANG_KNIN, OS_LEGEND_LINUX, 41, VAR_CAPS, KNDA_DC_0C83},  /* KC_MINUS */
+    {LANG_KNIN, OS_LEGEND_LINUX, 42, VAR_ALTGR, NULL},  /* KC_EQUAL */
+    {LANG_KNIN, OS_LEGEND_LINUX, 51, VAR_SHIFT, NULL},  /* KC_DOT */
+    {LANG_KNIN, OS_LEGEND_LINUX, 52, VAR_SHIFT, U"@"},  /* KC_SLASH */
+    {LANG_MLIN, OS_LEGEND_LINUX, 16, VAR_ALTGR, NULL},  /* KC_Q */
+    {LANG_MLIN, OS_LEGEND_LINUX, 21, VAR_SHIFT, NULL},  /* KC_V */
+    {LANG_MLIN, OS_LEGEND_LINUX, 23, VAR_SHIFT, NULL},  /* KC_X */
+    {LANG_MLIN, OS_LEGEND_LINUX, 26, VAR_SHIFT, U"!"},  /* KC_1 */
+    {LANG_MLIN, OS_LEGEND_LINUX, 27, VAR_SHIFT, U"@"},  /* KC_2 */
+    {LANG_MLIN, OS_LEGEND_LINUX, 31, VAR_SHIFT, U"^"},  /* KC_6 */
+    {LANG_MLIN, OS_LEGEND_LINUX, 33, VAR_SHIFT, U"*"},  /* KC_8 */
+    {LANG_MLIN, OS_LEGEND_LINUX, 51, VAR_SHIFT, NULL},  /* KC_DOT */
+    {LANG_MLIN, OS_LEGEND_LINUX, 52, VAR_SHIFT, U"?"},  /* KC_SLASH */
+    {LANG_ORIN, OS_LEGEND_LINUX, 1, VAR_SMALL, ORIYA_0B35},  /* KC_B */
+    {LANG_ORIN, OS_LEGEND_LINUX, 1, VAR_CAPS, ORIYA_0B35},  /* KC_B */
+    {LANG_ORIN, OS_LEGEND_LINUX, 1, VAR_ALTGR, NULL},  /* KC_B */
+    {LANG_ORIN, OS_LEGEND_LINUX, 5, VAR_ALTGR, NULL},  /* KC_F */
+    {LANG_ORIN, OS_LEGEND_LINUX, 17, VAR_ALTGR, NULL},  /* KC_R */
+    {LANG_ORIN, OS_LEGEND_LINUX, 23, VAR_ALTGR, NULL},  /* KC_X */
+    {LANG_ORIN, OS_LEGEND_LINUX, 25, VAR_SMALL, NULL},  /* KC_Z */
+    {LANG_ORIN, OS_LEGEND_LINUX, 41, VAR_SMALL, ORYA_DC_0B03},  /* KC_MINUS */
+    {LANG_ORIN, OS_LEGEND_LINUX, 41, VAR_SHIFT, NULL},  /* KC_MINUS */
+    {LANG_ORIN, OS_LEGEND_LINUX, 41, VAR_CAPS, ORYA_DC_0B03},  /* KC_MINUS */
+    {LANG_ORIN, OS_LEGEND_LINUX, 42, VAR_ALTGR, NULL},  /* KC_EQUAL */
+    {LANG_ORIN, OS_LEGEND_LINUX, 43, VAR_ALTGR, NULL},  /* KC_LBRC */
+    {LANG_ORIN, OS_LEGEND_LINUX, 51, VAR_SHIFT, NULL},  /* KC_DOT */
+    {LANG_ORIN, OS_LEGEND_LINUX, 51, VAR_ALTGR, NULL},  /* KC_DOT */
+    {LANG_ORIN, OS_LEGEND_LINUX, 52, VAR_SMALL, ORIYA_0B2F},  /* KC_SLASH */
+    {LANG_ORIN, OS_LEGEND_LINUX, 52, VAR_SHIFT, U"@"},  /* KC_SLASH */
+    {LANG_ORIN, OS_LEGEND_LINUX, 52, VAR_CAPS, ORIYA_0B2F},  /* KC_SLASH */
+    {LANG_SILK, OS_LEGEND_LINUX, 0, VAR_SMALL, SINHALA_0D85},  /* KC_A */
+    {LANG_SILK, OS_LEGEND_LINUX, 0, VAR_SHIFT, SINHALA_0D86},  /* KC_A */
+    {LANG_SILK, OS_LEGEND_LINUX, 0, VAR_CAPS, SINHALA_0D85},  /* KC_A */
+    {LANG_SILK, OS_LEGEND_LINUX, 0, VAR_ALTGR, SINH_DC_0DCA},  /* KC_A */
+    {LANG_SILK, OS_LEGEND_LINUX, 1, VAR_SMALL, SINHALA_0DB6},  /* KC_B */
+    {LANG_SILK, OS_LEGEND_LINUX, 1, VAR_SHIFT, SINHALA_0DB7},  /* KC_B */
+    {LANG_SILK, OS_LEGEND_LINUX, 1, VAR_CAPS, SINHALA_0DB6},  /* KC_B */
+    {LANG_SILK, OS_LEGEND_LINUX, 1, VAR_ALTGR, NULL},  /* KC_B */
+    {LANG_SILK, OS_LEGEND_LINUX, 2, VAR_SMALL, SINHALA_0DA0},  /* KC_C */
+    {LANG_SILK, OS_LEGEND_LINUX, 2, VAR_SHIFT, SINHALA_0DA1},  /* KC_C */
+    {LANG_SILK, OS_LEGEND_LINUX, 2, VAR_CAPS, SINHALA_0DA0},  /* KC_C */
+    {LANG_SILK, OS_LEGEND_LINUX, 2, VAR_ALTGR, NULL},  /* KC_C */
+    {LANG_SILK, OS_LEGEND_LINUX, 3, VAR_SMALL, SINHALA_0DAF},  /* KC_D */
+    {LANG_SILK, OS_LEGEND_LINUX, 3, VAR_SHIFT, SINHALA_0DB0},  /* KC_D */
+    {LANG_SILK, OS_LEGEND_LINUX, 3, VAR_CAPS, SINHALA_0DAF},  /* KC_D */
+    {LANG_SILK, OS_LEGEND_LINUX, 3, VAR_ALTGR, SINHALA_0DA9},  /* KC_D */
+    {LANG_SILK, OS_LEGEND_LINUX, 4, VAR_SMALL, SINHALA_0D91},  /* KC_E */
+    {LANG_SILK, OS_LEGEND_LINUX, 4, VAR_SHIFT, SINHALA_0D92},  /* KC_E */
+    {LANG_SILK, OS_LEGEND_LINUX, 4, VAR_CAPS, SINHALA_0D91},  /* KC_E */
+    {LANG_SILK, OS_LEGEND_LINUX, 4, VAR_ALTGR, SINH_DC_0DD9},  /* KC_E */
+    {LANG_SILK, OS_LEGEND_LINUX, 5, VAR_SMALL, SINHALA_0DC6},  /* KC_F */
+    {LANG_SILK, OS_LEGEND_LINUX, 5, VAR_SHIFT, NULL},  /* KC_F */
+    {LANG_SILK, OS_LEGEND_LINUX, 5, VAR_CAPS, SINHALA_0DC6},  /* KC_F */
+    {LANG_SILK, OS_LEGEND_LINUX, 5, VAR_ALTGR, SINH_DC_0DDB},  /* KC_F */
+    {LANG_SILK, OS_LEGEND_LINUX, 6, VAR_SMALL, SINHALA_0D9C},  /* KC_G */
+    {LANG_SILK, OS_LEGEND_LINUX, 6, VAR_SHIFT, SINHALA_0D9D},  /* KC_G */
+    {LANG_SILK, OS_LEGEND_LINUX, 6, VAR_CAPS, SINHALA_0D9C},  /* KC_G */
+    {LANG_SILK, OS_LEGEND_LINUX, 6, VAR_ALTGR, SINHALA_0D9F},  /* KC_G */
+    {LANG_SILK, OS_LEGEND_LINUX, 7, VAR_SMALL, SINHALA_0DC4},  /* KC_H */
+    {LANG_SILK, OS_LEGEND_LINUX, 7, VAR_SHIFT, SINH_DC_0D83},  /* KC_H */
+    {LANG_SILK, OS_LEGEND_LINUX, 7, VAR_CAPS, SINHALA_0DC4},  /* KC_H */
+    {LANG_SILK, OS_LEGEND_LINUX, 7, VAR_ALTGR, SINH_DC_0DDE},  /* KC_H */
+    {LANG_SILK, OS_LEGEND_LINUX, 8, VAR_SMALL, SINHALA_0D89},  /* KC_I */
+    {LANG_SILK, OS_LEGEND_LINUX, 8, VAR_SHIFT, SINHALA_0D8A},  /* KC_I */
+    {LANG_SILK, OS_LEGEND_LINUX, 8, VAR_CAPS, SINHALA_0D89},  /* KC_I */
+    {LANG_SILK, OS_LEGEND_LINUX, 8, VAR_ALTGR, SINH_DC_0DD2},  /* KC_I */
+    {LANG_SILK, OS_LEGEND_LINUX, 9, VAR_SMALL, SINHALA_0DA2},  /* KC_J */
+    {LANG_SILK, OS_LEGEND_LINUX, 9, VAR_SHIFT, SINHALA_0DA3},  /* KC_J */
+    {LANG_SILK, OS_LEGEND_LINUX, 9, VAR_CAPS, SINHALA_0DA2},  /* KC_J */
+    {LANG_SILK, OS_LEGEND_LINUX, 9, VAR_ALTGR, SINHALA_0DA6},  /* KC_J */
+    {LANG_SILK, OS_LEGEND_LINUX, 10, VAR_SMALL, SINHALA_0D9A},  /* KC_K */
+    {LANG_SILK, OS_LEGEND_LINUX, 10, VAR_SHIFT, SINHALA_0D9B},  /* KC_K */
+    {LANG_SILK, OS_LEGEND_LINUX, 10, VAR_CAPS, SINHALA_0D9A},  /* KC_K */
+    {LANG_SILK, OS_LEGEND_LINUX, 10, VAR_ALTGR, SINHALA_0D8F},  /* KC_K */
+    {LANG_SILK, OS_LEGEND_LINUX, 11, VAR_SMALL, SINHALA_0DBD},  /* KC_L */
+    {LANG_SILK, OS_LEGEND_LINUX, 11, VAR_SHIFT, SINHALA_0DC5},  /* KC_L */
+    {LANG_SILK, OS_LEGEND_LINUX, 11, VAR_CAPS, SINHALA_0DBD},  /* KC_L */
+    {LANG_SILK, OS_LEGEND_LINUX, 11, VAR_ALTGR, SINH_DC_0DDF},  /* KC_L */
+    {LANG_SILK, OS_LEGEND_LINUX, 12, VAR_SMALL, SINHALA_0DB8},  /* KC_M */
+    {LANG_SILK, OS_LEGEND_LINUX, 12, VAR_SHIFT, SINHALA_0DB9},  /* KC_M */
+    {LANG_SILK, OS_LEGEND_LINUX, 12, VAR_CAPS, SINHALA_0DB8},  /* KC_M */
+    {LANG_SILK, OS_LEGEND_LINUX, 12, VAR_ALTGR, NULL},  /* KC_M */
+    {LANG_SILK, OS_LEGEND_LINUX, 13, VAR_SMALL, SINHALA_0DB1},  /* KC_N */
+    {LANG_SILK, OS_LEGEND_LINUX, 13, VAR_SHIFT, SINHALA_0DAB},  /* KC_N */
+    {LANG_SILK, OS_LEGEND_LINUX, 13, VAR_CAPS, SINHALA_0DB1},  /* KC_N */
+    {LANG_SILK, OS_LEGEND_LINUX, 13, VAR_ALTGR, SINH_DC_0D82},  /* KC_N */
+    {LANG_SILK, OS_LEGEND_LINUX, 14, VAR_SMALL, SINHALA_0D94},  /* KC_O */
+    {LANG_SILK, OS_LEGEND_LINUX, 14, VAR_SHIFT, SINHALA_0D95},  /* KC_O */
+    {LANG_SILK, OS_LEGEND_LINUX, 14, VAR_CAPS, SINHALA_0D94},  /* KC_O */
+    {LANG_SILK, OS_LEGEND_LINUX, 14, VAR_ALTGR, SINH_DC_0DDC},  /* KC_O */
+    {LANG_SILK, OS_LEGEND_LINUX, 15, VAR_SMALL, SINHALA_0DB4},  /* KC_P */
+    {LANG_SILK, OS_LEGEND_LINUX, 15, VAR_SHIFT, SINHALA_0DB5},  /* KC_P */
+    {LANG_SILK, OS_LEGEND_LINUX, 15, VAR_CAPS, SINHALA_0DB4},  /* KC_P */
+    {LANG_SILK, OS_LEGEND_LINUX, 15, VAR_ALTGR, NULL},  /* KC_P */
+    {LANG_SILK, OS_LEGEND_LINUX, 16, VAR_SMALL, SINHALA_0D8D},  /* KC_Q */
+    {LANG_SILK, OS_LEGEND_LINUX, 16, VAR_SHIFT, SINHALA_0D8E},  /* KC_Q */
+    {LANG_SILK, OS_LEGEND_LINUX, 16, VAR_CAPS, SINHALA_0D8D},  /* KC_Q */
+    {LANG_SILK, OS_LEGEND_LINUX, 16, VAR_ALTGR, SINH_DC_0DD8},  /* KC_Q */
+    {LANG_SILK, OS_LEGEND_LINUX, 17, VAR_SMALL, SINHALA_0DBB},  /* KC_R */
+    {LANG_SILK, OS_LEGEND_LINUX, 17, VAR_SHIFT, SINH_DC_0DCA},  /* KC_R */
+    {LANG_SILK, OS_LEGEND_LINUX, 17, VAR_CAPS, SINHALA_0DBB},  /* KC_R */
+    {LANG_SILK, OS_LEGEND_LINUX, 17, VAR_ALTGR, NULL},  /* KC_R */
+    {LANG_SILK, OS_LEGEND_LINUX, 18, VAR_SMALL, SINHALA_0DC3},  /* KC_S */
+    {LANG_SILK, OS_LEGEND_LINUX, 18, VAR_SHIFT, SINHALA_0DC1},  /* KC_S */
+    {LANG_SILK, OS_LEGEND_LINUX, 18, VAR_CAPS, SINHALA_0DC3},  /* KC_S */
+    {LANG_SILK, OS_LEGEND_LINUX, 18, VAR_ALTGR, SINHALA_0DC2},  /* KC_S */
+    {LANG_SILK, OS_LEGEND_LINUX, 19, VAR_SMALL, SINHALA_0DAD},  /* KC_T */
+    {LANG_SILK, OS_LEGEND_LINUX, 19, VAR_SHIFT, SINHALA_0DAE},  /* KC_T */
+    {LANG_SILK, OS_LEGEND_LINUX, 19, VAR_CAPS, SINHALA_0DAD},  /* KC_T */
+    {LANG_SILK, OS_LEGEND_LINUX, 19, VAR_ALTGR, SINHALA_0DA7},  /* KC_T */
+    {LANG_SILK, OS_LEGEND_LINUX, 20, VAR_SMALL, SINHALA_0D8B},  /* KC_U */
+    {LANG_SILK, OS_LEGEND_LINUX, 20, VAR_SHIFT, SINHALA_0D8C},  /* KC_U */
+    {LANG_SILK, OS_LEGEND_LINUX, 20, VAR_CAPS, SINHALA_0D8B},  /* KC_U */
+    {LANG_SILK, OS_LEGEND_LINUX, 20, VAR_ALTGR, SINH_DC_0DD4},  /* KC_U */
+    {LANG_SILK, OS_LEGEND_LINUX, 21, VAR_SMALL, SINHALA_0DC0},  /* KC_V */
+    {LANG_SILK, OS_LEGEND_LINUX, 21, VAR_SHIFT, NULL},  /* KC_V */
+    {LANG_SILK, OS_LEGEND_LINUX, 21, VAR_CAPS, SINHALA_0DC0},  /* KC_V */
+    {LANG_SILK, OS_LEGEND_LINUX, 21, VAR_ALTGR, NULL},  /* KC_V */
+    {LANG_SILK, OS_LEGEND_LINUX, 22, VAR_SMALL, SINHALA_0D87},  /* KC_W */
+    {LANG_SILK, OS_LEGEND_LINUX, 22, VAR_SHIFT, SINHALA_0D88},  /* KC_W */
+    {LANG_SILK, OS_LEGEND_LINUX, 22, VAR_CAPS, SINHALA_0D87},  /* KC_W */
+    {LANG_SILK, OS_LEGEND_LINUX, 22, VAR_ALTGR, SINH_DC_0DD0},  /* KC_W */
+    {LANG_SILK, OS_LEGEND_LINUX, 23, VAR_SMALL, SINHALA_0DB3},  /* KC_X */
+    {LANG_SILK, OS_LEGEND_LINUX, 23, VAR_SHIFT, SINHALA_0DAC},  /* KC_X */
+    {LANG_SILK, OS_LEGEND_LINUX, 23, VAR_CAPS, SINHALA_0DB3},  /* KC_X */
+    {LANG_SILK, OS_LEGEND_LINUX, 23, VAR_ALTGR, NULL},  /* KC_X */
+    {LANG_SILK, OS_LEGEND_LINUX, 24, VAR_SMALL, SINHALA_0DBA},  /* KC_Y */
+    {LANG_SILK, OS_LEGEND_LINUX, 24, VAR_SHIFT, SINH_DC_0DCA},  /* KC_Y */
+    {LANG_SILK, OS_LEGEND_LINUX, 24, VAR_CAPS, SINHALA_0DBA},  /* KC_Y */
+    {LANG_SILK, OS_LEGEND_LINUX, 24, VAR_ALTGR, NULL},  /* KC_Y */
+    {LANG_SILK, OS_LEGEND_LINUX, 25, VAR_SMALL, SINHALA_0DA4},  /* KC_Z */
+    {LANG_SILK, OS_LEGEND_LINUX, 25, VAR_SHIFT, SINHALA_0DA5},  /* KC_Z */
+    {LANG_SILK, OS_LEGEND_LINUX, 25, VAR_CAPS, SINHALA_0DA4},  /* KC_Z */
+    {LANG_SILK, OS_LEGEND_LINUX, 25, VAR_ALTGR, NULL},  /* KC_Z */
+    {LANG_SILK, OS_LEGEND_LINUX, 26, VAR_SMALL, U"1"},  /* KC_1 */
+    {LANG_SILK, OS_LEGEND_LINUX, 26, VAR_SHIFT, U"!"},  /* KC_1 */
+    {LANG_SILK, OS_LEGEND_LINUX, 26, VAR_CAPS, U"1"},  /* KC_1 */
+    {LANG_SILK, OS_LEGEND_LINUX, 26, VAR_ALTGR, NULL},  /* KC_1 */
+    {LANG_SILK, OS_LEGEND_LINUX, 27, VAR_SMALL, U"2"},  /* KC_2 */
+    {LANG_SILK, OS_LEGEND_LINUX, 27, VAR_SHIFT, U"@"},  /* KC_2 */
+    {LANG_SILK, OS_LEGEND_LINUX, 27, VAR_CAPS, U"2"},  /* KC_2 */
+    {LANG_SILK, OS_LEGEND_LINUX, 27, VAR_ALTGR, NULL},  /* KC_2 */
+    {LANG_SILK, OS_LEGEND_LINUX, 28, VAR_SMALL, U"3"},  /* KC_3 */
+    {LANG_SILK, OS_LEGEND_LINUX, 28, VAR_SHIFT, U"#"},  /* KC_3 */
+    {LANG_SILK, OS_LEGEND_LINUX, 28, VAR_CAPS, U"3"},  /* KC_3 */
+    {LANG_SILK, OS_LEGEND_LINUX, 28, VAR_ALTGR, NULL},  /* KC_3 */
+    {LANG_SILK, OS_LEGEND_LINUX, 29, VAR_SMALL, U"4"},  /* KC_4 */
+    {LANG_SILK, OS_LEGEND_LINUX, 29, VAR_SHIFT, U"$"},  /* KC_4 */
+    {LANG_SILK, OS_LEGEND_LINUX, 29, VAR_CAPS, U"4"},  /* KC_4 */
+    {LANG_SILK, OS_LEGEND_LINUX, 29, VAR_ALTGR, NULL},  /* KC_4 */
+    {LANG_SILK, OS_LEGEND_LINUX, 30, VAR_SMALL, U"5"},  /* KC_5 */
+    {LANG_SILK, OS_LEGEND_LINUX, 30, VAR_SHIFT, U"%"},  /* KC_5 */
+    {LANG_SILK, OS_LEGEND_LINUX, 30, VAR_CAPS, U"5"},  /* KC_5 */
+    {LANG_SILK, OS_LEGEND_LINUX, 30, VAR_ALTGR, NULL},  /* KC_5 */
+    {LANG_SILK, OS_LEGEND_LINUX, 31, VAR_SMALL, U"6"},  /* KC_6 */
+    {LANG_SILK, OS_LEGEND_LINUX, 31, VAR_SHIFT, U"^"},  /* KC_6 */
+    {LANG_SILK, OS_LEGEND_LINUX, 31, VAR_CAPS, U"6"},  /* KC_6 */
+    {LANG_SILK, OS_LEGEND_LINUX, 31, VAR_ALTGR, NULL},  /* KC_6 */
+    {LANG_SILK, OS_LEGEND_LINUX, 32, VAR_SMALL, U"7"},  /* KC_7 */
+    {LANG_SILK, OS_LEGEND_LINUX, 32, VAR_SHIFT, U"&"},  /* KC_7 */
+    {LANG_SILK, OS_LEGEND_LINUX, 32, VAR_CAPS, U"7"},  /* KC_7 */
+    {LANG_SILK, OS_LEGEND_LINUX, 32, VAR_ALTGR, NULL},  /* KC_7 */
+    {LANG_SILK, OS_LEGEND_LINUX, 33, VAR_SMALL, U"8"},  /* KC_8 */
+    {LANG_SILK, OS_LEGEND_LINUX, 33, VAR_SHIFT, U"*"},  /* KC_8 */
+    {LANG_SILK, OS_LEGEND_LINUX, 33, VAR_CAPS, U"8"},  /* KC_8 */
+    {LANG_SILK, OS_LEGEND_LINUX, 33, VAR_ALTGR, NULL},  /* KC_8 */
+    {LANG_SILK, OS_LEGEND_LINUX, 34, VAR_SMALL, U"9"},  /* KC_9 */
+    {LANG_SILK, OS_LEGEND_LINUX, 34, VAR_SHIFT, U"("},  /* KC_9 */
+    {LANG_SILK, OS_LEGEND_LINUX, 34, VAR_CAPS, U"9"},  /* KC_9 */
+    {LANG_SILK, OS_LEGEND_LINUX, 34, VAR_ALTGR, NULL},  /* KC_9 */
+    {LANG_SILK, OS_LEGEND_LINUX, 35, VAR_SMALL, U"0"},  /* KC_0 */
+    {LANG_SILK, OS_LEGEND_LINUX, 35, VAR_SHIFT, U")"},  /* KC_0 */
+    {LANG_SILK, OS_LEGEND_LINUX, 35, VAR_CAPS, U"0"},  /* KC_0 */
+    {LANG_SILK, OS_LEGEND_LINUX, 35, VAR_ALTGR, NULL},  /* KC_0 */
+    {LANG_SILK, OS_LEGEND_LINUX, 41, VAR_SMALL, U"-"},  /* KC_MINUS */
+    {LANG_SILK, OS_LEGEND_LINUX, 41, VAR_SHIFT, U"_"},  /* KC_MINUS */
+    {LANG_SILK, OS_LEGEND_LINUX, 41, VAR_CAPS, U"-"},  /* KC_MINUS */
+    {LANG_SILK, OS_LEGEND_LINUX, 41, VAR_ALTGR, NULL},  /* KC_MINUS */
+    {LANG_SILK, OS_LEGEND_LINUX, 42, VAR_SMALL, EQUALS},  /* KC_EQUAL */
+    {LANG_SILK, OS_LEGEND_LINUX, 42, VAR_SHIFT, U"+"},  /* KC_EQUAL */
+    {LANG_SILK, OS_LEGEND_LINUX, 42, VAR_CAPS, EQUALS},  /* KC_EQUAL */
+    {LANG_SILK, OS_LEGEND_LINUX, 42, VAR_ALTGR, NULL},  /* KC_EQUAL */
+    {LANG_SILK, OS_LEGEND_LINUX, 43, VAR_SMALL, U"["},  /* KC_LBRC */
+    {LANG_SILK, OS_LEGEND_LINUX, 43, VAR_SHIFT, U"{"},  /* KC_LBRC */
+    {LANG_SILK, OS_LEGEND_LINUX, 43, VAR_CAPS, U"["},  /* KC_LBRC */
+    {LANG_SILK, OS_LEGEND_LINUX, 43, VAR_ALTGR, NULL},  /* KC_LBRC */
+    {LANG_SILK, OS_LEGEND_LINUX, 44, VAR_SMALL, U"]"},  /* KC_RBRC */
+    {LANG_SILK, OS_LEGEND_LINUX, 44, VAR_SHIFT, U"}"},  /* KC_RBRC */
+    {LANG_SILK, OS_LEGEND_LINUX, 44, VAR_CAPS, U"]"},  /* KC_RBRC */
+    {LANG_SILK, OS_LEGEND_LINUX, 44, VAR_ALTGR, NULL},  /* KC_RBRC */
+    {LANG_SILK, OS_LEGEND_LINUX, 47, VAR_SMALL, U";"},  /* KC_SEMICOLON */
+    {LANG_SILK, OS_LEGEND_LINUX, 47, VAR_SHIFT, U":"},  /* KC_SEMICOLON */
+    {LANG_SILK, OS_LEGEND_LINUX, 47, VAR_CAPS, U";"},  /* KC_SEMICOLON */
+    {LANG_SILK, OS_LEGEND_LINUX, 47, VAR_ALTGR, NULL},  /* KC_SEMICOLON */
+    {LANG_SILK, OS_LEGEND_LINUX, 48, VAR_SMALL, U"'"},  /* KC_QUOTE */
+    {LANG_SILK, OS_LEGEND_LINUX, 48, VAR_SHIFT, QUOTE},  /* KC_QUOTE */
+    {LANG_SILK, OS_LEGEND_LINUX, 48, VAR_CAPS, U"'"},  /* KC_QUOTE */
+    {LANG_SILK, OS_LEGEND_LINUX, 48, VAR_ALTGR, NULL},  /* KC_QUOTE */
+    {LANG_SILK, OS_LEGEND_LINUX, 50, VAR_SMALL, COMMA},  /* KC_COMMA */
+    {LANG_SILK, OS_LEGEND_LINUX, 50, VAR_SHIFT, U"<"},  /* KC_COMMA */
+    {LANG_SILK, OS_LEGEND_LINUX, 50, VAR_CAPS, COMMA},  /* KC_COMMA */
+    {LANG_SILK, OS_LEGEND_LINUX, 50, VAR_ALTGR, SINH_DC_0DCA},  /* KC_COMMA */
+    {LANG_SILK, OS_LEGEND_LINUX, 51, VAR_SMALL, U"."},  /* KC_DOT */
+    {LANG_SILK, OS_LEGEND_LINUX, 51, VAR_SHIFT, U">"},  /* KC_DOT */
+    {LANG_SILK, OS_LEGEND_LINUX, 51, VAR_CAPS, U"."},  /* KC_DOT */
+    {LANG_SILK, OS_LEGEND_LINUX, 51, VAR_ALTGR, SINHALA_0DF4},  /* KC_DOT */
 };
 //[[[end]]]
 
@@ -14177,6 +14668,10 @@ static uint32_t lang_uint32 [] = {
     LANGSTR_TO_UI32("ugCN"),
     LANGSTR_TO_UI32("ksIN"),
     LANGSTR_TO_UI32("yiIL"),
+    LANGSTR_TO_UI32("knIN"),
+    LANGSTR_TO_UI32("mlIN"),
+    LANGSTR_TO_UI32("orIN"),
+    LANGSTR_TO_UI32("siLK"),
     //[[[end]]]
 };
 

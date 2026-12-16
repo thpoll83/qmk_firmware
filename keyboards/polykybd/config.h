@@ -352,7 +352,10 @@ unsigned char poly_unicode_key_mac(void);
 //      (FW_USER_LANG_OFFSET), copied to the other half in housekeeping. A slot has a
 //      new code (cmd 27 appends it) or overrides the built-in with its code. Older
 //      firmware NACKs cmd 51; FW_UP_MAX_SIZE shrank to 0x1F0000.
-#define PROTOCOL_VERSION 42
+//  v43 font-pack layout v5 (fonts/fonts.yaml): the asia slot (bundle 3) is 256 KB, was
+//      128 KB. No command changes. Older firmware refuses an asia bundle over 128 KB
+//      at BEGIN, so the host sends one only from v43.
+#define PROTOCOL_VERSION 43
 #define POLY_ANIM_NONE  0
 #define POLY_ANIM_INTRO 1
 #define POLY_ANIM_IDLE  2

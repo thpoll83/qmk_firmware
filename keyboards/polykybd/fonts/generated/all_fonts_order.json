@@ -195,6 +195,14 @@
     "NotoSansGurmukhi_Regular_Gurmukhi_16pt16b",
     "NotoSansGurmukhi_Regular_GurmukhiMatra_16pt7b",
     "NotoSansArabic_Regular_SindUyg_16pt16b",
+    "NotoSansKannada_Regular_Kannada_16pt16b",
+    "NotoSansKannada_Regular_KannadaMatra_16pt7b",
+    "NotoSansMalayalam_Regular_Malayalam_14pt16b",
+    "NotoSansMalayalam_Regular_MalayalamMatra_14pt7b",
+    "NotoSansOriya_Regular_Oriya_16pt16b",
+    "NotoSansOriya_Regular_OriyaMatra_16pt7b",
+    "NotoSansSinhala_Regular_Sinhala_16pt16b",
+    "NotoSansSinhala_Regular_SinhalaMatra_16pt7b",
     "NotoColorEmoji_Regular_LangFlags_20pt7b",
     "PolyHintIcons"
   ]

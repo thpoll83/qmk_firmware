@@ -740,6 +740,10 @@ static void hid_cmd_7(uint8_t *data, uint8_t length, const poly_layer_t *local_l
         "ugCN"
         "ksIN"
         "yiIL"
+        "knIN"
+        "mlIN"
+        "orIN"
+        "siLK"
         //[[[end]]]
         ;
     _Static_assert(sizeof(k_lang_codes) == NUM_LANG * 4u + 1u,
@@ -1597,6 +1601,10 @@ static const uint8_t k_lang_pairs[NUM_LANG * 2u] = {
         0xa9, 0x2f,  // ugCN
         0x56, 0x68,  // ksIN
         0xb3, 0x66,  // yiIL
+        0x53, 0x68,  // knIN
+        0x68, 0x68,  // mlIN
+        0x7c, 0x68,  // orIN
+        0x8e, 0x81,  // siLK
         //[[[end]]]
     };
 

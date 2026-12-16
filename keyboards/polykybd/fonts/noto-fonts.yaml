@@ -44,6 +44,18 @@ fonts:
   - name: Noto Sans Gurmukhi
     url: https://raw.githubusercontent.com/google/fonts/main/ofl/notosansgurmukhi/NotoSansGurmukhi%5Bwdth%2Cwght%5D.ttf
     dest: noto-sans-gurmukhi/NotoSansGurmukhi-Regular.ttf
+  - name: Noto Sans Kannada
+    url: https://raw.githubusercontent.com/google/fonts/main/ofl/notosanskannada/NotoSansKannada%5Bwdth%2Cwght%5D.ttf
+    dest: noto-sans-kannada/NotoSansKannada-Regular.ttf
+  - name: Noto Sans Malayalam
+    url: https://raw.githubusercontent.com/google/fonts/main/ofl/notosansmalayalam/NotoSansMalayalam%5Bwdth%2Cwght%5D.ttf
+    dest: noto-sans-malayalam/NotoSansMalayalam-Regular.ttf
+  - name: Noto Sans Oriya
+    url: https://raw.githubusercontent.com/google/fonts/main/ofl/notosansoriya/NotoSansOriya%5Bwdth%2Cwght%5D.ttf
+    dest: noto-sans-oriya/NotoSansOriya-Regular.ttf
+  - name: Noto Sans Sinhala
+    url: https://raw.githubusercontent.com/google/fonts/main/ofl/notosanssinhala/NotoSansSinhala%5Bwdth%2Cwght%5D.ttf
+    dest: noto-sans-sinhala/NotoSansSinhala-Regular.ttf
   - name: Noto Sans Tamil
     url: https://raw.githubusercontent.com/google/fonts/main/ofl/notosanstamil/NotoSansTamil%5Bwdth%2Cwght%5D.ttf
     dest: noto-sans-tamil/NotoSansTamil-Regular.ttf

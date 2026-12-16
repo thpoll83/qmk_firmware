@@ -194,7 +194,7 @@ paging. The mode key or Backspace returns to typing.
 
 - Layout v4 (`fonts/fonts.yaml`): emoji is a 384 KB slot that still advances 512 KB
   (`reserve_kb`), and `emojidict` (id 9, `kind: emojidict`) is placed at `0xE9000`
-  with `offset_kb`. No other slot moves; `compute_bundle_layout()` refuses an
+  with `offset_kb`. Layout v5 moved emoji and emojidict 128 KB later (`0x109000`). No other slot moves; `compute_bundle_layout()` refuses an
   overlap. `dev/tools/tests/fontpack_layout_test.py` pins it.
 - `fontpack_load()` hands slot 9 to `emjdict_load_at()`, like the icon library: a
   PlyF with `FLAG_DATA` and no fonts, or the wipe sentinel. COMMIT's slot-present

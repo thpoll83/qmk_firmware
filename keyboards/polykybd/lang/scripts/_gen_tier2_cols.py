@@ -157,9 +157,17 @@ def cldr_uncased(lang):
         maps[km.get("modifiers") or "base"] = {e.get("iso"): re.sub(
             r"\\u\{([0-9A-Fa-f]+)\}", lambda m: chr(int(m.group(1), 16)),
             e.get("to")) for e in km.iter("map")}
-    pick = lambda pre: next((v for k, v in maps.items()
-                             if k.split("+")[0] == pre and "ctrl" not in k
-                             and not (pre == "altR" and "shift" in k)), {})
+    # A modifiers value lists alternatives separated by spaces
+    # ("altR+caps? ctrl+alt+caps?"); a map matches when one alternative starts
+    # with `pre` and has no ctrl (and, for AltGr, no shift).
+    def pick(pre):
+        for k, v in maps.items():
+            for alt in k.split():
+                parts = alt.split("+")
+                if (parts[0] == pre and "ctrl" not in parts
+                        and not (pre == "altR" and "shift" in parts)):
+                    return v
+        return {}
     shift, altgr = pick("shift"), pick("altR")
     # A two-letter output the keycap can draw as one presentation-form glyph.
     lig = {"\u0644\u0627": "\ufefb"}        # لا -> ARABIC_LAM_ALEF (Uyghur Shift+L)
@@ -200,20 +208,26 @@ TUNED = {
 VAR = {"base": 0, "small": 0, "shift": 1, "caps": 2, "altgr": 3}
 SET_ROW = {("letter", "H"): 56, ("letter", "V"): 57, ("num", "H"): 58,
            ("num", "V"): 59, ("sym", "H"): 60, ("sym", "V"): 61}
+HALF_ROW = {"letter": 62, "num": 63, "sym": 64}      # {<cat>.altgrhalf}, VAR_ALTGR
 
 
 def tuned(lang, col):
     t = TUNED.get(lang, {})
     for (kc, var), tok in t.get("cells", {}).items():
-        q = list(col[ROW[kc]])
+        q = list(col.get(ROW[kc], [None] * 4))
         if var == "base" and q[2] == q[0]:
             q[2] = S(tok)            # uncased: Caps Lock draws the base letter too
-        q[VAR[var]] = S(tok)
+        q[VAR[var]] = None if tok is None else S(tok)   # None: the tuner's drop
         col[ROW[kc]] = q
     for (cat, var, axis), v in t.get("offsets", {}).items():
         r = SET_ROW[(cat, axis)]
         q = list(col[r])
         q[VAR[var]] = N(v)
+        col[r] = q
+    for cat, v in t.get("altgrhalf", {}).items():   # the tuner's 0 clears the cell
+        r = HALF_ROW[cat]
+        q = list(col.get(r, [None] * 4))
+        q[VAR["altgr"]] = N(v) if v else None
         col[r] = q
     return col
 

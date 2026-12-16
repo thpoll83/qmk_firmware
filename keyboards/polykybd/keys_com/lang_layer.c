@@ -24,7 +24,7 @@
 // enum (= GET_LANG_LIST) order — matching the host's stable sort.
 
 static const uint8_t REGION_OFFSET[NUM_LANG_REGIONS + 1] = {
-    0, 29, 81, 102, 134, 173, 187,
+    0, 29, 81, 102, 134, 177, 191,
 };
 
 static const uint8_t REGION_LANGS[NUM_LANG] = {
@@ -52,12 +52,13 @@ static const uint8_t REGION_LANGS[NUM_LANG] = {
     //              ar-TN sw-TZ en-UG en-ZA af-ZA zu-ZA xh-ZA en-ZM
     127, 118, 119, 120, 114,  67, 181,  69, 182, 123,  68, 117,  72, 122, 128,  70,
      71, 169, 170, 175, 115, 121, 174, 173, 116, 126, 124,  65,  66, 171, 172, 125,
-    // Asia (39): ps-AF bn-BD zh-CN ug-CN zh-HK id-ID jv-ID su-ID hi-IN mr-IN bn-IN te-IN ta-IN
-    //            en-IN gu-IN pa-IN as-IN ks-IN ja-JP ja-US ky-KG ko-KR kk-KZ en-LK mn-MN ms-MY
-    //            ne-NP tl-PH en-PH ur-PK en-PK sd-PK en-SG th-TH tg-TJ tk-TM zh-TW uz-UZ vi-VN
+    // Asia (43): ps-AF bn-BD zh-CN ug-CN zh-HK id-ID jv-ID su-ID hi-IN mr-IN bn-IN te-IN ta-IN
+    //            en-IN gu-IN pa-IN as-IN ks-IN kn-IN ml-IN or-IN ja-JP ja-US ky-KG ko-KR kk-KZ
+    //            en-LK si-LK mn-MN ms-MY ne-NP tl-PH en-PH ur-PK en-PK sd-PK en-SG th-TH tg-TJ
+    //            tk-TM zh-TW uz-UZ vi-VN
     156, 129,  18, 184,  57,  53, 176, 177,  36,  37,  47,  48,  49, 130, 178, 179,
-    180, 185,   8, 160, 135,   7,  14, 134,  39,  75,  38,  63, 132,  40, 131, 183,
-    133,  46, 136, 165,  50,  76,  56,
+    180, 185, 187, 188, 189,   8, 160, 135,   7,  14, 134, 190,  39,  75,  38,  63,
+    132,  40, 131, 183, 133,  46, 136, 165,  50,  76,  56,
     // Oceania (14): en-AU fj-FJ en-FM en-GU fr-NC en-NZ mi-NZ ty-PF en-PG en-SB to-TO hw-US
     //               en-VU sm-WS
      58,  62, 140, 137, 141,  59,  60,  80,  79, 138, 142,  64, 139,  61,

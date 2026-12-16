@@ -278,11 +278,6 @@ static void draw_particles(uint8_t i) {
     }
 }
 
-void screen_fx_overlay(uint8_t disp_idx) {
-    if (!s_on || disp_idx >= FX_KEYS || paused()) return;
-    draw_particles(disp_idx);
-}
-
 // Repaint key `i`: its own legend, then every particle on it (none once the effect ended).
 static void repaint(uint8_t i) {
     poly_key_select(i);
@@ -352,12 +347,25 @@ static void start(const screen_fx_req_t *r) {
     s_next = now;
 }
 
-void screen_fx_tick(void) {
+// A new request (a start, or a stop) takes effect.
+static void apply_pending(void) {
     screen_fx_req_t r;
     if (take(&r)) {
         if (r.op == SCREEN_FX_OP_START && screen_fx_valid(&r)) start(&r);
         else stop();
     }
+}
+
+void screen_fx_overlay(uint8_t disp_idx) {
+    // A stop that arrived since the last tick counts already: a flash sends one just
+    // before the full redraw that has to show the plain legends.
+    apply_pending();
+    if (!s_on || disp_idx >= FX_KEYS || paused()) return;
+    draw_particles(disp_idx);
+}
+
+void screen_fx_tick(void) {
+    apply_pending();
     if (s_on && (int32_t)(timer_read32() - s_end) >= 0) stop();
     if (!s_on && s_todo == 0u) return;
     // Paused: keep the record of the keys with a particle. A ripple repaints only the
@@ -387,6 +395,7 @@ void screen_fx_tick(void) {
 }
 
 static bool can_start(void) { return true; }
+static bool running(void) { return s_on; }
 
 #else
 
@@ -397,6 +406,7 @@ void screen_fx_tick(void) {
     (void)take(&r);   // nothing to draw on this variant
 }
 static bool can_start(void) { return false; }   // no board geometry on this variant
+static bool running(void) { return false; }
 
 #endif
 
@@ -434,6 +444,18 @@ void screen_fx_hid(uint8_t *data, uint8_t length) {
     }
     if (ok) record(&r);
     reply(data, length, ok);
+}
+
+void screen_fx_stop_for_flash(void) {
+    if (!running()) return;
+    screen_fx_req_t off;
+    memset(&off, 0, sizeof off);
+    off.op = SCREEN_FX_OP_STOP;
+    // The other half first: the state push that follows makes it redraw its legends,
+    // and that redraw takes the stop first (screen_fx_overlay()). Best effort: a half
+    // that misses it shows the effect until the flash ends.
+    if (is_transport_connected()) (void)send_to_bridge(USER_SYNC_FX_DATA, &off, sizeof off, 3);
+    record(&off);
 }
 
 void user_sync_fx_data_handler(uint8_t in_len, const void *in_data, uint8_t out_len, void *out_data) {

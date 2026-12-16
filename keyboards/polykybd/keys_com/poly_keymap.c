@@ -352,6 +352,9 @@ void poly_prepare_for_flash(void) {
     // cleared layer state was bridged to the slave, leaving the slave on the
     // QMK default layer after the flash.
     layer_reset_to(access_local_layer()->def_layer);
+    // A screen effect stops too: the flash freezes its tick, and its particles would
+    // stay on the keycaps for the whole transfer. Before the redraw below.
+    screen_fx_stop_for_flash();
     request_disp_refresh();
     // Push the base layer + refresh to the SLAVE and render the master, before
     // fw_up freezes display sync — so BOTH halves show legible base legends and

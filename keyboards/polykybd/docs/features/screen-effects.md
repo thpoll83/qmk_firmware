@@ -66,6 +66,11 @@ cross from one key into the next. `life` places a particle anew in the cell.
   the firmware prompt, a key ripple, Mines or Doom. It keeps the record of the keys that
   showed a particle and repaints them when it may draw again, because a ripple repaints
   only the keys within its radius.
+- A firmware or font-pack flash stops it on both halves: `poly_prepare_for_flash()` calls
+  `screen_fx_stop_for_flash()`, which sends the other half a stop and then records one
+  locally, before the redraw of the plain legends. That redraw takes the stop first
+  (`screen_fx_overlay()`), because the flash halts the effect's tick and the particles
+  would otherwise stay frozen on the keycaps for the whole transfer.
 - Typing does not stop it. It ends after `secs` or on a stop, and then redraws the keys
   that still show a particle. RGB lighting does not change.
 

@@ -540,6 +540,9 @@ void housekeeping_task_user(void) {
         }
 #endif
         ltr559_housekeeping_tick();   // LTR-559 telemetry and auto-brightness (housekeeping.c)
+    } else {
+        // A screen effect cannot run during the transfer: stop it and wipe its keys.
+        screen_fx_flash_tick();
     }
     idle_fade_tick();           // the idle fade state machine (housekeeping.c)
     master_state_sync_tick();   // the master-authoritative synced fields (housekeeping.c)

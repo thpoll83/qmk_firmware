@@ -288,8 +288,9 @@ static bool paused(void) {
            mines_active() || s->doom_ctl;
 }
 
-// Every particle on key `i`, into the selected key's buffer.
-static void draw_particles(uint8_t i) {
+// Every particle on key `i`, into the selected key's buffer. True when one was drawn.
+static bool draw_particles(uint8_t i) {
+    bool drawn = false;
     const sa_geom_t g = startup_anim_key_geom(!is_left_side(), i);
     for (uint8_t n = 0; n < s_req.count; ++n) {
         int16_t bx, by, kx, ky;
@@ -300,8 +301,12 @@ static void draw_particles(uint8_t i) {
             board_pos(&s_p[n], &bx, &by);
             to_key(bx, by, &g, &kx, &ky);
         }
-        if (on_key(kx, ky)) draw_sprite(kx, ky, (uint8_t)(s_p[n].look & 3u));
+        if (on_key(kx, ky)) {
+            draw_sprite(kx, ky, (uint8_t)(s_p[n].look & 3u));
+            drawn = true;
+        }
     }
+    return drawn;
 }
 
 // Repaint key `i`: its own legend, then every particle on it (none once the effect ended).
@@ -310,7 +315,7 @@ static void repaint(uint8_t i) {
     // False for a key that is not rendered (a tutorial or spotlight hides it): its
     // buffer is blank, and a sprite must not appear on it.
     const bool shown = poly_key_repaint_begin(i, TUT_SLOT(!is_left_side() ? 1 : 0, i));
-    if (s_on && shown) draw_particles(i);
+    if (s_on && shown) (void)draw_particles(i);
     kdisp_send_window();
 }
 
@@ -392,7 +397,9 @@ void screen_fx_overlay(uint8_t disp_idx) {
     // before the full redraw that has to show the plain legends.
     apply_pending();
     if (!s_on || disp_idx >= FX_KEYS || paused()) return;
-    draw_particles(disp_idx);
+    // Recorded, so a stop before the next frame also wipes this key (a key a spotlight
+    // revealed between two frames is not in s_shown yet).
+    if (draw_particles(disp_idx)) s_shown |= (uint64_t)1u << disp_idx;
 }
 
 void screen_fx_tick(void) {
@@ -426,7 +433,34 @@ void screen_fx_tick(void) {
 }
 
 static bool can_start(void) { return true; }
-static bool running(void) { return s_on; }
+
+// Repaint every key still showing a particle, now (the effect is stopped).
+static void wipe_all(void) {
+    for (uint8_t i = 0; i < FX_KEYS && s_todo != 0u; ++i) {
+        const uint64_t bit = (uint64_t)1u << i;
+        if (!(s_todo & bit)) continue;
+        s_todo &= ~bit;
+        repaint(i);
+    }
+    s_shown = 0;
+}
+
+void screen_fx_flash_tick(void) {
+    // A start or stop recorded meanwhile, then this half's own stop: the flash halts the
+    // normal tick, so a running effect would freeze. This also covers a half that missed
+    // the master's stop, or took it after its last redraw.
+    apply_pending();
+    stop();
+    // One key per pass: the flash needs the split link, and display work delays it.
+    for (uint8_t i = 0; i < FX_KEYS && s_todo != 0u; ++i) {
+        const uint64_t bit = (uint64_t)1u << i;
+        if (!(s_todo & bit)) continue;
+        s_todo &= ~bit;
+        repaint(i);
+        break;
+    }
+    if (s_todo == 0u) s_shown = 0;
+}
 
 #else
 
@@ -437,7 +471,12 @@ void screen_fx_tick(void) {
     (void)take(&r);   // nothing to draw on this variant
 }
 static bool can_start(void) { return false; }   // no board geometry on this variant
-static bool running(void) { return false; }
+static void stop(void) {}       // nothing runs on this variant
+static void wipe_all(void) {}
+void screen_fx_flash_tick(void) {
+    screen_fx_req_t r;
+    (void)take(&r);
+}
 
 #endif
 
@@ -478,15 +517,22 @@ void screen_fx_hid(uint8_t *data, uint8_t length) {
 }
 
 void screen_fx_stop_for_flash(void) {
-    if (!running()) return;
     screen_fx_req_t off;
     memset(&off, 0, sizeof off);
     off.op = SCREEN_FX_OP_STOP;
-    // The other half first: the state push that follows makes it redraw its legends,
-    // and that redraw takes the stop first (screen_fx_overlay()). Best effort: a half
-    // that misses it shows the effect until the flash ends.
+    // Also when nothing runs here: a start can still be pending on either half. The
+    // other half first; it also stops itself once its staging runs
+    // (screen_fx_flash_tick()), so a lost stop costs nothing.
     if (is_transport_connected()) (void)send_to_bridge(USER_SYNC_FX_DATA, &off, sizeof off, 3);
+    // This half: take the stop (it replaces a pending start) and clear the keys now,
+    // not through the legend redraw, which can be deferred or split over two passes.
     record(&off);
+    screen_fx_req_t r;
+    if (take(&r)) {
+        stop();
+        (void)r;
+    }
+    wipe_all();
 }
 
 void user_sync_fx_data_handler(uint8_t in_len, const void *in_data, uint8_t out_len, void *out_data) {

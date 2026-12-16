@@ -31,5 +31,9 @@ void screen_fx_overlay(uint8_t disp_idx);
 // stops the main loop's effect tick, so the particles would otherwise stay frozen.
 void screen_fx_stop_for_flash(void);
 
+// Each half, every main-loop pass while a flash transfer runs (instead of the normal
+// tick, which the flash halts): stops a running effect and wipes its keys, one per pass.
+void screen_fx_flash_tick(void);
+
 // Slave, split-protocol thread: USER_SYNC_FX_DATA. Records the request; the tick starts it.
 void user_sync_fx_data_handler(uint8_t in_len, const void *in_data, uint8_t out_len, void *out_data);

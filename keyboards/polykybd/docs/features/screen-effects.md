@@ -79,11 +79,18 @@ x 2 bytes), so a frame only reads it.
   the firmware prompt, a key ripple, Mines or Doom. It keeps the record of the keys that
   showed a particle and repaints them when it may draw again, because a ripple repaints
   only the keys within its radius.
-- A firmware or font-pack flash stops it on both halves: `poly_prepare_for_flash()` calls
-  `screen_fx_stop_for_flash()`, which sends the other half a stop and then records one
-  locally, before the redraw of the plain legends. That redraw takes the stop first
-  (`screen_fx_overlay()`), because the flash halts the effect's tick and the particles
-  would otherwise stay frozen on the keycaps for the whole transfer.
+- A firmware or font-pack flash stops it on both halves. `poly_prepare_for_flash()` calls
+  `screen_fx_stop_for_flash()` on the master: it sends the other half a stop, then takes
+  a stop locally (it also replaces a start that is still pending) and repaints the keys
+  that show a particle at once, not through the legend redraw, which can be deferred or
+  split over two passes. While a transfer runs, the normal tick is halted, and each half
+  calls `screen_fx_flash_tick()` instead: it stops a running effect itself and repaints
+  one key per main-loop pass until none shows a particle, so a half that missed the stop
+  or took it after its last redraw does not keep frozen particles. One key per pass
+  keeps the display work short, because the transfer needs the split link.
+- A key that the normal key renderer draws with particles is added to the record of keys
+  that show one, so a stop before the next frame also wipes it (for example a key a
+  spotlight revealed between two frames).
 - Typing does not stop it. It ends after `secs` or on a stop, and then redraws the keys
   that still show a particle. RGB lighting does not change.
 

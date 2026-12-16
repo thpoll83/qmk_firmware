@@ -528,10 +528,8 @@ void screen_fx_stop_for_flash(void) {
     // not through the legend redraw, which can be deferred or split over two passes.
     record(&off);
     screen_fx_req_t r;
-    if (take(&r)) {
-        stop();
-        (void)r;
-    }
+    (void)take(&r);   // consumes a pending start; stop() below holds either way
+    stop();
     wipe_all();
 }
 

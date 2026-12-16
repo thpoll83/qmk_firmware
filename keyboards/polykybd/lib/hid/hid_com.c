@@ -744,6 +744,18 @@ static void hid_cmd_7(uint8_t *data, uint8_t length, const poly_layer_t *local_l
         "mlIN"
         "orIN"
         "siLK"
+        "kmKH"
+        "loLA"
+        "myMM"
+        "boCN"
+        "dzBT"
+        "dvMV"
+        "zgMA"
+        "nqGN"
+        "klGL"
+        "gdGB"
+        "seSE"
+        "seFI"
         //[[[end]]]
         ;
     _Static_assert(sizeof(k_lang_codes) == NUM_LANG * 4u + 1u,
@@ -1605,6 +1617,18 @@ static const uint8_t k_lang_pairs[NUM_LANG * 2u] = {
         0x68, 0x68,  // mlIN
         0x7c, 0x68,  // orIN
         0x8e, 0x81,  // siLK
+        0x52, 0x74,  // kmKH
+        0x60, 0x7d,  // loLA
+        0x6d, 0x91,  // myMM
+        0x13, 0x2f,  // boCN
+        0x22, 0x20,  // dzBT
+        0x21, 0x9a,  // dvMV
+        0xbb, 0x88,  // zgMA
+        0xbc, 0x55,  // nqGN
+        0x51, 0x53,  // klGL
+        0x32, 0x4c,  // gdGB
+        0x8c, 0xc4,  // seSE
+        0x8c, 0x45,  // seFI
         //[[[end]]]
     };
 
@@ -1631,7 +1655,7 @@ static const char k_iso_lang[] =
         "loltlulvmgmhmimkmlmnmrmsmtmynanbndnengnlnnnonrnv"
         "nyocojomorospapiplpsptqurmrnrorurwsascsdsesgsisk"
         "slsmsnsosqsrssstsusvswtatetgthtitktltntotrtstttw"
-        "tyugukuruzvevivowawoxhyiyozazhzuhwnhck"
+        "tyugukuruzvevivowawoxhyiyozazhzuhwnhckzgnq"
         ;
     static const char k_iso_country[] =
         "ADAEAFAGAIALAMAOAQARASATAUAWAXAZBABBBDBEBFBGBHBI"

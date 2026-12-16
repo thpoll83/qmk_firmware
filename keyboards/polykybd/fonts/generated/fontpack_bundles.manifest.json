@@ -135,8 +135,8 @@
       "index": 1,
       "slot_offset": 102400,
       "slot_size": 98304,
-      "total_size": 41428,
-      "font_count": 9,
+      "total_size": 48008,
+      "font_count": 13,
       "fonts": [
         {
           "all_fonts_index": 106,
@@ -191,6 +191,30 @@
           "symbol": "NotoSansArabic_Regular_SindUyg_16pt16b",
           "first": 1648,
           "last": 1790
+        },
+        {
+          "all_fonts_index": 213,
+          "symbol": "NotoSansTifinagh_Regular_Tifinagh_16pt16b",
+          "first": 11568,
+          "last": 11647
+        },
+        {
+          "all_fonts_index": 214,
+          "symbol": "NotoSansNKo_Regular_NKo_16pt16b",
+          "first": 1984,
+          "last": 2047
+        },
+        {
+          "all_fonts_index": 215,
+          "symbol": "NotoSansNKo_Regular_NKoQuote_16pt16b",
+          "first": 11804,
+          "last": 11805
+        },
+        {
+          "all_fonts_index": 216,
+          "symbol": "NotoSansNKo_Regular_NKoMatra_16pt7b",
+          "first": 58176,
+          "last": 58182
         }
       ]
     },
@@ -221,8 +245,8 @@
       "index": 3,
       "slot_offset": 299008,
       "slot_size": 262144,
-      "total_size": 122764,
-      "font_count": 36,
+      "total_size": 166196,
+      "font_count": 46,
       "fonts": [
         {
           "all_fonts_index": 52,
@@ -439,6 +463,66 @@
           "symbol": "NotoSansSinhala_Regular_SinhalaMatra_16pt7b",
           "first": 57952,
           "last": 57972
+        },
+        {
+          "all_fonts_index": 203,
+          "symbol": "NotoSansKhmer_Regular_Khmer_16pt16b",
+          "first": 6016,
+          "last": 6143
+        },
+        {
+          "all_fonts_index": 204,
+          "symbol": "NotoSansKhmer_Regular_KhmerMatra_16pt7b",
+          "first": 57984,
+          "last": 58013
+        },
+        {
+          "all_fonts_index": 205,
+          "symbol": "NotoSansLao_Regular_Lao_16pt16b",
+          "first": 3712,
+          "last": 3839
+        },
+        {
+          "all_fonts_index": 206,
+          "symbol": "NotoSansLao_Regular_LaoMatra_16pt7b",
+          "first": 58016,
+          "last": 58030
+        },
+        {
+          "all_fonts_index": 207,
+          "symbol": "NotoSansMyanmar_Regular_Myanmar_12pt16b",
+          "first": 4096,
+          "last": 4255
+        },
+        {
+          "all_fonts_index": 208,
+          "symbol": "NotoSansMyanmar_Regular_MyanmarMatra_12pt7b",
+          "first": 58048,
+          "last": 58064
+        },
+        {
+          "all_fonts_index": 209,
+          "symbol": "NotoSerifTibetan_Regular_Tibetan_16pt16b",
+          "first": 3840,
+          "last": 4095
+        },
+        {
+          "all_fonts_index": 210,
+          "symbol": "NotoSerifTibetan_Regular_TibetanMatra_16pt7b",
+          "first": 58080,
+          "last": 58133
+        },
+        {
+          "all_fonts_index": 211,
+          "symbol": "NotoSansThaana_Regular_Thaana_16pt16b",
+          "first": 1920,
+          "last": 1983
+        },
+        {
+          "all_fonts_index": 212,
+          "symbol": "NotoSansThaana_Regular_ThaanaMatra_16pt7b",
+          "first": 58144,
+          "last": 58154
         }
       ]
     },
@@ -447,14 +531,14 @@
       "index": 4,
       "slot_offset": 561152,
       "slot_size": 131072,
-      "total_size": 55812,
+      "total_size": 59068,
       "font_count": 1,
       "fonts": [
         {
           "all_fonts_index": 61440,
           "symbol": "NotoColorEmoji_Regular_LangFlags_20pt7b",
           "first": 57344,
-          "last": 57480
+          "last": 57488
         }
       ]
     },

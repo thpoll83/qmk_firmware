@@ -154,6 +154,7 @@ static_assert((int)LANG_SUID == KCL_FROZEN_COUNT + (int)(KCL_SUID - KCL_TAIL_FIR
 static_assert((int)LANG_PAIN == KCL_FROZEN_COUNT + (int)(KCL_PAIN - KCL_TAIL_FIRST), "KCL_ tail / LANG_ order drift");
 static_assert((int)LANG_YIIL == KCL_FROZEN_COUNT + (int)(KCL_YIIL - KCL_TAIL_FIRST), "KCL_ tail / LANG_ order drift");
 static_assert((int)LANG_SILK == KCL_FROZEN_COUNT + (int)(KCL_SILK - KCL_TAIL_FIRST), "KCL_ tail / LANG_ order drift");
+static_assert((int)LANG_SEFI == KCL_FROZEN_COUNT + (int)(KCL_SEFI - KCL_TAIL_FIRST), "KCL_ tail / LANG_ order drift");
 static_assert((int)(KCL_TAIL_LAST - KCL_TAIL_FIRST) == NUM_LANG - KCL_FROZEN_COUNT - 1, "KCL_ tail length != NUM_LANG");
 
 uint16_t kcl_for_lang(uint8_t lang) {
@@ -978,6 +979,18 @@ const uint32_t* to_static_text(uint16_t keycode, led_t state) {
                 U"ml-IN",
                 U"or-IN",
                 U"si-LK",
+                U"km-KH",
+                U"lo-LA",
+                U"my-MM",
+                U"bo-CN",
+                U"dz-BT",
+                U"dv-MV",
+                U"zg-MA",
+                U"nq-GN",
+                U"kl-GL",
+                U"gd-GB",
+                U"se-SE",
+                U"se-FI",
                 //[[[end]]]
             };
             return lang_code[kcl_lang_index(keycode)];

@@ -230,6 +230,18 @@ enum lang_layer {
     LANG_MLIN,
     LANG_ORIN,
     LANG_SILK,
+    LANG_KMKH,
+    LANG_LOLA,
+    LANG_MYMM,
+    LANG_BOCN,
+    LANG_DZBT,
+    LANG_DVMV,
+    LANG_ZGMA,
+    LANG_NQGN,
+    LANG_KLGL,
+    LANG_GDGB,
+    LANG_SESE,
+    LANG_SEFI,
     //[[[end]]]
     NUM_LANG };
 

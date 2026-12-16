@@ -31,7 +31,7 @@ def _wave(px, x, y0=8, y1=20):
     return sum(dark) / len(dark) if dark else None
 
 
-def _yiddish(base):
+def _yiddish(base, header=None):
     """The Israeli flag (the waving emoji glyph) with the star replaced by a
     seven-branch menorah. Each menorah column moves up or down with the cloth."""
     px = [row[:] for row in base]
@@ -87,6 +87,80 @@ def _yiddish(base):
     return px
 
 
+# The Tifinagh letter yaz (U+2D63), 16x17, traced from Noto Sans Tifinagh at
+# 24 px and made symmetric. Drawn dark with a lit margin, like the menorah.
+YAZ = """
+##.....##.....##
+##.....##.....##
+.##....##....##.
+.###...##...###.
+..###..##..###..
+...##########...
+.....######.....
+.......##.......
+.......##.......
+.......##.......
+.....######.....
+...##########...
+..###..##..###..
+.###...##...###.
+.##....##....##.
+##.....##.....##
+##.....##.....##
+""".split()
+
+
+def _cloth(px, x):
+    """The top and bottom outline rows of the waving cloth in column x, or None
+    for a column outside it or on its left or right edge."""
+    lit = [y for y in range(H) if px[y][x]]
+    if not lit or not (Y0 - 3 <= lit[0] <= Y0 + 6) or lit[-1] - lit[0] < 30:
+        return None
+    if all(px[y][x] for y in range(lit[0], lit[-1] + 1)):
+        return None                               # the left or right edge
+    return lit[0], lit[-1]
+
+
+def _amazigh(base, header):
+    """The Amazigh flag: blue, green and yellow stripes with the yaz ⵣ.
+
+    The 1-bit emoji flags keep each colour as its own dither pattern, and all of
+    them wave the same way. So each stripe is copied from a flag that has that
+    colour in a stripe: blue from the top of Estonia (the base), green from the
+    middle of Lithuania, yellow from the top of Lithuania."""
+    lt = flag_bits(header, country_index(header, "LT"))
+    px = [row[:] for row in base]
+    cx = 28
+    ref = _cloth(base, cx)
+    off = {}
+    for x in range(W):
+        c = _cloth(base, x)
+        if c is None:
+            continue
+        top, bot = c
+        off[x] = top - ref[0]
+        third = (bot - top - 1) / 3
+        for y in range(top + 1, bot):
+            k = int((y - top - 1) // third)
+            if k == 1:
+                px[y][x] = lt[y][x]                           # green
+            elif k >= 2:
+                px[y][x] = lt[y - round(2 * third)][x]        # yellow
+    # the yaz, centred on the middle stripe and moved with the cloth
+    yh, yw = len(YAZ), len(YAZ[0])
+    x0, y0 = cx - yw // 2, (ref[0] + ref[1]) // 2 - yh // 2 + 1
+    mask = {(x0 + i, y0 + j) for j, row in enumerate(YAZ) for i, c in enumerate(row) if c == "#"}
+    for (x, y) in mask:
+        for dx in (-1, 0, 1):
+            for dy in (-1, 0, 1):
+                xx = x + dx
+                if (xx, y + dy) not in mask:
+                    px[y + dy + off.get(xx, 0)][xx] = 1
+    for (x, y) in mask:
+        px[y + off.get(x, 0)][x] = 0
+    return px
+
+
 def flag_bits(header, index):
     """Glyph `index` of a flag_fonts.h text as rows of 0/1."""
     bm = header[header.index("Bitmaps[]"):]
@@ -106,7 +180,7 @@ def country_index(header, cc):
 
 
 # id -> (country whose emoji flag it starts from, drawing function)
-FLAGS = {"yi": ("IL", _yiddish)}
+FLAGS = {"yi": ("IL", _yiddish), "amazigh": ("EE", _amazigh)}
 
 
 def column_bytes(px):
@@ -133,7 +207,7 @@ def append(path, ids):
     new_bytes, new_glyphs = [], []
     for i, fid in enumerate(ids):
         cc, draw = FLAGS[fid]
-        data = column_bytes(draw(flag_bits(src, country_index(src, cc))))
+        data = column_bytes(draw(flag_bits(src, country_index(src, cc)), src))
         new_glyphs.append(f"  {{ {size + len(new_bytes):5d}, {W:3d}, {H:3d}, {X_ADVANCE:3d}, "
                           f"{X_OFFSET:4d}, {Y_OFFSET:4d} }},   // custom[{n + i}] {fid}")
         new_bytes += data
@@ -161,7 +235,7 @@ def png(fid, header_path, out, scale=6):
     from PIL import Image
     src = open(header_path, encoding="utf-8").read()
     cc, draw = FLAGS[fid]
-    px = draw(flag_bits(src, country_index(src, cc)))
+    px = draw(flag_bits(src, country_index(src, cc)), src)
     im = Image.new("L", (W, H))
     im.putdata([255 if px[y][x] else 0 for y in range(H) for x in range(W)])
     im.resize((W * scale, H * scale), Image.NEAREST).save(out)

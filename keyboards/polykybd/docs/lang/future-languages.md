@@ -16,6 +16,43 @@ Adding a language therefore = three things:
 
 ---
 
+## 2026-12 tier 3b batch and four Latin layouts — IMPLEMENTED
+
+`NUM_LANG` 191 → 203. Generator: `lang/scripts/_gen_tier3b_cols.py`.
+
+| Locale | Kind | Source |
+|---|---|---|
+| km-KH | new column | Windows Khmer (`lang/layouts/km-windows.xml`) |
+| lo-LA | new column | Windows Lao |
+| my-MM | new column | Windows Myanmar; the font is rendered at 12 pt |
+| bo-CN | new column | Windows Tibetan (PRC); the China flag |
+| dz-BT | new column | Windows Dzongkha |
+| dv-MV | new column | Windows Divehi Phonetic |
+| zg-MA | new column, pseudo-code `zg` | xkb `ma(tifinagh)`; a drawn Amazigh flag |
+| nq-GN | new column, pseudo-code `nq` | xkb `gn` (N'Ko AZERTY) |
+| kl-GL | da-DK + diff | Windows Greenlandic: ß ð ĸ þ on AltGr S D K P, and æ ø on the keys after L |
+| gd-GB | en-GB + diff | Windows Scottish Gaelic: á é í ó ú ý on AltGr |
+| se-SE, se-FI | sv-SE, fi-FI + diff | Windows Sami Extended Finland-Sweden |
+
+- CLDR release 42 has no Windows Tifinagh or N'Ko layout, so zg-MA and nq-GN come from
+  xkb. Tamazight (zgh) and N'Ko (nqo) have no ISO 639-1 code: `zg` and `nq` are appended
+  to `PRIVATE_LANGS` in `lang/iso_lang_country.py` (host and rig copies too).
+- Fonts: Noto Sans Khmer, Lao, Myanmar, Thaana and Noto Serif Tibetan (no Noto Sans
+  Tibetan in Google Fonts) in the `asia` bundle (166,196 B of 256 KB); Noto Sans
+  Tifinagh and NKo in `mideast` (48,008 B of 96 KB). Each `Matra` font holds only the
+  marks the layouts use, in codepoint order, at PUA 0xE280..0xE35F (Tibetan: 54 marks
+  from 0xE2E0). ʒ (Sami AltGr+Z) is in the resident `_Schwa_` font.
+- Legends of more than one codepoint (Khmer and Lao vowel + sign pairs) are not drawn.
+  xkb `kh` and `bt` type unassigned codepoints (U+17FB..17FF, U+0F48); those are not
+  drawn either.
+- Linux: km lo my bo dz dv get an `os_legends.yaml` block from xkb `kh` `la` `mm`
+  `cn(tib)` `bt` `mv`, with all four legends of every key that differs (`linux()` in the
+  generator). Where xkb types the same character as Windows, the tuned Windows cell is
+  kept, including a dropped legend. gd-GB and the Sami layouts get small blocks
+  (`LINUX_LATIN`).
+- da-DK had Ø on the ; key and Æ on the ' key (the Norwegian order). Windows and xkb
+  Danish have æ then ø; the column is fixed in this batch, and kl-GL follows it.
+
 ## 2026-12 tier 3a batch: kn-IN ml-IN or-IN si-LK — IMPLEMENTED
 
 `NUM_LANG` 187 → 191. Generator: `lang/scripts/_gen_tier3a_cols.py`.
@@ -138,19 +175,20 @@ new flags: AL MD TM SO RW).
     instead of `<` `>`, nothing on `KC_NONUS_HASH`, and lowercase å in `VAR_CAPS`.
   - fr-FR: `U_WITH_GRAVE` (Ù) on the base of the ù key.
 
-### Room left for languages (measured 2026-12-15, after the tier 3a batch)
+### Room left for languages (measured 2026-12-16, after the tier 3b batch)
 
 | Limit | Used | Max | Left |
 |---|---|---|---|
-| Language keycodes: the tail after `KC_IME` (0x7FA8) must end at or below 0x7FFF | 31 (KCL_JAUS..KCL_SILK) | 87 | 56 languages (247 in total) |
-| Language numbers: `NUM_LANG + ULANG_SLOTS <= 255` | 191 + 3 | 255 | 61 |
-| Firmware image (split72, text + data) | 637 KB | 2 MB partition | about 1.4 MB; one Latin column costs about 1 KB, one Indic column about 1.5 KB |
-| Flags font: the glyph bitmap offset is 16 bits | last flag starts at 54,264 B | 65,535 B | 28 new flags (399 B each) |
-| `flags` bundle slot | 55,812 B | 131,072 B | about 190 new flags, but only with a second flags font or a wider offset |
-| `asia` bundle slot (Indic and Southeast Asian fonts, layout v5) | 127,252 B | 262,144 B | 132 KB; tier 3b (Khmer, Lao, Burmese, Tibetan, Thaana) needs about 49 KB |
-| `mideast` bundle slot | 41,428 B | 98,304 B | 55 KB; tier 3b puts Tifinagh and N'Ko here (about 7 KB) |
+| Language keycodes: the tail after `KC_IME` (0x7FA8) must end at or below 0x7FFF | 43 (KCL_JAUS..KCL_SEFI) | 87 | 44 languages (247 in total) |
+| Language numbers: `NUM_LANG + ULANG_SLOTS <= 255` | 203 + 3 | 255 | 49 |
+| Fonts: resident + pack, `FONTPACK_MAX_FONTS` | 24 + 195 | 255 | 36 (`dev/tools/tests/fontpack_capacity_test.py`) |
+| Firmware image (split72, text + data) | 646 KB | 2 MB partition | about 1.4 MB; one Latin column costs about 1 KB, one Indic column about 1.5 KB |
+| Flags font: the glyph bitmap offset is 16 bits | last flag starts at 57,456 B | 65,535 B | 20 new flags (399 B each) |
+| `flags` bundle slot | 59,068 B | 131,072 B | about 180 new flags, but only with a second flags font or a wider offset |
+| `asia` bundle slot (Indic and Southeast Asian fonts, layout v5) | 166,196 B | 262,144 B | 94 KB |
+| `mideast` bundle slot | 48,008 B | 98,304 B | 49 KB |
 
-The flags font runs out first if more than 28 new languages need a new country flag;
+The flags font runs out first if more than 20 new languages need a new country flag;
 otherwise the keycode tail does. Any keycode appended after the tail later shares the
 same 0x7FA9..0x7FFF range.
 

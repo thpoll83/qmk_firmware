@@ -411,15 +411,18 @@ const uint32_t* keycode_to_static_text(uint16_t keycode, led_t state, uint8_t st
         case KC_F22:                        return U" F22";
         case KC_F23:                        return U" F23";
         case KC_F24:                        return U" F24";
+        // Ctrl and Alt read as words on Windows and Linux whatever MODS_AS_TEXT says:
+        // most users know the words better than the ISO symbols ⎈ and ⎇. MODS_AS_TEXT
+        // still switches GUI and Shift, and macOS keeps its keycap symbols ⌃ ⌘.
         case KC_LEFT_CTRL:
-        case KC_RIGHT_CTRL:                 return (state_flags & MODS_AS_TEXT) != 0 ? U"Ctrl" : (kc_os_is_apple() ? ICON_MAC_CONTROL : TECHNICAL_CONTROL);
+        case KC_RIGHT_CTRL:                 return kc_os_is_apple() ? ((state_flags & MODS_AS_TEXT) != 0 ? U"Ctrl" : ICON_MAC_CONTROL) : U"Ctrl";
         // OS-aware modifier legends. On macOS the GUI and Alt keys are SWAPPED
         // (both legend and keycode — see process_record) so the physical row matches
         // a Mac's Ctrl–Option–Command order: the GUI key becomes Option ⌥ and the
-        // Alt key becomes Command ⌘. Other OSes keep ⎇ Alt and the per-OS GUI icon.
+        // Alt key becomes Command ⌘. Other OSes keep the per-OS GUI icon.
         // All glyphs are resident (Technical2/GuiKey/IconsFont) — render with no pack.
-        case KC_LEFT_ALT:                   return (state_flags & MODS_AS_TEXT) != 0 ? (kc_os_is_apple() ? U"Cmd"  : U"Alt")  : (kc_os_is_apple() ? TECHNICAL_COMMAND : TECHNICAL_ALTERNATIVE);
-        case KC_RIGHT_ALT:                  return (state_flags & MODS_AS_TEXT) != 0 ? (kc_os_is_apple() ? U"Cmd"  : U"RAlt") : (kc_os_is_apple() ? TECHNICAL_COMMAND : TECHNICAL_ALTERNATIVE);
+        case KC_LEFT_ALT:                   return kc_os_is_apple() ? ((state_flags & MODS_AS_TEXT) != 0 ? U"Cmd" : TECHNICAL_COMMAND) : U"Alt";
+        case KC_RIGHT_ALT:                  return kc_os_is_apple() ? ((state_flags & MODS_AS_TEXT) != 0 ? U"Cmd" : TECHNICAL_COMMAND) : U"RAlt";
         case KC_LGUI:
         case KC_RGUI:                       return (state_flags & MODS_AS_TEXT) != 0 ? (kc_os_is_apple() ? U"Opt"  : U"GUI")  : (kc_os_is_apple() ? TECHNICAL_OPTION  : kc_os_gui_icon());
         case KC_LEFT:                       return U"  " ICON_LEFT;
@@ -531,7 +534,10 @@ const uint32_t* keycode_to_static_text(uint16_t keycode, led_t state, uint8_t st
         //The following entries will over-rule language specific entries in the follow language lookup table,
         //however with this we can control them by flags and so far those where not language specific anyway.
         case KC_ENTER:                      return (state_flags & MORE_TEXT) != 0 ? U"Enter" : ARROWS_RETURN;
-        case KC_ESCAPE:                     return (state_flags & MORE_TEXT) != 0 ? U"Esc" : TECHNICAL_ESCAPE;
+        // Esc as a word, in the 19px mid face: at full size the word reaches x 40 and an
+        // app's ESC mark (copy_overlay_to_buffer, 3px courtyard) cut 14-24px out of the
+        // "c"; in the mid face it ends at x 29 and none of the marks touch it.
+        case KC_ESCAPE:                     return HINT_MID U"Esc";
         case KC_BACKSPACE:                  return (state_flags & MORE_TEXT) != 0 ? U"Bksp" : TECHNICAL_ERASELEFT;
         case KC_TAB:                        return (state_flags & MORE_TEXT) != 0 ? U"Tab" : ARROWS_TAB;
         case KC_SPACE:                      return (state_flags & MORE_TEXT) != 0 ? U"Space" : ICON_SPACE;

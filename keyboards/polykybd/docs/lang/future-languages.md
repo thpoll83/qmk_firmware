@@ -188,8 +188,9 @@ new flags: AL MD TM SO RW).
 | `asia` bundle slot (Indic and Southeast Asian fonts, layout v5) | 166,196 B | 262,144 B | 94 KB |
 | `mideast` bundle slot | 48,008 B | 98,304 B | 49 KB |
 
-The flags font runs out first if more than 20 new languages need a new country flag;
-otherwise the keycode tail does. Any keycode appended after the tail later shares the
+The flags font runs out first if more than 20 new languages need a new country flag.
+The font limit runs out next if the new layouts need more than 36 new pack fonts
+(a new script usually needs one or two). Otherwise the keycode tail does. Any keycode appended after the tail later shares the
 same 0x7FA9..0x7FFF range.
 
 ## 2026-10 Japanese: romaji first, and ja-US for the 101-key OS layout — IMPLEMENTED

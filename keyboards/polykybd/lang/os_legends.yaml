@@ -284,12 +284,39 @@ my-MM:
     # The host selects xkb mm. Every key whose legends differ from the Windows
     # column is listed with all four legends; lang/scripts/_gen_tier3b_cols.py writes
     # this block (linux). xkeyboard-config 2.41.
+    KC_A: {base: "MYMR_DC_1031", shift: "MYANMAR_1017", caps: "MYMR_DC_1031", altgr: "a"}
+    KC_B: {base: "MYANMAR_1018", shift: "MYANMAR_101A", caps: "MYANMAR_1018", altgr: "b"}
+    KC_C: {base: "MYANMAR_1001", shift: "U\"\\b\\b\" MYANMAR_1003", caps: "MYANMAR_1001", altgr: "c"}
+    KC_D: {base: "MYMR_DC_102D", shift: "MYMR_DC_102E", caps: "MYMR_DC_102D", altgr: "d"}
+    KC_E: {base: "MYANMAR_1014", shift: "U\"\\b\\b\" MYANMAR_1023", caps: "MYANMAR_1014", altgr: "e"}
+    KC_F: {base: "MYMR_DC_103A", shift: "MYMR_DC_1039", caps: "MYMR_DC_103A", altgr: "f"}
+    KC_G: {base: "MYMR_DC_102B", shift: "MYMR_DC_103D", caps: "MYMR_DC_102B", altgr: "g"}
+    KC_H: {base: "MYMR_DC_1037", shift: "MYMR_DC_1036", caps: "MYMR_DC_1037", altgr: "h"}
+    KC_I: {base: "MYANMAR_1004", shift: "MYANMAR_104D", caps: "MYANMAR_1004", altgr: "i"}
+    KC_J: {base: "MYMR_DC_103C", shift: "MYMR_DC_1032", caps: "MYMR_DC_103C", altgr: "j"}
+    KC_K: {base: "MYMR_DC_102F", shift: "MYANMAR_1012", caps: "MYMR_DC_102F", altgr: "k"}
+    KC_L: {base: "MYMR_DC_1030", shift: "MYANMAR_1013", caps: "MYMR_DC_1030", altgr: "l"}
+    KC_M: {base: "MYMR_DC_102C", shift: "MYANMAR_1026", caps: "MYMR_DC_102C", altgr: "m"}
+    KC_N: {base: "MYANMAR_100A", shift: "MYANMAR_1009", caps: "MYANMAR_100A", altgr: "n"}
+    KC_O: {base: "MYANMAR_101E", shift: "U\"\\b\" MYANMAR_103F", caps: "MYANMAR_101E", altgr: "o"}
+    KC_P: {base: "MYANMAR_1005", shift: "U\"\\b\\b\\b\" MYANMAR_100F", caps: "MYANMAR_1005", altgr: "p"}
+    KC_Q: {base: "MYANMAR_1006", shift: "U\"\\x06\" MYANMAR_1008", caps: "MYANMAR_1006", altgr: "q"}
+    KC_R: {base: "MYANMAR_1019", shift: "MYANMAR_104E", caps: "MYANMAR_1019", altgr: "r"}
+    KC_S: {base: "MYMR_DC_103B", shift: "MYMR_DC_103E", caps: "MYMR_DC_103B", altgr: "s"}
+    KC_T: {base: "MYANMAR_1021", shift: "MYANMAR_1024", caps: "MYANMAR_1021", altgr: "t"}
+    KC_U: {base: "MYANMAR_1000", shift: "U\"\\x06\\x06\" MYANMAR_1025", caps: "MYANMAR_1000", altgr: "u"}
+    KC_V: {base: "MYANMAR_101C", shift: "U\"\\x06\\x06\" MYANMAR_1020", caps: "MYANMAR_101C", altgr: "v"}
+    KC_W: {base: "MYANMAR_1010", shift: "U\"\\x06\\x06\" MYANMAR_101D", caps: "MYANMAR_1010", altgr: "w"}
+    KC_X: {base: "MYANMAR_1011", shift: "U\"\\x06\\x06\" MYANMAR_100C", caps: "MYANMAR_1011", altgr: "x"}
+    KC_Y: {base: "MYANMAR_1015", shift: "MYANMAR_104C", caps: "MYANMAR_1015", altgr: "y"}
+    KC_Z: {base: "MYANMAR_1016", shift: "MYANMAR_1007", caps: "MYANMAR_1016", altgr: "z"}
     KC_4: {base: "MYANMAR_1044", shift: "$", caps: "MYANMAR_1044", altgr: "4"}
     KC_5: {base: "MYANMAR_1045", shift: "%", caps: "MYANMAR_1045", altgr: "5"}
     KC_6: {base: "MYANMAR_1046", shift: "^", caps: "MYANMAR_1046", altgr: "6"}
     KC_BACKSLASH: {base: "MYANMAR_104F", shift: "BACKSLASH", caps: "MYANMAR_104F", altgr: "BACKSLASH"}
     KC_NONUS_HASH: {base: "MYANMAR_104F", shift: "BACKSLASH", caps: "MYANMAR_104F", altgr: "BACKSLASH"}
     KC_GRAVE: {base: "GRAVE_ACCENT", shift: "MYANMAR_100E", caps: "GRAVE_ACCENT", altgr: "GRAVE_ACCENT"}
+    KC_NONUS_BACKSLASH: {base: "<", shift: ">", caps: "<", altgr: ""}
 
 bo-CN:
   linux:
@@ -351,8 +378,9 @@ dz-BT:
     # The host selects xkb bt. Every key whose legends differ from the Windows
     # column is listed with all four legends; lang/scripts/_gen_tier3b_cols.py writes
     # this block (linux). xkeyboard-config 2.41.
-    KC_G: {base: "TIBETAN_0F54", shift: "", caps: "TIBETAN_0F54", altgr: "PUNCT_2039"}
-    KC_H: {base: "TIBETAN_0F55", shift: "", caps: "TIBETAN_0F55", altgr: "PUNCT_203A"}
+    KC_G: {base: "TIBETAN_0F54", shift: "U\"\\x19\" TIBT_DC_0FA4", caps: "TIBETAN_0F54", altgr: "PUNCT_2039"}
+    KC_H: {base: "TIBETAN_0F55", shift: "U\"\\x19\" TIBT_DC_0FA5", caps: "TIBETAN_0F55", altgr: "PUNCT_203A"}
+    KC_NONUS_BACKSLASH: {base: "TIBETAN_0F0D", shift: "TIBETAN_0F11", caps: "TIBETAN_0F0D", altgr: "TIBETAN_0F10"}
 
 dv-MV:
   linux:
@@ -366,6 +394,7 @@ dv-MV:
     KC_SEMICOLON: {base: ";", shift: ":", caps: ";", altgr: ""}
     KC_COMMA: {base: "ARABIC_COMMA", shift: "<", caps: "ARABIC_COMMA", altgr: ""}
     KC_DOT: {base: ".", shift: ">", caps: ".", altgr: ""}
+    KC_NONUS_BACKSLASH: {base: "|", shift: "BROKEN_BAR", caps: "|", altgr: ""}
 
 gd-GB:
   linux:

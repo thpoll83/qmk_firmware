@@ -53,6 +53,9 @@ def keysym_char(ks):
 
 
 t2.keysym_char = keysym_char
+# The ISO key left of Z. The tier 2 loader has no entry for it, so a layout that
+# puts legends there (xkb bt: ། ༑ ༐) would show en-US on it.
+t2.XKB_ISO["LSGT"] = "B00"
 
 # script -> (letter prefix, mark prefix, first, last, PUA base or None)
 SCRIPTS = {
@@ -149,21 +152,56 @@ def cell(ch):
     return t2.cell(ch, False)
 
 
+def cldr_caps(lang):
+    """The Caps Lock map of a CLDR Windows layout, or None when Caps Lock types the
+    base. A modifiers value lists alternatives: "caps" alone is the map (my), and
+    "shift caps" means Shift or Caps Lock (bo), so Caps Lock types the Shift map.
+    "shift+caps?" is Shift with or without Caps Lock and says nothing about Caps
+    Lock alone (km, lo, dz, dv)."""
+    import xml.etree.ElementTree as ET
+    root = ET.parse(os.path.join(t1.LAYOUTS, f"{lang}-windows.xml")).getroot()
+    for km in root.iter("keyMap"):
+        if "caps" in (km.get("modifiers") or "").split():
+            out = {}
+            for e in km.iter("map"):
+                ch = re.sub(r"\\u\{([0-9A-Fa-f]+)\}", lambda m: chr(int(m.group(1), 16)),
+                            e.get("to"))
+                for kc in t1.ISO.get(e.get("iso"), []):
+                    out[kc] = ch
+            return out
+    return None
+
+
+# Base characters that draw nothing: the key shows a short label at half size
+# instead, so its Shift and AltGr legends are not lost to the en-US fallback.
+INVISIBLE = {"\u200b": "ZWSP", "\u200c": "ZWNJ", "\u200d": "ZWJ"}
+
+
 def column(lang):
-    _, _, settings = LAYOUTS[lang]
+    _, spec, settings = LAYOUTS[lang]
     text = lambda c: t1.cell_text(c) if c else None
+    caps = cldr_caps(spec[1]) if spec[0] == "cldr" else None
     out = {}
     for kc, (b, s, a) in SRC[lang].items():
         if kc not in t1.ROW:
             continue
         bc, sc, ac = cell(b), cell(s), cell(a)
+        if bc is None and b in INVISIBLE and (sc or ac):
+            bc = ["str", f'U"\\x10" U"{INVISIBLE[b]}"']
         if sc is not None and text(sc) == text(bc):
             sc = None
         if ac is not None and text(ac) in (text(bc), text(sc)):
             ac = None
         if bc is None:
             continue                      # the key shows en-US
-        out[t1.ROW[kc]] = [bc, sc, bc, ac]
+        cc = bc
+        if caps is not None and kc in caps:
+            cc = cell(caps[kc])
+            if cc is None or text(cc) == text(cell(s)):
+                cc = None                 # an empty Caps cell shows the Shift cell
+            elif text(cc) == text(bc):
+                cc = bc
+        out[t1.ROW[kc]] = [bc, sc, cc, ac]
     out.update(t1.raw_col(settings, 56, t1.LAST_ROW))
     return out
 
@@ -175,7 +213,7 @@ US = {**{f"KC_{c}": (c.lower(), c) for c in "ABCDEFGHIJKLMNOPQRSTUVWXYZ"},
       "KC_RBRC": ("]", "}"), "KC_BACKSLASH": ("\\", "|"),
       "KC_NONUS_HASH": ("\\", "|"), "KC_SEMICOLON": (";", ":"),
       "KC_QUOTE": ("'", '"'), "KC_GRAVE": ("`", "~"), "KC_COMMA": (",", "<"),
-      "KC_DOT": (".", ">"), "KC_SLASH": ("/", "?")}
+      "KC_DOT": (".", ">"), "KC_SLASH": ("/", "?"), "KC_NONUS_BACKSLASH": ("<", ">")}
 
 
 def linux(lang, win):
@@ -258,6 +296,9 @@ TUNED = {
         "offsets": {("letter", "small", "V"): 2, ("letter", "shift", "H"): 42, ("letter", "shift", "V"): 2},
     },
     "dz-BT": {
+        # The subjoined consonants on Shift are held-only (\x19, HINT_HELD): drawn
+        # as a preview they repeat the base letter under a dotted circle, so the
+        # resting keycap shows none, and holding Shift shows what Shift types.
         "cells": {
             ("KC_GRAVE", "shift"): r'U"\b\b\b\b" TIBETAN_0F0A',
             ("KC_1", "shift"): r'U"\b\b" TIBETAN_0F04',
@@ -268,11 +309,11 @@ TUNED = {
             ("KC_9", "shift"): r'U"\x10\x06\x06\x06\x06" TIBETAN_0F3C',
             ("KC_0", "shift"): r'U"\x10\x06\x06\x06\x06\x06\x06" TIBETAN_0F3D',
             ("KC_MINUS", "shift"): r'U"\x05\b\b\b\b\b" TIBT_DC_0F7F',
-            ("KC_Q", "shift"): None,
-            ("KC_W", "shift"): None,
-            ("KC_E", "shift"): None,
+            ("KC_Q", "shift"): r'U"\x19" TIBT_DC_0F90',
+            ("KC_W", "shift"): r'U"\x19" TIBT_DC_0F91',
+            ("KC_E", "shift"): r'U"\x19" TIBT_DC_0F92',
             ("KC_E", "altgr"): r'U"\x05\x05" TIBETAN_0F8C',
-            ("KC_R", "shift"): None,
+            ("KC_R", "shift"): r'U"\x19" TIBT_DC_0F94',
             ("KC_R", "altgr"): r'U"\x05\x05\x06" TIBT_DC_0F83',
             ("KC_T", "shift"): r'U"\x06\x06" TIBT_DC_0F80',
             ("KC_T", "altgr"): r'U"\x05\x06\x06\x06\x06" TIBETAN_0F1A',
@@ -282,41 +323,41 @@ TUNED = {
             ("KC_U", "altgr"): r'U"\x05\x05\x05" TIBETAN_0F1C',
             ("KC_I", "shift"): r'U"\x06\x06\x06" TIBT_DC_0F7D',
             ("KC_I", "altgr"): r'U"\x06\x06\x06" TIBETAN_0F1D',
-            ("KC_O", "shift"): None,
-            ("KC_P", "shift"): None,
-            ("KC_LBRC", "shift"): None,
-            ("KC_RBRC", "shift"): None,
+            ("KC_O", "shift"): r'U"\x19" TIBT_DC_0F95',
+            ("KC_P", "shift"): r'U"\x19" TIBT_DC_0F96',
+            ("KC_LBRC", "shift"): r'U"\x19" TIBT_DC_0F97',
+            ("KC_RBRC", "shift"): r'U"\x19" TIBT_DC_0F99',
             ("KC_BACKSLASH", "shift"): r'U"\f\f\x06" TIBT_DC_0FAD',
-            ("KC_A", "shift"): None,
-            ("KC_S", "shift"): None,
-            ("KC_D", "shift"): None,
-            ("KC_F", "shift"): None,
-            ("KC_G", "shift"): None,
-            ("KC_H", "shift"): None,
-            ("KC_J", "shift"): None,
-            ("KC_K", "shift"): None,
+            ("KC_A", "shift"): r'U"\x19" TIBT_DC_0F9F',
+            ("KC_S", "shift"): r'U"\x19" TIBT_DC_0FA0',
+            ("KC_D", "shift"): r'U"\x19" TIBT_DC_0FA1',
+            ("KC_F", "shift"): r'U"\x19" TIBT_DC_0FA3',
+            ("KC_G", "shift"): r'U"\x19" TIBT_DC_0FA4',
+            ("KC_H", "shift"): r'U"\x19" TIBT_DC_0FA5',
+            ("KC_J", "shift"): r'U"\x19" TIBT_DC_0FA6',
+            ("KC_K", "shift"): r'U"\x19" TIBT_DC_0FA8',
             ("KC_K", "altgr"): r'U"\x05\x05\x06" TIBT_DC_0F7E',
-            ("KC_L", "shift"): None,
+            ("KC_L", "shift"): r'U"\x19" TIBT_DC_0FA9',
             ("KC_L", "altgr"): r'U"\x05\x05\x06" TIBT_DC_0F39',
-            ("KC_SEMICOLON", "shift"): None,
-            ("KC_QUOTE", "shift"): None,
+            ("KC_SEMICOLON", "shift"): r'U"\x19" TIBT_DC_0FAA',
+            ("KC_QUOTE", "shift"): r'U"\x19" TIBT_DC_0FAB',
             ("KC_NONUS_HASH", "shift"): r'U"\f\f\x06" TIBT_DC_0FAD',
-            ("KC_Z", "shift"): None,
+            ("KC_Z", "shift"): r'U"\x19" TIBT_DC_0FAE',
             ("KC_Z", "altgr"): r'U"\x05\x05" TIBETAN_0F13',
-            ("KC_X", "shift"): None,
-            ("KC_C", "shift"): None,
+            ("KC_X", "shift"): r'U"\x19" TIBT_DC_0FAF',
+            ("KC_C", "shift"): r'U"\x19" TIBT_DC_0F71',
             ("KC_V", "shift"): r'U"\f\f\x06\x06\x06\x06" TIBT_DC_0FB1',
             ("KC_V", "altgr"): r'U"\x06\x06\x06\x06\x06\x06" TIBETAN_0F0F',
-            ("KC_B", "shift"): None,
-            ("KC_N", "shift"): None,
+            ("KC_B", "shift"): r'U"\x19" TIBT_DC_0FB2',
+            ("KC_N", "shift"): r'U"\x19" TIBT_DC_0FB3',
             ("KC_N", "altgr"): r'U"\x10" TIBETAN_0F12',
-            ("KC_M", "shift"): None,
+            ("KC_M", "shift"): r'U"\x19" TIBT_DC_0FB4',
             ("KC_M", "altgr"): r'U"\x10\x06\x06\x06\x06\x06" TIBETAN_0F65',
-            ("KC_COMMA", "shift"): None,
+            ("KC_COMMA", "shift"): r'U"\x19" TIBT_DC_0FB6',
             ("KC_COMMA", "altgr"): r'U"\f\f\f\f\b\b\b" COMMA',
-            ("KC_DOT", "shift"): None,
+            ("KC_DOT", "shift"): r'U"\x19" TIBT_DC_0FB7',
             ("KC_DOT", "altgr"): r'U"\f\f\f\b\b\b" U"."',
-            ("KC_SLASH", "shift"): None,
+            ("KC_SLASH", "shift"): r'U"\x19" TIBT_DC_0FB8',
         },
         "offsets": {("letter", "shift", "H"): 28, ("sym", "shift", "H"): 32, ("sym", "altgr", "H"): 64, ("sym", "altgr", "V"): 18},
     },

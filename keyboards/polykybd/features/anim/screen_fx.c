@@ -55,6 +55,10 @@ static bool take(screen_fx_req_t *out) {
 #define FX_KEYS          DISP_SLOTS_PER_HALF
 #define FX_MARGIN        12     // px outside the keys where a particle still counts as on the board
 #define Q(px)            ((int16_t)((px) * 4))   // px to quarter pixels
+// Per-key mode: one key cell, the panel plus 4 px on each side, so a sprite has left
+// the panel before it wraps around and comes back on the other side.
+#define FX_CELL_W        (SCREEN_WIDTH + 8)
+#define FX_CELL_H        (SCREEN_HEIGHT + 8)
 
 _Static_assert(FX_KEYS <= 64, "the dirty-key masks are 64 bits");
 
@@ -106,11 +110,17 @@ static int8_t with_jitter(int8_t v) {
     return (int8_t)(w > 127 ? 127 : (w < -127 ? -127 : w));
 }
 
+static bool per_key(void) { return (s_req.flags & SCREEN_FX_FLAG_PER_KEY) != 0u; }
+static bool is_burst(void) { return s_req.spawn == SCREEN_FX_SPAWN_BURST; }
+
 // (Re)place particle `p`. `fill` puts it anywhere on the board (the first frame, so the
 // effect does not start empty); otherwise it enters at the spawn edge.
 static void respawn(particle_t *p, bool fill) {
     int16_t x = rnd_in(s_x0, s_x1), y = rnd_in(0, s_h);
-    if (!fill) {
+    if (per_key()) {   // spawn ANYWHERE in one key cell
+        x = rnd_in(0, FX_CELL_W);
+        y = rnd_in(0, FX_CELL_H);
+    } else if (!fill) {
         switch (s_req.spawn) {
             case SCREEN_FX_SPAWN_TOP:    y = (int16_t)(-8 - rnd_in(0, 60)); break;
             case SCREEN_FX_SPAWN_BOTTOM:   // with gravity, just below the board: it must rise in
@@ -133,7 +143,6 @@ static void respawn(particle_t *p, bool fill) {
 // cos(2*pi*k/16) * 64; sin is the same table 4 entries back.
 static const int8_t k_cos16[16] = {64, 59, 45, 24, 0, -24, -45, -59, -64, -59, -45, -24, 0, 24, 45, 59};
 
-static bool is_burst(void) { return s_req.spawn == SCREEN_FX_SPAWN_BURST; }
 
 // A burst particle whose life is over waits, unseen, for the next burst.
 static bool hidden(const particle_t *p) { return is_burst() && p->age >= s_req.life; }
@@ -183,6 +192,21 @@ static void to_key(int16_t bx, int16_t by, const sa_geom_t *g, int16_t *kx, int1
     }
 }
 
+static int16_t wrap(int16_t v, int16_t m) {
+    const int16_t r = (int16_t)(v % m);
+    return (int16_t)(r < 0 ? r + m : r);
+}
+
+// Per-key mode: where particle `n` is drawn on key `i`, in the key's own pixels. Each key
+// shifts every particle by its own fixed offset, so the keys do not show the same picture.
+static void key_pos(const particle_t *p, uint8_t i, uint8_t n, int16_t *kx, int16_t *ky) {
+    const uint16_t h = (uint16_t)((uint16_t)(i * 131u + n * 37u + 11u) * 40503u);
+    int16_t bx, by;
+    board_pos(p, &bx, &by);
+    *kx = (int16_t)(wrap((int16_t)(bx + (int16_t)(h % FX_CELL_W)), FX_CELL_W) - 4);
+    *ky = (int16_t)(wrap((int16_t)(by + (int16_t)((h >> 7) % FX_CELL_H)), FX_CELL_H) - 4);
+}
+
 // The 8x8 sprite centred on (kx, ky) touches the panel.
 static bool on_key(int16_t kx, int16_t ky) {
     return kx >= -5 && kx < SCREEN_WIDTH + 5 && ky >= -5 && ky < SCREEN_HEIGHT + 5;
@@ -212,6 +236,10 @@ static uint64_t keys_with_particles(void) {
     for (uint8_t i = 0; i < FX_KEYS; ++i) {
         const sa_geom_t g = startup_anim_key_geom(right, i);
         if (!g.valid || !poly_slot_visible(TUT_SLOT(right ? 1 : 0, i))) continue;
+        if (per_key()) {   // every particle is on every key
+            mask |= (uint64_t)1u << i;
+            continue;
+        }
         for (uint8_t n = 0; n < s_req.count; ++n) {
             int16_t bx, by, kx, ky;
             if (hidden(&s_p[n])) continue;
@@ -238,8 +266,12 @@ static void repaint(uint8_t i) {
         for (uint8_t n = 0; n < s_req.count; ++n) {
             int16_t bx, by, kx, ky;
             if (hidden(&s_p[n])) continue;
-            board_pos(&s_p[n], &bx, &by);
-            to_key(bx, by, &g, &kx, &ky);
+            if (per_key()) {
+                key_pos(&s_p[n], i, n, &kx, &ky);
+            } else {
+                board_pos(&s_p[n], &bx, &by);
+                to_key(bx, by, &g, &kx, &ky);
+            }
             if (on_key(kx, ky)) draw_sprite(kx, ky, s_req.sprites[s_p[n].look & 3u]);
         }
     }
@@ -261,7 +293,11 @@ static void step(void) {
             const uint8_t phase = (uint8_t)(((p->look >> 2) + 1u) % s_req.period);
             p->look = (uint8_t)((p->look & 3u) | (uint8_t)(phase << 2));
         }
-        if (is_burst()) {
+        if (per_key()) {   // wrap inside the cell; `life` places it anew
+            p->x = (int16_t)wrap(p->x, Q(FX_CELL_W));
+            p->y = (int16_t)wrap(p->y, Q(FX_CELL_H));
+            if (s_req.life && p->age >= s_req.life) respawn(p, false);
+        } else if (is_burst()) {
             // Off the board ends a spark early; it waits for the next burst.
             if (gone(p)) p->age = s_req.life;
         } else if (gone(p)) {
@@ -366,11 +402,14 @@ void screen_fx_hid(uint8_t *data, uint8_t length) {
     if (ok && is_transport_connected()) {
         // The other half gets the same request, or this half does not start it. A lost
         // reply does not prove the other half refused: it may have recorded the start.
-        // So after a failed start, send it a stop as well (best effort).
-        ok = sync_succeeded(send_to_bridge(USER_SYNC_FX_DATA, &r, sizeof r, 10));
+        // So after a failed start, send it a stop as well (best effort). Not after a
+        // refusal: that half recorded nothing, and a stop would end the effect it is
+        // still running (an older v42 half refuses count > 24 and per key).
+        const uint8_t ack = send_to_bridge(USER_SYNC_FX_DATA, &r, sizeof r, 10);
+        ok = sync_succeeded(ack);
         if (!ok) {
             uprintf("fx: the other half did not confirm the request\n");
-            if (r.op == SCREEN_FX_OP_START) {
+            if (r.op == SCREEN_FX_OP_START && ack != SYNC_NACK_REFUSED) {
                 screen_fx_req_t off;
                 memset(&off, 0, sizeof off);
                 off.op = SCREEN_FX_OP_STOP;

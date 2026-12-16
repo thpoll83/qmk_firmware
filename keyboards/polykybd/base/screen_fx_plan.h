@@ -17,7 +17,7 @@
 // Limits (maintainer, 2026-12-11).
 #define SCREEN_FX_MAX_SECS     300u   // one start runs at most 5 minutes
 #define SCREEN_FX_MAX_SPRITES  4u     // 8x8 px, 1 bit per pixel
-#define SCREEN_FX_MAX_COUNT    24u    // particles per half
+#define SCREEN_FX_MAX_COUNT    48u    // particles per half (8 B of RAM each)
 #define SCREEN_FX_MIN_FRAME_MS 100u
 #define SCREEN_FX_MAX_FRAME_MS 1000u
 #define SCREEN_FX_MAX_SPEED    32     // quarter pixels per frame (8 px)
@@ -42,7 +42,13 @@ enum screen_fx_spawn {
     SCREEN_FX_SPAWN_COUNT
 };
 
-#define SCREEN_FX_FLAG_HALO 0x01u   // a black ring around each sprite pixel, over a legend
+#define SCREEN_FX_FLAG_HALO    0x01u   // a black ring around each sprite pixel, over a legend
+// Every particle shows on every key, each key at its own fixed offset, and wraps around
+// inside the key: `count` particles give `count` flakes per key (a snowstorm). Positions
+// are key pixels, so the speeds point the same way on a rotated thumb key. Needs spawn
+// ANYWHERE: there is no board edge to enter from.
+#define SCREEN_FX_FLAG_PER_KEY 0x02u
+#define SCREEN_FX_FLAGS_KNOWN  (SCREEN_FX_FLAG_HALO | SCREEN_FX_FLAG_PER_KEY)
 
 // The request, as cmd 52 carries it from byte [2] on (after the 4 CRC bytes here) and
 // as USER_SYNC_FX_DATA sends it to the other half. Little-endian, padding-free.

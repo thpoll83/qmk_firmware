@@ -47,6 +47,7 @@
 #include "features/anim/key_attention.h"            // cmd 47: the focus ripple on a key
 #include "features/anim/host_tutorial.h"            // cmd 49: the host tutorial (text, spotlight, events)
 #include "features/anim/focus_ring.h"                 // the reusable "point at this key" ripple
+#include "features/anim/screen_fx.h"                  // screen_fx_overlay(): particles over the legends
 #include "features/anim/menu_cascade.h"             // menu_cascade_hidden()
 #include "features/anim/tutorial_rgb.h"             // the key LEDs during the show and the lesson
 #include "lib/system/boot_diag.h"                    // emit_boot_banner(), splash_progress(), SPLASH_DONE
@@ -352,6 +353,9 @@ void poly_prepare_for_flash(void) {
     // cleared layer state was bridged to the slave, leaving the slave on the
     // QMK default layer after the flash.
     layer_reset_to(access_local_layer()->def_layer);
+    // A screen effect stops too: the flash freezes its tick, and its particles would
+    // stay on the keycaps for the whole transfer. Before the redraw below.
+    screen_fx_stop_for_flash();
     request_disp_refresh();
     // Push the base layer + refresh to the SLAVE and render the master, before
     // fw_up freezes display sync — so BOTH halves show legible base legends and
@@ -537,6 +541,9 @@ void housekeeping_task_user(void) {
         }
 #endif
         ltr559_housekeeping_tick();   // LTR-559 telemetry and auto-brightness (housekeeping.c)
+    } else {
+        // A screen effect cannot run during the transfer: stop it and wipe its keys.
+        screen_fx_flash_tick();
     }
     idle_fade_tick();           // the idle fade state machine (housekeeping.c)
     master_state_sync_tick();   // the master-authoritative synced fields (housekeeping.c)
@@ -1254,6 +1261,7 @@ void update_displays(enum refresh_mode mode) {
                             const sa_geom_t fg = startup_anim_key_geom(!is_left_side(), disp_idx);
                             poly_focus_overlay(disp_idx, &fg);
                         }
+                        screen_fx_overlay(disp_idx);   // particles on top, or they blink
                         kdisp_send_window();
                         doom_handled = true;
                     } else if (tutorial_intro_mode() &&
@@ -1520,6 +1528,7 @@ void update_displays(enum refresh_mode mode) {
                             const sa_geom_t fg = startup_anim_key_geom(!is_left_side(), disp_idx);
                             poly_focus_overlay(disp_idx, &fg);
                         }
+                        screen_fx_overlay(disp_idx);   // particles on top, or they blink
                         kdisp_send_window();
                         }
                     }

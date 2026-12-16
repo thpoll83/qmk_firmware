@@ -48,7 +48,11 @@ enum screen_fx_spawn {
 // are key pixels, so the speeds point the same way on a rotated thumb key. Needs spawn
 // ANYWHERE: there is no board edge to enter from.
 #define SCREEN_FX_FLAG_PER_KEY 0x02u
-#define SCREEN_FX_FLAGS_KNOWN  (SCREEN_FX_FLAG_HALO | SCREEN_FX_FLAG_PER_KEY)
+// Bits 4..7: sprite 0..3 is drawn at double size, each pixel as 2x2 (16x16 px). Only
+// for a sprite the request has (n_sprites).
+#define SCREEN_FX_FLAG_DOUBLE(n) ((uint8_t)(0x10u << (n)))
+#define SCREEN_FX_FLAGS_DOUBLE   0xF0u
+#define SCREEN_FX_FLAGS_KNOWN    (SCREEN_FX_FLAG_HALO | SCREEN_FX_FLAG_PER_KEY | SCREEN_FX_FLAGS_DOUBLE)
 
 // The request, as cmd 52 carries it from byte [2] on (after the 4 CRC bytes here) and
 // as USER_SYNC_FX_DATA sends it to the other half. Little-endian, padding-free.

@@ -91,7 +91,7 @@ TEST(ScreenFxPlan, LimitsAtTheirBoundaries) {
         {7, 16, 17},                            // jitter
         {8, 4, 5},                              // drift
         {9, 4, 3}, {9, 64, 65},                 // period, with drift on
-        {12, 1, 4}, {12, 1, 0x81},              // flags (2 = per key, its own test)
+        {12, 1, 4}, {12, 0x11, 0x21},           // flags (2 per key, 0x10.. double: own tests)
         {13, 4, 5},                             // gravity
         {14, 1, 0},                             // secs low byte (high byte 0)
         {16, 100, 99},                          // frame_ms low byte (high byte 0)
@@ -143,6 +143,27 @@ TEST(ScreenFxPlan, PerKeyNeedsSpawnAnywhere) {
         e[12] = SCREEN_FX_FLAG_PER_KEY;
         EXPECT_FALSE(parse(e)) << "spawn " << int(c.spawn);
     }
+}
+
+TEST(ScreenFxPlan, DoubleSizeOnlyForSpritesTheRequestHas) {
+    auto d = snow();   // one sprite
+    d[12] = SCREEN_FX_FLAG_HALO | SCREEN_FX_FLAG_DOUBLE(0);
+    screen_fx_req_t r;
+    ASSERT_TRUE(parse(d, &r));
+    EXPECT_EQ(r.flags, 0x11);
+    d[12] = SCREEN_FX_FLAG_DOUBLE(1);   // sprite 1 does not exist
+    EXPECT_FALSE(parse(d));
+    d[4]  = 4;                          // four sprites: every double bit is allowed
+    d[12] = SCREEN_FX_FLAGS_DOUBLE | SCREEN_FX_FLAG_HALO;
+    EXPECT_TRUE(parse(d));
+    d[4]  = 3;
+    EXPECT_FALSE(parse(d));             // bit 7 is sprite 3
+    d[12] = (uint8_t)(SCREEN_FX_FLAG_DOUBLE(0) | SCREEN_FX_FLAG_DOUBLE(2));
+    EXPECT_TRUE(parse(d));
+    d[12] = 0x04;                       // bits 2 and 3 stay unknown
+    EXPECT_FALSE(parse(d));
+    d[12] = 0x08;
+    EXPECT_FALSE(parse(d));
 }
 
 TEST(ScreenFxPlan, PeriodIsFreeWithoutDrift) {

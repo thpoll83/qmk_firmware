@@ -23,7 +23,7 @@ sprites and the motion in one report; snow, rain and stars are host presets
 | `spawn` | top, bottom, left, right, anywhere, burst | where a particle enters; an edge needs a speed onto the board (a top spawn may use gravity instead) |
 | `gravity` | 0..4 | quarter pixels per frame added to every particle's `vy` each frame; a bottom spawn with gravity starts 8 px below the board and needs `vy`² ≥ 384 × `gravity` (a rise of 48 px) |
 | `life` | 0..255 frames | a particle respawns after this many frames; 0 = when it leaves the board |
-| `flags` | bit 0 halo, bit 1 per key | halo: a black ring around each sprite pixel, so it shows over a legend; per key: see below |
+| `flags` | bit 0 halo, bit 1 per key, bits 4..7 double size | halo: a black ring around each sprite pixel, so it shows over a legend; per key: see below; bit 4 + n draws sprite n at double size (each pixel 2x2, 16x16 px), only for a sprite the request has |
 | `frame_ms` | 100..1000 | time between frames |
 | `secs` | 1..300 | the run ends by itself after this |
 
@@ -44,6 +44,11 @@ inside it. Each key shifts every particle by its own fixed offset, computed from
 and particle numbers, so neighbouring keys do not show the same picture. Positions are
 key pixels, so on a rotated thumb key the motion follows the keycap. A sprite does not
 cross from one key into the next. `life` places a particle anew in the cell.
+
+A **double-size** sprite (flags bit 4 + n for sprite n) draws each pixel as a 2x2 block,
+so an 8x8 sprite covers 16x16 px; its halo is 4x4 per pixel. Small and large sprites can
+be mixed in one effect, for example near and far snowflakes. With any double-size
+sprite, a per-key cell grows to the panel plus 8 px on each side.
 
 ## Drawing
 

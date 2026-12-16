@@ -26,6 +26,10 @@ bool screen_fx_valid(const screen_fx_req_t *r) {
     if (r->jitter > SCREEN_FX_MAX_JITTER || r->drift > SCREEN_FX_MAX_DRIFT) return false;
     if (r->drift > 0u && (r->period < SCREEN_FX_MIN_PERIOD || r->period > SCREEN_FX_MAX_PERIOD)) return false;
     if (r->flags & (uint8_t)~SCREEN_FX_FLAGS_KNOWN) return false;
+    if (r->n_sprites < SCREEN_FX_MAX_SPRITES &&
+        (r->flags & SCREEN_FX_FLAGS_DOUBLE) >= SCREEN_FX_FLAG_DOUBLE(r->n_sprites)) {
+        return false;   // a double-size bit for a sprite the request does not have
+    }
     if ((r->flags & SCREEN_FX_FLAG_PER_KEY) && r->spawn != SCREEN_FX_SPAWN_ANYWHERE) return false;
     if (r->gravity > SCREEN_FX_MAX_GRAVITY) return false;
     if (r->secs < 1u || r->secs > SCREEN_FX_MAX_SECS) return false;

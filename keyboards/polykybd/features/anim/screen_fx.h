@@ -20,5 +20,11 @@ void screen_fx_hid(uint8_t *data, uint8_t length);
 // Housekeeping, both halves; self-gating (one compare while no effect runs).
 void screen_fx_tick(void);
 
+// Draw the running effect's particles on keycap `disp_idx`, into the buffer of the key
+// being drawn. The normal key renderer (update_displays) calls it last, so a legend
+// change (a modifier, a layer) does not show the key without its particles until the
+// next effect frame. No-op while no effect runs or the effect is paused.
+void screen_fx_overlay(uint8_t disp_idx);
+
 // Slave, split-protocol thread: USER_SYNC_FX_DATA. Records the request; the tick starts it.
 void user_sync_fx_data_handler(uint8_t in_len, const void *in_data, uint8_t out_len, void *out_data);

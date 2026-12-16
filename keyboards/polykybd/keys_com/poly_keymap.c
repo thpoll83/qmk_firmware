@@ -47,6 +47,7 @@
 #include "features/anim/key_attention.h"            // cmd 47: the focus ripple on a key
 #include "features/anim/host_tutorial.h"            // cmd 49: the host tutorial (text, spotlight, events)
 #include "features/anim/focus_ring.h"                 // the reusable "point at this key" ripple
+#include "features/anim/screen_fx.h"                  // screen_fx_overlay(): particles over the legends
 #include "features/anim/menu_cascade.h"             // menu_cascade_hidden()
 #include "features/anim/tutorial_rgb.h"             // the key LEDs during the show and the lesson
 #include "lib/system/boot_diag.h"                    // emit_boot_banner(), splash_progress(), SPLASH_DONE
@@ -1249,6 +1250,7 @@ void update_displays(enum refresh_mode mode) {
                             const sa_geom_t fg = startup_anim_key_geom(!is_left_side(), disp_idx);
                             poly_focus_overlay(disp_idx, &fg);
                         }
+                        screen_fx_overlay(disp_idx);   // particles on top, or they blink
                         kdisp_send_window();
                         doom_handled = true;
                     } else if (tutorial_intro_mode() &&
@@ -1515,6 +1517,7 @@ void update_displays(enum refresh_mode mode) {
                             const sa_geom_t fg = startup_anim_key_geom(!is_left_side(), disp_idx);
                             poly_focus_overlay(disp_idx, &fg);
                         }
+                        screen_fx_overlay(disp_idx);   // particles on top, or they blink
                         kdisp_send_window();
                         }
                     }

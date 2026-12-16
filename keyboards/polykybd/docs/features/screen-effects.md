@@ -55,6 +55,11 @@ cross from one key into the next. `life` places a particle anew in the cell.
 - A frame redraws only the keys a particle was on or is on now: the key's own legend
   (`poly_key_repaint_begin()`, which also draws a physical key's own image, v40), then
   the sprites.
+- When the normal key renderer (`update_displays()`) redraws a key while an effect runs,
+  for example after a modifier, a layer or an app overlay changes the legends, it draws
+  the particles on top before it sends the key (`screen_fx_overlay()`, after the focus
+  ripple). Without that the key showed no particles until the next effect frame, and
+  the effect blinked on every Shift, Ctrl or Alt press.
 - At most 6 keys are redrawn per main-loop pass, so a frame is spread over several
   passes and typing is not held up.
 - The effect pauses while another owner draws the keycaps: the idle style, the tutorial,

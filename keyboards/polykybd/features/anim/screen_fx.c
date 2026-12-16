@@ -254,27 +254,42 @@ static uint64_t keys_with_particles(void) {
     return mask;
 }
 
+// Someone else owns the keycaps (idle style, tutorial, firmware prompt, a ripple,
+// Mines, Doom): the effect pauses.
+static bool paused(void) {
+    const poly_sync_t *s = get_local_state();
+    return !poly_render_live() || tutorial_active() || s->fw_confirm || poly_focus_active() ||
+           mines_active() || s->doom_ctl;
+}
+
+// Every particle on key `i`, into the selected key's buffer.
+static void draw_particles(uint8_t i) {
+    const sa_geom_t g = startup_anim_key_geom(!is_left_side(), i);
+    for (uint8_t n = 0; n < s_req.count; ++n) {
+        int16_t bx, by, kx, ky;
+        if (hidden(&s_p[n])) continue;
+        if (per_key()) {
+            key_pos(&s_p[n], i, n, &kx, &ky);
+        } else {
+            board_pos(&s_p[n], &bx, &by);
+            to_key(bx, by, &g, &kx, &ky);
+        }
+        if (on_key(kx, ky)) draw_sprite(kx, ky, s_req.sprites[s_p[n].look & 3u]);
+    }
+}
+
+void screen_fx_overlay(uint8_t disp_idx) {
+    if (!s_on || disp_idx >= FX_KEYS || paused()) return;
+    draw_particles(disp_idx);
+}
+
 // Repaint key `i`: its own legend, then every particle on it (none once the effect ended).
 static void repaint(uint8_t i) {
-    const bool      right = !is_left_side();
-    const sa_geom_t g     = startup_anim_key_geom(right, i);
     poly_key_select(i);
     // False for a key that is not rendered (a tutorial or spotlight hides it): its
     // buffer is blank, and a sprite must not appear on it.
-    const bool shown = poly_key_repaint_begin(i, TUT_SLOT(right ? 1 : 0, i));
-    if (s_on && shown) {
-        for (uint8_t n = 0; n < s_req.count; ++n) {
-            int16_t bx, by, kx, ky;
-            if (hidden(&s_p[n])) continue;
-            if (per_key()) {
-                key_pos(&s_p[n], i, n, &kx, &ky);
-            } else {
-                board_pos(&s_p[n], &bx, &by);
-                to_key(bx, by, &g, &kx, &ky);
-            }
-            if (on_key(kx, ky)) draw_sprite(kx, ky, s_req.sprites[s_p[n].look & 3u]);
-        }
-    }
+    const bool shown = poly_key_repaint_begin(i, TUT_SLOT(!is_left_side() ? 1 : 0, i));
+    if (s_on && shown) draw_particles(i);
     kdisp_send_window();
 }
 
@@ -345,13 +360,9 @@ void screen_fx_tick(void) {
     }
     if (s_on && (int32_t)(timer_read32() - s_end) >= 0) stop();
     if (!s_on && s_todo == 0u) return;
-    // Someone else owns the keycaps (idle style, tutorial, firmware prompt, a ripple,
-    // Mines, Doom): pause. Keep the record of the keys with a particle: a ripple repaints
-    // only the keys within its radius, so the others are repainted when the effect may
-    // draw again.
-    const poly_sync_t *s = get_local_state();
-    if (!poly_render_live() || tutorial_active() || s->fw_confirm || poly_focus_active() ||
-        mines_active() || s->doom_ctl) {
+    // Paused: keep the record of the keys with a particle. A ripple repaints only the
+    // keys within its radius, so the others are repainted when the effect may draw again.
+    if (paused()) {
         s_todo |= s_shown;
         return;
     }
@@ -378,6 +389,8 @@ void screen_fx_tick(void) {
 static bool can_start(void) { return true; }
 
 #else
+
+void screen_fx_overlay(uint8_t disp_idx) { (void)disp_idx; }
 
 void screen_fx_tick(void) {
     screen_fx_req_t r;

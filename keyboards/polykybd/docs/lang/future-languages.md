@@ -49,8 +49,9 @@ Adding a language therefore = three things:
   `cn(tib)` `bt` `mv`, with all four legends of every key that differs (`linux()` in the
   generator). Where xkb types the same character as Windows, the tuned Windows cell is
   kept, including a dropped legend. gd-GB and the Sami layouts get small blocks
-  (`LINUX_LATIN`). The da-DK column has Ø on the ; key and Æ on the ' key (the Norwegian
-  order); Windows and xkb Danish have æ then ø, and kl-GL follows them.
+  (`LINUX_LATIN`).
+- da-DK had Ø on the ; key and Æ on the ' key (the Norwegian order). Windows and xkb
+  Danish have æ then ø; the column is fixed in this batch, and kl-GL follows it.
 
 ## 2026-12 tier 3a batch: kn-IN ml-IN or-IN si-LK — IMPLEMENTED
 

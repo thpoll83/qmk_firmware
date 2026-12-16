@@ -111,11 +111,12 @@ ug-CN:
 kn-IN:
   linux:
     # The host selects xkb in(kan). It types visarga ಃ on the base of - and @ on
-    # Shift+/, and has no candrabindu on Shift+X and no AltGr marks on = W S, which
-    # the Windows layout has (xkeyboard-config 2.41).
+    # Shift+/, and has no candrabindu on Shift+X, no | on Shift+. and no AltGr marks
+    # on = W S, which the Windows layout has (xkeyboard-config 2.41).
     KC_MINUS: {base: "KNDA_DC_0C83", shift: "", caps: "KNDA_DC_0C83"}
     KC_SLASH: {shift: "@"}
     KC_X: {shift: ""}
+    KC_DOT: {shift: ""}
     KC_EQUAL: {altgr: ""}
     KC_W: {altgr: ""}
     KC_S: {altgr: ""}

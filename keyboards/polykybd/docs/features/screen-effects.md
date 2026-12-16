@@ -15,7 +15,7 @@ sprites and the motion in one report; snow, rain and stars are host presets
 
 | Field | Range | Meaning |
 |---|---|---|
-| `count` | 1..24 | particles per half |
+| `count` | 1..48 | particles per half |
 | `n_sprites`, `sprites` | 1..4 sprites of 8x8 px | 1 bit per pixel, row by row, bit 7 is the left pixel; each particle picks one at random |
 | `vx`, `vy` | -32..32 | quarter pixels per frame; positive `vy` is down (burst: `vx` is the speed, > 0, and `vy` a constant drift) |
 | `jitter` | 0..16 | quarter pixels added at random to each particle's speed, per axis, away from 0 |
@@ -23,7 +23,7 @@ sprites and the motion in one report; snow, rain and stars are host presets
 | `spawn` | top, bottom, left, right, anywhere, burst | where a particle enters; an edge needs a speed onto the board (a top spawn may use gravity instead) |
 | `gravity` | 0..4 | quarter pixels per frame added to every particle's `vy` each frame; a bottom spawn with gravity starts 8 px below the board and needs `vy`² ≥ 384 × `gravity` (a rise of 48 px) |
 | `life` | 0..255 frames | a particle respawns after this many frames; 0 = when it leaves the board |
-| `flags` | bit 0 halo | a black ring around each sprite pixel, so it shows over a legend |
+| `flags` | bit 0 halo, bit 1 per key | halo: a black ring around each sprite pixel, so it shows over a legend; per key: see below |
 | `frame_ms` | 100..1000 | time between frames |
 | `secs` | 1..300 | the run ends by itself after this |
 
@@ -37,11 +37,20 @@ required: a spark whose life is over, or that leaves the board, is hidden until 
 spark of the burst is over, and then a new burst starts at a new point. With gravity the
 sparks fall in arcs. Each half runs its own bursts.
 
+A **per-key** effect (flags bit 1, needs `spawn = anywhere`) shows every particle on
+every key: `count` particles give `count` sprites per key, for a snowstorm. The
+particles move in one key cell, the 72x40 panel plus 4 px on each side, and wrap around
+inside it. Each key shifts every particle by its own fixed offset, computed from the key
+and particle numbers, so neighbouring keys do not show the same picture. Positions are
+key pixels, so on a rotated thumb key the motion follows the keycap. A sprite does not
+cross from one key into the next. `life` places a particle anew in the cell.
+
 ## Drawing
 
 - Each half keeps its particles in board quarter pixels (the `startup_anim` geometry,
   where a key's display spans `cx-36..cx+35`, `cy-20..cy+19`; thumb keys are rotated).
-  A particle in a gap between keys is not drawn. Sprites are not rotated. A key a
+  A particle in a gap between keys is not drawn. In per-key mode every visible key is
+  redrawn each frame. Sprites are not rotated. A key a
   tutorial or spotlight hides shows no sprite.
 - A frame redraws only the keys a particle was on or is on now: the key's own legend
   (`poly_key_repaint_begin()`, which also draws a physical key's own image, v40), then
@@ -71,6 +80,8 @@ again. A half that reboots during a run shows no effect for the rest of that run
 
 ## RAM
 
-333 bytes per half in `screen_fx.o` (measured on split72): 24 particles of 8 bytes, the
+525 bytes per half in `screen_fx.o` (measured on split72): 48 particles of 8 bytes (384), the
 running request and the pending request (52 bytes each), and the masks and timers. The
-whole image grows by 352 bytes of RAM; the rest is the new split transaction.
+first version, with 24 particles, grew the whole image by 352 bytes of RAM, which
+includes the new split transaction; 48 particles add 192 more. Per-key mode uses no RAM:
+each key's offsets are computed when drawn.

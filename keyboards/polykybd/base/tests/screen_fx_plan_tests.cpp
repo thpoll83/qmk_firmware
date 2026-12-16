@@ -85,13 +85,13 @@ TEST(ScreenFxPlan, RefusesAShortStartAndUnknownOps) {
 TEST(ScreenFxPlan, LimitsAtTheirBoundaries) {
     struct Case { int idx; uint8_t ok, bad; };
     const Case cases[] = {
-        {3, 24, 25}, {3, 1, 0},                 // count
+        {3, 48, 49}, {3, 1, 0},                 // count
         {4, 4, 5}, {4, 1, 0},                   // sprites
         {6, 32, 33},                            // vy
         {7, 16, 17},                            // jitter
         {8, 4, 5},                              // drift
         {9, 4, 3}, {9, 64, 65},                 // period, with drift on
-        {12, 1, 2},                             // flags
+        {12, 1, 4}, {12, 1, 0x81},              // flags (2 = per key, its own test)
         {13, 4, 5},                             // gravity
         {14, 1, 0},                             // secs low byte (high byte 0)
         {16, 100, 99},                          // frame_ms low byte (high byte 0)
@@ -113,6 +113,36 @@ TEST(ScreenFxPlan, LimitsAtTheirBoundaries) {
     auto fast = snow();
     fast[5] = (uint8_t)-33;
     EXPECT_FALSE(parse(fast));
+}
+
+TEST(ScreenFxPlan, PerKeyNeedsSpawnAnywhere) {
+    auto d = snow();
+    d[12] = SCREEN_FX_FLAG_PER_KEY;
+    EXPECT_FALSE(parse(d));   // top: there is no board edge to enter from
+    d[10] = SCREEN_FX_SPAWN_ANYWHERE;
+    screen_fx_req_t r;
+    ASSERT_TRUE(parse(d, &r));
+    EXPECT_EQ(r.flags, SCREEN_FX_FLAG_PER_KEY);
+    d[12] = SCREEN_FX_FLAG_PER_KEY | SCREEN_FX_FLAG_HALO;
+    EXPECT_TRUE(parse(d));
+    // Each of these is valid without the flag, and refused with it.
+    struct Spawn { uint8_t spawn; int8_t vx, vy; uint8_t life; };
+    const Spawn spawns[] = {
+        {SCREEN_FX_SPAWN_TOP, 0, 8, 0},    {SCREEN_FX_SPAWN_BOTTOM, 0, -8, 0},
+        {SCREEN_FX_SPAWN_LEFT, 8, 0, 0},   {SCREEN_FX_SPAWN_RIGHT, -8, 0, 0},
+        {SCREEN_FX_SPAWN_BURST, 8, 0, 20},
+    };
+    for (const auto &c : spawns) {
+        auto e = snow();
+        e[10] = c.spawn;
+        e[5]  = (uint8_t)c.vx;
+        e[6]  = (uint8_t)c.vy;
+        e[11] = c.life;
+        e[12] = 0;
+        EXPECT_TRUE(parse(e)) << "spawn " << int(c.spawn);
+        e[12] = SCREEN_FX_FLAG_PER_KEY;
+        EXPECT_FALSE(parse(e)) << "spawn " << int(c.spawn);
+    }
 }
 
 TEST(ScreenFxPlan, PeriodIsFreeWithoutDrift) {

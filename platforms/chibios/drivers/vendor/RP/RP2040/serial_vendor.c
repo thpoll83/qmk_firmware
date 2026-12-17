@@ -5,6 +5,7 @@
 #include "serial_protocol.h"
 #include "hardware/pio.h"
 #include "hardware/clocks.h"
+#include "pico/platform.h"
 #include "wait.h"
 #include "debug.h"
 
@@ -344,11 +345,18 @@ inline bool serial_transport_send(const uint8_t* source, const size_t size) {
 // check sets the flag and wakes the thread at once. The flag is raised a few
 // cycles before the DMA has stored the character; a wake that still finds the
 // ring empty while the FIFO holds data loops instead of sleeping again.
+// A character the DMA has already read from the FIFO but not yet written to the
+// ring is visible in neither place, and its flag may be the one just cleared.
+// The wait of RX_DMA_SETTLE_CYCLES before the check lets such a write finish: a
+// single DMA read-to-write takes a few bus cycles, and one character takes
+// clk_sys / SERIAL_USART_SPEED * 10 cycles (about 1000 at 1843200 baud).
+#    define RX_DMA_SETTLE_CYCLES 64U
 static inline msg_t sync_rx_dma(sysinterval_t timeout) {
     msg_t msg = MSG_OK;
     osalSysLock();
     while (rx_available() == 0U) {
         pio_interrupt_clear(pio, 1UL);
+        busy_wait_at_least_cycles(RX_DMA_SETTLE_CYCLES);
         if (rx_available() != 0U || !pio_sm_is_rx_fifo_empty(pio, rx_state_machine)) {
             continue;
         }

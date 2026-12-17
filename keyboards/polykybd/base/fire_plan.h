@@ -14,7 +14,8 @@
 // the bottom row; every other row takes the heat of the row below it (one row per
 // step, so the flames rise), spread a little sideways, minus a random cooling. With
 // the cooling in fire_plan.c it is a low fire: the thumb row burns, the bottom letter
-// row glows now and then, and the rows above stay dark except for a rare spark.
+// row glows now and then, and the rows above stay dark except for a spark that rises
+// from the flames now and then.
 #pragma once
 #include <stdint.h>
 
@@ -23,7 +24,10 @@
 
 typedef struct {
     uint8_t  heat[FIRE_ROWS][FIRE_COLS];
-    uint32_t rng;   // xorshift32 state, never 0
+    uint8_t  spark_col, spark_row;   // the one rising spark's cell
+    uint8_t  spark_heat;             // 0: no spark flies
+    uint8_t  spark_tick;             // steps since it last rose
+    uint32_t rng;                    // xorshift32 state, never 0
 } fire_state_t;
 
 // Clears the grid and seeds the random numbers (a seed of 0 is replaced).
@@ -32,7 +36,7 @@ void fire_init(fire_state_t *s, uint32_t seed);
 // One step: new heat at the bottom, every other row rises and cools.
 void fire_step(fire_state_t *s);
 
-// The heat under an LED at (x, y) in g_led_config coordinates. y_max is the largest y
+// The heat under an LED at (x, y) in g_led_config coordinates, the spark's included. y_max is the largest y
 // of the variant's LEDs (split72 127, split42 60), so both boards burn on the same rows.
 uint8_t fire_heat_at(const fire_state_t *s, uint8_t x, uint8_t y, uint8_t y_max);
 

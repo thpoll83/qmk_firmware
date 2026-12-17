@@ -7,16 +7,23 @@
 // Cooling per row and step: FIRE_COOL_BASE plus 0..FIRE_COOL_RAND-1. About 76 on
 // average, so a low fire: heat from the bottom row (140..239) dies out after 2 to 3
 // rows. The thumb row burns, the bottom letter row glows now and then, the rows above
-// stay dark but for a spark.
+// stay dark but for a rising spark.
 #define FIRE_COOL_BASE 56
 #define FIRE_COOL_RAND 40
 // New heat in the bottom row: FIRE_SRC_MIN plus 0..FIRE_SRC_RAND-1, averaged with the
 // old value so a column flickers without jumping from dark to full.
 #define FIRE_SRC_MIN  140
 #define FIRE_SRC_RAND 100
-// One step in FIRE_SPARK_ODDS throws a spark: one cell of the middle rows gets this heat.
-#define FIRE_SPARK_ODDS 48
-#define FIRE_SPARK_HEAT 170
+// A spark: while none flies, one step in FIRE_SPARK_ODDS throws one from the top of the
+// flames (grid row FIRE_SPARK_ROW) with FIRE_SPARK_HEAT. It rises one row every
+// FIRE_SPARK_STEPS steps, drifts one column sideways on a quarter of those moves each way,
+// and loses FIRE_SPARK_COOL per row, so it fades from orange to red as it climbs and is
+// gone after the top row. It is not written into the grid; fire_heat_at() shows it.
+#define FIRE_SPARK_ODDS  64
+#define FIRE_SPARK_ROW   (FIRE_ROWS - 3)
+#define FIRE_SPARK_HEAT  210
+#define FIRE_SPARK_STEPS 3
+#define FIRE_SPARK_COOL  22
 
 static uint32_t fire_rand(fire_state_t *s) {
     uint32_t x = s->rng;
@@ -29,6 +36,7 @@ static uint32_t fire_rand(fire_state_t *s) {
 
 void fire_init(fire_state_t *s, uint32_t seed) {
     memset(s->heat, 0, sizeof(s->heat));
+    s->spark_col = s->spark_row = s->spark_heat = s->spark_tick = 0;
     s->rng = seed ? seed : 0x2545F491u;
 }
 
@@ -50,11 +58,24 @@ void fire_step(fire_state_t *s) {
         uint16_t fresh = FIRE_SRC_MIN + (uint16_t)(fire_rand(s) % FIRE_SRC_RAND);
         src[c] = (uint8_t)((src[c] + fresh) / 2u);
     }
-    if (fire_rand(s) % FIRE_SPARK_ODDS == 0) {
-        uint32_t x = fire_rand(s);
-        uint8_t  r = (uint8_t)(2 + x % 3);                  // rows 2..4
-        uint8_t  c = (uint8_t)((x >> 8) % FIRE_COLS);
-        if (s->heat[r][c] < FIRE_SPARK_HEAT) s->heat[r][c] = FIRE_SPARK_HEAT;
+    if (s->spark_heat) {
+        if (++s->spark_tick >= FIRE_SPARK_STEPS) {
+            s->spark_tick = 0;
+            if (s->spark_row == 0 || s->spark_heat <= FIRE_SPARK_COOL) {
+                s->spark_heat = 0;   // out of the top, or burnt out
+            } else {
+                uint32_t d = fire_rand(s) % 4u;
+                if (d == 0 && s->spark_col > 0) s->spark_col--;
+                if (d == 1 && s->spark_col + 1 < FIRE_COLS) s->spark_col++;
+                s->spark_row--;
+                s->spark_heat -= FIRE_SPARK_COOL;
+            }
+        }
+    } else if (fire_rand(s) % FIRE_SPARK_ODDS == 0) {
+        s->spark_col  = (uint8_t)((fire_rand(s) >> 8) % FIRE_COLS);
+        s->spark_row  = FIRE_SPARK_ROW;
+        s->spark_heat = FIRE_SPARK_HEAT;
+        s->spark_tick = 0;
     }
 }
 
@@ -64,7 +85,9 @@ uint8_t fire_heat_at(const fire_state_t *s, uint8_t x, uint8_t y, uint8_t y_max)
     if (y_max == 0) y_max = 1;
     uint8_t r = (uint8_t)(((uint16_t)y * FIRE_ROWS) / ((uint16_t)y_max + 1u));
     if (r >= FIRE_ROWS) r = FIRE_ROWS - 1;
-    return s->heat[r][c];
+    uint8_t h = s->heat[r][c];
+    if (s->spark_heat && s->spark_row == r && s->spark_col == c && s->spark_heat > h) h = s->spark_heat;
+    return h;
 }
 
 void fire_color(uint8_t heat, uint8_t val, uint8_t *r, uint8_t *g, uint8_t *b) {

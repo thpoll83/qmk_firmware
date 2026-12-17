@@ -2,7 +2,7 @@
 
 A custom RGB matrix effect: a low fire. The backlight under the thumb keys burns red,
 orange and yellow, the bottom letter row glows now and then, and the rows above stay dark
-except for a rare spark.
+except for a spark that rises from the flames now and then.
 
 - Model: `base/fire_plan.c` (pure, `make test:polykybd_fire_plan`).
 - Effect: `FIREPLACE` in `rgb_matrix_kb.inc`, enabled by `RGB_MATRIX_CUSTOM_KB = yes` in
@@ -37,7 +37,11 @@ bottom grid row is the bottom of the board.
    out after 2 to 3 rows.
 3. The bottom row gets new heat of 140..239 each step, averaged with its old value, so a
    column flickers without jumping from dark to full.
-4. One step in 48 puts a spark of heat 170 into one cell of grid rows 2..4.
+4. One spark flies at a time. While none does, one step in 64 throws one from the top of
+   the flames (grid row 5) with heat 210. It rises one row every 3 steps, drifts one
+   column left or right on a quarter of those moves each, and loses 22 heat per row, so it
+   fades from orange to red and is gone after the top row. It is not written into the grid:
+   an LED shows the spark's heat when the spark is in its cell and hotter than the cell.
 
 Each LED shows the cell under its `g_led_config` point. The rows scale by the largest y of
 the variant's LEDs (split72 127, split42 60), so both boards burn on the same key rows.
@@ -51,5 +55,5 @@ steps at once, so the first frame already burns.
 
 ## RAM
 
-137 bytes per half (the 128-byte grid, the random state, the step timer and the y
+141 bytes per half (the 128-byte grid, the spark, the random state, the step timer and the y
 scale), measured on split72.

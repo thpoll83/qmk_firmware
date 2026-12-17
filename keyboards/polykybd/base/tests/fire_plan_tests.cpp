@@ -47,6 +47,7 @@ TEST(FirePlan, InitClearsTheGridAndNeverSeedsZero) {
     memset(&s, 0xAB, sizeof(s));
     fire_init(&s, 0);
     EXPECT_NE(s.rng, 0u);
+    EXPECT_EQ(s.spark_heat, 0);
     for (int r = 0; r < FIRE_ROWS; r++)
         for (int c = 0; c < FIRE_COLS; c++) EXPECT_EQ(s.heat[r][c], 0) << r << "," << c;
 }
@@ -77,7 +78,7 @@ TEST(FirePlan, HeatFallsOffTowardsTheTop) {
     EXPECT_GT(mean[FIRE_ROWS - 1], 150.0);
     EXPECT_GT(mean[FIRE_ROWS - 3], 10.0);   // the flames lick one row higher now and then
     EXPECT_LT(mean[FIRE_ROWS - 3], 50.0);
-    for (int r = 0; r < FIRE_ROWS - 3; r++) EXPECT_LT(mean[r], 2.0) << "row " << r;   // dark but for sparks
+    for (int r = 0; r < FIRE_ROWS - 3; r++) EXPECT_LT(mean[r], 2.0) << "row " << r;   // dark (sparks are not in the grid)
 }
 
 TEST(FirePlan, Split72BurnsLowOnTheThumbRow) {
@@ -92,6 +93,39 @@ TEST(FirePlan, Split72BurnsLowOnTheThumbRow) {
     EXPECT_LT(home, 2.0);       // the rows above stay dark but for sparks
     EXPECT_LT(r2, 2.0);
     EXPECT_LT(top, 2.0);
+}
+
+TEST(FirePlan, ASparkRisesNowAndThenAndFadesOut) {
+    fire_state_t s = Burning(21, 30);
+    int  sparks = 0, reached_top_rows = 0, steps = 6000;
+    int  last_row = -1, last_heat = 0;
+    bool flying = false;
+    for (int i = 0; i < steps; i++) {
+        fire_step(&s);
+        if (!s.spark_heat) {
+            flying = false;
+            continue;
+        }
+        if (!flying) {   // a new spark leaves the top of the flames, hot
+            flying = true;
+            sparks++;
+            EXPECT_EQ(s.spark_row, FIRE_ROWS - 3);
+            EXPECT_GE(s.spark_heat, 200);
+        } else {         // it only ever rises and cools, and drifts at most one column a move
+            EXPECT_LE(s.spark_row, last_row);
+            EXPECT_LE(s.spark_heat, last_heat);
+            EXPECT_EQ(last_row - s.spark_row, (last_heat - s.spark_heat) / 22);
+        }
+        if (s.spark_row <= 1) reached_top_rows = 1;
+        // fire_heat_at shows it at its cell: column c spans x 14c..14c+13, row r y 16r..16r+15
+        EXPECT_GE(fire_heat_at(&s, (uint8_t)(s.spark_col * 14 + 7), (uint8_t)(s.spark_row * 16 + 8), 127), s.spark_heat);
+        last_row  = s.spark_row;
+        last_heat = s.spark_heat;
+    }
+    // about one spark every 64 steps plus its 15-step flight: 6000 steps give 60..90
+    EXPECT_GT(sparks, 40);
+    EXPECT_LT(sparks, 110);
+    EXPECT_TRUE(reached_top_rows);
 }
 
 TEST(FirePlan, HeatAtMapsBothVariantsOntoTheSameRows) {

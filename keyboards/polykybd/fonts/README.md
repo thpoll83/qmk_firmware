@@ -405,9 +405,10 @@ render: `polykybd-claude/docs/display-artwork.md`.
 | `ICON_OS_XFCE` (U+10004A) | the X and the mouse of the official Xfce logo SVG, recombined at 48x40 | LGPL ("Copying of the Xfce logo is subject to the LGPL", xfce.org/download, Artwork) |
 | `ICON_OS_CINNAMON` (U+10004B) | the Cinnamon logo, `cinnamon-symbolic.svg`, at 34x34 | LGPL-2.1 or later (Wikimedia Commons, File:Cinnamon-logo.svg) |
 | `ICON_OS_MATE` (U+10004C) | the MATE symbol, `start-here-symbolic.svg` of mate-icon-theme, at 28x28 | public domain (Wikimedia Commons, File:Mate-logo.svg); the MATE website is CC BY-SA 3.0 |
-| `ICON_OS_COSMIC` (U+10004D) | the word COSMIC set in Inter ExtraBold, 11 px tall. Not the COSMIC wordmark | Inter: SIL Open Font License 1.1 |
+| `ICON_OS_COSMIC` (U+10004D) | the COSMIC™ logo in one color, at 71x9 (the orange bar is white, the ™ is left out) | System76 gave written permission for this monochrome version (December 2026). The other rules of the [COSMIC trademark policy](https://github.com/pop-os/cosmic-epoch/blob/master/TRADEMARK.md) still apply |
 
 A logo is a trademark as well: the icon only says which desktop the computer runs, and
-must not suggest that the desktop project endorses PolyKybd. COSMIC's trademark rules
-forbid modified logos without System76's written permission and allow naming the desktop,
-so the COSMIC key shows the name in a plain font, not the logo.
+must not suggest that the desktop project endorses PolyKybd. PolyKybd is not affiliated
+with, or endorsed by, the GNOME Foundation, System76 or the other desktop projects.
+COSMIC™ is a trademark of System76. Do not change `ICON_OS_COSMIC` beyond the version
+System76 approved: a new drawing needs their permission again.

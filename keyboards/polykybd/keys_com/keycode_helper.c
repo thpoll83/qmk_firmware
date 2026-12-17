@@ -24,7 +24,7 @@ static inline const uint32_t* kc_os_gui_icon(void) {
         case POLY_OS_LINUX_KDE:   return ICON_OS_KDE;      // KDE/Plasma logo
         case POLY_OS_LINUX_XFCE:  return ICON_OS_XFCE;     // the X with the mouse
         case POLY_OS_LINUX_CINNAMON: return ICON_OS_CINNAMON; // ring around two peaks
-        case POLY_OS_LINUX_COSMIC:   return ICON_OS_COSMIC;   // the word, not the wordmark
+        case POLY_OS_LINUX_COSMIC:   return ICON_OS_COSMIC;   // the logo in one color, with permission
         case POLY_OS_LINUX_MATE:     return ICON_OS_MATE;     // triangle in two rings
         case POLY_OS_ANDROID: return ICON_OS_ANDROID;
         default:              return DINGBAT_BLACK_DIA_X;

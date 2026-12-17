@@ -55,8 +55,8 @@ Legends and fonts:
 
 Emoji, icons and font packs:
 
-- `fontpack.c` / `fontpack.h`: the "PlyF" font-pack format (position-independent, byte
-  offsets from the pack base) and its loader (`fontpack_load_at`, `fontpack_assemble`,
+- `fontpack.c` / `fontpack.h`: the "PlyF" font-pack format (ABI 3: each bundle is built
+  for its flash slot, and its font records are GFXfonts used in place) and its loader (`fontpack_load_at`, `fontpack_assemble`,
   `fontpack_bundle_version`, `fontpack_reload`). The resident fonts stay in the firmware.
 - `icon_lib.c` / `icon_lib.h`: the "PlyI" overlay icon library (HID cmd 42). Uses the PlyF
   byte layout with magic "PlyI" and row-major bitmaps (`iconlib_load_at`, `iconlib_blit`,

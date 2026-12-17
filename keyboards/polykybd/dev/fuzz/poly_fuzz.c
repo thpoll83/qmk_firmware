@@ -29,18 +29,18 @@
 #include "base/ai_events.h"
 #include "base/combo_store.h"
 #include "base/map_codec.h"
-#include "features/anim/key_attention.h"   // KEY_ATTN_PERIOD_MIN/MAX
-#include "lib/drivers/disp_array.h"   // SCREEN_WIDTH, SCREEN_HEIGHT
+#include "features/anim/key_attention.h" // KEY_ATTN_PERIOD_MIN/MAX
+#include "lib/drivers/disp_array.h"      // SCREEN_WIDTH, SCREEN_HEIGHT
 #include "polymod_prc.h"
 #include "prc_table_v1.h"
 #include "polymod_crc32.h"
 
-#define OVERLAY_ROW_BYTES (SCREEN_WIDTH * SCREEN_HEIGHT / 8)   // 360
-#define OVERLAY_ROW_BITS  (SCREEN_WIDTH * SCREEN_HEIGHT)       // 2880
-#define ROI_HEADER_BYTES  5
+#define OVERLAY_ROW_BYTES (SCREEN_WIDTH * SCREEN_HEIGHT / 8) // 360
+#define OVERLAY_ROW_BITS (SCREEN_WIDTH * SCREEN_HEIGHT)      // 2880
+#define ROI_HEADER_BYTES 5
 // One upload has at most this many reports. A full uncompressed 72x40 frame is
 // 47 reports; a compressed one can need more.
-#define ROI_MAX_REPORTS   128
+#define ROI_MAX_REPORTS 128
 
 // Abort on allocation failure, so it never reaches a parser as a NULL pointer.
 static void *xmalloc(size_t size) {
@@ -80,14 +80,14 @@ int poly_fuzz_overlay_roi(const uint8_t *data, size_t size) {
     const roi_update_data_t roi = get_fragment_context()->roi;
 
     // 1: the clamp leaves a box inside the keycap, with x <= xx and y <= yy.
-    if (roi.x >= SCREEN_WIDTH || roi.y >= SCREEN_HEIGHT || roi.xx > SCREEN_WIDTH || roi.yy > SCREEN_HEIGHT ||
-        roi.x > roi.xx || roi.y > roi.yy) {
+    if (roi.x >= SCREEN_WIDTH || roi.y >= SCREEN_HEIGHT || roi.xx > SCREEN_WIDTH || roi.yy > SCREEN_HEIGHT || roi.x > roi.xx || roi.y > roi.yy) {
         return 1;
     }
 
     uint8_t *row  = (uint8_t *)xmalloc(OVERLAY_ROW_BYTES);
     uint8_t *orig = (uint8_t *)xmalloc(OVERLAY_ROW_BYTES);
-    for (int i = 0; i < OVERLAY_ROW_BYTES; ++i) orig[i] = (uint8_t)(0xA5u ^ (uint8_t)i);
+    for (int i = 0; i < OVERLAY_ROW_BYTES; ++i)
+        orig[i] = (uint8_t)(0xA5u ^ (uint8_t)i);
     memcpy(row, orig, OVERLAY_ROW_BYTES);
 
     int      rc        = POLY_FUZZ_OK;
@@ -110,14 +110,14 @@ int poly_fuzz_overlay_roi(const uint8_t *data, size_t size) {
             rc = 2;
             break;
         }
-        if (bit_index >= OVERLAY_ROW_BITS) break;   // the image is complete
+        if (bit_index >= OVERLAY_ROW_BITS) break; // the image is complete
     }
 
     // 3: no pixel outside the ROI box changed.
     if (rc == POLY_FUZZ_OK) {
         for (uint32_t i = 0; i < OVERLAY_ROW_BITS; ++i) {
             uint32_t x = i % SCREEN_WIDTH, y = i / SCREEN_WIDTH;
-            bool inside = x >= roi.x && x < roi.xx && y >= roi.y && y < roi.yy;
+            bool     inside = x >= roi.x && x < roi.xx && y >= roi.y && y < roi.yy;
             if (!inside && bit_at(row, i) != bit_at(orig, i)) {
                 rc = 3;
                 break;
@@ -135,17 +135,16 @@ int poly_fuzz_overlay_roi(const uint8_t *data, size_t size) {
 // receive_prc_overlay_report gets). The loop is the one in fill_overlay.c.
 int poly_fuzz_prc_report(const uint8_t *data, size_t size) {
     if (size > ROI_MAX) size = ROI_MAX;
-    uint8_t *report = dup_exact(data, size);
-    uint8_t *frame  = (uint8_t *)xmalloc(PRC_FRAME_BYTES);
-    int      rc     = POLY_FUZZ_OK;
-    uint8_t  avail  = (uint8_t)size;
-    uint8_t  pos    = 0;
+    uint8_t     *report = dup_exact(data, size);
+    uint8_t     *frame  = (uint8_t *)xmalloc(PRC_FRAME_BYTES);
+    int          rc     = POLY_FUZZ_OK;
+    uint8_t      avail  = (uint8_t)size;
+    uint8_t      pos    = 0;
     prc_record_t r;
-    uint8_t  n;
+    uint8_t      n;
     while (pos <= avail && (n = prc_parse_record(report + pos, (uint8_t)(avail - pos), &r)) != 0) {
         // 1: the record lies inside the report, and its box inside the frame.
-        if (n > avail - pos || n != PRC_RECORD_HDR + r.len || r.payload != report + pos + PRC_RECORD_HDR ||
-            r.height == 0 || r.width == 0 || r.top + r.height > PRC_FRAME_H || r.left + r.width > PRC_FRAME_W) {
+        if (n > avail - pos || n != PRC_RECORD_HDR + r.len || r.payload != report + pos + PRC_RECORD_HDR || r.height == 0 || r.width == 0 || r.top + r.height > PRC_FRAME_H || r.left + r.width > PRC_FRAME_W) {
             rc = 1;
             break;
         }
@@ -176,8 +175,7 @@ static uint32_t fix_bundle_crc(uint8_t *b, size_t size) {
 }
 
 static bool font_eq(const GFXfont *a, const GFXfont *b) {
-    return a->bitmap == b->bitmap && a->glyph == b->glyph && a->first == b->first && a->last == b->last &&
-           a->yAdvance == b->yAdvance;
+    return a->bitmap == b->bitmap && a->glyph == b->glyph && a->first == b->first && a->last == b->last && a->yAdvance == b->yAdvance;
 }
 
 // Input: a PlyF image. fontpack_load_at() has no slot cap (the boot loader passes
@@ -192,9 +190,9 @@ int poly_fuzz_fontpack(const uint8_t *data, size_t size) {
         free(b);
         return POLY_FUZZ_OK;
     }
-    static const GFXfont resident_font = {0};
-    static const GFXfont *const resident[2] = {&resident_font, &resident_font};
-    const uint8_t n_res = (uint8_t)(sizeof resident / sizeof resident[0]);
+    static const GFXfont        resident_font = {0};
+    static const GFXfont *const resident[2]   = {&resident_font, &resident_font};
+    const uint8_t               n_res         = (uint8_t)(sizeof resident / sizeof resident[0]);
 
     if (fontpack_load_at(b)) {
         fontpack_assemble(resident, n_res);
@@ -203,7 +201,7 @@ int poly_fuzz_fontpack(const uint8_t *data, size_t size) {
         const uint8_t            n   = fontpack_font_count();
         // The table holds FONTPACK_MAX_FONTS entries: pack fonts past it are
         // dropped, the first `m` in global order are kept.
-        const uint8_t            m   = n > FONTPACK_MAX_FONTS - n_res ? FONTPACK_MAX_FONTS - n_res : n;
+        const uint8_t m = n > FONTPACK_MAX_FONTS - n_res ? FONTPACK_MAX_FONTS - n_res : n;
         // 1: every pack font that fits is in the table, after the resident fonts.
         if (n != h->font_count || g_all_font_count != n_res + m) {
             rc = 1;
@@ -215,8 +213,7 @@ int poly_fuzz_fontpack(const uint8_t *data, size_t size) {
             uint64_t       len = ((uint64_t)f->last - f->first + 1u) * sizeof(GFXglyph);
             // (An array may overlap the header or the table: that is garbage
             // glyphs, but no read outside the image.)
-            if (g0 < b || (uint64_t)(g0 - b) + len > total ||
-                f->bitmap < b || f->bitmap >= b + total) {
+            if (g0 < b || (uint64_t)(g0 - b) + len > total || f->bitmap < b || f->bitmap >= b + total) {
                 rc = 2;
             }
         }
@@ -225,8 +222,9 @@ int poly_fuzz_fontpack(const uint8_t *data, size_t size) {
         // compared by content, so two equal records may be in either order.
         if (rc == POLY_FUZZ_OK) {
             uint8_t order[256];
-            for (uint8_t i = 0; i < n; ++i) order[i] = i;
-            for (int i = 1; i < n; ++i) {   // stable insertion sort, int indices
+            for (uint8_t i = 0; i < n; ++i)
+                order[i] = i;
+            for (int i = 1; i < n; ++i) { // stable insertion sort, int indices
                 uint8_t v = order[i];
                 int     j = i - 1;
                 while (j >= 0 && tbl[order[j]].reserved > tbl[v].reserved) {
@@ -236,13 +234,13 @@ int poly_fuzz_fontpack(const uint8_t *data, size_t size) {
                 order[j + 1] = v;
             }
             for (uint8_t i = 0; i < m; ++i) {
-                const fontpack_font_t *t = &tbl[order[i]];
-                GFXfont want = {
-                    .bitmap   = b + t->bitmap_off,
-                    .glyph    = (GFXglyph *)(void *)(b + t->glyph_off),
-                    .first    = t->first,
-                    .last     = t->last,
-                    .yAdvance = (int8_t)t->yAdvance,
+                const fontpack_font_t *t    = &tbl[order[i]];
+                GFXfont                want = {
+                                   .bitmap   = b + (t->bitmap_addr - h->load_addr),
+                                   .glyph    = (GFXglyph *)(void *)(b + (t->glyph_addr - h->load_addr)),
+                                   .first    = t->first,
+                                   .last     = t->last,
+                                   .yAdvance = (int8_t)t->yAdvance,
                 };
                 if (!font_eq(g_all_fonts[2 + i], &want)) {
                     rc = 3;
@@ -275,8 +273,8 @@ int poly_fuzz_iconlib(const uint8_t *data, size_t size) {
     size_t   bsize = size - 2u - n;
     uint8_t *b     = dup_exact(data + 2 + n, bsize);
     (void)fix_bundle_crc(b, bsize);
-    int      rc    = POLY_FUZZ_OK;
-    uint16_t ver   = 0;
+    int      rc  = POLY_FUZZ_OK;
+    uint16_t ver = 0;
 
     if (iconlib_load_at(b, (uint32_t)bsize, &ver)) {
         uint8_t *frame = (uint8_t *)xmalloc(ICONLIB_FRAME_BYTES);
@@ -287,11 +285,11 @@ int poly_fuzz_iconlib(const uint8_t *data, size_t size) {
             (void)iconlib_blit(id, frame);
         }
         free(frame);
-        for (int i = 0; i < ICON_FUZZ_SLOTS; ++i) s_icon_slots[i] = (uint8_t *)xmalloc(ICONLIB_FRAME_BYTES);
+        for (int i = 0; i < ICON_FUZZ_SLOTS; ++i)
+            s_icon_slots[i] = (uint8_t *)xmalloc(ICONLIB_FRAME_BYTES);
         uint8_t bad = iconlib_fill_pairs(pairs, n, width, ICON_FUZZ_SLOTS, icon_slot_ptr);
         // 2: the result is "all applied" or the index of a pair in the list.
-        if (rc == POLY_FUZZ_OK && bad != ICONLIB_FILL_OK && width >= 8 && width <= 16 &&
-            bad >= ((uint16_t)n * 8u / width) / 2u) {
+        if (rc == POLY_FUZZ_OK && bad != ICONLIB_FILL_OK && width >= 8 && width <= 16 && bad >= ((uint16_t)n * 8u / width) / 2u) {
             rc = 2;
         }
         for (int i = 0; i < ICON_FUZZ_SLOTS; ++i) {
@@ -321,8 +319,8 @@ int poly_fuzz_emjdict(const uint8_t *data, size_t size) {
     size_t   bsize = size - 2u - n;
     uint8_t *b     = dup_exact(data + 2 + n, bsize);
     (void)fix_bundle_crc(b, bsize);
-    int      rc    = POLY_FUZZ_OK;
-    uint16_t ver   = 0;
+    int      rc  = POLY_FUZZ_OK;
+    uint16_t ver = 0;
 
     if (emjdict_load_at(b, (uint32_t)bsize, &ver)) {
         for (uint8_t i = 0; i < n; ++i) {
@@ -331,7 +329,7 @@ int poly_fuzz_emjdict(const uint8_t *data, size_t size) {
             if (maps && emjdict_letter_code(query[i]) == EMJDICT_CODE_UNKNOWN) rc = 1;
         }
         uint32_t out[8];
-        bool     typo = false;
+        bool     typo  = false;
         uint16_t total = emjdict_search(query, n, skip, out, 8, &typo);
         // 2: no more results than the dictionary has codepoints.
         if (rc == POLY_FUZZ_OK && total > emjdict_cp_count()) rc = 2;
@@ -350,8 +348,8 @@ typedef struct {
     uint8_t rows, cols, layers;
 } poly_fuzz_geom_t;
 static const poly_fuzz_geom_t k_geoms[] = {
-    {10, 8, 13},   // split72
-    {8, 6, 13},    // split42
+    {10, 8, 13}, // split72
+    {8, 6, 13},  // split42
 };
 #define N_GEOMS (sizeof k_geoms / sizeof k_geoms[0])
 
@@ -380,8 +378,7 @@ int poly_fuzz_host_tut(const uint8_t *data, size_t size) {
     if (host_tut_parse_text(r, length, &t)) {
         const uint8_t n0 = t.len[0], n1 = t.len[1];
         // 1: both lines fit the buffer, and line 1 starts right after line 0.
-        if ((unsigned)n0 + n1 > HOST_TUT_TEXT_BYTES || host_tut_text_line(&t, 0) != t.buf ||
-            host_tut_text_line(&t, 1) != t.buf + n0) {
+        if ((unsigned)n0 + n1 > HOST_TUT_TEXT_BYTES || host_tut_text_line(&t, 0) != t.buf || host_tut_text_line(&t, 1) != t.buf + n0) {
             rc = 1;
         }
         // 2: every byte is printable ASCII and is the byte of the report.
@@ -395,11 +392,12 @@ int poly_fuzz_host_tut(const uint8_t *data, size_t size) {
         if (rc == POLY_FUZZ_OK && host_tut_text_empty(&t) != (n0 == 0u && n1 == 0u)) rc = 3;
         if (rc == POLY_FUZZ_OK) {
             host_tut_text_t u = t;
-            for (unsigned k = (unsigned)n0 + n1; k < HOST_TUT_TEXT_BYTES; ++k) u.buf[k] = (char)~u.buf[k];
+            for (unsigned k = (unsigned)n0 + n1; k < HOST_TUT_TEXT_BYTES; ++k)
+                u.buf[k] = (char)~u.buf[k];
             if (host_tut_state_crc(&t, true, NULL) != host_tut_state_crc(&u, true, NULL)) rc = 3;
         }
     } else if (memcmp(&t, &before, sizeof t) != 0) {
-        rc = 4;   // 4: a refused TEXT leaves the output alone
+        rc = 4; // 4: a refused TEXT leaves the output alone
     }
 
     for (unsigned gi = 0; rc == POLY_FUZZ_OK && gi < N_GEOMS; ++gi) {
@@ -407,15 +405,13 @@ int poly_fuzz_host_tut(const uint8_t *data, size_t size) {
 
         // SPOTLIGHT. `on` starts true here; a refused report is parsed again with it
         // false, so a write to *on before the refusal is caught whichever value it writes.
-        bool     on = true;
+        bool     on   = true;
         uint8_t *mask = (uint8_t *)xmalloc(HOST_TUT_MASK_BYTES);
         memset(mask, 0x5A, HOST_TUT_MASK_BYTES);
         if (host_tut_parse_spotlight(r, length, g.rows, g.cols, &on, mask)) {
             const unsigned bits = (unsigned)g.rows * g.cols;
             // 5: the mask is the report's, with no bit at or past rows * cols.
-            if (length < HOST_TUT_IDX_ARG + 1u + HOST_TUT_MASK_BYTES ||
-                memcmp(mask, r + HOST_TUT_IDX_ARG + 1u, HOST_TUT_MASK_BYTES) != 0 ||
-                on != ((r[HOST_TUT_IDX_ARG] & HOST_TUT_SPOT_FLAG_ON) != 0u)) {
+            if (length < HOST_TUT_IDX_ARG + 1u + HOST_TUT_MASK_BYTES || memcmp(mask, r + HOST_TUT_IDX_ARG + 1u, HOST_TUT_MASK_BYTES) != 0 || on != ((r[HOST_TUT_IDX_ARG] & HOST_TUT_SPOT_FLAG_ON) != 0u)) {
                 rc = 5;
             }
             for (unsigned b = bits; rc == POLY_FUZZ_OK && b < HOST_TUT_MASK_BYTES * 8u; ++b) {
@@ -449,17 +445,19 @@ int poly_fuzz_host_tut(const uint8_t *data, size_t size) {
         cbefore = c;
         if (host_tut_parse_arm(r, length, g.rows, g.cols, g.layers, &c)) {
             // 8: the count and every condition are in range and are the report's bytes.
-            if (c.count > HOST_TUT_MAX_CONDS || c.matched != 0u ||
-                HOST_TUT_IDX_ARG + 1u + 3u * c.count > length) {
+            if (c.count > HOST_TUT_MAX_CONDS || c.matched != 0u || HOST_TUT_IDX_ARG + 1u + 3u * c.count > length) {
                 rc = 8;
             }
             for (uint8_t i = 0; rc == POLY_FUZZ_OK && i < c.count; ++i) {
-                const host_tut_cond_t *k = &c.cond[i];
-                const uint8_t         *p = r + HOST_TUT_IDX_ARG + 1u + 3u * i;
-                bool ok = k->kind == p[0] && k->a == p[1] && k->b == p[2];
-                if (k->kind == HOST_TUT_COND_KEY) ok = ok && k->a < g.rows && k->b < g.cols;
-                else if (k->kind == HOST_TUT_COND_LAYER) ok = ok && k->a < g.layers && k->b == 0u;
-                else if (k->kind != HOST_TUT_COND_KEYCODE) ok = false;
+                const host_tut_cond_t *k  = &c.cond[i];
+                const uint8_t         *p  = r + HOST_TUT_IDX_ARG + 1u + 3u * i;
+                bool                   ok = k->kind == p[0] && k->a == p[1] && k->b == p[2];
+                if (k->kind == HOST_TUT_COND_KEY)
+                    ok = ok && k->a < g.rows && k->b < g.cols;
+                else if (k->kind == HOST_TUT_COND_LAYER)
+                    ok = ok && k->a < g.layers && k->b == 0u;
+                else if (k->kind != HOST_TUT_COND_KEYCODE)
+                    ok = false;
                 if (!ok) rc = 8;
             }
             // 9: matching marks exactly the conditions that exist. Every key is pressed,
@@ -477,7 +475,7 @@ int poly_fuzz_host_tut(const uint8_t *data, size_t size) {
                 if (c.matched != (uint8_t)((1u << c.count) - 1u)) rc = 9;
             }
         } else if (memcmp(&c, &cbefore, sizeof c) != 0) {
-            rc = 10;   // 10: a refused ARM leaves the output alone
+            rc = 10; // 10: a refused ARM leaves the output alone
         }
     }
     free(r);
@@ -508,10 +506,10 @@ static uint8_t macro_rd(uint16_t offset, void *ctx) {
 
 int poly_fuzz_macro_decode(const uint8_t *data, size_t size) {
     if (size > POLY_FUZZ_MACRO_MAX) size = POLY_FUZZ_MACRO_MAX;
-    uint8_t    *b   = dup_exact(data, size);
-    macro_ctx_t m   = {b, (uint16_t)size, false};
+    uint8_t       *b   = dup_exact(data, size);
+    macro_ctx_t    m   = {b, (uint16_t)size, false};
     const uint16_t end = (uint16_t)size;
-    int         rc  = POLY_FUZZ_OK;
+    int            rc  = POLY_FUZZ_OK;
 
     // 1: used is within the buffer, and every byte past it is NUL.
     const uint16_t used = poly_macro_used(macro_rd, &m, end);
@@ -531,7 +529,10 @@ int poly_fuzz_macro_decode(const uint8_t *data, size_t size) {
         uint16_t       want = 0;
         for (unsigned nul = 0; nul < id && want < end; ++want) {
             if (b[want] == 0) ++nul;
-            if (nul == id) { ++want; break; }
+            if (nul == id) {
+                ++want;
+                break;
+            }
         }
         if (want > end) want = end;
         if (s != want) rc = 3;
@@ -556,8 +557,7 @@ int poly_fuzz_macro_decode(const uint8_t *data, size_t size) {
             } else {
                 const uint8_t op = b[cur + 1u];
                 if (op != POLY_MACRO_OP_DELAY) {
-                    want_end = cur + 2u >= end ||
-                               (op != POLY_MACRO_OP_TAP && op != POLY_MACRO_OP_DOWN && op != POLY_MACRO_OP_UP);
+                    want_end = cur + 2u >= end || (op != POLY_MACRO_OP_TAP && op != POLY_MACRO_OP_DOWN && op != POLY_MACRO_OP_UP);
                 }
             }
         }
@@ -580,8 +580,7 @@ int poly_fuzz_macro_decode(const uint8_t *data, size_t size) {
             case POLY_MACRO_STEP_TAP:
             case POLY_MACRO_STEP_DOWN:
             case POLY_MACRO_STEP_UP:
-                if (b[cur] != POLY_MACRO_PREFIX || st.next != cur + 3 || st.code != b[cur + 2] ||
-                    b[cur + 1] != (uint8_t)(POLY_MACRO_OP_TAP + (st.kind - POLY_MACRO_STEP_TAP))) {
+                if (b[cur] != POLY_MACRO_PREFIX || st.next != cur + 3 || st.code != b[cur + 2] || b[cur + 1] != (uint8_t)(POLY_MACRO_OP_TAP + (st.kind - POLY_MACRO_STEP_TAP))) {
                     rc = 5;
                 }
                 break;
@@ -636,19 +635,15 @@ int poly_fuzz_attn_guide(const uint8_t *data, size_t size) {
     int      rc = POLY_FUZZ_OK;
     for (unsigned gi = 0; rc == POLY_FUZZ_OK && gi < N_GEOMS; ++gi) {
         const poly_fuzz_geom_t g = k_geoms[gi];
-        attn_guide_t a, before;
+        attn_guide_t           a, before;
         memset(&a, 0x5A, sizeof a);
         before = a;
         if (!attn_guide_parse(r, length, g.rows, g.cols, g.layers, KEY_ATTN_PERIOD_MIN, KEY_ATTN_PERIOD_MAX, &a)) {
-            if (memcmp(&a, &before, sizeof a) != 0) rc = 1;   // 1: a refusal leaves *out alone
+            if (memcmp(&a, &before, sizeof a) != 0) rc = 1; // 1: a refusal leaves *out alone
             continue;
         }
         // 2: the header fields are the report's and in range.
-        if (length < ATTN_GUIDE_IDX_STEP0 + 3u * a.nsteps || a.count != r[ATTN_GUIDE_IDX_COUNT] ||
-            a.period != r[ATTN_GUIDE_IDX_PERIOD] || a.target != r[ATTN_GUIDE_IDX_TARGET] ||
-            a.nsteps != r[ATTN_GUIDE_IDX_NSTEPS] || a.period < KEY_ATTN_PERIOD_MIN ||
-            a.period > KEY_ATTN_PERIOD_MAX || a.target >= g.layers || a.nsteps == 0u ||
-            a.nsteps > ATTN_GUIDE_MAX_STEPS) {
+        if (length < ATTN_GUIDE_IDX_STEP0 + 3u * a.nsteps || a.count != r[ATTN_GUIDE_IDX_COUNT] || a.period != r[ATTN_GUIDE_IDX_PERIOD] || a.target != r[ATTN_GUIDE_IDX_TARGET] || a.nsteps != r[ATTN_GUIDE_IDX_NSTEPS] || a.period < KEY_ATTN_PERIOD_MIN || a.period > KEY_ATTN_PERIOD_MAX || a.target >= g.layers || a.nsteps == 0u || a.nsteps > ATTN_GUIDE_MAX_STEPS) {
             rc = 2;
             break;
         }
@@ -657,8 +652,7 @@ int poly_fuzz_attn_guide(const uint8_t *data, size_t size) {
         for (uint8_t i = 0; rc == POLY_FUZZ_OK && i < a.nsteps; ++i) {
             const attn_guide_step_t *s = &a.step[i];
             const uint8_t           *p = r + ATTN_GUIDE_IDX_STEP0 + 3u * i;
-            if (s->row != p[0] || s->col != p[1] || s->layer != p[2] || s->row >= g.rows ||
-                s->col >= g.cols || s->layer >= g.layers || s->layer == a.target) {
+            if (s->row != p[0] || s->col != p[1] || s->layer != p[2] || s->row >= g.rows || s->col >= g.cols || s->layer >= g.layers || s->layer == a.target) {
                 rc = 3;
             }
             for (uint8_t j = 0; j < i; ++j) {
@@ -688,7 +682,7 @@ int poly_fuzz_attn_guide(const uint8_t *data, size_t size) {
 // [ring script]. A short input is padded with zeros, as a short report is. In the
 // ring script a byte < 0x80 pushes that key; a byte >= 0x80 reads with `since` =
 // the next byte. The ring is checked against a list of every pushed event.
-#define AI_FUZZ_OVERLAY_BYTES (NUM_SEGMENTS_PER_OVERLAY * BYTES_PER_SEGMENT)   // 360
+#define AI_FUZZ_OVERLAY_BYTES (NUM_SEGMENTS_PER_OVERLAY * BYTES_PER_SEGMENT) // 360
 
 static bool ai_model_valid(const uint8_t *p, uint16_t num_slots) {
     for (unsigned i = 0; i < AI_NUM_KEYS; ++i) {
@@ -708,8 +702,10 @@ int poly_fuzz_ai_events(const uint8_t *data, size_t size) {
     // Op 1: the payload and the page bytes, each in a buffer of its own.
     uint8_t *payload = (uint8_t *)xcalloc(AI_SET_KEYS_LEN);
     uint8_t *tail    = (uint8_t *)xcalloc(AI_SET_KEYS_PAGE_LEN);
-    for (size_t k = 0; k < AI_SET_KEYS_LEN && pos < size; ++k) payload[k] = data[pos++];
-    for (size_t k = 0; k < AI_SET_KEYS_PAGE_LEN && pos < size; ++k) tail[k] = data[pos++];
+    for (size_t k = 0; k < AI_SET_KEYS_LEN && pos < size; ++k)
+        payload[k] = data[pos++];
+    for (size_t k = 0; k < AI_SET_KEYS_PAGE_LEN && pos < size; ++k)
+        tail[k] = data[pos++];
     const bool valid = ai_set_keys_valid(payload, NUM_OVERLAY_SLOTS);
     // 1: the check accepts exactly the payloads the format allows.
     if (valid != ai_model_valid(payload, NUM_OVERLAY_SLOTS)) rc = 1;
@@ -721,14 +717,14 @@ int poly_fuzz_ai_events(const uint8_t *data, size_t size) {
         // pair at its own offset, and in range.
         if (memcmp(state, payload, AI_NUM_KEYS) != 0 || flags != payload[AI_NUM_KEYS]) rc = 2;
         for (unsigned i = 0; i < AI_NUM_CARDS; ++i) {
-            const unsigned want = payload[AI_NUM_KEYS + 1u + 2u * i] |
-                                  (unsigned)payload[AI_NUM_KEYS + 2u + 2u * i] << 8;
+            const unsigned want = payload[AI_NUM_KEYS + 1u + 2u * i] | (unsigned)payload[AI_NUM_KEYS + 2u + 2u * i] << 8;
             if (slot[i] != want) rc = 2;
             if (slot[i] != AI_SLOT_NONE && slot[i] >= NUM_OVERLAY_SLOTS) rc = 2;
         }
         // 3: a finished agent rings at most AI_DONE_RIPPLES times.
         uint8_t prev[AI_NUM_KEYS];
-        for (unsigned i = 0; i < AI_NUM_KEYS; ++i) prev[i] = (uint8_t)((state[i] + 1u) % AI_STATE_COUNT);
+        for (unsigned i = 0; i < AI_NUM_KEYS; ++i)
+            prev[i] = (uint8_t)((state[i] + 1u) % AI_STATE_COUNT);
         ai_done_rings_update(prev, state, left);
         // 3: exactly the keys that went from working/stale to done/idle ring, AI_DONE_RIPPLES
         // times. done -> idle and any unfinished key do not (left starts at 0).
@@ -741,8 +737,7 @@ int poly_fuzz_ai_events(const uint8_t *data, size_t size) {
     }
     // 4: the page bytes are valid when no page count is sent or the page is below it.
     const bool pv = ai_set_keys_page_valid(tail);
-    if (rc == POLY_FUZZ_OK &&
-        pv != (tail[AI_PAGES_BYTE] == 0 ? tail[AI_PAGE_BYTE] == 0 : tail[AI_PAGE_BYTE] < tail[AI_PAGES_BYTE])) {
+    if (rc == POLY_FUZZ_OK && pv != (tail[AI_PAGES_BYTE] == 0 ? tail[AI_PAGE_BYTE] == 0 : tail[AI_PAGE_BYTE] < tail[AI_PAGES_BYTE])) {
         rc = 4;
     }
     if (rc == POLY_FUZZ_OK) {
@@ -766,30 +761,28 @@ int poly_fuzz_ai_events(const uint8_t *data, size_t size) {
     uint16_t header = 0;
     if (pos < size) header = data[pos++];
     if (pos < size) header |= (uint16_t)(data[pos++] << 8);
-    uint16_t slot = 0xBEEF;
-    uint8_t  seg  = 0xEE;
-    const bool hok = ai_card_header(header, NUM_OVERLAY_SLOTS, &slot, &seg);
+    uint16_t   slot = 0xBEEF;
+    uint8_t    seg  = 0xEE;
+    const bool hok  = ai_card_header(header, NUM_OVERLAY_SLOTS, &slot, &seg);
     // 5: an accepted header names a pool slot, and its segment ends inside the overlay.
     const bool hwant = (header & 0x3FFu) < NUM_OVERLAY_SLOTS && ((header >> 12) & 7u) <= 5u;
     if (rc == POLY_FUZZ_OK && hok != hwant) rc = 5;
-    if (rc == POLY_FUZZ_OK && hok &&
-        (slot != (header & 0x3FFu) || slot >= NUM_OVERLAY_SLOTS ||
-         (unsigned)seg * BYTES_PER_SEGMENT + BYTES_PER_SEGMENT > AI_FUZZ_OVERLAY_BYTES)) {
+    if (rc == POLY_FUZZ_OK && hok && (slot != (header & 0x3FFu) || slot >= NUM_OVERLAY_SLOTS || (unsigned)seg * BYTES_PER_SEGMENT + BYTES_PER_SEGMENT > AI_FUZZ_OVERLAY_BYTES)) {
         rc = 5;
     }
     if (rc == POLY_FUZZ_OK && !hok && (slot != 0xBEEF || seg != 0xEE)) rc = 5;
 
     // Cmd 45 op 2: the ring, against a list of every event pushed.
-    ai_ring_t  ring;
+    ai_ring_t ring;
     ai_ring_init(&ring);
-    ai_event_t all[1024];
-    unsigned   n_all = 0;
-    uint8_t    seq   = 0;
-    ai_event_t *out  = (ai_event_t *)xmalloc(AI_RING_SIZE * sizeof(ai_event_t));
+    ai_event_t  all[1024];
+    unsigned    n_all = 0;
+    uint8_t     seq   = 0;
+    ai_event_t *out   = (ai_event_t *)xmalloc(AI_RING_SIZE * sizeof(ai_event_t));
     while (rc == POLY_FUZZ_OK && pos < size && n_all < 1024u) {
         const uint8_t op = data[pos++];
         if (op < 0x80u) {
-            seq = seq == 0xFFu ? 1u : (uint8_t)(seq + 1u);
+            seq            = seq == 0xFFu ? 1u : (uint8_t)(seq + 1u);
             all[n_all].seq = seq;
             all[n_all].key = op;
             ++n_all;
@@ -835,10 +828,12 @@ static bool td_kc_model(uint16_t kc) {
 
 static bool combo_model(const uint16_t w[POLY_COMBO_REC_WORDS]) {
     bool zero = true;
-    for (unsigned i = 0; i < POLY_COMBO_REC_WORDS; ++i) zero = zero && w[i] == 0u;
+    for (unsigned i = 0; i < POLY_COMBO_REC_WORDS; ++i)
+        zero = zero && w[i] == 0u;
     if (zero) return true;
     unsigned n = 0;
-    while (n < POLY_COMBO_MAX_KEYS && w[n] != 0u) ++n;
+    while (n < POLY_COMBO_MAX_KEYS && w[n] != 0u)
+        ++n;
     for (unsigned i = n; i < POLY_COMBO_MAX_KEYS; ++i) {
         if (w[i] != 0u) return false;
     }
@@ -859,8 +854,8 @@ static int check_pick_slot(const uint8_t *rec) {
             tried[s][i] = (rec[2 + s] >> i) & 1u;
         }
     }
-    const uint8_t newest = (uint8_t)(rec[4] % (POLY_COMBO_STORE_SECTORS + 1u));
-    const poly_combo_slot_pick_t p = poly_combo_pick_slot(clean, tried, newest);
+    const uint8_t                newest = (uint8_t)(rec[4] % (POLY_COMBO_STORE_SECTORS + 1u));
+    const poly_combo_slot_pick_t p      = poly_combo_pick_slot(clean, tried, newest);
     if (p.sector >= POLY_COMBO_STORE_SECTORS || p.slot >= POLY_COMBO_STORE_SLOTS) return 1;
     // The first usable slot of the newest sector, else of the others in order.
     const unsigned first = newest < POLY_COMBO_STORE_SECTORS ? newest : 0u;
@@ -883,10 +878,9 @@ static int check_pick_slot(const uint8_t *rec) {
 
 int poly_fuzz_combo_store(const uint8_t *data, size_t size) {
     int rc = POLY_FUZZ_OK;
-    for (size_t pos = 0; rc == POLY_FUZZ_OK && pos + 1u + POLY_COMBO_REC_BYTES <= size;
-         pos += 1u + POLY_COMBO_REC_BYTES) {
-        const uint8_t ctl   = data[pos];
-        uint8_t      *rec   = dup_exact(data + pos + 1u, POLY_COMBO_REC_BYTES);
+    for (size_t pos = 0; rc == POLY_FUZZ_OK && pos + 1u + POLY_COMBO_REC_BYTES <= size; pos += 1u + POLY_COMBO_REC_BYTES) {
+        const uint8_t ctl = data[pos];
+        uint8_t      *rec = dup_exact(data + pos + 1u, POLY_COMBO_REC_BYTES);
         uint16_t      w[POLY_COMBO_REC_WORDS];
         poly_combo_words_get(rec, w);
         // 1: the words are the little-endian bytes, and put() writes them back.
@@ -906,17 +900,14 @@ int poly_fuzz_combo_store(const uint8_t *data, size_t size) {
             const bool    active = poly_combo_rec_active(&r);
             // 2: valid is what the format allows; an active record is valid and has
             // 2..4 keys, an inactive valid one is empty.
-            if (valid != combo_model(w) || n > POLY_COMBO_MAX_KEYS || (active && (!valid || n < 2u)) ||
-                (valid && !active && !poly_combo_words_zero(w))) {
+            if (valid != combo_model(w) || n > POLY_COMBO_MAX_KEYS || (active && (!valid || n < 2u)) || (valid && !active && !poly_combo_words_zero(w))) {
                 rc = 2;
             }
         } else if (rc == POLY_FUZZ_OK) {
             poly_tap_dance_rec_t r;
             memcpy(&r, w, sizeof r);
             const bool valid = poly_td_rec_valid(&r);
-            const bool want  = td_kc_model(r.on_tap) && td_kc_model(r.on_hold) && td_kc_model(r.on_double_tap) &&
-                              td_kc_model(r.on_tap_hold) &&
-                              (r.term_ms == 0u || (r.term_ms >= 100u && r.term_ms <= 500u && r.term_ms % 10u == 0u));
+            const bool want  = td_kc_model(r.on_tap) && td_kc_model(r.on_hold) && td_kc_model(r.on_double_tap) && td_kc_model(r.on_tap_hold) && (r.term_ms == 0u || (r.term_ms >= 100u && r.term_ms <= 500u && r.term_ms % 10u == 0u));
             // 3: valid is what the format allows.
             if (valid != want) rc = 3;
             // 4: the plan follows the table in combo_store.h.
@@ -925,7 +916,8 @@ int poly_fuzz_combo_store(const uint8_t *data, size_t size) {
             poly_td_plan_t p     = poly_td_plan(&r, count, held);
             poly_td_plan_t q     = {0, 0, 0};
             if (count == 1u) {
-                if (held) q.hold_kc = r.on_hold ? r.on_hold : r.on_tap;
+                if (held)
+                    q.hold_kc = r.on_hold ? r.on_hold : r.on_tap;
                 else {
                     q.tap_kc = r.on_tap;
                     q.taps   = 1;
@@ -941,8 +933,7 @@ int poly_fuzz_combo_store(const uint8_t *data, size_t size) {
                 if (held) q.hold_kc = r.on_tap;
             }
             if (q.tap_kc == 0u) q.taps = 0;
-            if (rc == POLY_FUZZ_OK && (p.tap_kc != q.tap_kc || p.taps != q.taps || p.hold_kc != q.hold_kc ||
-                                       p.taps > count || (!held && p.hold_kc != 0u))) {
+            if (rc == POLY_FUZZ_OK && (p.tap_kc != q.tap_kc || p.taps != q.taps || p.hold_kc != q.hold_kc || p.taps > count || (!held && p.hold_kc != 0u))) {
                 rc = 4;
             }
         }
@@ -969,7 +960,7 @@ int poly_fuzz_map_codec(const uint8_t *data, size_t size) {
     const uint16_t values = OVERLAY_MAP_VALUES(bytes, width);
     int            rc     = POLY_FUZZ_OK;
     for (uint16_t idx = 0; idx < values; ++idx) {
-        const uint16_t v = map_codec_read(in, idx, width);
+        const uint16_t v    = map_codec_read(in, idx, width);
         uint32_t       want = 0;
         for (unsigned k = 0; k < width; ++k) {
             const unsigned bit = (unsigned)idx * width + k;
@@ -984,8 +975,7 @@ int poly_fuzz_map_codec(const uint8_t *data, size_t size) {
         // 2: the no-legend split and its inverse agree (OVERLAY_MAP_NO_LEGEND_OFFSET).
         bool           no_legend = false;
         const uint16_t s         = map_codec_split_to(v, OVERLAY_MAP_NO_LEGEND_OFFSET, &no_legend);
-        if (no_legend != (v >= OVERLAY_MAP_NO_LEGEND_OFFSET && v < 2u * OVERLAY_MAP_NO_LEGEND_OFFSET) ||
-            map_codec_to_value(s, no_legend, OVERLAY_MAP_NO_LEGEND_OFFSET) != v) {
+        if (no_legend != (v >= OVERLAY_MAP_NO_LEGEND_OFFSET && v < 2u * OVERLAY_MAP_NO_LEGEND_OFFSET) || map_codec_to_value(s, no_legend, OVERLAY_MAP_NO_LEGEND_OFFSET) != v) {
             rc = 2;
             break;
         }

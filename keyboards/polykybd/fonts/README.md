@@ -72,7 +72,7 @@ To check whether a font is in the image, look it up in the link map
 (`.build/<kb>.map`) or run `arm-none-eabi-nm` on the ELF. Do not grep the
 `#include`s, which list every header.
 
-## Font pack (external-flash, position-independent `PlyF`)
+## Font pack (external-flash `PlyF`)
 
 Most of the glyph data — emoji, symbols, CJK, Indic, Arabic, … (~400 KB, the
 bulk of the firmware image) — does **not** need to live in the firmware. It can
@@ -86,8 +86,9 @@ plus any UI-chrome fonts listed in `index.resident_fonts` (the NotoSansSymbols2
 Arrows font — Tab / Enter / Undo / Redo / nav arrow-stops — even though its
 `symbols` category is otherwise packed).
 
-The pack is **position-independent**: every internal reference is a byte offset
-from the pack base, so the same binary works from either A/B flash slot. The
+Each bundle is **built for its flash slot** (ABI 3): its font records hold
+absolute XIP addresses, so the firmware uses them as `GFXfont`s in flash and keeps
+no copies in RAM. A bundle flashed to another address is rejected. The
 on-flash format is defined once in [`base/fontpack.h`](../base/fontpack.h) (the C
 contract) and produced/validated by [`fontpack.py`](fontpack.py) (the build-side
 tool). It is built straight from the committed headers — no `fontconvert` or TTFs

@@ -6,7 +6,9 @@ except for a spark that rises from the flames now and then.
 
 - Model: `base/fire_plan.c` (pure, `make test:polykybd_fire_plan`).
 - Effect: `FIREPLACE` in `rgb_matrix_kb.inc`, enabled by `RGB_MATRIX_CUSTOM_KB = yes` in
-  `rules.mk`, so both split72 and split42 have it.
+  `rules.mk`, so both split72 and split42 have it. The DOOM monolith
+  (`POLYKYBD_DOOM=yes` without the pack) leaves it out, like MIDI: with CI's gcc 15.2 its
+  RAM pushed that build 256 B past the RAM bank. The DOOM pack flavour keeps it.
 - The status OLED names it "Fireplace" (`base/text_helper.c`).
 
 ## How to select it

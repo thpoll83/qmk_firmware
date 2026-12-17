@@ -52,6 +52,7 @@ Keyboard features: keycodes, layers, macros, MIDI, trackpad, tutorial.
 - [`demo-mode.md`](features/demo-mode.md): Demo mode (`anim/demo_mode.c`, `base/demo_plan.c`)
 - [`emoji-missing-glyphs.md`](features/emoji-missing-glyphs.md): Missing WhatsApp Emoji — Noto Font Coverage
 - [`emoji-search.md`](features/emoji-search.md): Emoji search by keyword
+- [`fireplace-rgb.md`](features/fireplace-rgb.md): Fireplace: an RGB effect that burns on the bottom rows
 - [`intl-layer.md`](features/intl-layer.md): The Intl layer: picker and letter remap
 - [`keycode-handling.md`](features/keycode-handling.md): Custom keycodes, tap-hold and the release edge
 - [`keymap-storage.md`](features/keymap-storage.md): Dynamic keymap storage and the single resolver

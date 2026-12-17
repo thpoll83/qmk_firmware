@@ -185,8 +185,10 @@ few times per 200 frames: bytes were lost, the rest of a request was read as new
 transaction ids, and the link soak failed on every run (rig, 2026-12-16/17; the
 same image at 921600 baud passed). Since 1.19.1 the RX path goes through DMA into a
 256-byte RAM ring (`SERIAL_PIO_RX_DMA`, `serial_vendor.c`), and the thread wakes on a
-PIO IRQ flag the rx program raises after every push. Link soak clean again, bridge
-time 3.66 ms (1.19.0: 3.83 ms).
+PIO IRQ flag the rx program raises after every push. On the rig the link soak had 0
+transport failures in all 9 runs with the DMA receive (2026-12-17), and the perf run
+measured a bridge time of 3.66 ms (1.19.0: 3.83 ms). If pio_init cannot get the two
+DMA channels, reception falls back to the FIFO path and logs a warning.
 
 ## Firmware update over the pipe (pipe protocol 2)
 

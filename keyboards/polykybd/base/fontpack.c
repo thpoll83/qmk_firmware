@@ -50,9 +50,12 @@ _Static_assert(offsetof(GFXfont, yAdvance) == offsetof(fontpack_font_t, yAdvance
 #endif
 
 #if FONTPACK_RECORDS_IN_PLACE
-// One entry per loaded bundle: its font table in flash. 16 covers every slot of
-// the layout (checked below) and fontpack_load_at().
-#    define FONTPACK_MAX_SOURCES 16
+// One entry per loaded bundle: its font table in flash. fontpack_load() loads at
+// most one per slot of the layout, and fontpack_load_at() one after clearing.
+#    if !defined(FONTPACK_BUNDLE_COUNT)
+#        error "the in-place loader needs the slot table (fonts/generated/fontpack_layout.h)"
+#    endif
+#    define FONTPACK_MAX_SOURCES FONTPACK_BUNDLE_COUNT
 typedef struct {
     const fontpack_font_t *tbl;
     uint8_t                n;
@@ -89,7 +92,7 @@ static const fontpack_slot_t s_slots[] = {
 };
 #    define FONTPACK_N_SLOTS (sizeof(s_slots) / sizeof(s_slots[0]))
 #    if FONTPACK_RECORDS_IN_PLACE
-_Static_assert(FONTPACK_N_SLOTS <= FONTPACK_MAX_SOURCES, "one source per slot");
+_Static_assert(FONTPACK_N_SLOTS == FONTPACK_MAX_SOURCES, "one source per slot");
 #    endif
 static uint16_t s_slot_ver[FONTPACK_N_SLOTS]; // per-bundle content_version (0 if absent)
 static bool     s_slot_present[FONTPACK_N_SLOTS];

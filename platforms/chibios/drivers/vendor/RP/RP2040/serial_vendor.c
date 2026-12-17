@@ -70,6 +70,7 @@ static const pio_program_t uart_tx_program = {
 #define UART_RX_WRAP_TARGET 0
 #define UART_RX_WRAP 8
 
+#if !defined(SERIAL_PIO_RX_DMA)
 // clang-format off
 static const uint16_t uart_rx_program_instructions[] = {
             //     .wrap_target
@@ -85,18 +86,85 @@ static const uint16_t uart_rx_program_instructions[] = {
             //     .wrap
 };
 // clang-format on
+#endif
 
+#if defined(SERIAL_PIO_RX_DMA)
+// The same program plus "irq nowait 1" after the push. DMA empties the FIFO
+// within cycles, so "RX FIFO not empty" is no wake-up signal any more; IRQ flag 1
+// is, because it stays set until software clears it. One extra cycle, inside the
+// stop bit.
+#    undef UART_RX_WRAP
+#    define UART_RX_WRAP 9
+// clang-format off
+static const uint16_t uart_rx_dma_program_instructions[] = {
+            //     .wrap_target
+    0x2020, //  0: wait   0 pin, 0
+    0xea27, //  1: set    x, 7                   [10]
+    0x4001, //  2: in     pins, 1
+    0x0642, //  3: jmp    x--, 2                 [6]
+    0x00c8, //  4: jmp    pin, 8
+    0xc020, //  5: irq    wait 0
+    0x20a0, //  6: wait   1 pin, 0
+    0x0000, //  7: jmp    0
+    0x8020, //  8: push   block
+    0xc001, //  9: irq    nowait 1
+            //     .wrap
+};
+// clang-format on
+
+static const pio_program_t uart_rx_program = {
+    .instructions = uart_rx_dma_program_instructions,
+    .length       = 10,
+    .origin       = -1,
+};
+#else
 static const pio_program_t uart_rx_program = {
     .instructions = uart_rx_program_instructions,
     .length       = 9,
     .origin       = -1,
 };
+#endif
 
 thread_reference_t rx_thread        = NULL;
 static int         rx_state_machine = -1;
 
 thread_reference_t tx_thread        = NULL;
 static int         tx_state_machine = -1;
+
+#if defined(SERIAL_PIO_RX_DMA)
+// RX through DMA into a RAM ring (opt-in, keyboard config.h). Without it the
+// receiving thread drains the 8-entry PIO RX FIFO itself: at 1843200 baud that is
+// 43 us of slack, and a thread that wakes later loses bytes. The rest of the
+// request is then read as new transaction ids, which desynchronises the link.
+// With it, a DMA channel moves every byte into rx_ring the moment the state
+// machine pushes it; the thread only has to keep up with the ring, not the FIFO.
+// A master never has more than one transaction id plus one request buffer in flight
+// (at most 1 + RPC_M2S_BUFFER_SIZE bytes; the next id waits for this half's
+// handshake), so a 256-byte ring cannot be overrun. It is 256 and not larger
+// because the DOOM monolith build has no RAM to spare, and the ring must be
+// aligned to its own size for the DMA ring mode.
+#    if !defined(RP_DMA_PRIORITY_SERIAL)
+#        define RP_DMA_PRIORITY_SERIAL 3
+#    endif
+#    define RX_RING_BITS 8U
+#    define RX_RING_SIZE (1U << RX_RING_BITS)
+#    if defined(RPC_M2S_BUFFER_SIZE)
+_Static_assert(1U + RPC_M2S_BUFFER_SIZE < RX_RING_SIZE, "a transaction id plus the largest request buffer must fit the RX ring");
+#    endif
+static uint8_t                 rx_ring[RX_RING_SIZE] __attribute__((aligned(RX_RING_SIZE)));
+static uint32_t                rx_tail;   // ring offset of the next unread byte
+static const rp_dma_channel_t* rx_dma;
+static const rp_dma_channel_t* rx_dma_reload;
+static const uint32_t          rx_dma_count = 0xFFFFFFFFU;
+
+static inline uint32_t rx_head(void) {
+    return (rx_dma->channel->WRITE_ADDR - (uint32_t)rx_ring) & (RX_RING_SIZE - 1U);
+}
+
+static inline uint32_t rx_available(void) {
+    return (rx_head() - rx_tail) & (RX_RING_SIZE - 1U);
+}
+#endif
 
 void pio_serve_interrupt(void) {
     uint32_t irqs = pio->ints0;
@@ -119,6 +187,17 @@ void pio_serve_interrupt(void) {
         osalThreadResumeI(&tx_thread, MSG_OK);
         osalSysUnlockFromISR();
     }
+
+#if defined(SERIAL_PIO_RX_DMA)
+    // IRQ flag 1: the rx state machine pushed a character (now in the ring).
+    if (pio_interrupt_get(pio, 1UL)) {
+        pio_interrupt_clear(pio, 1UL);
+        pio_set_irq0_source_enabled(pio, pis_interrupt1, false);
+        osalSysLockFromISR();
+        osalThreadResumeI(&rx_thread, MSG_OK);
+        osalSysUnlockFromISR();
+    }
+#endif
 
     // IRQ 0 is set on framing or break errors by the rx state machine
     if (pio_interrupt_get(pio, 0UL)) {
@@ -189,6 +268,9 @@ inline void serial_transport_driver_clear(void) {
     while (!pio_sm_is_rx_fifo_empty(pio, rx_state_machine)) {
         pio_sm_clear_fifos(pio, rx_state_machine);
     }
+#if defined(SERIAL_PIO_RX_DMA)
+    rx_tail = rx_head();
+#endif
     osalSysUnlock();
 }
 
@@ -248,6 +330,52 @@ inline bool serial_transport_send(const uint8_t* source, const size_t size) {
     return result;
 }
 
+#if defined(SERIAL_PIO_RX_DMA)
+// Wait until the ring holds at least one byte. The wake-up is IRQ flag 1, which
+// the rx program raises after every push: cleared first, then the ring checked,
+// then the source enabled, so a character that arrives at any point after the
+// check sets the flag and wakes the thread at once. The flag is raised a few
+// cycles before the DMA has stored the character; a wake that still finds the
+// ring empty while the FIFO holds data loops instead of sleeping again.
+static inline msg_t sync_rx(sysinterval_t timeout) {
+    msg_t msg = MSG_OK;
+    osalSysLock();
+    while (rx_available() == 0U) {
+        pio_interrupt_clear(pio, 1UL);
+        if (rx_available() != 0U || !pio_sm_is_rx_fifo_empty(pio, rx_state_machine)) {
+            continue;
+        }
+        pio_set_irq0_source_enabled(pio, pis_interrupt1, true);
+        msg = osalThreadSuspendTimeoutS(&rx_thread, timeout);
+        pio_set_irq0_source_enabled(pio, pis_interrupt1, false);
+        if (msg < MSG_OK) {
+            break;   // timeout, framing / break error (MSG_PIO_ERROR) or a reset
+        }
+    }
+    osalSysUnlock();
+    return msg;
+}
+
+static inline bool receive_impl(uint8_t* destination, const size_t size, sysinterval_t timeout) {
+    size_t read = 0U;
+
+    while (read < size) {
+        msg_t msg = sync_rx(timeout);
+        if (msg < MSG_OK) {
+            return false;
+        }
+        osalSysLock();
+        while (read < size && rx_available() != 0U) {
+            *destination++ = rx_ring[rx_tail];
+            rx_tail        = (rx_tail + 1U) & (RX_RING_SIZE - 1U);
+            read++;
+        }
+        osalSysUnlock();
+    }
+
+    return read == size;
+}
+#else
 static inline msg_t sync_rx(sysinterval_t timeout) {
     msg_t msg = MSG_OK;
     osalSysLock();
@@ -287,6 +415,7 @@ static inline bool receive_impl(uint8_t* destination, const size_t size, sysinte
 
     return read == size;
 }
+#endif
 
 /**
  * @brief  Blocking receive of size * bytes with timeout.
@@ -411,8 +540,38 @@ static inline void pio_init(pin_t tx_pin, pin_t rx_pin) {
     }
     pio_rx_init(rx_pin);
 
+#if defined(SERIAL_PIO_RX_DMA)
+    rx_dma        = dmaChannelAlloc(RP_DMA_CHANNEL_ID_ANY, RP_DMA_PRIORITY_SERIAL, NULL, NULL);
+    rx_dma_reload = dmaChannelAlloc(RP_DMA_CHANNEL_ID_ANY, RP_DMA_PRIORITY_SERIAL, NULL, NULL);
+    if (rx_dma == NULL || rx_dma_reload == NULL) {
+        dprintln("ERROR: Failed to acquire DMA channels for serial reception!");
+        return;
+    }
+    rx_tail = 0U;
+    // The reload channel rewrites the data channel's count (a triggering alias)
+    // whenever the data channel finishes, so reception never stops. Configured
+    // through the non-triggering AL1_CTRL alias; the data channel starts it.
+    rx_dma_reload->channel->READ_ADDR  = (uint32_t)&rx_dma_count;
+    rx_dma_reload->channel->WRITE_ADDR = (uint32_t)&rx_dma->channel->AL1_TRANSFER_COUNT_TRIG;
+    rx_dma_reload->channel->TRANS_COUNT = 1U;
+    rx_dma_reload->channel->AL1_CTRL   = DMA_CTRL_TRIG_EN | DMA_CTRL_TRIG_DATA_SIZE_WORD | DMA_CTRL_TRIG_TREQ_PERMANENT |
+                                         DMA_CTRL_TRIG_CHAIN_TO(rx_dma_reload->chnidx) | DMA_CTRL_TRIG_IRQ_QUIET;
+    // The data channel: one byte per RX DREQ from the state machine's FIFO (the
+    // character is in the top byte, as the PIO program shifts right), into the
+    // ring, wrapping the write address at RX_RING_SIZE.
+    rx_dma->channel->READ_ADDR   = (uint32_t)((uint8_t*)&pio->rxf[rx_state_machine] + 3U);
+    rx_dma->channel->WRITE_ADDR  = (uint32_t)rx_ring;
+    rx_dma->channel->TRANS_COUNT = rx_dma_count;
+    rx_dma->channel->CTRL_TRIG   = DMA_CTRL_TRIG_EN | DMA_CTRL_TRIG_DATA_SIZE_BYTE | DMA_CTRL_TRIG_INCR_WRITE |
+                                   DMA_CTRL_TRIG_RING_SEL | DMA_CTRL_TRIG_RING_SIZE(RX_RING_BITS) |
+                                   DMA_CTRL_TRIG_TREQ_SEL((pio_get_index(pio) * 8U) + 4U + (uint32_t)rx_state_machine) |
+                                   DMA_CTRL_TRIG_CHAIN_TO(rx_dma_reload->chnidx) | DMA_CTRL_TRIG_IRQ_QUIET;
+#endif
+
     // Enable error flag IRQ source for rx state machine
+#if !defined(SERIAL_PIO_RX_DMA)
     pio_set_irq0_source_enabled(pio, pis_sm0_rx_fifo_not_empty + rx_state_machine, true);
+#endif
     pio_set_irq0_source_enabled(pio, pis_sm0_tx_fifo_not_full + tx_state_machine, true);
     pio_set_irq0_source_enabled(pio, pis_interrupt0, true);
 

@@ -179,6 +179,15 @@ trend, not a measurement. 1843200 ships (maintainer's decision, 2026-10-19, with
 the 236-byte relay chunk): 4x, two extended runs with 0 link faults, one
 boot-burst CRC error in one of them, recovered by the retry.
 
+⚠️ At 1843200 baud the receiving thread had 43 us to drain the 8-entry PIO RX FIFO.
+Firmware 1.19.0 (tier 3b) moved the image layout enough that the thread woke late a
+few times per 200 frames: bytes were lost, the rest of a request was read as new
+transaction ids, and the link soak failed on every run (rig, 2026-12-16/17; the
+same image at 921600 baud passed). Since 1.19.1 the RX path goes through DMA into a
+256-byte RAM ring (`SERIAL_PIO_RX_DMA`, `serial_vendor.c`), and the thread wakes on a
+PIO IRQ flag the rx program raises after every push. Link soak clean again, bridge
+time 3.66 ms (1.19.0: 3.83 ms).
+
 ## Firmware update over the pipe (pipe protocol 2)
 
 The CHUNK step of the firmware update runs on the pipe; BEGIN, SIGNATURE, COMMIT

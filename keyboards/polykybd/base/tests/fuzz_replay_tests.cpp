@@ -169,7 +169,7 @@ TEST(FuzzReplay, EmptyAndTinyInputs) {
 
 // A PlyF image with `n` one-glyph fonts whose global indices (`reserved`) run
 // backwards, so fontpack_assemble() has to reverse them.
-std::vector<uint8_t> reversed_pack(uint32_t n) {
+std::vector<uint8_t> reversed_pack(uint32_t n, uint32_t load_addr = 0) {
     const uint32_t       table = 32 + 20 * n;
     const uint32_t       total = table + 8 * n + 4 * n;
     std::vector<uint8_t> b(total, 0);
@@ -179,10 +179,11 @@ std::vector<uint8_t> reversed_pack(uint32_t n) {
     h.font_count     = n;
     h.font_table_off = 32;
     h.total_size     = total;
+    h.load_addr      = load_addr;
     for (uint32_t i = 0; i < n; ++i) {
         fontpack_font_t f = {};
-        f.glyph_off       = table + 8 * i;
-        f.bitmap_off      = table + 8 * n + 4 * i;
+        f.glyph_addr      = load_addr + table + 8 * i;
+        f.bitmap_addr     = load_addr + table + 8 * n + 4 * i;
         f.first = f.last = 0x10000u + i;
         f.yAdvance        = 8;
         f.reserved        = (uint16_t)(n - 1 - i);
@@ -191,6 +192,35 @@ std::vector<uint8_t> reversed_pack(uint32_t n) {
     h.crc32 = crc32_large(&b[32], total - 32, 0);
     memcpy(&b[0], &h, sizeof h);
     return b;
+}
+
+// ABI 3: a record holds load_addr + offset. On a 64-bit host the loader reads
+// the font from base + (address - load_addr); an address below load_addr or past
+// the pack is refused.
+TEST(FuzzReplay, PackAddressesAreRelativeToLoadAddr) {
+    const uint32_t la   = 0x10401000u;
+    auto           pack = reversed_pack(3, la);
+    ASSERT_TRUE(fontpack_load_at(pack.data()));
+    fontpack_assemble(nullptr, 0);
+    ASSERT_EQ(g_all_font_count, 3u);
+    const uint32_t table = 32 + 20 * 3;
+    EXPECT_EQ((const uint8_t *)g_all_fonts[2]->glyph, pack.data() + table);   // font 0 has gidx 2
+
+    for (uint32_t bad : {la - 8u, la + (uint32_t)pack.size()}) {
+        auto            b = reversed_pack(3, la);
+        fontpack_font_t f;
+        memcpy(&f, &b[32], sizeof f);
+        f.glyph_addr = bad;
+        memcpy(&b[32], &f, sizeof f);
+        fontpack_header_t h;
+        memcpy(&h, &b[0], sizeof h);
+        h.crc32 = crc32_large(&b[32], h.total_size - 32, 0);
+        memcpy(&b[0], &h, sizeof h);
+        EXPECT_FALSE(fontpack_load_at(b.data())) << std::hex << bad;
+        EXPECT_EQ(fontpack_font_count(), 0u) << "a refused pack appends nothing";
+    }
+    (void)fontpack_load_at(nullptr);
+    fontpack_assemble(nullptr, 0);
 }
 
 // Regression: fontpack_assemble() sorted with an int8_t index. From the 130th

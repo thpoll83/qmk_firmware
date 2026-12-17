@@ -50,6 +50,19 @@ flashes all stale bundles, `flash <id>` force-flashes one).
   global priority order, reproducing the old single-pack `g_all_fonts` exactly. The build emits per-bundle `.plyf` + `fontpack_bundles.manifest.json`
   (ABI contract) + `fontpack_layout.h` (the X-macro slot table firmware **and** host
   share) via `generate_fonts.py --emit-bundles DIR` / `--bundle-version ID=N`.
+  - **ABI 3: each bundle is built for its slot address.** The
+    header's `load_addr` is `0x10000000 + FW_RESOURCE_OFFSET + slot offset`, and the
+    two references in every 20-byte font record are absolute addresses there. On the
+    RP2040 the record then has the byte layout of a `GFXfont` (static asserts in
+    `base/fontpack.c`), so `g_all_fonts` points at the records in flash and the
+    loader keeps no `GFXfont` copies in RAM (5,376 B more heap than ABI 2). The
+    loader rejects a bundle whose `load_addr` is not the address it is read from.
+    A 64-bit host build (unit tests, fuzzer) still builds `GFXfont` copies, because
+    its pointers are 8 bytes. The PlyI icon library and the emoji dictionary share
+    the header and the ABI number but keep offsets (`load_addr` 0).
+    ⚠️ An ABI 2 bundle on an ABI 3 keyboard loads as absent (resident fonts only)
+    until a host with ABI 3 bundles re-flashes it; an ABI 3 host skips the flash
+    to an ABI 2 keyboard. Release the host first.
   - **Auto on connect:** the firmware reports every bundle's `content_version` in the
     `GET_ID` v6 block; the host (`fontpack_bundle.py` + `PolyCore._fontpack_autocheck_job`)
     flashes only the bundles the device is missing/behind on, each to its slot. The

@@ -49,7 +49,7 @@ class FoldTest(unittest.TestCase):
         self.assertEqual(ed.fold("Lächeln"), "lacheln")
         self.assertEqual(ed.fold("Straße"), "strase")
         self.assertEqual(ed.fold("İstanbul ŀl ŒUF"), "istanbul ll ouf")
-        self.assertEqual(ed.fold("e\u0301"), "e")          # decomposed é
+        self.assertEqual(ed.fold("e\u0301"), "e")  # decomposed é
         self.assertEqual(ed.fold("ёжик"), "ежик")
         self.assertEqual(ed.fold("καρδιά"), "καρδια")
 
@@ -62,11 +62,11 @@ class FoldTest(unittest.TestCase):
         # Stored in the conjoining jamo the ko-KR keys show (HANGEUL_* in lang_lut.c).
         J = lambda compat: "".join(ed._TO_CONJOINING.get(c, c) for c in compat)
         self.assertEqual(ed.hangul_keys("한국"), J("ㅎㅏㄴㄱㅜㄱ"))
-        self.assertEqual(ed.hangul_keys("왜 닭"), J("ㅇㅗㅐ ㄷㅏㄹㄱ"))   # compound vowel and final: two keys
-        self.assertEqual(ed.hangul_keys("한")[0], "\u1112")                # ᄒ, the key's legend
+        self.assertEqual(ed.hangul_keys("왜 닭"), J("ㅇㅗㅐ ㄷㅏㄹㄱ"))  # compound vowel and final: two keys
+        self.assertEqual(ed.hangul_keys("한")[0], "\u1112")  # ᄒ, the key's legend
         # Shift doubles fold to their base key, like other letters to their base letter.
         self.assertEqual(ed.fold("까치"), J("ㄱㅏㅊㅣ"))
-        self.assertEqual(ed.fold_letter("\u1168"), "\u1166")             # ᅨ -> ᅦ
+        self.assertEqual(ed.fold_letter("\u1168"), "\u1166")  # ᅨ -> ᅦ
 
     def test_indic_vowel_signs_stay(self):
         self.assertEqual(ed.fold("புன்னகை"), "புன்னகை")
@@ -74,20 +74,19 @@ class FoldTest(unittest.TestCase):
 
 class RomanizeTest(unittest.TestCase):
     """Keywords written as the keys that type them (emoji_romanize.py)."""
-
     def test_kana_to_romaji(self):
         R = ed.emoji_romanize.kana_to_romaji
         self.assertEqual(R("スマイル"), "sumairu")
-        self.assertEqual(R("にっこり"), "nikkori")        # small tsu doubles the consonant
-        self.assertEqual(R("コーヒー"), "kohi")            # the long-vowel mark is dropped
+        self.assertEqual(R("にっこり"), "nikkori")  # small tsu doubles the consonant
+        self.assertEqual(R("コーヒー"), "kohi")  # the long-vowel mark is dropped
         self.assertEqual(R("ちゃ"), "cha")
-        self.assertIsNone(R("笑顔"))                      # kanji: no reading here
+        self.assertIsNone(R("笑顔"))  # kanji: no reading here
 
     def test_pinyin_to_zhuyin(self):
         Z = ed.emoji_romanize.pinyin_to_zhuyin
         self.assertEqual(Z("xiao"), "ㄒㄧㄠ")
         self.assertEqual(Z("shi"), "ㄕ")
-        self.assertEqual(Z("ju"), "ㄐㄩ")                  # j/q/x + u is ü
+        self.assertEqual(Z("ju"), "ㄐㄩ")  # j/q/x + u is ü
         self.assertEqual(Z("you"), "ㄧㄡ")
         self.assertEqual(Z("lü"), "ㄌㄩ")
 
@@ -95,12 +94,13 @@ class RomanizeTest(unittest.TestCase):
         class FakeUnihan:
             pinyin = {"笑": "xiào", "脸": "liǎn", "绿": "lǜ"}
             cangjie = {"笑": "HHK"}
+
         H = ed.emoji_romanize.han_to
         self.assertEqual(H("pinyin", "笑脸", FakeUnihan), "xiaolian")
         self.assertEqual(H("pinyin", "绿", FakeUnihan), "lü")
         self.assertEqual(H("zhuyin", "笑脸", FakeUnihan), "ㄒㄧㄠㄌㄧㄢ")
         self.assertEqual(H("cangjie", "笑", FakeUnihan), "hhk")
-        self.assertIsNone(H("cangjie", "脸", FakeUnihan))   # no reading: keyword dropped
+        self.assertIsNone(H("cangjie", "脸", FakeUnihan))  # no reading: keyword dropped
 
     def test_dictionary_ids(self):
         self.assertEqual(ed.parse_id("zh-HK@cangjie"), ("zh", "HK", "cangjie"))
@@ -115,8 +115,7 @@ class RomanizeTest(unittest.TestCase):
 
 class WithinOneTest(unittest.TestCase):
     def test_edits(self):
-        for a, b in [(b"grin", b"grin"), (b"grni", b"grin"), (b"grn", b"grin"),
-                     (b"griin", b"grin"), (b"gron", b"grin")]:
+        for a, b in [(b"grin", b"grin"), (b"grni", b"grin"), (b"grn", b"grin"), (b"griin", b"grin"), (b"gron", b"grin")]:
             self.assertTrue(ed._within_one(a, b), (a, b))
         for a, b in [(b"gnri", b"grin"), (b"gr", b"grin"), (b"xyz", b"grin")]:
             self.assertFalse(ed._within_one(a, b), (a, b))
@@ -130,9 +129,8 @@ class BundleTest(unittest.TestCase):
 
     def test_plyf_header(self):
         for lang, blob in self.blobs.items():
-            magic, abi, flags, ver, fonts, table, total, crc, _r = struct.unpack_from(
-                ed.PLYF_HEADER_FMT, blob)
-            self.assertEqual((magic, abi, flags, ver, fonts, table), (b"PlyF", 2, ed.FLAG_DATA, 7, 0, 32))
+            magic, abi, flags, ver, fonts, table, total, crc, _r = struct.unpack_from(ed.PLYF_HEADER_FMT, blob)
+            self.assertEqual((magic, abi, flags, ver, fonts, table), (b"PlyF", ed.PLYF_ABI, ed.FLAG_DATA, 7, 0, 32))
             self.assertEqual(total, len(blob))
             self.assertEqual(crc, zlib.crc32(blob[32:]) & 0xFFFFFFFF)
             self.assertEqual(len(blob) % 4, 0)
@@ -199,7 +197,7 @@ class BundleTest(unittest.TestCase):
 
     def test_words_are_six_bit(self):
         self.assertEqual(ed.unpack_word(ed.pack_word([1, 63, 5]), 0, 99), bytes([1, 63, 5]))
-        self.assertEqual(len(ed.pack_word([1] * 4)), 4)       # 5 codes x 6 bits = 30 bits -> 4 bytes
+        self.assertEqual(len(ed.pack_word([1] * 4)), 4)  # 5 codes x 6 bits = 30 bits -> 4 bytes
         for d in self.dicts.values():
             self.assertLessEqual(len(d.alphabet), 63)
 
@@ -209,9 +207,9 @@ class BundleTest(unittest.TestCase):
             self.assertTrue(set(d.alphabet) <= set("abcdefghijklmnopqrstuvwxyz"), d.alphabet)
         ru = ed.typeable_letters("ru", "")
         self.assertIn("ж", ru)
-        self.assertNotIn("a", ru)                            # no Latin on a Russian layout
-        self.assertIn("\u2F47", ed.typeable_letters("zh", "HK"))   # ⽇, the Cangjie key A
-        self.assertIn("ㄅ", ed.typeable_letters("zh", "TW"))   # on the number row, moved in search mode
+        self.assertNotIn("a", ru)  # no Latin on a Russian layout
+        self.assertIn("\u2F47", ed.typeable_letters("zh", "HK"))  # ⽇, the Cangjie key A
+        self.assertIn("ㄅ", ed.typeable_letters("zh", "TW"))  # on the number row, moved in search mode
         self.assertEqual(ed.key_remap("zh", "HK")["a"], "\u2F47")
         self.assertEqual(ed.key_remap("zh", "CN"), {})
 
@@ -229,7 +227,7 @@ class BundleTest(unittest.TestCase):
         self.assertEqual([d["number"] for d in ds], list(range(len(ds))))
         self.assertEqual(len({d["id"] for d in ds}), len(ds))
         self.assertEqual(ed.content_version("de"), (1 << 8) | ds[1]["revision"])
-        for d in ds:                                            # every listed source exists
+        for d in ds:  # every listed source exists
             self.assertTrue((ed.SRC_DIR / f"{d['id']}.tsv").exists(), d["id"])
 
     def test_corrupt_bundle_is_refused(self):

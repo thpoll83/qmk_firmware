@@ -19,7 +19,7 @@ German dictionary; the language's own name words still rank first.
 
 Bundle layout (little-endian, every block 4-byte aligned)::
 
-    PlyF header, 32 B   magic "PlyF", abi 2, flags FLAG_DATA, content_version =
+    PlyF header, 32 B   magic "PlyF", abi 3, flags FLAG_DATA, content_version =
                         dictionary revision, font_count 0, font_table_off 32,
                         total_size, crc32 over everything after the header
     dict header, 44 B   "EmjD", format u16, lang u16 (LANG_CODES index),
@@ -72,19 +72,19 @@ HERE = Path(__file__).resolve().parent
 POLY = HERE.parents[1]
 sys.path.insert(0, str(POLY / "lang"))
 import iso_lang_country  # noqa: E402  (frozen, append-only index table)
-import emoji_romanize    # noqa: E402  (keywords as the keys that type them)
+import emoji_romanize  # noqa: E402  (keywords as the keys that type them)
 
 CLDR_RELEASE = "release-48"
 SRC_DIR = HERE / "dict_src"
 
 PLYF_MAGIC = b"PlyF"
-PLYF_ABI = 2
+PLYF_ABI = 3  # FONTPACK_ABI_VERSION (base/fontpack.h)
 PLYF_HEADER_FMT = "<4sHHIIIIII"
 PLYF_HEADER_SIZE = 32
-FLAG_DATA = 0x0001            # data-only bundle: no fonts, payload after the header
+FLAG_DATA = 0x0001  # data-only bundle: no fonts, payload after the header
 
 DICT_MAGIC = b"EmjD"
-DICT_FORMAT = 2                # 2: 6-bit letter codes, typeable words only
+DICT_FORMAT = 2  # 2: 6-bit letter codes, typeable words only
 DICT_HEADER_FMT = "<4sHHHHIIIHHIIHHI"
 DICT_HEADER_SIZE = 44
 # EMJDICT_MAX_CPS (base/emoji_dict.h): the firmware refuses a bundle with more.
@@ -93,27 +93,26 @@ MAX_CPS = 2304
 # The revision of a hand-built dictionary (build --user). Shipped dictionaries use
 # 1..254, so the host never takes a user build for the shipped one, or the reverse.
 USER_REVISION = 0xFF
-ALPHA_MAX = 63                # 6-bit codes 1..63; 0 ends a word; 0xFF = typed letter not in the alphabet
+ALPHA_MAX = 63  # 6-bit codes 1..63; 0 ends a word; 0xFF = typed letter not in the alphabet
 LETTER_BITS = 6
-WORD_MAX = 64                 # letters in one word (EMJDICT_WORD_MAX); longer words are dropped
+WORD_MAX = 64  # letters in one word (EMJDICT_WORD_MAX); longer words are dropped
 CODE_UNKNOWN = 0xFF
 
 POST_NAME_BIT = 0x8000
-POST_INDEX_MASK = 0x0FFF      # 4096 picker codepoints at most
+POST_INDEX_MASK = 0x0FFF  # 4096 picker codepoints at most
 
-SLOT_SIZE = 0x20000           # 128 KB emojidict slot
-EMOJIDICT_BUNDLE_ID = 9       # FONTPACK_EMOJIDICT_BUNDLE_ID (fontpack_layout.h)
+SLOT_SIZE = 0x20000  # 128 KB emojidict slot
+EMOJIDICT_BUNDLE_ID = 9  # FONTPACK_EMOJIDICT_BUNDLE_ID (fontpack_layout.h)
 # A localized dictionary indexes every English name word, and the English
 # keywords that name at least this many emoji ("smile", "happy", "love"); the
 # rarer keywords would not fit the slot for every language.
 EN_KEYWORD_MIN_EMOJI = 3
-QUERY_MAX = 16                # typed characters the firmware keeps (EMJDICT_QUERY_MAX)
-MAX_WORDS = 4                 # query words the firmware searches (EMJDICT_MAX_WORDS)
+QUERY_MAX = 16  # typed characters the firmware keeps (EMJDICT_QUERY_MAX)
+MAX_WORDS = 4  # query words the firmware searches (EMJDICT_MAX_WORDS)
 
 STOPWORDS = {
     "en": {"a", "an", "and", "at", "for", "in", "of", "on", "or", "the", "to", "with"},
-    "de": {"am", "an", "auf", "das", "dem", "den", "der", "die", "ein", "eine", "einem",
-           "einen", "einer", "im", "in", "mit", "mit", "oder", "und", "von", "vom", "zum", "zur"},
+    "de": {"am", "an", "auf", "das", "dem", "den", "der", "die", "ein", "eine", "einem", "einen", "einer", "im", "in", "mit", "mit", "oder", "und", "von", "vom", "zum", "zur"},
 }
 
 # Letters with no Unicode decomposition, and their base letter.
@@ -121,10 +120,8 @@ STOPWORDS = {
 # show ㅂ ㅈ ㄷ ...). A compound vowel or final is two keys; a Shift double (ㄲ ㅃ
 # ㅒ ㅖ) folds to its base key, like every other letter folds to its base letter.
 _HANGUL_L = "ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ"
-_HANGUL_V = ["ㅏ", "ㅐ", "ㅑ", "ㅒ", "ㅓ", "ㅔ", "ㅕ", "ㅖ", "ㅗ", "ㅗㅏ", "ㅗㅐ", "ㅗㅣ", "ㅛ", "ㅜ",
-             "ㅜㅓ", "ㅜㅔ", "ㅜㅣ", "ㅠ", "ㅡ", "ㅡㅣ", "ㅣ"]
-_HANGUL_T = ["", "ㄱ", "ㄲ", "ㄱㅅ", "ㄴ", "ㄴㅈ", "ㄴㅎ", "ㄷ", "ㄹ", "ㄹㄱ", "ㄹㅁ", "ㄹㅂ", "ㄹㅅ", "ㄹㅌ",
-             "ㄹㅍ", "ㄹㅎ", "ㅁ", "ㅂ", "ㅂㅅ", "ㅅ", "ㅆ", "ㅇ", "ㅈ", "ㅊ", "ㅋ", "ㅌ", "ㅍ", "ㅎ"]
+_HANGUL_V = ["ㅏ", "ㅐ", "ㅑ", "ㅒ", "ㅓ", "ㅔ", "ㅕ", "ㅖ", "ㅗ", "ㅗㅏ", "ㅗㅐ", "ㅗㅣ", "ㅛ", "ㅜ", "ㅜㅓ", "ㅜㅔ", "ㅜㅣ", "ㅠ", "ㅡ", "ㅡㅣ", "ㅣ"]
+_HANGUL_T = ["", "ㄱ", "ㄲ", "ㄱㅅ", "ㄴ", "ㄴㅈ", "ㄴㅎ", "ㄷ", "ㄹ", "ㄹㄱ", "ㄹㅁ", "ㄹㅂ", "ㄹㅅ", "ㄹㅌ", "ㄹㅍ", "ㄹㅎ", "ㅁ", "ㅂ", "ㅂㅅ", "ㅅ", "ㅆ", "ㅇ", "ㅈ", "ㅊ", "ㅋ", "ㅌ", "ㅍ", "ㅎ"]
 # The ko-KR keys show CONJOINING jamo (lang_lut.c: HANGEUL_MIEUM is U+1106): the
 # initial form for every consonant, the medial form for every vowel. A word is
 # stored in those, so a typed key matches it.
@@ -146,14 +143,39 @@ def hangul_keys(text: str) -> str:
     return "".join(out)
 
 
-_FOLD_BASE = {"ß": "s", "æ": "a", "œ": "o", "ø": "o", "ł": "l", "đ": "d", "ð": "d",
-              "þ": "t", "ı": "i", "ħ": "h", "ŧ": "t", "ŋ": "n", "ĸ": "k", "ſ": "s",
-              "ς": "σ",
-              "ㄲ": "ㄱ", "ㄸ": "ㄷ", "ㅃ": "ㅂ", "ㅆ": "ㅅ", "ㅉ": "ㅈ", "ㅒ": "ㅐ", "ㅖ": "ㅔ",
-              "\u1101": "\u1100", "\u1104": "\u1103", "\u1108": "\u1107", "\u110A": "\u1109",
-              "\u110D": "\u110C", "\u1164": "\u1162", "\u1168": "\u1166"}
+_FOLD_BASE = {
+    "ß": "s",
+    "æ": "a",
+    "œ": "o",
+    "ø": "o",
+    "ł": "l",
+    "đ": "d",
+    "ð": "d",
+    "þ": "t",
+    "ı": "i",
+    "ħ": "h",
+    "ŧ": "t",
+    "ŋ": "n",
+    "ĸ": "k",
+    "ſ": "s",
+    "ς": "σ",
+    "ㄲ": "ㄱ",
+    "ㄸ": "ㄷ",
+    "ㅃ": "ㅂ",
+    "ㅆ": "ㅅ",
+    "ㅉ": "ㅈ",
+    "ㅒ": "ㅐ",
+    "ㅖ": "ㅔ",
+    "\u1101": "\u1100",
+    "\u1104": "\u1103",
+    "\u1108": "\u1107",
+    "\u110A": "\u1109",
+    "\u110D": "\u110C",
+    "\u1164": "\u1162",
+    "\u1168": "\u1166"
+}
 
-FOLD_SCRIPT_END = 0x0530      # Latin, Greek, Cyrillic: the scripts whose letters fold
+FOLD_SCRIPT_END = 0x0530  # Latin, Greek, Cyrillic: the scripts whose letters fold
 
 
 def fold_letter(ch: str) -> str:
@@ -164,7 +186,7 @@ def fold_letter(ch: str) -> str:
     signs are separate letters and stay. A wrong extra match costs nothing, since
     the user picks the emoji from the results."""
     low = ch.lower()
-    if len(low) != 1:                 # İ lowercases to i + combining dot
+    if len(low) != 1:  # İ lowercases to i + combining dot
         low = low[0]
     if low in _FOLD_BASE:
         return _FOLD_BASE[low]
@@ -188,7 +210,7 @@ def fold_table(code: dict[str, int]) -> list[tuple[int, int]]:
     whose base letter is in it. Sorted by codepoint."""
     cands = {ord(ch) for ch in code} | {ord(ch.upper()) for ch in code if len(ch.upper()) == 1}
     cands |= {c for c in range(0x41, FOLD_SCRIPT_END) if chr(c).isalpha()}
-    cands |= {ord(c) for c in _FOLD_BASE}   # the Hangul Shift doubles, among others
+    cands |= {ord(c) for c in _FOLD_BASE}  # the Hangul Shift doubles, among others
     return sorted((c, code[fold_letter(chr(c))]) for c in cands if fold_letter(chr(c)) in code)
 
 
@@ -218,6 +240,7 @@ def picker_codepoints() -> list[int]:
 
 
 # ───────────────────────────── extract ─────────────────────────────
+
 
 def _read_cldr(path: Path) -> dict[str, tuple[str, list[str]]]:
     out: dict[str, tuple[str, list[str]]] = {}
@@ -259,7 +282,7 @@ def cmd_extract(args: argparse.Namespace) -> int:
     lang, _country, method = parse_id(did)
     unihan = emoji_romanize.Unihan(Path(args.unihan)) if args.unihan else None
     data: dict[str, tuple[str, list[str]]] = {}
-    for xml in args.xml:                      # later files fill gaps only
+    for xml in args.xml:  # later files fill gaps only
         for cp, (name, kws) in _read_cldr(Path(xml)).items():
             old_name, old_kws = data.get(cp, ("", []))
             data[cp] = (old_name or name, old_kws or kws)
@@ -275,7 +298,7 @@ def cmd_extract(args: argparse.Namespace) -> int:
     for cp in picker_codepoints():
         ch = chr(cp)
         name, kws = data.get(ch) or data.get(ch + "️") or ("", [])
-        if not name and lang == "en":         # Unicode name for what CLDR lacks
+        if not name and lang == "en":  # Unicode name for what CLDR lacks
             name = unicodedata.name(ch, "").lower()
         if not name and not kws:
             missing.append(cp)
@@ -283,8 +306,7 @@ def cmd_extract(args: argparse.Namespace) -> int:
         rows.append(f"{cp:X}\t{name}\t{' | '.join(kws)}")
     SRC_DIR.mkdir(exist_ok=True)
     out = SRC_DIR / f"{did}.tsv"
-    how = (f", written as {method} keys (emoji_romanize.py"
-           + (", Unihan kMandarin/kCangjie" if method != "romaji" else "") + ")") if method else ""
+    how = (f", written as {method} keys (emoji_romanize.py" + (", Unihan kMandarin/kCangjie" if method != "romaji" else "") + ")") if method else ""
     header = (f"# emoji search keywords, {did}, from Unicode CLDR {CLDR_RELEASE} "
               f"(common/annotations, common/annotationsDerived){how}. Unicode License v3, see LICENSE.\n"
               f"# codepoint\tname\tkeywords\n")
@@ -296,6 +318,7 @@ def cmd_extract(args: argparse.Namespace) -> int:
 
 
 # ───────────────────────────── build ─────────────────────────────
+
 
 def _align4(buf: bytearray) -> None:
     buf.extend(b"\0" * (-len(buf) % 4))
@@ -336,8 +359,7 @@ def _layouts() -> dict[str, dict[str, str]]:
         q = re.sub(r"\\U([0-9A-Fa-f]{8})", lambda m: chr(int(m.group(1), 16)), q)
         q = re.sub(r"\\u([0-9A-Fa-f]{4})", lambda m: chr(int(m.group(1), 16)), q)
         q = re.sub(r"\\x([0-9A-Fa-f]+)", lambda m: chr(int(m.group(1), 16)), q)
-        simple = {"f": "\f", "v": "\v", "r": "\r", "n": "\n", "t": "\t", "a": "\a", "b": "\b",
-                  "\\": "\\", '"': '"', "'": "'"}
+        simple = {"f": "\f", "v": "\v", "r": "\r", "n": "\n", "t": "\t", "a": "\a", "b": "\b", "\\": "\\", '"': '"', "'": "'"}
         return re.sub(r"\\([fvrntab\\\"'])", lambda m: simple[m.group(1)], q)
 
     def resolve(text: str, depth: int = 0) -> str:
@@ -483,11 +505,10 @@ def build(did: str, revision: int | None = None) -> bytes:
     picker = picker_codepoints()
     order = {cp: i for i, cp in enumerate(picker)}
     rows = _read_tsv(src)
-    if lang != "en":                       # English text for what the language lacks
+    if lang != "en":  # English text for what the language lacks
         for cp, row in _read_tsv(SRC_DIR / "en.tsv").items():
             rows.setdefault(cp, row)
-    entries = sorted(((cp, name, kws) for cp, (name, kws) in rows.items() if cp in order),
-                     key=lambda e: order[e[0]])
+    entries = sorted(((cp, name, kws) for cp, (name, kws) in rows.items() if cp in order), key=lambda e: order[e[0]])
     cps = [e[0] for e in entries]
     if len(cps) > MAX_CPS:
         raise SystemExit(f"{len(cps)} codepoints exceed the firmware limit "
@@ -533,8 +554,7 @@ def build(did: str, revision: int | None = None) -> bytes:
                 kw_count[tok] = kw_count.get(tok, 0) + 1
         for idx, (cp, _name, _kws) in enumerate(entries):
             en_name, en_kws = en.get(cp, ("", []))
-            common = {t for k in en_kws for t in en_tokens(k)
-                      if kw_count.get(t, kw_count.get(_unremap(t, latin), 0)) >= EN_KEYWORD_MIN_EMOJI}
+            common = {t for k in en_kws for t in en_tokens(k) if kw_count.get(t, kw_count.get(_unremap(t, latin), 0)) >= EN_KEYWORD_MIN_EMOJI}
             for tok in set(en_tokens(en_name)) | common:
                 add(tok, idx, 0)
 
@@ -546,7 +566,7 @@ def build(did: str, revision: int | None = None) -> bytes:
     if len(alphabet) > ALPHA_MAX:
         raise SystemExit(f"{did}: {len(alphabet)} letters do not fit {LETTER_BITS}-bit codes")
     code = {ch: i + 1 for i, ch in enumerate(alphabet)}
-    words = sorted(posts)                  # codepoint order == code order
+    words = sorted(posts)  # codepoint order == code order
     strings = bytearray()
     str_offs = []
     for w in words:
@@ -572,8 +592,7 @@ def build(did: str, revision: int | None = None) -> bytes:
     body += struct.pack(f"<{len(alphabet)}I", *(ord(ch) for ch in alphabet))
     fold_off = PLYF_HEADER_SIZE + len(body)
     body += struct.pack(f"<{len(folds)}I", *((c << 24) | cp for cp, c in folds))
-    stops = sorted({fold(w) for w in STOPWORDS.get(lang, set())} |
-                   ({fold(w) for w in STOPWORDS["en"]} if lang != "en" else set()))
+    stops = sorted({fold(w) for w in STOPWORDS.get(lang, set())} | ({fold(w) for w in STOPWORDS["en"]} if lang != "en" else set()))
     stops = [w for w in stops if all(ch in code for ch in w)]
     stop_off = PLYF_HEADER_SIZE + len(body)
     for w in stops:
@@ -590,15 +609,11 @@ def build(did: str, revision: int | None = None) -> bytes:
     strings_off = PLYF_HEADER_SIZE + len(body)
     body += strings
     _align4(body)
-    body[:DICT_HEADER_SIZE] = struct.pack(DICT_HEADER_FMT, DICT_MAGIC, DICT_FORMAT, lang_idx,
-                                          len(cps), len(words), cps_off, words_off, strings_off,
-                                          len(alphabet), len(folds), alpha_off, fold_off,
-                                          len(stops), variant_code(country, method), stop_off)
+    body[:DICT_HEADER_SIZE] = struct.pack(DICT_HEADER_FMT, DICT_MAGIC, DICT_FORMAT, lang_idx, len(cps), len(words), cps_off, words_off, strings_off, len(alphabet), len(folds), alpha_off, fold_off, len(stops), variant_code(country, method), stop_off)
     total = PLYF_HEADER_SIZE + len(body)
     if total > SLOT_SIZE:
         raise SystemExit(f"{lang}: {total} B does not fit the {SLOT_SIZE} B emojidict slot")
-    header = struct.pack(PLYF_HEADER_FMT, PLYF_MAGIC, PLYF_ABI, FLAG_DATA, revision, 0,
-                         PLYF_HEADER_SIZE, total, zlib.crc32(bytes(body)) & 0xFFFFFFFF, 0)
+    header = struct.pack(PLYF_HEADER_FMT, PLYF_MAGIC, PLYF_ABI, FLAG_DATA, revision, 0, PLYF_HEADER_SIZE, total, zlib.crc32(bytes(body)) & 0xFFFFFFFF, 0)
     return header + bytes(body)
 
 
@@ -612,14 +627,10 @@ def cmd_build_all(args: argparse.Namespace) -> int:
         name = f"{d['id']}.plyd"
         (out / name).write_bytes(blob)
         lang, country, method = parse_id(d["id"])
-        entries.append({**d, "lang": lang, "country": country, "method": method,
-                        "content_version": content_version(d["id"]), "file": name, "size": len(blob),
-                        "sha256": hashlib.sha256(blob).hexdigest()[:16]})
+        entries.append({**d, "lang": lang, "country": country, "method": method, "content_version": content_version(d["id"]), "file": name, "size": len(blob), "sha256": hashlib.sha256(blob).hexdigest()[:16]})
         print(f"{name:20} {len(blob):7} B  {len(blob) * 100 // SLOT_SIZE:3}%")
-    manifest = {"format": DICT_FORMAT, "bundle_id": EMOJIDICT_BUNDLE_ID, "slot_size": SLOT_SIZE,
-                "default": "en", "dictionaries": entries}
-    (out / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=1) + "\n",
-                                       encoding="utf-8")
+    manifest = {"format": DICT_FORMAT, "bundle_id": EMOJIDICT_BUNDLE_ID, "slot_size": SLOT_SIZE, "default": "en", "dictionaries": entries}
+    (out / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(f"{out / 'manifest.json'}: {len(entries)} dictionaries")
     return 0
 
@@ -637,27 +648,23 @@ def cmd_build(args: argparse.Namespace) -> int:
 
 # ───────────────────────────── read + search ─────────────────────────────
 
+
 class Dict:
     """Reads a .plyd and runs the search the firmware runs."""
-
     def __init__(self, blob: bytes):
-        (magic, abi, flags, self.revision, font_count, table_off, total, crc,
-         _r) = struct.unpack_from(PLYF_HEADER_FMT, blob, 0)
+        (magic, abi, flags, self.revision, font_count, table_off, total, crc, _r) = struct.unpack_from(PLYF_HEADER_FMT, blob, 0)
         if magic != PLYF_MAGIC or abi != PLYF_ABI or not flags & FLAG_DATA or font_count:
             raise ValueError("not a data-only PlyF bundle")
         if total != len(blob) or zlib.crc32(blob[PLYF_HEADER_SIZE:]) & 0xFFFFFFFF != crc:
             raise ValueError("size or CRC mismatch")
-        (dm, fmt, self.lang_idx, ncp, nword, cps_off, words_off, strings_off,
-         nalpha, nfold, alpha_off, fold_off, nstop, variant,
-         stop_off) = struct.unpack_from(DICT_HEADER_FMT, blob, PLYF_HEADER_SIZE)
+        (dm, fmt, self.lang_idx, ncp, nword, cps_off, words_off, strings_off, nalpha, nfold, alpha_off, fold_off, nstop, variant, stop_off) = struct.unpack_from(DICT_HEADER_FMT, blob, PLYF_HEADER_SIZE)
         if dm != DICT_MAGIC or fmt != DICT_FORMAT:
             raise ValueError("not an EmjD dictionary")
         self.lang = iso_lang_country.LANG_CODES[self.lang_idx]
         self.country = iso_lang_country.COUNTRY_CODES[(variant >> 8) - 1] if variant >> 8 else ""
         self.method = emoji_romanize.METHODS[(variant & 0xFF) - 1] if variant & 0xFF else ""
         self.alphabet = [chr(c) for c in struct.unpack_from(f"<{nalpha}I", blob, alpha_off)]
-        self.fold_map = {e & 0xFFFFFF: e >> 24
-                         for e in struct.unpack_from(f"<{nfold}I", blob, fold_off)}
+        self.fold_map = {e & 0xFFFFFF: e >> 24 for e in struct.unpack_from(f"<{nfold}I", blob, fold_off)}
         self.stops = set()
         o = stop_off
         for _ in range(nstop):
@@ -667,11 +674,7 @@ class Dict:
         self.cps = struct.unpack_from(f"<{ncp}I", blob, cps_off)
         recs = struct.unpack_from(f"<{2 * (nword + 1)}H", blob, words_off)
         post_off = words_off + 4 * (nword + 1)
-        self.sizes = {"header": PLYF_HEADER_SIZE + DICT_HEADER_SIZE, "alphabet": 4 * nalpha,
-                      "fold": 4 * nfold,
-                      "cps": 4 * ncp,
-                      "words": 4 * (nword + 1), "postings": 2 * recs[-1],
-                      "strings": len(blob) - strings_off, "total": len(blob)}
+        self.sizes = {"header": PLYF_HEADER_SIZE + DICT_HEADER_SIZE, "alphabet": 4 * nalpha, "fold": 4 * nfold, "cps": 4 * ncp, "words": 4 * (nword + 1), "postings": 2 * recs[-1], "strings": len(blob) - strings_off, "total": len(blob)}
         self.words, self.posts = [], []
         for i in range(nword):
             so, ps = recs[2 * i], recs[2 * i + 1]
@@ -742,7 +745,7 @@ class Dict:
             if allowed is not None:
                 s &= allowed
             first_set = {p & POST_INDEX_MASK for wi in per_tok[0][1] for p in self.posts[wi]}
-            if s & first_set:                 # a word that would empty the result is ignored
+            if s & first_set:  # a word that would empty the result is ignored
                 allowed = s
         first, hits = per_tok[0]
         best: dict[int, int] = {}
@@ -769,7 +772,7 @@ def _within_one(a: bytes, b: bytes) -> bool:
         i += 1
     if la == lb:
         if a[i + 1:] == b[i + 1:]:
-            return True                                   # substitution
+            return True  # substitution
         return i + 1 < la and a[i] == b[i + 1] and a[i + 1] == b[i] and a[i + 2:] == b[i + 2:]
     return a[i + 1:] == b[i:] if la > lb else a[i:] == b[i + 1:]
 
@@ -797,13 +800,8 @@ def cmd_query(args: argparse.Namespace) -> int:
 # Queries the firmware suite (base/tests/emoji_dict_tests.cpp) compares against
 # this reference: prefixes, exact words, typos, AND, stop words, accents, case.
 VECTOR_QUERIES = {
-    "en": ["grin", "smil", "smiel", "heart", "red heart", "RED HEART", "face with tears",
-           "a", "red a", "rokcet", "cat", "tear", "thumbs", "café", "zzzz", "arrow",
-           "flag", "o", "  red   heart ", "rαcket", "face with with with tears",
-           "rocket heart"],
-    "de": ["lachen", "Lächeln", "LÄCHELN", "lacheln", "rotes herz", "herz mit pfeil",
-           "gesicht mit tränen", "Straße", "strasse", "katze", "star", "pfeil", "ö", "rakete herz",
-           "smile", "happy", "red heart", "cat"],
+    "en": ["grin", "smil", "smiel", "heart", "red heart", "RED HEART", "face with tears", "a", "red a", "rokcet", "cat", "tear", "thumbs", "café", "zzzz", "arrow", "flag", "o", "  red   heart ", "rαcket", "face with with with tears", "rocket heart"],
+    "de": ["lachen", "Lächeln", "LÄCHELN", "lacheln", "rotes herz", "herz mit pfeil", "gesicht mit tränen", "Straße", "strasse", "katze", "star", "pfeil", "ö", "rakete herz", "smile", "happy", "red heart", "cat"],
 }
 
 
@@ -813,8 +811,7 @@ def cmd_vectors(args: argparse.Namespace) -> int:
     d = Dict(Path(args.file).read_bytes())
     for q in args.query or VECTOR_QUERIES.get(d.lang, []):
         cps, typo = d.search(q)
-        print(",".join(f"{ord(c):X}" for c in q), int(typo),
-              ",".join(f"{c:X}" for c in cps), sep="\t")
+        print(",".join(f"{ord(c):X}" for c in q), int(typo), ",".join(f"{c:X}" for c in cps), sep="\t")
     return 0
 
 
@@ -826,15 +823,13 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("xml", nargs="+", help="annotations/<lang>.xml, then annotationsDerived/<lang>.xml")
     p.add_argument("-v", "--verbose", action="store_true")
     p.add_argument("--unihan", help="directory with Unihan_Readings.txt and Unihan_DictionaryLikeData.txt "
-                                    "(for @pinyin, @zhuyin, @cangjie)")
+                   "(for @pinyin, @zhuyin, @cangjie)")
     p.set_defaults(fn=cmd_extract)
     p = sub.add_parser("build", help="dict_src/<lang>.tsv -> .plyd")
     p.add_argument("lang")
-    p.add_argument("--revision", type=int, default=None,
-                   help="content_version override; default: from dict_src/dictionaries.tsv")
-    p.add_argument("--user", action="store_true",
-                   help=f"a hand-built dictionary for the host's dictionary file setting "
-                        f"(revision {USER_REVISION})")
+    p.add_argument("--revision", type=int, default=None, help="content_version override; default: from dict_src/dictionaries.tsv")
+    p.add_argument("--user", action="store_true", help=f"a hand-built dictionary for the host's dictionary file setting "
+                   f"(revision {USER_REVISION})")
     p.add_argument("-o", "--out")
     p.set_defaults(fn=cmd_build)
     p = sub.add_parser("build-all", help="every dictionary in dictionaries.tsv + manifest.json")

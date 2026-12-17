@@ -15,11 +15,11 @@
 #include "polymod_crc32.h"
 #include <string.h>
 
-static const uint8_t *s_base;
-static uint32_t       s_total;
-static uint8_t        s_n_records;
-static uint16_t       s_count;
-static bool           s_present;
+static const uint8_t  *s_base;
+static uint32_t        s_total;
+static uint8_t         s_n_records;
+static uint16_t        s_count;
+static bool            s_present;
 static fontpack_font_t s_rec[ICONLIB_MAX_RECORDS];
 
 void iconlib_unload(void) {
@@ -30,8 +30,12 @@ void iconlib_unload(void) {
     s_present   = false;
 }
 
-bool iconlib_present(void) { return s_present; }
-uint16_t iconlib_count(void) { return s_count; }
+bool iconlib_present(void) {
+    return s_present;
+}
+uint16_t iconlib_count(void) {
+    return s_count;
+}
 
 bool iconlib_load_at(const uint8_t *base, uint32_t cap, uint16_t *out_ver) {
     iconlib_unload();
@@ -40,11 +44,14 @@ bool iconlib_load_at(const uint8_t *base, uint32_t cap, uint16_t *out_ver) {
 
     fontpack_header_t h;
     memcpy(&h, base, sizeof(h));
-    if (memcmp(h.magic, "PlyI", 4) != 0) return false;   // erased / not an icon bundle
+    if (memcmp(h.magic, "PlyI", 4) != 0) return false; // erased / not an icon bundle
     if (h.abi_version != FONTPACK_ABI_VERSION) return false;
+    // PlyI records hold offsets from the bundle start, not addresses: the icons
+    // are read through s_base, never used in place. load_addr is 0.
+    if (h.load_addr != 0u) return false;
     if (cap && h.total_size > cap) return false;
 
-    if (h.font_count == 0) {                // the wipe sentinel: present, no icons
+    if (h.font_count == 0) { // the wipe sentinel: present, no icons
         if (h.total_size != sizeof(fontpack_header_t)) return false;
         s_present = true;
         if (out_ver) *out_ver = (uint16_t)h.content_version;
@@ -58,15 +65,15 @@ bool iconlib_load_at(const uint8_t *base, uint32_t cap, uint16_t *out_ver) {
         return false;
     }
 
-    uint32_t next = 0;                      // records are contiguous from id 0
+    uint32_t next = 0; // records are contiguous from id 0
     for (uint32_t i = 0; i < h.font_count; ++i) {
         fontpack_font_t r;
         memcpy(&r, base + h.font_table_off + i * sizeof(fontpack_font_t), sizeof(r));
         if (r.first != next || r.last < r.first || r.last > 0xFFFEu) return false;
-        if (r.glyph_off >= h.total_size || r.bitmap_off >= h.total_size) return false;
+        if (r.glyph_addr >= h.total_size || r.bitmap_addr >= h.total_size) return false;
         // Spans, not counts: see the #264 note in fontpack.c. last >= first holds.
         uint32_t span     = r.last - r.first;
-        uint32_t capacity = (h.total_size - r.glyph_off) / sizeof(GFXglyph);
+        uint32_t capacity = (h.total_size - r.glyph_addr) / sizeof(GFXglyph);
         if (capacity == 0u || span > capacity - 1u) return false;
         s_rec[i] = r;
         next     = r.last + 1u;
@@ -91,7 +98,7 @@ static void or_bits(uint8_t *dst, uint32_t d, const uint8_t *src, uint32_t s, ui
     while (n) {
         const uint32_t dbit = d & 7u;
         const uint32_t sbit = s & 7u;
-        uint32_t k = 8u - dbit;
+        uint32_t       k    = 8u - dbit;
         if (k > n) k = n;
         uint32_t win = (uint32_t)src[s >> 3] << 8;
         if (sbit + k > 8u) win |= src[(s >> 3) + 1u];
@@ -115,7 +122,7 @@ bool iconlib_blit(uint16_t id, uint8_t *frame) {
     if (!r) return false;
 
     GFXglyph g;
-    memcpy(&g, s_base + r->glyph_off + (uint32_t)(id - r->first) * sizeof(GFXglyph), sizeof(g));
+    memcpy(&g, s_base + r->glyph_addr + (uint32_t)(id - r->first) * sizeof(GFXglyph), sizeof(g));
     // Signed int8 fields: a negative size or offset is a corrupt glyph, not a
     // large one, and must be refused before any arithmetic uses it.
     if (g.width <= 0 || g.height <= 0 || g.xOffset < 0 || g.yOffset < 0) return false;
@@ -123,7 +130,7 @@ bool iconlib_blit(uint16_t id, uint8_t *frame) {
     const uint32_t x0 = (uint32_t)g.xOffset, y0 = (uint32_t)g.yOffset;
     if (x0 + w > ICONLIB_FRAME_W || y0 + hgt > ICONLIB_FRAME_H) return false;
     const uint32_t nbytes = (w * hgt + 7u) / 8u;
-    const uint32_t start  = r->bitmap_off + (uint32_t)g.bitmapOffset;
+    const uint32_t start  = r->bitmap_addr + (uint32_t)g.bitmapOffset;
     if (start > s_total || nbytes > s_total - start) return false;
 
     const uint8_t *bits = s_base + start;
@@ -135,13 +142,12 @@ bool iconlib_blit(uint16_t id, uint8_t *frame) {
     return true;
 }
 
-uint8_t iconlib_fill_pairs(const uint8_t *buf, uint8_t bytes, uint8_t width,
-                           uint16_t n_slots, uint8_t *(*slot_ptr)(uint16_t slot)) {
+uint8_t iconlib_fill_pairs(const uint8_t *buf, uint8_t bytes, uint8_t width, uint16_t n_slots, uint8_t *(*slot_ptr)(uint16_t slot)) {
     if (!buf || !slot_ptr || width < 8u || width > 16u) return 0;
     const uint16_t pairs = (uint16_t)(((uint16_t)bytes * 8u / width) / 2u);
     for (uint16_t p = 0; p < pairs; ++p) {
-        uint16_t slot = map_codec_read(buf, (uint16_t)(2u * p), width);
-        uint16_t id   = map_codec_read(buf, (uint16_t)(2u * p + 1u), width);
+        uint16_t slot  = map_codec_read(buf, (uint16_t)(2u * p), width);
+        uint16_t id    = map_codec_read(buf, (uint16_t)(2u * p + 1u), width);
         uint8_t *frame = (slot < n_slots) ? slot_ptr(slot) : NULL;
         if (!frame || !iconlib_blit(id, frame)) {
             return (uint8_t)p;

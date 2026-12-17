@@ -10,18 +10,19 @@ stays compiled into the firmware so the keyboard works with no pack present.
 This module is the build-side counterpart of base/fontpack.h. It:
   * parses the committed fonts/generated/*.h GFXfont headers (no fontconvert
     or TTF sources needed — works straight off a checkout),
-  * serializes the pack subset into a position-independent "PlyF" binary,
+  * serializes the pack subset into a "PlyF" binary built for its flash slot,
   * validates / dumps a pack binary (the offline validator), and
   * is importable by generate_fonts.py (build_pack_from_tree / write_pack).
 
-Format (little-endian, 4-byte aligned, all internal refs are pack-base-relative
-byte offsets):
+Format (little-endian, 4-byte aligned). ABI 3: the two references in a font
+record are absolute addresses (load_addr + offset), so on the RP2040 the record
+is a GFXfont and the firmware uses it in place (base/fontpack.h):
 
     header 32 B  : magic "PlyF", abi_version, flags, content_version,
                    font_count, font_table_off, total_size,
-                   crc32 (over everything after the header), reserved
-    font table   : font_count × 20 B {bitmap_off, glyph_off, first, last,
-                   yAdvance(i16), reserved}
+                   crc32 (over everything after the header), load_addr
+    font table   : font_count × 20 B {bitmap_addr, glyph_addr, first, last,
+                   yAdvance(i16), gidx}
     glyph arrays : per font, GFXglyph[last-first+1], 8 B each
                    {bitmapOffset(u16), w, h, xAdvance, xOffset, yOffset (i8)}
     bitmap blobs : per font, concatenated 1-bit glyph bitmaps
@@ -40,14 +41,30 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 MAGIC = b"PlyF"
-ABI_VERSION = 2  # 2: column-native (OLED page) glyph bitmaps (see _glyph_len)
+ABI_VERSION = 3  # 2: column-native glyph bitmaps (see _glyph_len); 3: absolute addresses
+XIP_BASE = 0x10000000  # RP2040 flash in the address space
 HEADER_SIZE = 32
 FONT_REC_SIZE = 20
 GLYPH_REC_SIZE = 8
 
-HEADER_FMT = "<4sHHIIIII"  # magic, abi, flags, content_ver, count, table_off, total, crc, (reserved appended)
-FONT_FMT = "<IIIIhH"  # bitmap_off, glyph_off, first, last, yAdvance, reserved
+HEADER_FMT = "<4sHHIIIII"  # magic, abi, flags, content_ver, count, table_off, total, crc, (load_addr appended)
+FONT_FMT = "<IIIIhH"  # bitmap_addr, glyph_addr, first, last, yAdvance, gidx
 GLYPH_FMT = "<Hbbbbbx"  # bitmapOffset, w, h, xAdvance, xOffset, yOffset, pad
+
+
+def resource_offset() -> int:
+    """FW_RESOURCE_OFFSET from lib/drivers/fw_staging.h: where the fontpack region
+    starts in flash. Read from the header so the two cannot disagree."""
+    hdr = Path(__file__).resolve().parent.parent / "lib" / "drivers" / "fw_staging.h"
+    m = re.search(r"#define\s+FW_RESOURCE_OFFSET\s+(0x[0-9A-Fa-f]+)", hdr.read_text())
+    if not m:
+        raise ValueError(f"FW_RESOURCE_OFFSET not found in {hdr}")
+    return int(m.group(1), 16)
+
+
+def slot_load_addr(slot_offset: int) -> int:
+    """The XIP address a bundle in the slot at `slot_offset` is read from."""
+    return XIP_BASE + resource_offset() + slot_offset
 
 
 def _glyph_len(w: int, h: int) -> int:
@@ -163,8 +180,12 @@ def parse_gfx_header(text: str) -> dict[str, ParsedFont]:
 # ─────────────────────────── serialize / deserialize ────────────────────────
 
 
-def serialize_pack(fonts: list[ParsedFont], content_version: int = 0, abi_version: int = ABI_VERSION, global_indices: list[int] | None = None) -> bytes:
+def serialize_pack(fonts: list[ParsedFont], content_version: int = 0, abi_version: int = ABI_VERSION, global_indices: list[int] | None = None, load_addr: int = 0) -> bytes:
     """Build a "PlyF" pack from an ordered list of fonts (order == priority).
+
+    `load_addr` is the XIP address the pack is flashed to (slot_load_addr()); the
+    font records hold load_addr + offset. The firmware rejects a pack read from
+    any other address, so 0 (the default) suits only host-side tools.
 
     `global_indices`, when given, is a parallel list of each font's position in
     the full ALL_FONTS priority order; it is written into the per-font record's
@@ -197,7 +218,10 @@ def serialize_pack(fonts: list[ParsedFont], content_version: int = 0, abi_versio
 
     total_size = cur
 
-    table = b"".join(struct.pack(FONT_FMT, bitmap_offs[i], glyph_offs[i], f.first, f.last, f.yadvance, (global_indices[i] if global_indices is not None else 0)) for i, f in enumerate(fonts))
+    for f in fonts:
+        if not -128 <= f.yadvance <= 127:
+            raise ValueError(f"{f.symbol}: yAdvance {f.yadvance} does not fit GFXfont's int8")
+    table = b"".join(struct.pack(FONT_FMT, load_addr + bitmap_offs[i], load_addr + glyph_offs[i], f.first, f.last, f.yadvance, (global_indices[i] if global_indices is not None else 0)) for i, f in enumerate(fonts))
 
     body = bytearray(total_size - HEADER_SIZE)
 
@@ -211,7 +235,7 @@ def serialize_pack(fonts: list[ParsedFont], content_version: int = 0, abi_versio
         place(off, blob)
 
     crc = zlib.crc32(bytes(body)) & 0xFFFFFFFF
-    header = struct.pack(HEADER_FMT + "I", MAGIC, abi_version, 0, content_version, n, table_off, total_size, crc, 0)
+    header = struct.pack(HEADER_FMT + "I", MAGIC, abi_version, 0, content_version, n, table_off, total_size, crc, load_addr)
     return bytes(header) + bytes(body)
 
 
@@ -220,7 +244,7 @@ class PackFont:
     first: int
     last: int
     yadvance: int
-    glyph_off: int
+    glyph_off: int  # from the pack start (record address - load_addr)
     bitmap_off: int
 
 
@@ -233,12 +257,13 @@ class Pack:
     crc32: int
     crc_ok: bool
     fonts: list[PackFont] = field(default_factory=list)
+    load_addr: int = 0
 
 
 def parse_pack(data: bytes) -> Pack:
     if len(data) < HEADER_SIZE:
         raise ValueError("pack shorter than header")
-    (magic, abi, _flags, content_ver, count, table_off, total, crc, _res) = struct.unpack(HEADER_FMT + "I", data[:HEADER_SIZE])
+    (magic, abi, _flags, content_ver, count, table_off, total, crc, load_addr) = struct.unpack(HEADER_FMT + "I", data[:HEADER_SIZE])
     if magic != MAGIC:
         raise ValueError(f"bad magic {magic!r} (expected {MAGIC!r})")
     if total != len(data):
@@ -247,9 +272,9 @@ def parse_pack(data: bytes) -> Pack:
     fonts = []
     for i in range(count):
         base = table_off + i * FONT_REC_SIZE
-        boff, goff, first, last, yadv, _ = struct.unpack(FONT_FMT, data[base:base + FONT_REC_SIZE])
-        fonts.append(PackFont(first, last, yadv, goff, boff))
-    return Pack(abi, content_ver, count, total, crc, crc_ok, fonts)
+        baddr, gaddr, first, last, yadv, _ = struct.unpack(FONT_FMT, data[base:base + FONT_REC_SIZE])
+        fonts.append(PackFont(first, last, yadv, (gaddr - load_addr) & 0xFFFFFFFF, (baddr - load_addr) & 0xFFFFFFFF))
+    return Pack(abi, content_ver, count, total, crc, crc_ok, fonts, load_addr)
 
 
 # ─────────────────────────── validation ─────────────────────────────────────
@@ -515,7 +540,7 @@ def manifest_from_texts(order: list[str], category_texts: dict[str, str], cfg: d
 #
 # The single pack above is also emitted as N independent "bundles" — one PlyF per
 # script family — laid out in fixed, sector-aligned slots inside the 2 MB fontpack
-# window, behind a small directory. Each bundle is a normal abi-1 PlyF; the only
+# window, behind a small directory. Each bundle is a normal PlyF; the only
 # extra is that every font record carries its global ALL_FONTS index (the spare
 # `reserved` u16), so the firmware merges the fonts of all present bundles back
 # into global priority order. Grouping + slot sizes live in fonts.yaml `bundles:`.
@@ -663,8 +688,8 @@ def build_bundles(order: list[str], resident: set[str], parsed: dict[str, Parsed
                 raise ValueError(f"{pf.symbol}: {len(pf.glyphs)} glyphs != last-first+1="
                                  f"{pf.expected_glyph_count()}")
         cver = int(cvers.get(e["id"], 0))
-        data = serialize_pack([pf for _, pf in mem], content_version=cver, global_indices=[gi for gi, _ in mem])
         slot = layout["slots"][i]
+        data = serialize_pack([pf for _, pf in mem], content_version=cver, global_indices=[gi for gi, _ in mem], load_addr=slot_load_addr(slot["offset"]))
         if len(data) > slot["size"]:
             raise ValueError(f"bundle {e['id']!r}: {len(data)} B exceeds its "
                              f"{slot['size']} B slot — enlarge slot_kb in fonts.yaml")
@@ -800,10 +825,10 @@ def _cmd_dump(args) -> int:
 def _cmd_selftest(args) -> int:
     # Round-trip: parse a synthetic header, serialize, parse back, compare.
     hdr = """
-    const uint8_t Foo_Bitmaps[] PROGMEM = { 0x12, 0x34, 0xFF, 0x00 };
+    const uint8_t Foo_Bitmaps[] PROGMEM = { 0x12, 0x34, 0xFF, 0x00, 1, 2, 3, 4, 5 };
     const GFXglyph Foo_Glyphs[] PROGMEM = {
-      {   0,  3,  4,  5,  -1,  -7 },   // a
-      {   2,  6,  8,  9,   0,  -3 } }; // b
+      {   0,  3,  4,  5,  -1,  -7 },   // a: 3 columns x 1 page = 3 bytes
+      {   3,  6,  8,  9,   0,  -3 } }; // b: 6 columns x 1 page = 6 bytes
     const GFXfont Foo PROGMEM = {
       (uint8_t  *)Foo_Bitmaps, (GFXglyph *)Foo_Glyphs, 0x41, 0x42, 12 };
     """
@@ -812,14 +837,18 @@ def _cmd_selftest(args) -> int:
     f = fonts["Foo"]
     assert (f.first, f.last, f.yadvance) == (0x41, 0x42, 12)
     assert f.glyphs[0] == (0, 3, 4, 5, -1, -7)
-    assert f.bitmaps == bytes([0x12, 0x34, 0xFF, 0x00])
-    data = serialize_pack([f], content_version=7)
+    assert f.bitmaps == bytes([0x12, 0x34, 0xFF, 0x00, 1, 2, 3, 4, 5])
+    data = serialize_pack([f], content_version=7, load_addr=0x10401000)
     problems = validate_pack(data)
     assert not problems, problems
     pack = parse_pack(data)
     assert pack.content_version == 7 and pack.font_count == 1 and pack.crc_ok
+    assert pack.load_addr == 0x10401000
     pf = pack.fonts[0]
     assert (pf.first, pf.last, pf.yadvance) == (0x41, 0x42, 12)
+    assert pf.glyph_off == HEADER_SIZE + FONT_REC_SIZE  # stored as an address, read back as an offset
+    # the stored record is the address, not the offset
+    assert struct.unpack_from("<I", data, HEADER_SIZE + 4)[0] == 0x10401000 + pf.glyph_off
     # bit-flip → crc must fail
     bad = bytearray(data)
     bad[-1] ^= 0xFF
@@ -828,16 +857,16 @@ def _cmd_selftest(args) -> int:
     # dedupe: a lower-priority font that draws 0x41 byte-identically to the winner
     # gets that glyph emptied (its bytes reclaimed); its unique 0x42 stays; the
     # winner and the assembled render are untouched.
-    A = ParsedFont("A", 0x41, 0x41, 12, [(0, 3, 4, 5, 0, 0)], b"\xAB\xC0")
-    B = ParsedFont("B", 0x41, 0x42, 12, [(0, 3, 4, 5, 0, 0), (2, 2, 2, 3, 0, 0)], b"\xAB\xC0\xF0")
+    A = ParsedFont("A", 0x41, 0x41, 12, [(0, 3, 4, 5, 0, 0)], b"\xAB\xC0\x01")
+    B = ParsedFont("B", 0x41, 0x42, 12, [(0, 3, 4, 5, 0, 0), (3, 2, 2, 3, 0, 0)], b"\xAB\xC0\x01\xF0\x0F")
     parsed = {"A": A, "B": B}
     before = _assembled(["A", "B"], set(), parsed)
     saved = prune_shadowed_glyphs(["A", "B"], set(), parsed)
-    assert saved == [("B", 1, 2)], saved
-    assert parsed["A"].bitmaps == b"\xAB\xC0"  # winner untouched
+    assert saved == [("B", 1, 3)], saved
+    assert parsed["A"].bitmaps == b"\xAB\xC0\x01"  # winner untouched
     assert parsed["B"].glyphs[0][1:3] == (0, 0)  # 0x41 emptied
     assert parsed["B"].glyphs[1][1:3] == (2, 2)  # 0x42 kept
-    assert parsed["B"].bitmaps == b"\xF0"  # only 0x42's bytes remain
+    assert parsed["B"].bitmaps == b"\xF0\x0F"  # only 0x42's bytes remain
     assert _assembled(["A", "B"], set(), parsed) == before  # render unchanged
     print("selftest OK")
     return 0
@@ -850,7 +879,8 @@ def main(argv=None) -> int:
     here = Path(__file__).resolve().parent
     default_fonts_dir = here.parent / "fonts"
 
-    b = sub.add_parser("build", help="build a pack from the committed headers")
+    b = sub.add_parser("build", help="build one pack of all pack fonts from the committed headers, for size checks "
+                       "and validate/dump; built for no slot (load_addr 0), so not flashable")
     b.add_argument("--fonts-dir", default=str(default_fonts_dir))
     b.add_argument("--config", default="")
     b.add_argument("--out", required=True)

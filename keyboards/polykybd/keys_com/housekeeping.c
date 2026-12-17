@@ -219,7 +219,7 @@ void idle_fade_tick(void) {
                     contrast = brightness;
                     flags |= IDLE_TRANSITION;
                 }
-            } else if(elapsed_time_since_update > TURN_OFF_TIME) {
+            } else if(elapsed_time_since_update > get_turn_off_deadline_ms()) {
                 uprint("Turning off\n");
                 poly_suspend();
                 disable_idle_tracking();

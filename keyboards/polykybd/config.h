@@ -362,7 +362,7 @@ unsigned char poly_unicode_key_mac(void);
 //  v43 font-pack layout v5 (fonts/fonts.yaml): the asia slot (bundle 3) is 256 KB, was
 //      128 KB. No command changes. Older firmware refuses an asia bundle over 128 KB
 //      at BEGIN, so the host sends one only from v43.
-#define PROTOCOL_VERSION 43
+#define PROTOCOL_VERSION 44
 #define POLY_ANIM_NONE  0
 #define POLY_ANIM_INTRO 1
 #define POLY_ANIM_IDLE  2
@@ -385,8 +385,11 @@ unsigned char poly_unicode_key_mac(void);
 
 //10 sec
 #define FADE_TRANSITION_TIME 10000
-//20 min. The app overlays it switches off come back on at the wake (poly_suspend()).
-#define TURN_OFF_TIME 1200000
+// ⚠️ TURN_OFF_TIME is GONE as well (protocol v44). When the displays turn off is a
+// per-board SETTING: enum poly_turn_off in base/turn_off.h, five presets from 5 to
+// 60 min, read through get_turn_off_deadline_ms() and set over HID cmd 40. The old
+// constant was 1200000, TURN_OFF_20MIN, the default. The app overlays the turn-off
+// switches off come back on at the wake (poly_suspend()).
 
 // ⚠️ FADE_OUT_TIME is GONE. The delay before the idle fade starts is a per-board
 // SETTING now — enum poly_idle_timeout in state.h, six presets from 15 s to 5 min,
@@ -395,10 +398,10 @@ unsigned char poly_unicode_key_mac(void);
 // rather than leaving it to rot is deliberate, because a stale `> FADE_OUT_TIME`
 // anywhere would compile and then silently ignore the user's choice.
 //
-// TURN_OFF_TIME (displays off + suspend) stays a constant and is NOT scaled by the
-// idle timeout: they answer different questions — when the screensaver starts, and
-// when the panels give up entirely. state.c static_asserts that the longest preset
-// still leaves the fade room inside this deadline.
+// The turn-off is NOT scaled by the idle timeout: they answer different questions,
+// when the screensaver starts and when the panels give up entirely. When a pair
+// would turn the panels off before the fade has ended, get_turn_off_deadline_ms()
+// waits for the fade (base/turn_off.h).
 
 // Idle "jitter" style: while pulsing, each key independently relocates its own legend
 // to a fresh random spot the moment that key's out-of-phase pulse dims it to black

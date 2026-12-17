@@ -196,10 +196,13 @@ void emit_idle_config(void) {
     // compile-time constant any more — printing FADE_OUT_TIME here would report the
     // default on a board that has chosen something else, which is exactly the class
     // of console line that sends a reader looking in the wrong place.
-    uprintf("   idle: style=%s (%u) fade_out=%ums (preset %u) fade=%ums turn_off=%ums\n",
+    // turn_off is the deadline in use (get_turn_off_deadline_ms()), which can be
+    // later than the chosen preset when the idle timeout needs it.
+    uprintf("   idle: style=%s (%u) fade_out=%ums (preset %u) fade=%ums turn_off=%ums (preset %u)\n",
             idle_style_name(style), (unsigned int)style,
             (unsigned int)get_idle_timeout_ms(), (unsigned int)get_idle_timeout(),
-            (unsigned int)FADE_TRANSITION_TIME, (unsigned int)TURN_OFF_TIME);
+            (unsigned int)FADE_TRANSITION_TIME, (unsigned int)get_turn_off_deadline_ms(),
+            (unsigned int)get_turn_off());
 }
 
 // The stored dynamic-keymap format version and whether this boot had to discard the

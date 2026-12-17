@@ -119,8 +119,8 @@ static uint32_t mix(uint32_t a, uint32_t b) {
 
 // Each cycle steps 1..N-1 poems on from the last, the step drawn from a hash of the
 // seed and the cycle, so a poem never repeats back to back and a new seed starts
-// somewhere new. The walk from the session's first cycle is a few dozen steps at most:
-// the panels turn off (TURN_OFF_TIME) long before then.
+// somewhere new. The walk from the session's first cycle is short: the panels turn
+// off (get_turn_off_deadline_ms(), at most 60 min) long before it grows.
 uint8_t idle_poem_pick(uint16_t seed, uint32_t cycle) {
     uint8_t p = (uint8_t)(mix(seed, 0xFFFFFFFFu) % POEM_N);
     for (uint32_t c = 0; c <= cycle; ++c) p = (uint8_t)((p + 1u + mix(seed, c) % (POEM_N - 1u)) % POEM_N);

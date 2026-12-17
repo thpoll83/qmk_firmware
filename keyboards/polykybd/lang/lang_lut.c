@@ -10327,7 +10327,7 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  ml-IN    */  MLYM_DC_0D4A,                 MALAYALAM_0D12,               MLYM_DC_0D4A,                 NULL,
     /*  or-IN    */  NULL,                         NULL,                         NULL,                         NULL,
     /*  si-LK    */  NULL,                         NULL,                         NULL,                         NULL,
-    /*  km-KH    */  U"\x10" U"ZWNJ",              NULL,                         U"\x10" U"ZWNJ",              KHMER_17D9,
+    /*  km-KH    */  U"\x10" U"ZWNJ",              U"\x19" U"ZWJ",               U"\x10" U"ZWNJ",              KHMER_17D9,
     /*  lo-LA    */  QUOTE,                        U"'",                         QUOTE,                        NULL,
     /*  my-MM    */  MYANMAR_1050,                 MYANMAR_100E,                 MYANMAR_1050,                 GRAVE_ACCENT,
     /*  bo-CN    */  TIBETAN_0F68,                 TIBETAN_0F01,                 NULL,                         NULL,

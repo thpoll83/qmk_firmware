@@ -186,8 +186,11 @@ def column(lang):
         if kc not in t1.ROW:
             continue
         bc, sc, ac = cell(b), cell(s), cell(a)
-        if bc is None and b in INVISIBLE and (sc or ac):
+        if bc is None and b in INVISIBLE and (sc or ac or s in INVISIBLE):
             bc = ["str", f'U"\\x10" U"{INVISIBLE[b]}"']
+            if sc is None and s in INVISIBLE:
+                # held-only: no preview at rest, the label while Shift is held
+                sc = ["str", f'U"\\x19" U"{INVISIBLE[s]}"']
         if sc is not None and text(sc) == text(bc):
             sc = None
         if ac is not None and text(ac) in (text(bc), text(sc)):

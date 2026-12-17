@@ -400,8 +400,11 @@ icon names its source in its bitmap comment.
 | Glyph | Source | License |
 |---|---|---|
 | `ICON_OS_XFCE` (U+10004A) | the X and the mouse of the official Xfce logo SVG, recombined at 48x40 | LGPL ("Copying of the Xfce logo is subject to the LGPL", xfce.org/download, Artwork) |
+| `ICON_OS_CINNAMON` (U+10004B) | the Cinnamon logo, `cinnamon-symbolic.svg`, at 34x34 | LGPL-2.1 or later (Wikimedia Commons, File:Cinnamon-logo.svg) |
+| `ICON_OS_MATE` (U+10004C) | the MATE symbol, `start-here-symbolic.svg` of mate-icon-theme, at 34x34 | public domain (Wikimedia Commons, File:Mate-logo.svg); the MATE website is CC BY-SA 3.0 |
+| `ICON_OS_COSMIC` (U+10004D) | the word COSMIC set in Inter ExtraBold, 11 px tall. Not the COSMIC wordmark | Inter: SIL Open Font License 1.1 |
 
 A logo is a trademark as well: the icon only says which desktop the computer runs, and
 must not suggest that the desktop project endorses PolyKybd. COSMIC's trademark rules
-forbid modified logos without System76's written permission, so COSMIC shows the Linux
-penguin.
+forbid modified logos without System76's written permission and allow naming the desktop,
+so the COSMIC key shows the name in a plain font, not the logo.

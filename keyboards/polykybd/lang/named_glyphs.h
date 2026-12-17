@@ -3029,6 +3029,9 @@
 #define ICON_OS_GNOME               	U"\x10001D"
 #define ICON_OS_KDE                 	U"\x10001E"
 #define ICON_OS_XFCE                	U"\x10004A"   // 48x40, the X with the mouse (protocol 44)
+#define ICON_OS_CINNAMON            	U"\x10004B"   // 34x34 (protocol 44)
+#define ICON_OS_MATE                	U"\x10004C"   // 34x34 (protocol 44)
+#define ICON_OS_COSMIC              	U"\x10004D"   // 66x11 (protocol 44)
 // ---- Hint display-list building blocks --------------------------------------
 // A shortcut-hint string is a mini display list interpreted by
 // kdisp_write_gfx_text_cy() (lib/drivers/disp_array.c). These macros name the control

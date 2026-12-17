@@ -33,6 +33,7 @@ from __future__ import annotations
 
 import os
 import re
+import shutil
 
 import yaml
 
@@ -103,12 +104,22 @@ def _read(path):
         return yaml.safe_load(f)
 
 
-def _write(path, data, header=None, flow=None):
+def _dump(data, header=None, flow=None) -> str:
     text = yaml.safe_dump(data, allow_unicode=True, sort_keys=False, width=1000, default_flow_style=flow)
-    with open(path, "w", encoding="utf-8", newline="\n") as f:
-        if header:
-            f.write(header)
+    return (header or "") + text
+
+
+def _write_text(path, text):
+    """Write `text` to a temporary file beside `path`, then replace `path` with it,
+    so an interrupted write leaves the old file in place."""
+    tmp = path + ".tmp"
+    with open(tmp, "w", encoding="utf-8", newline="\n") as f:
         f.write(text)
+    os.replace(tmp, path)
+
+
+def _write(path, data, header=None, flow=None):
+    _write_text(path, _dump(data, header, flow))
 
 
 def layout_files(lut_dir: str = LUT_DIR) -> list:
@@ -203,16 +214,15 @@ _LAYOUT_HEADER = ("# Keycap legends of one layout: row -> [base, shift, caps, al
 
 def write_key_lut(lut_dir, names, layouts):
     """names: column A for rows 1..N (None for none). layouts: list of 4-column
-    groups, each {row number: [4 values]}; row 1 holds the layout code."""
-    d = os.path.join(lut_dir, "key_lut")
-    os.makedirs(d, exist_ok=True)
-    for n in os.listdir(d):
-        if n.endswith(".yaml"):
-            os.remove(os.path.join(d, n))
-    _write(os.path.join(d, "_rows.yaml"), {"rows": list(names)},
-           "# key_lut column A: one name per row, row 1 first. A layout file names its rows\n"
-           "# with these; a row without a name is row<N>. cog reads the settings rows\n"
-           "# ({category.name}) until the first row of another kind.\n", flow=False)
+    groups, each {row number: [4 values]}; row 1 holds the layout code.
+
+    Every file is serialised first and written to key_lut.new/; only then is
+    key_lut/ swapped for it. A failure before the swap leaves key_lut/ as it was."""
+    files = {"_rows.yaml": _dump(
+        {"rows": list(names)},
+        "# key_lut column A: one name per row, row 1 first. A layout file names its rows\n"
+        "# with these; a row without a name is row<N>. cog reads the settings rows\n"
+        "# ({category.name}) until the first row of another kind.\n", flow=False)}
     for g, grid in enumerate(layouts):
         code = (grid.get(1) or [None])[0]
         out = {}
@@ -223,7 +233,22 @@ def write_key_lut(lut_dir, names, layouts):
             if all(v is None for v in vals):
                 continue
             out[_row_key(r, names[r - 1])] = vals
-        _write(os.path.join(d, f"{g:03d}-{_slug(code)}.yaml"), {"cells": out}, _LAYOUT_HEADER)
+        files[f"{g:03d}-{_slug(code)}.yaml"] = _dump({"cells": out}, _LAYOUT_HEADER)
+
+    d = os.path.join(lut_dir, "key_lut")
+    new, old = d + ".new", d + ".old"
+    for stale in (new, old):
+        if os.path.isdir(stale):
+            shutil.rmtree(stale)
+    os.makedirs(new)
+    for name, text in files.items():
+        with open(os.path.join(new, name), "w", encoding="utf-8", newline="\n") as f:
+            f.write(text)
+    if os.path.isdir(d):
+        os.rename(d, old)
+    os.rename(new, d)
+    if os.path.isdir(old):
+        shutil.rmtree(old)
 
 
 def write_named_glyphs(lut_dir, header, glyphs):

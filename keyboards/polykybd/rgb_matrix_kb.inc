@@ -21,7 +21,9 @@ static uint8_t      fireplace_ymax;
 
 static bool FIREPLACE(effect_params_t *params) {
     RGB_MATRIX_USE_LIMITS(led_min, led_max);
-    if (params->init) {
+    // init stays true for every chunk of the first render pass (QMK resets it only at the
+    // flush), so seed and warm up once, at the first chunk
+    if (params->init && params->iter == 0) {
         fire_init(&fireplace_state, timer_read32() ^ ((uint32_t)is_keyboard_left() << 31));
         fireplace_ymax = 1;
         for (uint8_t i = 0; i < RGB_MATRIX_LED_COUNT; i++) {

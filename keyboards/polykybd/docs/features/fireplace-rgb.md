@@ -12,8 +12,11 @@ for a rare spark.
 ## How to select it
 
 It is one more mode in the RGB mode cycle (the settings layer's RGB row, or the host's
-lighting mode). QMK puts custom effects after every built-in effect in the enum, so
-adding it moved no existing mode number. Its own number differs between split72 and
+lighting mode). QMK puts keyboard custom effects after every built-in effect in the enum,
+so adding it moved no built-in mode number. ⚠️ A keymap's own effects
+(`RGB_MATRIX_CUSTOM_USER`, `rgb_matrix_user.inc`) come after the keyboard's, so each of
+them moved up by one: a saved mode or a host mapping that names one needs the new number.
+No PolyKybd keymap defines one. Its own number differs between split72 and
 split42, because the two variants compile different built-in effects. Read it from the
 built ELF, not by counting the enum.
 

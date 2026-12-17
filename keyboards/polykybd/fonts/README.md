@@ -94,8 +94,13 @@ contract) and produced/validated by [`fontpack.py`](fontpack.py) (the build-side
 tool). It is built straight from the committed headers — no `fontconvert` or TTFs
 needed.
 
+The single pack below holds every pack font in one file, for size checks and the
+offline validator. It is built for no flash slot (`load_addr` 0), so the keyboard
+rejects it. What the keyboard loads are the per-slot bundles (`--emit-bundles`, or
+the `reship-fontpack-bundle` skill).
+
 ```bash
-# Build the binary pack + (re)write the committed manifest:
+# Build the single pack + (re)write the committed manifest:
 python3 generate_fonts.py --emit-pack /tmp/fontpack.bin --content-version 3
 # Or, standalone (no fontconvert), straight from the committed headers:
 python3 fontpack.py build --out /tmp/fontpack.bin --content-version 3

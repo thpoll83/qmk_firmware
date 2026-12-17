@@ -301,9 +301,16 @@ def main() -> None:
     ap.add_argument("--only", metavar="CATEGORY", help="regenerate only this category's header (skips the ALL_FONTS "
                     "index and the stale-header cleanup, so the other category "
                     "headers and their source fonts are left untouched)")
-    ap.add_argument("--emit-pack", metavar="PATH", default="", help="also write the binary font pack (PlyF) to PATH (the "
-                    "release artifact flashed to the keyboard). The manifest "
-                    "is always (re)written next to the generated headers.")
+    ap.add_argument(
+        "--emit-pack",
+        metavar="PATH",
+        default="",
+        help="also write all pack fonts as ONE PlyF to PATH, for size "
+        "checks and the offline validator. It is built for no flash slot "
+        "(load_addr 0), so the keyboard rejects it; flash the per-slot "
+        "bundles from --emit-bundles. The manifest is always (re)written "
+        "next to the generated headers."
+    )
     ap.add_argument("--content-version", type=int, default=0, help="content_version stamped into the emitted pack header")
     ap.add_argument("--emit-bundles", metavar="DIR", default="", help="also write each split-pack bundle PlyF as <id>.plyf into "
                     "DIR (the per-family release artifacts shipped to the host)")

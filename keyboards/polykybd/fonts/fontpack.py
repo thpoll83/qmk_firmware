@@ -879,7 +879,8 @@ def main(argv=None) -> int:
     here = Path(__file__).resolve().parent
     default_fonts_dir = here.parent / "fonts"
 
-    b = sub.add_parser("build", help="build a pack from the committed headers")
+    b = sub.add_parser("build", help="build one pack of all pack fonts from the committed headers, for size checks "
+                       "and validate/dump; built for no slot (load_addr 0), so not flashable")
     b.add_argument("--fonts-dir", default=str(default_fonts_dir))
     b.add_argument("--config", default="")
     b.add_argument("--out", required=True)

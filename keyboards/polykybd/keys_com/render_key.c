@@ -494,7 +494,7 @@ bool render_key(uint16_t keycode, led_t state, uint8_t mods) {
                 // held delta of +35 would WRAP to a negative x — drawing the glyph at the
                 // wrong place instead of letting clamp_legend pin it at the edge. That is
                 // exactly the failure kdisp_sat8()'s comment describes, so use it rather
-                // than bounding the tuner's input and hoping the spreadsheet agrees.
+                // than bounding the tuner's input and hoping the tables agree.
                 int8_t hx = kdisp_sat8((int16_t)(28+h_off+held_h));
                 int8_t hy = kdisp_sat8((int16_t)(23+v_off+held_v));
                 kdisp_gfx_text_bbox(g_all_fonts, g_all_font_count, letter,
@@ -623,7 +623,7 @@ bool render_key(uint16_t keycode, led_t state, uint8_t mods) {
                 // different is that on those layouts the base and the Shift hint are
                 // wide too, so the row reads crowded. That is a per-LAYOUT judgement
                 // no glyph measurement can make, so it lives where layout decisions
-                // live: `{letter|num|sym.altgrhalf}` in lang_lut.xlsx, one cell per
+                // live: `{letter|num|sym.altgrhalf}` in lang/lut/key_lut/, one cell per
                 // language PER CATEGORY — the same three-way split the H/V offsets
                 // already use, so a layout can halve its letters while its digit and
                 // symbol rows keep full-size hints. Flip one by editing that cell,

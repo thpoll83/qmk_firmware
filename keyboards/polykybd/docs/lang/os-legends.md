@@ -1,6 +1,6 @@
 # Keycap legends per host OS
 
-`lang_lut.xlsx` has one legend set per language. Some layouts type different
+`lang/lut/` has one legend set per language. Some layouts type different
 characters on Windows, macOS and Linux, so one set cannot be right everywhere.
 `lang/os_legends.yaml` replaces single cells while the keyboard runs on one OS.
 
@@ -8,20 +8,20 @@ characters on Windows, macOS and Linux, so one set cannot be right everywhere.
 
 - `lang/os_legends.yaml` maps language → OS (`linux`, `macos`, `windows`) → keycode →
   cell (`base`, `shift`, `caps`, `altgr`). A cell value is plain text, a named glyph
-  from `named_glyphs.h`, or a `U"..."` literal, as in the workbook. Several glyph names
-  or literals separated by spaces are joined, as in the workbook; any other text is
+  from `named_glyphs.h`, or a `U"..."` literal, as in `key_lut`. Several glyph names
+  or literals separated by spaces are joined, as in `key_lut`; any other text is
   drawn as written. `""` clears the cell. The reason for each OS block is a comment
   above it.
 - Quote every value. YAML reads an unquoted `4` as a number and `~` as null, and cog
   fails on a value that is not a string. `&`, `[` and `*` at the start of a value are
   YAML syntax.
 - An empty `caps` cell makes Caps Lock act as Shift on that key. A `base` entry on a key
-  whose workbook base cell is empty stops the key from taking its cells from en-US, so
+  whose `key_lut` base cell is empty stops the key from taking its cells from en-US, so
   give it a `caps` entry too when Caps Lock does not type the Shift character (a digit
   or punctuation key).
 - `cog -r lang/lang_lut.c` writes the `os_legends` table. `linux` covers
   `POLY_OS_LINUX`, `POLY_OS_LINUX_GNOME` and `POLY_OS_LINUX_KDE`. Android and an
-  unknown OS keep the workbook legends.
+  unknown OS keep the `key_lut` legends.
 - The OS is `active_os`: a manual pin (`KC_OS_SET_*`), else the OS the host app sends
   (cmd 29), else QMK USB detection (`process_detected_host_os_kb()`). So the overrides
   work without the host app. USB detection reports Android as Linux, so an Android
@@ -33,13 +33,13 @@ characters on Windows, macOS and Linux, so one set cannot be right everywhere.
 - Where an override replaces a base or Shift legend, `translate_keycode_only_shift()`
   decides at run time whether the Shift preview is only the other case of the base
   letter. `ulang_case_pair()` decides; it covers Latin Extended Additional
-  (ọ Ọ, ụ Ụ, ṅ Ṅ) for the Igbo and Yoruba overrides. `shift_preview_redundant` is built from the workbook and does not know the
+  (ọ Ọ, ụ Ụ, ṅ Ṅ) for the Igbo and Yoruba overrides. `shift_preview_redundant` is built from `key_lut` and does not know the
   override.
 - A key whose base legend is empty (`"base": ""`, or no base in the column and no
   `base` entry) is drawn from en-US, all four legends of it.
 - cog fails on an unknown language, OS, keycode or cell name, and on a value that looks
   like a glyph name but is not in `named_glyphs.h`. It also fails on a
-  `shift` or `caps` entry for a key whose workbook base cell is empty, without a `base`
+  `shift` or `caps` entry for a key whose `key_lut` base cell is empty, without a `base`
   entry: `translate_keycode()` takes such a key from en-US and would never read it.
 - `dev/tools/check_glyph_coverage.py` checks the override glyphs too.
 - Preview: `PolyKybdHost/tools/oled_preview.py` does not read the table yet.
@@ -72,7 +72,7 @@ layout the host selects (`polyhost/input/xkb_variants.py`).
 
 ## Audit of the other languages (2026-12)
 
-Each workbook column was compared with the xkb layout the host selects (libxkbcommon),
+Each `key_lut` layout was compared with the xkb layout the host selects (libxkbcommon),
 the CLDR release-42 Windows layout and the macOS layout dump. Only base and Shift
 legends were counted; the ISO keys left of 1 and left of Z were left out on macOS
 (Apple swaps them by keyboard type).
@@ -92,7 +92,7 @@ entries are added:
   types typographic symbols on almost every Latin layout (CLDR check, 2026-06: de 8 of 11 hint
   keys, fr 18 of 20), so the AltGr hints are wrong on macOS for most languages.
 
-These are workbook errors on every OS. They are not OS cases:
+These are `key_lut` errors on every OS. They are not OS cases:
 
 - it-IT: the 5 key shows 4.
 - cs-CZ: the 2 key shows ĕ (U+0115); every OS types ě (U+011B).

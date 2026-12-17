@@ -23,8 +23,8 @@ _GurmukhiMatra_ fonts at PUA 0xE1C0 and 0xE1E0, addressed by the GUJR_DC_* and
 GURU_DC_* named glyphs. The PUA value is the mark's index in the font's
 `sequence` in fonts.yaml, so MATRA below must keep that order.
 
-Outputs: /tmp/indic_cols.json (for _patch_xlsx.py),
-         /tmp/indic_named.json (for _patch_named_glyphs.py)
+Outputs: /tmp/indic_cols.json (for lut_edit.py add-layouts),
+         /tmp/indic_named.json (for lut_edit.py add-glyphs)
 """
 import json
 import os
@@ -137,7 +137,7 @@ ORDER = list(SCRIPTS)
 if __name__ == "__main__":
     taken = [n for n in ORDER if n in t1.LANGS]
     if taken:
-        sys.exit(f"already in the sheet: {taken} (start from the clean xlsx)")
+        sys.exit(f"already in the sheet: {taken} (start from the committed lang/lut/)")
     spec = {n: {str(r): v for r, v in column(n).items()} for n in ORDER}
     json.dump(spec, open("/tmp/indic_cols.json", "w"), indent=1,
               ensure_ascii=False)

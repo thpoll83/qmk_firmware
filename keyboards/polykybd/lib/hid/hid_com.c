@@ -67,13 +67,15 @@
 import cog
 import os
 from textwrap import wrap
-from openpyxl import load_workbook
+import os, sys
+sys.path.insert(0, os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(cog.inFile)), "../../lang")))
+import lang_table  # the YAML in lang/lut/, read like the old lang_lut.xlsx
 # Shared cog constant for all language-list report generators below (mirrors the
 # C RAW_EPSIZE macro = raw HID report size). Defined here, in the first cog block,
 # so the per-command blocks chunk payloads against one value instead of each
 # redefining it.
 RAW_EPSIZE = 64
-wb = load_workbook(filename = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(cog.inFile)))), "lang", "lang_lut.xlsx"))
+wb = lang_table.load_workbook()
 sheet = wb['key_lut']
 
 languages = []
@@ -545,7 +547,7 @@ static void hid_cmd_6(uint8_t *data, uint8_t length, const poly_layer_t *local_l
 
 static void hid_cmd_7(uint8_t *data, uint8_t length, const poly_layer_t *local_layer, poly_sync_t *local_state) { //lang
     // The 4-character code ("enUS") of each language, back to back, indexed by
-    // enum lang * 4 (lang_lut.h). Both are generated from the same workbook row in
+    // enum lang * 4 (lang_lut.h). Both are generated from the same key_lut row in
     // the same order. One string literal, not char[N][4]: four-character entries
     // would drop each NUL, which GCC 15 rejects (-Wunterminated-string-initialization).
     static const char k_lang_codes[] =

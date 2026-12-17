@@ -41,9 +41,11 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       # The versions the build container has (pip list in ghcr.io/qmk/qmk_cli).
-      # PyYAML reads lang/os_legends.yaml (the cog block in lang/lang_lut.c).
-      - name: Install cog, the spreadsheet reader and the YAML reader
-        run: python3 -m pip install --quiet cogapp==3.6.1 openpyxl==3.1.5 pyyaml==6.0.5
+      # PyYAML reads the language tables (lang/lut/*.yaml, through lang/lang_table.py)
+      # and lang/os_legends.yaml. openpyxl is left out on purpose: no cog block may
+      # read a spreadsheet, and an import of it fails here.
+      - name: Install cog and the YAML reader
+        run: python3 -m pip install --quiet cogapp==3.6.1 pyyaml==6.0.5
 
       # The file list comes from the tree, so a new cog file is checked without
       # an edit here. Zero files is an error: the search pattern stopped matching.
@@ -164,10 +166,10 @@ jobs:
       # rig flashes elf2uf2-made images, so no build and no hardware round could
       # have caught it. Only the release workflow ran the tool at all.
       #
-      # ⚠️ Scoped to dev/tools/tests, NOT a repo-wide discover: keyboards/polykybd/lang/
-      # carries tests needing openpyxl and a spreadsheet, which are not installed
-      # here. A discover that silently collects zero tests is the failure this
-      # whole workflow exists to prevent, so the count is asserted below.
+      # ⚠️ Scoped to dev/tools/tests, NOT a repo-wide discover: a repo-wide one
+      # would also collect tests outside keyboards/polykybd. A discover that
+      # silently collects zero tests is the failure this whole workflow exists to
+      # prevent, so the count is asserted below.
       - name: Run PolyKybd tool tests (Python)
         run: |
           set -eu

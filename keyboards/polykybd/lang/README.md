@@ -1,50 +1,58 @@
-# `lang_lut.xlsx` — the code-generation workbook
+# `lang/lut/`: the language tables
 
-`lang_lut.xlsx` is the source for everything cog generates under
-`keyboards/polykybd/`. Regenerate with **`dev/scripts/run_cog.sh`** (from
-`keyboards/polykybd/`); it needs `cogapp` + `openpyxl`. A clean run must leave the
-tree **unchanged** — `dev/scripts/run_cog.sh` is idempotent, so any diff after running it means
-the workbook and the committed headers have drifted.
+The YAML files in `lut/` are the source for everything cog generates under
+`keyboards/polykybd/`. `lang_table.py` reads them and gives the cog blocks the same
+sheet API the old `lang_lut.xlsx` workbook had (`wb["key_lut"].cell(row=, column=)`).
+Regenerate with **`dev/scripts/run_cog.sh`** (from `keyboards/polykybd/`); it needs
+`cogapp` + `pyyaml`. A clean run must leave the tree **unchanged**, so any diff after
+running it means the tables and the committed headers have drifted.
 
-Sheets, and what reads them:
+Tables, and what reads them:
 
-| Sheet | Consumer | Generates |
-|---|---|---|
-| `key_lut` | `lang/lang_lut.c`, `lang/lang_lut.h`, `keycode_helper.h`, `poly_keymap.c`, `hid_com.c`, `uni.h` | the per-language keycap tables, `LANG_*`/`KCL_*` enums, the packed language list |
-| `named_glyphs` | `lang/named_glyphs.h` | one `#define NAME U"\xHH"` per row (columns **A** = name, **B** = hex; C–F are human-facing helper formulas cog never reads) |
-| `latin_sup_ex` | `lang/lang_lut.c` | `latin_ex_map[52][10]` — the Intl-layer latin variations, upper-case rows then lower-case rows in pairs |
+| File | Sheet | Consumer | Generates |
+|---|---|---|---|
+| `lut/key_lut/NNN-<code>.yaml` (one per layout, the name in lowercase: `001-de-de.yaml`) + `lut/key_lut/_rows.yaml` (row names) | `key_lut` | `lang/lang_lut.c`, `lang/lang_lut.h`, `keycode_helper.h`, `poly_keymap.c`, `hid_com.c`, `uni.h` | the per-language keycap tables, `LANG_*`/`KCL_*` enums, the packed language list |
+| `lut/named_glyphs.yaml` | `named_glyphs` | `lang/named_glyphs.h` | one `#define NAME U"\xHH"` per `[NAME, HEX]` entry |
+| `lut/latin_sup_ex.yaml` | `latin_sup_ex` | `lang/lang_lut.c` | `latin_ex_map[52][10]`, the Intl-layer latin variations, upper-case then lower-case letter in pairs |
 
-## ⚠️ NEVER save this workbook with openpyxl
+A layout file holds `cells: {row name: [base, shift, caps, altgr]}`. Row names are
+the keycodes (`KC_Q`), the settings rows (`{letter.voffset}`) and `row<N>` for an
+unnamed row. The file number is the layout's position, so `000-` to the last number
+must have no gap. An empty cell is `null`.
 
-Every cog block loads it as **`load_workbook(..., data_only=True)`**, i.e. it reads
-the **cached** result of each formula. openpyxl does not evaluate formulas, and
-saving through it **drops every cached value**. The sheets are full of formulas
-(`latin_sup_ex`'s whole hex grid is `=DEC2HEX(UNICODE(..))`; `named_glyphs` columns
-C–F likewise), so an openpyxl round-trip silently empties the generated tables on
-the next `dev/scripts/run_cog.sh` — no error, just `NULL`s.
+## Editing the tables
 
-Edit it in **Excel or LibreOffice**, which recalculate and re-cache on save. For a
-scripted one-cell change, patch the sheet XML inside the `.xlsx` zip directly and
-leave every other part byte-identical (that is how the 2026-08 `A27` `i`/`I` fix and
-the `named_glyphs` sync were made). Reading with openpyxl is fine — it is only
-*saving* that destroys the cache.
+Edit the YAML by hand, or use `scripts/lut_edit.py` (`set-cell`, `add-layouts`,
+`insert-setting`, `add-glyphs`, `add-latin`; see [`scripts/README.md`](scripts/README.md)).
+Then run `dev/scripts/run_cog.sh` and check the diff of the generated files.
 
-## The `named_glyphs` sheet and `named_glyphs.h` must agree
+To work in a spreadsheet, export, edit and import again:
 
-`named_glyphs.h` is generated, but it has been hand-edited before, and the sheet
-then silently stops matching. That is not cosmetic: regenerating **deletes** any
-macro the sheet lacks, and those macros are used in real legends, so
-`dev/scripts/run_cog.sh` breaks the build. It happened with `ICON_OS_WINDOWS`/`_LINUX`/
-`_ANDROID`/`ICON_MAC_CONTROL` (0x94–0x97, added to the header only) versus
-`ICON_VOL_UP`/`_VOL_DOWN`/`ICON_BONGO_CAT` (0x89/0x8A/0x93, left in the sheet after
+```bash
+python3 scripts/yaml_to_xlsx.py /tmp/lang_lut.xlsx     # tables -> workbook
+# edit in Excel or LibreOffice, save as .xlsx
+python3 scripts/xlsx_to_yaml.py /tmp/lang_lut.xlsx     # workbook -> tables (values only)
+```
+
+Both scripts need `openpyxl`. The import reads values only. The helper columns of the export (the decimal and
+hex forms in `named_glyphs`, the hex row under each `latin_sup_ex` letter) are
+formulas and are computed again from the characters on the next load.
+
+## The `named_glyphs` table and `named_glyphs.h` must agree
+
+`named_glyphs.h` is generated, but it has been hand-edited before, and the table
+then stops matching. That is not cosmetic: regenerating **deletes** any macro the
+table lacks, and those macros are used in real legends, so `dev/scripts/run_cog.sh`
+breaks the build. It happened with `ICON_OS_WINDOWS`/`_LINUX`/`_ANDROID`/
+`ICON_MAC_CONTROL` (0x94–0x97, added to the header only) versus
+`ICON_VOL_UP`/`_VOL_DOWN`/`ICON_BONGO_CAT` (0x89/0x8A/0x93, left in the table after
 their glyphs were dropped from `IconsFont`).
 
-**Add the row to the sheet, not the macro to the header.** A name here is only
-useful if `fonts/gfx_icons.h` actually has a glyph at that codepoint — that
-file is hand-maintained, except the block `dev/tools/midi_glyphs.py` writes and the
-hint block `dev/tools/hint_icons.py` removes, and it is the other half of the contract. Keep the rows in
-ascending codepoint order; column F shows the gap to the previous row, which makes
-a missing or duplicated codepoint visible at a glance.
+**Add the entry to `lut/named_glyphs.yaml`, not the macro to the header.** A name
+here is only useful if `fonts/gfx_icons.h` has a glyph at that codepoint. That file
+is hand-maintained, except the block `dev/tools/midi_glyphs.py` writes and the hint
+block `dev/tools/hint_icons.py` removes, and it is the other half of the contract.
+Keep the entries in ascending codepoint order.
 
 ## The picker binding: `Intl` + **Ctrl** + a letter, then a digit
 
@@ -67,36 +75,28 @@ holding Shift **before** opening the picker.
 
 ## `latin_sup_ex` rows are `(UPPER, lower)` pairs and the label carries the case
 
-Column A of each pair's first row is the upper-case letter, the next pair-row is the
-same letter lower-cased, and the cog keys its table by that label. A mis-cased label
+Each letter in `lut/latin_sup_ex.yaml` is an `[letter, [variations]]` entry, the
+upper-case letter first and the same letter lower-cased next, and the cog keys its
+table by that label. A mis-cased label
 therefore makes one case overwrite the other and leaves the mislabelled letter's own
 row empty — which shipped for ~2 years as "`Intl+i` does nothing, `Intl+Shift+I`
-types the lower-case form" (`A27` said `I`). The cog now **fails the build** on a
+types the lower-case form" (the lower-case entry was labelled `I`). The cog now **fails the build** on a
 duplicate label rather than emitting a quietly wrong table, so a repeat is loud.
 
-### Adding a variation: `_add_latin_variation.py`
+### Adding a variation: `lut_edit.py add-latin`
 
 ```bash
-./scripts/_add_latin_variation.py --dry-run lang_lut.xlsx S 'Ș' s 'ș'   # report, change nothing
-./scripts/_add_latin_variation.py          lang_lut.xlsx S 'Ș' s 'ș'
+./scripts/lut_edit.py add-latin --dry-run S 'Ș' s 'ș'   # report, change nothing
+./scripts/lut_edit.py add-latin           S 'Ș' s 'ș'
 cd .. && dev/scripts/run_cog.sh
 ```
 
-It appends to the first free slot of each named row and writes **both** cells the
-pair needs — the character, and the `=DEC2HEX(UNICODE(..))` cell below it *with the
-hex the formula would have produced*, because that cached value is what cog reads.
-Only `sheet3.xml` is rewritten (read straight out of the zip, never extracted) and
-every other entry is copied byte-for-byte, so the caches on the other two sheets
-survive — which an openpyxl save would not, see above. The splices are string
-surgery, deliberately: anything that re-serialises the sheet would rewrite the
-bytes we are trying to leave alone. The result is therefore parsed for
-well-formedness **before** it replaces the workbook, so a bad edit fails loudly
-instead of shipping a corrupt `.xlsx` that only breaks when someone opens it.
+It appends to the first free slot of each named letter in `lut/latin_sup_ex.yaml`.
 
-Pass **both** cases in one go — the table is case-symmetric, and half a pair is the
+Pass **both** cases in one go. The table is case-symmetric, and half a pair is the
 shape of the bug the section above describes, so a one-case command is refused
-unless you mean it (`--allow-asymmetric`). Naming one letter twice is fine and
-lands in consecutive slots.
+unless you pass `--allow-asymmetric`. Naming one letter twice is fine: the
+variations go into consecutive slots.
 
 Two things it will not do for you. A letter has at most **`LATIN_EX_VARIATIONS` (36,
 `lang_lut_ext.h`)** variations; the picker shows `LATIN_PICKER_SLOTS` of them at a time
@@ -107,8 +107,9 @@ nothing without a font pack; check with `PolyKybdHost/tools/gfx_font.py` against
 
 ## Subfolders
 
-- [`scripts/`](scripts/): the scripts that edit `lang_lut.xlsx`.
-- `os_legends.yaml`: legends that differ by host OS, applied over the workbook
+- [`scripts/`](scripts/): the scripts that edit `lut/`, and the generators.
+- `lang_table.py`: reads `lut/` for the cog blocks and writes it for the scripts.
+- `os_legends.yaml`: legends that differ by host OS, applied over `key_lut`
   ([`docs/lang/os-legends.md`](../docs/lang/os-legends.md)). cog reads it with the
-  workbook when it regenerates `lang_lut.c`.
+  tables when it regenerates `lang_lut.c`.
 - [`tests/`](tests/): `shift_preview_test.py`.

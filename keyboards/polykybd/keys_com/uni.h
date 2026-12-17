@@ -10,8 +10,10 @@ const uint32_t unicode_map[] = {
     import cog
     import os
     import string
-    from openpyxl import load_workbook
-    wb = load_workbook(filename = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(cog.inFile))), "lang/lang_lut.xlsx"), data_only=True)
+    import os, sys
+    sys.path.insert(0, os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(cog.inFile)), "../lang")))
+    import lang_table  # the YAML in lang/lut/, read like the old lang_lut.xlsx
+    wb = lang_table.load_workbook()
     sheet = wb['named_glyphs']
 
     idx = 0
@@ -395,7 +397,7 @@ cog.out(f"#define EMJ(e) UM({first_emoji}+e)")
 const uint32_t* keycode_to_emoji(uint16_t keycode) {
     switch (keycode) {
     /*[[[cog
-    wb = load_workbook(filename = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(cog.inFile))), "lang/lang_lut.xlsx"), data_only=True)
+    wb = lang_table.load_workbook()
     sheet = wb['named_glyphs']
 
     idx = 0

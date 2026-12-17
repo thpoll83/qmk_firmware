@@ -18,7 +18,7 @@ Authoritative deep-dive: `PK/docs/lang/future-languages.md` (read it first).
 ## 0. Toolchain (once per container)
 
 ```bash
-python3 -m venv /tmp/pkvenv && /tmp/pkvenv/bin/pip -q install openpyxl cogapp pyyaml qmk fonttools pillow
+python3 -m venv /tmp/pkvenv && /tmp/pkvenv/bin/pip -q install cogapp pyyaml qmk fonttools pillow
 sudo apt-get install -y gcc-arm-none-eabi binutils-arm-none-eabi
 # submodules for a build: make git-submodule  (need lib/{chibios,chibios-contrib,pico-sdk,printf,lufa};
 #   note lib/printf header is at lib/printf/src/printf/printf.h)
@@ -89,12 +89,12 @@ subordinate. Only the `letter` row is set today. A blank cell
 means full size, so a new language is safe either way. It is a *layout* judgement,
 not a glyph measurement: AltGr ink height is the same on Latin and Arabic (median
 21 vs 20 px), which is exactly why this is data and not a threshold in the C.
-`lang/scripts/_insert_settings_row.py` is what adds a settings row in the first place —
+`lang/scripts/lut_edit.py insert-setting` is what adds a settings row in the first place —
 they must stay contiguous from 56, so a new one is INSERTED, not appended.
 
 ### Cell semantics (cog `make_key`)
 A cell becomes a C token: starts with `u"` **or** is a name in the `named_glyphs`
-sheet **or** has multiple space-separated tokens → emitted verbatim (`u"`→`U"`);
+table **or** has multiple space-separated tokens → emitted verbatim (`u"`→`U"`);
 else wrapped `U"<cell>"`; empty → `NULL`.
 
 ### Two traps that cost real iterations
@@ -160,27 +160,25 @@ else wrapped `U"<cell>"`; empty → `NULL`.
   Many small glyph names → auto-generate them (`[[f"CHEROKEE_{cp:04X}",
   f"{cp:04X}"] for cp in …]`, like the Ethiopic set).
 
-## 5. Apply to the spreadsheet (CRITICAL — never corrupt it)
+## 5. Apply to the tables in `lang/lut/`
 
-`lang_lut.xlsx` has formula cells whose **cached values** cog reads. **Never save
-it with openpyxl** (drops the caches → cog emits literal `LATIN_xxxx`). Patch
-surgically and **always regenerate from a clean base**, not in place:
+The layouts are YAML files, one per layout (`lang/lut/key_lut/NNN-<code>.yaml`);
+`lang/lang_table.py` reads them for cog. Append the batch with `lut_edit.py`:
 
 ```bash
 cd PK/lang
-cp -f /tmp/clean_lang_lut.xlsx lang_lut.xlsx              # the committed pre-batch xlsx
-/tmp/pkvenv/bin/python _gen_<batch>_cols.py               # -> /tmp/<batch>_{cols,named}.json
-/tmp/pkvenv/bin/python scripts/_patch_named_glyphs.py lang_lut.xlsx /tmp/<batch>_named.json
-/tmp/pkvenv/bin/python scripts/_patch_xlsx.py lang_lut.xlsx /tmp/<batch>_cols.json <comma,sep,order>
+/tmp/pkvenv/bin/python scripts/_gen_<batch>_cols.py        # -> /tmp/<batch>_{cols,named}.json
+/tmp/pkvenv/bin/python scripts/lut_edit.py add-glyphs  /tmp/<batch>_named.json
+/tmp/pkvenv/bin/python scripts/lut_edit.py add-layouts /tmp/<batch>_cols.json <comma,sep,order>
 ```
-To *modify* already-appended columns, restore the clean base + re-append with the
-fixed generator (don't try to edit existing cells). Verify integrity: reopen
-read-only, confirm old langs still show their cached tokens (e.g. es-ES KC_SCLN =
-`N_WITH_TILDE_SMALL`, not `LATIN_xxxx`).
+To *modify* an appended layout, edit its YAML file or use `lut_edit.py set-cell`.
+To re-run a generator from scratch, delete the batch's layout files first
+(`git checkout -- lut/` restores the committed state; `git clean -n lut/` lists the
+new files). `git diff lut/` shows every changed cell.
 
 ## 6. Re-cog the generated files
 
-`lang_lut.xlsx` feeds the cog files below — re-cog **all** or the language is
+`lang/lut/` feeds the cog files below — re-cog **all** or the language is
 half-wired ("not selectable" = stale `_LL`/`KCL_`/HID list). The keymap language
 tables now live in the **shared** `poly_keymap.c` (compiled for both split72 and
 split42), so there is a single keymap cog target — not one per variant:
@@ -242,7 +240,7 @@ cd PolyKybdHost/tools
 /tmp/pkvenv/bin/python oled_preview.py --lang xx-YY --key KC_Q --overshoot 8 --cell-scale 8  # measure clip
 /tmp/pkvenv/bin/python oled_preview.py --lang xx-YY --channels     # overlap check
 ```
-It reads `lang_lut.xlsx` + `named_glyphs.h` + the generated fonts and reproduces
+It reads `lang/lut/` + `named_glyphs.h` + the generated fonts and reproduces
 the firmware draw exactly (incl. the `yAdvance` shift). **The render keeps up to
 `--overshoot` px (default 2) outside the 72×40 viewport on a red margin with any
 clipped pixels in yellow** — so **bottom clipping** (the descender trap, §3) is
@@ -283,7 +281,7 @@ unless asked.
   the named glyph exists — widen the `fonts.yaml` range and regen (§4).
 - `--only` doesn't rewrite the ALL_FONTS index — new categories need the index
   updated (§4).
-- Don't openpyxl-save the xlsx; regenerate from a clean base (§5).
+- A layout file number is its `LANG_*` index: `000-` onward with no gap (§5).
 - Re-cog **all 6** files (§6); the frozen table must stay identical in 3 repos (§7).
 - Pseudo-code only for non-ISO-639-1 languages; standard codes touch nothing in
   the frozen table.

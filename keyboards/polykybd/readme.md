@@ -68,9 +68,9 @@ the concepts behind them. Every source includes other sources by their path from
   moves here when it can be tested without a keyboard. Three files still depend on QMK
   (`hand_stamp.c`, `text_helper.c`, `overlay.c`), and no suite links them. `update.c` needs
   only the timer, which its suite provides.
-- [`lang/`](lang/): the language tables. `lang_lut.xlsx` is the source that cog turns
+- [`lang/`](lang/): the language tables. The YAML files in `lang/lut/` are the source that cog turns
   into `lang_lut.c`/`.h` and the generated parts of `keys_com/` and `lib/hid/`; the
-  scripts that edit the workbook are in [`lang/scripts/`](lang/scripts/). The host reads `lang_lut.xlsx`
+  scripts that edit them are in [`lang/scripts/`](lang/scripts/). The host reads `lang/lut/`
   from here; `iso_lang_country.py` has byte-identical copies in the host and the rig.
 - [`fonts/`](fonts/): the font headers and their generator (`generate_fonts.py`, driven
   by `fonts.yaml`); the generated headers are in [`fonts/generated/`](fonts/generated/).
@@ -111,7 +111,7 @@ Please be aware that the code makes use of cog to generate some code parts. You 
 
 [https://github.com/nedbat/cog](https://github.com/nedbat/cog)
 
-Run `dev/scripts/run_cog.sh` after changing `lang/lang_lut.xlsx` or a cog block. It works from any directory.
+Run `dev/scripts/run_cog.sh` after changing `lang/lut/` or a cog block. It works from any directory.
 
 ## Clean
 

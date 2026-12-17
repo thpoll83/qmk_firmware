@@ -2976,6 +2976,7 @@
 #define TIBETAN_0F85                	U"\xF85"
 #define TIBT_DC_0F35                	U"\xE2E2"
 #define TIBT_DC_0FBA                	U"\xE313"
+#define TIBETAN_0F10                	U"\xF10"
 #define PUNCT_2039                  	U"\x2039"
 #define PUNCT_203A                  	U"\x203A"
 #define LATIN_20AD                  	U"\x20AD"
@@ -3036,6 +3037,8 @@
 // Keep the op bytes in sync with the \x0E–\x12 cases in kdisp_write_gfx_text_cy().
 #define HINT_MOVE(pos)   U"\x0E" pos   // move cursor to buffer (x,y) = pos
 #define HINT_SMALL       U"\x10"      // draw the REST of the string half-scale (text, advances)
+#define HINT_HELD        U"\x19"      // first in a Shift/AltGr LUT cell: no preview at rest, the
+                                    //   legend only while the modifier is held (render_key.c)
 #define HINT_MID         U"\x16"      // draw the REST of the string from the standalone 19px UI face
 #define HINT_BASE        U"\x17"      // ...and back to the full-size caller pool: the one op that
                                     //   UNDOES HINT_SMALL / HINT_MID. Both latch for the rest of

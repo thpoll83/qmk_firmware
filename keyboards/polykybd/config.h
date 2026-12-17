@@ -39,15 +39,22 @@ unsigned char poly_unicode_key_mac(void);
 // Split-link baud. SERIAL_USART_SPEED takes priority over the SELECT_SOFT_SERIAL_SPEED
 // table in halconf.h (whose top entry is 460800); serial_usart.h honours the define.
 // The RP2040 PIO UART divides clk_sys by 8 x baud, so any value up to clk_sys/8 is
-// representable. What limits the speed is the 8-entry PIO RX FIFO, drained by a
-// thread the FIFO interrupt wakes (serial_vendor.c receive_impl): a late wake loses
-// bytes and the CRC32 plus retries recover them. 1843200 (4x the old 460800) passed
+// representable. Without SERIAL_PIO_RX_DMA (below) the limit was the 8-entry PIO RX
+// FIFO, drained by a thread the FIFO interrupt wakes: a late wake lost bytes and
+// desynchronised the link. With the DMA ring that limit is gone. 1843200 (4x the old 460800) passed
 // two extended HIL runs with 0 link faults (docs/protocol/bulk-pipe.md, split-link table); it cuts
 // the firmware relay to the slave from 13 s to 3.4 s of wire time per 541 KB image.
 // `-e POLYKYBD_SPLIT_BAUD=460800` rebuilds the old speed for an A/B on the rig.
 #ifndef SERIAL_USART_SPEED
 #    define SERIAL_USART_SPEED 1843200
 #endif
+// RX through DMA into a 256-byte RAM ring (serial_vendor.c). Without it, the thread that
+// drains the 8-entry PIO RX FIFO has 43 us of slack at 1843200 baud; a later wake
+// lost bytes, and the rest of the request was read as new transaction ids. That
+// desynchronised the link a few times per 200 frames once tier 3b moved the image
+// layout (rig bisect, 2026-12-16/17). With the ring the slack is no longer bounded
+// by the FIFO.
+#define SERIAL_PIO_RX_DMA
 
 #define SPLIT_TRANSPORT_MIRROR
 // #define SPLIT_LAYER_STATE_ENABLE

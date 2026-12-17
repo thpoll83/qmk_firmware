@@ -1038,8 +1038,21 @@ static void hid_cmd_14(uint8_t *data, uint8_t length, const poly_layer_t *local_
     return;
 }
 
-static void hid_cmd_15(uint8_t *data, uint8_t length, const poly_layer_t *local_layer, poly_sync_t *local_state) { //start/stop idle
-    if(data[HID_DATA_IDX]==0) {
+static void hid_cmd_15(uint8_t *data, uint8_t length, const poly_layer_t *local_layer, poly_sync_t *local_state) { //start/stop idle, turn off (v44)
+    if (data[HID_DATA_IDX] == HID_IDLE_TURN_OFF_NOW) {
+        // v44: turn the displays off now, as the housekeeping turn-off does at its
+        // deadline: poly_suspend() plus no idle tracking until the next wake. The
+        // host sends it when its computer is awake with its screen off (a macOS
+        // DarkWake resumes USB, and the USB resume lights the board). A key press or
+        // a host "stop idle" wakes it. Firmware before v44 reads this value as
+        // "start idle" (any non-zero byte), so the host gates it on v44.
+        poly_sync_t* ls = access_local_state();
+        if ((ls->flags & STATUS_DISP_ON) || ls->contrast != DISP_OFF) {
+            poly_suspend();
+            disable_idle_tracking();
+            uprint("Turning off (host).\n");
+        }
+    } else if(data[HID_DATA_IDX]==0) {
         // A host "stop idle" is a wake, so it must tear down the DOOM
         // attract screensaver (IDLE_STYLE_IDDQD) too — exactly as a
         // keypress wake does via poly_force_wake()/poly_prepare_for_flash().
@@ -2144,9 +2157,27 @@ static void hid_cmd_40(uint8_t *data, uint8_t length, const poly_layer_t *local_
         // over (v10), because an unknown script degrades to the normal
         // legend while an unknown timeout would be stored, persisted and
         // then quietly resolved to some other duration.
+        //
+        // v44 adds the display TURN-OFF in two ranges of the same byte that every
+        // earlier firmware NACKs (base/turn_off.h): 0x80 + preset sets it (enum
+        // poly_turn_off: 0=5min 1=10min 2=20min 3=30min 4=60min), 0xFE reads it. The
+        // reply has the same shape: data[3] = the preset, data[4..5] = its duration
+        // in seconds (the chosen preset, not the deadline moved past the fade).
         uint8_t arg = data[HID_DATA_IDX];
+        uint8_t turn_off = 0;
         memset(data, 0, length);
-        if (arg == 0xFF) {
+        if (arg == TURN_OFF_WIRE_QUERY || turn_off_wire_is_set(arg, &turn_off)) {
+            if (arg != TURN_OFF_WIRE_QUERY) {
+                set_turn_off(turn_off);
+                uprintf("Set turn-off to preset %u (%lums, deadline %lums).\n", turn_off,
+                        (unsigned long)get_turn_off_ms(), (unsigned long)get_turn_off_deadline_ms());
+            }
+            hid_reply(data, 0x28, true);
+            data[3] = get_turn_off();
+            const uint16_t secs = (uint16_t)(get_turn_off_ms() / 1000u);
+            data[4] = (uint8_t)(secs & 0xFFu);
+            data[5] = (uint8_t)(secs >> 8);
+        } else if (arg == IDLE_TIMEOUT_WIRE_QUERY) {
             hid_reply(data, 0x28, true);
             data[3] = get_idle_timeout();
             const uint16_t secs = (uint16_t)(get_idle_timeout_ms() / 1000u);

@@ -245,12 +245,12 @@ bool get_brightness_auto_mode(void) {
 }
 
 // True only while the panels are actually showing the awake brightness. False
-// once they are dark (USB suspend, or the TURN_OFF_TIME branch) and while the
+// once they are dark (USB suspend, or the turn-off branch) and while the
 // idle fade/pulse owns the contrast.
 //
 // ⚠️ The host-auto (daylight) and LTR-559 pushes below are UNATTENDED — they fire
 // on a timer with no user in the loop — so they must not write l_state.contrast in
-// those states. Writing it after TURN_OFF_TIME is what re-lit the whole keyboard:
+// those states. Writing it after the turn-off is what re-lit the whole keyboard:
 // the turn-off branch calls disable_idle_tracking(), so the housekeeping idle
 // ladder no longer runs, and the contrast diff switched every keycap OLED back on
 // with nothing left to ever switch them off again (field 2026-07-30: 10-min
@@ -403,23 +403,14 @@ void note_idle_style(uint8_t style) {
 // IDLE_TIMEOUT_2MIN, the default, so a board that never touches the setting
 // behaves exactly as it always did.
 //
-// ⚠️ Every preset must leave room for the whole fade INSIDE the suspend deadline.
-// The housekeeping chain tests the fade-out branch first and the TURN_OFF branch
-// second, so a preset at or past TURN_OFF_TIME would not merely shorten the idle
-// session — the board would reach the suspend branch having never entered the idle
-// style at all, and IDLE_STYLE_* would silently do nothing. The doom screensaver
-// derives its runtime by subtracting from the same deadline, so it needs the strict
-// inequality too or its window goes negative.
-//
-// This lives HERE rather than beside the list in base/idle_timeout.h because
-// TURN_OFF_TIME and FADE_TRANSITION_TIME are keyboard config, and that header is
-// deliberately pure so the encoding can be tested off-hardware. Asserted per PRESET
-// rather than on the largest one, so it holds however the list is later ordered.
-#define POLY_IDLE_TIMEOUT_FITS(name, ms) \
-    _Static_assert((ms) + FADE_TRANSITION_TIME < TURN_OFF_TIME, \
-                   #name " leaves no room for the fade before TURN_OFF_TIME");
-POLY_IDLE_TIMEOUT_LIST(POLY_IDLE_TIMEOUT_FITS)
-#undef POLY_IDLE_TIMEOUT_FITS
+// ⚠️ The idle style needs time between the end of the fade and the turn-off. The
+// turn-off is a setting too since v44 (base/turn_off.h), so this is no longer a
+// build-time check per preset: get_turn_off_deadline_ms() moves the turn-off past
+// the fade at run time. What stays fixed at build time is that the DEFAULT pair
+// needs no such move, so a board nobody configured behaves as it always did.
+_Static_assert(POLY_DEFAULT_IDLE_TIMEOUT_MS + FADE_TRANSITION_TIME + POLY_TURN_OFF_AFTER_FADE_MS
+                   <= POLY_DEFAULT_TURN_OFF_MS,
+               "the default idle timeout leaves no room for the fade before the default turn-off");
 
 static uint8_t g_idle_timeout = POLY_DEFAULT_IDLE_TIMEOUT;
 
@@ -448,6 +439,38 @@ void set_idle_timeout(uint8_t value) {
 // Records the idle timeout without marking settings dirty (boot-time EEPROM load).
 void note_idle_timeout(uint8_t value) {
     g_idle_timeout = (value < IDLE_TIMEOUT_COUNT) ? value : (uint8_t)POLY_DEFAULT_IDLE_TIMEOUT;
+}
+
+// ---- Display TURN-OFF (enum poly_turn_off, HID cmd 40 v44) ---------------
+//
+// Presets, encoding and the deadline rule: base/turn_off.h. Like the tap terms, only
+// the master uses this value (the housekeeping turn-off runs on the USB half), and
+// each half stores its own.
+static uint8_t g_turn_off = POLY_DEFAULT_TURN_OFF;
+
+uint8_t get_turn_off(void) {
+    return g_turn_off;
+}
+
+uint32_t get_turn_off_ms(void) {
+    return turn_off_ms_of(g_turn_off);
+}
+
+uint32_t get_turn_off_deadline_ms(void) {
+    return turn_off_deadline_ms(get_turn_off_ms(), get_idle_timeout_ms(), FADE_TRANSITION_TIME);
+}
+
+void set_turn_off(uint8_t value) {
+    if (value >= TURN_OFF_COUNT) {
+        return;
+    }
+    g_turn_off = value;
+    g_brightness_dirty = true;
+    poly_state_touch();
+}
+
+void note_turn_off(uint8_t value) {
+    g_turn_off = (value < TURN_OFF_COUNT) ? value : (uint8_t)POLY_DEFAULT_TURN_OFF;
 }
 
 // ---- Tap-hold timing (HID cmd 44) -------------------------------------------

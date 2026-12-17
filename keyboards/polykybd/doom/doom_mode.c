@@ -312,16 +312,16 @@ static const uint16_t TRIGGER_SEQ[]   = {KC_I, KC_D, KC_D, KC_Q, KC_D};
 // the idle pulse would have covered (fade end -> TURN_OFF suspend), then
 // doom_tick tears down and suspends exactly like the pulse path would.
 //
-// ⚠️ RUNTIME, not a #define, since the idle delay became a setting (enum
-// poly_idle_timeout, HID cmd 40): the window is what is LEFT of the fixed suspend
-// deadline after the configured idle delay, so it grows as the delay shrinks. The
-// subtraction cannot go negative — state.c static_asserts that the longest preset
-// plus the fade still fits inside TURN_OFF_TIME — but these are unsigned, where an
-// underflow would hand the demo a ~49-day deadline rather than a short one, so the
-// guard is cheap insurance against a preset added without reading that assert.
+// ⚠️ RUNTIME, not a #define: the idle delay and the turn-off are both settings (HID
+// cmd 40), so the window is what is LEFT of the turn-off deadline after the idle
+// delay and the fade. get_turn_off_deadline_ms() keeps the deadline at least 1 s
+// past the fade (base/turn_off.h), so the subtraction does not go negative. These
+// are unsigned, where an underflow would hand the demo a ~49-day deadline, so the
+// guard stays.
 static uint32_t doom_saver_max_ms(void) {
-    const uint32_t spent = get_idle_timeout_ms() + (uint32_t)FADE_TRANSITION_TIME;
-    return (spent < (uint32_t)TURN_OFF_TIME) ? ((uint32_t)TURN_OFF_TIME - spent) : 0u;
+    const uint32_t spent    = get_idle_timeout_ms() + (uint32_t)FADE_TRANSITION_TIME;
+    const uint32_t deadline = get_turn_off_deadline_ms();
+    return (spent < deadline) ? (deadline - spent) : 0u;
 }
 
 // poly_keymap.c — the shared suspend path (displays off, state flushed); the
@@ -1647,7 +1647,7 @@ void doom_tick(void) {
     if (s_screensaver && timer_elapsed32(s_saver_start) > doom_saver_max_ms()) {
         // The screensaver has run the window the idle pulse would have covered
         // — tear down and suspend, landing in the same end state the pulse's
-        // TURN_OFF_TIME branch produces (doom_exit's fresh last_update is
+        // turn-off branch produces (doom_exit's fresh last_update is
         // deliberately overridden back to "idle timer expired").
         printf("doom: screensaver deadline — suspending\n");
         doom_exit();

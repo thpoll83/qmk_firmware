@@ -667,7 +667,7 @@ bool process_record_user(uint16_t keycode, keyrecord_t* record) {
     // before the switch moved here (display_wakeup ran at the tail of
     // process_record_user, i.e. before process_action and therefore before
     // post_process_record_user). A dead wake press — displays off, DEAD_KEY_ON_WAKEUP
-    // set, past TURN_OFF_TIME — is meant to be thrown away, and it used to be: a false
+    // set, past get_turn_off_deadline_ms() — is meant to be thrown away, and it used to be: a false
     // return made process_record_user() end the whole dispatch, so the action never
     // ran. Only a PRESS can be rejected, so every release-edge settings key is
     // unaffected; KC_LANG is the one press-edge case here and would otherwise open _LL

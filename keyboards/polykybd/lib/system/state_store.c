@@ -48,6 +48,10 @@ void save_user_settings(void) {
     const uint8_t auto_shift_stored = auto_shift_pack(get_poly_auto_shift(), get_poly_auto_shift_ms());
     eeconfig_update_user_datablock(&auto_shift_stored, offsetof(poly_eeconf_t, auto_shift),
                                    sizeof(auto_shift_stored));
+    // The display turn-off (cmd 40 v44) is one tail byte; tail3_fmt was stamped at load.
+    const uint8_t turn_off_stored = turn_off_pack(get_turn_off());
+    eeconfig_update_user_datablock(&turn_off_stored, offsetof(poly_eeconf_t, turn_off),
+                                   sizeof(turn_off_stored));
 }
 
 // Writes only the packed latin variation picks to EEPROM.
@@ -113,6 +117,12 @@ void stamp_tail_fmt(void) {
 void stamp_tail2_fmt(void) {
     const uint8_t tail[2] = {0, TAIL2_FMT_OK};
     eeconfig_update_user_datablock(tail, offsetof(poly_eeconf_t, auto_shift), sizeof(tail));
+}
+
+// Same as stamp_tail_fmt(), for turn_off (state.h, tail3_fmt).
+void stamp_tail3_fmt(void) {
+    const uint8_t tail[2] = {0, TAIL3_FMT_OK};
+    eeconfig_update_user_datablock(tail, offsetof(poly_eeconf_t, turn_off), sizeof(tail));
 }
 
 // Written straight through at boot, after the keymap migration it records

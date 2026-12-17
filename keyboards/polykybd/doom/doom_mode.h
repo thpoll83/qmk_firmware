@@ -31,7 +31,7 @@ bool doom_mode_active(void);
 // typed). Returns false when a session can't start (fw staging active, zone
 // too small, or a game already running) — the caller then falls back to the
 // pulse. doom_tick() ends the screensaver at doom_saver_max_ms() and suspends,
-// mirroring where the pulse's TURN_OFF_TIME would have landed.
+// mirroring where the pulse's turn-off (get_turn_off_deadline_ms()) would have landed.
 bool doom_screensaver_start(void);
 // True while the active session is the screensaver (master side).
 bool doom_mode_screensaver(void);

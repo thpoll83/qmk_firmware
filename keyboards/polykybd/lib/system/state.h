@@ -12,6 +12,7 @@
 // the encoding is host-testable (make test:polykybd_idle_timeout); re-exported here
 // so every consumer of state.h is unchanged, the same seam as base/sync_ack.h.
 #include "base/idle_timeout.h"
+#include "base/turn_off.h"
 #include "base/tap_terms.h"
 #include "base/mines_plan.h"   // mines_board_t (poly_sync_t.mines)
 #include "base/idle_style.h"
@@ -526,11 +527,21 @@ typedef struct _poly_eeconf_t {
     // Offset 166 was the HIGH byte of an old keycode (at most 0x7F), so a marker
     // above 0x7F cannot read as written by accident.
     uint8_t  keymap_mig;
+    // Persisted display TURN-OFF preset (enum poly_turn_off, HID cmd 40 v44), stored
+    // BIASED BY ONE so that zero means "never chosen": turn_off_pack() /
+    // turn_off_unpack() in base/turn_off.h. Offset 167 was the LOW byte of an old
+    // keycode on a board older than 2026-08-13, so it needs the marker below.
+    uint8_t  turn_off;
+    // ⚠️ TAIL3_FMT_OK when turn_off was written by a build that knows it. Offset 168
+    // was the HIGH byte of an old keycode (at most 0x7F), so the marker cannot read
+    // as 0xD4 by accident. stamp_tail3_fmt() writes both bytes.
+    uint8_t  tail3_fmt;
 } poly_eeconf_t;
 
 #define EMJ_SEARCH_MODE_ON  0x01   // poly_eeconf_t.emj_search_mode: search mode chosen
 #define TAIL_FMT_OK         0xA5   // poly_eeconf_t.tail_fmt: the tail bytes are real
 #define TAIL2_FMT_OK        0xB6   // poly_eeconf_t.tail2_fmt: auto_shift is real
+#define TAIL3_FMT_OK        0xD4   // poly_eeconf_t.tail3_fmt: turn_off is real
 // poly_eeconf_t.keymap_mig, ordered: a board has had every migration whose value is
 // <= its marker. Any value below the first one (0..0x7F, old keymap data) means none.
 // A later migration takes the next value up and runs where the marker is below it.
@@ -543,6 +554,9 @@ typedef struct _poly_eeconf_t {
 _Static_assert(offsetof(poly_eeconf_t, keymap_mig) == 166, "keymap_mig must stay at user offset 166 (an even, high-byte offset of the old keymap)");
 _Static_assert(offsetof(poly_eeconf_t, keymap_mig) == offsetof(poly_eeconf_t, keymap_mig_pad) + 1,
                "stamp_keymap_mig() writes keymap_mig_pad..keymap_mig as one 2-byte block");
+_Static_assert(offsetof(poly_eeconf_t, tail3_fmt) == 168, "tail3_fmt must stay at user offset 168 (an even, high-byte offset of the old keymap)");
+_Static_assert(offsetof(poly_eeconf_t, tail3_fmt) == offsetof(poly_eeconf_t, turn_off) + 1,
+               "stamp_tail3_fmt() writes turn_off..tail3_fmt as one 2-byte block");
 _Static_assert(offsetof(poly_eeconf_t, tail2_fmt) == 164, "tail2_fmt must stay at user offset 164 (an even, high-byte offset of the old keymap)");
 _Static_assert(offsetof(poly_eeconf_t, tail2_fmt) == offsetof(poly_eeconf_t, auto_shift) + 1,
                "stamp_tail2_fmt() writes auto_shift..tail2_fmt as one 2-byte block");
@@ -655,6 +669,8 @@ void stamp_keymap_layers_fmt(void);
 void stamp_tail_fmt(void);
 // Zeroes auto_shift and writes TAIL2_FMT_OK.
 void stamp_tail2_fmt(void);
+// Zeroes turn_off and writes TAIL3_FMT_OK.
+void stamp_tail3_fmt(void);
 void stamp_keymap_mig(uint8_t marker);
 void save_user_eeconf(void);
 
@@ -772,6 +788,27 @@ void set_idle_timeout(uint8_t value);
 
 // Records the idle timeout without marking settings dirty (boot-time EEPROM load).
 void note_idle_timeout(uint8_t value);
+
+// ---- Display TURN-OFF (enum poly_turn_off, base/turn_off.h, HID cmd 40 v44) ----
+
+// The active turn-off PRESET (an enum value, not milliseconds).
+uint8_t get_turn_off(void);
+
+// The preset's duration in milliseconds, as chosen (the cmd 40 reply reports it).
+uint32_t get_turn_off_ms(void);
+
+// The deadline the board turns its displays off at, in milliseconds since the last
+// activity: the preset, moved past the end of the idle fade when the idle timeout
+// would otherwise reach it first (turn_off_deadline_ms()). Every reader of the old
+// TURN_OFF_TIME uses this.
+uint32_t get_turn_off_deadline_ms(void);
+
+// Sets the turn-off preset and marks settings dirty (deferred EEPROM write).
+// Out-of-range values are ignored. Used by the HID command (cmd 40).
+void set_turn_off(uint8_t value);
+
+// Records the turn-off preset without marking settings dirty (boot-time EEPROM load).
+void note_turn_off(uint8_t value);
 
 // ---- Tap-hold timing (HID cmd 44, base/tap_terms.h) ----
 

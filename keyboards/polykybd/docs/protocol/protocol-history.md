@@ -730,7 +730,9 @@ reading before you change either one.
     the default, 3 = 30 min, 4 = 60 min). The reply has the idle-timeout shape:
     `data[3]` the preset, `data[4..5]` its seconds, little-endian. A preset past 4 is
     NACKed. Firmware from v18 to v43 NACKs both ranges, because it accepts only 0..5
-    and `0xFF` there.
+    and `0xFF` there. Every cmd 40 reply, idle timeout included, echoes the request
+    byte in `data[6]` (older firmware leaves 0 there), so the host can tell a late
+    idle-timeout reply from a turn-off reply.
   - The compile-time `TURN_OFF_TIME` (20 min) is gone. The deadline is
     `get_turn_off_deadline_ms()`: the preset, but at least 1 s after the idle fade ends,
     so idle 5 min with turn-off 5 min goes dark at 5 min 11 s. The banner's `turn_off=`

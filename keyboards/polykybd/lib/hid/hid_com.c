@@ -2185,6 +2185,10 @@ static void hid_cmd_40(uint8_t *data, uint8_t length, const poly_layer_t *local_
         // poly_turn_off: 0=5min 1=10min 2=20min 3=30min 4=60min), 0xFE reads it. The
         // reply has the same shape: data[3] = the preset, data[4..5] = its duration
         // in seconds (the chosen preset, not the deadline moved past the fade).
+        // Since v44 every cmd 40 reply also echoes the request byte in data[6], so
+        // the host can tell a late idle-timeout reply from a turn-off reply: both
+        // have the same prefix and the same preset-plus-seconds shape (CodeRabbit
+        // on PolyKybdHost#1181). Older firmware leaves data[6] at 0.
         uint8_t arg = data[HID_DATA_IDX];
         uint8_t turn_off = 0;
         memset(data, 0, length);
@@ -2223,6 +2227,7 @@ static void hid_cmd_40(uint8_t *data, uint8_t length, const poly_layer_t *local_
             hid_reply(data, 0x28, false);
             uprintf("Refused idle timeout %u.\n", arg);
         }
+        data[CMD40_REPLY_ECHO_IDX] = arg;
         raw_hid_send(data, length);
     }
     return;

@@ -97,6 +97,10 @@ static inline uint8_t turn_off_unpack(uint8_t stored) {
 #define TURN_OFF_WIRE_QUERY    0xFEu
 #define IDLE_TIMEOUT_WIRE_QUERY 0xFFu
 
+// Every cmd 40 reply echoes the request byte here (v44), so a host can match a reply
+// to its request: an idle-timeout reply and a turn-off reply are otherwise alike.
+#define CMD40_REPLY_ECHO_IDX 6
+
 static_assert(TURN_OFF_WIRE_SET_BASE + TURN_OFF_COUNT <= TURN_OFF_WIRE_QUERY,
               "the turn-off set range must end below the query value");
 

@@ -318,8 +318,16 @@ static const uint16_t TRIGGER_SEQ[]   = {KC_I, KC_D, KC_D, KC_Q, KC_D};
 // past the fade (base/turn_off.h), so the subtraction does not go negative. These
 // are unsigned, where an underflow would hand the demo a ~49-day deadline, so the
 // guard stays.
+//
+// ⚠️ `spent` is the activity time measured WHEN THE SAVER STARTED
+// (s_saver_entry_ms), not the current idle setting: s_saver_start is entry-relative,
+// and both settings can change over cmd 40 while the saver runs. Subtracting the
+// current idle delay ended the saver early after such a change: idle 15 s at entry,
+// then idle 5 min and turn-off 5 min left a 1 s window (CodeRabbit on qmk#522).
+static uint32_t s_saver_entry_ms;   // get_time_since_last_update() at saver entry
+
 static uint32_t doom_saver_max_ms(void) {
-    const uint32_t spent    = get_idle_timeout_ms() + (uint32_t)FADE_TRANSITION_TIME;
+    const uint32_t spent    = s_saver_entry_ms;
     const uint32_t deadline = get_turn_off_deadline_ms();
     return (spent < deadline) ? (deadline - spent) : 0u;
 }
@@ -525,6 +533,7 @@ static bool doom_begin(bool screensaver) {
     s_active      = true;
     s_screensaver = screensaver;
     s_saver_start = timer_read32();
+    s_saver_entry_ms = get_time_since_last_update();   // before update_performed()
     s_esc_down    = false;
     s_last_frame  = 0;
     update_performed();

@@ -740,8 +740,10 @@ reading before you change either one.
     167 to 169 bytes; the datablock version stays 159. Only the master uses the value,
     and each half stores its own, as with the tap terms.
   - Cmd `15` value `2` turns the displays off now, the same end state as the turn-off
-    deadline (`poly_suspend()`, idle tracking off), and prints `Turning off (host).`. A
-    key press or cmd `15` value `0` wakes the board. Firmware before v44 reads any
+    deadline (`poly_suspend()`, idle tracking off, the activity timestamp past the
+    deadline so a dead-key wake stays a wake), and prints `Turning off (host).`. A
+    key press or cmd `15` value `0` wakes the board. It is NACKed while an
+    ACCEPT/REJECT prompt is up or a real DOOM game runs. Firmware before v44 reads any
     non-zero value as "start idle", so value 2 starts the idle fade there; the host
     sends it only to v44. The host uses it on macOS when the computer is awake with
     its display asleep (a DarkWake resumes USB, and the resume lights the keycaps).

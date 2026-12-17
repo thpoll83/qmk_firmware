@@ -1046,9 +1046,31 @@ static void hid_cmd_15(uint8_t *data, uint8_t length, const poly_layer_t *local_
         // DarkWake resumes USB, and the USB resume lights the board). A key press or
         // a host "stop idle" wakes it. Firmware before v44 reads this value as
         // "start idle" (any non-zero byte), so the host gates it on v44.
+        //
+        // ⚠️ NACKed, and nothing changes, in two states:
+        //  - an ACCEPT/REJECT prompt is up (unsigned firmware image or DOOM pack).
+        //    Its keys still answer it while the panels are dark, so blanking them
+        //    would let an answer through without its A/R labels visible.
+        //  - a real DOOM game runs. poly_suspend() stops only the screensaver, and
+        //    the game's next tick calls update_performed() and lights the board
+        //    again, so the command could not keep its promise.
+        if (fw_staging_awaiting_confirm() || doom_pack_confirm_pending()
+            || (doom_mode_active() && !doom_mode_screensaver())) {
+            uprint("Turn off (host) refused: a prompt or a game owns the displays.\n");
+            memset(data, 0, length);
+            hid_reply(data, 0x0f, false);
+            raw_hid_send(data, length);
+            return;
+        }
         poly_sync_t* ls = access_local_state();
         if ((ls->flags & STATUS_DISP_ON) || ls->contrast != DISP_OFF) {
             poly_suspend();
+            // Put the activity timestamp past the deadline, as the housekeeping
+            // turn-off finds it: with DEAD_KEY_ON_WAKEUP set, the press that wakes
+            // the board is then only a wake (display_wakeup()), even when the host
+            // turned the board off early. backdate_last_update() re-arms idle
+            // tracking, so the disable comes after it.
+            backdate_last_update(get_turn_off_deadline_ms() + 1u);
             disable_idle_tracking();
             uprint("Turning off (host).\n");
         }

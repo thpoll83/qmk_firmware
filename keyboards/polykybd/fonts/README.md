@@ -395,13 +395,16 @@ skill handles a reship; it needs no `fontconvert`.
 ## Third-party logos in `gfx_icons.h`
 
 The OS key shows a desktop's logo where its license allows a redrawn 1-bit icon. Each
-icon names its source in its bitmap comment.
+icon names its source in its bitmap comment. Each one is drawn on the 1-bit pixel grid
+(one stroke width in whole pixels, edges on pixel boundaries), not scaled down from a large
+render: `polykybd-claude/docs/display-artwork.md`.
 
 | Glyph | Source | License |
 |---|---|---|
+| `ICON_OS_GNOME` (U+10001D) | the foot of Adwaita's `start-here-symbolic.svg`, at 23x28 | LGPL-3 or CC BY-SA 3.0 (adwaita-icon-theme `COPYING`, credit: GNOME Project). The foot is a registered trademark of the GNOME Foundation |
 | `ICON_OS_XFCE` (U+10004A) | the X and the mouse of the official Xfce logo SVG, recombined at 48x40 | LGPL ("Copying of the Xfce logo is subject to the LGPL", xfce.org/download, Artwork) |
 | `ICON_OS_CINNAMON` (U+10004B) | the Cinnamon logo, `cinnamon-symbolic.svg`, at 34x34 | LGPL-2.1 or later (Wikimedia Commons, File:Cinnamon-logo.svg) |
-| `ICON_OS_MATE` (U+10004C) | the MATE symbol, `start-here-symbolic.svg` of mate-icon-theme, at 34x34 | public domain (Wikimedia Commons, File:Mate-logo.svg); the MATE website is CC BY-SA 3.0 |
+| `ICON_OS_MATE` (U+10004C) | the MATE symbol, `start-here-symbolic.svg` of mate-icon-theme, at 28x28 | public domain (Wikimedia Commons, File:Mate-logo.svg); the MATE website is CC BY-SA 3.0 |
 | `ICON_OS_COSMIC` (U+10004D) | the word COSMIC set in Inter ExtraBold, 11 px tall. Not the COSMIC wordmark | Inter: SIL Open Font License 1.1 |
 
 A logo is a trademark as well: the icon only says which desktop the computer runs, and

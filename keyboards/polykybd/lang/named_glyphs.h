@@ -9,8 +9,10 @@
 /*[[[cog
     import cog
     import os
-    from openpyxl import load_workbook
-    wb = load_workbook(filename = os.path.join(os.path.abspath(os.path.dirname(cog.inFile)), "lang_lut.xlsx"), data_only=True)
+    import os, sys
+    sys.path.insert(0, os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(cog.inFile)), ".")))
+    import lang_table  # the YAML in lang/lut/, read like the old lang_lut.xlsx
+    wb = lang_table.load_workbook()
     sheet = wb['named_glyphs']
 
     glyph_index = 2
@@ -2988,7 +2990,7 @@
 
 // The two layer-key marks, resident in IconsFont beside ICON_LAYER. Defined here
 // (outside the cog table above) for the same reason as the hint glyphs below: a
-// `cog -r named_glyphs.h` regenerates that block from lang_lut.xlsx and would
+// `cog -r named_glyphs.h` regenerates that block from lang/lut/ and would
 // delete anything hand-added inside it, taking keycode_helper.h's consumers with
 // it. Both sit in IconsFont's plane-16 PUA range (see the note in gfx_icons.h).
 #define ICON_LAYER_SWITCH           	U"\x100004"
@@ -2997,9 +2999,7 @@
 // OS-aware shortcut-preview hint glyphs (wave B). Real Noto codepoints rendered
 // from the font pack (NOT resident) — see keycode_to_disp_overlay() in
 // poly_keymap.c and the symbol-bundle entries in fonts/fonts.yaml. Defined here
-// (outside the cog table above) rather than in lang_lut.xlsx: the formula-driven
-// rows in that sheet only round-trip through a real spreadsheet app, so appending
-// rows headlessly strips their cached values and breaks the regen. Codepoints:
+// (outside the cog table above), next to the layer-key marks. Codepoints:
 // ⇠⇢ word nav + ⊠ close (NotoSansMath), ☰ launcher (NotoSansSymbols2 BMP),
 // 🗔 app-switch / 🖽 window-switch (NotoSansSymbols2 SMP).
 #define ICON_WORD_LEFT              	U"\x21E0"

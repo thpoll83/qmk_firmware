@@ -154,7 +154,7 @@ status OLED files and `features/` call into this folder.
   come from the dynamic keymap in EEPROM. `_SL` and the layers above it come from the
   compiled `keymaps[]` in flash.
 - Generated code: cog blocks in `poly_keymap.c`, `keycode_helper.h` and `uni.h` are
-  generated from `lang/lang_lut.xlsx`. Do not edit between `[[[cog` and `[[[end]]]` by
+  generated from `lang/lut/`. Do not edit between `[[[cog` and `[[[end]]]` by
   hand. Regenerate with `dev/scripts/run_cog.sh`.
 - Storage: macros, macro labels and the MRU lists are in the emulated EEPROM. The MRU
   lists are written only at suspend or on a host save, and only when `mru_dirty()`.

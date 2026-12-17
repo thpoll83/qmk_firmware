@@ -92,7 +92,7 @@ and relative links were adjusted to suit a standalone file.
 - **Where the base glyph, the Shift preview and the AltGr hint GO — and how they are
   kept off each other and on the panel — is
   [`keyboards/polykybd/docs/display/legend-layout.md`](legend-layout.md).**
-  Read it before touching `lang_lut.xlsx`, `render_key()` or `base/legend_plan.c`;
+  Read it before touching `lang/lut/`, `render_key()` or `base/legend_plan.c`;
   the `tune-lang-lut-cells` and `keycap-layout-preview` skills drive that work. Four
   things live there, each with the measurement that produced it: the Shift/AltGr pull
   (24 keys across 19 layouts drew the two hints through each other, and it reads as a

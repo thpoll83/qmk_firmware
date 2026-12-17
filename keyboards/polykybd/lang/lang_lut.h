@@ -24,8 +24,10 @@ enum lang_layer {
     /*[[[cog
     import cog
     import os
-    from openpyxl import load_workbook
-    wb = load_workbook(filename = os.path.join(os.path.abspath(os.path.dirname(cog.inFile)), "lang_lut.xlsx"), data_only=True)
+    import os, sys
+    sys.path.insert(0, os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(cog.inFile)), ".")))
+    import lang_table  # the YAML in lang/lut/, read like the old lang_lut.xlsx
+    wb = lang_table.load_workbook()
     sheet = wb['key_lut']
 
     lang_index = 0

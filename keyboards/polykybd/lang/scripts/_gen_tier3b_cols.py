@@ -26,8 +26,8 @@ value is the mark's index in that list.
 Settings rows 56-70: th-TH for the Southeast Asian and Tibetan layouts, fa-IR
 for Thaana and N'Ko (right-to-left), fr-FR for Tifinagh (AZERTY).
 
-Outputs: /tmp/tier3b_cols.json (for _patch_xlsx.py),
-         /tmp/tier3b_named.json (for _patch_named_glyphs.py),
+Outputs: /tmp/tier3b_cols.json (for lut_edit.py add-layouts),
+         /tmp/tier3b_named.json (for lut_edit.py add-glyphs),
          /tmp/tier3b_marks.json (the matra font sequences for fonts.yaml)
 """
 import json
@@ -478,7 +478,7 @@ LINUX_LATIN["se-FI"] = (_SAMI[0].format("fi"), _SAMI[1])
 if __name__ == "__main__":
     taken = [n for n in ORDER if n in t1.LANGS]
     if taken:
-        sys.exit(f"already in the sheet: {taken} (start from the clean xlsx)")
+        sys.exit(f"already in the sheet: {taken} (start from the committed lang/lut/)")
     cols = {n: column(n) for n in LAYOUTS}
     for lang, (base, cldr) in EUROPE.items():
         cols[lang] = t1.diff_column(base, base, t1.load_cldr(cldr))

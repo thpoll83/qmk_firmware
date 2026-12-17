@@ -21,12 +21,12 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     import cog
     import os
     import string
-    from openpyxl import load_workbook
-    # data_only=True => we read the CACHED formula results.  ⚠️ Therefore NEVER SAVE
-    # lang_lut.xlsx THROUGH openpyxl: it does not recalculate, so a save drops every
-    # cached value and the next cog run emits empty tables with no error.  Edit it in
-    # Excel/LibreOffice, or patch the sheet XML in the zip.  See lang/README.md.
-    wb = load_workbook(filename = os.path.join(os.path.abspath(os.path.dirname(cog.inFile)), "lang_lut.xlsx"), data_only=True)
+    import os, sys
+    sys.path.insert(0, os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(cog.inFile)), ".")))
+    import lang_table  # the YAML in lang/lut/, read like the old lang_lut.xlsx
+    # Edit the tables with lang/scripts/lut_edit.py, or export them to a workbook
+    # (scripts/yaml_to_xlsx.py) and import it back (scripts/xlsx_to_yaml.py).
+    wb = lang_table.load_workbook()
     sheet = wb['key_lut']
 
     #build a list of known glyphs
@@ -14337,9 +14337,8 @@ int8_t get_setting(uint8_t setting, uint8_t lang, uint8_t variation) {
     _sp = _ilu.module_from_spec(_spec); _spec.loader.exec_module(_sp)
 
     # ⚠️ Read column B (HEX INPUT), the same column named_glyphs.h is generated from
-    # — NOT column C (CALC DEC). C is a FORMULA, and openpyxl's data_only pass returns
-    # None for a formula with no cached result, which is the state of 942 of the ~1400
-    # rows here. Building the table from C silently dropped every one of them, so a
+    # — NOT column C (CALC DEC). In the old workbook C was a formula with no cached
+    # result in 942 of the ~1400 rows here (lang_table.py computes it now). Building the table from C silently dropped every one of them, so a
     # whole class of legend (the Cyrillic SM_* pairs, sr-RS/mk-MK/…) resolved to None
     # and kept a preview the host's own table said was redundant — 59 keys apart.
     name_to_cp = {}
@@ -14633,7 +14632,7 @@ typedef struct {
     _variant = {"base": ("VAR_SMALL", 0), "shift": ("VAR_SHIFT", 1), "caps": ("VAR_CAPS", 2), "altgr": ("VAR_ALTGR", 3)}
 
     def _os_cell(text):
-        # The same cell syntax as lang_lut.xlsx (make_key), plus plain Unicode text.
+        # The same cell syntax as the key_lut tables (make_key), plus plain Unicode text.
         if text == "":
             return "NULL"
         # C as written only when the whole value is glyph names and u"..."/U"..."
@@ -14644,7 +14643,7 @@ typedef struct {
             if all(t[:2] in ('u"', 'U"') or t in named_glyphs for t in _tokens):
                 # One space between tokens, so a generated row stays on one line. The
                 # firmware strings are 32-bit: a u"..." literal becomes U"...", as
-                # make_key does for the workbook; only the prefix changes.
+                # make_key does for key_lut; only the prefix changes.
                 return " ".join("U" + t[1:] if t[:2] == 'u"' else t for t in _tokens)
         if re.fullmatch(r"[A-Z][A-Z0-9_]+", text):
             # A glyph name not in named_glyphs is a typo: it would draw its letters.

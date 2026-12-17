@@ -1,22 +1,22 @@
 ---
 name: tune-lang-lut-cells
-description: Change the per-language keycap LUT across MANY layouts at once — a category offset for every layout, a glyph nudged the same way everywhere, a cell body rewritten wherever it appears — and prove the result. Use when asked to "set X for all languages", "populate the default offsets", "this glyph sits too low / too high on every layout", "make the nudges uniform", "apply these tuner values", or after a render change leaves the hand-tuned cells inconsistent. Drives lang_lut.xlsx through apply_tuner.py's surgical sheet2.xml path, re-cogs, confines the generated diff, and MEASURES the realised pixel effect. NOT for placing a new element on a keycap (that is keycap-layout-preview), NOT for adding a language (add-polykybd-language), and NOT for a single cell you can edit by hand.
+description: Change the per-language keycap LUT across MANY layouts at once — a category offset for every layout, a glyph nudged the same way everywhere, a cell body rewritten wherever it appears — and prove the result. Use when asked to "set X for all languages", "populate the default offsets", "this glyph sits too low / too high on every layout", "make the nudges uniform", "apply these tuner values", or after a render change leaves the hand-tuned cells inconsistent. Drives lang/lut/ through apply_tuner.py and lut_edit.py, re-cogs, confines the generated diff, and MEASURES the realised pixel effect. NOT for placing a new element on a keycap (that is keycap-layout-preview), NOT for adding a language (add-polykybd-language), and NOT for a single cell you can edit by hand.
 ---
 
 # Bulk-tuning the language LUT
 
-`lang_lut.xlsx` holds ~160 layouts × 54 key rows × 4 variations plus a block of
+`lang/lut/key_lut/` holds ~200 layouts × 54 key rows × 4 variations plus a block of
 per-category settings rows. A tuning pass touches tens to hundreds of cells at
 once, and every step below has a way of failing that leaves the tree looking
 correct — so this is a measure-it loop, not an edit.
 
-⚠️ **A data-only commit here is reviewed by NOBODY.** CodeRabbit skips it
-(*"selected files did not have any reviewable changes"* — the only reviewable file
-is the cog-generated `lang_lut.c`, and `.xlsx` is excluded by its path filter), and
-cppcheck sees no C change. §6 is therefore the entire review.
+⚠️ **Assume a data-only commit here gets no real review.** When the tables were a
+workbook, CodeRabbit skipped such a PR (*"selected files did not have any reviewable
+changes"*), and cppcheck sees no C change. A YAML diff is readable, but a reviewer
+cannot judge pixel positions from it. §6 is therefore the entire review.
 
-Run the Python from `PolyKybdHost` (`.venv/bin/python`); the workbook lives in
-`qmk_firmware/keyboards/polykybd/lang/`.
+Run the Python from `PolyKybdHost` (`.venv/bin/python`); the tables are in
+`qmk_firmware/keyboards/polykybd/lang/lut/`.
 
 ## 1. Survey first — never edit what you have not counted
 
@@ -28,15 +28,15 @@ import os, sys, re; sys.path.insert(0, 'tools')
 import oled_preview as op
 # ⚠️ `tools/oled_preview.py` is the HOST repo's, so this runs with cwd=PolyKybdHost
 # and `git rev-parse --show-toplevel` resolves to PolyKybdHost, NOT qmk_firmware -
-# `pk` then points at a directory that does not exist and the workbook load fails a
+# `pk` then points at a directory that does not exist and the table load fails a
 # few lines later with no hint why. Resolve the firmware root explicitly and ASSERT
-# the workbook is there, so a wrong root says so instead of failing open.
+# the tables are there, so a wrong root says so instead of failing open.
 qmk = os.environ.get('QMK_HOME') or os.path.join('..', 'qmk_firmware')
 pk  = os.path.join(qmk, 'keyboards', 'polykybd')
-assert os.path.isfile(f'{pk}/lang/lang_lut.xlsx'), (
-    f'no lang_lut.xlsx under {pk!r} - set QMK_HOME to the qmk_firmware checkout')
+assert os.path.isdir(f'{pk}/lang/lut'), (
+    f'no lang/lut/ under {pk!r} - set QMK_HOME to the qmk_firmware checkout')
 named = op.load_named_glyphs(f'{pk}/lang/named_glyphs.h')
-L     = op.Lang(f'{pk}/lang/lang_lut.xlsx', named)
+L     = op.Lang(f'{pk}/lang', named)
 R     = op.load_renderer(f'{pk}/base/fonts')          # NOT Renderer(load_all_fonts(...)) - see §5
 # key rows are 2..55; variation = (col-2)%4  ->  0 base / 1 shift / 2 caps / 3 altgr
 ```
@@ -50,31 +50,29 @@ codepoints by `R.bbox([cp])[3]` and group by the owning font's
 `f.yAdvance - R.base_yadv`. That separates a font-shifted symbol from a real
 descender; a per-cell scan cannot.
 
-## 2. Write through apply_tuner.py
+## 2. Write through apply_tuner.py or lut_edit.py
 
-`PolyKybdHost/tools/apply_tuner.py` edits `xl/worksheets/sheet2.xml` **in place**,
-so the other sheets' formula caches survive. Never round-trip the workbook through
-`openpyxl.save()`.
+`PolyKybdHost/tools/apply_tuner.py` writes `lang/lut/key_lut/NNN-<code>.yaml`
+through the firmware's `lang/scripts/lut_edit.py`.
 
 - **Offsets / settings rows** → generate its export grammar and run the CLI:
   `[offset] <letter|num|sym> <small|shift|altgr|held> <H|V> = <n>`, under a
   `=== <lang> ===` header. `--dry-run` first, always.
 - **Key cells in the `caps` column** → ⚠️ the grammar has no `caps` (its regex is
-  `base|shift|altgr`, matching what the tuner emits). **Import the module** and call
-  `A.set_cell(xml, r, c, A.str_cell(ref, new))` yourself rather than widening a
-  grammar nothing exercises.
+  `base|shift|altgr`, matching what the tuner emits). Use
+  `lut_edit.py set-cell <code> <KC_x> 2 <value>`, or edit the YAML in a script
+  (`lut_edit._key_lut()` / `_save_key_lut()`), rather than widening a grammar
+  nothing exercises.
 
-## 3. Verify the workbook before re-cogging
+## 3. Check the YAML diff before re-cogging
 
-⚠️ **openpyxl's two readers disagree when a renumbering pass has gone wrong**, and
-the streaming one says everything is fine. Compare them over the edited rows and
-require that the **eager** reader holds no value the streaming one lacks (the
-reverse is a pre-existing shared-string quirk on the legend row and must be
-tolerated, or the guard can never be green).
+`git diff -- keyboards/polykybd/lang/lut/` shows each changed cell as a changed
+`KEY: [base, shift, caps, altgr]` line. Count the changed lines per layout and
+compare with the number of cells you meant to change.
 
 ## 4. Re-cog, then confine the diff
 
-⚠️ **Run `dev/scripts/run_cog.sh`, not `cog -r lang_lut.c`.** The workbook feeds **seven**
+⚠️ **Run `dev/scripts/run_cog.sh`, not `cog -r lang_lut.c`.** The tables feed **seven**
 generated files — `lang/lang_lut.c`, `lang/lang_lut.h`, `lang/named_glyphs.h`,
 `poly_keymap.c`, `keycode_helper.h`, `uni.h` and `hid_com.c` — and which of them a
 given edit reaches depends on what you touched: an offset row reaches only
@@ -123,9 +121,9 @@ The number in the cell is not the number on the keycap.
   at the south edge. Render before and after (`op.render_key(..., report=rep)`,
   `rep['box']`) and report the distribution, not the intent.
 - **Check off-panel ink both sides** (`rep['oob']`) — it must not grow.
-- Fetch the "before" workbook from git rather than reconstructing it:
-  `git show HEAD:keyboards/polykybd/lang/lang_lut.xlsx` into a temp file, then build
-  a second `op.Lang` on it.
+- Fetch the "before" tables from git rather than reconstructing them:
+  `git worktree add --detach <tmp> HEAD`, then build a second `op.Lang` on
+  `<tmp>/keyboards/polykybd/lang`.
 
 ⚠️ Two renderer traps:
 - `op.load_renderer(fonts)` — plain `Renderer(load_all_fonts(d))` omits the
@@ -154,10 +152,10 @@ collision.
 
 ## Pitfalls
 
-- **A settings row must be INSERTED, not appended** (`lang/scripts/_insert_settings_row.py`),
-  and the row number lives in four places in `sheet2.xml` — two outside `<sheetData>`.
+- **A settings row must be INSERTED, not appended** (`lut_edit.py insert-setting`):
+  cog reads the settings rows until the first row of another kind.
 - **`HIDE_KEY` (−128) is a position sentinel, not a delta.** A delta row (the held
   offsets) takes real negatives, and the firmware maps `HIDE_KEY` to 0 there.
 - **Say what did NOT move.** A pass that reports only the changed cells hides the
   layouts the clamp pinned, which are exactly the ones a human should look at.
-- **Hand over a rendered sheet**, not just numbers, when the question was visual.
+- **Hand over a rendered contact sheet**, not just numbers, when the question was visual.

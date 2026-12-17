@@ -30,13 +30,13 @@ NULL VAR_SMALL makes translate_keycode fall back to en-US *entirely* for that
 key, so its VAR_SHIFT/VAR_ALTGR is never shown. Every override key below carries
 an explicit base.
 
-Outputs: /tmp/euam_cols.json (for _patch_xlsx.py),
-         /tmp/euam_named.json (for _patch_named_glyphs.py)
+Outputs: /tmp/euam_cols.json (for lut_edit.py add-layouts),
+         /tmp/euam_named.json (for lut_edit.py add-glyphs)
 """
-import json
-from openpyxl import load_workbook
+import json, os, sys
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+import lang_table  # lang/lut/*.yaml, read like the old lang_lut.xlsx  # noqa: E402
 
-XLSX = "lang_lut.xlsx"
 
 ROW = {}
 for i, c in enumerate("ABCDEFGHIJKLMNOPQRSTUVWXYZ"):
@@ -163,7 +163,7 @@ def clone_col(sheet, langs, src):
             out[r] = cells
     return out
 
-wb = load_workbook(XLSX, data_only=True, read_only=True)
+wb = lang_table.load_workbook()
 sh = wb["key_lut"]
 langs = {}
 i = 0

@@ -65,7 +65,7 @@ measured rather than derived.
 | `split_sync.c` | CRC32-validated transactions that synchronise overlays and state to the other half |
 | `state.c` / `state_store.c` | `poly_sync_t` / `poly_layer_t` — shared state structs with CRC32. Split 2026-08 (#240): `state.c` is the policy half (dirty flags, brightness model, sync snapshots), `state_store.c` the persistence half (every EEPROM read/write, behind `state.c`'s public getters) |
 | `multicore_exec.c` | Offloads RLE decompression to RP2040 core1 via FIFO, keeping QMK's core0 responsive |
-| `lang/lang_lut.c` | 81-language lookup table (code-generated from `lang_lut.xlsx` via cog) |
+| `lang/lang_lut.c` | 81-language lookup table (code-generated from `lang/lut/` via cog) |
 
 ## ⚠️ The dynamic keymap is indexed BY LAYER NUMBER, and QMK does not version it
 

@@ -37,16 +37,17 @@ FLAG_OUT="fonts/flag_fonts.h"
 FLAG_BASE="0xE000"                            # keep in sync with FLAG_CP_BASE in the keymap
 
 # ISO 3166-1 alpha-2 country code per language, in enum lang_layer order.
-# DERIVED from the single source of truth, lang/lang_lut.xlsx: the "YY" part of
-# each "xx-YY" language name in key_lut row 1, in column (= enum) order. Never
-# hand-edit this list - add the language to the spreadsheet and re-run.
+# DERIVED from the single source of truth, the layout tables in lang/lut/: the
+# "YY" part of each "xx-YY" layout code, in layout (= enum) order. Never
+# hand-edit this list - add the layout (lang/scripts/lut_edit.py) and re-run.
 # Capture the extractor's stdout AND exit status first, so a partial dump
 # followed by a Python error fails the whole script instead of silently
 # truncating COUNTRIES (which would shift every LANG_* flag off its enum index).
-countries="$("${PYTHON:-python3}" - lang/lang_lut.xlsx <<'PY'
+countries="$("${PYTHON:-python3}" - lang <<'PY'
 import sys
-from openpyxl import load_workbook
-sheet = load_workbook(sys.argv[1], read_only=True, data_only=True)["key_lut"]
+sys.path.insert(0, sys.argv[1])
+import lang_table
+sheet = lang_table.load_workbook()["key_lut"]
 # A language whose "YY" names its OS keyboard layout rather than a place is filed
 # under its home language's country: ja-US (Japanese on a US layout) draws Japan's
 # flag, not the US one. Mirrored by LANG_HOME_COUNTRY on the host.
@@ -66,13 +67,13 @@ while True:
     i += 1
 PY
 )" || {
-    echo "ERROR: could not read the language list from lang/lang_lut.xlsx" \
-         "(need ${PYTHON:-python3} with openpyxl)." >&2
+    echo "ERROR: could not read the language list from lang/lut/" \
+         "(need ${PYTHON:-python3} with PyYAML)." >&2
     exit 1
 }
 if [ -z "$countries" ]; then
-    echo "ERROR: empty language list from lang/lang_lut.xlsx" \
-         "(need ${PYTHON:-python3} with openpyxl)." >&2
+    echo "ERROR: empty language list from lang/lut/" \
+         "(need ${PYTHON:-python3} with PyYAML)." >&2
     exit 1
 fi
 mapfile -t COUNTRIES <<<"$countries"

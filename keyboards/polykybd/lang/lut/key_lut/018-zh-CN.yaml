@@ -1,0 +1,21 @@
+# Keycap legends of one layout: row -> [base, shift, caps, altgr].
+# Rows are named in _rows.yaml. lang/lang_table.py documents the format.
+cells:
+  header: [zh-CN, null, null, 2052]
+  KC_V: [null, null, null, UMLAUT_U_SMALL]
+  '{letter.hoffset}': [null, HIDE, null, 50]
+  '{letter.voffset}': [null, HIDE, null, 12]
+  '{num.hoffset}': [null, 35, null, 50]
+  '{num.voffset}': [null, 0, null, 12]
+  '{sym.hoffset}': [null, 35, null, 50]
+  '{sym.voffset}': [null, 0, null, 12]
+  '{letter.heldhoffset}': [null, null, null, -56]
+  '{letter.heldvoffset}': [null, null, null, -15]
+  '{num.heldhoffset}': [null, null, null, -56]
+  '{num.heldvoffset}': [null, null, null, -13]
+  '{sym.heldhoffset}': [null, null, null, -56]
+  '{sym.heldvoffset}': [null, null, null, -15]
+  row71: [lower, null, null, null]
+  row72: [null, null, if unspecified exactly like ‘upper’ case!, null]
+  row74: ['https://www.branah.com/chinese', null, null, null]
+  row75: [null, (Cangjie Input), null, null]

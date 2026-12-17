@@ -643,3 +643,9 @@ PLATFORM_MK := keyboards/polykybd/lib/chibios_overrides/platform.mk
 ifeq ($(wildcard $(PLATFORM_MK)),)
     $(error $(PLATFORM_MK) is missing -- the build would silently use Contrib's unpatched RP2040 USB driver)
 endif
+
+# Upstream-patch guard: config.h sets SERIAL_PIO_RX_DMA, which only the patched
+# platforms/chibios/drivers/vendor/RP/RP2040/serial_vendor.c implements. That patch
+# defines serial_vendor_rx_dma_present; requiring the symbol makes a QMK update that
+# drops the patch fail to link (docs/build/upstream-patches.md).
+LDFLAGS += -Wl,--require-defined=serial_vendor_rx_dma_present

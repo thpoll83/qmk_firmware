@@ -126,7 +126,7 @@ git tag --list --sort=-v:refname | grep -E '^[0-9]+\.[0-9]+\.[0-9]+$' | head -5
    Identical output means every patch survived *and* upstream didn't restructure
    around it. Finish with a `grep` for one marker per patch (`raw_hid_pre_receive_kb`,
    `ifndef RAW_EPSIZE`, `POLY_SPLIT_SHMEM_RPC_GUARD`, `POLYKYBD_VREG_VSEL`,
-   `oled_render_dirty(true)`). Full procedure in `keyboards/polykybd/docs/build/upstream-patches.md`.
+   `oled_render_dirty(true)`, `SERIAL_PIO_RX_DMA`). Full procedure in `keyboards/polykybd/docs/build/upstream-patches.md`.
 
    ⚠️ **The diff above cannot see the vendored USB driver**, because it lives under
    `keyboards/polykybd/lib/chibios_overrides/` and no merge touches it. Its risk is the
@@ -245,6 +245,7 @@ These files are modified by PolyKybd and are also touched periodically by upstre
 | `quantum/quantum.h` / `quantum.c` | — | QMK refactors API surface here; new includes can cause redefinition |
 | `quantum/split_common/split_util.c` | — | Split transport protocol changes |
 | `drivers/usb/usb_main.c` | — | USB stack changes |
+| `platforms/chibios/drivers/vendor/RP/RP2040/serial_vendor.c` | `SERIAL_PIO_RX_DMA`: split-link RX through a DMA ring, wake on PIO IRQ flag 1 | upstream RP2040 serial fixes; a lost patch fails the link (`serial_vendor_rx_dma_present`) |
 
 **Resolution strategy for `usb_descriptor.h`**: keep the PolyKybd `#define` additions, apply any upstream value changes to the surrounding constants. If upstream renamed a macro the PolyKybd code uses, update the PolyKybd reference.
 

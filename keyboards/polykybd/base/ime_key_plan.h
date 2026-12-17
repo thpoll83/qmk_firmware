@@ -80,6 +80,10 @@ enum ime_os {
     IME_OS_ANDROID = 4,
     IME_OS_LINUX_GNOME = 6,
     IME_OS_LINUX_KDE   = 7,
+    IME_OS_LINUX_XFCE     = 8,   // protocol 44 desktops: behave as Linux here too
+    IME_OS_LINUX_CINNAMON = 9,
+    IME_OS_LINUX_COSMIC   = 10,
+    IME_OS_LINUX_MATE     = 11,
 };
 
 typedef struct {

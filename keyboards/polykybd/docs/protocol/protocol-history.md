@@ -724,6 +724,16 @@ reading before you change either one.
     example the flags pack at the old emoji start) and report its version for that slot.
     After a downgrade run `polyctl fontpack sync --force`, which flashes every bundle.
 
+  **v44** adds four host-detected Linux desktops to cmd `29`: `POLY_OS_LINUX_XFCE` (8),
+  `_CINNAMON` (9), `_COSMIC` (10) and `_MATE` (11), from `$XDG_CURRENT_DESKTOP`. Each has
+  its own shortcut hints (`de_hint()` in `features/hints/os_hints.c`), taken from the
+  desktop's default bindings; the generic Linux Super rules do not apply to them.
+  Otherwise they behave as Linux: the OS action keys send the Linux chords, the
+  language legends use the Linux column, and the OS key shows the penguin with
+  Xfc/Cin/Cos/Mat. Like GNOME and KDE they are auto-only (no pin key).
+  - Compatibility: older firmware NACKs an OS value of 8 or more, so the host sends these
+    only from v44 and plain Linux before.
+
 ## HID protocol (host → firmware)
 - 64-byte raw HID reports; byte 0 = Report ID, byte 1 = Command ID, byte 2+ = payload
 - All responses are prefixed `"P\xNN."` (ACK) or `"P\xNN!"` (NACK)

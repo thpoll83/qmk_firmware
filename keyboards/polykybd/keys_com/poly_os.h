@@ -7,6 +7,7 @@
 // whole synced-state world — state.h includes quantum.h and mru.h, which makes any
 // consumer un-testable in the standalone googletest harness. state.h includes this.
 
+#include <stdbool.h>
 #include <stdint.h>
 
 // Sources are reconciled by resolve/get_active_os(): a manual pin wins; otherwise
@@ -32,8 +33,21 @@ enum poly_os {
     // pin or USB detection yields the generic POLY_OS_LINUX.
     POLY_OS_LINUX_GNOME = 6,
     POLY_OS_LINUX_KDE   = 7,
+    // Protocol 44: four more host-detected desktops, each with its own Super/Ctrl+Alt
+    // defaults (features/hints/os_hints.c). Like GNOME/KDE they are auto-only and
+    // otherwise behave as Linux.
+    POLY_OS_LINUX_XFCE     = 8,
+    POLY_OS_LINUX_CINNAMON = 9,
+    POLY_OS_LINUX_COSMIC   = 10,
+    POLY_OS_LINUX_MATE     = 11,
     POLY_OS_COUNT
 };
+
+// True for plain Linux and every host-detected Linux desktop.
+static inline bool poly_os_is_linux(uint8_t os) {
+    return os == POLY_OS_LINUX || os == POLY_OS_LINUX_GNOME || os == POLY_OS_LINUX_KDE ||
+           (os >= POLY_OS_LINUX_XFCE && os <= POLY_OS_LINUX_MATE);
+}
 
 // poly_sync_t.active_os packs the resolved OS in the low bits plus the auto-mode
 // flag in bit7, so the slave can render the OS *and* the auto/pin badge from the
@@ -55,5 +69,5 @@ enum poly_os {
 // _Static_asserts pin POLY_OS_* == OSA_OS_* for the six shared values, which
 // is what makes the pass-through half of this correct.
 static inline uint8_t poly_os_action_column(uint8_t os) {
-    return (os == POLY_OS_LINUX_GNOME || os == POLY_OS_LINUX_KDE) ? (uint8_t)POLY_OS_LINUX : os;
+    return poly_os_is_linux(os) ? (uint8_t)POLY_OS_LINUX : os;
 }

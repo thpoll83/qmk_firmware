@@ -14605,7 +14605,9 @@ static const uint8_t shift_preview_redundant[NUM_LANG][7] = {
 // lang/os_legends.yaml (sources: docs/lang/os-legends.md). An entry replaces one cell
 // while the keyboard runs on an OS in os_mask; a NULL glyph clears the cell. The
 // table is sorted by lang, so the lookup stops at the first entry past the language.
-_Static_assert(POLY_OS_COUNT <= 8, "os_legend_t.os_mask holds one bit per enum poly_os value");
+// One bit per enum poly_os value up to KDE (7). The later desktops (protocol 44) use
+// the Linux legends: os_legend() folds them to POLY_OS_LINUX before the lookup.
+_Static_assert(POLY_OS_LINUX_KDE < 8, "os_legend_t.os_mask holds one bit per enum poly_os value up to KDE");
 #define OS_LEGEND_WINDOWS (1u << POLY_OS_WINDOWS)
 #define OS_LEGEND_MACOS   (1u << POLY_OS_MACOS)
 #define OS_LEGEND_LINUX   ((1u << POLY_OS_LINUX) | (1u << POLY_OS_LINUX_GNOME) | (1u << POLY_OS_LINUX_KDE))
@@ -15537,7 +15539,8 @@ static const os_legend_t os_legends[] = {
 
 // The OS override for one built-in cell: true and *glyph set when one applies.
 static bool os_legend(uint8_t used_lang, uint16_t index, uint8_t variant, const uint32_t** glyph) {
-    const uint8_t os = get_local_state()->active_os & POLY_OS_VALUE_MASK;
+    uint8_t os = get_local_state()->active_os & POLY_OS_VALUE_MASK;
+    if (os >= POLY_OS_LINUX_XFCE && poly_os_is_linux(os)) os = POLY_OS_LINUX;
     if (os >= 8) return false;
     const uint8_t bit = (uint8_t)(1u << os);
     for (uint16_t i = 0; i < sizeof(os_legends) / sizeof(os_legends[0]); i++) {

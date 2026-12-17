@@ -22,6 +22,10 @@ static inline const uint32_t* kc_os_gui_icon(void) {
         case POLY_OS_LINUX:       return ICON_OS_LINUX;    // generic / unknown DE → penguin
         case POLY_OS_LINUX_GNOME: return ICON_OS_GNOME;    // GNOME foot
         case POLY_OS_LINUX_KDE:   return ICON_OS_KDE;      // KDE/Plasma logo
+        case POLY_OS_LINUX_XFCE:                           // no logo of their own yet → penguin
+        case POLY_OS_LINUX_CINNAMON:
+        case POLY_OS_LINUX_COSMIC:
+        case POLY_OS_LINUX_MATE:  return ICON_OS_LINUX;
         case POLY_OS_ANDROID: return ICON_OS_ANDROID;
         default:              return DINGBAT_BLACK_DIA_X;
     }
@@ -509,6 +513,10 @@ const uint32_t* keycode_to_static_text(uint16_t keycode, led_t state, uint8_t st
                 case POLY_OS_LINUX:   return autom ? HINT_SMALL U"    Lnx\r\v    auto" : HINT_SMALL U"    Lnx\r\v    pin";
                 case POLY_OS_LINUX_GNOME: return HINT_SMALL U"    Gnm\r\v    auto";   // DE is host-detected (auto-only)
                 case POLY_OS_LINUX_KDE:   return HINT_SMALL U"    Kde\r\v    auto";
+                case POLY_OS_LINUX_XFCE:     return HINT_SMALL U"    Xfc\r\v    auto";
+                case POLY_OS_LINUX_CINNAMON: return HINT_SMALL U"    Cin\r\v    auto";
+                case POLY_OS_LINUX_COSMIC:   return HINT_SMALL U"    Cos\r\v    auto";
+                case POLY_OS_LINUX_MATE:     return HINT_SMALL U"    Mat\r\v    auto";
                 case POLY_OS_ANDROID: return autom ? HINT_SMALL U"    And\r\v    auto" : HINT_SMALL U"    And\r\v    pin";
                 default:              return autom ? HINT_SMALL U"    OS?\r\v    auto" : HINT_SMALL U"    OS?\r\v    pin";
             }

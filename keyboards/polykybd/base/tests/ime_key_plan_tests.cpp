@@ -10,7 +10,9 @@ extern "C" {
 namespace {
 
 const uint8_t kAllOs[] = {IME_OS_UNKNOWN, IME_OS_WINDOWS, IME_OS_MACOS, IME_OS_LINUX,
-                          IME_OS_ANDROID, IME_OS_LINUX_GNOME, IME_OS_LINUX_KDE};
+                          IME_OS_ANDROID, IME_OS_LINUX_GNOME, IME_OS_LINUX_KDE,
+                          IME_OS_LINUX_XFCE, IME_OS_LINUX_CINNAMON, IME_OS_LINUX_COSMIC,
+                          IME_OS_LINUX_MATE};
 
 ime_stroke_t Press(uint8_t family, uint8_t os, bool shift, uint8_t* mode) {
     return ime_key_stroke(family, os, shift, mode);

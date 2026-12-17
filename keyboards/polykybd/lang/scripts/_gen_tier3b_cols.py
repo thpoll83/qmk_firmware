@@ -37,8 +37,8 @@ import sys
 import unicodedata
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import _gen_tier1_cols as t1                      # noqa: E402
-import _gen_tier2_cols as t2                      # noqa: E402
+import _gen_tier1_cols as t1  # noqa: E402
+import _gen_tier2_cols as t2  # noqa: E402
 
 S = t1.S
 
@@ -59,17 +59,16 @@ t2.XKB_ISO["LSGT"] = "B00"
 
 # script -> (letter prefix, mark prefix, first, last, PUA base or None)
 SCRIPTS = {
-    "khmer":    ("KHMER", "KHMR_DC", 0x1780, 0x17FF, 0xE280),
-    "lao":      ("LAO", "LAOO_DC", 0x0E80, 0x0EFF, 0xE2A0),
-    "myanmar":  ("MYANMAR", "MYMR_DC", 0x1000, 0x109F, 0xE2C0),
-    "tibetan":  ("TIBETAN", "TIBT_DC", 0x0F00, 0x0FFF, 0xE2E0),
-    "thaana":   ("THAANA", "THAA_DC", 0x0780, 0x07BF, 0xE320),
+    "khmer": ("KHMER", "KHMR_DC", 0x1780, 0x17FF, 0xE280),
+    "lao": ("LAO", "LAOO_DC", 0x0E80, 0x0EFF, 0xE2A0),
+    "myanmar": ("MYANMAR", "MYMR_DC", 0x1000, 0x109F, 0xE2C0),
+    "tibetan": ("TIBETAN", "TIBT_DC", 0x0F00, 0x0FFF, 0xE2E0),
+    "thaana": ("THAANA", "THAA_DC", 0x0780, 0x07BF, 0xE320),
     "tifinagh": ("TIFINAGH", None, 0x2D30, 0x2D7F, None),
-    "nko":      ("NKO", "NKOO_DC", 0x07C0, 0x07FF, 0xE340),
+    "nko": ("NKO", "NKOO_DC", 0x07C0, 0x07FF, 0xE340),
 }
 # PUA room per script: the next base.
-PUA_END = {"khmer": 0xE2A0, "lao": 0xE2C0, "myanmar": 0xE2E0,
-           "tibetan": 0xE320, "thaana": 0xE340, "nko": 0xE360}
+PUA_END = {"khmer": 0xE2A0, "lao": 0xE2C0, "myanmar": 0xE2E0, "tibetan": 0xE320, "thaana": 0xE340, "nko": 0xE360}
 
 # lang -> (script, source, settings from)
 LAYOUTS = {
@@ -107,8 +106,7 @@ SRC = {lang: source(spec) for lang, (_, spec, _) in LAYOUTS.items()}
 # (polyhost/input/xkb_variants.py, or the country's default layout). zg-MA and nq-GN
 # are xkb already. Every key whose Linux legends differ gets a block in
 # lang/os_legends.yaml with all four cells, like si-LK.
-LINUX = {"km-KH": ("kh", "basic"), "lo-LA": ("la", "basic"), "my-MM": ("mm", "basic"),
-         "bo-CN": ("cn", "tib"), "dz-BT": ("bt", "basic"), "dv-MV": ("mv", "basic")}
+LINUX = {"km-KH": ("kh", "basic"), "lo-LA": ("la", "basic"), "my-MM": ("mm", "basic"), "bo-CN": ("cn", "tib"), "dz-BT": ("bt", "basic"), "dv-MV": ("mv", "basic")}
 LINUX_SRC = {lang: t2.load_xkb(*spec) for lang, spec in LINUX.items()}
 
 # The marks each script's layouts use, in codepoint order.
@@ -146,7 +144,7 @@ def cell(ch):
     if not t2.drawable(ch):
         return None
     if unicodedata.category(ch) == "Cn":
-        return None          # unassigned: xkb kh and bt use U+17FB..17FF and U+0F48
+        return None  # unassigned: xkb kh and bt use U+17FB..17FF and U+0F48
     if script_of(ord(ch)):
         return S(glyph_name(ord(ch)))
     return t2.cell(ch, False)
@@ -164,8 +162,7 @@ def cldr_caps(lang):
         if "caps" in (km.get("modifiers") or "").split():
             out = {}
             for e in km.iter("map"):
-                ch = re.sub(r"\\u\{([0-9A-Fa-f]+)\}", lambda m: chr(int(m.group(1), 16)),
-                            e.get("to"))
+                ch = re.sub(r"\\u\{([0-9A-Fa-f]+)\}", lambda m: chr(int(m.group(1), 16)), e.get("to"))
                 for kc in t1.ISO.get(e.get("iso"), []):
                     out[kc] = ch
             return out
@@ -196,12 +193,12 @@ def column(lang):
         if ac is not None and text(ac) in (text(bc), text(sc)):
             ac = None
         if bc is None:
-            continue                      # the key shows en-US
+            continue  # the key shows en-US
         cc = bc
         if caps is not None and kc in caps:
             cc = cell(caps[kc])
             if cc is None or text(cc) == text(cell(s)):
-                cc = None                 # an empty Caps cell shows the Shift cell
+                cc = None  # an empty Caps cell shows the Shift cell
             elif text(cc) == text(bc):
                 cc = bc
         out[t1.ROW[kc]] = [bc, sc, cc, ac]
@@ -210,13 +207,28 @@ def column(lang):
 
 
 # US QWERTY (base, Shift) for the keys xkb lk(sin_phonetic) takes from "us".
-US = {**{f"KC_{c}": (c.lower(), c) for c in "ABCDEFGHIJKLMNOPQRSTUVWXYZ"},
-      **{f"KC_{d}": (d, sh) for d, sh in zip("1234567890", "!@#$%^&*()")},
-      "KC_MINUS": ("-", "_"), "KC_EQUAL": ("=", "+"), "KC_LBRC": ("[", "{"),
-      "KC_RBRC": ("]", "}"), "KC_BACKSLASH": ("\\", "|"),
-      "KC_NONUS_HASH": ("\\", "|"), "KC_SEMICOLON": (";", ":"),
-      "KC_QUOTE": ("'", '"'), "KC_GRAVE": ("`", "~"), "KC_COMMA": (",", "<"),
-      "KC_DOT": (".", ">"), "KC_SLASH": ("/", "?"), "KC_NONUS_BACKSLASH": ("<", ">")}
+US = {
+    **{
+        f"KC_{c}": (c.lower(), c)
+        for c in "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+    },
+    **{
+        f"KC_{d}": (d, sh)
+        for d, sh in zip("1234567890", "!@#$%^&*()")
+    }, "KC_MINUS": ("-", "_"),
+    "KC_EQUAL": ("=", "+"),
+    "KC_LBRC": ("[", "{"),
+    "KC_RBRC": ("]", "}"),
+    "KC_BACKSLASH": ("\\", "|"),
+    "KC_NONUS_HASH": ("\\", "|"),
+    "KC_SEMICOLON": (";", ":"),
+    "KC_QUOTE": ("'", '"'),
+    "KC_GRAVE": ("`", "~"),
+    "KC_COMMA": (",", "<"),
+    "KC_DOT": (".", ">"),
+    "KC_SLASH": ("/", "?"),
+    "KC_NONUS_BACKSLASH": ("<", ">")
+}
 
 
 def linux(lang, win):
@@ -240,17 +252,15 @@ def linux(lang, win):
         if ac is not None and text(ac) in (text(bc), text(sc)):
             ac = None
         have = win.get(r, [None] * 4)
-        if have[0] is None:                       # the key shows en-US
+        if have[0] is None:  # the key shows en-US
             have = [S(ub), S(us), S(ub), None]
         # Where xkb types what Windows types, keep the Windows cell as tuned,
         # including a legend the tuner dropped.
         wb, ws, wa = SRC[lang].get(kc, (ub, us, None))
-        quad = [have[0] if b == wb else bc, have[1] if s == ws else sc,
-                None, have[3] if a == wa else ac]
+        quad = [have[0] if b == wb else bc, have[1] if s == ws else sc, None, have[3] if a == wa else ac]
         quad[2] = quad[0]
         if [text(c) for c in quad] != [text(c) for c in have]:
-            out[kc] = dict(zip(("base", "shift", "caps", "altgr"),
-                               [c[1] if c else "" for c in quad]))
+            out[kc] = dict(zip(("base", "shift", "caps", "altgr"), [c[1] if c else "" for c in quad]))
     return out
 
 
@@ -276,7 +286,11 @@ TUNED = {
             ("KC_N", "altgr"): r'U"\x06\x06\x06" U"("',
             ("KC_M", "altgr"): r'U"\x06\x06\x06" U")"',
         },
-        "offsets": {("letter", "shift", "H"): 30, ("letter", "altgr", "H"): 58, ("letter", "altgr", "V"): 15, ("sym", "shift", "H"): 27, ("sym", "altgr", "V"): 16},
+        "offsets": {("letter", "shift", "H"): 30,
+                    ("letter", "altgr", "H"): 58,
+                    ("letter", "altgr", "V"): 15,
+                    ("sym", "shift", "H"): 27,
+                    ("sym", "altgr", "V"): 16},
     },
     "my-MM": {
         "cells": {
@@ -291,14 +305,21 @@ TUNED = {
             ("KC_C", "shift"): r'U"\b\b" MYANMAR_1003',
             ("KC_V", "shift"): r'U"\x06\x06" MYANMAR_1020',
         },
-        "offsets": {("letter", "shift", "H"): 30, ("letter", "altgr", "H"): 62, ("letter", "altgr", "V"): 19, ("sym", "shift", "H"): 32, ("sym", "altgr", "H"): 65, ("sym", "altgr", "V"): 18},
+        "offsets": {("letter", "shift", "H"): 30,
+                    ("letter", "altgr", "H"): 62,
+                    ("letter", "altgr", "V"): 19,
+                    ("sym", "shift", "H"): 32,
+                    ("sym", "altgr", "H"): 65,
+                    ("sym", "altgr", "V"): 18},
     },
     "bo-CN": {
         "cells": {
             ("KC_MINUS", "shift"): r'U"\x10\x06\x06\x06\x06" TIBETAN_0F3C',
             ("KC_EQUAL", "shift"): r'U"\x10\x06\x06\x06\x06" TIBETAN_0F3D',
         },
-        "offsets": {("letter", "small", "V"): 2, ("letter", "shift", "H"): 42, ("letter", "shift", "V"): 2},
+        "offsets": {("letter", "small", "V"): 2,
+                    ("letter", "shift", "H"): 42,
+                    ("letter", "shift", "V"): 2},
     },
     "dz-BT": {
         # The subjoined consonants on Shift are held-only (\x19, HINT_HELD): drawn
@@ -364,27 +385,37 @@ TUNED = {
             ("KC_DOT", "altgr"): r'U"\f\f\f\b\b\b" U"."',
             ("KC_SLASH", "shift"): r'U"\x19" TIBT_DC_0FB8',
         },
-        "offsets": {("letter", "shift", "H"): 28, ("sym", "shift", "H"): 32, ("sym", "altgr", "H"): 64, ("sym", "altgr", "V"): 18},
+        "offsets": {("letter", "shift", "H"): 28,
+                    ("sym", "shift", "H"): 32,
+                    ("sym", "altgr", "H"): 64,
+                    ("sym", "altgr", "V"): 18},
     },
     "dv-MV": {
-        "offsets": {("sym", "shift", "H"): 31, ("sym", "altgr", "H"): 65},
+        "offsets": {("sym", "shift", "H"): 31,
+                    ("sym", "altgr", "H"): 65},
     },
     "zg-MA": {
         "offsets": {("sym", "altgr", "H"): 61},
     },
     "nq-GN": {
-        "offsets": {("letter", "shift", "H"): 31, ("num", "altgr", "H"): 55, ("num", "altgr", "V"): 17, ("sym", "shift", "H"): 29, ("sym", "altgr", "H"): 59, ("sym", "altgr", "V"): 16},
+        "offsets": {("letter", "shift", "H"): 31,
+                    ("num", "altgr", "H"): 55,
+                    ("num", "altgr", "V"): 17,
+                    ("sym", "shift", "H"): 29,
+                    ("sym", "altgr", "H"): 59,
+                    ("sym", "altgr", "V"): 16},
     },
 }
 
 # Latin layouts that are an existing column plus a few keys: the CLDR Windows layout
 # rewrites the keys where it differs (_gen_tier1_cols.diff_column, as for wo-SN).
 # lang -> (column the keys and settings come from, CLDR file in lang/layouts).
-EUROPE = {"kl-GL": ("da-DK", "kl"),        # Greenlandic: Danish + ß ð ĸ þ on AltGr S D K P
-          "gd-GB": ("en-GB", "gd"),        # Scottish Gaelic: UK + á é í ó ú ý on AltGr
-          "se-SE": ("sv-SE", "se-SE"),     # Northern Sami, Sweden (Sami Extended)
-          "se-FI": ("fi-FI", "se-FI")}     # Northern Sami, Finland (Sami Extended)
-
+EUROPE = {
+    "kl-GL": ("da-DK", "kl"),  # Greenlandic: Danish + ß ð ĸ þ on AltGr S D K P
+    "gd-GB": ("en-GB", "gd"),  # Scottish Gaelic: UK + á é í ó ú ý on AltGr
+    "se-SE": ("sv-SE", "se-SE"),  # Northern Sami, Sweden (Sami Extended)
+    "se-FI": ("fi-FI", "se-FI")
+}  # Northern Sami, Finland (Sami Extended)
 
 ORDER = list(LAYOUTS) + list(EUROPE)
 
@@ -395,16 +426,52 @@ ORDER = list(LAYOUTS) + list(EUROPE)
 # fi-FI columns these come from. kl-GL types Danish (dk) on Linux and differs only
 # in those symbols.
 LINUX_LATIN = {
-    "gd-GB": ("xkb gb(gla): grave vowels on AltGr, where Windows Scottish Gaelic has\n"
-              "    # acute ones, and the UK grave key",
-              {"KC_A": {"altgr": "à"}, "KC_E": {"altgr": "è"}, "KC_I": {"altgr": "ì"},
-               "KC_O": {"altgr": "ò"}, "KC_U": {"altgr": "ù"}, "KC_Y": {"altgr": ""},
-               "KC_GRAVE": {"shift": "¬", "altgr": "|"}}),
+    "gd-GB": (
+        "xkb gb(gla): grave vowels on AltGr, where Windows Scottish Gaelic has\n"
+        "    # acute ones, and the UK grave key", {
+            "KC_A": {
+                "altgr": "à"
+            },
+            "KC_E": {
+                "altgr": "è"
+            },
+            "KC_I": {
+                "altgr": "ì"
+            },
+            "KC_O": {
+                "altgr": "ò"
+            },
+            "KC_U": {
+                "altgr": "ù"
+            },
+            "KC_Y": {
+                "altgr": ""
+            },
+            "KC_GRAVE": {
+                "shift": "¬",
+                "altgr": "|"
+            }
+        }
+    ),
 }
 _SAMI = ("xkb {}(smi): ± on AltGr+-, | § on the key left of 1, and no AltGr\n"
-         "    # legend on å and ŋ",
-         {"KC_MINUS": {"altgr": "±"}, "KC_LBRC": {"altgr": ""}, "KC_RBRC": {"altgr": ""},
-          "KC_GRAVE": {"base": "|", "shift": "§", "caps": "|", "altgr": "`"}})
+         "    # legend on å and ŋ", {
+             "KC_MINUS": {
+                 "altgr": "±"
+             },
+             "KC_LBRC": {
+                 "altgr": ""
+             },
+             "KC_RBRC": {
+                 "altgr": ""
+             },
+             "KC_GRAVE": {
+                 "base": "|",
+                 "shift": "§",
+                 "caps": "|",
+                 "altgr": "`"
+             }
+         })
 LINUX_LATIN["se-SE"] = (_SAMI[0].format("se"), _SAMI[1])
 LINUX_LATIN["se-FI"] = (_SAMI[0].format("fi"), _SAMI[1])
 
@@ -418,18 +485,17 @@ if __name__ == "__main__":
     t2.TUNED.update(TUNED)
     cols = {n: t2.tuned(n, c) for n, c in cols.items()}
     spec = {n: {str(r): v for r, v in cols[n].items()} for n in ORDER}
-    NOTE = {"km-KH": "xkb kh.", "lo-LA": "xkb la.", "my-MM": "xkb mm.",
-            "bo-CN": "xkb cn(tib), which differs from Windows Tibetan (PRC) on every\n    # key.",
-            "dz-BT": "xkb bt.", "dv-MV": "xkb mv."}
-    row = lambda kc, q: "    {}: {{{}}}\n".format(kc, ", ".join(
-        f"{k}: {json.dumps(v, ensure_ascii=False)}" for k, v in q.items()))
+    NOTE = {"km-KH": "xkb kh.", "lo-LA": "xkb la.", "my-MM": "xkb mm.", "bo-CN": "xkb cn(tib), which differs from Windows Tibetan (PRC) on every\n    # key.", "dz-BT": "xkb bt.", "dv-MV": "xkb mv."}
+    row = lambda kc, q: "    {}: {{{}}}\n".format(kc, ", ".join(f"{k}: {json.dumps(v, ensure_ascii=False)}" for k, v in q.items()))
     with open("/tmp/tier3b_linux.yaml", "w") as f:
         for lang in LINUX:
             keys = linux(lang, cols[lang])
-            f.write(f"\n{lang}:\n  linux:\n    # The host selects {NOTE[lang]} Every key whose "
-                    "legends differ from the Windows\n    # column is listed with all four "
-                    "legends; lang/scripts/_gen_tier3b_cols.py writes\n    # this block "
-                    "(linux). xkeyboard-config 2.41.\n")
+            f.write(
+                f"\n{lang}:\n  linux:\n    # The host selects {NOTE[lang]} Every key whose "
+                "legends differ from the Windows\n    # column is listed with all four "
+                "legends; lang/scripts/_gen_tier3b_cols.py writes\n    # this block "
+                "(linux). xkeyboard-config 2.41.\n"
+            )
             f.writelines(row(kc, q) for kc, q in keys.items())
             print(f"{lang} Linux: {len(keys)} keys differ from Windows")
         for lang, (note, keys) in LINUX_LATIN.items():
@@ -437,12 +503,9 @@ if __name__ == "__main__":
                     "    # lang/scripts/_gen_tier3b_cols.py writes this block (LINUX_LATIN).\n")
             f.writelines(row(kc, q) for kc, q in keys.items())
     named = NEW_NAMED + t1.NEW_NAMED
-    json.dump(spec, open("/tmp/tier3b_cols.json", "w"), indent=1,
-              ensure_ascii=False)
+    json.dump(spec, open("/tmp/tier3b_cols.json", "w"), indent=1, ensure_ascii=False)
     json.dump(named, open("/tmp/tier3b_named.json", "w"), indent=1)
-    seqs = {s: {"pua": f"0x{SCRIPTS[s][4]:X}",
-                "sequence": ", ".join(f"25CC {cp:04X}" for cp in m)}
-            for s, m in MARKS.items() if m}
+    seqs = {s: {"pua": f"0x{SCRIPTS[s][4]:X}", "sequence": ", ".join(f"25CC {cp:04X}" for cp in m)} for s, m in MARKS.items() if m}
     json.dump(seqs, open("/tmp/tier3b_marks.json", "w"), indent=1)
     for s, m in MARKS.items():
         print(f"{s}: {len(m)} marks")

@@ -152,7 +152,7 @@ static int         tx_state_machine = -1;
 _Static_assert(1U + RPC_M2S_BUFFER_SIZE < RX_RING_SIZE, "a transaction id plus the largest request buffer must fit the RX ring");
 #    endif
 static uint8_t                 rx_ring[RX_RING_SIZE] __attribute__((aligned(RX_RING_SIZE)));
-static uint32_t                rx_tail;   // ring offset of the next unread byte
+static uint32_t                rx_tail; // ring offset of the next unread byte
 static const rp_dma_channel_t* rx_dma;
 static const rp_dma_channel_t* rx_dma_reload;
 static const uint32_t          rx_dma_count = 0xFFFFFFFFU;
@@ -349,7 +349,7 @@ static inline msg_t sync_rx(sysinterval_t timeout) {
         msg = osalThreadSuspendTimeoutS(&rx_thread, timeout);
         pio_set_irq0_source_enabled(pio, pis_interrupt1, false);
         if (msg < MSG_OK) {
-            break;   // timeout, framing / break error (MSG_PIO_ERROR) or a reset
+            break; // timeout, framing / break error (MSG_PIO_ERROR) or a reset
         }
     }
     osalSysUnlock();
@@ -551,21 +551,17 @@ static inline void pio_init(pin_t tx_pin, pin_t rx_pin) {
     // The reload channel rewrites the data channel's count (a triggering alias)
     // whenever the data channel finishes, so reception never stops. Configured
     // through the non-triggering AL1_CTRL alias; the data channel starts it.
-    rx_dma_reload->channel->READ_ADDR  = (uint32_t)&rx_dma_count;
-    rx_dma_reload->channel->WRITE_ADDR = (uint32_t)&rx_dma->channel->AL1_TRANSFER_COUNT_TRIG;
+    rx_dma_reload->channel->READ_ADDR   = (uint32_t)&rx_dma_count;
+    rx_dma_reload->channel->WRITE_ADDR  = (uint32_t)&rx_dma->channel->AL1_TRANSFER_COUNT_TRIG;
     rx_dma_reload->channel->TRANS_COUNT = 1U;
-    rx_dma_reload->channel->AL1_CTRL   = DMA_CTRL_TRIG_EN | DMA_CTRL_TRIG_DATA_SIZE_WORD | DMA_CTRL_TRIG_TREQ_PERMANENT |
-                                         DMA_CTRL_TRIG_CHAIN_TO(rx_dma_reload->chnidx) | DMA_CTRL_TRIG_IRQ_QUIET;
+    rx_dma_reload->channel->AL1_CTRL    = DMA_CTRL_TRIG_EN | DMA_CTRL_TRIG_DATA_SIZE_WORD | DMA_CTRL_TRIG_TREQ_PERMANENT | DMA_CTRL_TRIG_CHAIN_TO(rx_dma_reload->chnidx) | DMA_CTRL_TRIG_IRQ_QUIET;
     // The data channel: one byte per RX DREQ from the state machine's FIFO (the
     // character is in the top byte, as the PIO program shifts right), into the
     // ring, wrapping the write address at RX_RING_SIZE.
     rx_dma->channel->READ_ADDR   = (uint32_t)((uint8_t*)&pio->rxf[rx_state_machine] + 3U);
     rx_dma->channel->WRITE_ADDR  = (uint32_t)rx_ring;
     rx_dma->channel->TRANS_COUNT = rx_dma_count;
-    rx_dma->channel->CTRL_TRIG   = DMA_CTRL_TRIG_EN | DMA_CTRL_TRIG_DATA_SIZE_BYTE | DMA_CTRL_TRIG_INCR_WRITE |
-                                   DMA_CTRL_TRIG_RING_SEL | DMA_CTRL_TRIG_RING_SIZE(RX_RING_BITS) |
-                                   DMA_CTRL_TRIG_TREQ_SEL((pio_get_index(pio) * 8U) + 4U + (uint32_t)rx_state_machine) |
-                                   DMA_CTRL_TRIG_CHAIN_TO(rx_dma_reload->chnidx) | DMA_CTRL_TRIG_IRQ_QUIET;
+    rx_dma->channel->CTRL_TRIG   = DMA_CTRL_TRIG_EN | DMA_CTRL_TRIG_DATA_SIZE_BYTE | DMA_CTRL_TRIG_INCR_WRITE | DMA_CTRL_TRIG_RING_SEL | DMA_CTRL_TRIG_RING_SIZE(RX_RING_BITS) | DMA_CTRL_TRIG_TREQ_SEL((pio_get_index(pio) * 8U) + 4U + (uint32_t)rx_state_machine) | DMA_CTRL_TRIG_CHAIN_TO(rx_dma_reload->chnidx) | DMA_CTRL_TRIG_IRQ_QUIET;
 #endif
 
     // Enable error flag IRQ source for rx state machine

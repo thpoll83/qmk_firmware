@@ -11,7 +11,7 @@ Tables, and what reads them:
 
 | File | Sheet | Consumer | Generates |
 |---|---|---|---|
-| `lut/key_lut/NNN-<code>.yaml` (one per layout) + `lut/key_lut/_rows.yaml` (row names) | `key_lut` | `lang/lang_lut.c`, `lang/lang_lut.h`, `keycode_helper.h`, `poly_keymap.c`, `hid_com.c`, `uni.h` | the per-language keycap tables, `LANG_*`/`KCL_*` enums, the packed language list |
+| `lut/key_lut/NNN-<code>.yaml` (one per layout, the name in lowercase: `001-de-de.yaml`) + `lut/key_lut/_rows.yaml` (row names) | `key_lut` | `lang/lang_lut.c`, `lang/lang_lut.h`, `keycode_helper.h`, `poly_keymap.c`, `hid_com.c`, `uni.h` | the per-language keycap tables, `LANG_*`/`KCL_*` enums, the packed language list |
 | `lut/named_glyphs.yaml` | `named_glyphs` | `lang/named_glyphs.h` | one `#define NAME U"\xHH"` per `[NAME, HEX]` entry |
 | `lut/latin_sup_ex.yaml` | `latin_sup_ex` | `lang/lang_lut.c` | `latin_ex_map[52][10]`, the Intl-layer latin variations, upper-case then lower-case letter in pairs |
 

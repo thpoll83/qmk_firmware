@@ -10,7 +10,7 @@ sheet and cell, as they did through openpyxl:
 
 Three sheets:
 
-  key_lut       one file per layout, lang/lut/key_lut/NNN-<code>.yaml, NNN being
+  key_lut       one file per layout, lang/lut/key_lut/NNN-<code>.yaml (lowercase), NNN being
                 the layout's index (its 4-column group). Column A, the row names,
                 is lang/lut/key_lut/_rows.yaml. A layout file maps each row name to
                 its 4 cells [base, shift, caps, altgr]. Row 1 (layout code, Windows
@@ -205,7 +205,8 @@ def load_workbook(lut_dir: str = LUT_DIR) -> Workbook:
 # ── writing (xlsx_to_yaml.py, and scripts that change the tables) ────────────
 
 def _slug(code) -> str:
-    return re.sub(r"[^A-Za-z0-9_-]+", "_", str(code))
+    # File names are lowercase (repo rule); the layout code itself is in the file.
+    return re.sub(r"[^a-z0-9_-]+", "_", str(code).lower())
 
 
 _LAYOUT_HEADER = ("# Keycap legends of one layout: row -> [base, shift, caps, altgr].\n"

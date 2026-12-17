@@ -3028,6 +3028,7 @@
 // for the host-detected Linux desktops (POLY_OS_LINUX_GNOME/KDE).
 #define ICON_OS_GNOME               	U"\x10001D"
 #define ICON_OS_KDE                 	U"\x10001E"
+#define ICON_OS_XFCE                	U"\x10004A"   // 48x40, the X with the mouse (protocol 44)
 // ---- Hint display-list building blocks --------------------------------------
 // A shortcut-hint string is a mini display list interpreted by
 // kdisp_write_gfx_text_cy() (lib/drivers/disp_array.c). These macros name the control

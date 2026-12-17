@@ -391,3 +391,17 @@ skill handles a reship; it needs no `fontconvert`.
 ## Subfolders
 
 - [`generated/`](generated/): the generated font headers; regenerate them, never edit them.
+
+## Third-party logos in `gfx_icons.h`
+
+The OS key shows a desktop's logo where its license allows a redrawn 1-bit icon. Each
+icon names its source in its bitmap comment.
+
+| Glyph | Source | License |
+|---|---|---|
+| `ICON_OS_XFCE` (U+10004A) | the X and the mouse of the official Xfce logo SVG, recombined at 48x40 | LGPL ("Copying of the Xfce logo is subject to the LGPL", xfce.org/download, Artwork) |
+
+A logo is a trademark as well: the icon only says which desktop the computer runs, and
+must not suggest that the desktop project endorses PolyKybd. COSMIC's trademark rules
+forbid modified logos without System76's written permission, so COSMIC shows the Linux
+penguin.

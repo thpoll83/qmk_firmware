@@ -22,8 +22,8 @@ static inline const uint32_t* kc_os_gui_icon(void) {
         case POLY_OS_LINUX:       return ICON_OS_LINUX;    // generic / unknown DE → penguin
         case POLY_OS_LINUX_GNOME: return ICON_OS_GNOME;    // GNOME foot
         case POLY_OS_LINUX_KDE:   return ICON_OS_KDE;      // KDE/Plasma logo
-        case POLY_OS_LINUX_XFCE:                           // no logo of their own yet → penguin
-        case POLY_OS_LINUX_CINNAMON:
+        case POLY_OS_LINUX_XFCE:  return ICON_OS_XFCE;     // the X with the mouse
+        case POLY_OS_LINUX_CINNAMON:                       // no logo of their own yet → penguin
         case POLY_OS_LINUX_COSMIC:
         case POLY_OS_LINUX_MATE:  return ICON_OS_LINUX;
         case POLY_OS_ANDROID: return ICON_OS_ANDROID;

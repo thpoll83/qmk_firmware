@@ -157,6 +157,11 @@ static const rp_dma_channel_t* rx_dma;
 static const rp_dma_channel_t* rx_dma_reload;
 static const uint32_t          rx_dma_count = 0xFFFFFFFFU;
 
+// keyboards/polykybd/rules.mk links with --require-defined for this symbol, so a
+// QMK update that drops this patch fails to link instead of quietly shipping the
+// FIFO-drained receive again (keyboards/polykybd/docs/build/upstream-patches.md).
+const uint8_t serial_vendor_rx_dma_present = 1U;
+
 static inline uint32_t rx_head(void) {
     return (rx_dma->channel->WRITE_ADDR - (uint32_t)rx_ring) & (RX_RING_SIZE - 1U);
 }

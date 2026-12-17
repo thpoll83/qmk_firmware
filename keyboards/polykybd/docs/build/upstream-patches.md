@@ -37,7 +37,7 @@ that upstream left the files alone —
 merge, 2026-08-11) — and finish with a `grep` for one marker per patch
 (`raw_hid_pre_receive_kb`, `ifndef RAW_EPSIZE`, `ifndef CDC_EPSIZE`, `POLY_SPLIT_SHMEM_RPC_GUARD`,
 `POLYKYBD_VREG_VSEL`, `oled_render_dirty(true)`, `wear_leveling_rp2040_flash_quiesce`,
-`MIDI_SEND_ONLY`, `midi_set_channel`).
+`MIDI_SEND_ONLY`, `midi_set_channel`, `SERIAL_PIO_RX_DMA`).
 
 ## `MIDI_SEND_ONLY`: a USB MIDI interface without the receive path (8 files)
 
@@ -256,6 +256,27 @@ own automatic VREG raise for `SYS_CLK_MHZ=200` and does not compile
 +#endif
      clocks_init();
 ```
+
+## platforms/chibios/drivers/vendor/RP/RP2040/serial_vendor.c
+
+`SERIAL_PIO_RX_DMA` (set in `keyboards/polykybd/config.h`, since 1.19.1): the split
+link's receive goes through DMA into a 256-byte RAM ring instead of the receiving
+thread draining the 8-entry PIO RX FIFO. At 1843200 baud the FIFO gives the thread
+43 us; a later wake lost bytes and desynchronised the link (firmware 1.19.0 failed the
+rig's link soak on every run). Three parts, all inside `#if defined(SERIAL_PIO_RX_DMA)`:
+
+- a second rx program with `irq nowait 1` after `push` (the wake-up signal: DMA
+  empties the FIFO before "RX not empty" can be seen);
+- the ring, the data DMA channel and a reload channel that re-arms its count, set up
+  in `pio_init()` after `pio_rx_init()`;
+- `sync_rx()` / `receive_impl()` / `serial_transport_driver_clear()` reading the ring,
+  and the IRQ-flag-1 case in `pio_serve_interrupt()`.
+
+Without the define the file is unchanged upstream code. `keyboards/polykybd/rules.mk`
+links with `-Wl,--require-defined=serial_vendor_rx_dma_present`, a symbol only the
+patched file defines, so a merge that loses the patch fails to link. If upstream changes this driver, re-apply the patch on
+top and run the extended HIL tier (link soak) plus a perf run: the bridge time must
+stay near 3.7 ms and the idle loop near 840/s.
 
 ## ChibiOS-Contrib RP2040 USB driver (vendored, `lib/chibios_overrides/`)
 

@@ -13,8 +13,8 @@
 // Row FIRE_ROWS - 1 is the bottom of the board. Each step puts new random heat into
 // the bottom row; every other row takes the heat of the row below it (one row per
 // step, so the flames rise), spread a little sideways, minus a random cooling. With
-// the cooling below, the flames reach the middle of the board and the top rows stay
-// dark except for a rare spark.
+// the cooling in fire_plan.c it is a low fire: the thumb row burns, the bottom letter
+// row glows now and then, and the rows above stay dark except for a rare spark.
 #pragma once
 #include <stdint.h>
 

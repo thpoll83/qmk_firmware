@@ -61,7 +61,7 @@ TEST(FirePlan, TheBottomRowKeepsBurning) {
     fire_state_t s = Burning(99, 20);
     for (int i = 0; i < 500; i++) {
         fire_step(&s);
-        for (int c = 0; c < FIRE_COLS; c++) ASSERT_GE(s.heat[FIRE_ROWS - 1][c], 150) << "step " << i << " col " << c;
+        for (int c = 0; c < FIRE_COLS; c++) ASSERT_GE(s.heat[FIRE_ROWS - 1][c], 140) << "step " << i << " col " << c;
     }
 }
 
@@ -72,22 +72,26 @@ TEST(FirePlan, HeatFallsOffTowardsTheTop) {
         fire_step(&s);
         for (int r = 0; r < FIRE_ROWS; r++) mean[r] += RowMean(s, r) / 1000;
     }
-    for (int r = 0; r + 1 < FIRE_ROWS; r++) EXPECT_LT(mean[r], mean[r + 1]) << "row " << r;
-    EXPECT_GT(mean[FIRE_ROWS - 3], 60.0);   // the flames reach the lower rows of keys
-    EXPECT_LT(mean[1], 15.0);               // the top rows stay dark but for sparks
-    EXPECT_LT(mean[0], 8.0);
+    // a low fire: the bottom three grid rows burn, falling off upwards
+    for (int r = FIRE_ROWS - 3; r + 1 < FIRE_ROWS; r++) EXPECT_LT(mean[r], mean[r + 1]) << "row " << r;
+    EXPECT_GT(mean[FIRE_ROWS - 1], 150.0);
+    EXPECT_GT(mean[FIRE_ROWS - 3], 10.0);   // the flames lick one row higher now and then
+    EXPECT_LT(mean[FIRE_ROWS - 3], 50.0);
+    for (int r = 0; r < FIRE_ROWS - 3; r++) EXPECT_LT(mean[r], 2.0) << "row " << r;   // dark but for sparks
 }
 
-TEST(FirePlan, Split72KeyRowsBurnFromTheThumbsUp) {
+TEST(FirePlan, Split72BurnsLowOnTheThumbRow) {
     // split72 LED y values: top row 9, then 33, 58, 83, thumbs 99..127; y_max 127
     double top = LedRowMean(9, 127), r2 = LedRowMean(33, 127), home = LedRowMean(58, 127),
            bottom = LedRowMean(83, 127), thumbs = LedRowMean(118, 127);
-    EXPECT_LT(top, r2 + 1.0);
-    EXPECT_LT(r2, home);
     EXPECT_LT(home, bottom);
     EXPECT_LT(bottom, thumbs);
-    EXPECT_GT(bottom, 60.0);
-    EXPECT_LT(top, 10.0);
+    EXPECT_GT(thumbs, 100.0);   // the thumb row burns
+    EXPECT_GT(bottom, 5.0);     // the bottom letter row glows now and then
+    EXPECT_LT(bottom, 50.0);
+    EXPECT_LT(home, 2.0);       // the rows above stay dark but for sparks
+    EXPECT_LT(r2, 2.0);
+    EXPECT_LT(top, 2.0);
 }
 
 TEST(FirePlan, HeatAtMapsBothVariantsOntoTheSameRows) {

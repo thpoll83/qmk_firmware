@@ -1,8 +1,8 @@
 # Fireplace: an RGB effect that burns on the bottom rows
 
-A custom RGB matrix effect. The backlight under the thumb keys and the bottom row burns
-red, orange and yellow, the flames reach the home row, and the top rows stay dark except
-for a rare spark.
+A custom RGB matrix effect: a low fire. The backlight under the thumb keys burns red,
+orange and yellow, the bottom letter row glows now and then, and the rows above stay dark
+except for a rare spark.
 
 - Model: `base/fire_plan.c` (pure, `make test:polykybd_fire_plan`).
 - Effect: `FIREPLACE` in `rgb_matrix_kb.inc`, enabled by `RGB_MATRIX_CUSTOM_KB = yes` in
@@ -33,9 +33,9 @@ bottom grid row is the bottom of the board.
 
 1. Every other row takes the heat of the row below it: twice the cell below plus its two
    neighbours, divided by 4 (one row per step, so the flames rise and spread sideways).
-2. Each cell then cools by 26 plus 0..27 (about 40 a row), so heat from the bottom dies
-   out after 4 to 6 rows.
-3. The bottom row gets new heat of 150..255 each step, averaged with its old value, so a
+2. Each cell then cools by 60 plus 0..39 (about 80 a row), so heat from the bottom dies
+   out after 2 to 3 rows.
+3. The bottom row gets new heat of 140..239 each step, averaged with its old value, so a
    column flickers without jumping from dark to full.
 4. One step in 48 puts a spark of heat 170 into one cell of grid rows 2..4.
 

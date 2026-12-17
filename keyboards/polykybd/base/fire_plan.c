@@ -4,14 +4,16 @@
 
 #include <string.h>
 
-// Cooling per row and step: FIRE_COOL_BASE plus 0..FIRE_COOL_RAND-1. About 40 on
-// average, so heat from the bottom row (150..255) dies out after 4 to 6 rows.
-#define FIRE_COOL_BASE 26
-#define FIRE_COOL_RAND 28
+// Cooling per row and step: FIRE_COOL_BASE plus 0..FIRE_COOL_RAND-1. About 80 on
+// average, so a low fire: heat from the bottom row (140..239) dies out after 2 to 3
+// rows. The thumb row burns, the bottom letter row glows now and then, the rows above
+// stay dark but for a spark.
+#define FIRE_COOL_BASE 60
+#define FIRE_COOL_RAND 40
 // New heat in the bottom row: FIRE_SRC_MIN plus 0..FIRE_SRC_RAND-1, averaged with the
 // old value so a column flickers without jumping from dark to full.
-#define FIRE_SRC_MIN  150
-#define FIRE_SRC_RAND 106
+#define FIRE_SRC_MIN  140
+#define FIRE_SRC_RAND 100
 // One step in FIRE_SPARK_ODDS throws a spark: one cell of the middle rows gets this heat.
 #define FIRE_SPARK_ODDS 48
 #define FIRE_SPARK_HEAT 170

@@ -33,7 +33,7 @@ bottom grid row is the bottom of the board.
 
 1. Every other row takes the heat of the row below it: twice the cell below plus its two
    neighbours, divided by 4 (one row per step, so the flames rise and spread sideways).
-2. Each cell then cools by 60 plus 0..39 (about 80 a row), so heat from the bottom dies
+2. Each cell then cools by 56 plus 0..39 (about 76 a row), so heat from the bottom dies
    out after 2 to 3 rows.
 3. The bottom row gets new heat of 140..239 each step, averaged with its old value, so a
    column flickers without jumping from dark to full.

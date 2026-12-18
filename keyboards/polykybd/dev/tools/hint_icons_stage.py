@@ -631,7 +631,7 @@ def _(I):
 
 
 # ===================== host only: tiling window managers =====================
-# Not in the font. The host draws these as overlay images on the key bindings of
+# Not in the font. Each stands for ONE action, never shared with another. The host draws these as overlay images on the key bindings of
 # Sway, i3, Hyprland and niri (PolyKybdHost scripts/gen_wm_hint_icons.py writes them
 # to polyhost/res/wm_hint_icons.json). The same family, so they sit beside the hints.
 HOST_ICONS = {}
@@ -707,19 +707,61 @@ def _(I):
     I.thin(0, 0, 33, 33); I.F(0, 15, 33, 18)
 
 
-@host_icon("layout")         # tabbed / stacked: the tab in front solid, the others 2 px content
+@host_icon("layout_tabbed")  # layout tabbed: three tabs at the top, the front one solid
 def _(I):
     I.thin(0, 1, 33, 32)
     I.F(5, 6, 12, 12)
-    for x0 in (15, 23):
+    for x0 in (15, 23):                          # the other tabs: content, 2 px
         I.F(x0, 6, x0 + 6, 12); I.F(x0 + 2, 8, x0 + 4, 10, 0)
 
 
-@host_icon("scratchpad")     # the hidden window: a dashed stage around it
+@host_icon("layout_stacked")  # layout stacking: three title bars stacked, the front one solid
+def _(I):
+    I.thin(0, 1, 33, 32)
+    I.F(5, 6, 28, 10)
+    for y0 in (13, 20):                          # the other title bars: content, 2 px
+        I.F(5, y0, 28, y0 + 4); I.F(7, y0 + 2, 26, y0 + 2, 0)
+
+
+@host_icon("layout_toggle")  # layout toggle split: the split frame with the cycle corner
+def _(I):
+    I.thin(0, 3, 33, 30); I.F(15, 3, 18, 30)
+    I.corner("ref")
+
+
+@host_icon("scratchpad")     # scratchpad show: the hidden window, a dashed stage around it
 def _(I):
     I.dash_box(0, 1, 33, 32)
     I.solid(7, 8, 26, 25, ch=2)
     I.F(9, 12, 24, 13, 0)
+
+
+@host_icon("to_scratchpad")  # move scratchpad: the window goes into the dashed stage, "+" corner
+def _(I):
+    I.dash_box(0, 1, 33, 32)
+    I.solid(5, 6, 20, 19, ch=2)
+    I.F(7, 10, 18, 11, 0)
+    I.corner("+")
+
+
+@host_icon("workspace")      # workspace N: the screen showing one desktop, filled
+def _(I):
+    I.screen()
+    I.solid(6, 6, 27, 17, ch=1)
+
+
+@host_icon("reload")         # reload the window manager's config: the sheet with the cycle corner
+def _(I):
+    I.sheet(2, 0, 26, 33)
+    I.F(6, 10, 18, 11); I.F(6, 15, 18, 16)
+    I.corner("ref")
+
+
+@host_icon("launcher")       # app launcher: the search field solid, the list below it 2 px
+def _(I):
+    I.thin(0, 1, 33, 32)
+    I.solid(5, 6, 28, 12, ch=1)
+    I.F(5, 17, 24, 18); I.F(5, 22, 20, 23); I.F(5, 27, 24, 28)
 
 
 @host_icon("resize")         # resize mode: the window with the wedge on each side

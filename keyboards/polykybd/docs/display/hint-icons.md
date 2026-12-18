@@ -104,23 +104,33 @@ show the Windows icons for the same actions.
 `HOST_ICONS` in `hint_icons_stage.py` holds style D drawings that are not in the
 font. The host draws them as overlay images on the key bindings of Sway, i3,
 Hyprland and niri, which have no built-in hints. Its
-`scripts/gen_wm_hint_icons.py --qmk <this repo>` writes them, together with the
-font icons it reuses (`run`, `close`, `log_out`, `lock`, `screenshot`, `refresh`,
-`fullscreen`, `maximize`, `grid_view`, `overview`), to
-`polyhost/res/wm_hint_icons.json`. After a change here, run it again
-(`--check` reports a stale file).
+`scripts/gen_wm_hint_icons.py --firmware <this repo>/keyboards/polykybd` writes them,
+together with the font icons it reuses, to `polyhost/res/wm_hint_icons.json`. After
+a change here, run it again (`--check` reports a stale file).
+
+⚠️ One icon stands for one action (maintainer's rule, 2026-12-18). A font icon is
+reused only for the same action: `close`, `log_out` (end the session), `lock`,
+`screenshot` (whole screen), `snip` (region), `screenshot_window`, `fullscreen`,
+`maximize`, `overview`, `desktop_next` / `desktop_prev` (next / previous
+workspace). An action with no icon of its own gets none, and the key keeps its image.
 
 | Icon | Command | What it is |
 |---|---|---|
-| Terminal | `exec` of a terminal | The window solid, its title line and a `>_` prompt cut out. `run` (Win+R) is the outlined window with a solid prompt, and shows the launcher. |
+| Terminal | `exec` of a terminal | The window solid, its title line and a `>_` prompt cut out. `run` (Win+R) is the outlined window with a solid prompt. |
+| Launcher | `exec` of dmenu, rofi, wofi, fuzzel ... | The frame with a solid search field and three 2 px list lines below it |
 | Focus left / right / up / down | `focus left` .. | Two outlined tiles; the wedge with its shaft in the one the focus leaves, a solid octagon in the one it goes to |
 | Move left / right / up / down | `move left` .. | The same two tiles, the target one solid: the window has moved there |
-| Move to workspace | `move container to workspace N` | `grid_view`'s tiles with the "r" corner, which takes the place of two tiles |
+| Workspace N | `workspace number N` | The screen with its stand, the desktop inside it solid. `grid_view` (all desktops) is another action. |
+| Move to workspace N | `move container to workspace N` | Five outlined desktop tiles and the "r" corner, which takes the place of the sixth |
 | Floating | `floating toggle` | The solid window above two outlined tiles |
 | Split horizontal / vertical | `splith`, `splitv` | The 3 px frame with a solid 4 px divider |
-| Tabbed / stacked layout | `layout ...` | The frame with three tabs at the top, the front one solid, the others 2 px content |
-| Scratchpad | `scratchpad show`, `move scratchpad` | The solid window inside a dashed stage: a window that is hidden |
+| Tabbed | `layout tabbed` | The frame with three tabs at the top, the front one solid, the others 2 px |
+| Stacked | `layout stacking` | The frame with three title bars stacked, the top one solid, the others 2 px |
+| Toggle split | `layout toggle split` | The split frame with the cycle corner (`ref`) |
+| Scratchpad | `scratchpad show` | The solid window inside a dashed stage: a window that is hidden |
+| To scratchpad | `move scratchpad` | The dashed stage, a smaller solid window and the "+" corner |
 | Resize | `mode "resize"` | The outlined window between two wedges |
+| Reload | `reload` | The config sheet with the cycle corner. `refresh` (reload a page) is another action. |
 
 ## Retired: the app shortcuts
 

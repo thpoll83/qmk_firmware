@@ -67,6 +67,7 @@ layout the host selects (`polyhost/input/xkb_variants.py`).
 | si-LK | Linux | xkb has no Wijesekara layout; the host selects `lk(sin_phonetic)`, phonetic: 44 keys get their own Linux legends (letters on their Latin sound keys, US digits and punctuation). The generator writes the block |
 | yi-IL | Linux | xkb `il` adds the Yiddish digraphs װ on AltGr+Y and ױ on AltGr+G. Windows Hebrew has only ײ on AltGr+H |
 | km-KH lo-LA my-MM bo-CN dz-BT dv-MV | Linux | xkb `kh` `la` `mm` `cn(tib)` `bt` `mv` differ from the Windows layouts on 41, 21, 6, 48, 2 and 7 keys; the generator writes those keys with all four legends |
+| bo-CN | Linux | M is the subjoin key (no character); its legend is the halanta on the dotted circle, ྅ on AltGr |
 | gd-GB | Linux | xkb `gb(gla)`: à è ì ò ù on AltGr (Windows: á é í ó ú), nothing on AltGr+Y, the UK grave key |
 | se-SE se-FI | Linux | xkb `se(smi)`, `fi(smi)`: ± on AltGr+-, \| § on the key left of 1, no AltGr legend on å and ŋ |
 

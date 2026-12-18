@@ -338,8 +338,7 @@ def render_icons(src):
                              f"{new_bytes} bytes) and other IconsFont glyphs follow it: move those "
                              "glyphs' codepoints and bitmap offsets too")
     else:
-        src = re.sub(r"(\(GFXglyph \*\)IconsGlyphs, 0x[0-9A-Fa-f]+, )0x[0-9A-Fa-f]+",
-                     lambda mm: mm.group(1) + f"0x{last:06X}", src, count=1)
+        src = re.sub(r"(\(GFXglyph \*\)IconsGlyphs, 0x[0-9A-Fa-f]+, )0x[0-9A-Fa-f]+", lambda mm: mm.group(1) + f"0x{last:06X}", src, count=1)
     return src, mac, base_last
 
 

@@ -185,7 +185,7 @@ TEST_F(OsActionsTest, TheProtocol45DesktopsFoldToTheLinuxColumn) {
 
 TEST_F(OsActionsTest, EveryOtherOsValuePassesThroughTheFoldUnchanged) {
     for (uint8_t os = 0; os < POLY_OS_COUNT; os++) {
-        if (os != POLY_OS_LINUX && poly_os_is_linux(os)) continue;   // a desktop: folds to Linux
+        if (os != POLY_OS_LINUX && poly_os_is_linux(os)) continue; // a desktop: folds to Linux
         EXPECT_EQ(os, poly_os_action_column(os));
     }
 }

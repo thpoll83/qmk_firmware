@@ -95,8 +95,88 @@ bool is_app_key(uint16_t kc) { return kc == KC_F2 || kc == KC_F5; }
 // chords, and KDE's Meta+V clipboard popup. Returns the icon the chord must show, or
 // nullptr for any other chord. Written out independently of os_hints.c so the two
 // can disagree.
+// The protocol-45 desktops, from each desktop's own default bindings (2026-12): Xfce
+// libxfce4ui xfce4-keyboard-shortcuts.xml; Cinnamon cinnamon-desktop keybinding schemas;
+// COSMIC cosmic-comp data/keybindings.ron; MATE marco and mate-settings-daemon schemas.
+// Written out independently of os_hints.c's de_hint().
+struct DeChord { uint16_t kc; uint8_t mods; const char32_t* icon; };
+#define G MOD_LGUI
+#define C MOD_LCTL
+#define S MOD_LSFT
+#define A MOD_LALT
+const DeChord kXfce[] = {
+    {KC_D, G, ICON_HINT_SHOW_DESKTOP}, {KC_L, G, ICON_HINT_LOCK}, {KC_P, G, ICON_HINT_DISPLAY},
+    {KC_E, G, ICON_HINT_EXPLORER}, {KC_R, G, ICON_HINT_RUN}, {KC_TAB, G, ICON_HINT_WINDOW_SWITCH},
+    {KC_F9, A, ICON_HINT_MINIMIZE}, {KC_F10, A, ICON_HINT_MAXIMIZE}, {KC_F11, A, ICON_HINT_FULLSCREEN},
+    {KC_PSCR, A, ICON_HINT_SCREENSHOT_WINDOW}, {KC_PSCR, S, ICON_HINT_SNIP},
+    {KC_LEFT, C | A, ICON_HINT_DESKTOP_PREV}, {KC_RIGHT, C | A, ICON_HINT_DESKTOP_NEXT},
+    {KC_ESC, C | A, ICON_HINT_FORCE_QUIT}, {KC_DEL, C | A, ICON_HINT_LOG_OUT},
+    {KC_S, G | A, ICON_HINT_NARRATOR},
+};
+const DeChord kCinnamon[] = {
+    {KC_D, G, ICON_HINT_SHOW_DESKTOP}, {KC_P, G, ICON_HINT_DISPLAY}, {KC_E, G, ICON_HINT_EXPLORER},
+    {KC_LEFT, G, ICON_HINT_SNAP_LEFT}, {KC_RIGHT, G, ICON_HINT_SNAP_RIGHT},
+    {KC_UP, G, ICON_HINT_SNAP_TOP}, {KC_DOWN, G, ICON_HINT_SNAP_BOTTOM},
+    {KC_LEFT, G | S, ICON_HINT_MOVE_SCREEN_LEFT}, {KC_RIGHT, G | S, ICON_HINT_MOVE_SCREEN_RIGHT},
+    {KC_F5, A, ICON_HINT_RESTORE}, {KC_F10, A, ICON_HINT_MAXIMIZE},
+    {KC_PSCR, A, ICON_HINT_SCREENSHOT_WINDOW}, {KC_PSCR, S, ICON_HINT_SNIP},
+    {KC_PSCR, C, ICON_HINT_SCREENSHOT_CLIP}, {KC_PSCR, C | S, ICON_HINT_SNIP_CLIP},
+    {KC_LEFT, C | A, ICON_HINT_DESKTOP_PREV}, {KC_RIGHT, C | A, ICON_HINT_DESKTOP_NEXT},
+    {KC_UP, C | A, ICON_HINT_GRID_VIEW}, {KC_DOWN, C | A, ICON_HINT_OVERVIEW},
+    {KC_L, C | A, ICON_HINT_LOCK}, {KC_DEL, C | A, ICON_HINT_LOG_OUT}, {KC_ESC, C | A, ICON_HINT_GFX_RESTART},
+    {KC_R, C | S | A, ICON_HINT_SCREEN_RECORD},
+    {KC_EQL, G | A, ICON_HINT_ZOOM_IN}, {KC_KP_PLUS, G | A, ICON_HINT_ZOOM_IN},
+    {KC_MINS, G | A, ICON_HINT_ZOOM_OUT}, {KC_KP_MINUS, G | A, ICON_HINT_ZOOM_OUT},
+    {KC_S, G | A, ICON_HINT_NARRATOR},
+};
+const DeChord kCosmic[] = {
+    {KC_ESC, G, ICON_HINT_LOCK}, {KC_Q, G, ICON_HINT_CLOSE}, {KC_M, G, ICON_HINT_MAXIMIZE},
+    {KC_F11, G, ICON_HINT_FULLSCREEN}, {KC_F, G, ICON_HINT_EXPLORER}, {KC_W, G, ICON_HINT_OVERVIEW},
+    {KC_TAB, G, ICON_HINT_WINDOW_SWITCH}, {KC_SLSH, G, ICON_HINT_SEARCH},
+    {KC_EQL, G, ICON_HINT_ZOOM_IN}, {KC_KP_PLUS, G, ICON_HINT_ZOOM_IN}, {KC_DOT, G, ICON_HINT_ZOOM_IN},
+    {KC_MINS, G, ICON_HINT_ZOOM_OUT}, {KC_KP_MINUS, G, ICON_HINT_ZOOM_OUT}, {KC_COMM, G, ICON_HINT_ZOOM_OUT},
+    {KC_ESC, G | S, ICON_HINT_LOG_OUT},
+    {KC_LEFT, G | C, ICON_HINT_DESKTOP_PREV}, {KC_UP, G | C, ICON_HINT_DESKTOP_PREV},
+    {KC_RIGHT, G | C, ICON_HINT_DESKTOP_NEXT}, {KC_DOWN, G | C, ICON_HINT_DESKTOP_NEXT},
+    {KC_ESC, G | A, ICON_HINT_FORCE_QUIT}, {KC_S, G | A, ICON_HINT_NARRATOR},
+    {KC_LEFT, G | S | A, ICON_HINT_MOVE_SCREEN_LEFT}, {KC_RIGHT, G | S | A, ICON_HINT_MOVE_SCREEN_RIGHT},
+};
+const DeChord kMate[] = {
+    {KC_F5, A, ICON_HINT_RESTORE}, {KC_F9, A, ICON_HINT_MINIMIZE}, {KC_F10, A, ICON_HINT_MAXIMIZE},
+    {KC_PSCR, A, ICON_HINT_SCREENSHOT_WINDOW}, {KC_PSCR, S, ICON_HINT_SNIP},
+    {KC_LEFT, C | A, ICON_HINT_DESKTOP_PREV}, {KC_RIGHT, C | A, ICON_HINT_DESKTOP_NEXT},
+    {KC_D, C | A, ICON_HINT_SHOW_DESKTOP}, {KC_L, C | A, ICON_HINT_LOCK},
+    {KC_S, G | A, ICON_HINT_NARRATOR},
+};
+#undef G
+#undef C
+#undef S
+#undef A
+
+template <size_t N>
+const uint32_t* de_lookup(const DeChord (&table)[N], uint16_t kc, uint8_t m) {
+    for (const DeChord& d : table) {
+        if (d.kc == kc && d.mods == m) return reinterpret_cast<const uint32_t*>(d.icon);
+    }
+    return nullptr;
+}
+
+// The protocol-45 desktops: true when `os_packed` is one, and then *icon is the chord's
+// icon (nullptr when the desktop binds nothing there).
+bool de_chord(uint16_t kc, uint8_t m, uint8_t os_packed, const uint32_t** icon) {
+    switch (os_packed & POLY_OS_VALUE_MASK) {
+        case POLY_OS_LINUX_XFCE:     *icon = de_lookup(kXfce, kc, m);     return true;
+        case POLY_OS_LINUX_CINNAMON: *icon = de_lookup(kCinnamon, kc, m); return true;
+        case POLY_OS_LINUX_COSMIC:   *icon = de_lookup(kCosmic, kc, m);   return true;
+        case POLY_OS_LINUX_MATE:     *icon = de_lookup(kMate, kc, m);     return true;
+        default: return false;
+    }
+}
+
 const uint32_t* added_chord_icon(uint16_t kc, uint8_t mods_raw, uint8_t os_packed) {
     const uint8_t m = static_cast<uint8_t>((mods_raw | (mods_raw >> 4)) & 0x0F);
+    const uint32_t* de_icon = nullptr;
+    if (de_chord(kc, m, os_packed, &de_icon)) return de_icon;
     if ((os_packed & POLY_OS_VALUE_MASK) == POLY_OS_LINUX_KDE) {
         // KDE Plasma's defaults, from KDE's sources (KWin useractions.cpp,
         // virtualdesktops.cpp and its overview/zoom effects, Klipper, Spectacle's and
@@ -658,4 +738,42 @@ TEST(OsHints, KdeMetaChordsFollowPlasmaDefaults) {
     EXPECT_EQ(os_hint_for_keycode(KC_R, gui | MOD_LSFT, kde), nullptr);
     // GNOME is untouched by these.
     EXPECT_EQ(os_hint_for_keycode(KC_W, gui, POLY_OS_LINUX_GNOME), nullptr);
+}
+
+// The protocol-45 desktops show their own defaults, and the generic Linux Super rules
+// do not reach them: the same chord means different things on each.
+TEST(OsHints, Protocol45DesktopsFollowTheirOwnDefaults) {
+    auto is = [](const uint32_t* got, const char32_t* want) {
+        return same_hint(got, reinterpret_cast<const uint32_t*>(want));
+    };
+    const uint8_t gui = MOD_LGUI, ctl_alt = MOD_LCTL | MOD_LALT;
+    // Super+L: lock on Xfce and plain Linux; Looking Glass on Cinnamon and focus-right on
+    // COSMIC (no hint); unbound on MATE.
+    EXPECT_TRUE(is(os_hint_for_keycode(KC_L, gui, POLY_OS_LINUX_XFCE), ICON_HINT_LOCK));
+    EXPECT_TRUE(is(os_hint_for_keycode(KC_L, gui, POLY_OS_LINUX), ICON_HINT_LOCK));
+    EXPECT_EQ(os_hint_for_keycode(KC_L, gui, POLY_OS_LINUX_CINNAMON), nullptr);
+    EXPECT_EQ(os_hint_for_keycode(KC_L, gui, POLY_OS_LINUX_COSMIC), nullptr);
+    EXPECT_EQ(os_hint_for_keycode(KC_L, gui, POLY_OS_LINUX_MATE), nullptr);
+    // Where each one locks instead.
+    EXPECT_TRUE(is(os_hint_for_keycode(KC_L, ctl_alt, POLY_OS_LINUX_CINNAMON), ICON_HINT_LOCK));
+    EXPECT_TRUE(is(os_hint_for_keycode(KC_L, ctl_alt, POLY_OS_LINUX_MATE), ICON_HINT_LOCK));
+    EXPECT_TRUE(is(os_hint_for_keycode(KC_ESC, gui, POLY_OS_LINUX_COSMIC), ICON_HINT_LOCK));
+    // Super+Up: maximize on plain Linux, tile on Cinnamon, unbound on Xfce (keypad only).
+    EXPECT_TRUE(is(os_hint_for_keycode(KC_UP, gui, POLY_OS_LINUX), ICON_HINT_MAXIMIZE));
+    EXPECT_TRUE(is(os_hint_for_keycode(KC_UP, gui, POLY_OS_LINUX_CINNAMON), ICON_HINT_SNAP_TOP));
+    EXPECT_EQ(os_hint_for_keycode(KC_UP, gui, POLY_OS_LINUX_XFCE), nullptr);
+    // Show desktop: Super+D on Xfce/Cinnamon, Ctrl+Alt+D on MATE, none on COSMIC.
+    EXPECT_TRUE(is(os_hint_for_keycode(KC_D, gui, POLY_OS_LINUX_XFCE), ICON_HINT_SHOW_DESKTOP));
+    EXPECT_TRUE(is(os_hint_for_keycode(KC_D, ctl_alt, POLY_OS_LINUX_MATE), ICON_HINT_SHOW_DESKTOP));
+    EXPECT_EQ(os_hint_for_keycode(KC_D, gui, POLY_OS_LINUX_COSMIC), nullptr);
+    // Ctrl+Alt+Del logs out on Xfce and Cinnamon. On MATE it opens the shut-down
+    // dialog (media-keys "power"), and no shut-down icon exists, so it shows no log-out.
+    EXPECT_TRUE(is(os_hint_for_keycode(KC_DEL, ctl_alt, POLY_OS_LINUX_XFCE), ICON_HINT_LOG_OUT));
+    EXPECT_TRUE(is(os_hint_for_keycode(KC_DEL, ctl_alt, POLY_OS_LINUX_CINNAMON), ICON_HINT_LOG_OUT));
+    EXPECT_FALSE(is(os_hint_for_keycode(KC_DEL, ctl_alt, POLY_OS_LINUX_MATE), ICON_HINT_LOG_OUT));
+    // The shared Alt rules still apply to all four.
+    for (uint8_t os = POLY_OS_LINUX_XFCE; os <= POLY_OS_LINUX_MATE; ++os) {
+        EXPECT_TRUE(is(os_hint_for_keycode(KC_TAB, MOD_LALT, os), ICON_HINT_APP_SWITCH)) << int(os);
+        EXPECT_TRUE(is(os_hint_for_keycode(KC_F4, MOD_LALT, os), ICON_HINT_CLOSE)) << int(os);
+    }
 }

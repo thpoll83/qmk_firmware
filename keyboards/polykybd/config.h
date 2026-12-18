@@ -362,7 +362,11 @@ unsigned char poly_unicode_key_mac(void);
 //  v43 font-pack layout v5 (fonts/fonts.yaml): the asia slot (bundle 3) is 256 KB, was
 //      128 KB. No command changes. Older firmware refuses an asia bundle over 128 KB
 //      at BEGIN, so the host sends one only from v43.
-#define PROTOCOL_VERSION 44
+//  v45 four more host-detected Linux desktops for cmd 29: POLY_OS_LINUX_XFCE (8),
+//      _CINNAMON (9), _COSMIC (10), _MATE (11), each with its own shortcut hints. Older
+//      firmware NACKs a value of 8 or more (arg < POLY_OS_COUNT), so the host sends them
+//      only from v45.
+#define PROTOCOL_VERSION 45
 #define POLY_ANIM_NONE  0
 #define POLY_ANIM_INTRO 1
 #define POLY_ANIM_IDLE  2

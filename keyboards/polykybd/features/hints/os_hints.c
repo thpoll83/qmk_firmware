@@ -29,6 +29,177 @@
 #include <stdbool.h> // bool
 #include <stddef.h>   // NULL
 
+// The four host-detected desktops with their own tables (protocol 45). Their defaults
+// differ from the generic Linux Super rules below, so those rules do not reach them:
+// Xfce binds nothing to Super+Up/Down, Cinnamon's Super+L opens Looking Glass, COSMIC's
+// Super+L moves the focus, and MATE binds nothing to Super at all. Sources (2026-12):
+// Xfce libxfce4ui xfce4-keyboard-shortcuts.xml; Cinnamon cinnamon-desktop
+// org.cinnamon.desktop.keybindings{,.wm,.media-keys}; COSMIC cosmic-comp
+// data/keybindings.ron; MATE marco org.mate.marco.gschema.xml and mate-settings-daemon
+// media-keys. A chord with no hint icon (terminal, focus, workspace N) shows nothing.
+// NULL = no answer here; the shared Ctrl / Alt rules (word nav, Alt+Tab, Alt+F4) follow.
+static const uint32_t* de_hint(uint8_t os, uint8_t mods_now, uint16_t keycode) {
+    const uint8_t GUI = MOD_LGUI, CTL = MOD_LCTL, SFT = MOD_LSFT, ALT = MOD_LALT;
+    switch (os) {
+    case POLY_OS_LINUX_XFCE:
+        if (mods_now == GUI) {
+            switch (keycode) {
+                case KC_D:   return ICON_HINT_SHOW_DESKTOP;   // show_desktop_key
+                case KC_L:   return ICON_HINT_LOCK;           // xflock4
+                case KC_P:   return ICON_HINT_DISPLAY;        // xfce4-display-settings --minimal
+                case KC_E:   return ICON_HINT_EXPLORER;       // thunar
+                case KC_R:   return ICON_HINT_RUN;            // xfce4-appfinder -c
+                case KC_TAB: return ICON_HINT_WINDOW_SWITCH;  // switch_window_key
+                default: break;
+            }
+        } else if (mods_now == ALT) {
+            switch (keycode) {
+                case KC_F9:   return ICON_HINT_MINIMIZE;            // hide_window_key
+                case KC_F10:  return ICON_HINT_MAXIMIZE;            // maximize_window_key
+                case KC_F11:  return ICON_HINT_FULLSCREEN;          // fullscreen_key
+                case KC_PSCR: return ICON_HINT_SCREENSHOT_WINDOW;   // xfce4-screenshooter -w
+                default: break;
+            }
+        } else if (mods_now == (CTL | ALT)) {
+            switch (keycode) {
+                case KC_LEFT:  return ICON_HINT_DESKTOP_PREV;   // left_workspace_key
+                case KC_RIGHT: return ICON_HINT_DESKTOP_NEXT;   // right_workspace_key
+                case KC_ESC:   return ICON_HINT_FORCE_QUIT;     // xkill
+                case KC_DEL:   return ICON_HINT_LOG_OUT;        // xfce4-session-logout
+                default: break;
+            }
+        } else if (mods_now == SFT && keycode == KC_PSCR) {
+            return ICON_HINT_SNIP;                              // xfce4-screenshooter -r
+        } else if (mods_now == (GUI | ALT) && keycode == KC_S) {
+            return ICON_HINT_NARRATOR;                          // orca
+        }
+        break;
+    case POLY_OS_LINUX_CINNAMON:
+        if (mods_now == GUI) {
+            switch (keycode) {
+                case KC_D:     return ICON_HINT_SHOW_DESKTOP;   // show-desktop
+                case KC_P:     return ICON_HINT_DISPLAY;        // switch-monitor
+                case KC_E:     return ICON_HINT_EXPLORER;       // media-keys home
+                case KC_LEFT:  return ICON_HINT_SNAP_LEFT;      // push-tile-left
+                case KC_RIGHT: return ICON_HINT_SNAP_RIGHT;     // push-tile-right
+                case KC_UP:    return ICON_HINT_SNAP_TOP;       // push-tile-up
+                case KC_DOWN:  return ICON_HINT_SNAP_BOTTOM;    // push-tile-down
+                default: break;
+            }
+        } else if (mods_now == (GUI | SFT)) {
+            switch (keycode) {
+                case KC_LEFT:  return ICON_HINT_MOVE_SCREEN_LEFT;   // move-to-monitor-left
+                case KC_RIGHT: return ICON_HINT_MOVE_SCREEN_RIGHT;  // move-to-monitor-right
+                default: break;
+            }
+        } else if (mods_now == ALT) {
+            switch (keycode) {
+                case KC_F5:   return ICON_HINT_RESTORE;             // unmaximize
+                case KC_F10:  return ICON_HINT_MAXIMIZE;            // toggle-maximized
+                case KC_PSCR: return ICON_HINT_SCREENSHOT_WINDOW;   // window-screenshot
+                default: break;
+            }
+        } else if (mods_now == (CTL | ALT)) {
+            switch (keycode) {
+                case KC_LEFT:  return ICON_HINT_DESKTOP_PREV;   // switch-to-workspace-left
+                case KC_RIGHT: return ICON_HINT_DESKTOP_NEXT;   // switch-to-workspace-right
+                case KC_UP:    return ICON_HINT_GRID_VIEW;      // toggle-workspace-selection (Expo)
+                case KC_DOWN:  return ICON_HINT_OVERVIEW;       // toggle-window-selection (Scale)
+                case KC_L:     return ICON_HINT_LOCK;           // screensaver
+                case KC_DEL:   return ICON_HINT_LOG_OUT;        // logout
+                case KC_ESC:   return ICON_HINT_GFX_RESTART;    // restart-cinnamon
+                default: break;
+            }
+        } else if (mods_now == (CTL | SFT | ALT) && keycode == KC_R) {
+            return ICON_HINT_SCREEN_RECORD;                     // toggle-recording
+        } else if (mods_now == (GUI | ALT)) {
+            switch (keycode) {
+                case KC_EQL:
+                case KC_KP_PLUS:   return ICON_HINT_ZOOM_IN;    // magnifier-zoom-in
+                case KC_MINS:
+                case KC_KP_MINUS:  return ICON_HINT_ZOOM_OUT;   // magnifier-zoom-out
+                case KC_S:         return ICON_HINT_NARRATOR;   // screenreader
+                default: break;
+            }
+        } else if (keycode == KC_PSCR) {
+            if (mods_now == SFT) return ICON_HINT_SNIP;                   // area-screenshot
+            if (mods_now == CTL) return ICON_HINT_SCREENSHOT_CLIP;        // screenshot-clip
+            if (mods_now == (CTL | SFT)) return ICON_HINT_SNIP_CLIP;      // area-screenshot-clip
+        }
+        break;
+    case POLY_OS_LINUX_COSMIC:
+        if (mods_now == GUI) {
+            switch (keycode) {
+                case KC_ESC:   return ICON_HINT_LOCK;           // System(LockScreen)
+                case KC_Q:     return ICON_HINT_CLOSE;          // Close
+                case KC_M:     return ICON_HINT_MAXIMIZE;       // Maximize
+                case KC_F11:   return ICON_HINT_FULLSCREEN;     // Fullscreen
+                case KC_F:     return ICON_HINT_EXPLORER;       // System(HomeFolder)
+                case KC_W:     return ICON_HINT_OVERVIEW;       // System(WorkspaceOverview)
+                case KC_TAB:   return ICON_HINT_WINDOW_SWITCH;  // System(WindowSwitcher)
+                case KC_SLSH:  return ICON_HINT_SEARCH;         // System(Launcher)
+                case KC_EQL:
+                case KC_KP_PLUS:
+                case KC_DOT:   return ICON_HINT_ZOOM_IN;        // ZoomIn
+                case KC_MINS:
+                case KC_KP_MINUS:
+                case KC_COMM:  return ICON_HINT_ZOOM_OUT;       // ZoomOut
+                default: break;
+            }
+        } else if (mods_now == (GUI | SFT) && keycode == KC_ESC) {
+            return ICON_HINT_LOG_OUT;                           // System(LogOut)
+        } else if (mods_now == (GUI | CTL)) {
+            switch (keycode) {
+                case KC_LEFT:
+                case KC_UP:    return ICON_HINT_DESKTOP_PREV;   // PreviousWorkspace
+                case KC_RIGHT:
+                case KC_DOWN:  return ICON_HINT_DESKTOP_NEXT;   // NextWorkspace
+                default: break;
+            }
+        } else if (mods_now == (GUI | ALT)) {
+            switch (keycode) {
+                case KC_ESC: return ICON_HINT_FORCE_QUIT;       // Terminate
+                case KC_S:   return ICON_HINT_NARRATOR;         // System(ScreenReader)
+                default: break;
+            }
+        } else if (mods_now == (GUI | SFT | ALT)) {
+            switch (keycode) {
+                case KC_LEFT:  return ICON_HINT_MOVE_SCREEN_LEFT;   // MoveToOutput(Left)
+                case KC_RIGHT: return ICON_HINT_MOVE_SCREEN_RIGHT;  // MoveToOutput(Right)
+                default: break;
+            }
+        }
+        break;
+    case POLY_OS_LINUX_MATE:
+        if (mods_now == ALT) {
+            switch (keycode) {
+                case KC_F5:   return ICON_HINT_RESTORE;             // unmaximize
+                case KC_F9:   return ICON_HINT_MINIMIZE;            // minimize
+                case KC_F10:  return ICON_HINT_MAXIMIZE;            // toggle-maximized
+                case KC_PSCR: return ICON_HINT_SCREENSHOT_WINDOW;   // run-command-window-screenshot
+                default: break;
+            }
+        } else if (mods_now == (CTL | ALT)) {
+            switch (keycode) {
+                case KC_LEFT:  return ICON_HINT_DESKTOP_PREV;   // switch-to-workspace-left
+                case KC_RIGHT: return ICON_HINT_DESKTOP_NEXT;   // switch-to-workspace-right
+                case KC_D:     return ICON_HINT_SHOW_DESKTOP;   // show-desktop
+                case KC_L:     return ICON_HINT_LOCK;           // media-keys screensaver
+                // Ctrl+Alt+Del is media-keys "power": the shut-down dialog, not log out.
+                // No shut-down hint icon exists, so the chord shows none.
+                default: break;
+            }
+        } else if (mods_now == SFT && keycode == KC_PSCR) {
+            return ICON_HINT_SNIP;                              // run-command-area-screenshot
+        } else if (mods_now == (GUI | ALT) && keycode == KC_S) {
+            return ICON_HINT_NARRATOR;                          // media-keys screenreader
+        }
+        break;
+    default: break;
+    }
+    return NULL;
+}
+
 const uint32_t* os_hint_for_keycode(uint16_t keycode, uint8_t mods_raw, uint8_t active_os_packed) {
     // No unmodified key carries a built-in hint. F2 (rename) and F5 (refresh) did
     // once, but they mean that only in some programs, so the app overlays that
@@ -129,10 +300,14 @@ const uint32_t* os_hint_for_keycode(uint16_t keycode, uint8_t mods_raw, uint8_t 
     const bool gnome = (active_os == POLY_OS_LINUX_GNOME);
     const bool kde = (active_os == POLY_OS_LINUX_KDE);
     const bool win_or_unknown = (active_os == POLY_OS_WINDOWS || active_os == POLY_OS_UNKNOWN);
-    const bool linux_any = (active_os == POLY_OS_LINUX
-                            || active_os == POLY_OS_LINUX_GNOME
-                            || active_os == POLY_OS_LINUX_KDE);
+    // The four desktops with their own table (de_hint) skip the generic Super rules.
+    const bool own_table = (active_os >= POLY_OS_LINUX_XFCE && active_os <= POLY_OS_LINUX_MATE);
+    const bool linux_any = poly_os_is_linux(active_os) && !own_table;
     const bool wm = (win_or_unknown || linux_any);   // OSes whose window-mgmt hangs off GUI/Super
+    if (own_table) {
+        const uint32_t* h = de_hint(active_os, mods_now, keycode);
+        if (h != NULL) return h;
+    }
     // Windows multi-modifier Super chords (wave D), each on its EXACT modifier set. An
     // unmatched key returns nothing (no fall-through to the Ctrl/Alt hints below).
     if (win_or_unknown && mods_now == (MOD_LGUI | MOD_LCTL | MOD_LSFT)) {
@@ -422,6 +597,10 @@ const uint32_t* os_hint_for_keycode(uint16_t keycode, uint8_t mods_raw, uint8_t 
             case POLY_OS_LINUX:       badge = badge_lnx;     break;
             case POLY_OS_LINUX_GNOME: badge = badge_gnome;   break;
             case POLY_OS_LINUX_KDE:   badge = badge_kde;     break;
+            case POLY_OS_LINUX_XFCE:
+            case POLY_OS_LINUX_CINNAMON:
+            case POLY_OS_LINUX_COSMIC:
+            case POLY_OS_LINUX_MATE:  badge = badge_lnx;     break;   // the Linux Super mark
             case POLY_OS_ANDROID:     badge = badge_android; break;
             default:                  badge = badge_other;   break;
         }

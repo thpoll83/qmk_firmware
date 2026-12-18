@@ -288,21 +288,57 @@ def bitmap_len(body):
     return len(re.findall(r"0x[0-9A-Fa-f]{2}\b", body))
 
 
+def _replace_in_place(src, array_re, begin, end, lines):
+    """Replace the generated block inside one array where it stands, or append it at the
+    end of the array on the first run. Returns (src, text before the block, text after)."""
+    m = re.search(array_re, src, re.S)
+    body = m.group(2)
+    block = begin + "\n" + "\n".join(lines) + "\n" + end
+    if begin in body:
+        a = body.index(begin)
+        b = body.index(end, a) + len(end)
+        before, after = body[:a], body[b:]
+        new_body = before + block + after
+    else:
+        before, after = body, ""
+        new_body = body + "\n" + block
+    return src[:m.start(2)] + new_body + src[m.end(2):], before, after
+
+
+BMP_RE = r"(const uint8_t IconsBitmaps\[\] PROGMEM = \{)(.*?)(\n\};)"
+GLY_RE = r"(const GFXglyph IconsGlyphs\[\] PROGMEM = \{)(.*?)(\n\};)"
+
+
 def render_icons(src):
-    src = strip_block(src, BEGIN_BMP, END_BMP)
-    src = strip_block(src, BEGIN_GLY, END_GLY)
-    m = re.search(r"(const uint8_t IconsBitmaps\[\] PROGMEM = \{)(.*?)(\n\};)", src, re.S)
-    start = bitmap_len(m.group(2))
-    # The font's `last` already counts our block on a re-run, so count the glyph records
-    # left after stripping it instead: the table is contiguous from `first`.
+    # The block keeps its place in both arrays: glyphs added to IconsFont after it (the
+    # OS logos from U+10004A) keep their codepoints and bitmap offsets. So the block
+    # starts after the records and bytes BEFORE it, not after the whole font.
     first = int(re.search(r"\(GFXglyph \*\)IconsGlyphs, (0x[0-9A-Fa-f]+),", src).group(1), 16)
-    table = re.search(r"const GFXglyph IconsGlyphs\[\] PROGMEM = \{(.*?)\n\};", src, re.S).group(1)
-    base_last = first + len(re.findall(r"^\s*\{", table, re.M)) - 1
+    bmp_body = re.search(BMP_RE, src, re.S).group(2)
+    gly_body = re.search(GLY_RE, src, re.S).group(2)
+    bmp_before = bmp_body[:bmp_body.index(BEGIN_BMP)] if BEGIN_BMP in bmp_body else bmp_body
+    gly_before = gly_body[:gly_body.index(BEGIN_GLY)] if BEGIN_GLY in gly_body else gly_body
+    start = bitmap_len(bmp_before)
+    base_last = first + len(re.findall(r"^\s*\{", gly_before, re.M)) - 1
     bmp, gly, mac, last = build(start, base_last + 1)
-    src = src[:m.end(2)] + "\n" + BEGIN_BMP + "\n" + "\n".join(bmp) + "\n" + END_BMP + src[m.end(2):]
-    g = re.search(r"(const GFXglyph IconsGlyphs\[\] PROGMEM = \{)(.*?)(\n\};)", src, re.S)
-    src = src[:g.end(2)] + "\n" + BEGIN_GLY + "\n" + "\n".join(gly) + "\n" + END_GLY + src[g.end(2):]
-    src = re.sub(r"(\(GFXglyph \*\)IconsGlyphs, 0x[0-9A-Fa-f]+, )0x[0-9A-Fa-f]+", lambda mm: mm.group(1) + f"0x{last:06X}", src, count=1)
+    old_bytes = old_recs = None
+    if BEGIN_GLY in gly_body:
+        old_gly = gly_body[gly_body.index(BEGIN_GLY):gly_body.index(END_GLY)]
+        old_bmp = bmp_body[bmp_body.index(BEGIN_BMP):bmp_body.index(END_BMP)]
+        old_recs = len(re.findall(r"^\s*\{", old_gly, re.M))
+        old_bytes = bitmap_len(old_bmp)
+    src, _, bmp_after = _replace_in_place(src, BMP_RE, BEGIN_BMP, END_BMP, bmp)
+    src, _, gly_after = _replace_in_place(src, GLY_RE, BEGIN_GLY, END_GLY, gly)
+    if re.search(r"^\s*\{", gly_after, re.M):
+        # Glyphs follow the block: their offsets and codepoints are only right while the
+        # block keeps its size.
+        new_bytes = bitmap_len("\n".join(bmp))
+        if (old_recs, old_bytes) != (len(gly), new_bytes):
+            raise SystemExit(f"the MIDI block changes size ({old_recs} -> {len(gly)} glyphs, {old_bytes} -> "
+                             f"{new_bytes} bytes) and other IconsFont glyphs follow it: move those "
+                             "glyphs' codepoints and bitmap offsets too")
+    else:
+        src = re.sub(r"(\(GFXglyph \*\)IconsGlyphs, 0x[0-9A-Fa-f]+, )0x[0-9A-Fa-f]+", lambda mm: mm.group(1) + f"0x{last:06X}", src, count=1)
     return src, mac, base_last
 
 

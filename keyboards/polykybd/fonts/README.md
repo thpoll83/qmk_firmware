@@ -397,3 +397,24 @@ skill handles a reship; it needs no `fontconvert`.
 ## Subfolders
 
 - [`generated/`](generated/): the generated font headers; regenerate them, never edit them.
+
+## Third-party logos in `gfx_icons.h`
+
+The OS key shows a desktop's logo where its license allows a redrawn 1-bit icon. Each
+icon names its source in its bitmap comment. Each one is drawn on the 1-bit pixel grid
+(one stroke width in whole pixels, edges on pixel boundaries), not scaled down from a large
+render: `polykybd-claude/docs/display-artwork.md`.
+
+| Glyph | Source | License |
+|---|---|---|
+| `ICON_OS_GNOME` (U+10001D) | the foot of Adwaita's `start-here-symbolic.svg`, at 23x28 | LGPL-3 or CC BY-SA 3.0 (adwaita-icon-theme `COPYING`, credit: GNOME Project). The foot is a registered trademark of the GNOME Foundation |
+| `ICON_OS_XFCE` (U+10004A) | the X and the mouse of the official Xfce logo SVG, recombined at 48x40 | LGPL ("Copying of the Xfce logo is subject to the LGPL", xfce.org/download, Artwork) |
+| `ICON_OS_CINNAMON` (U+10004B) | the Cinnamon logo, `cinnamon-symbolic.svg`, at 34x34 | LGPL-2.1 or later (Wikimedia Commons, File:Cinnamon-logo.svg) |
+| `ICON_OS_MATE` (U+10004C) | the MATE symbol, `start-here-symbolic.svg` of mate-icon-theme, at 28x28 | public domain (Wikimedia Commons, File:Mate-logo.svg); the MATE website is CC BY-SA 3.0 |
+| `ICON_OS_COSMIC` (U+10004D) | the COSMIC™ logo in one color, at 71x9 (the orange bar is white, the ™ is left out) | System76 gave written permission for this monochrome version (December 2026). The other rules of the [COSMIC trademark policy](https://github.com/pop-os/cosmic-epoch/blob/master/TRADEMARK.md) still apply |
+
+A logo is a trademark as well: the icon only says which desktop the computer runs, and
+must not suggest that the desktop project endorses PolyKybd. PolyKybd is not affiliated
+with, or endorsed by, the GNOME Foundation, System76 or the other desktop projects.
+COSMIC™ is a trademark of System76. Do not change `ICON_OS_COSMIC` beyond the version
+System76 approved: a new drawing needs their permission again.

@@ -497,7 +497,11 @@ _Static_assert(IME_MOD_LALT  == MOD_BIT(KC_LALT),   "IME_MOD_LALT");
 _Static_assert((int)IME_OS_WINDOWS == (int)POLY_OS_WINDOWS && (int)IME_OS_MACOS == (int)POLY_OS_MACOS &&
                (int)IME_OS_LINUX == (int)POLY_OS_LINUX && (int)IME_OS_ANDROID == (int)POLY_OS_ANDROID &&
                (int)IME_OS_LINUX_GNOME == (int)POLY_OS_LINUX_GNOME &&
-               (int)IME_OS_LINUX_KDE == (int)POLY_OS_LINUX_KDE,
+               (int)IME_OS_LINUX_KDE == (int)POLY_OS_LINUX_KDE &&
+               (int)IME_OS_LINUX_XFCE == (int)POLY_OS_LINUX_XFCE &&
+               (int)IME_OS_LINUX_CINNAMON == (int)POLY_OS_LINUX_CINNAMON &&
+               (int)IME_OS_LINUX_COSMIC == (int)POLY_OS_LINUX_COSMIC &&
+               (int)IME_OS_LINUX_MATE == (int)POLY_OS_LINUX_MATE,
                "enum ime_os must equal enum poly_os");
 
 // Held KC_IME strokes, per key position (base/ime_held_slots.h).

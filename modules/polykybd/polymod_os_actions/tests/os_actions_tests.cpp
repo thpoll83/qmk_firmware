@@ -176,9 +176,16 @@ TEST_F(OsActionsTest, GnomeAndKdeFoldToTheLinuxColumn) {
     EXPECT_EQ(POLY_OS_LINUX, poly_os_action_column(POLY_OS_LINUX_KDE));
 }
 
+TEST_F(OsActionsTest, TheProtocol45DesktopsFoldToTheLinuxColumn) {
+    EXPECT_EQ(POLY_OS_LINUX, poly_os_action_column(POLY_OS_LINUX_XFCE));
+    EXPECT_EQ(POLY_OS_LINUX, poly_os_action_column(POLY_OS_LINUX_CINNAMON));
+    EXPECT_EQ(POLY_OS_LINUX, poly_os_action_column(POLY_OS_LINUX_COSMIC));
+    EXPECT_EQ(POLY_OS_LINUX, poly_os_action_column(POLY_OS_LINUX_MATE));
+}
+
 TEST_F(OsActionsTest, EveryOtherOsValuePassesThroughTheFoldUnchanged) {
     for (uint8_t os = 0; os < POLY_OS_COUNT; os++) {
-        if (os == POLY_OS_LINUX_GNOME || os == POLY_OS_LINUX_KDE) continue;
+        if (os != POLY_OS_LINUX && poly_os_is_linux(os)) continue; // a desktop: folds to Linux
         EXPECT_EQ(os, poly_os_action_column(os));
     }
 }

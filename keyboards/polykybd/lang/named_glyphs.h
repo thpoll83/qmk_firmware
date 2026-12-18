@@ -3029,6 +3029,10 @@
 // for the host-detected Linux desktops (POLY_OS_LINUX_GNOME/KDE).
 #define ICON_OS_GNOME               	U"\x10001D"
 #define ICON_OS_KDE                 	U"\x10001E"
+#define ICON_OS_XFCE                	U"\x10004A"   // 48x40, the X with the mouse (protocol 45)
+#define ICON_OS_CINNAMON            	U"\x10004B"   // 34x34 (protocol 45)
+#define ICON_OS_MATE                	U"\x10004C"   // 28x28 (protocol 45)
+#define ICON_OS_COSMIC              	U"\x10004D"   // 71x9 (protocol 45)
 // ---- Hint display-list building blocks --------------------------------------
 // A shortcut-hint string is a mini display list interpreted by
 // kdisp_write_gfx_text_cy() (lib/drivers/disp_array.c). These macros name the control
@@ -3231,7 +3235,7 @@
 #define MTB_GUI_WINDOWS_RB  U"\x54\x1A"   // (84,26) ICON_OS_WINDOWS
 #define MTB_GUI_MACOS_RB  U"\x54\x1A"   // (84,26) TECHNICAL_COMMAND
 #define MTB_GUI_LINUX_RB  U"\x55\x15"   // (85,21) ICON_OS_LINUX
-#define MTB_GUI_GNOME_RB  U"\x56\x19"   // (86,25) ICON_OS_GNOME
+#define MTB_GUI_GNOME_RB  U"\x56\x1A"   // (86,26) ICON_OS_GNOME
 #define MTB_GUI_KDE_RB  U"\x53\x19"   // (83,25) ICON_OS_KDE
 #define MTB_GUI_ANDROID_RB  U"\x4E\x1C"   // (78,28) ICON_OS_ANDROID
 #define MTB_GUI_OTHER_RB  U"\x4E\x14"   // (78,20) DINGBAT_BLACK_DIA_X

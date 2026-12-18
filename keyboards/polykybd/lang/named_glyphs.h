@@ -3065,6 +3065,9 @@
 #define HINT_SMALL       U"\x10"      // draw the REST of the string half-scale (text, advances)
 #define HINT_HELD        U"\x19"      // first in a Shift/AltGr LUT cell: no preview at rest, the
                                     //   legend only while the modifier is held (render_key.c)
+#define HINT_TOP         U"\x1A"      // first in a LUT cell, or right after HINT_HELD: a legend too
+                                    //   tall for the keycap keeps its top and clips at the bottom
+                                    //   (legend_plan_clamp_keep_top); without it the top clips
 #define HINT_MID         U"\x16"      // draw the REST of the string from the standalone 19px UI face
 #define HINT_BASE        U"\x17"      // ...and back to the full-size caller pool: the one op that
                                     //   UNDOES HINT_SMALL / HINT_MID. Both latch for the rest of

@@ -42,6 +42,13 @@ Developers run these by hand, mostly while adding languages (the
   the Gujarati and Gurmukhi blocks, drops codepoints the target block does not have,
   and applies the Punjabi CLDR Windows overrides. Imports `_gen_tier1_cols.py` for
   the sheet helpers; writes `/tmp/indic_cols.json` and `/tmp/indic_named.json`.
+- `gen_altgr_levels.py`: writes `lang/altgr_levels.yaml`, what AltGr and Shift+AltGr
+  type on each key per OS, for every key with a Shift+AltGr character. The keycap
+  tuner (`PolyKybdHost/tools/gen_keycap_tuner.py`) offers these two characters as the
+  AltGr legend choice; the firmware does not read the file. Sources: CLDR release-42
+  Windows XML (`--cldr`), xkb through libxkbcommon with the layout the host picks
+  (`--host`), and `dump_macos_layout.py` JSON files (`--mac-dump`). Runs on Linux; an
+  OS whose source is not given is left out.
 - `_gen_region_tables.py`: prints the `REGION_OFFSET` / `REGION_LANGS` C block for
   `keys_com/lang_layer.c`, from the `key_lut` language order and the host's
   `lang_regions.py`. Paste the output into `lang_layer.c`.

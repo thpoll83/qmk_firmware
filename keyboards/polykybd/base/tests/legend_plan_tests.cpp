@@ -329,6 +329,34 @@ TEST(LegendPlanIdleTravel, FullWidthGlyphSplitsItsBorrowingAcrossBothSides) {
     EXPECT_EQ(t.xhi - t.xlo, kOver);
 }
 
+// An over-size box (43 px tall, rows 0..39 visible): the default clamp keeps the
+// bottom (the top is off-panel), the keep-top clamp keeps the top.
+TEST(LegendPlanClampTest, OverSizeBoxKeepsBottomByDefaultAndTopOnRequest) {
+    FakeFonts f = latin_world();
+    legend_plan_env_t env = env_for(&f);
+    int8_t x = 40, y = 30;
+    legend_plan_clamp(&env, &x, &y, 0, 9, -42, 0);
+    EXPECT_EQ(y, kWinY1);                 // bottom row on the last visible row
+    EXPECT_LT(y - 42, 0);                 // ...so the top is off-panel
+    x = 40; y = 30;
+    legend_plan_clamp_keep_top(&env, &x, &y, 0, 9, -42, 0);
+    EXPECT_EQ(y - 42, 0);                 // top row on row 0
+    EXPECT_GT(y, kWinY1);                 // ...so the bottom is off-panel
+}
+
+// A box that fits is placed the same way by both clamps.
+TEST(LegendPlanClampTest, KeepTopMovesAFittingBoxLikeTheDefault) {
+    FakeFonts f = latin_world();
+    legend_plan_env_t env = env_for(&f);
+    for (int8_t y0 : {static_cast<int8_t>(-5), static_cast<int8_t>(10), static_cast<int8_t>(60)}) {
+        int8_t x1 = 120, y1 = y0, x2 = 120, y2 = y0;
+        legend_plan_clamp(&env, &x1, &y1, 0, 9, -20, 2);
+        legend_plan_clamp_keep_top(&env, &x2, &y2, 0, 9, -20, 2);
+        EXPECT_EQ(x1, x2);
+        EXPECT_EQ(y1, y2);
+    }
+}
+
 TEST(LegendPlanIdleTravel, OverSizeLegendIsLeftWhereTheClampPutIt) {
     FakeFonts f;
     auto      env = env_for(&f);

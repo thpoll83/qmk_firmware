@@ -36,13 +36,22 @@ characters on Windows, macOS and Linux, so one set cannot be right everywhere.
   (ọ Ọ, ụ Ụ, ṅ Ṅ) for the Igbo and Yoruba overrides. `shift_preview_redundant` is built from `key_lut` and does not know the
   override.
 - A key whose base legend is empty (`"base": ""`, or no base in the column and no
-  `base` entry) is drawn from en-US, all four legends of it.
+  `base` entry) takes its base, Shift and Caps legends from en-US. Its AltGr legend
+  is still the key's own AltGr cell (an `altgr` entry here included); only a key
+  with no AltGr cell takes en-US's (`translate_keycode_only_altgr()`).
 - cog fails on an unknown language, OS, keycode or cell name, and on a value that looks
   like a glyph name but is not in `named_glyphs.h`. It also fails on a
   `shift` or `caps` entry for a key whose `key_lut` base cell is empty, without a `base`
   entry: `translate_keycode()` takes such a key from en-US and would never read it.
 - `dev/tools/check_glyph_coverage.py` checks the override glyphs too.
-- Preview: `PolyKybdHost/tools/oled_preview.py` does not read the table yet.
+- Preview: `PolyKybdHost/tools/oled_preview.py` does not read the table yet. The
+  keycap tuner (`PolyKybdHost/tools/gen_keycap_tuner.py`) does: its Linux and macOS
+  views draw the overrides.
+- A key has one AltGr legend, and many layouts type a second character with
+  Shift+AltGr. `lang/altgr_levels.yaml` lists both characters per OS
+  (`lang/scripts/gen_altgr_levels.py`). The keycap tuner offers them as a choice per
+  key and OS: one of them, or both side by side. For Linux and macOS its export sets
+  the key's `altgr` entry here.
 
 ## Current entries
 

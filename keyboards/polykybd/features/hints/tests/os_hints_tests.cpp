@@ -145,7 +145,7 @@ const DeChord kMate[] = {
     {KC_F5, A, ICON_HINT_RESTORE}, {KC_F9, A, ICON_HINT_MINIMIZE}, {KC_F10, A, ICON_HINT_MAXIMIZE},
     {KC_PSCR, A, ICON_HINT_SCREENSHOT_WINDOW}, {KC_PSCR, S, ICON_HINT_SNIP},
     {KC_LEFT, C | A, ICON_HINT_DESKTOP_PREV}, {KC_RIGHT, C | A, ICON_HINT_DESKTOP_NEXT},
-    {KC_D, C | A, ICON_HINT_SHOW_DESKTOP}, {KC_L, C | A, ICON_HINT_LOCK}, {KC_DEL, C | A, ICON_HINT_LOG_OUT},
+    {KC_D, C | A, ICON_HINT_SHOW_DESKTOP}, {KC_L, C | A, ICON_HINT_LOCK},
     {KC_S, G | A, ICON_HINT_NARRATOR},
 };
 #undef G
@@ -766,6 +766,11 @@ TEST(OsHints, Protocol45DesktopsFollowTheirOwnDefaults) {
     EXPECT_TRUE(is(os_hint_for_keycode(KC_D, gui, POLY_OS_LINUX_XFCE), ICON_HINT_SHOW_DESKTOP));
     EXPECT_TRUE(is(os_hint_for_keycode(KC_D, ctl_alt, POLY_OS_LINUX_MATE), ICON_HINT_SHOW_DESKTOP));
     EXPECT_EQ(os_hint_for_keycode(KC_D, gui, POLY_OS_LINUX_COSMIC), nullptr);
+    // Ctrl+Alt+Del logs out on Xfce and Cinnamon. On MATE it opens the shut-down
+    // dialog (media-keys "power"), and no shut-down icon exists, so it shows no log-out.
+    EXPECT_TRUE(is(os_hint_for_keycode(KC_DEL, ctl_alt, POLY_OS_LINUX_XFCE), ICON_HINT_LOG_OUT));
+    EXPECT_TRUE(is(os_hint_for_keycode(KC_DEL, ctl_alt, POLY_OS_LINUX_CINNAMON), ICON_HINT_LOG_OUT));
+    EXPECT_FALSE(is(os_hint_for_keycode(KC_DEL, ctl_alt, POLY_OS_LINUX_MATE), ICON_HINT_LOG_OUT));
     // The shared Alt rules still apply to all four.
     for (uint8_t os = POLY_OS_LINUX_XFCE; os <= POLY_OS_LINUX_MATE; ++os) {
         EXPECT_TRUE(is(os_hint_for_keycode(KC_TAB, MOD_LALT, os), ICON_HINT_APP_SWITCH)) << int(os);

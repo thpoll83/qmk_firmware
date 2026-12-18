@@ -185,7 +185,8 @@ static const uint32_t* de_hint(uint8_t os, uint8_t mods_now, uint16_t keycode) {
                 case KC_RIGHT: return ICON_HINT_DESKTOP_NEXT;   // switch-to-workspace-right
                 case KC_D:     return ICON_HINT_SHOW_DESKTOP;   // show-desktop
                 case KC_L:     return ICON_HINT_LOCK;           // media-keys screensaver
-                case KC_DEL:   return ICON_HINT_LOG_OUT;        // media-keys power
+                // Ctrl+Alt+Del is media-keys "power": the shut-down dialog, not log out.
+                // No shut-down hint icon exists, so the chord shows none.
                 default: break;
             }
         } else if (mods_now == SFT && keycode == KC_PSCR) {

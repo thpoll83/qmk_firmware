@@ -80,7 +80,8 @@ settle any of them.
 The chords are Plasma's defaults as KDE's sources define them (KWin's
 `useractions.cpp`, `virtualdesktops.cpp` and its overview and zoom effects, Klipper,
 the Spectacle and app `.desktop` shortcuts). Meta+Up/Down showed maximize/minimize on
-KDE until then; KWin tiles there, and maximizes on Meta+PgUp/PgDown.
+KDE until then; KWin tiles there. It maximizes on Meta+PgUp and minimizes on
+Meta+PgDown.
 
 | Icon | Chord | What it is | Why |
 |---|---|---|---|

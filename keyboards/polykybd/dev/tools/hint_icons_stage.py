@@ -630,7 +630,148 @@ def _(I):
     I.oct(16.5, 20.5, 4, c=0); I.oct(16.5, 20.5, 2)
 
 
+# ===================== host only: tiling window managers =====================
+# Not in the font. Each stands for ONE action, never shared with another. The host draws these as overlay images on the key bindings of
+# Sway, i3, Hyprland and niri (PolyKybdHost scripts/gen_wm_hint_icons.py writes them
+# to polyhost/res/wm_hint_icons.json). The same family, so they sit beside the hints.
+HOST_ICONS = {}
+
+
+def host_icon(name):
+    def deco(fn):
+        HOST_ICONS[name] = fn
+        return fn
+    return deco
+
+
+@host_icon("terminal")       # a shell opens: the console window is the actor, its prompt cut out
+def _(I):
+    I.solid(0, 1, 33, 32, ch=2)
+    I.F(2, 6, 31, 7, 0)
+    I.d.polygon([(6, 12), (10, 12), (16, 18), (10, 24), (6, 24), (12, 18)], fill=0)
+    I.F(17, 23, 27, 26, 0)
+
+
+# Two tiles side by side (l, r) or stacked (u, d). Per direction: the tiles, the one the
+# wedge sits in (source), the one it points to (target), the wedge tip and its shaft.
+_SIDE = {"a": (0, 3, 15, 30), "b": (18, 3, 33, 30)}
+_STACK = {"a": (0, 0, 33, 15), "b": (0, 18, 33, 33)}
+_ARROWS = {
+    "l": (_SIDE, "b", "a", (21, 16.5), (25, 15, 29, 18)),
+    "r": (_SIDE, "a", "b", (12, 16.5), (4, 15, 8, 18)),
+    "u": (_STACK, "b", "a", (16.5, 21), (15, 25, 18, 29)),
+    "d": (_STACK, "a", "b", (16.5, 12), (15, 4, 18, 8)),
+}
+
+
+def _tile_pair(I, d, moved):
+    tiles, src, dst, (tx, ty), shaft = _ARROWS[d]
+    I.thin(*tiles[src], ch=2)
+    I.wedge(tx, ty, d, s=4); I.F(*shaft)
+    x0, y0, x1, y1 = tiles[dst]
+    if moved:
+        I.solid(x0, y0, x1, y1, ch=2)                        # actor: the window, moved there
+    else:
+        I.thin(x0, y0, x1, y1, ch=2)
+        I.oct((x0 + x1) / 2, (y0 + y1) / 2, 4)               # actor: where the focus lands
+
+
+for _d in "lrud":            # focus_l .. focus_d, move_l .. move_d
+    HOST_ICONS["focus_" + _d] = (lambda d: lambda I: _tile_pair(I, d, False))(_d)
+    HOST_ICONS["move_" + _d] = (lambda d: lambda I: _tile_pair(I, d, True))(_d)
+
+
+@host_icon("to_workspace")   # the window goes to another desktop: grid_view's tiles, the "r" corner
+def _(I):
+    for i, x in enumerate((0, 12, 24)):
+        for j, y in enumerate((5, 19)):
+            if j == 0 or i == 0:                             # the corner takes the place of two
+                I.thin(x, y, x + 9, y + 9, ch=1)
+    I.corner("r")
+
+
+@host_icon("floating")       # the window leaves the tiling: solid above the outlined tiles
+def _(I):
+    I.thin(0, 21, 15, 33, ch=2); I.thin(18, 21, 33, 33, ch=2)
+    I.solid(5, 0, 28, 18, ch=2)
+    I.F(7, 5, 26, 6, 0)
+
+
+@host_icon("split_h")        # the next window opens beside: the divider is the actor
+def _(I):
+    I.thin(0, 3, 33, 30); I.F(15, 3, 18, 30)
+
+
+@host_icon("split_v")        # the next window opens below
+def _(I):
+    I.thin(0, 0, 33, 33); I.F(0, 15, 33, 18)
+
+
+@host_icon("layout_tabbed")  # layout tabbed: three tabs at the top, the front one solid
+def _(I):
+    I.thin(0, 1, 33, 32)
+    I.F(5, 6, 12, 12)
+    for x0 in (15, 23):                          # the other tabs: content, 2 px
+        I.F(x0, 6, x0 + 6, 12); I.F(x0 + 2, 8, x0 + 4, 10, 0)
+
+
+@host_icon("layout_stacked")  # layout stacking: three title bars stacked, the front one solid
+def _(I):
+    I.thin(0, 1, 33, 32)
+    I.F(5, 6, 28, 10)
+    for y0 in (13, 20):                          # the other title bars: content, 2 px
+        I.F(5, y0, 28, y0 + 4); I.F(7, y0 + 2, 26, y0 + 2, 0)
+
+
+@host_icon("layout_toggle")  # layout toggle split: the split frame with the cycle corner
+def _(I):
+    I.thin(0, 3, 33, 30); I.F(15, 3, 18, 30)
+    I.corner("ref")
+
+
+@host_icon("scratchpad")     # scratchpad show: the hidden window, a dashed stage around it
+def _(I):
+    I.dash_box(0, 1, 33, 32)
+    I.solid(7, 8, 26, 25, ch=2)
+    I.F(9, 12, 24, 13, 0)
+
+
+@host_icon("to_scratchpad")  # move scratchpad: the window goes into the dashed stage, "+" corner
+def _(I):
+    I.dash_box(0, 1, 33, 32)
+    I.solid(5, 6, 20, 19, ch=2)
+    I.F(7, 10, 18, 11, 0)
+    I.corner("+")
+
+
+@host_icon("workspace")      # workspace N: the screen showing one desktop, filled
+def _(I):
+    I.screen()
+    I.solid(6, 6, 27, 17, ch=1)
+
+
+@host_icon("reload")         # reload the window manager's config: the sheet with the cycle corner
+def _(I):
+    I.sheet(2, 0, 26, 33)
+    I.F(6, 10, 18, 11); I.F(6, 15, 18, 16)
+    I.corner("ref")
+
+
+@host_icon("launcher")       # app launcher: the search field solid, the list below it 2 px
+def _(I):
+    I.thin(0, 1, 33, 32)
+    I.solid(5, 6, 28, 12, ch=1)
+    I.F(5, 17, 24, 18); I.F(5, 22, 20, 23); I.F(5, 27, 24, 28)
+
+
+@host_icon("resize")         # resize mode: the window with the wedge on each side
+def _(I):
+    I.thin(9, 4, 24, 29)
+    I.wedge(0, 16.5, "l", s=6); I.F(6, 15, 8, 18)
+    I.wedge(33, 16.5, "r", s=6); I.F(25, 15, 27, 18)
+
+
 def render(name):
     I = Icon()
-    ICONS[name](I)
+    (ICONS.get(name) or HOST_ICONS[name])(I)
     return I.im

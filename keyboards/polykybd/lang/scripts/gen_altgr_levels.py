@@ -417,10 +417,10 @@ def main():
 
     # A source given on the command line must exist: a mistyped path would otherwise
     # write a file without that OS and look like success.
-    if a.cldr and not os.path.isdir(os.path.join(a.cldr, "windows")):
-        sys.exit(f"--cldr: {a.cldr} has no windows/ directory")
-    if a.mac_dump and not os.path.isdir(a.mac_dump):
-        sys.exit(f"--mac-dump: {a.mac_dump} is not a directory")
+    if a.cldr is not None and not os.path.isdir(os.path.join(a.cldr, "windows")):
+        sys.exit(f"--cldr: {a.cldr!r} has no windows/ directory")
+    if a.mac_dump is not None and not os.path.isdir(a.mac_dump):
+        sys.exit(f"--mac-dump: {a.mac_dump!r} is not a directory")
     os.makedirs(a.exemplars, exist_ok=True)
     xkb = pick = None
     host = os.path.abspath(a.host)

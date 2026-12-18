@@ -166,6 +166,7 @@ TEST_F(FontBboxTest, CellMarkersHaveNoExtent) {
     EXPECT_EQ(measure({0x19, 'a'}), measure({'a'}));
     EXPECT_EQ(measure({0x1A, 'a'}), measure({'a'}));
     EXPECT_EQ(measure({0x19, 0x1A, 'a'}), measure({'a'}));
+    EXPECT_EQ(measure_abs({0x19, 'a'}, 10, 20), measure_abs({'a'}, 10, 20));
     EXPECT_EQ(measure_abs({0x1A, 'a'}, 10, 20), measure_abs({'a'}, 10, 20));
 }
 

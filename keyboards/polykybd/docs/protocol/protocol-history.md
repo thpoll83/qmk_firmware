@@ -723,16 +723,43 @@ reading before you change either one.
     id, so older firmware can accept a v5 bundle it finds at another slot's address (for
     example the flags pack at the old emoji start) and report its version for that slot.
     After a downgrade run `polyctl fontpack sync --force`, which flashes every bundle.
+  **v44** makes the **display turn-off time a setting** and adds **"turn off now"**.
+  Both reuse unused values of existing bytes instead of new commands.
+  - Cmd `40` (idle timeout) takes `0x80 + preset` to set the turn-off and `0xFE` to read
+    it (`base/turn_off.h`, enum `poly_turn_off`: 0 = 5 min, 1 = 10 min, 2 = 20 min,
+    the default, 3 = 30 min, 4 = 60 min). The reply has the idle-timeout shape:
+    `data[3]` the preset, `data[4..5]` its seconds, little-endian. A preset past 4 is
+    NACKed. Firmware from v18 to v43 NACKs both ranges, because it accepts only 0..5
+    and `0xFF` there. Every cmd 40 reply, idle timeout included, echoes the request
+    byte in `data[6]` (older firmware leaves 0 there), so the host can tell a late
+    idle-timeout reply from a turn-off reply.
+  - The compile-time `TURN_OFF_TIME` (20 min) is gone. The deadline is
+    `get_turn_off_deadline_ms()`: the preset, but at least 1 s after the idle fade ends,
+    so idle 5 min with turn-off 5 min goes dark at 5 min 11 s. The banner's `turn_off=`
+    prints that deadline and the preset.
+  - The preset is stored biased by one in `poly_eeconf_t.turn_off` (user offset 167)
+    with the marker `tail3_fmt` (offset 168, `TAIL3_FMT_OK` 0xD4). The block grows from
+    167 to 169 bytes; the datablock version stays 159. Only the master uses the value,
+    and each half stores its own, as with the tap terms.
+  - Cmd `15` value `2` turns the displays off now, the same end state as the turn-off
+    deadline (`poly_suspend()`, idle tracking off, the activity timestamp past the
+    deadline so a dead-key wake stays a wake), and prints `Turning off (host).`. A
+    key press or cmd `15` value `0` wakes the board. It is NACKed while an
+    ACCEPT/REJECT prompt is up or a real DOOM game runs. Firmware before v44 reads any
+    non-zero value as "start idle", so value 2 starts the idle fade there; the host
+    sends it only to v44. The host uses it on macOS when the computer is awake with
+    its display asleep (a DarkWake resumes USB, and the resume lights the keycaps).
 
-  **v44** adds four host-detected Linux desktops to cmd `29`: `POLY_OS_LINUX_XFCE` (8),
+  **v45** adds four host-detected Linux desktops to cmd `29`: `POLY_OS_LINUX_XFCE` (8),
   `_CINNAMON` (9), `_COSMIC` (10) and `_MATE` (11), from `$XDG_CURRENT_DESKTOP`. Each has
   its own shortcut hints (`de_hint()` in `features/hints/os_hints.c`), taken from the
   desktop's default bindings; the generic Linux Super rules do not apply to them.
   Otherwise they behave as Linux: the OS action keys send the Linux chords, the
-  language legends use the Linux column, and the OS key shows the penguin with
-  Xfc/Cin/Cos/Mat. Like GNOME and KDE they are auto-only (no pin key).
+  language legends use the Linux column. The OS key shows the desktop's own logo
+  (`ICON_OS_XFCE`, `_CINNAMON`, `_COSMIC`, `_MATE`). Like GNOME and KDE they are
+  auto-only (no pin key).
   - Compatibility: older firmware NACKs an OS value of 8 or more, so the host sends these
-    only from v44 and plain Linux before.
+    only from v45 and plain Linux before.
 
 ## HID protocol (host → firmware)
 - 64-byte raw HID reports; byte 0 = Report ID, byte 1 = Command ID, byte 2+ = payload

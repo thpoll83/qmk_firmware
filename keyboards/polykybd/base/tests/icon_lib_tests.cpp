@@ -55,7 +55,7 @@ std::vector<uint8_t> build(const std::vector<Icon>& icons, size_t per_record = 1
     for (size_t r = 0; r < n_rec; ++r) {
         size_t lo = r * per_record, hi = std::min(icons.size(), lo + per_record);
         while (out.size() % 4) out.push_back(0);
-        recs[r].glyph_off = (uint32_t)out.size();
+        recs[r].glyph_addr = (uint32_t)out.size();
         std::vector<uint8_t> bitmap;
         std::vector<GFXglyph> glyphs;
         for (size_t i = lo; i < hi; ++i) {
@@ -71,7 +71,7 @@ std::vector<uint8_t> build(const std::vector<Icon>& icons, size_t per_record = 1
         }
         const uint8_t* gp = reinterpret_cast<const uint8_t*>(glyphs.data());
         out.insert(out.end(), gp, gp + glyphs.size() * sizeof(GFXglyph));
-        recs[r].bitmap_off = (uint32_t)out.size();
+        recs[r].bitmap_addr = (uint32_t)out.size();
         out.insert(out.end(), bitmap.begin(), bitmap.end());
         recs[r].first = (uint32_t)lo;
         recs[r].last  = (uint32_t)hi - 1;
@@ -277,9 +277,9 @@ TEST_F(IconLibTest, BlitRefusesABitmapPastTheEnd) {
     fontpack_font_t r;
     memcpy(&r, &b[32], sizeof(r));
     GFXglyph g;
-    memcpy(&g, &b[r.glyph_off], sizeof(g));
+    memcpy(&g, &b[r.glyph_addr], sizeof(g));
     g.bitmapOffset = 0xFFF0;
-    memcpy(&b[r.glyph_off], &g, sizeof(g));
+    memcpy(&b[r.glyph_addr], &g, sizeof(g));
     reseal(b);
     ASSERT_TRUE(iconlib_load_at(b.data(), 0, nullptr));
     uint8_t frame[360];

@@ -32,8 +32,8 @@ the template.
 All codes are ISO 639-1 / 3166-1, so the frozen iso_lang_country.py table does not
 change.
 
-Outputs: /tmp/tier1_cols.json (for _patch_xlsx.py),
-         /tmp/tier1_named.json (for _patch_named_glyphs.py)
+Outputs: /tmp/tier1_cols.json (for lut_edit.py add-layouts),
+         /tmp/tier1_named.json (for lut_edit.py add-glyphs)
 """
 import json
 import os
@@ -42,11 +42,11 @@ import sys
 import unicodedata
 import xml.etree.ElementTree as ET
 
-from openpyxl import load_workbook
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+import lang_table  # lang/lut/*.yaml, read like the old lang_lut.xlsx  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 LANG_DIR = os.path.dirname(HERE)
-XLSX = os.path.join(LANG_DIR, "lang_lut.xlsx")
 NAMED_H = os.path.join(LANG_DIR, "named_glyphs.h")
 LAYOUTS = os.path.join(LANG_DIR, "layouts")
 
@@ -186,7 +186,7 @@ def quad_for(b, s, a, c=_NO_CAPS):
 
 
 # ── sheet ────────────────────────────────────────────────────────────────────
-wb = load_workbook(XLSX, data_only=True, read_only=True)
+wb = lang_table.load_workbook()
 sh = wb["key_lut"]
 _rows = list(sh.iter_rows(min_row=1, max_row=LAST_ROW, values_only=True))
 LANGS = {}
@@ -362,7 +362,7 @@ ORDER = list(SPEC)
 if __name__ == "__main__":
     taken = [n for n in ORDER if n in LANGS]
     if taken:
-        sys.exit(f"already in the sheet: {taken} (start from the clean xlsx)")
+        sys.exit(f"already in the sheet: {taken} (start from the committed lang/lut/)")
     spec_json = {n: {str(r): v for r, v in SPEC[n].items()} for n in ORDER}
     json.dump(spec_json, open("/tmp/tier1_cols.json", "w"), indent=1,
               ensure_ascii=False)

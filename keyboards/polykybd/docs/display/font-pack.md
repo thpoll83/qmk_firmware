@@ -50,6 +50,19 @@ flashes all stale bundles, `flash <id>` force-flashes one).
   global priority order, reproducing the old single-pack `g_all_fonts` exactly. The build emits per-bundle `.plyf` + `fontpack_bundles.manifest.json`
   (ABI contract) + `fontpack_layout.h` (the X-macro slot table firmware **and** host
   share) via `generate_fonts.py --emit-bundles DIR` / `--bundle-version ID=N`.
+  - **ABI 3: each bundle is built for its slot address.** The
+    header's `load_addr` is `0x10000000 + FW_RESOURCE_OFFSET + slot offset`, and the
+    two references in every 20-byte font record are absolute addresses there. On the
+    RP2040 the record then has the byte layout of a `GFXfont` (static asserts in
+    `base/fontpack.c`), so `g_all_fonts` points at the records in flash and the
+    loader keeps no `GFXfont` copies in RAM (5,376 B more heap than ABI 2). The
+    loader rejects a bundle whose `load_addr` is not the address it is read from.
+    A 64-bit host build (unit tests, fuzzer) still builds `GFXfont` copies, because
+    its pointers are 8 bytes. The PlyI icon library and the emoji dictionary share
+    the header and the ABI number but keep offsets (`load_addr` 0).
+    ⚠️ An ABI 2 bundle on an ABI 3 keyboard loads as absent (resident fonts only)
+    until a host with ABI 3 bundles re-flashes it; an ABI 3 host skips the flash
+    to an ABI 2 keyboard. Release the host first.
   - **Auto on connect:** the firmware reports every bundle's `content_version` in the
     `GET_ID` v6 block; the host (`fontpack_bundle.py` + `PolyCore._fontpack_autocheck_job`)
     flashes only the bundles the device is missing/behind on, each to its slot. The
@@ -208,25 +221,18 @@ flashes all stale bundles, `flash <id>` force-flashes one).
     (`shortcut_icons.py`, `status_screen.py`, `keycap_preview.py`, the preview tools)
     needs the same remap, along with a re-export of the keycap preview data.
   - **`python3 dev/tools/check_icon_slots.py` is the gate, and it is the only thing that
-    can answer "is this slot free?"** The named_glyphs sheet's own "Distance Helper"
-    column measures the sheet against *itself*, so a codepoint that holds a real glyph
-    but has no macro reads as free space. The script cross-checks `gfx_icons.h` against
+    can answer "is this slot free?"** The named_glyphs table only knows its own
+    entries, so a codepoint that holds a real glyph but has no macro reads as free
+    space there. The script cross-checks `gfx_icons.h` against
     `named_glyphs.h` in both directions (every glyph named, every macro pointing at a
     real glyph), checks the range stays inside plane-16 PUA, and exits 1 on any
     mismatch.
   - ⚠️ **A macro you want GONE cannot just be deleted — most of `named_glyphs.h`
       is COG-GENERATED** (the block from `/*[[[cog` to `//[[[end]]]`) from the
-      `named_glyphs` sheet of `lang/lang_lut.xlsx`, so a line removed from the header
-      comes back on the next `cog -r lang/named_glyphs.h`. Remove the ROW from the
-      sheet, and never by saving the workbook through openpyxl (that drops every
-      cached formula result the cog blocks read). The sheet's formulas are
-      row-relative (`HEX2DEC(Bn)`, `Cn-Cn-1`), so a deleted row renumbers every row
-      below it and rewrites their references. `ICON_BACKSPACE` (row 18, a dead alias of
-      `0x8B`) was removed that way by editing `xl/worksheets/sheet1.xml` in the zip
-      directly: 3884 shifted formulas checked, the one reference to the deleted row
-      re-pointed at the row above, the other two sheets unchanged, and
-      `cogapp --check lang_lut.c` clean. ⚠️ The cog loop stops at the first EMPTY row,
-      so blanking a row instead of deleting it silently truncates every glyph after it.
+      `named_glyphs` table, `lang/lut/named_glyphs.yaml`, so a line removed from the
+      header comes back on the next `cog -r lang/named_glyphs.h`. Remove the entry from
+      the table. ⚠️ The cog loop stops at the first EMPTY entry, so blanking an entry
+      instead of deleting it truncates every glyph after it.
   - **Removing a glyph from the MIDDLE of the range** (e.g. after migrating a hint
     to the pack): you can't delete it (the array must stay contiguous `first..last`).
     Turn its record into a **gap** `{off,0,0,0,0,0}` and drop its bitmap bytes, then

@@ -72,7 +72,7 @@ To check whether a font is in the image, look it up in the link map
 (`.build/<kb>.map`) or run `arm-none-eabi-nm` on the ELF. Do not grep the
 `#include`s, which list every header.
 
-## Font pack (external-flash, position-independent `PlyF`)
+## Font pack (external-flash `PlyF`)
 
 Most of the glyph data — emoji, symbols, CJK, Indic, Arabic, … (~400 KB, the
 bulk of the firmware image) — does **not** need to live in the firmware. It can
@@ -86,15 +86,21 @@ plus any UI-chrome fonts listed in `index.resident_fonts` (the NotoSansSymbols2
 Arrows font — Tab / Enter / Undo / Redo / nav arrow-stops — even though its
 `symbols` category is otherwise packed).
 
-The pack is **position-independent**: every internal reference is a byte offset
-from the pack base, so the same binary works from either A/B flash slot. The
+Each bundle is **built for its flash slot** (ABI 3): its font records hold
+absolute XIP addresses, so the firmware uses them as `GFXfont`s in flash and keeps
+no copies in RAM. A bundle flashed to another address is rejected. The
 on-flash format is defined once in [`base/fontpack.h`](../base/fontpack.h) (the C
 contract) and produced/validated by [`fontpack.py`](fontpack.py) (the build-side
 tool). It is built straight from the committed headers — no `fontconvert` or TTFs
 needed.
 
+The single pack below holds every pack font in one file, for size checks and the
+offline validator. It is built for no flash slot (`load_addr` 0), so the keyboard
+rejects it. What the keyboard loads are the per-slot bundles (`--emit-bundles`, or
+the `reship-fontpack-bundle` skill).
+
 ```bash
-# Build the binary pack + (re)write the committed manifest:
+# Build the single pack + (re)write the committed manifest:
 python3 generate_fonts.py --emit-pack /tmp/fontpack.bin --content-version 3
 # Or, standalone (no fontconvert), straight from the committed headers:
 python3 fontpack.py build --out /tmp/fontpack.bin --content-version 3
@@ -187,7 +193,7 @@ Fonts for the per-keycap OLEDs are generated using the `fontconvert` tool from t
   `PolyKybdHost/polyhost/res/fonts/noto-fonts.yaml` (its "Download Noto…" button in
   the font-pack extend dialog reads the same catalog) — keep both in sync (`cmp`).
 - `dev/scripts/create_fonts.sh` is now a thin deprecated wrapper that forwards to `generate_fonts.py`.
-- **`fonts/gen-lang-fonts.sh`** — generates `fonts/flag_fonts.h` for the language-selection layer (`_LL`): country flags from NotoColorEmoji, one per `LANG_*` at codepoint `0xE000 + enum index`, via fontconvert's `-F`; the country list is derived from `lang_lut.xlsx` automatically. (The `_Tiny_` lang-code label font moved to `fonts/gen-status-fonts.sh` — see "Standalone UI text fonts" below.) These are **not** in `fonts.yaml`/`ALL_FONTS` — like the status-OLED fonts they're used via dedicated single-font arrays. `render_lang_flag_key()` in `keys_com/key_render_helpers.c` draws the flag (top 28 px) + the `xx-YY` code (bottom 12 px) per key, with a frame on the selected language. Re-run only when the language list changes. It also emits **`fonts/generated/lang_flags.json`** — the flag font's render record (source NotoColorEmoji, the `-s20 -g -r54 -W72 -O1 -Dfs -e-0.10` options, `seq_first` 0xE000, and the per-flag regional-indicator `sequence`). The flag font isn't in `fonts.yaml`, so `generate_fonts.py` emits no render record for it; this sidecar lets the host font-pack **editor** rebuild a single flag (sequence mode). ⚠️ Mirrored **byte-identically** in `PolyKybdHost/polyhost/res/fontpack/lang_flags.json` — keep both in sync (`cmp`).
+- **`fonts/gen-lang-fonts.sh`** — generates `fonts/flag_fonts.h` for the language-selection layer (`_LL`): country flags from NotoColorEmoji, one per `LANG_*` at codepoint `0xE000 + enum index`, via fontconvert's `-F`; the country list is derived from `lang/lut/` automatically. (The `_Tiny_` lang-code label font moved to `fonts/gen-status-fonts.sh` — see "Standalone UI text fonts" below.) These are **not** in `fonts.yaml`/`ALL_FONTS` — like the status-OLED fonts they're used via dedicated single-font arrays. `render_lang_flag_key()` in `keys_com/key_render_helpers.c` draws the flag (top 28 px) + the `xx-YY` code (bottom 12 px) per key, with a frame on the selected language. Re-run only when the language list changes. It also emits **`fonts/generated/lang_flags.json`** — the flag font's render record (source NotoColorEmoji, the `-s20 -g -r54 -W72 -O1 -Dfs -e-0.10` options, `seq_first` 0xE000, and the per-flag regional-indicator `sequence`). The flag font isn't in `fonts.yaml`, so `generate_fonts.py` emits no render record for it; this sidecar lets the host font-pack **editor** rebuild a single flag (sequence mode). ⚠️ Mirrored **byte-identically** in `PolyKybdHost/polyhost/res/fontpack/lang_flags.json` — keep both in sync (`cmp`).
 - **The keycap `latin` category is built grid-fitted (`hinting: auto` in
   `fonts.yaml` → `fontconvert -Hauto`).** Same reason as the status fonts: NotoSans
   ships no hinting bytecode, so without it the ASCII/Cyrillic/Greek keycap legends

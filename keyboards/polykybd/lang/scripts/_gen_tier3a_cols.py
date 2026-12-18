@@ -23,8 +23,8 @@ the PUA value is the mark's index in the block's mark list.
 Settings rows 56-70 come from bn-IN (the Indic clone settings, with
 letter.altgrhalf = 1).
 
-Outputs: /tmp/tier3a_cols.json (for _patch_xlsx.py),
-         /tmp/tier3a_named.json (for _patch_named_glyphs.py)
+Outputs: /tmp/tier3a_cols.json (for lut_edit.py add-layouts),
+         /tmp/tier3a_named.json (for lut_edit.py add-glyphs)
 """
 import json
 import os
@@ -249,7 +249,7 @@ ORDER = list(NEW_SCRIPTS)
 if __name__ == "__main__":
     taken = [n for n in ORDER if n in t1.LANGS]
     if taken:
-        sys.exit(f"already in the sheet: {taken} (start from the clean xlsx)")
+        sys.exit(f"already in the sheet: {taken} (start from the committed lang/lut/)")
     cols = {n: ind.column(n) for n in ORDER if n != "si-LK"}
     for lang, keys in ASCII.items():
         for kc, slots in keys.items():

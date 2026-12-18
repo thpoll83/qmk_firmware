@@ -131,13 +131,20 @@ polykybd_midi_legend_INC := \
 	quantum/sequencer
 
 # idle_timeout.h is header-only and pure (no config.h, no quantum.h), so the suite
-# is the test file alone — there is no .c to list. The keyboard-config half of the
-# feature (that every preset fits inside TURN_OFF_TIME) is a _Static_assert in
-# state.c and is covered by the firmware build, not here.
+# is the test file alone — there is no .c to list.
 polykybd_idle_timeout_SRC := \
 	$(POLY_BASE_PATH)/tests/idle_timeout_tests.cpp
 
 polykybd_idle_timeout_INC := \
+	$(POLY_BASE_PATH) \
+	keyboards/polykybd
+
+# turn_off.h is header-only and pure, like idle_timeout.h: the turn-off presets
+# (cmd 40 v44), their EEPROM encoding, the wire range and the deadline rule.
+polykybd_turn_off_SRC := \
+	$(POLY_BASE_PATH)/tests/turn_off_tests.cpp
+
+polykybd_turn_off_INC := \
 	$(POLY_BASE_PATH) \
 	keyboards/polykybd
 

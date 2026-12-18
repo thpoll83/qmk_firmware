@@ -21,12 +21,12 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     import cog
     import os
     import string
-    from openpyxl import load_workbook
-    # data_only=True => we read the CACHED formula results.  ⚠️ Therefore NEVER SAVE
-    # lang_lut.xlsx THROUGH openpyxl: it does not recalculate, so a save drops every
-    # cached value and the next cog run emits empty tables with no error.  Edit it in
-    # Excel/LibreOffice, or patch the sheet XML in the zip.  See lang/README.md.
-    wb = load_workbook(filename = os.path.join(os.path.abspath(os.path.dirname(cog.inFile)), "lang_lut.xlsx"), data_only=True)
+    import os, sys
+    sys.path.insert(0, os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(cog.inFile)), ".")))
+    import lang_table  # the YAML in lang/lut/, read like the old lang_lut.xlsx
+    # Edit the tables with lang/scripts/lut_edit.py, or export them to a workbook
+    # (scripts/yaml_to_xlsx.py) and import it back (scripts/xlsx_to_yaml.py).
+    wb = lang_table.load_workbook()
     sheet = wb['key_lut']
 
     #build a list of known glyphs
@@ -284,9 +284,9 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  si-LK    */  SINH_DC_0DCA,                 U"\b\b\b" SINH_DC_0DDF,       U"a",                         SINH_DC_0DF3,
     /*  km-KH    */  KHMR_DC_17B6,                 U"\x10\x06\x06\x06" KHMR_DC_17C3,KHMR_DC_17B6,                 KHMER_17A9,
     /*  lo-LA    */  LAOO_DC_0EB1,                 NULL,                         LAOO_DC_0EB1,                 NULL,
-    /*  my-MM    */  MYMR_DC_1031,                 MYANMAR_1017,                 MYMR_DC_1031,                 U"a",
-    /*  bo-CN    */  TIBETAN_0F60,                 TIBT_DC_0F71,                 TIBETAN_0F60,                 NULL,
-    /*  dz-BT    */  TIBETAN_0F4F,                 NULL,                         TIBETAN_0F4F,                 TIBETAN_0F4A,
+    /*  my-MM    */  MYMR_DC_1031,                 MYANMAR_1017,                 NULL,                         U"a",
+    /*  bo-CN    */  TIBETAN_0F60,                 TIBT_DC_0F71,                 NULL,                         NULL,
+    /*  dz-BT    */  TIBETAN_0F4F,                 U"\x19" TIBT_DC_0F9F,         TIBETAN_0F4F,                 TIBETAN_0F4A,
     /*  dv-MV    */  THAA_DC_07A6,                 THAA_DC_07A7,                 THAA_DC_07A6,                 NULL,
     /*  zg-MA    */  TIFINAGH_2D47,                NULL,                         TIFINAGH_2D47,                NULL,
     /*  nq-GN    */  NKOO_DC_07EB,                 NULL,                         NKOO_DC_07EB,                 NULL,
@@ -489,9 +489,9 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  si-LK    */  SINHALA_0D89,                 SINHALA_0D8A,                 U"b",                         SINHALA_0D90,
     /*  km-KH    */  KHMER_1794,                   KHMER_1796,                   KHMER_1794,                   U"%",
     /*  lo-LA    */  LAOO_DC_0EB6,                 NULL,                         LAOO_DC_0EB6,                 NULL,
-    /*  my-MM    */  MYANMAR_1018,                 MYANMAR_101A,                 MYANMAR_1018,                 U"b",
-    /*  bo-CN    */  TIBETAN_0F54,                 TIBT_DC_0F86,                 TIBETAN_0F54,                 NULL,
-    /*  dz-BT    */  TIBETAN_0F62,                 NULL,                         TIBETAN_0F62,                 TIBETAN_0F6A,
+    /*  my-MM    */  MYANMAR_1018,                 MYANMAR_101A,                 NULL,                         U"b",
+    /*  bo-CN    */  TIBETAN_0F54,                 TIBT_DC_0F86,                 NULL,                         NULL,
+    /*  dz-BT    */  TIBETAN_0F62,                 U"\x19" TIBT_DC_0FB2,         TIBETAN_0F62,                 TIBETAN_0F6A,
     /*  dv-MV    */  THAANA_0784,                  THAANA_079E,                  THAANA_0784,                  NULL,
     /*  zg-MA    */  TIFINAGH_2D31,                NULL,                         TIFINAGH_2D31,                NULL,
     /*  nq-GN    */  NKO_07D3,                     NULL,                         NKO_07D3,                     NULL,
@@ -694,9 +694,9 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  si-LK    */  SINHALA_0DA2,                 SINHALA_0DA3,                 U"c",                         SINHALA_0DA6,
     /*  km-KH    */  KHMER_1785,                   KHMER_1787,                   KHMER_1785,                   U"&",
     /*  lo-LA    */  LAO_0EC1,                     LAO_0EAF,                     LAO_0EC1,                     NULL,
-    /*  my-MM    */  MYANMAR_1001,                 U"\b\b" MYANMAR_1003,         MYANMAR_1001,                 U"c",
-    /*  bo-CN    */  TIBETAN_0F40,                 TIBETAN_0F69,                 TIBETAN_0F40,                 NULL,
-    /*  dz-BT    */  TIBETAN_0F60,                 NULL,                         TIBETAN_0F60,                 TIBETAN_0F03,
+    /*  my-MM    */  MYANMAR_1001,                 U"\b\b" MYANMAR_1003,         NULL,                         U"c",
+    /*  bo-CN    */  TIBETAN_0F40,                 TIBETAN_0F69,                 NULL,                         NULL,
+    /*  dz-BT    */  TIBETAN_0F60,                 U"\x19" TIBT_DC_0F71,         TIBETAN_0F60,                 TIBETAN_0F03,
     /*  dv-MV    */  THAANA_0797,                  THAANA_079D,                  THAANA_0797,                  NULL,
     /*  zg-MA    */  TIFINAGH_2D5B,                NULL,                         TIFINAGH_2D5B,                NULL,
     /*  nq-GN    */  NKO_07D7,                     NKO_07E9,                     NKO_07D7,                     NULL,
@@ -899,9 +899,9 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  si-LK    */  SINH_DC_0DCF,                 SINH_DC_0DD8,                 U"d",                         SINH_DC_0DF2,
     /*  km-KH    */  KHMER_178A,                   KHMER_178C,                   KHMER_178A,                   NULL,
     /*  lo-LA    */  LAO_0E81,                     U".",                         LAO_0E81,                     NULL,
-    /*  my-MM    */  MYMR_DC_102D,                 MYMR_DC_102E,                 MYMR_DC_102D,                 U"d",
-    /*  bo-CN    */  TIBETAN_0F51,                 TIBETAN_0F4C,                 TIBETAN_0F51,                 NULL,
-    /*  dz-BT    */  TIBETAN_0F51,                 NULL,                         TIBETAN_0F51,                 TIBETAN_0F4C,
+    /*  my-MM    */  MYMR_DC_102D,                 MYMR_DC_102E,                 NULL,                         U"d",
+    /*  bo-CN    */  TIBETAN_0F51,                 TIBETAN_0F4C,                 NULL,                         NULL,
+    /*  dz-BT    */  TIBETAN_0F51,                 U"\x19" TIBT_DC_0FA1,         TIBETAN_0F51,                 TIBETAN_0F4C,
     /*  dv-MV    */  THAANA_078B,                  THAANA_0791,                  THAANA_078B,                  NULL,
     /*  zg-MA    */  TIFINAGH_2D37,                TIFINAGH_2D39,                TIFINAGH_2D37,                NULL,
     /*  nq-GN    */  NKO_07D8,                     NULL,                         NKO_07D8,                     NULL,
@@ -1104,9 +1104,9 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  si-LK    */  SINH_DC_0DD0,                 SINH_DC_0DD1,                 U"e",                         SINH_DC_0DDB,
     /*  km-KH    */  KHMR_DC_17C1,                 KHMR_DC_17C2,                 KHMR_DC_17C1,                 KHMER_17AF,
     /*  lo-LA    */  LAO_0EB3,                     U"*",                         LAO_0EB3,                     NULL,
-    /*  my-MM    */  MYANMAR_1014,                 U"\b\b" MYANMAR_1023,         MYANMAR_1014,                 U"e",
-    /*  bo-CN    */  TIBT_DC_0F7A,                 TIBETAN_0F17,                 TIBT_DC_0F7A,                 NULL,
-    /*  dz-BT    */  TIBETAN_0F42,                 NULL,                         TIBETAN_0F42,                 U"\x05\x05" TIBETAN_0F8C,
+    /*  my-MM    */  MYANMAR_1014,                 U"\b\b" MYANMAR_1023,         NULL,                         U"e",
+    /*  bo-CN    */  TIBT_DC_0F7A,                 TIBETAN_0F17,                 NULL,                         NULL,
+    /*  dz-BT    */  TIBETAN_0F42,                 U"\x19" TIBT_DC_0F92,         TIBETAN_0F42,                 U"\x05\x05" TIBETAN_0F8C,
     /*  dv-MV    */  THAA_DC_07AC,                 THAA_DC_07AD,                 THAA_DC_07AC,                 NULL,
     /*  zg-MA    */  TIFINAGH_2D3B,                NULL,                         TIFINAGH_2D3B,                EURO_SIGN,
     /*  nq-GN    */  NKO_07CD,                     NKO_07CB,                     NKO_07CD,                     NULL,
@@ -1309,9 +1309,9 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  si-LK    */  SINH_DC_0DD9,                 U"\x06\x06\x06\x06" SINHALA_0DC6,U"f",                         SINHALA_0D86,
     /*  km-KH    */  KHMER_1790,                   KHMER_1792,                   KHMER_1790,                   NULL,
     /*  lo-LA    */  LAO_0E94,                     COMMA,                        LAO_0E94,                     NULL,
-    /*  my-MM    */  MYMR_DC_103A,                 MYMR_DC_1039,                 MYMR_DC_103A,                 U"f",
-    /*  bo-CN    */  TIBETAN_0F56,                 TIBT_DC_0F3E,                 TIBETAN_0F56,                 NULL,
-    /*  dz-BT    */  TIBETAN_0F53,                 NULL,                         TIBETAN_0F53,                 TIBETAN_0F4E,
+    /*  my-MM    */  MYMR_DC_103A,                 MYMR_DC_1039,                 NULL,                         U"f",
+    /*  bo-CN    */  TIBETAN_0F56,                 TIBT_DC_0F3E,                 NULL,                         NULL,
+    /*  dz-BT    */  TIBETAN_0F53,                 U"\x19" TIBT_DC_0FA3,         TIBETAN_0F53,                 TIBETAN_0F4E,
     /*  dv-MV    */  THAANA_078A,                  NULL,                         THAANA_078A,                  NULL,
     /*  zg-MA    */  TIFINAGH_2D3C,                NULL,                         TIFINAGH_2D3C,                NULL,
     /*  nq-GN    */  NKO_07DD,                     NULL,                         NKO_07DD,                     NULL,
@@ -1514,9 +1514,9 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  si-LK    */  SINHALA_0DA7,                 SINHALA_0DA8,                 U"g",                         SINHALA_0D87,
     /*  km-KH    */  KHMER_1784,                   NULL,                         KHMER_1784,                   NULL,
     /*  lo-LA    */  LAO_0EC0,                     U":",                         LAO_0EC0,                     NULL,
-    /*  my-MM    */  MYMR_DC_102B,                 MYMR_DC_103D,                 MYMR_DC_102B,                 U"g",
-    /*  bo-CN    */  TIBETAN_0F44,                 TIBT_DC_0F3F,                 TIBETAN_0F44,                 NULL,
-    /*  dz-BT    */  TIBETAN_0F54,                 NULL,                         TIBETAN_0F54,                 NULL,
+    /*  my-MM    */  MYMR_DC_102B,                 MYMR_DC_103D,                 NULL,                         U"g",
+    /*  bo-CN    */  TIBETAN_0F44,                 TIBT_DC_0F3F,                 NULL,                         NULL,
+    /*  dz-BT    */  TIBETAN_0F54,                 U"\x19" TIBT_DC_0FA4,         TIBETAN_0F54,                 NULL,
     /*  dv-MV    */  THAANA_078E,                  THAANA_07A3,                  THAANA_078E,                  NULL,
     /*  zg-MA    */  TIFINAGH_2D33,                NULL,                         TIFINAGH_2D33,                NULL,
     /*  nq-GN    */  NKO_07DC,                     NKO_07F7,                     NKO_07DC,                     NULL,
@@ -1719,9 +1719,9 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  si-LK    */  SINHALA_0DBA,                 NULL,                         U"h",                         SINHALA_0D88,
     /*  km-KH    */  KHMER_17A0,                   KHMR_DC_17C7,                 KHMER_17A0,                   NULL,
     /*  lo-LA    */  LAOO_DC_0EC9,                 LAOO_DC_0ECA,                 LAOO_DC_0EC9,                 NULL,
-    /*  my-MM    */  MYMR_DC_1037,                 MYMR_DC_1036,                 MYMR_DC_1037,                 U"h",
-    /*  bo-CN    */  TIBETAN_0F58,                 TIBETAN_0FCF,                 TIBETAN_0F58,                 NULL,
-    /*  dz-BT    */  TIBETAN_0F55,                 NULL,                         TIBETAN_0F55,                 NULL,
+    /*  my-MM    */  MYMR_DC_1037,                 MYMR_DC_1036,                 NULL,                         U"h",
+    /*  bo-CN    */  TIBETAN_0F58,                 TIBETAN_0FCF,                 NULL,                         NULL,
+    /*  dz-BT    */  TIBETAN_0F55,                 U"\x19" TIBT_DC_0FA5,         TIBETAN_0F55,                 NULL,
     /*  dv-MV    */  THAANA_0780,                  THAANA_0799,                  THAANA_0780,                  NULL,
     /*  zg-MA    */  TIFINAGH_2D40,                NULL,                         TIFINAGH_2D40,                NULL,
     /*  nq-GN    */  NKO_07E4,                     NULL,                         NKO_07E4,                     NULL,
@@ -1924,8 +1924,8 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  si-LK    */  SINHALA_0DC3,                 U"\x06" SINHALA_0DC2,         U"i",                         NULL,
     /*  km-KH    */  KHMR_DC_17B7,                 U"\b\b" KHMR_DC_17B8,         KHMR_DC_17B7,                 KHMER_17A5,
     /*  lo-LA    */  LAO_0EAE,                     LAO_0EA3,                     LAO_0EAE,                     NULL,
-    /*  my-MM    */  MYANMAR_1004,                 MYANMAR_104D,                 MYANMAR_1004,                 U"i",
-    /*  bo-CN    */  TIBT_DC_0F72,                 TIBT_DC_0F19,                 TIBT_DC_0F72,                 NULL,
+    /*  my-MM    */  MYANMAR_1004,                 MYANMAR_104D,                 NULL,                         U"i",
+    /*  bo-CN    */  TIBT_DC_0F72,                 TIBT_DC_0F19,                 NULL,                         NULL,
     /*  dz-BT    */  TIBT_DC_0F7C,                 U"\x06\x06\x06" TIBT_DC_0F7D, TIBT_DC_0F7C,                 U"\x06\x06\x06" TIBETAN_0F1D,
     /*  dv-MV    */  THAA_DC_07A8,                 THAA_DC_07A9,                 THAA_DC_07A8,                 NULL,
     /*  zg-MA    */  TIFINAGH_2D49,                NULL,                         TIFINAGH_2D49,                NULL,
@@ -2129,9 +2129,9 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  si-LK    */  SINHALA_0DC0,                 NULL,                         U"j",                         NULL,
     /*  km-KH    */  KHMER_1789,                   NULL,                         KHMER_1789,                   KHMER_17AE,
     /*  lo-LA    */  LAOO_DC_0EC8,                 LAOO_DC_0ECB,                 LAOO_DC_0EC8,                 NULL,
-    /*  my-MM    */  MYMR_DC_103C,                 MYMR_DC_1032,                 MYMR_DC_103C,                 U"j",
-    /*  bo-CN    */  TIBETAN_0F0B,                 TIBETAN_0F02,                 TIBETAN_0F0B,                 NULL,
-    /*  dz-BT    */  TIBETAN_0F56,                 NULL,                         TIBETAN_0F56,                 TIBT_DC_0F37,
+    /*  my-MM    */  MYMR_DC_103C,                 MYMR_DC_1032,                 NULL,                         U"j",
+    /*  bo-CN    */  TIBETAN_0F0B,                 TIBETAN_0F02,                 NULL,                         NULL,
+    /*  dz-BT    */  TIBETAN_0F56,                 U"\x19" TIBT_DC_0FA6,         TIBETAN_0F56,                 TIBT_DC_0F37,
     /*  dv-MV    */  THAANA_0796,                  THAANA_079B,                  THAANA_0796,                  NULL,
     /*  zg-MA    */  TIFINAGH_2D4A,                NULL,                         TIFINAGH_2D4A,                NULL,
     /*  nq-GN    */  NKO_07D6,                     NKO_07E8,                     NKO_07D6,                     NULL,
@@ -2334,9 +2334,9 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  si-LK    */  SINHALA_0DB1,                 SINHALA_0DAB,                 U"k",                         SINHALA_0D93,
     /*  km-KH    */  KHMER_1780,                   KHMER_1782,                   KHMER_1780,                   KHMER_17AD,
     /*  lo-LA    */  LAO_0EB2,                     U"!",                         LAO_0EB2,                     NULL,
-    /*  my-MM    */  MYMR_DC_102F,                 MYANMAR_1012,                 MYMR_DC_102F,                 U"k",
-    /*  bo-CN    */  TIBETAN_0F42,                 TIBETAN_0F03,                 TIBETAN_0F42,                 NULL,
-    /*  dz-BT    */  TIBETAN_0F58,                 NULL,                         TIBETAN_0F58,                 U"\x05\x05\x06" TIBT_DC_0F7E,
+    /*  my-MM    */  MYMR_DC_102F,                 MYANMAR_1012,                 NULL,                         U"k",
+    /*  bo-CN    */  TIBETAN_0F42,                 TIBETAN_0F03,                 NULL,                         NULL,
+    /*  dz-BT    */  TIBETAN_0F58,                 U"\x19" TIBT_DC_0FA8,         TIBETAN_0F58,                 U"\x05\x05\x06" TIBT_DC_0F7E,
     /*  dv-MV    */  THAANA_0786,                  THAANA_079A,                  THAANA_0786,                  NULL,
     /*  zg-MA    */  TIFINAGH_2D3D,                NULL,                         TIFINAGH_2D3D,                NULL,
     /*  nq-GN    */  NKO_07DE,                     NULL,                         NKO_07DE,                     NULL,
@@ -2539,9 +2539,9 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  si-LK    */  SINHALA_0D9A,                 SINHALA_0D9B,                 U"l",                         SINHALA_0D95,
     /*  km-KH    */  KHMER_179B,                   KHMER_17A1,                   KHMER_179B,                   KHMER_17B0,
     /*  lo-LA    */  LAO_0EAA,                     U"?",                         LAO_0EAA,                     NULL,
-    /*  my-MM    */  MYMR_DC_1030,                 MYANMAR_1013,                 MYMR_DC_1030,                 U"l",
-    /*  bo-CN    */  TIBETAN_0F63,                 TIBETAN_0F06,                 TIBETAN_0F63,                 NULL,
-    /*  dz-BT    */  TIBETAN_0F59,                 NULL,                         TIBETAN_0F59,                 U"\x05\x05\x06" TIBT_DC_0F39,
+    /*  my-MM    */  MYMR_DC_1030,                 MYANMAR_1013,                 NULL,                         U"l",
+    /*  bo-CN    */  TIBETAN_0F63,                 TIBETAN_0F06,                 NULL,                         NULL,
+    /*  dz-BT    */  TIBETAN_0F59,                 U"\x19" TIBT_DC_0FA9,         TIBETAN_0F59,                 U"\x05\x05\x06" TIBT_DC_0F39,
     /*  dv-MV    */  THAANA_078D,                  THAANA_0785,                  THAANA_078D,                  NULL,
     /*  zg-MA    */  TIFINAGH_2D4D,                NULL,                         TIFINAGH_2D4D,                NULL,
     /*  nq-GN    */  NKO_07DF,                     NKO_07EA,                     NKO_07DF,                     NULL,
@@ -2744,9 +2744,9 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  si-LK    */  SINHALA_0DB4,                 SINHALA_0DB5,                 U"m",                         NULL,
     /*  km-KH    */  KHMER_1798,                   KHMR_DC_17C6,                 KHMER_1798,                   U"\x06\x06\x06" U")",
     /*  lo-LA    */  LAO_0E97,                     LAO_0EC6,                     LAO_0E97,                     NULL,
-    /*  my-MM    */  MYMR_DC_102C,                 MYANMAR_1026,                 MYMR_DC_102C,                 U"m",
-    /*  bo-CN    */  U"m",                         U"M",                         U"m",                         NULL,
-    /*  dz-BT    */  TIBETAN_0F64,                 NULL,                         TIBETAN_0F64,                 U"\x10\x06\x06\x06\x06\x06" TIBETAN_0F65,
+    /*  my-MM    */  MYMR_DC_102C,                 MYANMAR_1026,                 NULL,                         U"m",
+    /*  bo-CN    */  U"m",                         U"M",                         NULL,                         NULL,
+    /*  dz-BT    */  TIBETAN_0F64,                 U"\x19" TIBT_DC_0FB4,         TIBETAN_0F64,                 U"\x10\x06\x06\x06\x06\x06" TIBETAN_0F65,
     /*  dv-MV    */  THAANA_0789,                  THAANA_079F,                  THAANA_0789,                  NULL,
     /*  zg-MA    */  COMMA,                        U"?",                         COMMA,                        NULL,
     /*  nq-GN    */  NKO_07F8,                     ARABIC_QMARK,                 NKO_07F8,                     NULL,
@@ -2949,9 +2949,9 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  si-LK    */  SINHALA_0DB6,                 SINHALA_0DB7,                 U"n",                         NULL,
     /*  km-KH    */  KHMER_1793,                   U"\b\b\b" KHMER_178E,         KHMER_1793,                   U"\x06\x06\x06" U"(",
     /*  lo-LA    */  LAOO_DC_0EB7,                 NULL,                         LAOO_DC_0EB7,                 NULL,
-    /*  my-MM    */  MYANMAR_100A,                 MYANMAR_1009,                 MYANMAR_100A,                 U"n",
-    /*  bo-CN    */  TIBETAN_0F53,                 TIBETAN_0F4E,                 TIBETAN_0F53,                 NULL,
-    /*  dz-BT    */  TIBETAN_0F63,                 NULL,                         TIBETAN_0F63,                 U"\x10" TIBETAN_0F12,
+    /*  my-MM    */  MYANMAR_100A,                 MYANMAR_1009,                 NULL,                         U"n",
+    /*  bo-CN    */  TIBETAN_0F53,                 TIBETAN_0F4E,                 NULL,                         NULL,
+    /*  dz-BT    */  TIBETAN_0F63,                 U"\x19" TIBT_DC_0FB3,         TIBETAN_0F63,                 U"\x10" TIBETAN_0F12,
     /*  dv-MV    */  THAANA_0782,                  THAANA_078F,                  THAANA_0782,                  NULL,
     /*  zg-MA    */  TIFINAGH_2D4F,                NULL,                         TIFINAGH_2D4F,                NULL,
     /*  nq-GN    */  NKO_07E3,                     NKO_07D2,                     NKO_07E3,                     NULL,
@@ -3154,9 +3154,9 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  si-LK    */  SINHALA_0DAF,                 U"\b\b\b" SINHALA_0DB0,       U"o",                         SINHALA_0DB3,
     /*  km-KH    */  U"\f" KHMR_DC_17C4,           U"\x10\f\f\x06\x06\x06\x06" KHMR_DC_17C5,U"\f" KHMR_DC_17C4,           KHMER_17B1,
     /*  lo-LA    */  LAO_0E99,                     LAO_0EDC,                     LAO_0E99,                     NULL,
-    /*  my-MM    */  MYANMAR_101E,                 U"\b" MYANMAR_103F,           MYANMAR_101E,                 U"o",
-    /*  bo-CN    */  TIBT_DC_0F7C,                 TIBETAN_0F1A,                 TIBT_DC_0F7C,                 NULL,
-    /*  dz-BT    */  TIBETAN_0F45,                 NULL,                         TIBETAN_0F45,                 TIBETAN_0F1E,
+    /*  my-MM    */  MYANMAR_101E,                 U"\b" MYANMAR_103F,           NULL,                         U"o",
+    /*  bo-CN    */  TIBT_DC_0F7C,                 TIBETAN_0F1A,                 NULL,                         NULL,
+    /*  dz-BT    */  TIBETAN_0F45,                 U"\x19" TIBT_DC_0F95,         TIBETAN_0F45,                 TIBETAN_0F1E,
     /*  dv-MV    */  THAA_DC_07AE,                 THAA_DC_07AF,                 THAA_DC_07AE,                 NULL,
     /*  zg-MA    */  TIFINAGH_2D44,                NULL,                         TIFINAGH_2D44,                NULL,
     /*  nq-GN    */  NKO_07D0,                     NKO_07CF,                     NKO_07D0,                     NULL,
@@ -3359,9 +3359,9 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  si-LK    */  SINHALA_0DA0,                 SINHALA_0DA1,                 U"p",                         NULL,
     /*  km-KH    */  KHMER_1795,                   KHMER_1797,                   KHMER_1795,                   KHMER_17B3,
     /*  lo-LA    */  LAO_0E8D,                     LAO_0EBD,                     LAO_0E8D,                     NULL,
-    /*  my-MM    */  MYANMAR_1005,                 U"\b\b\b" MYANMAR_100F,       MYANMAR_1005,                 U"p",
-    /*  bo-CN    */  TIBETAN_0F55,                 TIBETAN_0F1B,                 TIBETAN_0F55,                 NULL,
-    /*  dz-BT    */  TIBETAN_0F46,                 NULL,                         TIBETAN_0F46,                 TIBETAN_0F1F,
+    /*  my-MM    */  MYANMAR_1005,                 U"\b\b\b" MYANMAR_100F,       NULL,                         U"p",
+    /*  bo-CN    */  TIBETAN_0F55,                 TIBETAN_0F1B,                 NULL,                         NULL,
+    /*  dz-BT    */  TIBETAN_0F46,                 U"\x19" TIBT_DC_0F96,         TIBETAN_0F46,                 TIBETAN_0F1F,
     /*  dv-MV    */  THAANA_0795,                  DEVISION_SIGN,                THAANA_0795,                  NULL,
     /*  zg-MA    */  TIFINAGH_2D43,                NULL,                         TIFINAGH_2D43,                NULL,
     /*  nq-GN    */  NKO_07D4,                     NULL,                         NKO_07D4,                     NULL,
@@ -3564,9 +3564,9 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  si-LK    */  SINH_DC_0DD4,                 SINH_DC_0DD6,                 U"q",                         SINH_DC_0DDE,
     /*  km-KH    */  KHMER_1786,                   KHMER_1788,                   KHMER_1786,                   U"\x05\x05\x05" U"*",
     /*  lo-LA    */  LAOO_DC_0EBB,                 NULL,                         LAOO_DC_0EBB,                 NULL,
-    /*  my-MM    */  MYANMAR_1006,                 U"\x06" MYANMAR_1008,         MYANMAR_1006,                 U"q",
-    /*  bo-CN    */  TIBETAN_0F45,                 TIBETAN_0F15,                 TIBETAN_0F45,                 NULL,
-    /*  dz-BT    */  TIBETAN_0F40,                 NULL,                         TIBETAN_0F40,                 TIBETAN_0F88,
+    /*  my-MM    */  MYANMAR_1006,                 U"\x06" MYANMAR_1008,         NULL,                         U"q",
+    /*  bo-CN    */  TIBETAN_0F45,                 TIBETAN_0F15,                 NULL,                         NULL,
+    /*  dz-BT    */  TIBETAN_0F40,                 U"\x19" TIBT_DC_0F90,         TIBETAN_0F40,                 TIBETAN_0F88,
     /*  dv-MV    */  THAA_DC_07B0,                 THAANA_07A4,                  THAA_DC_07B0,                 NULL,
     /*  zg-MA    */  TIFINAGH_2D30,                NULL,                         TIFINAGH_2D30,                NULL,
     /*  nq-GN    */  NKO_07CA,                     NULL,                         NKO_07CA,                     NULL,
@@ -3769,9 +3769,9 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  si-LK    */  SINHALA_0DBB,                 U"\b\b\b" SINHALA_0D8D,       U"r",                         SINH_DC_0DDA,
     /*  km-KH    */  KHMER_179A,                   KHMER_17AC,                   KHMER_179A,                   KHMER_17AB,
     /*  lo-LA    */  LAO_0E9E,                     U"_",                         LAO_0E9E,                     NULL,
-    /*  my-MM    */  MYANMAR_1019,                 MYANMAR_104E,                 MYANMAR_1019,                 U"r",
-    /*  bo-CN    */  TIBETAN_0F62,                 TIBT_DC_0FBC,                 TIBETAN_0F62,                 NULL,
-    /*  dz-BT    */  TIBETAN_0F44,                 NULL,                         TIBETAN_0F44,                 U"\x05\x05\x06" TIBT_DC_0F83,
+    /*  my-MM    */  MYANMAR_1019,                 MYANMAR_104E,                 NULL,                         U"r",
+    /*  bo-CN    */  TIBETAN_0F62,                 TIBT_DC_0FBC,                 NULL,                         NULL,
+    /*  dz-BT    */  TIBETAN_0F44,                 U"\x19" TIBT_DC_0F94,         TIBETAN_0F44,                 U"\x05\x05\x06" TIBT_DC_0F83,
     /*  dv-MV    */  THAANA_0783,                  THAANA_079C,                  THAANA_0783,                  NULL,
     /*  zg-MA    */  TIFINAGH_2D54,                TIFINAGH_2D55,                TIFINAGH_2D54,                NULL,
     /*  nq-GN    */  NKO_07D9,                     NKO_07DA,                     NKO_07D9,                     NULL,
@@ -3974,9 +3974,9 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  si-LK    */  SINH_DC_0DD2,                 SINH_DC_0DD3,                 U"s",                         SINH_DC_0DDD,
     /*  km-KH    */  KHMER_179F,                   NULL,                         KHMER_179F,                   KHMER_17AA,
     /*  lo-LA    */  LAO_0EAB,                     U";",                         LAO_0EAB,                     NULL,
-    /*  my-MM    */  MYMR_DC_103B,                 MYMR_DC_103E,                 MYMR_DC_103B,                 U"s",
-    /*  bo-CN    */  TIBETAN_0F66,                 TIBETAN_0F1F,                 TIBETAN_0F66,                 NULL,
-    /*  dz-BT    */  TIBETAN_0F50,                 NULL,                         TIBETAN_0F50,                 TIBETAN_0F4B,
+    /*  my-MM    */  MYMR_DC_103B,                 MYMR_DC_103E,                 NULL,                         U"s",
+    /*  bo-CN    */  TIBETAN_0F66,                 TIBETAN_0F1F,                 NULL,                         NULL,
+    /*  dz-BT    */  TIBETAN_0F50,                 U"\x19" TIBT_DC_0FA0,         TIBETAN_0F50,                 TIBETAN_0F4B,
     /*  dv-MV    */  THAANA_0790,                  THAANA_0781,                  THAANA_0790,                  NULL,
     /*  zg-MA    */  TIFINAGH_2D59,                TIFINAGH_2D5A,                TIFINAGH_2D59,                NULL,
     /*  nq-GN    */  NKO_07DB,                     NULL,                         NKO_07DB,                     NULL,
@@ -4179,8 +4179,8 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  si-LK    */  SINHALA_0D91,                 SINHALA_0D94,                 U"t",                         SINHALA_0D92,
     /*  km-KH    */  KHMER_178F,                   U"\b\b" KHMER_1791,           KHMER_178F,                   KHMER_17A6,
     /*  lo-LA    */  LAO_0EB0,                     U"+",                         LAO_0EB0,                     NULL,
-    /*  my-MM    */  MYANMAR_1021,                 MYANMAR_1024,                 MYANMAR_1021,                 U"t",
-    /*  bo-CN    */  TIBETAN_0F4F,                 TIBETAN_0F4A,                 TIBETAN_0F4F,                 NULL,
+    /*  my-MM    */  MYANMAR_1021,                 MYANMAR_1024,                 NULL,                         U"t",
+    /*  bo-CN    */  TIBETAN_0F4F,                 TIBETAN_0F4A,                 NULL,                         NULL,
     /*  dz-BT    */  TIBT_DC_0F72,                 U"\x06\x06" TIBT_DC_0F80,     TIBT_DC_0F72,                 U"\x05\x06\x06\x06\x06" TIBETAN_0F1A,
     /*  dv-MV    */  THAANA_078C,                  THAANA_0793,                  THAANA_078C,                  NULL,
     /*  zg-MA    */  TIFINAGH_2D5C,                TIFINAGH_2D5F,                TIFINAGH_2D5C,                NULL,
@@ -4384,8 +4384,8 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  si-LK    */  SINHALA_0DB8,                 SINHALA_0DB9,                 U"u",                         NULL,
     /*  km-KH    */  KHMR_DC_17BB,                 U"\b\b" KHMR_DC_17BC,         KHMR_DC_17BB,                 KHMER_17A7,
     /*  lo-LA    */  LAOO_DC_0EB5,                 NULL,                         LAOO_DC_0EB5,                 NULL,
-    /*  my-MM    */  MYANMAR_1000,                 U"\x06\x06" MYANMAR_1025,     MYANMAR_1000,                 U"u",
-    /*  bo-CN    */  TIBT_DC_0F74,                 TIBT_DC_0F18,                 TIBT_DC_0F74,                 NULL,
+    /*  my-MM    */  MYANMAR_1000,                 U"\x06\x06" MYANMAR_1025,     NULL,                         U"u",
+    /*  bo-CN    */  TIBT_DC_0F74,                 TIBT_DC_0F18,                 NULL,                         NULL,
     /*  dz-BT    */  TIBT_DC_0F7A,                 U"\x06\x06" TIBT_DC_0F7B,     TIBT_DC_0F7A,                 U"\x05\x05\x05" TIBETAN_0F1C,
     /*  dv-MV    */  THAA_DC_07AA,                 THAA_DC_07AB,                 THAA_DC_07AA,                 NULL,
     /*  zg-MA    */  TIFINAGH_2D53,                NULL,                         TIFINAGH_2D53,                NULL,
@@ -4589,8 +4589,8 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  si-LK    */  SINHALA_0DA9,                 SINHALA_0DAA,                 U"v",                         SINHALA_0DAC,
     /*  km-KH    */  KHMER_179C,                   NULL,                         KHMER_179C,                   U"$",
     /*  lo-LA    */  LAO_0EAD,                     U"x",                         LAO_0EAD,                     NULL,
-    /*  my-MM    */  MYANMAR_101C,                 U"\x06\x06" MYANMAR_1020,     MYANMAR_101C,                 U"v",
-    /*  bo-CN    */  TIBETAN_0F41,                 TIBT_DC_0F87,                 TIBETAN_0F41,                 NULL,
+    /*  my-MM    */  MYANMAR_101C,                 U"\x06\x06" MYANMAR_1020,     NULL,                         U"v",
+    /*  bo-CN    */  TIBETAN_0F41,                 TIBT_DC_0F87,                 NULL,                         NULL,
     /*  dz-BT    */  TIBETAN_0F61,                 U"\f\f\x06\x06\x06\x06" TIBT_DC_0FB1,TIBETAN_0F61,                 U"\x06\x06\x06\x06\x06\x06" TIBETAN_0F0F,
     /*  dv-MV    */  THAANA_0788,                  THAANA_07A5,                  THAANA_0788,                  NULL,
     /*  zg-MA    */  TIFINAGH_2D56,                NULL,                         TIFINAGH_2D56,                NULL,
@@ -4794,9 +4794,9 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  si-LK    */  SINHALA_0D85,                 U"\b\b" SINHALA_0D8B,         U"w",                         SINH_DC_0DDC,
     /*  km-KH    */  KHMR_DC_17B9,                 KHMR_DC_17BA,                 KHMR_DC_17B9,                 NULL,
     /*  lo-LA    */  LAO_0EC4,                     U"0",                         LAO_0EC4,                     NULL,
-    /*  my-MM    */  MYANMAR_1010,                 U"\x06\x06" MYANMAR_101D,     MYANMAR_1010,                 U"w",
-    /*  bo-CN    */  TIBETAN_0F46,                 TIBETAN_0F16,                 TIBETAN_0F46,                 NULL,
-    /*  dz-BT    */  TIBETAN_0F41,                 NULL,                         TIBETAN_0F41,                 TIBETAN_0F89,
+    /*  my-MM    */  MYANMAR_1010,                 U"\x06\x06" MYANMAR_101D,     NULL,                         U"w",
+    /*  bo-CN    */  TIBETAN_0F46,                 TIBETAN_0F16,                 NULL,                         NULL,
+    /*  dz-BT    */  TIBETAN_0F41,                 U"\x19" TIBT_DC_0F91,         TIBETAN_0F41,                 TIBETAN_0F89,
     /*  dv-MV    */  THAANA_0787,                  THAANA_07A2,                  THAANA_0787,                  NULL,
     /*  zg-MA    */  TIFINAGH_2D63,                TIFINAGH_2D65,                TIFINAGH_2D63,                NULL,
     /*  nq-GN    */  NKO_07E0,                     U"<",                         NKO_07E0,                     NULL,
@@ -4999,9 +4999,9 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  si-LK    */  SINH_DC_0D82,                 U"\x06" SINH_DC_0D83,         U"x",                         SINHALA_0D9E,
     /*  km-KH    */  KHMER_1781,                   KHMER_1783,                   KHMER_1781,                   U"\x05" U"@",
     /*  lo-LA    */  LAO_0E9B,                     U"(",                         LAO_0E9B,                     NULL,
-    /*  my-MM    */  MYANMAR_1011,                 U"\x06\x06" MYANMAR_100C,     MYANMAR_1011,                 U"x",
-    /*  bo-CN    */  TIBETAN_0F64,                 TIBETAN_0F65,                 TIBETAN_0F64,                 NULL,
-    /*  dz-BT    */  TIBETAN_0F5F,                 NULL,                         TIBETAN_0F5F,                 TIBETAN_0FBE,
+    /*  my-MM    */  MYANMAR_1011,                 U"\x06\x06" MYANMAR_100C,     NULL,                         U"x",
+    /*  bo-CN    */  TIBETAN_0F64,                 TIBETAN_0F65,                 NULL,                         NULL,
+    /*  dz-BT    */  TIBETAN_0F5F,                 U"\x19" TIBT_DC_0FAF,         TIBETAN_0F5F,                 TIBETAN_0FBE,
     /*  dv-MV    */  MUL_SIGN,                     THAANA_0798,                  MUL_SIGN,                     NULL,
     /*  zg-MA    */  TIFINAGH_2D45,                NULL,                         TIFINAGH_2D45,                NULL,
     /*  nq-GN    */  ARABIC_COMMA,                 NULL,                         ARABIC_COMMA,                 NULL,
@@ -5204,8 +5204,8 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  si-LK    */  SINHALA_0DC4,                 SINHALA_0DC1,                 U"y",                         SINHALA_0D8E,
     /*  km-KH    */  KHMER_1799,                   U"\x06\x06" KHMR_DC_17BD,     KHMER_1799,                   NULL,
     /*  lo-LA    */  LAOO_DC_0EB4,                 NULL,                         LAOO_DC_0EB4,                 NULL,
-    /*  my-MM    */  MYANMAR_1015,                 MYANMAR_104C,                 MYANMAR_1015,                 U"y",
-    /*  bo-CN    */  TIBETAN_0F61,                 TIBT_DC_0FBB,                 TIBETAN_0F61,                 NULL,
+    /*  my-MM    */  MYANMAR_1015,                 MYANMAR_104C,                 NULL,                         U"y",
+    /*  bo-CN    */  TIBETAN_0F61,                 TIBT_DC_0FBB,                 NULL,                         NULL,
     /*  dz-BT    */  TIBT_DC_0F74,                 U"\x06\x06" TIBT_DC_0F84,     TIBT_DC_0F74,                 U"\x05\x05\x05" TIBETAN_0F1B,
     /*  dv-MV    */  THAANA_0794,                  THAANA_07A0,                  THAANA_0794,                  NULL,
     /*  zg-MA    */  TIFINAGH_2D62,                NULL,                         TIFINAGH_2D62,                NULL,
@@ -5409,9 +5409,9 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  si-LK    */  U"'",                         QUOTE,                        U"z",                         SINHALA_0D8C,
     /*  km-KH    */  KHMER_178B,                   KHMER_178D,                   KHMER_178B,                   U"#",
     /*  lo-LA    */  LAO_0E9C,                     LATIN_20AD,                   LAO_0E9C,                     NULL,
-    /*  my-MM    */  MYANMAR_1016,                 MYANMAR_1007,                 MYANMAR_1016,                 U"z",
-    /*  bo-CN    */  TIBETAN_0F5F,                 TIBETAN_0F34,                 TIBETAN_0F5F,                 NULL,
-    /*  dz-BT    */  TIBETAN_0F5E,                 NULL,                         TIBETAN_0F5E,                 U"\x05\x05" TIBETAN_0F13,
+    /*  my-MM    */  MYANMAR_1016,                 MYANMAR_1007,                 NULL,                         U"z",
+    /*  bo-CN    */  TIBETAN_0F5F,                 TIBETAN_0F34,                 NULL,                         NULL,
+    /*  dz-BT    */  TIBETAN_0F5E,                 U"\x19" TIBT_DC_0FAE,         TIBETAN_0F5E,                 U"\x05\x05" TIBETAN_0F13,
     /*  dv-MV    */  THAANA_0792,                  THAANA_07A1,                  THAANA_0792,                  NULL,
     /*  zg-MA    */  TIFINAGH_2D61,                NULL,                         TIFINAGH_2D61,                NULL,
     /*  nq-GN    */  NKO_07E5,                     NULL,                         NKO_07E5,                     NULL,
@@ -5615,7 +5615,7 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  km-KH    */  KHMER_17E1,                   U"!",                         KHMER_17E1,                   U"1",
     /*  lo-LA    */  LAO_0EA2,                     U"1",                         LAO_0EA2,                     LAO_0ED1,
     /*  my-MM    */  MYANMAR_1041,                 MYANMAR_100D,                 MYANMAR_1041,                 U"1",
-    /*  bo-CN    */  TIBETAN_0F21,                 TIBETAN_0F2A,                 TIBETAN_0F21,                 NULL,
+    /*  bo-CN    */  TIBETAN_0F21,                 TIBETAN_0F2A,                 NULL,                         NULL,
     /*  dz-BT    */  TIBETAN_0F21,                 U"\b\b" TIBETAN_0F04,         TIBETAN_0F21,                 U"1",
     /*  dv-MV    */  U"1",                         U"!",                         U"1",                         NULL,
     /*  zg-MA    */  U"&",                         U"1",                         U"&",                         NULL,
@@ -5820,7 +5820,7 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  km-KH    */  KHMER_17E2,                   KHMER_17D7,                   KHMER_17E2,                   U"2",
     /*  lo-LA    */  LAO_0E9F,                     U"2",                         LAO_0E9F,                     LAO_0ED2,
     /*  my-MM    */  MYANMAR_1042,                 MYANMAR_1052,                 MYANMAR_1042,                 U"2",
-    /*  bo-CN    */  TIBETAN_0F22,                 TIBETAN_0F2B,                 TIBETAN_0F22,                 NULL,
+    /*  bo-CN    */  TIBETAN_0F22,                 TIBETAN_0F2B,                 NULL,                         NULL,
     /*  dz-BT    */  TIBETAN_0F22,                 U"\x06" TIBETAN_0F05,         TIBETAN_0F22,                 U"2",
     /*  dv-MV    */  U"2",                         U"@",                         U"2",                         NULL,
     /*  zg-MA    */  NULL,                         NULL,                         NULL,                         NULL,
@@ -6025,7 +6025,7 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  km-KH    */  KHMER_17E3,                   KHMR_DC_17CA,                 KHMER_17E3,                   U"3",
     /*  lo-LA    */  LAO_0EC2,                     U"3",                         LAO_0EC2,                     LAO_0ED3,
     /*  my-MM    */  MYANMAR_1043,                 MYANMAR_100B,                 MYANMAR_1043,                 U"3",
-    /*  bo-CN    */  TIBETAN_0F23,                 TIBETAN_0F2C,                 TIBETAN_0F23,                 NULL,
+    /*  bo-CN    */  TIBETAN_0F23,                 TIBETAN_0F2C,                 NULL,                         NULL,
     /*  dz-BT    */  TIBETAN_0F23,                 U"\b\b\b\b" TIBETAN_0F06,     TIBETAN_0F23,                 U"3",
     /*  dv-MV    */  U"3",                         U"#",                         U"3",                         NULL,
     /*  zg-MA    */  QUOTE,                        U"3",                         QUOTE,                        U"#",
@@ -6230,7 +6230,7 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  km-KH    */  KHMER_17E4,                   KHMER_17DB,                   KHMER_17E4,                   U"4",
     /*  lo-LA    */  LAO_0E96,                     U"4",                         LAO_0E96,                     LAO_0ED4,
     /*  my-MM    */  MYANMAR_1044,                 MYANMAR_1053,                 MYANMAR_1044,                 U"4",
-    /*  bo-CN    */  TIBETAN_0F24,                 TIBETAN_0F2D,                 TIBETAN_0F24,                 NULL,
+    /*  bo-CN    */  TIBETAN_0F24,                 TIBETAN_0F2D,                 NULL,                         NULL,
     /*  dz-BT    */  TIBETAN_0F24,                 NULL,                         TIBETAN_0F24,                 U"4",
     /*  dv-MV    */  U"4",                         U"$",                         U"4",                         NULL,
     /*  zg-MA    */  U"'",                         U"4",                         U"'",                         U"{",
@@ -6435,7 +6435,7 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  km-KH    */  KHMER_17E5,                   KHMR_DC_17D0,                 KHMER_17E5,                   U"5",
     /*  lo-LA    */  LAOO_DC_0EB8,                 LAOO_DC_0ECC,                 LAOO_DC_0EB8,                 LAO_0ED5,
     /*  my-MM    */  MYANMAR_1045,                 MYANMAR_1054,                 MYANMAR_1045,                 U"5",
-    /*  bo-CN    */  TIBETAN_0F25,                 TIBETAN_0F2E,                 TIBETAN_0F25,                 NULL,
+    /*  bo-CN    */  TIBETAN_0F25,                 TIBETAN_0F2E,                 NULL,                         NULL,
     /*  dz-BT    */  TIBETAN_0F25,                 U"\f" TIBETAN_0F0E,           TIBETAN_0F25,                 U"5",
     /*  dv-MV    */  U"5",                         U"%",                         U"5",                         NULL,
     /*  zg-MA    */  U"(",                         U"5",                         U"(",                         U"[",
@@ -6640,7 +6640,7 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  km-KH    */  KHMER_17E6,                   KHMR_DC_17CC,                 KHMER_17E6,                   U"6",
     /*  lo-LA    */  LAOO_DC_0EB9,                 LAOO_DC_0EBC,                 LAOO_DC_0EB9,                 LAO_0ED6,
     /*  my-MM    */  MYANMAR_1046,                 MYANMAR_1055,                 MYANMAR_1046,                 U"6",
-    /*  bo-CN    */  TIBETAN_0F26,                 TIBETAN_0F2F,                 TIBETAN_0F26,                 NULL,
+    /*  bo-CN    */  TIBETAN_0F26,                 TIBETAN_0F2F,                 NULL,                         NULL,
     /*  dz-BT    */  TIBETAN_0F26,                 U"\f" TIBETAN_0F08,           TIBETAN_0F26,                 U"6",
     /*  dv-MV    */  U"6",                         U"^",                         U"6",                         NULL,
     /*  zg-MA    */  U"-",                         U"6",                         U"-",                         U"|",
@@ -6845,7 +6845,7 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  km-KH    */  KHMER_17E7,                   KHMR_DC_17CD,                 KHMER_17E7,                   U"7",
     /*  lo-LA    */  LAO_0E84,                     U"5",                         LAO_0E84,                     LAO_0ED7,
     /*  my-MM    */  MYANMAR_1047,                 MYANMAR_101B,                 MYANMAR_1047,                 U"7",
-    /*  bo-CN    */  TIBETAN_0F27,                 TIBETAN_0F30,                 TIBETAN_0F27,                 NULL,
+    /*  bo-CN    */  TIBETAN_0F27,                 TIBETAN_0F30,                 NULL,                         NULL,
     /*  dz-BT    */  TIBETAN_0F27,                 TIBETAN_0F38,                 TIBETAN_0F27,                 U"7",
     /*  dv-MV    */  U"7",                         U"&",                         U"7",                         NULL,
     /*  zg-MA    */  NULL,                         NULL,                         NULL,                         NULL,
@@ -7050,7 +7050,7 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  km-KH    */  KHMER_17E8,                   KHMR_DC_17CF,                 KHMER_17E8,                   U"8",
     /*  lo-LA    */  LAO_0E95,                     U"6",                         LAO_0E95,                     LAO_0ED8,
     /*  my-MM    */  MYANMAR_1048,                 U"*",                         MYANMAR_1048,                 U"8",
-    /*  bo-CN    */  TIBETAN_0F28,                 TIBETAN_0F31,                 TIBETAN_0F28,                 NULL,
+    /*  bo-CN    */  TIBETAN_0F28,                 TIBETAN_0F31,                 NULL,                         NULL,
     /*  dz-BT    */  TIBETAN_0F28,                 TIBETAN_0F34,                 TIBETAN_0F28,                 U"8",
     /*  dv-MV    */  U"8",                         U"*",                         U"8",                         NULL,
     /*  zg-MA    */  U"_",                         U"8",                         U"_",                         BACKSLASH,
@@ -7255,7 +7255,7 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  km-KH    */  KHMER_17E9,                   KHMR_DC_17CE,                 KHMER_17E9,                   U"9",
     /*  lo-LA    */  LAO_0E88,                     U"7",                         LAO_0E88,                     LAO_0ED9,
     /*  my-MM    */  MYANMAR_1049,                 U"(",                         MYANMAR_1049,                 U"9",
-    /*  bo-CN    */  TIBETAN_0F29,                 TIBETAN_0F32,                 TIBETAN_0F29,                 NULL,
+    /*  bo-CN    */  TIBETAN_0F29,                 TIBETAN_0F32,                 NULL,                         NULL,
     /*  dz-BT    */  TIBETAN_0F29,                 U"\x10\x06\x06\x06\x06" TIBETAN_0F3C,TIBETAN_0F29,                 U"9",
     /*  dv-MV    */  U"9",                         U")",                         U"9",                         NULL,
     /*  zg-MA    */  NULL,                         NULL,                         NULL,                         NULL,
@@ -7460,7 +7460,7 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  km-KH    */  KHMER_17E0,                   KHMR_DC_17D1,                 KHMER_17E0,                   U"0",
     /*  lo-LA    */  LAO_0E82,                     U"8",                         LAO_0E82,                     LAO_0ED0,
     /*  my-MM    */  MYANMAR_1040,                 U")",                         MYANMAR_1040,                 U"0",
-    /*  bo-CN    */  TIBETAN_0F20,                 TIBETAN_0F33,                 TIBETAN_0F20,                 NULL,
+    /*  bo-CN    */  TIBETAN_0F20,                 TIBETAN_0F33,                 NULL,                         NULL,
     /*  dz-BT    */  TIBETAN_0F20,                 U"\x10\x06\x06\x06\x06\x06\x06" TIBETAN_0F3D,TIBETAN_0F20,                 U"0",
     /*  dv-MV    */  U"0",                         U"(",                         U"0",                         NULL,
     /*  zg-MA    */  NULL,                         NULL,                         NULL,                         NULL,
@@ -8690,7 +8690,7 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  km-KH    */  U"-",                         U"_",                         U"-",                         U"{",
     /*  lo-LA    */  LAO_0E8A,                     U"9",                         LAO_0E8A,                     NULL,
     /*  my-MM    */  U"-",                         U"_",                         U"-",                         NULL,
-    /*  bo-CN    */  TIBETAN_0F67,                 U"\x10\x06\x06\x06\x06" TIBETAN_0F3C,TIBETAN_0F67,                 NULL,
+    /*  bo-CN    */  TIBETAN_0F67,                 U"\x10\x06\x06\x06\x06" TIBETAN_0F3C,NULL,                         NULL,
     /*  dz-BT    */  TIBETAN_0F14,                 U"\x05\b\b\b\b\b" TIBT_DC_0F7F,TIBETAN_0F14,                 U"-",
     /*  dv-MV    */  U"-",                         U"_",                         U"-",                         NULL,
     /*  zg-MA    */  U")",                         DEGREE,                       U")",                         U"]",
@@ -8895,7 +8895,7 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  km-KH    */  EQUALS,                       U"+",                         EQUALS,                       U"}",
     /*  lo-LA    */  LAOO_DC_0ECD,                 NULL,                         LAOO_DC_0ECD,                 NULL,
     /*  my-MM    */  EQUALS,                       U"+",                         EQUALS,                       NULL,
-    /*  bo-CN    */  TIBETAN_0F5D,                 U"\x10\x06\x06\x06\x06" TIBETAN_0F3D,TIBETAN_0F5D,                 NULL,
+    /*  bo-CN    */  TIBETAN_0F5D,                 U"\x10\x06\x06\x06\x06" TIBETAN_0F3D,NULL,                         NULL,
     /*  dz-BT    */  TIBETAN_0F0D,                 TIBETAN_0F11,                 TIBETAN_0F0D,                 EQUALS,
     /*  dv-MV    */  EQUALS,                       U"+",                         EQUALS,                       NULL,
     /*  zg-MA    */  EQUALS,                       U"+",                         EQUALS,                       U"}",
@@ -9100,8 +9100,8 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  km-KH    */  KHMR_DC_17BE,                 NULL,                         KHMR_DC_17BE,                 U"\x06\x06\x06\x06\x06" U"[",
     /*  lo-LA    */  LAO_0E9A,                     U"-",                         LAO_0E9A,                     NULL,
     /*  my-MM    */  MYANMAR_101F,                 MYANMAR_1027,                 MYANMAR_101F,                 U"[",
-    /*  bo-CN    */  TIBETAN_0F59,                 TIBETAN_0F1C,                 TIBETAN_0F59,                 NULL,
-    /*  dz-BT    */  TIBETAN_0F47,                 NULL,                         TIBETAN_0F47,                 U"(",
+    /*  bo-CN    */  TIBETAN_0F59,                 TIBETAN_0F1C,                 NULL,                         NULL,
+    /*  dz-BT    */  TIBETAN_0F47,                 U"\x19" TIBT_DC_0F97,         TIBETAN_0F47,                 U"(",
     /*  dv-MV    */  U"]",                         U"}",                         U"]",                         NULL,
     /*  zg-MA    */  TIFINAGH_2D6F,                NULL,                         TIFINAGH_2D6F,                NULL,
     /*  nq-GN    */  NKOO_DC_07F3,                 NULL,                         NKOO_DC_07F3,                 NULL,
@@ -9305,8 +9305,8 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  km-KH    */  KHMR_DC_17BF,                 U"\x10\x06\x06\x06\x06\x06\x06" KHMR_DC_17C0,KHMR_DC_17BF,                 U"\x06\x06\x06\x06\x06" U"]",
     /*  lo-LA    */  LAO_0EA5,                     NULL,                         LAO_0EA5,                     NULL,
     /*  my-MM    */  MYANMAR_1029,                 U"\x10\f\x06\x06" MYANMAR_102A,MYANMAR_1029,                 U"]",
-    /*  bo-CN    */  TIBETAN_0F5A,                 TIBETAN_0F1D,                 TIBETAN_0F5A,                 NULL,
-    /*  dz-BT    */  TIBETAN_0F49,                 NULL,                         TIBETAN_0F49,                 U")",
+    /*  bo-CN    */  TIBETAN_0F5A,                 TIBETAN_0F1D,                 NULL,                         NULL,
+    /*  dz-BT    */  TIBETAN_0F49,                 U"\x19" TIBT_DC_0F99,         TIBETAN_0F49,                 U")",
     /*  dv-MV    */  U"[",                         U"{",                         U"[",                         NULL,
     /*  zg-MA    */  U"$",                         POUND_SIGN,                   U"$",                         CURRENCY_SIGN,
     /*  nq-GN    */  U"$",                         POUND_SIGN,                   U"$",                         CURRENCY_SIGN,
@@ -9510,7 +9510,7 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  km-KH    */  BACKSLASH,                    U"/",                         BACKSLASH,                    KHMER_17DA,
     /*  lo-LA    */  U"/",                         BACKSLASH,                    U"/",                         NULL,
     /*  my-MM    */  MYANMAR_104F,                 MYANMAR_1051,                 MYANMAR_104F,                 BACKSLASH,
-    /*  bo-CN    */  TIBETAN_0F5B,                 TIBETAN_0F1E,                 TIBETAN_0F5B,                 NULL,
+    /*  bo-CN    */  TIBETAN_0F5B,                 TIBETAN_0F1E,                 NULL,                         NULL,
     /*  dz-BT    */  TIBETAN_0F5D,                 U"\f\f\x06" TIBT_DC_0FAD,     TIBETAN_0F5D,                 BACKSLASH,
     /*  dv-MV    */  BACKSLASH,                    U"|",                         BACKSLASH,                    NULL,
     /*  zg-MA    */  U"*",                         MICRO_SIGN,                   U"*",                         NULL,
@@ -9715,7 +9715,7 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  km-KH    */  BACKSLASH,                    U"/",                         BACKSLASH,                    KHMER_17DA,
     /*  lo-LA    */  U"/",                         BACKSLASH,                    U"/",                         NULL,
     /*  my-MM    */  MYANMAR_104F,                 MYANMAR_1051,                 MYANMAR_104F,                 BACKSLASH,
-    /*  bo-CN    */  TIBETAN_0F5B,                 TIBETAN_0F1E,                 TIBETAN_0F5B,                 NULL,
+    /*  bo-CN    */  TIBETAN_0F5B,                 TIBETAN_0F1E,                 NULL,                         NULL,
     /*  dz-BT    */  TIBETAN_0F5D,                 U"\f\f\x06" TIBT_DC_0FAD,     TIBETAN_0F5D,                 BACKSLASH,
     /*  dv-MV    */  BACKSLASH,                    U"|",                         BACKSLASH,                    NULL,
     /*  zg-MA    */  U"*",                         MICRO_SIGN,                   U"*",                         NULL,
@@ -9920,8 +9920,8 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  km-KH    */  KHMR_DC_17C8,                 U"\x06\x06" KHMER_17D6,       KHMR_DC_17C8,                 U";",
     /*  lo-LA    */  LAO_0EA7,                     U"%",                         LAO_0EA7,                     NULL,
     /*  my-MM    */  MYMR_DC_1038,                 MYANMAR_1002,                 MYMR_DC_1038,                 U";",
-    /*  bo-CN    */  TIBETAN_0F5E,                 TIBETAN_0F07,                 TIBETAN_0F5E,                 NULL,
-    /*  dz-BT    */  TIBETAN_0F5A,                 NULL,                         TIBETAN_0F5A,                 U";",
+    /*  bo-CN    */  TIBETAN_0F5E,                 TIBETAN_0F07,                 NULL,                         NULL,
+    /*  dz-BT    */  TIBETAN_0F5A,                 U"\x19" TIBT_DC_0FAA,         TIBETAN_0F5A,                 U";",
     /*  dv-MV    */  ARABIC_SEMICOLON,             U":",                         ARABIC_SEMICOLON,             U";",
     /*  zg-MA    */  TIFINAGH_2D4E,                NULL,                         TIFINAGH_2D4E,                NULL,
     /*  nq-GN    */  NKO_07E1,                     NULL,                         NKO_07E1,                     NULL,
@@ -10125,8 +10125,8 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  km-KH    */  KHMR_DC_17CB,                 KHMR_DC_17C9,                 KHMR_DC_17CB,                 KHMR_DC_17DD,
     /*  lo-LA    */  LAO_0E87,                     EQUALS,                       LAO_0E87,                     NULL,
     /*  my-MM    */  U"'",                         QUOTE,                        U"'",                         NULL,
-    /*  bo-CN    */  TIBETAN_0F0D,                 TIBETAN_0F38,                 TIBETAN_0F0D,                 NULL,
-    /*  dz-BT    */  TIBETAN_0F5B,                 NULL,                         TIBETAN_0F5B,                 U"'",
+    /*  bo-CN    */  TIBETAN_0F0D,                 TIBETAN_0F38,                 NULL,                         NULL,
+    /*  dz-BT    */  TIBETAN_0F5B,                 U"\x19" TIBT_DC_0FAB,         TIBETAN_0F5B,                 U"'",
     /*  dv-MV    */  U"'",                         QUOTE,                        U"'",                         NULL,
     /*  zg-MA    */  NULL,                         NULL,                         NULL,                         NULL,
     /*  nq-GN    */  NKOO_DC_07EF,                 NKO_07F8,                     NKOO_DC_07EF,                 U"%",
@@ -10327,10 +10327,10 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  ml-IN    */  MLYM_DC_0D4A,                 MALAYALAM_0D12,               MLYM_DC_0D4A,                 NULL,
     /*  or-IN    */  NULL,                         NULL,                         NULL,                         NULL,
     /*  si-LK    */  NULL,                         NULL,                         NULL,                         NULL,
-    /*  km-KH    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  km-KH    */  U"\x10" U"ZWNJ",              U"\x19" U"ZWJ",               U"\x10" U"ZWNJ",              KHMER_17D9,
     /*  lo-LA    */  QUOTE,                        U"'",                         QUOTE,                        NULL,
     /*  my-MM    */  MYANMAR_1050,                 MYANMAR_100E,                 MYANMAR_1050,                 GRAVE_ACCENT,
-    /*  bo-CN    */  TIBETAN_0F68,                 TIBETAN_0F01,                 TIBETAN_0F68,                 NULL,
+    /*  bo-CN    */  TIBETAN_0F68,                 TIBETAN_0F01,                 NULL,                         NULL,
     /*  dz-BT    */  TIBETAN_0F09,                 U"\b\b\b\b" TIBETAN_0F0A,     TIBETAN_0F09,                 TIBETAN_0FD1,
     /*  dv-MV    */  GRAVE_ACCENT,                 U"~",                         GRAVE_ACCENT,                 NULL,
     /*  zg-MA    */  SUPER_SCRIPT_2,               NULL,                         SUPER_SCRIPT_2,               NULL,
@@ -10535,8 +10535,8 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  km-KH    */  KHMER_17A2,                   COMMA,                        KHMER_17A2,                   PUNCT_2039,
     /*  lo-LA    */  LAO_0EA1,                     LAO_0EDD,                     LAO_0EA1,                     NULL,
     /*  my-MM    */  COMMA,                        MYANMAR_104A,                 COMMA,                        NULL,
-    /*  bo-CN    */  TIBETAN_0F50,                 TIBETAN_0F4B,                 TIBETAN_0F50,                 NULL,
-    /*  dz-BT    */  TIBETAN_0F66,                 NULL,                         TIBETAN_0F66,                 U"\f\f\f\f\b\b\b" COMMA,
+    /*  bo-CN    */  TIBETAN_0F50,                 TIBETAN_0F4B,                 NULL,                         NULL,
+    /*  dz-BT    */  TIBETAN_0F66,                 U"\x19" TIBT_DC_0FB6,         TIBETAN_0F66,                 U"\f\f\f\f\b\b\b" COMMA,
     /*  dv-MV    */  ARABIC_COMMA,                 U">",                         ARABIC_COMMA,                 COMMA,
     /*  zg-MA    */  U";",                         U".",                         U";",                         NULL,
     /*  nq-GN    */  ARABIC_SEMICOLON,             NULL,                         ARABIC_SEMICOLON,             NULL,
@@ -10740,8 +10740,8 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  km-KH    */  KHMER_17D4,                   U".",                         KHMER_17D4,                   PUNCT_203A,
     /*  lo-LA    */  LAO_0EC3,                     U"$",                         LAO_0EC3,                     NULL,
     /*  my-MM    */  U".",                         MYANMAR_104B,                 U".",                         NULL,
-    /*  bo-CN    */  TIBETAN_0F47,                 TIBETAN_0F3A,                 TIBETAN_0F47,                 NULL,
-    /*  dz-BT    */  TIBETAN_0F67,                 NULL,                         TIBETAN_0F67,                 U"\f\f\f\b\b\b" U".",
+    /*  bo-CN    */  TIBETAN_0F47,                 TIBETAN_0F3A,                 NULL,                         NULL,
+    /*  dz-BT    */  TIBETAN_0F67,                 U"\x19" TIBT_DC_0FB7,         TIBETAN_0F67,                 U"\f\f\f\b\b\b" U".",
     /*  dv-MV    */  U".",                         U"<",                         U".",                         NULL,
     /*  zg-MA    */  U":",                         U"/",                         U":",                         NULL,
     /*  nq-GN    */  ARABIC_COMMA,                 U"/",                         ARABIC_COMMA,                 NULL,
@@ -10942,11 +10942,11 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  ml-IN    */  MALAYALAM_0D2F,               MALAYALAM_0D5F,               MALAYALAM_0D2F,               NULL,
     /*  or-IN    */  ORIYA_0B5F,                   ORIYA_0B2F,                   ORIYA_0B5F,                   NULL,
     /*  si-LK    */  U"/",                         U"?",                         U"/",                         NULL,
-    /*  km-KH    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  km-KH    */  U"\x10" U"ZWSP",              U"?",                         U"\x10" U"ZWSP",              KHMER_17D5,
     /*  lo-LA    */  LAO_0E9D,                     U")",                         LAO_0E9D,                     NULL,
     /*  my-MM    */  U"/",                         U"?",                         U"/",                         NULL,
-    /*  bo-CN    */  TIBETAN_0F49,                 TIBETAN_0F3B,                 TIBETAN_0F49,                 NULL,
-    /*  dz-BT    */  TIBETAN_0F68,                 NULL,                         TIBETAN_0F68,                 U"/",
+    /*  bo-CN    */  TIBETAN_0F49,                 TIBETAN_0F3B,                 NULL,                         NULL,
+    /*  dz-BT    */  TIBETAN_0F68,                 U"\x19" TIBT_DC_0FB8,         TIBETAN_0F68,                 U"/",
     /*  dv-MV    */  U"/",                         ARABIC_QMARK,                 U"/",                         NULL,
     /*  zg-MA    */  U"!",                         SECTION,                      U"!",                         NULL,
     /*  nq-GN    */  NKO_07F9,                     NULL,                         NKO_07F9,                     NULL,
@@ -14337,9 +14337,8 @@ int8_t get_setting(uint8_t setting, uint8_t lang, uint8_t variation) {
     _sp = _ilu.module_from_spec(_spec); _spec.loader.exec_module(_sp)
 
     # ⚠️ Read column B (HEX INPUT), the same column named_glyphs.h is generated from
-    # — NOT column C (CALC DEC). C is a FORMULA, and openpyxl's data_only pass returns
-    # None for a formula with no cached result, which is the state of 942 of the ~1400
-    # rows here. Building the table from C silently dropped every one of them, so a
+    # — NOT column C (CALC DEC). In the old workbook C was a formula with no cached
+    # result in 942 of the ~1400 rows here (lang_table.py computes it now). Building the table from C silently dropped every one of them, so a
     # whole class of legend (the Cyrillic SM_* pairs, sr-RS/mk-MK/…) resolved to None
     # and kept a preview the host's own table said was redundant — 59 keys apart.
     name_to_cp = {}
@@ -14604,8 +14603,9 @@ static const uint8_t shift_preview_redundant[NUM_LANG][7] = {
 // Legends the active OS types differently from the lang_plane column, from
 // lang/os_legends.yaml (sources: docs/lang/os-legends.md). An entry replaces one cell
 // while the keyboard runs on an OS in os_mask; a NULL glyph clears the cell. The
-// table is sorted by lang, so the lookup stops at the first entry past the language.
-// One bit per enum poly_os value up to KDE (7). The later desktops (protocol 44) use
+// table is sorted by lang, and os_legend_start[] gives each language's first entry, so
+// the lookup scans only that language's entries.
+// One bit per enum poly_os value up to KDE (7). The later desktops (protocol 45) use
 // the Linux legends: os_legend() folds them to POLY_OS_LINUX before the lookup.
 _Static_assert(POLY_OS_LINUX_KDE < 8, "os_legend_t.os_mask holds one bit per enum poly_os value up to KDE");
 #define OS_LEGEND_WINDOWS (1u << POLY_OS_WINDOWS)
@@ -14634,7 +14634,7 @@ typedef struct {
     _variant = {"base": ("VAR_SMALL", 0), "shift": ("VAR_SHIFT", 1), "caps": ("VAR_CAPS", 2), "altgr": ("VAR_ALTGR", 3)}
 
     def _os_cell(text):
-        # The same cell syntax as lang_lut.xlsx (make_key), plus plain Unicode text.
+        # The same cell syntax as the key_lut tables (make_key), plus plain Unicode text.
         if text == "":
             return "NULL"
         # C as written only when the whole value is glyph names and u"..."/U"..."
@@ -14645,7 +14645,7 @@ typedef struct {
             if all(t[:2] in ('u"', 'U"') or t in named_glyphs for t in _tokens):
                 # One space between tokens, so a generated row stays on one line. The
                 # firmware strings are 32-bit: a u"..." literal becomes U"...", as
-                # make_key does for the workbook; only the prefix changes.
+                # make_key does for key_lut; only the prefix changes.
                 return " ".join("U" + t[1:] if t[:2] == 'u"' else t for t in _tokens)
         if re.fullmatch(r"[A-Z][A-Z0-9_]+", text):
             # A glyph name not in named_glyphs is a typo: it would draw its letters.
@@ -14694,6 +14694,18 @@ typedef struct {
     for _l, _row, _v, _mask, _key, _var, _cell in _rows:
         _code = lang_dict[_l].replace("-", "").upper()
         cog.outl(f"    {{LANG_{_code}, {_mask}, {_row}, {_var}, {_cell}}},  /" + f"* {_key} *" + "/")
+    cog.outl("};")
+    # Where each language's entries start, so a lookup scans only its own entries.
+    # A scan from the table start cost a language late in the order the whole table
+    # (~1,360 entries, ~16 KB of flash) per cell, on every keycap drawn.
+    _start, _i = [], 0
+    for _l in range(len(lang_dict) + 1):
+        while _i < len(_rows) and _rows[_i][0] < _l:
+            _i += 1
+        _start.append(_i)
+    cog.outl("static const uint16_t os_legend_start[NUM_LANG + 1] = {")
+    for _k in range(0, len(_start), 16):
+        cog.outl("    " + ", ".join(str(_v) for _v in _start[_k:_k + 16]) + ",")
     cog.outl("};")
     cog.msg(f"OS legend overrides: {len(_rows)}")
 ]]]*/
@@ -15176,6 +15188,10 @@ static const os_legend_t os_legends[] = {
     {LANG_KMKH, OS_LEGEND_LINUX, 52, VAR_SHIFT, U"?"},  /* KC_SLASH */
     {LANG_KMKH, OS_LEGEND_LINUX, 52, VAR_CAPS, KHMR_DC_17CA},  /* KC_SLASH */
     {LANG_KMKH, OS_LEGEND_LINUX, 52, VAR_ALTGR, U"/"},  /* KC_SLASH */
+    {LANG_KMKH, OS_LEGEND_LINUX, 53, VAR_SMALL, U"<"},  /* KC_NONUS_BACKSLASH */
+    {LANG_KMKH, OS_LEGEND_LINUX, 53, VAR_SHIFT, U">"},  /* KC_NONUS_BACKSLASH */
+    {LANG_KMKH, OS_LEGEND_LINUX, 53, VAR_CAPS, U"<"},  /* KC_NONUS_BACKSLASH */
+    {LANG_KMKH, OS_LEGEND_LINUX, 53, VAR_ALTGR, U"|"},  /* KC_NONUS_BACKSLASH */
     {LANG_LOLA, OS_LEGEND_LINUX, 4, VAR_SMALL, LAO_0EB3},  /* KC_E */
     {LANG_LOLA, OS_LEGEND_LINUX, 4, VAR_SHIFT, NULL},  /* KC_E */
     {LANG_LOLA, OS_LEGEND_LINUX, 4, VAR_CAPS, LAO_0EB3},  /* KC_E */
@@ -15260,6 +15276,114 @@ static const os_legend_t os_legends[] = {
     {LANG_LOLA, OS_LEGEND_LINUX, 50, VAR_SHIFT, GRAVE_ACCENT},  /* KC_COMMA */
     {LANG_LOLA, OS_LEGEND_LINUX, 50, VAR_CAPS, LAO_0EA1},  /* KC_COMMA */
     {LANG_LOLA, OS_LEGEND_LINUX, 50, VAR_ALTGR, NULL},  /* KC_COMMA */
+    {LANG_LOLA, OS_LEGEND_LINUX, 53, VAR_SMALL, U"<"},  /* KC_NONUS_BACKSLASH */
+    {LANG_LOLA, OS_LEGEND_LINUX, 53, VAR_SHIFT, U">"},  /* KC_NONUS_BACKSLASH */
+    {LANG_LOLA, OS_LEGEND_LINUX, 53, VAR_CAPS, U"<"},  /* KC_NONUS_BACKSLASH */
+    {LANG_LOLA, OS_LEGEND_LINUX, 53, VAR_ALTGR, U"|"},  /* KC_NONUS_BACKSLASH */
+    {LANG_MYMM, OS_LEGEND_LINUX, 0, VAR_SMALL, MYMR_DC_1031},  /* KC_A */
+    {LANG_MYMM, OS_LEGEND_LINUX, 0, VAR_SHIFT, MYANMAR_1017},  /* KC_A */
+    {LANG_MYMM, OS_LEGEND_LINUX, 0, VAR_CAPS, MYMR_DC_1031},  /* KC_A */
+    {LANG_MYMM, OS_LEGEND_LINUX, 0, VAR_ALTGR, U"a"},  /* KC_A */
+    {LANG_MYMM, OS_LEGEND_LINUX, 1, VAR_SMALL, MYANMAR_1018},  /* KC_B */
+    {LANG_MYMM, OS_LEGEND_LINUX, 1, VAR_SHIFT, MYANMAR_101A},  /* KC_B */
+    {LANG_MYMM, OS_LEGEND_LINUX, 1, VAR_CAPS, MYANMAR_1018},  /* KC_B */
+    {LANG_MYMM, OS_LEGEND_LINUX, 1, VAR_ALTGR, U"b"},  /* KC_B */
+    {LANG_MYMM, OS_LEGEND_LINUX, 2, VAR_SMALL, MYANMAR_1001},  /* KC_C */
+    {LANG_MYMM, OS_LEGEND_LINUX, 2, VAR_SHIFT, U"\b\b" MYANMAR_1003},  /* KC_C */
+    {LANG_MYMM, OS_LEGEND_LINUX, 2, VAR_CAPS, MYANMAR_1001},  /* KC_C */
+    {LANG_MYMM, OS_LEGEND_LINUX, 2, VAR_ALTGR, U"c"},  /* KC_C */
+    {LANG_MYMM, OS_LEGEND_LINUX, 3, VAR_SMALL, MYMR_DC_102D},  /* KC_D */
+    {LANG_MYMM, OS_LEGEND_LINUX, 3, VAR_SHIFT, MYMR_DC_102E},  /* KC_D */
+    {LANG_MYMM, OS_LEGEND_LINUX, 3, VAR_CAPS, MYMR_DC_102D},  /* KC_D */
+    {LANG_MYMM, OS_LEGEND_LINUX, 3, VAR_ALTGR, U"d"},  /* KC_D */
+    {LANG_MYMM, OS_LEGEND_LINUX, 4, VAR_SMALL, MYANMAR_1014},  /* KC_E */
+    {LANG_MYMM, OS_LEGEND_LINUX, 4, VAR_SHIFT, U"\b\b" MYANMAR_1023},  /* KC_E */
+    {LANG_MYMM, OS_LEGEND_LINUX, 4, VAR_CAPS, MYANMAR_1014},  /* KC_E */
+    {LANG_MYMM, OS_LEGEND_LINUX, 4, VAR_ALTGR, U"e"},  /* KC_E */
+    {LANG_MYMM, OS_LEGEND_LINUX, 5, VAR_SMALL, MYMR_DC_103A},  /* KC_F */
+    {LANG_MYMM, OS_LEGEND_LINUX, 5, VAR_SHIFT, MYMR_DC_1039},  /* KC_F */
+    {LANG_MYMM, OS_LEGEND_LINUX, 5, VAR_CAPS, MYMR_DC_103A},  /* KC_F */
+    {LANG_MYMM, OS_LEGEND_LINUX, 5, VAR_ALTGR, U"f"},  /* KC_F */
+    {LANG_MYMM, OS_LEGEND_LINUX, 6, VAR_SMALL, MYMR_DC_102B},  /* KC_G */
+    {LANG_MYMM, OS_LEGEND_LINUX, 6, VAR_SHIFT, MYMR_DC_103D},  /* KC_G */
+    {LANG_MYMM, OS_LEGEND_LINUX, 6, VAR_CAPS, MYMR_DC_102B},  /* KC_G */
+    {LANG_MYMM, OS_LEGEND_LINUX, 6, VAR_ALTGR, U"g"},  /* KC_G */
+    {LANG_MYMM, OS_LEGEND_LINUX, 7, VAR_SMALL, MYMR_DC_1037},  /* KC_H */
+    {LANG_MYMM, OS_LEGEND_LINUX, 7, VAR_SHIFT, MYMR_DC_1036},  /* KC_H */
+    {LANG_MYMM, OS_LEGEND_LINUX, 7, VAR_CAPS, MYMR_DC_1037},  /* KC_H */
+    {LANG_MYMM, OS_LEGEND_LINUX, 7, VAR_ALTGR, U"h"},  /* KC_H */
+    {LANG_MYMM, OS_LEGEND_LINUX, 8, VAR_SMALL, MYANMAR_1004},  /* KC_I */
+    {LANG_MYMM, OS_LEGEND_LINUX, 8, VAR_SHIFT, MYANMAR_104D},  /* KC_I */
+    {LANG_MYMM, OS_LEGEND_LINUX, 8, VAR_CAPS, MYANMAR_1004},  /* KC_I */
+    {LANG_MYMM, OS_LEGEND_LINUX, 8, VAR_ALTGR, U"i"},  /* KC_I */
+    {LANG_MYMM, OS_LEGEND_LINUX, 9, VAR_SMALL, MYMR_DC_103C},  /* KC_J */
+    {LANG_MYMM, OS_LEGEND_LINUX, 9, VAR_SHIFT, MYMR_DC_1032},  /* KC_J */
+    {LANG_MYMM, OS_LEGEND_LINUX, 9, VAR_CAPS, MYMR_DC_103C},  /* KC_J */
+    {LANG_MYMM, OS_LEGEND_LINUX, 9, VAR_ALTGR, U"j"},  /* KC_J */
+    {LANG_MYMM, OS_LEGEND_LINUX, 10, VAR_SMALL, MYMR_DC_102F},  /* KC_K */
+    {LANG_MYMM, OS_LEGEND_LINUX, 10, VAR_SHIFT, MYANMAR_1012},  /* KC_K */
+    {LANG_MYMM, OS_LEGEND_LINUX, 10, VAR_CAPS, MYMR_DC_102F},  /* KC_K */
+    {LANG_MYMM, OS_LEGEND_LINUX, 10, VAR_ALTGR, U"k"},  /* KC_K */
+    {LANG_MYMM, OS_LEGEND_LINUX, 11, VAR_SMALL, MYMR_DC_1030},  /* KC_L */
+    {LANG_MYMM, OS_LEGEND_LINUX, 11, VAR_SHIFT, MYANMAR_1013},  /* KC_L */
+    {LANG_MYMM, OS_LEGEND_LINUX, 11, VAR_CAPS, MYMR_DC_1030},  /* KC_L */
+    {LANG_MYMM, OS_LEGEND_LINUX, 11, VAR_ALTGR, U"l"},  /* KC_L */
+    {LANG_MYMM, OS_LEGEND_LINUX, 12, VAR_SMALL, MYMR_DC_102C},  /* KC_M */
+    {LANG_MYMM, OS_LEGEND_LINUX, 12, VAR_SHIFT, MYANMAR_1026},  /* KC_M */
+    {LANG_MYMM, OS_LEGEND_LINUX, 12, VAR_CAPS, MYMR_DC_102C},  /* KC_M */
+    {LANG_MYMM, OS_LEGEND_LINUX, 12, VAR_ALTGR, U"m"},  /* KC_M */
+    {LANG_MYMM, OS_LEGEND_LINUX, 13, VAR_SMALL, MYANMAR_100A},  /* KC_N */
+    {LANG_MYMM, OS_LEGEND_LINUX, 13, VAR_SHIFT, MYANMAR_1009},  /* KC_N */
+    {LANG_MYMM, OS_LEGEND_LINUX, 13, VAR_CAPS, MYANMAR_100A},  /* KC_N */
+    {LANG_MYMM, OS_LEGEND_LINUX, 13, VAR_ALTGR, U"n"},  /* KC_N */
+    {LANG_MYMM, OS_LEGEND_LINUX, 14, VAR_SMALL, MYANMAR_101E},  /* KC_O */
+    {LANG_MYMM, OS_LEGEND_LINUX, 14, VAR_SHIFT, U"\b" MYANMAR_103F},  /* KC_O */
+    {LANG_MYMM, OS_LEGEND_LINUX, 14, VAR_CAPS, MYANMAR_101E},  /* KC_O */
+    {LANG_MYMM, OS_LEGEND_LINUX, 14, VAR_ALTGR, U"o"},  /* KC_O */
+    {LANG_MYMM, OS_LEGEND_LINUX, 15, VAR_SMALL, MYANMAR_1005},  /* KC_P */
+    {LANG_MYMM, OS_LEGEND_LINUX, 15, VAR_SHIFT, U"\b\b\b" MYANMAR_100F},  /* KC_P */
+    {LANG_MYMM, OS_LEGEND_LINUX, 15, VAR_CAPS, MYANMAR_1005},  /* KC_P */
+    {LANG_MYMM, OS_LEGEND_LINUX, 15, VAR_ALTGR, U"p"},  /* KC_P */
+    {LANG_MYMM, OS_LEGEND_LINUX, 16, VAR_SMALL, MYANMAR_1006},  /* KC_Q */
+    {LANG_MYMM, OS_LEGEND_LINUX, 16, VAR_SHIFT, U"\x06" MYANMAR_1008},  /* KC_Q */
+    {LANG_MYMM, OS_LEGEND_LINUX, 16, VAR_CAPS, MYANMAR_1006},  /* KC_Q */
+    {LANG_MYMM, OS_LEGEND_LINUX, 16, VAR_ALTGR, U"q"},  /* KC_Q */
+    {LANG_MYMM, OS_LEGEND_LINUX, 17, VAR_SMALL, MYANMAR_1019},  /* KC_R */
+    {LANG_MYMM, OS_LEGEND_LINUX, 17, VAR_SHIFT, MYANMAR_104E},  /* KC_R */
+    {LANG_MYMM, OS_LEGEND_LINUX, 17, VAR_CAPS, MYANMAR_1019},  /* KC_R */
+    {LANG_MYMM, OS_LEGEND_LINUX, 17, VAR_ALTGR, U"r"},  /* KC_R */
+    {LANG_MYMM, OS_LEGEND_LINUX, 18, VAR_SMALL, MYMR_DC_103B},  /* KC_S */
+    {LANG_MYMM, OS_LEGEND_LINUX, 18, VAR_SHIFT, MYMR_DC_103E},  /* KC_S */
+    {LANG_MYMM, OS_LEGEND_LINUX, 18, VAR_CAPS, MYMR_DC_103B},  /* KC_S */
+    {LANG_MYMM, OS_LEGEND_LINUX, 18, VAR_ALTGR, U"s"},  /* KC_S */
+    {LANG_MYMM, OS_LEGEND_LINUX, 19, VAR_SMALL, MYANMAR_1021},  /* KC_T */
+    {LANG_MYMM, OS_LEGEND_LINUX, 19, VAR_SHIFT, MYANMAR_1024},  /* KC_T */
+    {LANG_MYMM, OS_LEGEND_LINUX, 19, VAR_CAPS, MYANMAR_1021},  /* KC_T */
+    {LANG_MYMM, OS_LEGEND_LINUX, 19, VAR_ALTGR, U"t"},  /* KC_T */
+    {LANG_MYMM, OS_LEGEND_LINUX, 20, VAR_SMALL, MYANMAR_1000},  /* KC_U */
+    {LANG_MYMM, OS_LEGEND_LINUX, 20, VAR_SHIFT, U"\x06\x06" MYANMAR_1025},  /* KC_U */
+    {LANG_MYMM, OS_LEGEND_LINUX, 20, VAR_CAPS, MYANMAR_1000},  /* KC_U */
+    {LANG_MYMM, OS_LEGEND_LINUX, 20, VAR_ALTGR, U"u"},  /* KC_U */
+    {LANG_MYMM, OS_LEGEND_LINUX, 21, VAR_SMALL, MYANMAR_101C},  /* KC_V */
+    {LANG_MYMM, OS_LEGEND_LINUX, 21, VAR_SHIFT, U"\x06\x06" MYANMAR_1020},  /* KC_V */
+    {LANG_MYMM, OS_LEGEND_LINUX, 21, VAR_CAPS, MYANMAR_101C},  /* KC_V */
+    {LANG_MYMM, OS_LEGEND_LINUX, 21, VAR_ALTGR, U"v"},  /* KC_V */
+    {LANG_MYMM, OS_LEGEND_LINUX, 22, VAR_SMALL, MYANMAR_1010},  /* KC_W */
+    {LANG_MYMM, OS_LEGEND_LINUX, 22, VAR_SHIFT, U"\x06\x06" MYANMAR_101D},  /* KC_W */
+    {LANG_MYMM, OS_LEGEND_LINUX, 22, VAR_CAPS, MYANMAR_1010},  /* KC_W */
+    {LANG_MYMM, OS_LEGEND_LINUX, 22, VAR_ALTGR, U"w"},  /* KC_W */
+    {LANG_MYMM, OS_LEGEND_LINUX, 23, VAR_SMALL, MYANMAR_1011},  /* KC_X */
+    {LANG_MYMM, OS_LEGEND_LINUX, 23, VAR_SHIFT, U"\x06\x06" MYANMAR_100C},  /* KC_X */
+    {LANG_MYMM, OS_LEGEND_LINUX, 23, VAR_CAPS, MYANMAR_1011},  /* KC_X */
+    {LANG_MYMM, OS_LEGEND_LINUX, 23, VAR_ALTGR, U"x"},  /* KC_X */
+    {LANG_MYMM, OS_LEGEND_LINUX, 24, VAR_SMALL, MYANMAR_1015},  /* KC_Y */
+    {LANG_MYMM, OS_LEGEND_LINUX, 24, VAR_SHIFT, MYANMAR_104C},  /* KC_Y */
+    {LANG_MYMM, OS_LEGEND_LINUX, 24, VAR_CAPS, MYANMAR_1015},  /* KC_Y */
+    {LANG_MYMM, OS_LEGEND_LINUX, 24, VAR_ALTGR, U"y"},  /* KC_Y */
+    {LANG_MYMM, OS_LEGEND_LINUX, 25, VAR_SMALL, MYANMAR_1016},  /* KC_Z */
+    {LANG_MYMM, OS_LEGEND_LINUX, 25, VAR_SHIFT, MYANMAR_1007},  /* KC_Z */
+    {LANG_MYMM, OS_LEGEND_LINUX, 25, VAR_CAPS, MYANMAR_1016},  /* KC_Z */
+    {LANG_MYMM, OS_LEGEND_LINUX, 25, VAR_ALTGR, U"z"},  /* KC_Z */
     {LANG_MYMM, OS_LEGEND_LINUX, 29, VAR_SMALL, MYANMAR_1044},  /* KC_4 */
     {LANG_MYMM, OS_LEGEND_LINUX, 29, VAR_SHIFT, U"$"},  /* KC_4 */
     {LANG_MYMM, OS_LEGEND_LINUX, 29, VAR_CAPS, MYANMAR_1044},  /* KC_4 */
@@ -15284,6 +15408,10 @@ static const os_legend_t os_legends[] = {
     {LANG_MYMM, OS_LEGEND_LINUX, 49, VAR_SHIFT, MYANMAR_100E},  /* KC_GRAVE */
     {LANG_MYMM, OS_LEGEND_LINUX, 49, VAR_CAPS, GRAVE_ACCENT},  /* KC_GRAVE */
     {LANG_MYMM, OS_LEGEND_LINUX, 49, VAR_ALTGR, GRAVE_ACCENT},  /* KC_GRAVE */
+    {LANG_MYMM, OS_LEGEND_LINUX, 53, VAR_SMALL, U"<"},  /* KC_NONUS_BACKSLASH */
+    {LANG_MYMM, OS_LEGEND_LINUX, 53, VAR_SHIFT, U">"},  /* KC_NONUS_BACKSLASH */
+    {LANG_MYMM, OS_LEGEND_LINUX, 53, VAR_CAPS, U"<"},  /* KC_NONUS_BACKSLASH */
+    {LANG_MYMM, OS_LEGEND_LINUX, 53, VAR_ALTGR, U"|"},  /* KC_NONUS_BACKSLASH */
     {LANG_BOCN, OS_LEGEND_LINUX, 0, VAR_SMALL, TIBETAN_0F60},  /* KC_A */
     {LANG_BOCN, OS_LEGEND_LINUX, 0, VAR_SHIFT, TIBT_DC_0F71},  /* KC_A */
     {LANG_BOCN, OS_LEGEND_LINUX, 0, VAR_CAPS, TIBETAN_0F60},  /* KC_A */
@@ -15476,14 +15604,22 @@ static const os_legend_t os_legends[] = {
     {LANG_BOCN, OS_LEGEND_LINUX, 52, VAR_SHIFT, TIBETAN_0F3B},  /* KC_SLASH */
     {LANG_BOCN, OS_LEGEND_LINUX, 52, VAR_CAPS, TIBETAN_0F49},  /* KC_SLASH */
     {LANG_BOCN, OS_LEGEND_LINUX, 52, VAR_ALTGR, TIBT_DC_0F99},  /* KC_SLASH */
+    {LANG_BOCN, OS_LEGEND_LINUX, 53, VAR_SMALL, U"<"},  /* KC_NONUS_BACKSLASH */
+    {LANG_BOCN, OS_LEGEND_LINUX, 53, VAR_SHIFT, U">"},  /* KC_NONUS_BACKSLASH */
+    {LANG_BOCN, OS_LEGEND_LINUX, 53, VAR_CAPS, U"<"},  /* KC_NONUS_BACKSLASH */
+    {LANG_BOCN, OS_LEGEND_LINUX, 53, VAR_ALTGR, U"|"},  /* KC_NONUS_BACKSLASH */
     {LANG_DZBT, OS_LEGEND_LINUX, 6, VAR_SMALL, TIBETAN_0F54},  /* KC_G */
-    {LANG_DZBT, OS_LEGEND_LINUX, 6, VAR_SHIFT, NULL},  /* KC_G */
+    {LANG_DZBT, OS_LEGEND_LINUX, 6, VAR_SHIFT, U"\x19" TIBT_DC_0FA4},  /* KC_G */
     {LANG_DZBT, OS_LEGEND_LINUX, 6, VAR_CAPS, TIBETAN_0F54},  /* KC_G */
     {LANG_DZBT, OS_LEGEND_LINUX, 6, VAR_ALTGR, PUNCT_2039},  /* KC_G */
     {LANG_DZBT, OS_LEGEND_LINUX, 7, VAR_SMALL, TIBETAN_0F55},  /* KC_H */
-    {LANG_DZBT, OS_LEGEND_LINUX, 7, VAR_SHIFT, NULL},  /* KC_H */
+    {LANG_DZBT, OS_LEGEND_LINUX, 7, VAR_SHIFT, U"\x19" TIBT_DC_0FA5},  /* KC_H */
     {LANG_DZBT, OS_LEGEND_LINUX, 7, VAR_CAPS, TIBETAN_0F55},  /* KC_H */
     {LANG_DZBT, OS_LEGEND_LINUX, 7, VAR_ALTGR, PUNCT_203A},  /* KC_H */
+    {LANG_DZBT, OS_LEGEND_LINUX, 53, VAR_SMALL, TIBETAN_0F0D},  /* KC_NONUS_BACKSLASH */
+    {LANG_DZBT, OS_LEGEND_LINUX, 53, VAR_SHIFT, TIBETAN_0F11},  /* KC_NONUS_BACKSLASH */
+    {LANG_DZBT, OS_LEGEND_LINUX, 53, VAR_CAPS, TIBETAN_0F0D},  /* KC_NONUS_BACKSLASH */
+    {LANG_DZBT, OS_LEGEND_LINUX, 53, VAR_ALTGR, TIBETAN_0F10},  /* KC_NONUS_BACKSLASH */
     {LANG_DVMV, OS_LEGEND_LINUX, 34, VAR_SMALL, U"9"},  /* KC_9 */
     {LANG_DVMV, OS_LEGEND_LINUX, 34, VAR_SHIFT, U"("},  /* KC_9 */
     {LANG_DVMV, OS_LEGEND_LINUX, 34, VAR_CAPS, U"9"},  /* KC_9 */
@@ -15512,6 +15648,10 @@ static const os_legend_t os_legends[] = {
     {LANG_DVMV, OS_LEGEND_LINUX, 51, VAR_SHIFT, U">"},  /* KC_DOT */
     {LANG_DVMV, OS_LEGEND_LINUX, 51, VAR_CAPS, U"."},  /* KC_DOT */
     {LANG_DVMV, OS_LEGEND_LINUX, 51, VAR_ALTGR, NULL},  /* KC_DOT */
+    {LANG_DVMV, OS_LEGEND_LINUX, 53, VAR_SMALL, U"|"},  /* KC_NONUS_BACKSLASH */
+    {LANG_DVMV, OS_LEGEND_LINUX, 53, VAR_SHIFT, BROKEN_BAR},  /* KC_NONUS_BACKSLASH */
+    {LANG_DVMV, OS_LEGEND_LINUX, 53, VAR_CAPS, U"|"},  /* KC_NONUS_BACKSLASH */
+    {LANG_DVMV, OS_LEGEND_LINUX, 53, VAR_ALTGR, NULL},  /* KC_NONUS_BACKSLASH */
     {LANG_GDGB, OS_LEGEND_LINUX, 0, VAR_ALTGR, U"\U000000E0"},  /* KC_A */
     {LANG_GDGB, OS_LEGEND_LINUX, 4, VAR_ALTGR, U"\U000000E8"},  /* KC_E */
     {LANG_GDGB, OS_LEGEND_LINUX, 8, VAR_ALTGR, U"\U000000EC"},  /* KC_I */
@@ -15535,6 +15675,21 @@ static const os_legend_t os_legends[] = {
     {LANG_SEFI, OS_LEGEND_LINUX, 49, VAR_CAPS, U"|"},  /* KC_GRAVE */
     {LANG_SEFI, OS_LEGEND_LINUX, 49, VAR_ALTGR, U"`"},  /* KC_GRAVE */
 };
+static const uint16_t os_legend_start[NUM_LANG + 1] = {
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 34, 34, 34, 34, 34, 34, 34, 34, 34,
+    34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34,
+    34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34,
+    34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34,
+    34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34,
+    34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34,
+    34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 54, 90, 90, 90, 90, 90,
+    90, 90, 90, 90, 90, 95, 95, 95, 95, 101, 101, 103, 112, 121, 138, 314,
+    482, 570, 702, 898, 910, 942, 942, 942, 942, 950, 957, 964,
+};
 //[[[end]]]
 
 // The OS override for one built-in cell: true and *glyph set when one applies.
@@ -15543,10 +15698,9 @@ static bool os_legend(uint8_t used_lang, uint16_t index, uint8_t variant, const 
     if (os >= POLY_OS_LINUX_XFCE && poly_os_is_linux(os)) os = POLY_OS_LINUX;
     if (os >= 8) return false;
     const uint8_t bit = (uint8_t)(1u << os);
-    for (uint16_t i = 0; i < sizeof(os_legends) / sizeof(os_legends[0]); i++) {
+    for (uint16_t i = os_legend_start[used_lang]; i < os_legend_start[used_lang + 1]; i++) {
         const os_legend_t* e = &os_legends[i];
-        if (e->lang > used_lang) break;
-        if (e->lang == used_lang && e->index == index && e->variant == variant && (e->os_mask & bit)) {
+        if (e->index == index && e->variant == variant && (e->os_mask & bit)) {
             *glyph = e->glyph;
             return true;
         }

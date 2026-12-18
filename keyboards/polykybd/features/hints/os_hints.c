@@ -29,7 +29,7 @@
 #include <stdbool.h> // bool
 #include <stddef.h>   // NULL
 
-// The four host-detected desktops with their own tables (protocol 44). Their defaults
+// The four host-detected desktops with their own tables (protocol 45). Their defaults
 // differ from the generic Linux Super rules below, so those rules do not reach them:
 // Xfce binds nothing to Super+Up/Down, Cinnamon's Super+L opens Looking Glass, COSMIC's
 // Super+L moves the focus, and MATE binds nothing to Super at all. Sources (2026-12):

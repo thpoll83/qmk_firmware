@@ -120,8 +120,10 @@ _Static_assert(KC_L4 - KC_L0 == 4 && _L4 - _L0 == 4, "KC_L0 ... KC_L4 maps onto 
 import cog
 import os
 from textwrap import wrap
-from openpyxl import load_workbook
-wb = load_workbook(filename = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(cog.inFile))), "lang", "lang_lut.xlsx"))
+import os, sys
+sys.path.insert(0, os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(cog.inFile)), "../lang")))
+import lang_table  # the YAML in lang/lut/, read like the old lang_lut.xlsx
+wb = lang_table.load_workbook()
 sheet = wb['key_lut']
 
 languages = []

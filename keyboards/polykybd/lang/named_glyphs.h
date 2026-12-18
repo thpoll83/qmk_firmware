@@ -9,8 +9,10 @@
 /*[[[cog
     import cog
     import os
-    from openpyxl import load_workbook
-    wb = load_workbook(filename = os.path.join(os.path.abspath(os.path.dirname(cog.inFile)), "lang_lut.xlsx"), data_only=True)
+    import os, sys
+    sys.path.insert(0, os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(cog.inFile)), ".")))
+    import lang_table  # the YAML in lang/lut/, read like the old lang_lut.xlsx
+    wb = lang_table.load_workbook()
     sheet = wb['named_glyphs']
 
     glyph_index = 2
@@ -2976,6 +2978,7 @@
 #define TIBETAN_0F85                	U"\xF85"
 #define TIBT_DC_0F35                	U"\xE2E2"
 #define TIBT_DC_0FBA                	U"\xE313"
+#define TIBETAN_0F10                	U"\xF10"
 #define PUNCT_2039                  	U"\x2039"
 #define PUNCT_203A                  	U"\x203A"
 #define LATIN_20AD                  	U"\x20AD"
@@ -2987,7 +2990,7 @@
 
 // The two layer-key marks, resident in IconsFont beside ICON_LAYER. Defined here
 // (outside the cog table above) for the same reason as the hint glyphs below: a
-// `cog -r named_glyphs.h` regenerates that block from lang_lut.xlsx and would
+// `cog -r named_glyphs.h` regenerates that block from lang/lut/ and would
 // delete anything hand-added inside it, taking keycode_helper.h's consumers with
 // it. Both sit in IconsFont's plane-16 PUA range (see the note in gfx_icons.h).
 #define ICON_LAYER_SWITCH           	U"\x100004"
@@ -2996,9 +2999,7 @@
 // OS-aware shortcut-preview hint glyphs (wave B). Real Noto codepoints rendered
 // from the font pack (NOT resident) — see keycode_to_disp_overlay() in
 // poly_keymap.c and the symbol-bundle entries in fonts/fonts.yaml. Defined here
-// (outside the cog table above) rather than in lang_lut.xlsx: the formula-driven
-// rows in that sheet only round-trip through a real spreadsheet app, so appending
-// rows headlessly strips their cached values and breaks the regen. Codepoints:
+// (outside the cog table above), next to the layer-key marks. Codepoints:
 // ⇠⇢ word nav + ⊠ close (NotoSansMath), ☰ launcher (NotoSansSymbols2 BMP),
 // 🗔 app-switch / 🖽 window-switch (NotoSansSymbols2 SMP).
 #define ICON_WORD_LEFT              	U"\x21E0"
@@ -3028,10 +3029,10 @@
 // for the host-detected Linux desktops (POLY_OS_LINUX_GNOME/KDE).
 #define ICON_OS_GNOME               	U"\x10001D"
 #define ICON_OS_KDE                 	U"\x10001E"
-#define ICON_OS_XFCE                	U"\x10004A"   // 48x40, the X with the mouse (protocol 44)
-#define ICON_OS_CINNAMON            	U"\x10004B"   // 34x34 (protocol 44)
-#define ICON_OS_MATE                	U"\x10004C"   // 28x28 (protocol 44)
-#define ICON_OS_COSMIC              	U"\x10004D"   // 71x9 (protocol 44)
+#define ICON_OS_XFCE                	U"\x10004A"   // 48x40, the X with the mouse (protocol 45)
+#define ICON_OS_CINNAMON            	U"\x10004B"   // 34x34 (protocol 45)
+#define ICON_OS_MATE                	U"\x10004C"   // 28x28 (protocol 45)
+#define ICON_OS_COSMIC              	U"\x10004D"   // 71x9 (protocol 45)
 // ---- Hint display-list building blocks --------------------------------------
 // A shortcut-hint string is a mini display list interpreted by
 // kdisp_write_gfx_text_cy() (lib/drivers/disp_array.c). These macros name the control
@@ -3040,6 +3041,8 @@
 // Keep the op bytes in sync with the \x0E–\x12 cases in kdisp_write_gfx_text_cy().
 #define HINT_MOVE(pos)   U"\x0E" pos   // move cursor to buffer (x,y) = pos
 #define HINT_SMALL       U"\x10"      // draw the REST of the string half-scale (text, advances)
+#define HINT_HELD        U"\x19"      // first in a Shift/AltGr LUT cell: no preview at rest, the
+                                    //   legend only while the modifier is held (render_key.c)
 #define HINT_MID         U"\x16"      // draw the REST of the string from the standalone 19px UI face
 #define HINT_BASE        U"\x17"      // ...and back to the full-size caller pool: the one op that
                                     //   UNDOES HINT_SMALL / HINT_MID. Both latch for the rest of

@@ -28,8 +28,8 @@ VAR_CAPS repeats its base (Caps Lock does not change what the key types).
 All codes are ISO 639-1 / 3166-1, so the frozen iso_lang_country.py table does not
 change.
 
-Outputs: /tmp/tier2_cols.json (for _patch_xlsx.py),
-         /tmp/tier2_named.json (for _patch_named_glyphs.py)
+Outputs: /tmp/tier2_cols.json (for lut_edit.py add-layouts),
+         /tmp/tier2_named.json (for lut_edit.py add-glyphs)
 """
 import json
 import os
@@ -260,7 +260,7 @@ ORDER = list(SPEC)
 if __name__ == "__main__":
     taken = [n for n in ORDER if n in t1.LANGS]
     if taken:
-        sys.exit(f"already in the sheet: {taken} (start from the clean xlsx)")
+        sys.exit(f"already in the sheet: {taken} (start from the committed lang/lut/)")
     spec_json = {n: {str(r): v for r, v in SPEC[n].items()} for n in ORDER}
     json.dump(spec_json, open("/tmp/tier2_cols.json", "w"), indent=1,
               ensure_ascii=False)

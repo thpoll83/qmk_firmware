@@ -11,7 +11,7 @@ firmware never composes characters and needs **no IME**.
 
 Adding a language therefore = three things:
 1. a keycap **font** for the script,
-2. a per-key **codepoint mapping** in `lang_lut.xlsx`,
+2. a per-key **codepoint mapping** in `lang/lut/key_lut/`,
 3. a **host** locale → OS-input-source mapping (+ flag, which is automatic).
 
 ---
@@ -188,8 +188,9 @@ new flags: AL MD TM SO RW).
 | `asia` bundle slot (Indic and Southeast Asian fonts, layout v5) | 166,196 B | 262,144 B | 94 KB |
 | `mideast` bundle slot | 48,008 B | 98,304 B | 49 KB |
 
-The flags font runs out first if more than 20 new languages need a new country flag;
-otherwise the keycode tail does. Any keycode appended after the tail later shares the
+The flags font runs out first if more than 20 new languages need a new country flag.
+The font limit runs out next if the new layouts need more than 36 new pack fonts
+(a new script usually needs one or two). Otherwise the keycode tail does. Any keycode appended after the tail later shares the
 same 0x7FA9..0x7FFF range.
 
 ## 2026-10 Japanese: romaji first, and ja-US for the 101-key OS layout — IMPLEMENTED
@@ -232,9 +233,9 @@ column against its **xkb native** level-3/4 and backfilled the high-value gaps.
 out of `/usr/share/X11/xkb/symbols/<file>`, map keysyms → codepoints via `keysymdef.h`
 (`/* U+XXXX */` comments) + the `Uxxxx`/single-char fallbacks, **drop combining marks**
 (`unicodedata.category startswith "M"` — they'd need a dotted-circle base, see playbook G),
-and diff against the current `lang_lut.xlsx` AltGr cells. Curate to letters + currency +
-high-value symbols (skip generic typographic « » – — …). Apply by editing
-`xl/worksheets/sheet2.xml` in-place (playbook B), `cog -r lang_lut.c`, build, verify with
+and diff against the current `lang/lut/` AltGr cells. Curate to letters + currency +
+high-value symbols (skip generic typographic « » – — …). Apply with
+`lut_edit.py set-cell` (playbook B), `dev/scripts/run_cog.sh`, build, verify with
 `oled_preview.py --lang xx-YY` before/after.
 
 **⚠️ Platform scope of the AltGr legends.** These come from **xkb (Linux)**. Spot-checked
@@ -522,7 +523,7 @@ wanted, it has to be authored from the syllabary chart, not imported.
 The Indian-government InScript layout puts the **same phonetic letter on the
 same physical key across every Indic script** (the key that is क/ka in
 Devanagari is the ka of Bengali, Telugu, Tamil, …). So once **Hindi InScript**
-exists in `lang_lut.xlsx`, Bengali/Telugu/Tamil InScript are the *same key map
+exists in `lang/lut/`, Bengali/Telugu/Tamil InScript are the *same key map
 with the per-key codepoint shifted into the target Unicode block* — scriptable.
 After Hindi, the real remaining cost of each Indic language is basically just
 the **font**.
@@ -564,9 +565,10 @@ want the popular option.
    Serbian-Cyrillic/Macedonian there is **no new font** — just widen the
    existing Arabic / Cyrillic ranges (NotoSansArabic / NotoSans are already in
    the tree).
-2. **Mapping** — add 4 columns per language to `lang_lut.xlsx` `key_lut`
-   (header in row 1); add any new named glyphs to the `named_glyphs` sheet (or
-   inline `U"\xXXXX"`). Re-run `cog -r lang_lut.h lang_lut.c` (and `lang_lut.h`).
+2. **Mapping** — add one layout file per language to `lang/lut/key_lut/`
+   (`lut_edit.py add-layouts`); add any new named glyphs to
+   `lang/lut/named_glyphs.yaml` (or inline `U"\xXXXX"`). Re-run
+   `dev/scripts/run_cog.sh`.
 3. **Host** — `polyhost/lang/lang_compat.py` locale → OS-input-source map; the
    flag emoji is automatic via `langcode_to_flag()` (regional-indicator letters
    from the country code).
@@ -635,7 +637,7 @@ Everything below is the "how" that cost real iterations. Read it before touching
 layouts again; it will save a session.
 
 ## A. Re-cog ALL generated files (not just lang_lut)
-`lang_lut.xlsx` feeds **five** cog-generated files. Adding/changing a language
+`lang/lut/` feeds **five** cog-generated files. Adding/changing a language
 means re-running cog on every one or the language is half-wired:
 - `lang/lang_lut.c` + `lang/lang_lut.h` — the LUT, `poly_settings`, the
   `enum lang_layer` + `NUM_LANG`.
@@ -649,32 +651,24 @@ Command: `python3 -m cogapp -r <file>` (`pip install cogapp`).
 **Symptom of forgetting:** "new languages not selectable" — only `lang_lut` was
 re-cogged, so the `_LL` layer / `KCL_*` enum / HID list were stale.
 
-## B. Editing `lang_lut.xlsx` without corrupting it (CRITICAL)
-Some cells are **formulas** (e.g. `LATIN_xxxx = =TEXTJOIN(...)`) and cog reads
-their **cached** values via openpyxl `data_only=True`.
-- **NEVER save the workbook with openpyxl** — it discards formula caches, so cog
-  then emits literal `"LATIN_0161"` tokens (build breaks) or `NULL`s. This was a
-  major earlier bug.
-- Edit **surgically inside the .zip**: rewrite only `xl/worksheets/sheetN.xml`,
-  leaving every other byte/cache intact. **sheet1 = named_glyphs, sheet2 =
-  key_lut, sheet3 = latin_sup_ex** (confirm via `xl/workbook.xml` + rels).
-- Column model (both key rows and `poly_settings` rows): language columns start
-  at **col B (index 2)**, **4 columns per language** = `[VAR_SMALL, VAR_SHIFT,
-  VAR_CAPS, VAR_ALTGR]`. Lang index `i` → base col `2 + i*4`. Row 1 = the
-  language-code header (`hi-IN`, …); a blank header cell ends the list.
-- Empty cells are placeholders `<c r="A1085" s="7"/>`. Replace with a string
-  cell `<c r=".." t="inlineStr"><is><t xml:space="preserve">VALUE</t></is></c>`
-  or a numeric/settings cell `<c r=".."><v>-26</v></c>`. To insert mid-row,
-  rebuild the whole `<row>` in column order. `named_glyphs` already has blank
-  row elements out to row 1125 (dimension `A1:I1125`) — just fill them.
-- **Verify after every edit:** reopen with `openpyxl(data_only=True,
-  read_only=True)` and spot-check, then `git diff lang_lut.c` and confirm ONLY
-  the intended cells changed — if some *other* language's accented letters turned
-  into literal `LATIN_xxxx` tokens, you wiped the cache: discard and redo.
+## B. Editing the tables in `lang/lut/`
+- `lut/key_lut/NNN-<code>.yaml` is one layout: `cells: {row name: [VAR_SMALL,
+  VAR_SHIFT, VAR_CAPS, VAR_ALTGR]}`. The row names are in `lut/key_lut/_rows.yaml`
+  (`header` for row 1, then `KC_A` …, the `{category.name}` settings rows, and
+  `row<N>` for an unnamed row). The file number is the layout's index (`LANG_*`
+  order); the numbers must run from `000` without a gap.
+- `lang_table.py` presents the tables as the old workbook's sheets for the cog
+  blocks: layout `i` is columns `2 + i*4` … `5 + i*4` of `key_lut`, row 1 is the
+  layout code.
+- Edit with `lang/scripts/lut_edit.py` (`add-layouts`, `set-cell`, `insert-setting`,
+  `add-glyphs`, `add-latin`) or by hand, then run `dev/scripts/run_cog.sh` and
+  check that `git diff` shows only the intended cells.
+- For a spreadsheet view: `lang/scripts/yaml_to_xlsx.py` and `xlsx_to_yaml.py`
+  (need `openpyxl`).
 
 ## C. cog `make_key` cell semantics (key_lut → C)
 A cell becomes a C token thus: if it starts with `u"` **or** is a name present
-in the `named_glyphs` sheet **or** contains multiple space-separated tokens →
+in the `named_glyphs` table **or** contains multiple space-separated tokens →
 emitted **verbatim** (with `u"`→`U"`); otherwise wrapped as `U"<cell>"`; empty →
 `NULL`. So a bare reference like `DEVA_DC_0902` **must exist in named_glyphs** to
 be emitted unwrapped. (Gotcha: a literal `"` in a cell makes `U"""` — use the
@@ -693,9 +687,9 @@ be emitted unwrapped. (Gotcha: a literal `"` in a cell makes `U"""` — use the
   "disappears". (First ur-PK regression: a `-26` h_off put the base at x≈2.)
 
 ## E. `poly_settings` offsets + the VAR_SMALL trap
-- Setting rows live in the **key_lut sheet after the key rows**, named in col A:
+- Setting rows come **after the key rows** in `lut/key_lut/_rows.yaml`:
   `{letter.hoffset} {letter.voffset} {num.hoffset} {num.voffset} {sym.hoffset}
-  {sym.voffset}` (the first col-A value starting with `{` ends the key loop and
+  {sym.voffset}` (the first row name starting with `{` ends the key loop and
   begins the settings loop).
 - Each = a 4-tuple per language `[SMALL, SHIFT, CAPS, ALTGR]`; empty → `0`;
   literal `HIDE` → `-128` (`HIDE_KEY`, suppresses that preview).
@@ -733,7 +727,7 @@ physical InScript keycaps do.
   `0xE100..`, mark correctly attached to the circle.
 - Wire-up: a `fonts.yaml` entry with `sequence:` + `extra_args: ['-F0xE100','-C']`
   (devanagari category); `DEVA_DC_xxxx` named glyphs → those PUA codepoints in
-  the named_glyphs sheet; remap the matra cells (VAR_SMALL/CAPS and any combining
+  `lut/named_glyphs.yaml`; remap the matra cells (VAR_SMALL/CAPS and any combining
   VAR_SHIFT) from bare `DEVANAGARI_xxxx` → `DEVA_DC_xxxx`. **Keep the fonts.yaml
   sequence order identical to the DEVA_DC_* codepoint order.** Drop any old `\v`
   control-char nudges — the composite is self-positioned.
@@ -778,7 +772,7 @@ character twice).
 
 ## Future language candidates
 
-Adding a language requires: (1) a new `LANG_*` entry in `lang/lang_lut.c` (code-generated from `lang_lut.xlsx` via cog), (2) re-running `fonts/gen-lang-fonts.sh` to generate the flag glyph and update `flag_fonts.h`, (3) updating the host's `LANG_REGION` map in `PolyKybdHost/polyhost/services/lang_regions.py` if the country code isn't already there. The host map covers all standard ISO 3166-1 alpha-2 country codes; only non-standard or private-use codes need a new entry added manually. Full mechanics in [`docs/lang/future-languages.md`](future-languages.md) (the "Implementation playbook").
+Adding a language requires: (1) a new `LANG_*` entry in `lang/lang_lut.c` (code-generated from `lang/lut/` via cog), (2) re-running `fonts/gen-lang-fonts.sh` to generate the flag glyph and update `flag_fonts.h`, (3) updating the host's `LANG_REGION` map in `PolyKybdHost/polyhost/services/lang_regions.py` if the country code isn't already there. The host map covers all standard ISO 3166-1 alpha-2 country codes; only non-standard or private-use codes need a new entry added manually. Full mechanics in [`docs/lang/future-languages.md`](future-languages.md) (the "Implementation playbook").
 
 > **STATUS (2026-06-10): `NUM_LANG` is now 156** (11 GET_LANG_LIST ASCII packets) after the
 > **2026-06 Europe + Americas minority/sibling batch (Wave 1)** — 13 Latin locales (no new
@@ -851,5 +845,5 @@ new ISO codes append at the next free slot; private pseudo-codes with no ISO
   host/rig. Adding a standard ISO language needs no table change (the code is
   already present); only a new private pseudo-code requires appending an entry.
 - Re-run `cog -r lib/hid/hid_com.c` (from `keyboards/polykybd/`) after any change to the list or the table (needs
-  `cogapp` + `openpyxl`).
+  `cogapp` + `pyyaml`).
 

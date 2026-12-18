@@ -104,7 +104,7 @@ bool display_wakeup(keyrecord_t* record) {
     bool accept_keypress = true;
     if ((local_state->contrast==DISP_OFF || (local_state->flags & DISP_IDLE)!=0) && record->event.pressed) {
         if(local_state->contrast==DISP_OFF && (local_state->flags&DEAD_KEY_ON_WAKEUP)!=0) {
-            accept_keypress = get_time_since_last_update()<= TURN_OFF_TIME;
+            accept_keypress = get_time_since_last_update() <= get_turn_off_deadline_ms();
         }
         // Stop the looping Eden idle screensaver immediately so update_displays() (no
         // longer blocked by startup_anim_active()) can repaint the woken legends.
@@ -129,7 +129,7 @@ bool display_wakeup(keyrecord_t* record) {
 // Whether poly_suspend() switched the app overlays off. The suspend clears
 // DISPLAY_OVERLAYS so the dark panels draw nothing, but the overlay images,
 // usage bits and mapping stay in RAM; the wake turns the flag back on, so a
-// game that kept the focus during the turn-off (TURN_OFF_TIME) gets its
+// game that kept the focus during the turn-off (get_turn_off_deadline_ms()) gets its
 // overlays back without the host noticing anything. The host only re-sends
 // overlays on a focus change, and the keyboard tells it nothing on turn-off
 // or wake.

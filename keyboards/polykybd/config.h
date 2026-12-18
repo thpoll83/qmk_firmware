@@ -39,15 +39,22 @@ unsigned char poly_unicode_key_mac(void);
 // Split-link baud. SERIAL_USART_SPEED takes priority over the SELECT_SOFT_SERIAL_SPEED
 // table in halconf.h (whose top entry is 460800); serial_usart.h honours the define.
 // The RP2040 PIO UART divides clk_sys by 8 x baud, so any value up to clk_sys/8 is
-// representable. What limits the speed is the 8-entry PIO RX FIFO, drained by a
-// thread the FIFO interrupt wakes (serial_vendor.c receive_impl): a late wake loses
-// bytes and the CRC32 plus retries recover them. 1843200 (4x the old 460800) passed
+// representable. Without SERIAL_PIO_RX_DMA (below) the limit was the 8-entry PIO RX
+// FIFO, drained by a thread the FIFO interrupt wakes: a late wake lost bytes and
+// desynchronised the link. With the DMA ring that limit is gone. 1843200 (4x the old 460800) passed
 // two extended HIL runs with 0 link faults (docs/protocol/bulk-pipe.md, split-link table); it cuts
 // the firmware relay to the slave from 13 s to 3.4 s of wire time per 541 KB image.
 // `-e POLYKYBD_SPLIT_BAUD=460800` rebuilds the old speed for an A/B on the rig.
 #ifndef SERIAL_USART_SPEED
 #    define SERIAL_USART_SPEED 1843200
 #endif
+// RX through DMA into a 256-byte RAM ring (serial_vendor.c). Without it, the thread that
+// drains the 8-entry PIO RX FIFO has 43 us of slack at 1843200 baud; a later wake
+// lost bytes, and the rest of the request was read as new transaction ids. That
+// desynchronised the link a few times per 200 frames once tier 3b moved the image
+// layout (rig bisect, 2026-12-16/17). With the ring the slack is no longer bounded
+// by the FIFO.
+#define SERIAL_PIO_RX_DMA
 
 #define SPLIT_TRANSPORT_MIRROR
 // #define SPLIT_LAYER_STATE_ENABLE
@@ -172,7 +179,7 @@ unsigned char poly_unicode_key_mac(void);
 //######################################
 //#          PolyKybd specific         #
 //######################################
-#define FW_VERSION "1.19.1"
+#define FW_VERSION "1.20.1"
 // v2: adds GET_LANG_LIST_PACKED (cmd 27) — language list as 2-byte ISO index pairs.
 // v3: SEND_OVERLAY_MAPPING (cmd 21) no longer ACKs per chunk — like every other
 //     bulk overlay command (10, 16/17, 18/19) it is silent. The per-chunk ACK
@@ -355,11 +362,11 @@ unsigned char poly_unicode_key_mac(void);
 //  v43 font-pack layout v5 (fonts/fonts.yaml): the asia slot (bundle 3) is 256 KB, was
 //      128 KB. No command changes. Older firmware refuses an asia bundle over 128 KB
 //      at BEGIN, so the host sends one only from v43.
-//  v44 four more host-detected Linux desktops for cmd 29: POLY_OS_LINUX_XFCE (8),
+//  v45 four more host-detected Linux desktops for cmd 29: POLY_OS_LINUX_XFCE (8),
 //      _CINNAMON (9), _COSMIC (10), _MATE (11), each with its own shortcut hints. Older
 //      firmware NACKs a value of 8 or more (arg < POLY_OS_COUNT), so the host sends them
-//      only from v44.
-#define PROTOCOL_VERSION 44
+//      only from v45.
+#define PROTOCOL_VERSION 45
 #define POLY_ANIM_NONE  0
 #define POLY_ANIM_INTRO 1
 #define POLY_ANIM_IDLE  2
@@ -382,8 +389,11 @@ unsigned char poly_unicode_key_mac(void);
 
 //10 sec
 #define FADE_TRANSITION_TIME 10000
-//20 min. The app overlays it switches off come back on at the wake (poly_suspend()).
-#define TURN_OFF_TIME 1200000
+// ⚠️ TURN_OFF_TIME is GONE as well (protocol v44). When the displays turn off is a
+// per-board SETTING: enum poly_turn_off in base/turn_off.h, five presets from 5 to
+// 60 min, read through get_turn_off_deadline_ms() and set over HID cmd 40. The old
+// constant was 1200000, TURN_OFF_20MIN, the default. The app overlays the turn-off
+// switches off come back on at the wake (poly_suspend()).
 
 // ⚠️ FADE_OUT_TIME is GONE. The delay before the idle fade starts is a per-board
 // SETTING now — enum poly_idle_timeout in state.h, six presets from 15 s to 5 min,
@@ -392,10 +402,10 @@ unsigned char poly_unicode_key_mac(void);
 // rather than leaving it to rot is deliberate, because a stale `> FADE_OUT_TIME`
 // anywhere would compile and then silently ignore the user's choice.
 //
-// TURN_OFF_TIME (displays off + suspend) stays a constant and is NOT scaled by the
-// idle timeout: they answer different questions — when the screensaver starts, and
-// when the panels give up entirely. state.c static_asserts that the longest preset
-// still leaves the fade room inside this deadline.
+// The turn-off is NOT scaled by the idle timeout: they answer different questions,
+// when the screensaver starts and when the panels give up entirely. When a pair
+// would turn the panels off before the fade has ended, get_turn_off_deadline_ms()
+// waits for the fade (base/turn_off.h).
 
 // Idle "jitter" style: while pulsing, each key independently relocates its own legend
 // to a fresh random spot the moment that key's out-of-phase pulse dims it to black

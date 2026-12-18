@@ -33,7 +33,7 @@ enum poly_os {
     // pin or USB detection yields the generic POLY_OS_LINUX.
     POLY_OS_LINUX_GNOME = 6,
     POLY_OS_LINUX_KDE   = 7,
-    // Protocol 44: four more host-detected desktops, each with its own Super/Ctrl+Alt
+    // Protocol 45: four more host-detected desktops, each with its own Super/Ctrl+Alt
     // defaults (features/hints/os_hints.c). Like GNOME/KDE they are auto-only and
     // otherwise behave as Linux.
     POLY_OS_LINUX_XFCE     = 8,

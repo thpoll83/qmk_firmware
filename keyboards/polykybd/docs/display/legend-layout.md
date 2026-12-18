@@ -3,7 +3,7 @@
 Where the three elements of a keycap legend go — the base glyph, the Shift preview
 and the AltGr hint — and how they are kept from colliding or running off the 72x40
 panel. Moved out of `CLAUDE.md` on 2026-09-10: it is needed when you touch
-`lang_lut.xlsx`, `render_key()` or `base/legend_plan.c`, and not otherwise.
+`lang/lut/`, `render_key()` or `base/legend_plan.c`, and not otherwise.
 
 Each note is kept WHOLE, measurement attached. In this area the evidence IS the
 specification — the clamp order decides which edge loses on an over-size glyph, and
@@ -34,7 +34,7 @@ that metric hid a real digit collision for a round.
     on D, `[` on F) landing inside the AltGr glyph's box; `s` and `g` have no Shift
     preview, which is why they looked skipped. Check `overlap_detail` before chasing
     a font.
-  - ⚠️ **A per-language OFFSET cannot fix this, so don't reach for `lang_lut.xlsx`.**
+  - ⚠️ **A per-language OFFSET cannot fix this, so don't reach for `lang/lut/`.**
     The offsets are per *language* while the room left over is decided by the WIDTH
     of this key's three glyphs — one number would have to satisfy the layout's worst
     key and would crush every other key into the base. `bn-BD` needs a different
@@ -78,13 +78,12 @@ that metric hid a real digit collision for a round.
     just the rule is the point: measured, two resolvers disagreed on **59** of ~3300
     keys. A bit-level check over all 160 × 49 (lang, key) pairs is what proves parity
     — 0 mismatches.
-  - ⚠️ **The named-glyph table must be built from column B (HEX INPUT) of the
-    `named_glyphs` sheet, NOT column C (CALC DEC).** C is a FORMULA, and openpyxl's
-    `data_only` pass returns `None` for a formula with no cached result — the state of
-    **942 of ~1400 rows** in this workbook, and the state it has been in on every
-    revision checked. Reading C silently drops those names, so their cells resolve to
-    `None` and *keep* their preview; that was the whole 59-key disagreement above.
-    `named_glyphs.h` is generated from column B, so B is what the firmware draws.
+  - ⚠️ **The named-glyph table must be built from the HEX entry of each
+    `lang/lut/named_glyphs.yaml` row.** The old workbook's decimal column was a
+    formula with no cached result on 942 of ~1400 rows. A reader that used it dropped
+    those names, so their cells resolved to `None` and kept their preview; that was the
+    whole 59-key disagreement above. `named_glyphs.h` is generated from the hex entry,
+    so that is what the firmware draws.
   - ⚠️ **A literal close-comment inside a `/*[[[cog … ]]]*/` block ends the C comment
     early** and the compiler then parses the generator source as C
     (`missing terminating ' character`, `-Werror`, dead build). The emitter builds its
@@ -125,7 +124,7 @@ that metric hid a real digit collision for a round.
     so the clamp is a handful of compares per element on data the render path had
     anyway.
 - **The AltGr hint is drawn at HALF size on the layouts that ask for it, and WHICH
-  layouts is DATA — `{letter|num|sym.altgrhalf}`, rows 62–64 of `lang_lut.xlsx`.** It is a hint —
+  layouts is DATA — `{letter|num|sym.altgrhalf}`, rows in `lang/lut/key_lut/`.** It is a hint —
   what the key would type under a modifier nobody is holding — so on a script whose
   letters fill the keycap it reads better subordinate to the base legend, and a
   full-size script glyph was most of what made the two hints fight over the right-hand
@@ -135,7 +134,7 @@ that metric hid a real digit collision for a round.
     not separate them at all** — median **20 px** on Arabic letters against **21 px** on
     Latin ones. What actually differs is that on those layouts the base and the Shift
     hint are wide too, so the row reads crowded. That is a per-**layout** judgement no
-    glyph measurement can make, which is why it lives in the spreadsheet — one cell per
+    glyph measurement can make, which is why it is in the language tables — one cell per
     language, flipped by editing the cell, never by tuning a threshold in the C.
     The opt-in is **per category**, the same three-way split the H/V offsets use, so
     `render_key()` picks `half_set` beside `v_set`/`h_set`. As tuned on hardware
@@ -146,10 +145,10 @@ that metric hid a real digit collision for a round.
     ⚠️ **`hi-IN` and `mr-IN` were turned OFF again after looking at them** — their
     letter AltGr cells are mostly bare combining marks that the mark guard leaves full
     size anyway, so the flag bought nothing and only made the few real letterforms
-    inconsistent with their neighbours. Derive the current set from the spreadsheet
+    inconsistent with their neighbours. Derive the current set from the tables
     rather than from this list; it is a judgement per layout and it moves.
     ⚠️ A row nothing uses still has to EXIST — the tuner can only offer a setting the
-    spreadsheet carries — so do not "clean up" the all-blank `{num.…}` one.
+    tables carry — so do not "clean up" the all-blank `{num.…}` one.
   - ⚠️ **The one size test that REMAINS is the mark guard, and its threshold IS
     measured.** Halving a glyph that is already tiny destroys it — a Hebrew nikud is
     2×3 px and comes out a dot. Over the **318 distinct AltGr cells** the ink-height
@@ -167,27 +166,8 @@ that metric hid a real digit collision for a round.
   - ⚠️ **A settings row must be INSERTED, not appended** — cog collects the block by
     walking column A until the first empty cell, and the row after it is the
     `lower/upper/caps/ALT Gr` legend, so anything below that is invisible.
-    `lang/scripts/_insert_settings_row.py` renumbers the rows underneath.
-  - ⚠️ **A row number lives in FOUR places in sheet2.xml and only two are inside
-    `<sheetData>`.** `<row r>` and `<c r>` are; **`<mergeCell ref>` and `<hyperlink
-    ref>` sit after it**, so a renumbering pass that slices the tail of `sheetData`
-    never reaches them. This sheet has **27 merges and 10 hyperlinks anchored on the
-    legend row** — exactly the row an insert pushes down — so the old script left them
-    one row short. That claim it made about "no merged cells outside row 1" was simply
-    never true.
-    - **The failure is SILENT and asymmetric between openpyxl's two readers, which is
-      what makes it vicious.** `read_only=True` streams row elements and reports the
-      sheet as perfect; the eager loader keys on cell refs, materialises a phantom cell
-      where the stale hyperlink still points, and hands back its `display` text as that
-      cell's value. **cog uses the eager loader**, so the first inserted settings row
-      came out with `https://www.branah.com/english` as its en-US offset (2026-09-02).
-      Verifying with the streaming reader alone says everything is fine.
-    - The script now renumbers both and **runs `_verify_readers_agree()` after every
-      write**, comparing the two readers over the edited region. Compare
-      **asymmetrically**: eager holding a value streaming lacks is the corruption;
-      eager holding `None` where streaming has a value is a pre-existing shared-string
-      quirk on the legend row (present in the *untouched* workbook — the docstring used
-      to blame inserts for it) and must be tolerated, or the guard can never be green.
+    `lang/scripts/lut_edit.py insert-setting` inserts it at the end of the settings
+    block and renames the `row<N>` keys underneath.
   - ⚠️ **Never size a generated table from `key_index` or any other cog variable left
     over from an earlier block.** The Shift-suppression bitmap did
     `num_keys = key_index - 2`, where `key_index` is where the *settings*-block walk
@@ -196,7 +176,7 @@ that metric hid a real digit collision for a round.
     luck (`index` maxes at 53, so the stray bits at k >= 54 are unreachable, and all of
     them came out 0 — the suppression count was never wrong), but the array was two
     bytes per language too wide, and adding six settings rows silently took the stride
-    from 8 to 9. It derives `num_keys` from the sheet now. **A generated array's
+    from 8 to 9. It derives `num_keys` from the table now. **A generated array's
     dimension is a fact about the data; if it moves when you add an unrelated row, the
     derivation is wrong.**
   - ⚠️ **The AltGr view when AltGr is actually HELD is untouched, and must stay so** —

@@ -141,11 +141,23 @@ static bool draw_macro_mark(const GFXfont* const* fonts, uint8_t count,
 // cell is the legend, and it must draw full size at the legend position. So the
 // held view skips the \x10 and the nudges that follow it. A \x10 later in a cell,
 // and a ½ on the base cell, are drawn as they are.
+//
+// A cell that STARTS with \x19 (HINT_HELD) is held-only: the resting keycap draws no
+// preview for it (cell_is_held_only), and the held view drops the \x19 here. It is
+// for a Shift or AltGr legend that looks the same as the base glyph at preview size,
+// e.g. the dz-BT subjoined consonants: the preview would repeat the base letter, but
+// with Shift held the keycap must show what Shift types. \x19 can be followed by
+// a \x10 prefix and its nudges, so it is removed first.
 static const uint32_t* skip_preview_prefix(const uint32_t* s) {
+    if (s != NULL && s[0] == U'\x19') ++s;
     if (s == NULL || s[0] != U'\x10') return s;
     ++s;
     while (*s == U'\f' || *s == U'\b' || *s == U'\x05' || *s == U'\x06') ++s;
     return s;
+}
+
+static inline bool cell_is_held_only(const uint32_t* s) {
+    return s != NULL && s[0] == U'\x19';
 }
 
 static bool altgr_is_bare_combining(const uint32_t* s) {
@@ -482,7 +494,7 @@ bool render_key(uint16_t keycode, led_t state, uint8_t mods) {
                 // held delta of +35 would WRAP to a negative x — drawing the glyph at the
                 // wrong place instead of letting clamp_legend pin it at the edge. That is
                 // exactly the failure kdisp_sat8()'s comment describes, so use it rather
-                // than bounding the tuner's input and hoping the spreadsheet agrees.
+                // than bounding the tuner's input and hoping the tables agree.
                 int8_t hx = kdisp_sat8((int16_t)(28+h_off+held_h));
                 int8_t hy = kdisp_sat8((int16_t)(23+v_off+held_v));
                 kdisp_gfx_text_bbox(g_all_fonts, g_all_font_count, letter,
@@ -555,6 +567,7 @@ bool render_key(uint16_t keycode, led_t state, uint8_t mods) {
             int8_t h_pv = get_setting(h_set, local_state->lang, VAR_SHIFT);
             if(v_pv!=HIDE_KEY && h_pv!=HIDE_KEY) {
                 shift_letter = translate_keycode_only_shift(local_state->lang, keycode);
+                if (cell_is_held_only(shift_letter)) shift_letter = NULL;  // no preview
                 if (shift_letter != NULL) {
                     kdisp_gfx_text_bbox(g_all_fonts, g_all_font_count, shift_letter,
                                         &pmin, &pmax, &pymin, &pymax);
@@ -589,6 +602,7 @@ bool render_key(uint16_t keycode, led_t state, uint8_t mods) {
         int8_t alt_x = 0, alt_y = 0, aymin = 0, aymax = 0;
         uint32_t alt_scratch[ALTGR_HALF_MAX_LEN + 2];   // HINT_SMALL + the cell + NUL
         letter = translate_keycode_only_altgr(local_state->lang, keycode);
+        if (cell_is_held_only(letter)) letter = NULL;   // no hint at rest, see HINT_HELD
         if (letter != NULL) {
             int8_t v_off = get_setting(v_set, local_state->lang, VAR_ALTGR);
             int8_t h_off = get_setting(h_set, local_state->lang, VAR_ALTGR);
@@ -609,7 +623,7 @@ bool render_key(uint16_t keycode, led_t state, uint8_t mods) {
                 // different is that on those layouts the base and the Shift hint are
                 // wide too, so the row reads crowded. That is a per-LAYOUT judgement
                 // no glyph measurement can make, so it lives where layout decisions
-                // live: `{letter|num|sym.altgrhalf}` in lang_lut.xlsx, one cell per
+                // live: `{letter|num|sym.altgrhalf}` in lang/lut/key_lut/, one cell per
                 // language PER CATEGORY — the same three-way split the H/V offsets
                 // already use, so a layout can halve its letters while its digit and
                 // symbol rows keep full-size hints. Flip one by editing that cell,

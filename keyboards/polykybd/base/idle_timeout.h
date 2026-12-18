@@ -19,17 +19,15 @@
 // silently ran someone else's settings (latin_assign's "every key hosts 'a'", and
 // the idle_style default that needed a whole sentinel byte to undo).
 //
-// The keyboard-config half — that every preset still leaves the fade room before
-// TURN_OFF_TIME — cannot live here, because those deadlines are in config.h. It is
-// a _Static_assert in state.c, over this same list.
+// The fade must end before the displays turn off. Since v44 the turn-off is a
+// setting too, so base/turn_off.h's turn_off_deadline_ms() enforces that at run time.
 
 // A CLOSED preset set, not a free-form millisecond value, and not an open range.
 // Closed for the same reason GLYPH_SIZE is and GLYPH_SCRIPT is not (PROTOCOL_HISTORY
 // on v13): an unknown SCRIPT falls through to the normal legend and costs nothing,
 // while an unknown TIMEOUT would be stored, persisted and then silently resolved to
 // some other duration. Presets rather than raw ms because the only consumer is a
-// menu of six entries, and a free-form value would have to be range-checked against
-// TURN_OFF_TIME on every set instead of once, at build time.
+// menu of six entries.
 //
 // Values are append-only: persisted in poly_eeconf_t.idle_timeout and on the wire.
 enum poly_idle_timeout {

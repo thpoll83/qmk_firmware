@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
 """Regenerate the REGION_OFFSET / REGION_LANGS tables in lang_layer.c from the
-single source of truth (lang_lut.xlsx language order) + the host region map
+single source of truth (the layout order in lang/lut/key_lut/) + the host region map
 (PolyKybdHost/polyhost/services/lang_regions.py). Mirrors the host's stable
 grouping: region order = LANG_REGION_ORDER; within a region, sort by country
 code then enum (= GET_LANG_LIST) order. Prints the C block to stdout.
 """
 import sys, os
 from collections import defaultdict
-from openpyxl import load_workbook
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+import lang_table  # lang/lut/*.yaml, read like the old lang_lut.xlsx  # noqa: E402
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # lang/
 # The PolyKybdHost checkout: POLYKYBD_HOST_DIR, else the directory next to this repo.
@@ -15,7 +16,7 @@ HOST_DIR = os.environ.get("POLYKYBD_HOST_DIR") or os.path.join(HERE, "..", "..",
 sys.path.insert(0, os.path.join(os.path.abspath(HOST_DIR), "polyhost", "services"))
 from lang_regions import LANG_REGION, LANG_REGION_ORDER, LANG_REGION_OVERRIDE, home_country
 
-sh = load_workbook(os.path.join(HERE, "lang_lut.xlsx"), data_only=True, read_only=True)["key_lut"]
+sh = lang_table.load_workbook()["key_lut"]
 langs, i = [], 0
 while True:
     v = sh.cell(row=1, column=2 + i * 4).value

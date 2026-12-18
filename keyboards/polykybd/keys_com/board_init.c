@@ -287,6 +287,13 @@ static void post_init_load_settings(poly_eeconf_t* ee) {
         stamp_tail2_fmt();
     }
     note_poly_auto_shift(auto_shift_unpack_on(ee->auto_shift), auto_shift_unpack_ms(ee->auto_shift));
+    // turn_off has its own marker too (state.h, tail3_fmt). BEFORE the banner,
+    // which prints the turn-off deadline.
+    if (ee->tail3_fmt != TAIL3_FMT_OK) {
+        ee->turn_off = 0;
+        stamp_tail3_fmt();
+    }
+    note_turn_off(turn_off_unpack(ee->turn_off));
     emit_idle_config();   // the style is only known here — the banner tick re-emits it
     note_glyph_script(ee->glyph_script);
     note_glyph_size(ee->glyph_size);
@@ -719,6 +726,8 @@ void eeconfig_init_user(void) {
     ee.tail_fmt       = TAIL_FMT_OK;
     ee.auto_shift     = auto_shift_pack(false, POLY_DEFAULT_AUTO_SHIFT_MS);
     ee.tail2_fmt      = TAIL2_FMT_OK;
+    ee.turn_off       = turn_off_pack(POLY_DEFAULT_TURN_OFF);   // biased, like idle_timeout
+    ee.tail3_fmt      = TAIL3_FMT_OK;
     ee.keymap_mig     = KEYMAP_MIG_FN_MIDI;  // the keymap was just written from the defaults
     memset(ee.latin_ex, 0, sizeof(ee.latin_ex));
     // A fresh EEPROM is born already widened: zeroed picks (every letter on its

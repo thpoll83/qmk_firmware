@@ -99,6 +99,29 @@ System Settings (Meta+I), emoji (Meta+.), zoom (Meta+=/-), desktops (Meta+Ctrl+L
 region screenshot (Meta+Shift+S, Meta+Shift+Print) and screen recording (Meta+Alt+R)
 show the Windows icons for the same actions.
 
+## Host-only icons: tiling window managers (2026-12, not yet checked on a keycap)
+
+`HOST_ICONS` in `hint_icons_stage.py` holds style D drawings that are not in the
+font. The host draws them as overlay images on the key bindings of Sway, i3,
+Hyprland and niri, which have no built-in hints. Its
+`scripts/gen_wm_hint_icons.py --qmk <this repo>` writes them, together with the
+font icons it reuses (`run`, `close`, `log_out`, `lock`, `screenshot`, `refresh`,
+`fullscreen`, `maximize`, `grid_view`, `overview`), to
+`polyhost/res/wm_hint_icons.json`. After a change here, run it again
+(`--check` reports a stale file).
+
+| Icon | Command | What it is |
+|---|---|---|
+| Terminal | `exec` of a terminal | The window solid, its title line and a `>_` prompt cut out. `run` (Win+R) is the outlined window with a solid prompt, and shows the launcher. |
+| Focus left / right / up / down | `focus left` .. | Two outlined tiles; the wedge with its shaft in the one the focus leaves, a solid octagon in the one it goes to |
+| Move left / right / up / down | `move left` .. | The same two tiles, the target one solid: the window has moved there |
+| Move to workspace | `move container to workspace N` | `grid_view`'s tiles with the "r" corner, which takes the place of two tiles |
+| Floating | `floating toggle` | The solid window above two outlined tiles |
+| Split horizontal / vertical | `splith`, `splitv` | The 3 px frame with a solid 4 px divider |
+| Tabbed / stacked layout | `layout ...` | The frame with three tabs at the top, the front one solid, the others 2 px content |
+| Scratchpad | `scratchpad show`, `move scratchpad` | The solid window inside a dashed stage: a window that is hidden |
+| Resize | `mode "resize"` | The outlined window between two wedges |
+
 ## Retired: the app shortcuts
 
 Copy, cut, paste, undo, redo, select all, find, save, open, print, delete, rename

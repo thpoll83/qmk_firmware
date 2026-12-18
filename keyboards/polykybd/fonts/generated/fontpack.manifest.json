@@ -1,7 +1,7 @@
 {
-  "abi_version": 2,
+  "abi_version": 3,
   "font_count": 195,
-  "total_size": 829752,
+  "total_size": 831712,
   "fonts": [
     {
       "all_fonts_index": 2,
@@ -1171,7 +1171,7 @@
       "all_fonts_index": 218,
       "symbol": "PolyHintIcons",
       "first": 1048832,
-      "last": 1048887
+      "last": 1048898
     }
   ]
 }

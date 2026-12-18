@@ -121,7 +121,7 @@ workspace). An action with no icon of its own gets none, and the key keeps its i
 | Focus left / right / up / down | `focus left` .. | Two outlined tiles; the wedge with its shaft in the one the focus leaves, a solid octagon in the one it goes to |
 | Move left / right / up / down | `move left` .. | The same two tiles, the target one solid: the window has moved there |
 | Workspace N | `workspace number N` | The screen with its stand, the desktop inside it solid. `grid_view` (all desktops) is another action. |
-| Move to workspace N | `move container to workspace N` | Five outlined desktop tiles and the "r" corner, which takes the place of the sixth |
+| Move to workspace N | `move container to workspace N` | Four outlined desktop tiles of `grid_view`'s six and the "r" corner, which takes the place of the other two (with one tile left there, the corner's moat cut it to a fragment) |
 | Floating | `floating toggle` | The solid window above two outlined tiles |
 | Split horizontal / vertical | `splith`, `splitv` | The 3 px frame with a solid 4 px divider |
 | Tabbed | `layout tabbed` | The frame with three tabs at the top, the front one solid, the others 2 px |

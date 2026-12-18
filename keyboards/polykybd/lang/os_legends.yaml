@@ -338,7 +338,11 @@ bo-CN:
     KC_J: {base: "TIBETAN_0F0B", shift: "TIBETAN_0F02", caps: "TIBETAN_0F0B", altgr: "TIBT_DC_0F84"}
     KC_K: {base: "TIBETAN_0F42", shift: "TIBETAN_0F03", caps: "TIBETAN_0F42", altgr: "TIBT_DC_0F92"}
     KC_L: {base: "TIBETAN_0F63", shift: "TIBETAN_0F06", caps: "TIBETAN_0F63", altgr: "TIBT_DC_0FB3"}
-    KC_M: {base: "", shift: "", caps: "", altgr: "TIBETAN_0F85"}
+    # M types no character on Linux: it is the subjoin key (ISO_Level3_Latch), which
+    # makes the next consonant a subjoined one. Its legend is the halanta on the
+    # dotted circle, the mark of a stacked consonant (set by hand, 2026-12-18; an
+    # empty base drew the whole key from en-US: m, M).
+    KC_M: {base: "TIBT_DC_0F84", shift: "", caps: "TIBT_DC_0F84", altgr: "TIBETAN_0F85"}
     KC_N: {base: "TIBETAN_0F53", shift: "TIBETAN_0F4E", caps: "TIBETAN_0F53", altgr: "TIBT_DC_0FA3"}
     KC_O: {base: "TIBT_DC_0F7C", shift: "TIBETAN_0F1A", caps: "TIBT_DC_0F7C", altgr: "TIBT_DC_0F7D"}
     KC_P: {base: "TIBETAN_0F55", shift: "TIBETAN_0F1B", caps: "TIBETAN_0F55", altgr: "TIBT_DC_0FA5"}

@@ -565,6 +565,71 @@ def _(I):
         I.solid(x0 + 5, y0 + 5, x0 + 9, y0 + 9, ch=1)
 
 
+# ===================== KDE Plasma (2026-12) =====================
+@icon("snap_top")            # Meta+Up: KWin tiles the window to the top half
+def _(I):
+    I.thin(0, 3, 33, 30); I.solid(0, 3, 33, 16)
+
+@icon("snap_bottom")         # Meta+Down: tile to the bottom half
+def _(I):
+    I.thin(0, 3, 33, 30); I.solid(0, 17, 33, 30)
+
+@icon("restore")             # Meta+Backspace: back from maximized: a smaller window in front of the big one
+def _(I):
+    I.thin(11, 0, 33, 22)                        # stage: the maximized size it leaves
+    I.d.rectangle([0, 9, 24, 33], fill=0)        # moat
+    I.solid(0, 11, 22, 33, ch=2)                 # actor: the restored window
+    I.F(3, 16, 19, 17, 0)                        # its title line cut out
+
+@icon("overview")            # Meta+W: the desktop's windows spread out, desktops strip on top
+def _(I):
+    I.frame(0, 2, 33, 31)
+    for x in (5, 14, 23):
+        I.F(x, 6, x + 5, 7); I.F(x, 10, x + 5, 11); I.F(x, 6, x + 1, 11); I.F(x + 4, 6, x + 5, 11)
+    I.solid(5, 15, 15, 26, ch=1); I.solid(18, 15, 28, 26, ch=1)
+
+@icon("grid_view")           # Meta+G: every virtual desktop in a grid, the current one solid
+def _(I):
+    for i, x in enumerate((0, 12, 24)):
+        for j, y in enumerate((5, 19)):
+            if (i, j) == (0, 0): I.solid(x, y, x + 9, y + 9, ch=1)
+            else: I.thin(x, y, x + 9, y + 9, ch=1)
+
+@icon("activities")          # Meta+Q: activity switcher: stacked desktops, the front one solid
+def _(I):
+    I.thin(0, 0, 21, 15)
+    I.d.rectangle([4, 7, 28, 26], fill=0); I.thin(6, 9, 27, 24)
+    I.d.rectangle([10, 16, 33, 33], fill=0); I.solid(12, 18, 33, 33, ch=2)
+
+@icon("move_screen_left")    # Meta+Shift+Left: the window moves to the screen on the left
+def _(I):
+    I.frame(0, 4, 15, 19); I.F(6, 20, 9, 21); I.F(3, 22, 12, 23)
+    I.frame(18, 4, 33, 19); I.F(24, 20, 27, 21); I.F(21, 22, 30, 23)
+    I.solid(4, 8, 11, 15, ch=1)
+    I.wedge(9, 29.5, "l", s=4); I.F(13, 28, 25, 31)
+
+@icon("move_screen_right")   # Meta+Shift+Right
+def _(I):
+    I.frame(0, 4, 15, 19); I.F(6, 20, 9, 21); I.F(3, 22, 12, 23)
+    I.frame(18, 4, 33, 19); I.F(24, 20, 27, 21); I.F(21, 22, 30, 23)
+    I.solid(22, 8, 29, 15, ch=1)
+    I.wedge(24, 29.5, "r", s=4); I.F(8, 28, 20, 31)
+
+@icon("record_region")       # Meta+R: Spectacle records a region: the snip's dashed box, record corner
+def _(I):
+    I.dash_box(0, 0, 33, 33); I.corner("dot")
+
+@icon("record_window")       # Meta+Ctrl+R: records a window: window stage, record corner
+def _(I):
+    I.window(0, 1, 33, 32); I.corner("dot")
+
+@icon("screenshot_window")   # Meta+Print: Spectacle captures the active window: the camera on a window
+def _(I):
+    I.window(0, 1, 33, 32)
+    I.solid(7, 13, 26, 28, ch=2); I.solid(12, 10, 19, 13, ch=1)
+    I.oct(16.5, 20.5, 4, c=0); I.oct(16.5, 20.5, 2)
+
+
 def render(name):
     I = Icon()
     ICONS[name](I)

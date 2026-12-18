@@ -98,7 +98,45 @@ bool is_app_key(uint16_t kc) { return kc == KC_F2 || kc == KC_F5; }
 const uint32_t* added_chord_icon(uint16_t kc, uint8_t mods_raw, uint8_t os_packed) {
     const uint8_t m = static_cast<uint8_t>((mods_raw | (mods_raw >> 4)) & 0x0F);
     if ((os_packed & POLY_OS_VALUE_MASK) == POLY_OS_LINUX_KDE) {
-        return (kc == KC_V && m == MOD_LGUI) ? reinterpret_cast<const uint32_t*>(ICON_HINT_CLIP_HISTORY) : nullptr;
+        // KDE Plasma's defaults, from KDE's sources (KWin useractions.cpp,
+        // virtualdesktops.cpp and its overview/zoom effects, Klipper, Spectacle's and
+        // the apps' .desktop shortcuts), 2026-12.
+        struct Added { uint16_t kc; uint8_t mods; const uint32_t* icon; };
+        static const Added kKde[] = {
+            {KC_V,        MOD_LGUI,            reinterpret_cast<const uint32_t*>(ICON_HINT_CLIP_HISTORY)},
+            {KC_UP,       MOD_LGUI,            reinterpret_cast<const uint32_t*>(ICON_HINT_SNAP_TOP)},
+            {KC_DOWN,     MOD_LGUI,            reinterpret_cast<const uint32_t*>(ICON_HINT_SNAP_BOTTOM)},
+            {KC_LEFT,     MOD_LGUI,            reinterpret_cast<const uint32_t*>(ICON_HINT_SNAP_LEFT)},
+            {KC_RIGHT,    MOD_LGUI,            reinterpret_cast<const uint32_t*>(ICON_HINT_SNAP_RIGHT)},
+            {KC_PGUP,     MOD_LGUI,            reinterpret_cast<const uint32_t*>(ICON_HINT_MAXIMIZE)},
+            {KC_PGDN,     MOD_LGUI,            reinterpret_cast<const uint32_t*>(ICON_HINT_MINIMIZE)},
+            {KC_BSPC,     MOD_LGUI,            reinterpret_cast<const uint32_t*>(ICON_HINT_RESTORE)},
+            {KC_W,        MOD_LGUI,            reinterpret_cast<const uint32_t*>(ICON_HINT_OVERVIEW)},
+            {KC_G,        MOD_LGUI,            reinterpret_cast<const uint32_t*>(ICON_HINT_GRID_VIEW)},
+            {KC_Q,        MOD_LGUI,            reinterpret_cast<const uint32_t*>(ICON_HINT_ACTIVITIES)},
+            {KC_E,        MOD_LGUI,            reinterpret_cast<const uint32_t*>(ICON_HINT_EXPLORER)},
+            {KC_I,        MOD_LGUI,            reinterpret_cast<const uint32_t*>(ICON_HINT_SETTINGS)},
+            {KC_DOT,      MOD_LGUI,            reinterpret_cast<const uint32_t*>(ICON_HINT_EMOJI)},
+            {KC_R,        MOD_LGUI,            reinterpret_cast<const uint32_t*>(ICON_HINT_RECORD_REGION)},
+            {KC_PSCR,     MOD_LGUI,            reinterpret_cast<const uint32_t*>(ICON_HINT_SCREENSHOT_WINDOW)},
+            {KC_EQL,      MOD_LGUI,            reinterpret_cast<const uint32_t*>(ICON_HINT_ZOOM_IN)},
+            {KC_KP_PLUS,  MOD_LGUI,            reinterpret_cast<const uint32_t*>(ICON_HINT_ZOOM_IN)},
+            {KC_MINS,     MOD_LGUI,            reinterpret_cast<const uint32_t*>(ICON_HINT_ZOOM_OUT)},
+            {KC_KP_MINUS, MOD_LGUI,            reinterpret_cast<const uint32_t*>(ICON_HINT_ZOOM_OUT)},
+            {KC_LEFT,     MOD_LGUI | MOD_LCTL, reinterpret_cast<const uint32_t*>(ICON_HINT_DESKTOP_PREV)},
+            {KC_RIGHT,    MOD_LGUI | MOD_LCTL, reinterpret_cast<const uint32_t*>(ICON_HINT_DESKTOP_NEXT)},
+            {KC_ESC,      MOD_LGUI | MOD_LCTL, reinterpret_cast<const uint32_t*>(ICON_HINT_FORCE_QUIT)},
+            {KC_R,        MOD_LGUI | MOD_LCTL, reinterpret_cast<const uint32_t*>(ICON_HINT_RECORD_WINDOW)},
+            {KC_LEFT,     MOD_LGUI | MOD_LSFT, reinterpret_cast<const uint32_t*>(ICON_HINT_MOVE_SCREEN_LEFT)},
+            {KC_RIGHT,    MOD_LGUI | MOD_LSFT, reinterpret_cast<const uint32_t*>(ICON_HINT_MOVE_SCREEN_RIGHT)},
+            {KC_S,        MOD_LGUI | MOD_LSFT, reinterpret_cast<const uint32_t*>(ICON_HINT_SNIP)},
+            {KC_PSCR,     MOD_LGUI | MOD_LSFT, reinterpret_cast<const uint32_t*>(ICON_HINT_SNIP)},
+            {KC_R,        MOD_LGUI | MOD_LALT, reinterpret_cast<const uint32_t*>(ICON_HINT_SCREEN_RECORD)},
+        };
+        for (const Added& a : kKde) {
+            if (a.kc == kc && a.mods == m) return a.icon;
+        }
+        return nullptr;
     }
     if ((os_packed & POLY_OS_VALUE_MASK) != POLY_OS_MACOS) return nullptr;
     struct Added { uint16_t kc; uint8_t mods; const uint32_t* icon; };
@@ -246,9 +284,14 @@ TEST(OsHintsExtraction, ShowsAHintForExactlyThePreExtractionChords) {
                 const uint32_t* ref  = os_hint_reference(kc, static_cast<uint8_t>(mods), os);
                 const uint32_t* added = added_chord_icon(kc, static_cast<uint8_t>(mods), os);
                 if (added != nullptr) {
-                    // The reference never had a macOS hint for these chords, except the
-                    // F5 refresh hint it showed under every modifier.
-                    ASSERT_TRUE(ref == nullptr || is_app_key(kc)) << describe(kc, mods, os) << " is not a new chord";
+                    // The reference never had a hint for these chords, except the F5
+                    // refresh hint it showed under every modifier, and KDE's Meta+Up/Down:
+                    // the reference showed maximize/minimize there, but KWin tiles the
+                    // window to the top/bottom half on them (corrected 2026-12).
+                    const bool kde_corrected = (os & POLY_OS_VALUE_MASK) == POLY_OS_LINUX_KDE
+                        && (kc == KC_UP || kc == KC_DOWN);
+                    ASSERT_TRUE(ref == nullptr || is_app_key(kc) || kde_corrected)
+                        << describe(kc, mods, os) << " is not a new chord";
                     ASSERT_TRUE(same_hint(got, added)) << describe(kc, mods, os) << " shows the wrong icon";
                     ++hits;
                     ++compared;
@@ -305,7 +348,7 @@ TEST(OsHints, AppShortcutsHaveNoBuiltInHint) {
 // spaces-plus-emoji string, or a slot outside the block, fails here.
 TEST(OsHints, EveryShortcutHintIsOneIconGlyph) {
     const uint32_t first = static_cast<uint32_t>(ICON_HINT_SEARCH[0]);
-    const uint32_t last  = static_cast<uint32_t>(ICON_HINT_APP_EXPOSE[0]);
+    const uint32_t last  = static_cast<uint32_t>(ICON_HINT_SCREENSHOT_WINDOW[0]);
     ASSERT_LT(first, last);
     size_t hits = 0;
     for (uint16_t kc : interesting_keycodes()) {
@@ -587,3 +630,32 @@ TEST(OsHints, ModTapBadgeIsPositionedAndComplete) {
 }
 
 }  // namespace
+
+// KDE Plasma's Meta chords show KDE's own meaning, not the Windows one on the same key.
+TEST(OsHints, KdeMetaChordsFollowPlasmaDefaults) {
+    const uint8_t kde = POLY_OS_LINUX_KDE;
+    const uint8_t gui = MOD_LGUI;
+    auto is = [](const uint32_t* got, const char32_t* want) {
+        return same_hint(got, reinterpret_cast<const uint32_t*>(want));
+    };
+    // KWin: Meta+Up/Down tile, Meta+PgUp/PgDown maximize/minimize.
+    EXPECT_TRUE(is(os_hint_for_keycode(KC_UP, gui, kde), ICON_HINT_SNAP_TOP));
+    EXPECT_TRUE(is(os_hint_for_keycode(KC_DOWN, gui, kde), ICON_HINT_SNAP_BOTTOM));
+    EXPECT_TRUE(is(os_hint_for_keycode(KC_PGUP, gui, kde), ICON_HINT_MAXIMIZE));
+    EXPECT_TRUE(is(os_hint_for_keycode(KC_PGDN, gui, kde), ICON_HINT_MINIMIZE));
+    // Windows keeps its own meaning on the same keys.
+    EXPECT_TRUE(is(os_hint_for_keycode(KC_UP, gui, POLY_OS_WINDOWS), ICON_HINT_MAXIMIZE));
+    EXPECT_EQ(os_hint_for_keycode(KC_PGUP, gui, POLY_OS_WINDOWS), nullptr);
+    // Keys whose Windows meaning differs: Meta+R records a region, not Run.
+    EXPECT_TRUE(is(os_hint_for_keycode(KC_R, gui, kde), ICON_HINT_RECORD_REGION));
+    EXPECT_TRUE(is(os_hint_for_keycode(KC_Q, gui, kde), ICON_HINT_ACTIVITIES));
+    EXPECT_TRUE(is(os_hint_for_keycode(KC_G, gui, kde), ICON_HINT_GRID_VIEW));
+    EXPECT_TRUE(is(os_hint_for_keycode(KC_PSCR, gui, kde), ICON_HINT_SCREENSHOT_WINDOW));
+    // Multi-modifier chords on their exact sets only.
+    EXPECT_TRUE(is(os_hint_for_keycode(KC_ESC, gui | MOD_LCTL, kde), ICON_HINT_FORCE_QUIT));
+    EXPECT_TRUE(is(os_hint_for_keycode(KC_LEFT, gui | MOD_LSFT, kde), ICON_HINT_MOVE_SCREEN_LEFT));
+    EXPECT_TRUE(is(os_hint_for_keycode(KC_R, gui | MOD_LALT, kde), ICON_HINT_SCREEN_RECORD));
+    EXPECT_EQ(os_hint_for_keycode(KC_R, gui | MOD_LSFT, kde), nullptr);
+    // GNOME is untouched by these.
+    EXPECT_EQ(os_hint_for_keycode(KC_W, gui, POLY_OS_LINUX_GNOME), nullptr);
+}

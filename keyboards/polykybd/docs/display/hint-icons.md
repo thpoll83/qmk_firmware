@@ -75,6 +75,29 @@ settle any of them.
 | Log out (Cmd+Shift+Q) | A 3 px door open on the right, a solid arrow leaving it | |
 | App Exposé (Ctrl+Down) | Four 3 px windows, each with the same small solid app mark | Win+Tab (window switch) is four tiles with one solid, so it needed a different sign. |
 
+## KDE Plasma icons (2026-12, not yet checked on a keycap)
+
+The chords are Plasma's defaults as KDE's sources define them (KWin's
+`useractions.cpp`, `virtualdesktops.cpp` and its overview and zoom effects, Klipper,
+the Spectacle and app `.desktop` shortcuts). Meta+Up/Down showed maximize/minimize on
+KDE until then; KWin tiles there, and maximizes on Meta+PgUp/PgDown.
+
+| Icon | Chord | What it is | Why |
+|---|---|---|---|
+| Tile top / bottom | Meta+Up / Down | The 3 px frame with its top or bottom half solid | The same grammar as snap left/right, turned 90°. |
+| Restore | Meta+Backspace | A 3 px outline of the big size behind, the solid smaller window in front with its title line cut out | Maximize is the window with a big solid block; restore had to read as "smaller again", so two sizes. |
+| Overview | Meta+W | A 3 px screen with a strip of three desktop thumbnails (2 px content) above two solid windows | Window switch (four tiles, one solid) and App Exposé (four windows, one mark) were taken. |
+| Desktop grid | Meta+G | Six tiles, 3×2, the current desktop solid | Six, not four, so it does not read as window switch. |
+| Activities | Meta+Q | Three stacked desktops, the two behind outlined, the front one solid | |
+| Move to screen | Meta+Shift+Left / Right | Two small screens with stands, the solid window in the source one, the wedge with a shaft below | The display icon's screens, smaller, plus the family's one wedge. |
+| Record region / window | Meta+R / Meta+Ctrl+R | The snip's dashed box, or the window, with the record corner | Screen record is the screen with the record corner, so the stage says what is recorded. |
+| Active-window screenshot | Meta+Print | The window stage with the screenshot camera inside | |
+
+Reused: kill a window (Meta+Ctrl+Esc) shows macOS's Force Quit; Dolphin (Meta+E),
+System Settings (Meta+I), emoji (Meta+.), zoom (Meta+=/-), desktops (Meta+Ctrl+Left/Right),
+region screenshot (Meta+Shift+S, Meta+Shift+Print) and screen recording (Meta+Alt+R)
+show the Windows icons for the same actions.
+
 ## Retired: the app shortcuts
 
 Copy, cut, paste, undo, redo, select all, find, save, open, print, delete, rename

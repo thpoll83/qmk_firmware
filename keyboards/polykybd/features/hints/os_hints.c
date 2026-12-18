@@ -161,6 +161,30 @@ const uint32_t* os_hint_for_keycode(uint16_t keycode, uint8_t mods_raw, uint8_t 
             default: break;
         }
     }
+    // KDE Plasma's multi-modifier Meta chords (KWin, Spectacle defaults), each on its
+    // EXACT modifier set.
+    if (kde && mods_now == (MOD_LGUI | MOD_LCTL)) {
+        switch(keycode) {
+            case KC_LEFT:  return ICON_HINT_DESKTOP_PREV;     // Meta+Ctrl+Left  previous desktop
+            case KC_RIGHT: return ICON_HINT_DESKTOP_NEXT;     // Meta+Ctrl+Right next desktop
+            case KC_ESC:   return ICON_HINT_FORCE_QUIT;       // Meta+Ctrl+Esc kill a window
+            case KC_R:     return ICON_HINT_RECORD_WINDOW;    // Meta+Ctrl+R Spectacle: record a window
+            default: break;
+        }
+    } else if (kde && mods_now == (MOD_LGUI | MOD_LSFT)) {
+        switch(keycode) {
+            case KC_LEFT:  return ICON_HINT_MOVE_SCREEN_LEFT;  // Meta+Shift+Left  window to the previous screen
+            case KC_RIGHT: return ICON_HINT_MOVE_SCREEN_RIGHT; // Meta+Shift+Right window to the next screen
+            case KC_S:                                         // Meta+Shift+S Spectacle: capture a region
+            case KC_PSCR:  return ICON_HINT_SNIP;              // Meta+Shift+Print the same
+            default: break;
+        }
+    } else if (kde && mods_now == (MOD_LGUI | MOD_LALT)) {
+        switch(keycode) {
+            case KC_R: return ICON_HINT_SCREEN_RECORD;         // Meta+Alt+R Spectacle: record the screen
+            default: break;
+        }
+    }
     if (mods_now == MOD_LCTL) {
         // Ctrl+letter is an app shortcut (see the rule above); word nav stays.
         switch(keycode) {
@@ -188,8 +212,22 @@ const uint32_t* os_hint_for_keycode(uint16_t keycode, uint8_t mods_raw, uint8_t 
                 break;
             case KC_L:      return ICON_HINT_LOCK;       // Win/Super+L lock
             case KC_P:      return ICON_HINT_DISPLAY;     // Win/Super+P display
-            case KC_UP:     return ICON_HINT_MAXIMIZE;  // Super+Up maximize
-            case KC_DOWN:   return ICON_HINT_MINIMIZE;    // Super+Down minimize
+            // KWin tiles the window to the top / bottom half on Meta+Up / Meta+Down, and
+            // maximizes / minimizes on Meta+PgUp / Meta+PgDown.
+            case KC_UP:     return kde ? ICON_HINT_SNAP_TOP : ICON_HINT_MAXIMIZE;     // Super+Up maximize
+            case KC_DOWN:   return kde ? ICON_HINT_SNAP_BOTTOM : ICON_HINT_MINIMIZE;  // Super+Down minimize
+            case KC_PGUP:
+                if (kde) return ICON_HINT_MAXIMIZE;           // Meta+PgUp maximize
+                break;
+            case KC_PGDN:
+                if (kde) return ICON_HINT_MINIMIZE;           // Meta+PgDown minimize
+                break;
+            case KC_BSPC:
+                if (kde) return ICON_HINT_RESTORE;            // Meta+Backspace restore
+                break;
+            case KC_W:
+                if (kde) return ICON_HINT_OVERVIEW;           // Meta+W Overview
+                break;
             // Super+Tab switches: Windows (Task View) and GNOME (switch apps). On
             // KDE / generic Linux the switcher is Alt+Tab (shown via the Alt branch),
             // and Super+Tab is unbound — so don't show it there.
@@ -213,7 +251,7 @@ const uint32_t* os_hint_for_keycode(uint16_t keycode, uint8_t mods_raw, uint8_t 
                 if (win_or_unknown) return ICON_HINT_DICTATION;     // Win+H dictation
                 break;
             case KC_I:
-                if (win_or_unknown) return ICON_HINT_SETTINGS;      // Win+I settings
+                if (win_or_unknown || kde) return ICON_HINT_SETTINGS;      // Win+I settings, KDE Meta+I System Settings
                 break;
             case KC_M:
                 if (win_or_unknown) return ICON_HINT_MINIMIZE_ALL;  // Win+M minimize all (🗕)
@@ -221,6 +259,7 @@ const uint32_t* os_hint_for_keycode(uint16_t keycode, uint8_t mods_raw, uint8_t 
             case KC_R:
                 // Win+R run dialog: a window with a ">_" prompt.
                 if (win_or_unknown) return ICON_HINT_RUN;
+                if (kde) return ICON_HINT_RECORD_REGION;      // Meta+R Spectacle: record a region
                 break;
             case KC_T:
                 if (win_or_unknown) return ICON_HINT_TASK_CYCLE;    // Win+T cycle taskbar
@@ -240,14 +279,14 @@ const uint32_t* os_hint_for_keycode(uint16_t keycode, uint8_t mods_raw, uint8_t 
                 if (win_or_unknown) return ICON_HINT_PEEK_DESKTOP;          // Win+, peek desktop
                 break;
             case KC_DOT:
-                if (win_or_unknown) return ICON_HINT_EMOJI; // Win+. emoji panel
+                if (win_or_unknown || kde) return ICON_HINT_EMOJI; // Win+. emoji panel, KDE Meta+. emoji selector
                 break;
             // More Windows-only Super-chords (wave D).
             case KC_A:
                 if (win_or_unknown) return ICON_HINT_QUICK_SETTINGS;    // Win+A Action Center/Quick Settings
                 break;
             case KC_E:
-                if (win_or_unknown) return ICON_HINT_EXPLORER;      // Win+E File Explorer
+                if (win_or_unknown || kde) return ICON_HINT_EXPLORER;      // Win+E File Explorer, KDE Meta+E Dolphin
                 break;
             case KC_U:
                 if (win_or_unknown) return ICON_HINT_ACCESSIBILITY;// Win+U Accessibility settings
@@ -259,10 +298,10 @@ const uint32_t* os_hint_for_keycode(uint16_t keycode, uint8_t mods_raw, uint8_t 
                 if (win_or_unknown) return ICON_HINT_MINIMIZE_OTHERS;  // Win+Home minimize all but active
                 break;
             case KC_LEFT:
-                if (win_or_unknown) return ICON_HINT_SNAP_LEFT;     // Win+Left snap window left
+                if (win_or_unknown || kde) return ICON_HINT_SNAP_LEFT;     // Win+Left snap window left, KDE tiles left
                 break;
             case KC_RIGHT:
-                if (win_or_unknown) return ICON_HINT_SNAP_RIGHT;    // Win+Right snap window right
+                if (win_or_unknown || kde) return ICON_HINT_SNAP_RIGHT;    // Win+Right snap window right, KDE tiles right
                 break;
             case KC_SCLN:
                 if (win_or_unknown) return ICON_HINT_EMOJI;           // Win+; emoji panel (same panel as Win+.)
@@ -272,23 +311,26 @@ const uint32_t* os_hint_for_keycode(uint16_t keycode, uint8_t mods_raw, uint8_t 
                 break;
             case KC_PSCR:
                 if (win_or_unknown) return ICON_HINT_SCREENSHOT;    // Win+PrtScn full-screen screenshot
+                if (kde) return ICON_HINT_SCREENSHOT_WINDOW;        // Meta+Print Spectacle: the active window
                 break;
             // Magnifier zoom: '+' keys (= and numpad +) zoom in, '-' keys zoom out: a lens
             // with + or - inside.
             case KC_EQL:
             case KC_KP_PLUS:
-                if (win_or_unknown) return ICON_HINT_ZOOM_IN;  // Win + '+' zoom in
+                if (win_or_unknown || kde) return ICON_HINT_ZOOM_IN;  // Win / Meta + '+' zoom in
                 break;
             case KC_MINS:
             case KC_KP_MINUS:
-                if (win_or_unknown) return ICON_HINT_ZOOM_OUT; // Win + '-' zoom out
+                if (win_or_unknown || kde) return ICON_HINT_ZOOM_OUT; // Win / Meta + '-' zoom out
                 break;
             // Wave E — more Windows-only Super chords.
             case KC_Q:
                 if (win_or_unknown) return ICON_HINT_TEXT_RECOG;   // Win+Q Click to Do — text recognition
+                if (kde) return ICON_HINT_ACTIVITIES;              // Meta+Q activity switcher
                 break;
             case KC_G:
                 if (win_or_unknown) return ICON_HINT_GAME_BAR;     // Win+G Xbox Game Bar
+                if (kde) return ICON_HINT_GRID_VIEW;               // Meta+G every desktop in a grid
                 break;
             case KC_F:
                 if (win_or_unknown) return ICON_HINT_FEEDBACK;     // Win+F Feedback Hub

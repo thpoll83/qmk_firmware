@@ -121,6 +121,7 @@ static void bbox_walk(const GFXfont *const *fonts, uint8_t num_fonts,
             case U'\v':                       y += ((y - oy) / 15 + 1) * 15; break;
             case U'\x18':                     x = ox; y = oy; break; // cancel -> origin
             case U'\x19':                     break;                 // HINT_HELD marker: no extent
+            case U'\x1A':                     break;                 // HINT_TOP marker: no extent
             case U'\r':                       x = ox; break;
             case U'\b':                       x = (saturate && x <= 1) ? 0 : x - 2; break;
             case U'\x06':                     x += 2; break; // nudge right 2px

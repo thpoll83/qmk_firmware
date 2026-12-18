@@ -271,10 +271,15 @@ def choices(lay):
 CLDR_LOCALE = {"hw": "haw", "ck": "chr", "zg": "zgh", "nq": "nqo", "nh": "nhe"}
 
 
+UNAVAILABLE = "unavailable"   # exemplars(): the download failed, nothing is known
+
+
 def exemplars(cache, tag):
     """The lower-case letters of the language's main CLDR alphabet (cldr-json
-    characters.json, exemplarCharacters), or None when CLDR has none. Downloads into
-    `cache` once."""
+    characters.json, exemplarCharacters); None when CLDR has none (HTTP 404); or
+    UNAVAILABLE when the download failed. Downloads into `cache` once; a failed
+    download is not cached, so the next run tries again."""
+    import urllib.error
     import urllib.request
     lang, country = tag.split("-")
     lang = CLDR_LOCALE.get(lang, lang)
@@ -286,8 +291,13 @@ def exemplars(cache, tag):
             try:
                 with urllib.request.urlopen(url, timeout=20) as r:
                     data = r.read()
-            except Exception:
-                data = b"{}"
+                json.loads(data)
+            except urllib.error.HTTPError as e:
+                if e.code != 404:
+                    return UNAVAILABLE
+                data = b"{}"              # CLDR has no such locale: cache the absence
+            except (OSError, ValueError):
+                return UNAVAILABLE        # network or a broken reply: try again next run
             with open(path, "wb") as f:
                 f.write(data)
         with open(path, encoding="utf-8") as f:
@@ -336,21 +346,25 @@ def note(tag, os_name, lay, keys, alphabet):
             if lv.get(lvl):
                 others.add(lv[lvl])
     seen, need, caps, foreign, sym = set(), [], [], [], []
+    n = 0                       # key positions; KC_NONUS_HASH repeats KC_BACKSLASH
     for kc, v in keys.items():
         c = v["shift_altgr"]
-        if kc == "KC_NONUS_HASH" or c in seen:
+        if kc == "KC_NONUS_HASH":
+            continue
+        n += 1
+        if c in seen:            # one character on two keys is counted once below
             continue
         seen.add(c)
         low = c.lower()
         # exact case: Ą is needed even though ą is on the AltGr layer
-        if alphabet is not None and low in alphabet and c not in others:
+        rated = alphabet is not None and alphabet is not UNAVAILABLE
+        if rated and low in alphabet and c not in others:
             # the capital of a base-layer letter (ẞ for ß) is a rare need
             (caps if c != low and low in plain else need).append(c)
         elif all(unicodedata.category(ch)[0] in "LM" for ch in c):
             foreign.append(c)
         else:
             sym.append(c)
-    n = len(seen)
     show = lambda cs: " ".join(cs[:6]) + (" …" if len(cs) > 6 else "")
     parts = []
     if need:
@@ -361,7 +375,9 @@ def note(tag, os_name, lay, keys, alphabet):
         parts.append(f"{len(foreign)} other letter(s) or mark(s) ({show(foreign)})")
     if sym:
         parts.append(f"{len(sym)} symbol(s) ({show(sym)})")
-    if alphabet is None:
+    if alphabet is UNAVAILABLE:
+        verdict = "the CLDR alphabet could not be downloaded, so this is not rated"
+    elif alphabet is None:
         verdict = "CLDR has no alphabet for this language, so this is not rated"
     elif need:
         verdict = "needed to type the language"
@@ -399,12 +415,24 @@ def main():
     ap.add_argument("--out", default=os.path.join(LANG_DIR, "altgr_levels.yaml"))
     a = ap.parse_args()
 
+    # A source given on the command line must exist: a mistyped path would otherwise
+    # write a file without that OS and look like success.
+    if a.cldr and not os.path.isdir(os.path.join(a.cldr, "windows")):
+        sys.exit(f"--cldr: {a.cldr} has no windows/ directory")
+    if a.mac_dump and not os.path.isdir(a.mac_dump):
+        sys.exit(f"--mac-dump: {a.mac_dump} is not a directory")
     os.makedirs(a.exemplars, exist_ok=True)
     xkb = pick = None
-    try:
-        xkb, pick = Xkb(), linux_picker(os.path.abspath(a.host))
-    except OSError as e:
-        print(f"linux: skipped ({e})", file=sys.stderr)
+    host = os.path.abspath(a.host)
+    if not os.path.isfile(os.path.join(host, "polyhost", "input", "xkb_variants.py")):
+        print(f"linux: skipped (no PolyKybdHost checkout at {host})", file=sys.stderr)
+    else:
+        try:
+            xkb = Xkb()
+        except OSError as e:
+            print(f"linux: skipped ({e})", file=sys.stderr)
+        else:
+            pick = linux_picker(host)
 
     lines = [
         "# What AltGr and Shift+AltGr type on each key, per OS: the choices the keycap",
@@ -445,7 +473,10 @@ def main():
             for kc, v in keys.items():
                 lines.append(f"    {kc}: {{altgr: {q(v['altgr'])}, shift_altgr: {q(v['shift_altgr'])}}}")
                 n += 1
-    open(a.out, "w", encoding="utf-8").write("\n".join(lines) + "\n")
+    tmp = a.out + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
+        f.write("\n".join(lines) + "\n")
+    os.replace(tmp, a.out)       # an interrupted run leaves the old file
     print(f"wrote {a.out}: {n} keys")
 
 

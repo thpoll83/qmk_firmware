@@ -161,7 +161,7 @@ de-DE:
 
 fr-FR:
   linux:  # xkb fr
-    note: "Shift+AltGr on 45 key(s): 1 letter(s) of the fr-FR alphabet found on no other layer (Æ); 13 other letter(s) or mark(s) (Ŧ ı Ø Þ Ω ẞ …); 31 symbol(s) (< ¢ ® ¥ ↑ & …). needed to type the language."
+    note: "Shift+AltGr on 46 key(s): 1 letter(s) of the fr-FR alphabet found on no other layer (Æ); 13 other letter(s) or mark(s) (Ŧ ı Ø Þ Ω ẞ …); 31 symbol(s) (< ¢ ® ¥ ↑ & …). needed to type the language."
     KC_Q: {altgr: "æ", shift_altgr: "Æ"}
     KC_W: {altgr: "«", shift_altgr: "<"}
     KC_E: {altgr: "€", shift_altgr: "¢"}
@@ -210,7 +210,7 @@ fr-FR:
     KC_SLASH: {altgr: "", shift_altgr: "˙"}
     KC_NONUS_BACKSLASH: {altgr: "|", shift_altgr: "¦"}
   macos:  # Apple French
-    note: "Shift+AltGr on 47 key(s): 9 letter(s) of the fr-FR alphabet found on no other layer (Æ Ê Ÿ ï Œ Î …); 10 other letter(s) or mark(s) (Å ª Ω ﬂ Í ı …); 28 symbol(s) (‚ ™ ∏ ∑ ∆ · …). needed to type the language."
+    note: "Shift+AltGr on 48 key(s): 9 letter(s) of the fr-FR alphabet found on no other layer (Æ Ê Ÿ ï Œ Î …); 10 other letter(s) or mark(s) (Å ª Ω ﬂ Í ı …); 28 symbol(s) (‚ ™ ∏ ∑ ∆ · …). needed to type the language."
     KC_Q: {altgr: "æ", shift_altgr: "Æ"}
     KC_W: {altgr: "Â", shift_altgr: "Å"}
     KC_E: {altgr: "ê", shift_altgr: "Ê"}
@@ -398,7 +398,7 @@ pt-PT:
     KC_DOT: {altgr: "·", shift_altgr: "÷"}
     KC_SLASH: {altgr: "", shift_altgr: "˙"}
   macos:  # Apple Portuguese
-    note: "Shift+AltGr on 31 key(s): 7 other letter(s) or mark(s) (Œ Æ Ø Å ﬁ ﬂ …); 24 symbol(s) (‡ ˚ ∏ ∆ ‚ ’ …). extras: rarely needed to type the language."
+    note: "Shift+AltGr on 32 key(s): 7 other letter(s) or mark(s) (Œ Æ Ø Å ﬁ ﬂ …); 24 symbol(s) (‡ ˚ ∏ ∆ ‚ ’ …). extras: rarely needed to type the language."
     KC_Q: {altgr: "œ", shift_altgr: "Œ"}
     KC_E: {altgr: "æ", shift_altgr: "Æ"}
     KC_U: {altgr: "†", shift_altgr: "‡"}
@@ -544,7 +544,7 @@ tr-TR:
     KC_I: {altgr: "i", shift_altgr: "İ"}
     KC_A: {altgr: "æ", shift_altgr: "Æ"}
   linux:  # xkb tr
-    note: "Shift+AltGr on 27 key(s): 7 other letter(s) or mark(s) (Ω Û Î Ô Â º …); 20 symbol(s) (® ¥ < > © ‚ …). extras: rarely needed to type the language."
+    note: "Shift+AltGr on 28 key(s): 7 other letter(s) or mark(s) (Ω Û Î Ô Â º …); 20 symbol(s) (® ¥ < > © ‚ …). extras: rarely needed to type the language."
     KC_Q: {altgr: "@", shift_altgr: "Ω"}
     KC_R: {altgr: "¶", shift_altgr: "®"}
     KC_Y: {altgr: "←", shift_altgr: "¥"}
@@ -574,7 +574,7 @@ tr-TR:
     KC_DOT: {altgr: "·", shift_altgr: "÷"}
     KC_NONUS_BACKSLASH: {altgr: "|", shift_altgr: "¦"}
   macos:  # Apple Turkish-QWERTY-PC
-    note: "Shift+AltGr on 46 key(s): 24 other letter(s) or mark(s) (Œ Â Ê Á Ü İ …); 22 symbol(s) („ ‰ ∏  ◊ ˜ …). extras: rarely needed to type the language."
+    note: "Shift+AltGr on 47 key(s): 24 other letter(s) or mark(s) (Œ Â Ê Á Ü İ …); 22 symbol(s) („ ‰ ∏  ◊ ˜ …). extras: rarely needed to type the language."
     KC_Q: {altgr: "@", shift_altgr: "Œ"}
     KC_W: {altgr: "∑", shift_altgr: "„"}
     KC_E: {altgr: "€", shift_altgr: "‰"}
@@ -755,7 +755,7 @@ el-GR:
     KC_DOT: {altgr: "»", shift_altgr: "·"}
     KC_NONUS_BACKSLASH: {altgr: "|", shift_altgr: "¦"}
   macos:  # Apple Greek
-    note: "Shift+AltGr on 31 key(s): 13 letter(s) of the el-GR alphabet found on no other layer (Έ ά Ϊ Ά Ό Ύ …); 13 other letter(s) or mark(s) (Β Δ Ξ Ν Τ ρ …); 5 symbol(s) (― ≠ ≥ · :). needed to type the language."
+    note: "Shift+AltGr on 32 key(s): 13 letter(s) of the el-GR alphabet found on no other layer (Έ ά Ϊ Ά Ό Ύ …); 13 other letter(s) or mark(s) (Β Δ Ξ Ν Τ ρ …); 5 symbol(s) (― ≠ ≥ · :). needed to type the language."
     KC_Q: {altgr: "·", shift_altgr: "―"}
     KC_W: {altgr: "―", shift_altgr: "Β"}
     KC_E: {altgr: "€", shift_altgr: "Έ"}
@@ -822,7 +822,7 @@ uk-UA:
     KC_SLASH: {altgr: "/", shift_altgr: "…"}
     KC_NONUS_BACKSLASH: {altgr: "", shift_altgr: "¦"}
   macos:  # Apple Ukrainian-PC
-    note: "Shift+AltGr on 35 key(s): 14 other letter(s) or mark(s) (Ј Џ Ќ Ё Њ Ґ …); 21 symbol(s) (’ ₴ { • | £ …). extras: rarely needed to type the language."
+    note: "Shift+AltGr on 36 key(s): 14 other letter(s) or mark(s) (Ј Џ Ќ Ё Њ Ґ …); 21 symbol(s) (’ ₴ { • | £ …). extras: rarely needed to type the language."
     KC_Q: {altgr: "ј", shift_altgr: "Ј"}
     KC_W: {altgr: "џ", shift_altgr: "Џ"}
     KC_E: {altgr: "ќ", shift_altgr: "Ќ"}
@@ -866,7 +866,7 @@ ru-RU:
     note: "Shift+AltGr on 1 key(s): 1 symbol(s) (¦). extras: rarely needed to type the language."
     KC_NONUS_BACKSLASH: {altgr: "", shift_altgr: "¦"}
   macos:  # Apple RussianWin
-    note: "Shift+AltGr on 43 key(s): 20 other letter(s) or mark(s) (Ј Џ Ў Ќ Њ Ѓ …); 23 symbol(s) („ ’ ± √ ∞ ™ …). extras: rarely needed to type the language."
+    note: "Shift+AltGr on 45 key(s): 20 other letter(s) or mark(s) (Ј Џ Ў Ќ Њ Ѓ …); 23 symbol(s) („ ’ ± √ ∞ ™ …). extras: rarely needed to type the language."
     KC_Q: {altgr: "ј", shift_altgr: "Ј"}
     KC_W: {altgr: "џ", shift_altgr: "Џ"}
     KC_E: {altgr: "ў", shift_altgr: "Ў"}
@@ -1114,7 +1114,7 @@ pl-PL:
     KC_SLASH: {altgr: "", shift_altgr: "˙"}
     KC_NONUS_BACKSLASH: {altgr: "|", shift_altgr: "¦"}
   macos:  # Apple PolishPro
-    note: "Shift+AltGr on 46 key(s): 7 letter(s) of the pl-PL alphabet found on no other layer (Ę Ó Ą Ś Ł Ź …); 28 other letter(s) or mark(s) (ő ś Á Ť ť ł …); 11 symbol(s) („ £ ◊ ‹ › ° …). needed to type the language."
+    note: "Shift+AltGr on 47 key(s): 7 letter(s) of the pl-PL alphabet found on no other layer (Ę Ó Ą Ś Ł Ź …); 28 other letter(s) or mark(s) (ő ś Á Ť ť ł …); 11 symbol(s) („ £ ◊ ‹ › ° …). needed to type the language."
     KC_Q: {altgr: "Ō", shift_altgr: "ő"}
     KC_W: {altgr: "∑", shift_altgr: "„"}
     KC_E: {altgr: "ę", shift_altgr: "Ę"}
@@ -1194,7 +1194,7 @@ ro-RO:
     KC_EQUAL: {altgr: "¸", shift_altgr: "±"}
     KC_NONUS_BACKSLASH: {altgr: "", shift_altgr: "¦"}
   macos:  # Apple Romanian-Standard
-    note: "Shift+AltGr on 45 key(s): 13 other letter(s) or mark(s) (Œ Θ Á ˆ Å Í …); 32 symbol(s) („ ‰ ¨ § ˝  …). extras: rarely needed to type the language."
+    note: "Shift+AltGr on 46 key(s): 13 other letter(s) or mark(s) (Œ Θ Á ˆ Å Í …); 32 symbol(s) („ ‰ ¨ § ˝  …). extras: rarely needed to type the language."
     KC_Q: {altgr: "œ", shift_altgr: "Œ"}
     KC_W: {altgr: "∑", shift_altgr: "„"}
     KC_R: {altgr: "®", shift_altgr: "‰"}
@@ -1295,7 +1295,7 @@ zh-CN:
 
 nl-NL:
   linux:  # xkb nl
-    note: "Shift+AltGr on 41 key(s): 3 letter(s) of the nl-NL alphabet found on no other layer (Ü Ï Á); 10 other letter(s) or mark(s) (Ω Þ Ò ẞ Ð Ŋ …); 28 symbol(s) (§ ¢ ® ¥ & < …). needed to type the language."
+    note: "Shift+AltGr on 42 key(s): 3 letter(s) of the nl-NL alphabet found on no other layer (Ü Ï Á); 10 other letter(s) or mark(s) (Ω Þ Ò ẞ Ð Ŋ …); 28 symbol(s) (§ ¢ ® ¥ & < …). needed to type the language."
     KC_Q: {altgr: "@", shift_altgr: "Ω"}
     KC_W: {altgr: "ſ", shift_altgr: "§"}
     KC_E: {altgr: "€", shift_altgr: "¢"}
@@ -1402,7 +1402,7 @@ he-IL:
 
 sv-SE:
   linux:  # xkb se
-    note: "Shift+AltGr on 46 key(s): 16 other letter(s) or mark(s) (Ω Σ Þ ı Œ Π …); 30 symbol(s) (¢ ™ ¥ ↑ † < …). extras: rarely needed to type the language."
+    note: "Shift+AltGr on 47 key(s): 16 other letter(s) or mark(s) (Ω Σ Þ ı Œ Π …); 30 symbol(s) (¢ ™ ¥ ↑ † < …). extras: rarely needed to type the language."
     KC_Q: {altgr: "ω", shift_altgr: "Ω"}
     KC_W: {altgr: "σ", shift_altgr: "Σ"}
     KC_E: {altgr: "€", shift_altgr: "¢"}
@@ -1452,7 +1452,7 @@ sv-SE:
     KC_SLASH: {altgr: "", shift_altgr: "˙"}
     KC_NONUS_BACKSLASH: {altgr: "|", shift_altgr: "¦"}
   macos:  # Apple Swedish
-    note: "Shift+AltGr on 45 key(s): 1 letter(s) of the sv-SE alphabet found on no other layer (É); 9 other letter(s) or mark(s) (Ü ˆ Œ º ﬂ ˇ …); 35 symbol(s) (° ˝ √ ‡ ˜ ∏ …). needed to type the language."
+    note: "Shift+AltGr on 46 key(s): 1 letter(s) of the sv-SE alphabet found on no other layer (É); 9 other letter(s) or mark(s) (Ü ˆ Œ º ﬂ ˇ …); 35 symbol(s) (° ˝ √ ‡ ˜ ∏ …). needed to type the language."
     KC_Q: {altgr: "•", shift_altgr: "°"}
     KC_W: {altgr: "Ω", shift_altgr: "˝"}
     KC_E: {altgr: "é", shift_altgr: "É"}
@@ -1535,7 +1535,7 @@ fi-FI:
     KC_DOT: {altgr: "", shift_altgr: "˙"}
     KC_NONUS_BACKSLASH: {altgr: "|", shift_altgr: "¦"}
   macos:  # Apple Finnish
-    note: "Shift+AltGr on 44 key(s): 9 other letter(s) or mark(s) (É Ü ˆ Œ º ﬂ …); 35 symbol(s) (° ˝ √ ‡ ˜ ∏ …). extras: rarely needed to type the language."
+    note: "Shift+AltGr on 46 key(s): 9 other letter(s) or mark(s) (É Ü ˆ Œ º ﬂ …); 35 symbol(s) (° ˝ √ ‡ ˜ ∏ …). extras: rarely needed to type the language."
     KC_Q: {altgr: "•", shift_altgr: "°"}
     KC_W: {altgr: "Ω", shift_altgr: "˝"}
     KC_E: {altgr: "é", shift_altgr: "É"}
@@ -1586,7 +1586,7 @@ fi-FI:
 
 nn-NO:
   linux:  # xkb no
-    note: "Shift+AltGr on 44 key(s): 13 other letter(s) or mark(s) (Ω Þ ı Œ Π º …); 31 symbol(s) (§ ¢ ™ ¥ ↑ & …). extras: rarely needed to type the language."
+    note: "Shift+AltGr on 46 key(s): 13 other letter(s) or mark(s) (Ω Þ ı Œ Π º …); 31 symbol(s) (§ ¢ ™ ¥ ↑ & …). extras: rarely needed to type the language."
     KC_Q: {altgr: "@", shift_altgr: "Ω"}
     KC_W: {altgr: "ſ", shift_altgr: "§"}
     KC_E: {altgr: "€", shift_altgr: "¢"}
@@ -1682,7 +1682,7 @@ nn-NO:
 
 da-DK:
   linux:  # xkb dk
-    note: "Shift+AltGr on 40 key(s): 12 other letter(s) or mark(s) (Ω Þ ı Œ º ẞ …); 28 symbol(s) (§ ¢ ¥ ↑ & < …). extras: rarely needed to type the language."
+    note: "Shift+AltGr on 45 key(s): 12 other letter(s) or mark(s) (Ω Þ ı Œ º ẞ …); 28 symbol(s) (§ ¢ ¥ ↑ & < …). extras: rarely needed to type the language."
     KC_Q: {altgr: "@", shift_altgr: "Ω"}
     KC_W: {altgr: "ſ", shift_altgr: "§"}
     KC_E: {altgr: "€", shift_altgr: "¢"}
@@ -1782,7 +1782,7 @@ da-DK:
 
 hu-HU:
   linux:  # xkb hu
-    note: "Shift+AltGr on 32 key(s): 13 other letter(s) or mark(s) (Ω Ŧ í Ø Þ Ä …); 19 symbol(s) (§ ® ¥ ↑ & < …). extras: rarely needed to type the language."
+    note: "Shift+AltGr on 34 key(s): 13 other letter(s) or mark(s) (Ω Ŧ í Ø Þ Ä …); 19 symbol(s) (§ ® ¥ ↑ & < …). extras: rarely needed to type the language."
     KC_Q: {altgr: "\\", shift_altgr: "Ω"}
     KC_W: {altgr: "|", shift_altgr: "§"}
     KC_R: {altgr: "¶", shift_altgr: "®"}
@@ -1871,7 +1871,7 @@ hu-HU:
 
 cs-CZ:
   linux:  # xkb cz
-    note: "Shift+AltGr on 40 key(s): 14 other letter(s) or mark(s) (Ω Ŧ ı Ø Þ Æ …); 26 symbol(s) (§ ® ¥ ↑ & < …). extras: rarely needed to type the language."
+    note: "Shift+AltGr on 45 key(s): 14 other letter(s) or mark(s) (Ω Ŧ ı Ø Þ Æ …); 26 symbol(s) (§ ® ¥ ↑ & < …). extras: rarely needed to type the language."
     KC_Q: {altgr: "\\", shift_altgr: "Ω"}
     KC_W: {altgr: "|", shift_altgr: "§"}
     KC_R: {altgr: "¶", shift_altgr: "®"}
@@ -1919,7 +1919,7 @@ cs-CZ:
     KC_SLASH: {altgr: "*", shift_altgr: "˙"}
     KC_NONUS_BACKSLASH: {altgr: "/", shift_altgr: "¦"}
   macos:  # Apple Czech
-    note: "Shift+AltGr on 34 key(s): 5 other letter(s) or mark(s) (Ė Ę Ż Ą Ł); 29 symbol(s) (® ™ ∑ ∆ “ ” …). extras: rarely needed to type the language."
+    note: "Shift+AltGr on 35 key(s): 5 other letter(s) or mark(s) (Ė Ę Ż Ą Ł); 29 symbol(s) (® ™ ∑ ∆ “ ” …). extras: rarely needed to type the language."
     KC_W: {altgr: "ė", shift_altgr: "Ė"}
     KC_E: {altgr: "ę", shift_altgr: "Ę"}
     KC_R: {altgr: "€", shift_altgr: "®"}
@@ -1959,7 +1959,7 @@ cs-CZ:
 
 hr-HR:
   linux:  # xkb hr
-    note: "Shift+AltGr on 30 key(s): 12 other letter(s) or mark(s) (Ω Ł Ŧ ı Ø Þ …); 18 symbol(s) (® ¥ ↑ » « & …). extras: rarely needed to type the language."
+    note: "Shift+AltGr on 35 key(s): 12 other letter(s) or mark(s) (Ω Ł Ŧ ı Ø Þ …); 18 symbol(s) (® ¥ ↑ » « & …). extras: rarely needed to type the language."
     KC_Q: {altgr: "\\", shift_altgr: "Ω"}
     KC_W: {altgr: "|", shift_altgr: "Ł"}
     KC_R: {altgr: "¶", shift_altgr: "®"}
@@ -1997,7 +1997,7 @@ hr-HR:
     KC_SLASH: {altgr: "", shift_altgr: "˙"}
     KC_NONUS_BACKSLASH: {altgr: "|", shift_altgr: "¦"}
   macos:  # Apple Croatian-PC
-    note: "Shift+AltGr on 33 key(s): 12 other letter(s) or mark(s) (Ω Ŧ ı Ø Þ Æ …); 21 symbol(s) (∑ ® ¥ ↑ « » …). extras: rarely needed to type the language."
+    note: "Shift+AltGr on 37 key(s): 12 other letter(s) or mark(s) (Ω Ŧ ı Ø Þ Æ …); 21 symbol(s) (∑ ® ¥ ↑ « » …). extras: rarely needed to type the language."
     KC_Q: {altgr: "\\", shift_altgr: "Ω"}
     KC_W: {altgr: "|", shift_altgr: "∑"}
     KC_R: {altgr: "¶", shift_altgr: "®"}
@@ -2039,7 +2039,7 @@ hr-HR:
 
 sk-SK:
   linux:  # xkb sk
-    note: "Shift+AltGr on 40 key(s): 14 other letter(s) or mark(s) (Ω Ŧ ı Ø Þ Æ …); 26 symbol(s) (§ ® ¥ ↑ & < …). extras: rarely needed to type the language."
+    note: "Shift+AltGr on 45 key(s): 14 other letter(s) or mark(s) (Ω Ŧ ı Ø Þ Æ …); 26 symbol(s) (§ ® ¥ ↑ & < …). extras: rarely needed to type the language."
     KC_Q: {altgr: "\\", shift_altgr: "Ω"}
     KC_W: {altgr: "|", shift_altgr: "§"}
     KC_R: {altgr: "¶", shift_altgr: "®"}
@@ -2087,7 +2087,7 @@ sk-SK:
     KC_SLASH: {altgr: "*", shift_altgr: "˙"}
     KC_NONUS_BACKSLASH: {altgr: "/", shift_altgr: "¦"}
   macos:  # Apple Slovak
-    note: "Shift+AltGr on 34 key(s): 5 other letter(s) or mark(s) (Ė Ę Ż Ą Ł); 29 symbol(s) (® ™ ∑ ∆ “ ” …). extras: rarely needed to type the language."
+    note: "Shift+AltGr on 35 key(s): 5 other letter(s) or mark(s) (Ė Ę Ż Ą Ł); 29 symbol(s) (® ™ ∑ ∆ “ ” …). extras: rarely needed to type the language."
     KC_W: {altgr: "ė", shift_altgr: "Ė"}
     KC_E: {altgr: "ę", shift_altgr: "Ę"}
     KC_R: {altgr: "€", shift_altgr: "®"}
@@ -2138,7 +2138,7 @@ lt-LT:
     KC_8: {altgr: "8", shift_altgr: "*"}
     KC_EQUAL: {altgr: "=", shift_altgr: "+"}
   linux:  # xkb lt
-    note: "Shift+AltGr on 44 key(s): 14 other letter(s) or mark(s) (Ω Ŧ ı Ø Þ Æ …); 30 symbol(s) (§ £ ® ¥ ↑ & …). extras: rarely needed to type the language."
+    note: "Shift+AltGr on 45 key(s): 14 other letter(s) or mark(s) (Ω Ŧ ı Ø Þ Æ …); 30 symbol(s) (§ £ ® ¥ ↑ & …). extras: rarely needed to type the language."
     KC_Q: {altgr: "@", shift_altgr: "Ω"}
     KC_W: {altgr: "ſ", shift_altgr: "§"}
     KC_E: {altgr: "€", shift_altgr: "£"}
@@ -2256,7 +2256,7 @@ lv-LV:
     KC_SLASH: {altgr: "", shift_altgr: "˙"}
     KC_NONUS_BACKSLASH: {altgr: "|", shift_altgr: "¦"}
   macos:  # Apple Latvian
-    note: "Shift+AltGr on 26 key(s): 11 letter(s) of the lv-LV alphabet found on no other layer (Ē Ū Ī Ā Š Ģ …); 2 other letter(s) or mark(s) (Ŗ Ō); 13 symbol(s) (€ ◊ ‹ › § ° …). needed to type the language."
+    note: "Shift+AltGr on 27 key(s): 11 letter(s) of the lv-LV alphabet found on no other layer (Ē Ū Ī Ā Š Ģ …); 2 other letter(s) or mark(s) (Ŗ Ō); 13 symbol(s) (€ ◊ ‹ › § ° …). needed to type the language."
     KC_Q: {altgr: "©", shift_altgr: "€"}
     KC_E: {altgr: "ē", shift_altgr: "Ē"}
     KC_R: {altgr: "ŗ", shift_altgr: "Ŗ"}
@@ -2339,7 +2339,7 @@ et-EE:
     KC_SLASH: {altgr: "|", shift_altgr: "˙"}
     KC_NONUS_BACKSLASH: {altgr: "|", shift_altgr: "¦"}
   macos:  # Apple Estonian
-    note: "Shift+AltGr on 26 key(s): 2 letter(s) of the et-EE alphabet found on no other layer (Š Ž); 4 other letter(s) or mark(s) (ˇ Č Ű Ő); 20 symbol(s) (° √ ◊ ∆ ¬ ∑ …). needed to type the language."
+    note: "Shift+AltGr on 29 key(s): 2 letter(s) of the et-EE alphabet found on no other layer (Š Ž); 4 other letter(s) or mark(s) (ˇ Č Ű Ő); 20 symbol(s) (° √ ◊ ∆ ¬ ∑ …). needed to type the language."
     KC_Q: {altgr: "•", shift_altgr: "°"}
     KC_R: {altgr: "®", shift_altgr: "√"}
     KC_I: {altgr: "", shift_altgr: "ˇ"}
@@ -2518,7 +2518,7 @@ mk-MK:
     note: "Shift+AltGr on 1 key(s): 1 symbol(s) (¦). extras: rarely needed to type the language."
     KC_NONUS_BACKSLASH: {altgr: "|", shift_altgr: "¦"}
   macos:  # Apple Macedonian
-    note: "Shift+AltGr on 38 key(s): 26 other letter(s) or mark(s) (Q W E R T Y …); 12 symbol(s) (€ ~ — ± { } …). extras: rarely needed to type the language."
+    note: "Shift+AltGr on 39 key(s): 26 other letter(s) or mark(s) (Q W E R T Y …); 12 symbol(s) (€ ~ — ± { } …). extras: rarely needed to type the language."
     KC_Q: {altgr: "q", shift_altgr: "Q"}
     KC_W: {altgr: "w", shift_altgr: "W"}
     KC_E: {altgr: "e", shift_altgr: "E"}
@@ -2577,7 +2577,7 @@ fa-IR:
 
 hi-IN:
   windows:  # hi-t-k0-windows
-    note: "Shift+AltGr on 9 key(s): 3 letter(s) of the hi-IN alphabet found on no other layer (ऌ ॐ ऽ); 6 other letter(s) or mark(s) (॑ ॡ फ़ ख़ ॠ ढ़). needed to type the language."
+    note: "Shift+AltGr on 10 key(s): 3 letter(s) of the hi-IN alphabet found on no other layer (ऌ ॐ ऽ); 6 other letter(s) or mark(s) (॑ ॡ फ़ ख़ ॠ ढ़). needed to type the language."
     KC_E: {altgr: "", shift_altgr: "॑"}
     KC_R: {altgr: "ॣ", shift_altgr: "ॡ"}
     KC_F: {altgr: "ॢ", shift_altgr: "ऌ"}
@@ -2764,7 +2764,7 @@ mn-MN:
     note: "Shift+AltGr on 1 key(s): 1 symbol(s) (¦). extras: rarely needed to type the language."
     KC_NONUS_BACKSLASH: {altgr: "|", shift_altgr: "¦"}
   macos:  # Apple Mongolian-Cyrillic
-    note: "Shift+AltGr on 26 key(s): 12 other letter(s) or mark(s) (Ј Џ Ў Є Њ Ѓ …); 14 symbol(s) („ ’ — § € … …). extras: rarely needed to type the language."
+    note: "Shift+AltGr on 28 key(s): 12 other letter(s) or mark(s) (Ј Џ Ў Є Њ Ѓ …); 14 symbol(s) („ ’ — § € … …). extras: rarely needed to type the language."
     KC_Q: {altgr: "ј", shift_altgr: "Ј"}
     KC_W: {altgr: "џ", shift_altgr: "Џ"}
     KC_E: {altgr: "ў", shift_altgr: "Ў"}
@@ -2881,7 +2881,7 @@ en-GB:
     KC_SLASH: {altgr: "", shift_altgr: "˙"}
     KC_NONUS_BACKSLASH: {altgr: "", shift_altgr: "¦"}
   macos:  # Apple British-PC
-    note: "Shift+AltGr on 42 key(s): 18 other letter(s) or mark(s) (Œ ˇ Á Ø Å Í …); 24 symbol(s) („ ‰ ∏ ˝  ¸ …). extras: rarely needed to type the language."
+    note: "Shift+AltGr on 43 key(s): 18 other letter(s) or mark(s) (Œ ˇ Á Ø Å Í …); 24 symbol(s) („ ‰ ∏ ˝  ¸ …). extras: rarely needed to type the language."
     KC_Q: {altgr: "œ", shift_altgr: "Œ"}
     KC_W: {altgr: "∑", shift_altgr: "„"}
     KC_R: {altgr: "®", shift_altgr: "‰"}
@@ -2974,7 +2974,7 @@ es-MX:
     KC_SLASH: {altgr: "", shift_altgr: "˙"}
     KC_NONUS_BACKSLASH: {altgr: "\\", shift_altgr: "|"}
   macos:  # Apple LatinAmerican
-    note: "Shift+AltGr on 21 key(s): 3 other letter(s) or mark(s) (İ Ø Ç); 18 symbol(s) (™ ‡ ∏ ∆  ◊ …). extras: rarely needed to type the language."
+    note: "Shift+AltGr on 22 key(s): 3 other letter(s) or mark(s) (İ Ø Ç); 18 symbol(s) (™ ‡ ∏ ∆  ◊ …). extras: rarely needed to type the language."
     KC_Q: {altgr: "@", shift_altgr: "™"}
     KC_T: {altgr: "†", shift_altgr: "‡"}
     KC_I: {altgr: "ı", shift_altgr: "İ"}
@@ -3144,7 +3144,7 @@ fr-BE:
     KC_DOT: {altgr: "·", shift_altgr: "÷"}
     KC_SLASH: {altgr: "~", shift_altgr: "˙"}
   macos:  # Apple Belgian
-    note: "Shift+AltGr on 47 key(s): 9 letter(s) of the fr-BE alphabet found on no other layer (Æ Ê Ÿ ï Œ Î …); 10 other letter(s) or mark(s) (Å ª Ω ﬂ Í ı …); 28 symbol(s) (‚ ™ ∏ ∑ ∆ · …). needed to type the language."
+    note: "Shift+AltGr on 48 key(s): 9 letter(s) of the fr-BE alphabet found on no other layer (Æ Ê Ÿ ï Œ Î …); 10 other letter(s) or mark(s) (Å ª Ω ﬂ Í ı …); 28 symbol(s) (‚ ™ ∏ ∑ ∆ · …). needed to type the language."
     KC_Q: {altgr: "æ", shift_altgr: "Æ"}
     KC_W: {altgr: "Â", shift_altgr: "Å"}
     KC_E: {altgr: "ê", shift_altgr: "Ê"}
@@ -3341,7 +3341,7 @@ ta-IN:
 
 zh-TW:
   linux:  # xkb tw
-    note: "Shift+AltGr on 29 key(s): 14 other letter(s) or mark(s) (É Ṟ Ṯ Ṳ Ʉ Ɨ …); 15 symbol(s) (° ¡ ² ³ £ ¢ …). extras: rarely needed to type the language."
+    note: "Shift+AltGr on 30 key(s): 14 other letter(s) or mark(s) (É Ṟ Ṯ Ṳ Ʉ Ɨ …); 15 symbol(s) (° ¡ ² ³ £ ¢ …). extras: rarely needed to type the language."
     KC_Q: {altgr: "¶", shift_altgr: "°"}
     KC_E: {altgr: "é", shift_altgr: "É"}
     KC_R: {altgr: "ṟ", shift_altgr: "Ṟ"}
@@ -4898,7 +4898,7 @@ es-AR:
     KC_SLASH: {altgr: "", shift_altgr: "˙"}
     KC_NONUS_BACKSLASH: {altgr: "\\", shift_altgr: "|"}
   macos:  # Apple LatinAmerican
-    note: "Shift+AltGr on 21 key(s): 3 other letter(s) or mark(s) (İ Ø Ç); 18 symbol(s) (™ ‡ ∏ ∆  ◊ …). extras: rarely needed to type the language."
+    note: "Shift+AltGr on 22 key(s): 3 other letter(s) or mark(s) (İ Ø Ç); 18 symbol(s) (™ ‡ ∏ ∆  ◊ …). extras: rarely needed to type the language."
     KC_Q: {altgr: "@", shift_altgr: "™"}
     KC_T: {altgr: "†", shift_altgr: "‡"}
     KC_I: {altgr: "ı", shift_altgr: "İ"}
@@ -4974,7 +4974,7 @@ en-PG:
 
 ty-PF:
   linux:  # xkb fr
-    note: "Shift+AltGr on 45 key(s): 14 other letter(s) or mark(s) (Æ Ŧ ı Ø Þ Ω …); 31 symbol(s) (< ¢ ® ¥ ↑ & …). CLDR has no alphabet for this language, so this is not rated."
+    note: "Shift+AltGr on 46 key(s): 14 other letter(s) or mark(s) (Æ Ŧ ı Ø Þ Ω …); 31 symbol(s) (< ¢ ® ¥ ↑ & …). CLDR has no alphabet for this language, so this is not rated."
     KC_Q: {altgr: "æ", shift_altgr: "Æ"}
     KC_W: {altgr: "«", shift_altgr: "<"}
     KC_E: {altgr: "€", shift_altgr: "¢"}
@@ -5023,7 +5023,7 @@ ty-PF:
     KC_SLASH: {altgr: "", shift_altgr: "˙"}
     KC_NONUS_BACKSLASH: {altgr: "|", shift_altgr: "¦"}
   macos:  # Apple French
-    note: "Shift+AltGr on 47 key(s): 19 other letter(s) or mark(s) (Æ Å Ê Ÿ ª ï …); 28 symbol(s) (‚ ™ ∏ ∑ ∆ · …). CLDR has no alphabet for this language, so this is not rated."
+    note: "Shift+AltGr on 48 key(s): 19 other letter(s) or mark(s) (Æ Å Ê Ÿ ª ï …); 28 symbol(s) (‚ ™ ∏ ∑ ∆ · …). CLDR has no alphabet for this language, so this is not rated."
     KC_Q: {altgr: "æ", shift_altgr: "Æ"}
     KC_W: {altgr: "Â", shift_altgr: "Å"}
     KC_E: {altgr: "ê", shift_altgr: "Ê"}
@@ -5121,7 +5121,7 @@ es-CO:
     KC_SLASH: {altgr: "", shift_altgr: "˙"}
     KC_NONUS_BACKSLASH: {altgr: "\\", shift_altgr: "|"}
   macos:  # Apple LatinAmerican
-    note: "Shift+AltGr on 21 key(s): 3 other letter(s) or mark(s) (İ Ø Ç); 18 symbol(s) (™ ‡ ∏ ∆  ◊ …). extras: rarely needed to type the language."
+    note: "Shift+AltGr on 22 key(s): 3 other letter(s) or mark(s) (İ Ø Ç); 18 symbol(s) (™ ‡ ∏ ∆  ◊ …). extras: rarely needed to type the language."
     KC_Q: {altgr: "@", shift_altgr: "™"}
     KC_T: {altgr: "†", shift_altgr: "‡"}
     KC_I: {altgr: "ı", shift_altgr: "İ"}
@@ -5192,7 +5192,7 @@ es-PE:
     KC_SLASH: {altgr: "", shift_altgr: "˙"}
     KC_NONUS_BACKSLASH: {altgr: "\\", shift_altgr: "|"}
   macos:  # Apple LatinAmerican
-    note: "Shift+AltGr on 21 key(s): 3 other letter(s) or mark(s) (İ Ø Ç); 18 symbol(s) (™ ‡ ∏ ∆  ◊ …). extras: rarely needed to type the language."
+    note: "Shift+AltGr on 22 key(s): 3 other letter(s) or mark(s) (İ Ø Ç); 18 symbol(s) (™ ‡ ∏ ∆  ◊ …). extras: rarely needed to type the language."
     KC_Q: {altgr: "@", shift_altgr: "™"}
     KC_T: {altgr: "†", shift_altgr: "‡"}
     KC_I: {altgr: "ı", shift_altgr: "İ"}
@@ -5263,7 +5263,7 @@ es-VE:
     KC_SLASH: {altgr: "", shift_altgr: "˙"}
     KC_NONUS_BACKSLASH: {altgr: "\\", shift_altgr: "|"}
   macos:  # Apple LatinAmerican
-    note: "Shift+AltGr on 21 key(s): 3 other letter(s) or mark(s) (İ Ø Ç); 18 symbol(s) (™ ‡ ∏ ∆  ◊ …). extras: rarely needed to type the language."
+    note: "Shift+AltGr on 22 key(s): 3 other letter(s) or mark(s) (İ Ø Ç); 18 symbol(s) (™ ‡ ∏ ∆  ◊ …). extras: rarely needed to type the language."
     KC_Q: {altgr: "@", shift_altgr: "™"}
     KC_T: {altgr: "†", shift_altgr: "‡"}
     KC_I: {altgr: "ı", shift_altgr: "İ"}
@@ -5334,7 +5334,7 @@ es-CL:
     KC_SLASH: {altgr: "", shift_altgr: "˙"}
     KC_NONUS_BACKSLASH: {altgr: "\\", shift_altgr: "|"}
   macos:  # Apple LatinAmerican
-    note: "Shift+AltGr on 21 key(s): 3 other letter(s) or mark(s) (İ Ø Ç); 18 symbol(s) (™ ‡ ∏ ∆  ◊ …). extras: rarely needed to type the language."
+    note: "Shift+AltGr on 22 key(s): 3 other letter(s) or mark(s) (İ Ø Ç); 18 symbol(s) (™ ‡ ∏ ∆  ◊ …). extras: rarely needed to type the language."
     KC_Q: {altgr: "@", shift_altgr: "™"}
     KC_T: {altgr: "†", shift_altgr: "‡"}
     KC_I: {altgr: "ı", shift_altgr: "İ"}
@@ -5405,7 +5405,7 @@ es-EC:
     KC_SLASH: {altgr: "", shift_altgr: "˙"}
     KC_NONUS_BACKSLASH: {altgr: "\\", shift_altgr: "|"}
   macos:  # Apple LatinAmerican
-    note: "Shift+AltGr on 21 key(s): 3 other letter(s) or mark(s) (İ Ø Ç); 18 symbol(s) (™ ‡ ∏ ∆  ◊ …). extras: rarely needed to type the language."
+    note: "Shift+AltGr on 22 key(s): 3 other letter(s) or mark(s) (İ Ø Ç); 18 symbol(s) (™ ‡ ∏ ∆  ◊ …). extras: rarely needed to type the language."
     KC_Q: {altgr: "@", shift_altgr: "™"}
     KC_T: {altgr: "†", shift_altgr: "‡"}
     KC_I: {altgr: "ı", shift_altgr: "İ"}
@@ -5476,7 +5476,7 @@ es-GT:
     KC_SLASH: {altgr: "", shift_altgr: "˙"}
     KC_NONUS_BACKSLASH: {altgr: "\\", shift_altgr: "|"}
   macos:  # Apple LatinAmerican
-    note: "Shift+AltGr on 21 key(s): 3 other letter(s) or mark(s) (İ Ø Ç); 18 symbol(s) (™ ‡ ∏ ∆  ◊ …). extras: rarely needed to type the language."
+    note: "Shift+AltGr on 22 key(s): 3 other letter(s) or mark(s) (İ Ø Ç); 18 symbol(s) (™ ‡ ∏ ∆  ◊ …). extras: rarely needed to type the language."
     KC_Q: {altgr: "@", shift_altgr: "™"}
     KC_T: {altgr: "†", shift_altgr: "‡"}
     KC_I: {altgr: "ı", shift_altgr: "İ"}
@@ -5547,7 +5547,7 @@ es-DO:
     KC_SLASH: {altgr: "", shift_altgr: "˙"}
     KC_NONUS_BACKSLASH: {altgr: "\\", shift_altgr: "|"}
   macos:  # Apple LatinAmerican
-    note: "Shift+AltGr on 21 key(s): 3 other letter(s) or mark(s) (İ Ø Ç); 18 symbol(s) (™ ‡ ∏ ∆  ◊ …). extras: rarely needed to type the language."
+    note: "Shift+AltGr on 22 key(s): 3 other letter(s) or mark(s) (İ Ø Ç); 18 symbol(s) (™ ‡ ∏ ∆  ◊ …). extras: rarely needed to type the language."
     KC_Q: {altgr: "@", shift_altgr: "™"}
     KC_T: {altgr: "†", shift_altgr: "‡"}
     KC_I: {altgr: "ı", shift_altgr: "İ"}
@@ -5618,7 +5618,7 @@ es-BO:
     KC_SLASH: {altgr: "", shift_altgr: "˙"}
     KC_NONUS_BACKSLASH: {altgr: "\\", shift_altgr: "|"}
   macos:  # Apple LatinAmerican
-    note: "Shift+AltGr on 21 key(s): 3 other letter(s) or mark(s) (İ Ø Ç); 18 symbol(s) (™ ‡ ∏ ∆  ◊ …). extras: rarely needed to type the language."
+    note: "Shift+AltGr on 22 key(s): 3 other letter(s) or mark(s) (İ Ø Ç); 18 symbol(s) (™ ‡ ∏ ∆  ◊ …). extras: rarely needed to type the language."
     KC_Q: {altgr: "@", shift_altgr: "™"}
     KC_T: {altgr: "†", shift_altgr: "‡"}
     KC_I: {altgr: "ı", shift_altgr: "İ"}
@@ -5689,7 +5689,7 @@ es-PY:
     KC_SLASH: {altgr: "", shift_altgr: "˙"}
     KC_NONUS_BACKSLASH: {altgr: "\\", shift_altgr: "|"}
   macos:  # Apple LatinAmerican
-    note: "Shift+AltGr on 21 key(s): 3 other letter(s) or mark(s) (İ Ø Ç); 18 symbol(s) (™ ‡ ∏ ∆  ◊ …). extras: rarely needed to type the language."
+    note: "Shift+AltGr on 22 key(s): 3 other letter(s) or mark(s) (İ Ø Ç); 18 symbol(s) (™ ‡ ∏ ∆  ◊ …). extras: rarely needed to type the language."
     KC_Q: {altgr: "@", shift_altgr: "™"}
     KC_T: {altgr: "†", shift_altgr: "‡"}
     KC_I: {altgr: "ı", shift_altgr: "İ"}
@@ -5760,7 +5760,7 @@ es-CR:
     KC_SLASH: {altgr: "", shift_altgr: "˙"}
     KC_NONUS_BACKSLASH: {altgr: "\\", shift_altgr: "|"}
   macos:  # Apple LatinAmerican
-    note: "Shift+AltGr on 21 key(s): 3 other letter(s) or mark(s) (İ Ø Ç); 18 symbol(s) (™ ‡ ∏ ∆  ◊ …). extras: rarely needed to type the language."
+    note: "Shift+AltGr on 22 key(s): 3 other letter(s) or mark(s) (İ Ø Ç); 18 symbol(s) (™ ‡ ∏ ∆  ◊ …). extras: rarely needed to type the language."
     KC_Q: {altgr: "@", shift_altgr: "™"}
     KC_T: {altgr: "†", shift_altgr: "‡"}
     KC_I: {altgr: "ı", shift_altgr: "İ"}
@@ -5831,7 +5831,7 @@ es-SV:
     KC_SLASH: {altgr: "", shift_altgr: "˙"}
     KC_NONUS_BACKSLASH: {altgr: "\\", shift_altgr: "|"}
   macos:  # Apple LatinAmerican
-    note: "Shift+AltGr on 21 key(s): 3 other letter(s) or mark(s) (İ Ø Ç); 18 symbol(s) (™ ‡ ∏ ∆  ◊ …). extras: rarely needed to type the language."
+    note: "Shift+AltGr on 22 key(s): 3 other letter(s) or mark(s) (İ Ø Ç); 18 symbol(s) (™ ‡ ∏ ∆  ◊ …). extras: rarely needed to type the language."
     KC_Q: {altgr: "@", shift_altgr: "™"}
     KC_T: {altgr: "†", shift_altgr: "‡"}
     KC_I: {altgr: "ı", shift_altgr: "İ"}
@@ -5902,7 +5902,7 @@ es-HN:
     KC_SLASH: {altgr: "", shift_altgr: "˙"}
     KC_NONUS_BACKSLASH: {altgr: "\\", shift_altgr: "|"}
   macos:  # Apple LatinAmerican
-    note: "Shift+AltGr on 21 key(s): 3 other letter(s) or mark(s) (İ Ø Ç); 18 symbol(s) (™ ‡ ∏ ∆  ◊ …). extras: rarely needed to type the language."
+    note: "Shift+AltGr on 22 key(s): 3 other letter(s) or mark(s) (İ Ø Ç); 18 symbol(s) (™ ‡ ∏ ∆  ◊ …). extras: rarely needed to type the language."
     KC_Q: {altgr: "@", shift_altgr: "™"}
     KC_T: {altgr: "†", shift_altgr: "‡"}
     KC_I: {altgr: "ı", shift_altgr: "İ"}
@@ -5973,7 +5973,7 @@ es-PA:
     KC_SLASH: {altgr: "", shift_altgr: "˙"}
     KC_NONUS_BACKSLASH: {altgr: "\\", shift_altgr: "|"}
   macos:  # Apple LatinAmerican
-    note: "Shift+AltGr on 21 key(s): 3 other letter(s) or mark(s) (İ Ø Ç); 18 symbol(s) (™ ‡ ∏ ∆  ◊ …). extras: rarely needed to type the language."
+    note: "Shift+AltGr on 22 key(s): 3 other letter(s) or mark(s) (İ Ø Ç); 18 symbol(s) (™ ‡ ∏ ∆  ◊ …). extras: rarely needed to type the language."
     KC_Q: {altgr: "@", shift_altgr: "™"}
     KC_T: {altgr: "†", shift_altgr: "‡"}
     KC_I: {altgr: "ı", shift_altgr: "İ"}
@@ -6044,7 +6044,7 @@ es-UY:
     KC_SLASH: {altgr: "", shift_altgr: "˙"}
     KC_NONUS_BACKSLASH: {altgr: "\\", shift_altgr: "|"}
   macos:  # Apple LatinAmerican
-    note: "Shift+AltGr on 21 key(s): 3 other letter(s) or mark(s) (İ Ø Ç); 18 symbol(s) (™ ‡ ∏ ∆  ◊ …). extras: rarely needed to type the language."
+    note: "Shift+AltGr on 22 key(s): 3 other letter(s) or mark(s) (İ Ø Ç); 18 symbol(s) (™ ‡ ∏ ∆  ◊ …). extras: rarely needed to type the language."
     KC_Q: {altgr: "@", shift_altgr: "™"}
     KC_T: {altgr: "†", shift_altgr: "‡"}
     KC_I: {altgr: "ı", shift_altgr: "İ"}
@@ -6115,7 +6115,7 @@ es-NI:
     KC_SLASH: {altgr: "", shift_altgr: "˙"}
     KC_NONUS_BACKSLASH: {altgr: "\\", shift_altgr: "|"}
   macos:  # Apple LatinAmerican
-    note: "Shift+AltGr on 21 key(s): 3 other letter(s) or mark(s) (İ Ø Ç); 18 symbol(s) (™ ‡ ∏ ∆  ◊ …). extras: rarely needed to type the language."
+    note: "Shift+AltGr on 22 key(s): 3 other letter(s) or mark(s) (İ Ø Ç); 18 symbol(s) (™ ‡ ∏ ∆  ◊ …). extras: rarely needed to type the language."
     KC_Q: {altgr: "@", shift_altgr: "™"}
     KC_T: {altgr: "†", shift_altgr: "‡"}
     KC_I: {altgr: "ı", shift_altgr: "İ"}
@@ -6293,7 +6293,7 @@ nl-BE:
     KC_DOT: {altgr: "·", shift_altgr: "÷"}
     KC_SLASH: {altgr: "~", shift_altgr: "˙"}
   macos:  # Apple Belgian
-    note: "Shift+AltGr on 47 key(s): 5 letter(s) of the nl-BE alphabet found on no other layer (ï Í Ë Á Ó); 14 other letter(s) or mark(s) (Æ Å Ê Ÿ ª Œ …); 28 symbol(s) (‚ ™ ∏ ∑ ∆ · …). needed to type the language."
+    note: "Shift+AltGr on 48 key(s): 5 letter(s) of the nl-BE alphabet found on no other layer (ï Í Ë Á Ó); 14 other letter(s) or mark(s) (Æ Å Ê Ÿ ª Œ …); 28 symbol(s) (‚ ™ ∏ ∑ ∆ · …). needed to type the language."
     KC_Q: {altgr: "æ", shift_altgr: "Æ"}
     KC_W: {altgr: "Â", shift_altgr: "Å"}
     KC_E: {altgr: "ê", shift_altgr: "Ê"}
@@ -6435,7 +6435,7 @@ ca-ES:
 
 en-IE:
   linux:  # xkb ie
-    note: "Shift+AltGr on 36 key(s): 11 other letter(s) or mark(s) (Œ É Þ µ Ú Í …); 25 symbol(s) (‰ ¼ ½ ¾ ⟩ ∼ …). extras: rarely needed to type the language."
+    note: "Shift+AltGr on 37 key(s): 11 other letter(s) or mark(s) (Œ É Þ µ Ú Í …); 25 symbol(s) (‰ ¼ ½ ¾ ⟩ ∼ …). extras: rarely needed to type the language."
     KC_Q: {altgr: "œ", shift_altgr: "Œ"}
     KC_E: {altgr: "é", shift_altgr: "É"}
     KC_R: {altgr: "®", shift_altgr: "‰"}
@@ -6516,7 +6516,7 @@ en-IE:
 
 bs-BA:
   linux:  # xkb ba
-    note: "Shift+AltGr on 31 key(s): 12 other letter(s) or mark(s) (Ω Ł Ŧ ı Ø Þ …); 19 symbol(s) (® ¥ ↑ » « & …). extras: rarely needed to type the language."
+    note: "Shift+AltGr on 35 key(s): 12 other letter(s) or mark(s) (Ω Ł Ŧ ı Ø Þ …); 19 symbol(s) (® ¥ ↑ » « & …). extras: rarely needed to type the language."
     KC_Q: {altgr: "\\", shift_altgr: "Ω"}
     KC_W: {altgr: "|", shift_altgr: "Ł"}
     KC_R: {altgr: "¶", shift_altgr: "®"}
@@ -6554,7 +6554,7 @@ bs-BA:
     KC_SLASH: {altgr: "—", shift_altgr: "–"}
     KC_NONUS_BACKSLASH: {altgr: "|", shift_altgr: "¦"}
   macos:  # Apple Croatian-PC
-    note: "Shift+AltGr on 33 key(s): 12 other letter(s) or mark(s) (Ω Ŧ ı Ø Þ Æ …); 21 symbol(s) (∑ ® ¥ ↑ « » …). extras: rarely needed to type the language."
+    note: "Shift+AltGr on 37 key(s): 12 other letter(s) or mark(s) (Ω Ŧ ı Ø Þ Æ …); 21 symbol(s) (∑ ® ¥ ↑ « » …). extras: rarely needed to type the language."
     KC_Q: {altgr: "\\", shift_altgr: "Ω"}
     KC_W: {altgr: "|", shift_altgr: "∑"}
     KC_R: {altgr: "¶", shift_altgr: "®"}
@@ -6692,7 +6692,7 @@ fr-CH:
 
 sl-SI:
   linux:  # xkb si
-    note: "Shift+AltGr on 31 key(s): 12 other letter(s) or mark(s) (Ω Ł Ŧ ı Ø Þ …); 19 symbol(s) (® ¥ ↑ » « & …). extras: rarely needed to type the language."
+    note: "Shift+AltGr on 35 key(s): 12 other letter(s) or mark(s) (Ω Ł Ŧ ı Ø Þ …); 19 symbol(s) (® ¥ ↑ » « & …). extras: rarely needed to type the language."
     KC_Q: {altgr: "\\", shift_altgr: "Ω"}
     KC_W: {altgr: "|", shift_altgr: "Ł"}
     KC_R: {altgr: "¶", shift_altgr: "®"}
@@ -6730,7 +6730,7 @@ sl-SI:
     KC_SLASH: {altgr: "—", shift_altgr: "–"}
     KC_NONUS_BACKSLASH: {altgr: "|", shift_altgr: "¦"}
   macos:  # Apple Slovenian
-    note: "Shift+AltGr on 47 key(s): 19 other letter(s) or mark(s) (Œ É Ø Å Í Î …); 28 symbol(s) („ ‰ “ ‘ ” ’ …). extras: rarely needed to type the language."
+    note: "Shift+AltGr on 48 key(s): 19 other letter(s) or mark(s) (Œ É Ø Å Í Î …); 28 symbol(s) („ ‰ “ ‘ ” ’ …). extras: rarely needed to type the language."
     KC_Q: {altgr: "œ", shift_altgr: "Œ"}
     KC_W: {altgr: "∑", shift_altgr: "„"}
     KC_E: {altgr: "´", shift_altgr: "‰"}
@@ -6783,7 +6783,7 @@ sl-SI:
 
 fo-FO:
   linux:  # xkb fo
-    note: "Shift+AltGr on 41 key(s): 12 other letter(s) or mark(s) (Ω Þ ı Œ º ẞ …); 29 symbol(s) (§ ¢ ¥ ↑ & < …). extras: rarely needed to type the language."
+    note: "Shift+AltGr on 45 key(s): 12 other letter(s) or mark(s) (Ω Þ ı Œ º ẞ …); 29 symbol(s) (§ ¢ ¥ ↑ & < …). extras: rarely needed to type the language."
     KC_Q: {altgr: "@", shift_altgr: "Ω"}
     KC_W: {altgr: "ſ", shift_altgr: "§"}
     KC_E: {altgr: "€", shift_altgr: "¢"}
@@ -6831,7 +6831,7 @@ fo-FO:
     KC_SLASH: {altgr: "", shift_altgr: "¯"}
     KC_NONUS_BACKSLASH: {altgr: "\\", shift_altgr: "¬"}
   macos:  # Apple Faroese
-    note: "Shift+AltGr on 45 key(s): 1 letter(s) of the fo-FO alphabet found on no other layer (Á); 15 other letter(s) or mark(s) (É Â Ÿ Ü ı Œ …); 29 symbol(s) (• · ∏ ˘ » > …). needed to type the language."
+    note: "Shift+AltGr on 48 key(s): 1 letter(s) of the fo-FO alphabet found on no other layer (Á); 15 other letter(s) or mark(s) (É Â Ÿ Ü ı Œ …); 29 symbol(s) (• · ∏ ˘ » > …). needed to type the language."
     KC_Q: {altgr: "°", shift_altgr: "•"}
     KC_W: {altgr: "∑", shift_altgr: "·"}
     KC_E: {altgr: "é", shift_altgr: "É"}
@@ -7186,7 +7186,7 @@ fr-CD:
     KC_EQUAL: {altgr: "×", shift_altgr: "÷"}
     KC_NONUS_BACKSLASH: {altgr: "", shift_altgr: "¦"}
   macos:  # Apple French
-    note: "Shift+AltGr on 47 key(s): 9 letter(s) of the fr-CD alphabet found on no other layer (Æ Ê Ÿ ï Œ Î …); 10 other letter(s) or mark(s) (Å ª Ω ﬂ Í ı …); 28 symbol(s) (‚ ™ ∏ ∑ ∆ · …). needed to type the language."
+    note: "Shift+AltGr on 48 key(s): 9 letter(s) of the fr-CD alphabet found on no other layer (Æ Ê Ÿ ï Œ Î …); 10 other letter(s) or mark(s) (Å ª Ω ﬂ Í ı …); 28 symbol(s) (‚ ™ ∏ ∑ ∆ · …). needed to type the language."
     KC_Q: {altgr: "æ", shift_altgr: "Æ"}
     KC_W: {altgr: "Â", shift_altgr: "Å"}
     KC_E: {altgr: "ê", shift_altgr: "Ê"}
@@ -7239,7 +7239,7 @@ fr-CD:
 
 fr-CI:
   linux:  # xkb fr
-    note: "Shift+AltGr on 45 key(s): 1 letter(s) of the fr-CI alphabet found on no other layer (Æ); 13 other letter(s) or mark(s) (Ŧ ı Ø Þ Ω ẞ …); 31 symbol(s) (< ¢ ® ¥ ↑ & …). needed to type the language."
+    note: "Shift+AltGr on 46 key(s): 1 letter(s) of the fr-CI alphabet found on no other layer (Æ); 13 other letter(s) or mark(s) (Ŧ ı Ø Þ Ω ẞ …); 31 symbol(s) (< ¢ ® ¥ ↑ & …). needed to type the language."
     KC_Q: {altgr: "æ", shift_altgr: "Æ"}
     KC_W: {altgr: "«", shift_altgr: "<"}
     KC_E: {altgr: "€", shift_altgr: "¢"}
@@ -7288,7 +7288,7 @@ fr-CI:
     KC_SLASH: {altgr: "", shift_altgr: "˙"}
     KC_NONUS_BACKSLASH: {altgr: "|", shift_altgr: "¦"}
   macos:  # Apple French
-    note: "Shift+AltGr on 47 key(s): 9 letter(s) of the fr-CI alphabet found on no other layer (Æ Ê Ÿ ï Œ Î …); 10 other letter(s) or mark(s) (Å ª Ω ﬂ Í ı …); 28 symbol(s) (‚ ™ ∏ ∑ ∆ · …). needed to type the language."
+    note: "Shift+AltGr on 48 key(s): 9 letter(s) of the fr-CI alphabet found on no other layer (Æ Ê Ÿ ï Œ Î …); 10 other letter(s) or mark(s) (Å ª Ω ﬂ Í ı …); 28 symbol(s) (‚ ™ ∏ ∑ ∆ · …). needed to type the language."
     KC_Q: {altgr: "æ", shift_altgr: "Æ"}
     KC_W: {altgr: "Â", shift_altgr: "Å"}
     KC_E: {altgr: "ê", shift_altgr: "Ê"}
@@ -7344,7 +7344,7 @@ fr-CM:
     note: "Shift+AltGr on 1 key(s): 1 symbol(s) (¦). extras: rarely needed to type the language."
     KC_NONUS_BACKSLASH: {altgr: "|", shift_altgr: "¦"}
   macos:  # Apple French
-    note: "Shift+AltGr on 47 key(s): 9 letter(s) of the fr-CM alphabet found on no other layer (Æ Ê Ÿ ï Œ Î …); 10 other letter(s) or mark(s) (Å ª Ω ﬂ Í ı …); 28 symbol(s) (‚ ™ ∏ ∑ ∆ · …). needed to type the language."
+    note: "Shift+AltGr on 48 key(s): 9 letter(s) of the fr-CM alphabet found on no other layer (Æ Ê Ÿ ï Œ Î …); 10 other letter(s) or mark(s) (Å ª Ω ﬂ Í ı …); 28 symbol(s) (‚ ™ ∏ ∑ ∆ · …). needed to type the language."
     KC_Q: {altgr: "æ", shift_altgr: "Æ"}
     KC_W: {altgr: "Â", shift_altgr: "Å"}
     KC_E: {altgr: "ê", shift_altgr: "Ê"}
@@ -7397,7 +7397,7 @@ fr-CM:
 
 fr-SN:
   linux:  # xkb sn
-    note: "Shift+AltGr on 41 key(s): 3 letter(s) of the fr-SN alphabet found on no other layer (Æ ÿ ê); 4 capital(s) of base letters (É È Ç À); 12 other letter(s) or mark(s) (Ŧ ı Ø Þ Ω ẞ …); 22 symbol(s) (< ¢ ® ¥ ↑ & …). needed to type the language."
+    note: "Shift+AltGr on 44 key(s): 3 letter(s) of the fr-SN alphabet found on no other layer (Æ ÿ ê); 4 capital(s) of base letters (É È Ç À); 12 other letter(s) or mark(s) (Ŧ ı Ø Þ Ω ẞ …); 22 symbol(s) (< ¢ ® ¥ ↑ & …). needed to type the language."
     KC_Q: {altgr: "æ", shift_altgr: "Æ"}
     KC_W: {altgr: "«", shift_altgr: "<"}
     KC_E: {altgr: "€", shift_altgr: "¢"}
@@ -7443,7 +7443,7 @@ fr-SN:
     KC_SLASH: {altgr: "¡", shift_altgr: "˙"}
     KC_NONUS_BACKSLASH: {altgr: "|", shift_altgr: "¦"}
   macos:  # Apple French
-    note: "Shift+AltGr on 47 key(s): 9 letter(s) of the fr-SN alphabet found on no other layer (Æ Ê Ÿ ï Œ Î …); 10 other letter(s) or mark(s) (Å ª Ω ﬂ Í ı …); 28 symbol(s) (‚ ™ ∏ ∑ ∆ · …). needed to type the language."
+    note: "Shift+AltGr on 48 key(s): 9 letter(s) of the fr-SN alphabet found on no other layer (Æ Ê Ÿ ï Œ Î …); 10 other letter(s) or mark(s) (Å ª Ω ﬂ Í ı …); 28 symbol(s) (‚ ™ ∏ ∑ ∆ · …). needed to type the language."
     KC_Q: {altgr: "æ", shift_altgr: "Æ"}
     KC_W: {altgr: "Â", shift_altgr: "Å"}
     KC_E: {altgr: "ê", shift_altgr: "Ê"}
@@ -7496,7 +7496,7 @@ fr-SN:
 
 fr-MG:
   linux:  # xkb fr
-    note: "Shift+AltGr on 45 key(s): 1 letter(s) of the fr-MG alphabet found on no other layer (Æ); 13 other letter(s) or mark(s) (Ŧ ı Ø Þ Ω ẞ …); 31 symbol(s) (< ¢ ® ¥ ↑ & …). needed to type the language."
+    note: "Shift+AltGr on 46 key(s): 1 letter(s) of the fr-MG alphabet found on no other layer (Æ); 13 other letter(s) or mark(s) (Ŧ ı Ø Þ Ω ẞ …); 31 symbol(s) (< ¢ ® ¥ ↑ & …). needed to type the language."
     KC_Q: {altgr: "æ", shift_altgr: "Æ"}
     KC_W: {altgr: "«", shift_altgr: "<"}
     KC_E: {altgr: "€", shift_altgr: "¢"}
@@ -7545,7 +7545,7 @@ fr-MG:
     KC_SLASH: {altgr: "", shift_altgr: "˙"}
     KC_NONUS_BACKSLASH: {altgr: "|", shift_altgr: "¦"}
   macos:  # Apple French
-    note: "Shift+AltGr on 47 key(s): 9 letter(s) of the fr-MG alphabet found on no other layer (Æ Ê Ÿ ï Œ Î …); 10 other letter(s) or mark(s) (Å ª Ω ﬂ Í ı …); 28 symbol(s) (‚ ™ ∏ ∑ ∆ · …). needed to type the language."
+    note: "Shift+AltGr on 48 key(s): 9 letter(s) of the fr-MG alphabet found on no other layer (Æ Ê Ÿ ï Œ Î …); 10 other letter(s) or mark(s) (Å ª Ω ﬂ Í ı …); 28 symbol(s) (‚ ™ ∏ ∑ ∆ · …). needed to type the language."
     KC_Q: {altgr: "æ", shift_altgr: "Æ"}
     KC_W: {altgr: "Â", shift_altgr: "Å"}
     KC_E: {altgr: "ê", shift_altgr: "Ê"}
@@ -7845,7 +7845,7 @@ pt-AO:
     KC_DOT: {altgr: "·", shift_altgr: "÷"}
     KC_SLASH: {altgr: "", shift_altgr: "˙"}
   macos:  # Apple Portuguese
-    note: "Shift+AltGr on 31 key(s): 7 other letter(s) or mark(s) (Œ Æ Ø Å ﬁ ﬂ …); 24 symbol(s) (‡ ˚ ∏ ∆ ‚ ’ …). extras: rarely needed to type the language."
+    note: "Shift+AltGr on 32 key(s): 7 other letter(s) or mark(s) (Œ Æ Ø Å ﬁ ﬂ …); 24 symbol(s) (‡ ˚ ∏ ∆ ‚ ’ …). extras: rarely needed to type the language."
     KC_Q: {altgr: "œ", shift_altgr: "Œ"}
     KC_E: {altgr: "æ", shift_altgr: "Æ"}
     KC_U: {altgr: "†", shift_altgr: "‡"}
@@ -7928,7 +7928,7 @@ pt-MZ:
     KC_DOT: {altgr: "·", shift_altgr: "÷"}
     KC_SLASH: {altgr: "", shift_altgr: "˙"}
   macos:  # Apple Portuguese
-    note: "Shift+AltGr on 31 key(s): 7 other letter(s) or mark(s) (Œ Æ Ø Å ﬁ ﬂ …); 24 symbol(s) (‡ ˚ ∏ ∆ ‚ ’ …). extras: rarely needed to type the language."
+    note: "Shift+AltGr on 32 key(s): 7 other letter(s) or mark(s) (Œ Æ Ø Å ﬁ ﬂ …); 24 symbol(s) (‡ ˚ ∏ ∆ ‚ ’ …). extras: rarely needed to type the language."
     KC_Q: {altgr: "œ", shift_altgr: "Œ"}
     KC_E: {altgr: "æ", shift_altgr: "Æ"}
     KC_U: {altgr: "†", shift_altgr: "‡"}
@@ -8597,7 +8597,7 @@ en-FM:
 
 fr-NC:
   linux:  # xkb fr
-    note: "Shift+AltGr on 45 key(s): 1 letter(s) of the fr-NC alphabet found on no other layer (Æ); 13 other letter(s) or mark(s) (Ŧ ı Ø Þ Ω ẞ …); 31 symbol(s) (< ¢ ® ¥ ↑ & …). needed to type the language."
+    note: "Shift+AltGr on 46 key(s): 1 letter(s) of the fr-NC alphabet found on no other layer (Æ); 13 other letter(s) or mark(s) (Ŧ ı Ø Þ Ω ẞ …); 31 symbol(s) (< ¢ ® ¥ ↑ & …). needed to type the language."
     KC_Q: {altgr: "æ", shift_altgr: "Æ"}
     KC_W: {altgr: "«", shift_altgr: "<"}
     KC_E: {altgr: "€", shift_altgr: "¢"}
@@ -8646,7 +8646,7 @@ fr-NC:
     KC_SLASH: {altgr: "", shift_altgr: "˙"}
     KC_NONUS_BACKSLASH: {altgr: "|", shift_altgr: "¦"}
   macos:  # Apple French
-    note: "Shift+AltGr on 47 key(s): 9 letter(s) of the fr-NC alphabet found on no other layer (Æ Ê Ÿ ï Œ Î …); 10 other letter(s) or mark(s) (Å ª Ω ﬂ Í ı …); 28 symbol(s) (‚ ™ ∏ ∑ ∆ · …). needed to type the language."
+    note: "Shift+AltGr on 48 key(s): 9 letter(s) of the fr-NC alphabet found on no other layer (Æ Ê Ÿ ï Œ Î …); 10 other letter(s) or mark(s) (Å ª Ω ﬂ Í ı …); 28 symbol(s) (‚ ™ ∏ ∑ ∆ · …). needed to type the language."
     KC_Q: {altgr: "æ", shift_altgr: "Æ"}
     KC_W: {altgr: "Â", shift_altgr: "Å"}
     KC_E: {altgr: "ê", shift_altgr: "Ê"}
@@ -9131,7 +9131,7 @@ ga-IE:
     KC_A: {altgr: "á", shift_altgr: "Á"}
     KC_QUOTE: {altgr: "´", shift_altgr: "`"}
   linux:  # xkb ie
-    note: "Shift+AltGr on 36 key(s): 5 letter(s) of the ga-IE alphabet found on no other layer (É Ú Í Ó Á); 6 other letter(s) or mark(s) (Œ Þ µ ẞ Ð Æ); 25 symbol(s) (‰ ¼ ½ ¾ ⟩ ∼ …). needed to type the language."
+    note: "Shift+AltGr on 37 key(s): 5 letter(s) of the ga-IE alphabet found on no other layer (É Ú Í Ó Á); 6 other letter(s) or mark(s) (Œ Þ µ ẞ Ð Æ); 25 symbol(s) (‰ ¼ ½ ¾ ⟩ ∼ …). needed to type the language."
     KC_Q: {altgr: "œ", shift_altgr: "Œ"}
     KC_E: {altgr: "é", shift_altgr: "É"}
     KC_R: {altgr: "®", shift_altgr: "‰"}
@@ -9271,7 +9271,7 @@ mt-MT:
     KC_SLASH: {altgr: "", shift_altgr: "˙"}
     KC_NONUS_BACKSLASH: {altgr: "\\", shift_altgr: "|"}
   macos:  # Apple Maltese
-    note: "Shift+AltGr on 47 key(s): 27 other letter(s) or mark(s) (Œ ̇ É Þ ʼ Ú …); 20 symbol(s) (‰ { }  ̰ ‸ ⁄ …). extras: rarely needed to type the language."
+    note: "Shift+AltGr on 48 key(s): 27 other letter(s) or mark(s) (Œ ̇ É Þ ʼ Ú …); 20 symbol(s) (‰ { }  ̰ ‸ ⁄ …). extras: rarely needed to type the language."
     KC_Q: {altgr: "œ", shift_altgr: "Œ"}
     KC_W: {altgr: "˙", shift_altgr: "̇"}
     KC_E: {altgr: "é", shift_altgr: "É"}
@@ -9594,7 +9594,7 @@ gn-PY:
     KC_SLASH: {altgr: "", shift_altgr: "˙"}
     KC_NONUS_BACKSLASH: {altgr: "\\", shift_altgr: "|"}
   macos:  # Apple LatinAmerican
-    note: "Shift+AltGr on 21 key(s): 3 other letter(s) or mark(s) (İ Ø Ç); 18 symbol(s) (™ ‡ ∏ ∆  ◊ …). CLDR has no alphabet for this language, so this is not rated."
+    note: "Shift+AltGr on 22 key(s): 3 other letter(s) or mark(s) (İ Ø Ç); 18 symbol(s) (™ ‡ ∏ ∆  ◊ …). CLDR has no alphabet for this language, so this is not rated."
     KC_Q: {altgr: "@", shift_altgr: "™"}
     KC_T: {altgr: "†", shift_altgr: "‡"}
     KC_I: {altgr: "ı", shift_altgr: "İ"}
@@ -9665,7 +9665,7 @@ qu-PE:
     KC_SLASH: {altgr: "", shift_altgr: "˙"}
     KC_NONUS_BACKSLASH: {altgr: "\\", shift_altgr: "|"}
   macos:  # Apple LatinAmerican
-    note: "Shift+AltGr on 21 key(s): 3 other letter(s) or mark(s) (İ Ø Ç); 18 symbol(s) (™ ‡ ∏ ∆  ◊ …). extras: rarely needed to type the language."
+    note: "Shift+AltGr on 22 key(s): 3 other letter(s) or mark(s) (İ Ø Ç); 18 symbol(s) (™ ‡ ∏ ∆  ◊ …). extras: rarely needed to type the language."
     KC_Q: {altgr: "@", shift_altgr: "™"}
     KC_T: {altgr: "†", shift_altgr: "‡"}
     KC_I: {altgr: "ı", shift_altgr: "İ"}
@@ -9736,7 +9736,7 @@ ay-BO:
     KC_SLASH: {altgr: "", shift_altgr: "˙"}
     KC_NONUS_BACKSLASH: {altgr: "\\", shift_altgr: "|"}
   macos:  # Apple LatinAmerican
-    note: "Shift+AltGr on 21 key(s): 3 other letter(s) or mark(s) (İ Ø Ç); 18 symbol(s) (™ ‡ ∏ ∆  ◊ …). CLDR has no alphabet for this language, so this is not rated."
+    note: "Shift+AltGr on 22 key(s): 3 other letter(s) or mark(s) (İ Ø Ç); 18 symbol(s) (™ ‡ ∏ ∆  ◊ …). CLDR has no alphabet for this language, so this is not rated."
     KC_Q: {altgr: "@", shift_altgr: "™"}
     KC_T: {altgr: "†", shift_altgr: "‡"}
     KC_I: {altgr: "ı", shift_altgr: "İ"}
@@ -9825,7 +9825,7 @@ nh-MX:
     KC_SLASH: {altgr: "", shift_altgr: "˙"}
     KC_NONUS_BACKSLASH: {altgr: "\\", shift_altgr: "|"}
   macos:  # Apple LatinAmerican
-    note: "Shift+AltGr on 21 key(s): 3 other letter(s) or mark(s) (İ Ø Ç); 18 symbol(s) (™ ‡ ∏ ∆  ◊ …). CLDR has no alphabet for this language, so this is not rated."
+    note: "Shift+AltGr on 22 key(s): 3 other letter(s) or mark(s) (İ Ø Ç); 18 symbol(s) (™ ‡ ∏ ∆  ◊ …). CLDR has no alphabet for this language, so this is not rated."
     KC_Q: {altgr: "@", shift_altgr: "™"}
     KC_T: {altgr: "†", shift_altgr: "‡"}
     KC_I: {altgr: "ı", shift_altgr: "İ"}
@@ -10126,7 +10126,7 @@ sq-AL:
 
 br-FR:
   linux:  # xkb fr
-    note: "Shift+AltGr on 45 key(s): 14 other letter(s) or mark(s) (Æ Ŧ ı Ø Þ Ω …); 31 symbol(s) (< ¢ ® ¥ ↑ & …). extras: rarely needed to type the language."
+    note: "Shift+AltGr on 46 key(s): 14 other letter(s) or mark(s) (Æ Ŧ ı Ø Þ Ω …); 31 symbol(s) (< ¢ ® ¥ ↑ & …). extras: rarely needed to type the language."
     KC_Q: {altgr: "æ", shift_altgr: "Æ"}
     KC_W: {altgr: "«", shift_altgr: "<"}
     KC_E: {altgr: "€", shift_altgr: "¢"}
@@ -10175,7 +10175,7 @@ br-FR:
     KC_SLASH: {altgr: "", shift_altgr: "˙"}
     KC_NONUS_BACKSLASH: {altgr: "|", shift_altgr: "¦"}
   macos:  # Apple French
-    note: "Shift+AltGr on 47 key(s): 1 letter(s) of the br-FR alphabet found on no other layer (Ê); 18 other letter(s) or mark(s) (Æ Å Ÿ ª ï Œ …); 28 symbol(s) (‚ ™ ∏ ∑ ∆ · …). needed to type the language."
+    note: "Shift+AltGr on 48 key(s): 1 letter(s) of the br-FR alphabet found on no other layer (Ê); 18 other letter(s) or mark(s) (Æ Å Ÿ ª ï Œ …); 28 symbol(s) (‚ ™ ∏ ∑ ∆ · …). needed to type the language."
     KC_Q: {altgr: "æ", shift_altgr: "Æ"}
     KC_W: {altgr: "Â", shift_altgr: "Å"}
     KC_E: {altgr: "ê", shift_altgr: "Ê"}
@@ -10256,7 +10256,7 @@ ro-MD:
     KC_EQUAL: {altgr: "¸", shift_altgr: "±"}
     KC_NONUS_BACKSLASH: {altgr: "", shift_altgr: "¦"}
   macos:  # Apple Romanian-Standard
-    note: "Shift+AltGr on 45 key(s): 13 other letter(s) or mark(s) (Œ Θ Á ˆ Å Í …); 32 symbol(s) („ ‰ ¨ § ˝  …). extras: rarely needed to type the language."
+    note: "Shift+AltGr on 46 key(s): 13 other letter(s) or mark(s) (Œ Θ Á ˆ Å Í …); 32 symbol(s) („ ‰ ¨ § ˝  …). extras: rarely needed to type the language."
     KC_Q: {altgr: "œ", shift_altgr: "Œ"}
     KC_W: {altgr: "∑", shift_altgr: "„"}
     KC_R: {altgr: "®", shift_altgr: "‰"}
@@ -10307,7 +10307,7 @@ ro-MD:
 
 nb-NO:
   linux:  # xkb no
-    note: "Shift+AltGr on 44 key(s): 13 other letter(s) or mark(s) (Ω Þ ı Œ Π º …); 31 symbol(s) (§ ¢ ™ ¥ ↑ & …). extras: rarely needed to type the language."
+    note: "Shift+AltGr on 46 key(s): 13 other letter(s) or mark(s) (Ω Þ ı Œ Π º …); 31 symbol(s) (§ ¢ ™ ¥ ↑ & …). extras: rarely needed to type the language."
     KC_Q: {altgr: "@", shift_altgr: "Ω"}
     KC_W: {altgr: "ſ", shift_altgr: "§"}
     KC_E: {altgr: "€", shift_altgr: "¢"}
@@ -10454,7 +10454,7 @@ tt-RU:
     KC_SEMICOLON: {altgr: "ж", shift_altgr: "Ж"}
     KC_NONUS_BACKSLASH: {altgr: "", shift_altgr: "¦"}
   macos:  # Apple RussianWin
-    note: "Shift+AltGr on 43 key(s): 20 other letter(s) or mark(s) (Ј Џ Ў Ќ Њ Ѓ …); 23 symbol(s) („ ’ ± √ ∞ ™ …). extras: rarely needed to type the language."
+    note: "Shift+AltGr on 45 key(s): 20 other letter(s) or mark(s) (Ј Џ Ў Ќ Њ Ѓ …); 23 symbol(s) („ ’ ± √ ∞ ™ …). extras: rarely needed to type the language."
     KC_Q: {altgr: "ј", shift_altgr: "Ј"}
     KC_W: {altgr: "џ", shift_altgr: "Џ"}
     KC_E: {altgr: "ў", shift_altgr: "Ў"}
@@ -10512,7 +10512,7 @@ ba-RU:
     KC_NONUS_HASH: {altgr: "\\", shift_altgr: "/"}
     KC_NONUS_BACKSLASH: {altgr: "", shift_altgr: "¦"}
   macos:  # Apple RussianWin
-    note: "Shift+AltGr on 43 key(s): 20 other letter(s) or mark(s) (Ј Џ Ў Ќ Њ Ѓ …); 23 symbol(s) („ ’ ± √ ∞ ™ …). extras: rarely needed to type the language."
+    note: "Shift+AltGr on 45 key(s): 20 other letter(s) or mark(s) (Ј Џ Ў Ќ Њ Ѓ …); 23 symbol(s) („ ’ ± √ ∞ ™ …). extras: rarely needed to type the language."
     KC_Q: {altgr: "ј", shift_altgr: "Ј"}
     KC_W: {altgr: "џ", shift_altgr: "Џ"}
     KC_E: {altgr: "ў", shift_altgr: "Ў"}
@@ -10562,7 +10562,7 @@ ba-RU:
 
 ku-TR:
   linux:  # xkb tr(ku)
-    note: "Shift+AltGr on 27 key(s): 8 other letter(s) or mark(s) (Ω Û Ô Â º Ğ …); 19 symbol(s) (® ¥ < > © ‚ …). extras: rarely needed to type the language."
+    note: "Shift+AltGr on 28 key(s): 8 other letter(s) or mark(s) (Ω Û Ô Â º Ğ …); 19 symbol(s) (® ¥ < > © ‚ …). extras: rarely needed to type the language."
     KC_Q: {altgr: "@", shift_altgr: "Ω"}
     KC_R: {altgr: "¶", shift_altgr: "®"}
     KC_Y: {altgr: "←", shift_altgr: "¥"}
@@ -10992,7 +10992,7 @@ so-SO:
 
 wo-SN:
   linux:  # xkb sn
-    note: "Shift+AltGr on 41 key(s): 2 capital(s) of base letters (É À); 17 other letter(s) or mark(s) (Æ Ŧ ı Ø Þ Ω …); 22 symbol(s) (< ¢ ® ¥ ↑ & …). only capitals of base letters: rarely needed."
+    note: "Shift+AltGr on 44 key(s): 2 capital(s) of base letters (É À); 17 other letter(s) or mark(s) (Æ Ŧ ı Ø Þ Ω …); 22 symbol(s) (< ¢ ® ¥ ↑ & …). only capitals of base letters: rarely needed."
     KC_Q: {altgr: "æ", shift_altgr: "Æ"}
     KC_W: {altgr: "«", shift_altgr: "<"}
     KC_E: {altgr: "€", shift_altgr: "¢"}
@@ -11038,7 +11038,7 @@ wo-SN:
     KC_SLASH: {altgr: "¡", shift_altgr: "˙"}
     KC_NONUS_BACKSLASH: {altgr: "|", shift_altgr: "¦"}
   macos:  # Apple French
-    note: "Shift+AltGr on 47 key(s): 2 letter(s) of the wo-SN alphabet found on no other layer (Ë Ó); 17 other letter(s) or mark(s) (Æ Å Ê Ÿ ª ï …); 28 symbol(s) (‚ ™ ∏ ∑ ∆ · …). needed to type the language."
+    note: "Shift+AltGr on 48 key(s): 2 letter(s) of the wo-SN alphabet found on no other layer (Ë Ó); 17 other letter(s) or mark(s) (Æ Å Ê Ÿ ª ï …); 28 symbol(s) (‚ ™ ∏ ∑ ∆ · …). needed to type the language."
     KC_Q: {altgr: "æ", shift_altgr: "Æ"}
     KC_W: {altgr: "Â", shift_altgr: "Å"}
     KC_E: {altgr: "ê", shift_altgr: "Ê"}
@@ -11477,7 +11477,7 @@ lo-LA:
 
 my-MM:
   windows:  # my-t-k0-windows
-    note: "Shift+AltGr on 40 key(s): 26 other letter(s) or mark(s) (Q W E R T Y …); 14 symbol(s) (! @ # $ % ^ …). extras: rarely needed to type the language."
+    note: "Shift+AltGr on 41 key(s): 26 other letter(s) or mark(s) (Q W E R T Y …); 14 symbol(s) (! @ # $ % ^ …). extras: rarely needed to type the language."
     KC_Q: {altgr: "q", shift_altgr: "Q"}
     KC_W: {altgr: "w", shift_altgr: "W"}
     KC_E: {altgr: "e", shift_altgr: "E"}
@@ -11564,7 +11564,7 @@ my-MM:
 
 bo-CN:
   windows:  # bo-t-k0-windows
-    note: "Shift+AltGr on 46 key(s): 17 letter(s) of the bo-CN alphabet found on no other layer (ཪ ྚ ཱུ ཱི ྜ བྷ …); 7 other letter(s) or mark(s) (ྉ ྈ ࿆ ྂ ༀ ྋ …); 22 symbol(s) (྾ ྿ ࿀ ࿁ ࿄ ࿅ …). needed to type the language."
+    note: "Shift+AltGr on 47 key(s): 17 letter(s) of the bo-CN alphabet found on no other layer (ཪ ྚ ཱུ ཱི ྜ བྷ …); 7 other letter(s) or mark(s) (ྉ ྈ ࿆ ྂ ༀ ྋ …); 22 symbol(s) (྾ ྿ ࿀ ࿁ ࿄ ࿅ …). needed to type the language."
     KC_Q: {altgr: "", shift_altgr: "ྉ"}
     KC_W: {altgr: "", shift_altgr: "ྈ"}
     KC_E: {altgr: "", shift_altgr: "྾"}
@@ -11778,7 +11778,7 @@ kl-GL:
     KC_P: {altgr: "þ", shift_altgr: "Þ"}
     KC_D: {altgr: "ð", shift_altgr: "Ð"}
   linux:  # xkb dk
-    note: "Shift+AltGr on 40 key(s): 12 other letter(s) or mark(s) (Ω Þ ı Œ º ẞ …); 28 symbol(s) (§ ¢ ¥ ↑ & < …). extras: rarely needed to type the language."
+    note: "Shift+AltGr on 45 key(s): 12 other letter(s) or mark(s) (Ω Þ ı Œ º ẞ …); 28 symbol(s) (§ ¢ ¥ ↑ & < …). extras: rarely needed to type the language."
     KC_Q: {altgr: "@", shift_altgr: "Ω"}
     KC_W: {altgr: "ſ", shift_altgr: "§"}
     KC_E: {altgr: "€", shift_altgr: "¢"}

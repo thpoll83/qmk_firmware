@@ -285,7 +285,7 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  km-KH    */  KHMR_DC_17B6,                 U"\x10\x06\x06\x06" KHMR_DC_17C3,KHMR_DC_17B6,                 KHMER_17A9,
     /*  lo-LA    */  LAOO_DC_0EB1,                 NULL,                         LAOO_DC_0EB1,                 NULL,
     /*  my-MM    */  MYMR_DC_1031,                 MYANMAR_1017,                 NULL,                         U"a",
-    /*  bo-CN    */  TIBETAN_0F60,                 NULL,                         NULL,                         TIBETAN_0FC4,
+    /*  bo-CN    */  TIBETAN_0F60,                 U"\x19" TIBT_DC_0F71,         NULL,                         TIBETAN_0FC4,
     /*  dz-BT    */  TIBETAN_0F4F,                 U"\x19" TIBT_DC_0F9F,         TIBETAN_0F4F,                 TIBETAN_0F4A,
     /*  dv-MV    */  THAA_DC_07A6,                 THAA_DC_07A7,                 THAA_DC_07A6,                 NULL,
     /*  zg-MA    */  TIFINAGH_2D47,                NULL,                         TIFINAGH_2D47,                NULL,
@@ -3770,7 +3770,7 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  km-KH    */  KHMER_179A,                   KHMER_17AC,                   KHMER_179A,                   KHMER_17AB,
     /*  lo-LA    */  LAO_0E9E,                     U"_",                         LAO_0E9E,                     NULL,
     /*  my-MM    */  MYANMAR_1019,                 MYANMAR_104E,                 NULL,                         U"r",
-    /*  bo-CN    */  TIBETAN_0F62,                 NULL,                         NULL,                         TIBETAN_0F6A,
+    /*  bo-CN    */  TIBETAN_0F62,                 U"\x19" TIBT_DC_0FBC,         NULL,                         TIBETAN_0F6A,
     /*  dz-BT    */  TIBETAN_0F44,                 U"\x19" TIBT_DC_0F94,         TIBETAN_0F44,                 U"\x05\x05\x06" TIBT_DC_0F83,
     /*  dv-MV    */  THAANA_0783,                  THAANA_079C,                  THAANA_0783,                  NULL,
     /*  zg-MA    */  TIFINAGH_2D54,                TIFINAGH_2D55,                TIFINAGH_2D54,                NULL,
@@ -5205,7 +5205,7 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  km-KH    */  KHMER_1799,                   U"\x06\x06" KHMR_DC_17BD,     KHMER_1799,                   NULL,
     /*  lo-LA    */  LAOO_DC_0EB4,                 NULL,                         LAOO_DC_0EB4,                 NULL,
     /*  my-MM    */  MYANMAR_1015,                 MYANMAR_104C,                 NULL,                         U"y",
-    /*  bo-CN    */  TIBETAN_0F61,                 NULL,                         NULL,                         TIBETAN_0FBF,
+    /*  bo-CN    */  TIBETAN_0F61,                 U"\x19" TIBT_DC_0FBB,         NULL,                         TIBETAN_0FBF,
     /*  dz-BT    */  TIBT_DC_0F74,                 U"\x06\x06" TIBT_DC_0F84,     TIBT_DC_0F74,                 U"\x05\x05\x05" TIBETAN_0F1B,
     /*  dv-MV    */  THAANA_0794,                  THAANA_07A0,                  THAANA_0794,                  NULL,
     /*  zg-MA    */  TIFINAGH_2D62,                NULL,                         TIFINAGH_2D62,                NULL,
@@ -15413,7 +15413,7 @@ static const os_legend_t os_legends[] = {
     {LANG_MYMM, OS_LEGEND_LINUX, 53, VAR_CAPS, U"<"},  /* KC_NONUS_BACKSLASH */
     {LANG_MYMM, OS_LEGEND_LINUX, 53, VAR_ALTGR, U"|"},  /* KC_NONUS_BACKSLASH */
     {LANG_BOCN, OS_LEGEND_LINUX, 0, VAR_SMALL, TIBETAN_0F60},  /* KC_A */
-    {LANG_BOCN, OS_LEGEND_LINUX, 0, VAR_SHIFT, TIBT_DC_0F71},  /* KC_A */
+    {LANG_BOCN, OS_LEGEND_LINUX, 0, VAR_SHIFT, U"\x19" TIBT_DC_0F71},  /* KC_A */
     {LANG_BOCN, OS_LEGEND_LINUX, 0, VAR_CAPS, TIBETAN_0F60},  /* KC_A */
     {LANG_BOCN, OS_LEGEND_LINUX, 0, VAR_ALTGR, TIBT_DC_0FB0},  /* KC_A */
     {LANG_BOCN, OS_LEGEND_LINUX, 1, VAR_SMALL, TIBETAN_0F54},  /* KC_B */
@@ -15481,7 +15481,7 @@ static const os_legend_t os_legends[] = {
     {LANG_BOCN, OS_LEGEND_LINUX, 16, VAR_CAPS, TIBETAN_0F45},  /* KC_Q */
     {LANG_BOCN, OS_LEGEND_LINUX, 16, VAR_ALTGR, TIBT_DC_0F95},  /* KC_Q */
     {LANG_BOCN, OS_LEGEND_LINUX, 17, VAR_SMALL, TIBETAN_0F62},  /* KC_R */
-    {LANG_BOCN, OS_LEGEND_LINUX, 17, VAR_SHIFT, TIBT_DC_0FBC},  /* KC_R */
+    {LANG_BOCN, OS_LEGEND_LINUX, 17, VAR_SHIFT, U"\x19" TIBT_DC_0FBC},  /* KC_R */
     {LANG_BOCN, OS_LEGEND_LINUX, 17, VAR_CAPS, TIBETAN_0F62},  /* KC_R */
     {LANG_BOCN, OS_LEGEND_LINUX, 17, VAR_ALTGR, TIBT_DC_0FB2},  /* KC_R */
     {LANG_BOCN, OS_LEGEND_LINUX, 18, VAR_SMALL, TIBETAN_0F66},  /* KC_S */
@@ -15509,7 +15509,7 @@ static const os_legend_t os_legends[] = {
     {LANG_BOCN, OS_LEGEND_LINUX, 23, VAR_CAPS, TIBETAN_0F64},  /* KC_X */
     {LANG_BOCN, OS_LEGEND_LINUX, 23, VAR_ALTGR, TIBT_DC_0FB4},  /* KC_X */
     {LANG_BOCN, OS_LEGEND_LINUX, 24, VAR_SMALL, TIBETAN_0F61},  /* KC_Y */
-    {LANG_BOCN, OS_LEGEND_LINUX, 24, VAR_SHIFT, TIBT_DC_0FBB},  /* KC_Y */
+    {LANG_BOCN, OS_LEGEND_LINUX, 24, VAR_SHIFT, U"\x19" TIBT_DC_0FBB},  /* KC_Y */
     {LANG_BOCN, OS_LEGEND_LINUX, 24, VAR_CAPS, TIBETAN_0F61},  /* KC_Y */
     {LANG_BOCN, OS_LEGEND_LINUX, 24, VAR_ALTGR, TIBT_DC_0FB1},  /* KC_Y */
     {LANG_BOCN, OS_LEGEND_LINUX, 25, VAR_SMALL, TIBETAN_0F5F},  /* KC_Z */

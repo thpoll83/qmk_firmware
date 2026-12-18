@@ -326,7 +326,7 @@ bo-CN:
     # key. Every key whose legends differ from the Windows
     # column is listed with all four legends; lang/scripts/_gen_tier3b_cols.py writes
     # this block (linux). xkeyboard-config 2.41.
-    KC_A: {base: "TIBETAN_0F60", shift: "TIBT_DC_0F71", caps: "TIBETAN_0F60", altgr: "TIBT_DC_0FB0"}
+    KC_A: {base: "TIBETAN_0F60", shift: 'U"\x19" TIBT_DC_0F71', caps: "TIBETAN_0F60", altgr: "TIBT_DC_0FB0"}
     KC_B: {base: "TIBETAN_0F54", shift: "TIBT_DC_0F86", caps: "TIBETAN_0F54", altgr: "TIBT_DC_0FA4"}
     KC_C: {base: "TIBETAN_0F40", shift: "TIBETAN_0F69", caps: "TIBETAN_0F40", altgr: "TIBT_DC_0F90"}
     KC_D: {base: "TIBETAN_0F51", shift: "TIBETAN_0F4C", caps: "TIBETAN_0F51", altgr: "TIBT_DC_0FA1"}
@@ -347,14 +347,14 @@ bo-CN:
     KC_O: {base: "TIBT_DC_0F7C", shift: "TIBETAN_0F1A", caps: "TIBT_DC_0F7C", altgr: "TIBT_DC_0F7D"}
     KC_P: {base: "TIBETAN_0F55", shift: "TIBETAN_0F1B", caps: "TIBETAN_0F55", altgr: "TIBT_DC_0FA5"}
     KC_Q: {base: "TIBETAN_0F45", shift: "TIBETAN_0F15", caps: "TIBETAN_0F45", altgr: "TIBT_DC_0F95"}
-    KC_R: {base: "TIBETAN_0F62", shift: "TIBT_DC_0FBC", caps: "TIBETAN_0F62", altgr: "TIBT_DC_0FB2"}
+    KC_R: {base: "TIBETAN_0F62", shift: 'U"\x19" TIBT_DC_0FBC', caps: "TIBETAN_0F62", altgr: "TIBT_DC_0FB2"}
     KC_S: {base: "TIBETAN_0F66", shift: "TIBETAN_0F1F", caps: "TIBETAN_0F66", altgr: "TIBT_DC_0FB6"}
     KC_T: {base: "TIBETAN_0F4F", shift: "TIBETAN_0F4A", caps: "TIBETAN_0F4F", altgr: "TIBT_DC_0F9F"}
     KC_U: {base: "TIBT_DC_0F74", shift: "TIBT_DC_0F18", caps: "TIBT_DC_0F74", altgr: "TIBT_DC_0FAD"}
     KC_V: {base: "TIBETAN_0F41", shift: "TIBT_DC_0F87", caps: "TIBETAN_0F41", altgr: "TIBT_DC_0F91"}
     KC_W: {base: "TIBETAN_0F46", shift: "TIBETAN_0F16", caps: "TIBETAN_0F46", altgr: "TIBT_DC_0F96"}
     KC_X: {base: "TIBETAN_0F64", shift: "TIBETAN_0F65", caps: "TIBETAN_0F64", altgr: "TIBT_DC_0FB4"}
-    KC_Y: {base: "TIBETAN_0F61", shift: "TIBT_DC_0FBB", caps: "TIBETAN_0F61", altgr: "TIBT_DC_0FB1"}
+    KC_Y: {base: "TIBETAN_0F61", shift: 'U"\x19" TIBT_DC_0FBB', caps: "TIBETAN_0F61", altgr: "TIBT_DC_0FB1"}
     KC_Z: {base: "TIBETAN_0F5F", shift: "TIBETAN_0F34", caps: "TIBETAN_0F5F", altgr: "TIBT_DC_0FAF"}
     KC_1: {base: "TIBETAN_0F21", shift: "TIBETAN_0F2A", caps: "TIBETAN_0F21", altgr: "TIBETAN_0F04"}
     KC_2: {base: "TIBETAN_0F22", shift: "TIBETAN_0F2B", caps: "TIBETAN_0F22", altgr: "TIBETAN_0F05"}

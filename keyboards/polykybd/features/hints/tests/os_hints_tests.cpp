@@ -95,7 +95,7 @@ bool is_app_key(uint16_t kc) { return kc == KC_F2 || kc == KC_F5; }
 // chords, and KDE's Meta+V clipboard popup. Returns the icon the chord must show, or
 // nullptr for any other chord. Written out independently of os_hints.c so the two
 // can disagree.
-// The protocol-44 desktops, from each desktop's own default bindings (2026-12): Xfce
+// The protocol-45 desktops, from each desktop's own default bindings (2026-12): Xfce
 // libxfce4ui xfce4-keyboard-shortcuts.xml; Cinnamon cinnamon-desktop keybinding schemas;
 // COSMIC cosmic-comp data/keybindings.ron; MATE marco and mate-settings-daemon schemas.
 // Written out independently of os_hints.c's de_hint().
@@ -161,7 +161,7 @@ const uint32_t* de_lookup(const DeChord (&table)[N], uint16_t kc, uint8_t m) {
     return nullptr;
 }
 
-// The protocol-44 desktops: true when `os_packed` is one, and then *icon is the chord's
+// The protocol-45 desktops: true when `os_packed` is one, and then *icon is the chord's
 // icon (nullptr when the desktop binds nothing there).
 bool de_chord(uint16_t kc, uint8_t m, uint8_t os_packed, const uint32_t** icon) {
     switch (os_packed & POLY_OS_VALUE_MASK) {
@@ -740,9 +740,9 @@ TEST(OsHints, KdeMetaChordsFollowPlasmaDefaults) {
     EXPECT_EQ(os_hint_for_keycode(KC_W, gui, POLY_OS_LINUX_GNOME), nullptr);
 }
 
-// The protocol-44 desktops show their own defaults, and the generic Linux Super rules
+// The protocol-45 desktops show their own defaults, and the generic Linux Super rules
 // do not reach them: the same chord means different things on each.
-TEST(OsHints, Protocol44DesktopsFollowTheirOwnDefaults) {
+TEST(OsHints, Protocol45DesktopsFollowTheirOwnDefaults) {
     auto is = [](const uint32_t* got, const char32_t* want) {
         return same_hint(got, reinterpret_cast<const uint32_t*>(want));
     };

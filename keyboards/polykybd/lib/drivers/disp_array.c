@@ -806,6 +806,8 @@ static void gfx_text_run(const GFXfont *const *fonts, uint8_t num_fonts, int8_t 
                 break;
             case U'\x19'://HINT_HELD: a held-only cell marker (render_key.c), draws nothing
                 break;
+            case U'\x1A'://HINT_TOP: keep-the-top clamp marker (render_key.c), draws nothing
+                break;
             case U'\b':
                 x_cursor = x_cursor>1 ? x_cursor - 2 : 0;
                 break;

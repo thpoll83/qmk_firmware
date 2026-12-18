@@ -85,9 +85,14 @@ extern const GFXfont NotoSans_Regular_Small_15px7b;
 // Slide a hint's origin so its measured ink lands on the panel. The main legend
 // gets this inside legend_plan_main(); the Shift preview and the AltGr hint call it
 // here, so all three elements share ONE definition of the panel edge.
+//
+// `keep_top`: the cell carries HINT_TOP (cell_keeps_top), so a legend taller than the
+// panel keeps its top instead of its bottom.
 static inline void clamp_legend(int8_t* x, int8_t* y,
-                                int8_t xmin, int8_t xmax, int8_t ymin, int8_t ymax) {
-    legend_plan_clamp(&legend_plan_env, x, y, xmin, xmax, ymin, ymax);
+                                int8_t xmin, int8_t xmax, int8_t ymin, int8_t ymax,
+                                bool keep_top) {
+    if (keep_top) legend_plan_clamp_keep_top(&legend_plan_env, x, y, xmin, xmax, ymin, ymax);
+    else          legend_plan_clamp(&legend_plan_env, x, y, xmin, xmax, ymin, ymax);
 }
 
 static void render_macro_key(uint8_t id);   // defined below, used from render_key()
@@ -148,8 +153,12 @@ static bool draw_macro_mark(const GFXfont* const* fonts, uint8_t count,
 // e.g. the dz-BT subjoined consonants: the preview would repeat the base letter, but
 // with Shift held the keycap must show what Shift types. \x19 can be followed by
 // a \x10 prefix and its nudges, so it is removed first.
+//
+// A cell can also start with \x1A (HINT_TOP), alone or right after \x19: an
+// over-size legend keeps its top (cell_keeps_top). It is removed here too.
 static const uint32_t* skip_preview_prefix(const uint32_t* s) {
     if (s != NULL && s[0] == U'\x19') ++s;
+    if (s != NULL && s[0] == U'\x1A') ++s;
     if (s == NULL || s[0] != U'\x10') return s;
     ++s;
     while (*s == U'\f' || *s == U'\b' || *s == U'\x05' || *s == U'\x06') ++s;
@@ -158,6 +167,11 @@ static const uint32_t* skip_preview_prefix(const uint32_t* s) {
 
 static inline bool cell_is_held_only(const uint32_t* s) {
     return s != NULL && s[0] == U'\x19';
+}
+
+static inline bool cell_keeps_top(const uint32_t* s) {
+    if (s != NULL && s[0] == U'\x19') ++s;
+    return s != NULL && s[0] == U'\x1A';
 }
 
 static bool altgr_is_bare_combining(const uint32_t* s) {
@@ -408,8 +422,9 @@ bool render_key(uint16_t keycode, led_t state, uint8_t mods) {
     }
 
     if (mods & MOD_RALT) {
-        const uint32_t* letter = skip_preview_prefix(
-            translate_keycode_only_altgr(local_state->lang, keycode));
+        const uint32_t* raw_altgr = translate_keycode_only_altgr(local_state->lang, keycode);
+        const bool held_keep_top = cell_keeps_top(raw_altgr);
+        const uint32_t* letter = skip_preview_prefix(raw_altgr);
         if (letter != NULL) {
             // Draw it WHERE THE RESTING VIEW DRAWS THE HINT: this key's own category
             // and its VAR_ALTGR offsets, so holding AltGr enlarges the glyph in place
@@ -499,7 +514,7 @@ bool render_key(uint16_t keycode, led_t state, uint8_t mods) {
                 int8_t hy = kdisp_sat8((int16_t)(23+v_off+held_v));
                 kdisp_gfx_text_bbox(g_all_fonts, g_all_font_count, letter,
                                     &axmin, &axmax, &aymin, &aymax);
-                clamp_legend(&hx, &hy, axmin, axmax, aymin, aymax);
+                clamp_legend(&hx, &hy, axmin, axmax, aymin, aymax, held_keep_top);
                 kdisp_write_gfx_text(g_all_fonts, g_all_font_count, hx, hy, letter);
                 return true;
             }
@@ -560,6 +575,7 @@ bool render_key(uint16_t keycode, led_t state, uint8_t mods) {
         // ⚠️ The preview stays at the SMALL size by design: a keycap has room for one
         // big thing, and the whole point of the size setting is the main legend.
         const uint32_t* shift_letter = NULL;
+        bool shift_keep_top = false;
         int8_t preview_x = 0, preview_y = 0;
         int8_t pmin = 0, pmax = 0, pymin = 0, pymax = 0;
         if(!shift && !state.caps_lock) {
@@ -568,6 +584,7 @@ bool render_key(uint16_t keycode, led_t state, uint8_t mods) {
             if(v_pv!=HIDE_KEY && h_pv!=HIDE_KEY) {
                 shift_letter = translate_keycode_only_shift(local_state->lang, keycode);
                 if (cell_is_held_only(shift_letter)) shift_letter = NULL;  // no preview
+                shift_keep_top = cell_keeps_top(shift_letter);
                 if (shift_letter != NULL) {
                     kdisp_gfx_text_bbox(g_all_fonts, g_all_font_count, shift_letter,
                                         &pmin, &pmax, &pymin, &pymax);
@@ -575,7 +592,7 @@ bool render_key(uint16_t keycode, led_t state, uint8_t mods) {
                     if (preview_x + pmin < base_plan.ink_max + 2)         // keep clear of the base
                         preview_x = base_plan.ink_max + 2 - pmin;
                     preview_y = (int8_t)(23 + v_pv);
-                    clamp_legend(&preview_x, &preview_y, pmin, pmax, pymin, pymax);
+                    clamp_legend(&preview_x, &preview_y, pmin, pmax, pymin, pymax, shift_keep_top);
                     if (preview_x + pmin <= base_plan.ink_max) {          // forced to overlap -> stagger
                         // Both moves are re-clamped: the panel edge wins over the
                         // stagger, which is a readability nicety and not worth a
@@ -584,12 +601,12 @@ bool render_key(uint16_t keycode, led_t state, uint8_t mods) {
                         if (!base_plan.big) {
                             base_plan.y -= 6;                             // lift the flat base
                             clamp_legend(&base_plan.x, &base_plan.y, base_plan.box_xmin,
-                                         base_plan.box_xmax, base_plan.box_ymin, base_plan.box_ymax);
+                                         base_plan.box_xmax, base_plan.box_ymin, base_plan.box_ymax, false);
                             base_plan.ink_min = (int8_t)(base_plan.x + base_plan.box_xmin);
                             base_plan.ink_max = (int8_t)(base_plan.x + base_plan.box_xmax);
                         }
                         preview_y += 4;                                   // drop the preview
-                        clamp_legend(&preview_x, &preview_y, pmin, pmax, pymin, pymax);
+                        clamp_legend(&preview_x, &preview_y, pmin, pmax, pymin, pymax, shift_keep_top);
                     }
                 }
             }
@@ -603,6 +620,7 @@ bool render_key(uint16_t keycode, led_t state, uint8_t mods) {
         uint32_t alt_scratch[ALTGR_HALF_MAX_LEN + 2];   // HINT_SMALL + the cell + NUL
         letter = translate_keycode_only_altgr(local_state->lang, keycode);
         if (cell_is_held_only(letter)) letter = NULL;   // no hint at rest, see HINT_HELD
+        const bool alt_keep_top = cell_keeps_top(letter);  // before ½ prepends \x10
         if (letter != NULL) {
             int8_t v_off = get_setting(v_set, local_state->lang, VAR_ALTGR);
             int8_t h_off = get_setting(h_set, local_state->lang, VAR_ALTGR);
@@ -658,7 +676,7 @@ bool render_key(uint16_t keycode, led_t state, uint8_t mods) {
                 if (base_plan.big && alt_x + amin < base_plan.ink_max + 2)
                     alt_x = (int8_t)(base_plan.ink_max + 2 - amin);
                 alt_y = (int8_t)(23 + v_off);
-                clamp_legend(&alt_x, &alt_y, amin, amax, aymin, aymax);
+                clamp_legend(&alt_x, &alt_y, amin, amax, aymin, aymax, alt_keep_top);
                 alt_letter = letter;
 
                 // Keep the two hints off EACH OTHER. Both sit right of the base —
@@ -690,7 +708,7 @@ bool render_key(uint16_t keycode, led_t state, uint8_t mods) {
                         // The pull only ever moves LEFT, so only the west edge can be
                         // violated — but re-clamp through the shared helper rather
                         // than open-coding that one test here.
-                        clamp_legend(&preview_x, &preview_y, pmin, pmax, pymin, pymax);
+                        clamp_legend(&preview_x, &preview_y, pmin, pmax, pymin, pymax, shift_keep_top);
                     }
                 }
             }

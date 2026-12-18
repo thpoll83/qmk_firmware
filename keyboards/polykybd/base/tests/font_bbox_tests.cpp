@@ -160,6 +160,16 @@ TEST_F(FontBboxTest, LeadingSpaceAdvancesWithoutInk) {
     EXPECT_EQ(measure({' ', 'a'}), (Box{10, 15, -10, -1}));
 }
 
+// The cell markers draw nothing (disp_array.c), so they measure nothing either:
+// \x19 HINT_HELD and \x1A HINT_TOP, in the relative and the absolute walk.
+TEST_F(FontBboxTest, CellMarkersHaveNoExtent) {
+    EXPECT_EQ(measure({0x19, 'a'}), measure({'a'}));
+    EXPECT_EQ(measure({0x1A, 'a'}), measure({'a'}));
+    EXPECT_EQ(measure({0x19, 0x1A, 'a'}), measure({'a'}));
+    EXPECT_EQ(measure_abs({0x19, 'a'}, 10, 20), measure_abs({'a'}, 10, 20));
+    EXPECT_EQ(measure_abs({0x1A, 'a'}, 10, 20), measure_abs({'a'}, 10, 20));
+}
+
 TEST_F(FontBboxTest, MissingGlyphIsMeasuredAsBang) {
     // 0x4000 is in no pool font; the fallback substitutes '!' from fonts[0],
     // whose metrics are deliberately distinct from every letter's.

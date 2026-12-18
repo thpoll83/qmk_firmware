@@ -73,6 +73,14 @@ typedef struct {
 void legend_plan_clamp(const legend_plan_env_t* env, int8_t* x, int8_t* y,
                        int8_t xmin, int8_t xmax, int8_t ymin, int8_t ymax);
 
+// As legend_plan_clamp, but vertically the NORTH edge wins: an ink box taller than
+// the window keeps its top and clips at the bottom. A cell asks for it with the
+// HINT_TOP marker (named_glyphs.h, render_key.c cell_keeps_top) -- e.g. a stacked
+// AltGr + Shift+AltGr hint whose upper glyph matters more than the lower one.
+// A box that fits is placed exactly as legend_plan_clamp places it.
+void legend_plan_clamp_keep_top(const legend_plan_env_t* env, int8_t* x, int8_t* y,
+                                int8_t xmin, int8_t xmax, int8_t ymin, int8_t ymax);
+
 // Anti-burn-in travel range for an idle legend, as an INCLUSIVE offset range per
 // axis to add to the draw origin (kdisp_set_draw_offset). `ink_*` is the legend's
 // ABSOLUTE ink box — the box of everything the display list draws, at the origin

@@ -90,6 +90,14 @@ void legend_plan_clamp(const legend_plan_env_t* env, int8_t* x, int8_t* y,
     if (*y + ymax > env->win_y1) *y = (int8_t)(env->win_y1 - ymax);
 }
 
+void legend_plan_clamp_keep_top(const legend_plan_env_t* env, int8_t* x, int8_t* y,
+                                int8_t xmin, int8_t xmax, int8_t ymin, int8_t ymax) {
+    if (*x + xmax > env->win_x1) *x = (int8_t)(env->win_x1 - xmax);
+    if (*x + xmin < env->win_x0) *x = (int8_t)(env->win_x0 - xmin);
+    if (*y + ymax > env->win_y1) *y = (int8_t)(env->win_y1 - ymax);   // the bottom first,
+    if (*y + ymin < 0)           *y = (int8_t)(-ymin);                // so the top wins
+}
+
 // Spend `need` px of shortfall on the two sides of one axis. The high side is
 // filled first — for y that is the ONLY side with any budget — but an axis with
 // room on both gets an even split, so a legend hangs a little off each edge

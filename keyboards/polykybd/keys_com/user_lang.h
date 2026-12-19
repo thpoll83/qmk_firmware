@@ -44,6 +44,8 @@ uint8_t user_lang_find_code(uint32_t code);             // the filled slot langu
 // The (ISO 639, ISO 3166) index pairs of the filled slots with a new code, for the
 // cmd 27 list. Writes up to ULANG_SLOTS pairs, returns how many.
 uint8_t user_lang_list_pairs(uint8_t out[ULANG_SLOTS * 2]);
+// The same slots' 4-character codes ("xxYY") back to back, for cmd 53. Returns how many.
+uint8_t user_lang_list_codes(char out[ULANG_SLOTS * 4]);
 
 // HID cmd 51 (master only); hid_com.c parses the report. Each returns ULANG_OK or a
 // ULANG_ERR_* reason (base/user_lang_store.h).
@@ -84,6 +86,7 @@ static inline const uint32_t* user_lang_code_text(uint8_t lang) { (void)lang; re
 static inline bool user_lang_code(uint8_t lang, char out[4]) { (void)lang; (void)out; return false; }
 static inline uint8_t user_lang_find_code(uint32_t code) { (void)code; return 0xFF; }
 static inline uint8_t user_lang_list_pairs(uint8_t out[ULANG_SLOTS * 2]) { (void)out; return 0; }
+static inline uint8_t user_lang_list_codes(char out[ULANG_SLOTS * 4]) { (void)out; return 0; }
 static inline bool user_lang_slave_msg(uint8_t op, const uint8_t* payload, uint8_t len) {
     (void)op; (void)payload; (void)len; return false;   // no slots: refused
 }

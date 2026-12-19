@@ -366,7 +366,11 @@ unsigned char poly_unicode_key_mac(void);
 //      _CINNAMON (9), _COSMIC (10), _MATE (11), each with its own shortcut hints. Older
 //      firmware NACKs a value of 8 or more (arg < POLY_OS_COUNT), so the host sends them
 //      only from v45.
-#define PROTOCOL_VERSION 45
+//  v46 cmd 53 (language set): reports LANG_SET_VERSION, a CRC32 of the built-in codes
+//      (lang/lang_sets.json) and the user slots' codes in one report, and pages the
+//      built-in codes 14 per report for a host that does not know the set. cmd 27 is
+//      unchanged for older hosts. Older firmware NACKs cmd 53.
+#define PROTOCOL_VERSION 46
 #define POLY_ANIM_NONE  0
 #define POLY_ANIM_INTRO 1
 #define POLY_ANIM_IDLE  2

@@ -220,6 +220,16 @@ uint8_t user_lang_list_pairs(uint8_t out[ULANG_SLOTS * 2]) {
     return n;
 }
 
+uint8_t user_lang_list_codes(char out[ULANG_SLOTS * 4]) {
+    uint8_t n = 0;
+    for (uint8_t s = 0; s < ULANG_SLOTS; s++) {
+        if (!slot_valid(s) || hdr(s)->base_lang != ULANG_NO_BASE) continue;
+        memcpy(&out[n * 4], hdr(s)->code, 4);
+        n++;
+    }
+    return n;
+}
+
 // ---- The master's copy to the other half ------------------------------------------------
 //
 // One slot at a time. Messages (POLY_KEYMAP_OP_ULANG_*, split_sync.h):

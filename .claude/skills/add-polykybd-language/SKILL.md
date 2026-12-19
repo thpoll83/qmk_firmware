@@ -192,6 +192,11 @@ for f in lang/lang_lut.h lang/lang_lut.c lang/named_glyphs.h keycode_helper.h \
   /tmp/pkvenv/bin/python -m cogapp -r "$f"; done
 # (or just: bash dev/scripts/run_cog.sh)
 ```
+⚠️ **Add the new languages as a new set in `lang/lang_sets.json`** (append-only, set N
+is sets 1..N; HID cmd 53, protocol v46). Cog stops on `hid_com.c` until the sets
+match `key_lut`, and names the set to add. Copy the file to
+`PolyKybdHost/polyhost/res/lang_sets.json` in the host PR, and release the host first.
+
 ⚠️ **The `KCL_` keycode block is frozen at 160 languages.** Every keycode after it
 (`KC_OS_*`, `KC_IME`, the emoji and language layers) can be stored in a keyboard's
 EEPROM, so the 161st language onward gets its `KCL_` keycode in the tail block cog

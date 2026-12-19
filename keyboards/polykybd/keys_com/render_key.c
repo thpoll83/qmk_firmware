@@ -165,6 +165,30 @@ static const uint32_t* skip_preview_prefix(const uint32_t* s) {
     return s;
 }
 
+// A stacked AltGr cell (the keycap tuner's "stacked"): the AltGr glyph, \x18 back to
+// the legend origin, nudges up, then the Shift+AltGr glyph above it. The held view
+// draws the legend full size, where two rows do not fit, so it drops the \x18 and
+// the nudges right after it: the two characters stand side by side. The copy goes
+// to `buf` (n code points with the terminator); a cell that does not fit is drawn
+// as stored.
+static const uint32_t* unstack_held(const uint32_t* s, uint32_t* buf, size_t n) {
+    if (s == NULL) return s;
+    size_t len = 0;
+    bool stacked = false;
+    for (const uint32_t* p = s; *p; ++p, ++len) stacked |= (*p == U'\x18');
+    if (!stacked || len >= n) return s;
+    size_t i = 0;
+    for (const uint32_t* p = s; *p; ++p) {
+        if (*p == U'\x18') {
+            while (p[1] == U'\f' || p[1] == U'\b' || p[1] == U'\x05' || p[1] == U'\x06') ++p;
+            continue;
+        }
+        buf[i++] = *p;
+    }
+    buf[i] = 0;
+    return buf;
+}
+
 static inline bool cell_is_held_only(const uint32_t* s) {
     return s != NULL && s[0] == U'\x19';
 }
@@ -424,7 +448,9 @@ bool render_key(uint16_t keycode, led_t state, uint8_t mods) {
     if (mods & MOD_RALT) {
         const uint32_t* raw_altgr = translate_keycode_only_altgr(local_state->lang, keycode);
         const bool held_keep_top = cell_keeps_top(raw_altgr);
-        const uint32_t* letter = skip_preview_prefix(raw_altgr);
+        uint32_t unstacked[32];
+        const uint32_t* letter = unstack_held(skip_preview_prefix(raw_altgr), unstacked,
+                                              sizeof unstacked / sizeof unstacked[0]);
         if (letter != NULL) {
             // Draw it WHERE THE RESTING VIEW DRAWS THE HINT: this key's own category
             // and its VAR_ALTGR offsets, so holding AltGr enlarges the glyph in place

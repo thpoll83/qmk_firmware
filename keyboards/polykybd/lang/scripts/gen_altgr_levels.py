@@ -60,6 +60,30 @@ EVDEV.update({f"C{i:02}": 37 + i for i in range(1, 10)})
 EVDEV.update({f"B{i:02}": 51 + i for i in range(1, 8)})
 
 
+class Layout(dict):
+    """{iso: {level: text}}, plus `dead`: the characters the layout's dead keys type
+    (the dead key, then a base key). A letter in `dead` is on another layer."""
+    dead = frozenset()
+
+
+COMPOSE = "/usr/share/X11/locale/en_US.UTF-8/Compose"
+
+
+def compose_dead(names):
+    """The results of every two-key Compose sequence <dead_x> <key> for the dead
+    keysyms in `names`: what those dead keys type on Linux."""
+    out = set()
+    if not names or not os.path.exists(COMPOSE):
+        return out
+    rx = re.compile(r'^<(dead_\w+)>\s+<\w+>\s*:\s*"([^"]+)"')
+    with open(COMPOSE, encoding="utf-8") as f:
+        for line in f:
+            m = rx.match(line)
+            if m and m.group(1) in names:
+                out.add(nfc(m.group(2)))
+    return out
+
+
 class Xkb:
     class Names(ctypes.Structure):
         _fields_ = [(n, ctypes.c_char_p) for n in ("rules", "model", "layout", "variant", "options")]
@@ -101,13 +125,20 @@ class Xkb:
             return None
         shift = 1 << X.xkb_keymap_mod_get_index(km, b"Shift")
         l3 = 1 << X.xkb_keymap_mod_get_index(km, b"Mod5")
-        out = {}
+        out, dead = Layout(), set()
+        buf = ctypes.create_string_buffer(64)
         for lvl, mask in zip(LEVELS, (0, shift, l3, shift | l3)):
             st = X.xkb_state_new(km)
             X.xkb_state_update_mask(st, mask, 0, 0, 0, 0, 0)
             for iso, code in EVDEV.items():
-                out.setdefault(iso, {})[lvl] = self.text(X.xkb_state_key_get_one_sym(st, code))
+                sym = X.xkb_state_key_get_one_sym(st, code)
+                out.setdefault(iso, {})[lvl] = self.text(sym)
+                if sym:
+                    X.xkb_keysym_get_name(sym, buf, 64)
+                    if buf.value.startswith(b"dead_"):
+                        dead.add(buf.value.decode())
             X.xkb_state_unref(st)
+        out.dead = frozenset(compose_dead(dead))
         return out
 
 
@@ -166,7 +197,8 @@ def cldr_layout(root, tag):
     else:
         return None, None
     src = open(p, encoding="utf-8").read()
-    out = {}
+    out = Layout()
+    out.dead = frozenset(nfc(html.unescape(t)) for t in re.findall(r'<transform from="[^"]*" to="([^"]*)"', src))
     for m in re.finditer(r'<keyMap(?:\s+modifiers="([^"]*)")?\s*>(.*?)</keyMap>', src, re.S):
         lvl = cldr_level(m.group(1))
         if not lvl:
@@ -223,8 +255,10 @@ def mac_layout(dump_dir, tag):
     p = name and os.path.join(dump_dir, name + ".json")
     if not p or not os.path.exists(p):
         return None, None
-    out = {}
-    for k in json.load(open(p, encoding="utf-8"))["keys"]:
+    out = Layout()
+    dump = json.load(open(p, encoding="utf-8"))
+    out.dead = frozenset(nfc(v) for d in dump.get("dead_keys", []) for v in d["results"].values() if v)
+    for k in dump["keys"]:
         iso = "BKSL" if k["iso"] == "C12" else k["iso"]
         lv = {}
         for lvl, field in zip(LEVELS, ("base", "shift", "option", "shift+option")):
@@ -336,16 +370,19 @@ def parse_exemplars(s):
 
 
 def note(tag, os_name, lay, keys, alphabet):
-    """One line: is Shift+AltGr really used on this layout? A Shift+AltGr character
-    that is a letter of the language's alphabet and on no other layer is needed to
-    type the language; letters of other languages and symbols are extras."""
-    others, plain = set(), set()
+    """(line, need, caps): what Shift+AltGr types on this layout, sorted by the
+    language's alphabet. need: a letter of the alphabet that no other layer or dead
+    key types; caps: a capital of a base-layer letter, or a letter a dead key also
+    types. The everyday-use answer for these comes from altgr_usage.yaml."""
+    dead = set(getattr(lay, "dead", ()))
+    others, plain = set(dead), set()
     for lv in lay.values():
         plain.update(lv[l] for l in ("base", "shift") if lv.get(l))
         for lvl in ("base", "shift", "altgr"):
             if lv.get(lvl):
                 others.add(lv[lvl])
     seen, need, caps, foreign, sym = set(), [], [], [], []
+    by_dead = False             # a letter of the language that a dead key also types
     n = 0                       # key positions; KC_NONUS_HASH repeats KC_BACKSLASH
     for kc, v in keys.items():
         c = v["shift_altgr"]
@@ -358,6 +395,8 @@ def note(tag, os_name, lay, keys, alphabet):
         low = c.lower()
         # exact case: Ą is needed even though ą is on the AltGr layer
         rated = alphabet is not None and alphabet is not UNAVAILABLE
+        if rated and low in alphabet and c in dead:
+            by_dead = True
         if rated and low in alphabet and c not in others:
             # the capital of a base-layer letter (ẞ for ß) is a rare need
             (caps if c != low and low in plain else need).append(c)
@@ -375,17 +414,46 @@ def note(tag, os_name, lay, keys, alphabet):
         parts.append(f"{len(foreign)} other letter(s) or mark(s) ({show(foreign)})")
     if sym:
         parts.append(f"{len(sym)} symbol(s) ({show(sym)})")
+    # the everyday-use answer (altgr_usage.yaml) goes in front of this line; only a
+    # missing alphabet is said here, because it is why `need` is empty
+    verdict = ""
     if alphabet is UNAVAILABLE:
-        verdict = "the CLDR alphabet could not be downloaded, so this is not rated"
+        verdict = " The CLDR alphabet could not be downloaded, so the letters are not sorted."
     elif alphabet is None:
-        verdict = "CLDR has no alphabet for this language, so this is not rated"
-    elif need:
-        verdict = "needed to type the language"
-    elif caps:
-        verdict = "only capitals of base letters: rarely needed"
-    else:
-        verdict = "extras: rarely needed to type the language"
-    return f"Shift+AltGr on {n} key(s): " + "; ".join(parts) + f". {verdict}."
+        verdict = " CLDR has no alphabet for this language, so the letters are not sorted."
+    return f"Shift+AltGr on {n} key(s): " + "; ".join(parts) + "." + verdict, bool(need), bool(caps or by_dead)
+
+
+USAGE_LEVELS = ("daily", "often", "sometimes", "rarely", "no")
+
+
+def load_usage(path):
+    """altgr_usage.yaml: {lang: {windows|linux|macos|all: [level, sentence]}}."""
+    import yaml
+    with open(path, encoding="utf-8") as f:
+        data = yaml.safe_load(f) or {}
+    for tag, per_os in data.items():
+        for os_name, v in per_os.items():
+            if os_name not in ("windows", "linux", "macos", "all") or len(v) != 2 \
+                    or v[0] not in USAGE_LEVELS:
+                sys.exit(f"{path}: {tag}.{os_name}: want [{'|'.join(USAGE_LEVELS)}, sentence]")
+    return data
+
+
+def usage(table, tag, os_name, need, caps):
+    """The everyday-use answer [level, sentence] for one layout on one OS. An
+    `all` answer is about the language's letters, so it applies only where
+    Shift+AltGr types some (need, or caps: a capital or a dead-key letter)."""
+    per_os = table.get(tag, {})
+    if os_name in per_os:
+        return per_os[os_name]
+    if "all" in per_os and (need or caps):
+        return per_os["all"]
+    if need:
+        return None              # main() stops: a person must judge these letters
+    if caps:
+        return ["rarely", "Only capitals of base-layer letters, or letters a dead key also types."]
+    return ["no", "Only symbols and letters of other languages."]
 
 
 def langs():
@@ -434,12 +502,14 @@ def main():
         else:
             pick = linux_picker(host)
 
+    table = load_usage(os.path.join(LANG_DIR, "altgr_usage.yaml"))
+    missing = []
     lines = [
         "# What AltGr and Shift+AltGr type on each key, per OS: the choices the keycap",
         "# tuner offers for a key's AltGr legend. Only keys with a Shift+AltGr character",
-        "# are listed, and each OS has a one-line note on whether those characters are",
-        "# needed to type the language (from its CLDR alphabet). The firmware does not",
-        "# read this file. Generated by",
+        "# are listed. Each OS has `usage`, how often everyday writing needs them, and a",
+        "# note with the reason (lang/altgr_usage.yaml) and the characters sorted by the",
+        "# language's CLDR alphabet. The firmware does not read this file. Generated by",
         "# lang/scripts/gen_altgr_levels.py; do not edit by hand.",
     ]
     n = 0
@@ -469,10 +539,19 @@ def main():
                 continue
             src, keys, lay = per_os[os_name]
             lines.append(f"  {os_name}:  # {src}")
-            lines.append(f"    note: {q(note(tag, os_name, lay, keys, alphabet))}")
+            text, need, caps = note(tag, os_name, lay, keys, alphabet)
+            use = usage(table, tag, os_name, need, caps)
+            if use is None:
+                missing.append(f"{tag} {os_name}")
+                use = ["rarely", "NOT JUDGED"]
+            lines.append(f"    usage: {use[0]}")
+            lines.append(f"    note: {q('Everyday use: ' + use[0] + '. ' + use[1] + ' ' + text)}")
             for kc, v in keys.items():
                 lines.append(f"    {kc}: {{altgr: {q(v['altgr'])}, shift_altgr: {q(v['shift_altgr'])}}}")
                 n += 1
+    if missing:
+        sys.exit("altgr_usage.yaml has no answer for these layouts, whose Shift+AltGr "
+                 "types letters of the language: " + ", ".join(missing))
     tmp = a.out + ".tmp"
     with open(tmp, "w", encoding="utf-8") as f:
         f.write("\n".join(lines) + "\n")

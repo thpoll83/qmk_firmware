@@ -43,7 +43,11 @@ Developers run these by hand, mostly while adding languages (the
   and applies the Punjabi CLDR Windows overrides. Imports `_gen_tier1_cols.py` for
   the sheet helpers; writes `/tmp/indic_cols.json` and `/tmp/indic_named.json`.
 - `gen_altgr_levels.py`: writes `lang/altgr_levels.yaml`, what AltGr and Shift+AltGr
-  type on each key per OS, for every key with a Shift+AltGr character. The keycap
+  type on each key per OS, for every key with a Shift+AltGr character, and how often
+  everyday writing needs those characters (`usage`, from the hand-written
+  `lang/altgr_usage.yaml`; the script stops when a layout whose Shift+AltGr types
+  letters of the language has no answer there). A character that a dead key also
+  types counts as on another layer (macOS dump and CLDR results, xkb Compose). The keycap
   tuner (`PolyKybdHost/tools/gen_keycap_tuner.py`) offers these two characters as the
   AltGr legend choice; the firmware does not read the file. Sources: CLDR release-42
   Windows XML (`--cldr`), xkb through libxkbcommon with the layout the host picks

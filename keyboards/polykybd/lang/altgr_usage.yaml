@@ -1,0 +1,88 @@
+# Is Shift+AltGr used in everyday writing? One hand-written answer per language and
+# OS, for the layouts where Shift+AltGr types letters of the language.
+# gen_altgr_levels.py copies it into altgr_levels.yaml, and the keycap tuner shows it.
+#
+# Level, then one sentence that names the characters people type:
+#   daily      ordinary text needs them all the time
+#   often      many sentences or names need one
+#   sometimes  names, sentence starts or certain words
+#   rarely     special texts only (Sanskrit, religious marks, loanwords, all caps)
+#   "no"       nothing a writer of the language needs
+# A layout that is not listed here gets the generator's default: "no" when
+# Shift+AltGr has only symbols and letters of other languages, "rarely" when it has
+# only capitals of base-layer letters. A layout whose Shift+AltGr has letters of the
+# language, or whose language has no CLDR alphabet, must be listed: the generator
+# stops otherwise.
+# Keys: windows, linux, macos, or all. Quote "no": YAML reads a bare no as false.
+
+fr-FR: {all: [rarely, "Capital Æ and Œ appear only in all-caps text (ŒUVRE); lower-case œ is on another layer."]}
+fr-BE: {all: [rarely, "Capital Æ and Œ appear only in all-caps text (ŒUVRE); lower-case œ is on another layer."]}
+fr-CA: {all: [rarely, "Capital Æ and Œ appear only in all-caps text (ŒUVRE)."]}
+fr-CH: {all: [rarely, "Capital Æ and Œ appear only in all-caps text (ŒUVRE)."]}
+fr-CD: {all: [rarely, "Capital Æ and Œ appear only in all-caps text (ŒUVRE)."]}
+fr-CI: {all: [rarely, "Capital Æ and Œ appear only in all-caps text (ŒUVRE)."]}
+fr-CM: {all: [rarely, "Capital Æ and Œ appear only in all-caps text (ŒUVRE)."]}
+fr-MG: {all: [rarely, "Capital Æ and Œ appear only in all-caps text (ŒUVRE)."]}
+fr-NC: {all: [rarely, "Capital Æ and Œ appear only in all-caps text (ŒUVRE)."]}
+fr-SN:
+  linux: [rarely, "Æ is rare; ÿ and ê are also typed with the dead keys on most systems."]
+  macos: [rarely, "Capital Æ and Œ appear only in all-caps text (ŒUVRE)."]
+
+kk-KZ: {all: [rarely, "Ё appears only in Russian loanwords and names."]}
+ba-RU: {all: [rarely, "Ё appears only in Russian loanwords and names."]}
+tt-RU: {all: [rarely, "Capitals of the Russian loanword letters Ц Щ Ь Ё Ъ Ж; their lower case is on AltGr."]}
+ky-KG: {all: [sometimes, "Capital Ү Ң Ө start sentences and names (Өзбекстан, Үй)."]}
+
+pl-PL: {all: [sometimes, "Capital Ę Ó Ą Ł Ć start names and sentences (Łódź, Ćwiczenia)."]}
+ro-RO: {all: [sometimes, "Capital Ș and Ț start names and words (Ștefan, Țara)."]}
+ro-MD: {all: [sometimes, "Capital Ș and Ț start names and words (Ștefan, Țara)."]}
+lv-LV: {all: [sometimes, "Capitals with macron or caron start names and sentences (Ēriks, Šis, Čehija)."]}
+ga-IE: {all: [often, "Capital Ó starts many surnames (Ó Súilleabháin); É is in Éire."]}
+mt-MT: {all: [rarely, "Capital vowels with a grave accent; Maltese seldom starts a word with one."]}
+hw-US: {all: [sometimes, "Capital vowels with kahakō start names (Ōʻahu, Ēwa)."]}
+jv-ID: {all: ["no", "Å is not used in Javanese; the macOS layout is US English."]}
+
+hy-AM: {all: [often, "These 13 capitals start sentences and names (Թբիլիսի, Օգոստոս)."]}
+ku-IQ: {all: [rarely, "Latin capitals for Kurmanji; Sorani is written in Arabic script."]}
+
+yo-NG:
+  windows: [rarely, "Capital Ẹ and Ọ with a tone mark; a capital with a tone mark is uncommon."]
+  macos: [sometimes, "Capital Ẹ Ọ Ṣ start names (Ọ̀yọ́, Ṣàngó)."]
+ha-NG: {all: [sometimes, "Capital Ɓ Ɗ Ƙ Ƴ start names and sentences (Ƙasar, Ɗan)."]}
+ig-NG: {all: [often, "Capital Ọ Ụ Ị Ṅ start many sentences (Ọ bụ) and names."]}
+
+hi-IN: {all: [rarely, "ऌ and ऽ are for Sanskrit; ॐ appears in religious text."]}
+mr-IN: {all: [rarely, "ऌ and ऽ are for Sanskrit; ॐ appears in religious text."]}
+gu-IN: {all: [rarely, "ૠ and ઽ are for Sanskrit; ૐ appears in religious text."]}
+pa-IN: {all: [rarely, "ੴ appears in religious text; the bare vowel carriers ੲ ੳ are not used alone."]}
+kn-IN: {all: [rarely, "ೡ ಌ ೠ are vowels used only in Sanskrit."]}
+te-IN: {all: [rarely, "ౡ ఌ ౠ are vowels used only in Sanskrit."]}
+or-IN: {all: [sometimes, "ଢ଼ is in common words (ଦୃଢ଼, ମୂଢ଼)."]}
+bn-IN: {all: [sometimes, "ঢ় is in common words (গাঢ়, আষাঢ়); ৡ ঌ ৠ ঽ are Sanskrit only."]}
+bn-BD:
+  linux: [daily, "The independent vowels ঈ ঊ ঐ ঔ start common words (ঈদ, ঊনিশ, ঐক্য, ঔষধ)."]
+  macos: [sometimes, "ঢ় is in common words (গাঢ়, আষাঢ়); ৡ ঌ ৠ ঽ are Sanskrit only."]
+si-LK: {all: [daily, "The long vowel signs ා ී ූ ේ ෝ are in almost every sentence."]}
+bo-CN: {all: [rarely, "Letters for Sanskrit words and mantras (བྷ ཛྷ ྚ, long ཱི ཱུ); everyday Tibetan does not use them."]}
+dz-BT: {all: [rarely, "ྵ is for Sanskrit words only."]}
+
+de-DE: {all: [rarely, "Capital ẞ is used only in all-caps text (STRAẞE)."]}
+de-AT: {all: [rarely, "Capital ẞ is used only in all-caps text (STRAẞE)."]}
+it-IT: {all: [rarely, "Capital Ù and Ò are rare; È is typed with a dead key."]}
+el-GR: {all: ["no", "ϴ and the archaic letters (Ϛ Ϙ Ϡ) are not used in modern Greek."]}
+
+sm-WS: {all: ["no", "Only symbols and letters of other languages; the layout is US English."]}
+fj-FJ: {all: ["no", "Only symbols and letters of other languages; the layout is US English."]}
+tl-PH: {all: ["no", "Only symbols and letters of other languages; Ñ is typed with the dead key."]}
+ty-PF: {all: ["no", "Only symbols and letters of other languages; the layout is French."]}
+ay-BO: {all: ["no", "Only symbols and letters of other languages; the layout is Latin American Spanish."]}
+nh-MX: {all: ["no", "Only symbols and letters of other languages; the layout is Latin American Spanish."]}
+nv-US: {all: ["no", "Only symbols and Ñ; the Navajo letters are on other layers."]}
+cr-CA: {all: ["no", "Only symbols and letters of other languages; Cree is typed with a syllabics layout."]}
+gn-PY:
+  windows: [sometimes, "Capital nasal vowels Ã Ẽ Ĩ Õ Ũ Ỹ start some names and sentences."]
+  all: ["no", "Only symbols and letters of other languages; the layout is Latin American Spanish."]
+iu-CA:
+  windows: [sometimes, "Long-vowel syllables with a dot (ᐲ ᒌ) and Nunavik syllables; some words need one."]
+  macos: [sometimes, "Long-vowel syllables with a dot (ᐲ ᒌ) and Nunavik syllables; some words need one."]
+  all: ["no", "Only symbols."]

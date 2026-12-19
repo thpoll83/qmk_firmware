@@ -120,9 +120,9 @@ else wrapped `U"<cell>"`; empty → `NULL`.
   column clips.
   ⚠️ A fast analytical (bbox) clip-scan does **not** model `\f` cursor lifts, so it
   over-reports already-nudged cells — only a real pixel render (`--overshoot`) is truth.
-- **`HINT_3Q` (`\x1B`) for a glyph too tall for any nudge**: it draws the rest of the
-  cell at 3/4 size (bo-CN, dz-BT, he-IL and yi-IL use it). Put it after the nudges, right
-  before the glyph. The resting hint keeps its half size where `altgrhalf` is set.
+- **`HINT_3Q` (`\x1B`) for a glyph too tall for any nudge**: it draws the following
+  text glyphs at 3/4 size (bo-CN, dz-BT, he-IL and yi-IL use it). Put it after the nudges, right
+  before the glyph.
 - **Full 2px nudge set: `\f` up / `\x05` down / `\b` left / `\x06` right** (firmware
   `disp_array.c` draw+bounds, mirrored in `oled_preview`). For non-trivial per-key
   placement (Arabic/Indic, where base+Shift+AltGr crowd a 72px keycap), don't

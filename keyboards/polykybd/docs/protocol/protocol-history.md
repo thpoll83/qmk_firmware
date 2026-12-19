@@ -761,6 +761,18 @@ reading before you change either one.
   - Compatibility: older firmware NACKs an OS value of 8 or more, so the host sends these
     only from v45 and plain Linux before.
 
+  **v46** adds cmd `53`, the language set. The built-in language list is numbered by
+  `lang/lang_sets.json`: append-only sets of 4-character codes, set N being sets 1..N
+  concatenated. Op 0 replies with `LANG_SET_VERSION`, a CRC32 of the built-in codes back
+  to back, `NUM_LANG` (u16) and the user slots' codes. A host whose copy of
+  `lang_sets.json` has that version with that CRC uses its own list, so a connect reads
+  one report instead of the 7 of cmd `27`. Op 1 pages the built-in codes, 14 per report,
+  for a host that does not know the set. Cog refuses to generate `hid_com.c` when
+  `key_lut` and the sets differ.
+  - Compatibility: older firmware NACKs cmd 53, so the host reads cmd `27` below v46.
+    cmd 27 is unchanged. The codes and the count in op 1 do not depend on the one-byte
+    ISO index table, so the list can grow past what cmd 27 can carry.
+
 ## HID protocol (host → firmware)
 - 64-byte raw HID reports; byte 0 = Report ID, byte 1 = Command ID, byte 2+ = payload
 - All responses are prefixed `"P\xNN."` (ACK) or `"P\xNN!"` (NACK)
@@ -794,6 +806,7 @@ reading before you change either one.
   | 34 | `47` op 2 GUIDE | the ripple follows a path of layer keys to a target layer |
   | 37 | `50` HW_ID | flash unique IDs of both halves; always ACKs, flag bits say which are valid |
   | 38 | `20` SET_UNICODE_MODE | value `6` MacCompose: macOS mode with F20 held instead of Option; RAM only |
+  | 46 | `53` LANG_SET | language set version + CRC32 (op 0), built-in codes 14 per report (op 1); cmd `27` stays for older hosts |
 
   ⚠️ **v13's CLOSED range is the deliberate OPPOSITE of v10's open one, one command
   over.** An unknown SCRIPT falls through to the normal legend, so accepting it costs

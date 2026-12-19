@@ -545,223 +545,239 @@ static void hid_cmd_6(uint8_t *data, uint8_t length, const poly_layer_t *local_l
 }
 }
 
+// The 4-character code ("enUS") of each language, back to back, indexed by
+// enum lang * 4 (lang_lut.h). Both are generated from the same key_lut row in
+// the same order. One string literal, not char[N][4]: four-character entries
+// would drop each NUL, which GCC 15 rejects (-Wunterminated-string-initialization).
+static const char k_lang_codes[] =
+    /*[[[cog
+    for lang in languages:
+        cog.outl(f'"{lang}"')
+    ]]]*/
+    "enUS"
+    "deDE"
+    "frFR"
+    "esES"
+    "ptPT"
+    "itIT"
+    "trTR"
+    "koKR"
+    "jaJP"
+    "arSA"
+    "elGR"
+    "ukUA"
+    "ruRU"
+    "beBY"
+    "kkKZ"
+    "bgBG"
+    "plPL"
+    "roRO"
+    "zhCN"
+    "nlNL"
+    "heIL"
+    "svSE"
+    "fiFI"
+    "nnNO"
+    "daDK"
+    "huHU"
+    "csCZ"
+    "hrHR"
+    "skSK"
+    "ltLT"
+    "lvLV"
+    "etEE"
+    "ptBR"
+    "srRS"
+    "mkMK"
+    "faIR"
+    "hiIN"
+    "mrIN"
+    "neNP"
+    "mnMN"
+    "urPK"
+    "enGB"
+    "esMX"
+    "deCH"
+    "frBE"
+    "frCA"
+    "thTH"
+    "bnIN"
+    "teIN"
+    "taIN"
+    "zhTW"
+    "kaGE"
+    "hyAM"
+    "idID"
+    "azAZ"
+    "isIS"
+    "viVN"
+    "zhHK"
+    "enAU"
+    "enNZ"
+    "miNZ"
+    "smWS"
+    "fjFJ"
+    "tlPH"
+    "hwUS"
+    "enZA"
+    "afZA"
+    "arEG"
+    "swKE"
+    "amET"
+    "yoNG"
+    "enNG"
+    "arMA"
+    "arIQ"
+    "kuIQ"
+    "msMY"
+    "uzUZ"
+    "enCA"
+    "esAR"
+    "enPG"
+    "tyPF"
+    "esCO"
+    "esPE"
+    "esVE"
+    "esCL"
+    "esEC"
+    "esGT"
+    "esDO"
+    "esBO"
+    "esPY"
+    "esCR"
+    "esSV"
+    "esHN"
+    "esPA"
+    "esUY"
+    "esNI"
+    "deAT"
+    "nlBE"
+    "caES"
+    "enIE"
+    "bsBA"
+    "frCH"
+    "slSI"
+    "foFO"
+    "arAE"
+    "arSY"
+    "arJO"
+    "arLB"
+    "arYE"
+    "arKW"
+    "arOM"
+    "arPS"
+    "arQA"
+    "arBH"
+    "arDZ"
+    "arSD"
+    "arTN"
+    "arLY"
+    "frCD"
+    "frCI"
+    "frCM"
+    "frSN"
+    "frMG"
+    "enGH"
+    "enUG"
+    "enZM"
+    "swTZ"
+    "ptAO"
+    "ptMZ"
+    "bnBD"
+    "enIN"
+    "enPK"
+    "enPH"
+    "enSG"
+    "enLK"
+    "kyKG"
+    "tgTJ"
+    "enGU"
+    "enSB"
+    "enVU"
+    "enFM"
+    "frNC"
+    "toTO"
+    "euES"
+    "glES"
+    "rmCH"
+    "cyGB"
+    "gaIE"
+    "mtMT"
+    "lbLU"
+    "seNO"
+    "gnPY"
+    "quPE"
+    "ayBO"
+    "nvUS"
+    "nhMX"
+    "psAF"
+    "iuCA"
+    "crCA"
+    "ckUS"
+    "jaUS"
+    "sqAL"
+    "brFR"
+    "roMD"
+    "nbNO"
+    "tkTM"
+    "ttRU"
+    "baRU"
+    "kuTR"
+    "haNG"
+    "igNG"
+    "zuZA"
+    "xhZA"
+    "soSO"
+    "woSN"
+    "rwRW"
+    "jvID"
+    "suID"
+    "guIN"
+    "paIN"
+    "asIN"
+    "tiER"
+    "tiET"
+    "sdPK"
+    "ugCN"
+    "ksIN"
+    "yiIL"
+    "knIN"
+    "mlIN"
+    "orIN"
+    "siLK"
+    "kmKH"
+    "loLA"
+    "myMM"
+    "boCN"
+    "dzBT"
+    "dvMV"
+    "zgMA"
+    "nqGN"
+    "klGL"
+    "gdGB"
+    "seSE"
+    "seFI"
+    //[[[end]]]
+    ;
+_Static_assert(sizeof(k_lang_codes) == NUM_LANG * 4u + 1u,
+               "k_lang_codes must have one 4-character entry per enum lang value");
+
+// The language set (lang/lang_sets.json): which list of built-in languages the board
+// has, as a number the host can look up, and a CRC32 of the codes above back to back,
+// so a host does not trust a number whose list differs (a fork, a test build). cmd 53
+// (protocol v46) reports both. cog fails here when key_lut and the sets differ: add a
+// new set with the new languages.
+/*[[[cog
+import lang_sets
+_ver, _crc = lang_sets.check(languages)
+cog.outl(f"#define LANG_SET_VERSION {_ver}u")
+cog.outl(f"#define LANG_SET_CRC32   0x{_crc:08x}u")
+]]]*/
+#define LANG_SET_VERSION 1u
+#define LANG_SET_CRC32   0x8b053a22u
+//[[[end]]]
+
 static void hid_cmd_7(uint8_t *data, uint8_t length, const poly_layer_t *local_layer, poly_sync_t *local_state) { //lang
-    // The 4-character code ("enUS") of each language, back to back, indexed by
-    // enum lang * 4 (lang_lut.h). Both are generated from the same key_lut row in
-    // the same order. One string literal, not char[N][4]: four-character entries
-    // would drop each NUL, which GCC 15 rejects (-Wunterminated-string-initialization).
-    static const char k_lang_codes[] =
-        /*[[[cog
-        for lang in languages:
-            cog.outl(f'"{lang}"')
-        ]]]*/
-        "enUS"
-        "deDE"
-        "frFR"
-        "esES"
-        "ptPT"
-        "itIT"
-        "trTR"
-        "koKR"
-        "jaJP"
-        "arSA"
-        "elGR"
-        "ukUA"
-        "ruRU"
-        "beBY"
-        "kkKZ"
-        "bgBG"
-        "plPL"
-        "roRO"
-        "zhCN"
-        "nlNL"
-        "heIL"
-        "svSE"
-        "fiFI"
-        "nnNO"
-        "daDK"
-        "huHU"
-        "csCZ"
-        "hrHR"
-        "skSK"
-        "ltLT"
-        "lvLV"
-        "etEE"
-        "ptBR"
-        "srRS"
-        "mkMK"
-        "faIR"
-        "hiIN"
-        "mrIN"
-        "neNP"
-        "mnMN"
-        "urPK"
-        "enGB"
-        "esMX"
-        "deCH"
-        "frBE"
-        "frCA"
-        "thTH"
-        "bnIN"
-        "teIN"
-        "taIN"
-        "zhTW"
-        "kaGE"
-        "hyAM"
-        "idID"
-        "azAZ"
-        "isIS"
-        "viVN"
-        "zhHK"
-        "enAU"
-        "enNZ"
-        "miNZ"
-        "smWS"
-        "fjFJ"
-        "tlPH"
-        "hwUS"
-        "enZA"
-        "afZA"
-        "arEG"
-        "swKE"
-        "amET"
-        "yoNG"
-        "enNG"
-        "arMA"
-        "arIQ"
-        "kuIQ"
-        "msMY"
-        "uzUZ"
-        "enCA"
-        "esAR"
-        "enPG"
-        "tyPF"
-        "esCO"
-        "esPE"
-        "esVE"
-        "esCL"
-        "esEC"
-        "esGT"
-        "esDO"
-        "esBO"
-        "esPY"
-        "esCR"
-        "esSV"
-        "esHN"
-        "esPA"
-        "esUY"
-        "esNI"
-        "deAT"
-        "nlBE"
-        "caES"
-        "enIE"
-        "bsBA"
-        "frCH"
-        "slSI"
-        "foFO"
-        "arAE"
-        "arSY"
-        "arJO"
-        "arLB"
-        "arYE"
-        "arKW"
-        "arOM"
-        "arPS"
-        "arQA"
-        "arBH"
-        "arDZ"
-        "arSD"
-        "arTN"
-        "arLY"
-        "frCD"
-        "frCI"
-        "frCM"
-        "frSN"
-        "frMG"
-        "enGH"
-        "enUG"
-        "enZM"
-        "swTZ"
-        "ptAO"
-        "ptMZ"
-        "bnBD"
-        "enIN"
-        "enPK"
-        "enPH"
-        "enSG"
-        "enLK"
-        "kyKG"
-        "tgTJ"
-        "enGU"
-        "enSB"
-        "enVU"
-        "enFM"
-        "frNC"
-        "toTO"
-        "euES"
-        "glES"
-        "rmCH"
-        "cyGB"
-        "gaIE"
-        "mtMT"
-        "lbLU"
-        "seNO"
-        "gnPY"
-        "quPE"
-        "ayBO"
-        "nvUS"
-        "nhMX"
-        "psAF"
-        "iuCA"
-        "crCA"
-        "ckUS"
-        "jaUS"
-        "sqAL"
-        "brFR"
-        "roMD"
-        "nbNO"
-        "tkTM"
-        "ttRU"
-        "baRU"
-        "kuTR"
-        "haNG"
-        "igNG"
-        "zuZA"
-        "xhZA"
-        "soSO"
-        "woSN"
-        "rwRW"
-        "jvID"
-        "suID"
-        "guIN"
-        "paIN"
-        "asIN"
-        "tiER"
-        "tiET"
-        "sdPK"
-        "ugCN"
-        "ksIN"
-        "yiIL"
-        "knIN"
-        "mlIN"
-        "orIN"
-        "siLK"
-        "kmKH"
-        "loLA"
-        "myMM"
-        "boCN"
-        "dzBT"
-        "dvMV"
-        "zgMA"
-        "nqGN"
-        "klGL"
-        "gdGB"
-        "seSE"
-        "seFI"
-        //[[[end]]]
-        ;
-    _Static_assert(sizeof(k_lang_codes) == NUM_LANG * 4u + 1u,
-                   "k_lang_codes must have one 4-character entry per enum lang value");
     memset(data, 0, length);
     // poly_reported_lang(), not local_state->lang: the host switches the OS
     // layout to this answer, and the tutorial may be previewing another one.
@@ -2650,6 +2666,54 @@ static void hid_cmd_52(uint8_t *data, uint8_t length, const poly_layer_t *local_
     screen_fx_hid(data, length);
 }
 
+// Language set (protocol v46). Replaces reading the cmd 27 list on every connect: a
+// host whose lang_sets.json has this set version with this CRC already knows the
+// built-in list, and only the user slots (here, at most ULANG_SLOTS) come from the
+// board. A host that does not know the set pages the codes with op 1. cmd 27 stays
+// for older hosts.
+//   op 0 (info)  reply: [3..4] set version, [5..8] CRC32 of the built-in codes,
+//                [9..10] NUM_LANG, [11] count of slot codes, then 4 bytes per slot code
+//                (filled slots with a new code; an override has its built-in's code)
+//   op 1 (codes) request: [3..4] first index. reply: [3..4] first index, [5] count n,
+//                then n 4-character codes (built-ins only), n <= LANG_SET_CODES_PER_REPORT
+// All numbers little-endian. A first index at or past NUM_LANG, or another op, is NACKed.
+#define LANG_SET_CODES_PER_REPORT 14u   // (64 - 3 header - 3 fields) / 4
+_Static_assert(6u + LANG_SET_CODES_PER_REPORT * 4u <= HID_REPORT_SIZE,
+               "a cmd 53 codes page no longer fits one report");
+_Static_assert(12u + ULANG_SLOTS * 4u <= HID_REPORT_SIZE,
+               "the cmd 53 info reply no longer fits one report");
+
+static void hid_cmd_53(uint8_t *data, uint8_t length, const poly_layer_t *local_layer, poly_sync_t *local_state) { //language set (protocol v46+)
+    (void)local_layer;
+    (void)local_state;
+    const uint8_t op    = data[HID_DATA_IDX];
+    const uint16_t first = (uint16_t)(data[HID_DATA_IDX + 1] | ((uint16_t)data[HID_DATA_IDX + 2] << 8));
+    memset(data, 0, length);
+    if (op == 0u) {
+        hid_reply(data, 53, true);
+        data[3]  = (uint8_t)(LANG_SET_VERSION & 0xFFu);
+        data[4]  = (uint8_t)(LANG_SET_VERSION >> 8);
+        data[5]  = (uint8_t)(LANG_SET_CRC32 & 0xFFu);
+        data[6]  = (uint8_t)((LANG_SET_CRC32 >> 8) & 0xFFu);
+        data[7]  = (uint8_t)((LANG_SET_CRC32 >> 16) & 0xFFu);
+        data[8]  = (uint8_t)(LANG_SET_CRC32 >> 24);
+        data[9]  = (uint8_t)(NUM_LANG & 0xFFu);
+        data[10] = (uint8_t)((uint16_t)NUM_LANG >> 8);
+        data[11] = user_lang_list_codes((char *)&data[12]);
+    } else if (op == 1u && first < NUM_LANG) {
+        const uint16_t left = (uint16_t)(NUM_LANG - first);
+        const uint8_t  n    = (uint8_t)(left < LANG_SET_CODES_PER_REPORT ? left : LANG_SET_CODES_PER_REPORT);
+        hid_reply(data, 53, true);
+        data[3] = (uint8_t)(first & 0xFFu);
+        data[4] = (uint8_t)(first >> 8);
+        data[5] = n;
+        memcpy(&data[6], &k_lang_codes[first * 4u], (size_t)n * 4u);
+    } else {
+        hid_reply(data, 53, false);
+    }
+    raw_hid_send(data, length);
+}
+
 // The command is part of a bulk overlay or mapping burst (see raw_hid_receive()).
 #define HID_CMD_OVERLAY_BURST 0x01u
 
@@ -2705,6 +2769,7 @@ static const hid_cmd_t s_hid_cmds[] = {
     [50] = {hid_cmd_50, 0},
     [51] = {hid_cmd_51, 0},
     [52] = {hid_cmd_52, 0},
+    [53] = {hid_cmd_53, 0},
 };
 
 void raw_hid_receive(uint8_t *data, uint8_t length) {

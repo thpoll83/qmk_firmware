@@ -74,17 +74,15 @@ class RulesTest(unittest.TestCase):
 
 
 class RealTreeTest(unittest.TestCase):
-    def test_sets_match_key_lut_and_hid_com(self):
-        import lang_table
-        sheet = lang_table.load_workbook()["key_lut"]
-        languages, i = [], 0
-        key = sheet["B1"].value
-        while key:
-            languages.append(key.replace("-", ""))
-            i += 1
-            key = sheet.cell(row=1, column=2 + i * 4).value
-        ver, crc = lang_sets.check(languages)
+    def test_sets_match_the_generated_codes_in_hid_com(self):
+        # k_lang_codes is cog output from key_lut; CI's "Generated files match their
+        # inputs" keeps it current, so this needs no YAML reader.
         src = (PK / "lib" / "hid" / "hid_com.c").read_text(encoding="utf-8")
+        block = re.search(r"static const char k_lang_codes\[\] =.*?\]\]\]\*/(.*?)//\[\[\[end\]\]\]",
+                          src, re.S).group(1)
+        languages = re.findall(r'"([A-Za-z]{4})"', block)
+        self.assertGreater(len(languages), 200)
+        ver, crc = lang_sets.check(languages)
         self.assertIn(f"#define LANG_SET_VERSION {ver}u", src)
         self.assertIn(f"#define LANG_SET_CRC32   0x{crc:08x}u", src)
         # The op 1 page holds 14 codes: 3 header bytes, 3 fields, 14 x 4 = 62 <= 64.

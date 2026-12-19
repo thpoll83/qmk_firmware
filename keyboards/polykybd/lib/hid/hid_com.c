@@ -2676,7 +2676,7 @@ static void hid_cmd_52(uint8_t *data, uint8_t length, const poly_layer_t *local_
 //                (filled slots with a new code; an override has its built-in's code)
 //   op 1 (codes) request: [3..4] first index. reply: [3..4] first index, [5] count n,
 //                then n 4-character codes (built-ins only), n <= LANG_SET_CODES_PER_REPORT
-// All numbers little-endian. A first index past NUM_LANG, or another op, is NACKed.
+// All numbers little-endian. A first index at or past NUM_LANG, or another op, is NACKed.
 #define LANG_SET_CODES_PER_REPORT 14u   // (64 - 3 header - 3 fields) / 4
 _Static_assert(6u + LANG_SET_CODES_PER_REPORT * 4u <= HID_REPORT_SIZE,
                "a cmd 53 codes page no longer fits one report");
@@ -2700,7 +2700,7 @@ static void hid_cmd_53(uint8_t *data, uint8_t length, const poly_layer_t *local_
         data[9]  = (uint8_t)(NUM_LANG & 0xFFu);
         data[10] = (uint8_t)((uint16_t)NUM_LANG >> 8);
         data[11] = user_lang_list_codes((char *)&data[12]);
-    } else if (op == 1u && first <= NUM_LANG) {
+    } else if (op == 1u && first < NUM_LANG) {
         const uint16_t left = (uint16_t)(NUM_LANG - first);
         const uint8_t  n    = (uint8_t)(left < LANG_SET_CODES_PER_REPORT ? left : LANG_SET_CODES_PER_REPORT);
         hid_reply(data, 53, true);

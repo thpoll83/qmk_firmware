@@ -180,8 +180,8 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 // place: to_physical().
 
 //#define POINTING_DEVICE_DEBUG
+// Pimoroni trackball fallback (lib/peripherals/trackball_fallback.c): speed tunable.
 //#define PIMORONI_TRACKBALL_SCALE 5
-//#define TRACKBALL_LED_TIMEOUT 5000
 
 #define RAW_USAGE_PAGE 0xFF61
 #define RAW_USAGE_ID 0x62

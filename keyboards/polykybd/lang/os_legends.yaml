@@ -176,16 +176,16 @@ si-LK:
     KC_N: {base: "SINHALA_0DB1", shift: "SINHALA_0DAB", caps: "SINHALA_0DB1", altgr: "SINH_DC_0D82"}
     KC_O: {base: "SINHALA_0D94", shift: "SINHALA_0D95", caps: "SINHALA_0D94", altgr: "SINH_DC_0DDC"}
     KC_P: {base: "SINHALA_0DB4", shift: "SINHALA_0DB5", caps: "SINHALA_0DB4", altgr: ""}
-    KC_Q: {base: "SINHALA_0D8D", shift: "SINHALA_0D8E", caps: "SINHALA_0D8D", altgr: "SINH_DC_0DD8"}
+    KC_Q: {base: "SINHALA_0D8D", shift: 'U"\x10\f\f\x06\x06\x06\x06\x06" SINHALA_0D8E', caps: "SINHALA_0D8D", altgr: 'U"\f\b" SINH_DC_0DD8'}
     KC_R: {base: "SINHALA_0DBB", shift: "SINH_DC_0DCA", caps: "SINHALA_0DBB", altgr: ""}
     KC_S: {base: "SINHALA_0DC3", shift: "SINHALA_0DC1", caps: "SINHALA_0DC3", altgr: "SINHALA_0DC2"}
     KC_T: {base: "SINHALA_0DAD", shift: "SINHALA_0DAE", caps: "SINHALA_0DAD", altgr: "SINHALA_0DA7"}
     KC_U: {base: "SINHALA_0D8B", shift: "SINHALA_0D8C", caps: "SINHALA_0D8B", altgr: "SINH_DC_0DD4"}
     KC_V: {base: "SINHALA_0DC0", shift: "", caps: "SINHALA_0DC0", altgr: ""}
-    KC_W: {base: "SINHALA_0D87", shift: "SINHALA_0D88", caps: "SINHALA_0D87", altgr: "SINH_DC_0DD0"}
+    KC_W: {base: 'U"\f\f" SINHALA_0D87', shift: 'U"\x10\f\f\f\f\x06\x06\x06\x06" SINHALA_0D88', caps: "SINHALA_0D87", altgr: "SINH_DC_0DD0"}
     KC_X: {base: "SINHALA_0DB3", shift: "SINHALA_0DAC", caps: "SINHALA_0DB3", altgr: ""}
     KC_Y: {base: "SINHALA_0DBA", shift: "SINH_DC_0DCA", caps: "SINHALA_0DBA", altgr: ""}
-    KC_Z: {base: "SINHALA_0DA4", shift: "SINHALA_0DA5", caps: "SINHALA_0DA4", altgr: ""}
+    KC_Z: {base: "SINHALA_0DA4", shift: 'U"\x10\f\x06\x06\x06\x06\x06\x06" SINHALA_0DA5', caps: "SINHALA_0DA4", altgr: ""}
     KC_1: {base: "1", shift: "!", caps: "1", altgr: ""}
     KC_2: {base: "2", shift: "@", caps: "2", altgr: ""}
     KC_3: {base: "3", shift: "#", caps: "3", altgr: ""}
@@ -204,6 +204,7 @@ si-LK:
     KC_QUOTE: {base: "'", shift: "QUOTE", caps: "'", altgr: ""}
     KC_COMMA: {base: "COMMA", shift: "<", caps: "COMMA", altgr: "SINH_DC_0DCA"}
     KC_DOT: {base: ".", shift: ">", caps: ".", altgr: "SINHALA_0DF4"}
+    KC_NONUS_BACKSLASH: {altgr: 'U"\f\x06\x06\x06" U"|"'}
 
 km-KH:
   linux:
@@ -331,13 +332,13 @@ bo-CN:
     KC_C: {base: "TIBETAN_0F40", shift: "TIBETAN_0F69", caps: "TIBETAN_0F40", altgr: "TIBT_DC_0F90"}
     KC_D: {base: "TIBETAN_0F51", shift: "TIBETAN_0F4C", caps: "TIBETAN_0F51", altgr: "TIBT_DC_0FA1"}
     KC_E: {base: "TIBT_DC_0F7A", shift: "TIBETAN_0F17", caps: "TIBT_DC_0F7A", altgr: "TIBT_DC_0F7B"}
-    KC_F: {base: "TIBETAN_0F56", shift: "TIBT_DC_0F3E", caps: "TIBETAN_0F56", altgr: "TIBT_DC_0FA6"}
-    KC_G: {base: "TIBETAN_0F44", shift: "TIBT_DC_0F3F", caps: "TIBETAN_0F44", altgr: "TIBT_DC_0F94"}
+    KC_F: {base: "TIBETAN_0F56", shift: 'U"\b\b\b" TIBT_DC_0F3E', caps: "TIBETAN_0F56", altgr: "TIBT_DC_0FA6"}
+    KC_G: {base: "TIBETAN_0F44", shift: 'U"\b\b" TIBT_DC_0F3F', caps: "TIBETAN_0F44", altgr: "TIBT_DC_0F94"}
     KC_H: {base: "TIBETAN_0F58", shift: "TIBETAN_0FCF", caps: "TIBETAN_0F58", altgr: "TIBT_DC_0FA8"}
     KC_I: {base: "TIBT_DC_0F72", shift: "TIBT_DC_0F19", caps: "TIBT_DC_0F72", altgr: "TIBT_DC_0F80"}
-    KC_J: {base: "TIBETAN_0F0B", shift: "TIBETAN_0F02", caps: "TIBETAN_0F0B", altgr: "TIBT_DC_0F84"}
-    KC_K: {base: "TIBETAN_0F42", shift: "TIBETAN_0F03", caps: "TIBETAN_0F42", altgr: "TIBT_DC_0F92"}
-    KC_L: {base: "TIBETAN_0F63", shift: "TIBETAN_0F06", caps: "TIBETAN_0F63", altgr: "TIBT_DC_0FB3"}
+    KC_J: {base: "TIBETAN_0F0B", shift: 'U"\b\b\b\b\b\b" TIBETAN_0F02', caps: "TIBETAN_0F0B", altgr: "TIBT_DC_0F84"}
+    KC_K: {base: "TIBETAN_0F42", shift: 'U"\b\b\b\b" TIBETAN_0F03', caps: "TIBETAN_0F42", altgr: "TIBT_DC_0F92"}
+    KC_L: {base: "TIBETAN_0F63", shift: 'U"\b\b" TIBETAN_0F06', caps: "TIBETAN_0F63", altgr: "TIBT_DC_0FB3"}
     # M types no character on Linux: it is the subjoin key (ISO_Level3_Latch), which
     # makes the next consonant a subjoined one. Its legend is the halanta on the
     # dotted circle, the mark of a stacked consonant (set by hand, 2026-12-18; an

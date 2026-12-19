@@ -98,6 +98,10 @@ const uint32_t* get_led_matrix_text(uint8_t rgb_mode) {
             return U"PixFlow";
         case RGB_MATRIX_PIXEL_RAIN:
             return U"PixRain";
+#ifdef RGB_MATRIX_CUSTOM_KB
+        case RGB_MATRIX_CUSTOM_FIREPLACE:   // rgb_matrix_kb.inc
+            return U"Fireplace";
+#endif
         default:
             return U"Unknown";
     }

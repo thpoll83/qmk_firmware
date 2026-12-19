@@ -152,6 +152,7 @@ OS_DETECTION_ENABLE = yes
 POLY_SRC := keys_com/poly_keymap.c keys_com/latin_picker.c keys_com/render_key.c keys_com/tutorial_board.c keys_com/housekeeping.c keys_com/rgb.c keys_com/tap_hold.c keys_com/custom_keys.c keys_com/record.c keys_com/power.c keys_com/key_render_helpers.c keys_com/display_sync.c keys_com/board_init.c keys_com/layer_names.c lib/system/boot_diag.c lib/split_link/side.c lib/system/state.c lib/system/state_store.c lib/split_link/split_sync.c lib/fw_update/split_fw_up.c lib/fw_update/fw_apply.c lib/display/multicore_exec.c lib/hid/hid_com.c lib/fw_update/hid_fw_up.c lib/hid/hid_fontpack.c lib/display/fill_overlay.c lib/system/poly_util.c keys_com/matrix_helper.c lib/split_link/bridge_helper.c lib/display/oled_helper.c keys_com/keycode_helper.c keys_com/mru.c keys_com/lang_layer.c features/anim/startup_anim.c features/anim/tutorial.c features/anim/focus_ring.c features/anim/key_attention.c features/anim/menu_cascade.c features/anim/lang_sparkle.c features/anim/screen_fx.c base/screen_fx_plan.c features/anim/tutorial_rgb.c base/tutorial_plan.c features/anim/demo_mode.c base/demo_plan.c features/modes/mines_mode.c base/mines_plan.c features/modes/ai_mode.c base/ai_events.c base/attn_guide.c base/idle_poem_plan.c features/emoji/emoji_layer.c features/hints/os_hints.c base/fw_up_verdict.c keys_com/poly_macro.c keys_com/poly_macro_record.c base/macro_decode.c base/macro_record.c lib/peripherals/ltr559_policy.c base/legend_plan.c base/ime_key_plan.c base/ime_held_slots.c base/font_lookup.c lib/drivers/crash_record.c base/hand_stamp.c lib/drivers/hw_uid.c base/core1_suspend.c base/fw_stage.c base/prc_record.c base/icon_lib.c base/emoji_dict.c lib/split_link/slave_data.c base/idle_style.c
 SRC += $(POLY_SRC)
 
+
 # features/emoji/emoji_layer.c is listed here, not in a keymap's rules.mk: the keyboard-level
 # keys_com/poly_keymap.c / lib/split_link/split_sync.c call into it (emj_*), and they also include keys_com/layers.h.
 # Both used to live under <variant>/keymaps/default/ — layers.h resolved only through
@@ -352,6 +353,18 @@ ifneq ($(strip $(POLYKYBD_DOOM)):$(filter yes,$(strip $(POLYKYBD_DOOM_PACK))), y
     # The legends read the synced settings; the monolith, without MIDI, draws the
     # keycodes as plain QMK names would (nothing), and saves the buffer.
     SRC += features/modes/midi_legend.c
+endif
+
+# Our own RGB matrix effects (rgb_matrix_kb.inc): FIREPLACE, a low fire on the thumb row
+# (model base/fire_plan.c). Keyboard custom effects sit after every built-in effect in
+# the enum, so no built-in effect index moves. ON for every flavour except the DOOM
+# monolith, like MIDI above: with gcc 15.2 its 141 B of RAM per half pushed the monolith
+# 256 B past the RAM bank ("cannot move location counter backwards", qmk_firmware#521).
+# `no` first on every path, as for MIDI_ENABLE.
+RGB_MATRIX_CUSTOM_KB = no
+ifneq ($(strip $(POLYKYBD_DOOM)):$(filter yes,$(strip $(POLYKYBD_DOOM_PACK))), yes:)
+    RGB_MATRIX_CUSTOM_KB = yes
+    SRC += base/fire_plan.c
 endif
 ifeq ($(strip $(POLYKYBD_DOOM)), yes)
     OPT_DEFS += -DPOLYKYBD_DOOM

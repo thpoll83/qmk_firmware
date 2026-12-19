@@ -88,6 +88,7 @@ Suites (run with `make test:<suite>` from the repo root):
 - `polykybd_keymap_relay`: the host answer after a keymap write was relayed to the
   slave, and the resend cursor (`keymap_relay.h`).
 - `polykybd_mines_plan`: the mine sweeper rules (`mines_plan.c`).
+- `polykybd_fire_plan`: the Fireplace RGB effect's heat model: a low fire on the thumb row, the row mapping of both variants and the colour ramp (`fire_plan.c`).
 - `polykybd_ai_events`: the AI mode event ring, key mapping and op 1 / cmd 46 checks
   (`ai_events.c`).
 - `polykybd_attn_guide`: the cmd 47 op 2 parse and step selection (`attn_guide.c`).

@@ -347,6 +347,30 @@ TEST_F(FontBboxTest, SmallLatchesForTheRestOfTheRun) {
 }
 
 // ---------------------------------------------------------------------------
+// HINT_3Q (\x1B): 3/4 extents and offsets with FLOOR rounding, 3/4 (round-up)
+// advance, as kdisp_write_gfx_char_3q draws them. SMALL takes priority.
+
+TEST_F(FontBboxTest, ThreeQuarterScalesExtentsOffsetsAndAdvance) {
+    // 'a' (6x10 at xo 1, yo -10): gx = floor(3/4) = 0, gw = 5*3/4 + 1 = 4,
+    // gy = floor(-30/4) = -8, gh = 9*3/4 + 1 = 7.
+    EXPECT_EQ(measure({0x1B, 'a'}), (Box{0, 3, -8, -2}));
+    // advance (8*3 + 3)/4 = 6: the second 'a' spans x 6..9.
+    EXPECT_EQ(measure({0x1B, 'a', 'a'}), (Box{0, 9, -8, -2}));
+}
+
+TEST_F(FontBboxTest, SmallTakesPriorityOverThreeQuarter) {
+    // the preview keeps its half size; only the held view (no \x10) is 3/4
+    EXPECT_EQ(measure({0x10, 0x1B, 'a'}), measure({0x10, 'a'}));
+    EXPECT_EQ(measure({0x1B, 0x10, 'a'}), measure({0x10, 'a'}));
+}
+
+TEST_F(FontBboxTest, ThreeQuarterSkipsAMissingGlyphAndBaseEndsIt) {
+    EXPECT_EQ(measure({0x1B, 0x4000}), (Box{0, 0, 0, 0}));
+    // \x17 BASE returns to full size for the rest of the run
+    EXPECT_EQ(measure({0x1B, 0x17, 'a'}), measure({'a'}));
+}
+
+// ---------------------------------------------------------------------------
 // HINT_MID (\x16): per-glyph face switch with per-glyph baseline reference.
 
 TEST_F(FontBboxTest, MidMeasuresFromTheMidFaceWithItsOwnBaseline) {

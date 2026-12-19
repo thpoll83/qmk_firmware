@@ -42,6 +42,18 @@ static inline int16_t glyph_half_floor(int16_t v) {
     return (int16_t)((v >= 0) ? (v / 2) : -((int16_t)(((-v) + 1) / 2)));
 }
 
+// Floor of v * 3/4, for HINT_3Q (\x1B): the same rounding rule as glyph_half_floor,
+// so a negative offset (above the baseline) rounds away from zero.
+static inline int16_t glyph_3q_floor(int16_t v) {
+    const int16_t t = (int16_t)(v * 3);
+    return (int16_t)((t >= 0) ? (t / 4) : -((int16_t)(((-t) + 3) / 4)));
+}
+
+// The size of a w-pixel run at 3/4 scale: source pixel s lands on floor(3s/4).
+static inline int16_t glyph_3q_extent(int16_t w) {
+    return (w > 0) ? (int16_t)(((w - 1) * 3) / 4 + 1) : 0;
+}
+
 // Locate the glyph for codepoint `ch` in a font set, scanning front-to-back and
 // skipping empty (0x0) gap glyphs, exactly like the renderer's own lookup.
 // Returns NULL when no font actually covers `ch` (no '!' fallback) — callers use

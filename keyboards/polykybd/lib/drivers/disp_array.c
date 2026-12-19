@@ -754,6 +754,35 @@ static int8_t kdisp_write_gfx_char_half(const GFXfont *const *fonts, uint8_t num
     return (int8_t)((pgm_read_byte(&glyph->xAdvance) + 1) / 2);
 }
 
+// HINT_3Q (\x1B): a glyph at 3/4 scale. Each lit source pixel (sx, sy) is plotted at
+// (floor(3*sx/4), floor(3*sy/4)), so neighbouring pixels merge (OR) and a stroke is
+// never lost. Offsets and the advance scale the same way as the half writer's.
+// Used for a legend too tall for the 40 px keycap (the held AltGr legend of a few
+// Tibetan stacks is 41-54 px); kdisp_gfx_text_bbox mirrors it.
+static int8_t kdisp_write_gfx_char_3q(const GFXfont *const *fonts, uint8_t num_fonts, int8_t x, int8_t y, uint32_t ch) {
+    const GFXfont  *font  = NULL;
+    const GFXglyph *glyph = kdisp_gfx_glyph_font(fonts, num_fonts, ch, &font);
+    if (glyph == NULL || font == NULL) return 0;
+    const uint8_t *bitmap = pgm_read_bitmap_ptr(font);
+    const uint16_t bo = glyph_bitmap_offset(glyph);
+    const int16_t  w  = glyph_width(glyph);
+    const int16_t  h  = glyph_height(glyph);
+    const int16_t  xo = (int16_t)(int8_t)pgm_read_byte(&glyph->xOffset);
+    const int16_t  yo = (int16_t)(int8_t)pgm_read_byte(&glyph->yOffset);
+    const int16_t  yadj = (int16_t)pgm_read_byte(&font->yAdvance) - (int16_t)pgm_read_byte(&fonts[0]->yAdvance);
+    const int16_t  gx0 = (int16_t)(x + glyph_3q_floor(xo));
+    const int16_t  gy0 = (int16_t)(y + glyph_3q_floor((int16_t)(yadj + yo)));
+    const uint8_t  cb = glyph_col_bytes((uint8_t)h);
+    for (int16_t sx = 0; sx < w; ++sx) {
+        for (int16_t sy = 0; sy < h; ++sy) {
+            if (pgm_read_byte(&bitmap[bo + (uint16_t)sx * cb + (sy >> 3)]) & (1u << (sy & 7))) {
+                kdisp_plot_ink(gx0 + (sx * 3) / 4, gy0 + (sy * 3) / 4);
+            }
+        }
+    }
+    return (int8_t)((pgm_read_byte(&glyph->xAdvance) * 3 + 3) / 4);
+}
+
 void kdisp_write_gfx_text(const GFXfont *const *fonts, uint8_t num_fonts, int8_t x, int8_t y, const uint32_t *text) {
     kdisp_write_gfx_text_cy(fonts, num_fonts, x, y, text, 0);
 }
@@ -786,6 +815,10 @@ static void gfx_text_run(const GFXfont *const *fonts, uint8_t num_fonts, int8_t 
     // HINT_MID (\x16) latches the same way, and the two compose: \x10 after \x16
     // half-scales the 19px face (~7px caps), which is smaller than either alone.
     bool   mid      = false;
+    // HINT_3Q (\x1B) latches like SMALL: every FOLLOWING glyph at 3/4 scale. SMALL
+    // takes priority, so a cell drawn as a half-size preview (\x10 first) stays
+    // half; with the \x10 dropped (the held view, skip_preview_prefix) it is 3/4.
+    bool   three_q  = false;
     // HINT_ERASE (\x14) latches likewise. ⚠️ s_gfx_erase is a STATIC plotter mode —
     // leaving it on blanks every keycap drawn after this one in the same pass — so
     // the previous value is restored at the single exit below, not hardcoded false:
@@ -843,6 +876,9 @@ static void gfx_text_run(const GFXfont *const *fonts, uint8_t num_fonts, int8_t 
                 break;
             case U'\x10':   // SMALL: draw every FOLLOWING glyph half-scale, advancing half
                 small = true;
+                break;
+            case U'\x1B':   // 3Q: draw every FOLLOWING glyph at 3/4 scale (unless SMALL)
+                three_q = true;
                 break;
             case U'\x0F':   // HALF: draw the next codepoint half-scale (2x2-OR) at the cursor, no advance
                 if (text[1]) { kdisp_draw_glyph_half_at(fonts, num_fonts, x_cursor, y_cursor, text[1]); text++; }
@@ -914,8 +950,9 @@ static void gfx_text_run(const GFXfont *const *fonts, uint8_t num_fonts, int8_t 
                             //   rather than returning to the base one, so a small LABEL over
                             //   a bigger VALUE could not be written at all -- the second line
                             //   always came out smaller than the first.
-                small = false;
-                mid   = false;
+                small   = false;
+                mid     = false;
+                three_q = false;
                 break;
             default: {
                 // In a MID run, fall back to the caller's pool for anything the mid
@@ -925,9 +962,9 @@ static void gfx_text_run(const GFXfont *const *fonts, uint8_t num_fonts, int8_t 
                 const bool            use_mid = mid && kdisp_gfx_glyph(s_mid_font, 1, *text) != NULL;
                 const GFXfont *const *f = use_mid ? s_mid_font : fonts;
                 const uint8_t         n = use_mid ? 1u : num_fonts;
-                x_cursor += small
-                    ? kdisp_write_gfx_char_half(f, n, x_cursor, y_cursor, *text)
-                    : kdisp_write_gfx_char(f, n, x_cursor, y_cursor, *text, cy_radius);
+                x_cursor += small   ? kdisp_write_gfx_char_half(f, n, x_cursor, y_cursor, *text)
+                          : three_q ? kdisp_write_gfx_char_3q(f, n, x_cursor, y_cursor, *text)
+                          :           kdisp_write_gfx_char(f, n, x_cursor, y_cursor, *text, cy_radius);
                 break;
             }
         }

@@ -8,6 +8,9 @@ Rules, checked by `check()` when cog regenerates lib/hid/hid_com.c:
 - The sets are numbered 1, 2, 3, ... and each adds at least one code.
 - Set N is the codes of sets 1..N concatenated; nothing is edited or reordered.
 - The concatenation of all sets is exactly the key_lut column order.
+- Each set pins "count" and "crc32" of its codes (sets 1..N). They are written once, when
+  the set is added, so an edit to a published set fails here instead of changing what
+  its version means.
 """
 import json
 import os
@@ -18,9 +21,14 @@ PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "lang_sets.json"
 
 def load(path=PATH):
     """[(version, [code, ...]), ...] as stored, each list holding only that set's additions."""
+    return [(v, add) for v, add, _count, _crc in load_pinned(path)]
+
+
+def load_pinned(path=PATH):
+    """[(version, [code, ...], pinned count, pinned crc32), ...] as stored."""
     with open(path, encoding="utf-8") as fh:
         data = json.load(fh)
-    return [(s["version"], list(s["add"])) for s in data["sets"]]
+    return [(s["version"], list(s["add"]), s.get("count"), s.get("crc32")) for s in data["sets"]]
 
 
 def codes_of(sets, version):
@@ -54,6 +62,13 @@ def check(languages, path=PATH):
                 raise ValueError(f"lang_sets.json: {code!r} in set {v} is not a 4-character code")
     if not sets:
         raise ValueError("lang_sets.json has no set")
+    for v, _add, count, pinned in load_pinned(path):
+        codes = codes_of(sets, v)
+        if count != len(codes) or not isinstance(pinned, str) or int(pinned, 16) != crc32(codes):
+            raise ValueError(
+                f"lang_sets.json: set {v} no longer matches its pinned count and crc32 "
+                f"({count}, {pinned}; now {len(codes)}, 0x{crc32(codes):08x}). A published set "
+                "never changes: add new languages in a new set.")
     version = sets[-1][0]
     known = codes_of(sets, version)
     if len(set(known)) != len(known):
@@ -70,6 +85,7 @@ def check(languages, path=PATH):
         new = ", ".join(languages[len(known):])
         raise ValueError(
             f"lang_sets.json: the firmware has languages that no set lists ({new}). "
-            f"Add set {version + 1} with them to lang/lang_sets.json, and copy the file to "
-            "PolyKybdHost/polyhost/res/lang_sets.json.")
+            f"Add set {version + 1} with them to lang/lang_sets.json, pinned to "
+            f"\"count\": {len(languages)}, \"crc32\": \"0x{crc32(languages):08x}\", and copy the "
+            "file to PolyKybdHost/polyhost/res/lang_sets.json.")
     return version, crc32(known)

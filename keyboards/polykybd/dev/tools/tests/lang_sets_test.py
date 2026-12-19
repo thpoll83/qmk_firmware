@@ -24,16 +24,23 @@ sys.path.insert(0, str(PK / "lang"))
 import lang_sets  # noqa: E402
 
 
-def _write(sets):
+def _write(sets, pins=None):
+    """`pins` maps a version to (count, crc32 text); by default each set is pinned to
+    what it holds, as when it was added."""
     fd, path = tempfile.mkstemp(suffix=".json")
+    out, codes = [], []
+    for v, add in sets:
+        codes = codes + list(add)
+        count, crc = (pins or {}).get(v, (len(codes), f"0x{zlib.crc32(''.join(codes).encode()):08x}"))
+        out.append({"version": v, "count": count, "crc32": crc, "add": add})
     with os.fdopen(fd, "w", encoding="utf-8") as fh:
-        json.dump({"sets": [{"version": v, "add": add} for v, add in sets]}, fh)
+        json.dump({"sets": out}, fh)
     return path
 
 
 class RulesTest(unittest.TestCase):
-    def check(self, sets, languages):
-        path = _write(sets)
+    def check(self, sets, languages, pins=None):
+        path = _write(sets, pins)
         try:
             return lang_sets.check(languages, path)
         finally:
@@ -43,6 +50,17 @@ class RulesTest(unittest.TestCase):
         ver, crc = self.check([(1, ["enUS", "deDE"]), (2, ["akGH"])], ["enUS", "deDE", "akGH"])
         self.assertEqual(ver, 2)
         self.assertEqual(crc, zlib.crc32(b"enUSdeDEakGH"))
+
+    def test_a_published_set_cannot_grow_with_the_firmware_list(self):
+        # akGH appended to set 1 AND to key_lut: the prefix check passes, the pin does not.
+        set1 = (2, f"0x{zlib.crc32(b'enUSdeDE'):08x}")
+        with self.assertRaisesRegex(ValueError, "set 1 no longer matches its pinned"):
+            self.check([(1, ["enUS", "deDE", "akGH"])], ["enUS", "deDE", "akGH"], pins={1: set1})
+
+    def test_a_published_set_cannot_be_reordered(self):
+        set1 = (2, f"0x{zlib.crc32(b'enUSdeDE'):08x}")
+        with self.assertRaisesRegex(ValueError, "pinned"):
+            self.check([(1, ["deDE", "enUS"])], ["deDE", "enUS"], pins={1: set1})
 
     def test_set_n_is_sets_1_to_n(self):
         sets = [(1, ["enUS", "deDE"]), (2, ["akGH"]), (3, ["eeGH"])]

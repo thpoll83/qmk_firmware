@@ -3,11 +3,14 @@
   "Append-only. Each set adds the languages it introduces, in the order of the",
   "key_lut columns. Set N is every set up to N, concatenated. Never edit or",
   "reorder an existing set: a host that knows set N uses its list without",
-  "asking the keyboard. Copied byte-identical to PolyKybdHost/polyhost/res/."
+  "asking the keyboard. Copied byte-identical to PolyKybdHost/polyhost/res/.",
+  "Each set pins the count and CRC32 of all its codes (sets 1..N); never change them."
  ],
  "sets": [
   {
    "version": 1,
+   "count": 203,
+   "crc32": "0x8b053a22",
    "add": [
     "enUS",
     "deDE",

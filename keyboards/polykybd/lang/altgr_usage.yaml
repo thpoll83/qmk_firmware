@@ -11,7 +11,8 @@
 # A layout that is not listed here gets the generator's default: "no" when
 # Shift+AltGr has only symbols and letters of other languages, "rarely" when it has
 # only capitals of base-layer letters. A layout whose Shift+AltGr has letters of the
-# language must be listed: the generator stops otherwise.
+# language, or whose language has no CLDR alphabet, must be listed: the generator
+# stops otherwise.
 # Keys: windows, linux, macos, or all. Quote "no": YAML reads a bare no as false.
 
 fr-FR: {all: [rarely, "Capital Æ and Œ appear only in all-caps text (ŒUVRE); lower-case œ is on another layer."]}
@@ -70,8 +71,18 @@ de-AT: {all: [rarely, "Capital ẞ is used only in all-caps text (STRAẞE)."]}
 it-IT: {all: [rarely, "Capital Ù and Ò are rare; È is typed with a dead key."]}
 el-GR: {all: ["no", "ϴ and the archaic letters (Ϛ Ϙ Ϡ) are not used in modern Greek."]}
 
+sm-WS: {all: ["no", "Only symbols and letters of other languages; the layout is US English."]}
+fj-FJ: {all: ["no", "Only symbols and letters of other languages; the layout is US English."]}
+tl-PH: {all: ["no", "Only symbols and letters of other languages; Ñ is typed with the dead key."]}
+ty-PF: {all: ["no", "Only symbols and letters of other languages; the layout is French."]}
+ay-BO: {all: ["no", "Only symbols and letters of other languages; the layout is Latin American Spanish."]}
+nh-MX: {all: ["no", "Only symbols and letters of other languages; the layout is Latin American Spanish."]}
+nv-US: {all: ["no", "Only symbols and Ñ; the Navajo letters are on other layers."]}
+cr-CA: {all: ["no", "Only symbols and letters of other languages; Cree is typed with a syllabics layout."]}
 gn-PY:
   windows: [sometimes, "Capital nasal vowels Ã Ẽ Ĩ Õ Ũ Ỹ start some names and sentences."]
+  all: ["no", "Only symbols and letters of other languages; the layout is Latin American Spanish."]
 iu-CA:
   windows: [sometimes, "Long-vowel syllables with a dot (ᐲ ᒌ) and Nunavik syllables; some words need one."]
   macos: [sometimes, "Long-vowel syllables with a dot (ᐲ ᒌ) and Nunavik syllables; some words need one."]
+  all: ["no", "Only symbols."]

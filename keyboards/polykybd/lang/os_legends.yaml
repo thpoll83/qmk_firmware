@@ -436,3 +436,13 @@ se-FI:
     KC_LBRC: {altgr: ""}
     KC_RBRC: {altgr: ""}
     KC_GRAVE: {base: "|", shift: "§", caps: "|", altgr: "`"}
+
+en-IN:
+  # The column's AltGr Ā on A and ˍ on - are the Windows layout's. xkb in(eng) has no
+  # AltGr characters there; Apple ABC-India types ¯ (dead key) and –.
+  linux:
+    KC_A: {altgr: ""}
+    KC_MINUS: {altgr: ""}
+  macos:
+    KC_A: {altgr: 'U"\xaf"'}
+    KC_MINUS: {altgr: 'U"\x2013"'}

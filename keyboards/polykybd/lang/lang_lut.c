@@ -14744,6 +14744,10 @@ static const os_legend_t os_legends[] = {
     {LANG_YONG, OS_LEGEND_MACOS, 44, VAR_SMALL, GRAVE_ACCENT},  /* KC_RBRC */
     {LANG_YONG, OS_LEGEND_MACOS, 44, VAR_SHIFT, NULL},  /* KC_RBRC */
     {LANG_YONG, OS_LEGEND_MACOS, 44, VAR_CAPS, U"]"},  /* KC_RBRC */
+    {LANG_ENIN, OS_LEGEND_LINUX, 0, VAR_ALTGR, NULL},  /* KC_A */
+    {LANG_ENIN, OS_LEGEND_MACOS, 0, VAR_ALTGR, U"\xaf"},  /* KC_A */
+    {LANG_ENIN, OS_LEGEND_LINUX, 41, VAR_ALTGR, NULL},  /* KC_MINUS */
+    {LANG_ENIN, OS_LEGEND_MACOS, 41, VAR_ALTGR, U"\x2013"},  /* KC_MINUS */
     {LANG_HANG, OS_LEGEND_LINUX, 1, VAR_ALTGR, NULL},  /* KC_B */
     {LANG_HANG, OS_LEGEND_LINUX, 3, VAR_ALTGR, NULL},  /* KC_D */
     {LANG_HANG, OS_LEGEND_LINUX, 10, VAR_ALTGR, NULL},  /* KC_K */
@@ -15685,11 +15689,11 @@ static const uint16_t os_legend_start[NUM_LANG + 1] = {
     34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34,
     34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34,
     34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34,
-    34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34,
-    34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34,
-    34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 54, 90, 90, 90, 90, 90,
-    90, 90, 90, 90, 90, 95, 95, 95, 95, 101, 101, 103, 112, 121, 138, 315,
-    483, 571, 703, 899, 911, 943, 943, 943, 943, 951, 958, 965,
+    34, 34, 34, 38, 38, 38, 38, 38, 38, 38, 38, 38, 38, 38, 38, 38,
+    38, 38, 38, 38, 38, 38, 38, 38, 38, 38, 38, 38, 38, 38, 38, 38,
+    38, 38, 38, 38, 38, 38, 38, 38, 38, 38, 58, 94, 94, 94, 94, 94,
+    94, 94, 94, 94, 94, 99, 99, 99, 99, 105, 105, 107, 116, 125, 142, 319,
+    487, 575, 707, 903, 915, 947, 947, 947, 947, 955, 962, 969,
 };
 //[[[end]]]
 

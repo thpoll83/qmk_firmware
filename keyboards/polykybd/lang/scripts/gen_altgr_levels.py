@@ -440,16 +440,17 @@ def load_usage(path):
     return data
 
 
-def usage(table, tag, os_name, need, caps):
+def usage(table, tag, os_name, need, caps, unrated=False):
     """The everyday-use answer [level, sentence] for one layout on one OS. An
     `all` answer is about the language's letters, so it applies only where
-    Shift+AltGr types some (need, or caps: a capital or a dead-key letter)."""
+    Shift+AltGr types some (need, or caps: a capital or a dead-key letter), or
+    where CLDR has no alphabet to tell (unrated). Both need a person's answer."""
     per_os = table.get(tag, {})
     if os_name in per_os:
         return per_os[os_name]
-    if "all" in per_os and (need or caps):
+    if "all" in per_os and (need or caps or unrated):
         return per_os["all"]
-    if need:
+    if need or unrated:
         return None              # main() stops: a person must judge these letters
     if caps:
         return ["rarely", "Only capitals of base-layer letters, or letters a dead key also types."]
@@ -532,6 +533,10 @@ def main():
         if not per_os:
             continue
         alphabet = exemplars(a.exemplars, tag)
+        if alphabet is UNAVAILABLE:
+            # no rating can be derived; writing one would turn "unknown" into "no"
+            sys.exit(f"{tag}: the CLDR alphabet could not be downloaded; run again "
+                     "(nothing was written)")
         lines.append("")
         lines.append(f"{tag}:")
         for os_name in ("windows", "linux", "macos"):
@@ -540,11 +545,11 @@ def main():
             src, keys, lay = per_os[os_name]
             lines.append(f"  {os_name}:  # {src}")
             text, need, caps = note(tag, os_name, lay, keys, alphabet)
-            use = usage(table, tag, os_name, need, caps)
+            use = usage(table, tag, os_name, need, caps, unrated=alphabet is None)
             if use is None:
                 missing.append(f"{tag} {os_name}")
                 use = ["rarely", "NOT JUDGED"]
-            lines.append(f"    usage: {use[0]}")
+            lines.append(f"    usage: {q(use[0])}")
             lines.append(f"    note: {q('Everyday use: ' + use[0] + '. ' + use[1] + ' ' + text)}")
             for kc, v in keys.items():
                 lines.append(f"    {kc}: {{altgr: {q(v['altgr'])}, shift_altgr: {q(v['shift_altgr'])}}}")

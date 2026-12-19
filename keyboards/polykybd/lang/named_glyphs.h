@@ -3065,6 +3065,10 @@
 #define HINT_SMALL       U"\x10"      // draw the REST of the string half-scale (text, advances)
 #define HINT_HELD        U"\x19"      // first in a Shift/AltGr LUT cell: no preview at rest, the
                                     //   legend only while the modifier is held (render_key.c)
+#define HINT_3Q          U"\x1B"      // draw the REST of the string at 3/4 scale (text, advances).
+                                    //   SMALL takes priority: put it right before the glyph,
+                                    //   after any \x10 and its nudges, so the held view (which
+                                    //   drops the \x10) draws 3/4 and the preview stays half.
 #define HINT_TOP         U"\x1A"      // first in a LUT cell, or right after HINT_HELD: a legend too
                                     //   tall for the keycap keeps its top and clips at the bottom
                                     //   (legend_plan_clamp_keep_top); without it the top clips

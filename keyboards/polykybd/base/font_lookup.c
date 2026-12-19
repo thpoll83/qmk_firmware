@@ -103,6 +103,7 @@ static void bbox_walk(const GFXfont *const *fonts, uint8_t num_fonts,
     // only for the glyphs the mid face supplied. Using one base for the whole run
     // would report every fallback glyph shifted by the difference between the faces.
     bool mid   = false;
+    bool tq    = false;   // HINT_3Q, as in disp_array.c (SMALL takes priority)
     while (*text != 0) {
         switch (*text) {
             case U'\x05':                     y += 2; break; // down 2px
@@ -132,12 +133,14 @@ static void bbox_walk(const GFXfont *const *fonts, uint8_t num_fonts,
             //      falls into `default:`, matches no font and is substituted with '!',
             //      so a legend carrying one MOVE measured three bogus glyphs.
             case U'\x10':                    small = true; break;   // SMALL: rest of the run is half-scale
+            case U'\x1B':                    tq = true; break;      // 3Q: rest of the run is 3/4 scale
             case U'\x16':                                            // MID: rest of the run is the 19px UI face
                 mid = true;                                          //   (per glyph — see the fallback below)
                 break;
-            case U'\x17':                                            // BASE: undo SMALL/MID for the rest
-                small = false;                                       //   of the run (see disp_array.c)
+            case U'\x17':                                            // BASE: undo SMALL/MID/3Q for the
+                small = false;                                       //   rest of the run (see disp_array.c)
                 mid   = false;
+                tq    = false;
                 break;
             case U'\x0F':                                            // HALF / THIN composite a glyph at the
             case U'\x11':                                            //   cursor and do not advance
@@ -256,7 +259,7 @@ static void bbox_walk(const GFXfont *const *fonts, uint8_t num_fonts,
                     // in a SMALL run therefore invented both ink and an advance the draw
                     // never spends, shifting every following glyph. Skip the codepoint
                     // instead, exactly as the half writer does.
-                    if (small) break;
+                    if (small || tq) break;   // the 3/4 writer, like the half one, skips it
                     // ⚠️ '!' from the font that CARRIES it, never pool[0] blindly.
                     // g_all_fonts[0] is IconsFont at U+100000, so '!' - first underflowed
                     // into a wild glyph pointer and the next read HardFaulted: any legend
@@ -274,9 +277,11 @@ static void bbox_walk(const GFXfont *const *fonts, uint8_t num_fonts,
                     // In a SMALL run mirror kdisp_write_gfx_char_half instead of
                     // kdisp_write_gfx_char — halved extents and offsets with the same
                     // floor rounding — so the measured box still matches the pixels.
-                    int16_t gx = small ? glyph_half_floor((int16_t)xo) : (int16_t)xo;
-                    int16_t gw = small ? (int16_t)((w + 1) / 2) : (int16_t)w;
-                    int16_t gh = small ? (int16_t)((h + 1) / 2) : (int16_t)h;
+                    // A 3Q run mirrors kdisp_write_gfx_char_3q the same way.
+                    const bool q = tq && !small;
+                    int16_t gx = small ? glyph_half_floor((int16_t)xo) : q ? glyph_3q_floor((int16_t)xo) : (int16_t)xo;
+                    int16_t gw = small ? (int16_t)((w + 1) / 2) : q ? glyph_3q_extent((int16_t)w) : (int16_t)w;
+                    int16_t gh = small ? (int16_t)((h + 1) / 2) : q ? glyph_3q_extent((int16_t)h) : (int16_t)h;
                     int16_t l = x + gx, r = x + gx + gw - 1;
                     if (l < xmn) xmn = l;
                     if (r > xmx) xmx = r;
@@ -285,14 +290,16 @@ static void bbox_walk(const GFXfont *const *fonts, uint8_t num_fonts,
                     // matches the rasterised pixels.
                     int16_t yadj = (int16_t)pgm_read_byte(&f->yAdvance) -
                                    (use_mid ? (int16_t)pgm_read_byte(&mid_font[0]->yAdvance) : base_yadv);
-                    int16_t gy = small ? glyph_half_floor((int16_t)(yadj + yo)) : (int16_t)(yadj + yo);
+                    int16_t gy = small ? glyph_half_floor((int16_t)(yadj + yo))
+                               : q     ? glyph_3q_floor((int16_t)(yadj + yo)) : (int16_t)(yadj + yo);
                     int16_t t = y + gy, b = t + gh - 1;
                     if (t < ymn) ymn = t;
                     if (b > ymx) ymx = b;
                 }
                 {
                     int16_t adv = (int16_t)pgm_read_byte(&g->xAdvance);
-                    x += small ? (int16_t)((adv + 1) / 2) : adv;
+                    x += small ? (int16_t)((adv + 1) / 2)
+                       : tq    ? (int16_t)((adv * 3 + 3) / 4) : adv;
                 }
                 break;
             }

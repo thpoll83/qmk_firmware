@@ -123,6 +123,10 @@ that metric hid a real digit collision for a round.
     free unchanged at 2772.** The bboxes were already computed for all three elements,
     so the clamp is a handful of compares per element on data the render path had
     anyway.
+- **The held AltGr view puts a stacked pair side by side.** A cell that stacks the
+  AltGr and Shift+AltGr characters (`\x18` back to the origin, then nudges) does not
+  fit two rows at full size, so `unstack_held()` in `keys_com/render_key.c` drops the
+  `\x18` and its nudges. A cell longer than 23 code points is drawn as stored.
 - **The AltGr hint is drawn at HALF size on the layouts that ask for it, and WHICH
   layouts is DATA — `{letter|num|sym.altgrhalf}`, rows in `lang/lut/key_lut/`.** It is a hint —
   what the key would type under a modifier nobody is holding — so on a script whose

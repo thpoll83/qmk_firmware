@@ -475,6 +475,11 @@ a half-scale `Preset:` over a mid-face `Solid` / `Breath` / `Cycle` / `Rainbw`.
   back to the keycode *text*, which looks exactly like the op not working rather than
   like a missing renderer. See `PolyKybdHost/CLAUDE.md`'s ops ledger.
 
+**`HINT_3Q` (`\x1B`) draws the following text glyphs at 3/4 size** (composite ops keep their own size). It is for AltGr legends
+too tall for the panel even after nudges (bo-CN, dz-BT, he-IL, yi-IL). Like `HINT_SMALL`
+it latches; `HINT_SMALL` takes priority over it and `HINT_BASE` ends it. Put it after the
+nudges, right before the glyph.
+
 ⚠️ **Two constraints decide where a legend element can go, and neither is visible from
 the macro:**
 

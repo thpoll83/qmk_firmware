@@ -1,6 +1,7 @@
 # lib/peripherals/
 
-The PolyKybd policy for the optional LTR-559 light and proximity sensor. The driver
+The PolyKybd policy for the optional LTR-559 light and proximity sensor, and the
+Pimoroni trackball fallback for the Cirque pad (split72). The driver
 itself is the `polykybd/polymod_ltr559` community module
 (`modules/polykybd/polymod_ltr559/`). This folder decides what the readings do: it sets
 the auto brightness from the light level and wakes the displays when something comes
@@ -20,6 +21,11 @@ auto brightness.
   `poly_ltr559_slave_sensor_reply()` fills the slave's `ltr559_sync_t` reply
   (`{avg lux, prox}`). `poly_ltr559_drives_brightness()` is true once the sensor has
   engaged auto brightness.
+
+- `trackball_fallback.c` (split72 only, `POLYKYBD_TRACKBALL_FALLBACK`): when the Cirque
+  init failed, `pointing_device_init_kb()` probes a Pimoroni trackball at 0x0A once and,
+  if it answers, installs its driver. See
+  [`docs/features/trackpad.md`](../../docs/features/trackpad.md).
 
 ## Core concepts
 

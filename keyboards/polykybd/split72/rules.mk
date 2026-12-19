@@ -21,7 +21,13 @@ SRC += status_oled.c lib/display/status_idle.c base/update.c lib/drivers/e2prom.
 WS2812_DRIVER = vendor
 
 POINTING_DEVICE_ENABLE = yes
-POINTING_DEVICE_DRIVER = cirque_pinnacle_i2c #POINTING_DEVICE_DRIVER = pimoroni_trackball
+POINTING_DEVICE_DRIVER = cirque_pinnacle_i2c
+
+# A Pimoroni trackball (I2C 0x0A) works in place of the Cirque pad, in the same image.
+# It is probed once at boot, and only when the Cirque init failed; see
+# lib/peripherals/trackball_fallback.c and keyboards/polykybd/docs/features/trackpad.md.
+SRC += drivers/sensors/pimoroni_trackball.c lib/peripherals/trackball_fallback.c
+OPT_DEFS += -DPOLYKYBD_TRACKBALL_FALLBACK
 
 # The Cirque pad runs in absolute mode with the gesture layer, the community module
 # polymod_cirque_gestures (listed in keyboard.json). Mode, gain and edge tuning are

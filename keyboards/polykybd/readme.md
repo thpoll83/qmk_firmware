@@ -47,7 +47,8 @@ the concepts behind them. Every source includes other sources by their path from
     status-display idle style.
   - [`drivers/`](lib/drivers/): hardware drivers: shift registers, SPI, external EEPROM, firmware
     staging in flash, the crash record, the flash unique ID.
-  - [`peripherals/`](lib/peripherals/): the LTR-559 light sensor policy.
+  - [`peripherals/`](lib/peripherals/): the LTR-559 light sensor policy and the Pimoroni
+    trackball fallback.
   - [`chibios_overrides/`](lib/chibios_overrides/): a patched copy of ChibiOS-Contrib's RP2040 USB driver, used
     through `PLATFORM_MK` in `rules.mk`
     ([`docs/build/upstream-patches.md`](docs/build/upstream-patches.md)).

@@ -111,7 +111,7 @@ class TagTest(unittest.TestCase):
         self.assertEqual(lang_sets.tag_record("de-DE"), b"de\0\0\0\0\0DE")
         self.assertEqual(lang_sets.tag_record("haw-US"), b"haw\0\0\0\0US")
         self.assertEqual(lang_sets.tag_record("sr-Latn-RS"), b"sr\0LatnRS")
-        for bad in ("de", "deDE", "de-de", "DE-DE", "dede-DE", "sr-latn-RS", "de-DEU"):
+        for bad in ("de", "deDE", "de-de", "DE-DE", "dede-DE", "sr-latn-RS", "de-DEU", "de-DE\n", " de-DE"):
             with self.assertRaises(ValueError, msg=bad):
                 lang_sets.tag_record(bad)
 

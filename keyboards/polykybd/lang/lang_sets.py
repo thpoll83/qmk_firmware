@@ -53,13 +53,13 @@ PRIVATE_TAG_LANGS = {
     "nq": "nqo", "kb": "kab", "tp": "tpi", "rr": "rar",
 }
 
-TAG_RE = re.compile(r"^([a-z]{2,3})(?:-([A-Z][a-z]{3}))?-([A-Z]{2})$")
+TAG_RE = re.compile(r"([a-z]{2,3})(?:-([A-Z][a-z]{3}))?-([A-Z]{2})")   # used with fullmatch()
 TAG_BYTES = 9
 
 
 def tag_record(tag):
     """The 9-byte record of a tag: language (3 bytes), script (4), country (2), NUL-padded."""
-    m = TAG_RE.match(tag)
+    m = TAG_RE.fullmatch(tag)
     if not m:
         raise ValueError(f"{tag!r} is not a language tag (xx-YY, xxx-YY, xx-Ssss-YY)")
     lang, script, country = m.group(1), m.group(2) or "", m.group(3)
@@ -144,7 +144,7 @@ def check(languages, path=PATH):
             raise ValueError(f"lang_sets.json: set {v} has {len(add)} codes and {len(tags)} tags")
         for code, tag in zip(add, tags):
             tag_record(tag)
-            m = TAG_RE.match(tag)
+            m = TAG_RE.fullmatch(tag)
             if m.group(3) != code[2:]:
                 raise ValueError(f"lang_sets.json: tag {tag} of {code} names another country")
             if m.group(1) != PRIVATE_TAG_LANGS.get(code[:2], code[:2]):

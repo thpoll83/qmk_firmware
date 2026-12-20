@@ -172,6 +172,16 @@ TEST(UserLangRebase, ASlotMovesWithTheBuiltInCount) {
     EXPECT_EQ(ulang_rebase(223, 223, 223), 223);   // same build: unchanged
 }
 
+TEST(UserLangRebase, RunningItTwiceChangesNothing) {
+    // A power cut after the moved numbers are written but before the new base is:
+    // the next boot moves the already-moved numbers again.
+    for (unsigned v = 0; v < 0xFF; v++) {
+        const uint8_t once = ulang_rebase((uint8_t)v, 203, 223);
+        if (once == 0xFF) continue;
+        EXPECT_EQ(ulang_rebase(once, 203, 223), once) << "stored " << v;
+    }
+}
+
 TEST(UserLangRebase, ABuiltInKeepsItsNumber) {
     EXPECT_EQ(ulang_rebase(0, 203, 223), 0);
     EXPECT_EQ(ulang_rebase(202, 203, 223), 202);

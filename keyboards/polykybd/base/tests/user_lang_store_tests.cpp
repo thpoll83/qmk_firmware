@@ -97,6 +97,23 @@ TEST(UserLangTag, TextIsLanguageDashCountry) {
     for (uint32_t i = 0; i < ULANG_TEXT_WORDS; i++) EXPECT_EQ(t[i], want2[i]);
 }
 
+TEST(UserLangTag, CodePartsSplitAtTheDash) {
+    uint32_t text[ULANG_TEXT_WORDS], part[4];
+    ulang_tag_text(text, tag("haw", "", "US").data());
+    ulang_code_part(text, 0, part);
+    EXPECT_EQ(std::u32string(reinterpret_cast<char32_t *>(part)), U"haw");
+    ulang_code_part(text, 1, part);
+    EXPECT_EQ(std::u32string(reinterpret_cast<char32_t *>(part)), U"US");
+    const uint32_t de[] = {'d', 'e', '-', 'D', 'E', 0};   // a built-in's "xx-YY"
+    ulang_code_part(de, 0, part);
+    EXPECT_EQ(std::u32string(reinterpret_cast<char32_t *>(part)), U"de");
+    ulang_code_part(de, 1, part);
+    EXPECT_EQ(std::u32string(reinterpret_cast<char32_t *>(part)), U"DE");
+    const uint32_t empty[] = {0};                          // an empty slot
+    ulang_code_part(empty, 1, part);
+    EXPECT_EQ(part[0], 0u);
+}
+
 TEST(UserLangCode, FixedCodePerSlot) {
     const char *want[ULANG_SLOTS] = {"qaZZ", "qbZZ", "qcZZ"};
     for (uint8_t s = 0; s < ULANG_SLOTS; s++) {

@@ -35,6 +35,7 @@ extern const GFXfont NotoSans_Regular_Nano_10px7b;
 #include "keys_com/poly_keymap.h"
 #include "features/emoji/emoji_layer.h"
 #include "keys_com/layers.h"
+#include "base/user_lang_store.h"   // ulang_code_part(): "haw-US" over two lines
 
 // Top-row role icons (usb_status_bitmap / link_status_bitmap) are shared with
 // split42 and live in oled_helper.c.
@@ -292,17 +293,16 @@ static void draw_brightness_row(const GFXfont* const* font, int8_t x, int8_t bas
 // "xx-YY" code split over two lines. Each line centres on the column independently,
 // so "ja" over "JP" stays stacked whatever the glyph widths are.
 static void draw_lang_column(const GFXfont* const* font, int8_t x, uint8_t lang) {
-    uint32_t line[3];
+    uint32_t line[4];
     const uint32_t* code = poly_lang_code(lang);
     // Wider than the column, so it cannot centre on it -- pin it to the column origin
     // and let it reach into the gutter.
     kdisp_draw_glyph_half_at(g_all_fonts, g_all_font_count, x, OFF_GLOBE_Y, U'\U0001F310');
     if(code[0] == 0) return;
-    // "xx-YY": codepoints 0,1 over 3,4 -- the line break replaces the separator.
+    // "xx-YY" or a user slot's "haw-US": the language over the country -- the line
+    // break replaces the separator.
     for(uint8_t half = 0; half < 2; ++half) {
-        line[0] = code[half * 3];
-        line[1] = code[half * 3 + 1];
-        line[2] = 0;
+        ulang_code_part(code, half, line);
         int8_t lo = 0, hi = 0;
         kdisp_gfx_text_bounds(font, 1, line, &lo, &hi);
         int8_t nx = (int8_t)(x + (COL_W - (hi - lo + 1)) / 2 - lo + 1);

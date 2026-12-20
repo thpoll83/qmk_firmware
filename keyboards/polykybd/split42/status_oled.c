@@ -34,6 +34,7 @@ extern const GFXfont NotoSans_Regular_Nano_10px7b;
 #include "base/fontpack.h"
 #include "lib/drivers/fw_staging.h"  // fw_staging_active_target/image_size/next_offset, FW_TARGET_*
 #include "keys_com/poly_keymap.h"
+#include "base/user_lang_store.h"   // ulang_code_part(): "haw-US" over two lines
 
 // Role icons (usb_status_bitmap / link_status_bitmap) are shared with split72 and
 // live in oled_helper.c.
@@ -213,9 +214,7 @@ void oled_update_buffer(void) {
         const int gh = pdraw_glyph_half(g_all_fonts, g_all_font_count, (P_W - 20) / 2, 68, 0x1F310 /*🌐*/, buf);
         const uint32_t* code = poly_lang_code(ls->lang);
         for(uint8_t half = 0; half < 2 && code[0]; ++half) {
-            nbuf[0] = code[half * 3];
-            nbuf[1] = code[half * 3 + 1];
-            nbuf[2] = 0;
+            ulang_code_part(code, half, nbuf);   // "haw-US" (a user slot) splits as "haw" / "US"
             pdraw_text_center(tinyFont, 1, 68 + gh + 12 + half * 12, nbuf, buf);
         }
     }

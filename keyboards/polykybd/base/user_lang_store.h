@@ -179,6 +179,19 @@ static inline void ulang_tag_text(uint32_t out[ULANG_TEXT_WORDS], const uint8_t 
     while (n < ULANG_TEXT_WORDS) out[n++] = 0;
 }
 
+// Part `part` of a language code text (0: the language, 1: the country): "de-DE" gives
+// "de" / "DE", "haw-US" "haw" / "US". Up to 3 codepoints and a 0 in `out`. The status
+// OLEDs draw the two parts on two lines.
+static inline void ulang_code_part(const uint32_t *code, uint8_t part, uint32_t out[4]) {
+    uint32_t i = 0, n = 0;
+    if (part) {
+        while (code[i] != 0u && code[i] != '-') i++;
+        if (code[i] == '-') i++;
+    }
+    while (code[i] != 0u && code[i] != '-' && n < 3u) out[n++] = code[i++];
+    out[n] = 0;
+}
+
 // The 4-character code of a slot with a new language on cmd 7, 9 and 27: "qaZZ",
 // "qbZZ", "qcZZ". ISO 639 keeps "qaa".."qtz" for local use, and ISO 3166 keeps "ZZ"
 // (iso_lang_country.py has "qa", "qb", "qc" and "ZZ"). The host shows the slot's tag.

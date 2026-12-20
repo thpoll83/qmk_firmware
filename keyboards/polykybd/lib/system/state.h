@@ -536,12 +536,23 @@ typedef struct _poly_eeconf_t {
     // was the HIGH byte of an old keycode (at most 0x7F), so the marker cannot read
     // as 0xD4 by accident. stamp_tail3_fmt() writes both bytes.
     uint8_t  tail3_fmt;
+    // NUM_LANG of the build that last wrote `lang` and `mru_lang`. The user slots are
+    // numbered after the built-ins (keys_com/user_lang.h), so a build with more
+    // built-ins reads a stored slot number as a built-in. post_init_load_settings()
+    // moves a stored slot to this build's numbers and stamps lang_num again.
+    // Offset 169 was the LOW byte of an old keycode, so it needs the marker below.
+    uint8_t  lang_num;
+    // ⚠️ TAIL4_FMT_OK when lang_num was written by a build that knows it. Offset 170
+    // was the HIGH byte of an old keycode (at most 0x7F), so the marker cannot read
+    // as 0xE6 by accident. stamp_lang_num() writes both bytes.
+    uint8_t  tail4_fmt;
 } poly_eeconf_t;
 
 #define EMJ_SEARCH_MODE_ON  0x01   // poly_eeconf_t.emj_search_mode: search mode chosen
 #define TAIL_FMT_OK         0xA5   // poly_eeconf_t.tail_fmt: the tail bytes are real
 #define TAIL2_FMT_OK        0xB6   // poly_eeconf_t.tail2_fmt: auto_shift is real
 #define TAIL3_FMT_OK        0xD4   // poly_eeconf_t.tail3_fmt: turn_off is real
+#define TAIL4_FMT_OK        0xE6   // poly_eeconf_t.tail4_fmt: lang_num is real
 // poly_eeconf_t.keymap_mig, ordered: a board has had every migration whose value is
 // <= its marker. Any value below the first one (0..0x7F, old keymap data) means none.
 // A later migration takes the next value up and runs where the marker is below it.
@@ -557,6 +568,9 @@ _Static_assert(offsetof(poly_eeconf_t, keymap_mig) == offsetof(poly_eeconf_t, ke
 _Static_assert(offsetof(poly_eeconf_t, tail3_fmt) == 168, "tail3_fmt must stay at user offset 168 (an even, high-byte offset of the old keymap)");
 _Static_assert(offsetof(poly_eeconf_t, tail3_fmt) == offsetof(poly_eeconf_t, turn_off) + 1,
                "stamp_tail3_fmt() writes turn_off..tail3_fmt as one 2-byte block");
+_Static_assert(offsetof(poly_eeconf_t, tail4_fmt) == 170, "tail4_fmt must stay at user offset 170 (an even, high-byte offset of the old keymap)");
+_Static_assert(offsetof(poly_eeconf_t, tail4_fmt) == offsetof(poly_eeconf_t, lang_num) + 1,
+               "stamp_lang_num() writes lang_num..tail4_fmt as one 2-byte block");
 _Static_assert(offsetof(poly_eeconf_t, tail2_fmt) == 164, "tail2_fmt must stay at user offset 164 (an even, high-byte offset of the old keymap)");
 _Static_assert(offsetof(poly_eeconf_t, tail2_fmt) == offsetof(poly_eeconf_t, auto_shift) + 1,
                "stamp_tail2_fmt() writes auto_shift..tail2_fmt as one 2-byte block");
@@ -671,6 +685,7 @@ void stamp_tail_fmt(void);
 void stamp_tail2_fmt(void);
 // Zeroes turn_off and writes TAIL3_FMT_OK.
 void stamp_tail3_fmt(void);
+void stamp_lang_num(uint8_t lang, const uint8_t mru_lang[MRU_CAP], uint8_t num_lang);
 void stamp_keymap_mig(uint8_t marker);
 void save_user_eeconf(void);
 

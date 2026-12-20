@@ -165,4 +165,25 @@ TEST(UserLangCopy, EveryByteOnceHeaderPageLast) {
     }
 }
 
+TEST(UserLangRebase, ASlotMovesWithTheBuiltInCount) {
+    // 203 built-ins before set 2, 223 after: slot 0..2 was 203..205, is 223..225.
+    EXPECT_EQ(ulang_rebase(203, 203, 223), 223);
+    EXPECT_EQ(ulang_rebase(205, 203, 223), 225);
+    EXPECT_EQ(ulang_rebase(223, 223, 223), 223);   // same build: unchanged
+}
+
+TEST(UserLangRebase, ABuiltInKeepsItsNumber) {
+    EXPECT_EQ(ulang_rebase(0, 203, 223), 0);
+    EXPECT_EQ(ulang_rebase(202, 203, 223), 202);
+}
+
+TEST(UserLangRebase, ANumberWithNoLanguageIsRefused) {
+    EXPECT_EQ(ulang_rebase(206, 203, 223), 0xFF);   // past the old slots
+    EXPECT_EQ(ulang_rebase(0xFF, 203, 223), 0xFF);
+    // An older build reading a newer build's numbers: its slots move down, and a
+    // built-in it does not have names nothing.
+    EXPECT_EQ(ulang_rebase(224, 223, 203), 204);
+    EXPECT_EQ(ulang_rebase(210, 223, 203), 0xFF);
+}
+
 }  // namespace

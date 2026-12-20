@@ -125,6 +125,17 @@ void stamp_tail3_fmt(void) {
     eeconfig_update_user_datablock(tail, offsetof(poly_eeconf_t, turn_off), sizeof(tail));
 }
 
+// Written straight through at boot, after post_init_load_settings() moved a stored
+// user slot to this build's language numbers (state.h, lang_num): the language, the
+// recents (packed lang+1, 0 = empty) and then lang_num with its marker, so an
+// interrupted write leaves the old base in place and the move runs again.
+void stamp_lang_num(uint8_t lang, const uint8_t mru_lang[MRU_CAP], uint8_t num_lang) {
+    eeconfig_update_user_datablock(&lang, offsetof(poly_eeconf_t, lang), sizeof(lang));
+    eeconfig_update_user_datablock(mru_lang, offsetof(poly_eeconf_t, mru_lang), MRU_CAP);
+    const uint8_t tail[2] = {num_lang, TAIL4_FMT_OK};
+    eeconfig_update_user_datablock(tail, offsetof(poly_eeconf_t, lang_num), sizeof(tail));
+}
+
 // Written straight through at boot, after the keymap migration it records
 // (poly_keymap.c, KEYMAP_MIG_*). The pad byte is zeroed in the same write.
 void stamp_keymap_mig(uint8_t marker) {

@@ -83,6 +83,16 @@ ULANG_STATIC_ASSERT(sizeof(ulang_header_t) == 48u, "ulang_header_t is 48 bytes")
 #define ULANG_ERR_FLASH     9u    // the flash did not read back
 #define ULANG_ERR_BUSY      10u   // a firmware update or another flash write is running
 
+// A language number stored by a build with `was` built-ins, in the numbers of a build
+// with `now` built-ins. The user slots come right after the built-ins, so a slot moves
+// with the count and a built-in keeps its number. 0xFF when the number names no
+// language in the new build: past the old slots, or a built-in it does not have.
+static inline uint8_t ulang_rebase(uint8_t lang, uint8_t was, uint8_t now) {
+    if (lang >= was && (unsigned)(lang - was) < ULANG_SLOTS) return (uint8_t)(now + (lang - was));
+    if (lang >= was || lang >= now) return 0xFF;
+    return lang;
+}
+
 // A codepoint a legend may hold: printable, not a surrogate, at most U+10FFFF.
 static inline bool ulang_cp_ok(uint32_t cp) {
     if (cp < 0x20u || cp == 0x7Fu) return false;

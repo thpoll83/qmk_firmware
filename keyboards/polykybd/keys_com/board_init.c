@@ -257,6 +257,20 @@ static void post_init_split_rpcs(void) {
 // tap terms, Auto Shift, glyph script and size, emoji search mode.
 static void post_init_load_settings(poly_eeconf_t* ee) {
     poly_sync_t* local_state = access_local_state();
+    // The user slots are numbered after the built-ins, so a build that adds languages
+    // moves them: a slot stored by the old build would read as a new built-in. Move
+    // the language and the recents to this build's numbers once (state.h, lang_num).
+    const uint8_t was = ee->tail4_fmt == TAIL4_FMT_OK ? ee->lang_num : (uint8_t)LANG_NUM_UNMARKED;
+    if (ee->tail4_fmt != TAIL4_FMT_OK || was != NUM_LANG) {
+        const uint8_t lang = lang_rebase(ee->lang, was);
+        ee->lang = lang != 0xFF ? lang : 0;
+        for (uint8_t i = 0; i < MRU_CAP; i++) {        // packed lang+1, 0 = empty
+            if (ee->mru_lang[i] == 0) continue;
+            const uint8_t recent = lang_rebase((uint8_t)(ee->mru_lang[i] - 1u), was);
+            ee->mru_lang[i] = recent != 0xFF ? (uint8_t)(recent + 1u) : 0;
+        }
+        stamp_lang_num(ee->lang, ee->mru_lang, (uint8_t)NUM_LANG);
+    }
     // Checked: a stored number past the built-ins is a user slot that may have been
     // cleared since, and a built-in may now be overridden by a slot (user_lang.h).
     local_state->lang = lang_resolve(ee->lang);
@@ -728,6 +742,8 @@ void eeconfig_init_user(void) {
     ee.tail2_fmt      = TAIL2_FMT_OK;
     ee.turn_off       = turn_off_pack(POLY_DEFAULT_TURN_OFF);   // biased, like idle_timeout
     ee.tail3_fmt      = TAIL3_FMT_OK;
+    ee.lang_num       = (uint8_t)NUM_LANG;   // lang and mru_lang use this build's numbers
+    ee.tail4_fmt      = TAIL4_FMT_OK;
     ee.keymap_mig     = KEYMAP_MIG_FN_MIDI;  // the keymap was just written from the defaults
     memset(ee.latin_ex, 0, sizeof(ee.latin_ex));
     // A fresh EEPROM is born already widened: zeroed picks (every letter on its

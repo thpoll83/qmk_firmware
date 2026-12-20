@@ -5,6 +5,10 @@
 
 #include "lang/named_glyphs.h"
 
+// UM(n) for n < UNICODE_MAP_MAX only: 0x8000 + UNICODE_MAP_MAX .. 0xBFFF holds the
+// language keycodes (KCL_ENUS, keycode_helper.h).
+#define UNICODE_MAP_MAX 0x2000u
+
 const uint32_t unicode_map[] = {
     /*[[[cog
     import cog
@@ -386,6 +390,9 @@ const uint32_t unicode_map[] = {
     [331] = 0x1F919,
     //[[[end]]]
 };
+_Static_assert(sizeof(unicode_map) / sizeof(unicode_map[0]) <= UNICODE_MAP_MAX,
+               "unicode_map runs into the language keycodes at 0xA000");
+
 
 /*[[[cog
 cog.out(f"#define EMJ(e) UM({first_emoji}+e)")
@@ -597,7 +604,10 @@ bool process_unicodemap_poly(uint16_t keycode, keyrecord_t *record) {
     // QK_UNICODEMAP_PAIR_MAX is 0xFFFF (== UINT16_MAX), the top of the keycode type, so
     // ">= QK_UNICODEMAP" already captures the full range — an explicit upper bound would
     // be an always-true compare (-Wtype-limits). No pragma needed.
-    if (keycode >= QK_UNICODEMAP && record->event.pressed) {
+    // The language keycodes (0xA000 .. 0xBFFF) sit between UM(UNICODE_MAP_MAX) and the
+    // pairs; they are not Unicode Map keycodes.
+    const bool um = keycode >= QK_UNICODEMAP_PAIR || keycode < QK_UNICODEMAP + UNICODE_MAP_MAX;
+    if (keycode >= QK_UNICODEMAP && um && record->event.pressed) {
         register_unicodemap_poly(unicodemap_index_poly(keycode));
         return true;
     }

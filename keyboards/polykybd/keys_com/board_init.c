@@ -52,6 +52,7 @@
 #include "mru.h"
 #include "poly_combos.h"
 #include "keys_com/user_lang.h"
+#include "keys_com/poly_keymap_internal.h"   // kcl_lang_index(), kcl_for_lang()
 #include "features/anim/screen_fx.h"   // user_sync_fx_data_handler() (cmd 52, v42)
 #include "poly_macro.h"
 #include "poly_keymap_internal.h"
@@ -252,6 +253,48 @@ static void post_init_split_rpcs(void) {
     boot_substep(4, 4);                    // fw_staging_init() returned (apply-log + done-record read)
     splash_progress(6);                 // split RPCs registered, fw-staging up
 }
+// The LANG index of a stored language keycode of firmware before protocol 47, or -1.
+static int16_t old_lang_index(uint16_t keycode) {
+    if (keycode >= KCL_OLD_FIRST && keycode < KCL_OLD_FIRST + KCL_OLD_COUNT) {
+        return (int16_t)(keycode - KCL_OLD_FIRST);
+    }
+    if (keycode >= KCL_OLD_TAIL_FIRST && keycode <= 0x7FFFu) {
+        const uint16_t lang = (uint16_t)(KCL_OLD_COUNT + (keycode - KCL_OLD_TAIL_FIRST));
+        return lang < NUM_LANG ? (int16_t)lang : -1;
+    }
+    return -1;
+}
+
+// KEYMAP_MIG_LANG_A000: rewrite every stored old language keycode (keymap layers and
+// the encoder map) to KCL_ENUS + LANG index. Returns how many keys changed, at most 255.
+static uint8_t migrate_lang_keycodes(void) {
+    uint8_t moved = 0;
+    for (uint8_t layer = 0; layer < DYNAMIC_KEYMAP_UPDATE_MAX_LAYER_COUNT; layer++) {
+        crash_watchdog_feed();
+        for (uint8_t row = 0; row < MATRIX_ROWS; row++) {
+            for (uint8_t col = 0; col < MATRIX_COLS; col++) {
+                const int16_t li = old_lang_index(dynamic_keymap_get_keycode(layer, row, col));
+                if (li >= 0) {
+                    dynamic_keymap_set_keycode_poly(layer, row, col, kcl_for_lang((uint8_t)li));
+                    if (moved < 255) moved++;
+                }
+            }
+        }
+#if defined(ENCODER_MAP_ENABLE) && defined(NUM_ENCODERS)
+        for (uint8_t e = 0; e < NUM_ENCODERS; e++) {
+            for (uint8_t cw = 0; cw < 2; cw++) {
+                const int16_t li = old_lang_index(dynamic_keymap_get_encoder(layer, e, cw));
+                if (li >= 0) {
+                    dynamic_keymap_set_encoder(layer, e, cw, kcl_for_lang((uint8_t)li));
+                    if (moved < 255) moved++;
+                }
+            }
+        }
+#endif
+    }
+    return moved;
+}
+
 
 // The persisted settings from the user EEPROM block: language, brightness, idle,
 // tap terms, Auto Shift, glyph script and size, emoji search mode.
@@ -372,6 +415,14 @@ static void post_init_keymap_storage(poly_eeconf_t* ee) {
         const uint8_t moved = dynamic_keymap_migrate_layers_poly(_FL, _FL + 1, KC_TRNS, TO(_ML));
         stamp_keymap_mig(KEYMAP_MIG_FN_MIDI);
         note_keymap_migration(KEYMAP_MIG_FN_MIDI, moved);
+    }
+    // The language keycodes moved to KCL_ENUS (0xA000) + LANG index (protocol 47).
+    // Every stored old value is rewritten to its new one once. The firmware no longer
+    // reads the old values, and their ranges are free for new keycodes.
+    if (ee->keymap_mig < KEYMAP_MIG_LANG_A000) {
+        const uint8_t moved = migrate_lang_keycodes();
+        stamp_keymap_mig(KEYMAP_MIG_LANG_A000);
+        note_keymap_migration(KEYMAP_MIG_LANG_A000, moved);
     }
 }
 
@@ -754,7 +805,7 @@ void eeconfig_init_user(void) {
     const uint16_t lang_check = ulang_lang_check(ee.lang, ee.mru_lang, MRU_CAP);
     ee.lang_check[0]  = (uint8_t)lang_check;
     ee.lang_check[1]  = (uint8_t)(lang_check >> 8);
-    ee.keymap_mig     = KEYMAP_MIG_FN_MIDI;  // the keymap was just written from the defaults
+    ee.keymap_mig     = KEYMAP_MIG_LANG_A000;  // the keymap was just written from the defaults
     memset(ee.latin_ex, 0, sizeof(ee.latin_ex));
     // A fresh EEPROM is born already widened: zeroed picks (every letter on its
     // first variation) plus the sentinel, so it never runs the legacy conversion.

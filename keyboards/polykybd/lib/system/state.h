@@ -573,6 +573,9 @@ typedef struct _poly_eeconf_t {
 // KEYMAP_MIG_FN_MIDI: the stored Fn layer has TO(_ML) above the right Shift, where
 // the split72 default added it (it was transparent before).
 #define KEYMAP_MIG_FN_MIDI  0xC8
+// KEYMAP_MIG_LANG_A000: the stored language keycodes use KCL_ENUS (0xA000) + LANG
+// index (protocol 47); before, they were QK_USER_0 + n and a tail after KC_IME.
+#define KEYMAP_MIG_LANG_A000 0xC9
 _Static_assert(offsetof(poly_eeconf_t, keymap_mig) == 166, "keymap_mig must stay at user offset 166 (an even, high-byte offset of the old keymap)");
 _Static_assert(offsetof(poly_eeconf_t, keymap_mig) == offsetof(poly_eeconf_t, keymap_mig_pad) + 1,
                "stamp_keymap_mig() writes keymap_mig_pad..keymap_mig as one 2-byte block");

@@ -127,8 +127,9 @@ void stamp_tail3_fmt(void) {
 
 // Written straight through at boot, after post_init_load_settings() moved a stored
 // user slot to this build's language numbers (state.h, lang_num): the language, the
-// recents (packed lang+1, 0 = empty) and then lang_num with its marker, so an
-// interrupted write leaves the old base in place and the move runs again.
+// recents (packed lang+1, 0 = empty) and then lang_num with its marker. After an
+// interrupted write the old base is still stored and the move runs again at the
+// next boot; ulang_rebase() keeps a number that is already moved, so that is safe.
 void stamp_lang_num(uint8_t lang, const uint8_t mru_lang[MRU_CAP], uint8_t num_lang) {
     eeconfig_update_user_datablock(&lang, offsetof(poly_eeconf_t, lang), sizeof(lang));
     eeconfig_update_user_datablock(mru_lang, offsetof(poly_eeconf_t, mru_lang), MRU_CAP);

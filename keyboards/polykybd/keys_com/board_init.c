@@ -259,8 +259,12 @@ static void post_init_split_rpcs(void) {
 // write. QMK's setters write the two bytes separately, and a reset between them leaves
 // a value that is neither the old nor the new keycode, which the next boot can no
 // longer recognise (0x7E41 -> 0xA041 is another language). With wear levelling, a
-// write of up to 5 bytes is one log entry, so the two bytes change together. Falls
-// back to QMK's setter when the read-back differs (an address mismatch).
+// write of up to 5 bytes is one log entry, so no other value can come between the two
+// bytes. Falls back to QMK's setter when the read-back differs (an address mismatch).
+// ⚠️ Known limit: on the RP2040 the entry is itself three 16-bit flash programs. A
+// reset between the second and the third reads back as the new high byte with a low
+// byte of 0, i.e. KCL_ENUS. The window is a few flash programs per moved key, on the
+// first boot only; every QMK EEPROM write shares it (log entries have no checksum).
 static void migrate_word(uintptr_t addr, uint16_t keycode, bool is_key, uint8_t layer, uint8_t a, uint8_t b) {
     const uint8_t be[2] = {(uint8_t)(keycode >> 8), (uint8_t)(keycode & 0xFFu)};
     eeprom_update_block(be, (void *)addr, sizeof(be));

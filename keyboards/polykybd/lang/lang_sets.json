@@ -473,6 +473,50 @@
     "rar-CK"
    ],
    "tag_crc32": "0xc5a64656"
+  },
+  {
+   "version": 3,
+   "count": 240,
+   "crc32": "0xffe98450",
+   "add": [
+    "cgME",
+    "ocFR",
+    "dsDE",
+    "cbPL",
+    "szPL",
+    "atES",
+    "fuIT",
+    "sxIT",
+    "ctUA",
+    "cvRU",
+    "osRU",
+    "fyNL",
+    "coFR",
+    "scIT",
+    "waBE",
+    "kwGB",
+    "gvIM"
+   ],
+   "tags": [
+    "cnr-ME",
+    "oc-FR",
+    "dsb-DE",
+    "csb-PL",
+    "szl-PL",
+    "ast-ES",
+    "fur-IT",
+    "scn-IT",
+    "crh-UA",
+    "cv-RU",
+    "os-RU",
+    "fy-NL",
+    "co-FR",
+    "sc-IT",
+    "wa-BE",
+    "kw-GB",
+    "gv-IM"
+   ],
+   "tag_crc32": "0x6c148424"
   }
  ]
 }

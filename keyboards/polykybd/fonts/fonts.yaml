@@ -534,7 +534,7 @@ fonts:
   - {category: jp, variant: _Punct_, ranges: [[0x3001, 0x3002], [0x3008, 0x3011]]}
   - {category: hebrew, variant: _HebrewDots_, ranges: [[0x5b0, 0x5c7]]}
   - {category: hebrew, variant: _Hebrew_, size: 16, ranges: [[0x5d0, 0x5ea], [0x5f0, 0x5f4]]}
-  - {category: latin, variant: _Cyrillic_, size: 16, ranges: [[0x401, 0x46b], [0x490, 0x4bb], [0x4d8, 0x4e9]]}
+  - {category: latin, variant: _Cyrillic_, size: 16, ranges: [[0x401, 0x46b], [0x490, 0x4bb], [0x4d0, 0x4f3]]}
   - {category: latin, variant: _Greek_, ranges: [[0x384, 0x385], [0x391, 0x3a1], [0x3a3, 0x3c9]]}
   - {category: latin, variant: _LetterMod_, ranges: [[0x2c6, 0x2dd]]}
   - {category: latin, variant: _SZ_, render_height: 44, ranges: [[0x1e9e, 0x1e9e]]}
@@ -614,7 +614,7 @@ fonts:
   - {category: latinbig, variant: _OkinaM_, pixel_size: 33, offset: 0xF0000, ranges: [[0x2bb, 0x2bb]]}
   - {category: latinbig, variant: _LatinExtAddM_, pixel_size: 31, offset: 0xF0000, ranges: [[0x1e00, 0x1eff]]}
   - {category: latinbig, variant: _NairaM_, pixel_size: 33, offset: 0xF0000, ranges: [[0x20a6, 0x20a6]]}
-  - {category: latinbig, variant: _CyrillicM_, pixel_size: 35, offset: 0xF0000, ranges: [[0x401, 0x46b], [0x490, 0x4bb], [0x4d8, 0x4e9]]}
+  - {category: latinbig, variant: _CyrillicM_, pixel_size: 35, offset: 0xF0000, ranges: [[0x401, 0x46b], [0x490, 0x4bb], [0x4d0, 0x4f3]]}
   - {category: latinbig, variant: _GreekM_, pixel_size: 33, offset: 0xF0000, ranges: [[0x384, 0x385], [0x391, 0x3a1], [0x3a3, 0x3c9]]}
   - {category: latinbig, variant: _LetterModM_, pixel_size: 33, offset: 0xF0000, ranges: [[0x2c6, 0x2dd]]}
   - {category: latinbig, variant: _SZM_, pixel_size: 33, offset: 0xF0000, ranges: [[0x1e9e, 0x1e9e]]}
@@ -629,7 +629,7 @@ fonts:
   - {category: latinbig, variant: _OkinaL_, pixel_size: 39, offset: 0xF3000, ranges: [[0x2bb, 0x2bb]]}
   - {category: latinbig, variant: _LatinExtAddL_, pixel_size: 33, offset: 0xF3000, ranges: [[0x1e00, 0x1eff]]}
   - {category: latinbig, variant: _NairaL_, pixel_size: 39, offset: 0xF3000, ranges: [[0x20a6, 0x20a6]]}
-  - {category: latinbig, variant: _CyrillicL_, pixel_size: 39, offset: 0xF3000, ranges: [[0x401, 0x46b], [0x490, 0x4bb], [0x4d8, 0x4e9]]}
+  - {category: latinbig, variant: _CyrillicL_, pixel_size: 39, offset: 0xF3000, ranges: [[0x401, 0x46b], [0x490, 0x4bb], [0x4d0, 0x4f3]]}
   - {category: latinbig, variant: _GreekL_, pixel_size: 39, offset: 0xF3000, ranges: [[0x384, 0x385], [0x391, 0x3a1], [0x3a3, 0x3c9]]}
   - {category: latinbig, variant: _LetterModL_, pixel_size: 39, offset: 0xF3000, ranges: [[0x2c6, 0x2dd]]}
   - {category: latinbig, variant: _SZL_, pixel_size: 39, offset: 0xF3000, ranges: [[0x1e9e, 0x1e9e]]}

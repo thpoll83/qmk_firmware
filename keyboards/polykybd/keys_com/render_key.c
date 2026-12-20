@@ -609,6 +609,15 @@ bool render_key(uint16_t keycode, led_t state, uint8_t mods) {
         if(!shift && !state.caps_lock) {
             int8_t v_pv = get_setting(v_set, local_state->lang, VAR_SHIFT);
             int8_t h_pv = get_setting(h_set, local_state->lang, VAR_SHIFT);
+            // A layout hides the letter Shift preview because on most A-Z keys it only
+            // repeats the capital, and translate_keycode_only_shift() already drops
+            // those (shift_preview_redundant). A Shift legend that is left is not the
+            // capital: AZERTY M (, ?), Greek Q (; :), seven Georgian keys. It takes the
+            // symbol keys' preview position instead of being hidden with the capitals.
+            if(is_letter && (v_pv==HIDE_KEY || h_pv==HIDE_KEY)) {
+                v_pv = get_setting(SETTING_SYM_VOFFSET, local_state->lang, VAR_SHIFT);
+                h_pv = get_setting(SETTING_SYM_HOFFSET, local_state->lang, VAR_SHIFT);
+            }
             if(v_pv!=HIDE_KEY && h_pv!=HIDE_KEY) {
                 shift_letter = translate_keycode_only_shift(local_state->lang, keycode);
                 if (cell_is_held_only(shift_letter)) shift_letter = NULL;  // no preview

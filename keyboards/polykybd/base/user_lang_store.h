@@ -1,8 +1,8 @@
 // Copyright 2026 Thomas Pollak
 // SPDX-License-Identifier: GPL-2.0-or-later
 //
-// User language slots (HID cmd 51, protocol v41): the stored format and its
-// validation. Header-only and pure (no QMK headers), so it is unit-tested on the
+// User language slots (HID cmd 51, protocol v41; 9-byte tags and fixed language
+// numbers since v48): the stored format and its validation. Header-only and pure (no QMK headers), so it is unit-tested on the
 // host (make test:polykybd_user_lang_store). The flash sectors, the lookup and the
 // copy to the other half are in keys_com/user_lang.c.
 //
@@ -45,30 +45,43 @@
 ULANG_STATIC_ASSERT(ULANG_IMAGE_BYTES <= ULANG_SECTOR_BYTES, "a slot image fits its sector");
 
 #define ULANG_MAGIC         0x474E4C55u   // "ULNG"
-#define ULANG_VERSION       1u
-#define ULANG_FLAG_OVERRIDE 0x01u         // the slot replaces the built-in language with its code
+#define ULANG_VERSION       2u            // 2: 9-byte tag (v48). A version 1 slot reads as empty.
+#define ULANG_FLAG_OVERRIDE 0x01u         // the slot replaces the built-in language with its tag
 #define ULANG_NO_BASE       0xFFu
+
+// The language numbers of the slots are fixed: 252, 253 and 254, whatever the number of
+// built-in languages (at most 252). 255 (0xFF) stays "no language".
+#define ULANG_FIRST_LANG    252u
+
+// A language tag (protocol v47, cmd 53): language (ISO 639, 2 or 3 lower-case letters),
+// an optional script (ISO 15924, one capital and three small letters), the country (ISO
+// 3166 alpha-2), each NUL-padded: "haw\0" "\0\0\0\0" "US". 9 bytes.
+#define ULANG_TAG_BYTES     9u
+#define ULANG_TEXT_WORDS    7u            // U"haw-US" and the 0
 
 // Page 0 of a slot. BEGIN programs every field except `magic` and the two CRCs (left
 // erased, 0xFF); COMMIT programs those three last. NOR flash only clears bits, so the
 // second program of the page changes nothing else. A slot is valid only with the
 // magic and both CRCs matching.
+//
+// The slot has no 4-character code of its own. On cmd 7, 9 and 27 an override has its
+// built-in's code, and a slot with a new language the fixed code of its slot
+// (ulang_slot_code: "qaZZ", "qbZZ", "qcZZ"); the host reads the tag with cmd 53 op 3.
 typedef struct {
-    uint32_t magic;          // ULANG_MAGIC, written by COMMIT
+    uint32_t magic;                        // ULANG_MAGIC, written by COMMIT
     uint16_t version;
     uint8_t  slot;
-    uint8_t  flags;          // ULANG_FLAG_*
-    char     code[4];        // "deDE": two lower-case, then two upper-case ASCII letters
-    uint8_t  iso_lang;       // ISO 639 index, iso_lang_country.py (cmd 27 list entry)
-    uint8_t  iso_country;    // ISO 3166 index
-    uint8_t  base_lang;      // the built-in it overrides, else ULANG_NO_BASE
-    uint8_t  flag_lang;      // the built-in whose flag it shows, else ULANG_NO_BASE
-    uint32_t code_text[6];   // U"xx-YY", drawn straight from flash
-    uint32_t cells_crc;      // CRC32 of the ULANG_CELLS_BYTES legend bytes, written by COMMIT
-    uint32_t header_crc;     // CRC32 of the bytes above, written by COMMIT
+    uint8_t  flags;                        // ULANG_FLAG_*
+    uint8_t  tag[ULANG_TAG_BYTES];         // the language tag (ulang_tag_ok)
+    uint8_t  base_lang;                    // the built-in it overrides, else ULANG_NO_BASE
+    uint8_t  flag_lang;                    // the built-in whose flag it shows, else ULANG_NO_BASE
+    uint8_t  reserved;                     // 0
+    uint32_t code_text[ULANG_TEXT_WORDS];  // U"haw-US", drawn straight from flash
+    uint32_t cells_crc;                    // CRC32 of the ULANG_CELLS_BYTES legend bytes, written by COMMIT
+    uint32_t header_crc;                   // CRC32 of the bytes above, written by COMMIT
 } ulang_header_t;
 
-ULANG_STATIC_ASSERT(sizeof(ulang_header_t) == 48u, "ulang_header_t is 48 bytes");
+ULANG_STATIC_ASSERT(sizeof(ulang_header_t) == 56u, "ulang_header_t is 56 bytes");
 
 // Reply status of cmd 51 (data[3]); also the reason a commit was refused.
 #define ULANG_OK            0u
@@ -77,53 +90,11 @@ ULANG_STATIC_ASSERT(sizeof(ulang_header_t) == 48u, "ulang_header_t is 48 bytes")
 #define ULANG_ERR_OFFSET    3u    // a chunk out of order or past the end
 #define ULANG_ERR_CRC       4u    // the legends do not match the CRC the host sent
 #define ULANG_ERR_CELL      5u    // a legend is not up to three codepoints of U+0020 and above
-#define ULANG_ERR_CODE      6u    // not a "xxYY" code, or an ISO pair that does not name it
-#define ULANG_ERR_NO_BASE   7u    // override asked, but no built-in language has this code
-#define ULANG_ERR_TAKEN     8u    // a built-in language or another slot already has this code
+#define ULANG_ERR_CODE      6u    // not a language tag (ulang_tag_ok)
+#define ULANG_ERR_NO_BASE   7u    // override asked, but no built-in language has this tag
+#define ULANG_ERR_TAKEN     8u    // a built-in language or another slot already has this tag
 #define ULANG_ERR_FLASH     9u    // the flash did not read back
 #define ULANG_ERR_BUSY      10u   // a firmware update or another flash write is running
-
-// The check stored beside poly_eeconf_t.lang_num: a CRC-16/CCITT-FALSE of the stored
-// language and the packed recents. A build that knows lang_num writes it with every
-// write of either. A build that does not (an older firmware after a downgrade) changes
-// them without it, and an interrupted renumbering leaves it stale; both then read as
-// not written by a build that knows lang_num (a match by chance: 1 in 65536).
-static inline uint16_t ulang_lang_check(uint8_t lang, const uint8_t *mru, uint8_t n) {
-    uint16_t crc = 0xFFFFu;
-    for (int i = -1; i < (int)n; i++) {
-        crc ^= (uint16_t)((unsigned)(i < 0 ? lang : mru[i]) << 8);
-        for (uint8_t b = 0; b < 8; b++) {
-            crc = (uint16_t)((crc & 0x8000u) ? ((unsigned)crc << 1) ^ 0x1021u : (unsigned)crc << 1);
-        }
-    }
-    return crc;
-}
-
-// The built-in count the stored lang and mru_lang were written with (poly_eeconf_t):
-// lang_num when its marker is set and the check still matches, else `unmarked` (the
-// count of every build before lang_num existed). Called at boot.
-static inline uint8_t ulang_stored_base(bool marker_ok, uint8_t lang_num, uint16_t check,
-                                        uint8_t lang, const uint8_t *mru, uint8_t n,
-                                        uint8_t unmarked) {
-    return marker_ok && check == ulang_lang_check(lang, mru, n) ? lang_num : unmarked;
-}
-
-// A language number stored by a build with `was` built-ins, in the numbers of a build
-// with `now` built-ins. The user slots come right after the built-ins, so a slot moves
-// with the count and a built-in keeps its number. 0xFF when the number names no
-// language in the new build: past the old slots, or a built-in it does not have.
-// On an upgrade (was < now) running it again on its own output changes nothing: a
-// number already in the new slot range is kept, because the older build has no
-// language there. stamp_lang_num() writes the moved numbers before the new base, so a
-// power cut between the two writes moves them a second time at the next boot. On a
-// downgrade (was > now) the new slot range holds built-ins of the newer build, so the
-// old slot range is checked first and such a built-in names no language here.
-static inline uint8_t ulang_rebase(uint8_t lang, uint8_t was, uint8_t now) {
-    if (was < now && lang >= now && (unsigned)(lang - now) < ULANG_SLOTS) return lang;
-    if (lang >= was && (unsigned)(lang - was) < ULANG_SLOTS) return (uint8_t)(now + (lang - was));
-    if (lang >= was || lang >= now) return 0xFF;
-    return lang;
-}
 
 // A codepoint a legend may hold: printable, not a surrogate, at most U+10FFFF.
 static inline bool ulang_cp_ok(uint32_t cp) {
@@ -177,10 +148,58 @@ static inline bool ulang_cells_ok(const uint32_t *cells) {
     return true;
 }
 
-// "deDE": the form cmd 7 / cmd 9 use for every language.
-static inline bool ulang_code_ok(const char code[4]) {
-    return code[0] >= 'a' && code[0] <= 'z' && code[1] >= 'a' && code[1] <= 'z' &&
-           code[2] >= 'A' && code[2] <= 'Z' && code[3] >= 'A' && code[3] <= 'Z';
+static inline bool ulang_lower(uint8_t c) {
+    return c >= 'a' && c <= 'z';
+}
+
+static inline bool ulang_upper(uint8_t c) {
+    return c >= 'A' && c <= 'Z';
+}
+
+// A language tag: 2 or 3 small letters then NUL, a script of one capital and three
+// small letters or four NULs, two capitals. The same rule as the host's TAG_RE.
+static inline bool ulang_tag_ok(const uint8_t t[ULANG_TAG_BYTES]) {
+    if (!ulang_lower(t[0]) || !ulang_lower(t[1]) || (t[2] != 0u && !ulang_lower(t[2]))) return false;
+    if (t[3] != 0u) {
+        if (!ulang_upper(t[3]) || !ulang_lower(t[4]) || !ulang_lower(t[5]) || !ulang_lower(t[6])) return false;
+    } else if ((t[4] | t[5] | t[6]) != 0u) {
+        return false;
+    }
+    return ulang_upper(t[7]) && ulang_upper(t[8]);
+}
+
+// U"haw-US" of a tag, the form the status OLED and the language layer draw: the
+// language, '-', the country. The script is not shown.
+static inline void ulang_tag_text(uint32_t out[ULANG_TEXT_WORDS], const uint8_t t[ULANG_TAG_BYTES]) {
+    uint32_t n = 0;
+    for (uint32_t i = 0; i < 3u && t[i] != 0u; i++) out[n++] = t[i];
+    out[n++] = '-';
+    out[n++] = t[7];
+    out[n++] = t[8];
+    while (n < ULANG_TEXT_WORDS) out[n++] = 0;
+}
+
+// Part `part` of a language code text (0: the language, 1: the country): "de-DE" gives
+// "de" / "DE", "haw-US" "haw" / "US". Up to 3 codepoints and a 0 in `out`. The status
+// OLEDs draw the two parts on two lines.
+static inline void ulang_code_part(const uint32_t *code, uint8_t part, uint32_t out[4]) {
+    uint32_t i = 0, n = 0;
+    if (part) {
+        while (code[i] != 0u && code[i] != '-') i++;
+        if (code[i] == '-') i++;
+    }
+    while (code[i] != 0u && code[i] != '-' && n < 3u) out[n++] = code[i++];
+    out[n] = 0;
+}
+
+// The 4-character code of a slot with a new language on cmd 7, 9 and 27: "qaZZ",
+// "qbZZ", "qcZZ". ISO 639 keeps "qaa".."qtz" for local use, and ISO 3166 keeps "ZZ"
+// (iso_lang_country.py has "qa", "qb", "qc" and "ZZ"). The host shows the slot's tag.
+static inline void ulang_slot_code(uint8_t slot, char out[4]) {
+    out[0] = 'q';
+    out[1] = (char)('a' + slot);
+    out[2] = 'Z';
+    out[3] = 'Z';
 }
 
 static inline uint32_t ulang_code_u32(const char code[4]) {
@@ -188,24 +207,14 @@ static inline uint32_t ulang_code_u32(const char code[4]) {
            ((uint32_t)(uint8_t)code[2] << 8) | (uint32_t)(uint8_t)code[3];
 }
 
-// U"xx-YY" of a "xxYY" code, the form the status OLED and the language layer draw.
-static inline void ulang_code_text(uint32_t out[6], const char code[4]) {
-    out[0] = (uint8_t)code[0];
-    out[1] = (uint8_t)code[1];
-    out[2] = '-';
-    out[3] = (uint8_t)code[2];
-    out[4] = (uint8_t)code[3];
-    out[5] = 0;
-}
-
 // The header fields a valid slot must have, apart from the CRCs (those need the
 // firmware's CRC routine and are checked in user_lang.c).
 static inline bool ulang_header_fields_ok(const ulang_header_t *h, uint8_t slot) {
     if (h->magic != ULANG_MAGIC || h->version != ULANG_VERSION || h->slot != slot) return false;
-    if ((h->flags & ~ULANG_FLAG_OVERRIDE) != 0u || !ulang_code_ok(h->code)) return false;
-    uint32_t text[6];
-    ulang_code_text(text, h->code);
-    for (uint32_t i = 0; i < 6u; i++) {
+    if ((h->flags & ~ULANG_FLAG_OVERRIDE) != 0u || !ulang_tag_ok(h->tag) || h->reserved != 0u) return false;
+    uint32_t text[ULANG_TEXT_WORDS];
+    ulang_tag_text(text, h->tag);
+    for (uint32_t i = 0; i < ULANG_TEXT_WORDS; i++) {
         if (h->code_text[i] != text[i]) return false;
     }
     const bool override = (h->flags & ULANG_FLAG_OVERRIDE) != 0u;

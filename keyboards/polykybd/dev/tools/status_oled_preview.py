@@ -546,7 +546,8 @@ def draw_lang_column(setp, tiny, globe, x, code):
     draw_glyph_half(setp, globe, x, OFF_GLOBE_Y, 0x1F310)
     f, _bm, gl = tiny
     for half, base in ((0, OFF_CODE1_BASE), (1, OFF_CODE2_BASE)):
-        txt = s(code[half * 3:half * 3 + 2])
+        # ulang_code_part(): split at the hyphen, so a user slot's "haw-US" is "haw" / "US".
+        txt = s(code.split('-')[half][:3] if half < len(code.split('-')) else '')
         lo, hi, cx = 127, 0, 0
         for cp in txt:
             # Same range guard draw()/measure_width() use -- `code` comes from --lang,

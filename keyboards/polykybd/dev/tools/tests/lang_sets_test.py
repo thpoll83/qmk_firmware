@@ -148,7 +148,12 @@ class TagTest(unittest.TestCase):
 class RealTreeTest(unittest.TestCase):
     def test_every_pseudo_code_has_its_iso_639_3_language(self):
         import iso_lang_country
-        self.assertEqual(sorted(lang_sets.PRIVATE_TAG_LANGS), sorted(iso_lang_country.PRIVATE_LANGS))
+        # "qa".."qc" are the user slots' fixed codes (protocol v48), not stand-ins for
+        # a built-in language: a slot's tag comes from the slot.
+        slots = {"qa", "qb", "qc"}
+        self.assertTrue(slots <= set(iso_lang_country.PRIVATE_LANGS))
+        self.assertEqual(sorted(lang_sets.PRIVATE_TAG_LANGS),
+                         sorted(set(iso_lang_country.PRIVATE_LANGS) - slots))
 
     def test_sets_match_the_generated_codes_in_hid_com(self):
         # k_lang_codes is cog output from key_lut; CI's "Generated files match their

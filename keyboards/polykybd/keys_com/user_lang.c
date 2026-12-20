@@ -5,7 +5,7 @@
 // API and the language-number rules: user_lang.h.
 //
 // RAM: about 55 bytes. Like a built-in language, a slot is read in place: the legends,
-// the code, the "xx-YY" text and the flag are all in the slot's flash sector (XIP).
+// the tag, the "haw-US" text and the flag are all in the slot's flash sector (XIP).
 // RAM holds a bit per slot for "valid" (checked at boot and after every write), the
 // upload and copy counters, and one 32-byte copy chunk on the other half. A slot's
 // bit is cleared before its sector is erased, so no lookup reads an erased or
@@ -88,22 +88,23 @@ static uint32_t cells_crc(uint8_t slot) {
     return crc32_1byte(cells_xip(slot), (uint16_t)ULANG_CELLS_BYTES, 0);
 }
 
-// The built-in language with this "xxYY" code, else 0xFF.
-static uint8_t builtin_with_code(uint32_t code) {
-    for (uint8_t i = 0; i < NUM_LANG; i++) {
-        if (decode_lang(i) == code) return i;
-    }
-    return 0xFF;
-}
-
-// A slot with a new code shows the flag of a built-in from the same country, if any.
-static uint8_t flag_for(const char code[4], uint8_t base) {
+// A slot with a new language shows the flag of a built-in from the same country, if any.
+static uint8_t flag_for(const uint8_t tag[ULANG_TAG_BYTES], uint8_t base) {
     if (base != ULANG_NO_BASE) return base;
     for (uint8_t i = 0; i < NUM_LANG; i++) {
         const uint32_t c = decode_lang(i);
-        if ((char)((c >> 8) & 0xFFu) == code[2] && (char)(c & 0xFFu) == code[3]) return i;
+        if ((uint8_t)((c >> 8) & 0xFFu) == tag[7] && (uint8_t)(c & 0xFFu) == tag[8]) return i;
     }
     return ULANG_NO_BASE;
+}
+
+// The 4-character code of a filled slot: its built-in's for an override, else the
+// slot's fixed code (ulang_slot_code).
+static uint32_t slot_code_u32(uint8_t slot) {
+    if (hdr(slot)->base_lang != ULANG_NO_BASE) return decode_lang(hdr(slot)->base_lang);
+    char code[4];
+    ulang_slot_code(slot, code);
+    return ulang_code_u32(code);
 }
 
 // Checks the slot's sector and sets its valid bit.
@@ -196,35 +197,39 @@ const uint32_t* user_lang_code_text(uint8_t lang) {
 }
 
 bool user_lang_code(uint8_t lang, char out[4]) {
-    const ulang_header_t* h = filled(lang);
-    if (h == NULL) return false;
-    memcpy(out, h->code, 4);
+    if (filled(lang) == NULL) return false;
+    const uint32_t c = slot_code_u32((uint8_t)(lang - USER_LANG_FIRST));
+    out[0] = (char)(c >> 24);
+    out[1] = (char)(c >> 16);
+    out[2] = (char)(c >> 8);
+    out[3] = (char)c;
     return true;
 }
 
 uint8_t user_lang_find_code(uint32_t code) {
     for (uint8_t s = 0; s < ULANG_SLOTS; s++) {
-        if (slot_valid(s) && ulang_code_u32(hdr(s)->code) == code) return (uint8_t)(USER_LANG_FIRST + s);
+        if (slot_valid(s) && slot_code_u32(s) == code) return (uint8_t)(USER_LANG_FIRST + s);
     }
     return 0xFF;
 }
 
-uint8_t user_lang_list_pairs(uint8_t out[ULANG_SLOTS * 2]) {
-    uint8_t n = 0;
+const uint8_t* user_lang_tag(uint8_t lang) {
+    const ulang_header_t* h = filled(lang);
+    return h != NULL ? h->tag : NULL;
+}
+
+uint8_t user_lang_find_tag(const uint8_t tag[ULANG_TAG_BYTES]) {
     for (uint8_t s = 0; s < ULANG_SLOTS; s++) {
-        if (!slot_valid(s) || hdr(s)->base_lang != ULANG_NO_BASE) continue;
-        out[n * 2]     = hdr(s)->iso_lang;
-        out[n * 2 + 1] = hdr(s)->iso_country;
-        n++;
+        if (slot_valid(s) && memcmp(hdr(s)->tag, tag, ULANG_TAG_BYTES) == 0) return (uint8_t)(USER_LANG_FIRST + s);
     }
-    return n;
+    return 0xFF;
 }
 
 uint8_t user_lang_list_codes(char out[ULANG_SLOTS * 4]) {
     uint8_t n = 0;
     for (uint8_t s = 0; s < ULANG_SLOTS; s++) {
         if (!slot_valid(s) || hdr(s)->base_lang != ULANG_NO_BASE) continue;
-        memcpy(&out[n * 4], hdr(s)->code, 4);
+        ulang_slot_code(s, &out[n * 4]);
         n++;
     }
     return n;
@@ -514,20 +519,20 @@ static void leave_slot(uint8_t slot, uint8_t fallback) {
     }
 }
 
-uint8_t user_lang_begin(uint8_t slot, uint8_t flags, const char code[4], uint8_t iso_lang, uint8_t iso_country) {
+uint8_t user_lang_begin(uint8_t slot, uint8_t flags, const uint8_t tag[ULANG_TAG_BYTES], uint8_t builtin) {
     if (slot >= ULANG_SLOTS) return ULANG_ERR_SLOT;
     if (flash_busy()) return ULANG_ERR_BUSY;
-    if ((flags & ~ULANG_FLAG_OVERRIDE) != 0u || !ulang_code_ok(code)) return ULANG_ERR_CODE;
-    // The code rules, checked before anything is erased.
-    const uint32_t c       = ulang_code_u32(code);
-    const uint8_t  builtin = builtin_with_code(c);
+    if ((flags & ~ULANG_FLAG_OVERRIDE) != 0u || !ulang_tag_ok(tag)) return ULANG_ERR_CODE;
+    // The tag rules, checked before anything is erased.
+    if (builtin != 0xFF && builtin >= NUM_LANG) return ULANG_ERR_CODE;
     if (flags & ULANG_FLAG_OVERRIDE) {
         if (builtin == 0xFF) return ULANG_ERR_NO_BASE;
     } else if (builtin != 0xFF) {
         return ULANG_ERR_TAKEN;
     }
-    const uint8_t other = user_lang_find_code(c);
+    const uint8_t other = user_lang_find_tag(tag);
     if (other != 0xFF && other != USER_LANG_FIRST + slot) return ULANG_ERR_TAKEN;
+
     if (s_upload_slot != 0xFF && s_upload_slot != slot) {
         // An upload the host never committed: its sector has no magic, so it reads as
         // empty, and the other half is told to clear it.
@@ -538,10 +543,10 @@ uint8_t user_lang_begin(uint8_t slot, uint8_t flags, const char code[4], uint8_t
     // A repeated BEGIN (the host lost the reply) keeps the language noted by the first.
     if (s_upload_slot != slot) s_up_was_lang = access_local_state()->lang == lang ? lang : 0xFF;
     const uint8_t old  = slot_valid(slot) ? hdr(slot)->base_lang : ULANG_NO_BASE;
-    // Another code is another language: it is not a recent one. The header's code is
+    // Another tag is another language: it is not a recent one. The header's tag is
     // read also when the slot is not valid: an upload that stopped after BEGIN left
-    // its code there, and an erased header (0xFF) never matches.
-    if (memcmp(hdr(slot)->code, code, 4) != 0) mru_lang_remove(lang);
+    // its tag there, and an erased header (0xFF) never matches.
+    if (memcmp(hdr(slot)->tag, tag, ULANG_TAG_BYTES) != 0) mru_lang_remove(lang);
     set_valid(slot, false);          // before the erase
     s_other_ok &= (uint8_t)~(1u << slot);
     leave_slot(slot, old != ULANG_NO_BASE ? old : 0);
@@ -555,12 +560,11 @@ uint8_t user_lang_begin(uint8_t slot, uint8_t flags, const char code[4], uint8_t
     h.version     = ULANG_VERSION;
     h.slot        = slot;
     h.flags       = flags;
-    memcpy(h.code, code, 4);
-    h.iso_lang    = iso_lang;
-    h.iso_country = iso_country;
+    memcpy(h.tag, tag, ULANG_TAG_BYTES);
     h.base_lang   = (flags & ULANG_FLAG_OVERRIDE) ? builtin : ULANG_NO_BASE;
-    h.flag_lang   = flag_for(code, h.base_lang);
-    ulang_code_text(h.code_text, code);
+    h.flag_lang   = flag_for(tag, h.base_lang);
+    h.reserved    = 0;
+    ulang_tag_text(h.code_text, tag);
     flash_program_bytes(slot, 0, (const uint8_t*)&h, sizeof(h));
     request_disp_refresh();
     return ULANG_OK;

@@ -19,10 +19,12 @@
 #include "lang/lang_lut.h"   // NUM_LANG
 #include "base/user_lang_store.h"
 
-#define USER_LANG_FIRST ((uint8_t)NUM_LANG)
-#define USER_LANG_END   ((uint8_t)(NUM_LANG + ULANG_SLOTS))
+// Fixed numbers (protocol v48): adding built-in languages never moves a slot.
+#define USER_LANG_FIRST ((uint8_t)ULANG_FIRST_LANG)
+#define USER_LANG_END   ((uint8_t)(ULANG_FIRST_LANG + ULANG_SLOTS))
 
-_Static_assert(NUM_LANG + ULANG_SLOTS <= 255, "language numbers are uint8_t, 0xFF means none");
+_Static_assert(NUM_LANG <= ULANG_FIRST_LANG, "the built-in languages end below the user slots (252)");
+_Static_assert(ULANG_FIRST_LANG + ULANG_SLOTS <= 255, "language numbers are uint8_t, 0xFF means none");
 
 static inline bool user_lang_is_slot(uint8_t lang) {
     return lang >= USER_LANG_FIRST && lang < USER_LANG_END;
@@ -38,18 +40,21 @@ uint8_t user_lang_override_of(uint8_t builtin);         // the slot language ove
 uint8_t user_lang_base(uint8_t lang);                   // the built-in a slot overrides, else 0xFF
 uint8_t user_lang_flag_lang(uint8_t lang);              // the built-in whose flag a slot shows, else 0xFF
 const uint32_t* user_lang_cell(uint8_t lang, uint8_t index, uint8_t variant);   // NULL: empty legend
-const uint32_t* user_lang_code_text(uint8_t lang);      // U"xx-YY", U"" for an empty slot
-bool user_lang_code(uint8_t lang, char out[4]);         // "xxYY" of a filled slot
+const uint32_t* user_lang_code_text(uint8_t lang);      // U"haw-US", U"" for an empty slot
+// The 4-character code of a filled slot on cmd 7 and 9: its built-in's for an
+// override, else the slot's fixed code ("qaZZ", ulang_slot_code).
+bool user_lang_code(uint8_t lang, char out[4]);
 uint8_t user_lang_find_code(uint32_t code);             // the filled slot language with this code, else 0xFF
-// The (ISO 639, ISO 3166) index pairs of the filled slots with a new code, for the
-// cmd 27 list. Writes up to ULANG_SLOTS pairs, returns how many.
-uint8_t user_lang_list_pairs(uint8_t out[ULANG_SLOTS * 2]);
-// The same slots' 4-character codes ("xxYY") back to back, for cmd 53. Returns how many.
+const uint8_t* user_lang_tag(uint8_t lang);             // the 9-byte tag of a filled slot, else NULL
+uint8_t user_lang_find_tag(const uint8_t tag[ULANG_TAG_BYTES]);   // the filled slot with this tag, else 0xFF
+// The fixed codes of the filled slots with a new language (not overrides), back to
+// back, for cmd 27 and cmd 53. Returns how many.
 uint8_t user_lang_list_codes(char out[ULANG_SLOTS * 4]);
 
 // HID cmd 51 (master only); hid_com.c parses the report. Each returns ULANG_OK or a
 // ULANG_ERR_* reason (base/user_lang_store.h).
-uint8_t user_lang_begin(uint8_t slot, uint8_t flags, const char code[4], uint8_t iso_lang, uint8_t iso_country);
+// `builtin`: the built-in language with the same tag, else 0xFF (hid_com.c looks it up).
+uint8_t user_lang_begin(uint8_t slot, uint8_t flags, const uint8_t tag[ULANG_TAG_BYTES], uint8_t builtin);
 uint8_t user_lang_chunk(uint8_t slot, uint16_t offset, const uint8_t* bytes, uint8_t n);
 uint8_t user_lang_commit(uint8_t slot, uint32_t cells_crc);
 uint8_t user_lang_clear(uint8_t slot);
@@ -85,7 +90,8 @@ static inline const uint32_t* user_lang_cell(uint8_t lang, uint8_t index, uint8_
 static inline const uint32_t* user_lang_code_text(uint8_t lang) { (void)lang; return U""; }
 static inline bool user_lang_code(uint8_t lang, char out[4]) { (void)lang; (void)out; return false; }
 static inline uint8_t user_lang_find_code(uint32_t code) { (void)code; return 0xFF; }
-static inline uint8_t user_lang_list_pairs(uint8_t out[ULANG_SLOTS * 2]) { (void)out; return 0; }
+static inline const uint8_t* user_lang_tag(uint8_t lang) { (void)lang; return (const uint8_t*)0; }
+static inline uint8_t user_lang_find_tag(const uint8_t tag[ULANG_TAG_BYTES]) { (void)tag; return 0xFF; }
 static inline uint8_t user_lang_list_codes(char out[ULANG_SLOTS * 4]) { (void)out; return 0; }
 static inline bool user_lang_slave_msg(uint8_t op, const uint8_t* payload, uint8_t len) {
     (void)op; (void)payload; (void)len; return false;   // no slots: refused
@@ -95,16 +101,6 @@ static inline void user_lang_selected(void) {}
 #endif
 
 // ---- Language numbers across built-ins and slots (both builds) ---------------------
-
-// NUM_LANG of every build before poly_eeconf_t.lang_num existed (language set 1).
-#define LANG_NUM_UNMARKED 203u
-_Static_assert(LANG_NUM_UNMARKED <= NUM_LANG, "language numbers only grow");
-
-// A language number stored by a build with `was` built-ins, in this build's numbers
-// (ulang_rebase, base/user_lang_store.h).
-static inline uint8_t lang_rebase(uint8_t lang, uint8_t was) {
-    return ulang_rebase(lang, was, (uint8_t)NUM_LANG);
-}
 
 // A language the board can show: a built-in that no slot overrides, or a filled slot.
 static inline bool lang_selectable(uint8_t lang) {

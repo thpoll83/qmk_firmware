@@ -34,6 +34,7 @@
 
 #include "quantum.h"
 #include "base/combo_store.h"
+#include "poly_keymap_internal.h"   // kcl_old_lang_index(), kcl_for_lang()
 #include "lib/drivers/fw_staging.h"     // FW_COMBO_STORE_OFFSET
 #include "polymod_core1_owner.h"    // core1_hold()/core1_release() around the write
 #include "lib/drivers/crash_record.h"   // CRASH_PHASE_FLASH breadcrumb
@@ -345,7 +346,7 @@ static bool write_to_flash(void) {
     s_store.version         = POLY_COMBO_STORE_VERSION;
     s_store.combo_slots     = POLY_COMBO_SLOTS;
     s_store.tap_dance_slots = POLY_TAP_DANCE_SLOTS;
-    s_store.reserved        = 0;
+    s_store.flags           = POLY_COMBO_STORE_FLAG_LANG_A000;
     s_store.seq             = newest != NULL ? newest->seq + 1u : 1u;
     s_store.crc             = store_crc(&s_store);
 
@@ -369,8 +370,42 @@ static bool write_to_flash(void) {
 
 // ---- Public API (combo_store.h) --------------------------------------------------
 
+static volatile bool s_commit_pending;
+// The boot move of old language keycodes is in RAM but not yet in this half's flash.
+// While it is, the flash image holds the old values, so the master does not send it to
+// the other half (master_check). The write is tried again on later passes, at most
+// MIGRATE_WRITE_TRIES times per boot; after that the sync stays off until a reboot.
+static bool    s_migrate_pending;
+static uint8_t s_migrate_tries;
+#define MIGRATE_WRITE_TRIES 3u
+
+// Protocol 47 moved the language keycodes to KCL_ENUS + n. A combo stored by older
+// firmware can name an old one as a trigger or as its result: rewrite those in RAM and
+// write the store back from the main loop (poly_combos_drain_pending). Only a store
+// without POLY_COMBO_STORE_FLAG_LANG_A000 (written by older firmware) is moved; every
+// write sets the flag, so a later keycode in the freed ranges is never rewritten. Each
+// half rewrites its own copy by the same rule, so their record CRCs still agree.
+static bool migrate_old_lang_keycodes(void) {
+    bool changed = false;
+    for (uint8_t i = 0; i < POLY_COMBO_SLOTS; i++) {
+        poly_combo_rec_t *r = &s_store.combos[i];
+        for (uint8_t k = 0; k < POLY_COMBO_MAX_KEYS; k++) {
+            const int16_t li = kcl_old_lang_index(r->keys[k]);
+            if (li >= 0) { r->keys[k] = kcl_for_lang((uint8_t)li); changed = true; }
+        }
+        const int16_t li = kcl_old_lang_index(r->result);
+        if (li >= 0) { r->result = kcl_for_lang((uint8_t)li); changed = true; }
+    }
+    return changed;
+}
+
 void poly_combos_init(void) {
     load_from_flash();
+    if (!(s_store.flags & POLY_COMBO_STORE_FLAG_LANG_A000) && migrate_old_lang_keycodes()) {
+        uprintf("Combos: moved old language keycodes, writing the store\n");
+        s_commit_pending  = true;
+        s_migrate_pending = true;
+    }
     rebuild_tables();
 }
 
@@ -506,7 +541,7 @@ static void master_check(void) {
 // A link that drops before the commit leaves this half's RAM records new and its
 // flash old; the flash is what the next boot loads.
 
-static volatile bool s_commit_pending = false;
+// Declared above poly_combos_init(); false until a commit or the boot migration.
 
 // Refused (false) while the previous commit's flash write is still pending: the
 // write takes s_store as it is then, and a record of the next transfer must not get
@@ -546,8 +581,16 @@ void poly_combos_drain_pending(void) {
     if (s_rebuild_pending) rebuild_tables();
     if (s_commit_pending) {
         rebuild_tables();
-        write_to_flash();   // on failure s_flashed_crc stays old: the master's check sends again
+        const bool ok = write_to_flash();   // on failure s_flashed_crc stays old: the master's check sends again
+        if (s_migrate_pending) {
+            if (ok) {
+                s_migrate_pending = false;
+            } else if (++s_migrate_tries < MIGRATE_WRITE_TRIES) {
+                return;   // keep the commit pending and try again on the next pass
+            }
+        }
         s_commit_pending = false;   // after the write, so no record lands in the copy
     }
+    if (s_migrate_pending) return;   // the flash still holds old language keycodes
     master_check();
 }

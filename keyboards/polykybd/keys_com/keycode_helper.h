@@ -177,19 +177,15 @@ enum my_keycodes {
     // on a key with the host's layout editor. Handled and SWALLOWED in
     // process_record_user(). Appended for the same no-renumbering reason as KC_DAUTO.
     KC_AI,
-    // ⚠️ FROZEN at the first 160 languages (KCL_FROZEN_COUNT). Every keycode after
-    // this block is a value a keyboard may have stored in EEPROM (KC_OS_*, KC_IME,
-    // the emoji and language layers), so growing the block would repoint them all.
-    // A language added after the 160th gets its keycode in the tail block after
-    // KC_IME instead; kcl_for_lang() / kcl_lang_index() in poly_keymap.c join the two.
-    /*[[[cog
-        # Joined for the same reason as the KC_LAT block above — no trailing space.
-        KCL_FROZEN = 160
-        cog.out(", ".join("KCL_ENUS = QK_USER_0" if lang == "ENUS" else f"KCL_{lang}"
-                          for lang in languages[:KCL_FROZEN]) + ",")
-    ]]]*/
-    KCL_ENUS = QK_USER_0, KCL_DEDE, KCL_FRFR, KCL_ESES, KCL_PTPT, KCL_ITIT, KCL_TRTR, KCL_KOKR, KCL_JAJP, KCL_ARSA, KCL_ELGR, KCL_UKUA, KCL_RURU, KCL_BEBY, KCL_KKKZ, KCL_BGBG, KCL_PLPL, KCL_RORO, KCL_ZHCN, KCL_NLNL, KCL_HEIL, KCL_SVSE, KCL_FIFI, KCL_NNNO, KCL_DADK, KCL_HUHU, KCL_CSCZ, KCL_HRHR, KCL_SKSK, KCL_LTLT, KCL_LVLV, KCL_ETEE, KCL_PTBR, KCL_SRRS, KCL_MKMK, KCL_FAIR, KCL_HIIN, KCL_MRIN, KCL_NENP, KCL_MNMN, KCL_URPK, KCL_ENGB, KCL_ESMX, KCL_DECH, KCL_FRBE, KCL_FRCA, KCL_THTH, KCL_BNIN, KCL_TEIN, KCL_TAIN, KCL_ZHTW, KCL_KAGE, KCL_HYAM, KCL_IDID, KCL_AZAZ, KCL_ISIS, KCL_VIVN, KCL_ZHHK, KCL_ENAU, KCL_ENNZ, KCL_MINZ, KCL_SMWS, KCL_FJFJ, KCL_TLPH, KCL_HWUS, KCL_ENZA, KCL_AFZA, KCL_AREG, KCL_SWKE, KCL_AMET, KCL_YONG, KCL_ENNG, KCL_ARMA, KCL_ARIQ, KCL_KUIQ, KCL_MSMY, KCL_UZUZ, KCL_ENCA, KCL_ESAR, KCL_ENPG, KCL_TYPF, KCL_ESCO, KCL_ESPE, KCL_ESVE, KCL_ESCL, KCL_ESEC, KCL_ESGT, KCL_ESDO, KCL_ESBO, KCL_ESPY, KCL_ESCR, KCL_ESSV, KCL_ESHN, KCL_ESPA, KCL_ESUY, KCL_ESNI, KCL_DEAT, KCL_NLBE, KCL_CAES, KCL_ENIE, KCL_BSBA, KCL_FRCH, KCL_SLSI, KCL_FOFO, KCL_ARAE, KCL_ARSY, KCL_ARJO, KCL_ARLB, KCL_ARYE, KCL_ARKW, KCL_AROM, KCL_ARPS, KCL_ARQA, KCL_ARBH, KCL_ARDZ, KCL_ARSD, KCL_ARTN, KCL_ARLY, KCL_FRCD, KCL_FRCI, KCL_FRCM, KCL_FRSN, KCL_FRMG, KCL_ENGH, KCL_ENUG, KCL_ENZM, KCL_SWTZ, KCL_PTAO, KCL_PTMZ, KCL_BNBD, KCL_ENIN, KCL_ENPK, KCL_ENPH, KCL_ENSG, KCL_ENLK, KCL_KYKG, KCL_TGTJ, KCL_ENGU, KCL_ENSB, KCL_ENVU, KCL_ENFM, KCL_FRNC, KCL_TOTO, KCL_EUES, KCL_GLES, KCL_RMCH, KCL_CYGB, KCL_GAIE, KCL_MTMT, KCL_LBLU, KCL_SENO, KCL_GNPY, KCL_QUPE, KCL_AYBO, KCL_NVUS, KCL_NHMX, KCL_PSAF, KCL_IUCA, KCL_CRCA, KCL_CKUS,
-    //[[[end]]]
+    // FREE for new keycodes: the first 160 language keycodes of firmware before
+    // protocol 47 (QK_USER_0 + n). Every language keycode is now KCL_ENUS (0xA000) + n,
+    // in its own enum below. A new keycode takes a value here with an explicit
+    // initialiser (KC_FREE_USER_FIRST + k); the placeholder keeps LBL_TEXT and every
+    // keycode after it at their values. board_init.c moves old stored language
+    // keycodes to the new values once (KEYMAP_MIG_LANG_A000), before anything reads a
+    // keymap; the firmware no longer reads the old values.
+    KC_FREE_USER_FIRST = QK_USER_0,
+    KC_FREE_USER_LAST = KC_FREE_USER_FIRST + 159,
         //Lables, no functionality:
     // ⚠️ UNMAPPED since the Mods/Cmds keys started naming their own state — the
     // "Text:" label key that explained the two switches beside them has no job left.
@@ -343,27 +339,33 @@ enum my_keycodes {
     // reason as KC_EDEN.
     KC_IME,
 
-    // Language keycodes past the frozen block above, appended so nothing before them
-    // moves. Generated from the same language list: entry n is LANG index
-    // KCL_FROZEN_COUNT + n. No initialiser, so the host's positional enum parser
-    // (keycap_preview.parse_custom_keycodes) still names every member.
-    /*[[[cog
-        cog.out(", ".join(f"KCL_{lang}" for lang in languages[160:]) + ",")
-    ]]]*/
-    KCL_JAUS, KCL_SQAL, KCL_BRFR, KCL_ROMD, KCL_NBNO, KCL_TKTM, KCL_TTRU, KCL_BARU, KCL_KUTR, KCL_HANG, KCL_IGNG, KCL_ZUZA, KCL_XHZA, KCL_SOSO, KCL_WOSN, KCL_RWRW, KCL_JVID, KCL_SUID, KCL_GUIN, KCL_PAIN, KCL_ASIN, KCL_TIER, KCL_TIET, KCL_SDPK, KCL_UGCN, KCL_KSIN, KCL_YIIL, KCL_KNIN, KCL_MLIN, KCL_ORIN, KCL_SILK, KCL_KMKH, KCL_LOLA, KCL_MYMM, KCL_BOCN, KCL_DZBT, KCL_DVMV, KCL_ZGMA, KCL_NQGN, KCL_KLGL, KCL_GDGB, KCL_SESE, KCL_SEFI, KCL_AKGH, KCL_EEGH, KCL_FFGH, KCL_KIKE, KCL_TNBW, KCL_BMML, KCL_KBDZ, KCL_OMET, KCL_MGMG, KCL_NYMW, KCL_SNZW, KCL_RNBI, KCL_STLS, KCL_LGUG, KCL_LNCD, KCL_TPPG, KCL_BIVU, KCL_CHGU, KCL_MHMH, KCL_RRCK,
-    //[[[end]]]
+    // Free from here to QK_USER_MAX (0x7FFF): the old second block of language
+    // keycodes (KC_IME + 1 + k was language 160 + k), moved like the first.
 };
-#define KCL_FROZEN_COUNT 160
-/*[[[cog
-    cog.outl(f"#define KCL_TAIL_FIRST KCL_{languages[160]}")
-    cog.outl(f"#define KCL_TAIL_LAST  KCL_{languages[-1]}")
-]]]*/
-#define KCL_TAIL_FIRST KCL_JAUS
-#define KCL_TAIL_LAST  KCL_RRCK
-//[[[end]]]
+// The old language keycode values, for the one-time keymap move only.
+#define KCL_OLD_FIRST      0x7E40u   // language n, n < 160
+#define KCL_OLD_COUNT      160u
+#define KCL_OLD_TAIL_FIRST 0x7FA9u   // language 160 + k
+
+// One keycode per language, KCL_ENUS + LANG index, in the upper part of QMK's Unicode
+// Map range: UM(n) is 0x8000 + n, and this keyboard's unicode_map (uni.h) is limited to
+// UNICODE_MAP_MAX (0x2000) entries, so 0xA000..0xBFFF is never a UM keycode. 8192
+// values, so the language number is the limit, not the keycode. process_unicodemap_poly
+// skips this range. Generated from the same language list as enum lang_layer. A
+// language is only ever appended.
+enum polykybd_lang_keycodes {
+    /*[[[cog
+        cog.out(", ".join("KCL_ENUS = 0xA000" if lang == "ENUS" else f"KCL_{lang}"
+                          for lang in languages) + ",")
+    ]]]*/
+    KCL_ENUS = 0xA000, KCL_DEDE, KCL_FRFR, KCL_ESES, KCL_PTPT, KCL_ITIT, KCL_TRTR, KCL_KOKR, KCL_JAJP, KCL_ARSA, KCL_ELGR, KCL_UKUA, KCL_RURU, KCL_BEBY, KCL_KKKZ, KCL_BGBG, KCL_PLPL, KCL_RORO, KCL_ZHCN, KCL_NLNL, KCL_HEIL, KCL_SVSE, KCL_FIFI, KCL_NNNO, KCL_DADK, KCL_HUHU, KCL_CSCZ, KCL_HRHR, KCL_SKSK, KCL_LTLT, KCL_LVLV, KCL_ETEE, KCL_PTBR, KCL_SRRS, KCL_MKMK, KCL_FAIR, KCL_HIIN, KCL_MRIN, KCL_NENP, KCL_MNMN, KCL_URPK, KCL_ENGB, KCL_ESMX, KCL_DECH, KCL_FRBE, KCL_FRCA, KCL_THTH, KCL_BNIN, KCL_TEIN, KCL_TAIN, KCL_ZHTW, KCL_KAGE, KCL_HYAM, KCL_IDID, KCL_AZAZ, KCL_ISIS, KCL_VIVN, KCL_ZHHK, KCL_ENAU, KCL_ENNZ, KCL_MINZ, KCL_SMWS, KCL_FJFJ, KCL_TLPH, KCL_HWUS, KCL_ENZA, KCL_AFZA, KCL_AREG, KCL_SWKE, KCL_AMET, KCL_YONG, KCL_ENNG, KCL_ARMA, KCL_ARIQ, KCL_KUIQ, KCL_MSMY, KCL_UZUZ, KCL_ENCA, KCL_ESAR, KCL_ENPG, KCL_TYPF, KCL_ESCO, KCL_ESPE, KCL_ESVE, KCL_ESCL, KCL_ESEC, KCL_ESGT, KCL_ESDO, KCL_ESBO, KCL_ESPY, KCL_ESCR, KCL_ESSV, KCL_ESHN, KCL_ESPA, KCL_ESUY, KCL_ESNI, KCL_DEAT, KCL_NLBE, KCL_CAES, KCL_ENIE, KCL_BSBA, KCL_FRCH, KCL_SLSI, KCL_FOFO, KCL_ARAE, KCL_ARSY, KCL_ARJO, KCL_ARLB, KCL_ARYE, KCL_ARKW, KCL_AROM, KCL_ARPS, KCL_ARQA, KCL_ARBH, KCL_ARDZ, KCL_ARSD, KCL_ARTN, KCL_ARLY, KCL_FRCD, KCL_FRCI, KCL_FRCM, KCL_FRSN, KCL_FRMG, KCL_ENGH, KCL_ENUG, KCL_ENZM, KCL_SWTZ, KCL_PTAO, KCL_PTMZ, KCL_BNBD, KCL_ENIN, KCL_ENPK, KCL_ENPH, KCL_ENSG, KCL_ENLK, KCL_KYKG, KCL_TGTJ, KCL_ENGU, KCL_ENSB, KCL_ENVU, KCL_ENFM, KCL_FRNC, KCL_TOTO, KCL_EUES, KCL_GLES, KCL_RMCH, KCL_CYGB, KCL_GAIE, KCL_MTMT, KCL_LBLU, KCL_SENO, KCL_GNPY, KCL_QUPE, KCL_AYBO, KCL_NVUS, KCL_NHMX, KCL_PSAF, KCL_IUCA, KCL_CRCA, KCL_CKUS, KCL_JAUS, KCL_SQAL, KCL_BRFR, KCL_ROMD, KCL_NBNO, KCL_TKTM, KCL_TTRU, KCL_BARU, KCL_KUTR, KCL_HANG, KCL_IGNG, KCL_ZUZA, KCL_XHZA, KCL_SOSO, KCL_WOSN, KCL_RWRW, KCL_JVID, KCL_SUID, KCL_GUIN, KCL_PAIN, KCL_ASIN, KCL_TIER, KCL_TIET, KCL_SDPK, KCL_UGCN, KCL_KSIN, KCL_YIIL, KCL_KNIN, KCL_MLIN, KCL_ORIN, KCL_SILK, KCL_KMKH, KCL_LOLA, KCL_MYMM, KCL_BOCN, KCL_DZBT, KCL_DVMV, KCL_ZGMA, KCL_NQGN, KCL_KLGL, KCL_GDGB, KCL_SESE, KCL_SEFI, KCL_AKGH, KCL_EEGH, KCL_FFGH, KCL_KIKE, KCL_TNBW, KCL_BMML, KCL_KBDZ, KCL_OMET, KCL_MGMG, KCL_NYMW, KCL_SNZW, KCL_RNBI, KCL_STLS, KCL_LGUG, KCL_LNCD, KCL_TPPG, KCL_BIVU, KCL_CHGU, KCL_MHMH, KCL_RRCK,
+    //[[[end]]]
+    KCL_END
+};
 // Pin the values a stored keymap carries, so a new language that lands in the
 // frozen block by mistake is a build error instead of a silent repoint.
-static_assert((int)LBL_TEXT == (int)QK_USER_0 + KCL_FROZEN_COUNT, "frozen KCL_ block moved LBL_TEXT");
+static_assert((int)LBL_TEXT == (int)QK_USER_0 + 160, "the free block before LBL_TEXT moved it");
+static_assert((int)KC_FREE_USER_FIRST == (int)KCL_OLD_FIRST, "the free block is the old first language block");
 static_assert((int)KC_IME == 0x7FA8, "KC_IME moved: stored keymaps and the docs use 0x7FA8");
 static_assert((int)KC_DAUTO <= (int)QK_KB_31, "Too many custom QK key codes");
 // ⚠️ Anchor the range guards on the LAST keyboard-range keycode, not on KC_DAUTO —
@@ -372,7 +374,7 @@ static_assert((int)KC_DAUTO <= (int)QK_KB_31, "Too many custom QK key codes");
 // they exist to bound.  Re-anchor these whenever something is appended to the
 // QK_KB_0 block.
 static_assert((int)KC_AI <= (int)QK_KB_MAX, "Too many custom QK key codes");
-static_assert((int)KC_AI < (int)KCL_ENUS, "Overlap detected");
+static_assert((int)KC_AI < (int)KC_FREE_USER_FIRST, "Overlap detected");
 static_assert((int)KC_AI == 0x7E2A, "KC_AI moved: the host binds it as 0x7E2A");
 static_assert((int)KC_EDEN == 0x7FA0, "KC_EDEN moved: the rig's tutorial test presses it as 0x7FA0");
 static_assert((int)KC_SETTINGS_MORE == 0x7FA3, "KC_SETTINGS_MORE moved: the rig's tutorial test presses it as 0x7FA3");
@@ -381,10 +383,17 @@ static_assert((int)KC_OS_SET_END <= 0x7FFF, "OS action keycodes exceed QK_USER_M
 // ⚠️ Same re-anchoring rule as the QK_KB guards above, and the same way it goes
 // stale: the two asserts directly above name KC_LANG_END / KC_OS_SET_END, but
 // KC_EDEN, KC_IDLE_STYLE, KC_GLYPH_SCRIPT, KC_SETTINGS_MORE, KC_MACRO_REC,
-// KC_IDLE_TIMEOUT, KC_DEMO, KC_DEMO_KEYS, KC_IME and the KCL_ tail are appended AFTER them, so neither
+// KC_IDLE_TIMEOUT, KC_DEMO, KC_DEMO_KEYS and KC_IME are appended AFTER them, so neither
 // covers the tail of the QK_USER_0 block any more. Anchor on the LAST member and
 // re-anchor whenever something is appended.
-static_assert((int)KCL_TAIL_LAST <= 0x7FFF, "QK_USER keycodes exceed QK_USER_MAX");
+static_assert((int)KC_IME + 1 == (int)KCL_OLD_TAIL_FIRST, "the old language tail started right after KC_IME");
+static_assert((int)KC_IME <= 0x7FFF, "QK_USER keycodes exceed QK_USER_MAX");
+static_assert((int)KCL_ENUS == 0xA000, "language keycodes start at 0xA000");
+static_assert((int)KCL_END - 1 < (int)QK_UNICODEMAP_PAIR, "language keycodes run into the UM pair keycodes");
+// QK_UNICODE shares 0x8000..0xFFFF and would read these as code points.
+#ifdef UNICODE_ENABLE
+#    error "the language keycodes (0xA000 + enum lang) use the QK_UNICODE range"
+#endif
 
 // Convenience macros for the emoji category layer keymap entries.
 #define KC_EMJ_CAT(n)  ((uint16_t)((uint16_t)KC_EMJ_CAT_BASE  + (uint16_t)(n)))

@@ -773,6 +773,24 @@ reading before you change either one.
     cmd 27 is unchanged. The codes and the count in op 1 do not depend on the one-byte
     ISO index table, so the list can grow past what cmd 27 can carry.
 
+  **v47** adds language tags to cmd `53` and moves the language keycodes. A tag is 9
+  bytes: language (ISO 639, 2 or 3 letters), script (ISO 15924, 4 letters, empty when
+  unused) and country (ISO 3166 alpha-2), each NUL-padded. It is a subset of BCP 47, so
+  the private 2-letter stand-ins of the 4-character codes (`hwUS`, `kbDZ`) get their real
+  ISO 639-3 code (`haw-US`, `kab-DZ`). `lang_sets.json` lists a tag for each code and
+  pins a `tag_crc32` per set. Op 2 pages the built-in tags, 6 per report. Op 3 is op 0
+  with the tag CRC32 and 9-byte slot tags. A slot tag is its built-in's tag when a
+  built-in has the same code, else `xx-YY` from the slot code. The language keycodes are
+  now `0xA000 + enum lang` (`KCL_ENUS` .. `KCL_END`), past the QK_USER range, so their
+  count no longer ends at `0x7FFF`. This is the upper part of QMK's Unicode Map range
+  (`UM(n)` = `0x8000 + n`): `unicode_map` is limited to `0x2000` entries, so `UM()` keycodes
+  end at `0x9FFF`, and `process_unicodemap_poly` skips `0xA000..0xBFFF`. Boot rewrites a stored keymap and the encoder map
+  once (`KEYMAP_MIG_LANG_A000`), each keycode with one 2-byte EEPROM write, and the
+  stored combos' triggers and results are rewritten too; `0x7E40..0x7EDF` and
+  `0x7FA9..0x7FFF` are free.
+  - Compatibility: older firmware NACKs ops 2 and 3, so the host uses op 0 and op 1
+    below v47. The host names a language keycode in the 0xA000 range from v47 on.
+
 ## HID protocol (host → firmware)
 - 64-byte raw HID reports; byte 0 = Report ID, byte 1 = Command ID, byte 2+ = payload
 - All responses are prefixed `"P\xNN."` (ACK) or `"P\xNN!"` (NACK)
@@ -807,6 +825,7 @@ reading before you change either one.
   | 37 | `50` HW_ID | flash unique IDs of both halves; always ACKs, flag bits say which are valid |
   | 38 | `20` SET_UNICODE_MODE | value `6` MacCompose: macOS mode with F20 held instead of Option; RAM only |
   | 46 | `53` LANG_SET | language set version + CRC32 (op 0), built-in codes 14 per report (op 1); cmd `27` stays for older hosts |
+  | 47 | `53` ops 2, 3 | 9-byte language tags, 6 per report (op 2), tag CRC32 + slot tags (op 3); language keycodes at `0xA000` |
 
   ⚠️ **v13's CLOSED range is the deliberate OPPOSITE of v10's open one, one command
   over.** An unknown SCRIPT falls through to the normal legend, so accepting it costs

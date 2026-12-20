@@ -58,13 +58,17 @@ POLY_COMBO_STATIC_ASSERT(sizeof(poly_tap_dance_rec_t) == POLY_COMBO_REC_BYTES, "
 // skipped.
 #define POLY_COMBO_STORE_MAGIC   0x424D4350u   // "PCMB"
 #define POLY_COMBO_STORE_VERSION 2u   // 2: the CRC covers seq as well
+// The language keycodes in this store are KCL_ENUS + n (protocol 47). Firmware before
+// that wrote 0 here, so a store without the flag holds the old values and is moved
+// once (poly_combos.c); a store with it is never touched again.
+#define POLY_COMBO_STORE_FLAG_LANG_A000 0x01u
 
 typedef struct {
     uint32_t             magic;
     uint8_t              version;
     uint8_t              combo_slots;
     uint8_t              tap_dance_slots;
-    uint8_t              reserved;
+    uint8_t              flags;      // POLY_COMBO_STORE_FLAG_*; not in the CRC
     uint32_t             crc;        // over combos[], tap_dances[], then seq
     uint32_t             seq;        // commit counter: the highest valid copy is loaded
     poly_combo_rec_t     combos[POLY_COMBO_SLOTS];

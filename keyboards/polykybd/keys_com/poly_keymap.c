@@ -141,37 +141,34 @@ while lang_key:
 static_assert(FLASH_PAGE_SIZE==256, "Flash page size changed");
 
 // The KCL_* (keycode_helper.h) and LANG_* (lang_lut.h) enums are both generated
-// from the SAME ordered language list, so LANG_xx == (KCL_xx - KCL_ENUS). The
-// language-keycode handling in to_static_text()/process_record_user() relies on
-// that identity to index a table / compute local_state->lang from the keycode
-// offset instead of a 160-case switch. Assert it at both ends so a future
-// divergence between the two generators is a build error, not a silent mis-map.
+// from the SAME ordered language list, so LANG_xx == (KCL_xx - KCL_ENUS) for every
+// language. Assert it at both ends so a divergence between the two generators is a
+// build error, not a silent mis-map.
 static_assert((int)LANG_DEDE == (int)(KCL_DEDE - KCL_ENUS), "KCL_/LANG_ enum order drift");
-static_assert((int)LANG_CKUS == (int)(KCL_CKUS - KCL_ENUS), "KCL_/LANG_ enum order drift");
-// Languages past the frozen KCL_ block take their keycode from the tail block after
-// KC_IME (keycode_helper.h), so the identity above holds for the first
-// KCL_FROZEN_COUNT only. These two convert in both directions for every language.
-static_assert((int)LANG_JAUS == KCL_FROZEN_COUNT + (int)(KCL_JAUS - KCL_TAIL_FIRST), "KCL_ tail / LANG_ order drift");
-static_assert((int)LANG_SUID == KCL_FROZEN_COUNT + (int)(KCL_SUID - KCL_TAIL_FIRST), "KCL_ tail / LANG_ order drift");
-static_assert((int)LANG_PAIN == KCL_FROZEN_COUNT + (int)(KCL_PAIN - KCL_TAIL_FIRST), "KCL_ tail / LANG_ order drift");
-static_assert((int)LANG_YIIL == KCL_FROZEN_COUNT + (int)(KCL_YIIL - KCL_TAIL_FIRST), "KCL_ tail / LANG_ order drift");
-static_assert((int)LANG_SILK == KCL_FROZEN_COUNT + (int)(KCL_SILK - KCL_TAIL_FIRST), "KCL_ tail / LANG_ order drift");
-static_assert((int)LANG_SEFI == KCL_FROZEN_COUNT + (int)(KCL_SEFI - KCL_TAIL_FIRST), "KCL_ tail / LANG_ order drift");
-static_assert((int)LANG_RRCK == KCL_FROZEN_COUNT + (int)(KCL_RRCK - KCL_TAIL_FIRST), "KCL_ tail / LANG_ order drift");
-static_assert((int)(KCL_TAIL_LAST - KCL_TAIL_FIRST) == NUM_LANG - KCL_FROZEN_COUNT - 1, "KCL_ tail length != NUM_LANG");
+static_assert((int)(KCL_END - KCL_ENUS) == NUM_LANG, "KCL_ enum length != NUM_LANG");
 
 uint16_t kcl_for_lang(uint8_t lang) {
-    return lang < KCL_FROZEN_COUNT ? (uint16_t)(KCL_ENUS + lang)
-                                   : (uint16_t)(KCL_TAIL_FIRST + (lang - KCL_FROZEN_COUNT));
+    return (uint16_t)(KCL_ENUS + lang);
 }
 
-// The LANG index of a KCL_ keycode, or -1.
+// The LANG index of a language keycode (KCL_ENUS + n), or -1.
 int16_t kcl_lang_index(uint16_t keycode) {
-    if (keycode >= KCL_ENUS && keycode < KCL_ENUS + KCL_FROZEN_COUNT) {
+    if (keycode >= KCL_ENUS && keycode < KCL_END) {
         return (int16_t)(keycode - KCL_ENUS);
     }
-    if (keycode >= KCL_TAIL_FIRST && keycode <= KCL_TAIL_LAST) {
-        return (int16_t)(KCL_FROZEN_COUNT + (keycode - KCL_TAIL_FIRST));
+    return -1;
+}
+
+// The LANG index of a stored language keycode of firmware before protocol 47, or -1.
+// Only the one-time moves of the keymap (board_init.c) and the combos (poly_combos.c)
+// read these values.
+int16_t kcl_old_lang_index(uint16_t keycode) {
+    if (keycode >= KCL_OLD_FIRST && keycode < KCL_OLD_FIRST + KCL_OLD_COUNT) {
+        return (int16_t)(keycode - KCL_OLD_FIRST);
+    }
+    if (keycode >= KCL_OLD_TAIL_FIRST && keycode <= 0x7FFFu) {
+        const uint16_t lang = (uint16_t)(KCL_OLD_COUNT + (keycode - KCL_OLD_TAIL_FIRST));
+        return lang < NUM_LANG ? (int16_t)lang : -1;
     }
     return -1;
 }
@@ -782,10 +779,8 @@ const uint32_t* to_static_text(uint16_t keycode, led_t state) {
                                                                 : MID_TWO_LINE("REC", "macro");
 
         // Language selection keycodes: the tiny "xx-YY" code shown under the flag
-        // (the flag + selection frame are drawn by render_lang_flag_key()). The KCL_
-        // keycodes sit in two blocks (frozen + tail); kcl_lang_index() joins them.
-        case KCL_ENUS ... KCL_ENUS + KCL_FROZEN_COUNT - 1:
-        case KCL_TAIL_FIRST ... KCL_TAIL_LAST: {
+        // (the flag + selection frame are drawn by render_lang_flag_key()).
+        case KCL_ENUS ... KCL_END - 1: {
             static const uint32_t* const lang_code[NUM_LANG] = {
                 /*[[[cog
                 for lang in languages:
@@ -1016,7 +1011,7 @@ const uint32_t* to_static_text(uint16_t keycode, led_t state) {
                 U"rr-CK",
                 //[[[end]]]
             };
-            return lang_code[kcl_lang_index(keycode)];
+            return lang_code[keycode - KCL_ENUS];
         }
         default:
             return NULL;

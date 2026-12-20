@@ -370,7 +370,12 @@ unsigned char poly_unicode_key_mac(void);
 //      (lang/lang_sets.json) and the user slots' codes in one report, and pages the
 //      built-in codes 14 per report for a host that does not know the set. cmd 27 is
 //      unchanged for older hosts. Older firmware NACKs cmd 53.
-#define PROTOCOL_VERSION 46
+//  v47 cmd 53 ops 2 and 3: 9-byte language tags (language 3, script 4, country 2;
+//      "haw-US") for the built-ins, 6 per report, and for the user slots, with a CRC32
+//      of the tags. The language keycodes move to 0xA000 + enum lang (KCL_ENUS); a
+//      stored keymap is rewritten once at boot (KEYMAP_MIG_LANG_A000), and 0x7E40..0x7EDF
+//      and 0x7FA9..0x7FFF are free for new keycodes. Older firmware NACKs ops 2 and 3.
+#define PROTOCOL_VERSION 47
 #define POLY_ANIM_NONE  0
 #define POLY_ANIM_INTRO 1
 #define POLY_ANIM_IDLE  2

@@ -11,7 +11,14 @@ Rules, checked by `check()` when cog regenerates lib/hid/hid_com.c:
 - Each set pins "count" and "crc32" of its codes (sets 1..N). They are written once, when
   the set is added, so an edit to a published set fails here instead of changing what
   its version means.
+- Each set lists the language tags of its codes in "tags" (protocol v47), in the same
+  order: a BCP 47 subset, language (ISO 639, 2 or 3 letters), an optional script
+  (ISO 15924, 4 letters) and the country (ISO 3166, 2 letters), e.g. "de-DE", "haw-US",
+  "sr-Latn-RS". "tag_crc32" pins the CRC32 of the tags of sets 1..N as 9-byte records
+  (tag_record()). A code's country is its tag's country; the language part differs only
+  where the code holds a private 2-letter stand-in for a 3-letter ISO 639-3 language.
 """
+import re
 import json
 import os
 import zlib
@@ -29,6 +36,49 @@ def load_pinned(path=PATH):
     with open(path, encoding="utf-8") as fh:
         data = json.load(fh)
     return [(s["version"], list(s["add"]), s.get("count"), s.get("crc32")) for s in data["sets"]]
+
+
+def load_tags(path=PATH):
+    """[(version, [tag, ...], pinned tag_crc32), ...] as stored."""
+    with open(path, encoding="utf-8") as fh:
+        data = json.load(fh)
+    return [(s["version"], list(s.get("tags") or []), s.get("tag_crc32")) for s in data["sets"]]
+
+
+# The ISO 639-3 language of each private 2-letter stand-in in the 4-character codes
+# (iso_lang_country.py PRIVATE_LANGS). A tag with a 3-letter language is accepted only
+# for a code whose first two letters map to it here. Append when a pseudo-code is added.
+PRIVATE_TAG_LANGS = {
+    "hw": "haw", "nh": "nah", "ck": "chr", "zg": "zgh",
+    "nq": "nqo", "kb": "kab", "tp": "tpi", "rr": "rar",
+}
+
+TAG_RE = re.compile(r"([a-z]{2,3})(?:-([A-Z][a-z]{3}))?-([A-Z]{2})")   # used with fullmatch()
+TAG_BYTES = 9
+
+
+def tag_record(tag):
+    """The 9-byte record of a tag: language (3 bytes), script (4), country (2), NUL-padded."""
+    m = TAG_RE.fullmatch(tag)
+    if not m:
+        raise ValueError(f"{tag!r} is not a language tag (xx-YY, xxx-YY, xx-Ssss-YY)")
+    lang, script, country = m.group(1), m.group(2) or "", m.group(3)
+    return (lang.ljust(3, "\0") + script.ljust(4, "\0") + country).encode("ascii")
+
+
+def tag_crc32(tags):
+    """CRC-32 (zlib) over the tags as 9-byte records, back to back."""
+    return zlib.crc32(b"".join(tag_record(t) for t in tags)) & 0xFFFFFFFF
+
+
+def tags_of(path=PATH, version=None):
+    """Every tag of set `version` (the newest when None), in code order."""
+    out = []
+    for v, tags, _crc in load_tags(path):
+        if version is not None and v > version:
+            break
+        out.extend(tags)
+    return out
 
 
 def codes_of(sets, version):
@@ -88,4 +138,23 @@ def check(languages, path=PATH):
             f"Add set {version + 1} with them to lang/lang_sets.json, pinned to "
             f"\"count\": {len(languages)}, \"crc32\": \"0x{crc32(languages):08x}\", and copy the "
             "file to PolyKybdHost/polyhost/res/lang_sets.json.")
+    tag_sets = load_tags(path)
+    for (v, add), (_tv, tags, pinned) in zip(sets, tag_sets):
+        if len(tags) != len(add):
+            raise ValueError(f"lang_sets.json: set {v} has {len(add)} codes and {len(tags)} tags")
+        for code, tag in zip(add, tags):
+            tag_record(tag)
+            m = TAG_RE.fullmatch(tag)
+            if m.group(3) != code[2:]:
+                raise ValueError(f"lang_sets.json: tag {tag} of {code} names another country")
+            if m.group(1) != PRIVATE_TAG_LANGS.get(code[:2], code[:2]):
+                raise ValueError(f"lang_sets.json: tag {tag} of {code} names another language")
+        all_tags = tags_of(path, v)
+        if not isinstance(pinned, str) or int(pinned, 16) != tag_crc32(all_tags):
+            raise ValueError(
+                f"lang_sets.json: set {v} has tag_crc32 {pinned}, its tags give "
+                f"0x{tag_crc32(all_tags):08x}. A published set never changes.")
+    all_tags = tags_of(path)
+    if len(set(all_tags)) != len(all_tags):
+        raise ValueError("lang_sets.json lists a tag twice")
     return version, crc32(known)

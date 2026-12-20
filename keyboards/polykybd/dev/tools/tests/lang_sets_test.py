@@ -24,23 +24,31 @@ sys.path.insert(0, str(PK / "lang"))
 import lang_sets  # noqa: E402
 
 
-def _write(sets, pins=None):
+def _write(sets, pins=None, tag_overrides=None):
     """`pins` maps a version to (count, crc32 text); by default each set is pinned to
     what it holds, as when it was added."""
     fd, path = tempfile.mkstemp(suffix=".json")
-    out, codes = [], []
+    out, codes, all_tags = [], [], []
     for v, add in sets:
         codes = codes + list(add)
         count, crc = (pins or {}).get(v, (len(codes), f"0x{zlib.crc32(''.join(codes).encode()):08x}"))
-        out.append({"version": v, "count": count, "crc32": crc, "add": add})
+        tags = [f"{c[:2]}-{c[2:]}" for c in add]
+        tags = (tag_overrides or {}).get(v, tags)
+        all_tags = all_tags + tags
+        try:
+            tag_crc = f"0x{lang_sets.tag_crc32(all_tags):08x}"
+        except ValueError:  # a malformed code the test expects check() to refuse first
+            tag_crc = None
+        out.append({"version": v, "count": count, "crc32": crc, "add": add, "tags": tags,
+                    "tag_crc32": tag_crc})
     with os.fdopen(fd, "w", encoding="utf-8") as fh:
         json.dump({"sets": out}, fh)
     return path
 
 
 class RulesTest(unittest.TestCase):
-    def check(self, sets, languages, pins=None):
-        path = _write(sets, pins)
+    def check(self, sets, languages, pins=None, tags=None):
+        path = _write(sets, pins, tags)
         try:
             return lang_sets.check(languages, path)
         finally:
@@ -91,7 +99,57 @@ class RulesTest(unittest.TestCase):
             self.check([(1, ["en-US"])], ["en-US"])
 
 
+class TagTest(unittest.TestCase):
+    def check(self, sets, languages, tags):
+        path = _write(sets, None, tags)
+        try:
+            return lang_sets.check(languages, path)
+        finally:
+            os.unlink(path)
+
+    def test_record_is_nine_bytes_padded_with_nul(self):
+        self.assertEqual(lang_sets.tag_record("de-DE"), b"de\0\0\0\0\0DE")
+        self.assertEqual(lang_sets.tag_record("haw-US"), b"haw\0\0\0\0US")
+        self.assertEqual(lang_sets.tag_record("sr-Latn-RS"), b"sr\0LatnRS")
+        for bad in ("de", "deDE", "de-de", "DE-DE", "dede-DE", "sr-latn-RS", "de-DEU", "de-DE\n", " de-DE"):
+            with self.assertRaises(ValueError, msg=bad):
+                lang_sets.tag_record(bad)
+
+    def test_a_three_letter_tag_may_stand_for_a_private_code(self):
+        self.check([(1, ["enUS", "hwUS"])], ["enUS", "hwUS"], {1: ["en-US", "haw-US"]})
+
+    def test_tag_must_name_the_code_country_and_language(self):
+        with self.assertRaisesRegex(ValueError, "another country"):
+            self.check([(1, ["enUS"])], ["enUS"], {1: ["en-GB"]})
+        with self.assertRaisesRegex(ValueError, "another language"):
+            self.check([(1, ["enUS"])], ["enUS"], {1: ["es-US"]})
+        # a 3-letter language only for the private code that stands for it
+        with self.assertRaisesRegex(ValueError, "another language"):
+            self.check([(1, ["frAU"])], ["frAU"], {1: ["haw-AU"]})
+        with self.assertRaisesRegex(ValueError, "another language"):
+            self.check([(1, ["hwUS"])], ["hwUS"], {1: ["hw-US"]})
+
+    def test_every_code_needs_a_tag(self):
+        with self.assertRaisesRegex(ValueError, "2 codes and 1 tags"):
+            self.check([(1, ["enUS", "deDE"])], ["enUS", "deDE"], {1: ["en-US"]})
+
+    def test_a_published_tag_cannot_change(self):
+        path = _write([(1, ["enUS", "hwUS"])], None, {1: ["en-US", "haw-US"]})
+        try:
+            data = json.loads(pathlib.Path(path).read_text())
+            data["sets"][0]["tags"][1] = "haw-Latn-US"   # valid, but not the pinned tag
+            pathlib.Path(path).write_text(json.dumps(data))
+            with self.assertRaisesRegex(ValueError, "tag_crc32"):
+                lang_sets.check(["enUS", "hwUS"], path)
+        finally:
+            os.unlink(path)
+
+
 class RealTreeTest(unittest.TestCase):
+    def test_every_pseudo_code_has_its_iso_639_3_language(self):
+        import iso_lang_country
+        self.assertEqual(sorted(lang_sets.PRIVATE_TAG_LANGS), sorted(iso_lang_country.PRIVATE_LANGS))
+
     def test_sets_match_the_generated_codes_in_hid_com(self):
         # k_lang_codes is cog output from key_lut; CI's "Generated files match their
         # inputs" keeps it current, so this needs no YAML reader.
@@ -103,6 +161,9 @@ class RealTreeTest(unittest.TestCase):
         ver, crc = lang_sets.check(languages)
         self.assertIn(f"#define LANG_SET_VERSION {ver}u", src)
         self.assertIn(f"#define LANG_SET_CRC32   0x{crc:08x}u", src)
+        self.assertIn(f"#define LANG_SET_TAG_CRC32 0x{lang_sets.tag_crc32(lang_sets.tags_of()):08x}u", src)
+        self.assertEqual(len(lang_sets.tags_of()), len(languages))
+        self.assertTrue(re.search(r"#define LANG_SET_TAGS_PER_REPORT  6u", src))
         # The op 1 page holds 14 codes: 3 header bytes, 3 fields, 14 x 4 = 62 <= 64.
         self.assertTrue(re.search(r"#define LANG_SET_CODES_PER_REPORT 14u", src))
 

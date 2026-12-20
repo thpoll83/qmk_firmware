@@ -205,7 +205,7 @@ new flags: AL MD TM SO RW).
 
 | Limit | Used | Max | Left |
 |---|---|---|---|
-| Language keycodes: the tail after `KC_IME` (0x7FA8) must end at or below 0x7FFF | 63 (KCL_JAUS..KCL_RRCK) | 87 | 24 languages (247 in total) |
+| Language keycodes: `0xA000 + enum lang` (protocol v47) | 223 | 8192 (0xA000..0xBFFF, above `UM(0x1FFF)`) | more than the language numbers allow |
 | Language numbers: `NUM_LANG + ULANG_SLOTS <= 255` | 223 + 3 | 255 | 29 |
 | Fonts: resident + pack, `FONTPACK_MAX_FONTS` | 24 + 195 | 255 | 36 (`dev/tools/tests/fontpack_capacity_test.py`) |
 | Firmware image (split72, text + data) | 672 KB | 2 MB partition | about 1.3 MB; one Latin column costs about 1 KB, one Indic column about 1.5 KB |
@@ -216,8 +216,7 @@ new flags: AL MD TM SO RW).
 
 The flags font runs out first if more than 20 new languages need a new country flag.
 The font limit runs out next if the new layouts need more than 36 new pack fonts
-(a new script usually needs one or two). Otherwise the keycode tail does. Any keycode appended after the tail later shares the
-same 0x7FA9..0x7FFF range.
+(a new script usually needs one or two). Otherwise the one-byte language number does.
 
 ## 2026-10 Japanese: romaji first, and ja-US for the 101-key OS layout — IMPLEMENTED
 

@@ -377,12 +377,9 @@ static bool lang_key(uint16_t keycode, bool act) {
             }
             break;
         }
-        // Direct per-language selectors on the language layer: the frozen KCL_ block
-        // and its tail, mapped to a LANG index by kcl_lang_index().
-        case KCL_ENUS ... KCL_ENUS + KCL_FROZEN_COUNT - 1:
-        case KCL_TAIL_FIRST ... KCL_TAIL_LAST:
-            if (!act) break;
-            poly_select_lang(local_state, (uint8_t)kcl_lang_index(keycode), false);
+        // Direct per-language selectors: KCL_ENUS + LANG index.
+        case KCL_ENUS ... KCL_END - 1:
+            if (act) poly_select_lang(local_state, (uint8_t)(keycode - KCL_ENUS), false);
             break;
         default:
             return false;

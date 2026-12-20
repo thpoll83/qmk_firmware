@@ -797,6 +797,252 @@ cog.outl(f"#define LANG_SET_CRC32   0x{_crc:08x}u")
 #define LANG_SET_CRC32   0x2b2d847bu
 //[[[end]]]
 
+// The language tag of each built-in language (protocol v47), 9 bytes each, indexed by
+// enum lang * 9: language (ISO 639, 3 bytes), script (ISO 15924, 4 bytes), country
+// (ISO 3166, 2 bytes), NUL-padded. A subset of BCP 47 ("de-DE", "haw-US"), so codes
+// with three letters fit where k_lang_codes holds a private 2-letter stand-in.
+// LANG_SET_TAG_CRC32 is the CRC32 of these records back to back (lang_sets.tag_crc32).
+#define LANG_TAG_BYTES 9u
+/*[[[cog
+_tags = lang_sets.tags_of()
+assert len(_tags) == len(languages)
+cog.outl("static const char k_lang_tags[] =")
+for _t in _tags:
+    _r = lang_sets.tag_record(_t)
+    cog.outl('    "' + "".join(chr(b) if b else "\\0" for b in _r) + '"  // ' + _t)
+cog.outl("    ;")
+cog.outl(f"#define LANG_SET_TAG_CRC32 0x{lang_sets.tag_crc32(_tags):08x}u")
+]]]*/
+static const char k_lang_tags[] =
+    "en\0\0\0\0\0US"  // en-US
+    "de\0\0\0\0\0DE"  // de-DE
+    "fr\0\0\0\0\0FR"  // fr-FR
+    "es\0\0\0\0\0ES"  // es-ES
+    "pt\0\0\0\0\0PT"  // pt-PT
+    "it\0\0\0\0\0IT"  // it-IT
+    "tr\0\0\0\0\0TR"  // tr-TR
+    "ko\0\0\0\0\0KR"  // ko-KR
+    "ja\0\0\0\0\0JP"  // ja-JP
+    "ar\0\0\0\0\0SA"  // ar-SA
+    "el\0\0\0\0\0GR"  // el-GR
+    "uk\0\0\0\0\0UA"  // uk-UA
+    "ru\0\0\0\0\0RU"  // ru-RU
+    "be\0\0\0\0\0BY"  // be-BY
+    "kk\0\0\0\0\0KZ"  // kk-KZ
+    "bg\0\0\0\0\0BG"  // bg-BG
+    "pl\0\0\0\0\0PL"  // pl-PL
+    "ro\0\0\0\0\0RO"  // ro-RO
+    "zh\0\0\0\0\0CN"  // zh-CN
+    "nl\0\0\0\0\0NL"  // nl-NL
+    "he\0\0\0\0\0IL"  // he-IL
+    "sv\0\0\0\0\0SE"  // sv-SE
+    "fi\0\0\0\0\0FI"  // fi-FI
+    "nn\0\0\0\0\0NO"  // nn-NO
+    "da\0\0\0\0\0DK"  // da-DK
+    "hu\0\0\0\0\0HU"  // hu-HU
+    "cs\0\0\0\0\0CZ"  // cs-CZ
+    "hr\0\0\0\0\0HR"  // hr-HR
+    "sk\0\0\0\0\0SK"  // sk-SK
+    "lt\0\0\0\0\0LT"  // lt-LT
+    "lv\0\0\0\0\0LV"  // lv-LV
+    "et\0\0\0\0\0EE"  // et-EE
+    "pt\0\0\0\0\0BR"  // pt-BR
+    "sr\0\0\0\0\0RS"  // sr-RS
+    "mk\0\0\0\0\0MK"  // mk-MK
+    "fa\0\0\0\0\0IR"  // fa-IR
+    "hi\0\0\0\0\0IN"  // hi-IN
+    "mr\0\0\0\0\0IN"  // mr-IN
+    "ne\0\0\0\0\0NP"  // ne-NP
+    "mn\0\0\0\0\0MN"  // mn-MN
+    "ur\0\0\0\0\0PK"  // ur-PK
+    "en\0\0\0\0\0GB"  // en-GB
+    "es\0\0\0\0\0MX"  // es-MX
+    "de\0\0\0\0\0CH"  // de-CH
+    "fr\0\0\0\0\0BE"  // fr-BE
+    "fr\0\0\0\0\0CA"  // fr-CA
+    "th\0\0\0\0\0TH"  // th-TH
+    "bn\0\0\0\0\0IN"  // bn-IN
+    "te\0\0\0\0\0IN"  // te-IN
+    "ta\0\0\0\0\0IN"  // ta-IN
+    "zh\0\0\0\0\0TW"  // zh-TW
+    "ka\0\0\0\0\0GE"  // ka-GE
+    "hy\0\0\0\0\0AM"  // hy-AM
+    "id\0\0\0\0\0ID"  // id-ID
+    "az\0\0\0\0\0AZ"  // az-AZ
+    "is\0\0\0\0\0IS"  // is-IS
+    "vi\0\0\0\0\0VN"  // vi-VN
+    "zh\0\0\0\0\0HK"  // zh-HK
+    "en\0\0\0\0\0AU"  // en-AU
+    "en\0\0\0\0\0NZ"  // en-NZ
+    "mi\0\0\0\0\0NZ"  // mi-NZ
+    "sm\0\0\0\0\0WS"  // sm-WS
+    "fj\0\0\0\0\0FJ"  // fj-FJ
+    "tl\0\0\0\0\0PH"  // tl-PH
+    "haw\0\0\0\0US"  // haw-US
+    "en\0\0\0\0\0ZA"  // en-ZA
+    "af\0\0\0\0\0ZA"  // af-ZA
+    "ar\0\0\0\0\0EG"  // ar-EG
+    "sw\0\0\0\0\0KE"  // sw-KE
+    "am\0\0\0\0\0ET"  // am-ET
+    "yo\0\0\0\0\0NG"  // yo-NG
+    "en\0\0\0\0\0NG"  // en-NG
+    "ar\0\0\0\0\0MA"  // ar-MA
+    "ar\0\0\0\0\0IQ"  // ar-IQ
+    "ku\0\0\0\0\0IQ"  // ku-IQ
+    "ms\0\0\0\0\0MY"  // ms-MY
+    "uz\0\0\0\0\0UZ"  // uz-UZ
+    "en\0\0\0\0\0CA"  // en-CA
+    "es\0\0\0\0\0AR"  // es-AR
+    "en\0\0\0\0\0PG"  // en-PG
+    "ty\0\0\0\0\0PF"  // ty-PF
+    "es\0\0\0\0\0CO"  // es-CO
+    "es\0\0\0\0\0PE"  // es-PE
+    "es\0\0\0\0\0VE"  // es-VE
+    "es\0\0\0\0\0CL"  // es-CL
+    "es\0\0\0\0\0EC"  // es-EC
+    "es\0\0\0\0\0GT"  // es-GT
+    "es\0\0\0\0\0DO"  // es-DO
+    "es\0\0\0\0\0BO"  // es-BO
+    "es\0\0\0\0\0PY"  // es-PY
+    "es\0\0\0\0\0CR"  // es-CR
+    "es\0\0\0\0\0SV"  // es-SV
+    "es\0\0\0\0\0HN"  // es-HN
+    "es\0\0\0\0\0PA"  // es-PA
+    "es\0\0\0\0\0UY"  // es-UY
+    "es\0\0\0\0\0NI"  // es-NI
+    "de\0\0\0\0\0AT"  // de-AT
+    "nl\0\0\0\0\0BE"  // nl-BE
+    "ca\0\0\0\0\0ES"  // ca-ES
+    "en\0\0\0\0\0IE"  // en-IE
+    "bs\0\0\0\0\0BA"  // bs-BA
+    "fr\0\0\0\0\0CH"  // fr-CH
+    "sl\0\0\0\0\0SI"  // sl-SI
+    "fo\0\0\0\0\0FO"  // fo-FO
+    "ar\0\0\0\0\0AE"  // ar-AE
+    "ar\0\0\0\0\0SY"  // ar-SY
+    "ar\0\0\0\0\0JO"  // ar-JO
+    "ar\0\0\0\0\0LB"  // ar-LB
+    "ar\0\0\0\0\0YE"  // ar-YE
+    "ar\0\0\0\0\0KW"  // ar-KW
+    "ar\0\0\0\0\0OM"  // ar-OM
+    "ar\0\0\0\0\0PS"  // ar-PS
+    "ar\0\0\0\0\0QA"  // ar-QA
+    "ar\0\0\0\0\0BH"  // ar-BH
+    "ar\0\0\0\0\0DZ"  // ar-DZ
+    "ar\0\0\0\0\0SD"  // ar-SD
+    "ar\0\0\0\0\0TN"  // ar-TN
+    "ar\0\0\0\0\0LY"  // ar-LY
+    "fr\0\0\0\0\0CD"  // fr-CD
+    "fr\0\0\0\0\0CI"  // fr-CI
+    "fr\0\0\0\0\0CM"  // fr-CM
+    "fr\0\0\0\0\0SN"  // fr-SN
+    "fr\0\0\0\0\0MG"  // fr-MG
+    "en\0\0\0\0\0GH"  // en-GH
+    "en\0\0\0\0\0UG"  // en-UG
+    "en\0\0\0\0\0ZM"  // en-ZM
+    "sw\0\0\0\0\0TZ"  // sw-TZ
+    "pt\0\0\0\0\0AO"  // pt-AO
+    "pt\0\0\0\0\0MZ"  // pt-MZ
+    "bn\0\0\0\0\0BD"  // bn-BD
+    "en\0\0\0\0\0IN"  // en-IN
+    "en\0\0\0\0\0PK"  // en-PK
+    "en\0\0\0\0\0PH"  // en-PH
+    "en\0\0\0\0\0SG"  // en-SG
+    "en\0\0\0\0\0LK"  // en-LK
+    "ky\0\0\0\0\0KG"  // ky-KG
+    "tg\0\0\0\0\0TJ"  // tg-TJ
+    "en\0\0\0\0\0GU"  // en-GU
+    "en\0\0\0\0\0SB"  // en-SB
+    "en\0\0\0\0\0VU"  // en-VU
+    "en\0\0\0\0\0FM"  // en-FM
+    "fr\0\0\0\0\0NC"  // fr-NC
+    "to\0\0\0\0\0TO"  // to-TO
+    "eu\0\0\0\0\0ES"  // eu-ES
+    "gl\0\0\0\0\0ES"  // gl-ES
+    "rm\0\0\0\0\0CH"  // rm-CH
+    "cy\0\0\0\0\0GB"  // cy-GB
+    "ga\0\0\0\0\0IE"  // ga-IE
+    "mt\0\0\0\0\0MT"  // mt-MT
+    "lb\0\0\0\0\0LU"  // lb-LU
+    "se\0\0\0\0\0NO"  // se-NO
+    "gn\0\0\0\0\0PY"  // gn-PY
+    "qu\0\0\0\0\0PE"  // qu-PE
+    "ay\0\0\0\0\0BO"  // ay-BO
+    "nv\0\0\0\0\0US"  // nv-US
+    "nah\0\0\0\0MX"  // nah-MX
+    "ps\0\0\0\0\0AF"  // ps-AF
+    "iu\0\0\0\0\0CA"  // iu-CA
+    "cr\0\0\0\0\0CA"  // cr-CA
+    "chr\0\0\0\0US"  // chr-US
+    "ja\0\0\0\0\0US"  // ja-US
+    "sq\0\0\0\0\0AL"  // sq-AL
+    "br\0\0\0\0\0FR"  // br-FR
+    "ro\0\0\0\0\0MD"  // ro-MD
+    "nb\0\0\0\0\0NO"  // nb-NO
+    "tk\0\0\0\0\0TM"  // tk-TM
+    "tt\0\0\0\0\0RU"  // tt-RU
+    "ba\0\0\0\0\0RU"  // ba-RU
+    "ku\0\0\0\0\0TR"  // ku-TR
+    "ha\0\0\0\0\0NG"  // ha-NG
+    "ig\0\0\0\0\0NG"  // ig-NG
+    "zu\0\0\0\0\0ZA"  // zu-ZA
+    "xh\0\0\0\0\0ZA"  // xh-ZA
+    "so\0\0\0\0\0SO"  // so-SO
+    "wo\0\0\0\0\0SN"  // wo-SN
+    "rw\0\0\0\0\0RW"  // rw-RW
+    "jv\0\0\0\0\0ID"  // jv-ID
+    "su\0\0\0\0\0ID"  // su-ID
+    "gu\0\0\0\0\0IN"  // gu-IN
+    "pa\0\0\0\0\0IN"  // pa-IN
+    "as\0\0\0\0\0IN"  // as-IN
+    "ti\0\0\0\0\0ER"  // ti-ER
+    "ti\0\0\0\0\0ET"  // ti-ET
+    "sd\0\0\0\0\0PK"  // sd-PK
+    "ug\0\0\0\0\0CN"  // ug-CN
+    "ks\0\0\0\0\0IN"  // ks-IN
+    "yi\0\0\0\0\0IL"  // yi-IL
+    "kn\0\0\0\0\0IN"  // kn-IN
+    "ml\0\0\0\0\0IN"  // ml-IN
+    "or\0\0\0\0\0IN"  // or-IN
+    "si\0\0\0\0\0LK"  // si-LK
+    "km\0\0\0\0\0KH"  // km-KH
+    "lo\0\0\0\0\0LA"  // lo-LA
+    "my\0\0\0\0\0MM"  // my-MM
+    "bo\0\0\0\0\0CN"  // bo-CN
+    "dz\0\0\0\0\0BT"  // dz-BT
+    "dv\0\0\0\0\0MV"  // dv-MV
+    "zgh\0\0\0\0MA"  // zgh-MA
+    "nqo\0\0\0\0GN"  // nqo-GN
+    "kl\0\0\0\0\0GL"  // kl-GL
+    "gd\0\0\0\0\0GB"  // gd-GB
+    "se\0\0\0\0\0SE"  // se-SE
+    "se\0\0\0\0\0FI"  // se-FI
+    "ak\0\0\0\0\0GH"  // ak-GH
+    "ee\0\0\0\0\0GH"  // ee-GH
+    "ff\0\0\0\0\0GH"  // ff-GH
+    "ki\0\0\0\0\0KE"  // ki-KE
+    "tn\0\0\0\0\0BW"  // tn-BW
+    "bm\0\0\0\0\0ML"  // bm-ML
+    "kab\0\0\0\0DZ"  // kab-DZ
+    "om\0\0\0\0\0ET"  // om-ET
+    "mg\0\0\0\0\0MG"  // mg-MG
+    "ny\0\0\0\0\0MW"  // ny-MW
+    "sn\0\0\0\0\0ZW"  // sn-ZW
+    "rn\0\0\0\0\0BI"  // rn-BI
+    "st\0\0\0\0\0LS"  // st-LS
+    "lg\0\0\0\0\0UG"  // lg-UG
+    "ln\0\0\0\0\0CD"  // ln-CD
+    "tpi\0\0\0\0PG"  // tpi-PG
+    "bi\0\0\0\0\0VU"  // bi-VU
+    "ch\0\0\0\0\0GU"  // ch-GU
+    "mh\0\0\0\0\0MH"  // mh-MH
+    "rar\0\0\0\0CK"  // rar-CK
+    ;
+#define LANG_SET_TAG_CRC32 0xc5a64656u
+//[[[end]]]
+_Static_assert(sizeof(k_lang_tags) == NUM_LANG * LANG_TAG_BYTES + 1u,
+               "k_lang_tags must have one 9-byte entry per enum lang value");
+
 static void hid_cmd_7(uint8_t *data, uint8_t length, const poly_layer_t *local_layer, poly_sync_t *local_state) { //lang
     memset(data, 0, length);
     // poly_reported_lang(), not local_state->lang: the host switches the OS
@@ -2716,14 +2962,50 @@ static void hid_cmd_52(uint8_t *data, uint8_t length, const poly_layer_t *local_
 //                (filled slots with a new code; an override has its built-in's code)
 //   op 1 (codes) request: [3..4] first index. reply: [3..4] first index, [5] count n,
 //                then n 4-character codes (built-ins only), n <= LANG_SET_CODES_PER_REPORT
+//   op 2 (tags, v47) request: [3..4] first index. reply: [3..4] first index, [5] count n,
+//                then n 9-byte language tags (k_lang_tags), n <= LANG_SET_TAGS_PER_REPORT
+//   op 3 (info, v47) reply: as op 0, with [5..8] the CRC32 of the tags
+//                (LANG_SET_TAG_CRC32) and 9 bytes per slot tag after [11]
 // All numbers little-endian. A first index at or past NUM_LANG, or another op, is NACKed.
 #define LANG_SET_CODES_PER_REPORT 14u   // (64 - 3 header - 3 fields) / 4
+#define LANG_SET_TAGS_PER_REPORT  6u    // (64 - 3 header - 3 fields) / 9
+_Static_assert(6u + LANG_SET_TAGS_PER_REPORT * LANG_TAG_BYTES <= HID_REPORT_SIZE,
+               "a cmd 53 tags page no longer fits one report");
+_Static_assert(12u + ULANG_SLOTS * LANG_TAG_BYTES <= HID_REPORT_SIZE,
+               "the cmd 53 op 3 reply no longer fits one report");
+
+// The tag of a slot's 4-character code: the built-in's tag when a built-in has the same
+// code, else the 2-letter language and the country ("xxYY" -> "xx-YY").
+static void lang_tag_of_code(const char code[4], uint8_t out[LANG_TAG_BYTES]) {
+    for (uint16_t i = 0; i < NUM_LANG; i++) {
+        if (memcmp(&k_lang_codes[i * 4u], code, 4) == 0) {
+            memcpy(out, &k_lang_tags[i * LANG_TAG_BYTES], LANG_TAG_BYTES);
+            return;
+        }
+    }
+    memset(out, 0, LANG_TAG_BYTES);
+    out[0] = (uint8_t)code[0];
+    out[1] = (uint8_t)code[1];
+    out[7] = (uint8_t)code[2];
+    out[8] = (uint8_t)code[3];
+}
+
+static void lang_set_info(uint8_t *data, uint32_t crc) {
+    data[3]  = (uint8_t)(LANG_SET_VERSION & 0xFFu);
+    data[4]  = (uint8_t)(LANG_SET_VERSION >> 8);
+    data[5]  = (uint8_t)(crc & 0xFFu);
+    data[6]  = (uint8_t)((crc >> 8) & 0xFFu);
+    data[7]  = (uint8_t)((crc >> 16) & 0xFFu);
+    data[8]  = (uint8_t)(crc >> 24);
+    data[9]  = (uint8_t)(NUM_LANG & 0xFFu);
+    data[10] = (uint8_t)((uint16_t)NUM_LANG >> 8);
+}
 _Static_assert(6u + LANG_SET_CODES_PER_REPORT * 4u <= HID_REPORT_SIZE,
                "a cmd 53 codes page no longer fits one report");
 _Static_assert(12u + ULANG_SLOTS * 4u <= HID_REPORT_SIZE,
                "the cmd 53 info reply no longer fits one report");
 
-static void hid_cmd_53(uint8_t *data, uint8_t length, const poly_layer_t *local_layer, poly_sync_t *local_state) { //language set (protocol v46+)
+static void hid_cmd_53(uint8_t *data, uint8_t length, const poly_layer_t *local_layer, poly_sync_t *local_state) { //language set (protocol v46+, tags v47+)
     (void)local_layer;
     (void)local_state;
     const uint8_t op    = data[HID_DATA_IDX];
@@ -2731,15 +3013,25 @@ static void hid_cmd_53(uint8_t *data, uint8_t length, const poly_layer_t *local_
     memset(data, 0, length);
     if (op == 0u) {
         hid_reply(data, 53, true);
-        data[3]  = (uint8_t)(LANG_SET_VERSION & 0xFFu);
-        data[4]  = (uint8_t)(LANG_SET_VERSION >> 8);
-        data[5]  = (uint8_t)(LANG_SET_CRC32 & 0xFFu);
-        data[6]  = (uint8_t)((LANG_SET_CRC32 >> 8) & 0xFFu);
-        data[7]  = (uint8_t)((LANG_SET_CRC32 >> 16) & 0xFFu);
-        data[8]  = (uint8_t)(LANG_SET_CRC32 >> 24);
-        data[9]  = (uint8_t)(NUM_LANG & 0xFFu);
-        data[10] = (uint8_t)((uint16_t)NUM_LANG >> 8);
+        lang_set_info(data, LANG_SET_CRC32);
         data[11] = user_lang_list_codes((char *)&data[12]);
+    } else if (op == 3u) {
+        char codes[ULANG_SLOTS * 4u];
+        const uint8_t n = user_lang_list_codes(codes);
+        hid_reply(data, 53, true);
+        lang_set_info(data, LANG_SET_TAG_CRC32);
+        data[11] = n;
+        for (uint8_t i = 0; i < n; i++) {
+            lang_tag_of_code(&codes[i * 4u], &data[12u + i * LANG_TAG_BYTES]);
+        }
+    } else if (op == 2u && first < NUM_LANG) {
+        const uint16_t left = (uint16_t)(NUM_LANG - first);
+        const uint8_t  n    = (uint8_t)(left < LANG_SET_TAGS_PER_REPORT ? left : LANG_SET_TAGS_PER_REPORT);
+        hid_reply(data, 53, true);
+        data[3] = (uint8_t)(first & 0xFFu);
+        data[4] = (uint8_t)(first >> 8);
+        data[5] = n;
+        memcpy(&data[6], &k_lang_tags[first * LANG_TAG_BYTES], (size_t)n * LANG_TAG_BYTES);
     } else if (op == 1u && first < NUM_LANG) {
         const uint16_t left = (uint16_t)(NUM_LANG - first);
         const uint8_t  n    = (uint8_t)(left < LANG_SET_CODES_PER_REPORT ? left : LANG_SET_CODES_PER_REPORT);

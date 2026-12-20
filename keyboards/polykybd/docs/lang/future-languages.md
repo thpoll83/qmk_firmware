@@ -248,9 +248,9 @@ new flags: AL MD TM SO RW).
 | `mideast` bundle slot (layout v6) | 52,552 B | 81,920 B | 28 KB |
 | `symbol` bundle slot (layout v6) | 98,892 B | 114,688 B | 15 KB |
 
-The one-byte language number runs out first: 29 more languages. The font limit runs
+The one-byte language number runs out first: 12 more languages. The font limit runs
 out next if the new layouts need more than 36 new pack fonts (a new script usually
-needs one or two). The `flags` slot holds about 165 more flags.
+needs one or two). The `flags` slot holds about 163 more flags.
 
 ## 2026-10 Japanese: romaji first, and ja-US for the 101-key OS layout — IMPLEMENTED
 

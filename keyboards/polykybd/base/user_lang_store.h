@@ -99,6 +99,15 @@ static inline uint16_t ulang_lang_check(uint8_t lang, const uint8_t *mru, uint8_
     return crc;
 }
 
+// The built-in count the stored lang and mru_lang were written with (poly_eeconf_t):
+// lang_num when its marker is set and the check still matches, else `unmarked` (the
+// count of every build before lang_num existed). Called at boot.
+static inline uint8_t ulang_stored_base(bool marker_ok, uint8_t lang_num, uint16_t check,
+                                        uint8_t lang, const uint8_t *mru, uint8_t n,
+                                        uint8_t unmarked) {
+    return marker_ok && check == ulang_lang_check(lang, mru, n) ? lang_num : unmarked;
+}
+
 // A language number stored by a build with `was` built-ins, in the numbers of a build
 // with `now` built-ins. The user slots come right after the built-ins, so a slot moves
 // with the count and a built-in keeps its number. 0xFF when the number names no

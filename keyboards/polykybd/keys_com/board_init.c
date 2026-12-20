@@ -262,10 +262,12 @@ static void post_init_load_settings(poly_eeconf_t* ee) {
     // the language and the recents to this build's numbers once (state.h, lang_num).
     // Stamped only when lang_check still matches: an older firmware (after a
     // downgrade) or an interrupted move changes lang or mru_lang without it.
-    const bool stamped = ee->tail4_fmt == TAIL4_FMT_OK &&
-                         (uint16_t)(ee->lang_check[0] | (ee->lang_check[1] << 8)) ==
-                             ulang_lang_check(ee->lang, ee->mru_lang, MRU_CAP);
-    const uint8_t was = stamped ? ee->lang_num : (uint8_t)LANG_NUM_UNMARKED;
+    const uint16_t check = (uint16_t)(ee->lang_check[0] | (ee->lang_check[1] << 8));
+    const uint8_t was = ulang_stored_base(ee->tail4_fmt == TAIL4_FMT_OK, ee->lang_num, check,
+                                          ee->lang, ee->mru_lang, MRU_CAP,
+                                          (uint8_t)LANG_NUM_UNMARKED);
+    const bool stamped = ee->tail4_fmt == TAIL4_FMT_OK && was == ee->lang_num &&
+                         check == ulang_lang_check(ee->lang, ee->mru_lang, MRU_CAP);
     if (!stamped || was != NUM_LANG) {
         const uint8_t lang = lang_rebase(ee->lang, was);
         ee->lang = lang != 0xFF ? lang : 0;

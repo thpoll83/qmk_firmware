@@ -217,4 +217,33 @@ TEST(UserLangCheck, AnOldFirmwareSelectionPrependedToTheRecentsIsSeen) {
     EXPECT_NE(ulang_lang_check(1, before, 12), ulang_lang_check(203, after, 12));
 }
 
+// Boot after a save (save_user_settings, then save_user_mru_if_dirty) of a 223-language
+// build: the documented results at each write boundary (state.h, lang_check).
+TEST(UserLangBoot, ACompleteSaveKeepsTheBuiltInLanguage) {
+    uint8_t mru[12] = {204};                                  // recent: Akan (203 + 1)
+    const uint16_t check = ulang_lang_check(203, mru, 12);
+    const uint8_t was = ulang_stored_base(true, 223, check, 203, mru, 12, 203);
+    EXPECT_EQ(was, 223);
+    EXPECT_EQ(ulang_rebase(203, was, 223), 203);              // still Akan
+}
+
+TEST(UserLangBoot, ASaveCutAfterTheLanguageReadsAkanAsASlot) {
+    // The new language (203, Akan) and its check are written; the recents are not.
+    uint8_t ram_mru[12]    = {204};
+    uint8_t stored_mru[12] = {1};                              // the old recents (en-US)
+    const uint16_t check = ulang_lang_check(203, ram_mru, 12);
+    const uint8_t was = ulang_stored_base(true, 223, check, 203, stored_mru, 12, 203);
+    EXPECT_EQ(was, 203);                                       // the check does not match
+    EXPECT_EQ(ulang_rebase(203, was, 223), 223);               // documented limit: slot 0
+    EXPECT_EQ(ulang_rebase(0, was, 223), 0);                   // en-US is unchanged
+}
+
+TEST(UserLangBoot, AnOlderFirmwareSaveIsReadAsUnmarked) {
+    uint8_t mru[12] = {0};
+    const uint16_t stale = ulang_lang_check(0, mru, 12);       // stamped with en-US
+    const uint8_t was = ulang_stored_base(true, 223, stale, 203, mru, 12, 203);
+    EXPECT_EQ(was, 203);                                       // old firmware chose slot 0
+    EXPECT_EQ(ulang_rebase(203, was, 223), 223);               // ...which is slot 0 here
+}
+
 }  // namespace

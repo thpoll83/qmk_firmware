@@ -346,7 +346,7 @@ static bool write_to_flash(void) {
     s_store.version         = POLY_COMBO_STORE_VERSION;
     s_store.combo_slots     = POLY_COMBO_SLOTS;
     s_store.tap_dance_slots = POLY_TAP_DANCE_SLOTS;
-    s_store.reserved        = 0;
+    s_store.flags           = POLY_COMBO_STORE_FLAG_LANG_A000;
     s_store.seq             = newest != NULL ? newest->seq + 1u : 1u;
     s_store.crc             = store_crc(&s_store);
 
@@ -374,9 +374,10 @@ static volatile bool s_commit_pending;
 
 // Protocol 47 moved the language keycodes to KCL_ENUS + n. A combo stored by older
 // firmware can name an old one as a trigger or as its result: rewrite those in RAM and
-// write the store back from the main loop (poly_combos_drain_pending). The old values
-// are not keycodes any more, so this is a no-op once the store is written. Each half
-// rewrites its own copy by the same rule, so their CRCs still agree.
+// write the store back from the main loop (poly_combos_drain_pending). Only a store
+// without POLY_COMBO_STORE_FLAG_LANG_A000 (written by older firmware) is moved; every
+// write sets the flag, so a later keycode in the freed ranges is never rewritten. Each
+// half rewrites its own copy by the same rule, so their record CRCs still agree.
 static bool migrate_old_lang_keycodes(void) {
     bool changed = false;
     for (uint8_t i = 0; i < POLY_COMBO_SLOTS; i++) {
@@ -393,7 +394,7 @@ static bool migrate_old_lang_keycodes(void) {
 
 void poly_combos_init(void) {
     load_from_flash();
-    if (migrate_old_lang_keycodes()) {
+    if (!(s_store.flags & POLY_COMBO_STORE_FLAG_LANG_A000) && migrate_old_lang_keycodes()) {
         uprintf("Combos: moved old language keycodes, writing the store\n");
         s_commit_pending = true;
     }

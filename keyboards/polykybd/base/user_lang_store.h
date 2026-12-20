@@ -87,11 +87,14 @@ ULANG_STATIC_ASSERT(sizeof(ulang_header_t) == 48u, "ulang_header_t is 48 bytes")
 // with `now` built-ins. The user slots come right after the built-ins, so a slot moves
 // with the count and a built-in keeps its number. 0xFF when the number names no
 // language in the new build: past the old slots, or a built-in it does not have.
-// Running it again on its own output changes nothing: a number already in the new
-// slot range is kept. stamp_lang_num() writes the moved numbers before the new base,
-// so a power cut between the two writes moves them a second time at the next boot.
+// On an upgrade (was < now) running it again on its own output changes nothing: a
+// number already in the new slot range is kept, because the older build has no
+// language there. stamp_lang_num() writes the moved numbers before the new base, so a
+// power cut between the two writes moves them a second time at the next boot. On a
+// downgrade (was > now) the new slot range holds built-ins of the newer build, so the
+// old slot range is checked first and such a built-in names no language here.
 static inline uint8_t ulang_rebase(uint8_t lang, uint8_t was, uint8_t now) {
-    if (lang >= now && (unsigned)(lang - now) < ULANG_SLOTS) return lang;
+    if (was < now && lang >= now && (unsigned)(lang - now) < ULANG_SLOTS) return lang;
     if (lang >= was && (unsigned)(lang - was) < ULANG_SLOTS) return (uint8_t)(now + (lang - was));
     if (lang >= was || lang >= now) return 0xFF;
     return lang;

@@ -194,6 +194,10 @@ TEST(UserLangRebase, ANumberWithNoLanguageIsRefused) {
     // built-in it does not have names nothing.
     EXPECT_EQ(ulang_rebase(224, 223, 203), 204);
     EXPECT_EQ(ulang_rebase(210, 223, 203), 0xFF);
+    // ...and 203..205, the new slot range there, are built-ins of the newer build
+    // (Akan, Ewe, Fula), not slots.
+    EXPECT_EQ(ulang_rebase(203, 223, 203), 0xFF);
+    EXPECT_EQ(ulang_rebase(205, 223, 203), 0xFF);
 }
 
 }  // namespace

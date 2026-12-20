@@ -777,6 +777,23 @@ static const char k_lang_codes[] =
     "chGU"
     "mhMH"
     "rrCK"
+    "cgME"
+    "ocFR"
+    "dsDE"
+    "cbPL"
+    "szPL"
+    "atES"
+    "fuIT"
+    "sxIT"
+    "ctUA"
+    "cvRU"
+    "osRU"
+    "fyNL"
+    "coFR"
+    "scIT"
+    "waBE"
+    "kwGB"
+    "gvIM"
     //[[[end]]]
     ;
 _Static_assert(sizeof(k_lang_codes) == NUM_LANG * 4u + 1u,
@@ -793,8 +810,8 @@ _ver, _crc = lang_sets.check(languages)
 cog.outl(f"#define LANG_SET_VERSION {_ver}u")
 cog.outl(f"#define LANG_SET_CRC32   0x{_crc:08x}u")
 ]]]*/
-#define LANG_SET_VERSION 2u
-#define LANG_SET_CRC32   0x2b2d847bu
+#define LANG_SET_VERSION 3u
+#define LANG_SET_CRC32   0xffe98450u
 //[[[end]]]
 
 // The language tag of each built-in language (protocol v47), 9 bytes each, indexed by
@@ -1037,8 +1054,25 @@ static const char k_lang_tags[] =
     "ch\0\0\0\0\0GU"  // ch-GU
     "mh\0\0\0\0\0MH"  // mh-MH
     "rar\0\0\0\0CK"  // rar-CK
+    "cnr\0\0\0\0ME"  // cnr-ME
+    "oc\0\0\0\0\0FR"  // oc-FR
+    "dsb\0\0\0\0DE"  // dsb-DE
+    "csb\0\0\0\0PL"  // csb-PL
+    "szl\0\0\0\0PL"  // szl-PL
+    "ast\0\0\0\0ES"  // ast-ES
+    "fur\0\0\0\0IT"  // fur-IT
+    "scn\0\0\0\0IT"  // scn-IT
+    "crh\0\0\0\0UA"  // crh-UA
+    "cv\0\0\0\0\0RU"  // cv-RU
+    "os\0\0\0\0\0RU"  // os-RU
+    "fy\0\0\0\0\0NL"  // fy-NL
+    "co\0\0\0\0\0FR"  // co-FR
+    "sc\0\0\0\0\0IT"  // sc-IT
+    "wa\0\0\0\0\0BE"  // wa-BE
+    "kw\0\0\0\0\0GB"  // kw-GB
+    "gv\0\0\0\0\0IM"  // gv-IM
     ;
-#define LANG_SET_TAG_CRC32 0xc5a64656u
+#define LANG_SET_TAG_CRC32 0x6c148424u
 //[[[end]]]
 _Static_assert(sizeof(k_lang_tags) == NUM_LANG * LANG_TAG_BYTES + 1u,
                "k_lang_tags must have one 9-byte entry per enum lang value");
@@ -1968,6 +2002,23 @@ static const uint8_t k_lang_pairs[NUM_LANG * 2u] = {
         0x18, 0x5b,  // chGU
         0x65, 0x8e,  // mhMH
         0xbf, 0x2c,  // rrCK
+        0xc3, 0x8b,  // cgME
+        0x79, 0x4a,  // ocFR
+        0xc4, 0x38,  // dsDE
+        0xc5, 0xb2,  // cbPL
+        0xc6, 0xb2,  // szPL
+        0xc7, 0x43,  // atES
+        0xc8, 0x6d,  // fuIT
+        0xc9, 0x6d,  // sxIT
+        0xca, 0xe5,  // ctUA
+        0x1d, 0xbe,  // cvRU
+        0x7d, 0xbe,  // osRU
+        0x30, 0xa5,  // fyNL
+        0x19, 0x4a,  // coFR
+        0x8a, 0x6d,  // scIT
+        0xb0, 0x13,  // waBE
+        0x59, 0x4c,  // kwGB
+        0x36, 0x67,  // gvIM
         //[[[end]]]
     };
 
@@ -1995,7 +2046,7 @@ static const char k_iso_lang[] =
         "nyocojomorospapiplpsptqurmrnrorurwsascsdsesgsisk"
         "slsmsnsosqsrssstsusvswtatetgthtitktltntotrtstttw"
         "tyugukuruzvevivowawoxhyiyozazhzuhwnhckzgnqkbtprr"
-        "qaqbqc"
+        "qaqbqccgdscbszatfusxct"
         ;
     static const char k_iso_country[] =
         "ADAEAFAGAIALAMAOAQARASATAUAWAXAZBABBBDBEBFBGBHBI"

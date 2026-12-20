@@ -7,7 +7,7 @@ cells:
   KC_2: [2, QUOTE, 2, null]
   KC_3: [3, U"\f\f\f" POUND_SIGN, 3, null]
   KC_4: [4, $, 4, null]
-  KC_5: [4, '%', 5, null]
+  KC_5: [5, '%', 5, null]
   KC_6: [6, '&', 6, null]
   KC_7: [7, /, 7, null]
   KC_8: [8, (, 8, null]

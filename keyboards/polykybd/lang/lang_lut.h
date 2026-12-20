@@ -264,6 +264,23 @@ enum lang_layer {
     LANG_CHGU,
     LANG_MHMH,
     LANG_RRCK,
+    LANG_CGME,
+    LANG_OCFR,
+    LANG_DSDE,
+    LANG_CBPL,
+    LANG_SZPL,
+    LANG_ATES,
+    LANG_FUIT,
+    LANG_SXIT,
+    LANG_CTUA,
+    LANG_CVRU,
+    LANG_OSRU,
+    LANG_FYNL,
+    LANG_COFR,
+    LANG_SCIT,
+    LANG_WABE,
+    LANG_KWGB,
+    LANG_GVIM,
     //[[[end]]]
     NUM_LANG };
 

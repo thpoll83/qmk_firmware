@@ -3032,6 +3032,12 @@
 #define LATIN_1E6D                  	U"\x1E6D"
 #define LATIN_1E0D                  	U"\x1E0D"
 #define LATIN_1E25                  	U"\x1E25"
+#define LATIN_1E37                  	U"\x1E37"
+#define CYRILLIC_04F3               	U"\x4F3"
+#define CYRILLIC_04D7               	U"\x4D7"
+#define CYRILLIC_04D1               	U"\x4D1"
+#define CYRILLIC_04D5               	U"\x4D5"
+#define CYRILLIC_04D4               	U"\x4D4"
 //[[[end]]]
 
 // The two layer-key marks, resident in IconsFont beside ICON_LAYER. Defined here

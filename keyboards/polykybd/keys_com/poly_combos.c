@@ -371,6 +371,13 @@ static bool write_to_flash(void) {
 // ---- Public API (combo_store.h) --------------------------------------------------
 
 static volatile bool s_commit_pending;
+// The boot move of old language keycodes is in RAM but not yet in this half's flash.
+// While it is, the flash image holds the old values, so the master does not send it to
+// the other half (master_check). The write is tried again on later passes, at most
+// MIGRATE_WRITE_TRIES times per boot; after that the sync stays off until a reboot.
+static bool    s_migrate_pending;
+static uint8_t s_migrate_tries;
+#define MIGRATE_WRITE_TRIES 3u
 
 // Protocol 47 moved the language keycodes to KCL_ENUS + n. A combo stored by older
 // firmware can name an old one as a trigger or as its result: rewrite those in RAM and
@@ -396,7 +403,8 @@ void poly_combos_init(void) {
     load_from_flash();
     if (!(s_store.flags & POLY_COMBO_STORE_FLAG_LANG_A000) && migrate_old_lang_keycodes()) {
         uprintf("Combos: moved old language keycodes, writing the store\n");
-        s_commit_pending = true;
+        s_commit_pending  = true;
+        s_migrate_pending = true;
     }
     rebuild_tables();
 }
@@ -573,8 +581,16 @@ void poly_combos_drain_pending(void) {
     if (s_rebuild_pending) rebuild_tables();
     if (s_commit_pending) {
         rebuild_tables();
-        write_to_flash();   // on failure s_flashed_crc stays old: the master's check sends again
+        const bool ok = write_to_flash();   // on failure s_flashed_crc stays old: the master's check sends again
+        if (s_migrate_pending) {
+            if (ok) {
+                s_migrate_pending = false;
+            } else if (++s_migrate_tries < MIGRATE_WRITE_TRIES) {
+                return;   // keep the commit pending and try again on the next pass
+            }
+        }
         s_commit_pending = false;   // after the write, so no record lands in the copy
     }
+    if (s_migrate_pending) return;   // the flash still holds old language keycodes
     master_check();
 }

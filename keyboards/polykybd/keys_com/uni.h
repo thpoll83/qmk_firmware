@@ -606,12 +606,13 @@ bool process_unicodemap_poly(uint16_t keycode, keyrecord_t *record) {
     // ">= QK_UNICODEMAP" already captures the full range — an explicit upper bound would
     // be an always-true compare (-Wtype-limits). No pragma needed.
     // The language keycodes (0xA000 .. 0xBFFF) sit between UM(UNICODE_MAP_MAX) and the
-    // pairs; they are not Unicode Map keycodes. A UM(n) past the table sends nothing.
-    const bool um = keycode >= QK_UNICODEMAP_PAIR
-        || (keycode < QK_UNICODEMAP_PAIR && QK_UNICODEMAP_GET_INDEX(keycode) < UNICODE_MAP_LEN);
-    if (keycode >= QK_UNICODEMAP && um && record->event.pressed) {
+    // pairs; they are not Unicode Map keycodes. A UM(n) past the table is consumed and
+    // sends nothing: left to QMK's process_unicodemap() it would type unicode_map[n & 0xFF].
+    if (keycode < QK_UNICODEMAP) return false;
+    if (keycode < QK_UNICODEMAP_PAIR && keycode >= QK_UNICODEMAP + UNICODE_MAP_MAX) return false;
+    if (!record->event.pressed) return false;
+    if (keycode >= QK_UNICODEMAP_PAIR || QK_UNICODEMAP_GET_INDEX(keycode) < UNICODE_MAP_LEN) {
         register_unicodemap_poly(unicodemap_index_poly(keycode));
-        return true;
     }
-    return false;
+    return true;
 }

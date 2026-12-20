@@ -197,7 +197,9 @@ def build(side, nano, tiny, icons, world, contrast=35, layout_name=SHORT_NAMES[0
         draw_glyph_center(setp, icons, 60, 0x100013)  # CapsLock off
         gh = draw_glyph_half(setp, world, (P_W - 20) // 2, 68, 0x1F310)
         for half in range(2):
-            draw_text_center(setp, tiny, 68 + gh + 12 + half * 12, lang[half * 3:half * 3 + 2])
+            # ulang_code_part(): split at the hyphen ("haw-US" -> "haw" / "US").
+            parts = lang.split('-')
+            draw_text_center(setp, tiny, 68 + gh + 12 + half * 12, parts[half][:3] if half < len(parts) else '')
     # side marker
     draw_text_center(setp, tiny, 127, side)
     return pts

@@ -130,8 +130,11 @@ bool iconlib_blit(uint16_t id, uint8_t *frame) {
     const uint32_t x0 = (uint32_t)g.xOffset, y0 = (uint32_t)g.yOffset;
     if (x0 + w > ICONLIB_FRAME_W || y0 + hgt > ICONLIB_FRAME_H) return false;
     const uint32_t nbytes = (w * hgt + 7u) / 8u;
-    const uint32_t start  = r->bitmap_addr + (uint32_t)g.bitmapOffset;
-    if (start > s_total || nbytes > s_total - start) return false;
+    // bitmapOffset is a uint32 since ABI 4: check it before the addition, which
+    // could otherwise wrap. bitmap_addr < s_total is checked at load.
+    if (g.bitmapOffset > s_total - r->bitmap_addr) return false;
+    const uint32_t start = r->bitmap_addr + g.bitmapOffset;
+    if (nbytes > s_total - start) return false;
 
     const uint8_t *bits = s_base + start;
     memset(frame, 0, ICONLIB_FRAME_BYTES);

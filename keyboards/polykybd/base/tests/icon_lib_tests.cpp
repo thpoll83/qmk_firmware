@@ -286,6 +286,25 @@ TEST_F(IconLibTest, BlitRefusesABitmapPastTheEnd) {
     EXPECT_FALSE(iconlib_blit(0, frame));
 }
 
+// Pack ABI 4: bitmapOffset is a uint32_t. An offset that makes
+// bitmap_addr + bitmapOffset wrap to a small value is refused, and the frame is
+// left untouched.
+TEST_F(IconLibTest, BlitRefusesAnOffsetThatWraps) {
+    auto b = build({box(1, 0, 1, 1)});
+    fontpack_font_t r;
+    memcpy(&r, &b[32], sizeof(r));
+    GFXglyph g;
+    memcpy(&g, &b[r.glyph_addr], sizeof(g));
+    g.bitmapOffset = 0u - r.bitmap_addr;   // bitmap_addr + offset == 0
+    memcpy(&b[r.glyph_addr], &g, sizeof(g));
+    reseal(b);
+    ASSERT_TRUE(iconlib_load_at(b.data(), 0, nullptr));
+    uint8_t frame[360];
+    memset(frame, 0xAB, sizeof frame);
+    EXPECT_FALSE(iconlib_blit(0, frame));
+    EXPECT_EQ(frame[0], 0xAB) << "a refused blit must leave the slot untouched";
+}
+
 // ── cmd 42 pair list ─────────────────────────────────────────────────────────
 uint8_t g_pool[4][360];
 uint8_t* pool_slot(uint16_t s) { return g_pool[s]; }

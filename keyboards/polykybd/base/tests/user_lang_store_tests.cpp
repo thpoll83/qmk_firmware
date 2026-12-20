@@ -1,13 +1,15 @@
 // Copyright 2026 Thomas Pollak
 // SPDX-License-Identifier: GPL-2.0-or-later
 //
-// Tests for base/user_lang_store.h: the legend cells, the language code, the header
+// Tests for base/user_lang_store.h: the legend cells, the language tag, the header
 // fields and the order of the copy to the other half (HID cmd 51).
 
 #include "gtest/gtest.h"
 
+#include <array>
 #include <cstring>
 #include <set>
+#include <string>
 #include <vector>
 
 extern "C" {
@@ -55,20 +57,59 @@ TEST(UserLangCell, ErasedFlashIsNotAValidImage) {
     EXPECT_FALSE(ulang_cells_ok(cells.data()));
 }
 
-TEST(UserLangCode, TextIsTheCodeWithADash) {
-    uint32_t t[6];
-    ulang_code_text(t, "kwGB");
-    const uint32_t want[6] = {'k', 'w', '-', 'G', 'B', 0};
-    for (int i = 0; i < 6; i++) EXPECT_EQ(t[i], want[i]);
+// A 9-byte tag from its parts, NUL-padded like the host's tag_record().
+std::array<uint8_t, ULANG_TAG_BYTES> tag(const char *lang, const char *script, const char *country) {
+    std::array<uint8_t, ULANG_TAG_BYTES> t{};
+    std::memcpy(&t[0], lang, std::strlen(lang));
+    std::memcpy(&t[3], script, std::strlen(script));
+    std::memcpy(&t[7], country, 2);
+    return t;
 }
 
-TEST(UserLangCode, LowerLowerUpperUpper) {
-    EXPECT_TRUE(ulang_code_ok("deDE"));
-    EXPECT_TRUE(ulang_code_ok("euES"));
-    EXPECT_FALSE(ulang_code_ok("DEde"));
-    EXPECT_FALSE(ulang_code_ok("de-D"));
-    EXPECT_FALSE(ulang_code_ok("de\0E"));
+TEST(UserLangTag, LanguageScriptCountry) {
+    EXPECT_TRUE(ulang_tag_ok(tag("de", "", "DE").data()));
+    EXPECT_TRUE(ulang_tag_ok(tag("haw", "", "US").data()));
+    EXPECT_TRUE(ulang_tag_ok(tag("sr", "Latn", "RS").data()));
+    EXPECT_FALSE(ulang_tag_ok(tag("d", "", "DE").data()));       // one letter
+    EXPECT_FALSE(ulang_tag_ok(tag("DE", "", "DE").data()));      // capitals
+    EXPECT_FALSE(ulang_tag_ok(tag("de", "latn", "RS").data()));  // script starts with a capital
+    EXPECT_FALSE(ulang_tag_ok(tag("de", "LATN", "RS").data()));
+    EXPECT_FALSE(ulang_tag_ok(tag("de", "", "de").data()));      // country in capitals
+    auto t = tag("de", "", "DE");
+    t[4] = 'a';                                                  // script bytes without a script
+    EXPECT_FALSE(ulang_tag_ok(t.data()));
+    t = tag("de", "", "DE");
+    t[2] = 0;
+    t[1] = 0;                                                    // language too short
+    EXPECT_FALSE(ulang_tag_ok(t.data()));
+    std::array<uint8_t, ULANG_TAG_BYTES> erased;
+    erased.fill(0xFF);
+    EXPECT_FALSE(ulang_tag_ok(erased.data()));
+}
+
+TEST(UserLangTag, TextIsLanguageDashCountry) {
+    uint32_t t[ULANG_TEXT_WORDS];
+    ulang_tag_text(t, tag("haw", "", "US").data());
+    const uint32_t want[ULANG_TEXT_WORDS] = {'h', 'a', 'w', '-', 'U', 'S', 0};
+    for (uint32_t i = 0; i < ULANG_TEXT_WORDS; i++) EXPECT_EQ(t[i], want[i]);
+    ulang_tag_text(t, tag("sr", "Latn", "RS").data());          // the script is not drawn
+    const uint32_t want2[ULANG_TEXT_WORDS] = {'s', 'r', '-', 'R', 'S', 0, 0};
+    for (uint32_t i = 0; i < ULANG_TEXT_WORDS; i++) EXPECT_EQ(t[i], want2[i]);
+}
+
+TEST(UserLangCode, FixedCodePerSlot) {
+    const char *want[ULANG_SLOTS] = {"qaZZ", "qbZZ", "qcZZ"};
+    for (uint8_t s = 0; s < ULANG_SLOTS; s++) {
+        char c[4];
+        ulang_slot_code(s, c);
+        EXPECT_EQ(std::string(c, 4), want[s]);
+    }
     EXPECT_EQ(ulang_code_u32("enUS"), 0x656E5553u);   // the form decode_lang() returns
+}
+
+TEST(UserLangNumbers, FixedAboveEveryBuiltIn) {
+    EXPECT_EQ(ULANG_FIRST_LANG, 252u);
+    EXPECT_LT(ULANG_FIRST_LANG + ULANG_SLOTS - 1u, 255u);   // 0xFF stays "no language"
 }
 
 ulang_header_t valid_header(uint8_t slot) {
@@ -77,10 +118,11 @@ ulang_header_t valid_header(uint8_t slot) {
     h.magic     = ULANG_MAGIC;
     h.version   = ULANG_VERSION;
     h.slot      = slot;
-    std::memcpy(h.code, "kwGB", 4);
+    const auto t = tag("haw", "", "US");
+    std::memcpy(h.tag, t.data(), ULANG_TAG_BYTES);
     h.base_lang = ULANG_NO_BASE;
     h.flag_lang = ULANG_NO_BASE;
-    ulang_code_text(h.code_text, h.code);
+    ulang_tag_text(h.code_text, h.tag);
     return h;
 }
 
@@ -103,7 +145,17 @@ TEST(UserLangHeader, FieldsMustMatchTheSlotAndTheOverrideFlag) {
     h.version = ULANG_VERSION + 1;
     EXPECT_FALSE(ulang_header_fields_ok(&h, 0));
     h = valid_header(0);
-    h.code_text[3] = 'X';                                  // text that is not the code
+    h.code_text[3] = 'X';                                  // text that is not the tag's
+    EXPECT_FALSE(ulang_header_fields_ok(&h, 0));
+    h = valid_header(0);
+    h.tag[0] = 'H';                                        // not a tag
+    ulang_tag_text(h.code_text, h.tag);
+    EXPECT_FALSE(ulang_header_fields_ok(&h, 0));
+    h = valid_header(0);
+    h.reserved = 0xFF;
+    EXPECT_FALSE(ulang_header_fields_ok(&h, 0));
+    h = valid_header(0);
+    h.version = 1;                                         // a v41..v47 slot reads as empty
     EXPECT_FALSE(ulang_header_fields_ok(&h, 0));
     h = valid_header(0);
     h.magic = 0xFFFFFFFFu;                                 // begun, never committed
@@ -163,87 +215,6 @@ TEST(UserLangCopy, EveryByteOnceHeaderPageLast) {
         if (k) EXPECT_EQ(off, prev + chunk);
         prev = off;
     }
-}
-
-TEST(UserLangRebase, ASlotMovesWithTheBuiltInCount) {
-    // 203 built-ins before set 2, 223 after: slot 0..2 was 203..205, is 223..225.
-    EXPECT_EQ(ulang_rebase(203, 203, 223), 223);
-    EXPECT_EQ(ulang_rebase(205, 203, 223), 225);
-    EXPECT_EQ(ulang_rebase(223, 223, 223), 223);   // same build: unchanged
-}
-
-TEST(UserLangRebase, RunningItTwiceChangesNothing) {
-    // A power cut after the moved numbers are written but before the new base is:
-    // the next boot moves the already-moved numbers again.
-    for (unsigned v = 0; v < 0xFF; v++) {
-        const uint8_t once = ulang_rebase((uint8_t)v, 203, 223);
-        if (once == 0xFF) continue;
-        EXPECT_EQ(ulang_rebase(once, 203, 223), once) << "stored " << v;
-    }
-}
-
-TEST(UserLangRebase, ABuiltInKeepsItsNumber) {
-    EXPECT_EQ(ulang_rebase(0, 203, 223), 0);
-    EXPECT_EQ(ulang_rebase(202, 203, 223), 202);
-}
-
-TEST(UserLangRebase, ANumberWithNoLanguageIsRefused) {
-    EXPECT_EQ(ulang_rebase(206, 203, 223), 0xFF);   // past the old slots
-    EXPECT_EQ(ulang_rebase(0xFF, 203, 223), 0xFF);
-    // An older build reading a newer build's numbers: its slots move down, and a
-    // built-in it does not have names nothing.
-    EXPECT_EQ(ulang_rebase(224, 223, 203), 204);
-    EXPECT_EQ(ulang_rebase(210, 223, 203), 0xFF);
-    // ...and 203..205, the new slot range there, are built-ins of the newer build
-    // (Akan, Ewe, Fula), not slots.
-    EXPECT_EQ(ulang_rebase(203, 223, 203), 0xFF);
-    EXPECT_EQ(ulang_rebase(205, 223, 203), 0xFF);
-}
-
-TEST(UserLangCheck, ChangesWithTheLanguageAndEachRecent) {
-    uint8_t mru[12] = {0};
-    const uint16_t base = ulang_lang_check(203, mru, 12);
-    EXPECT_NE(ulang_lang_check(204, mru, 12), base);   // an older firmware saved another language
-    mru[11] = 1;
-    EXPECT_NE(ulang_lang_check(203, mru, 12), base);   // ...or changed a recent
-    mru[11] = 0;
-    EXPECT_EQ(ulang_lang_check(203, mru, 12), base);
-}
-
-TEST(UserLangCheck, AnOldFirmwareSelectionPrependedToTheRecentsIsSeen) {
-    // An older firmware selects slot 203 and puts it first in the recents.
-    uint8_t before[12] = {2, 1, 76};
-    uint8_t after[12]  = {204, 2, 1, 76};
-    EXPECT_NE(ulang_lang_check(1, before, 12), ulang_lang_check(203, after, 12));
-}
-
-// Boot after a save (save_user_settings, then save_user_mru_if_dirty) of a 223-language
-// build: the documented results at each write boundary (state.h, lang_check).
-TEST(UserLangBoot, ACompleteSaveKeepsTheBuiltInLanguage) {
-    uint8_t mru[12] = {204};                                  // recent: Akan (203 + 1)
-    const uint16_t check = ulang_lang_check(203, mru, 12);
-    const uint8_t was = ulang_stored_base(true, 223, check, 203, mru, 12, 203);
-    EXPECT_EQ(was, 223);
-    EXPECT_EQ(ulang_rebase(203, was, 223), 203);              // still Akan
-}
-
-TEST(UserLangBoot, ASaveCutAfterTheLanguageReadsAkanAsASlot) {
-    // The new language (203, Akan) and its check are written; the recents are not.
-    uint8_t ram_mru[12]    = {204};
-    uint8_t stored_mru[12] = {1};                              // the old recents (en-US)
-    const uint16_t check = ulang_lang_check(203, ram_mru, 12);
-    const uint8_t was = ulang_stored_base(true, 223, check, 203, stored_mru, 12, 203);
-    EXPECT_EQ(was, 203);                                       // the check does not match
-    EXPECT_EQ(ulang_rebase(203, was, 223), 223);               // documented limit: slot 0
-    EXPECT_EQ(ulang_rebase(0, was, 223), 0);                   // en-US is unchanged
-}
-
-TEST(UserLangBoot, AnOlderFirmwareSaveIsReadAsUnmarked) {
-    uint8_t mru[12] = {0};
-    const uint16_t stale = ulang_lang_check(0, mru, 12);       // stamped with en-US
-    const uint8_t was = ulang_stored_base(true, 223, stale, 203, mru, 12, 203);
-    EXPECT_EQ(was, 203);                                       // old firmware chose slot 0
-    EXPECT_EQ(ulang_rebase(203, was, 223), 223);               // ...which is slot 0 here
 }
 
 }  // namespace

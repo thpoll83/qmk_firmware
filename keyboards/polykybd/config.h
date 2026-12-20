@@ -375,7 +375,14 @@ unsigned char poly_unicode_key_mac(void);
 //      of the tags. The language keycodes move to 0xA000 + enum lang (KCL_ENUS); a
 //      stored keymap is rewritten once at boot (KEYMAP_MIG_LANG_A000), and 0x7E40..0x7EDF
 //      and 0x7FA9..0x7FFF are free for new keycodes. Older firmware NACKs ops 2 and 3.
-#define PROTOCOL_VERSION 47
+//  v48 user language slots (cmd 51) store a 9-byte language tag ("haw-US") and have
+//      fixed language numbers 252, 253 and 254 (they no longer move when built-ins
+//      are added; at most 252 built-ins). Info reports the tag at [10..18], begin
+//      takes it at [5..13]. On cmd 7, 9 and 27 an override has its built-in's code and
+//      a new language the slot's fixed code "qaZZ", "qbZZ", "qcZZ"
+//      (lang/iso_lang_country.py); cmd 53 op 3 gives the real tags. A slot written by
+//      v41..v47 reads as empty. Older hosts send the old begin and get ULANG_ERR_CODE.
+#define PROTOCOL_VERSION 48
 #define POLY_ANIM_NONE  0
 #define POLY_ANIM_INTRO 1
 #define POLY_ANIM_IDLE  2

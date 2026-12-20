@@ -791,6 +791,21 @@ reading before you change either one.
   - Compatibility: older firmware NACKs ops 2 and 3, so the host uses op 0 and op 1
     below v47. The host names a language keycode in the 0xA000 range from v47 on.
 
+  **v48** gives the user language slots (cmd `51`) a 9-byte tag and fixed language
+  numbers. Slot `s` is language `252 + s`, whatever `NUM_LANG` is, so the built-ins end
+  at 251 at most and the boot renumbering of a stored language (`lang_num`,
+  `ulang_rebase`) is gone; its EEPROM bytes 169..172 stay unused. The slot header is
+  version 2 (56 bytes): the tag replaces the 4-character code and the ISO indexes. Begin
+  takes the tag at `[5..13]`; info reports it at `[10..18]`, then the overridden
+  built-in, the legend CRC32, the language number and the largest chunk. A slot has no
+  4-character code of its own: on cmd `7`, `9` and `27` an override has its built-in's
+  code and a new language the fixed code of its slot, `qaZZ`, `qbZZ`, `qcZZ` (appended
+  to `lang/iso_lang_country.py`: `qa`, `qb`, `qc` and `ZZ`). cmd `53` op 0 lists those
+  codes and op 3 the slots' own tags, in the same order.
+  - Compatibility: a slot written by v41..v47 reads as empty. An older host's begin
+    (code and ISO indexes) is refused with `ULANG_ERR_CODE`, so the host sends the tag
+    form only from v48 and offers no slots below it.
+
 ## HID protocol (host → firmware)
 - 64-byte raw HID reports; byte 0 = Report ID, byte 1 = Command ID, byte 2+ = payload
 - All responses are prefixed `"P\xNN."` (ACK) or `"P\xNN!"` (NACK)

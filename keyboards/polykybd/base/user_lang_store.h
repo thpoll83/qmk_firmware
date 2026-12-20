@@ -83,16 +83,18 @@ ULANG_STATIC_ASSERT(sizeof(ulang_header_t) == 48u, "ulang_header_t is 48 bytes")
 #define ULANG_ERR_FLASH     9u    // the flash did not read back
 #define ULANG_ERR_BUSY      10u   // a firmware update or another flash write is running
 
-// The check byte stored beside poly_eeconf_t.lang_num: a CRC-8 (polynomial 0x07) of
-// the stored language and the packed recents. A build that knows lang_num writes it
-// with every write of either. A build that does not (an older firmware after a
-// downgrade) changes them without it, and an interrupted renumbering leaves it stale;
-// both then read as not written by a build that knows lang_num.
-static inline uint8_t ulang_lang_check(uint8_t lang, const uint8_t *mru, uint8_t n) {
-    uint8_t crc = 0;
+// The check stored beside poly_eeconf_t.lang_num: a CRC-16/CCITT-FALSE of the stored
+// language and the packed recents. A build that knows lang_num writes it with every
+// write of either. A build that does not (an older firmware after a downgrade) changes
+// them without it, and an interrupted renumbering leaves it stale; both then read as
+// not written by a build that knows lang_num (a match by chance: 1 in 65536).
+static inline uint16_t ulang_lang_check(uint8_t lang, const uint8_t *mru, uint8_t n) {
+    uint16_t crc = 0xFFFFu;
     for (int i = -1; i < (int)n; i++) {
-        crc ^= i < 0 ? lang : mru[i];
-        for (uint8_t b = 0; b < 8; b++) crc = (uint8_t)((crc & 0x80u) ? ((unsigned)crc << 1) ^ 0x07u : (unsigned)crc << 1);
+        crc ^= (uint16_t)((unsigned)(i < 0 ? lang : mru[i]) << 8);
+        for (uint8_t b = 0; b < 8; b++) {
+            crc = (uint16_t)((crc & 0x8000u) ? ((unsigned)crc << 1) ^ 0x1021u : (unsigned)crc << 1);
+        }
     }
     return crc;
 }

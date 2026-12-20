@@ -549,7 +549,7 @@ typedef struct _poly_eeconf_t {
     // ulang_lang_check(lang, mru_lang) as last written by a build that knows lang_num.
     // A mismatch means an older firmware or an interrupted write changed lang or
     // mru_lang after the stamp, so lang_num does not describe them any more.
-    uint8_t  lang_check;
+    uint8_t  lang_check[2];   // little-endian
 } poly_eeconf_t;
 
 #define EMJ_SEARCH_MODE_ON  0x01   // poly_eeconf_t.emj_search_mode: search mode chosen
@@ -575,7 +575,7 @@ _Static_assert(offsetof(poly_eeconf_t, tail3_fmt) == offsetof(poly_eeconf_t, tur
 _Static_assert(offsetof(poly_eeconf_t, tail4_fmt) == 170, "tail4_fmt must stay at user offset 170 (an even, high-byte offset of the old keymap)");
 _Static_assert(offsetof(poly_eeconf_t, tail4_fmt) == offsetof(poly_eeconf_t, lang_num) + 1 &&
                offsetof(poly_eeconf_t, lang_check) == offsetof(poly_eeconf_t, lang_num) + 2,
-               "stamp_lang_num() writes lang_num..lang_check as one 3-byte block");
+               "stamp_lang_num() writes lang_num..lang_check as one 4-byte block");
 _Static_assert(offsetof(poly_eeconf_t, tail2_fmt) == 164, "tail2_fmt must stay at user offset 164 (an even, high-byte offset of the old keymap)");
 _Static_assert(offsetof(poly_eeconf_t, tail2_fmt) == offsetof(poly_eeconf_t, auto_shift) + 1,
                "stamp_tail2_fmt() writes auto_shift..tail2_fmt as one 2-byte block");

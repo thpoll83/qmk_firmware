@@ -263,7 +263,8 @@ static void post_init_load_settings(poly_eeconf_t* ee) {
     // Stamped only when lang_check still matches: an older firmware (after a
     // downgrade) or an interrupted move changes lang or mru_lang without it.
     const bool stamped = ee->tail4_fmt == TAIL4_FMT_OK &&
-                         ee->lang_check == ulang_lang_check(ee->lang, ee->mru_lang, MRU_CAP);
+                         (uint16_t)(ee->lang_check[0] | (ee->lang_check[1] << 8)) ==
+                             ulang_lang_check(ee->lang, ee->mru_lang, MRU_CAP);
     const uint8_t was = stamped ? ee->lang_num : (uint8_t)LANG_NUM_UNMARKED;
     if (!stamped || was != NUM_LANG) {
         const uint8_t lang = lang_rebase(ee->lang, was);
@@ -748,7 +749,9 @@ void eeconfig_init_user(void) {
     ee.tail3_fmt      = TAIL3_FMT_OK;
     ee.lang_num       = (uint8_t)NUM_LANG;   // lang and mru_lang use this build's numbers
     ee.tail4_fmt      = TAIL4_FMT_OK;
-    ee.lang_check     = ulang_lang_check(ee.lang, ee.mru_lang, MRU_CAP);
+    const uint16_t lang_check = ulang_lang_check(ee.lang, ee.mru_lang, MRU_CAP);
+    ee.lang_check[0]  = (uint8_t)lang_check;
+    ee.lang_check[1]  = (uint8_t)(lang_check >> 8);
     ee.keymap_mig     = KEYMAP_MIG_FN_MIDI;  // the keymap was just written from the defaults
     memset(ee.latin_ex, 0, sizeof(ee.latin_ex));
     // A fresh EEPROM is born already widened: zeroed picks (every letter on its

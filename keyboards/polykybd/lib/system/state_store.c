@@ -137,7 +137,8 @@ void stamp_tail3_fmt(void) {
 void stamp_lang_num(uint8_t lang, const uint8_t mru_lang[MRU_CAP], uint8_t num_lang) {
     eeconfig_update_user_datablock(&lang, offsetof(poly_eeconf_t, lang), sizeof(lang));
     eeconfig_update_user_datablock(mru_lang, offsetof(poly_eeconf_t, mru_lang), MRU_CAP);
-    const uint8_t tail[3] = {num_lang, TAIL4_FMT_OK, ulang_lang_check(lang, mru_lang, MRU_CAP)};
+    const uint16_t check = ulang_lang_check(lang, mru_lang, MRU_CAP);
+    const uint8_t tail[4] = {num_lang, TAIL4_FMT_OK, (uint8_t)check, (uint8_t)(check >> 8)};
     eeconfig_update_user_datablock(tail, offsetof(poly_eeconf_t, lang_num), sizeof(tail));
 }
 
@@ -146,8 +147,9 @@ void stamp_lang_num(uint8_t lang, const uint8_t mru_lang[MRU_CAP], uint8_t num_l
 void stamp_lang_check(void) {
     uint8_t mru[MRU_CAP];
     mru_lang_pack(mru);
-    const uint8_t check = ulang_lang_check(poly_persisted_lang(), mru, MRU_CAP);
-    eeconfig_update_user_datablock(&check, offsetof(poly_eeconf_t, lang_check), sizeof(check));
+    const uint16_t crc = ulang_lang_check(poly_persisted_lang(), mru, MRU_CAP);
+    const uint8_t check[2] = {(uint8_t)crc, (uint8_t)(crc >> 8)};
+    eeconfig_update_user_datablock(check, offsetof(poly_eeconf_t, lang_check), sizeof(check));
 }
 
 // Written straight through at boot, after the keymap migration it records

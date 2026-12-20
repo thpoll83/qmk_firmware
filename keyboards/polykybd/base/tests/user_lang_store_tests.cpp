@@ -202,12 +202,19 @@ TEST(UserLangRebase, ANumberWithNoLanguageIsRefused) {
 
 TEST(UserLangCheck, ChangesWithTheLanguageAndEachRecent) {
     uint8_t mru[12] = {0};
-    const uint8_t base = ulang_lang_check(203, mru, 12);
+    const uint16_t base = ulang_lang_check(203, mru, 12);
     EXPECT_NE(ulang_lang_check(204, mru, 12), base);   // an older firmware saved another language
     mru[11] = 1;
     EXPECT_NE(ulang_lang_check(203, mru, 12), base);   // ...or changed a recent
     mru[11] = 0;
     EXPECT_EQ(ulang_lang_check(203, mru, 12), base);
+}
+
+TEST(UserLangCheck, AnOldFirmwareSelectionPrependedToTheRecentsIsSeen) {
+    // An older firmware selects slot 203 and puts it first in the recents.
+    uint8_t before[12] = {2, 1, 76};
+    uint8_t after[12]  = {204, 2, 1, 76};
+    EXPECT_NE(ulang_lang_check(1, before, 12), ulang_lang_check(203, after, 12));
 }
 
 }  // namespace

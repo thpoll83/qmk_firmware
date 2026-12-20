@@ -390,6 +390,7 @@ const uint32_t unicode_map[] = {
     [331] = 0x1F919,
     //[[[end]]]
 };
+#define UNICODE_MAP_LEN ((uint16_t)(sizeof(unicode_map) / sizeof(unicode_map[0])))
 _Static_assert(sizeof(unicode_map) / sizeof(unicode_map[0]) <= UNICODE_MAP_MAX,
                "unicode_map runs into the language keycodes at 0xA000");
 
@@ -605,8 +606,9 @@ bool process_unicodemap_poly(uint16_t keycode, keyrecord_t *record) {
     // ">= QK_UNICODEMAP" already captures the full range — an explicit upper bound would
     // be an always-true compare (-Wtype-limits). No pragma needed.
     // The language keycodes (0xA000 .. 0xBFFF) sit between UM(UNICODE_MAP_MAX) and the
-    // pairs; they are not Unicode Map keycodes.
-    const bool um = keycode >= QK_UNICODEMAP_PAIR || keycode < QK_UNICODEMAP + UNICODE_MAP_MAX;
+    // pairs; they are not Unicode Map keycodes. A UM(n) past the table sends nothing.
+    const bool um = keycode >= QK_UNICODEMAP_PAIR
+        || (keycode < QK_UNICODEMAP_PAIR && QK_UNICODEMAP_GET_INDEX(keycode) < UNICODE_MAP_LEN);
     if (keycode >= QK_UNICODEMAP && um && record->event.pressed) {
         register_unicodemap_poly(unicodemap_index_poly(keycode));
         return true;

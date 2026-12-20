@@ -785,7 +785,9 @@ reading before you change either one.
   count no longer ends at `0x7FFF`. This is the upper part of QMK's Unicode Map range
   (`UM(n)` = `0x8000 + n`): `unicode_map` is limited to `0x2000` entries, so `UM()` keycodes
   end at `0x9FFF`, and `process_unicodemap_poly` skips `0xA000..0xBFFF`. Boot rewrites a stored keymap and the encoder map
-  once (`KEYMAP_MIG_LANG_A000`); `0x7E40..0x7EDF` and `0x7FA9..0x7FFF` are free.
+  once (`KEYMAP_MIG_LANG_A000`), each keycode with one 2-byte EEPROM write, and the
+  stored combos' triggers and results are rewritten too; `0x7E40..0x7EDF` and
+  `0x7FA9..0x7FFF` are free.
   - Compatibility: older firmware NACKs ops 2 and 3, so the host uses op 0 and op 1
     below v47. The host names a language keycode in the 0xA000 range from v47 on.
 

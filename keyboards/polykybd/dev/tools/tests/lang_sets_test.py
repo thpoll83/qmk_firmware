@@ -123,6 +123,11 @@ class TagTest(unittest.TestCase):
             self.check([(1, ["enUS"])], ["enUS"], {1: ["en-GB"]})
         with self.assertRaisesRegex(ValueError, "another language"):
             self.check([(1, ["enUS"])], ["enUS"], {1: ["es-US"]})
+        # a 3-letter language only for the private code that stands for it
+        with self.assertRaisesRegex(ValueError, "another language"):
+            self.check([(1, ["frAU"])], ["frAU"], {1: ["haw-AU"]})
+        with self.assertRaisesRegex(ValueError, "another language"):
+            self.check([(1, ["hwUS"])], ["hwUS"], {1: ["hw-US"]})
 
     def test_every_code_needs_a_tag(self):
         with self.assertRaisesRegex(ValueError, "2 codes and 1 tags"):
@@ -132,7 +137,7 @@ class TagTest(unittest.TestCase):
         path = _write([(1, ["enUS", "hwUS"])], None, {1: ["en-US", "haw-US"]})
         try:
             data = json.loads(pathlib.Path(path).read_text())
-            data["sets"][0]["tags"][1] = "hw-US"
+            data["sets"][0]["tags"][1] = "haw-Latn-US"   # valid, but not the pinned tag
             pathlib.Path(path).write_text(json.dumps(data))
             with self.assertRaisesRegex(ValueError, "tag_crc32"):
                 lang_sets.check(["enUS", "hwUS"], path)
@@ -141,6 +146,10 @@ class TagTest(unittest.TestCase):
 
 
 class RealTreeTest(unittest.TestCase):
+    def test_every_pseudo_code_has_its_iso_639_3_language(self):
+        import iso_lang_country
+        self.assertEqual(sorted(lang_sets.PRIVATE_TAG_LANGS), sorted(iso_lang_country.PRIVATE_LANGS))
+
     def test_sets_match_the_generated_codes_in_hid_com(self):
         # k_lang_codes is cog output from key_lut; CI's "Generated files match their
         # inputs" keeps it current, so this needs no YAML reader.

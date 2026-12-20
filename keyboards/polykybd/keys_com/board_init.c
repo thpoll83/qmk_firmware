@@ -12,6 +12,8 @@
 #include <transactions.h>
 
 #include "print.h"
+#include "eeprom.h"
+#include "nvm_eeprom_eeconfig_internal.h"   // EECONFIG_BASE_SIZE in DYNAMIC_KEYMAP_EEPROM_ADDR
 #if defined(RGB_MATRIX_ENABLE) && defined(WS2812_VENDOR)
 #    include "ws2812.h"
 #endif
@@ -253,16 +255,23 @@ static void post_init_split_rpcs(void) {
     boot_substep(4, 4);                    // fw_staging_init() returned (apply-log + done-record read)
     splash_progress(6);                 // split RPCs registered, fw-staging up
 }
-// The LANG index of a stored language keycode of firmware before protocol 47, or -1.
-static int16_t old_lang_index(uint16_t keycode) {
-    if (keycode >= KCL_OLD_FIRST && keycode < KCL_OLD_FIRST + KCL_OLD_COUNT) {
-        return (int16_t)(keycode - KCL_OLD_FIRST);
+// Writes one stored keycode (big-endian, as QMK stores it) with ONE 2-byte EEPROM
+// write. QMK's setters write the two bytes separately, and a reset between them leaves
+// a value that is neither the old nor the new keycode, which the next boot can no
+// longer recognise (0x7E41 -> 0xA041 is another language). With wear levelling, a
+// write of up to 5 bytes is one log entry, so the two bytes change together. Falls
+// back to QMK's setter when the read-back differs (an address mismatch).
+static void migrate_word(uintptr_t addr, uint16_t keycode, bool is_key, uint8_t layer, uint8_t a, uint8_t b) {
+    const uint8_t be[2] = {(uint8_t)(keycode >> 8), (uint8_t)(keycode & 0xFFu)};
+    eeprom_update_block(be, (void *)addr, sizeof(be));
+    if (is_key) {
+        if (dynamic_keymap_get_keycode(layer, a, b) != keycode) dynamic_keymap_set_keycode_poly(layer, a, b, keycode);
     }
-    if (keycode >= KCL_OLD_TAIL_FIRST && keycode <= 0x7FFFu) {
-        const uint16_t lang = (uint16_t)(KCL_OLD_COUNT + (keycode - KCL_OLD_TAIL_FIRST));
-        return lang < NUM_LANG ? (int16_t)lang : -1;
+#if defined(ENCODER_MAP_ENABLE) && defined(NUM_ENCODERS)
+    else if (dynamic_keymap_get_encoder(layer, a, b != 0u) != keycode) {
+        dynamic_keymap_set_encoder(layer, a, b != 0u, keycode);
     }
-    return -1;
+#endif
 }
 
 // KEYMAP_MIG_LANG_A000: rewrite every stored old language keycode (keymap layers and
@@ -273,9 +282,11 @@ static uint8_t migrate_lang_keycodes(void) {
         crash_watchdog_feed();
         for (uint8_t row = 0; row < MATRIX_ROWS; row++) {
             for (uint8_t col = 0; col < MATRIX_COLS; col++) {
-                const int16_t li = old_lang_index(dynamic_keymap_get_keycode(layer, row, col));
+                const int16_t li = kcl_old_lang_index(dynamic_keymap_get_keycode(layer, row, col));
                 if (li >= 0) {
-                    dynamic_keymap_set_keycode_poly(layer, row, col, kcl_for_lang((uint8_t)li));
+                    const uintptr_t addr = (uintptr_t)DYNAMIC_KEYMAP_EEPROM_ADDR
+                        + ((uintptr_t)layer * MATRIX_ROWS * MATRIX_COLS + (uintptr_t)row * MATRIX_COLS + col) * 2u;
+                    migrate_word(addr, kcl_for_lang((uint8_t)li), true, layer, row, col);
                     if (moved < 255) moved++;
                 }
             }
@@ -283,15 +294,19 @@ static uint8_t migrate_lang_keycodes(void) {
 #if defined(ENCODER_MAP_ENABLE) && defined(NUM_ENCODERS)
         for (uint8_t e = 0; e < NUM_ENCODERS; e++) {
             for (uint8_t cw = 0; cw < 2; cw++) {
-                const int16_t li = old_lang_index(dynamic_keymap_get_encoder(layer, e, cw));
+                const int16_t li = kcl_old_lang_index(dynamic_keymap_get_encoder(layer, e, cw));
                 if (li >= 0) {
-                    dynamic_keymap_set_encoder(layer, e, cw, kcl_for_lang((uint8_t)li));
+                    // dynamic_keymap_encoder_to_eeprom_address(): clockwise first.
+                    const uintptr_t addr = (uintptr_t)DYNAMIC_KEYMAP_ENCODER_EEPROM_ADDR
+                        + ((uintptr_t)layer * NUM_ENCODERS + e) * 4u + (cw ? 0u : 2u);
+                    migrate_word(addr, kcl_for_lang((uint8_t)li), false, layer, e, cw);
                     if (moved < 255) moved++;
                 }
             }
         }
 #endif
     }
+    poly_fl_row_cache_invalidate();
     return moved;
 }
 

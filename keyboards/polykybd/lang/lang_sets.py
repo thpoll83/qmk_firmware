@@ -45,6 +45,14 @@ def load_tags(path=PATH):
     return [(s["version"], list(s.get("tags") or []), s.get("tag_crc32")) for s in data["sets"]]
 
 
+# The ISO 639-3 language of each private 2-letter stand-in in the 4-character codes
+# (iso_lang_country.py PRIVATE_LANGS). A tag with a 3-letter language is accepted only
+# for a code whose first two letters map to it here. Append when a pseudo-code is added.
+PRIVATE_TAG_LANGS = {
+    "hw": "haw", "nh": "nah", "ck": "chr", "zg": "zgh",
+    "nq": "nqo", "kb": "kab", "tp": "tpi", "rr": "rar",
+}
+
 TAG_RE = re.compile(r"^([a-z]{2,3})(?:-([A-Z][a-z]{3}))?-([A-Z]{2})$")
 TAG_BYTES = 9
 
@@ -139,7 +147,7 @@ def check(languages, path=PATH):
             m = TAG_RE.match(tag)
             if m.group(3) != code[2:]:
                 raise ValueError(f"lang_sets.json: tag {tag} of {code} names another country")
-            if len(m.group(1)) == 2 and m.group(1) != code[:2]:
+            if m.group(1) != PRIVATE_TAG_LANGS.get(code[:2], code[:2]):
                 raise ValueError(f"lang_sets.json: tag {tag} of {code} names another language")
         all_tags = tags_of(path, v)
         if not isinstance(pinned, str) or int(pinned, 16) != tag_crc32(all_tags):

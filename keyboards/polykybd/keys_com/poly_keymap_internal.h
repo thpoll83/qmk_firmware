@@ -24,6 +24,7 @@ void draw_mru_top_bar(uint16_t keycode);
 uint32_t glyph_script_codepoint(uint8_t script, uint16_t keycode);
 uint16_t kcl_for_lang(uint8_t lang);
 int16_t  kcl_lang_index(uint16_t keycode);   // the LANG index of a KCL_ keycode, or -1
+int16_t  kcl_old_lang_index(uint16_t keycode);   // the same for a keycode of firmware before protocol 47
 void render_lang_flag_key(uint8_t idx, const uint32_t* label, uint8_t current_lang);
 extern const GFXfont* const lang_label_fonts[];
 extern const legend_plan_env_t legend_plan_env;

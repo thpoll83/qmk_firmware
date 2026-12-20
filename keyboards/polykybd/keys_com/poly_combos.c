@@ -34,6 +34,7 @@
 
 #include "quantum.h"
 #include "base/combo_store.h"
+#include "poly_keymap_internal.h"   // kcl_old_lang_index(), kcl_for_lang()
 #include "lib/drivers/fw_staging.h"     // FW_COMBO_STORE_OFFSET
 #include "polymod_core1_owner.h"    // core1_hold()/core1_release() around the write
 #include "lib/drivers/crash_record.h"   // CRASH_PHASE_FLASH breadcrumb
@@ -369,8 +370,33 @@ static bool write_to_flash(void) {
 
 // ---- Public API (combo_store.h) --------------------------------------------------
 
+static volatile bool s_commit_pending;
+
+// Protocol 47 moved the language keycodes to KCL_ENUS + n. A combo stored by older
+// firmware can name an old one as a trigger or as its result: rewrite those in RAM and
+// write the store back from the main loop (poly_combos_drain_pending). The old values
+// are not keycodes any more, so this is a no-op once the store is written. Each half
+// rewrites its own copy by the same rule, so their CRCs still agree.
+static bool migrate_old_lang_keycodes(void) {
+    bool changed = false;
+    for (uint8_t i = 0; i < POLY_COMBO_SLOTS; i++) {
+        poly_combo_rec_t *r = &s_store.combos[i];
+        for (uint8_t k = 0; k < POLY_COMBO_MAX_KEYS; k++) {
+            const int16_t li = kcl_old_lang_index(r->keys[k]);
+            if (li >= 0) { r->keys[k] = kcl_for_lang((uint8_t)li); changed = true; }
+        }
+        const int16_t li = kcl_old_lang_index(r->result);
+        if (li >= 0) { r->result = kcl_for_lang((uint8_t)li); changed = true; }
+    }
+    return changed;
+}
+
 void poly_combos_init(void) {
     load_from_flash();
+    if (migrate_old_lang_keycodes()) {
+        uprintf("Combos: moved old language keycodes, writing the store\n");
+        s_commit_pending = true;
+    }
     rebuild_tables();
 }
 
@@ -506,7 +532,7 @@ static void master_check(void) {
 // A link that drops before the commit leaves this half's RAM records new and its
 // flash old; the flash is what the next boot loads.
 
-static volatile bool s_commit_pending = false;
+// Declared above poly_combos_init(); false until a commit or the boot migration.
 
 // Refused (false) while the previous commit's flash write is still pending: the
 // write takes s_store as it is then, and a record of the next transfer must not get

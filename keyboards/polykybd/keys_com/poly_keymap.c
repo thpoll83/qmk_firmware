@@ -159,6 +159,20 @@ int16_t kcl_lang_index(uint16_t keycode) {
     return -1;
 }
 
+// The LANG index of a stored language keycode of firmware before protocol 47, or -1.
+// Only the one-time moves of the keymap (board_init.c) and the combos (poly_combos.c)
+// read these values.
+int16_t kcl_old_lang_index(uint16_t keycode) {
+    if (keycode >= KCL_OLD_FIRST && keycode < KCL_OLD_FIRST + KCL_OLD_COUNT) {
+        return (int16_t)(keycode - KCL_OLD_FIRST);
+    }
+    if (keycode >= KCL_OLD_TAIL_FIRST && keycode <= 0x7FFFu) {
+        const uint16_t lang = (uint16_t)(KCL_OLD_COUNT + (keycode - KCL_OLD_TAIL_FIRST));
+        return lang < NUM_LANG ? (int16_t)lang : -1;
+    }
+    return -1;
+}
+
 // keymaps[] / encoder_map[] / g_led_config are variant data, defined in each
 // variant's keymaps/default/keymap.c. disp_row_* select the first display of
 // row 0 / the second-half start row via macros from the variant header.

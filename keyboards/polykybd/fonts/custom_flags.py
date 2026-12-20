@@ -8,6 +8,7 @@ pixel by pixel into the box the emoji flags fill, so it sits on the keycap the
 same way: a 57x54 glyph, flag in x 2..54 and y 7..46, white (lit) field with a
 1 px lit edge.
 
+    custom_flags.py replace FLAG_FONTS_H INDEX:ID [...]  draw ID over glyph INDEX
     custom_flags.py append FLAG_FONTS_H ID [ID ...]   append the glyphs in order
     custom_flags.py png ID FLAG_FONTS_H OUT.png [SCALE]  render one flag for review
 """
@@ -231,6 +232,30 @@ def append(path, ids):
     open(path, "w", encoding="utf-8").write(src)
 
 
+def replace(path, pairs):
+    """Draw each ID over glyph INDEX. gen-lang-fonts.sh renders the ID's base country
+    flag (FLAGS) at that index, so the glyph has the drawn flag's size and the bitmap
+    offsets of every other glyph stay as they are."""
+    src = open(path, encoding="utf-8").read()
+    m = re.search(r"(Bitmaps\[\]\s*PROGMEM\s*=\s*\{)(.*?)(\s*\};)", src, re.S)
+    tokens = list(re.finditer(r"0x[0-9A-Fa-f]{2}", m.group(2)))
+    glyphs = re.findall(r"\{\s*(\d+),\s*(\d+),\s*(\d+),", src[src.index("Glyphs[]"):])
+    body = list(m.group(2))
+    for pair in pairs:
+        index, fid = pair.split(":", 1)
+        index = int(index)
+        off, w, h = map(int, glyphs[index])
+        if (w, h) != (W, H):
+            sys.exit(f"glyph {index} is {w}x{h}, a drawn flag is {W}x{H}")
+        _cc, draw = FLAGS[fid]
+        data = column_bytes(draw(flag_bits(src, index), src))
+        for k, byte in enumerate(data):
+            t = tokens[off + k]
+            body[t.start():t.end()] = list(f"0x{byte:02X}")
+    src = src[:m.start(2)] + "".join(body) + src[m.end(2):]
+    open(path, "w", encoding="utf-8").write(src)
+
+
 def png(fid, header_path, out, scale=6):
     from PIL import Image
     src = open(header_path, encoding="utf-8").read()
@@ -242,7 +267,9 @@ def png(fid, header_path, out, scale=6):
 
 
 if __name__ == "__main__":
-    if len(sys.argv) >= 4 and sys.argv[1] == "append":
+    if len(sys.argv) >= 4 and sys.argv[1] == "replace":
+        replace(sys.argv[2], sys.argv[3:])
+    elif len(sys.argv) >= 4 and sys.argv[1] == "append":
         append(sys.argv[2], sys.argv[3:])
     elif len(sys.argv) >= 5 and sys.argv[1] == "png":
         png(sys.argv[2], sys.argv[3], sys.argv[4], int(sys.argv[5]) if len(sys.argv) > 5 else 6)

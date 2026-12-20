@@ -83,6 +83,48 @@ ULANG_STATIC_ASSERT(sizeof(ulang_header_t) == 48u, "ulang_header_t is 48 bytes")
 #define ULANG_ERR_FLASH     9u    // the flash did not read back
 #define ULANG_ERR_BUSY      10u   // a firmware update or another flash write is running
 
+// The check stored beside poly_eeconf_t.lang_num: a CRC-16/CCITT-FALSE of the stored
+// language and the packed recents. A build that knows lang_num writes it with every
+// write of either. A build that does not (an older firmware after a downgrade) changes
+// them without it, and an interrupted renumbering leaves it stale; both then read as
+// not written by a build that knows lang_num (a match by chance: 1 in 65536).
+static inline uint16_t ulang_lang_check(uint8_t lang, const uint8_t *mru, uint8_t n) {
+    uint16_t crc = 0xFFFFu;
+    for (int i = -1; i < (int)n; i++) {
+        crc ^= (uint16_t)((unsigned)(i < 0 ? lang : mru[i]) << 8);
+        for (uint8_t b = 0; b < 8; b++) {
+            crc = (uint16_t)((crc & 0x8000u) ? ((unsigned)crc << 1) ^ 0x1021u : (unsigned)crc << 1);
+        }
+    }
+    return crc;
+}
+
+// The built-in count the stored lang and mru_lang were written with (poly_eeconf_t):
+// lang_num when its marker is set and the check still matches, else `unmarked` (the
+// count of every build before lang_num existed). Called at boot.
+static inline uint8_t ulang_stored_base(bool marker_ok, uint8_t lang_num, uint16_t check,
+                                        uint8_t lang, const uint8_t *mru, uint8_t n,
+                                        uint8_t unmarked) {
+    return marker_ok && check == ulang_lang_check(lang, mru, n) ? lang_num : unmarked;
+}
+
+// A language number stored by a build with `was` built-ins, in the numbers of a build
+// with `now` built-ins. The user slots come right after the built-ins, so a slot moves
+// with the count and a built-in keeps its number. 0xFF when the number names no
+// language in the new build: past the old slots, or a built-in it does not have.
+// On an upgrade (was < now) running it again on its own output changes nothing: a
+// number already in the new slot range is kept, because the older build has no
+// language there. stamp_lang_num() writes the moved numbers before the new base, so a
+// power cut between the two writes moves them a second time at the next boot. On a
+// downgrade (was > now) the new slot range holds built-ins of the newer build, so the
+// old slot range is checked first and such a built-in names no language here.
+static inline uint8_t ulang_rebase(uint8_t lang, uint8_t was, uint8_t now) {
+    if (was < now && lang >= now && (unsigned)(lang - now) < ULANG_SLOTS) return lang;
+    if (lang >= was && (unsigned)(lang - was) < ULANG_SLOTS) return (uint8_t)(now + (lang - was));
+    if (lang >= was || lang >= now) return 0xFF;
+    return lang;
+}
+
 // A codepoint a legend may hold: printable, not a surrogate, at most U+10FFFF.
 static inline bool ulang_cp_ok(uint32_t cp) {
     if (cp < 0x20u || cp == 0x7Fu) return false;

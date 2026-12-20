@@ -96,6 +96,16 @@ static inline void user_lang_selected(void) {}
 
 // ---- Language numbers across built-ins and slots (both builds) ---------------------
 
+// NUM_LANG of every build before poly_eeconf_t.lang_num existed (language set 1).
+#define LANG_NUM_UNMARKED 203u
+_Static_assert(LANG_NUM_UNMARKED <= NUM_LANG, "language numbers only grow");
+
+// A language number stored by a build with `was` built-ins, in this build's numbers
+// (ulang_rebase, base/user_lang_store.h).
+static inline uint8_t lang_rebase(uint8_t lang, uint8_t was) {
+    return ulang_rebase(lang, was, (uint8_t)NUM_LANG);
+}
+
 // A language the board can show: a built-in that no slot overrides, or a filled slot.
 static inline bool lang_selectable(uint8_t lang) {
     if (lang < NUM_LANG) return user_lang_override_of(lang) == 0xFF;

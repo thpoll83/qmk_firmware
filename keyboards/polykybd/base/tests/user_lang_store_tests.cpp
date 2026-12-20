@@ -165,4 +165,85 @@ TEST(UserLangCopy, EveryByteOnceHeaderPageLast) {
     }
 }
 
+TEST(UserLangRebase, ASlotMovesWithTheBuiltInCount) {
+    // 203 built-ins before set 2, 223 after: slot 0..2 was 203..205, is 223..225.
+    EXPECT_EQ(ulang_rebase(203, 203, 223), 223);
+    EXPECT_EQ(ulang_rebase(205, 203, 223), 225);
+    EXPECT_EQ(ulang_rebase(223, 223, 223), 223);   // same build: unchanged
+}
+
+TEST(UserLangRebase, RunningItTwiceChangesNothing) {
+    // A power cut after the moved numbers are written but before the new base is:
+    // the next boot moves the already-moved numbers again.
+    for (unsigned v = 0; v < 0xFF; v++) {
+        const uint8_t once = ulang_rebase((uint8_t)v, 203, 223);
+        if (once == 0xFF) continue;
+        EXPECT_EQ(ulang_rebase(once, 203, 223), once) << "stored " << v;
+    }
+}
+
+TEST(UserLangRebase, ABuiltInKeepsItsNumber) {
+    EXPECT_EQ(ulang_rebase(0, 203, 223), 0);
+    EXPECT_EQ(ulang_rebase(202, 203, 223), 202);
+}
+
+TEST(UserLangRebase, ANumberWithNoLanguageIsRefused) {
+    EXPECT_EQ(ulang_rebase(206, 203, 223), 0xFF);   // past the old slots
+    EXPECT_EQ(ulang_rebase(0xFF, 203, 223), 0xFF);
+    // An older build reading a newer build's numbers: its slots move down, and a
+    // built-in it does not have names nothing.
+    EXPECT_EQ(ulang_rebase(224, 223, 203), 204);
+    EXPECT_EQ(ulang_rebase(210, 223, 203), 0xFF);
+    // ...and 203..205, the new slot range there, are built-ins of the newer build
+    // (Akan, Ewe, Fula), not slots.
+    EXPECT_EQ(ulang_rebase(203, 223, 203), 0xFF);
+    EXPECT_EQ(ulang_rebase(205, 223, 203), 0xFF);
+}
+
+TEST(UserLangCheck, ChangesWithTheLanguageAndEachRecent) {
+    uint8_t mru[12] = {0};
+    const uint16_t base = ulang_lang_check(203, mru, 12);
+    EXPECT_NE(ulang_lang_check(204, mru, 12), base);   // an older firmware saved another language
+    mru[11] = 1;
+    EXPECT_NE(ulang_lang_check(203, mru, 12), base);   // ...or changed a recent
+    mru[11] = 0;
+    EXPECT_EQ(ulang_lang_check(203, mru, 12), base);
+}
+
+TEST(UserLangCheck, AnOldFirmwareSelectionPrependedToTheRecentsIsSeen) {
+    // An older firmware selects slot 203 and puts it first in the recents.
+    uint8_t before[12] = {2, 1, 76};
+    uint8_t after[12]  = {204, 2, 1, 76};
+    EXPECT_NE(ulang_lang_check(1, before, 12), ulang_lang_check(203, after, 12));
+}
+
+// Boot after a save (save_user_settings, then save_user_mru_if_dirty) of a 223-language
+// build: the documented results at each write boundary (state.h, lang_check).
+TEST(UserLangBoot, ACompleteSaveKeepsTheBuiltInLanguage) {
+    uint8_t mru[12] = {204};                                  // recent: Akan (203 + 1)
+    const uint16_t check = ulang_lang_check(203, mru, 12);
+    const uint8_t was = ulang_stored_base(true, 223, check, 203, mru, 12, 203);
+    EXPECT_EQ(was, 223);
+    EXPECT_EQ(ulang_rebase(203, was, 223), 203);              // still Akan
+}
+
+TEST(UserLangBoot, ASaveCutAfterTheLanguageReadsAkanAsASlot) {
+    // The new language (203, Akan) and its check are written; the recents are not.
+    uint8_t ram_mru[12]    = {204};
+    uint8_t stored_mru[12] = {1};                              // the old recents (en-US)
+    const uint16_t check = ulang_lang_check(203, ram_mru, 12);
+    const uint8_t was = ulang_stored_base(true, 223, check, 203, stored_mru, 12, 203);
+    EXPECT_EQ(was, 203);                                       // the check does not match
+    EXPECT_EQ(ulang_rebase(203, was, 223), 223);               // documented limit: slot 0
+    EXPECT_EQ(ulang_rebase(0, was, 223), 0);                   // en-US is unchanged
+}
+
+TEST(UserLangBoot, AnOlderFirmwareSaveIsReadAsUnmarked) {
+    uint8_t mru[12] = {0};
+    const uint16_t stale = ulang_lang_check(0, mru, 12);       // stamped with en-US
+    const uint8_t was = ulang_stored_base(true, 223, stale, 203, mru, 12, 203);
+    EXPECT_EQ(was, 203);                                       // old firmware chose slot 0
+    EXPECT_EQ(ulang_rebase(203, was, 223), 223);               // ...which is slot 0 here
+}
+
 }  // namespace

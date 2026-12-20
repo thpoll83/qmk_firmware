@@ -1,0 +1,21 @@
+# Keycap legends of one layout: row -> [base, shift, caps, altgr].
+# Rows are named in _rows.yaml. lang/lang_table.py documents the format.
+cells:
+  header: [ki-KE, null, null, null]
+  KC_E: [e, E, null, EURO_SIGN]
+  KC_J: [j, J, null, x]
+  KC_Q: [LATIN_0129, LATIN_0128, null, q]
+  KC_X: [LATIN_0169, LATIN_0168, null, null]
+  KC_6: [6, ^, 6, NOT_SIGN]
+  '{letter.hoffset}': [null, HIDE, null, 50]
+  '{letter.voffset}': [null, HIDE, null, 12]
+  '{num.hoffset}': [null, 28, null, 56]
+  '{num.voffset}': [null, 0, null, 15]
+  '{sym.hoffset}': [null, 28, null, 50]
+  '{sym.voffset}': [null, 0, null, 12]
+  '{letter.heldhoffset}': [null, null, null, -56]
+  '{letter.heldvoffset}': [null, null, null, -15]
+  '{num.heldhoffset}': [null, null, null, -56]
+  '{num.heldvoffset}': [null, null, null, -13]
+  '{sym.heldhoffset}': [null, null, null, -56]
+  '{sym.heldvoffset}': [null, null, null, -15]

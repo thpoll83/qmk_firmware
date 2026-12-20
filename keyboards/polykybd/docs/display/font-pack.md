@@ -298,13 +298,20 @@ flashes all stale bundles, `flash <id>` force-flashes one).
   headers previously had **no generator at all** (hand-made from a long-gone local
   `NotoSans-Medium.ttf`); `gen-lang-fonts.sh` now owns only the flag font.
   - A language with no country flag of its own gets a drawn flag:
-    `fonts/custom_flags.py` (`FLAGS`, today only `yi` for yi-IL). `gen-lang-fonts.sh`
-    appends each drawn glyph after the emoji flags, so the emoji glyph indices do not
-    move, and lists its id under `custom` in `lang_flags.json`. The host shows
-    `polyhost/res/flags/custom-<id>.png` for it in the language menu. To preview a
-    drawing, run `python fonts/custom_flags.py png <id> fonts/flag_fonts.h out.png 8`
-    from `keyboards/polykybd`. It draws the flag again from the country flag in the
-    header; it does not read the glyph that `append` stored.
+    `fonts/custom_flags.py` (`FLAGS`: `yi` for yi-IL, `amazigh` for zg-MA).
+    `gen-lang-fonts.sh` renders the drawn flag's base country flag at its glyph and
+    `custom_flags.py replace` draws over it, and `lang_flags.json` lists the ids and
+    glyph indices under `custom`. The host shows `polyhost/res/flags/custom-<id>.png`
+    for it in the language menu. To preview a drawing, run
+    `python fonts/custom_flags.py png <id> fonts/flag_fonts.h out.png 8` from
+    `keyboards/polykybd`. It draws the flag again from the country flag in the header.
+  - ⚠️ **The flag glyph order is append-only, per language set (`lang/lang_sets.json`).**
+    Set N's new countries, then its new drawn flags, come after every glyph of the
+    earlier sets. A newer flags bundle therefore keeps every glyph an older
+    firmware's `LANG_FLAG_GLYPH` points at, and the host can send it to any firmware.
+    Before flags v8 the drawn flags followed all emoji flags; set 2 would have moved
+    yi and amazigh from glyphs 143/144 to 151/152, and firmware 1.21.4 would then
+    have drawn Mali and Botswana for them.
   - ⚠️ **These four are built `-Hauto` (grid-fitted) and sized with `-p` (pixels),
     and that is load-bearing — do not regenerate them with plain `-s`.** NotoSans
     ships as a variable font with **no hinting bytecode** (`maxSizeOfInstructions

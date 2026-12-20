@@ -757,6 +757,26 @@ static const char k_lang_codes[] =
     "gdGB"
     "seSE"
     "seFI"
+    "akGH"
+    "eeGH"
+    "ffGH"
+    "kiKE"
+    "tnBW"
+    "bmML"
+    "kbDZ"
+    "omET"
+    "mgMG"
+    "nyMW"
+    "snZW"
+    "rnBI"
+    "stLS"
+    "lgUG"
+    "lnCD"
+    "tpPG"
+    "biVU"
+    "chGU"
+    "mhMH"
+    "rrCK"
     //[[[end]]]
     ;
 _Static_assert(sizeof(k_lang_codes) == NUM_LANG * 4u + 1u,
@@ -773,8 +793,8 @@ _ver, _crc = lang_sets.check(languages)
 cog.outl(f"#define LANG_SET_VERSION {_ver}u")
 cog.outl(f"#define LANG_SET_CRC32   0x{_crc:08x}u")
 ]]]*/
-#define LANG_SET_VERSION 1u
-#define LANG_SET_CRC32   0x8b053a22u
+#define LANG_SET_VERSION 2u
+#define LANG_SET_CRC32   0x2b2d847bu
 //[[[end]]]
 
 static void hid_cmd_7(uint8_t *data, uint8_t length, const poly_layer_t *local_layer, poly_sync_t *local_state) { //lang
@@ -1682,6 +1702,26 @@ static const uint8_t k_lang_pairs[NUM_LANG * 2u] = {
         0x32, 0x4c,  // gdGB
         0x8c, 0xc4,  // seSE
         0x8c, 0x45,  // seFI
+        0x04, 0x51,  // akGH
+        0x23, 0x51,  // eeGH
+        0x2b, 0x51,  // ffGH
+        0x4e, 0x72,  // kiKE
+        0xa2, 0x22,  // tnBW
+        0x11, 0x90,  // bmML
+        0xbd, 0x3d,  // kbDZ
+        0x7b, 0x44,  // omET
+        0x64, 0x8d,  // mgMG
+        0x78, 0x9b,  // nyMW
+        0x92, 0xf8,  // snZW
+        0x85, 0x17,  // rnBI
+        0x97, 0x83,  // stLS
+        0x5d, 0xe6,  // lgUG
+        0x5f, 0x27,  // lnCD
+        0xbe, 0xaf,  // tpPG
+        0x10, 0xf1,  // biVU
+        0x18, 0x5b,  // chGU
+        0x65, 0x8e,  // mhMH
+        0xbf, 0x2c,  // rrCK
         //[[[end]]]
     };
 
@@ -1708,7 +1748,7 @@ static const char k_iso_lang[] =
         "loltlulvmgmhmimkmlmnmrmsmtmynanbndnengnlnnnonrnv"
         "nyocojomorospapiplpsptqurmrnrorurwsascsdsesgsisk"
         "slsmsnsosqsrssstsusvswtatetgthtitktltntotrtstttw"
-        "tyugukuruzvevivowawoxhyiyozazhzuhwnhckzgnq"
+        "tyugukuruzvevivowawoxhyiyozazhzuhwnhckzgnqkbtprr"
         ;
     static const char k_iso_country[] =
         "ADAEAFAGAIALAMAOAQARASATAUAWAXAZBABBBDBEBFBGBHBI"

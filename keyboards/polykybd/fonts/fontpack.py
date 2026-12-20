@@ -16,15 +16,16 @@ This module is the build-side counterpart of base/fontpack.h. It:
 
 Format (little-endian, 4-byte aligned). ABI 3: the two references in a font
 record are absolute addresses (load_addr + offset), so on the RP2040 the record
-is a GFXfont and the firmware uses it in place (base/fontpack.h):
+is a GFXfont and the firmware uses it in place (base/fontpack.h). ABI 4: the
+glyph bitmapOffset is 32 bits, so a glyph record is 12 bytes:
 
     header 32 B  : magic "PlyF", abi_version, flags, content_version,
                    font_count, font_table_off, total_size,
                    crc32 (over everything after the header), load_addr
     font table   : font_count × 20 B {bitmap_addr, glyph_addr, first, last,
                    yAdvance(i16), gidx}
-    glyph arrays : per font, GFXglyph[last-first+1], 8 B each
-                   {bitmapOffset(u16), w, h, xAdvance, xOffset, yOffset (i8)}
+    glyph arrays : per font, GFXglyph[last-first+1], 12 B each
+                   {bitmapOffset(u32), w, h, xAdvance, xOffset, yOffset (i8), 3 pad}
     bitmap blobs : per font, concatenated 1-bit glyph bitmaps
 
 See base/fontpack.h for the matching C structs and the firmware-side contract.
@@ -41,15 +42,16 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 MAGIC = b"PlyF"
-ABI_VERSION = 3  # 2: column-native glyph bitmaps (see _glyph_len); 3: absolute addresses
+ABI_VERSION = 4  # 2: column-native glyph bitmaps (see _glyph_len); 3: absolute addresses; 4: u32 bitmapOffset
 XIP_BASE = 0x10000000  # RP2040 flash in the address space
 HEADER_SIZE = 32
 FONT_REC_SIZE = 20
-GLYPH_REC_SIZE = 8
+GLYPH_REC_SIZE = 12
 
 HEADER_FMT = "<4sHHIIIII"  # magic, abi, flags, content_ver, count, table_off, total, crc, (load_addr appended)
 FONT_FMT = "<IIIIhH"  # bitmap_addr, glyph_addr, first, last, yAdvance, gidx
-GLYPH_FMT = "<Hbbbbbx"  # bitmapOffset, w, h, xAdvance, xOffset, yOffset, pad
+GLYPH_FMT = "<Ibbbbbxxx"  # bitmapOffset, w, h, xAdvance, xOffset, yOffset, 3 pad
+assert struct.calcsize(GLYPH_FMT) == GLYPH_REC_SIZE
 
 
 def resource_offset() -> int:

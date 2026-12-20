@@ -162,6 +162,14 @@ def main():
                 e["size"] = len(data)
                 e["sha256"] = sha16(data)
         touched.append(f"{bid} v{b['content_version']} size={len(data):,} sha={sha16(data)}")
+    # Every entry's slot follows the layout, named or not: a layout_version change
+    # moves slots, and the host checks a bundle's load address against slot_offset.
+    slots = {s["id"]: s for s in layout["slots"]}
+    bj["layout_version"] = layout["layout_version"]
+    for e in bj["bundles"]:
+        s = slots.get(e["id"])
+        if s is not None:
+            e["slot_offset"], e["slot_size"] = s["offset"], s["size"]
     (fp_dir / "bundles.json").write_text(json.dumps(bj, indent=2) + "\n")
     print("\nReshipped:")
     for t in touched:

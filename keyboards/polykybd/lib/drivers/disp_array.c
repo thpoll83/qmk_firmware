@@ -211,7 +211,7 @@ draw_glyph_halved_at(const GFXfont *const *fonts, uint8_t num_fonts, int8_t x, i
     const GFXglyph *glyph = kdisp_gfx_glyph_font(fonts, num_fonts, ch, &font);
     if (glyph == NULL || font == NULL) return;
     const uint8_t *bitmap = pgm_read_bitmap_ptr(font);
-    uint16_t bo = glyph_bitmap_offset(glyph);
+    uint32_t bo = glyph_bitmap_offset(glyph);
     int16_t w = glyph_width(glyph);
     int16_t h = glyph_height(glyph);
     // Round up so an odd source width/height keeps its trailing column/row (the
@@ -280,7 +280,7 @@ void kdisp_draw_glyph_rot_half_at(const GFXfont *const *fonts, uint8_t num_fonts
     const GFXglyph *glyph = kdisp_gfx_glyph_font(fonts, num_fonts, ch, &font);
     if (glyph == NULL || font == NULL) return;
     const uint8_t *bitmap = pgm_read_bitmap_ptr(font);
-    const uint16_t bo = glyph_bitmap_offset(glyph);
+    const uint32_t bo = glyph_bitmap_offset(glyph);
     const int16_t  w  = glyph_width(glyph);
     const int16_t  h  = glyph_height(glyph);
     if (w <= 0 || h <= 0) return;
@@ -325,7 +325,7 @@ void kdisp_draw_glyph_double_at(const GFXfont *const *fonts, uint8_t num_fonts, 
     const GFXglyph *glyph = kdisp_gfx_glyph_font(fonts, num_fonts, ch, &font);
     if (glyph == NULL || font == NULL) return;
     const uint8_t *bitmap = pgm_read_bitmap_ptr(font);
-    uint16_t bo = glyph_bitmap_offset(glyph);
+    uint32_t bo = glyph_bitmap_offset(glyph);
     int16_t  w  = glyph_width(glyph);
     int16_t  h  = glyph_height(glyph);
     const uint8_t cb = glyph_col_bytes((uint8_t)h);   // column-major page-bytes per column
@@ -631,7 +631,7 @@ int8_t kdisp_write_gfx_char(const GFXfont *const *fonts, uint8_t num_fonts, int8
     //adjust to the first font y-offset if the two fonts have different heights
     y += pgm_read_byte(&currentFont->yAdvance) - pgm_read_byte(&fonts[0]->yAdvance);
 
-    uint16_t bo = pgm_read_word(&glyph->bitmapOffset);
+    uint32_t bo = pgm_read_dword(&glyph->bitmapOffset);
     int8_t  w = pgm_read_byte(&glyph->width), h = pgm_read_byte(&glyph->height);
     int8_t   xo = pgm_read_byte(&glyph->xOffset), yo = pgm_read_byte(&glyph->yOffset);
     int8_t  xx, yy;
@@ -687,7 +687,7 @@ int8_t kdisp_write_gfx_char(const GFXfont *const *fonts, uint8_t num_fonts, int8
             const bool    skip = scanline_skip_row(py);
             uint8_t      *row  = &scratch_buffer[(py >> 3) * BUFFER_BYTE_WIDTH + gx0];
             const uint8_t mask = (uint8_t)(1u << (py & 7));
-            const uint16_t base = bo + (uint16_t)(yy >> 3);
+            const uint32_t base = bo + (uint16_t)(yy >> 3);
             const uint8_t  vmsk = (uint8_t)(1u << (yy & 7));
             for (xx = 0; xx < w; xx++) {
                 if ((pgm_read_byte(&bitmap[base + (uint16_t)xx * cb]) & vmsk) && !skip) {
@@ -698,7 +698,7 @@ int8_t kdisp_write_gfx_char(const GFXfont *const *fonts, uint8_t num_fonts, int8
     } else {
         // Erase mode, or the glyph runs off the buffer: fully clipped per-pixel plot.
         for (yy = 0; yy < h; yy++) {
-            const uint16_t base = bo + (uint16_t)(yy >> 3);
+            const uint32_t base = bo + (uint16_t)(yy >> 3);
             const uint8_t  vmsk = (uint8_t)(1u << (yy & 7));
             for (xx = 0; xx < w; xx++) {
                 if (pgm_read_byte(&bitmap[base + (uint16_t)xx * cb]) & vmsk) {
@@ -727,7 +727,7 @@ static int8_t kdisp_write_gfx_char_half(const GFXfont *const *fonts, uint8_t num
     const GFXglyph *glyph = kdisp_gfx_glyph_font(fonts, num_fonts, ch, &font);
     if (glyph == NULL || font == NULL) return 0;
     const uint8_t *bitmap = pgm_read_bitmap_ptr(font);
-    const uint16_t bo = glyph_bitmap_offset(glyph);
+    const uint32_t bo = glyph_bitmap_offset(glyph);
     const int16_t  w  = glyph_width(glyph);
     const int16_t  h  = glyph_height(glyph);
     const int16_t  xo = (int16_t)(int8_t)pgm_read_byte(&glyph->xOffset);
@@ -764,7 +764,7 @@ static int8_t kdisp_write_gfx_char_3q(const GFXfont *const *fonts, uint8_t num_f
     const GFXglyph *glyph = kdisp_gfx_glyph_font(fonts, num_fonts, ch, &font);
     if (glyph == NULL || font == NULL) return 0;
     const uint8_t *bitmap = pgm_read_bitmap_ptr(font);
-    const uint16_t bo = glyph_bitmap_offset(glyph);
+    const uint32_t bo = glyph_bitmap_offset(glyph);
     const int16_t  w  = glyph_width(glyph);
     const int16_t  h  = glyph_height(glyph);
     const int16_t  xo = (int16_t)(int8_t)pgm_read_byte(&glyph->xOffset);
@@ -1060,12 +1060,12 @@ void kdisp_write_gfx_vtext(const GFXfont *font, int8_t col_x, const uint32_t *te
     for (const uint32_t *p = text; *p; ++p) {
         if (*p < first || *p > last) continue;
         const GFXglyph *g = pgm_read_glyph_ptr(font, *p - first);
-        uint16_t bo = pgm_read_word(&g->bitmapOffset);
+        uint32_t bo = pgm_read_dword(&g->bitmapOffset);
         int8_t   w  = pgm_read_byte(&g->width),  h  = pgm_read_byte(&g->height);
         int8_t   xo = pgm_read_byte(&g->xOffset), yo = pgm_read_byte(&g->yOffset);
         const uint8_t cb = (h > 0) ? (uint8_t)((h + 7) >> 3) : 0;   // column-major page-bytes/col
         for (int8_t gy = 0; gy < h; ++gy) {
-            const uint16_t base = bo + (uint16_t)(gy >> 3);
+            const uint32_t base = bo + (uint16_t)(gy >> 3);
             const uint8_t  vmsk = (uint8_t)(1u << (gy & 7));
             for (int8_t gx = 0; gx < w; ++gx) {
                 if (pgm_read_byte(&bitmap[base + (uint16_t)gx * cb]) & vmsk) {

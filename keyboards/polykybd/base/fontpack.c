@@ -153,15 +153,17 @@ static bool validate_and_append(const uint8_t *base, uint32_t cap, uint16_t *out
             return false; // dangling address
         }
         // ⚠️ glyph_addr is FILE-CONTROLLED and is used as a PolyColGlyph*, whose
-        // first member is a uint16_t — so an ODD address makes every glyph lookup
-        // an unaligned 16-bit read, which is a HardFault on the M0+. A .plyf
+        // first member is a uint32_t (pack ABI 4) — so an address that is not
+        // 4-byte aligned makes every glyph lookup an unaligned 32-bit read, which
+        // is a HardFault on the M0+. A .plyf
         // rides the UNSIGNED resource transport (SECURITY_AUDIT.md FW-9 tail:
         // "the exposure is parser bugs"), and the pack lives in flash and is
-        // re-loaded at boot, so a crafted odd address is a PERSISTENT fault loop
+        // re-loaded at boot, so a crafted misaligned address is a PERSISTENT fault loop
         // needing BOOTSEL to clear. Found by -Wcast-align (see rules.mk), which
         // is the whole argument for that flag. (load_addr is the slot start, so
-        // the offset and the address have the same parity.)
-        if ((glyph_off & 1u) != 0u) {
+        // the offset and the address have the same alignment; fontpack.py
+        // 4-aligns every block.)
+        if ((glyph_off & 3u) != 0u) {
             return false; // misaligned glyph array
         }
         // The glyph array is (last - first + 1) records long, all read on
@@ -189,6 +191,28 @@ static bool validate_and_append(const uint8_t *base, uint32_t cap, uint16_t *out
                 return false; // glyph array runs past the end of the pack
             }
         }
+        // ⚠️ Every glyph's bitmap must lie inside the pack. bitmapOffset is a
+        // uint32 since ABI 4, so a CRC-valid pack could name an offset like
+        // 0x80000000, and the renderers would read unmapped memory (HardFault
+        // on every render, persistent across boots). Subtraction-only bounds:
+        // bitmap_off < total_size is checked above. An empty glyph reads nothing.
+        {
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wcast-align"
+            const GFXglyph *g = (const GFXglyph *)(base + glyph_off); // 4-aligned, checked above
+#pragma GCC diagnostic pop
+            const uint32_t avail = h->total_size - bitmap_off;
+            const uint32_t n     = tbl[i].last - tbl[i].first + 1u; // span < capacity, no wrap
+            for (uint32_t k = 0; k < n; ++k) {
+                const uint32_t w  = (uint8_t)g[k].width;
+                const uint32_t cb = ((uint32_t)(uint8_t)g[k].height + 7u) >> 3;
+                if (w == 0u || cb == 0u) continue;
+                const uint32_t bo = g[k].bitmapOffset;
+                if (bo > avail || w * cb > avail - bo) {
+                    return false; // glyph bitmap runs past the end of the pack
+                }
+            }
+        }
         // GFXfont reads only the low byte (int8_t yAdvance).
         if (tbl[i].yAdvance < -128 || tbl[i].yAdvance > 127) {
             return false;
@@ -206,7 +230,7 @@ static bool validate_and_append(const uint8_t *base, uint32_t cap, uint16_t *out
         // bitmap/glyph are non-const in GFXfont; we only ever read them.
         f->bitmap = (uint8_t *)(base + (tbl[i].bitmap_addr - h->load_addr));
         // -Wcast-align (rules.mk) is right that this widens alignment; the
-        // even-offset check above is what makes it safe, and it is a RUNTIME
+        // 4-byte alignment check above is what makes it safe, and it is a RUNTIME
         // check because the offset is runtime data. Suppressed for this one
         // line, with that validation as the proof.
 #    pragma GCC diagnostic push

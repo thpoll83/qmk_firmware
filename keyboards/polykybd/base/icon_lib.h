@@ -21,8 +21,9 @@
 //       bundle flashed into the icon slot reads as absent (version 0).
 //     - A record's first..last is a range of ICON IDS, not codepoints. Records
 //       are contiguous from id 0 (record k starts at record k-1's last + 1).
-//       There are several only because GFXglyph.bitmapOffset is 16 bits, so one
-//       record addresses at most 64 KB of bitmaps.
+//       There are several because GFXglyph.bitmapOffset was 16 bits before pack
+//       ABI 4, so one record addressed at most 64 KB of bitmaps. The host still
+//       splits the library that way; a record may now hold more.
 //     - A glyph bitmap is ROW-major, MSB first, (width*height + 7) / 8 bytes: the
 //       pool's own bit order, so a blit is a bit copy. (Font glyphs are
 //       column-major.) xOffset/yOffset are the glyph's top-left corner in the

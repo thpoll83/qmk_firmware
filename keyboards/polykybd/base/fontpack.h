@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 #pragma once
 
+#include <stddef.h>
 #include <stdint.h>
 #include "fonts/gfxfont.h"
 
@@ -61,8 +62,15 @@
 // rejected (resident-only) until the host reflashes the matching column bundles.
 // v3: font records hold absolute addresses and the header the pack's load
 // address, so the records are GFXfonts in flash (see FIXED LOAD ADDRESS). The
-// PlyI icon library and the emoji dictionary share this header and this number.
-#define FONTPACK_ABI_VERSION 3u
+// PlyI icon library shares this header and this number.
+// v4: GFXglyph.bitmapOffset is 32 bits, so a glyph record is 12 bytes (was 8) and
+// one font may hold more than 64 KB of bitmaps (the flags font). ABI 3 packs are
+// rejected (resident-only) until a host with ABI 4 bundles re-flashes them.
+#define FONTPACK_ABI_VERSION 4u
+// The emoji dictionary shares the header but has no glyph records: its layout did
+// not change with ABI 4, so it keeps its own number (features/emoji/emoji_dict.py
+// PLYF_ABI).
+#define EMOJI_DICT_ABI_VERSION 3u
 
 // 32-byte pack header. crc32 covers every byte AFTER the header
 // (i.e. [sizeof(fontpack_header_t) .. total_size)).
@@ -95,7 +103,8 @@ _Static_assert(sizeof(fontpack_font_t) == 20, "fontpack font record must be 20 b
 // The serialized per-glyph record is the compiler's GFXglyph layout (8 bytes:
 // uint16 + 5×int8 + 1 pad). The firmware casts glyph_off straight to GFXglyph*,
 // so this MUST hold on the target. The Python serializer emits the same 8 bytes.
-_Static_assert(sizeof(GFXglyph) == 8, "GFXglyph must be 8 bytes for direct pack cast");
+_Static_assert(sizeof(GFXglyph) == 12, "GFXglyph must be 12 bytes for direct pack cast (ABI 4)");
+_Static_assert(offsetof(GFXglyph, width) == 4, "GFXglyph: 32-bit bitmapOffset first");
 
 // ── Runtime loader (firmware) ────────────────────────────────────────────────
 //

@@ -22,7 +22,8 @@
 
 /// Column-native font data stored PER GLYPH
 typedef struct {
-  uint16_t bitmapOffset; ///< Pointer into PolyColGfx->bitmap (column-major bytes)
+  uint32_t bitmapOffset; ///< Pointer into PolyColGfx->bitmap (column-major bytes); 32-bit
+                         ///< since pack ABI 4, so one font may hold more than 64 KB
   int8_t width;         ///< Bitmap dimensions in pixels
   int8_t height;        ///< Bitmap dimensions in pixels
   int8_t xAdvance;      ///< Distance to advance cursor (x axis)

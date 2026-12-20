@@ -208,15 +208,16 @@ new flags: AL MD TM SO RW).
 | Language keycodes: `0xA000 + enum lang` (protocol v47) | 223 | 8192 (0xA000..0xBFFF, above `UM(0x1FFF)`) | more than the language numbers allow |
 | Language numbers: `NUM_LANG + ULANG_SLOTS <= 255` | 223 + 3 | 255 | 29 |
 | Fonts: resident + pack, `FONTPACK_MAX_FONTS` | 24 + 195 | 255 | 36 (`dev/tools/tests/fontpack_capacity_test.py`) |
-| Firmware image (split72, text + data) | 672 KB | 2 MB partition | about 1.3 MB; one Latin column costs about 1 KB, one Indic column about 1.5 KB |
-| Flags font: the glyph bitmap offset is 16 bits | last flag starts at 60,648 B | 65,535 B | 12 new flags (399 B each) |
-| `flags` bundle slot | 62,324 B | 131,072 B | about 180 new flags, but only with a second flags font or a wider offset |
-| `asia` bundle slot (Indic and Southeast Asian fonts, layout v5) | 166,196 B | 262,144 B | 94 KB |
-| `mideast` bundle slot | 48,008 B | 98,304 B | 49 KB |
+| Firmware image (split72, text + data) | 684 KB | 2 MB partition | about 1.3 MB; one Latin column costs about 1 KB, one Indic column about 1.5 KB |
+| Flags font: the glyph bitmap offset is 32 bits (pack ABI 4) | last flag starts at 60,648 B | 4 GB | no limit of its own |
+| `flags` bundle slot | 62,936 B | 131,072 B | about 165 new flags (399 B bitmap + 12 B record each) |
+| `asia` bundle slot (Indic and Southeast Asian fonts, layout v6) | 178,368 B | 262,144 B | 81 KB |
+| `mideast` bundle slot (layout v6) | 52,552 B | 81,920 B | 28 KB |
+| `symbol` bundle slot (layout v6) | 98,892 B | 114,688 B | 15 KB |
 
-The flags font runs out first if more than 20 new languages need a new country flag.
-The font limit runs out next if the new layouts need more than 36 new pack fonts
-(a new script usually needs one or two). Otherwise the one-byte language number does.
+The one-byte language number runs out first: 29 more languages. The font limit runs
+out next if the new layouts need more than 36 new pack fonts (a new script usually
+needs one or two). The `flags` slot holds about 165 more flags.
 
 ## 2026-10 Japanese: romaji first, and ja-US for the 101-key OS layout — IMPLEMENTED
 

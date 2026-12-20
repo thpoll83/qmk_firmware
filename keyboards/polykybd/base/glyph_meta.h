@@ -57,8 +57,8 @@ static inline int8_t glyph_y_offset(const GFXglyph *g) {
     return (int8_t)pgm_read_byte(&g->yOffset);
 }
 
-static inline uint16_t glyph_bitmap_offset(const GFXglyph *g) {
-    return pgm_read_word(&g->bitmapOffset);
+static inline uint32_t glyph_bitmap_offset(const GFXglyph *g) {
+    return pgm_read_dword(&g->bitmapOffset);
 }
 
 // --- column-native bitmap ------------------------------------------------
@@ -89,22 +89,22 @@ static inline uint8_t glyph_col_bytes(uint8_t height) {
 // and a matching column-invariant pair still costs **+2**. Both were built and
 // diffed with dev/tools/compare_codegen.py. Re-measure before trying again rather than
 // assuming a `static inline` over pgm_read_* is always free.
-static inline bool glyph_pixel_lit(const uint8_t *bitmap, uint16_t bo, uint8_t col_bytes, uint16_t gx, uint16_t gy) {
+static inline bool glyph_pixel_lit(const uint8_t *bitmap, uint32_t bo, uint8_t col_bytes, uint16_t gx, uint16_t gy) {
     const uint8_t byte = pgm_read_byte(&bitmap[bo + (uint16_t)(gx * col_bytes) + (gy >> 3)]);
     return (byte & (uint8_t)(1u << (gy & 7u))) != 0u;
 }
 
 // Row-invariant halves of the lookup above, so a `for gy { for gx { } }` blit keeps
 // the shape the compiler can hoist.
-static inline uint16_t glyph_row_base(uint16_t bo, uint16_t gy) {
-    return (uint16_t)(bo + (gy >> 3));
+static inline uint32_t glyph_row_base(uint32_t bo, uint16_t gy) {
+    return bo + (uint32_t)(gy >> 3);
 }
 
 static inline uint8_t glyph_row_mask(uint16_t gy) {
     return (uint8_t)(1u << (gy & 7u));
 }
 
-static inline bool glyph_row_pixel_lit(const uint8_t *bitmap, uint16_t row_base, uint8_t row_mask, uint8_t col_bytes, uint16_t gx) {
+static inline bool glyph_row_pixel_lit(const uint8_t *bitmap, uint32_t row_base, uint8_t row_mask, uint8_t col_bytes, uint16_t gx) {
     return (pgm_read_byte(&bitmap[row_base + (uint16_t)(gx * col_bytes)]) & row_mask) != 0u;
 }
 

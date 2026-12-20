@@ -171,7 +171,8 @@ TEST(FuzzReplay, EmptyAndTinyInputs) {
 // backwards, so fontpack_assemble() has to reverse them.
 std::vector<uint8_t> reversed_pack(uint32_t n, uint32_t load_addr = 0) {
     const uint32_t       table = 32 + 20 * n;
-    const uint32_t       total = table + 8 * n + 4 * n;
+    const uint32_t       gsz   = (uint32_t)sizeof(GFXglyph);   // 12 since pack ABI 4
+    const uint32_t       total = table + gsz * n + 4 * n;
     std::vector<uint8_t> b(total, 0);
     fontpack_header_t    h = {};
     memcpy(h.magic, "PlyF", 4);
@@ -182,8 +183,8 @@ std::vector<uint8_t> reversed_pack(uint32_t n, uint32_t load_addr = 0) {
     h.load_addr      = load_addr;
     for (uint32_t i = 0; i < n; ++i) {
         fontpack_font_t f = {};
-        f.glyph_addr      = load_addr + table + 8 * i;
-        f.bitmap_addr     = load_addr + table + 8 * n + 4 * i;
+        f.glyph_addr      = load_addr + table + gsz * i;
+        f.bitmap_addr     = load_addr + table + gsz * n + 4 * i;
         f.first = f.last = 0x10000u + i;
         f.yAdvance        = 8;
         f.reserved        = (uint16_t)(n - 1 - i);

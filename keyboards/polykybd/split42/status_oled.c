@@ -81,7 +81,7 @@ static int pdraw_glyph(const GFXfont* const* fonts, uint8_t n, int x, int baseli
     const GFXfont* f;
     const GFXglyph* g = kdisp_gfx_glyph_font(fonts, n, cp, &f);
     if (!g) return 0;
-    uint16_t bo = glyph_bitmap_offset(g);
+    uint32_t bo = glyph_bitmap_offset(g);
     int w = glyph_width(g), h = glyph_height(g);
     // Signed — see base/glyph_meta.h. Reading these unsigned turned a text glyph's
     // yOffset of -8 into 248 and plotted every glyph off-screen (PR #149).
@@ -89,7 +89,7 @@ static int pdraw_glyph(const GFXfont* const* fonts, uint8_t n, int x, int baseli
     const uint8_t* bmp = font_bitmap(f);
     const uint8_t cb = (h > 0) ? glyph_col_bytes((uint8_t)h) : 0;
     for (int gy = 0; gy < h; gy++) {
-        const uint16_t vbase = glyph_row_base(bo, (uint16_t)gy);
+        const uint32_t vbase = glyph_row_base(bo, (uint16_t)gy);
         const uint8_t  vmsk  = glyph_row_mask((uint16_t)gy);
         for (int gx = 0; gx < w; gx++)
             if (glyph_row_pixel_lit(bmp, vbase, vmsk, cb, (uint16_t)gx))
@@ -123,12 +123,12 @@ static void pdraw_glyph_center(const GFXfont* const* fonts, uint8_t n, int basel
 // kdisp_draw_glyph_half_at). Returns the halved height. Used for the globe.
 static int pdraw_glyph_half(const GFXfont* const* fonts, uint8_t n, int x, int top_y, uint32_t cp, uint8_t* buf) {
     const GFXfont* f; const GFXglyph* g = kdisp_gfx_glyph_font(fonts, n, cp, &f); if (!g) return 0;
-    uint16_t bo = glyph_bitmap_offset(g);
+    uint32_t bo = glyph_bitmap_offset(g);
     int w = glyph_width(g), h = glyph_height(g);
     const uint8_t* bmp = font_bitmap(f);
     const uint8_t cb = (h > 0) ? glyph_col_bytes((uint8_t)h) : 0;
     for (int gy = 0; gy < h; gy++) {
-        const uint16_t vbase = glyph_row_base(bo, (uint16_t)gy);
+        const uint32_t vbase = glyph_row_base(bo, (uint16_t)gy);
         const uint8_t  vmsk  = glyph_row_mask((uint16_t)gy);
         for (int gx = 0; gx < w; gx++)
             if (glyph_row_pixel_lit(bmp, vbase, vmsk, cb, (uint16_t)gx))

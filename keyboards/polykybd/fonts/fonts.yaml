@@ -138,15 +138,17 @@ index:
 # pack_extra symbol for the standalone flags); generate_fonts.py fails the build
 # if a bundle overflows its slot. Slot sizes are KB, multiples of 4 (sector).
 bundles:
-  layout_version: 5
+  layout_version: 6
   region_kb: 2048          # 2 MB fontpack window (FW_RESOURCE_OFFSET .. +2 MB)
   dir_sectors: 1           # 4 KB directory sector at the region base
   # NB: the `latin` category is resident: true (compiled into the firmware, the
   # functional minimum so the keyboard renders ASCII/Cyrillic/Greek with NO pack),
   # so it is NOT a bundle here — only non-resident pack fonts get bundles.
   list:
-    - {id: symbol,   slot_kb: 96,   categories: [symbols], pack_extra: [PolyHintIcons]}
-    - {id: mideast,  slot_kb: 96,   categories: [arabic, hebrew, ethiopic, tifinagh, nko]}
+    # Layout v6 (pack ABI 4, 12-byte glyph records): symbol 96 -> 112 KB, mideast
+    # 96 -> 80 KB. mideast ends where it did, so no later slot moves.
+    - {id: symbol,   slot_kb: 112,  categories: [symbols], pack_extra: [PolyHintIcons]}
+    - {id: mideast,  slot_kb: 80,   categories: [arabic, hebrew, ethiopic, tifinagh, nko]}
     - {id: syllabic, slot_kb: 96,   categories: [canadian, cherokee]}
     # Layout v5: asia 128 -> 256 KB for the tier 3 Indic and Southeast Asian
     # scripts (about 99 KB). flags, emoji, emojidict, fantasy and latinbig each

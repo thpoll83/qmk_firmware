@@ -1,6 +1,6 @@
 {
-  "abi_version": 3,
-  "layout_version": 5,
+  "abi_version": 4,
+  "layout_version": 6,
   "region_size": 2097152,
   "dir_offset": 0,
   "dir_size": 4096,
@@ -10,8 +10,8 @@
       "id": "symbol",
       "index": 0,
       "slot_offset": 4096,
-      "slot_size": 98304,
-      "total_size": 92480,
+      "slot_size": 114688,
+      "total_size": 98892,
       "font_count": 19,
       "fonts": [
         {
@@ -133,9 +133,9 @@
     {
       "id": "mideast",
       "index": 1,
-      "slot_offset": 102400,
-      "slot_size": 98304,
-      "total_size": 48008,
+      "slot_offset": 118784,
+      "slot_size": 81920,
+      "total_size": 52552,
       "font_count": 13,
       "fonts": [
         {
@@ -223,7 +223,7 @@
       "index": 2,
       "slot_offset": 200704,
       "slot_size": 98304,
-      "total_size": 50464,
+      "total_size": 53320,
       "font_count": 2,
       "fonts": [
         {
@@ -245,7 +245,7 @@
       "index": 3,
       "slot_offset": 299008,
       "slot_size": 262144,
-      "total_size": 166196,
+      "total_size": 178368,
       "font_count": 46,
       "fonts": [
         {
@@ -531,7 +531,7 @@
       "index": 4,
       "slot_offset": 561152,
       "slot_size": 131072,
-      "total_size": 62324,
+      "total_size": 62936,
       "font_count": 1,
       "fonts": [
         {
@@ -547,7 +547,7 @@
       "index": 5,
       "slot_offset": 692224,
       "slot_size": 393216,
-      "total_size": 220628,
+      "total_size": 225404,
       "font_count": 77,
       "fonts": [
         {
@@ -1019,7 +1019,7 @@
       "index": 6,
       "slot_offset": 1216512,
       "slot_size": 131072,
-      "total_size": 32564,
+      "total_size": 34340,
       "font_count": 13,
       "fonts": [
         {
@@ -1107,7 +1107,7 @@
       "index": 7,
       "slot_offset": 1347584,
       "slot_size": 225280,
-      "total_size": 162528,
+      "total_size": 172744,
       "font_count": 24,
       "fonts": [
         {

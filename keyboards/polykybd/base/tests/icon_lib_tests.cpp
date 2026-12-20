@@ -61,7 +61,7 @@ std::vector<uint8_t> build(const std::vector<Icon>& icons, size_t per_record = 1
         for (size_t i = lo; i < hi; ++i) {
             const Icon& ic = icons[i];
             GFXglyph g{};
-            g.bitmapOffset = (uint16_t)bitmap.size();
+            g.bitmapOffset = (uint32_t)bitmap.size();
             g.width = ic.w; g.height = ic.h; g.xOffset = ic.x; g.yOffset = ic.y;
             glyphs.push_back(g);
             std::vector<uint8_t> bits(((size_t)ic.w * ic.h + 7) / 8, 0);

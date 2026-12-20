@@ -20,19 +20,19 @@ try:
 except ImportError:
     HAVE_YAML = False
 
-# Slot starts and sizes of layout v5. A change here moves a deployed bundle: it reads
+# Slot starts and sizes of layout v6. A change here moves a deployed bundle: it reads
 # as missing and the host flashes it again, so it needs a new layout_version and a
-# PROTOCOL_VERSION the host can gate on.
-V5 = {"symbol": (0x1000, 0x18000), "mideast": (0x19000, 0x18000),
+# gate the host can use (PROTOCOL_VERSION, or here FONTPACK_ABI_VERSION).
+V6 = {"symbol": (0x1000, 0x1C000), "mideast": (0x1D000, 0x14000),
       "syllabic": (0x31000, 0x18000), "asia": (0x49000, 0x40000),
       "flags": (0x89000, 0x20000), "emoji": (0xA9000, 0x60000),
       "emojidict": (0x109000, 0x20000), "fantasy": (0x129000, 0x20000),
       "latinbig": (0x149000, 0x37000), "icons": (0x180000, 0x80000)}
 
-# Layout v4 slots and the size of the bundle each one held when v5 was made.
-V4 = {"asia": (0x49000, 84128), "flags": (0x69000, 55812),
-      "emoji": (0x89000, 220628), "emojidict": (0xE9000, None),
-      "fantasy": (0x109000, 32564), "latinbig": (0x129000, 162528)}
+# Layout v5 slots. v6 came with pack ABI 4 (12-byte glyph records): every v5
+# bundle is ABI 3, which the ABI 4 loaders refuse, so a v5 bundle at any start reads
+# as missing.
+V5 = {"symbol": (0x1000, 0x18000), "mideast": (0x19000, 0x18000)}
 
 
 @unittest.skipUnless(HAVE_YAML, "PyYAML is not installed: fonts.yaml cannot be read")
@@ -43,25 +43,24 @@ class LayoutTest(unittest.TestCase):
         cls.layout = fontpack.compute_bundle_layout(cls.cfg)
         cls.slots = {s["id"]: s for s in cls.layout["slots"]}
 
-    def test_v5_slots(self):
-        self.assertEqual(self.layout["layout_version"], 5)
-        for sid, (off, size) in V5.items():
+    def test_v6_slots(self):
+        self.assertEqual(self.layout["layout_version"], 6)
+        for sid, (off, size) in V6.items():
             self.assertEqual((self.slots[sid]["offset"], self.slots[sid]["size"]),
                              (off, size), sid)
 
-    def test_an_old_bundle_at_a_new_start_is_rejected(self):
-        """Where a v5 slot starts at a v4 slot's start, the old bundle there must
-        fail the loader's checks so the slot reads as missing: a font pack larger
-        than the new slot (fontpack.c `cap`), or a font pack in the emojidict slot
-        (emoji_dict.c refuses font_count != 0)."""
-        for sid, s in self.slots.items():
-            for old, (off, size) in V4.items():
-                if off != s["offset"] or old == sid:
-                    continue
-                if sid == "emojidict":
-                    self.assertIsNotNone(size, f"{old} at the emojidict start")
-                else:
-                    self.assertGreater(size, s["size"], f"old {old} at the {sid} start")
+    def test_v6_moved_only_symbol_and_mideast(self):
+        """symbol grew into mideast; mideast still ends where it did, so no later
+        slot moved."""
+        self.assertEqual(V5["mideast"][0] + V5["mideast"][1],
+                         self.slots["mideast"]["offset"] + self.slots["mideast"]["size"])
+        self.assertEqual(self.slots["symbol"]["offset"] + self.slots["symbol"]["size"],
+                         self.slots["mideast"]["offset"])
+
+    def test_old_bundles_are_refused_by_abi(self):
+        self.assertEqual(fontpack.ABI_VERSION, 4)
+        h = (fontpack.Path(POLY) / "base" / "fontpack.h").read_text()
+        self.assertIn("#define FONTPACK_ABI_VERSION 4u", h)
 
     def test_emojidict_sits_in_emoji_reserve(self):
         e, d = self.slots["emoji"], self.slots["emojidict"]

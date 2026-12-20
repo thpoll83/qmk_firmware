@@ -67,7 +67,7 @@ bool emjdict_load_at(const uint8_t *base, uint32_t cap, uint16_t *out_ver) {
     fontpack_header_t h;
     memcpy(&h, base, sizeof(h));
     if (memcmp(h.magic, "PlyF", 4) != 0) return false;   // erased / not a bundle
-    if (h.abi_version != FONTPACK_ABI_VERSION) return false;
+    if (h.abi_version != EMOJI_DICT_ABI_VERSION) return false;
     if (cap && h.total_size > cap) return false;
     if (h.font_count != 0) return false;
 

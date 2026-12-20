@@ -59,10 +59,19 @@ flashes all stale bundles, `flash <id>` force-flashes one).
     loader rejects a bundle whose `load_addr` is not the address it is read from.
     A 64-bit host build (unit tests, fuzzer) still builds `GFXfont` copies, because
     its pointers are 8 bytes. The PlyI icon library and the emoji dictionary share
-    the header and the ABI number but keep offsets (`load_addr` 0).
+    the header but keep offsets (`load_addr` 0).
     ⚠️ An ABI 2 bundle on an ABI 3 keyboard loads as absent (resident fonts only)
     until a host with ABI 3 bundles re-flashes it; an ABI 3 host skips the flash
     to an ABI 2 keyboard. Release the host first.
+  - **ABI 4: 32-bit glyph bitmap offsets.** `GFXglyph.bitmapOffset` is `uint32_t`,
+    so a glyph record is 12 bytes (was 8) and one font may hold more than 64 KB of
+    bitmaps (the flags font reached 60 KB). Every bundle and the PlyI icon library
+    grow by 4 bytes per glyph. The emoji dictionary has no glyph records and keeps
+    its own number, `EMOJI_DICT_ABI_VERSION` 3. Layout v6 came with it: `symbol`
+    grew 96 -> 112 KB (98,892 B at ABI 4), `mideast` shrank 96 -> 80 KB and still
+    ends where it did, so no later slot moved. The same rule as ABI 3 applies:
+    release the host first; an ABI 3 keyboard keeps its bundles until its firmware
+    is updated.
   - **Auto on connect:** the firmware reports every bundle's `content_version` in the
     `GET_ID` v6 block; the host (`fontpack_bundle.py` + `PolyCore._fontpack_autocheck_job`)
     flashes only the bundles the device is missing/behind on, each to its slot. The

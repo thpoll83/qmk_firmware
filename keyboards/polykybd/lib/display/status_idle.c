@@ -172,7 +172,7 @@ extern const GFXfont NotoSans_Regular_Base_14pt7b;
 typedef struct {
     int16_t  x;          // first field column of the ink
     int16_t  pen0, pen1; // pen before / after: the underscore spans this advance
-    uint16_t bo;         // bitmap offset (0 with w == 0: a space)
+    uint32_t bo;         // bitmap offset (0 with w == 0: a space)
     uint8_t  w, h;       // ink size
     uint8_t  top;        // first row of the ink below the tallest letter's top
 } si_slot_t;
@@ -192,7 +192,7 @@ static const char    *s_poem;       // the poem this cycle (si_poem_select())
 // One poem glyph in view this frame, in field columns before the scroll is applied.
 typedef struct {
     int16_t  x;
-    uint16_t bo;
+    uint32_t bo;
     uint8_t  w, h, top;
 } si_pglyph_t;
 static si_pglyph_t s_pvis[SI_POEM_VIS_MAX];
@@ -258,7 +258,7 @@ static void si_layout(void) {
 }
 
 // Column `gx` of a glyph as a 64-bit column, bit 0 = the glyph's top row.
-static uint64_t si_glyph_col(const uint8_t *bitmap, uint16_t bo, uint8_t h, uint8_t gx) {
+static uint64_t si_glyph_col(const uint8_t *bitmap, uint32_t bo, uint8_t h, uint8_t gx) {
     const uint8_t  cb = glyph_col_bytes(h);
     const uint8_t *p  = bitmap + bo + (uint16_t)gx * cb;
     uint64_t v = 0;

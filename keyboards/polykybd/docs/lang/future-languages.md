@@ -16,6 +16,32 @@ Adding a language therefore = three things:
 
 ---
 
+## 2026-12 tier 4 batch: Africa and the Pacific — IMPLEMENTED
+
+`NUM_LANG` 203 → 223, language set 2 (`lang/lang_sets.json`). Generator:
+`lang/scripts/_gen_tier4_cols.py`.
+
+| Locale | Kind | Source |
+|---|---|---|
+| ak-GH | US + diff | xkb `gh(akan)`: ɛ on Q, ɔ on X; Shift+4 is ₵ |
+| ee-GH | US + diff | xkb `gh(ewe)`: ɛ ɔ ʋ ɖ ƒ ŋ on base keys, AltGr+G is ɣ |
+| ff-GH | US + diff | xkb `gh(fula)`: ƴ ǧ ɗ ı ǝ ɲ ñ ç ş ü on base keys |
+| ki-KE | US + diff | xkb `ke(kik)`: ĩ on Q, ũ on X |
+| tn-BW | US + diff | Windows Setswana (`lang/layouts/tn-windows.xml`): US-International AltGr |
+| bm-ML | br-FR + AltGr | xkb `ml`: French AZERTY + ž ɛ š ɔ ŋ “ ” ɲ on AltGr. Windows ships only N'Ko for Bambara |
+| kb-DZ | br-FR + AltGr, pseudo-code `kb` | xkb `dz(la)`: French AZERTY + ẓ ṛ ṭ ɛ ṣ ḍ ǧ ḥ č ɣ on AltGr |
+| om-ET ny-MW sn-ZW rn-BI st-LS lg-UG mh-MH | fold | sw-KE (plain US) |
+| mg-MG ln-CD | fold | br-FR (French AZERTY) |
+| tp-PG, bi-VU, ch-GU | fold, `tp` is a pseudo-code | en-PG, en-VU, en-GU |
+| rr-CK | fold, pseudo-code `rr` | mi-NZ (AltGr macron vowels) |
+
+- Kabyle (kab), Tok Pisin (tpi) and Cook Islands Māori (rar) have no ISO 639-1 code:
+  `kb`, `tp` and `rr` are appended to `PRIVATE_LANGS` in `lang/iso_lang_country.py`
+  (host and rig copies too).
+- Fonts: ɔ ɖ ɛ ɣ (U+0254 U+0256 U+025B U+0263) are added to the resident `_Schwa_`
+  Latin font. Every other new letter was already in a font.
+- Flags: 8 new countries (ML BW MW ZW BI LS MH CK); the `flags` bundle is v8.
+
 ## 2026-12 tier 3b batch and four Latin layouts — IMPLEMENTED
 
 `NUM_LANG` 191 → 203. Generator: `lang/scripts/_gen_tier3b_cols.py`.
@@ -175,16 +201,16 @@ new flags: AL MD TM SO RW).
     instead of `<` `>`, nothing on `KC_NONUS_HASH`, and lowercase å in `VAR_CAPS`.
   - fr-FR: `U_WITH_GRAVE` (Ù) on the base of the ù key.
 
-### Room left for languages (measured 2026-12-16, after the tier 3b batch)
+### Room left for languages (measured 2026-12-20, after the tier 4 batch)
 
 | Limit | Used | Max | Left |
 |---|---|---|---|
-| Language keycodes: the tail after `KC_IME` (0x7FA8) must end at or below 0x7FFF | 43 (KCL_JAUS..KCL_SEFI) | 87 | 44 languages (247 in total) |
-| Language numbers: `NUM_LANG + ULANG_SLOTS <= 255` | 203 + 3 | 255 | 49 |
+| Language keycodes: the tail after `KC_IME` (0x7FA8) must end at or below 0x7FFF | 63 (KCL_JAUS..KCL_RRCK) | 87 | 24 languages (247 in total) |
+| Language numbers: `NUM_LANG + ULANG_SLOTS <= 255` | 223 + 3 | 255 | 29 |
 | Fonts: resident + pack, `FONTPACK_MAX_FONTS` | 24 + 195 | 255 | 36 (`dev/tools/tests/fontpack_capacity_test.py`) |
-| Firmware image (split72, text + data) | 646 KB | 2 MB partition | about 1.4 MB; one Latin column costs about 1 KB, one Indic column about 1.5 KB |
-| Flags font: the glyph bitmap offset is 16 bits | last flag starts at 57,456 B | 65,535 B | 20 new flags (399 B each) |
-| `flags` bundle slot | 59,068 B | 131,072 B | about 180 new flags, but only with a second flags font or a wider offset |
+| Firmware image (split72, text + data) | 672 KB | 2 MB partition | about 1.3 MB; one Latin column costs about 1 KB, one Indic column about 1.5 KB |
+| Flags font: the glyph bitmap offset is 16 bits | last flag starts at 60,648 B | 65,535 B | 12 new flags (399 B each) |
+| `flags` bundle slot | 62,324 B | 131,072 B | about 180 new flags, but only with a second flags font or a wider offset |
 | `asia` bundle slot (Indic and Southeast Asian fonts, layout v5) | 166,196 B | 262,144 B | 94 KB |
 | `mideast` bundle slot | 48,008 B | 98,304 B | 49 KB |
 

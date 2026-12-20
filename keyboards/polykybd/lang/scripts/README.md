@@ -42,6 +42,11 @@ Developers run these by hand, mostly while adding languages (the
   the Gujarati and Gurmukhi blocks, drops codepoints the target block does not have,
   and applies the Punjabi CLDR Windows overrides. Imports `_gen_tier1_cols.py` for
   the sheet helpers; writes `/tmp/indic_cols.json` and `/tmp/indic_named.json`.
+- `_gen_tier4_cols.py`: the 2026-12 "tier 4" batch, 20 African and Pacific layouts
+  (ak-GH, ee-GH, ff-GH, ki-KE, tn-BW, bm-ML, kb-DZ and 13 folds). xkb is the source
+  where Windows has no layout; Tswana reads `lang/layouts/tn-windows.xml`. Imports
+  `_gen_tier1_cols.py` for the sheet helpers; writes `/tmp/tier4_cols.json` and
+  `/tmp/tier4_named.json`.
 - `gen_altgr_levels.py`: writes `lang/altgr_levels.yaml`, what AltGr and Shift+AltGr
   type on each key per OS, for every key with a Shift+AltGr character, and how often
   everyday writing needs those characters (`usage`, from the hand-written

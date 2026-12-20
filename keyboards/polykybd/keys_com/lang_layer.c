@@ -24,7 +24,7 @@
 // enum (= GET_LANG_LIST) order — matching the host's stable sort.
 
 static const uint8_t REGION_OFFSET[NUM_LANG_REGIONS + 1] = {
-    0, 30, 85, 106, 140, 189, 203,
+    0, 30, 85, 106, 155, 204, 223,
 };
 
 static const uint8_t REGION_LANGS[NUM_LANG] = {
@@ -47,12 +47,15 @@ static const uint8_t REGION_LANGS[NUM_LANG] = {
     //                              ar-YE
     104,  52,  54, 113,  51,  20, 186,  73,  74,  35, 106, 109, 107, 110, 111, 112,
       9, 105,   6, 168, 108,
-    // Africa (34): pt-AO fr-CD fr-CI fr-CM ar-DZ ar-EG ti-ER am-ET ti-ET en-GH nq-GN sw-KE
-    //              ar-LY ar-MA zg-MA fr-MG pt-MZ yo-NG en-NG ha-NG ig-NG rw-RW ar-SD fr-SN
-    //              wo-SN so-SO ar-TN sw-TZ en-UG en-ZA af-ZA zu-ZA xh-ZA en-ZM
-    127, 118, 119, 120, 114,  67, 181,  69, 182, 123, 198,  68, 117,  72, 197, 122,
-    128,  70,  71, 169, 170, 175, 115, 121, 174, 173, 116, 126, 124,  65,  66, 171,
-    172, 125,
+    // Africa (49): pt-AO rn-BI tn-BW fr-CD ln-CD fr-CI fr-CM ar-DZ kb-DZ ar-EG ti-ER am-ET
+    //              ti-ET om-ET en-GH ak-GH ee-GH ff-GH nq-GN sw-KE ki-KE st-LS ar-LY ar-MA
+    //              zg-MA fr-MG mg-MG bm-ML ny-MW pt-MZ yo-NG en-NG ha-NG ig-NG rw-RW ar-SD
+    //              fr-SN wo-SN so-SO ar-TN sw-TZ en-UG lg-UG en-ZA af-ZA zu-ZA xh-ZA en-ZM
+    //              sn-ZW
+    127, 214, 207, 118, 217, 119, 120, 114, 209,  67, 181,  69, 182, 210, 123, 203,
+    204, 205, 198,  68, 206, 215, 117,  72, 197, 122, 211, 208, 212, 128,  70,  71,
+    169, 170, 175, 115, 121, 174, 173, 116, 126, 124, 216,  65,  66, 171, 172, 125,
+    213,
     // Asia (49): ps-AF bn-BD dz-BT zh-CN ug-CN bo-CN zh-HK id-ID jv-ID su-ID hi-IN mr-IN bn-IN
     //            te-IN ta-IN en-IN gu-IN pa-IN as-IN ks-IN kn-IN ml-IN or-IN ja-JP ja-US ky-KG
     //            km-KH ko-KR kk-KZ lo-LA en-LK si-LK my-MM mn-MN dv-MV ms-MY ne-NP tl-PH en-PH
@@ -61,9 +64,10 @@ static const uint8_t REGION_LANGS[NUM_LANG] = {
     178, 179, 180, 185, 187, 188, 189,   8, 160, 135, 191,   7,  14, 192, 134, 190,
     193,  39, 196,  75,  38,  63, 132,  40, 131, 183, 133,  46, 136, 165,  50,  76,
      56,
-    // Oceania (14): en-AU fj-FJ en-FM en-GU fr-NC en-NZ mi-NZ ty-PF en-PG en-SB to-TO hw-US
-    //               en-VU sm-WS
-     58,  62, 140, 137, 141,  59,  60,  80,  79, 138, 142,  64, 139,  61,
+    // Oceania (19): en-AU rr-CK fj-FJ en-FM en-GU ch-GU mh-MH fr-NC en-NZ mi-NZ ty-PF en-PG
+    //               tp-PG en-SB to-TO hw-US en-VU bi-VU sm-WS
+     58, 222,  62, 140, 137, 220, 221, 141,  59,  60,  80,  79, 218, 138, 142,  64,
+    139, 219,  61,
 };
 
 static const uint32_t *const REGION_LABELS[NUM_LANG_REGIONS] = {

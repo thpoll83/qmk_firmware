@@ -200,4 +200,14 @@ TEST(UserLangRebase, ANumberWithNoLanguageIsRefused) {
     EXPECT_EQ(ulang_rebase(205, 223, 203), 0xFF);
 }
 
+TEST(UserLangCheck, ChangesWithTheLanguageAndEachRecent) {
+    uint8_t mru[12] = {0};
+    const uint8_t base = ulang_lang_check(203, mru, 12);
+    EXPECT_NE(ulang_lang_check(204, mru, 12), base);   // an older firmware saved another language
+    mru[11] = 1;
+    EXPECT_NE(ulang_lang_check(203, mru, 12), base);   // ...or changed a recent
+    mru[11] = 0;
+    EXPECT_EQ(ulang_lang_check(203, mru, 12), base);
+}
+
 }  // namespace

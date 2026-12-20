@@ -544,8 +544,12 @@ typedef struct _poly_eeconf_t {
     uint8_t  lang_num;
     // ⚠️ TAIL4_FMT_OK when lang_num was written by a build that knows it. Offset 170
     // was the HIGH byte of an old keycode (at most 0x7F), so the marker cannot read
-    // as 0xE6 by accident. stamp_lang_num() writes both bytes.
+    // as 0xE6 by accident. stamp_lang_num() writes it with lang_num and lang_check.
     uint8_t  tail4_fmt;
+    // ulang_lang_check(lang, mru_lang) as last written by a build that knows lang_num.
+    // A mismatch means an older firmware or an interrupted write changed lang or
+    // mru_lang after the stamp, so lang_num does not describe them any more.
+    uint8_t  lang_check;
 } poly_eeconf_t;
 
 #define EMJ_SEARCH_MODE_ON  0x01   // poly_eeconf_t.emj_search_mode: search mode chosen
@@ -569,8 +573,9 @@ _Static_assert(offsetof(poly_eeconf_t, tail3_fmt) == 168, "tail3_fmt must stay a
 _Static_assert(offsetof(poly_eeconf_t, tail3_fmt) == offsetof(poly_eeconf_t, turn_off) + 1,
                "stamp_tail3_fmt() writes turn_off..tail3_fmt as one 2-byte block");
 _Static_assert(offsetof(poly_eeconf_t, tail4_fmt) == 170, "tail4_fmt must stay at user offset 170 (an even, high-byte offset of the old keymap)");
-_Static_assert(offsetof(poly_eeconf_t, tail4_fmt) == offsetof(poly_eeconf_t, lang_num) + 1,
-               "stamp_lang_num() writes lang_num..tail4_fmt as one 2-byte block");
+_Static_assert(offsetof(poly_eeconf_t, tail4_fmt) == offsetof(poly_eeconf_t, lang_num) + 1 &&
+               offsetof(poly_eeconf_t, lang_check) == offsetof(poly_eeconf_t, lang_num) + 2,
+               "stamp_lang_num() writes lang_num..lang_check as one 3-byte block");
 _Static_assert(offsetof(poly_eeconf_t, tail2_fmt) == 164, "tail2_fmt must stay at user offset 164 (an even, high-byte offset of the old keymap)");
 _Static_assert(offsetof(poly_eeconf_t, tail2_fmt) == offsetof(poly_eeconf_t, auto_shift) + 1,
                "stamp_tail2_fmt() writes auto_shift..tail2_fmt as one 2-byte block");
@@ -686,6 +691,7 @@ void stamp_tail2_fmt(void);
 // Zeroes turn_off and writes TAIL3_FMT_OK.
 void stamp_tail3_fmt(void);
 void stamp_lang_num(uint8_t lang, const uint8_t mru_lang[MRU_CAP], uint8_t num_lang);
+void stamp_lang_check(void);
 void stamp_keymap_mig(uint8_t marker);
 void save_user_eeconf(void);
 

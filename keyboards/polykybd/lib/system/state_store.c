@@ -16,12 +16,15 @@
 
 #include <stddef.h>
 #include "eeconfig.h"
+#include "base/user_lang_store.h"   // ulang_lang_check()
+#include "keys_com/mru.h"           // mru_lang_pack()
 
 // Writes only lang+brightness+idle_style+unused (4 bytes) to EEPROM.
 void save_user_settings(void) {
     const poly_eeconf_t ee = { .lang = poly_persisted_lang(), .brightness = (uint8_t)(~get_user_brightness()),
                                .idle_style = get_idle_style(), .auto_brightness = pack_auto_brightness() };
     eeconfig_update_user_datablock(&ee, 0, offsetof(poly_eeconf_t, latin_ex));
+    stamp_lang_check();   // ee.lang was just written
     // Stamp the idle-style format marker AFTER the block it describes, same rule as
     // the latin sentinels below: an interrupted write must never leave the byte
     // claiming a choice that was not stored. From here on load_user_eeconf() takes
@@ -127,14 +130,24 @@ void stamp_tail3_fmt(void) {
 
 // Written straight through at boot, after post_init_load_settings() moved a stored
 // user slot to this build's language numbers (state.h, lang_num): the language, the
-// recents (packed lang+1, 0 = empty) and then lang_num with its marker. After an
-// interrupted write the old base is still stored and the move runs again at the
-// next boot; ulang_rebase() keeps a number that is already moved, so that is safe.
+// recents (packed lang+1, 0 = empty), then lang_num, its marker and lang_check. After
+// an interrupted write lang_check does not match, the next boot reads the data as
+// unmarked (LANG_NUM_UNMARKED, user_lang.h) and moves it again; ulang_rebase() keeps
+// a number already in the new slot range, so the moved slots stay.
 void stamp_lang_num(uint8_t lang, const uint8_t mru_lang[MRU_CAP], uint8_t num_lang) {
     eeconfig_update_user_datablock(&lang, offsetof(poly_eeconf_t, lang), sizeof(lang));
     eeconfig_update_user_datablock(mru_lang, offsetof(poly_eeconf_t, mru_lang), MRU_CAP);
-    const uint8_t tail[2] = {num_lang, TAIL4_FMT_OK};
+    const uint8_t tail[3] = {num_lang, TAIL4_FMT_OK, ulang_lang_check(lang, mru_lang, MRU_CAP)};
     eeconfig_update_user_datablock(tail, offsetof(poly_eeconf_t, lang_num), sizeof(tail));
+}
+
+// The lang_check byte for the language and recents as they are stored now, written
+// after each write of either (state.h, lang_check).
+void stamp_lang_check(void) {
+    uint8_t mru[MRU_CAP];
+    mru_lang_pack(mru);
+    const uint8_t check = ulang_lang_check(poly_persisted_lang(), mru, MRU_CAP);
+    eeconfig_update_user_datablock(&check, offsetof(poly_eeconf_t, lang_check), sizeof(check));
 }
 
 // Written straight through at boot, after the keymap migration it records
@@ -164,6 +177,7 @@ void save_user_mru_if_dirty(void) {
     mru_lang_pack(lang_packed);
     eeconfig_update_user_datablock(lang_packed, offsetof(poly_eeconf_t, mru_lang),
                                    MRU_CAP * sizeof(uint8_t));
+    stamp_lang_check();   // mru_lang was just written
     mru_clear_dirty();
 }
 

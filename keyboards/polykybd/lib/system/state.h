@@ -548,7 +548,14 @@ typedef struct _poly_eeconf_t {
     uint8_t  tail4_fmt;
     // ulang_lang_check(lang, mru_lang) as last written by a build that knows lang_num.
     // A mismatch means an older firmware or an interrupted write changed lang or
-    // mru_lang after the stamp, so lang_num does not describe them any more.
+    // mru_lang after the stamp, so lang_num does not describe them any more, and the
+    // boot reads them as written by a 203-language build (LANG_NUM_UNMARKED).
+    // ⚠️ Known limits: lang (offset 0), mru_lang and this check are separate writes,
+    // so a power cut between two of them can still misread a number at the next boot.
+    // After an interrupted save, a selected built-in 203..205 (Akan, Ewe, Fula) can
+    // read as a user slot. After an interrupted downgrade move, one recents entry can
+    // point at another slot. The slots themselves are never changed; selecting the
+    // language again fixes it.
     uint8_t  lang_check[2];   // little-endian
 } poly_eeconf_t;
 

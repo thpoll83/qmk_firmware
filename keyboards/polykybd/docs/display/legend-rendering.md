@@ -765,6 +765,30 @@ like the glyph script:
 
 ---
 
+## Dead-key accents (`dev/tools/accent_glyphs.py`, `DK_*`)
+
+A key whose base legend is only an accent (`´ ` ¨ ^ ~ ° ˇ ˘ ˝ ˛ ¸ ˙ ¯`, the dead keys)
+draws one of 13 resident `IconsFont` glyphs, U+10004E..U+10005A, named `DK_ACUTE` and so
+on in `lang/named_glyphs.h`. In the 27 px latin face these accents are 3 to 5 px tall.
+
+- `dev/tools/accent_glyphs.py` rasterizes them from Noto Sans
+  (`fonts/noto-sans/NotoSans-Regular.ttf`, downloaded by `fonts/dl-fonts.sh`) at weight
+  300. Each accent gets the smallest em at which the longer side of its ink is 14 px.
+  The dot above is capped at a 60 px em. Each glyph is centred in rows 0 to 23 above the
+  baseline, ink from x offset 0, xAdvance = width + 2.
+- The block is appended after the last hand-drawn `IconsFont` glyph, so only the font's
+  `last` moves and no font-pack index shifts. `--check` reports a stale header.
+- ⚠️ The bitmaps depend on the FreeType version Pillow links. Another version can move a
+  pixel, so `--check` is not run in CI. Regenerate with the same environment, and look at
+  `--sheet` output before committing a change.
+- Which cells use them: `lang/scripts/dead_key_cells.py` (base and Caps cells of keys
+  that are dead keys in xkb). Shift and AltGr cells keep the 27 px accents, because they
+  are also small previews.
+- The glyph-size setting (cmd 34) does not change them: `glyph_size_remap()` only
+  relocates latin codepoints.
+
+---
+
 ## Brightness keys — one icon family (`keycode_helper.c`, `fonts/gfx_icons.h`)
 
 The eight brightness keycodes now draw **one resident IconsFont glyph each**, all

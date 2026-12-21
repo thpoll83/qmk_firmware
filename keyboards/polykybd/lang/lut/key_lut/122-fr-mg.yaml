@@ -20,7 +20,7 @@ cells:
   KC_0: [U"\f\f" A_WITH_GRAVE_SMALL, ZERO, null, '@']
   KC_MINUS: [), DEGREE, null, ']']
   KC_EQUAL: [EQUALS, +, null, '}']
-  KC_LBRC: [^, DIAERESIS, null, null]
+  KC_LBRC: [DK_CIRCUMFLEX, DIAERESIS, null, null]
   KC_RBRC: [$, U"\f\f\f" POUND_SIGN, null, CURRENCY_SIGN]
   KC_BACKSLASH: ['*', U"\f\f\f" MICRO_SIGN, null, null]
   KC_SEMICOLON: [m, M, null, null]

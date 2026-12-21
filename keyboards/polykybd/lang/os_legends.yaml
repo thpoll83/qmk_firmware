@@ -105,8 +105,8 @@ ug-CN:
     KC_MINUS: {shift: "—"}
     KC_LBRC: {shift: ""}
     KC_RBRC: {shift: ""}
-    KC_COMMA: {shift: "›"}
-    KC_DOT: {shift: "‹"}
+    KC_COMMA: {shift: "‹"}
+    KC_DOT: {shift: "›"}
 
 kn-IN:
   linux:
@@ -395,13 +395,13 @@ dv-MV:
     # The host selects xkb mv. Every key whose legends differ from the Windows
     # column is listed with all four legends; lang/scripts/_gen_tier3b_cols.py writes
     # this block (linux). xkeyboard-config 2.41.
-    KC_9: {base: "9", shift: "(", caps: "9", altgr: ""}
-    KC_0: {base: "0", shift: ")", caps: "0", altgr: ""}
-    KC_LBRC: {base: "[", shift: "{", caps: "[", altgr: ""}
-    KC_RBRC: {base: "]", shift: "}", caps: "]", altgr: ""}
+    KC_9: {base: "9", shift: ")", caps: "9", altgr: ""}
+    KC_0: {base: "0", shift: "(", caps: "0", altgr: ""}
+    KC_LBRC: {base: "]", shift: "}", caps: "]", altgr: ""}
+    KC_RBRC: {base: "[", shift: "{", caps: "[", altgr: ""}
     KC_SEMICOLON: {base: ";", shift: ":", caps: ";", altgr: ""}
-    KC_COMMA: {base: "ARABIC_COMMA", shift: "<", caps: "ARABIC_COMMA", altgr: ""}
-    KC_DOT: {base: ".", shift: ">", caps: ".", altgr: ""}
+    KC_COMMA: {base: "ARABIC_COMMA", shift: ">", caps: "ARABIC_COMMA", altgr: ""}
+    KC_DOT: {base: ".", shift: "<", caps: ".", altgr: ""}
     KC_NONUS_BACKSLASH: {base: "|", shift: "BROKEN_BAR", caps: "|", altgr: ""}
 
 gd-GB:
@@ -473,3 +473,343 @@ uk-UA:
     # Windows Ukrainian types ё Ё on the key left of 1 (the column follows it); xkb ua types
     # ' and ʼ (U+02BC). No font has U+02BC, so the Shift legend is the same-looking ’.
     KC_GRAVE: {base: "'", shift: "PUNCT_2019", caps: "'"}
+
+ar-EG:
+  linux:
+    # Same as ar-SA: Windows Arabic (101) in the column, xkb ara AltGr legends on Linux.
+    KC_1: {altgr: "ARABIC_INDIC_1"}
+    KC_2: {altgr: "ARABIC_INDIC_2"}
+    KC_3: {altgr: "ARABIC_INDIC_3"}
+    KC_4: {altgr: "ARABIC_INDIC_4"}
+    KC_5: {altgr: "ARABIC_INDIC_5"}
+    KC_6: {altgr: "ARABIC_INDIC_6"}
+    KC_7: {altgr: "ARABIC_INDIC_7"}
+    KC_8: {altgr: "ARABIC_INDIC_8"}
+    KC_9: {altgr: "ARABIC_INDIC_9"}
+    KC_0: {altgr: "ARABIC_INDIC_0"}
+    KC_LBRC: {altgr: "ARABIC_TCHEH"}
+    KC_SEMICOLON: {altgr: "ARABIC_GAF"}
+    KC_DOT: {altgr: "ARABIC_JEH"}
+    KC_T: {altgr: "ARABIC_VEH"}
+    KC_F: {altgr: "ARABIC_PEH"}
+    KC_H: {altgr: "ARABIC_0671"}
+
+ar-MA:
+  linux:
+    # Same as ar-SA: Windows Arabic (101) in the column, xkb ara AltGr legends on Linux.
+    KC_1: {altgr: "ARABIC_INDIC_1"}
+    KC_2: {altgr: "ARABIC_INDIC_2"}
+    KC_3: {altgr: "ARABIC_INDIC_3"}
+    KC_4: {altgr: "ARABIC_INDIC_4"}
+    KC_5: {altgr: "ARABIC_INDIC_5"}
+    KC_6: {altgr: "ARABIC_INDIC_6"}
+    KC_7: {altgr: "ARABIC_INDIC_7"}
+    KC_8: {altgr: "ARABIC_INDIC_8"}
+    KC_9: {altgr: "ARABIC_INDIC_9"}
+    KC_0: {altgr: "ARABIC_INDIC_0"}
+    KC_LBRC: {altgr: "ARABIC_TCHEH"}
+    KC_SEMICOLON: {altgr: "ARABIC_GAF"}
+    KC_DOT: {altgr: "ARABIC_JEH"}
+    KC_T: {altgr: "ARABIC_VEH"}
+    KC_F: {altgr: "ARABIC_PEH"}
+    KC_H: {altgr: "ARABIC_0671"}
+
+ar-IQ:
+  linux:
+    # Same as ar-SA: Windows Arabic (101) in the column, xkb ara AltGr legends on Linux.
+    KC_1: {altgr: "ARABIC_INDIC_1"}
+    KC_2: {altgr: "ARABIC_INDIC_2"}
+    KC_3: {altgr: "ARABIC_INDIC_3"}
+    KC_4: {altgr: "ARABIC_INDIC_4"}
+    KC_5: {altgr: "ARABIC_INDIC_5"}
+    KC_6: {altgr: "ARABIC_INDIC_6"}
+    KC_7: {altgr: "ARABIC_INDIC_7"}
+    KC_8: {altgr: "ARABIC_INDIC_8"}
+    KC_9: {altgr: "ARABIC_INDIC_9"}
+    KC_0: {altgr: "ARABIC_INDIC_0"}
+    KC_LBRC: {altgr: "ARABIC_TCHEH"}
+    KC_SEMICOLON: {altgr: "ARABIC_GAF"}
+    KC_DOT: {altgr: "ARABIC_JEH"}
+    KC_T: {altgr: "ARABIC_VEH"}
+    KC_F: {altgr: "ARABIC_PEH"}
+    KC_H: {altgr: "ARABIC_0671"}
+
+ar-AE:
+  linux:
+    # Same as ar-SA: Windows Arabic (101) in the column, xkb ara AltGr legends on Linux.
+    KC_1: {altgr: "ARABIC_INDIC_1"}
+    KC_2: {altgr: "ARABIC_INDIC_2"}
+    KC_3: {altgr: "ARABIC_INDIC_3"}
+    KC_4: {altgr: "ARABIC_INDIC_4"}
+    KC_5: {altgr: "ARABIC_INDIC_5"}
+    KC_6: {altgr: "ARABIC_INDIC_6"}
+    KC_7: {altgr: "ARABIC_INDIC_7"}
+    KC_8: {altgr: "ARABIC_INDIC_8"}
+    KC_9: {altgr: "ARABIC_INDIC_9"}
+    KC_0: {altgr: "ARABIC_INDIC_0"}
+    KC_LBRC: {altgr: "ARABIC_TCHEH"}
+    KC_SEMICOLON: {altgr: "ARABIC_GAF"}
+    KC_DOT: {altgr: "ARABIC_JEH"}
+    KC_T: {altgr: "ARABIC_VEH"}
+    KC_F: {altgr: "ARABIC_PEH"}
+    KC_H: {altgr: "ARABIC_0671"}
+
+ar-SY:
+  linux:
+    # Same as ar-SA: Windows Arabic (101) in the column, xkb ara AltGr legends on Linux.
+    KC_1: {altgr: "ARABIC_INDIC_1"}
+    KC_2: {altgr: "ARABIC_INDIC_2"}
+    KC_3: {altgr: "ARABIC_INDIC_3"}
+    KC_4: {altgr: "ARABIC_INDIC_4"}
+    KC_5: {altgr: "ARABIC_INDIC_5"}
+    KC_6: {altgr: "ARABIC_INDIC_6"}
+    KC_7: {altgr: "ARABIC_INDIC_7"}
+    KC_8: {altgr: "ARABIC_INDIC_8"}
+    KC_9: {altgr: "ARABIC_INDIC_9"}
+    KC_0: {altgr: "ARABIC_INDIC_0"}
+    KC_LBRC: {altgr: "ARABIC_TCHEH"}
+    KC_SEMICOLON: {altgr: "ARABIC_GAF"}
+    KC_DOT: {altgr: "ARABIC_JEH"}
+    KC_T: {altgr: "ARABIC_VEH"}
+    KC_F: {altgr: "ARABIC_PEH"}
+    KC_H: {altgr: "ARABIC_0671"}
+
+ar-JO:
+  linux:
+    # Same as ar-SA: Windows Arabic (101) in the column, xkb ara AltGr legends on Linux.
+    KC_1: {altgr: "ARABIC_INDIC_1"}
+    KC_2: {altgr: "ARABIC_INDIC_2"}
+    KC_3: {altgr: "ARABIC_INDIC_3"}
+    KC_4: {altgr: "ARABIC_INDIC_4"}
+    KC_5: {altgr: "ARABIC_INDIC_5"}
+    KC_6: {altgr: "ARABIC_INDIC_6"}
+    KC_7: {altgr: "ARABIC_INDIC_7"}
+    KC_8: {altgr: "ARABIC_INDIC_8"}
+    KC_9: {altgr: "ARABIC_INDIC_9"}
+    KC_0: {altgr: "ARABIC_INDIC_0"}
+    KC_LBRC: {altgr: "ARABIC_TCHEH"}
+    KC_SEMICOLON: {altgr: "ARABIC_GAF"}
+    KC_DOT: {altgr: "ARABIC_JEH"}
+    KC_T: {altgr: "ARABIC_VEH"}
+    KC_F: {altgr: "ARABIC_PEH"}
+    KC_H: {altgr: "ARABIC_0671"}
+
+ar-LB:
+  linux:
+    # Same as ar-SA: Windows Arabic (101) in the column, xkb ara AltGr legends on Linux.
+    KC_1: {altgr: "ARABIC_INDIC_1"}
+    KC_2: {altgr: "ARABIC_INDIC_2"}
+    KC_3: {altgr: "ARABIC_INDIC_3"}
+    KC_4: {altgr: "ARABIC_INDIC_4"}
+    KC_5: {altgr: "ARABIC_INDIC_5"}
+    KC_6: {altgr: "ARABIC_INDIC_6"}
+    KC_7: {altgr: "ARABIC_INDIC_7"}
+    KC_8: {altgr: "ARABIC_INDIC_8"}
+    KC_9: {altgr: "ARABIC_INDIC_9"}
+    KC_0: {altgr: "ARABIC_INDIC_0"}
+    KC_LBRC: {altgr: "ARABIC_TCHEH"}
+    KC_SEMICOLON: {altgr: "ARABIC_GAF"}
+    KC_DOT: {altgr: "ARABIC_JEH"}
+    KC_T: {altgr: "ARABIC_VEH"}
+    KC_F: {altgr: "ARABIC_PEH"}
+    KC_H: {altgr: "ARABIC_0671"}
+
+ar-YE:
+  linux:
+    # Same as ar-SA: Windows Arabic (101) in the column, xkb ara AltGr legends on Linux.
+    KC_1: {altgr: "ARABIC_INDIC_1"}
+    KC_2: {altgr: "ARABIC_INDIC_2"}
+    KC_3: {altgr: "ARABIC_INDIC_3"}
+    KC_4: {altgr: "ARABIC_INDIC_4"}
+    KC_5: {altgr: "ARABIC_INDIC_5"}
+    KC_6: {altgr: "ARABIC_INDIC_6"}
+    KC_7: {altgr: "ARABIC_INDIC_7"}
+    KC_8: {altgr: "ARABIC_INDIC_8"}
+    KC_9: {altgr: "ARABIC_INDIC_9"}
+    KC_0: {altgr: "ARABIC_INDIC_0"}
+    KC_LBRC: {altgr: "ARABIC_TCHEH"}
+    KC_SEMICOLON: {altgr: "ARABIC_GAF"}
+    KC_DOT: {altgr: "ARABIC_JEH"}
+    KC_T: {altgr: "ARABIC_VEH"}
+    KC_F: {altgr: "ARABIC_PEH"}
+    KC_H: {altgr: "ARABIC_0671"}
+
+ar-KW:
+  linux:
+    # Same as ar-SA: Windows Arabic (101) in the column, xkb ara AltGr legends on Linux.
+    KC_1: {altgr: "ARABIC_INDIC_1"}
+    KC_2: {altgr: "ARABIC_INDIC_2"}
+    KC_3: {altgr: "ARABIC_INDIC_3"}
+    KC_4: {altgr: "ARABIC_INDIC_4"}
+    KC_5: {altgr: "ARABIC_INDIC_5"}
+    KC_6: {altgr: "ARABIC_INDIC_6"}
+    KC_7: {altgr: "ARABIC_INDIC_7"}
+    KC_8: {altgr: "ARABIC_INDIC_8"}
+    KC_9: {altgr: "ARABIC_INDIC_9"}
+    KC_0: {altgr: "ARABIC_INDIC_0"}
+    KC_LBRC: {altgr: "ARABIC_TCHEH"}
+    KC_SEMICOLON: {altgr: "ARABIC_GAF"}
+    KC_DOT: {altgr: "ARABIC_JEH"}
+    KC_T: {altgr: "ARABIC_VEH"}
+    KC_F: {altgr: "ARABIC_PEH"}
+    KC_H: {altgr: "ARABIC_0671"}
+
+ar-OM:
+  linux:
+    # Same as ar-SA: Windows Arabic (101) in the column, xkb ara AltGr legends on Linux.
+    KC_1: {altgr: "ARABIC_INDIC_1"}
+    KC_2: {altgr: "ARABIC_INDIC_2"}
+    KC_3: {altgr: "ARABIC_INDIC_3"}
+    KC_4: {altgr: "ARABIC_INDIC_4"}
+    KC_5: {altgr: "ARABIC_INDIC_5"}
+    KC_6: {altgr: "ARABIC_INDIC_6"}
+    KC_7: {altgr: "ARABIC_INDIC_7"}
+    KC_8: {altgr: "ARABIC_INDIC_8"}
+    KC_9: {altgr: "ARABIC_INDIC_9"}
+    KC_0: {altgr: "ARABIC_INDIC_0"}
+    KC_LBRC: {altgr: "ARABIC_TCHEH"}
+    KC_SEMICOLON: {altgr: "ARABIC_GAF"}
+    KC_DOT: {altgr: "ARABIC_JEH"}
+    KC_T: {altgr: "ARABIC_VEH"}
+    KC_F: {altgr: "ARABIC_PEH"}
+    KC_H: {altgr: "ARABIC_0671"}
+
+ar-PS:
+  linux:
+    # Same as ar-SA: Windows Arabic (101) in the column, xkb ara AltGr legends on Linux.
+    KC_1: {altgr: "ARABIC_INDIC_1"}
+    KC_2: {altgr: "ARABIC_INDIC_2"}
+    KC_3: {altgr: "ARABIC_INDIC_3"}
+    KC_4: {altgr: "ARABIC_INDIC_4"}
+    KC_5: {altgr: "ARABIC_INDIC_5"}
+    KC_6: {altgr: "ARABIC_INDIC_6"}
+    KC_7: {altgr: "ARABIC_INDIC_7"}
+    KC_8: {altgr: "ARABIC_INDIC_8"}
+    KC_9: {altgr: "ARABIC_INDIC_9"}
+    KC_0: {altgr: "ARABIC_INDIC_0"}
+    KC_LBRC: {altgr: "ARABIC_TCHEH"}
+    KC_SEMICOLON: {altgr: "ARABIC_GAF"}
+    KC_DOT: {altgr: "ARABIC_JEH"}
+    KC_T: {altgr: "ARABIC_VEH"}
+    KC_F: {altgr: "ARABIC_PEH"}
+    KC_H: {altgr: "ARABIC_0671"}
+
+ar-QA:
+  linux:
+    # Same as ar-SA: Windows Arabic (101) in the column, xkb ara AltGr legends on Linux.
+    KC_1: {altgr: "ARABIC_INDIC_1"}
+    KC_2: {altgr: "ARABIC_INDIC_2"}
+    KC_3: {altgr: "ARABIC_INDIC_3"}
+    KC_4: {altgr: "ARABIC_INDIC_4"}
+    KC_5: {altgr: "ARABIC_INDIC_5"}
+    KC_6: {altgr: "ARABIC_INDIC_6"}
+    KC_7: {altgr: "ARABIC_INDIC_7"}
+    KC_8: {altgr: "ARABIC_INDIC_8"}
+    KC_9: {altgr: "ARABIC_INDIC_9"}
+    KC_0: {altgr: "ARABIC_INDIC_0"}
+    KC_LBRC: {altgr: "ARABIC_TCHEH"}
+    KC_SEMICOLON: {altgr: "ARABIC_GAF"}
+    KC_DOT: {altgr: "ARABIC_JEH"}
+    KC_T: {altgr: "ARABIC_VEH"}
+    KC_F: {altgr: "ARABIC_PEH"}
+    KC_H: {altgr: "ARABIC_0671"}
+
+ar-BH:
+  linux:
+    # Same as ar-SA: Windows Arabic (101) in the column, xkb ara AltGr legends on Linux.
+    KC_1: {altgr: "ARABIC_INDIC_1"}
+    KC_2: {altgr: "ARABIC_INDIC_2"}
+    KC_3: {altgr: "ARABIC_INDIC_3"}
+    KC_4: {altgr: "ARABIC_INDIC_4"}
+    KC_5: {altgr: "ARABIC_INDIC_5"}
+    KC_6: {altgr: "ARABIC_INDIC_6"}
+    KC_7: {altgr: "ARABIC_INDIC_7"}
+    KC_8: {altgr: "ARABIC_INDIC_8"}
+    KC_9: {altgr: "ARABIC_INDIC_9"}
+    KC_0: {altgr: "ARABIC_INDIC_0"}
+    KC_LBRC: {altgr: "ARABIC_TCHEH"}
+    KC_SEMICOLON: {altgr: "ARABIC_GAF"}
+    KC_DOT: {altgr: "ARABIC_JEH"}
+    KC_T: {altgr: "ARABIC_VEH"}
+    KC_F: {altgr: "ARABIC_PEH"}
+    KC_H: {altgr: "ARABIC_0671"}
+
+ar-DZ:
+  linux:
+    # Same as ar-SA: Windows Arabic (101) in the column, xkb ara AltGr legends on Linux.
+    KC_1: {altgr: "ARABIC_INDIC_1"}
+    KC_2: {altgr: "ARABIC_INDIC_2"}
+    KC_3: {altgr: "ARABIC_INDIC_3"}
+    KC_4: {altgr: "ARABIC_INDIC_4"}
+    KC_5: {altgr: "ARABIC_INDIC_5"}
+    KC_6: {altgr: "ARABIC_INDIC_6"}
+    KC_7: {altgr: "ARABIC_INDIC_7"}
+    KC_8: {altgr: "ARABIC_INDIC_8"}
+    KC_9: {altgr: "ARABIC_INDIC_9"}
+    KC_0: {altgr: "ARABIC_INDIC_0"}
+    KC_LBRC: {altgr: "ARABIC_TCHEH"}
+    KC_SEMICOLON: {altgr: "ARABIC_GAF"}
+    KC_DOT: {altgr: "ARABIC_JEH"}
+    KC_T: {altgr: "ARABIC_VEH"}
+    KC_F: {altgr: "ARABIC_PEH"}
+    KC_H: {altgr: "ARABIC_0671"}
+
+ar-SD:
+  linux:
+    # Same as ar-SA: Windows Arabic (101) in the column, xkb ara AltGr legends on Linux.
+    KC_1: {altgr: "ARABIC_INDIC_1"}
+    KC_2: {altgr: "ARABIC_INDIC_2"}
+    KC_3: {altgr: "ARABIC_INDIC_3"}
+    KC_4: {altgr: "ARABIC_INDIC_4"}
+    KC_5: {altgr: "ARABIC_INDIC_5"}
+    KC_6: {altgr: "ARABIC_INDIC_6"}
+    KC_7: {altgr: "ARABIC_INDIC_7"}
+    KC_8: {altgr: "ARABIC_INDIC_8"}
+    KC_9: {altgr: "ARABIC_INDIC_9"}
+    KC_0: {altgr: "ARABIC_INDIC_0"}
+    KC_LBRC: {altgr: "ARABIC_TCHEH"}
+    KC_SEMICOLON: {altgr: "ARABIC_GAF"}
+    KC_DOT: {altgr: "ARABIC_JEH"}
+    KC_T: {altgr: "ARABIC_VEH"}
+    KC_F: {altgr: "ARABIC_PEH"}
+    KC_H: {altgr: "ARABIC_0671"}
+
+ar-TN:
+  linux:
+    # Same as ar-SA: Windows Arabic (101) in the column, xkb ara AltGr legends on Linux.
+    KC_1: {altgr: "ARABIC_INDIC_1"}
+    KC_2: {altgr: "ARABIC_INDIC_2"}
+    KC_3: {altgr: "ARABIC_INDIC_3"}
+    KC_4: {altgr: "ARABIC_INDIC_4"}
+    KC_5: {altgr: "ARABIC_INDIC_5"}
+    KC_6: {altgr: "ARABIC_INDIC_6"}
+    KC_7: {altgr: "ARABIC_INDIC_7"}
+    KC_8: {altgr: "ARABIC_INDIC_8"}
+    KC_9: {altgr: "ARABIC_INDIC_9"}
+    KC_0: {altgr: "ARABIC_INDIC_0"}
+    KC_LBRC: {altgr: "ARABIC_TCHEH"}
+    KC_SEMICOLON: {altgr: "ARABIC_GAF"}
+    KC_DOT: {altgr: "ARABIC_JEH"}
+    KC_T: {altgr: "ARABIC_VEH"}
+    KC_F: {altgr: "ARABIC_PEH"}
+    KC_H: {altgr: "ARABIC_0671"}
+
+ar-LY:
+  linux:
+    # Same as ar-SA: Windows Arabic (101) in the column, xkb ara AltGr legends on Linux.
+    KC_1: {altgr: "ARABIC_INDIC_1"}
+    KC_2: {altgr: "ARABIC_INDIC_2"}
+    KC_3: {altgr: "ARABIC_INDIC_3"}
+    KC_4: {altgr: "ARABIC_INDIC_4"}
+    KC_5: {altgr: "ARABIC_INDIC_5"}
+    KC_6: {altgr: "ARABIC_INDIC_6"}
+    KC_7: {altgr: "ARABIC_INDIC_7"}
+    KC_8: {altgr: "ARABIC_INDIC_8"}
+    KC_9: {altgr: "ARABIC_INDIC_9"}
+    KC_0: {altgr: "ARABIC_INDIC_0"}
+    KC_LBRC: {altgr: "ARABIC_TCHEH"}
+    KC_SEMICOLON: {altgr: "ARABIC_GAF"}
+    KC_DOT: {altgr: "ARABIC_JEH"}
+    KC_T: {altgr: "ARABIC_VEH"}
+    KC_F: {altgr: "ARABIC_PEH"}
+    KC_H: {altgr: "ARABIC_0671"}

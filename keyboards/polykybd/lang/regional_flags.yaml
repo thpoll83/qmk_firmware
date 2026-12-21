@@ -18,7 +18,7 @@
 #   langs  the languages that show it
 #   block  where the host never shows it: ISO 3166-1 countries, or ISO 3166-2
 #          subdivisions (UA-43 Crimea, UA-40 Sevastopol). Without a known
-#          location the host shows only flags with an empty block list.
+#          location the host shows no regional flag.
 flags:
   - {id: senyera,             bit: 0,  set: 4, langs: [ca-ES]}
   - {id: ikurrina,            bit: 1,  set: 4, langs: [eu-ES]}

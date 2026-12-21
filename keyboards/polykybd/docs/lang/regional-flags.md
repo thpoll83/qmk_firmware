@@ -24,12 +24,13 @@ national flag: no regional flags and no badges.
 
 ## Where the host shows a regional flag
 
-The keyboard draws what the mask says; the host decides the mask. A flag with an empty
-`block:` list is shown everywhere. A flag with a `block:` list is shown only when the
-host knows the location and the location is not on the list. The host takes the
-location from the operating system's region and, if the user allows it, from an IP
-lookup. When any source names a blocked country or subdivision, the flag is not shown.
-Without a known location, only the flags without a block list are shown.
+The keyboard draws what the mask says; the host decides the mask. Without a known
+location the host sends 0: national flags only. With a known location it shows every
+regional flag except those whose `block:` list names a place where the user is. The
+host takes the location from the operating system's region, the time zone and, when
+"Online location lookup" is on, an IP lookup (PolyKybdHost
+`services/location_service.py`, shared with the daylight brightness). When any source
+names a blocked country or subdivision, the flag is not shown.
 
 | Flag | Languages | Not shown in |
 |---|---|---|

@@ -517,6 +517,18 @@
     "gv-IM"
    ],
    "tag_crc32": "0x6c148424"
+  },
+  {
+   "version": 4,
+   "count": 241,
+   "crc32": "0x5943d93f",
+   "add": [
+    "pzPL"
+   ],
+   "tags": [
+    "pol-PL"
+   ],
+   "tag_crc32": "0x726d3c61"
   }
  ]
 }

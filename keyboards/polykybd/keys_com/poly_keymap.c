@@ -1026,6 +1026,7 @@ const uint32_t* to_static_text(uint16_t keycode, led_t state) {
                 U"wa-BE",
                 U"kw-GB",
                 U"gv-IM",
+                U"pz-PL",
                 //[[[end]]]
             };
             return lang_code[keycode - KCL_ENUS];

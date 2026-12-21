@@ -794,6 +794,7 @@ static const char k_lang_codes[] =
     "waBE"
     "kwGB"
     "gvIM"
+    "pzPL"
     //[[[end]]]
     ;
 _Static_assert(sizeof(k_lang_codes) == NUM_LANG * 4u + 1u,
@@ -810,8 +811,8 @@ _ver, _crc = lang_sets.check(languages)
 cog.outl(f"#define LANG_SET_VERSION {_ver}u")
 cog.outl(f"#define LANG_SET_CRC32   0x{_crc:08x}u")
 ]]]*/
-#define LANG_SET_VERSION 3u
-#define LANG_SET_CRC32   0xffe98450u
+#define LANG_SET_VERSION 4u
+#define LANG_SET_CRC32   0x5943d93fu
 //[[[end]]]
 
 // The language tag of each built-in language (protocol v47), 9 bytes each, indexed by
@@ -1071,8 +1072,9 @@ static const char k_lang_tags[] =
     "wa\0\0\0\0\0BE"  // wa-BE
     "kw\0\0\0\0\0GB"  // kw-GB
     "gv\0\0\0\0\0IM"  // gv-IM
+    "pol\0\0\0\0PL"  // pol-PL
     ;
-#define LANG_SET_TAG_CRC32 0x6c148424u
+#define LANG_SET_TAG_CRC32 0x726d3c61u
 //[[[end]]]
 _Static_assert(sizeof(k_lang_tags) == NUM_LANG * LANG_TAG_BYTES + 1u,
                "k_lang_tags must have one 9-byte entry per enum lang value");
@@ -2019,6 +2021,7 @@ static const uint8_t k_lang_pairs[NUM_LANG * 2u] = {
         0xb0, 0x13,  // waBE
         0x59, 0x4c,  // kwGB
         0x36, 0x67,  // gvIM
+        0xcb, 0xb2,  // pzPL
         //[[[end]]]
     };
 
@@ -2046,7 +2049,7 @@ static const char k_iso_lang[] =
         "nyocojomorospapiplpsptqurmrnrorurwsascsdsesgsisk"
         "slsmsnsosqsrssstsusvswtatetgthtitktltntotrtstttw"
         "tyugukuruzvevivowawoxhyiyozazhzuhwnhckzgnqkbtprr"
-        "qaqbqccgdscbszatfusxct"
+        "qaqbqccgdscbszatfusxctpz"
         ;
     static const char k_iso_country[] =
         "ADAEAFAGAIALAMAOAQARASATAUAWAXAZBABBBDBEBFBGBHBI"

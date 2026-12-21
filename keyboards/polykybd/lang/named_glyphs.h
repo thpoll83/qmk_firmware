@@ -65,11 +65,11 @@
 #define SECTION                     	U"\xA7"
 #define DIAERESIS                   	U"\xa8"
 #define GREEK_DIALYTIKA             	U"\xa8"
-#define REGISTERED_SIGN             	U"\xa9"
+#define COPYRIGHT_SIGN              	U"\xa9"
 #define FEM_ORDINAL_IND             	U"\xaa"
 #define DBL_ANGLE_QMARK_L           	U"\xab"
 #define NOT_SIGN                    	U"\xac"
-#define COPYRIGHT_SIGN              	U"\xae"
+#define REGISTERED_SIGN             	U"\xae"
 #define DEGREE                      	U"\xB0"
 #define PLUS_MINUS                  	U"\xb1"
 #define SUPER_SCRIPT_2              	U"\xb2"
@@ -3038,6 +3038,9 @@
 #define CYRILLIC_04D1               	U"\x4D1"
 #define CYRILLIC_04D5               	U"\x4D5"
 #define CYRILLIC_04D4               	U"\x4D4"
+#define LATIN_20BA                  	U"\x20BA"
+#define ARABIC_LAM_ALEF_HAMZA_ABOVE 	U"\xFEF7"
+#define ARABIC_LAM_ALEF_HAMZA_BELOW 	U"\xFEF9"
 //[[[end]]]
 
 // The two layer-key marks, resident in IconsFont beside ICON_LAYER. Defined here

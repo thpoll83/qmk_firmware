@@ -3,7 +3,7 @@
 cells:
   header: [tn-BW, null, null, null]
   KC_A: [a, A, null, LATIN_00E1]
-  KC_C: [c, C, null, REGISTERED_SIGN]
+  KC_C: [c, C, null, COPYRIGHT_SIGN]
   KC_D: [d, D, null, LATIN_00F0]
   KC_E: [e, E, null, E_WITH_ACUTE_SMALL]
   KC_I: [i, I, null, I_WITH_ACUTE_SMALL]
@@ -13,7 +13,7 @@ cells:
   KC_O: [o, O, null, O_WITH_ACUTE_SMALL]
   KC_P: [p, P, null, UMLAUT_O_SMALL]
   KC_Q: [q, Q, null, UMLAUT_A_SMALL]
-  KC_R: [r, R, null, COPYRIGHT_SIGN]
+  KC_R: [r, R, null, REGISTERED_SIGN]
   KC_S: [s, S, null, ESZETT]
   KC_T: [t, T, null, LATIN_00FE]
   KC_U: [u, U, null, U_WITH_ACUTE_SMALL]

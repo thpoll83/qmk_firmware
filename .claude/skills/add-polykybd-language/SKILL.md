@@ -281,6 +281,11 @@ section) and bump the `NUM_LANG`/packet note in the top `CLAUDE.md`. Don't push
 unless asked.
 
 ## Pitfalls (all hit this session)
+- ⚠️ **Right-to-left layouts show the on-screen bracket, not the typed one.** Arabic,
+  Hebrew, Persian, Urdu, Thaana and N'Ko text mirrors ( ) [ ] { } < > « » ‹ › on screen
+  (Unicode bidi rule L4), and the keycap draws no bidi. So a key that types `)` shows
+  `(`. Mirror every bracket a CLDR or xkb source gives, in the column and in
+  `os_legends.yaml` (maintainer's rule, 2026-12-21).
 - NULL `VAR_SMALL` → whole key falls back to en-US (§3).
 - AltGr descenders clip → prefer a per-glyph `\f` nudge over a category voffset
   drop (standard V-offset is 12); measure with `oled_preview --overshoot` (§3/§9).

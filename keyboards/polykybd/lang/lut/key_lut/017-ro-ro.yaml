@@ -2,7 +2,7 @@
 # Rows are named in _rows.yaml. lang/lang_table.py documents the format.
 cells:
   header: [ro-RO, null, null, 1048]
-  KC_C: [null, null, null, REGISTERED_SIGN]
+  KC_C: [null, null, null, COPYRIGHT_SIGN]
   KC_D: [null, null, null, LATIN_0110]
   KC_E: [null, null, null, EURO_SIGN]
   KC_L: [null, null, null, LATIN_0141]
@@ -24,8 +24,8 @@ cells:
   KC_RBRC: [I_WITH_CIRCUMF_SMALL, I_WITH_CIRCUMF, I_WITH_CIRCUMF, 'U"] }"']
   KC_BACKSLASH: [LATIN_00E2, LATIN_00C2, LATIN_00C2, U"\\ |"]
   KC_NONUS_HASH: [null, U"\x06\x06~", null, null]
-  KC_SEMICOLON: [LATIN_015F, LATIN_015E, LATIN_015E, 'U"; :"']
-  KC_QUOTE: [LATIN_0163, LATIN_0162, LATIN_0162, U"’ \""]
+  KC_SEMICOLON: [LATIN_0219, LATIN_0218, LATIN_015E, 'U"; :"']
+  KC_QUOTE: [LATIN_021B, LATIN_021A, LATIN_0162, U"’ \""]
   KC_GRAVE: [',,', \xb4\xb4, ',,', U"` ~"]
   KC_COMMA: [COMMA, ;, COMMA, U"< " DBL_ANGLE_QMARK_L]
   KC_DOT: [., ':', ., U"> " DBL_ANGLE_QMARK_R]

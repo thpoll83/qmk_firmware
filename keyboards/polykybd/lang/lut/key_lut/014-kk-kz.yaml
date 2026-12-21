@@ -3,7 +3,7 @@
 cells:
   header: [kk-KZ, null, null, 1087]
   KC_A: [CYRILLIC_SM_EF, CYRILLIC_EF, null, null]
-  KC_B: [CYRILLIC_SM_BY_YA_I, CYRILLIC_BY_YA_I, null, null]
+  KC_B: [CYRILLIC_SM_I, CYRILLIC_I, null, null]
   KC_C: [CYRILLIC_SM_ES, CYRILLIC_ES, null, null]
   KC_D: [CYRILLIC_SM_VE, CYRILLIC_VE, null, null]
   KC_E: [CYRILLIC_SM_U, CYRILLIC_U, null, null]
@@ -16,7 +16,7 @@ cells:
   KC_L: [CYRILLIC_SM_DE, CYRILLIC_DE, null, null]
   KC_M: [CYRILLIC_SM_SOFT_SIGN, CYRILLIC_SOFT_SIGN, null, null]
   KC_N: [CYRILLIC_SM_TE, CYRILLIC_TE, null, null]
-  KC_O: [CYRILLIC_SM_SHORT_U, CYRILLIC_SHORT_U, null, null]
+  KC_O: [CYRILLIC_SM_SHCHA, CYRILLIC_SHCHA, null, null]
   KC_P: [CYRILLIC_SM_ZE, CYRILLIC_ZE, null, null]
   KC_Q: [CYRILLIC_SM_SHORT_I, CYRILLIC_SHORT_I, null, null]
   KC_R: [CYRILLIC_SM_KA, CYRILLIC_KA, null, null]

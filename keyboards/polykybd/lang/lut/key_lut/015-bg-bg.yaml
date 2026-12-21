@@ -2,11 +2,11 @@
 # Rows are named in _rows.yaml. lang/lang_table.py documents the format.
 cells:
   header: [bg-BG, null, null, 1026]
-  KC_A: [CYRILLIC_SM_SOFT_SIGN, CYRILLIC_SOFT_SIGN, null, null]
+  KC_A: [CYRILLIC_SM_SOFT_SIGN, CYRILLIC_SM_I_W_GRAVE, null, null]
   KC_B: [CYRILLIC_SM_EF, CYRILLIC_EF, null, null]
   KC_C: [CYRILLIC_SM_HARD_SIGN, CYRILLIC_HARD_SIGN, null, null]
-  KC_D: [CYRILLIC_SM_A, CYRILLIC_A, null, CYRILLIC_SM_YAT]
-  KC_E: [CYRILLIC_SM_IE, CYRILLIC_IE, null, CYRILLIC_SM_BIG_YUS]
+  KC_D: [CYRILLIC_SM_A, CYRILLIC_A, null, null]
+  KC_E: [CYRILLIC_SM_IE, CYRILLIC_IE, null, null]
   KC_F: [CYRILLIC_SM_O, CYRILLIC_O, null, null]
   KC_G: [CYRILLIC_SM_ZHE, CYRILLIC_ZHE, null, null]
   KC_H: [CYRILLIC_SM_GHE, CYRILLIC_GHE, null, null]

@@ -17272,7 +17272,7 @@ _Static_assert(POLY_OS_LINUX_KDE < 8, "os_legend_t.os_mask holds one bit per enu
 #define OS_LEGEND_MACOS   (1u << POLY_OS_MACOS)
 #define OS_LEGEND_LINUX   ((1u << POLY_OS_LINUX) | (1u << POLY_OS_LINUX_GNOME) | (1u << POLY_OS_LINUX_KDE))
 typedef struct {
-    uint8_t lang;
+    poly_lang_t lang;
     uint8_t os_mask;
     uint8_t index;    // lang_plane row
     uint8_t variant;  // enum variation_index

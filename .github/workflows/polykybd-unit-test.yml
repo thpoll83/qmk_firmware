@@ -19,6 +19,11 @@ on:
     # See the longer note in qmk-test.yml.
     branches:
       - PolyKybd
+    # Every path except Markdown: an upstream catch-up merge that changes
+    # quantum/ must still run the suites.
+    paths:
+      - '**'
+      - '!**/*.md'
   pull_request:
     paths:
       - 'keyboards/polykybd/**'

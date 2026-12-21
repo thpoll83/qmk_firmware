@@ -10,10 +10,12 @@ both. The source is [`lang/regional_flags.yaml`](../../lang/regional_flags.yaml)
 1. **A regional flag** while the host has set its bit in the regional mask (HID cmd 54,
    protocol v50). The mask is stored in EEPROM, so the keyboard keeps showing it
    without a host. A new or upgraded keyboard has the mask 0: no regional flags (script badges still show).
-2. **Otherwise a script badge**, if the language has one: the left 25 columns of the
-   flag with a cut edge, and one letter of the language's own name (ह for Hindi, ગુ for
+2. **Otherwise a script badge**, if the language has one: part of the flag and one letter of the language's own name (ह for Hindi, ગુ for
    Gujarati). zh-TW has a badge without a flag (ㄅ); its regional flag is the flag of
-   Taiwan. A badge is drawn only when every codepoint of the letter is in a font on
+   Taiwan. `badge_crop` in `regional_flags.yaml` sets which glyph columns of each
+   country's flag a badge shows: China columns 0..29, India 14..41 (the chakra) and
+   Pakistan 20..47 (the crescent), without a cut edge. Another country shows columns
+   0..24 with a cut edge. A badge is drawn only when every codepoint of the letter is in a font on
    the keyboard.
 3. **Otherwise the national flag**: `LANG_FLAG_GLYPH`, changed by the `defaults:` of
    the YAML (fr-NC shows the flag of France, zg-MA the flag of Morocco).

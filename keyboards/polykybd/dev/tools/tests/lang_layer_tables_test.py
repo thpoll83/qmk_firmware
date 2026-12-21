@@ -50,9 +50,11 @@ class LangLayerTablesTest(unittest.TestCase):
         regional = (PK / "fonts" / "generated" / "lang_regional.h").read_text(encoding="utf-8")
         nums = _c_array(regional, "LANG_REGIONAL")
         cls.regional = [tuple(nums[i:i + 3]) for i in range(0, len(nums), 3)]
-        cls.badge_langs = [int(m) for m in re.findall(r"^\s*\{\s*(\d+),\s*\d+,\s*\d+,\s*\d+,\s*\{",
-                                                       regional[regional.index("LANG_BADGE["):],
-                                                       re.M)]
+        # LANG_BADGE rows: { lang, flag_from, flag_to, edge_top, edge_bottom, { text } }
+        cls.badges = [tuple(int(v) for v in m) for m in re.findall(
+            r"^\s*\{\s*(\d+),\s*(\d+),\s*(\d+),\s*(\d+),\s*(\d+),\s*\{",
+            regional[regional.index("LANG_BADGE["):], re.M)]
+        cls.badge_langs = [b[0] for b in cls.badges]
         # The "regional" record of lang_flags.json: lang/regional_flags.yaml as the same
         # generator run wrote it (stdlib only; CI's tool job has no PyYAML).
         import json
@@ -99,6 +101,17 @@ class LangLayerTablesTest(unittest.TestCase):
         want = sorted(self.codes.index(lang.replace("-", "")) for lang in self.regional_yaml["badges"])
         self.assertEqual(self.badge_langs, want,
                          "lang_regional.h is stale: re-run fonts/gen-lang-fonts.sh")
+
+    def test_badge_flags_leave_room_for_the_letter(self):
+        # A badge flag shows glyph columns from..to, from column 2 on (render_lang_badge);
+        # more than 28 columns reach the letter (gen_regional.py BADGE_MAX_SHOWN).
+        for lang, first, last, top, bot in self.badges:
+            if last == 0:
+                continue                             # a badge without a flag (zh-TW)
+            self.assertLess(first, last, self.codes[lang])
+            self.assertLess(last, 57, self.codes[lang])
+            self.assertLessEqual(last - max(first, 2) + 1, 28, self.codes[lang])
+            self.assertTrue(bot == 0 or top < bot, self.codes[lang])
 
 
 if __name__ == "__main__":

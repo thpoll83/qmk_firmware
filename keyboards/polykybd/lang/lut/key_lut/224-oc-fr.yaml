@@ -27,7 +27,7 @@ cells:
   KC_4: ['''', 4, null, '{']
   KC_5: [(, 5, null, '[']
   KC_6: ['-', 6, null, '|']
-  KC_7: [U"\f\f" E_WITH_GRAVE_SMALL, 7, null, ACUTE_ACCENT]
+  KC_7: [U"\f\f" E_WITH_GRAVE_SMALL, 7, null, GRAVE_ACCENT]
   KC_8: [_, 8, null, BACKSLASH]
   KC_9: [U"\f\f" C_WITH_CEDILLA_SMALL, 9, null, ^]
   KC_0: [U"\f\f" A_WITH_GRAVE_SMALL, ZERO, null, '@']

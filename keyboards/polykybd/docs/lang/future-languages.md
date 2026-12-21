@@ -233,6 +233,7 @@ new flags: AL MD TM SO RW).
   - nn-NO: base and Shift swapped on Ø and Æ, the `'` `*` legends on `KC_NONUS_BACKSLASH`
     instead of `<` `>`, nothing on `KC_NONUS_HASH`, and lowercase å in `VAR_CAPS`.
   - fr-FR: `U_WITH_GRAVE` (Ù) on the base of the ù key.
+  - Fixed later: ro-RO ș ț (firmware 1.23.1), nn-NO Ø Æ base and Shift (firmware 1.23.2).
 
 ### Room left for languages (measured 2026-12-20, after the European batch)
 

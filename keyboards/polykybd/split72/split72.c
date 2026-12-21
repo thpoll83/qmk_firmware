@@ -3,7 +3,6 @@
 #include "split72.h"
 
 #include "quantum.h"
-//#include "usb_device_state.h"
 
 #include "lib/split_link/side.h"
 #include "base/com.h"
@@ -39,9 +38,8 @@ bool key_has_display(uint8_t r, uint8_t c) {
 
 uint8_t key_display_index(uint8_t r, uint8_t c) {
     if (r >= 5 && r <= 8) {
-        // On the right side of the split layout the upper four rows have no col-0
-        // key, so matrix col c sits behind display col c-1. See the header note:
-        // this is the ONE place the fold lives.
+        // Right half: rows without a col-0 key fold matrix col c to display col c-1
+        // (see the header).
         if (c == 0) return 255;   // no panel of its own (and it underflows below)
         c--;
     }
@@ -66,10 +64,8 @@ bool display_index_to_matrix(bool right, uint8_t idx, uint8_t *row, uint8_t *col
 }
 
 void invert_display(uint8_t r, uint8_t c, bool state) {
-    // Bounds guard only, matching split42 — callers screen out the keys that
-    // have no display via key_has_display(). This replaces an `if (disp_idx !=
-    // 255)` test placed AFTER the indexed read, which could therefore never
-    // prevent one, and which only ever matched r%5==0 anyway.
+    // Bounds guard only; callers screen out keys without a display via
+    // key_has_display().
     const uint8_t disp_idx = key_display_index(r, c);
     if (disp_idx == 255) return;
     const uint8_t* bitmask = get_key_disp_bitmask(disp_idx);
@@ -106,8 +102,5 @@ void matrix_scan_kb(void) {
 }
 
 void matrix_slave_scan_kb(void) {
-    //if (usb_device_state != USB_DEVICE_STATE_CONFIGURED) {
-    //    rgb_matrix_disable_noeeprom();
-    //}
     matrix_scan_kb();
 }

@@ -1,11 +1,9 @@
 // Copyright 2026 Thomas Pollak
 // SPDX-License-Identifier: GPL-2.0-or-later
 //
-// Included by each variant's keymap.c. QMK compiles keymap.c inside
-// quantum/keymap_introspection.c, and that file needs key_combos[] and
-// tap_dance_actions[] to exist when COMBO_ENABLE / TAP_DANCE_ENABLE are on. The
-// tables QMK actually reads come from poly_combos.c through the combo_get() /
-// tap_dance_get() hooks, so these one-entry arrays are never used.
+// Included by each variant's keymap.c: quantum/keymap_introspection.c needs
+// key_combos[] and tap_dance_actions[] to exist. QMK reads the real tables through
+// combo_get() / tap_dance_get() (poly_combos.c), so these one-entry arrays are unused.
 
 #pragma once
 

@@ -1,24 +1,16 @@
 // Copyright 2026 thpoll83
 // SPDX-License-Identifier: GPL-2.0-or-later
 //
-// Pure playlist + timeline for the showroom DEMO MODE (KC_DEMO on the settings layer).
 //
-// The demo plays a ~15 minute playlist on a loop until someone holds Esc: typing that
-// shows legends change under Shift, a language tour, the menus, the glyph scripts, and
-// a minute of the configured idle animation between activities. In the plain demo nothing
-// reaches the host: it is a show on the keycaps, not typing. The key demo (KC_DEMO_KEYS,
-// below) plays the same show and also types the TYPE segments into the host.
-//
-// Deliberately free of quantum.h, the display stack and the keymap: the arithmetic here
-// (where the cycle is, which character is down, when Shift is held) is the part a unit
-// test can reach (`make test:polykybd_demo_plan`). The plan speaks in ABSTRACT views and
-// looks; features/anim/demo_mode.c maps them to layers, languages and glyph scripts. Same seam as
-// base/tutorial_plan.c.
-//
-// ⚠️ Both halves run this. The master chooses the segment and syncs its index; each half
-// then times the segment from its OWN receipt of that index, because the two MCUs share
-// no time base. That is why every function here takes "ms into the segment" rather than
-// a wall clock.
+// Pure playlist + timeline for the showroom demo (KC_DEMO on the settings layer): a
+// ~15 minute loop until Esc is held (typing under Shift, a language tour, the menus,
+// glyph scripts, and a minute of idle animation between activities). The plain demo
+// sends nothing to the host; the key demo (KC_DEMO_KEYS) also types the TYPE segments.
+// No quantum.h, display or keymap (`make test:polykybd_demo_plan`); the plan speaks in
+// abstract views and looks, features/anim/demo_mode.c maps them.
+// ⚠️ Both halves run this. The master syncs the segment index and each half times the
+// segment from its own receipt (no shared time base), so functions take "ms into the
+// segment".
 #pragma once
 #include <stdbool.h>
 #include <stdint.h>
@@ -131,16 +123,11 @@ typedef struct {
 demo_keys_t demo_type_keys(const char *text, uint32_t into);
 
 // ---- key demo (KC_DEMO_KEYS): the keystrokes the HOST receives -------------------
-// The key demo plays the same playlist and also types each TYPE segment into whatever
-// has focus, as a typing test for a text editor. It sends the key the board shows
-// pressed and never a modifier: no Shift, no Ctrl/Alt/GUI, no layer key. So a shifted
-// character arrives as its unshifted key ('H' -> h, '(' -> 9), and a long run cannot
-// switch windows, close a tab or trigger a shortcut.
-//
-// A segment's strokes are its characters plus one Enter after the last, so each line
-// lands on its own line in the editor. Stroke `i` (0..demo_type_strokes()-1) goes down
-// at demo_stroke_press_ms() — the moment the board inverts that key — and the binding
-// lifts it DEMO_DOWN_MS later.
+// The key the board shows pressed, never a modifier or layer key: a shifted character
+// arrives unshifted ('H' -> h, '(' -> 9), so nothing can trigger a shortcut. A
+// segment's strokes are its characters plus one Enter. Stroke `i`
+// (0..demo_type_strokes()-1) goes down at demo_stroke_press_ms() and is lifted
+// DEMO_DOWN_MS later.
 #define DEMO_USAGE_ENTER 0x28u
 
 // The usage the host receives for `c`, Shift dropped. 0 = send nothing: an untypable

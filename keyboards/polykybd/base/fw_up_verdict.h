@@ -2,20 +2,9 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 #pragma once
 
-// Pure DECISION layer for the flash-staging COMMIT outcome.
-//
-// The classification lived inline in split_fw_up.c's fw_up_slave_refused_commit(),
-// mixed in with the RPC call and its uprintf() lines. That made the one part with a
-// bug history — deciding whether a failed COMMIT means "the data is bad" or "the
-// answer got lost" — the one part no test could reach, because reaching it needed
-// the split transport, the keyboard config and a slave.
-//
-// So the decision moved here: no RPC, no logging, no globals. split_fw_up.c keeps
-// the I/O and the diagnostics and calls in for the verdict. This mirrors what the
-// host repo already does deliberately (polyhost/core/decisions.py,
-// decide_stale_bundles, classify_commit_reply) — pure seams so the decisions can be
-// tested; the firmware simply never had them.
-//
+// Pure decision layer for the flash-staging COMMIT outcome: does a failed COMMIT mean
+// "the data is bad" or "the answer got lost"? No RPC, logging or globals, so it is
+// unit-tested; split_fw_up.c does the I/O and calls in for the verdict.
 // Depends on sync_ack.h + fw_staging.h (both dependency-free) and crc32_1byte.
 
 #include <stdint.h>
@@ -33,26 +22,19 @@ enum fw_up_commit_verdict {
     FW_UP_COMMIT_LINK_FAILURE,  // the answer never arrived            -> retry COMMIT (free)
 };
 
-// True when the ack byte alone settles it, so the caller must NOT spend a STATUS
-// RPC. Only a refusal is self-describing. SYNC_GIVEUP and SYNC_CRC32_ERR both still
-// need the probe — neither says whether the slave's finalize ran, which is the whole
-// question. Keeping this separate from the classification below is what lets the
-// caller short-circuit before doing I/O inside raw_hid_receive(), which runs on the
-// main loop.
+// True when the ack byte alone settles it, so the caller must not spend a STATUS RPC.
+// Only a refusal is self-describing; SYNC_GIVEUP and SYNC_CRC32_ERR need the probe
+// (did the slave's finalize run?). Separate so the caller can return before doing I/O
+// inside raw_hid_receive().
 bool fw_up_commit_ack_is_self_describing(uint8_t slave_ack);
 
 // Classify a non-ACK COMMIT.
-//   slave_ack    — what came back: SYNC_GIVEUP when send_to_bridge exhausted its
-//                  retries, SYNC_CRC32_ERR when the slave got a garbled frame,
-//                  SYNC_NACK_REFUSED when it answered and refused
-//   status_ok    — a CRC-VALID status snapshot was obtained from the slave
+//   slave_ack    — SYNC_GIVEUP (no answer), SYNC_CRC32_ERR (the slave got a garbled
+//                  frame) or SYNC_NACK_REFUSED (it answered and refused)
+//   status_ok    — a CRC-valid status snapshot was obtained from the slave
 //   recorded_ack — that snapshot's last_commit_ack (ignored when !status_ok)
-//
-// ⚠️ fw_up_active is deliberately NOT an input. finalize clears it whether it
-// succeeded or refused, so "cleared" is equally consistent with a refusal and with
-// a SUCCESS whose ack was lost in transit — treating that as a refusal turns the
-// common lost-ack case into a full re-stream. Only the recorded verdict can tell
-// them apart.
+// ⚠️ fw_up_active is deliberately not an input: finalize clears it on success and on
+// refusal, so only the recorded verdict tells a refusal from a lost ack.
 enum fw_up_commit_verdict fw_up_classify_commit_failure(uint8_t slave_ack, bool status_ok,
                                                         uint8_t recorded_ack);
 
@@ -61,19 +43,12 @@ enum fw_up_commit_verdict fw_up_classify_commit_failure(uint8_t slave_ack, bool 
 // the same un-CRC'd link as everything else.
 bool fw_up_status_crc_ok(const fw_staging_status_t *status, uint32_t claimed_crc);
 
-// The per-bundle version GET_ID's V block reports for both halves together.
-// Until the master has read the slave's versions it is the master's own. When
-// the halves agree it is that version. When they DIFFER it is the lower one minus
-// one (0 at the floor): strictly below both, so a host shipping either half's
-// version or a newer one sees the bundle as out of date and flashes it to both
-// halves, which makes them agree again. Plain min() missed a slave that is newer
-// than the master, and a master that is newer than the slave when the slave holds
-// the host's version: the host saw "current" and the halves stayed apart.
-//
-// `slave_uncertain`: a COMMIT of this bundle did not succeed on both halves, so
-// the slave's copy may have changed and no read has confirmed it since. Then the
-// result is below both halves (below the master's alone when the slave is not
-// known), as for differing halves: a cached slave version equal to the master's
-// must not hide a slave the COMMIT changed.
+// The per-bundle version GET_ID's V block reports for both halves. Until the master
+// has read the slave's versions it is the master's own; when the halves agree, that
+// version; when they differ, the lower one minus one (0 at the floor), so the host
+// sees the bundle as out of date and flashes both halves.
+// `slave_uncertain`: a COMMIT of this bundle did not succeed on both halves and no read
+// has confirmed the slave since; the result is then below both halves (below the
+// master's when the slave is unknown).
 uint16_t fw_up_combined_bundle_version(uint16_t master_ver, bool slave_ver_known,
                                        uint16_t slave_ver, bool slave_uncertain);

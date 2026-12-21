@@ -16,10 +16,8 @@
 
 #pragma once
 
-// Pull in the active variant's main header (struct display_info, the BITMASK*
-// macros and the POLY_DISP_ROW_* / POLY_SPLASH_* parameters) so any source that
-// reaches us through QMK_KEYBOARD_H — in particular the shared poly_keymap.c —
-// sees the variant definitions. QMK passes -DKEYBOARD_<filesafe-name>.
+// Include the active variant's main header so sources that reach us through
+// QMK_KEYBOARD_H (poly_keymap.c) see the variant definitions.
 #if defined(KEYBOARD_polykybd_split72)
 #    include "split72/split72.h"
 #elif defined(KEYBOARD_polykybd_split42)

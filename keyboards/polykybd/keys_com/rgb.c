@@ -2,10 +2,9 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 //
 // The key-matrix LEDs: rgb_matrix_indicators_kb() picks what the LEDs show each frame
-// (the flash cue, the Doom cue, the slave's display-off state, the tutorial and AI
-// mode; a bootloader entry keeps the running effect), flash_rgb_tick() drives the flash cue from housekeeping, and
-// the RM_* adjust keys repeat while held. Moved out of keys_com/poly_keymap.c. Compiled
-// only with RGB_MATRIX_ENABLE.
+// (flash cue, Doom cue, the slave's display-off state, tutorial and AI mode; a
+// bootloader entry keeps the running effect), flash_rgb_tick() drives the flash cue,
+// and the RM_* adjust keys repeat while held. Only with RGB_MATRIX_ENABLE.
 
 #include QMK_KEYBOARD_H
 
@@ -19,20 +18,14 @@
 
 #ifdef RGB_MATRIX_ENABLE
 
-// Font-pack / firmware flash: light the whole matrix (breathing cyan) so the user
-// sees the board is busy updating and must not unplug it. The override below only
-// writes the per-frame LED buffer — the persistent mode/hue/sat/val config is
-// untouched, so the previous effect resumes automatically when flashing ends.
-// flash_rgb_tick(), called from housekeeping_task_user(), drives s_flash_rgb_active
-// with a short hold (so the brief gaps between the six bundles don't flicker it) and
-// re-enables RGB if it was off, disabling it again afterwards.
+// Font-pack / firmware flash: the whole matrix breathes cyan so the user does not
+// unplug. Only the per-frame LED buffer is written, so the previous effect returns
+// afterwards. flash_rgb_tick() holds the cue briefly across gaps between bundles and
+// turns RGB on (and off again) if it was off.
 #define FLASH_RGB_HOLD_MS 2500
-// The slave shows the cue this much later, to match the master. While a flash
-// stages, the master's main loop relays every chunk to the slave and runs its LED
-// task only about every 80 ms (the slave: every frame), so each brightness the
-// master shows is about 50 ms old. The HIL rig measured the master 47.6 to 60.2 ms
-// behind the slave over seven runs (2026-11-26); agreed with the maintainer. If
-// staging gets faster or slower, re-measure: the rig's phase check reports it.
+// The slave shows the cue this much later to match the master, whose LED task runs only
+// about every 80 ms while it relays chunks. Measured on the HIL rig: master 47.6 to
+// 60.2 ms behind. Re-measure if staging speed changes (the rig's phase check reports it).
 #define FLASH_RGB_SLAVE_LAG_MS 50u
 static bool     s_flash_rgb_active      = false;
 static bool     s_flash_rgb_was_enabled = false;
@@ -47,11 +40,9 @@ static bool     s_flash_rgb_staging     = false;  // the episode began with stag
 // ensuring LEDs stay dark regardless of what the transport wrote to enable.
 bool rgb_matrix_indicators_kb(void) {
     if (s_flash_rgb_active) {
-        // The split's shared clock, so both halves breathe in step. Each half's own
-        // timer_read32() counts from its own boot, and the halves boot at different
-        // moments: they breathed up to a whole cycle apart (744 ms measured, 2026-11-26).
-        // The apply and the FW-2 prompt stream no chunks, so the master's LED task
-        // runs every frame there and the slave needs no delay.
+        // The split's shared clock, so both halves breathe in step (each half's own
+        // timer counts from its own boot). Apply and the FW-2 prompt stream no chunks,
+        // so the slave needs no delay there.
         bool     cant_type = fw_staging_commit_pending() || get_local_state()->fw_confirm;
         uint32_t now       = sync_timer_read32();
         if (!is_keyboard_master() && !cant_type) now -= FLASH_RGB_SLAVE_LAG_MS;   // see the define
@@ -91,18 +82,12 @@ bool rgb_matrix_indicators_kb(void) {
 
 // Drive the flash RGB attention effect from the fw_up state (master + slave).
 void flash_rgb_tick(void) {
-    // Light the matrix while a flash is staging, and also while an apply is pending
-    // (commit_pending) so a standalone "apply staged firmware" still shows the orange
-    // reboot cue even though no chunks are streaming.
-    // ...and while the FW-2 confirmation prompt is up (synced, so both halves glow):
-    // the board is modal there, so it belongs to the same "can't type" cue.
-    // ⚠️ Staging lights the cue from the FIRST WRITTEN CHUNK, not from BEGIN. During
-    // the erase after BEGIN the master's main loop runs only between erase units and
-    // the host's BEGIN polls, so its LED task hardly runs: the rig camera saw the
-    // slave light 601 ms before the master in two runs, then the master hold one
-    // level for 1.35 s (2026-11-27). Chunks flow only once both halves finished
-    // erasing, so both start within one relayed chunk. The status OLED still shows
-    // the update screen from BEGIN.
+    // Light the matrix while a flash stages, while an apply is pending (commit_pending:
+    // the orange reboot cue), and during the FW-2 prompt (synced, both halves).
+    // ⚠️ Staging lights the cue from the first written chunk, not from BEGIN: during
+    // the erase the master's LED task hardly runs, so the halves started far apart.
+    // Chunks flow only after both halves erased. The status OLED shows the update
+    // screen from BEGIN.
     const bool staging = fw_staging_fw_up_active() && fw_staging_written();
     if (staging || fw_staging_commit_pending() || get_local_state()->fw_confirm) {
         s_flash_rgb_seen   = timer_read();
@@ -112,12 +97,9 @@ void flash_rgb_tick(void) {
             s_flash_rgb_staging   = staging;
         }
     }
-    // The slave also starts and ends the cue FLASH_RGB_SLAVE_LAG_MS later, as it
-    // breathes that much later. It writes each relayed chunk before the master
-    // writes its own, and the master's LED task runs only about every 98 ms while
-    // chunks stream: the slave lit 49 ms first in two rig runs (2026-11-27).
-    // Only an episode that began with staged chunks: a standalone apply or prompt
-    // streams none, so both halves start and end on the same pass there.
+    // The slave starts and ends the cue FLASH_RGB_SLAVE_LAG_MS later, as it breathes
+    // later. Only for an episode that began with staged chunks; a standalone apply or
+    // prompt starts and ends on the same pass on both halves.
     const uint16_t lag  = (is_keyboard_master() || !s_flash_rgb_staging) ? 0 : FLASH_RGB_SLAVE_LAG_MS;
     const bool     held = s_flash_rgb_first_set &&
                           timer_elapsed(s_flash_rgb_seen) < FLASH_RGB_HOLD_MS + lag;

@@ -6,19 +6,11 @@
 #include <stddef.h>
 
 // ---- the playlist -------------------------------------------------------------
-// One loop is ~15 minutes (demo_plan_tests.cpp pins 14..16). Seven activity blocks,
-// each followed by about a minute of the idle animation (+ the 10 s fade into it), so a
-// passer-by sees the board at work, then resting, then at work again.
-//
-// ⚠️ The longer typing is the idle screen's POEMS (base/idle_poem_plan.c), pointed at
-// rather than copied: the demo used to carry ~900 bytes of its own sentences and code
-// lines, and the poems already sit in flash. A poem's '\n' is typed as Enter, so the key
-// demo (KC_DEMO_KEYS) writes each poem into the editor line by line.
-//
-// The short words of the language and script tour stay here: each is spelled for the
-// alphabet previewed at that moment, and all of them together are ~150 bytes. They are
-// keystrokes on a US layout, not prose in the previewed language: with Greek previewed,
-// "kalimera" presses the keys that carry k, a, l, ... and those keycaps show κ, α, λ.
+// One loop is ~15 minutes (demo_plan_tests.cpp pins 14..16): seven activity blocks,
+// each followed by about a minute of idle animation (+ the 10 s fade).
+// The longer typing uses the idle screen's poems (base/idle_poem_plan.c); a poem's
+// '\n' is typed as Enter. The short tour words are keystrokes on a US layout, spelled
+// for the previewed alphabet: with Greek previewed, "kalimera" shows κ, α, λ, ...
 #define SEC(s) ((uint32_t)(s) * 1000u)
 // A paged menu: one DEMO_PAGE_MS dwell per tab, plus two seconds on the last one.
 #define PAGED(n) ((uint32_t)((n) + 1u) * DEMO_PAGE_MS + 2000u)

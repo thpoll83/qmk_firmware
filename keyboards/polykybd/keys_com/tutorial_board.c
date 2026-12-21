@@ -1,12 +1,10 @@
 // Copyright 2025 thpoll83
 // SPDX-License-Identifier: GPL-2.0-or-later
 //
-// The first-run tutorial's keyboard side: the callbacks that features/anim/tutorial.c
-// calls (tutorial.h), the key tour, chapter 3's language and glyph-script preview, the
-// name spelled on the keys, and the two halves of the tutorial's housekeeping that
-// housekeeping_task_user() and process_record_user() in poly_keymap.c run. Split out of
-// poly_keymap.c; the functions the two files share are declared in
-// poly_keymap_internal.h.
+// The first-run tutorial's keyboard side: the callbacks features/anim/tutorial.c calls
+// (tutorial.h), the key tour, chapter 3's language and glyph-script preview, the name
+// spelled on the keys, and the tutorial parts of housekeeping_task_user() and
+// process_record_user(). Shared declarations: poly_keymap_internal.h.
 
 #include QMK_KEYBOARD_H
 
@@ -34,25 +32,19 @@
 #include "features/anim/tutorial_names_gen.h"   // pre-rendered native language names
 
 static uint32_t s_tut_skip_since  = 0;   // 0 = the skip key is not being held
-// ONE buffer for the status prose built at run time (a preview name + "?", "letter X").
-// The two builders never speak in the same phase, and every caller draws the line
-// before asking for another, so they share it rather than holding 64 B each.
+// One buffer for status prose built at run time; no two builders use it in one phase.
 static uint32_t s_tut_prose[16];
-// The key-tour presses that were let through, so their RELEASES go through too: LCAT
-// and KC_BASE act on the release (poly_custom_key_action), and a swallowed release would
-// leave them doing nothing. SEVERAL, not one: the Intl chapter has Intl held while Ctrl,
-// a letter and an accent are pressed, and each needs its own release. 0xFF = free.
+// Tour presses that were let through, so their releases go through too (LCAT and
+// KC_BASE act on release). Several: the Intl chapter holds Intl while Ctrl, a letter
+// and an accent are pressed. 0xFF = free.
 #define TUT_PASS_MAX 4u
 static uint8_t  s_tut_pass_row[TUT_PASS_MAX] = {0xFFu, 0xFFu, 0xFFu, 0xFFu};
 static uint8_t  s_tut_pass_col[TUT_PASS_MAX] = {0xFFu, 0xFFu, 0xFFu, 0xFFu};
 // Chapter 3's language/script preview; defined beside the tutorial's keymap helpers.
 static uint8_t poly_tutorial_apply_preview(void);
-// Master only: write the preview (or the user's own glyph script) into the synced state.
-// ⚠️ Called from the tutorial branch BEFORE its slave push and its render, and again
-// from the master block of housekeeping. It used to run only there — AFTER the tutorial
-// branch had already pushed the new phase to the slave and rendered — so each board of
-// glyphs was first drawn in the PREVIOUS item's language and repainted a pass later
-// ("I can still see the previous script and then it changes", hardware). Idempotent.
+// Master only: write the preview (or the user's glyph script) into the synced state.
+// ⚠️ Called before the tutorial branch's slave push and render, else each board is
+// drawn once in the previous item's language. Idempotent.
 void poly_apply_draw_script(void) {
     const uint8_t draw_script = poly_tutorial_apply_preview();
     if (access_local_state()->glyph_script != draw_script) {
@@ -64,18 +56,13 @@ static uint32_t tut_name_letter(uint8_t row, uint8_t col);   // the spelled prev
 static uint8_t  tut_name_key(uint8_t row, uint8_t col, uint32_t *cp, const uint8_t **tile);
 static void     tut_draw_name_tile(const uint8_t *tile);
 static void     tut_draw_heavy(uint32_t cp);
-// The user's own default LAYOUT, parked while the tutorial runs. 0xFF = nothing parked.
-// ⚠️ This is poly's def_layer (a layer INDEX _L0.._L4, the Qwerty/Colemak/Neo choice),
-// NOT the momentary layer stack — layer_clear() does not touch it, which is why the
-// board kept coming back on the user's layout mid-lesson.
+// The user's def_layer (_L0.._L4), parked while the tutorial runs. 0xFF = none.
+// ⚠️ layer_clear() does not touch def_layer, so it must be parked explicitly.
 static uint8_t  s_tut_saved_def_layer = 0xFF;
 
-// Park the layout on _L0 for the lesson. ⚠️ Both halves call this, from tutorial_start():
-// the SLAVE resolves its own keycaps through its own def_layer, so forcing it only on the
-// master would letter one half from Qwerty and the other from whatever the user runs.
-//
-// ⚠️ NO defer_default_layer_save() — this is a temporary override, and persisting it
-// would mean a tutorial silently changed the user's layout.
+// Park the layout on _L0 for the lesson. ⚠️ Both halves call this (tutorial_start()):
+// the slave resolves its keycaps through its own def_layer.
+// ⚠️ No defer_default_layer_save(): the override must not persist.
 void tutorial_enter_base_layout(void) {
     poly_layer_t *ll = access_local_layer();
     if (s_tut_saved_def_layer == 0xFF) s_tut_saved_def_layer = ll->def_layer;
@@ -84,9 +71,8 @@ void tutorial_enter_base_layout(void) {
     ll->layer = layer_state;
 }
 
-// Hand the board back exactly as it was found: the parked layout, and no momentary or
-// toggled layer left over from a chapter that asked the user to hold one (the skip
-// gesture can land mid-hold).
+// Restore the parked layout and drop any layer a chapter left held (the skip gesture
+// can come mid-hold).
 void tutorial_restore_layout(void) {
     poly_layer_t *ll = access_local_layer();
     if (s_tut_saved_def_layer != 0xFF) {
@@ -98,14 +84,12 @@ void tutorial_restore_layout(void) {
 }
 
 // ---- the two halves of the tutorial's housekeeping -------------------------
-// Shared by the EXCLUSIVE branch (chapter 1) and the NORMAL branch (intro mode), so the
-// skip gesture, the slave push and the teardown exist once rather than once per mode.
+// Shared by the exclusive branch (chapter 1) and the normal branch (intro mode).
 
 static uint8_t tutorial_slot_of(uint8_t row, uint8_t col);
 
-// The key tour: does this event ACT rather than being swallowed? Only the press of the
-// key being asked for, and later that same key's release. Everything else falls to the
-// swallow below it, so an emoji or language slot stays inert mid-lesson.
+// Does this event act rather than being swallowed? Only the press of the key being
+// asked for, and later its release.
 static bool tut_tour_step_ready(void);
 static bool tut_tour_step_inert(void);
 bool poly_tutorial_tour_passes(keyrecord_t *record) {
@@ -145,44 +129,33 @@ void poly_tutorial_skip_if_held(void) {
     }
 }
 
-// ⚠️ The master's tut[0] must say ACTIVE for as long as a lesson runs, not only from the
-// first successful tutorial push. tut[] rides EVERY poly_sync_t send, and a zero word is
-// "stop" to a slave already in the tutorial (tut_sync_word_stops). Before this, any
-// ordinary state sync the master sent between starting and its first push — a host
-// language or brightness change at connect — could end the slave's lesson. Only the
-// flag byte is written here: the rest of the word changes per pass during a wave, and
-// writing it every pass would make every pass a state diff and a full repaint.
+// ⚠️ The master's tut[0] must say ACTIVE for the whole lesson. tut[] is in every
+// poly_sync_t send, and a zero word stops a slave in the tutorial
+// (tut_sync_word_stops), so any state sync before the first push could end it. Only
+// the flag byte is written: writing the whole word every pass would make every pass a
+// state diff and a full repaint.
 void poly_tutorial_publish_active(void) {
     if (is_usb_host_side() && tutorial_active()) {
         access_local_state()->tut[0] |= TUT_SYNC_ACTIVE;
     }
 }
 
-// ⚠️ Belt to the layer-key swallow's braces: outside the layer chapter the lesson runs on
-// _L0 and nothing else, so if the layer stack is ever found elsewhere — an emoji layer
-// latched by a TO() press, or anything not yet thought of — put it back. Master only:
-// the slave renders from the synced poly_layer_t, which follows. Cheap: one compare per
-// pass, and a repark only on a real drift.
+// Outside the layer chapter the lesson runs on _L0 only; if the layer stack drifts
+// (e.g. a TO() press), put it back. Master only; the slave follows the synced layer.
 static uint8_t tut_tour_layer(void);
 static uint8_t tut_tour_allowed_layer(void);
 static void    poly_tutorial_tour_rewind_if_let_go(void);
 static void poly_tutorial_hold_lesson_layer(void) {
     if (!is_usb_host_side() || !tutorial_active() || tutorial_in_layer_chapter()) return;
-    // The key tour opens the language and emoji menus for real, so there the lesson's
-    // layer is _L0 plus whatever the current step says. ⚠️ ENFORCED, not just allowed: the
-    // press that opens a menu is let through to act, and if it did not (a keymap whose
-    // key does something else), the guard still puts the menu the lesson is talking
-    // about on screen rather than leaving the prose describing a layer nobody sees.
+    // The key tour opens the language and emoji menus, so the lesson's layer is _L0
+    // plus the current step's layer, enforced even if the opening press did not act.
     const uint8_t       extra = tut_tour_layer();
     const layer_state_t base  = (layer_state_t)1 << _L0;
     const layer_state_t want  = base | (extra != 0xFFu ? (layer_state_t)1 << extra : 0);
     poly_layer_t       *ll    = access_local_layer();
-    // def_layer too: display_keycode_at() ORs it into the stack, so a stray one would
-    // letter the keys from another layer just as surely.
-    // `| base`: TO(_EMJ) turns off every other layer, _L0 included. The emoji layer
-    // covers the board either way, so that is not a drift worth a repaint.
-    // A layer the step lets the user HOLD (Fn, Num, Intl) is allowed on top, never
-    // forced: forcing it would leave it on after the finger lifts.
+    // def_layer too: display_keycode_at() ORs it into the stack.
+    // `| base`: TO(_EMJ) clears _L0; the emoji layer covers the board, so no repaint.
+    // A layer the step lets the user hold (Fn, Num, Intl) is allowed, never forced.
     const uint8_t       hold  = tut_tour_allowed_layer();
     const layer_state_t held  = hold != 0xFFu ? want | ((layer_state_t)1 << hold) : want;
     if (((layer_state | base) == want || (layer_state | base) == held) && ll->def_layer == _L0) {
@@ -202,25 +175,20 @@ void poly_tutorial_push_sync(void) {
     poly_tutorial_hold_lesson_layer();
     poly_tutorial_publish_active();
     poly_tutorial_skip_if_held();
-        // Push the step/ripple to the slave: it draws the keys that land on its own
-        // half. Gated on the transport being up (non-blocking) for the same reason
-        // Eden's nonce is — a fresh boot must never stall on a slave still coming up.
+    // Push the step/ripple to the slave, only while the transport is up, so a fresh
+    // boot never stalls on a slave that is still starting.
         if (is_usb_host_side() && tutorial_sync_pending() && is_transport_connected()) {
             poly_sync_t* ls = access_local_state();
             tutorial_sync_fill(ls->tut);
-            // ONE attempt, not three. The push is re-armed on a timer, so a
-            // failure costs 400 ms rather than a retry; three blocking retries
-            // every 400 ms is main-loop time taken from the matrix scan and the
-            // slave pull — which presents as a sluggish keypress.
+            // One attempt: the push is re-armed on a timer (400 ms), and blocking retries
+            // take main-loop time from the matrix scan.
             const uint8_t ack = send_to_bridge(USER_SYNC_POLY_DATA, (void*)ls,
                                                sizeof(poly_sync_t), 1);
             if (sync_succeeded(ack)) {
                 tutorial_sync_sent();
             } else {
-                // Never bool-test the ack (every return is non-zero). Logged
-                // because a slave that never joins the tutorial shows dark
-                // keycaps and its ordinary status screen — which reads as "the
-                // tutorial is broken" rather than "the link dropped one frame".
+                // Never bool-test the ack (every return is non-zero). Logged: a slave
+                // that misses the tutorial shows dark keycaps.
                 static uint8_t s_tut_sync_fail;
                 if (++s_tut_sync_fail <= 5) {
                     uprintf("Tutorial sync to slave failed (ack=0x%02X)\n", ack);
@@ -233,45 +201,29 @@ void poly_tutorial_finish_if_done(void) {
         if (tutorial_finished()) {
             const bool was_skipped = tutorial_was_skipped();
             poly_tutorial_forget_passes();
-            // Order matters. tutorial_stop() restores the parked layout, drops any
-            // layer a chapter left held, blanks every panel and invalidates the
-            // dirty-window boxes; THEN the brightness is restored, THEN the legends are
-            // redrawn — so the panels are never repainted against stale state, and the
-            // legends drawn are the ones the board will actually type.
+            // Order: tutorial_stop() restores layout and layers, blanks the panels and
+            // invalidates the bboxes; then brightness; then the legends.
             tutorial_stop();
-            // Hand back the user's language and glyph script BEFORE the teardown
-            // repaint below. tutorial_stop() retires the preview, but the state only
-            // follows at the master block's poly_apply_draw_script(), later in the same
-            // pass: a skip mid-preview repainted one frame, and synced it to the slave,
-            // in the previewed language (review of #313). Idempotent on the normal end.
+            // Restore the user's language and script before the teardown repaint, or a
+            // skip mid-preview repaints (and syncs) one frame in the preview language.
             if (is_usb_host_side()) poly_apply_draw_script();
-            // ⚠️ RETIRE THE SYNC WORD FIRST — BEFORE the teardown's own
-            // sync_and_refresh_displays() below. tut[0] still holds whatever the last
-            // push wrote (ACTIVE, and the ARMED level Eden handed over), and both are
-            // LEVELS the slave acts on. Clearing it afterwards left a real race: the
-            // slave finishes off the TUT_DONE phase in the final push, so by the time
-            // that teardown sync arrives it is INACTIVE — and an ACTIVE word reaching
-            // an inactive slave arms s_start_pending, which tutorial_tick() then
-            // drains into a lesson running on the slave ALONE. (The zeroed word that
-            // follows cannot undo it; see the cancel in tutorial_sync_apply().)
+            // ⚠️ Clear the sync word before the teardown's sync_and_refresh_displays().
+            // tut[0] still holds ACTIVE/ARMED levels; an ACTIVE word reaching a slave
+            // that already finished arms s_start_pending, and tutorial_tick() starts a
+            // lesson on the slave alone (see tutorial_sync_apply()).
             if (is_usb_host_side()) {
                 poly_sync_t *ls = access_local_state();
                 for (uint8_t i = 0; i < TUTORIAL_SYNC_BYTES; ++i) ls->tut[i] = 0;
             }
             set_displays(get_local_state()->contrast, false);
-            // Two-pass (rows 0-2, matrix scan, rows 3-4) rather than a one-shot
-            // ALL_AT_ONCE, for the reason display_wakeup() gives: a full render is
-            // ~107 ms in one pass and would swallow the keystroke right after.
+            // Two-pass render, as in display_wakeup(): one pass is ~107 ms and would
+            // swallow the next keystroke.
             set_disp_refresh(START_FIRST_HALF);
             sync_and_refresh_displays();
-            // ⚠️ EEPROM LAST. The straight-through write (see mark_boot_intro_done)
-            // can trigger a wear-levelling consolidation — ~50-100 ms with
-            // interrupts off — and that must not land between the SPI writes that
-            // are handing the displays back.
-            // ⚠️ EEPROM writes run with the QSPI out of XIP; halt core1 across it.
-            // The overlay decompressor is free to be anywhere in flash, and the
-            // refresh just requested above is exactly what puts it there. Same
-            // lockout the fw-apply flush takes, and for the same hazard.
+            // ⚠️ EEPROM last: a wear-levelling consolidation (~50-100 ms, IRQs off) must
+            // not land between the SPI writes.
+            // ⚠️ EEPROM writes take the QSPI out of XIP: halt core1 (the overlay
+            // decompressor may be reading flash), as the fw-apply flush does.
             core1_hold();
             mark_boot_intro_done();
             core1_release();
@@ -281,16 +233,12 @@ void poly_tutorial_finish_if_done(void) {
 
 // ---- first-run tutorial callbacks (see features/anim/tutorial.h) -------------------
 // Matrix (row,col) -> packed display slot, or TUT_SLOT_NONE when no OLED sits behind
-// that key. The INVERSE of eden_idle_erase_legend's mapping, right-half `c--` display
-// fold included. That fold is why the mirrored skip key at the outer edge is NOT the
-// same local column on both halves: right display col 0 is the INNER edge.
+// that key. Because of the right-half fold, the mirrored skip key is not the same
+// local column on both halves (right display col 0 is the inner edge).
 static uint8_t tutorial_slot_of(uint8_t row, uint8_t col) {
     if (row >= MATRIX_ROWS || col >= MATRIX_COLS) return TUT_SLOT_NONE;
     if (!key_has_display(row, col)) return TUT_SLOT_NONE;
-    // ⚠️ The right-half column fold used to be re-derived here. It is key_display_index()'s
-    // job — the same fold the chip-select table and the dirty-window bboxes use — and a
-    // second copy is how the two drift. It returns 255 for a position with no panel of
-    // its own (the right half's absent col 0), which is the case this used to spell out.
+    // The fold is key_display_index()'s job (255 = no panel). Do not copy it.
     const uint8_t idx = key_display_index(row, col);
     if (idx == 255) return TUT_SLOT_NONE;
     return TUT_SLOT(row >= MATRIX_ROWS_PER_SIDE ? 1 : 0, idx);
@@ -313,12 +261,10 @@ uint8_t tutorial_collect_candidates(uint8_t* out, uint8_t max) {
     return n;
 }
 
-// The two Shift keys, left hand first. ⚠️ SCANNED FROM THE KEYMAP, not hardcoded to
-// (3,0) and (8,7): chapter 2 points a ring at one of them and refuses the other, so a
-// position that disagrees with the keymap would leave the lesson unclearable. The scan
-// is the same shape as tutorial_collect_candidates() and asks the same questions —
-// key_has_display() (a shift with no OLED cannot be pointed at) and the mod-tap unwrap
-// (a home-row Shift is a mod-tap, and its TAP keycode is what its legend says).
+// The two Shift keys, left hand first. ⚠️ Scanned from the keymap, not hardcoded:
+// chapter 2 points at one and refuses the other, so a wrong position makes the lesson
+// unclearable. Same checks as tutorial_collect_candidates(): key_has_display() and the
+// mod-tap unwrap.
 void tutorial_shift_slots(uint8_t out[TUT_SHIFT_STAGES]) {
     for (uint8_t i = 0; i < TUT_SHIFT_STAGES; ++i) out[i] = TUT_SLOT_NONE;
     for (uint8_t r = 0; r < MATRIX_ROWS; ++r) {
@@ -328,9 +274,7 @@ void tutorial_shift_slots(uint8_t out[TUT_SHIFT_STAGES]) {
             if (kc != KC_LEFT_SHIFT && kc != KC_RIGHT_SHIFT) continue;
             const uint8_t slot = tutorial_slot_of(r, c);
             if (slot == TUT_SLOT_NONE) continue;
-            // By HAND, from the slot's own side bit — not from the keycode. KC_RSFT on
-            // the left half is a perfectly ordinary keymap, and chapter 2 is teaching
-            // "either hand", not "either keycode".
+            // By hand (the slot's side bit), not keycode: KC_RSFT on the left is valid.
             const uint8_t hand = TUT_SLOT_RIGHT(slot) ? 1u : 0u;
             if (out[hand] == TUT_SLOT_NONE) out[hand] = slot;
         }
@@ -348,30 +292,21 @@ uint32_t tutorial_slot_letter(uint8_t slot) {
     return (uint32_t)('A' + (kc - KC_A));
 }
 
-// Any key whose job is to change layer. ⚠️ Derived from QMK's keycode RANGES, not from
-// a list of the layer keycodes this keymap happens to use — a hand-kept list is the
-// guard shape that goes stale the moment a keymap gains a layer key, and here going
-// stale means the tutorial silently leaves that key dark.
+// Any key whose job is to change layer, from QMK's keycode ranges, not a hand-kept list
+// (a missed layer key would stay dark in the tutorial).
 bool tutorial_is_layer_key(uint16_t kc) {
     return IS_QK_MOMENTARY(kc) || IS_QK_ONE_SHOT_LAYER(kc) || IS_QK_TO(kc) ||
            IS_QK_LAYER_TAP_TOGGLE(kc) || IS_QK_DEF_LAYER(kc) || IS_QK_TOGGLE_LAYER(kc) ||
            kc == KC_BASE;
 }
 
-// The key chapter 3 asks for: the MOMENTARY layer key, since holding is the gesture
-// chapter 2 just taught. Returns TUT_SLOT_NONE when this half has none — the master
-// asks both halves' keymaps, so a board with Fn on either side works.
+// The key chapter 3 asks for: the momentary layer key (holding is what chapter 2 taught).
 static bool tutorial_is_chapter3_key(uint16_t kc) {
     return IS_QK_MOMENTARY(kc);
 }
 
-// Is this key in a chapter's lit set? ⚠️ A direct per-key question now, not a
-// precomputed bitmap over display slots: update_displays() walks the MATRIX and already
-// knows (row, col), so the slot round-trip bought nothing. The letters are in BOTH sets
-// — they are the board the chapter transforms. Only the key the chapter asks you to
-// HOLD differs.
-// Does this matrix position resolve to `slot`? The inverse question to
-// tutorial_slot_of(), asked per key by the intro-mode visibility gate.
+// Does matrix position (row, col) resolve to `slot`? The inverse of tutorial_slot_of(),
+// asked per key by the intro-mode visibility gate.
 bool tutorial_slot_matches(uint8_t slot, uint8_t row, uint8_t col) {
     return slot != TUT_SLOT_NONE && tutorial_slot_of(row, col) == slot;
 }
@@ -394,17 +329,11 @@ static bool tutorial_matrix_of(uint8_t slot, uint8_t *row, uint8_t *col) {
     return display_index_to_matrix(TUT_SLOT_RIGHT(slot), TUT_SLOT_IDX(slot), row, col);
 }
 
-// draw_legend_cx_cy() and display_keycode_at() are in key_render_helpers.c
-// (poly_keymap_internal.h), and update_displays() uses them too.
+// draw_legend_cx_cy() and display_keycode_at() are in key_render_helpers.c.
 
-// The focus ripple repaints keys outside update_displays()' own pass and needs their
-// ordinary legend back under the arc — the same draw, so the same function.
-//
-// ⚠️ Draws NOTHING for a key that is not being rendered. Without this, the wavefront
-// crossing a hidden key drew that key's real legend, un-hiding exactly the keys the
-// lesson had darkened. The ARC is not gated on this — see the note in focus_ring.h; the
-// ring has to cross the whole board. The visibility question has ONE answer and both the
-// normal render path and the ripple ask it here.
+// The focus ripple repaints a key's ordinary legend under the arc with the same draw.
+// ⚠️ Draws nothing for a key the lesson hides, or the wavefront un-hides it. The arc
+// itself is not gated (focus_ring.h).
 // Does the tutorial leave this key lit? Always true outside the lesson.
 bool poly_slot_visible(uint8_t slot) {
     uint8_t r, c;
@@ -464,9 +393,8 @@ void tutorial_draw_board_legend(uint8_t slot) {
     emj_draw_tab_bottom(keycode);
     draw_mru_top_bar(keycode);
 
-    // ⚠️ The PAIR, in update_displays()' own order: to_static_text() first, render_key()
-    // only when it returned NULL. render_key() alone draws nothing at all for a key
-    // whose legend is static text.
+    // ⚠️ The pair, in update_displays()' order: to_static_text() first, render_key()
+    // only when it returned NULL.
     const uint32_t *text = to_static_text(keycode, state);
     if (text == NULL) {
         if (!render_key(keycode, state, mods) &&
@@ -485,11 +413,8 @@ void tutorial_draw_board_legend(uint8_t slot) {
                                 KDISP_CY_DEFAULT);
     }
 
-    // ⚠️ The app overlay (or the built-in Ctrl hint), as update_displays() draws it.
-    // Without it every key the ring crossed lost its icon on the ring's frames and got
-    // it back on the next full refresh: the keys around the ring flickered between the
-    // two (hardware, 2026-11-18). Same guards: no overlay on the Intl layer or in the
-    // first-run lesson.
+    // ⚠️ The app overlay (or Ctrl hint) as update_displays() draws it, or the keys
+    // around the ring flicker. Same guards: not on the Intl layer, not in the lesson.
     if (!add_lang && !tutorial_active()) {
         const uint32_t *hint = NULL;
         if (display_overlays) {
@@ -509,9 +434,8 @@ void tutorial_draw_board_legend(uint8_t slot) {
     }
 }
 
-// The two outer-edge top keys — the documented (not displayed) skip gesture. LEFT is
-// display (0,0); RIGHT is display (0,6), the outer edge at board x=223, NOT (0,0)
-// which the `c--` fold puts on the inner edge at x=143.
+// The two outer-edge top keys, the skip gesture. Left is display (0,0); right is
+// display (0,6), the outer edge (the fold puts (0,0) on the inner edge).
 static bool tutorial_is_skip_key(uint8_t row, uint8_t col) {
     const uint8_t slot = tutorial_slot_of(row, col);
     return slot == TUT_SLOT(0, 0) || slot == TUT_SLOT(1, 6);
@@ -519,10 +443,8 @@ static bool tutorial_is_skip_key(uint8_t row, uint8_t col) {
 
 uint8_t tutorial_slot_at(uint8_t row, uint8_t col) { return tutorial_slot_of(row, col); }
 
-// The menus' recents (the bottom row of _LL and _EMJ, and its Preset/Clear controls)
-// stay dark for the whole lesson: on a new board they are empty or the factory's, and a
-// lit row reads as something the lesson points at (hardware round 33). Base, beside
-// them, keeps its legend; the tour asks for it next.
+// The menus' recents (bottom row of _LL and _EMJ, with Preset/Clear) stay dark for the
+// whole lesson; a lit row looks like something the lesson points at.
 bool tutorial_hides_recent(uint8_t row, uint8_t col) {
     const uint16_t kc = display_keycode_at(get_local_layer(), row, col);
     return (kc >= KC_EMJ_MRU_BASE && kc < KC_EMJ_MRU_BASE + MRU_CAP) ||
@@ -531,14 +453,11 @@ bool tutorial_hides_recent(uint8_t row, uint8_t col) {
            kc == KC_LANG_CLEAR;
 }
 
-// The two chrome keys are the two halves of the skip gesture (tutorial_is_skip_key):
-// Esc at left display (0,0) says how to leave, and its mirror — right display (0,6),
-// the OUTER edge — shows the chapter. Either still skips when held.
+// The chrome keys are the skip-gesture keys: Esc (left (0,0)) says how to leave, its
+// mirror (right (0,6)) shows the chapter. Either skips when held.
 static const uint32_t *tutorial_chrome_label(uint8_t row, uint8_t col) {
     const uint8_t slot = tutorial_slot_of(row, col);
-    // The key the tour is asking for shows its OWN legend, even where the chrome sits:
-    // the emoji page arrow is the progress key's position, and a key labelled "9/10"
-    // cannot be asked for as "the next page".
+    // The key the tour asks for shows its own legend, even where the chrome sits.
     if (slot != TUT_SLOT_NONE && slot == tutorial_tour_target()) return NULL;
     if (slot == TUT_SLOT(0, 0)) return tutorial_skip_label();
     if (slot == TUT_SLOT(1, 6)) return tutorial_progress_label();
@@ -585,40 +504,30 @@ void tutorial_draw_chrome(uint8_t row, uint8_t col) {
 }
 
 // ---- chapter 3: languages and glyph scripts, previewed on the board only ----------
-//
-// ⚠️ BOARD-ONLY. The host polls GET_LANG every second and SWITCHES THE OS LAYOUT to
-// match (PolyHost's language-changed flow), so a preview written into
-// local_state->lang would retype the user's OS in Greek. poly_reported_lang() is what
-// GET_LANG and the EEPROM save read instead, and it answers with the REAL language for
-// as long as a preview is on screen. The glyph script needs no such guard: cmd 30 and
-// the save both read get_glyph_script(), which the preview never touches.
+// ⚠️ Board only. The host polls GET_LANG and switches the OS layout to match, so
+// GET_LANG and the EEPROM save read poly_reported_lang(), which returns the real
+// language during a preview. The glyph script needs no guard: cmd 30 and the save
+// read get_glyph_script(), which the preview does not touch.
 typedef struct {
     bool            script;   // false = a keyboard language (LANG_*), true = GLYPH_*
     uint8_t         value;
     const uint32_t *name;     // Latin name: status panel + the LEFT half's keys. ASCII.
-    // The language's own name for itself, for the RIGHT half's keys, one character per
-    // keycap. NULL for a glyph script (its keys spell `name` through the script) and for
-    // a name drawn from `strip`.
+    // The language's own name, for the right half, one character per keycap. NULL for
+    // a glyph script and for a name drawn from `strip`.
     const uint32_t *native;
     bool            rtl;      // native reads right to left: laid out from the right
-    // A name the keycap renderer cannot spell character by character — joined letters,
-    // attached vowel signs, or glyphs the fonts lack — pre-rendered offline into keycap
-    // tiles (dev/tools/gen_tutorial_names.py -> features/anim/tutorial_names_gen.h).
+    // A name the keycap renderer cannot spell per character, pre-rendered into tiles
+    // (dev/tools/gen_tutorial_names.py -> features/anim/tutorial_names_gen.h).
     const tut_name_strip_t *strip;
-    // The left status panel's lead-in; the right panel finishes it with `name` and a
-    // "?" (tutorial_preview_name()), so every lead-in must open a QUESTION. ONE per row,
-    // never a rotation: a 5-phrase cycle over 11 items repeated itself, and every script
-    // said "Or write in" ("make sure there is no repeating text", hardware).
+    // The left status panel's lead-in; the right panel adds `name` and "?"
+    // (tutorial_preview_name()), so each lead-in must open a question. One per row, so
+    // no text repeats.
     const uint32_t *lead;
 } tut_preview_t;
 
-// A tour, not a catalogue: scripts that look nothing like each other, then the
-// fantasy faces. Order is the order shown.
-//
-// Every native name is the LANGUAGE's name for itself (한국어, not the script's name
-// 한글). The ones spelled per key are scripts whose letters stand alone and are in the
-// fonts; the rest are pre-rendered strips — joined Arabic, Devanagari with its attached
-// vowel signs, and 日本語 / 한국어, whose glyphs the keycap fonts do not carry.
+// The preview order. Native names are the language's name for itself (한국어, not 한글).
+// Scripts whose letters stand alone are spelled per key; joined or missing glyphs use
+// pre-rendered strips.
 static const tut_preview_t s_tut_preview_all[] = {
     {false, LANG_ELGR,      U"Greek",    U"\u0395\u039B\u039B\u0397\u039D\u0399\u039A\u0391", false, NULL, U"How about"}, // ΕΛΛΗΝΙΚΑ
     {false, LANG_ARSA,      U"Arabic",   NULL, false, &TUT_NAME_STRIP_AR, U"Do you speak"},             // العربية
@@ -638,11 +547,8 @@ _Static_assert(TUT_PREVIEW_ALL <= TUT_PREVIEW_MAX, "preview table exceeds the pl
 static uint8_t s_tut_preview[TUT_PREVIEW_ALL];   // indices into the table, renderable only
 static uint8_t s_tut_preview_n;
 
-// Can this board draw the entry? Asked of the fonts actually flashed, through the same
-// lookup the renderer uses: on a fresh board with no font pack every non-Latin entry
-// fails here and the chapter shows only the reveal, rather than a board of blanks.
-// Shared with the demo's language and script tour (features/anim/demo_mode.c), which asks the same
-// question of the same fonts.
+// Can the flashed fonts draw the entry (same lookup as the renderer)? Without a font
+// pack only the Latin entries pass. Also used by the demo (features/anim/demo_mode.c).
 bool poly_preview_renderable(bool script, uint8_t value) {
     uint32_t cp = 0;
     if (script) {
@@ -663,9 +569,7 @@ uint8_t tutorial_preview_prepare(void) {
     const uint8_t own = poly_reported_lang();
     for (uint8_t i = 0; i < TUT_PREVIEW_ALL; ++i) {
         const tut_preview_t *e = &s_tut_preview_all[i];
-        // Skip the user's own language: the chapter shows what ELSE the board speaks.
-        // (The lesson runs on TUT_PARKED_LANG, so showing it would change the board, but
-        // a Greek user does not need Greek introduced.)
+        // Skip the user's own language.
         if (!e->script && e->value == own) continue;
         if (tut_preview_renderable(e)) s_tut_preview[s_tut_preview_n++] = i;
     }
@@ -684,10 +588,9 @@ uint8_t tutorial_lang_slot(void) {
 }
 
 // ---- the key tour: the language menu, then the emoji menu -----------------------
-// Each step is a real key on a real layer; the lesson points at it, the user presses it,
-// and it ACTS (see the pass-through in process_record_user()). The kinds and the layer
-// each step leaves on are kept here beside the slots, on both halves, so the status
-// prose and the layer guard need nothing but the step index.
+// Each step is a real key on a real layer that acts when pressed (pass-through in
+// process_record_user()). Kinds and layers are kept beside the slots on both halves,
+// so the prose and the layer guard need only the step index.
 typedef enum {
     TUT_TOUR_LANG = 0,   // the Lang key: opens _LL
     TUT_TOUR_LCAT,       // a region tab on _LL (arg = region)
@@ -712,15 +615,12 @@ typedef enum {
 #define TUT_NEED_INTL    0x01u   // Intl held (_ADDLANG1 on)
 #define TUT_NEED_PICKER  0x02u   // the picker latched (Intl + Ctrl tapped)
 #define TUT_NEED_CLOSED  0x04u   // the picker NOT latched (the Ctrl tap must open it)
-#define TUT_INERT        0x08u   // accepted, but the press does NOT reach the board: the
-                                 // Intl letter would type its accent into whatever app
-                                 // has focus, which a lesson must never do
+#define TUT_INERT        0x08u   // accepted, but the press does not reach the board
+                                 // (the Intl letter would type its accent into the
+                                 // focused app)
 
-// A few emoji tabs rather than all twelve — the menu is taught by then, and the point is
-// the variety: two tabs on each half, so the ring crosses the split. Candidates per half
-// in preference order; the ACTIVE category is skipped (pressing the tab that is already
-// open changes nothing on screen — "we should not ask to press the first tab which is
-// active by default", hardware), so each half has a spare.
+// Two emoji tabs per half, so the ring crosses the split. Candidates in preference
+// order; the active category is skipped (pressing it changes nothing).
 static const uint8_t s_tut_emj_left[]  = {0, 4, 5};    // smileys, animals, food (left-half tabs)
 static const uint8_t s_tut_emj_right[] = {7, 8, 9};    // travel, sports, tools  (right-half tabs)
 #define TUT_EMJ_TABS_PER_HALF 2u
@@ -735,10 +635,8 @@ static uint8_t s_tour_kind[TUT_TOUR_MAX];
 static uint8_t s_tour_arg[TUT_TOUR_MAX];
 static uint8_t s_tour_n;
 
-// ⚠️ The accent the Intl chapter picks is KEPT: the one setting a lesson deliberately
-// changes, agreed for this instance ("for that one instance it would be fine to accept
-// the alternative"). Everything else the lesson touches — the layout, the layers, the
-// preview language — is handed back.
+// The accent the Intl chapter picks is kept; everything else the lesson touches is
+// restored.
 
 // The first key on `layer` holding `kc` that has a panel, or TUT_SLOT_NONE.
 static uint8_t tut_find_slot(uint8_t layer, uint16_t kc) {
@@ -758,9 +656,7 @@ static uint16_t latin_slot_keycode(uint8_t n) {
     return n == 10 ? KC_LAT10 : KC_LAT11;
 }
 
-// Everything about a step that follows from its KIND, in flash. These used to be three
-// per-step RAM arrays filled beside the slots (84 B of SRAM on a chip with ~1.7 KB free)
-// holding nothing a kind does not already decide.
+// Everything about a step that follows from its kind, in flash (saves SRAM).
 typedef struct {
     uint8_t after;   // the layer on top of _L0 once pressed; 0xFF none (ENFORCED)
     uint8_t allow;   // a layer the user may HOLD here, allowed but never forced; 0xFF none
@@ -808,16 +704,11 @@ static const tut_tour_kind_info_t *tut_step_info(int16_t step) {
     return &k_tour_kind[s_tour_kind[step]];
 }
 
-// Choose the Intl chapter's letter and accent: a letter on the base layer with at least
-// three accents on the picker's first page, and an accent that is NOT the one already
-// picked (choosing the current one would change nothing on screen). `seed` varies the
-// letter on the master; the slave builds with any seed and is SENT the two slots over
-// the link (tut[5]), so the halves cannot disagree about which keys to point at.
+// Choose the Intl chapter's letter and an accent that is not the one already picked
+// (at least three accents on the picker's first page). `seed` varies the letter on
+// the master; the slave gets the two slots over the link (tut[5]).
 static bool tut_choose_intl(uint32_t seed, uint16_t *letter, uint8_t *alt_slot) {
-    // Vowels only (hardware round 34): their accents are the ones a reader recognises
-    // (é, ü, å), where a consonant's row is mostly marks nobody types. The pass over
-    // every letter stays as the fallback, for a keymap that moved all five vowels off
-    // the base layer.
+    // Vowels first (recognisable accents); all letters as the fallback.
     static const uint16_t k_vowels[] = {KC_A, KC_E, KC_I, KC_O, KC_U};
     uint16_t cand[26];
     uint8_t  n = 0;
@@ -856,9 +747,8 @@ uint8_t tutorial_tour_build(tut_tour_step_t out[TUT_TOUR_MAX], uint32_t seed) {
     const uint8_t lang = tutorial_lang_slot();
     if (lang != TUT_SLOT_NONE) {
         tut_tour_add(out, TUT_TOUR_LANG, 0, lang);
-        // Every region tab but the one already open: pressing it would change nothing on
-        // screen. The region is synced, so both halves skip the same tab and agree on the
-        // steps. (The empty-region test is a guard only; all six regions carry languages.)
+        // Every region tab except the open one. The region is synced, so both halves
+        // skip the same tab.
         for (uint8_t r = 0; r < NUM_LANG_REGIONS; ++r) {
             if (r == lang_active_region() || lang_region_count(r) == 0) continue;
             tut_tour_add(out, TUT_TOUR_LCAT, r, tut_find_slot(_LL, LCAT(r)));
@@ -932,9 +822,8 @@ static uint8_t tut_tour_allowed_layer(void) {
     return (step < 0 || step >= s_tour_n) ? 0xFFu : tut_step_info(step)->allow;
 }
 
-// Can the current step's key be pressed right now? Only the Intl chapter says no: its
-// Ctrl, letter and accent do something else entirely without Intl held and the picker
-// in the right state (the letter would TYPE its accent).
+// Can the step's key be pressed now? Only the Intl chapter can say no (without Intl
+// held and the picker in the right state, the letter would type its accent).
 static bool tut_tour_step_ready(void) {
     const int16_t step = tutorial_tour_step();
     if (step < 0 || step >= s_tour_n) return true;
@@ -950,10 +839,8 @@ static bool tut_tour_step_inert(void) {
     return step >= 0 && step < s_tour_n && (tut_step_info(step)->need & TUT_INERT) != 0u;
 }
 
-// Master, every housekeeping pass: the Intl picker only exists while Intl is held, so a
-// user who lets go mid-sequence would face a Ctrl or a letter that no longer does what
-// the lesson says. Rewind to the step that asks for the hold again; and a picker closed
-// by a second Ctrl tap rewinds to the Ctrl step.
+// Master, every pass: if the user lets go of Intl mid-sequence, rewind to the hold
+// step; if a second Ctrl tap closed the picker, rewind to the Ctrl step.
 static void poly_tutorial_tour_rewind_if_let_go(void) {
     const int16_t step = tutorial_tour_step();
     if (step < 0 || step >= s_tour_n || tutorial_tour_seen()) return;
@@ -974,13 +861,9 @@ static void poly_tutorial_tour_rewind_if_let_go(void) {
     if (back != 0xFFu) tutorial_tour_rewind(back);
 }
 
-// "letter X" for the Intl chapter's prose, the letter in capitals.
-//
-// ⚠️ Read from the KEY the letter step points at, never from a variable holding the
-// draw. The letter is drawn at random on the MASTER; the slave builds its own tour with
-// its own seed and only learns the master's key over the link. Prose from the local
-// draw said "letter Y" on the right panel while the ring and the pulse sat on E
-// (hardware). tutorial_tour_slot() is the synced key on the slave.
+// "letter X" for the Intl chapter's prose, in capitals.
+// ⚠️ Read from the key the letter step points at (tutorial_tour_slot(), synced), never
+// from the local draw: the slave's draw differs from the master's.
 static const uint32_t *tut_letter_words(const uint32_t *prefix) {
     uint32_t *const buf = s_tut_prose;
     uint8_t         n = 0;
@@ -997,9 +880,8 @@ static const uint32_t *tut_letter_words(const uint32_t *prefix) {
     return buf;
 }
 
-// The status prose: the LEFT panel opens the sentence, the right finishes it. Every
-// line is different — the same words twice read as the board repeating itself.
-// `seen` is the dwell after the press, where a held layer is on screen.
+// The status prose: the left panel opens the sentence, the right finishes it. No line
+// repeats. `seen` is the dwell after the press.
 const uint32_t *tutorial_tour_line(uint8_t step, bool left, bool seen) {
     if (step >= s_tour_n) return NULL;
     switch (s_tour_kind[step]) {
@@ -1059,11 +941,8 @@ const uint32_t *tutorial_tour_line(uint8_t step, bool left, bool seen) {
     }
 }
 
-// Round 45: the emoji steps show one emoji on the status panel, after the LEFT line
-// ("Smileys 🙂 | and faces"). The left lines are the short ones (38..62 px), so a
-// full-size emoji (up to 45 px) still fits the 128 px panel; after the right line it
-// would not ("big and small" is 97 px). A pack glyph, so the caller draws it only when
-// the font pack actually has it.
+// The emoji steps show one emoji after the left line (the short one, 38..62 px), so a
+// 45 px emoji still fits the 128 px panel. A pack glyph: draw it only if present.
 uint32_t tutorial_tour_emoji(uint8_t step) {
     if (step >= s_tour_n) return 0;
     switch (s_tour_kind[step]) {
@@ -1085,10 +964,8 @@ uint32_t tutorial_tour_emoji(uint8_t step) {
 
 const uint32_t *tutorial_tour_key(uint8_t step, bool left, bool seen) {
     if (step >= s_tour_n || left || seen) return NULL;
-    // The keycap draws INTL_PICKER_LEGEND in its 14 pt face; the panel draws the same
-    // three characters baked at 18 px (ICON_INTL_PICKER_SMALL), because the 14 pt face
-    // made the framed key fill the panel. ⚠️ If the keycap legend ever changes, this
-    // glyph has to be re-baked (gfx_icons.h) or the panel names a key nobody can see.
+    // The panel draws the keycap's INTL_PICKER_LEGEND baked at 18 px
+    // (ICON_INTL_PICKER_SMALL). ⚠️ If the keycap legend changes, re-bake it (gfx_icons.h).
     return s_tour_kind[step] == TUT_TOUR_INTL_CTRL ? ICON_INTL_PICKER_SMALL : NULL;
 }
 
@@ -1129,9 +1006,7 @@ const uint32_t *tutorial_preview_phrase(void) {
     return e != NULL ? e->lead : U"...";
 }
 
-// Which half spells the NATIVE name for this item: alternating by table row, so the
-// Latin name is not always on the same side ("too static", hardware). The name row is
-// the one thing both halves know about the item, so they agree without being told.
+// Which half spells the native name: alternates by table row, which both halves know.
 static bool tut_native_on(uint8_t side) {
     const uint8_t row = tutorial_preview_entry();
     const uint8_t native_side = (row & 1u) ? 0u : 1u;
@@ -1139,12 +1014,10 @@ static bool tut_native_on(uint8_t side) {
 }
 
 // ---- the name spelled on the keys (TUT_LANG_NAME) ----
-// One half: the Latin name; the other: the language's own name (they swap sides from one
-// item to the next, tut_native_on()), per character or as
-// pre-rendered tiles; a glyph script spells its Latin name through its own glyphs. A
-// name of up to 7 units sits on the middle display row (row 2); a longer one is split
-// over row 1 and row 2, the first half on top. Every letter row has 7 panels per half,
-// ordered here by board x, built once per half from the shared geometry table.
+// One half shows the Latin name, the other the native name (sides alternate,
+// tut_native_on()), per character or as tiles; a glyph script spells its Latin name in
+// its own glyphs. Up to 7 units fit row 2; a longer name is split over rows 1 and 2.
+// Each letter row has 7 panels per half, ordered by board x.
 #define TUT_NAME_ROW_TOP  1u
 #define TUT_NAME_ROW      2u
 #define TUT_NAME_KEYS     7u
@@ -1223,9 +1096,7 @@ static int8_t tut_name_slot_unit(uint8_t side, uint8_t idx, uint8_t n, uint8_t t
         const uint8_t count = r == 0 ? top : (uint8_t)(n - top);
         const uint8_t avail = s_tut_name_n[side][r];
         if (count == 0 || count > avail) continue;
-        // Centred, and when the spare key count is odd the odd key goes to the OUTER
-        // edge, so the word leans toward the split (keys are ordered by board x, so the
-        // split is the right end of the left half and the left end of the right half).
+        // Centred; an odd spare key goes to the outer edge, so the word leans to the split.
         const uint8_t slack = (uint8_t)(avail - count);
         const uint8_t start = side == 0 ? (uint8_t)((slack + 1u) / 2u) : (uint8_t)(slack / 2u);
         for (uint8_t k = 0; k < count; ++k) {
@@ -1235,13 +1106,11 @@ static int8_t tut_name_slot_unit(uint8_t side, uint8_t idx, uint8_t n, uint8_t t
     return -1;
 }
 
-// What this key shows while the board is naming an item (or on the "more" screens).
-// Returns 0 (not a name key), 1 (a character in *cp), 2 (a pre-rendered tile in *tile)
-// or 3 (a character in *cp, drawn in the heavy splash face).
-// The "more" screens, one at a time: the NUMBER on the left half and the WORD on the
-// right — first the layouts this firmware knows ("160 | LAYOUTS"), then the alternative
-// glyph scripts ("10 FUN | SCRIPTS").
-// Read from the enums, so the screens stay true as languages and scripts are added.
+// What this key shows while the board names an item (or on the "more" screens).
+// Returns 0 (not a name key), 1 (a character in *cp), 2 (a tile in *tile) or 3 (a
+// character in *cp, in the heavy splash face).
+// The "more" screens: the number on the left half, the word on the right ("160 |
+// LAYOUTS", "10 FUN | SCRIPTS"), counted from the enums.
 // Returns the unit count for THIS half's middle row.
 static uint8_t tut_more_units(bool right, bool scripts, uint32_t out[TUT_NAME_UNITS]) {
     uint8_t n = 0;
@@ -1328,10 +1197,9 @@ static void tut_draw_name_tile(const uint8_t *tile) {
     }
 }
 
-// The language preview's bookkeeping. s_tut_real_lang is the user's language while a
-// preview is written over it (0xFF = no preview); s_tut_written_lang is what we wrote,
-// so a host SET_LANG that lands mid-preview is recognised as the new real value rather
-// than being overwritten and then "restored" to the old one.
+// s_tut_real_lang is the user's language under a preview (0xFF = none);
+// s_tut_written_lang is what we wrote, so a host SET_LANG mid-preview becomes the new
+// real value.
 static uint8_t s_tut_real_lang    = 0xFF;
 static uint8_t s_tut_written_lang = 0xFF;
 
@@ -1346,27 +1214,18 @@ void poly_set_host_lang(uint8_t lang) {
     if (s_tut_real_lang != 0xFF) s_tut_real_lang = lang;
 }
 
-// The language to STORE. Only the master keeps s_tut_real_lang; the slave receives the
-// preview through the ordinary sync and cannot tell it from the user's language. So
-// while the lesson runs the slave keeps the language it already stored, or a flush
-// then (a suspend, SAVE_EEPROM) would persist a board-only preview on that half.
+// The language to store. Only the master knows s_tut_real_lang, so during the lesson
+// the slave keeps the language it already stored.
 uint8_t poly_persisted_lang(void) {
     if (!is_keyboard_master() && (tutorial_active() || demo_sync_active())) return load_user_eeconf().lang;
     return poly_reported_lang();
 }
 
-// Master only, once per housekeeping pass: write or retire the preview. Returns the
-// glyph script the board should DRAW (the preview's, or the user's own).
-//
-// The demo's language tour writes its preview through here too (demo_preview()), so the
-// host-facing guarantees above hold for it unchanged: GET_LANG and the settings save keep
-// reading the user's real language.
-//
-// ⚠️ The whole tutorial runs on TUT_PARKED_LANG, the way tutorial_enter_base_layout()
-// parks the layout on _L0. The lesson names letters from keymaps[_BL]
-// (tutorial_slot_letter()) while the keycap draws them in the board's language, so on
-// Korean the status panel asked for "A" over a key showing a Hangul letter. A script
-// item keeps the parked language underneath; only a language item replaces it.
+// Master only, once per pass: write or retire the preview. Returns the glyph script to
+// draw. The demo's language tour uses it too (demo_preview()).
+// ⚠️ The tutorial runs on TUT_PARKED_LANG, as the layout is parked on _L0: the lesson
+// names letters from keymaps[_BL] (tutorial_slot_letter()), so the keycaps must show
+// the same language. A script item keeps the parked language underneath.
 #define TUT_PARKED_LANG LANG_ENUS
 static uint8_t poly_tutorial_apply_preview(void) {
     poly_sync_t          *ls = access_local_state();
@@ -1401,11 +1260,9 @@ static uint8_t poly_tutorial_apply_preview(void) {
     return (has && script) ? value : get_glyph_script();
 }
 
-// Forget the tour's let-through presses. ⚠️ An entry is removed only when its key's
-// release arrives while the lesson runs, so a lesson that ENDS with a passed key still
-// held (Intl held on an Intl step, Esc held to skip) leaks it; after four leaks a later
-// MO() release would be swallowed and its layer left on. Cleared at every arming and at
-// the finish edge.
+// Forget the tour's let-through presses. ⚠️ An entry is removed only on its release
+// during the lesson, so a lesson that ends with a key held leaks it; after four leaks
+// an MO() release would be swallowed. Cleared at arming and at the finish edge.
 void poly_tutorial_forget_passes(void) {
     for (uint8_t i = 0; i < TUT_PASS_MAX; ++i) s_tut_pass_row[i] = s_tut_pass_col[i] = 0xFFu;
 }
@@ -1419,23 +1276,10 @@ void poly_tutorial_skip_reset(void) {
 // through (poly_tutorial_tour_passes()). Returns what process_record_user() returns.
 bool poly_tutorial_record(keyrecord_t *record) {
     const uint8_t row = record->event.key.row, col = record->event.key.col;
-    // ⚠️ SHIFT IS THE ONE EXCEPTION, and it has to be a real one. Chapter 2 asks
-    // the user to hold Shift and watch every legend change — and the legends follow
-    // local_layer->mods, which only moves if QMK actually registers the modifier.
-    // Faking it would make the chapter a simulation of the board rather than the
-    // board. A bare Shift hold types nothing, so "nothing reaches the host
-    // mid-lesson" survives; this is also the standing rule that modifiers and layer
-    // keys must fall through a swallow, which the Intl layer learned twice.
     uint16_t kc = poly_keycode_at(_BL, row, col);
     kc = poly_mt_tap(kc);
-    // ⚠️ SHIFT AND THE LAYER KEYS ARE THE EXCEPTIONS, and they have to be real
-    // ones. Chapters 2 and 3 ask the user to hold a key and watch every legend
-    // change — and the legends follow local_layer->mods and ->layer, which only
-    // move if QMK actually registers the modifier / applies the layer. Faking it
-    // would make the chapters a simulation of the board rather than the board. A
-    // bare Shift or a held Fn types nothing on its own, so "nothing reaches the
-    // host mid-lesson" survives; this is also the standing rule that modifiers and
-    // layer keys must fall through a swallow, which the Intl layer learned twice.
+    // ⚠️ Shift and the layer keys must really act: chapters 2 and 3 watch legends follow
+    // local_layer->mods and ->layer. A bare Shift or held Fn types nothing.
     if (kc == KC_LEFT_SHIFT || kc == KC_RIGHT_SHIFT) {
         tutorial_hold(TUT_HOLD_SHIFT, record->event.pressed, tutorial_slot_of(row, col));
         return true;        // let QMK register/unregister it
@@ -1446,21 +1290,14 @@ bool poly_tutorial_record(keyrecord_t *record) {
             tutorial_hold(TUT_HOLD_LAYER, record->event.pressed, tutorial_slot_of(row, col));
             return true;
         }
-        // ⚠️ Every other layer key: swallow the PRESS, pass the RELEASE. Passing the
-        // press let TO(_EMJ) — beside B on the base layer, and DARK in chapter 1 —
-        // move the whole board onto the emoji layer, where it latched: every letter
-        // key showed an emoji for the rest of the lesson (hardware). "Hidden" is two
-        // invariants, blank AND inert, and this key was only blank.
-        // The release still goes through: swallowing a layer key's release leaves the
-        // board stuck on that layer (the bug MO(_ADDLANG1) shipped), and a release
-        // with no press behind it is a no-op for MO/TO/TG/OSL and for KC_BASE, which
-        // acts on the press.
+        // ⚠️ Every other layer key: swallow the press, pass the release. A passed press
+        // (TO(_EMJ), dark in chapter 1) latched the emoji layer for the lesson; a
+        // swallowed release leaves the layer stuck.
         return !record->event.pressed;
     }
     if (record->event.pressed) {
-        // A press that is not the key being asked for does NOTHING, deliberately:
-        // silence is the correction. The only other meaning a key can carry here
-        // is the documented hold-to-skip.
+        // A press that is not the asked-for key does nothing; the only other action is
+        // hold-to-skip.
         if (!tutorial_press(tutorial_slot_of(row, col)) && tutorial_is_skip_key(row, col)) {
             if (s_tut_skip_since == 0) s_tut_skip_since = timer_read32();
         }

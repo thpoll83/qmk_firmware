@@ -10,18 +10,15 @@
 #include "lib/drivers/disp_array.h"
 #include "user_lang.h"
 
-// ── Region grouping ───────────────────────────────────────────────────────────
-//
-// Languages are grouped into continent regions, mirroring the PolyHost "Select
-// language" menu (services/lang_regions.py: LANG_REGION + LANG_REGION_ORDER).
-// REGION_LANGS lists the LANG_* enum indices region by region in display order;
-// REGION_OFFSET[r]..REGION_OFFSET[r+1] is region r's slice. Keep both in sync
-// with the host whenever the language list or the region mapping changes.
-//
+// ── Region grouping ─────────────────────────────────────────�
+// Languages are grouped by continent like the PolyHost "Select language" menu
+// (services/lang_regions.py: LANG_REGION + LANG_REGION_ORDER). REGION_LANGS lists LANG_*
+// indices region by region; REGION_OFFSET[r]..REGION_OFFSET[r+1] is region r. ⚠️ Keep
+// both in sync with the host.
 // Region order: 0 Americas · 1 Europe · 2 Middle East & Caucasus · 3 Africa ·
 //               4 Asia · 5 Oceania
-// Within a region: alphabetical by country code; same-country entries keep
-// enum (= GET_LANG_LIST) order — matching the host's stable sort.
+// Within a region: by country code; same-country entries keep enum order (the host's
+// stable sort).
 
 static const uint8_t REGION_OFFSET[NUM_LANG_REGIONS + 1] = {
     0, 30, 103, 124, 173, 222, 241,
@@ -154,11 +151,9 @@ int16_t lang_index_for_keycode(uint16_t keycode) {
         return (int16_t)lang;
     }
     if (keycode >= LUSER(0) && keycode < LUSER(LANG_USER_KEYS)) {
-        // Key n is slot n, when it holds a language that is not an override; blank and
-        // inert otherwise. A fixed slot, not "the n-th filled one", and on the master
-        // only once the other half has the same copy: while a slot uploads or its copy
-        // is pending, the half that draws the key can show another language than the one
-        // the master would select.
+        // Key n is slot n when it holds a new language (not an override), else blank and
+        // inert. On the master only once the other half has the same copy, so both
+        // halves select the same language.
         const uint8_t lang = (uint8_t)(USER_LANG_FIRST + (keycode - LUSER(0)));
         return (lang < USER_LANG_END && user_lang_filled(lang) && user_lang_base(lang) == 0xFF &&
                 user_lang_halves_agree(lang))

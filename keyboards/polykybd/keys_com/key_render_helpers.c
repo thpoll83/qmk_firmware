@@ -1,11 +1,10 @@
 // Copyright 2026 thpoll83
 // SPDX-License-Identifier: GPL-2.0-or-later
 //
-// Keycap render helpers that update_displays() and kdisp_idle() in poly_keymap.c call:
+// Keycap render helpers called by update_displays() and kdisp_idle() (poly_keymap.c):
 // the legend-size planner binding, the overlay blit and its on-screen slot set, the
 // language flag key, the FW-2 confirm key, the MRU bar, the keycode resolvers (with the
-// F-row alignment on split72), the idle legend relocation and the centred legend draw.
-// Moved out of keys_com/poly_keymap.c; the code and the call order are unchanged.
+// split72 F-row alignment), the idle legend relocation and the centred legend draw.
 
 #include QMK_KEYBOARD_H
 
@@ -31,22 +30,17 @@ extern const GFXfont NotoSans_Regular_Nano_10px7b;
 extern const GFXfont NotoSans_Regular_Mid_19px7b;
 
 // ── Keycap legend SIZE (enum poly_glyph_size, HID cmd 34) ────────────────────
-//
-// The relocation + placement arithmetic is the PURE planner in base/legend_plan.c
-// (unit-tested: make test:polykybd_legend_plan); the wrappers below bind it to the
-// assembled font set and this variant's visible window, keeping the signatures the
-// render path has always called.
+// The arithmetic is the pure planner in base/legend_plan.c (make test:polykybd_legend_plan);
+// these wrappers bind it to the font set and this variant's window.
 _Static_assert(LEGEND_PLAN_SIZE_COUNT == GLYPH_SIZE_COUNT,
                "legend_plan's size table no longer covers poly_glyph_size");
 _Static_assert(LEGEND_PLAN_SIZE_S == GLYPH_SIZE_S && LEGEND_PLAN_SIZE_M == GLYPH_SIZE_M &&
                LEGEND_PLAN_SIZE_L == GLYPH_SIZE_L,
                "legend_plan's size indices drifted from poly_glyph_size");
 
-// How far an idle legend with no free space of its own may hang OFF the visible
-// window to win itself some anti-burn-in travel (legend_plan_idle_travel). The
-// scratch buffer really extends there and kdisp_send_window() streams the window
-// only, so the ink is clipped by the panel edge, not by an array bound — but that
-// is a property of the geometry, so assert it rather than trusting the number.
+// How far an idle legend with no slack may hang off the visible window
+// (legend_plan_idle_travel). The scratch buffer extends there and only the window is
+// sent, so the ink is clipped by the panel edge; asserted below.
 #define IDLE_TRAVEL_OVERHANG_PX 3
 _Static_assert(IDLE_TRAVEL_OVERHANG_PX <= BUFFER_SLACK_W, "idle travel would run off the west of the buffer");
 _Static_assert(IDLE_TRAVEL_OVERHANG_PX <= BUFFER_SLACK_E, "idle travel would run off the east of the buffer");
@@ -79,31 +73,23 @@ void plan_main_legend(const uint32_t* text, int8_t small_x, int8_t small_y,
 }
 
 // Returns builtin icon/symbol overlay text for keycode based on current modifiers and mod-tap states.
-// The OS-aware shortcut-hint table itself lives in features/hints/os_hints.c as a PURE
-// function. This wrapper is the only thing that knows where the two inputs come
-// from, so the table can be exercised directly in a unit test.
+// The OS-aware table is the pure function in features/hints/os_hints.c; this wrapper
+// supplies its inputs.
 const uint32_t* keycode_to_disp_overlay(uint16_t keycode) {
     const uint32_t* hint = os_hint_for_keycode(keycode, get_local_layer()->mods, get_local_state()->active_os);
-    // The hint icons are a font-pack font (dev/tools/hint_icons.py, symbol bundle). With
-    // no pack flashed their glyphs are absent, and drawing one would show the
-    // missing-glyph '!' on every key the modifier touches: show no hint instead, so
-    // the key keeps its own legend. A leading control code is a display-list op
-    // (the mod-tap badge), whose glyphs are resident.
+    // The hint icons are a font-pack font: without a pack show no hint (not '!'), so the
+    // key keeps its legend. A leading control code (the mod-tap badge) uses resident glyphs.
     if (hint != NULL && hint[0] >= 0x20 && kdisp_gfx_glyph(g_all_fonts, g_all_font_count, hint[0]) == NULL) {
         return NULL;
     }
     return hint;
 }
 
-// Which of the 90 overlay keycode-slots are currently on screen, rebuilt as a side
-// effect of every full update_displays() pass (set in copy_overlay_to_buffer below,
-// the display's own per-key lookup). A slot is "displayed" iff some physical key on
-// this half currently resolves to that keycode under the active layer stack — so it
-// captures LAYER visibility (an F-key overlay's slot is absent while the Fn layer is
-// inactive). The overlay-completion visibility gate (fill_overlay.c) ANDs this with the
-// modifier-variant check to skip re-renders for overlays that aren't on screen. The set
-// only changes on a layer/mods change, which forces its own (ungated) refresh, so an
-// overlay burst — which never changes the layer — safely reads the last full render's set.
+// Which of the 90 overlay keycode slots are on screen, rebuilt by every full
+// update_displays() pass (in copy_overlay_to_buffer). It reflects layer visibility.
+// fill_overlay.c's completion gate uses it to skip re-renders of hidden overlays.
+// It changes only on a layer/mods change, which forces its own refresh, so an overlay
+// burst reads the last full render's set safely.
 static uint8_t s_displayed_slots[(90 + 7) / 8];
 
 void clear_displayed_slots(void) {
@@ -187,13 +173,9 @@ static bool draw_display_overlay(uint16_t idx) {
     const bool no_legend = display_is_no_legend(idx);
     idx = get_display_pool_slot(idx);
 
-    // Overlay images are ROW-MAJOR MSB-first (host: np.packbits over the 40x72 mask),
-    // which is what kdisp_draw_bitmap reads — so the courtyard must use the row-major
-    // reader. The column-native variant (for font glyphs) reads the same 360 bytes
-    // without complaint and dilates a scrambled mask, which punched a big garbage
-    // rectangle through the legend underneath (field, 2026-08-01).
-    // The courtyard is cut from the FULL icon even when it is drawn dimmed, so the
-    // legend keeps the same clearance either way.
+    // ⚠️ Overlay images are row-major MSB-first (host np.packbits over the 40x72 mask),
+    // so the courtyard needs the row-major reader; the column reader scrambles the mask.
+    // The courtyard comes from the full icon even when it is drawn dimmed.
     if (no_legend) {
         // v25 (a mapping `to` offset by OVERLAY_MAP_NO_LEGEND_OFFSET): the icon replaces the keycap, so
         // nothing of the legend drawn before this call may remain.
@@ -211,25 +193,16 @@ static bool draw_display_overlay(uint16_t idx) {
 }
 
 // ─── Language-layer flag rendering ──────────────────────────────────────────
-// Each KCL_* key in the language layer (_LL) shows its country flag at full
-// keycap height on the left, with the language code (e.g. U"en-US") running
-// vertically up the right side in a tiny font.  The currently-selected language's
-// code is drawn as dark text on a filled bar (see kdisp_write_gfx_vtext) rather
-// than with a frame.  Flag glyphs live in flag_fonts.h at codepoints
-// FLAG_CP_BASE + LANG_FLAG_GLYPH[LANG_*] (see fonts/gen-lang-fonts.sh); the label uses the tiny
-// NotoSans font.
+// Each KCL_* key on _LL shows its country flag at full height on the left and the
+// language code running up the right side; the selected language's code is dark text
+// on a filled bar (kdisp_write_gfx_vtext). Flag glyphs are at
+// FLAG_CP_BASE + LANG_FLAG_GLYPH[LANG_*] (fonts/gen-lang-fonts.sh).
 #define FLAG_CP_BASE   0xE000u
 #define FLAG_LEFT_X    (BUFFER_X - 2)    // flag glyph left (keeps the left border on-screen)
 #define LABEL_COL_X    (BUFFER_X + 66)   // baseline column of the vertical label
 
-// Draw one language key: oversized country flag on the left (vertically centred
-// and clipped so the flag content fills the keycap height), language code running
-// vertically up the right side (inverted bar when it is the active language).
-//
-// The flag glyphs (FLAG_CP_BASE + glyph) live in the external-flash font pack, so
-// they resolve through g_all_fonts only when a pack is present. With no pack the
-// flag is simply omitted — the xx-YY code label below it still identifies the
-// language (graceful fallback). The tiny label font stays resident.
+// Draw one language key. The flags are in the font pack; without it the flag is
+// omitted and the code label (resident font) identifies the language.
 const GFXfont* const lang_label_fonts[] = { &NotoSans_Regular_Nano_10px7b };
 
 // Mid (19px) utility font for the no-pack fallback code — between Small and Base,
@@ -238,15 +211,9 @@ const GFXfont* const lang_label_fonts[] = { &NotoSans_Regular_Nano_10px7b };
 const GFXfont* const mid_fonts[]        = { &NotoSans_Regular_Mid_19px7b };
 
 // --- FW-2 unsigned-image confirmation prompt -------------------------------
-//
-// Which key on EACH half carries the prompt. The same LOCAL matrix position on
-// both halves, so the two keycaps sit symmetrically: the home-row index finger,
-// which is findable by touch without hunting across 36 keycaps. The keycap grid
-// is not rectangular and the right half folds its display column, but this is a
-// matrix position — update_displays' loop indexes the matrix directly, so no
-// fold applies. Left half = ACCEPT, right half = REJECT (fixed by side, not by
-// which half happens to be master, so the prompt never moves between flashes).
-// FW_CONFIRM_ROW / FW_CONFIRM_COL are defined in poly_keymap_internal.h.
+// The prompt key on each half: the same local matrix position (home-row index finger),
+// so no display fold applies. Left half = ACCEPT, right half = REJECT, by side, not by
+// master role. FW_CONFIRM_ROW / FW_CONFIRM_COL: poly_keymap_internal.h.
 
 
 // The REC key while the picker is open. Everything else on the board goes dark, so
@@ -307,12 +274,9 @@ enum {
     FONTPACK_BUNDLE_LIST
 #undef X
 };
-// The flags bundle that first carries one glyph per country. An older one is still
-// one glyph per LANGUAGE, and a keyboard keeps it until the host re-flashes the slot
-// on its next connect, so until then the enum index is still the right glyph, except
-// for ja-US: it was added after the per-language bundles and has no glyph of its own
-// there, so it borrows ja-JP's. (In the table it shares Japan's glyph already, because
-// FLAG_ALIAS in gen-lang-fonts.sh files it under JP, its home country.)
+// The first flags bundle with one glyph per country. An older bundle has one glyph per
+// language until the host re-flashes it; there the enum index is the glyph, except
+// ja-US, which borrows ja-JP's (FLAG_ALIAS in gen-lang-fonts.sh).
 #define LANG_FLAG_PER_COUNTRY_VERSION 6u
 
 // A user slot shows the flag of the built-in it overrides, or of a built-in from its
@@ -374,20 +338,11 @@ void render_lang_flag_key(uint8_t idx, const uint32_t* label, uint8_t current_la
     const GFXglyph* g = kdisp_gfx_glyph_font(g_all_fonts, g_all_font_count,
                                              flag_cp, &flag_font);
     if (g) {
-        // The glyph is taller than the keycap, so centre it vertically — the
-        // empty top/bottom margins clip off and the flag content fills the height.
-        // Compensate BOTH the glyph's x and y bearing (kdisp_write_gfx_char draws
-        // at x+xOffset, y+yOffset) so the flag's content lands flush at
-        // FLAG_LEFT_X regardless of the glyph's left bearing (was x-shifted).
-        //
-        // Render through a SINGLE-font array holding just the flag font — NOT
-        // g_all_fonts. kdisp_write_gfx_char baseline-aligns each glyph to fonts[0]
-        // (`y += currentFont->yAdvance - fonts[0]->yAdvance`). With g_all_fonts,
-        // fonts[0] is IconsFont (yAdvance 40) vs the flag's 54 → a spurious +14 px
-        // downward shift (the gap-at-top regression introduced when flags moved
-        // into the pack). Passing the owning font alone makes that adjustment 0,
-        // as the old compiled-in { &flag_font } path did. (kdisp_gfx_glyph_font
-        // returned flag_font from the same scan, so no second lookup.)
+        // The glyph is taller than the keycap: centre it vertically and compensate both
+        // bearings so the content starts at FLAG_LEFT_X.
+        // ⚠️ Draw through a single-font array, not g_all_fonts: kdisp_write_gfx_char
+        // baseline-aligns to fonts[0] (IconsFont, yAdvance 40 vs 54), which shifts the
+        // flag down by 14 px.
         const GFXfont* flag_only[1] = { flag_font };
         const int8_t fh  = (int8_t)pgm_read_byte(&g->height);
         const int8_t fyo = (int8_t)pgm_read_byte(&g->yOffset);
@@ -399,10 +354,8 @@ void render_lang_flag_key(uint8_t idx, const uint32_t* label, uint8_t current_la
         kdisp_write_gfx_vtext(&NotoSans_Regular_Nano_10px7b, LABEL_COL_X, label,
                               lang_resolve(idx) == current_lang);
     } else {
-        // No font pack flashed: the flag glyphs are pack-only. Show the "ll-CC"
-        // code on one centred line in the mid (10px) utility font — readable, and
-        // a full code (~52px) fits the 72px keycap. The tiny vertical label is
-        // dropped here; underline the active language.
+        // No font pack: show "ll-CC" on one centred line in the 10px font and underline
+        // the active language.
         int8_t lo = 0, hi = 0;
         kdisp_gfx_text_bounds(mid_fonts, 1, label, &lo, &hi);
         int8_t w    = (int8_t)(hi - lo);
@@ -426,25 +379,13 @@ void draw_mru_top_bar(uint16_t keycode) {
 
 #if defined(POLY_FL_ALIGN_FROW)
 // ── Function-layer F-row alignment ───────────────────────────────────────────
-// The F-row is DERIVED from the active base layout's own number row, so F5 always
-// sits on the key that types 5 whichever layout is loaded. This replaces the old
-// _FL0/_FL1 pair: two hand-maintained copies that drifted (Colemak and Workman were
-// both wired to the 1..6 variant despite carrying an ordinary 1..5 row).
-//
-// The rule, which reproduces BOTH retired layers exactly: walk the base layer's top
-// row across the two halves; every slot holding KC_1..KC_0 takes the matching
-// F1..F10, the two slots after the last number take F11/F12, and whatever is left
-// over takes the layer keys (OSL(_UL) at the far left, TO(_UL) for the other).
-//
-// ⚠️ It is ALL-OR-NOTHING and switches itself OFF the moment the row is customised.
-// _FL sits below the dynamic-keymap write cap, so the host layout editor can remap
-// it — and the editor reads keycodes through dynamic_keymap_get_buffer(), which does
-// NOT come through here, so anything derived at runtime is invisible to it. Aligning
-// a row the user had edited would therefore mean the editor showing one keycode
-// while the board types another, with no way to see why. So: align only while all 14
-// slots still hold exactly what the firmware compiled, and otherwise hand back the
-// stored row untouched. Tweak one F-key and the magic stops for the whole row —
-// editor and board agree again, which is the state you are in whenever you care.
+// The F-row is derived from the base layout's number row, so F5 is on the key that
+// types 5. Walk the base layer's top row across both halves: KC_1..KC_0 take F1..F10,
+// the two slots after the last number take F11/F12, and the rest take the layer keys
+// (OSL(_UL) at the far left, TO(_UL) for the other).
+// ⚠️ All or nothing: _FL is host-remappable, and the editor reads
+// dynamic_keymap_get_buffer(), which does not come through here. So align only while
+// all 14 slots hold exactly what the firmware compiled; otherwise return the stored row.
 #define FL_TOP_SLOTS 14
 
 // The 14 top-row matrix positions in reading order: left half is row 0 cols 0..6,
@@ -517,30 +458,25 @@ static bool fl_row_is_pristine(void) {
 }
 #endif // POLY_FL_ALIGN_FROW
 
-// Drop the cached "is the F-row untouched?" answer. Called from every dynamic-keymap
-// mutation (the three *_poly wrappers in split_sync.c), so a remap takes effect on the
-// very next render rather than at the next reboot. A no-op on a board with no F-row to
-// align, so the call sites need no #ifdef of their own.
+// Drop the cached "is the F-row untouched?" answer. Called from the three *_poly
+// dynamic-keymap wrappers in split_sync.c, so a remap shows on the next render.
+// A no-op without an F-row to align.
 void poly_fl_row_cache_invalidate(void) {
 #if defined(POLY_FL_ALIGN_FROW)
     s_fl_row_pristine = -1;
 #endif
 }
 
-// Layers below the host-write cap are remappable and live in the dynamic keymap
-// (EEPROM); layers at/above it (the language/emoji function layers) are served straight
-// from the compiled keymap in flash, so they never read the dynamic keymap and always
-// reflect the flashed firmware. Used by both the display and the key-event path.
+// Layers below the host-write cap come from the dynamic keymap (EEPROM); layers at or
+// above it come from flash. Used by the display and the key-event path.
 uint16_t poly_keycode_at(uint8_t layer, uint8_t row, uint8_t col) {
     const uint16_t kc = (layer >= DYNAMIC_KEYMAP_UPDATE_MAX_LAYER_COUNT)
                             ? keymaps[layer][row][col]      // static, compiled-in (flash)
                             : keycode_at_keymap_location(layer, row, col);
 #if defined(POLY_FL_ALIGN_FROW)
-    // Both the render path (display_keycode_at) and the key-event path
-    // (keymap_key_to_keycode) resolve through here, so the legend and the keycode can
-    // never disagree about which F-key a slot holds — the render/action pairing rule.
-    // The base layout comes from the SYNCED snapshot for the same reason: it is the
-    // only source both halves share, and it is what the renderer already uses.
+    // Render path (display_keycode_at) and key-event path (keymap_key_to_keycode) both
+    // resolve here, so legend and keycode agree. The base layout comes from the synced
+    // snapshot, which both halves share.
     uint8_t slot;
     if (layer == _FL && fl_top_slot(row, col, &slot) && fl_row_is_pristine()) {
         return fl_aligned_keycode((uint8_t)get_local_layer()->def_layer, slot);
@@ -556,13 +492,9 @@ uint16_t keymap_key_to_keycode(uint8_t layer, keypos_t key) {
     return poly_keycode_at(layer, key.row, key.col);
 }
 
-// Resolve the keycode whose legend a physical key is currently showing, honouring the
-// active layer stack with a one-level transparent fallback. The single source of truth
-// for both the awake render (update_displays) and the idle relocation (kdisp_idle), so
-// a jittered legend always matches what was last drawn awake instead of snapping to the
-// base layer. The effective state folds in the default layer (`def_layer`, tracked
-// separately from the momentary `layer` stack — e.g. a Colemak/Neo base) so a key with
-// no momentary layer active still shows its default-layer legend, not _BL.
+// The keycode whose legend a physical key shows: active layer stack plus def_layer,
+// with a one-level transparent fallback. Used by the awake render and the idle
+// relocation, so a moved legend matches the awake one.
 uint16_t display_keycode_at(const poly_layer_t* lyr, uint8_t row, uint8_t col) {
     layer_state_t eff = lyr->layer | ((layer_state_t)1 << lyr->def_layer);
     uint8_t layer = get_highest_layer(eff);
@@ -570,10 +502,8 @@ uint16_t display_keycode_at(const poly_layer_t* lyr, uint8_t row, uint8_t col) {
     if (kc == KC_TRNS) {
         kc = poly_keycode_at(get_highest_layer(eff & ~((layer_state_t)1 << layer)), row, col);
     }
-    // KC_IME that stands in for a plain key (NUBS, or Right Alt on the ANSI English
-    // layouts) draws as that key: its legend, overlay slot and macOS swap and all.
-    // DISPLAY ONLY — the key event keeps KC_IME, and ime_key_stroke() sends exactly
-    // ime_key_stand_in()'s key, so the legend and the action cannot disagree.
+    // A KC_IME that stands in for a plain key draws as that key (legend, overlay slot,
+    // macOS swap). Display only: ime_key_stroke() sends ime_key_stand_in()'s key.
     if (kc == KC_IME) {
         const poly_sync_t* st = get_local_state();
         const uint8_t stand_in = ime_key_stand_in(poly_ime_family(st->lang),
@@ -585,29 +515,19 @@ uint16_t display_keycode_at(const poly_layer_t* lyr, uint8_t row, uint8_t col) {
     return kc;
 }
 
-// Resolve what a physical position holds ON THE UTILITY LAYER, whatever layer is
-// active. The macro slot picker is a modal dialog over _UL's macro row, and it cannot
-// use the live stack: KC_MACRO_REC is SWALLOWED on the press, and QMK clears the
-// one-shot layer whenever process_record_user() returns false on a press
-// (quantum/action.c process_record), so the very tap that opens the picker drops an
-// OSL(_UL). Resolving live then finds the BASE layer -- no macro key, no REC key -- so
-// every keycap went dark and neither picking a slot nor cancelling was reachable
-// (field, 2026-09-08). Both the render and the key-event path go through here, which is
-// what keeps them from disagreeing about which key is which.
+// What a physical position holds on _UL, whatever layer is active. The macro slot
+// picker cannot use the live stack: QMK clears the one-shot layer when
+// process_record_user() returns false on a press, so the tap that opens the picker
+// drops OSL(_UL). Render and key-event path both use this.
 uint16_t macro_picker_keycode_at(uint8_t row, uint8_t col) {
-    // ⚠️ Bounds-checked for the same reason keymap_key_to_keycode() is: not every
-    // record carries a MATRIX position. An encoder event is row KEYLOC_ENCODER_CW/CCW
-    // (253/252) with the encoder index as the column, so while the picker is open a
-    // turn of the knob would index the keymap far out of range and answer with
-    // whatever that read produced -- which can match a macro key or the REC key.
+    // ⚠️ Bounds-checked: an encoder event has row KEYLOC_ENCODER_CW/CCW (253/252), which
+    // would index far out of the keymap.
     if (row >= MATRIX_ROWS || col >= MATRIX_COLS) return KC_NO;
     return poly_keycode_at(_UL, row, col);
 }
 
-// Small deterministic pseudo-random offset for a given seed and axis salt, mapped
-// into [lo, hi]. Used per key, per dark-episode (see kdisp_idle in poly_keymap.c):
-// the seed is a rolling counter so each relocation lands somewhere new, the salt
-// separates the X and Y axes. Cheap integer hash — no PRNG state to carry on either half.
+// Deterministic pseudo-random offset in [lo, hi] from a seed (rolling counter, so each
+// move lands somewhere new) and an axis salt. No PRNG state.
 static int8_t jitter_axis(uint32_t epoch, uint32_t salt, int8_t lo, int8_t hi) {
     uint32_t h = (epoch + salt) * 2654435761u;
     h ^= h >> 15;
@@ -617,31 +537,13 @@ static int8_t jitter_axis(uint32_t epoch, uint32_t salt, int8_t lo, int8_t hi) {
     return (int8_t)(lo + (int8_t)(h % range));
 }
 
-// Roll a per-glyph idle jitter offset: a uniform random position within the legend's
-// OWN on-screen slack, measured from its bounding box at the draw origin (ox/oy). The
-// range is glyph-derived — never a global cap — so a slim "i" roams its full free
-// width while a wide "w" stays within its small margin, each using all (and only) the
-// space it actually has. A global ±N envelope would be counter-productive here: it
-// would throttle the slim glyph (lots of slack, but capped) and edge-bias the wide one
-// (most rolls clamp to the same boundary).
-//
-// A glyph with NO slack in an axis used to simply not move in it — which is silent
-// and complete failure for exactly the legends that need an idle style most: a 40 px
-// tall icon fills the window, so it held the same pixels for the whole idle session.
-// Those now borrow up to IDLE_TRAVEL_OVERHANG_PX px of travel by hanging off the
-// bottom/left/right edges into the scratch buffer's own slack, which is never sent;
-// legend_plan_idle_travel() holds the rule and the reasons. Everything that already
-// had room is unaffected, so a legend only ever clips because it had no alternative.
+// Roll an idle jitter offset within the legend's own slack, from its bbox at (ox, oy).
+// A legend with no slack in an axis borrows up to IDLE_TRAVEL_OVERHANG_PX of travel
+// off the bottom/left/right edges (legend_plan_idle_travel()).
 static void roll_idle_offset(const uint32_t* text, int8_t ox, int8_t oy, uint32_t seed,
                              int8_t* dx, int8_t* dy) {
-    // ⚠️ The ABSOLUTE box, not the relative one. The whole display list moves as a
-    // unit under the jitter offset, so the slack has to be measured over ALL of it —
-    // including art positioned by a MOVE and drawn by a composite op, which the
-    // relative box cannot see (font_lookup.h). Measuring the relative box instead
-    // reports only the cursor-laid-out part: for the context-menu keycap that is the
-    // hamburger alone, granting travel that would carry its pointer off the panel,
-    // and for a legend that is ONLY composite art (the media-stop badge) it reports
-    // an empty box and would allow the lot.
+    // ⚠️ The absolute box, not the relative one: the display list moves as a unit, and
+    // the relative box misses art placed by MOVE and composite ops (font_lookup.h).
     int8_t xmin, xmax, ymin, ymax;
     kdisp_gfx_text_bbox_abs(g_all_fonts, g_all_font_count, ox, oy, text, &xmin, &xmax, &ymin, &ymax);
     int8_t xlo, xhi, ylo, yhi;
@@ -651,17 +553,11 @@ static void roll_idle_offset(const uint32_t* text, int8_t ox, int8_t oy, uint32_
     *dy = (yhi < ylo) ? 0 : jitter_axis(seed, 0x1000u, ylo, yhi);
 }
 
-// Idle (anti-burn-in) per-key relocation: redraws ONLY the resting normal legend — no
-// shift/AltGr preview, no overlay image, no tab/MRU chrome — at a fresh random spot
-// within THIS glyph's own slack (roll_idle_offset, seeded by `seed`) — fully visible
-// unless the legend had no slack at all, in which case it borrows a few px off the
-// window's bottom/left/right edges. Renders into the currently selected display's
-// buffer, so it works from inside kdisp_idle()'s shift-register walk (the caller selects the key, with the panel
-// switched OFF, so the move is invisible). Returns false WITHOUT touching the buffer
-// when the keycode has no plain-text legend (a language flag, emoji, region tab, MRU
-// control, …): those can't be jittered (full-bleed images), so we leave their current
-// frame in place instead of blanking it — e.g. the language-layer flags stay put and
-// keep pulsing rather than disappearing on the first idle cycle.
+// Idle relocation: redraws only the resting legend (no previews, overlay or chrome) at
+// a random spot within its slack (roll_idle_offset, seeded by `seed`), into the
+// selected display's buffer; kdisp_idle() selects the key with the panel off. Returns
+// false without touching the buffer when the key has no plain-text legend (flag,
+// emoji, tab, MRU control), so that frame stays in place.
 bool render_idle_key(uint16_t keycode, led_t state, uint32_t seed) {
     const poly_sync_t* local_state = get_local_state();
     uint32_t unimap[2] = {0, 0};
@@ -679,12 +575,8 @@ bool render_idle_key(uint16_t keycode, led_t state, uint32_t seed) {
     if (text == NULL || text[0] == 0) {
         return false;   // no text legend — keep the key's current frame
     }
-    // Plan at the ACTIVE legend size, exactly as the awake render does. Drawing
-    // `text` at the small face's fixed (BUFFER_X, 23) instead would shrink a
-    // medium/large legend the moment its pulse dipped dark and this relocation
-    // fired — and leave it small until wake, since update_displays() early-returns
-    // while DISP_IDLE is set. roll_idle_offset() has to measure the SAME text it
-    // will move, or the slack it computes is the wrong glyph's.
+    // Plan at the active legend size, as the awake render does, or a medium/large
+    // legend shrinks until wake. roll_idle_offset() must measure the same text it moves.
     uint32_t      scratch[GLYPH_SIZE_MAX_LEN + 1];
     main_legend_t plan;
     plan_main_legend(text, BUFFER_X, 23, scratch, (uint8_t)(GLYPH_SIZE_MAX_LEN + 1), &plan);
@@ -703,18 +595,11 @@ bool render_idle_key(uint16_t keycode, led_t state, uint32_t seed) {
 // How often the Eden idle legend relocates to a fresh spot (anti-burn-in "ghosting").
 #define EDEN_LEGEND_DRIFT_MS 7000u
 
-// Eden idle screensaver: draw a key's resting legend LIT into the comet field the
-// animation just built, so the letter is clearly visible as a faint "ghost" the
-// comets drift around — and relocate it to a fresh in-glyph-slack spot every
-// EDEN_LEGEND_DRIFT_MS so it slowly wanders (anti-burn-in), like the jitter style.
-// (An earlier version ERASED the legend as a dark cutout, but at the dim idle
-// brightness the sparse comet field had too few lit pixels for a cutout to read.)
-// Called per panel from sa_render_idle_frame() (startup_anim.c) AFTER the comet
-// field is drawn and BEFORE the send, so it does NOT clear the buffer and does NOT
-// send. `disp_idx` is the display index == the anim's geom index == LAYOUT_TO_INDEX(r,c);
-// invert it to (r,c) to resolve the keycode. Returns false without touching the
-// buffer for keys with no plain-text legend (flags/emoji/tabs/overlays) — those faces
-// just show the plain comet field. Mirrors render_idle_key's legend derivation.
+// Eden screensaver: draw a key's resting legend lit into the comet field, moving it to
+// a new spot within its slack every EDEN_LEGEND_DRIFT_MS. Called per panel from
+// sa_render_idle_key() and startup_anim_tick() (startup_anim.c) after the comets are
+// drawn and before the send; it neither clears nor sends. `disp_idx` is the display index; inverted to
+// (r,c) for the keycode. Returns false for keys without a plain-text legend.
 bool eden_idle_erase_legend(uint8_t disp_idx) {
     if (disp_idx >= MATRIX_ROWS_PER_SIDE * MATRIX_COLS) return false;
     // disp_idx == the anim geom index == display row*8 + col. Invert to the matrix
@@ -741,17 +626,9 @@ bool eden_idle_erase_legend(uint8_t disp_idx) {
     if (text == NULL || text[0] == 0) {
         return false;   // no text legend — leave the plain comet field on this key
     }
-    // Draw the legend LIT but with a scanline half-brightness effect (every other buffer
-    // row lit) so it reads lighter over the comet field, at a slowly-drifting position
-    // within its own on-screen slack. roll_idle_offset() picks a uniform random offset
-    // inside the glyph's free space (per-glyph — the same helper the jitter idle style
-    // uses, including the few px of off-window travel it lends a legend that has no free
-    // space of its own); the seed changes once per EDEN_LEGEND_DRIFT_MS so every
-    // ~7 s the letter jumps to a fresh spot. Per-key phase (disp_idx) so they don't all
-    // move in lockstep.
-    // Same glyph-size plan as render_idle_key() — this is the second idle draw path
-    // and it had the identical fixed-origin bug, so fixing only the one a reviewer
-    // pointed at would have left the Eden screensaver shrinking the legend instead.
+    // Draw the legend with every other row lit, at an offset from roll_idle_offset()
+    // that changes every EDEN_LEGEND_DRIFT_MS, with a per-key phase. Same glyph-size
+    // plan as render_idle_key().
     uint32_t      scratch[GLYPH_SIZE_MAX_LEN + 1];
     main_legend_t plan;
     plan_main_legend(text, BUFFER_X, 23, scratch, (uint8_t)(GLYPH_SIZE_MAX_LEN + 1), &plan);
@@ -759,16 +636,9 @@ bool eden_idle_erase_legend(uint8_t disp_idx) {
     uint32_t seed  = epoch * 2654435761u + disp_idx;
     int8_t dx, dy;
     roll_idle_offset(plan.text, plan.x, plan.y, seed, &dx, &dy);
-    // ⚠️ The scanline phase has to roll TOO, and the drift offset above does NOT do
-    // it: scanline_skip_row() gates on absolute buffer y, so the drift slides the
-    // glyph past a stationary stripe pattern — it changes which rows OF THE GLYPH are
-    // dropped while the lit PANEL rows never move. Left at a fixed phase this lights
-    // the even panel rows and only ever the even panel rows, for every idle session
-    // the board will ever have: half the panel takes the legend's entire share of the
-    // wear and the other half takes none, which is the fixed-pixel burn an idle style
-    // exists to prevent. A third salt on the same jitter hash (so uncorrelated with
-    // dx/dy) flips it, and rolling it on the same `epoch` puts the flip on the frame
-    // the letter jumps anyway — invisible, rather than a shimmer.
+    // ⚠️ Roll the scanline phase too: scanline_skip_row() uses absolute buffer y, so a
+    // fixed phase lights only the even panel rows forever (burn-in). A third salt
+    // flips it on the same `epoch` as the jump, so the flip is not seen.
     uint8_t sl_phase = (uint8_t)jitter_axis(seed, 0x2000u, 0, 1);
     kdisp_set_gfx_scanline(true, sl_phase);
     kdisp_set_draw_offset(dx, dy);
@@ -778,28 +648,15 @@ bool eden_idle_erase_legend(uint8_t disp_idx) {
     return true;
 }
 
-// Draw a legend horizontally CENTRED in the visible key window
-// [BUFFER_X, BUFFER_X+SCREEN_WIDTH), baseline at y, instead of left-aligned at
-// BUFFER_X. Used for the bottom (thumb) row so its mixed chrome/icon legends
-// (arrows, Base, Make, toggles, world, …) sit centred.
-//
-// Leading spaces are skipped first: many legends carry manual left-padding (e.g.
-// the arrows are U"  " + icon), and the Base font's space glyph is a degenerate
-// 1×1 ink box, so kdisp_gfx_text_bounds would count those spaces as ink at x=0,
-// inflate the measured width, and push the real glyph right of centre. Skipping
-// them makes the measure+draw start at the first real glyph, truly centred.
-// cy_radius is exposed because the courtyard clear is only wanted when something
-// is drawn UNDERNEATH the legend for it to punch a margin through (a frame, a row
-// bar, an overlay). On a deliberately filled ground — the inverted picker Ctrl —
-// there is nothing to clear away from, so the clear just eats a dark halo out of
-// the fill around every glyph. Pass 0 there.
+// Draw a legend centred horizontally in the visible window, baseline at y (used for
+// the bottom row). Leading spaces are skipped: the space glyph has a 1x1 ink box that
+// would widen the measure.
+// cy_radius: pass 0 on a filled ground (the inverted picker Ctrl), where the courtyard
+// clear would leave a dark halo.
 void draw_legend_cx_cy(const uint32_t* text, int8_t y, int8_t cy_radius) {
-    // ⚠️ A legend that MOVEs (\x0E) places its art at ABSOLUTE buffer positions, laid
-    // out against the whole cell already, so it is drawn unshifted. Centring shifts the
-    // origin, which moves the relatively placed glyphs and not the MOVE'd ones: the
-    // context-menu lines slid left under their own pointer on the bottom row (hardware
-    // round 34). The scan skips each op's ARGUMENTS, since a coordinate or a size can
-    // be the byte 0x0E too (the same trap the bbox walker documents for MOVE).
+    // ⚠️ A legend with a MOVE (\x0E) is laid out against the whole cell and drawn
+    // unshifted; centring would move only the relative glyphs. The scan skips each op's
+    // arguments, which can also be 0x0E.
     for (const uint32_t* p = text; *p; ++p) {
         uint8_t args = 0;
         switch (*p) {

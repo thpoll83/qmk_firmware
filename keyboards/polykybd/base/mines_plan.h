@@ -1,18 +1,13 @@
 // Copyright 2026 thpoll83
 // SPDX-License-Identifier: GPL-2.0-or-later
 //
-// Pure game logic for the idle-screen mine sweeper ("Mines"). One keycap is one cell.
 //
-// Deliberately free of quantum.h, the display stack and the keymap, so a unit test can
-// reach all of it (`make test:polykybd_mines_plan`). The firmware binding is
-// mines_mode.c: it maps matrix positions to cells, draws the keycaps and owns the
-// start / hide / timeout transitions.
-//
-// ⚠️ The whole board is this one struct, and it lives INSIDE poly_sync_t: the master
-// mutates it, the split sync carries it to the slave, and each half draws its own cells
-// from it. That is why it holds bitmasks rather than per-cell bytes (24 B instead of
-// 56), and why the neighbour counts are not stored: both halves derive them from the
-// mine mask. No extra RAM is spent on the board anywhere else.
+// Pure game logic for the idle-screen mine sweeper ("Mines"); one keycap is one cell.
+// No quantum.h, display or keymap (`make test:polykybd_mines_plan`). Binding:
+// mines_mode.c (cells <-> matrix, drawing, start / hide / timeout).
+// ⚠️ The board lives inside poly_sync_t: the master changes it and the slave draws its
+// cells from the synced copy. Hence bitmasks (24 B, not 56) and no stored neighbour
+// counts (derived from the mine mask).
 #pragma once
 #include <stdbool.h>
 #include <stdint.h>

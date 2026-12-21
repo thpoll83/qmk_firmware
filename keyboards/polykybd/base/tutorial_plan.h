@@ -1,13 +1,10 @@
 // Copyright 2026 thpoll83
 // SPDX-License-Identifier: GPL-2.0-or-later
 //
-// Pure timeline / step logic for the first-run tutorial (see docs/features/tutorial.md).
 //
-// Deliberately free of quantum.h, the display stack and EEPROM: the arithmetic here
-// (phase transitions, the fade curve, the ripple envelope, letter selection) is the
-// part with a bug history and the only part reachable from a unit test. The firmware
-// binding lives in features/anim/tutorial.c. Same seam as base/legend_plan.c and
-// base/macro_decode.c.
+// Pure timeline / step logic for the first-run tutorial (docs/features/tutorial.md):
+// phase transitions, fade curve, ripple envelope, letter selection. No quantum.h,
+// display or EEPROM, so it is unit-tested. Firmware binding: features/anim/tutorial.c.
 #pragma once
 #include <stdbool.h>
 #include <stdint.h>
@@ -19,34 +16,11 @@
                                  // panels, so it is read, not glanced at — 900 ms was
                                  // gone before the second half had been taken in.
 #define TUT_LETTER_IN_MS  500u   // a letter fades in (contrast 0 -> full)
-// ---- the ripple's whole feel, in BOARD UNITS (1 unit ~= 1 display pixel; a keycap
-//      is 72 x 40, so ~72 units is one key width) --------------------------------
-//
-// ⚠️ Three hardware rounds were spent tuning this by TIME and it kept coming back as
-// "the ring does not dissolve". The mistake was describing the effect in the wrong
-// units: what the eye judges is how much ink is left AT A GIVEN RADIUS, so that is
-// what these constants say and what tut_ripple_density() is a function of.
-//
-// Round 1: 400 ms, ring crossed the board in a couple of frames — a flicker.
-// Round 2: 2200 ms, still read as fast.
-// Round 3: 3400 ms with the dissolve keyed to elapsed time. The radius eases OUT, so
-//          the wavefront was past every key while still ~84 % solid and did its fading
-//          off the board — the dissolve was real and nobody could see it.
-// Round 4: keyed to travel, but spread over the full 1795-unit reach, so it was still
-//          only a third gone by the outer keys. "The ring STILL does not dissolve."
-// Round 5: re-expressed in RADIUS space as a local splash — a thick ring that de-pixels
-//          to nothing within a couple of key widths. That shape was right first time
-//          ("great improvment"), and every round since has only moved its SCALE:
-//          305 -> 255 -> 235 units of reach, 1600 -> 2000 -> 2200 ms of life. Treat
-//          the three constants below as a dial, not a redesign.
-//
-// ⚠️ THESE NUMBERS WERE ALL ~4 % SHORT OF WHAT SHIPPED until the octagon was removed.
-// The old minimax distance UNDER-reported by 123/128, so a ring whose constant said 255
-// actually reached ~265 on the glass. Every value here was therefore tuned by eye
-// against a ring 4 % larger than the constant claimed. The set below is the previous
-// SHIPPED (i.e. inflated) geometry scaled by 0.886 — the user's "cut the radius by 30"
-// measured against the ~265 they saw, not against the 255 the file said. Any future
-// tuning is now honest, because the drawn radius is the constant.
+// ---- the ripple, in BOARD UNITS (1 unit ~= 1 display pixel; a keycap is 72 x 40) --
+// The ripple is a thick ring that dissolves within a couple of key widths. The dissolve
+// is defined over the radius (tut_ripple_density()), not over time: what the eye judges
+// is the ink left at a given radius. Tune the constants below as a dial; the shape
+// itself was settled on hardware. The drawn radius equals the constant.
 #define TUT_RIPPLE_R0      5u    // the struck key: a small solid dot
 // Ring thickness TAPERS as the wave spreads — fat at the strike, settling to its
 // nominal width by full reach. ⚠️ A 5-unit ring cannot SHOW a dither at all: half its
@@ -68,17 +42,11 @@
                                  // back rather than being told they did it wrong.
 
 // ---- the chapter 2/3 REPAINT FRONT ----------------------------------------
-// ⚠️ NOT the letter ripple's radius, and conflating the two was a real bug. The letter
-// ripple is a deliberately SMALL decorative splash — TUT_RIPPLE_MAX_R is 205 units, about
-// 12 % of the board's 1673-unit width. Driving the chapter-2 repaint front from it meant
-// a Shift press only ever repainted keys within ~2.8 key widths of the Shift key, and
-// every other keycap kept its stale legend: "the shift is really laggy … the left had
-// upper case and the right lower case" (hardware). The front is functional, not
-// decorative, so it must cross the WHOLE board.
-//
-// 1792 clears the corner-to-corner diagonal (hypot(1673, 563) ~= 1765) from any key.
-// The duration is its own too: 2.2 s is a fine life for a splash and far too slow for a
-// modifier, which has to feel immediate.
+// ⚠️ Not the letter ripple's radius: the ripple is a small splash (TUT_RIPPLE_MAX_R),
+// and a repaint front that small left most keycaps with stale legends. The front must
+// cross the whole board: 1792 clears the corner-to-corner diagonal
+// (hypot(1673, 563) ~= 1765) from any key, and it is fast because a modifier must feel
+// immediate.
 #define TUT_SWEEP_MAX_R 1792u
 #define TUT_SWEEP_MS     700u
 
@@ -89,20 +57,14 @@
                                  // the keycaps are back on the base layer behind it, so
                                  // the contrast with what was just held is still fresh.
 // ---- the POINTING ring ----------------------------------------------------
-// ⚠️ Chapter 1's ring and chapter 2's ring do OPPOSITE jobs, and only one of them can
-// be fired once. In chapter 1 the ring CONFIRMS — it is struck by the press, so one
-// shot is the whole point. In chapter 2 it POINTS: it has to say "this key, here" to
-// someone who has not found it yet, and a single 2.2 s splash fired on entering the
-// phase is gone before a first-time user has looked up from the status line. So a
-// pointing wait re-fires it on this period for as long as it waits.
+// In chapter 1 the ring confirms a press (one shot). In chapter 2 it points at a key the
+// user has not found yet, so a pointing wait re-fires it on this period.
 #define TUT_POINT_PERIOD_MS 3000u
 
 // ---- chapter 3: the board reveal, then languages and scripts -------------------
-// The reveal is the moment the lesson stops hiding keys. A wavefront leaves the Shift
-// the user just held and every key it passes lights with its own legend, until all 72
-// are on. It rides the chapter-2 SWEEP geometry (TUT_SWEEP_MAX_R clears the board from
-// any key) but is slow on purpose: this is the "wow", not a modifier that has to feel
-// immediate.
+// The reveal: a wavefront leaves the Shift the user just held and lights every key it
+// passes with its own legend. Same geometry as the sweep (TUT_SWEEP_MAX_R), slow on
+// purpose.
 #define TUT_BOARD_REVEAL_MS 2400u
 #define TUT_BOARD_SHOW_MS   2800u   // "72 screens" — the whole board, still
 #define TUT_LANG_INTRO_MS   2600u
@@ -119,31 +81,24 @@
 // layouts first and then the scripts, each a number on one half and the word on the
 // other, in the heavy splash face.
 #define TUT_LANG_MORE_MS    2600u
-// Before each name, each board of glyphs and each "more" screen, every key goes dark
-// for this long. ⚠️ A cut, not a fade: going straight from one full board to the next
-// read as one blur of changing keys ("always blank all keys for 200 msec", hardware).
-// The repaint to dark takes ~110 ms per half, so this is about as short as it can be
-// and still be seen as dark.
+// Before each name, board of glyphs and "more" screen, every key goes dark for this
+// long: a cut, not a fade, so consecutive boards do not blur. The repaint to dark takes
+// ~110 ms per half, so this is near the shortest visible value.
 #define TUT_DARK_MS          200u
-// The WIPE: after a name, instead of the dark cut, a ring sweeps in from a corner and
-// every key it passes turns into the new layout. The corner takes turns item by item —
-// top-left, top-right, bottom-left, bottom-right, then again (hardware round 33). The
-// same board-scale ring as the reveal (its radius clears corner to corner), on its own,
-// shorter clock.
+// The WIPE: after a name, a ring sweeps in from a corner (rotating TL, TR, BL, BR) and
+// every key it passes changes to the new layout. Same board-scale ring as the reveal,
+// on its own shorter clock.
 #define TUT_LANG_WIPE_MS    1650u
 #define TUT_WIPE_CORNERS       4u
 #define TUT_FINALE_MS       3000u
 
 // ---- the KEY TOUR: the language menu, then the emoji menu -------------------
-// After the languages, the lesson asks for real keys, one at a time: the Lang key, each
-// region tab, the key back to base, then the emoji key, a few category tabs, and base
-// again. Each is a WAIT with no timeout, pointed at by the ring and the pulse; the press
-// ACTS for real (the tab switches, the layer opens), then the board dwells on the result.
-// The keys are resolved from the keymap by the caller and handed in (tut_set_tour), so
-// this file only counts through them.
-// Round 31 extended it past the menus: hold Fn, hold Num, then the Intl chapter (hold
-// it, hold it and tap Ctrl, pick a letter, pick its accent, hold it and press the
-// letter). About 23 steps on the default keymap.
+// After the languages the lesson asks for real keys one at a time: Lang, each region
+// tab, back to base, the emoji key, a few category tabs, base again, then hold Fn, hold
+// Num, and the Intl chapter (hold, hold + tap Ctrl, pick a letter, pick its accent,
+// hold + press the letter); about 23 steps. Each is a wait with no timeout, pointed at
+// by the ring and the pulse; the press acts for real, then the board dwells. The caller
+// resolves the keys and hands them in (tut_set_tour).
 #define TUT_TOUR_MAX      28u
 #define TUT_TOUR_SEEN_MS 1600u   // looking at what the press did before the next key
 
@@ -218,51 +173,28 @@ typedef enum {
 } tut_phase_t;
 
 // ---- the two halves of the tutorial ---------------------------------------
-//
-// ⚠️ THE ARCHITECTURAL SPLIT, and getting it wrong cost four hardware rounds.
-//
-// EXCLUSIVE (chapter 1) — the tutorial owns the panels. It draws a blank board, one
-// lit letter and a ripple: things the normal renderer has no concept of, so it has to.
-//
-// INTRO (chapter 2 onward) — the board runs NORMALLY. update_displays(),
-// sync_and_refresh_displays(), the mods snapshot, the layer sync, both halves: all of
-// it stock. The tutorial only *annotates* — it hides the keys outside its lit set and
-// owns the status panels.
-//
-// Owning the render pipeline for chapter 2 meant re-implementing the board inside the
-// tutorial, and every one of those re-implementations was a bug: the mods snapshot was
-// never refreshed, the layer never reached the slave, the legend resolved the wrong
-// layer, and the repaint front reached 12 % of the board. None of that code needs to
-// exist. **A mode that wants the board to behave normally must let the board behave
-// normally**; it annotates, it does not re-draw.
-// ⚠️ NOTHING is exclusive any more. The ripple became a general FOCUS service that
-// composites over the board's own legends (features/anim/focus_ring.h), which was the last thing
-// the normal renderer could not express — so chapter 1 is an ordinary chapter too, with
-// a lit set of exactly one key. The predicate is kept rather than deleted because it is
-// the seam: if a future chapter ever genuinely needs the panels to itself, it says so
-// here and the housekeeping branch is still wired for it.
+// EXCLUSIVE: the tutorial owns the panels. INTRO: the board runs normally
+// (update_displays(), sync, mods, layers, both halves) and the tutorial only hides the
+// keys outside its lit set and owns the status panels.
+// ⚠️ A mode that wants the board to behave normally must let it: re-implementing the
+// render path for the tutorial produced a bug in every copy.
+// Nothing is exclusive any more: the ripple is a focus service over the normal legends
+// (features/anim/focus_ring.h), and chapter 1 has a lit set of one key. The predicate
+// stays as the seam for a future chapter that needs the panels.
 // ---- the split sync word's flag byte (tut[0]) -----------------------------
-// tut[0] is a BITFIELD, not a bool. ARMED is the half of it that makes the slave
-// behave like Eden: it says "the first-run experience is running, start the tutorial
-// when the intro ends" and is carried for the whole of Eden, so the slave gets a
-// LOCAL trigger instead of depending on one 0->1 edge landing.
+// tut[0] is a bitfield. ARMED ("start the tutorial when the intro ends") is carried for
+// the whole of Eden, so the slave has a local trigger instead of one 0->1 edge.
 #define TUT_SYNC_ACTIVE 0x01u   // the tutorial itself is running
 #define TUT_SYNC_ARMED  0x02u   // armed: start it when the intro finishes
-// ⚠️ The STEP rides in tut[0]'s spare bits, and leaving it out was a real bug: the
-// slave's step stayed 0 for the whole of chapter 1, so its status panel said "lit key"
-// under the master's "And now" and "One more" — two of the three letters showed a
-// sentence whose halves disagreed. The six bytes were full, the two flags use two bits,
-// and TUT_LETTERS is 3, so it fits here rather than costing poly_sync_t a byte.
+// The step is in tut[0]'s spare bits (TUT_LETTERS is 3), so the slave's status panel
+// shows the same step as the master's.
 #define TUT_SYNC_STEP_SHIFT 2u
 #define TUT_SYNC_STEP_MASK  0x0Cu
 
-// Does this flag byte tell a half that is ALREADY running the tutorial to stop?
-//
-// ⚠️ ARMED WITHOUT ACTIVE IS "NOT STARTED YET", NEVER "STOP" — the one case that is
-// not simply !ACTIVE. The master holds ARMED for the whole of its own Eden and pushes
-// it every pass, so a half whose Eden finished first is running the tutorial while
-// those packets are still arriving. Reading one as a stop tore that half down and
-// stamped the boot-intro marker, losing its first-run tutorial permanently.
+// Does this flag byte tell a half already running the tutorial to stop?
+// ⚠️ ARMED without ACTIVE means "not started yet", never "stop": the master pushes ARMED
+// for the whole of its Eden while a faster half may already run the lesson. Treating it
+// as stop ended that half's lesson and stamped the boot-intro marker.
 static inline bool tut_sync_word_stops(uint8_t w0) {
     if ((w0 & TUT_SYNC_ACTIVE) != 0u) return false;
     return (w0 & TUT_SYNC_ARMED) == 0u;
@@ -394,23 +326,12 @@ bool tut_tick(tut_state_t *st, uint32_t now);
 // ripple); false means "not the one" and by design nothing at all should happen.
 bool tut_press(tut_state_t *st, uint8_t slot, uint32_t now);
 
-// The chapter's KEY went down or came up, at `slot` (TUT_SLOT_NONE when the half that
-// owns it is not the one asking). `kind` says which key it was, so a stray Shift during
-// the layer chapter — or a stray Fn during the shift chapter — is ignored rather than
-// driving the wrong chapter forward. Returns true when the state moved, i.e. a new
-// repaint wave must be drawn.
-//
-// ⚠️ NEITHER EDGE RAISES A RING, and this used to say the opposite. While chapter 2
-// drove its own repaint front, press and release each had to sweep the board; the front
-// is gone (intro mode means the stock renderer repaints, from the real modifier state),
-// so all that was left was a decoration — a ripple bursting out of the key under your
-// own finger, answering a question you had already answered by finding it. The ring in
-// this chapter POINTS, and it stops the moment you are holding what it pointed at.
-//
-// ⚠️ ONE function for both chapters rather than a tut_shift() and a tut_layer(): the
-// behaviour is identical — wait, sweep, dwell, ignore a repeated edge, never restart
-// the clock — and two copies would be the "keep these in sync" shape this repo keeps
-// getting caught by. Only the PHASES and the prose differ.
+// The chapter's key went down or came up at `slot` (TUT_SLOT_NONE when the owning half
+// is not the one asking). `kind` says which key, so a stray Shift in the layer chapter
+// (or Fn in the shift chapter) is ignored. Returns true when the state moved (a new
+// repaint wave is due).
+// Neither edge raises a ring: in this chapter the ring points, and stops once the key is
+// held. One function for both chapters; only the phases and prose differ.
 typedef enum { TUT_HOLD_SHIFT = 0, TUT_HOLD_LAYER } tut_hold_kind_t;
 bool tut_hold(tut_state_t *st, tut_hold_kind_t kind, bool pressed, uint8_t slot,
               uint32_t now);
@@ -461,27 +382,15 @@ uint8_t tut_ring_width(uint8_t p);
 // distance still looks solid for the first third.
 uint8_t tut_ripple_density(uint8_t p);
 // ---- cross-half ripple clock ----------------------------------------------
-// The two MCUs share no time base, so the slave used to stamp the ripple's start at
-// RECEIPT — leaving its wave behind the master's by however long the press took to
-// reach it, visible as a step at the seam ("the slave was a bit behind with the
-// animation", hardware, third round). The master therefore sends how far its own
-// ripple has already run, and the slave starts there instead of at zero.
-//
-// One byte at 16 ms a unit spans 4.08 s, comfortably past TUT_RIPPLE_MS; the quantum
-// is well under one rendered frame (~16 ms), so rounding is invisible.
+// The MCUs share no time base, so the master sends how far its ripple has run and the
+// slave starts there (else its wave lags at the seam). One byte at 16 ms a unit spans
+// 4.08 s, past TUT_RIPPLE_MS; the step is under one frame.
 #define TUT_SYNC_TICK_MS 16u
 
 // ---- ring geometry --------------------------------------------------------
-// ⚠️ This used to be an OCTAGONAL minimax distance (`0.961*max + 0.398*min`), chosen to
-// avoid a sqrt in a per-pixel loop, with a comment claiming "a few px of irregularity is
-// invisible on a dithered ripple". It is not: that approximation is off by up to 3.95 %,
-// which at a 225-unit reach is ~9 units, and the ring read as "not round — more like 8 or
-// 10 corners" on hardware (seventh round).
-//
-// The fix costs NOTHING because nothing needs the distance itself — only whether a point
-// is between two radii. Comparing SQUARED distances answers that exactly, with no sqrt
-// and no approximation: two multiplies per pixel, where the octagon already spent two.
-// The bounds are squared once per frame, so the pixel loop is a pair of compares.
+// Compare squared distances against squared bounds (computed once per frame): exact,
+// no sqrt. ⚠️ Do not go back to an octagonal minimax approximation; its ~4 % error made
+// the ring visibly polygonal.
 typedef struct {
     uint32_t outer2;   // r^2:        outside this is beyond the wavefront
     uint32_t inner2;   // (r-w)^2:    inside this is the hole (0 while r <= w, i.e. a disc)
@@ -499,24 +408,11 @@ static inline bool tut_ring_hit(const tut_ring_t *b, int32_t dx, int32_t dy) {
 }
 
 // ---- the dither field -----------------------------------------------------
-// Per-position threshold 0..255 the ring's density is compared against.
-//
-// ⚠️ This replaced a 4x4 ordered Bayer matrix indexed by the LOCAL keycap pixel, which
-// was uniform twice over: the same sixteen thresholds repeated every 4 px, and the same
-// pattern repeated identically on all 36 keycaps. Fading it out looked like a screen
-// door closing rather than ink eroding — "it looks too uniform when fading out".
-//
-// It is a hash of the BOARD position, so the field is one continuous, aperiodic grain
-// the wavefront travels through rather than a stencil each key holds up. Static in
-// board space, so a pixel that has gone dark stays dark as the ring passes — which is
-// what makes it read as erosion instead of the per-frame sparkle a live random would
-// give.
-//
-// ⚠️ It is NOT Floyd-Steinberg, and that is a constraint rather than a shortcut: error
-// diffusion is serial along a scanline and this renderer draws one ROTATED keycap at a
-// time, time-sliced, so the error has nowhere to flow — it could not cross a keycap
-// edge, and the seams would be the new artefact. A static aperiodic field buys the
-// irregular look without the ordering error diffusion needs.
+// Per-position threshold 0..255 the ring's density is compared against: a hash of the
+// board position, so the grain is aperiodic across keycaps and static (a pixel that went
+// dark stays dark, which reads as erosion). Not a per-keycap Bayer matrix (looked
+// uniform), and not error diffusion (the renderer draws one rotated keycap at a time,
+// time-sliced, so error cannot flow across keycap edges).
 uint8_t tut_dither(int16_t x, int16_t y);
 
 // ms -> sync units (saturating) and back. Pure, so the codec is pinned by the suite

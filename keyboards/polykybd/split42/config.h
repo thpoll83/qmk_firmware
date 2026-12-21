@@ -65,15 +65,10 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 #define HW_RST_PIN GP9
 #define SPI_SCK_PIN GP6
 #define SPI_MOSI_PIN GP7
-// Mirror split72 (GP4). NOTE from the schematic: GP4 carries SERIAL_COM1 (the
-// split-serial RX) and there is no dedicated MISO net — the keycap SSD1306s are
-// write-only. Left exactly as split72 has it; not changed here (baseline first).
+// Same as split72. GP4 is also the split-serial RX; the keycap SSD1306s are write-only.
 #define SPI_MISO_PIN GP4
 
-//This number can be calculated by dividing the MCU’s clock speed
-//by the desired SPI clock speed. For example, an MCU running at 8 MHz
-//wanting to talk to an SPI device at 4 MHz would set the divisor to 2
-#define SPI_DIVISOR (CPU_CLOCK / 10000000) //rp1040 runs at 133Mhz, SPI at 10Mhz
+#define SPI_DIVISOR (CPU_CLOCK / 10000000) // SPI at 10 MHz
 
 // Shift register to select the display (schematic nets SR_DATA/SR_CLOCK/SR_LATCH)
 #define SR_CLK_PIN GP27
@@ -102,26 +97,15 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 #define RAW_USAGE_ID 0x62
 #define RAW_EPSIZE 64
 
-// Host-remappable layers (QMK dynamic keymap in EEPROM) are 0..8 — see the
-// DYNAMIC_KEYMAP_UPDATE_MAX_LAYER_COUNT write cap below. Layers 9..12 (_SL, _LL,
-// _ADDLANG1, _EMJ) are served straight from the compiled keymap in flash by
-// poly_keycode_at()/keymap_key_to_keycode() in keymap.c, so they can't be remapped and
-// always reflect the flashed firmware (no keymap reset, no stale layout). QMK requires
-// DYNAMIC_KEYMAP_LAYER_COUNT >= the number of compiled layers, so it stays 13 even
-// though only 0..8 are actually dynamic.
+// Only layers 0..8 are host-remappable (EEPROM). Layers 9..12 (_SL, _LL, _ADDLANG1,
+// _EMJ) come from flash via poly_keycode_at(). QMK requires
+// DYNAMIC_KEYMAP_LAYER_COUNT >= the compiled layer count, so it stays 13.
 #define DYNAMIC_KEYMAP_LAYER_COUNT 13
 
-// Pin the dynamic-keymap / POLY custom-config base to a FIXED EEPROM address so that
-// growing EECONFIG_USER_DATA_SIZE (e.g. adding MRU/feature data) does NOT relocate the
-// stored keymap and force a "reset keymap" on every flash. We reserve a fixed user-data
-// budget rather than tracking the live EECONFIG_USER_DATA_SIZE; the actual size must stay
-// <= the reservation (static_assert in state.h). Bumping the reservation relocates the
-// keymap once (one final reset), then it stays put across firmware updates.
-// Raised 128->256 (2026-08-13) for the Intl key->letter assignment map. This
-// RELOCATES the dynamic keymap once, so it resets any host-customised layout --
-// paid deliberately while there are only testers, and generously, so that
-// extending the remappable target set to the punctuation keys later (which needs
-// ~43 more bytes) costs no second reset.
+// Fixed EEPROM base for the dynamic keymap, so growing EECONFIG_USER_DATA_SIZE does
+// not move the keymap and reset it. The real size must stay <= this reservation
+// (static_assert in state.h). ⚠️ Raising it moves the keymap once and resets custom
+// layouts.
 #define POLY_EECONFIG_USER_RESERVED 256
 #define DYNAMIC_KEYMAP_EEPROM_ADDR  (EECONFIG_BASE_SIZE + EECONFIG_KB_DATA_SIZE + POLY_EECONFIG_USER_RESERVED)
 #define POLY_EEPROM_MAGIC_ADDR      DYNAMIC_KEYMAP_EEPROM_ADDR
@@ -156,17 +140,9 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 #define RGB_MATRIX_KEYPRESSES
 #define RGB_MATRIX_MAXIMUM_BRIGHTNESS 100
 
-// Startup values, written only when the RGB eeconfig is fresh (QMK's
-// eeconfig_update_rgb_matrix_default). QMK's own defaults are full brightness and
-// half speed. Each is a fraction of its OWN full scale: the value against
-// RGB_MATRIX_MAXIMUM_BRIGHTNESS above (this board's ceiling, and what the status
-// OLED calls 100%), the speed against the full 0..255 the speed gauge draws.
-//
-// ⚠️ PLAIN INTEGERS, not expressions. `qmk lint --strict` maps both of these into
-// info.json (rgb_matrix.default.val / .speed) and parses the literal with int(),
-// so `(RGB_MATRIX_MAXIMUM_BRIGHTNESS / 5)` fails the lint job with "invalid
-// literal for int()" even though it compiles fine. The arithmetic lives in the
-// comment instead; keep it true if a scale ever moves.
+// Startup values, written only when the RGB eeconfig is fresh. Each is a fraction of
+// its own full scale.
+// ⚠️ Plain integers only: `qmk lint --strict` parses them into info.json with int().
 #define RGB_MATRIX_DEFAULT_VAL 20   // 20% of RGB_MATRIX_MAXIMUM_BRIGHTNESS (100)
 #define RGB_MATRIX_DEFAULT_SPD 25   // 10% of the 0..255 speed range
 

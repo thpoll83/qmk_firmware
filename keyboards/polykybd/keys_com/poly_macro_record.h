@@ -7,24 +7,15 @@
 
 #include "base/macro_record.h"
 
-// Recording a macro ON THE KEYBOARD, with no host app: the state machine, the capture
-// shim and the chunked commit.
-//
-// The arithmetic lives in base/macro_record.c and is unit-tested against RAM; this file
-// is the half that cannot be — the host-driver wrapper, the EEPROM writes and the
-// timers. Same split as base/fw_up_verdict.c beside split_fw_up.c, and for the same
-// reason: the part with a bug future is the part that has to be reachable from a test.
-//
-// The gesture and the decisions behind it are in docs/design/macro-record.md.
+// Recording a macro on the keyboard, with no host app: the state machine, the capture
+// shim and the chunked commit. The arithmetic is in base/macro_record.c (unit-tested);
+// this file holds the host-driver wrapper, EEPROM writes and timers.
+// The gesture and the decisions: docs/design/macro-record.md.
 
-// The staging buffer. Nothing reaches EEPROM until the recording stops: a write per
-// keystroke is a wear-levelling journal append, and the consolidation erase it
-// eventually triggers lands in the middle of live typing -- the documented mechanism
-// behind the "slave becomes unresponsive" field bug.
-//
-// 192 B is roughly 50-90 keystrokes (3 bytes a tap, 6 a hold, plus delays), against a
-// ~2.2 KB shared body region. A recording that fills it stops cleanly rather than
-// truncating, because the encoder reserves room to close every held key.
+// The staging buffer. Nothing reaches EEPROM until the recording stops: per-keystroke
+// writes would trigger a wear-levelling consolidation erase during live typing.
+// 192 B is roughly 50-90 keystrokes (3 bytes a tap, 6 a hold, plus delays). A full
+// buffer stops the recording cleanly: the encoder reserves room to close held keys.
 #ifndef POLY_MACRO_REC_BYTES
 #    define POLY_MACRO_REC_BYTES 192
 #endif
@@ -64,9 +55,6 @@ static inline bool  poly_macro_rec_busy(void) { return poly_macro_rec_state() !=
 
 // Pump: installs the capture shim on the first call, drives the commit a chunk at a
 // time, and expires the SAVED banner. Call from housekeeping on the master.
-//
-// ⚠️ The shim is installed HERE and not in keyboard_post_init_user(), which runs
-// BEFORE protocol_post_init() (quantum/main.c) -- so a driver installed there is
-// overwritten by the USB stack a moment later and the recording silently captures
-// nothing. Installing from the first housekeeping pass is after both.
+// ⚠️ Not installed in keyboard_post_init_user(): protocol_post_init() runs after it
+// and overwrites the driver, so nothing would be captured.
 void poly_macro_rec_tick(void);

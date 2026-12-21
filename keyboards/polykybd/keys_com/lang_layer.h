@@ -6,22 +6,13 @@
 #include <stdbool.h>
 
 // ── Region-grouped language selection layer (_LL) ─────────────────────────────
-//
-// The language layer mirrors the emoji layer's unified look. Languages are
-// grouped into continent "regions" (the same grouping the PolyHost "Select
-// language" menu uses), and the top row carries one tab per region — exactly
-// like the emoji layer's category tabs. Within the active region, page-relative
-// slot keys (KC_LANG_SLOT_BASE + n) page through that region's languages, and a
-// top/bottom MRU recents row holds the most-recently-used languages across all
-// regions. Paging wraps in both directions.
-//
-// Slots and MRU entries are rendered as country flags by the keymap; region tabs
-// render as a text label (continent silhouettes later). This module owns the
-// region + page state and the slot<->LANG_* index mapping.
+// Like the emoji layer: one top-row tab per continent region (as in the PolyHost
+// "Select language" menu), page-relative slot keys (KC_LANG_SLOT_BASE + n) for the
+// region's languages, and an MRU recents row. Paging wraps. This module owns the
+// region and page state and the slot <-> LANG_* mapping.
 
-// Number of continent regions (matches LANG_REGION_ORDER in the host's
-// services/lang_regions.py). All six carry languages; REGION_OFFSET in lang_layer.c
-// has the counts (29 / 46 / 19 / 23 / 29 / 14).
+// Number of continent regions (LANG_REGION_ORDER in the host's
+// services/lang_regions.py). REGION_OFFSET in lang_layer.c has the counts.
 #define NUM_LANG_REGIONS 6
 
 #ifndef LANG_SLOTS_PER_PAGE

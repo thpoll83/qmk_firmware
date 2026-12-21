@@ -6,41 +6,17 @@
 #include <assert.h>   // static_assert in C11; a keyword in C++ (the unit test)
 #include "config.h"   // FULL_BRIGHT, DISP_OFF, OLED_BRIGHTNESS
 
-// One brightness scale for BOTH display families.
-//
-// The per-keycap SPI panels run on `poly_sync_t.contrast` (1..FULL_BRIGHT,
-// written to their SSD1306 contrast register as `contrast - 1`, i.e. register
-// 0..49). The I2C status panel used to ignore that entirely and sit at a fixed
-// OLED_BRIGHTNESS (60) — so KC_DMIN, the host slider and the LTR-559 auto value
-// all dimmed the keycaps while the status OLED kept blaring, and nothing on the
-// keyboard or in the host could turn it down.
-//
-// This maps the keycap scale onto the status panel's register instead of giving
-// it a second control surface: FULL_BRIGHT lands exactly on OLED_BRIGHTNESS, so
-// the top of the scale looks the way it always has, and every level below it now
-// tracks the keycaps. The brightness sun gauge drawn ON the status panel
-// therefore describes the panel it is drawn on, and no new synced field, EEPROM
-// byte or HID command is needed — cmd 13 and the KC_D* keys already carry it.
-//
-// ⚠️ Feed this the SYNCED `local_state->contrast`, NOT state.c's
-// get_active_brightness(). Both halves must land on the same number, and
-// contrast is the one value the split sync actually carries. g_user_brightness
-// (what get_active_brightness reads) is master-side policy; on the SLAVE it is
-// only a shadow that split_sync.c updates on an EDGE which is skipped for any
-// sync carrying DISP_IDLE or IDLE_TRANSITION, with no retry — so driving the
-// panel from it left the slave's status OLED stuck at the FULL_BRIGHT its static
-// initialiser gave it. See status_oled_level() in poly_keymap.c, which is the one
-// caller and the one place that decides.
-//
-// The pulse idle style does cycle contrast 0..49, but it does so with DISP_IDLE
-// SET throughout, and the idle branch returns POLY_STATUS_IDLE_BRIGHT before this
-// map is reached — so there is no strobe to guard against here.
-//
-// POLY_STATUS_MIN_BRIGHT is the floor of the mapped range, not a clamp applied
-// after it: the two panels differ in size and multiplex ratio, so the bottom of
-// the keycap scale (contrast 2, a readable 72x40 legend) is not guaranteed to be
-// readable as thin text on a 128x64 panel. Raise it if hardware says so; the
-// map rescales around it and the FULL_BRIGHT end does not move.
+// One brightness scale for both display families: the keycaps' synced contrast
+// (1..FULL_BRIGHT, register contrast - 1) is mapped onto the status panel's register,
+// with FULL_BRIGHT at OLED_BRIGHTNESS. No extra setting is needed; cmd 13 and the KC_D*
+// keys drive both.
+// ⚠️ Feed it the synced `local_state->contrast`, not get_active_brightness(): on the
+// slave g_user_brightness is updated only on an edge that is skipped for syncs with
+// DISP_IDLE or IDLE_TRANSITION. status_oled_level() in poly_keymap.c is the one caller.
+// The idle branch returns POLY_STATUS_IDLE_BRIGHT before this map, so the pulse's
+// contrast cycle never reaches it.
+// POLY_STATUS_MIN_BRIGHT is the floor of the mapped range (thin text on a 128x64 panel
+// may need more than a keycap legend); raising it rescales the map, FULL_BRIGHT stays.
 #define POLY_STATUS_MIN_BRIGHT 2
 
 static_assert(FULL_BRIGHT > 1, "FULL_BRIGHT must span at least two levels");

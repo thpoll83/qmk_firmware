@@ -1,9 +1,9 @@
 // Copyright 2026 thpoll83
 // SPDX-License-Identifier: GPL-2.0-or-later
 //
-// Helpers poly_keymap.c shares with the files split out of it (latin_picker.c,
-// render_key.c, tutorial_board.c, housekeeping.c, custom_keys.c,
-// key_render_helpers.c, display_sync.c, board_init.c). Not a public API: only keys_com/ includes this.
+// Helpers poly_keymap.c shares with latin_picker.c, render_key.c, tutorial_board.c,
+// housekeeping.c, custom_keys.c, key_render_helpers.c, display_sync.c and
+// board_init.c. Not a public API: only keys_com/ includes this.
 #pragma once
 
 #include <stdbool.h>

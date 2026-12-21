@@ -1,38 +1,16 @@
 #pragma once
 
-// Overlay vocabulary — three distinct things that all used to be called "overlay
-// something", which was the main source of confusion when reading this code:
-//
-//   overlay_pool[NUM_OVERLAY_SLOTS][360]  the physical bank of keycap IMAGES.
-//                                         Addressed by a "pool slot" (0..599).
-//   display_to_pool[OVERLAY_MAP_IDX_CNT]  "display position" -> pool slot. A
-//                                         display position is a flat index
-//                                         (keycode slot 0..89) + 90*(modifier
-//                                         variant 0..15), i.e. WHICH KEY under
-//                                         WHICH modifier state.
-//   display_has_overlay_bits[]            1 bit per display position: does it
-//                                         have an image assigned at all? This is
-//                                         the render gate.
-//
-// The indirection is what lets several modifier variants that share the same
-// artwork share ONE pool slot — which is why the pool (600) is much smaller than
-// the position space (1440).
-//
-// The host uses the same two words: PolyKybdHost's OverlayMRUCache has
-// display_flat_idx() and pool_slot_to_firmware_address(). Keep them aligned.
-//
-// LEGACY NAMES (renamed 2026-08, may still appear in older commits/comments/docs):
-//   overlays              -> overlay_pool
-//   overlay_map           -> display_to_pool
-//   get/set_overlay_mapping -> get/set_display_pool_slot
-//   reset_overlay_mapping -> reset_display_to_pool
-//   use_overlay           -> display_has_overlay_bits
-//   is_overlay_used       -> display_has_overlay
-//   set_overlay_usage     -> mark_display_has_overlay
-//   reset_overlay_usage   -> clear_display_has_overlay
-//   set_all_overlay_mapping -> set_all_display_has_overlay
-//   reset_overlay_buffers -> reset_overlay_pool
-// get_overlay(pool_slot) kept its name — it already reads as a pool accessor.
+// Overlay vocabulary:
+//   overlay_pool[NUM_OVERLAY_SLOTS][360]  the bank of keycap images, addressed by a
+//                                         pool slot (0..599).
+//   display_to_pool[OVERLAY_MAP_IDX_CNT]  display position -> pool slot. A display
+//                                         position is keycode slot (0..89) + 90 *
+//                                         modifier variant (0..15).
+//   display_has_overlay_bits[]            1 bit per display position: has an image
+//                                         (the render gate).
+// Variants with the same artwork share one pool slot, so the pool (600) is smaller
+// than the position space (1440). The host uses the same terms (OverlayMRUCache:
+// display_flat_idx(), pool_slot_to_firmware_address()); keep them aligned.
 
 #include <stdint.h>
 #include <stdbool.h>

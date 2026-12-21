@@ -65,9 +65,8 @@ uint32_t poly_macro_rec_elapsed_ms(void) {
 // ---------------------------------------------------------------------------
 // Capture shim
 
-// The driver the USB stack installed, kept so every report is FORWARDED. The shim
-// records and forwards, so it cannot lose a keystroke by construction -- that is the
-// property that makes capturing at the report altitude safe at all.
+// The driver the USB stack installed. The shim records and forwards every report, so
+// it cannot lose a keystroke.
 static host_driver_t *s_real;
 static host_driver_t  s_shim;
 
@@ -108,12 +107,8 @@ static void shim_send_raw_hid(uint8_t *data, uint8_t length) {
 }
 #endif
 
-// Installed ONCE and left in place for the life of the board, rather than swapped in
-// at the start of a recording and out at the end. Two reasons, and the second is the
-// binding one: a report can be in flight across the swap, and a driver pointer that
-// changes under the USB stack is a race for no benefit -- the shim costs one branch
-// per report when idle. It also means there is exactly one moment the install can go
-// wrong, instead of one per recording.
+// Installed once for the life of the board: swapping the driver pointer per recording
+// would race reports in flight. Idle cost: one branch per report.
 static void install_shim(void) {
     host_driver_t *cur = host_get_driver();
     if (cur == NULL || cur == &s_shim) return;   // not up yet, or already ours

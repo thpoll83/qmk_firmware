@@ -57,14 +57,10 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 #define SPI_MOSI_PIN GP7
 #define SPI_MISO_PIN GP4
 
-//This number can be calculated by dividing the MCU’s clock speed
-//by the desired SPI clock speed. For example, an MCU running at 8 MHz
-//wanting to talk to an SPI device at 4 MHz would set the divisor to 2
-#define SPI_DIVISOR (CPU_CLOCK / 10000000) // CPU_CLOCK is the LIVE clk_sys (RP_CORE_CLK), so
+#define SPI_DIVISOR (CPU_CLOCK / 10000000) // CPU_CLOCK is the live clk_sys, so
                                            // SPI stays at 10 MHz whatever the clock
 
 // Shift register to select the display
-//#define SR_NMR_PIN //NO_PIN if possible
 #define SR_CLK_PIN GP27
 #define SR_DATA_PIN GP26
 #define SR_LATCH_PIN GP28
@@ -75,92 +71,35 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 //see also https://docs.qmk.fm/#/feature_pointing_device?id=split-keyboard-configuration
 
 
-// Setup Cirque
-//
-// ABSOLUTE mode: every sample carries x, y and z, so
-// modules/polykybd/polymod_cirque_gestures/polymod_cirque_gestures.c takes the report function over and decides
-// tap, right click and scroll itself, with its own z threshold and with the zones
-// placed in the pad's PHYSICAL frame. The stock absolute gestures are NOT used --
-// measured on hardware, circular scroll never fires, because it sizes its outer
-// ring from CIRQUE_PINNACLE_X/Y_LOWER/UPPER, whose defaults describe Cirque's
-// 40 mm circle pad rather than this 35 mm one.
-//
-// The ASIC's own relative mode was removed as a build option (2026-11): its gesture
-// zones sit in the sensor's frame, so its corner tap landed at 10-11 o'clock
-// wherever the pad was mounted and neither stock scroll ever fired.
+// Cirque in ABSOLUTE mode: polymod_cirque_gestures.c takes the report function over
+// and decides tap, right click and scroll in the pad's physical frame. The stock
+// absolute gestures size their ring for Cirque's 40 mm pad and never fire on this
+// 35 mm one.
 #define CIRQUE_PINNACLE_DIAMETER_MM 35
 #define CIRQUE_PINNACLE_POSITION_MODE CIRQUE_PINNACLE_ABSOLUTE_MODE
-// NO stock gesture defines here on purpose. polymod_cirque_gestures.c replaces the
-// driver's get_report outright, so CIRQUE_PINNACLE_TAP_ENABLE, circular scroll
-// and cursor glide would only compile in code nothing calls. Tap threshold,
-// tap term, the right-click corner and the scroll strip are all POLY_CIRQUE_*
-// tunables in that file instead.
+// No stock gesture defines: polymod_cirque_gestures.c replaces get_report, so they
+// would compile in dead code. Its POLY_CIRQUE_* values are the tuning.
 
 
-// Touch sensitivity: the ADC gain, 4X.
-//
-// 1X SATURATES THIS PAD AND WAS A MISTAKE. It was chosen from the regdefs comment
-// "1X = most sensitive", which is true and is not the same as useful: measured on
-// hardware, ANY real contact pins z at 63, the top of the 6-bit field, and graded
-// values 0..63 appear only while the finger HOVERS. So the channel carried no
-// contact information -- a hovering finger and a firm press read identically, and
-// a threshold anywhere in that range fires before the finger lands.
-//
-// That is very likely what made taps want a hard press, and it explains why the
-// ASIC's corner zone moved when CIRQUE_PINNACLE_CURVED_OVERLAY changed WIDEZMIN:
-// the wide-z edge logic reads the same saturated z.
-//
-// MEASURED on the pad, z for hover / super-light / normal / firm:
+// ADC gain 4X. Measured z for hover / super-light / normal / firm:
 //     1X   0-63 / 63 / 63 / 63
 //     2X      0 / 30 / 63 / 63
 //     4X      0 /  0 / 30 / 38-42 (45 hard, 48 peak)
-//
-// 4X, and the reason is what the numbers are FOR.
-//
-// 1X is unusable: hover is graded and every contact pins at 63, so hover and a firm
-// press are the same reading.
-//
-// 2X separates hover from contact, but it reports 30 for a touch too light to be
-// meant, and then saturates -- so it is a switch with a hair trigger and no scale.
-// (This file argued for 2X on exactly that basis, treating the super-light 30 as
-// sensitivity. It is the opposite: a brush past the pad is not a click, and having
-// the lightest possible contact already at half scale is the problem, not the win.)
-//
-// 4X is the only gain that gives a usable SCALE. Incidental contact stays at 0, a
-// deliberate light touch reads ~30, normal 38-42, hard 45. That range is what makes
-// tap detection meaningful at all -- the firmware can require a real press and still
-// tell it apart from a firmer one -- and it is why the thresholds in
-// polymod_cirque_gestures.c can carry hysteresis instead of sitting on a cliff edge.
+// 1X and 2X saturate on contact, so a firm press and a light brush read the same.
+// Only 4X gives a scale the tap thresholds in polymod_cirque_gestures.c can use.
 #define CIRQUE_PINNACLE_ATTENUATION EXTREG__TRACK_ADCCONFIG__ADC_ATTENUATE_4X
 
-// The MEASURED reachable window, from sweeping the four corners of the real pad
-// (2026-09-15): x 280..1660, y 190..1340, against defaults of x 127..1919,
-// y 63..1471 that describe Cirque's 40 mm circle pad. Worth correcting on its own
-// terms -- every normalised position is measured against it.
-//
-// It is NOT, however, why circular scroll never fired, which this comment claimed
-// until the arithmetic was actually run. Feeding the four measured corners through
-// scale_data() and the ring test gives magnitudes of 112-120 against a threshold of
-// 85: all four pass comfortably. The wrong window skews positions, it does not stop
-// the ring arming. See polymod_cirque_gestures.c for what does explain it.
+// Measured reachable window of this pad (defaults describe the 40 mm pad). Every
+// normalised position is measured against it.
 #define CIRQUE_PINNACLE_X_LOWER 280
 #define CIRQUE_PINNACLE_X_UPPER 1660
 #define CIRQUE_PINNACLE_Y_LOWER 190
 #define CIRQUE_PINNACLE_Y_UPPER 1340
 
-// Lowers XAXIS/YAXIS_WIDEZMIN (0x06/0x05 -> 0x04/0x03) for edge touches and
-// forces a calibration. Its other documented effect -- defaulting the
-// attenuation to 2X -- cannot fire here, because CIRQUE_PINNACLE_ATTENUATION is
-// set explicitly above and the driver only defaults it when undefined.
-//
-// KEEP IT. Measured on hardware by building both ways: without it the ASIC's
-// corner tap moved from 11 o'clock to 10 and wanted a harder press, so the edge
-// tuning is helping.
-//
-// It also keeps the boot calibration alive: cirque_pinnacle_set_adc_attenuation()
-// returns true only when it CHANGES the gain, so when the ASIC already holds 4X it
-// writes nothing, and this define is then the only reason cirque_pinnacle_calibrate()
-// runs at init.
+// Lowers WIDEZMIN for edge touches and forces a calibration (its 2X default does not
+// apply: the gain is set above). Keep it: without it the corner tap moved and needed
+// a harder press. It is also the only reason cirque_pinnacle_calibrate() runs at init
+// when the ASIC already holds 4X.
 #define CIRQUE_PINNACLE_CURVED_OVERLAY
 
 // Enable use of pointing device on slave split.
@@ -173,40 +112,23 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 // Limits the frequency that the sensor is polled for motion.
 #define POINTING_DEVICE_TASK_THROTTLE_MS 1
 
-// NO POINTING_DEVICE_ROTATION_90: pointing_device_task() applies
-// pointing_device_adjust_by_defines() to whatever get_report returned, and the
-// gesture layer already emits deltas in the pad's PHYSICAL frame, so a rotation here
-// turns the cursor a second time, 90 degrees off. Orientation lives in exactly one
-// place: to_physical().
-
-//#define POINTING_DEVICE_DEBUG
-//#define PIMORONI_TRACKBALL_SCALE 5
-//#define TRACKBALL_LED_TIMEOUT 5000
+// No POINTING_DEVICE_ROTATION_90: the gesture layer already emits deltas in the
+// physical frame (the affine fit in polymod_cirque_gesture_fsm.h), so a rotation
+// here would turn the cursor twice.
 
 #define RAW_USAGE_PAGE 0xFF61
 #define RAW_USAGE_ID 0x62
 #define RAW_EPSIZE 64
 
-// Host-remappable layers (QMK dynamic keymap in EEPROM) are 0..8 — see the
-// DYNAMIC_KEYMAP_UPDATE_MAX_LAYER_COUNT write cap below. Layers 9..12 (_SL, _LL,
-// _ADDLANG1, _EMJ) are served straight from the compiled keymap in flash by
-// poly_keycode_at()/keymap_key_to_keycode() in keymap.c, so they can't be remapped and
-// always reflect the flashed firmware (no keymap reset, no stale layout). QMK requires
-// DYNAMIC_KEYMAP_LAYER_COUNT >= the number of compiled layers, so it stays 13 even
-// though only 0..8 are actually dynamic.
+// Only layers 0..8 are host-remappable (EEPROM). Layers 9..12 (_SL, _LL, _ADDLANG1,
+// _EMJ) come from flash via poly_keycode_at(). QMK requires
+// DYNAMIC_KEYMAP_LAYER_COUNT >= the compiled layer count, so it stays 13.
 #define DYNAMIC_KEYMAP_LAYER_COUNT 13
 
-// Pin the dynamic-keymap / POLY custom-config base to a FIXED EEPROM address so that
-// growing EECONFIG_USER_DATA_SIZE (e.g. adding MRU/feature data) does NOT relocate the
-// stored keymap and force a "reset keymap" on every flash. We reserve a fixed user-data
-// budget rather than tracking the live EECONFIG_USER_DATA_SIZE; the actual size must stay
-// <= the reservation (static_assert in state.h). Bumping the reservation relocates the
-// keymap once (one final reset), then it stays put across firmware updates.
-// Raised 128->256 (2026-08-13) for the Intl key->letter assignment map. This
-// RELOCATES the dynamic keymap once, so it resets any host-customised layout --
-// paid deliberately while there are only testers, and generously, so that
-// extending the remappable target set to the punctuation keys later (which needs
-// ~43 more bytes) costs no second reset.
+// Fixed EEPROM base for the dynamic keymap, so growing EECONFIG_USER_DATA_SIZE does
+// not move the keymap and reset it. The real size must stay <= this reservation
+// (static_assert in state.h). ⚠️ Raising it moves the keymap once and resets custom
+// layouts.
 #define POLY_EECONFIG_USER_RESERVED 256
 #define DYNAMIC_KEYMAP_EEPROM_ADDR  (EECONFIG_BASE_SIZE + EECONFIG_KB_DATA_SIZE + POLY_EECONFIG_USER_RESERVED)
 #define POLY_EEPROM_MAGIC_ADDR      DYNAMIC_KEYMAP_EEPROM_ADDR
@@ -219,17 +141,9 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 #define RGB_MATRIX_KEYPRESSES
 #define RGB_MATRIX_MAXIMUM_BRIGHTNESS 100
 
-// Startup values, written only when the RGB eeconfig is fresh (QMK's
-// eeconfig_update_rgb_matrix_default). QMK's own defaults are full brightness and
-// half speed. Each is a fraction of its OWN full scale: the value against
-// RGB_MATRIX_MAXIMUM_BRIGHTNESS above (this board's ceiling, and what the status
-// OLED calls 100%), the speed against the full 0..255 the speed gauge draws.
-//
-// ⚠️ PLAIN INTEGERS, not expressions. `qmk lint --strict` maps both of these into
-// info.json (rgb_matrix.default.val / .speed) and parses the literal with int(),
-// so `(RGB_MATRIX_MAXIMUM_BRIGHTNESS / 5)` fails the lint job with "invalid
-// literal for int()" even though it compiles fine. The arithmetic lives in the
-// comment instead; keep it true if a scale ever moves.
+// Startup values, written only when the RGB eeconfig is fresh. Each is a fraction of
+// its own full scale.
+// ⚠️ Plain integers only: `qmk lint --strict` parses them into info.json with int().
 #define RGB_MATRIX_DEFAULT_VAL 20   // 20% of RGB_MATRIX_MAXIMUM_BRIGHTNESS (100)
 #define RGB_MATRIX_DEFAULT_SPD 25   // 10% of the 0..255 speed range
 
@@ -281,49 +195,28 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 #define RGB_MATRIX_SPD_STEP 1
 
 // --- Tap-hold / home row mods --------------------------------------------------
-// The Workman base layer (_L4) is the board's home-row-mod demonstrator; see the
-// comment above [_L4] in keymaps/default/keymap.c. This is its whole tuning surface.
-//
-// ⚠️ These reach EXACTLY those eight keys. Nothing else on either variant is a
-// tap-hold key -- the layer keys in use are MO()/OSL()/TO(), none of which is one --
-// so enabling them changed no existing behaviour when they landed.
-//
-// ⚠️ PERMISSIVE_HOLD and HOLD_ON_OTHER_KEY_PRESS used to sit in BOTH variants'
-// rules.mk as `= yes`, where they did NOTHING: they are config.h defines
-// (`#ifdef PERMISSIVE_HOLD` in quantum/action_tapping.c) and nothing in builddefs/
-// turns a make variable of either name into a -D. They were deleted rather than
-// moved across verbatim -- moving both would have been worse than leaving them
-// inert; see the HOLD_ON_OTHER_KEY_PRESS note at the bottom.
+// These affect only the eight home-row mods on the Workman layer (_L4); see the
+// comment above [_L4] in keymaps/default/keymap.c. No other key is a tap-hold key.
+// ⚠️ PERMISSIVE_HOLD and HOLD_ON_OTHER_KEY_PRESS are config.h defines; in rules.mk
+// they do nothing.
 
-// Baseline hold threshold, used when none of the rules below has already decided.
-// Since protocol v28 this is only the DEFAULT: the live value is a setting (HID
-// cmd 44, base/tap_terms.h) returned by get_tapping_term() in keys_com/tap_hold.c.
-// keys_com/tap_hold.c asserts it equals POLY_DEFAULT_TAPPING_TERM_MS.
+// Default hold threshold. The live value is a setting (HID cmd 44, base/tap_terms.h,
+// get_tapping_term() in keys_com/tap_hold.c, which asserts it equals
+// POLY_DEFAULT_TAPPING_TERM_MS).
 #define TAPPING_TERM 200
 
-// The opposite-hands rule, and the single biggest reason home row mods are usable:
-// a tap-hold settles as HELD only when the key that follows it is on the OTHER half.
-// Same-hand rolls -- `as`, `ht`, `ne` on this layout -- therefore type their letters
-// instead of firing a modifier, which is the misfire everyone meets first.
-// Handedness is DERIVED, not tabulated: see chordal_hold_handedness() in
+// A tap-hold settles as held only when the next key is on the other half, so
+// same-hand rolls type letters. Handedness: chordal_hold_handedness() in
 // keys_com/tap_hold.c.
 #define CHORDAL_HOLD
 
-// Settle as held as soon as another key is pressed AND released inside the tapping
-// term, instead of waiting TAPPING_TERM out. Wanted here because it makes a
-// deliberate chord fire immediately; CHORDAL_HOLD already filters out the same-hand
-// rolls that would otherwise make this trigger-happy.
+// Settle as held when another key is pressed and released inside the tapping term.
+// CHORDAL_HOLD filters the same-hand rolls.
 #define PERMISSIVE_HOLD
 
-// Flow Tap: a mod-tap pressed within this many ms of the PRECEDING key is forced to
-// TAP, disabling hold behaviour mid-word during fast typing. QMK's own docs call
-// this "particularly useful for home row mods to avoid accidental mod triggers" and
-// recommend 150 ms as the starting point.
-// Since protocol v29 this enables Flow Tap and is the DEFAULT term; the live value
-// is a setting (HID cmd 44) returned by get_flow_tap_term() in keys_com/tap_hold.c.
+// Flow Tap: a mod-tap pressed within this many ms of the previous key is a tap.
+// Default term; the live value is a setting (HID cmd 44, get_flow_tap_term()).
 #define FLOW_TAP_TERM 150
 
-// ⚠️ HOLD_ON_OTHER_KEY_PRESS is deliberately NOT defined. It settles as held on ANY
-// other key press, which during fast typing turns ordinary rolls into modifier
-// chords -- precisely what CHORDAL_HOLD and FLOW_TAP_TERM are here to prevent. It is
-// named here so the next reader does not "restore" it from the old rules.mk line.
+// ⚠️ HOLD_ON_OTHER_KEY_PRESS is deliberately not defined: it turns fast rolls into
+// modifier chords, which CHORDAL_HOLD and FLOW_TAP_TERM prevent.

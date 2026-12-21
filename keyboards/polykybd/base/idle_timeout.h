@@ -8,27 +8,15 @@
 // host test suite as C++ (base/tests/idle_timeout_tests.cpp).
 #include <assert.h>
 
-// The idle TIMEOUT presets (HID cmd 40, protocol v18+): how long the keyboard sits
-// without a key event before it starts fading into the idle style. This replaces
-// what was the compile-time FADE_OUT_TIME, which every board had at 2 minutes.
-//
-// Header-only and PURE — no quantum.h, no config.h, no display — so the EEPROM
-// encoding below is unit-testable on the host (make test:polykybd_idle_timeout).
-// That is the half with a bug history in this repo: an unwritten EEPROM byte reads
-// back as ZERO, not 0xFF, and getting that wrong has twice shipped a board that
-// silently ran someone else's settings (latin_assign's "every key hosts 'a'", and
-// the idle_style default that needed a whole sentinel byte to undo).
-//
-// The fade must end before the displays turn off. Since v44 the turn-off is a
-// setting too, so base/turn_off.h's turn_off_deadline_ms() enforces that at run time.
+// The idle timeout presets (HID cmd 40, protocol v18+): how long the keyboard waits
+// without a key event before fading into the idle style.
+// Header-only and pure (make test:polykybd_idle_timeout), mainly for the EEPROM
+// encoding: an unwritten EEPROM byte reads back as zero, not 0xFF.
+// The fade must end before the displays turn off; base/turn_off.h's
+// turn_off_deadline_ms() enforces that.
 
-// A CLOSED preset set, not a free-form millisecond value, and not an open range.
-// Closed for the same reason GLYPH_SIZE is and GLYPH_SCRIPT is not (PROTOCOL_HISTORY
-// on v13): an unknown SCRIPT falls through to the normal legend and costs nothing,
-// while an unknown TIMEOUT would be stored, persisted and then silently resolved to
-// some other duration. Presets rather than raw ms because the only consumer is a
-// menu of six entries.
-//
+// A closed preset set: an unknown value would be stored and then resolved to another
+// duration (unlike an unknown glyph script, which just draws the normal legend).
 // Values are append-only: persisted in poly_eeconf_t.idle_timeout and on the wire.
 enum poly_idle_timeout {
     IDLE_TIMEOUT_15S  = 0,
@@ -79,17 +67,9 @@ static inline uint32_t idle_timeout_ms_of(uint8_t value) {
 
 
 // ---- The EEPROM encoding ---------------------------------------------------
-//
-// poly_eeconf_t.idle_timeout stores the enum BIASED BY ONE, so that zero — which is
-// what an unwritten byte reads back as — means "never chosen".
-//
-// ⚠️ This deliberately replaces a sentinel byte of the idle_style_fmt kind. That
-// byte had to exist because IDLE_STYLE_PULSE is 0 and QMK's wear levelling hands
-// back a cleared byte as ZERO, so "chose pulse" and "never chose" were the same
-// byte and no scheme could separate them afterwards. Biasing removes the collision
-// at the source instead of detecting it: it costs one byte instead of two, and —
-// unlike idle_style — a FUTURE change of POLY_DEFAULT_IDLE_TIMEOUT cannot overwrite
-// a real choice, because a real choice was never stored as zero.
+// poly_eeconf_t.idle_timeout stores the enum biased by one, so zero (an unwritten byte)
+// means "never chosen". A later change of POLY_DEFAULT_IDLE_TIMEOUT therefore cannot
+// overwrite a real choice.
 #define IDLE_TIMEOUT_UNSET 0
 
 static inline uint8_t idle_timeout_pack(uint8_t value) {

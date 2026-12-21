@@ -14,7 +14,7 @@ cells:
   KC_6: [6, '&', 6, NOT_SIGN]
   KC_MINUS: ['''', '?', '''', BACKSLASH]
   KC_EQUAL: [INVERTED_QMARK, INVERTED_EMARK, INVERTED_QMARK, null]
-  KC_LBRC: [ACUTE_ACCENT, DIAERESIS, ACUTE_ACCENT, null]
+  KC_LBRC: [DK_ACUTE, DIAERESIS, DK_ACUTE, null]
   KC_RBRC: [+, '*', +, '~']
   KC_BACKSLASH: ['}', ']', '}', GRAVE_ACCENT]
   KC_NONUS_HASH: ['}', ']', '}', GRAVE_ACCENT]

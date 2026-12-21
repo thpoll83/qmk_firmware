@@ -58,6 +58,13 @@ Developers run these by hand, mostly while adding languages (the
   Windows XML (`--cldr`), xkb through libxkbcommon with the layout the host picks
   (`--host`), and `dump_macos_layout.py` JSON files (`--mac-dump`). Runs on Linux; an
   OS whose source is not given is left out.
+- `dead_key_cells.py`: lists, or with `--apply` rewrites, the `key_lut` cells of dead
+  keys that show only their accent: the base and Caps cells of a key whose base level is
+  a dead key in the xkb layout the host picks (`--host`, through `gen_altgr_levels.py`).
+  Such a cell becomes the larger accent glyph `DK_ACUTE`, `DK_CIRCUMFLEX`, … from
+  `dev/tools/accent_glyphs.py`. Shift and AltGr cells are left alone, because they are
+  also drawn as small previews. A key that is a dead key only on Windows or macOS keeps
+  its small legend. Run `dev/scripts/run_cog.sh` after `--apply`.
 - `_gen_region_tables.py`: prints the `REGION_OFFSET` / `REGION_LANGS` C block for
   `keys_com/lang_layer.c`, from the `key_lut` language order and the host's
   `lang_regions.py`. Paste the output into `lang_layer.c`.

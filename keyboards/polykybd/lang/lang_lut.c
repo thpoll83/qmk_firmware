@@ -10329,7 +10329,7 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  nn-NO    */  BACKSLASH,                    GRAVE_ACCENT,                 BACKSLASH,                    ACUTE_ACCENT,
     /*  da-DK    */  DK_ACUTE,                     GRAVE_ACCENT,                 DK_ACUTE,                     U"|",
     /*  hu-HU    */  U"\f\f" O_WITH_ACUTE_SMALL,   O_WITH_ACUTE,                 O_WITH_ACUTE_SMALL,           U"\f\f\f\f" CEDILLA,
-    /*  cs-CZ    */  ACUTE_ACCENT,                 MOD_CARON,                    ACUTE_ACCENT,                 U"\f\f\f\f" CEDILLA,
+    /*  cs-CZ    */  DK_ACUTE,                     MOD_CARON,                    DK_ACUTE,                     U"\f\f\f\f" CEDILLA,
     /*  hr-HR    */  U"+",                         U"*",                         U"+",                         CEDILLA,
     /*  sk-SK    */  DK_ACUTE,                     MOD_CARON,                    DK_ACUTE,                     NULL,
     /*  lt-LT    */  U"\f\f" LATIN_017E,           LATIN_017D,                   NULL,                         NULL,

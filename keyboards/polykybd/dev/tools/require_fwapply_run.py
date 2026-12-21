@@ -2,21 +2,16 @@
 # SPDX-License-Identifier: GPL-2.0-only
 """Refuse to publish a release that no firmware-APPLY run has ever covered.
 
-The HID-apply brick (qmk#258) shipped in a release because nothing applied a
-firmware image on hardware: the rig flashes by UF2 over GPIO BOOTSEL, which
-bypasses ``fw_staging`` entirely. ``qmk-test.yml``'s fwapply tier now runs on
-every merge to ``PolyKybd``, so in the normal case the commit being released is
-already covered and this script is a formality. It exists for the case that is
-not normal — a hand-made tag, a re-published release, a merge whose rig run was
-red and got forgotten — where the failure is silent and expensive.
+The HID-apply brick (qmk#258) shipped because the rig flashes by UF2 over GPIO
+BOOTSEL, which bypasses ``fw_staging``. ``qmk-test.yml``'s fwapply tier runs on
+every merge to ``PolyKybd``; this gate catches the rest (hand-made tag,
+re-published release, a forgotten red run).
 
-⚠️ **The release tag does NOT point at a commit any workflow ran on.** Release
-tags land on the auto-bump ``chore: … [skip ci]`` commit (``bump-version.yml``),
-and ``[skip ci]`` suppresses the run — so a gate that demanded a run on
-``github.sha`` would fail every single release. The bump touches exactly one
-file, so this walks back through ancestors for a covered commit and then proves
-the delta to the release commit is *only* the version bump. Accepting an
-ancestor without that proof would be worse than no gate at all: it would report
+⚠️ **The release tag does NOT point at a commit any workflow ran on.** Tags are
+on the auto-bump ``chore: … [skip ci]`` commit (``bump-version.yml``). So this
+walks back through ancestors for a covered commit, then proves the delta to the
+release commit cannot change the image (version bump, or files the workflow's
+path filter excludes). Accepting an ancestor without that proof would report
 coverage that belongs to different firmware.
 
 Exits 0 (with the run it accepted) or 1 (with what to do about it).
@@ -38,31 +33,20 @@ WORKFLOW_PATH = os.path.join(".github", "workflows", WORKFLOW)
 # The same path as GitHub spells it in a compare/contents response, which is
 # always POSIX regardless of the runner.
 WORKFLOW_PATH_POSIX = ".github/workflows/" + WORKFLOW
-# ⚠️ The files that DECIDE this gate's verdict. A delta touching one of them is
-# NEVER cleared by the path filter, whatever that filter says, because the
-# filter it would be judged by is one the delta itself could have written.
-# Found in review of #300: release.yml checks out the RELEASE sha, so without
-# this one commit could drop the `.github/workflows/qmk-test.yml` re-include,
-# add `!keyboards/**`, and edit the firmware in the same breath — and all three
-# files would read as harmless. Reproduced before fixing.
-#
-# The consequence is intended: changing the policy, or this script, costs the
-# next release a fresh rig run. That is the correct price for editing the thing
-# that decides whether a release is safe.
-#
-# The line is drawn at "decides whether a release is SAFE", which is why
-# release.yml is here and bump-version.yml is not: one controls whether this
-# gate runs and on which sha, the other only picks a version number.
+# ⚠️ The files that DECIDE this gate's verdict. A delta touching one is NEVER
+# cleared by the path filter, because the delta could have written that filter
+# (release.yml checks out the RELEASE sha; reproduced in review of #300). So
+# editing the policy or this script costs the next release a fresh rig run.
+# release.yml is here because it decides whether and on which sha the gate runs;
+# bump-version.yml only picks a version number.
 SELF_PATHS = (
     WORKFLOW_PATH_POSIX,  # the policy
     "keyboards/polykybd/dev/tools/require_fwapply_run.py",  # the gate
     ".github/workflows/release.yml",  # what invokes it
 )
 JOB_ID = "fwapply-test"
-# Fallback only. The real name is DERIVED from the workflow (see job_name): a
-# hardcoded string here would silently stop matching the day someone renames the
-# job, and a gate that matches nothing reports "never covered" for firmware that
-# was — the enumerating-guard failure this repo keeps getting caught by.
+# Fallback only; the real name is read from the workflow (job_name), so a job
+# rename cannot make the gate match nothing.
 JOB_NAME = "Firmware apply round-trip (split72)"
 # The graded HIL suite. The apply job runs with `!cancelled()`, so it also runs
 # after this job failed. A commit whose HIL suite failed and never passed in a
@@ -71,33 +55,21 @@ HIL_JOB_ID = "hil-test"
 HIL_JOB_NAME = "HIL test (split72)"
 # The bump commit edits only this, and only its version line.
 VERSION_FILE = "keyboards/polykybd/config.h"
-# BOTH macros, because bump-version.yml writes either one depending on the merged
-# PR's label: `bump:protocol` increments PROTOCOL_VERSION and leaves the semver
-# alone, so FW_VERSION is re-substituted with the same value and produces no diff
-# line at all. Accepting only FW_VERSION would refuse a perfectly well-covered
-# protocol release — and it would do so at publish time, which is the worst
-# moment to discover it. This does not widen the gate: any change outside these
-# lines, or outside this file, still fails.
+# BOTH macros: with `bump:protocol`, bump-version.yml changes only
+# PROTOCOL_VERSION and FW_VERSION produces no diff line. Any change outside
+# these lines, or this file, still fails.
 VERSION_MACRO = "FW_VERSION"
 VERSION_MACROS = ("FW_VERSION", "PROTOCOL_VERSION")
 # `+/-` stripped by the caller; leading whitespace allowed, nothing else before
 # the directive and nothing but the macro name after it.
 VERSION_DEFINE_RE = re.compile(r"^\s*#\s*define\s+(?:" + "|".join(VERSION_MACROS) + r")\b")
 MAX_ANCESTORS = 12
-# GitHub's compare API returns at most this many files, silently truncated. A
-# truncated list cannot prove "nothing else changed", so it is refused rather
-# than trusted — the whole gate rests on that proof.
+# GitHub's compare API truncates the file list at this many files without notice.
+# A truncated list cannot prove "nothing else changed", so it is refused.
 COMPARE_FILE_CAP = 300
-# The delta from a covered ancestor to the release commit is the auto-bump: one
-# commit. Anything more is not the bump, and bounding it means the file list is
-# small enough that the cap above cannot have hidden anything.
-# A bound on the walk, NOT the proof. The proof that "nothing else changed" is
-# the file list itself: COMPARE_FILE_CAP above refuses a list that may have been
-# truncated, and every file in it must then be individually cleared by
-# delta_is_provably_harmless(). This number only stops an unbounded compare, so
-# it can be generous now that a delta may legitimately carry several docs merges
-# as well as the bump. (It was 2 when the ONLY acceptable delta was one bump
-# commit; that is no longer the shape being bounded.)
+# A bound on the walk, NOT the proof: the proof is the file list (see
+# COMPARE_FILE_CAP), each file cleared by delta_is_provably_harmless(). Generous,
+# because a delta may carry several docs merges as well as the bump.
 MAX_DELTA_COMMITS = 25
 
 
@@ -294,11 +266,8 @@ def only_a_version_bump(files):
             return False
         for line in patch.splitlines():
             if line[:1] in ("+", "-") and not line.startswith(("+++", "---")):
-                # ⚠️ An explicit `#define <MACRO>` definition, not merely a line
-                # MENTIONING the token. config.h has other lines that reference
-                # these macros, so a substring test would accept a real code edit
-                # sitting next to one — precisely the change this gate exists to
-                # refuse (caught in review of #264).
+                # ⚠️ An explicit `#define <MACRO>`, not a line MENTIONING the token:
+                # config.h has other lines that reference these macros (review of #264).
                 if not VERSION_DEFINE_RE.match(line[1:]):
                     return False
     return True
@@ -506,20 +475,14 @@ def selftest():
         # The +++/--- header lines name the file, not a change; they must not be
         # mistaken for content and must not fail the version check.
         ("bump with a diff header", [patch("--- a/x", "+++ b/x", "-#define FW_VERSION \"a\"", "+#define FW_VERSION \"b\"")], True),
-        # bump:protocol changes ONLY this line — FW_VERSION is rewritten to the
-        # same value and never appears in the diff. Accepting just FW_VERSION
-        # would refuse a well-covered protocol release at publish time.
-        # ⚠️ A line that merely MENTIONS the macro is not the bump. config.h
-        # has such lines, so a substring test would wave through a real code
-        # edit that happens to sit beside one.
+        # bump:protocol changes ONLY this line; FW_VERSION never appears in the diff.
+        # ⚠️ A line that merely MENTIONS the macro is not the bump.
         ("a real edit that only references the macro", [patch("@@", "-  build_id(FW_VERSION, 1);", "+  build_id(FW_VERSION, 2);")], False),
         ("a #define of something else that references the macro", [patch("@@", "-#define BANNER \"fw \" FW_VERSION", "+#define BANNER \"v\" FW_VERSION")], False),
         # ⚠️ Word boundary: a DIFFERENT macro that merely starts with the same
         # name is not the bump. Without \\b in the regex this passes.
         ("a different macro sharing the prefix", [patch("@@", "-#define FW_VERSION_MAJOR 0", "+#define FW_VERSION_MAJOR 1")], False),
-        # ⚠️ The filename check is what rejects this — the LINE is a perfectly
-        # well-formed version define, so the regex alone cannot. Before this
-        # fixture existed, deleting the filename check escaped the whole sweep.
+        # ⚠️ Only the filename check rejects this: the line is a valid version define.
         ("a real version define in a DIFFERENT file", [{
             "filename": "keyboards/polykybd/lib/drivers/fw_staging.c",
             "patch": "@@\n-#define FW_VERSION \"a\"\n+#define FW_VERSION \"b\""
@@ -537,12 +500,10 @@ def selftest():
             "filename": "keyboards/polykybd/lib/drivers/fw_staging.c",
             "patch": "@@\n+x"
         }], False),
-        # ⚠️ A DIFFERENT file whose changed lines all mention the macro. Not
-        # hypothetical - hid_com.c builds the GET_ID string out of FW_VERSION -
-        # and without this case the filename check can be DELETED and every
-        # other fixture still passes, because the per-line check happens to
-        # reject them for the other reason. Found by mutation-testing this
-        # selftest, which is the whole argument for doing that.
+        # ⚠️ A DIFFERENT file whose changed lines all mention the macro (hid_com.c
+        # builds the GET_ID string from FW_VERSION). Without this case the filename
+        # check could be deleted with every other fixture still passing (found by
+        # mutation testing).
         ("another file whose lines all mention the macro", [{
             "filename": "keyboards/polykybd/lib/hid/hid_com.c",
             "patch": "@@\n-  x(FW_VERSION);\n+  y(FW_VERSION);"
@@ -596,9 +557,8 @@ def selftest():
             print(f"selftest FAIL: compare_is_conclusive({name}) = {got}, want {want}")
             ok = False
 
-    # ⚠️ The crafted range that shipped in the first cut of the firmware guard:
-    # last - first + 1 wraps a uint32 to ZERO. Mirrored here because the same
-    # arithmetic trap applies to anything reasoning about these ranges.
+    # ⚠️ last - first + 1 wraps a uint32 to ZERO; the firmware guard's first cut
+    # shipped with this range.
     def span_ok(first, last, capacity):
         span = (last - first) & 0xFFFFFFFF
         return capacity != 0 and span <= capacity - 1
@@ -662,9 +622,7 @@ def selftest():
     name_cases = [
         ("reads the job's own name", "jobs:\n  fwapply-test:\n    name: Firmware apply round-trip (split72)\n", "Firmware apply round-trip (split72)"),
         ("quoted name", "  fwapply-test:\n    name: 'Apply (split72)'\n", "Apply (split72)"),
-        # ⚠️ Must NOT bleed into the NEXT job's name when ours declares none —
-        # that would silently match a different job and report coverage that
-        # does not exist.
+        # ⚠️ Must NOT take the NEXT job's name when ours declares none.
         ("no name on our job -> the constant, not the next job's", "  fwapply-test:\n    needs: [build]\n  other-job:\n    name: Something Else\n", JOB_NAME),
         ("job absent entirely -> the constant", "  hil-test:\n    name: HIL test (split72)\n", JOB_NAME),
     ]
@@ -678,8 +636,8 @@ def selftest():
         print(f"selftest FAIL: job_name(hil-test) = {got!r}")
         ok = False
 
-    # The REAL workflow must resolve, or the gate silently falls back to the
-    # constant and stops tracking a rename — the whole point of deriving it.
+    # The REAL workflow must resolve, or the gate falls back to the constant and
+    # stops tracking a rename.
     if os.path.exists(WORKFLOW_PATH):
         got = job_name()
         if got == JOB_NAME and f"  {JOB_ID}:" in open(WORKFLOW_PATH).read():
@@ -695,8 +653,8 @@ def selftest():
             ok = False
 
     # ---- the path filter, replayed -----------------------------------------
-    # A small stand-in for the workflow, so these cases do not move when the
-    # real filter is edited. The real one is asserted separately below.
+    # A small stand-in for the workflow, so these cases do not move when the real
+    # filter changes. The real one is asserted below.
     sample = ("on:\n  push:\n    paths:\n"
               "      - '**'\n"
               "      - '!**.md'\n"
@@ -719,11 +677,9 @@ def selftest():
         (".claude/skills/audit-derived-verdict/SKILL.md", False),
         ("scripts/publish_release.py", False),
         (".github/workflows/release.yml", False),
-        # ⚠️ Re-included by the LAST pattern. Order is load-bearing in the
-        # workflow and must stay load-bearing here.
+        # ⚠️ Re-included by the LAST pattern; order matters here as in the workflow.
         (".github/workflows/qmk-test.yml", True),
-        # ⚠️ `*` must NOT cross a separator, or `!**.md` and a careless `!*.md`
-        # would mean the same thing and widen every exclusion.
+        # ⚠️ `*` must NOT cross a separator, or `!*.md` would mean `!**.md`.
         ("keyboards/polykybd/lang/lang_lut.c", True),
     ]
     for path, want in reach_cases:
@@ -732,11 +688,9 @@ def selftest():
             print(f"selftest FAIL: path_reaches_the_image({path}) = {got}, want {want}")
             ok = False
 
-    # ⚠️ Single `*` must NOT cross a separator, and nothing above notices: the
-    # live filter uses only `**`, so the distinction is unobservable through it.
-    # It still has to be pinned, because a later `!*.md` written to mean "the
-    # top-level ones" would otherwise exclude every nested .md as well — and an
-    # over-wide exclusion fails OPEN, waving a real source change through.
+    # ⚠️ Single `*` must NOT cross a separator. The live filter uses only `**`, so
+    # only this pins it: a later `!*.md` meant for top-level files would exclude
+    # every nested .md too, and an over-wide exclusion fails OPEN.
     star = ["**", "!*.md"]
     if path_reaches_the_image("README.md", star):
         print("selftest FAIL: '!*.md' did not exclude a top-level .md")
@@ -745,10 +699,8 @@ def selftest():
         print("selftest FAIL: '!*.md' crossed a separator and excluded a nested .md")
         ok = False
 
-    # ⚠️ FAIL CLOSED. An unreadable or empty filter must make everything look
-    # like it reaches the image, so the gate degrades to its old strictness
-    # instead of waving a release through. This is the one case here whose
-    # failure mode is a published, unverified firmware image.
+    # ⚠️ FAIL CLOSED: an unreadable or empty filter makes everything reach the
+    # image, so the gate is strict instead of passing an unverified release.
     for empty in (None, []):
         if not path_reaches_the_image("CLAUDE.md", empty):
             print(f"selftest FAIL: filter {empty!r} did not fail closed")
@@ -764,8 +716,8 @@ def selftest():
     bump = patch("@@", '-#define FW_VERSION "0.27.0"', '+#define FW_VERSION "0.27.1"')
     delta_cases = [
         ("bump alone", [bump], True),
-        # The exact shape that refused PolyKybd-fw-v0.27.1: a docs+skill merge
-        # sitting between the covered run and the release commit.
+        # The shape that refused PolyKybd-fw-v0.27.1: a docs+skill merge between
+        # the covered run and the release commit.
         (
             "bump plus docs and a skill",
             [bump, {
@@ -787,9 +739,8 @@ def selftest():
             "filename": "keyboards/polykybd/keys_com/poly_keymap.c",
             "patch": "@@\n+x"
         }], False),
-        # ⚠️ A rename OUT of a build path removes a build input. The new name
-        # being harmless proves nothing; without the previous_filename check
-        # this passes.
+        # ⚠️ A rename OUT of a build path removes a build input; without the
+        # previous_filename check this passes.
         ("a .c renamed to a .md", [{
             "filename": "docs/old_driver.md",
             "previous_filename": "keyboards/polykybd/lib/drivers/fw_staging.c"
@@ -798,19 +749,15 @@ def selftest():
             "filename": "docs/b.md",
             "previous_filename": "docs/a.md"
         }], True),
-        # A config.h edit is never waved through by the path rule — config.h
-        # reaches the image, so it still has to BE the bump.
+        # config.h reaches the image, so the path rule never clears it; it must BE the bump.
         ("a real config.h edit beside harmless docs", [{
             "filename": "CLAUDE.md"
         }, patch("@@", "-#define SOMETHING 1", "+#define SOMETHING 2")], False),
         ("a file entry with no filename", [{
             "patch": "@@\n+x"
         }], False),
-        # ⚠️ The delta must not be able to write the policy it is judged by.
-        # release.yml checks out the RELEASED commit, so one commit could drop
-        # the qmk-test.yml re-include, add `!keyboards/**`, and edit the
-        # firmware — every file then reading as harmless. Reproduced on #300
-        # before the fix; these pin both halves of it.
+        # ⚠️ The delta must not be able to write the policy it is judged by
+        # (release.yml checks out the released commit; reproduced on #300).
         ("the path filter itself changed", [{
             "filename": WORKFLOW_PATH_POSIX,
             "patch": "@@\n+      - '!keyboards/**'"
@@ -819,11 +766,9 @@ def selftest():
             "filename": "keyboards/polykybd/dev/tools/require_fwapply_run.py",
             "patch": "@@\n+    return True"
         }], False),
-        # ⚠️ release.yml invokes this gate and supplies its SHA. The filter calls
-        # it harmless (it is not a build input), so only SELF_PATHS refuses it.
-        # This does NOT defend against the gate being deleted from that workflow
-        # — nothing running inside it could — it stops a delta that weakened the
-        # release path from being auto-cleared on the way past.
+        # ⚠️ release.yml invokes this gate. The filter calls it harmless, so only
+        # SELF_PATHS refuses it. This cannot stop the gate being deleted from that
+        # workflow; it stops such a delta from being auto-cleared.
         ("the release workflow changed", [{
             "filename": ".github/workflows/release.yml",
             "patch": "@@\n-          python3 keyboards/polykybd/dev/tools/require_fwapply_run.py"
@@ -834,9 +779,8 @@ def selftest():
         }], False),
     ]
 
-    # ⚠️ And with a filter that says those files are harmless — the exact shape
-    # the attack produces. The self-path rule must win over the filter, not
-    # merely agree with it.
+    # ⚠️ With a filter calling those files harmless (what the attack produces), the
+    # self-path rule must take priority over the filter.
     hostile = ["**", "!**.md", "!.github/workflows/**", "!keyboards/**"]
     attack = [
         {
@@ -851,11 +795,9 @@ def selftest():
     if delta_is_provably_harmless(attack, hostile):
         print("selftest FAIL: a delta that rewrites the filter judged itself harmless")
         ok = False
-    # ⚠️ The rename must be refused by the SELF_PATHS check on the PREVIOUS name
-    # and by nothing else, so the filter here has to call that old path harmless
-    # too. With the ordinary filter this case passes for the wrong reason — the
-    # old path reaches the image on its own — and a rule that only looked at the
-    # new name survived the mutation sweep because of it.
+    # ⚠️ Only the SELF_PATHS check on the PREVIOUS name may refuse this rename, so
+    # the filter must call the old path harmless too; otherwise the case passes for
+    # the wrong reason.
     renamed_away = [{"filename": "docs/gone.md", "previous_filename": WORKFLOW_PATH_POSIX}]
     if path_reaches_the_image(WORKFLOW_PATH_POSIX, hostile):
         print("selftest FAIL: the hostile fixture no longer isolates the rename rule")
@@ -869,9 +811,8 @@ def selftest():
             print(f"selftest FAIL: delta_is_provably_harmless({name}) = {got}, want {want}")
             ok = False
 
-    # The REAL workflow must still yield a usable filter, for the same reason
-    # job_name() is asserted against it: a silent fallback here costs a rig
-    # round-trip on every release that follows a docs merge.
+    # The REAL workflow must yield a usable filter; a silent fallback costs a rig
+    # run on every release after a docs merge.
     if os.path.exists(WORKFLOW_PATH):
         real = build_path_filter()
         if not real:

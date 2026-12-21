@@ -106,13 +106,10 @@ bool ai_mode_active(void) {
     return get_local_state()->ai_mode != 0;
 }
 
-// The AI key index (0..9 number keys, AI_KEY_ESC) of the key at (row, col), from its
-// keycode on the ACTIVE DEFAULT layer (def_layer, a layer index): the same lookup the
-// renderer and the key events use (poly_keycode_at() behind keymap_key_to_keycode()),
-// so a remap or another base layout moves the key. Layer 0 is not enough: the shipped
-// layer 1 has 6 on the left half, so its number keys are not where layer 0's are.
-// The synced snapshot is read on both halves; it lags a default-layer change by one
-// housekeeping pass, which only delays where the cards appear.
+// The AI key index (0..9 number keys, AI_KEY_ESC) at (row, col), from its keycode on
+// the ACTIVE DEFAULT layer (def_layer), the same lookup the renderer and key events
+// use, so a remap or another base layout moves the key (layer 1 has 6 on the left
+// half). The synced snapshot lags a default-layer change by one housekeeping pass.
 static uint8_t ai_key_at(uint8_t row, uint8_t col) {
     if (row >= MATRIX_ROWS || col >= MATRIX_COLS) return AI_KEY_NONE;
     const keypos_t pos = {.col = col, .row = row};
@@ -215,9 +212,8 @@ bool ai_process_record(uint16_t keycode, keyrecord_t *record) {
         return ai_mode_active();
     }
 
-    // The AI key's own release: a tap sends a Hyper tap (Ctrl+Shift+Alt+GUI
-    // pressed and released), as the plain KC_HYPR key did; on Windows that opens
-    // Copilot. The end of a hold ends the mode.
+    // The AI key's own release: a tap sends a Hyper tap (Ctrl+Shift+Alt+GUI down and
+    // up; opens Copilot on Windows). The end of a hold ends the mode.
     if (!pressed && s_ai_down && row == s_ai_row && col == s_ai_col) {
         s_ai_down = false;
         rc_clear(s_swallowed, row, col);
@@ -271,8 +267,8 @@ bool ai_process_record(uint16_t keycode, keyrecord_t *record) {
             // DEAD_KEY_ON_WAKEUP) is only a wake.
             if (!display_wakeup(record)) return true;
             // Not in the mode yet: held past the tapping term (ai_mode_tick) or with
-            // another key pressed it is a hold; released before, a tap (Hyper). So a
-            // tap never flashes the cards.
+            // another key pressed = hold; released before = tap (Hyper). A tap never
+            // flashes the cards.
             s_ai_down    = true;
             s_ai_row     = row;
             s_ai_col     = col;
@@ -400,8 +396,8 @@ bool ai_render_key(uint8_t row, uint8_t col) {
     kdisp_set_buffer(0x00);
     const poly_sync_t *s = get_local_state();
     if (key == AI_KEY_ESC) {
-        // The pager, only when there is a page to go to; otherwise blank. From v36 the
-        // host sends the page, shown under "Next" as "1/2".
+        // The pager, only when there is a page to go to, else blank. "1/2" under
+        // "Next" (host v36+).
         if ((s->ai_flags & AI_FLAG_MORE_PAGES) && s->ai_pages > 0) {
             uint32_t pages[8];
             page_text(pages, s->ai_page, s->ai_pages);
@@ -423,10 +419,9 @@ bool ai_render_key(uint8_t row, uint8_t col) {
     }
     // A card replaces the whole keycap, as a v25 no-legend overlay does. A key without
     // one stays blank.
-    // ⚠️ The STATE decides, not the slot alone: poly_sync_t starts zeroed, so before a
-    // host has sent op 1 (a host older than v31, or the feature off) every ai_slot[]
-    // reads 0, a valid pool slot, and all ten keys showed pool slot 0, the ESC mark of
-    // whatever application was in front (field, 2026-11-10: the VS Code logo).
+    // ⚠️ The STATE decides, not the slot alone: poly_sync_t starts zeroed, so before
+    // op 1 (old host, or feature off) every ai_slot[] reads 0, a valid pool slot,
+    // and all ten keys showed pool slot 0 (the front app's ESC mark).
     const uint16_t slot = s->ai_slot[key];
     if (s->ai_state[key] != AI_STATE_EMPTY && slot < NUM_OVERLAY_SLOTS) {
         kdisp_draw_bitmap(BUFFER_X, 0, get_overlay(slot), SCREEN_WIDTH, SCREEN_HEIGHT);
@@ -439,10 +434,9 @@ bool ai_render_key(uint8_t row, uint8_t col) {
 #ifdef RGB_MATRIX_ENABLE
 // Raw LED values, like the flash cue (5..36): not scaled by the RGB matrix brightness.
 #    define AI_LED_FULL       40u
-// ⚠️ Not lower. At 8 the LEDs differ visibly from one another (first hardware
-// test: idle keys side by side were not the same green), so "dim" is half of
-// FULL, the lowest level at which they match. Idle and done stay apart by
-// brightness (20 vs 40); stale is white at the same level.
+// ⚠️ Not lower: at 8 the LEDs differ visibly from each other; "dim" is half of
+// FULL, the lowest level at which they match. Idle and done differ by brightness
+// (20 vs 40); stale is white at the same level.
 #    define AI_LED_DIM        20u
 #    define AI_BREATH_MS      1500u   // working: amber breathing
 #    define AI_BLINK_HALF_MS  250u    // waiting: red blinking at 2 Hz
@@ -594,14 +588,13 @@ void ai_hid_card(uint8_t *data, uint8_t length) {
         overlay_sync_t transfer;
         transfer.adj_idx = slot;   // the slave's handler uses it as a pool slot, unmapped
         // OVERLAY_SEG_RAW_SLOT: the slave must not mark a display position for it
-        // (mark_display_has_overlay_post_upload), which would show the card on the
-        // key whose flat index equals the slot number.
+        // (mark_display_has_overlay_post_upload would show the card on the key whose
+        // flat index equals the slot number).
         transfer.segment = (uint8_t)(seg | OVERLAY_SEG_RAW_SLOT);
         memcpy(transfer.overlay, &data[4], BYTES_PER_SEGMENT);
         if (!sync_succeeded(send_to_bridge(USER_SYNC_OVERLAY_DATA, (void *)&transfer, sizeof(transfer), 10))) {
             uprintf("ai: card slot %u segment %u did not reach the slave\n", (unsigned)slot, (unsigned)seg);
-            // NACK, so the host sends the card again (controller._card drops its record
-            // of a refused upload); an ACK here left the slave with half a card.
+            // NACK, so the host resends the card; an ACK left the slave with half a card.
             ok = false;
         }
         if (ok && seg == NUM_SEGMENTS_PER_OVERLAY - 1 && ai_mode_active()) request_disp_refresh();
@@ -617,10 +610,9 @@ void ai_hid_card(uint8_t *data, uint8_t length) {
 
 // ---- attention ripple ---------------------------------------------------------------
 
-// One ripple runs TUT_RIPPLE_MS (2.2 s); the rest of the period is still, so the ring
-// reads as a pulse, not a constant motion. Both halves run this from the synced key
-// states with the same period (AI_ATTENTION_PERIOD_MS), so their rings start
-// within the sync latency.
+// One ripple runs TUT_RIPPLE_MS (2.2 s); the rest of AI_ATTENTION_PERIOD_MS is still,
+// so it reads as a pulse. Both halves run this from the synced key states, so their
+// rings start within the sync latency.
 
 #ifdef KEYBOARD_polykybd_split72
 // Start the ripple on agent key i. False when the key is not on the default layer
@@ -667,8 +659,7 @@ void ai_attention_tick(void) {
     const poly_sync_t *s = get_local_state();
     // Before the gates below: a finish during a running ripple must still count.
     if (s->ai_page != s_prev_page) {
-        // Another page: its states are a new start, not agents that just finished
-        // (paging from a stale agent's key to a done one rang it, 2026-11-16).
+        // Another page: its states are a new start, not agents that just finished.
         memset(s_done_left, 0, sizeof(s_done_left));
         s_done_last_key = AI_KEY_NONE;
         s_prev_page     = s->ai_page;

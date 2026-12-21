@@ -3,24 +3,19 @@
 
 // OS-aware keycap shortcut-hint table.
 //
-// Extracted from poly_keymap.c, where it was 310 lines of the 4160-line file and
-// the single largest self-contained block in it. It is PURE: the two pieces of
-// global state it used to read (poly_layer_t.mods and poly_sync_t.active_os) are
-// now parameters, so the whole table can be exercised from a unit test with no
-// keyboard, no split state and no display — see tests/os_hints_tests.cpp.
+// PURE: the active mods and OS are parameters, so tests/os_hints_tests.cpp runs it
+// without a keyboard, split state or display.
 //
-// The returned string is a mini DISPLAY LIST drawn by kdisp_write_gfx_text_cy(). The
-// shortcut hints are each ONE glyph of the PolyHintIcons PACK font (ICON_HINT_*, drawn
-// by dev/tools/hint_icons.py, shipped in symbol.plyf): a 34x34 icon whose metrics already
-// place it at panel x 36..69, y 3..36, so the string carries no leading spaces. With no
-// pack flashed the glyph is absent and keycode_to_disp_overlay() draws no hint. The mod-tap badges below still use
-// the HINT_* ops (MOVE etc.); see lang/named_glyphs.h.
+// The returned string is a mini DISPLAY LIST drawn by kdisp_write_gfx_text_cy(). Each
+// shortcut hint is ONE glyph of the PolyHintIcons PACK font (ICON_HINT_*, drawn by
+// dev/tools/hint_icons.py, shipped in symbol.plyf): a 34x34 icon whose metrics place it
+// at panel x 36..69, y 3..36, so no leading spaces. Without the pack no hint is drawn.
+// The mod-tap badges below use the HINT_* ops (see lang/named_glyphs.h).
 
 #include "os_hints.h"
 
-// Deliberately NOT QMK_KEYBOARD_H: this table needs only keycodes and modifier
-// bits, and depending on the whole keyboard header would make it impossible to link
-// into the standalone googletest harness (which has no keyboard).
+// Not QMK_KEYBOARD_H: only keycodes and mod bits are needed, and the googletest
+// harness has no keyboard header.
 #include "quantum/quantum_keycodes.h"
 #include "quantum/modifiers.h"
 
@@ -201,33 +196,25 @@ static const uint32_t* de_hint(uint8_t os, uint8_t mods_now, uint16_t keycode) {
 }
 
 const uint32_t* os_hint_for_keycode(uint16_t keycode, uint8_t mods_raw, uint8_t active_os_packed) {
-    // No unmodified key carries a built-in hint. F2 (rename) and F5 (refresh) did
-    // once, but they mean that only in some programs, so the app overlays that
-    // really have them draw them instead.
+    // No unmodified key has a built-in hint: F2/F5 mean rename/refresh only in some
+    // programs, whose app overlays draw them.
     const uint8_t local_mods = mods_raw;
-    // OS-aware shortcut-preview icons for the OS's OWN shortcuts. App shortcuts
-    // (Ctrl/Alt + letter or digit, Cmd + letter or digit on macOS) are left to the
-    // app overlay; see the rule below. The "window-management" shortcuts (lock/
-    // show-desktop/display/maximize/minimize) hang off the GUI/Super key on Windows
-    // & Linux desktops; on macOS Cmd is the app modifier (so e.g. Cmd+L is NOT lock
-    // and shows nothing here), and on Android the Search key is not a window manager.
-    // Masked here, not at the call site, so a caller cannot forget the auto-mode bit.
+    // Hints for the OS's OWN shortcuts. App shortcuts (Ctrl/Alt + letter or digit, Cmd +
+    // letter or digit on macOS) are left to the app overlay. Window management hangs off
+    // GUI/Super on Windows and Linux; on macOS Cmd is the app modifier (Cmd+L is NOT
+    // lock), and on Android Search is not a window manager. Masked here, not at the call
+    // site, so no caller can forget the auto-mode bit.
     const uint8_t active_os = active_os_packed & POLY_OS_VALUE_MASK;
     const bool apple = (active_os == POLY_OS_MACOS);
-    // Collapse left/right modifier sides into one logical set (bit0 Ctrl, bit1 Shift,
-    // bit2 Alt, bit3 GUI — the MOD_L* bit values) so every hint below matches the EXACT
-    // set of modifiers held. Extra modifiers now disqualify a chord instead of leaking a
-    // subset match (Win+Ctrl+Shift+X no longer shows the Win+Ctrl+X hint, Win+Ctrl+C no
-    // longer falls through to plain Ctrl+C, etc.). Side (L/R) is intentionally ignored.
+    // Collapse L/R sides into one set (bit0 Ctrl, bit1 Shift, bit2 Alt, bit3 GUI, the
+    // MOD_L* values); every hint matches the EXACT set held, so extra modifiers
+    // disqualify a chord instead of matching a subset.
     const uint8_t mods_now = (uint8_t)((local_mods | (local_mods >> 4)) & 0x0F);
-    // App shortcuts belong to the app overlay, not to a built-in hint. A letter or
-    // digit with Ctrl or Alt (Shift may be added), or with Cmd on macOS, means
-    // whatever the focused app says it means, so the keycap stays free for the
-    // overlay the host sends (copy_overlay_to_buffer()). Shift alone is typing, and
-    // a chord with Win/Super (or Ctrl+Cmd on macOS) is the OS's, so those stay.
-    // macOS system chords on Cmd+Shift+letter/digit, which the app-shortcut rule below
-    // would mask, so they are answered first. The screenshot chords with Ctrl added copy
-    // the image to the clipboard instead of a file, and have their own icons.
+    // App shortcuts belong to the app overlay: a letter or digit with Ctrl or Alt
+    // (Shift optional), or Cmd on macOS, keeps the keycap free for the host's overlay.
+    // Shift alone is typing, and Win/Super (or Ctrl+Cmd on macOS) chords are the OS's.
+    // macOS Cmd+Shift+letter/digit system chords are answered first, before that rule
+    // masks them; the screenshot chords with Ctrl copy to the clipboard.
     if (apple && mods_now == (MOD_LGUI | MOD_LSFT)) {
         switch(keycode) {
             case KC_3: return ICON_HINT_SCREENSHOT;      // Cmd+Shift+3 whole screen
@@ -294,9 +281,8 @@ const uint32_t* os_hint_for_keycode(uint16_t keycode, uint8_t mods_raw, uint8_t 
             }
         }
     } else {
-    // Windows / Linux / Android / undetected: window-mgmt on GUI.
-    // The two host-detected Linux desktops (GNOME/KDE) behave as Linux here, but a
-    // few Super-key hints differ between them — see the Super (GUI) switch below.
+    // Windows / Linux / Android / undetected: window management on GUI. GNOME and KDE
+    // behave as Linux, with a few Super hints differing (see the Super switch below).
     const bool gnome = (active_os == POLY_OS_LINUX_GNOME);
     const bool kde = (active_os == POLY_OS_LINUX_KDE);
     const bool win_or_unknown = (active_os == POLY_OS_WINDOWS || active_os == POLY_OS_UNKNOWN);
@@ -416,12 +402,8 @@ const uint32_t* os_hint_for_keycode(uint16_t keycode, uint8_t mods_raw, uint8_t 
             case KC_S:
                 if (win_or_unknown) return ICON_HINT_SEARCH;
                 break;
-            // Windows-only Super-chords (wave C). These have no standard GNOME/KDE
-            // equivalent, so they are gated on win_or_unknown only (except Super+V,
-            // which KDE binds too). Dictation (Win+H)
-            // is Windows-specific: macOS triggers it with a double-tap Fn/Ctrl (not a
-            // GUI+letter chord the hint engine can preview), and Linux/Android bind no
-            // standard dictation chord.
+            // Windows-only Super chords: no standard GNOME/KDE equivalent (except Super+V,
+            // which KDE binds too). Dictation (Win+H) exists only on Windows.
             case KC_H:
                 if (win_or_unknown) return ICON_HINT_DICTATION;     // Win+H dictation
                 break;
@@ -456,7 +438,7 @@ const uint32_t* os_hint_for_keycode(uint16_t keycode, uint8_t mods_raw, uint8_t 
             case KC_DOT:
                 if (win_or_unknown || kde) return ICON_HINT_EMOJI; // Win+. emoji panel, KDE Meta+. emoji selector
                 break;
-            // More Windows-only Super-chords (wave D).
+            // More Windows-only Super chords.
             case KC_A:
                 if (win_or_unknown) return ICON_HINT_QUICK_SETTINGS;    // Win+A Action Center/Quick Settings
                 break;
@@ -498,7 +480,7 @@ const uint32_t* os_hint_for_keycode(uint16_t keycode, uint8_t mods_raw, uint8_t 
             case KC_KP_MINUS:
                 if (win_or_unknown || kde) return ICON_HINT_ZOOM_OUT; // Win / Meta + '-' zoom out
                 break;
-            // Wave E — more Windows-only Super chords.
+            // More Windows-only Super chords.
             case KC_Q:
                 if (win_or_unknown) return ICON_HINT_TEXT_RECOG;   // Win+Q Click to Do — text recognition
                 if (kde) return ICON_HINT_ACTIVITIES;              // Meta+Q activity switcher
@@ -519,43 +501,27 @@ const uint32_t* os_hint_for_keycode(uint16_t keycode, uint8_t mods_raw, uint8_t 
     }
 
     if(IS_QK_MOD_TAP(keycode)) {
-        // ⚠️ QK_MOD_TAP_GET_MODS() yields QMK's *5-bit* mod form (quantum/modifiers.h
-        // `enum mods_5bit`): bits 0-3 = Ctrl/Shift/Alt/Gui and **bit 4 is the
-        // left/right flag**, not a fifth modifier. The MOD_MASK_* constants are the
-        // *8-bit paired* form (MOD_MASK_CTRL == 0x11, _SHIFT == 0x22, ...). Testing one
-        // against the other mis-read every mod-tap: RCTL_T/RSFT_T/RALT_T/RGUI_T all
-        // carry bit 4, whose 0x10 is MOD_MASK_CTRL's right-Ctrl bit, so all four drew
-        // Ctrl; LGUI_T (0x08) intersects no MOD_MASK_* at all and drew the bare-else
-        // legend. Normalise with the expression QMK itself uses in
-        // quantum/keymap_common.c (`(mod & 0x10) ? (mod & 0xF) << 4 : mod`).
+        // ⚠️ QK_MOD_TAP_GET_MODS() yields QMK's *5-bit* form (`enum mods_5bit`): bits
+        // 0-3 = Ctrl/Shift/Alt/Gui, **bit 4 = right-side flag**. MOD_MASK_* are the
+        // *8-bit paired* form (MOD_MASK_CTRL == 0x11). Mixing them drew Ctrl for every
+        // right-side mod-tap. Normalise as quantum/keymap_common.c does
+        // (`(mod & 0x10) ? (mod & 0xF) << 4 : mod`).
         const uint8_t mods_5bit = QK_MOD_TAP_GET_MODS(keycode);
         const uint8_t mods = (mods_5bit & 0x10) ? (uint8_t)((mods_5bit & 0x0F) << 4)
                                                 : (uint8_t)(mods_5bit & 0x0F);
-        // ⚠️ Second, independent half of the same bug: the old chain asked
-        // `(mods & MOD_MASK_CS) == MOD_MASK_CS`, and MOD_MASK_CS is 0x33 — *both* left
-        // AND right Ctrl AND Shift. A mod-tap keycode carries one side only, so no
-        // combination test could ever hold and HYPR_T/MEH_T fell through to the bare
-        // Ctrl mark. Presence of a modifier is `(mods & MOD_MASK_x) != 0`; the pairs and
-        // triples are then just the conjunction, so index a table by the four
-        // independent bits instead of ordering eleven overlapping tests by specificity —
-        // that ordering is what let the Shift+Alt row silently carry Ctrl+Alt's glyphs.
+        // ⚠️ A mod-tap has one side only, so `(mods & MOD_MASK_CS) == MOD_MASK_CS` (0x33)
+        // never holds. Test presence with `(mods & MOD_MASK_x) != 0` and index a table by
+        // the four independent bits.
         const uint8_t idx = (uint8_t)(((mods & MOD_MASK_CTRL)  ? 1u : 0u) |
                                       ((mods & MOD_MASK_SHIFT) ? 2u : 0u) |
                                       ((mods & MOD_MASK_ALT)   ? 4u : 0u) |
                                       ((mods & MOD_MASK_GUI)   ? 8u : 0u));
-        // The marks are the modifier keycaps' own symbols, right-aligned into a 2x2
-        // grid anchored at the BOTTOM-right, so a single modifier lands in that
-        // corner and the badge grows up and left from there (the MTB_* block in
-        // lang/named_glyphs.h has the layout and the per-glyph choice of downsample).
-        // ⚠️ The bottom anchor is load-bearing, not taste: render_key() draws a key's
-        // shift preview in the UPPER right, so a top-anchored badge put its FIRST
-        // mark on top of it — measured 21 px of the '!' on a digit key. Bottom-
-        // anchored, nothing reaches row T until the 3rd modifier.
-        // Marks are placed in C,S,A,G order, so GUI is always last and therefore
-        // always takes the bottom-right cell — hence one GUI position per OS, not
-        // four. GUI follows the ACTIVE OS exactly as the GUI keycap does, so the
-        // table is generated once per OS; every other mark is OS-independent, and
-        // the compiler merges those identical string literals across the tables.
+        // The marks are the modifier keycaps' own symbols in a 2x2 grid anchored at the
+        // BOTTOM-right (layout: MTB_* in lang/named_glyphs.h). ⚠️ The bottom anchor is
+        // required: render_key() draws the shift preview in the UPPER right, and a
+        // top-anchored badge covered it. Marks go in C,S,A,G order, so GUI always takes
+        // the bottom-right cell; GUI follows the active OS, so there is one table per
+        // OS (the compiler merges the identical string literals).
 #define MT_BADGE_TABLE(gui, gui_rb) {                                                  \
             [0]  = NULL,   /* MT(0, kc) — no modifier, so no hint */                   \
             [1]  = MTB_CTRL(MTB_CTRL_RB),                                              \

@@ -778,13 +778,20 @@ const uint32_t* to_static_text(uint16_t keycode, led_t state) {
             return local_state->rec_state == POLY_REC_RECORDING ? MID_TWO_LINE("STOP", "macro")
                                                                 : MID_TWO_LINE("REC", "macro");
 
-        // Language selection keycodes: the tiny "xx-YY" code shown under the flag
-        // (the flag + selection frame are drawn by render_lang_flag_key()).
+        // Language selection keycodes: the language tag without its script ("de-DE",
+        // "haw-US") shown under the flag and on the status OLED, as a user slot shows
+        // its tag (ulang_tag_text). The flag + selection frame are drawn by
+        // render_lang_flag_key().
         case KCL_ENUS ... KCL_END - 1: {
             static const uint32_t* const lang_code[NUM_LANG] = {
                 /*[[[cog
-                for lang in languages:
-                    cog.outl(f'U"{lang[0:2]}-{lang[2:]}",')
+                import lang_sets
+                _tags = lang_sets.tags_of()
+                assert len(_tags) == len(languages), "lang_sets.json tags != key_lut languages"
+                for _code, _tag in zip(languages, _tags):
+                    _m = lang_sets.TAG_RE.fullmatch(_tag)
+                    assert _m and _m.group(3) == _code[2:], (_code, _tag)
+                    cog.outl(f'U"{_m.group(1)}-{_m.group(3)}",')
                 ]]]*/
                 U"en-US",
                 U"de-DE",
@@ -850,7 +857,7 @@ const uint32_t* to_static_text(uint16_t keycode, led_t state) {
                 U"sm-WS",
                 U"fj-FJ",
                 U"tl-PH",
-                U"hw-US",
+                U"haw-US",
                 U"en-ZA",
                 U"af-ZA",
                 U"ar-EG",
@@ -941,11 +948,11 @@ const uint32_t* to_static_text(uint16_t keycode, led_t state) {
                 U"qu-PE",
                 U"ay-BO",
                 U"nv-US",
-                U"nh-MX",
+                U"nah-MX",
                 U"ps-AF",
                 U"iu-CA",
                 U"cr-CA",
-                U"ck-US",
+                U"chr-US",
                 U"ja-US",
                 U"sq-AL",
                 U"br-FR",
@@ -983,8 +990,8 @@ const uint32_t* to_static_text(uint16_t keycode, led_t state) {
                 U"bo-CN",
                 U"dz-BT",
                 U"dv-MV",
-                U"zg-MA",
-                U"nq-GN",
+                U"zgh-MA",
+                U"nqo-GN",
                 U"kl-GL",
                 U"gd-GB",
                 U"se-SE",
@@ -995,7 +1002,7 @@ const uint32_t* to_static_text(uint16_t keycode, led_t state) {
                 U"ki-KE",
                 U"tn-BW",
                 U"bm-ML",
-                U"kb-DZ",
+                U"kab-DZ",
                 U"om-ET",
                 U"mg-MG",
                 U"ny-MW",
@@ -1004,20 +1011,20 @@ const uint32_t* to_static_text(uint16_t keycode, led_t state) {
                 U"st-LS",
                 U"lg-UG",
                 U"ln-CD",
-                U"tp-PG",
+                U"tpi-PG",
                 U"bi-VU",
                 U"ch-GU",
                 U"mh-MH",
-                U"rr-CK",
-                U"cg-ME",
+                U"rar-CK",
+                U"cnr-ME",
                 U"oc-FR",
-                U"ds-DE",
-                U"cb-PL",
-                U"sz-PL",
-                U"at-ES",
-                U"fu-IT",
-                U"sx-IT",
-                U"ct-UA",
+                U"dsb-DE",
+                U"csb-PL",
+                U"szl-PL",
+                U"ast-ES",
+                U"fur-IT",
+                U"scn-IT",
+                U"crh-UA",
                 U"cv-RU",
                 U"os-RU",
                 U"fy-NL",
@@ -1026,7 +1033,7 @@ const uint32_t* to_static_text(uint16_t keycode, led_t state) {
                 U"wa-BE",
                 U"kw-GB",
                 U"gv-IM",
-                U"pz-PL",
+                U"pol-PL",
                 //[[[end]]]
             };
             return lang_code[keycode - KCL_ENUS];

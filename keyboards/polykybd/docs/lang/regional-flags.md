@@ -9,7 +9,7 @@ both. The source is [`lang/regional_flags.yaml`](../../lang/regional_flags.yaml)
 
 1. **A regional flag** while the host has set its bit in the regional mask (HID cmd 54,
    protocol v50). The mask is stored in EEPROM, so the keyboard keeps showing it
-   without a host. A new or upgraded keyboard has the mask 0: national flags only.
+   without a host. A new or upgraded keyboard has the mask 0: no regional flags (script badges still show).
 2. **Otherwise a script badge**, if the language has one: the left 25 columns of the
    flag with a cut edge, and one letter of the language's own name (ह for Hindi, ગુ for
    Gujarati). zh-TW has a badge without a flag (ㄅ); its regional flag is the flag of
@@ -25,7 +25,7 @@ national flag: no regional flags and no badges.
 ## Where the host shows a regional flag
 
 The keyboard draws what the mask says; the host decides the mask. Without a known
-location the host sends 0: national flags only. With a known location it shows every
+location the host sends 0: no regional flags (script badges still show). With a known location it shows every
 regional flag except those whose `block:` list names a place where the user is. The
 host takes the location from the operating system's region, the time zone and, when
 "Online location lookup" is on, an IP lookup (PolyKybdHost

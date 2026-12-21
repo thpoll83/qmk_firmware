@@ -18,12 +18,11 @@
 
 #include "quantum.h"
 
-// SPI helper functions
 void spi_hw_setup(void);
 
-// Prepare SPI device for command transfer; SPI_DC_PIN will be set to low
+// SPI_DC_PIN low.
 void spi_prepare_commands(void);
 
-// Prepare SPI device for data transfer; SPI_DC_PIN will be set to high
+// SPI_DC_PIN high.
 void spi_prepare_data(void);
 

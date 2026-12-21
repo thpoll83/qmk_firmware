@@ -21,23 +21,13 @@ _Static_assert(POLY_HW_UID_LEN == sizeof(((fw_up_hw_uid_reply_t *)0)->uid), "the
 #include <print.h>
 #include <string.h>
 
-// ---------------------------------------------------------------------------
-// HID firmware update — master-side chunk relay
-// ---------------------------------------------------------------------------
+// --- Master-side chunk relay ---
 
-// Relay one upload chunk to the slave with up to 10 retries. Builds the CRC'd
-// fw_up_chunk_sync_t (op = FLASH_STAGE_CHUNK) and sends USER_SYNC_FLASH_STAGE,
-// accepting only an identity-bound reply whose write cursor advanced PAST `offset`
-// (so a stale previous-chunk ACK can't silently desynchronise the two halves'
-// cursors). Returns true on a slave ACK. Shared by the firmware-update and
-// font-pack chunk paths, which used to carry a byte-identical copy of this loop.
-// When `log_tag` is non-NULL and debug is enabled it logs each retry (the
-// firmware-update path passes "FW_UP_CHUNK"); the font-pack path passes NULL
-// for a quiet relay, matching its prior behaviour.
+// Up to 10 retries. Accepts only a reply whose cursor moved past `offset`
+// (split_fw_up.h, fw_up_chunk_reply_t).
 bool fw_up_relay_chunk_to_slave(uint32_t offset, const uint8_t *chunk_data, uint32_t len, const char *log_tag) {
     if (len == 0 || len > FW_UP_RELAY_CHUNK_MAX) return false;
-    // Only the header and `len` data bytes go on the wire (72 bytes for a HID
-    // chunk, 252 for a full pipe chunk), and the CRC covers exactly those.
+    // Only header + `len` bytes are sent and CRC'd.
     const uint8_t      wire_len = (uint8_t)(FW_UP_CHUNK_HDR + len);
     fw_up_chunk_sync_t chunk_msg;
     chunk_msg.op     = FLASH_STAGE_CHUNK;
@@ -46,8 +36,8 @@ bool fw_up_relay_chunk_to_slave(uint32_t offset, const uint8_t *chunk_data, uint
     memcpy(chunk_msg.data, chunk_data, len);
     chunk_msg.crc32 = crc32_1byte(&((const uint8_t *)&chunk_msg)[4], wire_len - 4, 0);
     uint8_t slave_ack = SYNC_GIVEUP;   // no answer yet
-    // What each failed attempt got back, for the line printed when all of them fail.
-    // stale_ack: an ACK whose cursor is not past this chunk (a reply to an earlier one).
+    // Per failed attempt, for the line printed when all fail. stale_ack: cursor not past
+    // this chunk.
     uint8_t  n_rpc_fail = 0, n_refused = 0, n_crc_err = 0, n_stale_ack = 0, n_other = 0;
     uint8_t  last_ack  = SYNC_GIVEUP;
     uint32_t last_next = 0;
@@ -84,8 +74,7 @@ bool fw_up_relay_chunk_to_slave(uint32_t offset, const uint8_t *chunk_data, uint
                     log_tag, retry, offset, (int)ok_rpc, reply.ack, reply.next_offset);
         }
     }
-    // Printed without debug_enable: a field log has only this to say why a chunk
-    // was NACKed (2026-10-21: three NACKs in a font-pack flash and no reason).
+    // Not gated on debug_enable: the only record of why a chunk was NACKed.
     if (slave_ack != SYNC_ACK && log_tag) {
         uprintf("%s relay FAILED offset=%lu len=%lu after %u attempts: rpc_fail=%u refused=%u "
                 "crc_err=%u stale_ack=%u other=%u (last ack=0x%02x slave_next=%lu)\n",
@@ -97,20 +86,12 @@ bool fw_up_relay_chunk_to_slave(uint32_t offset, const uint8_t *chunk_data, uint
     return slave_ack == SYNC_ACK;
 }
 
-// ---------------------------------------------------------------------------
-// HID firmware update — slave-side split transaction handlers
-// ---------------------------------------------------------------------------
+// --- Slave-side handlers ---
 
-// Diagnostic status query: slave returns its fw_staging internal counters
-// + state so the master can uprintf them after a failed chunk to distinguish
-// "slave hung before handler" vs "slave handler ran and rejected".  See
-// FW_UP_DEBUG_NOTES.md.
+// The slave's fw_staging counters, for the master's log after a failed chunk.
 static void flash_stage_status(uint8_t in_len, const void* in_data, uint8_t out_len, void* out_data) {
     if (out_len != sizeof(fw_up_status_reply_t) || !out_data) return;
-    // The request payload only exists to give the framework something to send;
-    // CRC verification is best-effort — we still want to return a status snapshot
-    // even if the request CRC is corrupt, since the CRC will most likely fail
-    // exactly when something is wrong on the link.
+    // Answers even with a bad request CRC: that is when the snapshot matters.
     fw_up_status_reply_t *reply = (fw_up_status_reply_t *)out_data;
     fw_staging_get_status(&reply->status);
     reply->crc32 = crc32_1byte((const uint8_t *)&reply->status, sizeof(reply->status), 0);
@@ -118,9 +99,7 @@ static void flash_stage_status(uint8_t in_len, const void* in_data, uint8_t out_
     (void)in_data;
 }
 
-// Read-only: this half's per-bundle content_version (protocol v20). Guards the
-// exact reply size like BEGIN/CHUNK/COMMIT, so a probe sized for another op
-// never lands here.
+// Read-only. Guards the exact reply size, so a probe for another op never lands here.
 static void flash_stage_versions(uint8_t in_len, const void* in_data, uint8_t out_len, void* out_data) {
     if (out_len != sizeof(fw_up_versions_reply_t) || !out_data) return;
     fw_up_versions_reply_t *reply = (fw_up_versions_reply_t *)out_data;
@@ -133,8 +112,7 @@ static void flash_stage_versions(uint8_t in_len, const void* in_data, uint8_t ou
     (void)in_data;
 }
 
-// Read-only: this half's flash unique ID (protocol v37, cmd 50). The ID was read
-// at boot (lib/drivers/hw_uid.h), so this handler touches no flash.
+// Read-only; the ID was read at boot (hw_uid.h), so no flash access.
 static void flash_stage_hw_uid(uint8_t in_len, const void* in_data, uint8_t out_len, void* out_data) {
     if (out_len != sizeof(fw_up_hw_uid_reply_t) || !out_data) return;
     fw_up_hw_uid_reply_t *reply = (fw_up_hw_uid_reply_t *)out_data;
@@ -146,19 +124,12 @@ static void flash_stage_hw_uid(uint8_t in_len, const void* in_data, uint8_t out_
     (void)in_data;
 }
 
-// Slave schedules staging erase and reports readiness back to master.
-//
-// Protocol:
-//   New image   : start deferred erase, return SYNC_ACK_SIG ("erase started, not ready").
-//   Re-poll     : SYNC_BUSY while erasing, SYNC_ACK once complete.
-//                 s_begun_size/crc are NOT reset on "done" — additional polls of the
-//                 same image return SYNC_ACK without re-triggering the erase, so a
-//                 UART-missed ACK does not cause an unnecessary full re-erase cycle.
-//   Dirty retry : if chunks were written since the last erase (partial previous attempt),
-//                 re-erase before allowing more writes (NOR flash needs erase before 0→1).
-//
-// The deferred erase is rate-limited to one sector per 70 ms in housekeeping so
-// the split UART stays responsive between 50 ms erase blackouts.
+//   New image   : start the deferred erase, SYNC_ACK_SIG ("started, not ready").
+//   Re-poll     : SYNC_BUSY while erasing, then SYNC_ACK. s_begun_size/crc stay set,
+//                 so a lost ACK does not restart the erase.
+//   Dirty retry : chunks written since the last erase: erase again (NOR needs it).
+// The deferred erase runs one unit per housekeeping pass, FW_ERASE_GAP_MS apart, so
+// the split link stays responsive.
 static void flash_stage_begin(uint8_t in_len, const void* in_data, uint8_t out_len, void* out_data) {
     if (in_len != sizeof(fw_up_begin_sync_t) || !in_data || out_len != sizeof(poly_sync_reply_t) || !out_data) return;
     fw_staging_note_begin_call();
@@ -177,20 +148,12 @@ static void flash_stage_begin(uint8_t in_len, const void* in_data, uint8_t out_l
                        msg->target == s_begun_target && msg->bundle == s_begun_bundle);
 
     if (!same_image) {
-        // ⚠️ Resolve and VALIDATE the slot before recording this identity. Caching
-        // s_begun_* first meant a refused bundle was remembered as "begun", so an
-        // identical retry (send_to_bridge then retried a refusal; a host BEGIN
-        // retry still repeats it) took the same_image path below, skipped this
-        // validation entirely, found no erase pending and could ACK a bundle we
-        // had just refused, against whatever slot was last set. Pre-existing;
-        // found in review of the refusal relabel.
+        // ⚠️ Validate the slot before recording s_begun_*, or an identical retry
+        // takes the same_image path and ACKs a refused bundle.
         if (msg->target == FW_TARGET_FONTPACK) {
             uint32_t slot_off = 0, slot_size = 0;
             if (!fontpack_slot(msg->bundle, &slot_off, &slot_size)) {
-                // Unknown bundle id — REFUSE (not a CRC error: the frame was fine,
-                // we understood it and will not stage to a stale slot). Retrying
-                // cannot help; the halves disagree about the bundle layout. Nothing
-                // has been recorded, so a repeat request is refused again.
+                // Unknown bundle: refuse (the halves disagree on the layout).
                 ((poly_sync_reply_t *)out_data)->ack = SYNC_NACK_REFUSED;
                 return;
             }
@@ -200,8 +163,7 @@ static void flash_stage_begin(uint8_t in_len, const void* in_data, uint8_t out_l
             // The doom WHX slot is fixed (upper resource region).
             fw_staging_set_fontpack_slot(FW_DOOMWAD_SLOT_OFF, FW_DOOMWAD_SLOT_SIZE);
         } else if (msg->target == FW_TARGET_DOOMPACK) {
-            // The executable engine pack slot is fixed (top 248 KB, below the EEPROM —
-            // docs/design/doom-pack.md; the slave's drone runs the same pack).
+            // Fixed slot: top 248 KB, below the EEPROM (docs/design/doom-pack.md).
             fw_staging_set_fontpack_slot(FW_DOOMPACK_SLOT_OFF, FW_DOOMPACK_SLOT_SIZE);
         }
         s_begun_size   = msg->image_size;
@@ -215,20 +177,15 @@ static void flash_stage_begin(uint8_t in_len, const void* in_data, uint8_t out_l
         return;
     }
 
-    // Re-poll: same image. SYNC_BUSY, not SYNC_CRC32_ERR — this is a perfectly
-    // normal "not yet", and calling it a CRC error is what made that value
-    // meaningless. The master's decision here is `ack == SYNC_ACK` either way, so
-    // an old master facing this new value still just keeps polling.
+    // Re-poll of the same image: SYNC_BUSY means "not yet".
     const uint8_t retry = fw_staging_begin_retry();
     if (retry == FW_BEGIN_RETRY_BUSY) {
         ((poly_sync_reply_t *)out_data)->ack = SYNC_BUSY;
         return;
     }
 
-    // Erase done. BEGIN again in two cases (fw_stage_begin_retry, base/fw_stage.h):
-    // chunks were written since the last erase (retry after a partial failure; NOR
-    // flash bits cannot go 0→1 without erasing first), or a COMMIT ended the stream
-    // before the first chunk, so no stream is open and every chunk would be refused.
+    // Erase done. Restart (base/fw_stage.h) when chunks were written since the erase
+    // (NOR bits cannot go 0→1), or a COMMIT closed the stream before the first chunk.
     if (retry == FW_BEGIN_RETRY_RESTART) {
         fw_staging_begin_deferred_target(msg->image_size, msg->image_crc, msg->target);
         uprintf("slave FW_UP_BEGIN: same image again, erase restarted\n");
@@ -236,20 +193,14 @@ static void flash_stage_begin(uint8_t in_len, const void* in_data, uint8_t out_l
         return;
     }
 
-    // Staging is clean and erase is complete.  Keep s_begun_size/crc set so
-    // subsequent polls of the same image also return SYNC_ACK without restarting.
+    // s_begun_size/crc stay set, so later polls also get SYNC_ACK.
     uprintf("slave FW_UP_BEGIN: erase complete, ready\n");
     ((poly_sync_reply_t *)out_data)->ack = SYNC_ACK;
 }
 
-// Slave writes one firmware chunk to its staging area.
-// Replies with the identity-bound fw_up_chunk_reply_t (ack + post-RPC write
-// cursor) so the master can tell a genuine ACK from a stale previous reply —
-// see the struct comment in split_fw_up.h.
+// Replies with fw_up_chunk_reply_t (split_fw_up.h).
 static void flash_stage_chunk(uint8_t in_len, const void* in_data, uint8_t out_len, void* out_data) {
-    // Variable length: the header plus msg->len data bytes, 1..FW_UP_RELAY_CHUNK_MAX.
-    // A message whose in_len disagrees with its own len field is malformed and gets
-    // no reply, like a wrong-sized message before (the master retries).
+    // Header + msg->len bytes. An in_len that disagrees with len gets no reply.
     if (in_len < FW_UP_CHUNK_HDR + 1 || !in_data || out_len != sizeof(fw_up_chunk_reply_t) || !out_data) return;
     const fw_up_chunk_sync_t *msg = (const fw_up_chunk_sync_t *)in_data;
     if (msg->len == 0 || msg->len > FW_UP_RELAY_CHUNK_MAX || in_len != FW_UP_CHUNK_HDR + msg->len) return;
@@ -261,32 +212,15 @@ static void flash_stage_chunk(uint8_t in_len, const void* in_data, uint8_t out_l
         uprintf("slave FW_UP_CHUNK: CRC32 err offset=%lu\n", msg->offset);
         ack = SYNC_CRC32_ERR;
     } else {
-        // Step 1: slave actually writes the chunk into its staging buffer.
-        // 56 B per chunk → s_page_buf; every FLASH_PAGE_SIZE/56 ≈ 5 chunks
-        // the buffer fills and flush_page() halts core1 via PSM, disables
-        // IRQs, runs flash_range_program (~5 ms), restores IRQs, restarts
-        // core1.  ~1100 page writes over a full fw_up.  If any of these
-        // wedges the next chunk RPC, the master log will stop logging
-        // chunks and `slave status (chunk-fail)` will show whether the
-        // slave is fully hung or just slow.
 #ifdef FW_UP_CHUNK_NOOP_PROBE
-        // PROBE (run 4): skip ONLY the staging write — keep the in_len guard and
-        // the CRC check above (the 2026-05-20 "verified transport baseline"
-        // b4a939f6 did exactly this and streamed every chunk).  The run-3/4
-        // bracket probe proved a same-size 64 B FW_UP_STATUS txn round-trips on
-        // the slave microseconds before this chunk, so the only change from that
-        // streaming baseline is removing fw_staging_write_chunk:
-        //   chunks ACK now    -> the wedge is inside fw_staging_write_chunk
-        //   chunks still fail  -> the FW_UP_CHUNK transaction dispatch itself
-        //                         wedges (or the slave isn't running this build)
-        // See config.h FW_UP_CHUNK_NOOP_PROBE / docs/archive/fw-up-baseline.md (run 4).
+        // Probe: skip only the staging write, to tell a wedge in
+        // fw_staging_write_chunk from one in the transaction dispatch
+        // (docs/archive/fw-up-baseline.md, run 4).
         bool ok = true;
 #else
         bool ok = fw_staging_write_chunk(msg->offset, msg->data, (uint8_t)msg->len);
 #endif
-        // A rejected write is a REFUSAL, not a CRC error — the frame checked out
-        // above; the stager declined the offset. (The relay still retries, and the
-        // next_offset invariant still guards a stale reply.)
+        // The frame was fine; the stager declined the offset.
         ack = ok ? SYNC_ACK : SYNC_NACK_REFUSED;
     }
     fw_staging_note_chunk_call(msg->offset, ack);
@@ -294,45 +228,28 @@ static void flash_stage_chunk(uint8_t in_len, const void* in_data, uint8_t out_l
     reply->next_offset = fw_staging_next_offset();
 }
 
-// Slave verifies staged CRC and arms the commit flag.
-// The actual flash apply is deferred to housekeeping_task_user() so the ACK
-// can be returned before the split link goes dark during the reboot.
+// Verifies the staged CRC; heavy work is deferred to housekeeping, so the ACK goes
+// out first.
 static void flash_stage_commit(uint8_t in_len, const void* in_data, uint8_t out_len, void* out_data) {
     if (in_len != sizeof(fw_up_commit_sync_t) || !in_data || out_len != sizeof(poly_sync_reply_t) || !out_data) return;
-    // Verify the request CRC (covers the `op` selector) so COMMIT carries the same
-    // size + integrity guard as BEGIN/CHUNK — send_to_bridge always fills a valid
-    // CRC, so this only rejects a corrupted/misrouted frame, which the master retries.
+    // The CRC covers `op`, so a corrupted or misrouted frame is rejected and retried.
     const fw_up_commit_sync_t *msg = (const fw_up_commit_sync_t *)in_data;
     uint32_t crc32 = crc32_1byte(&((const uint8_t *)in_data)[4], in_len - 4, 0);
     if (crc32 != msg->crc32) {
         ((poly_sync_reply_t *)out_data)->ack = SYNC_CRC32_ERR;
         return;
     }
-    // Defer the heavy FONTPACK reload out of this transaction callback: the
-    // ~50 ms full-body verify+reassemble overran the ~20 ms split-transaction
-    // window, so the master timed out and mis-reported COMMIT as a CRC failure
-    // even though the pack loaded. Firmware-target finalize is O(1) (unaffected).
+    // ⚠️ The ~50 ms font-pack reload is deferred: it overran the ~20 ms split window.
     bool ok = fw_staging_finalize_defer_reload();
-    // A refusal gets SYNC_NACK_REFUSED, NOT SYNC_CRC32_ERR. We answered and the
-    // answer is "no": the master must re-flash, whereas SYNC_CRC32_ERR asks it to
-    // retry — which for a genuinely bad staged image just fails again. The garbled
-    // request above keeps SYNC_CRC32_ERR, because there a retry is exactly right.
+    // A refusal means re-flash; SYNC_CRC32_ERR (garbled request above) means retry.
     uint8_t ack = ok ? SYNC_ACK : SYNC_NACK_REFUSED;
-    // Recorded so a STATUS probe can still report this verdict if the reply below
-    // never reaches the master (the case that made the two indistinguishable).
+    // For a STATUS probe, in case this reply is lost.
     fw_staging_note_commit_ack(ack);
     ((poly_sync_reply_t *)out_data)->ack = ack;
 }
 
-// Read-only STATUS probe of the other half (master side). Returns false when the
-// RPC fails or the reply's own CRC does not check out — a corrupted snapshot must
-// not be believed, since the caller uses it to decide whether a flash landed.
-//
-// Uses transaction_rpc_exec directly: send_to_bridge hardcodes the 1-byte
-// poly_sync_reply_t and cannot carry this bigger struct.
-// The bare RPC. Split out so the logger can still PRINT a snapshot whose CRC does
-// not check out (labelled as suspect) while the decision path below refuses it — a
-// corrupt snapshot is worth seeing but must never be acted on.
+// The bare STATUS RPC (transaction_rpc_exec: send_to_bridge only takes the 1-byte
+// reply). The logger prints a bad-CRC snapshot as suspect; the decision path refuses it.
 static bool fetch_slave_status(fw_up_status_reply_t *reply) {
     fw_up_status_request_t req = { .crc32 = 0, .op = FLASH_STAGE_STATUS, .dummy = 0 };
     memset(reply, 0, sizeof(*reply));
@@ -378,21 +295,13 @@ bool fw_up_log_slave_status(const char *tag, fw_staging_status_t *out) {
     return true;
 }
 
-// Classify a non-ACK COMMIT ack, asking the slave directly when the ack itself is
-// ambiguous. Returns true when the slave REFUSED (a data failure: re-flash), false
-// when this looks like a link failure (retrying the COMMIT is free and usually works).
-//
-// ⚠️ fw_up_active is NOT a usable discriminator on its own: finalize clears it
-// whether it succeeded or refused, so "cleared" is equally consistent with a
-// refusal and with a SUCCESS whose ack was lost in transit. Treating that as a
-// refusal would turn the common lost-ack case — which a single free COMMIT retry
-// fixes — into a full re-stream of the pack. So we read the recorded verdict.
-// The DECISION itself is fw_up_classify_commit_failure() in base/fw_up_verdict.c —
-// pure and unit-tested (base/tests/fw_up_verdict_tests.cpp). What stays here is the
-// I/O the decision needs and the diagnostics a field log is read from.
+// Asks the slave when the ack is ambiguous. True: refused (re-flash); false: a link
+// failure (retry COMMIT).
+// ⚠️ fw_up_active cannot decide it: finalize clears it on success and refusal alike.
+// The recorded verdict does. Decision: fw_up_classify_commit_failure()
+// (base/fw_up_verdict.c, unit-tested).
 bool fw_up_slave_refused_commit(uint8_t slave_ack, const char *tag) {
-    // Short-circuit before any RPC: a refusal is self-describing, and this runs
-    // inside raw_hid_receive() on the main loop.
+    // No RPC for a self-describing ack (this runs on the main loop).
     if (fw_up_commit_ack_is_self_describing(slave_ack)) {
         uprintf("%s: slave REFUSED (ack=0x%02x) -> data failure\n", tag, slave_ack);
         return true;
@@ -418,14 +327,9 @@ bool fw_up_slave_refused_commit(uint8_t slave_ack, const char *tag) {
     return verdict == FW_UP_COMMIT_REFUSED;
 }
 
-// Single slave-side dispatcher for the flash-staging stream.  Reads the `op`
-// word (immediately after the CRC32) and routes to the per-op handler above.
-// BEGIN / CHUNK / COMMIT each verify the request CRC32 (which covers `op`) and
-// guard their exact in_len/out_len — so a corrupted or misrouted op lands on a
-// size/CRC mismatch and the handler returns without a valid ACK, which the master
-// reads as a failure and retries.  STATUS is intentionally best-effort: un-CRC'd
-// and guarding only on out_len (so it can still answer the deliberately-oversized
-// diagnostic probe) — it is read-only, so a misroute to it is harmless.
+// Routes by `op`. BEGIN / CHUNK / COMMIT check the CRC and exact sizes, so a misrouted
+// op gets no valid ACK. STATUS is read-only and checks only out_len (it answers the
+// oversized diagnostic probe).
 void user_sync_flash_stage_handler(uint8_t in_len, const void* in_data, uint8_t out_len, void* out_data) {
     if (!in_data || in_len < 8) return;   // need at least crc32 + op
     uint32_t op;
@@ -441,15 +345,8 @@ void user_sync_flash_stage_handler(uint8_t in_len, const void* in_data, uint8_t 
     }
 }
 
-// Master commands the slave to restart, so BOTH halves come back together (like a
-// replug).  Without this the slave keeps running its old firmware / stale state,
-// and the rebooted master cannot re-establish the split link — it hangs on the
-// boot splash (the right half's "SPLIT 72").  ONE transaction (USER_SYNC_RESET)
-// serves every restart path; the `action` byte selects apply-and-reboot vs plain
-// reboot.  Guarded by a magic + CRC (and, for apply, a valid-staged-image check)
-// so a stray transaction can never trigger an unexpected reset.  The restart is
-// deferred to the slave's housekeeping so we ACK the master before our split link
-// goes dark.
+// Restarts the slave with the master; otherwise the master hangs on the boot splash.
+// The restart is deferred to housekeeping, so the ACK goes out first.
 void user_sync_reset_handler(uint8_t in_len, const void* in_data, uint8_t out_len, void* out_data) {
     if (in_len != sizeof(poly_reset_sync_t) || !in_data || out_len != sizeof(poly_sync_reply_t) || !out_data) return;
     const poly_reset_sync_t *msg = (const poly_reset_sync_t *)in_data;
@@ -459,46 +356,34 @@ void user_sync_reset_handler(uint8_t in_len, const void* in_data, uint8_t out_le
         return;
     }
     if (msg->action == RESET_ACTION_APPLY) {
-        // Install the staged image, then reboot — reject unless a valid image is
-        // staged. REFUSED, not a CRC error: the master must re-stage, and the log
-        // line it prints (ack=0x%02x) can now say which of the two happened.
+        // Refused without a valid staged image (the master must re-stage).
         if (!fw_staging_has_valid_staged_image()) {
             ((poly_sync_reply_t *)out_data)->ack = SYNC_NACK_REFUSED;
             return;
         }
         fw_staging_arm_apply();    // housekeeping_task_user() → fw_staging_apply_and_reboot()
     } else if (msg->action == RESET_ACTION_REBOOT) {
-        // Reboot only (QK_REBOOT path). Handedness-change carrier (see
-        // poly_reset_sync_t): when requested, persist this (slave) half's new
-        // handedness stamp before the reboot so it comes up on the corrected
-        // left/right assignment.  Plain QK_REBOOT leaves this zero.
+        // Reboot only; optionally stores the new handedness first (poly_reset_sync_t).
         if (msg->set_handedness) {
-            // Record only. This is a split-transaction callback (~20 ms budget)
-            // and both writes it needs -- the EEPROM byte, which can trigger a
-            // wear-levelling consolidation, and the handedness stamp, which can
-            // erase a sector -- are far too slow to do here. housekeeping's
-            // reboot path calls poly_hand_flush_pending() before mcu_reset().
+            // Record only (~20 ms split budget; the writes can erase). The reboot
+            // path calls poly_hand_flush_pending().
             poly_hand_set_pending(msg->is_left != 0);
         }
         fw_staging_arm_reboot();   // housekeeping_task_user() → mcu_reset()
     } else {
-        // Unknown action — refuse rather than guess (magic+CRC already passed, so
-        // this only happens on a genuinely malformed request).
         ((poly_sync_reply_t *)out_data)->ack = SYNC_NACK_REFUSED;
         return;
     }
     ((poly_sync_reply_t *)out_data)->ack = SYNC_ACK;
 }
 
-// ── The slave's bundle versions (master side, protocol v20) ──────────────────
-// See fw_up_versions_reply_t. Unknown until the slave answers once; a failed or
-// CRC-bad read keeps the previous answer and retries on the next tick.
+// --- The slave's bundle versions (master side; fw_up_versions_reply_t) ---
+// A failed or CRC-bad read keeps the previous answer and retries.
 #define SLAVE_VERSIONS_RETRY_MS 1000u
 static uint16_t s_slave_ver[FONTPACK_BUNDLE_COUNT];
 static bool     s_slave_ver_known = false;
 static bool     s_slave_ver_stale = true;     // read at boot
-// Per bundle: a COMMIT that did not succeed on both halves, not yet confirmed by
-// a read. GET_ID then reports below both halves (fw_up_combined_bundle_version).
+// Per bundle: a COMMIT not confirmed on both halves; GET_ID reports it as behind.
 static bool     s_slave_ver_uncertain[FONTPACK_BUNDLE_COUNT];
 static uint32_t s_slave_ver_next  = 0;
 
@@ -534,20 +419,14 @@ bool fw_up_query_slave_hw_uid(uint8_t uid[8]) {
 }
 
 void fw_up_slave_versions_tick(void) {
-    // A link drop can hide a slave that was reflashed or swapped meanwhile, so
-    // any change of the link state forgets the cache: the master reports its own
-    // versions until a fresh read lands (review of #317).
+    // A link change forgets the cache: the slave may have been reflashed or swapped.
     static bool s_link_up = false;
     const bool up = is_transport_connected();
     if (up != s_link_up) {
         s_link_up = up;
         s_slave_ver_stale = true;
-        // Read again soon, but never before a deadline a COMMIT set: the slave
-        // reloads a committed bundle in its housekeeping, and an early read
-        // could return the old version (fw_up_note_slave_bundle and
-        // fw_up_slave_versions_invalidate both wait for it).
-        // "Pending" means at most 3 s ahead: a deadline from long ago would
-        // otherwise look like a future one once the 32-bit timer wraps.
+        // Not before a deadline a COMMIT set (the slave reloads later). "Pending" is
+        // at most 3 s ahead, so an old deadline does not look future after a wrap.
         const uint32_t now = timer_read32();
         if ((uint32_t)(s_slave_ver_next - now) > 3u * SLAVE_VERSIONS_RETRY_MS) {
             s_slave_ver_next = now;
@@ -588,10 +467,8 @@ void fw_up_slave_versions_tick(void) {
     }
 }
 
-// After a COMMIT BOTH halves acknowledged. The slave's font-table reload is
-// deferred to its housekeeping, so an immediate read could still return the old
-// version and make a perfect flash look like it missed a half. Record what the
-// slave committed now, and confirm it with a read a few seconds later.
+// After a COMMIT both halves ACKed: record the version now, confirm by a read 3 s
+// later (the slave's reload is deferred).
 void fw_up_note_slave_bundle(uint8_t bundle, uint16_t version) {
     if (bundle < FONTPACK_BUNDLE_COUNT && s_slave_ver_known) {
         s_slave_ver[bundle] = version;
@@ -601,9 +478,7 @@ void fw_up_note_slave_bundle(uint8_t bundle, uint16_t version) {
 }
 
 bool fw_up_slave_bundle_version(uint8_t bundle, uint16_t *ver) {
-    // Not while a confirming read is pending: after a COMMIT,
-    // fw_up_note_slave_bundle() stores the committed version before the slave
-    // has reloaded that bundle in its housekeeping.
+    // Not while a confirming read is pending.
     const bool known = s_slave_ver_known && !s_slave_ver_stale && bundle < FONTPACK_BUNDLE_COUNT;
     if (ver) *ver = known ? s_slave_ver[bundle] : 0u;
     return known;
@@ -614,9 +489,7 @@ void fw_up_slave_versions_invalidate(uint8_t bundle) {
         s_slave_ver_uncertain[bundle] = true;
         poly_state_touch();   // the V block for this bundle just went below both
     }
-    // Not at once: the slave reloads a committed bundle later, in its
-    // housekeeping, so an immediate read could return the old version and clear
-    // the flag. Same delay as the read that confirms a successful COMMIT.
+    // Same delay as fw_up_note_slave_bundle(): the slave reloads later.
     s_slave_ver_stale = true;
     s_slave_ver_next  = timer_read32() + 3u * SLAVE_VERSIONS_RETRY_MS;
 }
@@ -636,24 +509,15 @@ uint8_t fw_up_send_slave_reset(poly_reset_sync_t *msg) {
     return ack;
 }
 
-// The first relay failure of a burst logs the slave's whole status (its cursor, the
-// last chunk it saw and why it refused it); the rest of the burst only reads the
-// cursor, so a link that fails every chunk does not flood the console. A relayed
-// chunk ends the burst, and so does a new BEGIN: a stream that ended on a failure
-// must not silence the next stream's first one.
+// The first relay failure of a burst logs the slave's full status; later ones do not.
+// A relayed chunk or a new BEGIN ends the burst.
 static bool s_relay_fail_logged = false;
 
 char fw_up_xfer_begin(fw_up_begin_sync_t *msg, bool master_ok, fw_up_xfer_key_t *last,
                       fw_up_xfer_begin_t *out) {
-    // ⚠️ The key alone cannot tell a re-poll from a RETRY. It outlives the attempt it
-    // describes: COMMIT's finalize clears fw_up_active on success and refusal alike,
-    // but leaves the key set. The host's answer to a refused unsigned image is "flash
-    // again and press A", i.e. the SAME size and CRC, so the retry matched the key and
-    // skipped everything below: no poly_prepare_for_flash(), no master erase, and
-    // fw_up_active stayed false for the whole stream. Idle was then free to start Eden
-    // on the master mid-flash, and its keycaps kept redrawing on Shift (field,
-    // 2026-10-09). The slave never had this hole -- it re-erases dirty staging itself.
-    // A re-poll only ever arrives while the master's own transfer is still live.
+    // ⚠️ The key alone cannot tell a re-poll from a retry of the same image (a refused
+    // unsigned image is re-flashed unchanged): a re-poll only comes while
+    // fw_up_active. Otherwise the retry skips the erase and Eden can start mid-flash.
     out->new_image = (msg->image_size != last->size || msg->image_crc != last->crc ||
                       msg->bundle != last->bundle) ||
                      !fw_staging_fw_up_active();
@@ -662,21 +526,15 @@ char fw_up_xfer_begin(fw_up_begin_sync_t *msg, bool master_ok, fw_up_xfer_key_t 
         last->crc    = msg->image_crc;
         last->bundle = msg->bundle;
         s_relay_fail_logged = false;
-        // Drop to the base layer + refresh before the flash holds the main loop, so
-        // the user can still type plain characters meanwhile.
+        // Base layer, so plain typing works during the flash.
         poly_prepare_for_flash();
-        // The master stages its OWN copy with the deferred erase -- the same path as
-        // the slave -- so its USB stays alive: housekeeping drives
-        // fw_staging_process_deferred() one erase unit per pass, FW_ERASE_GAP_MS
-        // apart (a 4 KB sector for a resource slot). This also halts the
-        // master's core1 and sets fw_up_active.
+        // Deferred erase like the slave, so USB stays alive: one unit per pass,
+        // FW_ERASE_GAP_MS apart. Also halts core1 and sets fw_up_active.
         fw_staging_begin_deferred_target(msg->image_size, msg->image_crc, msg->target);
-        // Fire-and-forget: kicks the slave's deferred erase so both halves erase in
-        // parallel. Readiness is the poll below (and the host's re-polls).
+        // Starts the slave's erase in parallel; readiness is polled below.
         send_to_bridge(USER_SYNC_FLASH_STAGE, msg, sizeof(*msg), 3);
     }
-    // ONE readiness poll, no retry loop: if either half is not ready the host
-    // re-polls after a short delay, letting the main loop advance both erases.
+    // One poll; the host re-polls, so the main loop advances both erases.
     out->slave_ack   = master_ok ? send_to_bridge(USER_SYNC_FLASH_STAGE, msg, sizeof(*msg), 1)
                                  : SYNC_GIVEUP;   // never asked: the master rejected the image
     out->slave_ok    = (out->slave_ack == SYNC_ACK);
@@ -686,11 +544,7 @@ char fw_up_xfer_begin(fw_up_begin_sync_t *msg, bool master_ok, fw_up_xfer_key_t 
 }
 
 bool fw_up_xfer_block(uint32_t offset, const uint8_t *data, uint32_t len, uint32_t *resume, bool *relay_ok) {
-    // The reply is identity-bound (fw_up_chunk_reply_t), not the bare 1-byte ack: a
-    // chunk only counts once the slave's write cursor moved PAST this offset. With
-    // the bare ACK a stale reply from the previous chunk desynchronised the cursors
-    // (2026-06-10, updates dying at 6% / 83%). A duplicate of an already-staged
-    // chunk has next_offset > offset and passes, so re-sends are idempotent.
+    // Identity-bound reply (fw_up_chunk_reply_t).
     const bool relayed = fw_up_relay_chunk_to_slave(offset, data, len, "FW_UP_BLOCK");
     bool ok = relayed;
     if (ok) {
@@ -700,8 +554,7 @@ bool fw_up_xfer_block(uint32_t offset, const uint8_t *data, uint32_t len, uint32
     if (relay_ok) *relay_ok = relayed;
     uint32_t next = fw_staging_next_offset();
     if (!ok) {
-        // The lower of the two cursors. If the slave is unreachable its cursor is
-        // unknown, so report the master's (the sender retries the current chunk).
+        // The lower cursor; the master's when the slave is unreachable.
         fw_staging_status_t st;
         bool                have_st;
         if (!relayed && !s_relay_fail_logged) {

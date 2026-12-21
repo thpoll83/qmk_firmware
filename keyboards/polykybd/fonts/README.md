@@ -333,7 +333,7 @@ See [`Adafruit-GFX-Library/CLAUDE.md`](../../../../Adafruit-GFX-Library/CLAUDE.m
     as the last chunk lands — COMMIT is not what makes it so.** A complete stream
     whose COMMIT ack was lost reads back at the shipped `content_version`, so the
     version comparison alone must never decide a re-flash. The host consequences are
-    in `PolyKybdHost/CLAUDE.md`.
+    in `polykybd-claude/docs/repos/PolyKybdHost.md`.
   - **Reshipping needs no `fontconvert`** — bundles derive deterministically from the
     committed category headers. The `reship-fontpack-bundle` skill wraps it; its
     `--check` reports which bundles actually moved.

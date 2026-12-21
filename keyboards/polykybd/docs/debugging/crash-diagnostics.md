@@ -29,7 +29,7 @@ a replug, and the only evidence was "it stopped". Now every one of those is
 phase=3:0x0015 up=123456ms n=1 reason=0x22 fw=0.18.0`, one line, in the boot
 banner and its re-emits), over HID (**cmd 39**, protocol **v16**), and for the
 slave over the split link (the master pulls it and prints `side=slave`). The host
-turns the console line into a dialog (`PolyKybdHost/CLAUDE.md`), the rig fails the
+turns the console line into a dialog (`polykybd-claude/docs/repos/PolyKybdHost.md`), the rig fails the
 run on it (`test_no_crash_record`). What is worth knowing:
 
 - **The record lives in a NOLOAD RAM block** (`s_ram`, section `.ram0.crash_record`

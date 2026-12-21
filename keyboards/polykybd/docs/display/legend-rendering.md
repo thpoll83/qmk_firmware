@@ -473,7 +473,7 @@ a half-scale `Preset:` over a mid-face `Solid` / `Breath` / `Cycle` / `Rainbw`.
 - ⚠️ **The host mirror is a THIRD edit** (`oled_preview.py`, and `SUPPORTED_OPS`
   beside it), and skipping it is silent — a refused op makes the layout editor fall
   back to the keycode *text*, which looks exactly like the op not working rather than
-  like a missing renderer. See `PolyKybdHost/CLAUDE.md`'s ops ledger.
+  like a missing renderer. See the three-walkers rule in `polykybd-claude/docs/repos/qmk_firmware.md` → *Display rendering*.
 
 **`HINT_3Q` (`\x1B`) draws the following text glyphs at 3/4 size** (composite ops keep their own size). It is for AltGr legends
 too tall for the panel even after nudges (bo-CN, dz-BT, he-IL, yi-IL). Like `HINT_SMALL`

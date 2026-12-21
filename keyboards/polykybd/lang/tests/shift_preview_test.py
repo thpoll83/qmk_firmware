@@ -136,3 +136,25 @@ class CodepointRuleTest(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class DeadKeyGlyphTest(unittest.TestCase):
+    """A DK_* base legend (dev/tools/accent_glyphs.py) draws the same accent as the
+    27 px one it replaced, so the rule must still find a same-accent Shift redundant."""
+    NAMES = {'DK_ACUTE': 0x10004E, 'ACUTE_ACCENT': 0xB4, 'GRAVE_ACCENT': 0x60}
+
+    def test_dk_and_same_accent_on_shift_is_redundant(self):
+        self.assertTrue(sp.preview_is_redundant('DK_ACUTE', 'ACUTE_ACCENT', self.NAMES))   # is-IS '
+        self.assertTrue(sp.preview_is_redundant('DK_ACUTE', 'U"\u00b4"', self.NAMES))
+
+    def test_dk_and_other_accent_on_shift_keeps_the_preview(self):
+        self.assertFalse(sp.preview_is_redundant('DK_ACUTE', 'GRAVE_ACCENT', self.NAMES))  # de-DE ´ `
+
+    def test_table_matches_the_generator(self):
+        import re
+        src = open(os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(
+            os.path.abspath(__file__)))), 'dev', 'tools', 'accent_glyphs.py'), encoding='utf-8').read()
+        accents = {n: chr(int(h, 16)) for n, h in
+                   re.findall(r'\("(DK_\w+)", "\\u([0-9A-Fa-f]{4})"', src)}
+        self.assertEqual(len(accents), 13)
+        self.assertEqual(sp.DK_SPACING, accents)

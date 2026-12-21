@@ -18,7 +18,7 @@ cells:
   KC_MINUS: [+, '?', +, null]
   KC_EQUAL: [BACKSLASH, GRAVE_ACCENT, BACKSLASH, ACUTE_ACCENT]
   KC_LBRC: [LATIN_00E5, LATIN_00C5, null, null]
-  KC_RBRC: [DIAERESIS, ^, DIAERESIS, '~']
+  KC_RBRC: [DK_DIAERESIS, ^, DK_DIAERESIS, '~']
   KC_BACKSLASH: ['''', '*', '''', null]
   KC_NONUS_HASH: ['''', '*', '''', null]
   KC_SEMICOLON: [LATIN_00F8, LATIN_00D8, null, null]

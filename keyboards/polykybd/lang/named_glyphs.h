@@ -3041,6 +3041,19 @@
 #define LATIN_20BA                  	U"\x20BA"
 #define ARABIC_LAM_ALEF_HAMZA_ABOVE 	U"\xFEF7"
 #define ARABIC_LAM_ALEF_HAMZA_BELOW 	U"\xFEF9"
+#define DK_ACUTE                    	U"\x10004E"
+#define DK_GRAVE                    	U"\x10004F"
+#define DK_DIAERESIS                	U"\x100050"
+#define DK_CIRCUMFLEX               	U"\x100051"
+#define DK_TILDE                    	U"\x100052"
+#define DK_RING                     	U"\x100053"
+#define DK_CARON                    	U"\x100054"
+#define DK_BREVE                    	U"\x100055"
+#define DK_DOUBLE_ACUTE             	U"\x100056"
+#define DK_OGONEK                   	U"\x100057"
+#define DK_CEDILLA                  	U"\x100058"
+#define DK_DOT_ABOVE                	U"\x100059"
+#define DK_MACRON                   	U"\x10005A"
 //[[[end]]]
 
 // The two layer-key marks, resident in IconsFont beside ICON_LAYER. Defined here

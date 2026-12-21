@@ -467,3 +467,9 @@ ar-SA:
     KC_T: {altgr: "ARABIC_VEH"}
     KC_F: {altgr: "ARABIC_PEH"}
     KC_H: {altgr: "ARABIC_0671"}
+
+uk-UA:
+  linux:
+    # Windows Ukrainian types ё Ё on the key left of 1 (the column follows it); xkb ua types
+    # ' and ʼ (U+02BC). No font has U+02BC, so the Shift legend is the same-looking ’.
+    KC_GRAVE: {base: "'", shift: "PUNCT_2019", caps: "'"}

@@ -78,6 +78,7 @@ layout the host selects (`polyhost/input/xkb_variants.py`).
 | km-KH lo-LA my-MM bo-CN dz-BT dv-MV | Linux | xkb `kh` `la` `mm` `cn(tib)` `bt` `mv` differ from the Windows layouts on 41, 21, 6, 48, 2 and 7 keys; the generator writes those keys with all four legends |
 | bo-CN | Linux | M is the subjoin key (no character); its legend is the halanta on the dotted circle, ྅ on AltGr |
 | gd-GB | Linux | xkb `gb(gla)`: à è ì ò ù on AltGr (Windows: á é í ó ú), nothing on AltGr+Y, the UK grave key |
+| ar-SA | Linux | xkb `ara`: the Arabic-Indic digits on AltGr+1..0 and چ گ ژ ڤ پ ٱ on AltGr+[ ; . T F H. The column follows Windows Arabic (101), which has no AltGr characters |
 | se-SE se-FI | Linux | xkb `se(smi)`, `fi(smi)`: ± on AltGr+-, \| § on the key left of 1, no AltGr legend on å and ŋ |
 
 ## Audit of the other languages (2026-12)

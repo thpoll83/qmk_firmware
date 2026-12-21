@@ -62,6 +62,15 @@ defaults:
   fr-NC: FR
   zg-MA: MA
 
+# The part of its country's flag a badge shows: glyph columns from..to of the 57-column
+# flag glyph, drawn from the key's left edge. edge: true draws a cut edge after
+# column `to`. A country not listed shows columns 0..24 with a cut edge. Keep the
+# shown width at most 28 columns (from 0, at most 29), or the flag reaches the letter.
+badge_crop:
+  CN: {from: 0, to: 29}               # both small stars
+  IN: {from: 14, to: 41}              # the middle, with the chakra
+  PK: {from: 20, to: 47}              # the middle, with the crescent and star
+
 # Script badges: the left part of the flag (or no flag: flag: false) and a letter of
 # the language's own name. They tell apart languages of one country that would
 # otherwise show the same flag. A badge is not drawn while the language's regional

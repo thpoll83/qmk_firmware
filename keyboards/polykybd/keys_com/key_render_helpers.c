@@ -332,20 +332,31 @@ static int8_t half_floor(int16_t v) {
     return (int8_t)(v >= 0 ? v / 2 : -((1 - v) / 2));
 }
 
-// The cut flag's right edge, then the letter centred in the space up to the label.
+// How far left a badge draws its flag glyph: glyph column flag_from lands where glyph
+// column 2 (the cloth's left edge) lands on a whole flag. The columns before it fall
+// into the hidden part of the buffer left of BUFFER_X.
+static int8_t badge_shift(const lang_badge_t* b) {
+    return (int8_t)(b->flag_from > 2 ? b->flag_from - 2 : 0);
+}
+
+// Clear the flag after column flag_to, draw the cut edge where there is one, then the
+// letter centred in the space up to the label.
 static void render_lang_badge(const lang_badge_t* b) {
-    if (b->flag_cols) {
-        const int8_t edge_x = (int8_t)(FLAG_LEFT_X + b->flag_cols);
-        // Clear the rest of the flag glyph (57 columns from FLAG_LEFT_X).
-        kdisp_clear_rect((int8_t)(edge_x + 1), 0, (int8_t)(FLAG_LEFT_X + 57 - edge_x - 1), SCREEN_HEIGHT);
-        // Glyph rows to screen rows: the 54-row glyph is centred on the 40-row keycap.
-        const int8_t top = (int8_t)(b->edge_top - (54 - SCREEN_HEIGHT) / 2);
-        const int8_t bot = (int8_t)(b->edge_bottom - (54 - SCREEN_HEIGHT) / 2);
-        kdisp_fill_rect(edge_x, top, 1, (int8_t)(bot - top + 1));
+    if (b->flag_to) {
+        const int8_t edge_x = (int8_t)(FLAG_LEFT_X + b->flag_to - badge_shift(b));
+        // Clear the rest of the flag glyph (57 columns from where it was drawn).
+        kdisp_clear_rect((int8_t)(edge_x + 1), 0,
+                         (int8_t)(FLAG_LEFT_X - badge_shift(b) + 57 - edge_x - 1), SCREEN_HEIGHT);
+        if (b->edge_bottom) {
+            // Glyph rows to screen rows: the 54-row glyph is centred on the 40-row keycap.
+            const int8_t top = (int8_t)(b->edge_top - (54 - SCREEN_HEIGHT) / 2);
+            const int8_t bot = (int8_t)(b->edge_bottom - (54 - SCREEN_HEIGHT) / 2);
+            kdisp_fill_rect(edge_x, top, 1, (int8_t)(bot - top + 1));
+        }
     }
     int8_t xmin, xmax, ymin, ymax;
     kdisp_gfx_text_bbox(g_all_fonts, g_all_font_count, b->text, &xmin, &xmax, &ymin, &ymax);
-    const int8_t cx = b->flag_cols ? BADGE_CENTRE_X : BADGE_CENTRE_X_NOFLAG;
+    const int8_t cx = b->flag_to ? BADGE_CENTRE_X : BADGE_CENTRE_X_NOFLAG;
     kdisp_write_gfx_text(g_all_fonts, g_all_font_count,
                          (int8_t)(BUFFER_X + cx - half_floor(xmin + xmax)),
                          (int8_t)(SCREEN_HEIGHT / 2 - half_floor(ymin + ymax)), b->text);
@@ -403,8 +414,9 @@ void render_lang_flag_key(poly_lang_t idx, const uint32_t* label, poly_lang_t cu
         const int8_t fyo = (int8_t)pgm_read_byte(&g->yOffset);
         const int8_t fxo = (int8_t)pgm_read_byte(&g->xOffset);
         const lang_badge_t* badge = lang_key_badge(idx);
-        if (badge == NULL || badge->flag_cols) {
-            kdisp_write_gfx_char(flag_only, 1, (int8_t)(FLAG_LEFT_X - fxo),
+        if (badge == NULL || badge->flag_to) {
+            const int8_t shift = badge != NULL ? badge_shift(badge) : 0;
+            kdisp_write_gfx_char(flag_only, 1, (int8_t)(FLAG_LEFT_X - fxo - shift),
                                  (int8_t)((SCREEN_HEIGHT - fh) / 2 - fyo),
                                  flag_cp, 1);   // flags: tight 1px courtyard
         }

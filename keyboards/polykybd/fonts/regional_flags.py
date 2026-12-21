@@ -366,6 +366,48 @@ D['kurdistan'] = over(hstripes('R', 'W', 'G'), kurd)
 D['crimean-tatar'] = over(field('B'), mask(TAMGA, 11, 10, 'W'))
 D['north-ossetia'] = hstripes('W', 'R', 'Y')
 
+# ICONS: every drawn flag as a colour design, for the host's icons (PolyKybdHost draws
+# its icons from a copy of this file). yi and amazigh are drawn for the keyboard by
+# custom_flags.py, so they are not in D, which custom_flags.py registers as glyphs.
+YAZ = """
+##.....##.....##
+##.....##.....##
+.##....##....##.
+.###...##...###.
+..###..##..###..
+...##########...
+.....######.....
+.......##.......
+.......##.......
+.......##.......
+.....######.....
+...##########...
+..###..##..###..
+.###...##...###.
+.##....##....##.
+##.....##.....##
+##.....##.....##
+"""
+ICONS = dict(D)
+ICONS['amazigh'] = over(hstripes('B', 'G', 'Y'), mask(YAZ, FW // 2, FH // 2, 'R', '', scale=1))
+
+
+def menorah(i, j):
+    """A seven-branch menorah in blue: three arcs, the stem and a two-step base."""
+    cx, top, step = FW // 2, 9, 4
+    arm = top + step
+    for d in (3 * step, 2 * step, step):
+        if j <= arm and abs(i - cx) == d and j >= top:
+            return 'B'
+        if j > arm and abs(math.hypot((i - cx) / d, (j - arm) / (d * 0.55)) - 1) < 0.5 / d * 2:
+            return 'B'
+    if i == cx and top <= j <= top + 14:
+        return 'B'
+    if (j == top + 14 and abs(i - cx) <= 2) or (j == top + 15 and abs(i - cx) <= 4):
+        return 'B'
+    return None
+ICONS['yi'] = over(lambda i, j: 'B' if 3 <= j <= 6 or 27 <= j <= 30 else 'W', menorah)
+
 
 def drawer(fid):
     """A custom_flags.py drawing function for regional flag `fid`."""

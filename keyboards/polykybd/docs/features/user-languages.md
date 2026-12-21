@@ -38,9 +38,8 @@ firmware v41..v47 (header version 1) reads as empty; a version 2 slot (v48) stil
   and a user language with a new language the fixed code of its index: "qaZZ" ..
   "qpZZ" (`ulang_slot_code`; ISO 639 keeps "qaa".."qtz" for local use, ISO 3166 keeps
   "ZZ"). The frozen table `lang/iso_lang_country.py` has only "qa".."qc", so cmd 27
-  and cmd 53 op 0 and op 3 list at most three user languages, the first ones in index
-  order. A v51 host reads all of them with cmd 53 op 4 (code, tag and flags, four per
-  report).
+  and cmd 53 op 0 and op 3 list user languages 0..2 only. A v51 host reads all of them
+  with cmd 53 op 4 (code, tag and flags, four per report).
 
 ## New language or override
 

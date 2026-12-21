@@ -34,7 +34,7 @@
 
 #define ULANG_SLOTS        16u   // v51; 3 before
 #define ULANG_V49_INDEX    13u   // a header written before v51 has index - 13 in `slot`
-#define ULANG_LIST_V49     3u    // the most user languages LANG_SET op 0 and op 3 list (cmd 53)
+#define ULANG_LIST_V49     3u    // LANG_SET op 0 and op 3 (cmd 53) and cmd 27 list indices 0..2
 #define ULANG_KEYS         54u    // ALPHA + NUM + ADDITIONAL (lang/lang_lut.h)
 #define ULANG_VARIANTS     4u     // VAR_SMALL, VAR_SHIFT, VAR_CAPS, VAR_ALTGR
 #define ULANG_CELL_WORDS   4u     // three codepoints and the 0 terminator

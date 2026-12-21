@@ -2669,8 +2669,8 @@ static void hid_cmd_52(uint8_t *data, uint8_t length, const poly_layer_t *local_
 //                then n 9-byte language tags (k_lang_tags), n <= LANG_SET_TAGS_PER_REPORT
 //   op 3 (info, v47) reply: as op 0, with [5..8] the CRC32 of the tags
 //                (LANG_SET_TAG_CRC32) and 9 bytes per slot tag after [11]
-//   ⚠️ op 0 and op 3 list at most ULANG_LIST_V49 user languages: all that fits a
-//                report. op 4 lists every user language.
+//   ⚠️ op 0 and op 3 list user languages 0..2 only (ULANG_LIST_V49), like cmd 27:
+//                the frozen table has codes for those only. op 4 lists every one.
 //   op 4 (user languages, v51) request: [3..4] first index. reply: [3] first index,
 //                [4] number of user languages (ULANG_SLOTS), [5] count n, then n entries
 //                of LANG_SET_SLOT_BYTES: [0] flags (bit 0 filled, bit 1 override), [1..4]

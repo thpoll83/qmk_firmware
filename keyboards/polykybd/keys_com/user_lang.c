@@ -227,9 +227,9 @@ poly_lang_t user_lang_find_tag(const uint8_t tag[ULANG_TAG_BYTES]) {
     return LANG_NONE;
 }
 
-uint8_t user_lang_list_codes(char* out, uint8_t max) {
+uint8_t user_lang_list_codes(char* out, uint8_t slots) {
     uint8_t n = 0;
-    for (uint8_t s = 0; s < ULANG_SLOTS && n < max; s++) {
+    for (uint8_t s = 0; s < slots && s < ULANG_SLOTS; s++) {
         if (!slot_valid(s) || ulang_base(hdr(s)) != ULANG_NO_BASE) continue;
         ulang_slot_code(s, &out[n * 4]);
         n++;

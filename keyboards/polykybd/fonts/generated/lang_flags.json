@@ -1,7 +1,7 @@
 {
   "_comment": "Render settings for the language-layer country flag font (fonts/flag_fonts.h, gen-lang-fonts.sh). Mirrored byte-identically in PolyKybdHost/polyhost/res/fontpack/lang_flags.json — keep both in sync (cmp). Lets the host font-pack editor rebuild a single flag: sequence-mode, source NotoColorEmoji, group = cp - seq_first.",
   "seq_first": 57344,
-  "count": 155,
+  "count": 186,
   "source": "Noto_CEmoji/NotoColorEmoji-Regular.ttf",
   "source_file": "NotoColorEmoji-Regular.ttf",
   "size": 20,
@@ -12,16 +12,489 @@
   "dither": "fs",
   "exposure": -0.1,
   "composite": false,
-  "sequence": "1F1FA 1F1F8, 1F1E9 1F1EA, 1F1EB 1F1F7, 1F1EA 1F1F8, 1F1F5 1F1F9, 1F1EE 1F1F9, 1F1F9 1F1F7, 1F1F0 1F1F7, 1F1EF 1F1F5, 1F1F8 1F1E6, 1F1EC 1F1F7, 1F1FA 1F1E6, 1F1F7 1F1FA, 1F1E7 1F1FE, 1F1F0 1F1FF, 1F1E7 1F1EC, 1F1F5 1F1F1, 1F1F7 1F1F4, 1F1E8 1F1F3, 1F1F3 1F1F1, 1F1EE 1F1F1, 1F1F8 1F1EA, 1F1EB 1F1EE, 1F1F3 1F1F4, 1F1E9 1F1F0, 1F1ED 1F1FA, 1F1E8 1F1FF, 1F1ED 1F1F7, 1F1F8 1F1F0, 1F1F1 1F1F9, 1F1F1 1F1FB, 1F1EA 1F1EA, 1F1E7 1F1F7, 1F1F7 1F1F8, 1F1F2 1F1F0, 1F1EE 1F1F7, 1F1EE 1F1F3, 1F1F3 1F1F5, 1F1F2 1F1F3, 1F1F5 1F1F0, 1F1EC 1F1E7, 1F1F2 1F1FD, 1F1E8 1F1ED, 1F1E7 1F1EA, 1F1E8 1F1E6, 1F1F9 1F1ED, 1F1F9 1F1FC, 1F1EC 1F1EA, 1F1E6 1F1F2, 1F1EE 1F1E9, 1F1E6 1F1FF, 1F1EE 1F1F8, 1F1FB 1F1F3, 1F1ED 1F1F0, 1F1E6 1F1FA, 1F1F3 1F1FF, 1F1FC 1F1F8, 1F1EB 1F1EF, 1F1F5 1F1ED, 1F1FF 1F1E6, 1F1EA 1F1EC, 1F1F0 1F1EA, 1F1EA 1F1F9, 1F1F3 1F1EC, 1F1F2 1F1E6, 1F1EE 1F1F6, 1F1F2 1F1FE, 1F1FA 1F1FF, 1F1E6 1F1F7, 1F1F5 1F1EC, 1F1F5 1F1EB, 1F1E8 1F1F4, 1F1F5 1F1EA, 1F1FB 1F1EA, 1F1E8 1F1F1, 1F1EA 1F1E8, 1F1EC 1F1F9, 1F1E9 1F1F4, 1F1E7 1F1F4, 1F1F5 1F1FE, 1F1E8 1F1F7, 1F1F8 1F1FB, 1F1ED 1F1F3, 1F1F5 1F1E6, 1F1FA 1F1FE, 1F1F3 1F1EE, 1F1E6 1F1F9, 1F1EE 1F1EA, 1F1E7 1F1E6, 1F1F8 1F1EE, 1F1EB 1F1F4, 1F1E6 1F1EA, 1F1F8 1F1FE, 1F1EF 1F1F4, 1F1F1 1F1E7, 1F1FE 1F1EA, 1F1F0 1F1FC, 1F1F4 1F1F2, 1F1F5 1F1F8, 1F1F6 1F1E6, 1F1E7 1F1ED, 1F1E9 1F1FF, 1F1F8 1F1E9, 1F1F9 1F1F3, 1F1F1 1F1FE, 1F1E8 1F1E9, 1F1E8 1F1EE, 1F1E8 1F1F2, 1F1F8 1F1F3, 1F1F2 1F1EC, 1F1EC 1F1ED, 1F1FA 1F1EC, 1F1FF 1F1F2, 1F1F9 1F1FF, 1F1E6 1F1F4, 1F1F2 1F1FF, 1F1E7 1F1E9, 1F1F8 1F1EC, 1F1F1 1F1F0, 1F1F0 1F1EC, 1F1F9 1F1EF, 1F1EC 1F1FA, 1F1F8 1F1E7, 1F1FB 1F1FA, 1F1EB 1F1F2, 1F1F3 1F1E8, 1F1F9 1F1F4, 1F1F2 1F1F9, 1F1F1 1F1FA, 1F1E6 1F1EB, 1F1E6 1F1F1, 1F1F2 1F1E9, 1F1F9 1F1F2, 1F1F8 1F1F4, 1F1F7 1F1FC, 1F1EA 1F1F7, 1F1F0 1F1ED, 1F1F1 1F1E6, 1F1F2 1F1F2, 1F1E7 1F1F9, 1F1F2 1F1FB, 1F1EC 1F1F3, 1F1EC 1F1F1, 1F1EE 1F1F1, 1F1EA 1F1EA, 1F1E7 1F1FC, 1F1F2 1F1F1, 1F1F2 1F1FC, 1F1FF 1F1FC, 1F1E7 1F1EE, 1F1F1 1F1F8, 1F1F2 1F1ED, 1F1E8 1F1F0, 1F1F2 1F1EA, 1F1EE 1F1F2",
+  "sequence": "1F1FA 1F1F8, 1F1E9 1F1EA, 1F1EB 1F1F7, 1F1EA 1F1F8, 1F1F5 1F1F9, 1F1EE 1F1F9, 1F1F9 1F1F7, 1F1F0 1F1F7, 1F1EF 1F1F5, 1F1F8 1F1E6, 1F1EC 1F1F7, 1F1FA 1F1E6, 1F1F7 1F1FA, 1F1E7 1F1FE, 1F1F0 1F1FF, 1F1E7 1F1EC, 1F1F5 1F1F1, 1F1F7 1F1F4, 1F1E8 1F1F3, 1F1F3 1F1F1, 1F1EE 1F1F1, 1F1F8 1F1EA, 1F1EB 1F1EE, 1F1F3 1F1F4, 1F1E9 1F1F0, 1F1ED 1F1FA, 1F1E8 1F1FF, 1F1ED 1F1F7, 1F1F8 1F1F0, 1F1F1 1F1F9, 1F1F1 1F1FB, 1F1EA 1F1EA, 1F1E7 1F1F7, 1F1F7 1F1F8, 1F1F2 1F1F0, 1F1EE 1F1F7, 1F1EE 1F1F3, 1F1F3 1F1F5, 1F1F2 1F1F3, 1F1F5 1F1F0, 1F1EC 1F1E7, 1F1F2 1F1FD, 1F1E8 1F1ED, 1F1E7 1F1EA, 1F1E8 1F1E6, 1F1F9 1F1ED, 1F1F9 1F1FC, 1F1EC 1F1EA, 1F1E6 1F1F2, 1F1EE 1F1E9, 1F1E6 1F1FF, 1F1EE 1F1F8, 1F1FB 1F1F3, 1F1ED 1F1F0, 1F1E6 1F1FA, 1F1F3 1F1FF, 1F1FC 1F1F8, 1F1EB 1F1EF, 1F1F5 1F1ED, 1F1FF 1F1E6, 1F1EA 1F1EC, 1F1F0 1F1EA, 1F1EA 1F1F9, 1F1F3 1F1EC, 1F1F2 1F1E6, 1F1EE 1F1F6, 1F1F2 1F1FE, 1F1FA 1F1FF, 1F1E6 1F1F7, 1F1F5 1F1EC, 1F1F5 1F1EB, 1F1E8 1F1F4, 1F1F5 1F1EA, 1F1FB 1F1EA, 1F1E8 1F1F1, 1F1EA 1F1E8, 1F1EC 1F1F9, 1F1E9 1F1F4, 1F1E7 1F1F4, 1F1F5 1F1FE, 1F1E8 1F1F7, 1F1F8 1F1FB, 1F1ED 1F1F3, 1F1F5 1F1E6, 1F1FA 1F1FE, 1F1F3 1F1EE, 1F1E6 1F1F9, 1F1EE 1F1EA, 1F1E7 1F1E6, 1F1F8 1F1EE, 1F1EB 1F1F4, 1F1E6 1F1EA, 1F1F8 1F1FE, 1F1EF 1F1F4, 1F1F1 1F1E7, 1F1FE 1F1EA, 1F1F0 1F1FC, 1F1F4 1F1F2, 1F1F5 1F1F8, 1F1F6 1F1E6, 1F1E7 1F1ED, 1F1E9 1F1FF, 1F1F8 1F1E9, 1F1F9 1F1F3, 1F1F1 1F1FE, 1F1E8 1F1E9, 1F1E8 1F1EE, 1F1E8 1F1F2, 1F1F8 1F1F3, 1F1F2 1F1EC, 1F1EC 1F1ED, 1F1FA 1F1EC, 1F1FF 1F1F2, 1F1F9 1F1FF, 1F1E6 1F1F4, 1F1F2 1F1FF, 1F1E7 1F1E9, 1F1F8 1F1EC, 1F1F1 1F1F0, 1F1F0 1F1EC, 1F1F9 1F1EF, 1F1EC 1F1FA, 1F1F8 1F1E7, 1F1FB 1F1FA, 1F1EB 1F1F2, 1F1F3 1F1E8, 1F1F9 1F1F4, 1F1F2 1F1F9, 1F1F1 1F1FA, 1F1E6 1F1EB, 1F1E6 1F1F1, 1F1F2 1F1E9, 1F1F9 1F1F2, 1F1F8 1F1F4, 1F1F7 1F1FC, 1F1EA 1F1F7, 1F1F0 1F1ED, 1F1F1 1F1E6, 1F1F2 1F1F2, 1F1E7 1F1F9, 1F1F2 1F1FB, 1F1EC 1F1F3, 1F1EC 1F1F1, 1F1EE 1F1F1, 1F1EA 1F1EA, 1F1E7 1F1FC, 1F1F2 1F1F1, 1F1F2 1F1FC, 1F1FF 1F1FC, 1F1E7 1F1EE, 1F1F1 1F1F8, 1F1F2 1F1ED, 1F1E8 1F1F0, 1F1F2 1F1EA, 1F1EE 1F1F2, 1F1EA 1F1EA, 1F1EA 1F1EA, 1F1EA 1F1EA, 1F1EA 1F1EA, 1F1EA 1F1EA, 1F1EA 1F1EA, 1F1EA 1F1EA, 1F1EA 1F1EA, 1F1EA 1F1EA, 1F1EA 1F1EA, 1F1EA 1F1EA, 1F1EA 1F1EA, 1F1EA 1F1EA, 1F1EA 1F1EA, 1F1EA 1F1EA, 1F1EA 1F1EA, 1F1EA 1F1EA, 1F1EA 1F1EA, 1F1EA 1F1EA, 1F1EA 1F1EA, 1F1EA 1F1EA, 1F1EA 1F1EA, 1F1EA 1F1EA, 1F1EA 1F1EA, 1F1EA 1F1EA, 1F1EA 1F1EA, 1F1EA 1F1EA, 1F1EA 1F1EA, 1F1EA 1F1EA, 1F1EA 1F1EA, 1F1EA 1F1EA",
   "custom": {
     "source": "fonts/custom_flags.py",
     "ids": [
       "yi",
-      "amazigh"
+      "amazigh",
+      "senyera",
+      "ikurrina",
+      "galicia",
+      "asturias",
+      "wales",
+      "scotland",
+      "st-piran",
+      "gwenn-ha-du",
+      "occitan",
+      "corsica",
+      "friuli",
+      "trinacria",
+      "sardinia",
+      "friesland",
+      "wallonia",
+      "graubunden",
+      "sorbian",
+      "kashubian",
+      "silesian",
+      "tatarstan",
+      "bashkortostan",
+      "chuvashia",
+      "sami",
+      "hawaii",
+      "navajo",
+      "nunavut",
+      "wiphala",
+      "tino-rangatiratanga",
+      "kurdistan",
+      "crimean-tatar",
+      "north-ossetia"
     ],
     "glyphs": [
       143,
-      144
+      144,
+      155,
+      156,
+      157,
+      158,
+      159,
+      160,
+      161,
+      162,
+      163,
+      164,
+      165,
+      166,
+      167,
+      168,
+      169,
+      170,
+      171,
+      172,
+      173,
+      174,
+      175,
+      176,
+      177,
+      178,
+      179,
+      180,
+      181,
+      182,
+      183,
+      184,
+      185
     ]
+  },
+  "regional": {
+    "_comment": "lang/regional_flags.yaml with the glyph of each flag. The host sets a flag's bit (cmd 54) only where its block list allows it.",
+    "mask_bits": 64,
+    "flags": [
+      {
+        "id": "senyera",
+        "bit": 0,
+        "glyph": 155,
+        "langs": [
+          "ca-ES"
+        ],
+        "block": []
+      },
+      {
+        "id": "ikurrina",
+        "bit": 1,
+        "glyph": 156,
+        "langs": [
+          "eu-ES"
+        ],
+        "block": []
+      },
+      {
+        "id": "galicia",
+        "bit": 2,
+        "glyph": 157,
+        "langs": [
+          "gl-ES"
+        ],
+        "block": []
+      },
+      {
+        "id": "asturias",
+        "bit": 3,
+        "glyph": 158,
+        "langs": [
+          "at-ES"
+        ],
+        "block": []
+      },
+      {
+        "id": "wales",
+        "bit": 4,
+        "glyph": 159,
+        "langs": [
+          "cy-GB"
+        ],
+        "block": []
+      },
+      {
+        "id": "scotland",
+        "bit": 5,
+        "glyph": 160,
+        "langs": [
+          "gd-GB"
+        ],
+        "block": []
+      },
+      {
+        "id": "st-piran",
+        "bit": 6,
+        "glyph": 161,
+        "langs": [
+          "kw-GB"
+        ],
+        "block": []
+      },
+      {
+        "id": "gwenn-ha-du",
+        "bit": 7,
+        "glyph": 162,
+        "langs": [
+          "br-FR"
+        ],
+        "block": []
+      },
+      {
+        "id": "occitan",
+        "bit": 8,
+        "glyph": 163,
+        "langs": [
+          "oc-FR"
+        ],
+        "block": []
+      },
+      {
+        "id": "corsica",
+        "bit": 9,
+        "glyph": 164,
+        "langs": [
+          "co-FR"
+        ],
+        "block": []
+      },
+      {
+        "id": "friuli",
+        "bit": 10,
+        "glyph": 165,
+        "langs": [
+          "fu-IT"
+        ],
+        "block": []
+      },
+      {
+        "id": "trinacria",
+        "bit": 11,
+        "glyph": 166,
+        "langs": [
+          "sx-IT"
+        ],
+        "block": []
+      },
+      {
+        "id": "sardinia",
+        "bit": 12,
+        "glyph": 167,
+        "langs": [
+          "sc-IT"
+        ],
+        "block": []
+      },
+      {
+        "id": "friesland",
+        "bit": 13,
+        "glyph": 168,
+        "langs": [
+          "fy-NL"
+        ],
+        "block": []
+      },
+      {
+        "id": "wallonia",
+        "bit": 14,
+        "glyph": 169,
+        "langs": [
+          "wa-BE"
+        ],
+        "block": []
+      },
+      {
+        "id": "graubunden",
+        "bit": 15,
+        "glyph": 170,
+        "langs": [
+          "rm-CH"
+        ],
+        "block": []
+      },
+      {
+        "id": "sorbian",
+        "bit": 16,
+        "glyph": 171,
+        "langs": [
+          "ds-DE"
+        ],
+        "block": []
+      },
+      {
+        "id": "kashubian",
+        "bit": 17,
+        "glyph": 172,
+        "langs": [
+          "cb-PL"
+        ],
+        "block": []
+      },
+      {
+        "id": "silesian",
+        "bit": 18,
+        "glyph": 173,
+        "langs": [
+          "sz-PL"
+        ],
+        "block": []
+      },
+      {
+        "id": "tatarstan",
+        "bit": 19,
+        "glyph": 174,
+        "langs": [
+          "tt-RU"
+        ],
+        "block": []
+      },
+      {
+        "id": "bashkortostan",
+        "bit": 20,
+        "glyph": 175,
+        "langs": [
+          "ba-RU"
+        ],
+        "block": []
+      },
+      {
+        "id": "chuvashia",
+        "bit": 21,
+        "glyph": 176,
+        "langs": [
+          "cv-RU"
+        ],
+        "block": []
+      },
+      {
+        "id": "sami",
+        "bit": 22,
+        "glyph": 177,
+        "langs": [
+          "se-NO",
+          "se-SE",
+          "se-FI"
+        ],
+        "block": []
+      },
+      {
+        "id": "hawaii",
+        "bit": 23,
+        "glyph": 178,
+        "langs": [
+          "hw-US"
+        ],
+        "block": []
+      },
+      {
+        "id": "navajo",
+        "bit": 24,
+        "glyph": 179,
+        "langs": [
+          "nv-US"
+        ],
+        "block": []
+      },
+      {
+        "id": "nunavut",
+        "bit": 25,
+        "glyph": 180,
+        "langs": [
+          "iu-CA"
+        ],
+        "block": []
+      },
+      {
+        "id": "wiphala",
+        "bit": 26,
+        "glyph": 181,
+        "langs": [
+          "ay-BO",
+          "qu-PE"
+        ],
+        "block": []
+      },
+      {
+        "id": "tino-rangatiratanga",
+        "bit": 27,
+        "glyph": 182,
+        "langs": [
+          "mi-NZ"
+        ],
+        "block": []
+      },
+      {
+        "id": "kanak",
+        "bit": 28,
+        "glyph": 125,
+        "langs": [
+          "fr-NC"
+        ],
+        "block": []
+      },
+      {
+        "id": "amazigh",
+        "bit": 29,
+        "glyph": 144,
+        "langs": [
+          "zg-MA",
+          "kb-DZ"
+        ],
+        "block": [
+          "DZ"
+        ]
+      },
+      {
+        "id": "kurdistan",
+        "bit": 30,
+        "glyph": 183,
+        "langs": [
+          "ku-TR",
+          "ku-IQ"
+        ],
+        "block": [
+          "TR",
+          "IR",
+          "SY"
+        ]
+      },
+      {
+        "id": "crimean-tatar",
+        "bit": 31,
+        "glyph": 184,
+        "langs": [
+          "ct-UA"
+        ],
+        "block": [
+          "RU",
+          "UA-43",
+          "UA-40"
+        ]
+      },
+      {
+        "id": "north-ossetia",
+        "bit": 32,
+        "glyph": 185,
+        "langs": [
+          "os-RU"
+        ],
+        "block": [
+          "GE"
+        ]
+      },
+      {
+        "id": "taiwan",
+        "bit": 33,
+        "glyph": 46,
+        "langs": [
+          "zh-TW"
+        ],
+        "block": [
+          "CN",
+          "HK",
+          "MO"
+        ]
+      }
+    ],
+    "defaults": {
+      "fr-NC": "FR",
+      "zg-MA": "MA"
+    },
+    "badges": {
+      "hi-IN": {
+        "text": "ह",
+        "flag": true
+      },
+      "mr-IN": {
+        "text": "म",
+        "flag": true
+      },
+      "ur-PK": {
+        "text": "اُ",
+        "flag": true
+      },
+      "bn-IN": {
+        "text": "বা",
+        "flag": true
+      },
+      "te-IN": {
+        "text": "తె",
+        "flag": true
+      },
+      "ta-IN": {
+        "text": "த",
+        "flag": true
+      },
+      "zh-TW": {
+        "text": "ㄅ",
+        "flag": false
+      },
+      "en-IN": {
+        "text": "En",
+        "flag": true
+      },
+      "gu-IN": {
+        "text": "ગુ",
+        "flag": true
+      },
+      "pa-IN": {
+        "text": "ਪੰ",
+        "flag": true
+      },
+      "as-IN": {
+        "text": "অ",
+        "flag": true
+      },
+      "sd-PK": {
+        "text": "ڄ",
+        "flag": true
+      },
+      "ug-CN": {
+        "text": "ئ",
+        "flag": true
+      },
+      "ks-IN": {
+        "text": "ک",
+        "flag": true
+      },
+      "kn-IN": {
+        "text": "ಕ",
+        "flag": true
+      },
+      "ml-IN": {
+        "text": "മ",
+        "flag": true
+      },
+      "or-IN": {
+        "text": "ଓ",
+        "flag": true
+      },
+      "bo-CN": {
+        "text": "ཀ",
+        "flag": true
+      }
+    }
   }
 }

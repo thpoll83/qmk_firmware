@@ -180,7 +180,8 @@ def country_index(header, cc):
     return [s.strip() for s in seq].index(pair)
 
 
-# id -> (country whose emoji flag it starts from, drawing function)
+# id -> (country whose emoji flag it starts from, drawing function). The regional
+# flags of lang/regional_flags.yaml are added from regional_flags.py below.
 FLAGS = {"yi": ("IL", _yiddish), "amazigh": ("EE", _amazigh)}
 
 
@@ -264,6 +265,16 @@ def png(fid, header_path, out, scale=6):
     im = Image.new("L", (W, H))
     im.putdata([255 if px[y][x] else 0 for y in range(H) for x in range(W)])
     im.resize((W * scale, H * scale), Image.NEAREST).save(out)
+
+
+def _add_regional():
+    sys.path.insert(0, __file__.rsplit("/", 1)[0] if "/" in __file__ else ".")
+    import regional_flags
+    for fid in regional_flags.D:
+        FLAGS[fid] = ("EE", regional_flags.drawer(fid))
+
+
+_add_regional()
 
 
 if __name__ == "__main__":

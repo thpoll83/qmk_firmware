@@ -821,6 +821,19 @@ reading before you change either one.
     becomes 8189..8191. A host before v49 reads cmd `27`'s low count byte as the count
     and the high byte as the first pair, so the host reads the 2-byte count from v49 on.
 
+  **v50** adds cmd `54`, the regional flag mask (`keys_com/regional_flags.c`,
+  [`docs/lang/regional-flags.md`](../lang/regional-flags.md)). `data[2]` is 0 to read
+  and 1 to set; a set carries the 64-bit mask in `data[3..10]`, little-endian, and every
+  reply has the mask in use there. Bit n shows the regional flag with bit n in
+  `lang/regional_flags.yaml` on its languages' keys. Another op is NACKed. The master
+  stores the mask in EEPROM bytes 173..180, valid when byte 182 is `0xE9` (`tail5_fmt`),
+  and forwards the report to the slave on the keymap transaction; it sends it again
+  after a failure and every 30 s, so a restarted slave catches up. The regional glyphs
+  are in flags bundle 9; with an older bundle every key shows its national flag.
+  - Compatibility: the mask is 0 on an upgraded board, which shows national flags until
+    a v50 host sets it. fr-NC and zg-MA show the flags of France and Morocco while their
+    bit is clear (before, the Kanak and Amazigh flags), and zh-TW shows the badge ㄅ.
+
 ## HID protocol (host → firmware)
 - 64-byte raw HID reports; byte 0 = Report ID, byte 1 = Command ID, byte 2+ = payload
 - All responses are prefixed `"P\xNN."` (ACK) or `"P\xNN!"` (NACK)

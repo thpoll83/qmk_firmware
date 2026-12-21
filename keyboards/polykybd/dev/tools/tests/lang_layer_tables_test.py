@@ -9,7 +9,9 @@ language is in no tab. These tests read the C tables and the language list, with
 PolyKybdHost checkout, so CI runs them.
 
 The flag index (fonts/generated/lang_flag_glyph.h) is checked too: one valid glyph per
-language. Its length is also pinned by a static assert in the build.
+language. Its length is also pinned by a static assert in the build. So are the regional
+flags and script badges (fonts/generated/lang_regional.h) against
+lang/regional_flags.yaml.
 
 Run: python3 -m unittest discover -s keyboards/polykybd/dev/tools/tests -p '*_test.py'
 """
@@ -45,6 +47,15 @@ class LangLayerTablesTest(unittest.TestCase):
         flags = (PK / "fonts" / "generated" / "lang_flag_glyph.h").read_text(encoding="utf-8")
         cls.flag_glyph = _c_array(flags, "LANG_FLAG_GLYPH")
         cls.flag_count = int(re.search(r"\((\d+) flags", flags).group(1))
+        regional = (PK / "fonts" / "generated" / "lang_regional.h").read_text(encoding="utf-8")
+        nums = _c_array(regional, "LANG_REGIONAL")
+        cls.regional = [tuple(nums[i:i + 3]) for i in range(0, len(nums), 3)]
+        cls.badge_langs = [int(m) for m in re.findall(r"^\s*\{\s*(\d+),\s*\d+,\s*\d+,\s*\d+,\s*\{",
+                                                       regional[regional.index("LANG_BADGE["):],
+                                                       re.M)]
+        import yaml
+        with open(PK / "lang" / "regional_flags.yaml", encoding="utf-8") as f:
+            cls.regional_yaml = yaml.safe_load(f)
 
     def test_every_language_is_in_exactly_one_tab(self):
         n = len(self.codes)
@@ -67,6 +78,25 @@ class LangLayerTablesTest(unittest.TestCase):
         bad = [self.codes[i] for i, g in enumerate(self.flag_glyph)
                if not 0 <= g < self.flag_count]
         self.assertEqual(bad, [])
+
+    def test_regional_flags_match_the_yaml(self):
+        want = sorted((self.codes.index(lang.replace("-", "")), fl["bit"])
+                      for fl in self.regional_yaml["flags"] for lang in fl["langs"])
+        have = [(lang, bit) for lang, _glyph, bit in self.regional]
+        self.assertEqual(have, want, "lang_regional.h is stale: re-run fonts/gen-lang-fonts.sh")
+        bad = [self.codes[lang] for lang, glyph, _bit in self.regional
+               if not 0 <= glyph < self.flag_count]
+        self.assertEqual(bad, [])
+
+    def test_regional_bits_are_unique_and_fit_the_mask(self):
+        bits = [fl["bit"] for fl in self.regional_yaml["flags"]]
+        self.assertEqual(len(bits), len(set(bits)))
+        self.assertTrue(all(0 <= b < 64 for b in bits))
+
+    def test_badges_match_the_yaml(self):
+        want = sorted(self.codes.index(lang.replace("-", "")) for lang in self.regional_yaml["badges"])
+        self.assertEqual(self.badge_langs, want,
+                         "lang_regional.h is stale: re-run fonts/gen-lang-fonts.sh")
 
 
 if __name__ == "__main__":

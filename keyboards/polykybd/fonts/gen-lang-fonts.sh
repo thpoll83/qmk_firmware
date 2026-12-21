@@ -93,29 +93,10 @@ ri() { printf '%X' "$(( 0x1F1E6 + $(printf '%d' "'$1") - 65 ))"; }
 # fonts/custom_flags.py) and then overwritten in place by custom_flags.py replace.
 # Before set 2 the drawn flags followed ALL emoji flags; for set 1 that is the
 # same order, which is why sets 1's glyphs are unchanged.
-order="$("${PYTHON:-python3}" - lang "${COUNTRIES[@]}" <<'PY'
-import json, os, sys
-sys.path.insert(0, "fonts")
-from custom_flags import FLAGS
-countries = sys.argv[2:]
-sets = json.load(open(os.path.join(sys.argv[1], "lang_sets.json")))["sets"]
-ends = [s["count"] for s in sets]
-if ends[-1] != len(countries):
-    sys.exit(f"lang_sets.json ends at {ends[-1]} languages, the tables have {len(countries)}")
-glyph_of, entries, index = [], [], {}
-start = 0
-for end in ends:
-    chunk = countries[start:end]
-    for want_custom in (False, True):
-        for cc in chunk:
-            if cc.startswith("*") == want_custom and cc not in index:
-                index[cc] = len(entries)
-                entries.append(cc)
-    start = end
-print(" ".join(f"{e}={FLAGS[e[1:]][0]}" if e.startswith("*") else e for e in entries))
-print(" ".join(str(index[cc]) for cc in countries))
-PY
-)" || { echo "ERROR: could not order the flag glyphs" >&2; exit 1; }
+# The regional flags of lang/regional_flags.yaml come after the drawn flags of the
+# set they name. fonts/gen_regional.py does the ordering and applies the "defaults"
+# there to GLYPH_OF.
+order="$("${PYTHON:-python3}" fonts/gen_regional.py order lang "${COUNTRIES[@]}")" || { echo "ERROR: could not order the flag glyphs" >&2; exit 1; }
 read -r -a ENTRIES <<<"$(sed -n 1p <<<"$order")"
 read -r -a GLYPH_OF <<<"$(sed -n 2p <<<"$order")"
 UNIQUE=()          # every glyph, emoji or drawn, in glyph order
@@ -206,7 +187,8 @@ if custom:
 with open(sys.argv[1], "w") as f:
     f.write(json.dumps(rec, indent=2, ensure_ascii=False) + "\n")
 PY
-echo "wrote $FLAGS_JSON"
+"${PYTHON:-python3}" fonts/gen_regional.py emit "$FLAG_OUT" fonts/generated/lang_regional.h "$FLAGS_JSON"
+echo "wrote $FLAGS_JSON and fonts/generated/lang_regional.h"
 
 # ── the ASCII label fonts moved out ──────────────────────────────────────────
 # lang_label_font.h (_Tiny_) and util_font.h (_Mid_) used to be generated here.

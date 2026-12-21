@@ -4,6 +4,7 @@
 #include "split_sync.h"
 #include "features/anim/tutorial.h"
 #include "features/anim/host_tutorial.h"   // cmd 49 reports forwarded to this half (v35)
+#include "keys_com/regional_flags.h"        // cmd 54 reports forwarded to this half (v50)
 
 #include "quantum.h"
 
@@ -524,6 +525,10 @@ void user_sync_dynamic_keymap_data_handler(uint8_t in_len, const void* in_data, 
                         // state goes to the slave as the report"); host_tutorial_tick().
                         refused = !host_tutorial_slave_receive(data->commands,
                                                                (uint8_t)(in_len - sizeof(uint32_t)));
+                    } else if (command_data[0] == REGIONAL_CMD) {
+                        // Cmd 54, forwarded whole; applied in regional_flags_tick().
+                        refused = !regional_flags_slave_receive(data->commands,
+                                                                (uint8_t)(in_len - sizeof(uint32_t)));
                     } else if(command_data[0]==14) {
                         uint16_t keycode = ((uint16_t)command_data[2])<<8 | command_data[3];
                         uint8_t r = 0, c = 0;

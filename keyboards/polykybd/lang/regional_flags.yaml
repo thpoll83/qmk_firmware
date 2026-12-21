@@ -1,0 +1,87 @@
+# Regional flags and script badges on the language layer keys.
+#
+# fonts/gen-lang-fonts.sh reads this file. It writes the glyphs into
+# fonts/flag_fonts.h, the firmware tables into fonts/generated/lang_regional.h and
+# a copy for the host into fonts/generated/lang_flags.json ("regional").
+# docs/lang/regional-flags.md explains the feature and why some flags are left out.
+#
+# flags: a language shows its regional flag only while the host has set the flag's
+#   bit (cmd 54). The keyboard stores the last mask in EEPROM.
+#   id     a drawing in fonts/regional_flags.py, or an existing glyph (glyph:)
+#   bit    the bit in the 64-bit mask. ⚠️ Append-only: a bit is never reused or
+#          renumbered, because keyboards store the mask.
+#   set    the drawn glyph comes after the glyphs of this language set
+#          (lang/lang_sets.json), so a newer flags bundle keeps every older glyph
+#          in its place. Use the newest set when you add a flag.
+#   glyph  instead of a drawing: the emoji flag of a country (two letters) or a
+#          drawn flag of custom_flags.py ("*id") that already exists.
+#   langs  the languages that show it
+#   block  where the host never shows it: ISO 3166-1 countries, or ISO 3166-2
+#          subdivisions (UA-43 Crimea, UA-40 Sevastopol). Without a known
+#          location the host shows only flags with an empty block list.
+flags:
+  - {id: senyera,             bit: 0,  set: 4, langs: [ca-ES]}
+  - {id: ikurrina,            bit: 1,  set: 4, langs: [eu-ES]}
+  - {id: galicia,             bit: 2,  set: 4, langs: [gl-ES]}
+  - {id: asturias,            bit: 3,  set: 4, langs: [at-ES]}
+  - {id: wales,               bit: 4,  set: 4, langs: [cy-GB]}
+  - {id: scotland,            bit: 5,  set: 4, langs: [gd-GB]}
+  - {id: st-piran,            bit: 6,  set: 4, langs: [kw-GB]}
+  - {id: gwenn-ha-du,         bit: 7,  set: 4, langs: [br-FR]}
+  - {id: occitan,             bit: 8,  set: 4, langs: [oc-FR]}
+  - {id: corsica,             bit: 9,  set: 4, langs: [co-FR]}
+  - {id: friuli,              bit: 10, set: 4, langs: [fu-IT]}
+  - {id: trinacria,           bit: 11, set: 4, langs: [sx-IT]}
+  - {id: sardinia,            bit: 12, set: 4, langs: [sc-IT]}
+  - {id: friesland,           bit: 13, set: 4, langs: [fy-NL]}
+  - {id: wallonia,            bit: 14, set: 4, langs: [wa-BE]}
+  - {id: graubunden,          bit: 15, set: 4, langs: [rm-CH]}
+  - {id: sorbian,             bit: 16, set: 4, langs: [ds-DE]}
+  - {id: kashubian,           bit: 17, set: 4, langs: [cb-PL]}
+  - {id: silesian,            bit: 18, set: 4, langs: [sz-PL]}
+  - {id: tatarstan,           bit: 19, set: 4, langs: [tt-RU]}
+  - {id: bashkortostan,       bit: 20, set: 4, langs: [ba-RU]}
+  - {id: chuvashia,           bit: 21, set: 4, langs: [cv-RU]}
+  - {id: sami,                bit: 22, set: 4, langs: [se-NO, se-SE, se-FI]}
+  - {id: hawaii,              bit: 23, set: 4, langs: [hw-US]}
+  - {id: navajo,              bit: 24, set: 4, langs: [nv-US]}
+  - {id: nunavut,             bit: 25, set: 4, langs: [iu-CA]}
+  - {id: wiphala,             bit: 26, set: 4, langs: [ay-BO, qu-PE]}
+  - {id: tino-rangatiratanga, bit: 27, set: 4, langs: [mi-NZ]}
+  - {id: kanak,               bit: 28, glyph: NC,       langs: [fr-NC]}
+  - {id: amazigh,             bit: 29, glyph: "*amazigh", langs: [zg-MA, kb-DZ], block: [DZ]}
+  - {id: kurdistan,           bit: 30, set: 4, langs: [ku-TR, ku-IQ], block: [TR, IR, SY]}
+  - {id: crimean-tatar,       bit: 31, set: 4, langs: [ct-UA], block: [RU, UA-43, UA-40]}
+  - {id: north-ossetia,       bit: 32, set: 4, langs: [os-RU], block: [GE]}
+  - {id: taiwan,              bit: 33, glyph: TW,       langs: [zh-TW], block: [CN, HK, MO]}
+
+# The flag a language shows while its regional flag is off, when that is not the
+# flag of the country in its code (or of FLAG_ALIAS / CUSTOM_FLAG in
+# gen-lang-fonts.sh).
+defaults:
+  fr-NC: FR
+  zg-MA: MA
+
+# Script badges: the left part of the flag (or no flag: flag: false) and a letter of
+# the language's own name. They tell apart languages of one country that would
+# otherwise show the same flag. A badge is not drawn while the language's regional
+# flag is on, or when the keyboard has no font for the letter.
+badges:
+  hi-IN: {text: "ह"}
+  mr-IN: {text: "म"}
+  bn-IN: {text: "বা"}
+  as-IN: {text: "অ"}
+  gu-IN: {text: "ગુ"}
+  pa-IN: {text: "ਪੰ"}
+  or-IN: {text: "ଓ"}
+  ta-IN: {text: "த"}
+  te-IN: {text: "తె"}
+  kn-IN: {text: "ಕ"}
+  ml-IN: {text: "മ"}
+  ks-IN: {text: "ک"}
+  en-IN: {text: "En"}
+  bo-CN: {text: "ཀ"}
+  ug-CN: {text: "ئ"}
+  ur-PK: {text: "اُ"}
+  sd-PK: {text: "ڄ"}
+  zh-TW: {text: "ㄅ", flag: false}

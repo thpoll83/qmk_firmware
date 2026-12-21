@@ -56,6 +56,14 @@ void save_user_settings(void) {
     const uint8_t turn_off_stored = turn_off_pack(get_turn_off());
     eeconfig_update_user_datablock(&turn_off_stored, offsetof(poly_eeconf_t, turn_off),
                                    sizeof(turn_off_stored));
+    // Regional flags (cmd 54): tail5_fmt was stamped at load.
+    const uint64_t mask = get_regional_mask();
+    uint8_t mask_stored[8];
+    for (uint8_t i = 0; i < sizeof(mask_stored); i++) {
+        mask_stored[i] = (uint8_t)(mask >> (8u * i));
+    }
+    eeconfig_update_user_datablock(mask_stored, offsetof(poly_eeconf_t, regional_mask),
+                                   sizeof(mask_stored));
 }
 
 // Writes the packed latin picks and assignments.
@@ -116,6 +124,13 @@ void stamp_tail2_fmt(void) {
 void stamp_tail3_fmt(void) {
     const uint8_t tail[2] = {0, TAIL3_FMT_OK};
     eeconfig_update_user_datablock(tail, offsetof(poly_eeconf_t, turn_off), sizeof(tail));
+}
+
+// Same as stamp_tail_fmt(), for regional_mask (state.h, tail5_fmt).
+void stamp_tail5_fmt(void) {
+    uint8_t tail[10] = {0};
+    tail[9] = TAIL5_FMT_OK;
+    eeconfig_update_user_datablock(tail, offsetof(poly_eeconf_t, regional_mask), sizeof(tail));
 }
 
 // Written at boot after the keymap migration it records (KEYMAP_MIG_*).

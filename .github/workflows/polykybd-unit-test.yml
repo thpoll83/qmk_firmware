@@ -19,6 +19,11 @@ on:
     # See the longer note in qmk-test.yml.
     branches:
       - PolyKybd
+    # Every path except Markdown: an upstream catch-up merge that changes
+    # quantum/ must still run the suites.
+    paths:
+      - '**'
+      - '!**/*.md'
   pull_request:
     paths:
       - 'keyboards/polykybd/**'
@@ -28,6 +33,8 @@ on:
       - 'builddefs/testlist.mk'
       - 'builddefs/build_test.mk'
       - '.github/workflows/polykybd-unit-test.yml'
+      # No test reads a Markdown file. A docs-only change runs nothing.
+      - '!**/*.md'
 
 jobs:
   # The files that cog writes, and the tools that check the display index, the

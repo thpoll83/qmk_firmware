@@ -31,9 +31,9 @@ name: cppcheck (polykybd)
 on:
   push:
     branches: [PolyKybd]
-    paths: ['keyboards/polykybd/**', 'modules/polykybd/**', '.github/workflows/cppcheck.yml']
+    paths: ['keyboards/polykybd/**', 'modules/polykybd/**', '.github/workflows/cppcheck.yml', '!**/*.md']
   pull_request:
-    paths: ['keyboards/polykybd/**', 'modules/polykybd/**', '.github/workflows/cppcheck.yml']
+    paths: ['keyboards/polykybd/**', 'modules/polykybd/**', '.github/workflows/cppcheck.yml', '!**/*.md']
   workflow_dispatch:
 
 jobs:

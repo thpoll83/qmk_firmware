@@ -140,3 +140,28 @@ These are `key_lut` errors on every OS. They are not OS cases:
 - hu-HU: the Shift legends of the number row are the US ones.
 - hr-HR, sk-SK, et-EE, sr-RS: the base cells of , . / are empty, so the keys show the US
   legends instead of `, ;` `. :` `- _`.
+
+## Checking the tables
+
+`lang/scripts/check_legends_os.py` compares every table's base and Shift legends with
+what Windows (CLDR release-42) and xkb (the layout the host picks) type, after applying
+this file's overrides. Run it after a table change:
+
+```bash
+git clone --depth 1 --branch release-42 --filter=blob:none --sparse \
+    https://github.com/unicode-org/cldr.git /tmp/cldr42
+git -C /tmp/cldr42 sparse-checkout set keyboards/windows
+python3 lang/scripts/check_legends_os.py --cldr /tmp/cldr42/keyboards --host ../../../PolyKybdHost
+```
+
+- `lang/legend_os_accept.yaml` lists today's known differences (2,859 cells in 162
+  languages on 2026-12-21). Some are intended (the OS cases above); many are legends
+  still to fix, such as the Shift number rows of pt-AO, pt-MZ and the Latin-American
+  Spanish copies, sk-SK `, . -`, and fr-FR `ù` (drawn as `Ù`). Fix the table or this
+  file, run the script, and delete the entries it reports as no longer different.
+- ⚠️ "The reference is another layout" means the host or CLDR picks a layout in another
+  script or arrangement for that language (for example xkb `my`, Jawi, for ms-MY; xkb
+  `pk`, Urdu, for en-PK; CLDR `pl` Polish (214) for pl-PL, which follows Polish
+  (Programmers)). Those pairs are not compared. Check whether the host's pick is right.
+- Not in CI: it needs libxkbcommon, a PolyKybdHost checkout and the CLDR release-42 files.
+

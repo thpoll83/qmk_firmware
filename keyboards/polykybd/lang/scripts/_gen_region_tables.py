@@ -68,11 +68,11 @@ for region in LANG_REGION_ORDER:
     comments.append("\n".join(lines))
 
 # emit C
-out = [f"static const uint8_t REGION_OFFSET[NUM_LANG_REGIONS + 1] = {{",
+out = [f"static const uint16_t REGION_OFFSET[NUM_LANG_REGIONS + 1] = {{",
        "    " + ", ".join(str(o) for o in offsets) + ",",
        "};",
        "",
-       "static const uint8_t REGION_LANGS[NUM_LANG] = {"]
+       "static const uint16_t REGION_LANGS[NUM_LANG] = {"]
 for r, region in enumerate(LANG_REGION_ORDER):
     out.append(comments[r])
     seg = order[offsets[r]:offsets[r + 1]]
@@ -91,8 +91,8 @@ LAYER_C = os.path.join(HERE, "..", "keys_com", "lang_layer.c")
 mode = sys.argv[1] if len(sys.argv) > 1 else ""
 if mode in ("--write", "--check"):
     src = open(LAYER_C, encoding="utf-8").read()
-    a = src.index("static const uint8_t REGION_OFFSET[")
-    b = src.index("};", src.index("static const uint8_t REGION_LANGS[")) + 3
+    a = src.index("static const uint16_t REGION_OFFSET[")
+    b = src.index("};", src.index("static const uint16_t REGION_LANGS[")) + 3
     if mode == "--check":
         if src[a:b] != block:
             sys.exit("keys_com/lang_layer.c: the region tables are out of date; "

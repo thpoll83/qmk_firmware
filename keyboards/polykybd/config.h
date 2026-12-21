@@ -382,7 +382,12 @@ unsigned char poly_unicode_key_mac(void);
 //      a new language the slot's fixed code "qaZZ", "qbZZ", "qcZZ"
 //      (lang/iso_lang_country.py); cmd 53 op 3 gives the real tags. A slot written by
 //      v41..v47 reads as empty. Older hosts send the old begin and get ULANG_ERR_CODE.
-#define PROTOCOL_VERSION 48
+//  v49 language numbers are 16 bits (base/lang_num.h): up to 8189 built-ins, the user
+//      slots at 8189, 8190 and 8191. cmd 27 starts with a 2-byte count (LE) instead
+//      of one byte. cmd 51 info adds the overridden built-in at [26..27] and the
+//      slot's language number at [28..29] (LE); [19] and [24] keep the byte form
+//      (252 + slot). Slots and the EEPROM written by v48 still read.
+#define PROTOCOL_VERSION 49
 #define POLY_ANIM_NONE  0
 #define POLY_ANIM_INTRO 1
 #define POLY_ANIM_IDLE  2

@@ -16,6 +16,7 @@
 #include "base/tap_terms.h"
 #include "base/mines_plan.h"   // mines_board_t (poly_sync_t.mines)
 #include "base/idle_style.h"
+#include "base/lang_num.h"     // poly_lang_t
 
 // Idle (anti-burn-in) display style, persisted in poly_eeconf_t.idle_style and
 // toggled over HID (cmd 28). PULSE is the legacy contrast-only breathing; JITTER
@@ -203,8 +204,12 @@ typedef struct _poly_sync_t {
     // its own dictionary copy. 2-byte members right after the 4-byte ones and a
     // 4-byte group after them, so the struct stays padding-free.
     uint16_t emj_query[16];
+    // The active language (poly_lang_t, base/lang_num.h): 16 bits since protocol v49.
+    // A 2-byte member, so it sits with emj_query; the byte the 8-bit lang had below
+    // stays as lang_reserved, so the later uint16_t ai_slot stays 2-byte aligned.
+    poly_lang_t lang;
     uint8_t  emj_search[4];
-    uint8_t  lang;
+    uint8_t  lang_reserved;
     uint8_t  contrast;
     uint8_t  flags;
     uint8_t  overlay_flags;
@@ -338,8 +343,14 @@ typedef struct _poly_sync_t {
     uint8_t  ai_page;
     uint8_t  ai_pages;
     uint8_t  ai_done_seq;
-    uint8_t  ai_pad;         // keeps the struct a multiple of 4, padding-free
+    uint8_t  ai_pad[3];      // keeps the struct a multiple of 4, padding-free (3 since v49)
 } poly_sync_t;
+// The split CRC runs over every byte from offset 4: no padding inside or at the end.
+_Static_assert(sizeof(poly_sync_t) == offsetof(poly_sync_t, ai_pad) + 3u,
+               "poly_sync_t has tail padding: resize ai_pad");
+_Static_assert(offsetof(poly_sync_t, ai_slot) == offsetof(poly_sync_t, ai_mode) + 1u &&
+               offsetof(poly_sync_t, emj_search) == offsetof(poly_sync_t, lang) + 2u,
+               "poly_sync_t: no padding around the 2-byte members");
 
 // Same reasoning as latin_sync_t's guard: transaction_rpc_exec() refuses a payload
 // over the cap BEFORE sending anything, and every bulk send_to_bridge call site
@@ -347,10 +358,6 @@ typedef struct _poly_sync_t {
 // and a slave that never hears it, with nothing in the log.
 static_assert(sizeof(poly_sync_t) <= RPC_M2S_BUFFER_SIZE,
               "poly_sync_t exceeds RPC_M2S_BUFFER_SIZE — the split sync would be silently rejected");
-// No padding: the split CRC covers every byte from offset 4, and the AI fields are
-// placed so the struct needs none. A member added in the wrong place fails here.
-static_assert(sizeof(poly_sync_t) == offsetof(poly_sync_t, ai_pad) + 1,
-              "poly_sync_t has padding -- reorder the AI fields");
 // The tutorial's sync payload and the field it rides in must stay the same size — a
 // mismatch would silently truncate the ripple origin rather than fail to build.
 static_assert(sizeof(((poly_sync_t *)0)->tut) == TUTORIAL_SYNC_BYTES,
@@ -383,6 +390,9 @@ static_assert(sizeof(latin_sync_t) <= RPC_M2S_BUFFER_SIZE,
 
 
 typedef struct _poly_eeconf_t {
+    // The active language in its byte form (lang_to_byte, base/lang_num.h): 0..251,
+    // 252..254 for a user slot, 0xFF for a language without one. Kept for a firmware
+    // before v49 after a downgrade; v49 reads lang16_lo/lang16_hi when tail4_fmt says so.
     uint8_t lang;
     uint8_t brightness;
     uint8_t idle_style;   // enum poly_idle_style (carved out of the former uint16_t unused)
@@ -536,14 +546,14 @@ typedef struct _poly_eeconf_t {
     // was the HIGH byte of an old keycode (at most 0x7F), so the marker cannot read
     // as 0xD4 by accident. stamp_tail3_fmt() writes both bytes.
     uint8_t  tail3_fmt;
-    // Unused since protocol v48. Firmware v41..v47 kept the built-in count here
-    // (lang_num), a marker (0xE6) and a check of lang and mru_lang, because its user
-    // slots were numbered after the built-ins. The slots now have fixed numbers
-    // (252..254, keys_com/user_lang.h), so nothing moves. The 4 bytes stay so that
-    // no later field moves; a new use must not trust what an older build left here.
-    uint8_t  lang_num;
+    // Firmware v41..v47 kept the built-in count here (lang_num), a marker (0xE6) and a
+    // check of lang and mru_lang; v48 left the 4 bytes unused. Since v49 they hold the
+    // active language as 16 bits (lang16_lo | lang16_hi << 8), real when tail4_fmt is
+    // TAIL4_FMT_LANG16. Without the marker, `lang` is read (a board written before v49).
+    uint8_t  lang16_lo;
     uint8_t  tail4_fmt;
-    uint8_t  lang_check[2];
+    uint8_t  lang16_hi;
+    uint8_t  lang_reserved_ee;   // unused
 } poly_eeconf_t;
 
 #define EMJ_SEARCH_MODE_ON  0x01   // poly_eeconf_t.emj_search_mode: search mode chosen
@@ -551,6 +561,8 @@ typedef struct _poly_eeconf_t {
 #define TAIL2_FMT_OK        0xB6   // poly_eeconf_t.tail2_fmt: auto_shift is real
 #define TAIL3_FMT_OK        0xD4   // poly_eeconf_t.tail3_fmt: turn_off is real
 // 0xE6 was TAIL4_FMT_OK (v41..v47, poly_eeconf_t.tail4_fmt): do not reuse it as a marker.
+// poly_eeconf_t.tail4_fmt since v49: lang16_lo | lang16_hi << 8 is the active language.
+#define TAIL4_FMT_LANG16    0xE7
 // poly_eeconf_t.keymap_mig, ordered: a board has had every migration whose value is
 // <= its marker. Any value below the first one (0..0x7F, old keymap data) means none.
 // A later migration takes the next value up and runs where the marker is below it.
@@ -569,8 +581,9 @@ _Static_assert(offsetof(poly_eeconf_t, keymap_mig) == offsetof(poly_eeconf_t, ke
 _Static_assert(offsetof(poly_eeconf_t, tail3_fmt) == 168, "tail3_fmt must stay at user offset 168 (an even, high-byte offset of the old keymap)");
 _Static_assert(offsetof(poly_eeconf_t, tail3_fmt) == offsetof(poly_eeconf_t, turn_off) + 1,
                "stamp_tail3_fmt() writes turn_off..tail3_fmt as one 2-byte block");
-_Static_assert(offsetof(poly_eeconf_t, lang_num) == 169 && offsetof(poly_eeconf_t, lang_check) == 171,
-               "the unused v41..v47 bytes stay at user offsets 169..172");
+_Static_assert(offsetof(poly_eeconf_t, lang16_lo) == 169 && offsetof(poly_eeconf_t, tail4_fmt) == 170 &&
+               offsetof(poly_eeconf_t, lang16_hi) == 171,
+               "the v41..v47 bytes stay at user offsets 169..172");
 _Static_assert(offsetof(poly_eeconf_t, tail2_fmt) == 164, "tail2_fmt must stay at user offset 164 (an even, high-byte offset of the old keymap)");
 _Static_assert(offsetof(poly_eeconf_t, tail2_fmt) == offsetof(poly_eeconf_t, auto_shift) + 1,
                "stamp_tail2_fmt() writes auto_shift..tail2_fmt as one 2-byte block");
@@ -690,6 +703,8 @@ void save_user_eeconf(void);
 
 // Loads user keyboard configuration from EEPROM with brightness validation against maximum.
 poly_eeconf_t load_user_eeconf(void);
+// The active language in an EEPROM image (16-bit since v49, else the byte form).
+poly_lang_t eeconf_lang(const poly_eeconf_t* ee);
 
 // The single-tail-byte writers (implemented in state_store.c with the rest of
 // the EEPROM block I/O). Each is dirty-gated by save_all_dirty(); nothing else
@@ -920,16 +935,16 @@ bool boot_intro_pending(void);
 // tutorial's chapter 3 is previewing another one on the keycaps. The host switches the
 // OS layout to whatever GET_LANG says, so reading local_state->lang there would carry a
 // board-only preview into the OS. Defined in keys_com/tutorial_board.c.
-uint8_t poly_reported_lang(void);
+poly_lang_t poly_reported_lang(void);
 // The language to PERSIST: poly_reported_lang(), except on the slave while the tutorial
 // runs, where it is the language already stored (the slave cannot tell a synced
 // preview from the real one). Defined in keys_com/tutorial_board.c.
-uint8_t poly_persisted_lang(void);
+poly_lang_t poly_persisted_lang(void);
 // The HOST chose a language (SET_LANG). Writes it and, while a board-only preview is
 // on the keycaps, records it as the real language too: a host choice that EQUALS the
 // preview (en-US during the tutorial) is otherwise indistinguishable from the preview
 // and would be dropped when the lesson ends. Defined in keys_com/tutorial_board.c.
-void poly_set_host_lang(uint8_t lang);
+void poly_set_host_lang(poly_lang_t lang);
 // Persist BOOT_INTRO_DONE (one-time tail-byte write) so the intro won't replay.
 void mark_boot_intro_done(void);
 // Clear the marker (straight-through write) so the intro + tutorial replay next boot.

@@ -291,7 +291,7 @@ static void search_changed(void) {
 }
 
 // The letter the base layout's key at `pos` types in the active language, or 0.
-static uint32_t base_letter(uint8_t base, uint8_t lang, keypos_t pos) {
+static uint32_t base_letter(uint8_t base, poly_lang_t lang, keypos_t pos) {
     uint16_t        bkc = poly_mt_tap(keymap_key_to_keycode(base, pos));
     const uint32_t *t   = translate_keycode(lang, bkc, false, false);
     if (!t) return 0;
@@ -323,7 +323,7 @@ static void build_slot_letters(void) {
     s_letters_dirty = false;
     memset(s_slot_letter, 0, sizeof(s_slot_letter));
     const uint8_t base = (uint8_t)get_local_layer()->def_layer;
-    const uint8_t lang = get_local_state()->lang;
+    const poly_lang_t lang = get_local_state()->lang;
 
     // Pass 1: letters on their own key. A letter whose key has a search function
     // (a page key, a result, a recent) is collected as lost.

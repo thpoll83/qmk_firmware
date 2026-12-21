@@ -125,8 +125,24 @@ TEST(UserLangCode, FixedCodePerSlot) {
 }
 
 TEST(UserLangNumbers, FixedAboveEveryBuiltIn) {
-    EXPECT_EQ(ULANG_FIRST_LANG, 252u);
-    EXPECT_LT(ULANG_FIRST_LANG + ULANG_SLOTS - 1u, 255u);   // 0xFF stays "no language"
+    // v49: the top of the language keycode range (0xA000 .. 0xBFFF), not 252.
+    EXPECT_EQ(ULANG_FIRST_LANG, 8189u);
+    EXPECT_EQ(ULANG_FIRST_LANG + ULANG_SLOTS, LANG_KEYCODE_SPAN);
+    EXPECT_LT(ULANG_FIRST_LANG + ULANG_SLOTS - 1u, (unsigned)LANG_NONE);
+}
+
+TEST(UserLangNumbers, ByteFormKeepsTheOldSlotNumbers) {
+    // EEPROM and MRU bytes written before v49 still mean the same language.
+    for (unsigned b = 0; b < 252u; b++) EXPECT_EQ(lang_from_byte((uint8_t)b), b);
+    for (unsigned s = 0; s < ULANG_SLOTS; s++) {
+        EXPECT_EQ(lang_from_byte((uint8_t)(252u + s)), ULANG_FIRST_LANG + s);
+        EXPECT_EQ(lang_to_byte((poly_lang_t)(ULANG_FIRST_LANG + s)), 252u + s);
+    }
+    EXPECT_EQ(lang_from_byte(0xFF), LANG_NONE);
+    EXPECT_EQ(lang_to_byte(LANG_NONE), 0xFFu);
+    EXPECT_EQ(lang_to_byte(252), 0xFFu);     // a built-in from 252 up has no byte form
+    EXPECT_FALSE(lang_has_byte(300));
+    EXPECT_TRUE(lang_has_byte(251));
 }
 
 ulang_header_t valid_header(uint8_t slot) {
@@ -137,8 +153,9 @@ ulang_header_t valid_header(uint8_t slot) {
     h.slot      = slot;
     const auto t = tag("haw", "", "US");
     std::memcpy(h.tag, t.data(), ULANG_TAG_BYTES);
-    h.base_lang = ULANG_NO_BASE;
-    h.flag_lang = ULANG_NO_BASE;
+    h.base_lang = ULANG_NO_BASE_BYTE;   // v3 "no base": 0xFFFF
+    h.base_hi   = ULANG_NO_BASE_BYTE;
+    h.flag_lang = ULANG_NO_BASE_BYTE;
     ulang_tag_text(h.code_text, h.tag);
     return h;
 }
@@ -150,9 +167,11 @@ TEST(UserLangHeader, FieldsMustMatchTheSlotAndTheOverrideFlag) {
     h.flags = ULANG_FLAG_OVERRIDE;                         // override needs a base
     EXPECT_FALSE(ulang_header_fields_ok(&h, 2));
     h.base_lang = 1;
+    h.base_hi   = 0;
     EXPECT_FALSE(ulang_header_fields_ok(&h, 2));          // an override shows its base's flag
     h.flag_lang = 1;
     EXPECT_TRUE(ulang_header_fields_ok(&h, 2));
+    EXPECT_EQ(ulang_base(&h), 1u);
     h.flags = 0;                                           // a base without override
     EXPECT_FALSE(ulang_header_fields_ok(&h, 2));
     h = valid_header(0);
@@ -169,7 +188,8 @@ TEST(UserLangHeader, FieldsMustMatchTheSlotAndTheOverrideFlag) {
     ulang_tag_text(h.code_text, h.tag);
     EXPECT_FALSE(ulang_header_fields_ok(&h, 0));
     h = valid_header(0);
-    h.reserved = 0xFF;
+    h.base_lang = 0xFF;                                    // 0x00FF: a base without override
+    h.base_hi   = 0;
     EXPECT_FALSE(ulang_header_fields_ok(&h, 0));
     h = valid_header(0);
     h.version = 1;                                         // a v41..v47 slot reads as empty
@@ -178,6 +198,35 @@ TEST(UserLangHeader, FieldsMustMatchTheSlotAndTheOverrideFlag) {
     h.magic = 0xFFFFFFFFu;                                 // begun, never committed
     EXPECT_FALSE(ulang_header_fields_ok(&h, 0));
     std::memset(&h, 0xFF, sizeof(h));                      // erased sector
+    EXPECT_FALSE(ulang_header_fields_ok(&h, 0));
+}
+
+TEST(UserLangHeader, A16BitBaseUsesTheHighByte) {
+    ulang_header_t h = valid_header(1);
+    h.flags     = ULANG_FLAG_OVERRIDE;
+    h.base_lang = 0x2C;                                    // 300 = 0x012C
+    h.base_hi   = 0x01;
+    h.flag_lang = 0x2C;
+    EXPECT_TRUE(ulang_header_fields_ok(&h, 1));
+    EXPECT_EQ(ulang_base(&h), 300u);
+    h.base_hi = 0x20;                                      // 0x202C: past the built-ins
+    EXPECT_FALSE(ulang_header_fields_ok(&h, 1));
+}
+
+TEST(UserLangHeader, AVersion2SlotStillReads) {
+    // Written by firmware v48 (1.23.x): 8-bit base, 0xFF for none, flag stored.
+    ulang_header_t h = valid_header(0);
+    h.version   = ULANG_VERSION_V2;
+    h.base_lang = 0xFF;
+    h.base_hi   = 0;                                       // was `reserved`
+    h.flag_lang = 16;                                      // the flag of a same-country built-in
+    EXPECT_TRUE(ulang_header_fields_ok(&h, 0));
+    EXPECT_EQ(ulang_base(&h), ULANG_NO_BASE);
+    h.flags     = ULANG_FLAG_OVERRIDE;
+    h.base_lang = 16;
+    EXPECT_TRUE(ulang_header_fields_ok(&h, 0));
+    EXPECT_EQ(ulang_base(&h), 16u);
+    h.base_hi = 1;                                         // a v2 header has no high byte
     EXPECT_FALSE(ulang_header_fields_ok(&h, 0));
 }
 

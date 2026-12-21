@@ -806,6 +806,21 @@ reading before you change either one.
     (code and ISO indexes) is refused with `ULANG_ERR_CODE`, so the host sends the tag
     form only from v48 and offers no slots below it.
 
+  **v49** makes language numbers 16 bits (`poly_lang_t`, `base/lang_num.h`). The
+  built-ins can grow to 8189 (`LANG_MAX_BUILTIN`), and the user slots are 8189, 8190
+  and 8191, the top of the language keycode range (`KCL_ENUS + n`, `0xA000..0xBFFF`).
+  cmd `27` starts with a 2-byte count, little-endian, instead of one byte. cmd `51`
+  info appends the overridden built-in at `[26..27]` (`0xFFFF` none) and the slot's
+  language number at `[28..29]`, both little-endian; `[19]` and `[24]` keep the byte
+  form (`252 + slot`, `0xFF` none). The slot header is version 3: the old reserved byte
+  is the high byte of the overridden built-in. The EEPROM keeps the active language's
+  byte form in `lang` and the 16-bit number in bytes 169 and 171, valid when byte 170
+  is `0xE7` and the byte form matches `lang`. The language recents stay one byte each
+  and skip a built-in at 252 or above.
+  - Compatibility: version 2 slots and the EEPROM of v48 still read; a stored 252..254
+    becomes 8189..8191. A host before v49 reads cmd `27`'s low count byte as the count
+    and the high byte as the first pair, so the host reads the 2-byte count from v49 on.
+
 ## HID protocol (host → firmware)
 - 64-byte raw HID reports; byte 0 = Report ID, byte 1 = Command ID, byte 2+ = payload
 - All responses are prefixed `"P\xNN."` (ACK) or `"P\xNN!"` (NACK)

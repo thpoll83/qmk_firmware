@@ -23,11 +23,11 @@
 // Within a region: alphabetical by country code; same-country entries keep
 // enum (= GET_LANG_LIST) order — matching the host's stable sort.
 
-static const uint8_t REGION_OFFSET[NUM_LANG_REGIONS + 1] = {
+static const uint16_t REGION_OFFSET[NUM_LANG_REGIONS + 1] = {
     0, 30, 103, 124, 173, 222, 241,
 };
 
-static const uint8_t REGION_LANGS[NUM_LANG] = {
+static const uint16_t REGION_LANGS[NUM_LANG] = {
     // Americas (30): es-AR es-BO ay-BO pt-BR fr-CA en-CA iu-CA cr-CA es-CL es-CO es-CR es-DO
     //                es-EC kl-GL es-GT es-HN es-MX nh-MX es-NI es-PA es-PE qu-PE es-PY gn-PY
     //                es-SV en-US nv-US ck-US es-UY es-VE
@@ -97,13 +97,13 @@ void lang_init(void) {
 uint8_t lang_active_region(void) { return s_region; }
 uint8_t lang_active_page(void)   { return s_page; }
 
-uint8_t lang_region_count(uint8_t region) {
+uint16_t lang_region_count(uint8_t region) {
     if (region >= NUM_LANG_REGIONS) return 0;
-    return (uint8_t)(REGION_OFFSET[region + 1] - REGION_OFFSET[region]);
+    return (uint16_t)(REGION_OFFSET[region + 1] - REGION_OFFSET[region]);
 }
 
 uint8_t lang_region_page_count(uint8_t region) {
-    uint8_t count = lang_region_count(region);
+    const uint16_t count = lang_region_count(region);
     if (count == 0) return 1;
     return (uint8_t)((count + LANG_SLOTS_PER_PAGE - 1) / LANG_SLOTS_PER_PAGE);
 }
@@ -148,7 +148,7 @@ const uint32_t* lang_region_label(uint8_t region) {
 
 int16_t lang_index_for_keycode(uint16_t keycode) {
     if (keycode >= KC_LANG_MRU_BASE && keycode < KC_LANG_MRU_BASE + MRU_CAP) {
-        uint8_t lang = mru_lang_get((uint8_t)(keycode - KC_LANG_MRU_BASE));
+        const poly_lang_t lang = mru_lang_get((uint8_t)(keycode - KC_LANG_MRU_BASE));
         // A recent user slot that has since been cleared shows as an empty recent.
         if (lang == MRU_LANG_EMPTY || (user_lang_is_slot(lang) && !user_lang_filled(lang))) return -1;
         return (int16_t)lang;
@@ -159,8 +159,8 @@ int16_t lang_index_for_keycode(uint16_t keycode) {
         // only once the other half has the same copy: while a slot uploads or its copy
         // is pending, the half that draws the key can show another language than the one
         // the master would select.
-        const uint8_t lang = (uint8_t)(USER_LANG_FIRST + (keycode - LUSER(0)));
-        return (lang < USER_LANG_END && user_lang_filled(lang) && user_lang_base(lang) == 0xFF &&
+        const poly_lang_t lang = (poly_lang_t)(USER_LANG_FIRST + (keycode - LUSER(0)));
+        return (lang < USER_LANG_END && user_lang_filled(lang) && user_lang_base(lang) == LANG_NONE &&
                 user_lang_halves_agree(lang))
                    ? (int16_t)lang : -1;
     }

@@ -15,7 +15,7 @@ _Static_assert(MRU_CAP == 12, "MRU_CAP must match the +12 offset in keycode_help
 
 // ── Backing storage ──────────────────────────────────────────────────────────
 static uint16_t s_emoji[MRU_CAP];   // packed category|offset codes
-static uint8_t  s_lang[MRU_CAP];
+static uint8_t  s_lang[MRU_CAP];   // byte form (lang_to_byte), LANG_BYTE_NONE when empty
 
 static bool s_dirty        = false;   // differs from EEPROM
 static bool s_sync_pending = false;   // master needs to push to slave
@@ -98,13 +98,13 @@ static void emoji_unpack(const uint8_t in[MRU_EMOJI_PACKED], uint16_t codes[MRU_
 // Serialise the language list with the same 0 == empty convention (lang+1, or 0).
 static void lang_pack_into(uint8_t out[MRU_CAP]) {
     for (uint8_t i = 0; i < MRU_CAP; ++i) {
-        out[i] = (s_lang[i] == MRU_LANG_EMPTY) ? 0u : (uint8_t)(s_lang[i] + 1u);
+        out[i] = (s_lang[i] == LANG_BYTE_NONE) ? 0u : (uint8_t)(s_lang[i] + 1u);
     }
 }
 
 static void lang_unpack_into(const uint8_t in[MRU_CAP], uint8_t dst[MRU_CAP]) {
     for (uint8_t i = 0; i < MRU_CAP; ++i) {
-        dst[i] = (in[i] == 0u) ? MRU_LANG_EMPTY : (uint8_t)(in[i] - 1u);
+        dst[i] = (in[i] == 0u) ? LANG_BYTE_NONE : (uint8_t)(in[i] - 1u);
     }
 }
 
@@ -119,7 +119,7 @@ static void mark_changed(void) {
 void mru_init(void) {
     for (uint8_t i = 0; i < MRU_CAP; ++i) {
         s_emoji[i] = MRU_EMOJI_EMPTY;
-        s_lang[i]  = MRU_LANG_EMPTY;
+        s_lang[i]  = LANG_BYTE_NONE;
     }
     s_dirty        = false;
     s_sync_pending = false;
@@ -143,28 +143,31 @@ void mru_emoji_set_all(const uint16_t codes[MRU_CAP]) {
     mark_changed();
 }
 
-void mru_lang_push(uint8_t lang) {
-    if (push_u8(s_lang, MRU_LANG_EMPTY, lang)) mark_changed();
+void mru_lang_push(poly_lang_t lang) {
+    if (!lang_has_byte(lang)) return;
+    if (push_u8(s_lang, LANG_BYTE_NONE, lang_to_byte(lang))) mark_changed();
 }
 
 // Drops `lang` from the recents and closes the gap (a cleared or recoded user slot).
-void mru_lang_remove(uint8_t lang) {
+void mru_lang_remove(poly_lang_t lang) {
+    if (!lang_has_byte(lang)) return;
+    const uint8_t b = lang_to_byte(lang);
     uint8_t w = 0;
     bool changed = false;
     for (uint8_t i = 0; i < MRU_CAP; ++i) {
-        if (s_lang[i] == lang) { changed = true; continue; }
+        if (s_lang[i] == b) { changed = true; continue; }
         s_lang[w++] = s_lang[i];
     }
-    while (w < MRU_CAP) s_lang[w++] = MRU_LANG_EMPTY;
+    while (w < MRU_CAP) s_lang[w++] = LANG_BYTE_NONE;
     if (changed) mark_changed();
 }
 
-uint8_t mru_lang_get(uint8_t pos) {
-    return (pos < MRU_CAP) ? s_lang[pos] : MRU_LANG_EMPTY;
+poly_lang_t mru_lang_get(uint8_t pos) {
+    return (pos < MRU_CAP) ? lang_from_byte(s_lang[pos]) : MRU_LANG_EMPTY;
 }
 
 void mru_lang_clear(void) {
-    for (uint8_t i = 0; i < MRU_CAP; ++i) s_lang[i] = MRU_LANG_EMPTY;
+    for (uint8_t i = 0; i < MRU_CAP; ++i) s_lang[i] = LANG_BYTE_NONE;
     mark_changed();
 }
 

@@ -20,9 +20,16 @@
 
 // Writes only lang+brightness+idle_style+unused (4 bytes) to EEPROM.
 void save_user_settings(void) {
-    const poly_eeconf_t ee = { .lang = poly_persisted_lang(), .brightness = (uint8_t)(~get_user_brightness()),
+    const poly_lang_t lang = poly_persisted_lang();
+    const poly_eeconf_t ee = { .lang = lang_to_byte(lang), .brightness = (uint8_t)(~get_user_brightness()),
                                .idle_style = get_idle_style(), .auto_brightness = pack_auto_brightness() };
     eeconfig_update_user_datablock(&ee, 0, offsetof(poly_eeconf_t, latin_ex));
+    // The 16-bit language (v49) in the spare tail bytes, then their marker: an
+    // interrupted write leaves the marker as it was, and the byte above still reads.
+    const uint8_t lo = (uint8_t)(lang & 0xFFu), hi = (uint8_t)(lang >> 8), lang_marker = TAIL4_FMT_LANG16;
+    eeconfig_update_user_datablock(&lo, offsetof(poly_eeconf_t, lang16_lo), sizeof(lo));
+    eeconfig_update_user_datablock(&hi, offsetof(poly_eeconf_t, lang16_hi), sizeof(hi));
+    eeconfig_update_user_datablock(&lang_marker, offsetof(poly_eeconf_t, tail4_fmt), sizeof(lang_marker));
     // Stamp the idle-style format marker AFTER the block it describes, same rule as
     // the latin sentinels below: an interrupted write must never leave the byte
     // claiming a choice that was not stored. From here on load_user_eeconf() takes
@@ -161,6 +168,18 @@ void load_user_mru(void) {
     poly_eeconf_t ee;
     eeconfig_read_user_datablock(&ee, 0, sizeof(ee));
     mru_load(ee.mru_emoji, ee.mru_lang);
+}
+
+// The active language stored in `ee`: the 16-bit number since v49 (TAIL4_FMT_LANG16),
+// else the byte form a board written before v49 has (252..254: the user slots). The
+// 16-bit number counts only while its byte form matches `lang`: a v48 build after a
+// downgrade writes `lang` and leaves the marker and the old 16-bit number behind.
+poly_lang_t eeconf_lang(const poly_eeconf_t* ee) {
+    if (ee->tail4_fmt == TAIL4_FMT_LANG16) {
+        const poly_lang_t wide = (poly_lang_t)(ee->lang16_lo | ((uint16_t)ee->lang16_hi << 8));
+        if (lang_to_byte(wide) == ee->lang) return wide;
+    }
+    return lang_from_byte(ee->lang);
 }
 
 // Loads user keyboard configuration from EEPROM with brightness validation against maximum.

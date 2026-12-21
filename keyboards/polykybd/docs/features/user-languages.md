@@ -5,10 +5,12 @@ language tags and fixed numbers since v48). The format is in `base/user_lang_sto
 the code in `keys_com/user_lang.c`, the language-number rules in `keys_com/user_lang.h`.
 The DOOM monolith leaves them out.
 
-The slots have the fixed language numbers 252, 253 and 254. Adding built-in languages
-never moves them, so the built-in languages end at 251 at most (a static assert in
-`keys_com/user_lang.h`). A slot written by firmware v41..v47 (header version 1) reads
-as empty.
+The slots have the fixed language numbers 8189, 8190 and 8191 (protocol v49,
+`base/lang_num.h`; 252, 253 and 254 before). Adding built-in languages never moves
+them, so the built-in languages end at 8188 at most (a static assert in
+`keys_com/user_lang.h`). The EEPROM and the language recents keep the old numbers
+252..254 as the byte form of a slot. A slot written by firmware v41..v47 (header
+version 1) reads as empty; a version 2 slot (v48) still reads.
 
 ## What a slot holds
 

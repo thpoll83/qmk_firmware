@@ -35,7 +35,7 @@ uint8_t lang_active_region(void);
 uint8_t lang_active_page(void);
 
 // Number of languages in a region, and the number of pages it spans.
-uint8_t lang_region_count(uint8_t region);
+uint16_t lang_region_count(uint8_t region);
 uint8_t lang_region_page_count(uint8_t region);
 
 // Region tab press: switch to `region` (clamped) and reset its page to 0.

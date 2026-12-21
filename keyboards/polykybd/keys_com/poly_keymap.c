@@ -147,7 +147,7 @@ static_assert(FLASH_PAGE_SIZE==256, "Flash page size changed");
 static_assert((int)LANG_DEDE == (int)(KCL_DEDE - KCL_ENUS), "KCL_/LANG_ enum order drift");
 static_assert((int)(KCL_END - KCL_ENUS) == NUM_LANG, "KCL_ enum length != NUM_LANG");
 
-uint16_t kcl_for_lang(uint8_t lang) {
+uint16_t kcl_for_lang(poly_lang_t lang) {
     return (uint16_t)(KCL_ENUS + lang);
 }
 
@@ -577,7 +577,7 @@ layer_state_t get_function_layer(layer_state_t def_layer) {
 // "xx-YY" for a language index. The code table is cog-generated inside
 // to_static_text() below, so route through it rather than keeping a second copy —
 // the status OLED needs the same string the language layer prints under each flag.
-const uint32_t* poly_lang_code(uint8_t lang) {
+const uint32_t* poly_lang_code(poly_lang_t lang) {
     if(user_lang_is_slot(lang)) return user_lang_code_text(lang);   // U"" for an empty slot
     if(lang >= NUM_LANG) return U"";
     const led_t none = {0};
@@ -1709,7 +1709,7 @@ void kdisp_idle(uint8_t contrast) {
 // ---- KC_IME (base/ime_key_plan.h) ---------------------------------------------------
 // KC_IME's language family. ime_key_record() in record.c calls it. It stays in this
 // file because PolyKybdHost parses it here.
-uint8_t poly_ime_family(uint8_t lang) {
+uint8_t poly_ime_family(poly_lang_t lang) {
     // A user slot behaves like the built-in it overrides; one with a new code has no
     // family (the default below).
     if (user_lang_is_slot(lang)) lang = user_lang_base(lang);

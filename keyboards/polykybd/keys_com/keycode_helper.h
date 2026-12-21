@@ -8,6 +8,7 @@
 #include "keymap_german.h"
 
 #include "base/com.h"
+#include "base/lang_num.h"   // poly_lang_t
 #include "lang/named_glyphs.h"
 
 #include "led.h"
@@ -419,4 +420,4 @@ const uint32_t* keycode_to_static_text(uint16_t keycode, led_t state, uint8_t st
 // index: Korean for ko-KR, Japanese for ja-JP, Right Alt for the ANSI English
 // layouts, none otherwise. One function, so the
 // legend, the display normalisation and the key action cannot disagree on it.
-uint8_t poly_ime_family(uint8_t lang);
+uint8_t poly_ime_family(poly_lang_t lang);

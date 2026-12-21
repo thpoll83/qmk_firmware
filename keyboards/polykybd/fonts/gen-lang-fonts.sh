@@ -166,7 +166,7 @@ INDEX_OUT="fonts/generated/lang_flag_glyph.h"
     echo "// for ${#COUNTRIES[@]} languages, ${#CUSTOM[@]} of them drawn by fonts/custom_flags.py)."
     echo "// Codepoint = ${FLAG_BASE} + this value."
     echo "#include <stdint.h>"
-    echo "static const uint8_t LANG_FLAG_GLYPH[${#COUNTRIES[@]}] = {"
+    echo "static const uint16_t LANG_FLAG_GLYPH[${#COUNTRIES[@]}] = {"
     line="   "
     for i in "${!GLYPH_OF[@]}"; do
         line="$line $(printf '%3d' "${GLYPH_OF[$i]}"),"

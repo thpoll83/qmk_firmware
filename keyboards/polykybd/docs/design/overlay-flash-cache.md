@@ -31,7 +31,7 @@ Three concrete wins, in priority order:
    keeps the keyboard busy, opens the post-overlay **deaf window** (the ~hundreds of
    ms the master goes deaf while it bridges images to the slave over UART), which can
    fail the next reconnect probe, which wipes the cache again → **self-sustaining
-   wipe-and-resend oscillation** (see the qmk rules (`polykybd-claude/docs/repos/qmk_firmware.md`) → "the probe is debounced",
+   wipe-and-resend oscillation** (see the host rules (`polykybd-claude/docs/repos/PolyKybdHost.md`) → "the probe is debounced",
    field 2026-06-10). A **flash-persistent** overlay set the host can *trust across a
    reconnect* removes the reason to re-upload, breaking the loop at the source.
 
@@ -247,7 +247,7 @@ Do **not** build the full bake-manager first. Prove the win:
 
 Step 3's numbers can now be produced automatically: the rig drives the firmware's
 main-loop profiler through its on-demand control command and reports a bounded
-window per workload (the qmk rules (`polykybd-claude/docs/repos/qmk_firmware.md`) → "Performance measurement (split72)";
+window per workload (`keyboards/polykybd/docs/build/ci-checks.md` → "Performance measurement";
 `polykybd-ctnd` `station/perf_runner.py`). The first run on real hardware:
 
 | | plain (cmd 10) | RLE/core1 (cmd 16) |
@@ -295,7 +295,7 @@ against `send_overlays_mru`. The harness now exists; only the workload is missin
   the cap and keep the linker/region guards honest so an overflow *fails to build*
   rather than corrupting a neighbour.
 - **A new protocol command** → host+firmware exact-lockstep update (the connect gate);
-  version-gate it per the qmk rules (`polykybd-claude/docs/repos/qmk_firmware.md`) "Every new device-facing command MUST be
+  version-gate it per `PolyKybdHost/docs/protocol-gate.md` "Every new device-facing command MUST be
   version-gated".
 - **Slave bridge on activate** — reuse the deferred-reload discipline; a heavy
   in-handler load is the exact class of bug the font-pack COMMIT fix warned about.
@@ -312,7 +312,7 @@ against `send_overlays_mru`. The harness now exists; only the workload is missin
 | Font-pack HID transport | `hid_fontpack.c` (BEGIN/CHUNK/COMMIT `0x50`–`0x52`), host `polyhost/device/hid_fontpack.py`, `PolyCore._fontpack_autocheck_job`, `hid_fontpack.decide_stale_bundles` |
 | Overlay RAM + wire | `base/overlay.c` (`overlays[]`, `overlay_map[]`, `use_overlay[]`), `hid_com.c` cases `10/11/12/16/17/18/19/21`, `base/com.h` (`OVERLAY_*_FLAGS`) |
 | Host overlay path | `polyhost/device/poly_kybd.py` (`send_overlays`, `send_overlays_mru`, `prepare_for_mru_send`, `save_mru`), `polyhost/device/overlay_cache.py` (`OverlayMRUCache`), `polyhost/device/device_manager.py` (`reset_mru_caches` — the reconnect wipe), `polyhost/handler/active_window.py` |
-| Split-link cost to measure | `bridge_helper.c` (`send_to_bridge` + the `Split link: … err%` counter), the qmk rules (`polykybd-claude/docs/repos/qmk_firmware.md`) → "the probe is debounced" (deaf window / oscillation) |
+| Split-link cost to measure | `bridge_helper.c` (`send_to_bridge` + the `Split link: … err%` counter), the host rules (`polykybd-claude/docs/repos/PolyKybdHost.md`) → "the probe is debounced" (deaf window / oscillation) |
 | Overlay authoring (context) | the `generate-app-overlays` skill; `overlay-mapping.poly.yaml` |
 
 ---

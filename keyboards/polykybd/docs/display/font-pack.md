@@ -407,8 +407,8 @@ flashes all stale bundles, `flash <id>` force-flashes one).
     stream reads back as present at the shipped `content_version` even if COMMIT never
     succeeded (a truncated one fails that CRC and reads as absent, which is why a partial
     write cannot fake a version). The host consequences — never trusting the version
-    comparison alone to decide a re-flash — are written up in `polykybd-claude/docs/repos/PolyKybdHost.md`
-    under the font-pack bundles note.
+    comparison alone to decide a re-flash — are in `polykybd-claude/docs/repos/PolyKybdHost.md`
+    → *Font pack, icon library and overlays*.
 - **Wipe** = flash a 32-byte **empty pack** (`font_count == 0`), a valid empty PlyF
   sentinel → that slot contributes no fonts. `polyctl fontpack wipe [id]` wipes one
   slot, or **all** slots when `id` is omitted. ⚠️ **The FONTPACK COMMIT gates success

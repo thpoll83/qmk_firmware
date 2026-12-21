@@ -24,7 +24,7 @@ classes, and re-running against a stale rig just reproduces the same red.
 
 The rig, its self-update model, and the flake history are documented in
 `polykybd-claude/docs/repos/polykybd-ctnd.md` (esp. the self-update ⚠️ note) and the "Investigations"
-HIL notes in `polykybd-claude/docs/repos/qmk_firmware.md` — read those for background.
+HIL notes in `keyboards/polykybd/docs/debugging/investigation-history.md` — read those for background.
 
 ## 0. First: is it RED, or did it never START?
 
@@ -138,7 +138,7 @@ diagnosable:
 - **Rule out a GitHub incident before blaming the rig**, one call:
   `https://www.githubstatus.com/api/v2/summary.json`. On 2026-08-27 Actions, Git
   Operations and API Requests were all operational, which is what pinned it to the Pi.
-- ⚠️ **This is NOT the `codeload` note in `polykybd-claude/docs/repos/qmk_firmware.md`.** That one is the
+- ⚠️ **This is NOT the `codeload` note in `keyboards/polykybd/docs/build/build-environment.md`.** That one is the
   *dev container's* submodule fetches getting a **403** from the injected git proxy,
   fixed with `add_repo`. This is the *rig runner* getting a **timeout** fetching a
   GitHub Action. Same hostname, different machine, different symptom — the container

@@ -37,6 +37,7 @@
 #include "features/modes/ai_mode.h"                      // AI mode: agent cards on the number row (KC_AI)
 #include "features/anim/key_attention.h"            // cmd 47: the focus ripple on a key
 #include "features/anim/host_tutorial.h"            // cmd 49: the host tutorial (text, spotlight, events)
+#include "keys_com/regional_flags.h"                // cmd 54: regional flags, housekeeping
 #include "features/anim/focus_ring.h"                 // the reusable "point at this key" ripple
 #include "features/anim/screen_fx.h"                  // screen_fx_overlay(): particles over the legends
 #include "features/anim/menu_cascade.h"             // menu_cascade_hidden()
@@ -384,6 +385,9 @@ void housekeeping_task_user(void) {
         // The host tutorial (cmd 49): a staged report on the slave, the relay, the
         // watchdog and the layer conditions on the master, the end of a reveal.
         host_tutorial_tick();
+        // Regional flags (cmd 54): the slave applies a mask the master sent, the
+        // master sends its mask after a change and every 30 s.
+        regional_flags_tick();
         // The host's key attention request (cmd 47) first, then an agent that waits
         // (ai_mode.h): both run the focus ripple, one at a time.
         key_attention_tick();

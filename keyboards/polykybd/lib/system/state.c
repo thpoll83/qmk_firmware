@@ -393,6 +393,29 @@ void note_turn_off(uint8_t value) {
     g_turn_off = (value < TURN_OFF_COUNT) ? value : (uint8_t)POLY_DEFAULT_TURN_OFF;
 }
 
+// ---- Regional flags (HID cmd 54; lang/regional_flags.yaml) ----
+// Each half stores its own copy; the master sends its mask to the slave
+// (keys_com/regional_flags.c).
+static uint64_t g_regional_mask = 0;
+
+uint64_t get_regional_mask(void) {
+    return g_regional_mask;
+}
+
+bool set_regional_mask(uint64_t mask) {
+    if (mask == g_regional_mask) {
+        return false;
+    }
+    g_regional_mask = mask;
+    g_brightness_dirty = true;   // flushed with the settings block at suspend/store
+    poly_state_touch();
+    return true;
+}
+
+void note_regional_mask(uint64_t mask) {
+    g_regional_mask = mask;
+}
+
 // ---- Tap-hold timing (HID cmd 44; base/tap_terms.h) ----
 // Only the master uses these; each half stores its own.
 static uint16_t g_tapping_term_ms  = POLY_DEFAULT_TAPPING_TERM_MS;

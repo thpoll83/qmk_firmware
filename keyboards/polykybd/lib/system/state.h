@@ -321,6 +321,15 @@ typedef struct _poly_eeconf_t {
     uint8_t  tail4_fmt;
     uint8_t  lang16_hi;
     uint8_t  lang_reserved_ee;   // unused
+    // Regional flags (cmd 54, v50): bit n set = show the regional flag with bit n in
+    // lang/regional_flags.yaml. Little-endian 64-bit mask; 0 = national flags only,
+    // which is also the "never chosen" value. Old boards may hold keymap bytes here:
+    // see tail5_fmt.
+    uint8_t  regional_mask[8];
+    uint8_t  regional_pad;       // unused, zeroed by stamp_tail5_fmt()
+    // ⚠️ TAIL5_FMT_OK when regional_mask was written by a build that knows it. Offset
+    // 182 held a keycode high byte, so it cannot read 0xE9 by accident.
+    uint8_t  tail5_fmt;
 } poly_eeconf_t;
 
 #define EMJ_SEARCH_MODE_ON  0x01   // poly_eeconf_t.emj_search_mode: search mode chosen
@@ -330,6 +339,7 @@ typedef struct _poly_eeconf_t {
 // ⚠️ 0xE6 was an older marker: do not reuse it.
 // poly_eeconf_t.tail4_fmt since v49: lang16_lo | lang16_hi << 8 is the active language.
 #define TAIL4_FMT_LANG16    0xE7
+#define TAIL5_FMT_OK        0xE9   // poly_eeconf_t.tail5_fmt: regional_mask is real
 // poly_eeconf_t.keymap_mig, ordered: every migration <= the marker has run; below the
 // first value means none. A new migration takes the next value.
 // KEYMAP_MIG_AI_KEY: the stored layouts have the AI key where the split72 defaults
@@ -347,6 +357,9 @@ _Static_assert(offsetof(poly_eeconf_t, keymap_mig) == offsetof(poly_eeconf_t, ke
 _Static_assert(offsetof(poly_eeconf_t, tail3_fmt) == 168, "tail3_fmt must stay at user offset 168 (an even, high-byte offset of the old keymap)");
 _Static_assert(offsetof(poly_eeconf_t, tail3_fmt) == offsetof(poly_eeconf_t, turn_off) + 1,
                "stamp_tail3_fmt() writes turn_off..tail3_fmt as one 2-byte block");
+_Static_assert(offsetof(poly_eeconf_t, tail5_fmt) == 182, "tail5_fmt must stay at user offset 182 (an even, high-byte offset of the old keymap)");
+_Static_assert(offsetof(poly_eeconf_t, tail5_fmt) == offsetof(poly_eeconf_t, regional_mask) + 9,
+               "stamp_tail5_fmt() writes regional_mask..tail5_fmt as one 10-byte block");
 _Static_assert(offsetof(poly_eeconf_t, lang16_lo) == 169 && offsetof(poly_eeconf_t, tail4_fmt) == 170 &&
                offsetof(poly_eeconf_t, lang16_hi) == 171,
                "the v41..v47 bytes stay at user offsets 169..172");
@@ -447,6 +460,8 @@ void stamp_tail_fmt(void);
 void stamp_tail2_fmt(void);
 // Zeroes turn_off and writes TAIL3_FMT_OK.
 void stamp_tail3_fmt(void);
+// Zeroes regional_mask and regional_pad and writes TAIL5_FMT_OK.
+void stamp_tail5_fmt(void);
 void stamp_keymap_mig(uint8_t marker);
 void save_user_eeconf(void);
 
@@ -532,6 +547,18 @@ void set_idle_timeout(uint8_t value);
 
 // Records the idle timeout without marking settings dirty (boot-time EEPROM load).
 void note_idle_timeout(uint8_t value);
+
+// ---- Regional flags (HID cmd 54 v50, lang/regional_flags.yaml) ----
+
+// Bit n set: the languages of the regional flag with bit n show it.
+uint64_t get_regional_mask(void);
+
+// Cmd 54 and the relayed report on the slave. Marks the settings dirty and redraws
+// when the mask changes; returns whether it changed.
+bool set_regional_mask(uint64_t mask);
+
+// Records the mask without marking settings dirty (boot-time EEPROM load).
+void note_regional_mask(uint64_t mask);
 
 // ---- Display TURN-OFF (enum poly_turn_off, base/turn_off.h, HID cmd 40 v44) ----
 

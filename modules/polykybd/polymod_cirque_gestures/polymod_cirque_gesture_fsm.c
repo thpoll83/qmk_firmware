@@ -6,7 +6,8 @@
 /* Integer sqrt, so the radius can be compared in units that mean something. */
 uint32_t poly_gest_isqrt(uint32_t v) {
     uint32_t r = 0, bit = 1UL << 30;
-    while (bit > v) bit >>= 2;
+    while (bit > v)
+        bit >>= 2;
     while (bit) {
         if (v >= r + bit) {
             v -= r + bit;
@@ -118,16 +119,16 @@ void poly_gest_feed(poly_gest_t *g, const poly_gest_sample_t *s, poly_gest_out_t
                 g->corner  = (g->px >= corner_lo && g->py <= (POLY_GEST_SPAN - corner_lo));
                 g->ang     = angle_of(rx, ry);
                 g->ang_acc = g->ang_total = 0;
-                g->r0sq                 = (uint32_t)(rx * rx + ry * ry);
-                g->r0                   = poly_gest_isqrt(g->r0sq);
+                g->r0sq                   = (uint32_t)(rx * rx + ry * ry);
+                g->r0                     = poly_gest_isqrt(g->r0sq);
                 g->mhist_x[0] = g->mhist_x[1] = g->mhist_x[2] = mx;
                 g->mhist_y[0] = g->mhist_y[1] = g->mhist_y[2] = my;
                 g->mhist_n                                    = 0;
                 g->fx_q4                                      = (int32_t)mx * 16;
                 g->fy_q4                                      = (int32_t)my * 16;
                 g->res_x = g->res_y = 0;
-                g->z_dipped = false;
-                const bool in_ring      = g->r0sq >= ((uint32_t)POLY_GEST_RING_R * POLY_GEST_RING_R);
+                g->z_dipped         = false;
+                const bool in_ring  = g->r0sq >= ((uint32_t)POLY_GEST_RING_R * POLY_GEST_RING_R);
                 /* ...or the dedicated wedge at the top left, which reaches inward and
                  * so stays a generous target however far out the ring is pushed. */
                 const bool in_wedge = (rx < 0 && ry < 0 && g->r0sq >= ((uint32_t)POLY_GEST_DIAL_WEDGE_R * POLY_GEST_DIAL_WEDGE_R) && (-ry) * 1000 >= 554 * (-rx) && (-ry) * 1000 <= 1804 * (-rx));
@@ -135,11 +136,11 @@ void poly_gest_feed(poly_gest_t *g, const poly_gest_sample_t *s, poly_gest_out_t
                  * out of the ring. The ring decides whether a DIAL can start; the
                  * corner only decides which BUTTON a tap sends (a tap works from
                  * PENDING, it does not rotate). */
-                g->mode                 = (in_ring || in_wedge) ? POLY_GEST_PENDING : POLY_GEST_MOVE;
+                g->mode = (in_ring || in_wedge) ? POLY_GEST_PENDING : POLY_GEST_MOVE;
                 /* The inward drag test starts at the arming radius, not at the
                  * touchdown radius, so a dial can start any distance outside it. */
-                const uint32_t r_arm    = in_ring ? POLY_GEST_RING_R : POLY_GEST_DIAL_WEDGE_R;
-                g->r_floor              = (g->r0 < r_arm) ? g->r0 : r_arm;
+                const uint32_t r_arm = in_ring ? POLY_GEST_RING_R : POLY_GEST_DIAL_WEDGE_R;
+                g->r_floor           = (g->r0 < r_arm) ? g->r0 : r_arm;
             } else {
                 /* Smoothed, as for the tap displacement: raw scatter of +-40 units is
                  * up to 52 motion units the finger never made. */
@@ -170,7 +171,7 @@ void poly_gest_feed(poly_gest_t *g, const poly_gest_sample_t *s, poly_gest_out_t
                  * When z comes back up, re-anchor all motion state to the current
                  * position, or the filter replays the wander in reverse (#311). */
                 if (s->z < POLY_GEST_Z_TOUCH) {
-                    dx = dy = 0;
+                    dx = dy     = 0;
                     g->z_dipped = true;
                 } else if (g->z_dipped) {
                     g->mhist_x[0] = g->mhist_x[1] = g->mhist_x[2] = mx;

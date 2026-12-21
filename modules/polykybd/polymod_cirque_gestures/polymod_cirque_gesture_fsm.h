@@ -206,11 +206,11 @@ typedef struct {
     int32_t  res_x, res_y; /* speed-scaling remainder         */
     bool     z_dipped;     /* z fell into the release band; re-anchor on recovery */
     uint8_t  mhist_n;
-    uint32_t r0;       /* radius at touchdown, real units */
-    uint32_t r_floor;  /* min(r0, arming radius): an inward drag is measured from here */
+    uint32_t r0;      /* radius at touchdown, real units */
+    uint32_t r_floor; /* min(r0, arming radius): an inward drag is measured from here */
     uint16_t mx, my;
-    uint16_t travel;   /* max displacement while z was solid */
-    uint8_t  z_peak;   /* peak z within this touch */
+    uint16_t travel; /* max displacement while z was solid */
+    uint8_t  z_peak; /* peak z within this touch */
     bool     corner;
     uint32_t r0sq;
     uint16_t ang;

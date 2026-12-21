@@ -371,8 +371,7 @@ def main():
         except urllib.error.HTTPError as exc:
             # Without its runs the HIL result of this commit is not known, and
             # an older ancestor must not stand in for it.
-            print(f"::error::cannot list runs for {candidate[:8]}: {exc}. Re-run this job.",
-                  file=sys.stderr)
+            print(f"::error::cannot list runs for {candidate[:8]}: {exc}. Re-run this job.", file=sys.stderr)
             return 1
         if not runs:
             checked.append(f"{candidate[:8]} (no run)")
@@ -400,8 +399,7 @@ def main():
             # failed and was not passed again.
             print(f"::error::the newest '{hil_job}' result of {candidate[:8]} is a "
                   f"failure. An older commit's green run does not cover it. Re-run "
-                  f"the failed HIL job, wait for it to pass, then re-run this job.",
-                  file=sys.stderr)
+                  f"the failed HIL job, wait for it to pass, then re-run this job.", file=sys.stderr)
             return 1
         run_id = covered_by(pairs, want_job)
         if run_id is None:
@@ -600,16 +598,28 @@ def selftest():
     hil_green = {"name": HIL_JOB_NAME, "conclusion": "success"}
     hil_cases = [
         ("HIL failed, apply green in the same run", [(1, [hil_red, green])], True),
-        ("HIL timed out", [(1, [{"name": HIL_JOB_NAME, "conclusion": "timed_out"}, green])], True),
+        ("HIL timed out", [(1, [{
+            "name": HIL_JOB_NAME,
+            "conclusion": "timed_out"
+        }, green])], True),
         ("HIL green", [(1, [hil_green, green])], False),
         ("HIL failed, then passed in a later run", [(1, [hil_red, green]), (2, [hil_green])], False),
         ("HIL passed, then failed in a later run", [(1, [hil_green]), (2, [hil_red, green])], True),
         ("runs listed newest first, as the API returns them", [(2, [hil_red, green]), (1, [hil_green])], True),
         ("newest first, the newer run passed", [(2, [hil_green]), (1, [hil_red, green])], False),
-        ("HIL failed, then a later run was cancelled", [(1, [hil_red, green]), (2, [{"name": HIL_JOB_NAME, "conclusion": "cancelled"}])], True),
-        ("HIL passed, then a later fwapply-only run skipped it", [(1, [hil_green]), (2, [{"name": HIL_JOB_NAME, "conclusion": "skipped"}, green])], False),
+        ("HIL failed, then a later run was cancelled", [(1, [hil_red, green]), (2, [{
+            "name": HIL_JOB_NAME,
+            "conclusion": "cancelled"
+        }])], True),
+        ("HIL passed, then a later fwapply-only run skipped it", [(1, [hil_green]), (2, [{
+            "name": HIL_JOB_NAME,
+            "conclusion": "skipped"
+        }, green])], False),
         ("no HIL job (fwapply-only dispatch)", [(1, [green])], False),
-        ("HIL skipped", [(1, [{"name": HIL_JOB_NAME, "conclusion": "skipped"}, green])], False),
+        ("HIL skipped", [(1, [{
+            "name": HIL_JOB_NAME,
+            "conclusion": "skipped"
+        }, green])], False),
         ("HIL failed in one run, fwapply-only dispatch in another", [(1, [hil_red]), (2, [green])], True),
         ("no runs at all", [], False),
     ]
@@ -827,8 +837,13 @@ def selftest():
     def walk(b_jobs):
         want, hil = job_name(), job_name(job_id=HIL_JOB_ID, fallback=HIL_JOB_NAME)
         jobs = {
-            1: [{"name": want, "conclusion": "success"},
-                {"name": hil, "conclusion": "success"}],
+            1: [{
+                "name": want,
+                "conclusion": "success"
+            }, {
+                "name": hil,
+                "conclusion": "success"
+            }],
             2: b_jobs(want, hil),
         }
 
@@ -840,10 +855,7 @@ def selftest():
             if "/actions/runs/" in path:
                 return {"jobs": jobs[int(path.split("/actions/runs/")[1].split("/")[0])]}
             if "/compare/" in path:
-                return {"status": "ahead", "ahead_by": 1, "total_commits": 1,
-                        "commits": [{}], "files": [{
-                            "filename": VERSION_FILE, "status": "modified",
-                            "patch": f"@@\n-#define {VERSION_MACRO} 1\n+#define {VERSION_MACRO} 2"}]}
+                return {"status": "ahead", "ahead_by": 1, "total_commits": 1, "commits": [{}], "files": [{"filename": VERSION_FILE, "status": "modified", "patch": f"@@\n-#define {VERSION_MACRO} 1\n+#define {VERSION_MACRO} 2"}]}
             raise AssertionError(path)
 
         saved = globals()["api"], dict(os.environ)
@@ -863,8 +875,7 @@ def selftest():
         print("selftest FAIL: a failed HIL job on the release commit was covered by its parent")
         ok = False
     # B failed HIL and passed apply: still refused.
-    if walk(lambda want, hil: [{"name": want, "conclusion": "success"},
-                               {"name": hil, "conclusion": "failure"}]) != 1:
+    if walk(lambda want, hil: [{"name": want, "conclusion": "success"}, {"name": hil, "conclusion": "failure"}]) != 1:
         print("selftest FAIL: a failed HIL job passed beside a green apply job")
         ok = False
     # B has no HIL result (only a skipped job): the green parent covers it,
@@ -873,8 +884,7 @@ def selftest():
         print("selftest FAIL: a green parent did not cover a version-bump commit without a HIL result")
         ok = False
     # B passed both: accepted on the exact commit.
-    if walk(lambda want, hil: [{"name": want, "conclusion": "success"},
-                               {"name": hil, "conclusion": "success"}]) != 0:
+    if walk(lambda want, hil: [{"name": want, "conclusion": "success"}, {"name": hil, "conclusion": "success"}]) != 0:
         print("selftest FAIL: a green apply and HIL job on the release commit was refused")
         ok = False
 

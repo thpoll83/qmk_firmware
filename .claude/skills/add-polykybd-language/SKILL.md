@@ -53,6 +53,12 @@ Rule of thumb: **identical keymap → fold; different keymap → its own column.
   **Linux/Windows-canonical**. To check a locale cross-platform, diff against CLDR
   `keyboards/{windows,osx}/<loc>-t-k0-{windows,osx}.xml` (release-42; the `altR`
   keyMap and the bare-`opt` keyMap).
+  ⚠️ **A CLDR `-windows` file is not always the layout Windows installs.** `pl` is
+  Polish (214), KLID 00010415; Windows installs Polish (Programmers), 00000415, which
+  is also xkb `pl` and Apple Polish Pro. The audit of 2026-12 trusted CLDR and kept
+  pl-PL on 214 until the maintainer asked why the keycaps did not match. Check the
+  locale's default input profile (the host's native path uses KLID `f"{lcid:08x}"`)
+  before you take a CLDR file as the Windows truth.
 - Resolve named keysyms with `/usr/include/X11/keysymdef.h` (`Arabic_dad` →
   `/* U+0636 */`). `0x100xxxx` literals = `U+xxxx`. `Uxxxx` keysyms = `U+xxxx`.
   ⚠️ **Deprecated keysyms have NO `U+` comment — resolve by keysym *value*, not
@@ -211,14 +217,25 @@ If only cell *values* changed (not the language list/order), `keycode_helper.h`,
 
 ## 7. Region tables, flags, host, frozen table
 
-- **Region tabs** (`lang_layer.c` `REGION_LANGS`/`REGION_OFFSET`): regenerate with
-  `_gen_region_tables.py` (mirrors the host `lang_regions.py` country→continent
-  map; sort country-asc, enum-tie). Geographic outliers (Hawaiian→Oceania) need a
-  `LANG_REGION_OVERRIDE` entry.
+- **Region tabs** (`lang_layer.c` `REGION_LANGS`/`REGION_OFFSET`):
+  `python3 lang/scripts/_gen_region_tables.py --write` (mirrors the host
+  `lang_regions.py` country→continent map; sort country-asc, enum-tie; needs the
+  PolyKybdHost checkout beside this repo). Geographic outliers (Hawaiian→Oceania) need
+  a `LANG_REGION_OVERRIDE` entry. `dev/tools/tests/lang_layer_tables_test.py` fails
+  when a language is in no tab.
 - **Flags** (`fonts/flag_fonts.h`): `FONTCONVERT=/tmp/fontconvert_pinned
   PYTHON=/tmp/pkvenv/bin/python bash fonts/gen-lang-fonts.sh`. Existing flags stay
   byte-identical; new ones append. (`lang_label_font.h` shouldn't change — revert
-  if only its path comment did.)
+  if only its path comment did.) ⚠️ Run it for every new language, also one that
+  reuses a flag: it writes `lang_flag_glyph.h`, one entry per language, and the build
+  stops on a static assert when that is stale.
+- **A second layout of a language that is already built in** (pz-PL, Polish 214, next
+  to pl-PL): a tag has only language, script and country, with no field for a variant,
+  and tags must be unique (`lang_sets.check`). Give it a private 2-letter code and the
+  ISO 639-2/3 tag (`pz` → `pol-PL`; `PRIVATE_TAG_LANGS` and the frozen table). The
+  keycap label shows the tag (`pol-PL`). The host needs a `pz-pl=` line in all three
+  `forced_country_match_*.txt`, an `XKB_VARIANTS` entry, and on Windows a KLID in
+  `win_helper._KLID_OVERRIDE`, because the LCID gives the default layout.
 - **Host** `PolyKybdHost/polyhost/res/forced_country_match.txt`: add `xx=...`
   only when the country has no native xkb layout (e.g. `lu=ch`); most resolve via
   the country code or existing folds. `lang_regions.py` already maps every ISO
@@ -271,7 +288,8 @@ clamp-driven placement 1px vs the device. Mirror any render change in all three.
 
 Also bump the host fixture: `PolyKybdHost/tests/device/poly_kybd_mock_test.py`
 (`_ALL_FIRMWARE_LANGS` + count) — the new codes append after the last one, in
-GET_LANG_LIST packets of 15; run the host test suite.
+GET_LANG_LIST packets of 15 (a full packet means the next code opens a new
+`# packet N` group); run the host test suite.
 
 ## 10. Commit (per-repo branch rules)
 

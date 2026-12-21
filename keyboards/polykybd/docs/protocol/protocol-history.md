@@ -824,12 +824,13 @@ reading before you change either one.
   **v50** adds cmd `54`, the regional flag mask (`keys_com/regional_flags.c`,
   [`docs/lang/regional-flags.md`](../lang/regional-flags.md)). `data[2]` is 0 to read
   and 1 to set; a set carries the 64-bit mask in `data[3..10]`, little-endian, and every
-  reply has the mask in use there. Bit n shows the regional flag with bit n in
+  ACK has the mask in use there. Bit n shows the regional flag with bit n in
   `lang/regional_flags.yaml` on its languages' keys. Another op is NACKed. The master
   stores the mask in EEPROM bytes 173..180, valid when byte 182 is `0xE9` (`tail5_fmt`),
   and forwards the report to the slave on the keymap transaction; it sends it again
   after a failure and every 30 s, so a restarted slave catches up. The regional glyphs
-  are in flags bundle 9; with an older bundle every key shows its national flag.
+  are in flags bundle 9; with an older bundle every key shows its whole national flag
+  (no regional flags, no badges).
   - Compatibility: the mask is 0 on an upgraded board, which shows national flags until
     a v50 host sets it. fr-NC and zg-MA show the flags of France and Morocco while their
     bit is clear (before, the Kanak and Amazigh flags), and zh-TW shows the badge ㄅ.

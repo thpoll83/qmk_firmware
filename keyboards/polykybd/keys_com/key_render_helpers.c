@@ -303,16 +303,16 @@ static uint16_t lang_flag_glyph(poly_lang_t idx) {
                                                  : LANG_FLAG_GLYPH[idx];
 }
 
-// The script badge a language key draws, or NULL: only with a flags bundle that has
-// one glyph per country (the cut edge is measured on it) and only when every
-// codepoint of the letter is in a font (a missing one would draw '!').
+// The script badge a language key draws, or NULL: only with the flags bundle of the
+// regional flags (an older bundle keeps the whole national flag, as before) and only
+// when every codepoint of the letter is in a font (a missing one would draw '!').
 static const lang_badge_t* lang_key_badge(poly_lang_t idx) {
     if (user_lang_is_slot(idx)) {
         idx = user_lang_flag_lang(idx);
         if (idx == LANG_NONE) return NULL;
     }
     if (idx >= NUM_LANG ||
-        fontpack_bundle_version(LANG_FLAG_SLOT_flags) < LANG_FLAG_PER_COUNTRY_VERSION) {
+        fontpack_bundle_version(LANG_FLAG_SLOT_flags) < LANG_FLAG_REGIONAL_VERSION) {
         return NULL;
     }
     const lang_badge_t* b = regional_badge(idx);

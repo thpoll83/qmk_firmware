@@ -19,8 +19,8 @@ both. The source is [`lang/regional_flags.yaml`](../../lang/regional_flags.yaml)
    the YAML (fr-NC shows the flag of France, zg-MA the flag of Morocco).
 
 The regional glyphs are in the flags bundle from version 9 (`LANG_FLAG_REGIONAL_VERSION`
-in `keys_com/key_render_helpers.c`). With an older bundle every key shows its national
-flag.
+in `keys_com/key_render_helpers.c`). With an older bundle every key shows its whole
+national flag: no regional flags and no badges.
 
 ## Where the host shows a regional flag
 

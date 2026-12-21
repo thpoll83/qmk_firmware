@@ -100,8 +100,7 @@ entries are added:
   be-BY and ru-RU (Apple Russian; RussianWin matches), ar-* (Apple Arabic, 27–48 keys),
   fa-IR, hy-AM, ta-IN, bn-IN, ur-PK, am-ET, vi-VN.
 - macOS has no layout: tt-RU, ba-RU (the host falls back to Russian), wo-SN (French).
-- Linux differs: pl-PL (xkb `pl` is the programmers' layout; the column is Polish 214,
-  which only CLDR's Windows file has), ro-RO (xkb `ro` standard), uk-UA (ґ on `\`),
+- Linux differs: ro-RO (xkb `ro` standard), uk-UA (ґ on `\`),
   hr-HR (ž on `\`), sr-RS (ж on Z), lt-LT („ “ on 9 0).
 - macOS Option: the AltGr hints come from Windows and xkb. On macOS the Option layer
   types typographic symbols on almost every Latin layout (CLDR check, 2026-06: de 8 of 11 hint

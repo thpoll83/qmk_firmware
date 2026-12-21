@@ -3,7 +3,13 @@
 single source of truth (the layout order in lang/lut/key_lut/) + the host region map
 (PolyKybdHost/polyhost/services/lang_regions.py). Mirrors the host's stable
 grouping: region order = LANG_REGION_ORDER; within a region, sort by country
-code then enum (= GET_LANG_LIST) order. Prints the C block to stdout.
+code then enum (= GET_LANG_LIST) order.
+
+    _gen_region_tables.py            print the C block
+    _gen_region_tables.py --write    replace the block in keys_com/lang_layer.c
+    _gen_region_tables.py --check    exit 1 when lang_layer.c differs, write nothing
+
+Needs the PolyKybdHost checkout beside this repo, or POLYKYBD_HOST_DIR.
 """
 import sys, os
 from collections import defaultdict
@@ -13,6 +19,8 @@ import lang_table  # lang/lut/*.yaml, read like the old lang_lut.xlsx  # noqa: E
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # lang/
 # The PolyKybdHost checkout: POLYKYBD_HOST_DIR, else the directory next to this repo.
 HOST_DIR = os.environ.get("POLYKYBD_HOST_DIR") or os.path.join(HERE, "..", "..", "..", "..", "PolyKybdHost")
+# lang_regions imports polyhost.i18n, so the host root goes on the path as well.
+sys.path.insert(0, os.path.abspath(HOST_DIR))
 sys.path.insert(0, os.path.join(os.path.abspath(HOST_DIR), "polyhost", "services"))
 from lang_regions import LANG_REGION, LANG_REGION_ORDER, LANG_REGION_OVERRIDE, home_country
 
@@ -60,22 +68,43 @@ for region in LANG_REGION_ORDER:
     comments.append("\n".join(lines))
 
 # emit C
-print(f"static const uint8_t REGION_OFFSET[NUM_LANG_REGIONS + 1] = {{")
-print("    " + ", ".join(str(o) for o in offsets) + ",")
-print("};\n")
-print("static const uint8_t REGION_LANGS[NUM_LANG] = {")
-pos = 0
+out = [f"static const uint8_t REGION_OFFSET[NUM_LANG_REGIONS + 1] = {{",
+       "    " + ", ".join(str(o) for o in offsets) + ",",
+       "};",
+       "",
+       "static const uint8_t REGION_LANGS[NUM_LANG] = {"]
 for r, region in enumerate(LANG_REGION_ORDER):
-    print(comments[r])
+    out.append(comments[r])
     seg = order[offsets[r]:offsets[r + 1]]
     line = "    "
     for v in seg:
         tok = f"{v:>3}, "
         if len(line) + len(tok) > 84:
-            print(line.rstrip())
+            out.append(line.rstrip())
             line = "    "
         line += tok
-    print(line.rstrip())
-print("};")
-print(f"// total = {len(order)} (NUM_LANG)", file=sys.stderr)
-print(f"// offsets = {offsets}", file=sys.stderr)
+    out.append(line.rstrip())
+out.append("};")
+block = "\n".join(out) + "\n"
+
+LAYER_C = os.path.join(HERE, "..", "keys_com", "lang_layer.c")
+mode = sys.argv[1] if len(sys.argv) > 1 else ""
+if mode in ("--write", "--check"):
+    src = open(LAYER_C, encoding="utf-8").read()
+    a = src.index("static const uint8_t REGION_OFFSET[")
+    b = src.index("};", src.index("static const uint8_t REGION_LANGS[")) + 3
+    if mode == "--check":
+        if src[a:b] != block:
+            sys.exit("keys_com/lang_layer.c: the region tables are out of date; "
+                     "run lang/scripts/_gen_region_tables.py --write")
+        print("keys_com/lang_layer.c: region tables current")
+    else:
+        with open(LAYER_C, "w", encoding="utf-8") as fh:
+            fh.write(src[:a] + block + src[b:])
+        print(f"wrote keys_com/lang_layer.c ({len(order)} languages, offsets {offsets})")
+elif mode:
+    sys.exit(f"unknown option {mode!r}: use --write or --check")
+else:
+    sys.stdout.write(block)
+    print(f"// total = {len(order)} (NUM_LANG)", file=sys.stderr)
+    print(f"// offsets = {offsets}", file=sys.stderr)

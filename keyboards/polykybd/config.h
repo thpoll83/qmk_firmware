@@ -99,7 +99,7 @@ unsigned char poly_unicode_key_mac(void);
 //######################################
 #define FW_VERSION "1.23.7"
 // Each version's wire change: docs/protocol/protocol-history.md.
-#define PROTOCOL_VERSION 49
+#define PROTOCOL_VERSION 50
 #define POLY_ANIM_NONE  0
 #define POLY_ANIM_INTRO 1
 #define POLY_ANIM_IDLE  2

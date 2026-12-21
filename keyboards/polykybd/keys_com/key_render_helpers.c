@@ -24,6 +24,7 @@
 #include "features/hints/os_hints.h"        // os_hint_for_keycode()
 #include "lang/lang_lut.h"                  // translate_keycode(), LANG_*
 #include "keys_com/user_lang.h"             // user language slots: flags, lang_resolve()
+#include "keys_com/regional_flags.h"        // regional flags and script badges (cmd 54)
 
 // The resident label fonts, defined by the font headers that poly_keymap.c includes.
 extern const GFXfont NotoSans_Regular_Nano_10px7b;
@@ -278,6 +279,9 @@ enum {
 // language until the host re-flashes it; there the enum index is the glyph, except
 // ja-US, which borrows ja-JP's (FLAG_ALIAS in gen-lang-fonts.sh).
 #define LANG_FLAG_PER_COUNTRY_VERSION 6u
+// The first flags bundle with the regional flags of lang/regional_flags.yaml. With an
+// older bundle every language shows its national flag.
+#define LANG_FLAG_REGIONAL_VERSION 9u
 
 // A user slot shows the flag of the built-in it overrides, or of a built-in from its
 // country (user_lang.c); with neither, render_lang_flag_key draws an outline flag.
@@ -291,9 +295,60 @@ static uint16_t lang_flag_glyph(poly_lang_t idx) {
     if (idx >= NUM_LANG) {
         return 0;
     }
-    return fontpack_bundle_version(LANG_FLAG_SLOT_flags) >= LANG_FLAG_PER_COUNTRY_VERSION
-               ? LANG_FLAG_GLYPH[idx]
-               : (idx == LANG_JAUS ? (uint16_t)LANG_JAJP : idx);
+    const uint16_t version = fontpack_bundle_version(LANG_FLAG_SLOT_flags);
+    if (version < LANG_FLAG_PER_COUNTRY_VERSION) {
+        return idx == LANG_JAUS ? (uint16_t)LANG_JAJP : idx;
+    }
+    return version >= LANG_FLAG_REGIONAL_VERSION ? regional_flag_glyph(idx, LANG_FLAG_GLYPH[idx])
+                                                 : LANG_FLAG_GLYPH[idx];
+}
+
+// The script badge a language key draws, or NULL: only with the flags bundle of the
+// regional flags (an older bundle keeps the whole national flag, as before) and only
+// when every codepoint of the letter is in a font (a missing one would draw '!').
+static const lang_badge_t* lang_key_badge(poly_lang_t idx) {
+    if (user_lang_is_slot(idx)) {
+        idx = user_lang_flag_lang(idx);
+        if (idx == LANG_NONE) return NULL;
+    }
+    if (idx >= NUM_LANG ||
+        fontpack_bundle_version(LANG_FLAG_SLOT_flags) < LANG_FLAG_REGIONAL_VERSION) {
+        return NULL;
+    }
+    const lang_badge_t* b = regional_badge(idx);
+    if (b == NULL) return NULL;
+    for (uint8_t i = 0; i < LANG_BADGE_TEXT_MAX && b->text[i]; i++) {
+        if (kdisp_gfx_glyph(g_all_fonts, g_all_font_count, b->text[i]) == NULL) return NULL;
+    }
+    return b;
+}
+
+// Key-relative x of the badge letter's centre, with and without the cut flag.
+#define BADGE_CENTRE_X        43
+#define BADGE_CENTRE_X_NOFLAG 30
+
+// floor(v / 2), also for a negative v (C division truncates toward zero).
+static int8_t half_floor(int16_t v) {
+    return (int8_t)(v >= 0 ? v / 2 : -((1 - v) / 2));
+}
+
+// The cut flag's right edge, then the letter centred in the space up to the label.
+static void render_lang_badge(const lang_badge_t* b) {
+    if (b->flag_cols) {
+        const int8_t edge_x = (int8_t)(FLAG_LEFT_X + b->flag_cols);
+        // Clear the rest of the flag glyph (57 columns from FLAG_LEFT_X).
+        kdisp_clear_rect((int8_t)(edge_x + 1), 0, (int8_t)(FLAG_LEFT_X + 57 - edge_x - 1), SCREEN_HEIGHT);
+        // Glyph rows to screen rows: the 54-row glyph is centred on the 40-row keycap.
+        const int8_t top = (int8_t)(b->edge_top - (54 - SCREEN_HEIGHT) / 2);
+        const int8_t bot = (int8_t)(b->edge_bottom - (54 - SCREEN_HEIGHT) / 2);
+        kdisp_fill_rect(edge_x, top, 1, (int8_t)(bot - top + 1));
+    }
+    int8_t xmin, xmax, ymin, ymax;
+    kdisp_gfx_text_bbox(g_all_fonts, g_all_font_count, b->text, &xmin, &xmax, &ymin, &ymax);
+    const int8_t cx = b->flag_cols ? BADGE_CENTRE_X : BADGE_CENTRE_X_NOFLAG;
+    kdisp_write_gfx_text(g_all_fonts, g_all_font_count,
+                         (int8_t)(BUFFER_X + cx - half_floor(xmin + xmax)),
+                         (int8_t)(SCREEN_HEIGHT / 2 - half_floor(ymin + ymax)), b->text);
 }
 
 // A user slot with no matching country flag draws an outline flag with the same wave
@@ -347,9 +402,15 @@ void render_lang_flag_key(poly_lang_t idx, const uint32_t* label, poly_lang_t cu
         const int8_t fh  = (int8_t)pgm_read_byte(&g->height);
         const int8_t fyo = (int8_t)pgm_read_byte(&g->yOffset);
         const int8_t fxo = (int8_t)pgm_read_byte(&g->xOffset);
-        kdisp_write_gfx_char(flag_only, 1, (int8_t)(FLAG_LEFT_X - fxo),
-                             (int8_t)((SCREEN_HEIGHT - fh) / 2 - fyo),
-                             flag_cp, 1);   // flags: tight 1px courtyard
+        const lang_badge_t* badge = lang_key_badge(idx);
+        if (badge == NULL || badge->flag_cols) {
+            kdisp_write_gfx_char(flag_only, 1, (int8_t)(FLAG_LEFT_X - fxo),
+                                 (int8_t)((SCREEN_HEIGHT - fh) / 2 - fyo),
+                                 flag_cp, 1);   // flags: tight 1px courtyard
+        }
+        if (badge != NULL) {
+            render_lang_badge(badge);
+        }
         // Language code: vertical, up the right side; inverted bar when selected.
         kdisp_write_gfx_vtext(&NotoSans_Regular_Nano_10px7b, LABEL_COL_X, label,
                               lang_resolve(idx) == current_lang);

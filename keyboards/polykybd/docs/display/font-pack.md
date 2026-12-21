@@ -314,6 +314,10 @@ flashes all stale bundles, `flash <id>` force-flashes one).
     for it in the language menu. To preview a drawing, run
     `python fonts/custom_flags.py png <id> fonts/flag_fonts.h out.png 8` from
     `keyboards/polykybd`. It draws the flag again from the country flag in the header.
+  - Regional flags (`lang/regional_flags.yaml`, `fonts/regional_flags.py`) are drawn
+    the same way and come after the drawn flags of the language set the YAML names.
+    `fonts/gen_regional.py` writes `fonts/generated/lang_regional.h` and the `regional`
+    record of `lang_flags.json`. [`docs/lang/regional-flags.md`](../lang/regional-flags.md).
   - ⚠️ **The flag glyph order is append-only, per language set (`lang/lang_sets.json`).**
     Set N's new countries, then its new drawn flags, come after every glyph of the
     earlier sets. A newer flags bundle therefore keeps every glyph an older

@@ -61,6 +61,7 @@
 #include "features/anim/key_attention.h"   // cmd 47 (protocol v32)
 #include "features/anim/screen_fx.h"       // cmd 52 (protocol v42)
 #include "features/anim/host_tutorial.h"   // cmd 49 (protocol v35)
+#include "keys_com/regional_flags.h"        // cmd 54 (protocol v50)
 
 
 /*[[[cog
@@ -2736,6 +2737,29 @@ static void hid_cmd_53(uint8_t *data, uint8_t length, const poly_layer_t *local_
 // The command is part of a bulk overlay or mapping burst (see raw_hid_receive()).
 #define HID_CMD_OVERLAY_BURST 0x01u
 
+static void hid_cmd_54(uint8_t *data, uint8_t length, const poly_layer_t *local_layer, poly_sync_t *local_state) { //regional flags mask (protocol v50+)
+    (void)local_layer;
+    (void)local_state;
+    // data[2]: REGIONAL_OP_GET or REGIONAL_OP_SET; for SET data[3..10] the 64-bit mask,
+    // little-endian (bit n: the regional flag with bit n in lang/regional_flags.yaml).
+    // Reply data[3..10]: the mask now in use. Bits no flag uses are stored as sent.
+    const uint8_t op = data[HID_DATA_IDX];
+    uint64_t mask = 0;
+    for (uint8_t i = 0; i < 8u; i++) mask |= (uint64_t)data[HID_DATA_IDX + 1u + i] << (8u * i);
+    memset(data, 0, length);
+    if (op == REGIONAL_OP_SET) {
+        regional_flags_set(mask);
+    } else if (op != REGIONAL_OP_GET) {
+        hid_reply(data, REGIONAL_CMD, false);
+        raw_hid_send(data, length);
+        return;
+    }
+    hid_reply(data, REGIONAL_CMD, true);
+    mask = get_regional_mask();
+    for (uint8_t i = 0; i < 8u; i++) data[3u + i] = (uint8_t)(mask >> (8u * i));
+    raw_hid_send(data, length);
+}
+
 static const hid_cmd_t s_hid_cmds[] = {
     [6] = {hid_cmd_6, 0},
     [7] = {hid_cmd_7, 0},
@@ -2789,6 +2813,7 @@ static const hid_cmd_t s_hid_cmds[] = {
     [51] = {hid_cmd_51, 0},
     [52] = {hid_cmd_52, 0},
     [53] = {hid_cmd_53, 0},
+    [54] = {hid_cmd_54, 0},
 };
 
 void raw_hid_receive(uint8_t *data, uint8_t length) {

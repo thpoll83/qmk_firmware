@@ -327,6 +327,16 @@ static void post_init_load_settings(poly_eeconf_t* ee) {
         stamp_tail3_fmt();
     }
     note_turn_off(turn_off_unpack(ee->turn_off));
+    // The regional flag mask has its own marker too (state.h, tail5_fmt).
+    if (ee->tail5_fmt != TAIL5_FMT_OK) {
+        memset(ee->regional_mask, 0, sizeof(ee->regional_mask));
+        stamp_tail5_fmt();
+    }
+    uint64_t regional = 0;
+    for (uint8_t i = 0; i < sizeof(ee->regional_mask); i++) {
+        regional |= (uint64_t)ee->regional_mask[i] << (8u * i);
+    }
+    note_regional_mask(regional);
     emit_idle_config();   // the style is only known here — the banner tick re-emits it
     note_glyph_script(ee->glyph_script);
     note_glyph_size(ee->glyph_size);
@@ -661,6 +671,7 @@ void eeconfig_init_user(void) {
     ee.tail2_fmt      = TAIL2_FMT_OK;
     ee.turn_off       = turn_off_pack(POLY_DEFAULT_TURN_OFF);   // biased, like idle_timeout
     ee.tail3_fmt      = TAIL3_FMT_OK;
+    ee.tail5_fmt      = TAIL5_FMT_OK;   // regional_mask: zero, national flags only
     ee.keymap_mig     = KEYMAP_MIG_LANG_A000;  // the keymap was just written from the defaults
     memset(ee.latin_ex, 0, sizeof(ee.latin_ex));
     // A fresh EEPROM is born already widened: zeroed picks (every letter on its

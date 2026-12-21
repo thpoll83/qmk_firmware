@@ -18,9 +18,17 @@ void save_user_settings(void) {
     const poly_eeconf_t ee = { .lang = lang_to_byte(lang), .brightness = (uint8_t)(~get_user_brightness()),
                                .idle_style = get_idle_style(), .auto_brightness = pack_auto_brightness() };
     eeconfig_update_user_datablock(&ee, 0, offsetof(poly_eeconf_t, latin_ex));
-    // The 16-bit language (v49) in the spare tail bytes, then their marker: an
-    // interrupted write leaves the marker as it was, and the byte above still reads.
+    // The 16-bit language (v49) in the spare tail bytes. The marker is cleared before
+    // either byte changes and set after both: an interrupted write leaves no marker, so
+    // the byte form above is read instead of a mix of two languages.
     const uint8_t lo = (uint8_t)(lang & 0xFFu), hi = (uint8_t)(lang >> 8), lang_marker = TAIL4_FMT_LANG16;
+    uint8_t cur_lo = 0, cur_hi = 0;
+    eeconfig_read_user_datablock(&cur_lo, offsetof(poly_eeconf_t, lang16_lo), sizeof(cur_lo));
+    eeconfig_read_user_datablock(&cur_hi, offsetof(poly_eeconf_t, lang16_hi), sizeof(cur_hi));
+    if (cur_lo != lo || cur_hi != hi) {
+        const uint8_t no_marker = 0;
+        eeconfig_update_user_datablock(&no_marker, offsetof(poly_eeconf_t, tail4_fmt), sizeof(no_marker));
+    }
     eeconfig_update_user_datablock(&lo, offsetof(poly_eeconf_t, lang16_lo), sizeof(lo));
     eeconfig_update_user_datablock(&hi, offsetof(poly_eeconf_t, lang16_hi), sizeof(hi));
     eeconfig_update_user_datablock(&lang_marker, offsetof(poly_eeconf_t, tail4_fmt), sizeof(lang_marker));

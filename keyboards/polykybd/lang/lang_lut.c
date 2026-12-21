@@ -18769,14 +18769,14 @@ const uint32_t* translate_keycode(poly_lang_t used_lang, uint16_t keycode, bool 
     // A user slot can fill Shift or Caps and leave the base legend empty: only the
     // empty cells come from en-US. A built-in with an empty base takes the whole key
     // from en-US.
-    const uint8_t slot_lang = used_lang >= NUM_LANG ? used_lang : 0xFF;
+    const poly_lang_t slot_lang = used_lang >= NUM_LANG ? used_lang : LANG_NONE;
     if(lower_case==NULL) {
         lower_case = lang_plane[index][0]; //english as backup
         used_lang = 0;
     }
 
     if(caps_lock) {
-        const uint32_t* caps_case = slot_lang != 0xFF ? lang_cell(slot_lang, index, VAR_CAPS) : NULL;
+        const uint32_t* caps_case = slot_lang != LANG_NONE ? lang_cell(slot_lang, index, VAR_CAPS) : NULL;
         if(caps_case==NULL) caps_case = lang_cell(used_lang, index, VAR_CAPS);
         if(caps_case!=NULL) {
             if(!shift) {
@@ -18788,7 +18788,7 @@ const uint32_t* translate_keycode(poly_lang_t used_lang, uint16_t keycode, bool 
     }
 
     if(shift) {
-        const uint32_t* upper_case = slot_lang != 0xFF ? lang_cell(slot_lang, index, VAR_SHIFT) : NULL;
+        const uint32_t* upper_case = slot_lang != LANG_NONE ? lang_cell(slot_lang, index, VAR_SHIFT) : NULL;
         if(upper_case==NULL) upper_case = lang_cell(used_lang, index, VAR_SHIFT);
         if(upper_case!=NULL) {
             return upper_case;

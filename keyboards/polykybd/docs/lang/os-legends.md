@@ -106,8 +106,8 @@ below). Each block's comment names the xkb and Windows layouts. 205 keys in 54 l
   is removed from `key_lut`.
 
 Not covered: en-IE, bm-ML, bn-BD and ka-GE, where CLDR has no file for the default
-Windows layout or the default is unclear. Dead-key glyphs that differ only in form
-(˜ for ~, ˚ for °) are a separate change.
+Windows layout or the default is unclear. Which form a dead-key glyph takes
+(`~` not `˜`, `°` not `˚`) is the rule in [`dead-keys.md`](dead-keys.md).
 
 ## Audit of the other languages (2026-12)
 

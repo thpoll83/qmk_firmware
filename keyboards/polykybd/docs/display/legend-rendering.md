@@ -786,6 +786,7 @@ face these accents are 3 to 5 px tall.
 - ⚠️ The bitmaps depend on the FreeType version Pillow links. Another version can move a
   pixel, so `--check` is not run in CI. Regenerate with the same environment, and look at
   `--sheet` output before committing a change.
+- The rule for which accent form a dead key shows: [`../lang/dead-keys.md`](../lang/dead-keys.md).
 - Which cells use them: `lang/scripts/dead_key_cells.py` (base and Caps cells of keys
   that are dead keys in xkb). Shift and AltGr cells keep the 27 px accents, because they
   are also small previews.

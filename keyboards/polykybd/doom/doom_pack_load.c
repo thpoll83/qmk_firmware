@@ -1,12 +1,11 @@
 // Copyright 2026 thpoll83
 // SPDX-License-Identifier: GPL-2.0-or-later
 //
-// DoomPack loader — the firmware half of the executable-pack split
-// (docs/design/doom-pack.md; compiled only under POLYKYBD_DOOM_PACK). Validates
-// the PlyX pack flashed at FW_DOOMPACK_SLOT_OFF and dispatches every
-// doom_shim_* call through its export table. Refusal is always safe: the
-// stub table below answers every call with a no-op, and doom_mode.c then
-// runs the fire demo exactly like a missing WHX.
+// DoomPack loader, the firmware half of the executable-pack split
+// (docs/design/doom-pack.md; only under POLYKYBD_DOOM_PACK). Validates the PlyX
+// pack at FW_DOOMPACK_SLOT_OFF and dispatches every doom_shim_* call through its
+// export table. Refusal is always safe: the stub table answers every call with a
+// no-op, and doom_mode.c refuses the session.
 #include QMK_KEYBOARD_H
 
 #include "doom_mode.h"
@@ -21,10 +20,10 @@
 
 #include <string.h>
 
-// FW-9: a 64-byte Ed25519 signature over (header || image) — the header too, or
-// a signed image could be re-targeted by editing entry_off/ram_base around it —
-// trails the image at slot + DOOM_PACK_HDR_SIZE + image_size. Emitted by
-// dev/tools/sign_doompack.py; release.yml signs the .plyx beside the .bin.
+// FW-9: a 64-byte Ed25519 signature over (header || image) trails the image at
+// slot + DOOM_PACK_HDR_SIZE + image_size. The header is signed too, or entry_off/
+// ram_base could be re-targeted. Emitted by dev/tools/sign_doompack.py; release.yml
+// signs the .plyx beside the .bin.
 #define DOOM_PACK_SIG_SIZE 64u
 
 // ── Stub table: every call safe before a pack is loaded ─────────────────────
@@ -48,8 +47,8 @@ static bool stub_menu_key_tile(uint8_t vr, uint8_t vc, uint8_t *t, const uint8_t
 }
 static bool stub_face_oled(uint8_t *b, const uint8_t *l) { (void)b; (void)l; return false; }
 static void stub_engine_main(void) {
-    // Never launched (doom_engine_start refuses without a loaded pack) —
-    // spin defensively rather than return into a dead core1 stack.
+    // Never launched (doom_engine_start refuses without a pack); spin rather than
+    // return into a dead core1 stack.
     for (;;) {
         __asm volatile("wfe");
     }
@@ -90,10 +89,9 @@ static const doom_pack_api_t s_stub_api = {
 };
 
 // ── Firmware services handed to the pack ────────────────────────────────────
-// putchar_ is lib/printf's output funnel (quantum/logging/print.c) — the
-// pack's core0 prints land in the same HID console as everything else. The
-// pack's core1 never calls this (its printf goes to the pack-internal relay
-// ring, drained by drain_core1_log on core0).
+// putchar_ is lib/printf's output funnel: the pack's core0 prints go to the same HID
+// console. The pack's core1 never calls this (its printf uses the relay ring,
+// drained by drain_core1_log on core0).
 extern void putchar_(char c);
 
 static void fw_console_putc(char c) {
@@ -131,13 +129,9 @@ void doom_pack_unload(void) {
 }
 
 // ── FW-9 unsigned-pack prompt ───────────────────────────────────────────────
-// A state machine, never a wait. doom_pack_load() runs on the loop that scans the
-// matrix, so blocking for the answer would guarantee the keypress is never seen —
-// the same trap FW_UP_COMMIT avoids by answering '?' until resolved.
-//
-// The window matches FW-2's (FW_CONFIRM_WINDOW_MS): long enough to read the
-// keycaps and decide, short enough that an unattended board falls back to
-// refusing. RAM-only and re-armed per attempt.
+// A state machine, never a wait: doom_pack_load() runs on the matrix-scan loop, so
+// blocking would mean the keypress is never seen (as FW_UP_COMMIT answers '?').
+// The window matches FW-2's (FW_CONFIRM_WINDOW_MS). RAM-only, re-armed per attempt.
 enum { PACK_CONFIRM_IDLE = 0, PACK_CONFIRM_PENDING, PACK_CONFIRM_ACCEPTED };
 
 static uint8_t          s_pack_confirm    = PACK_CONFIRM_IDLE;
@@ -146,28 +140,19 @@ static uint32_t         s_pack_confirm_crc = 0;   // which pack the dialog is ab
 static doom_pack_auth_t s_auth             = {0}; // what was accepted this boot
 
 // ── The refusal is STICKY until an input changes ────────────────────────────
-// ⚠️ doom_slave_tick() calls this every housekeeping pass while doom_ctl is set,
-// and before FW-9 could prompt, that loop was unreachable with an unsigned pack:
-// the master refused, so doom_ctl was never set and the slave never tried. Now
-// the master CAN enter, so a slave that refuses re-derives the same answer every
-// pass — a 210 KB CRC walk each time, and the memset of the whole pool before it.
-//
-// On hardware that presented as "the slave rebooted while the master was already
-// running DOOM": ~8 s of split-link failures (transport_fail 9 -> 35), including
-// the syncs carrying the very authorisation that would have ended the loop, so it
-// sustained itself until one got through. Same pack + same authorisation = same
-// verdict, so derive it once and latch it.
+// ⚠️ doom_slave_tick() calls this every housekeeping pass while doom_ctl is set, so a
+// refusing slave re-derived the same answer every pass: a 210 KB CRC walk plus a
+// memset of the whole pool. On hardware that caused ~8 s of split-link failures,
+// which also blocked the sync carrying the authorisation. Same pack + same
+// authorisation = same verdict, so derive it once and latch it.
 static bool                 s_refused_valid = false;
 static uint32_t             s_refused_crc   = 0;
 static uint32_t             s_refused_auth  = 0;
 static enum doom_pack_entry s_refused_entry = DOOM_PACK_ENTRY_INTERACTIVE;
 
-// ⚠️ The key must carry EVERY input doom_pack_gate() reads, and `entry` is one of
-// them — an unsigned pack is REFUSED automatically and PROMPTED interactively.
-// Leaving it out latched the screensaver's refusal under the deliberate entry's
-// key, so on a board whose idle style is the DOOM attract demo the very first
-// idle timeout silently disarmed the prompt for the rest of the boot: pressing
-// KC_IDDQD returned here and never reached the gate. Caught in review of #298.
+// ⚠️ The key must carry EVERY input doom_pack_gate() reads, including `entry`: an
+// unsigned pack is REFUSED automatically and PROMPTED interactively. Without it the
+// screensaver's refusal disarmed the KC_IDDQD prompt for the rest of the boot (#298).
 static void pack_refusal_latch(uint32_t image_crc, uint32_t auth_crc, enum doom_pack_entry entry) {
     s_refused_valid = true;
     s_refused_crc   = image_crc;
@@ -184,11 +169,10 @@ static void pack_refusal_clear(void) {
     s_refused_valid = false;
 }
 
-// ⚠️ The latch is keyed on the pack's declared image_crc, and the SIGNATURE
-// TRAILER sits outside it — so re-flashing the same image with a signature
-// attached leaves the key identical and a cached refusal would outlive the thing
-// it was about. Anything that rewrites the slot therefore drops the latch, and the
-// staging finalize calls this on both halves. Also caught in review of #298.
+// ⚠️ The latch key is the declared image_crc, which excludes the SIGNATURE TRAILER,
+// so signing the same image keeps the key and a cached refusal would outlive its
+// cause. Anything that rewrites the slot drops the latch; the staging finalize
+// calls this on both halves (#298).
 void doom_pack_slot_rewritten(void) {
     pack_refusal_clear();
 }
@@ -207,8 +191,7 @@ bool doom_pack_confirm_pending(void) {
 void doom_pack_confirm_answer(bool accept) {
     if (s_pack_confirm != PACK_CONFIRM_PENDING) return;  // first answer wins; ignore stray keys
     if (accept) {
-        // Bind the authorisation to the pack it was given for, so re-flashing a
-        // different unsigned pack asks again (doom_pack_gate.h).
+        // Bind the authorisation to this pack, so a different unsigned pack asks again.
         s_auth.valid     = true;
         s_auth.image_crc = s_pack_confirm_crc;
         s_pack_confirm   = PACK_CONFIRM_ACCEPTED;
@@ -220,8 +203,7 @@ void doom_pack_confirm_answer(bool accept) {
 }
 
 void doom_pack_confirm_tick(void) {
-    // timer_elapsed32() is modular, so this stays correct across the 49.7-day
-    // wrap — the trap that once disabled idle for a 25-day window.
+    // timer_elapsed32() is modular, so this is correct across the 49.7-day wrap.
     if (s_pack_confirm == PACK_CONFIRM_PENDING &&
         timer_elapsed32(s_pack_confirm_at) >= FW_CONFIRM_WINDOW_MS) {
         s_pack_confirm = PACK_CONFIRM_IDLE;
@@ -229,9 +211,8 @@ void doom_pack_confirm_tick(void) {
     }
 }
 
-// 0 means "nothing accepted this boot". A pack whose image_crc is genuinely 0
-// therefore reads as unaccepted on the slave and is refused — fail-closed, which
-// is the only direction this may fail in.
+// 0 means "nothing accepted this boot". A pack whose image_crc is 0 therefore reads
+// as unaccepted on the slave and is refused (fail-closed).
 uint32_t doom_pack_auth_crc(void) {
     return s_auth.valid ? s_auth.image_crc : 0u;
 }
@@ -243,10 +224,9 @@ bool doom_pack_confirm_take_accepted(void) {
 }
 
 // Validate the flashed pack against THIS build's pool and call its init.
-// `pool`/`pool_size` are the live borrowed pool — the pack must have been
-// linked against exactly this address range (docs/design/doom-pack.md §4). Every
-// refusal prints its reason once per attempt; the caller falls back to the
-// fire demo.
+// `pool`/`pool_size` are the live borrowed pool; the pack must be linked for exactly
+// this range (docs/design/doom-pack.md §4). Each refusal prints its reason once per
+// attempt; the caller then refuses the session.
 bool doom_pack_load(uint8_t *pool, uint32_t pool_size, enum doom_pack_entry entry) {
     doom_pack_unload();
 
@@ -266,11 +246,9 @@ bool doom_pack_load(uint8_t *pool, uint32_t pool_size, enum doom_pack_entry entr
         printf("doom: pack size %lu overflows the slot — refuse\n", (unsigned long)hdr->image_size);
         return false;
     }
-    // Everything above is a constant-time header test. From here on the work is
-    // proportional to the image (a ~210 KB CRC walk, and the signature check
-    // behind it), so this is where a repeated call has to stop. The auth byte is
-    // part of the key because it is the one input that can change underneath an
-    // otherwise identical retry.
+    // The header tests above are constant-time; from here the work scales with the
+    // image (CRC walk, signature), so a repeated call stops here. The auth byte is in
+    // the key because it can change under an otherwise identical retry.
     const uint32_t auth_crc = is_usb_host_side() ? doom_pack_auth_crc()
                                                 : get_local_state()->doom_pack_auth_crc;
     if (pack_refusal_still_stands(hdr->image_crc, auth_crc, entry)) {
@@ -278,8 +256,7 @@ bool doom_pack_load(uint8_t *pool, uint32_t pool_size, enum doom_pack_entry entr
     }
     if (hdr->ram_base != (uint32_t)(uintptr_t)pool || hdr->ram_size > pool_size ||
         hdr->arena_off >= hdr->ram_size) {
-        // The pack was linked for a different firmware build (the pool
-        // moved). Coupled-but-verified by design — re-flash a matching pack.
+        // Linked for a different firmware build (the pool moved): flash a matching pack.
         printf("doom: pack RAM %08lx+%lu != pool %p+%lu — stale pack, refuse\n",
                (unsigned long)hdr->ram_base, (unsigned long)hdr->ram_size,
                (void *)pool, (unsigned long)pool_size);
@@ -296,53 +273,38 @@ bool doom_pack_load(uint8_t *pool, uint32_t pool_size, enum doom_pack_entry entr
     }
 
 #ifdef FW_REQUIRE_SIGNATURE
-    // FW-9: authenticate before branching into the image. The CRC above is an
-    // integrity check anyone crafting a pack satisfies; this is the authorship
-    // check, over header + image so no signed field can be re-targeted.
-    //
-    // What happens when it does NOT check out is doom_pack_gate()'s call, and it
-    // is a table rather than an `if` — see doom_pack_gate.h. In short: a valid
-    // pack loads; a TAMPERED one is refused on every path, because offering a
-    // keypress there hands an attacker the one thing the physical gate exists to
-    // withhold; an UNSIGNED one (a developer build) may raise the same on-keycap
-    // A/ACCEPT — R/REJECT dialog the firmware image has had since FW-2, but only
-    // on a deliberate entry, since the idle path has nobody to answer it.
+    // FW-9: authenticate before branching into the image. The CRC is integrity only;
+    // this is the authorship check, over header + image. The outcome is
+    // doom_pack_gate()'s table (doom_pack_gate.h): valid loads; TAMPERED is refused on
+    // every path; UNSIGNED (a developer build) may raise the A/ACCEPT - R/REJECT
+    // dialog, only on a deliberate entry.
     if (hdr->image_size > FW_DOOMPACK_SLOT_SIZE - sizeof(*hdr) - DOOM_PACK_SIG_SIZE) {
         printf("doom: pack leaves no room for its signature — refuse\n");
         return false;
     }
     const uint8_t *sig = slot + sizeof(*hdr) + hdr->image_size;
-    // ⚠️ The cheap question first. A blank trailer cannot verify, so paying a
-    // SHA-512 over ~210 KB to learn that is waste — and on the SLAVE it is waste
-    // taken out of the window in which it must answer split transactions. The
-    // 64-byte scan settles the unsigned case, which is precisely the case this
-    // prompt exists for. Only a trailer that was actually written gets the crypto.
+    // ⚠️ The cheap question first: a blank trailer cannot verify, so the 64-byte scan
+    // settles the unsigned case before a SHA-512 over ~210 KB (on the slave, that
+    // time is taken from the split-transaction window). Only a written trailer gets
+    // the crypto.
     enum doom_pack_sig sig_state = DOOM_PACK_SIG_BLANK;
     if (!doom_pack_trailer_is_blank(sig, DOOM_PACK_SIG_SIZE)) {
-        // FW-9: the pack is executable code, so it gets the same Ed25519 gate as
-        // the firmware image — verified HERE, at load time, not at flash COMMIT
-        // (flash can be rewritten after a COMMIT succeeds, so a "was validated
-        // once" flag is not a control). fw_sig_verify() also refuses the
-        // placeholder key, which would otherwise make a pack forgeable.
+        // Same Ed25519 gate as the firmware image, verified at LOAD time, not at
+        // COMMIT (flash can be rewritten after it). fw_sig_verify() also refuses the
+        // placeholder key.
         sig_state = fw_sig_verify(sig, slot, sizeof(*hdr) + hdr->image_size)
                         ? DOOM_PACK_SIG_VALID
                         : DOOM_PACK_SIG_INVALID;
     }
 
-    // The answer is given on the MASTER's keycaps; the slave hears it over the
-    // split link (poly_sync_t.doom_pack_auth) because its own RAM never saw the
-    // keypress. state.h carries why delegating that verdict is sound — and note
-    // the gate still judges an INVALID signature locally on both halves, so this
-    // widens nothing but the "unsigned developer build" case.
+    // The answer is given on the MASTER's keycaps; the slave hears it over the split
+    // link (poly_sync_t.doom_pack_auth). Reasoning in state.h. An INVALID signature is
+    // still judged locally on both halves; this only covers the unsigned case.
     doom_pack_auth_t auth = s_auth;
     if (!is_usb_host_side()) {
-        // ⚠️ The master's answer names the pack it was given for, and this half
-        // honours it only for the pack IT holds. The two slots are written by one
-        // host command, but that write can land here and fail there (or the
-        // reverse) with nothing downstream reporting it — and a bare "something
-        // was accepted" then ran whatever this half happened to hold. A mismatch
-        // falls through to the gate as "not authorised", which on the slave's
-        // automatic entry means refuse.
+        // ⚠️ The master's answer names its pack; this half honours it only for the
+        // pack IT holds. One host command writes both slots, but it can fail on one
+        // half unreported. A mismatch is "not authorised": refused on the slave.
         const uint32_t accepted = get_local_state()->doom_pack_auth_crc;
         auth.valid     = (accepted != 0u && accepted == hdr->image_crc);
         auth.image_crc = hdr->image_crc;
@@ -351,19 +313,14 @@ bool doom_pack_load(uint8_t *pool, uint32_t pool_size, enum doom_pack_entry entr
     switch (doom_pack_gate(sig_state, entry, &auth, hdr->image_crc)) {
         case DOOM_PACK_LOAD:
             if (sig_state != DOOM_PACK_SIG_VALID) {
-                // Say it every session, not just at the prompt. An authorised
-                // unsigned pack is a developer state, and a log that only
-                // mentions it once is how it gets forgotten on a board that is
-                // later handed to somebody else.
+                // Log it every session: an authorised unsigned pack is a developer
+                // state that must not be forgotten on a board handed to someone else.
                 printf("doom: unsigned pack ACCEPTED on the keyboard this boot — running it\n");
             }
             break;
         case DOOM_PACK_PROMPT:
-            // Refuse THIS attempt and raise the dialog. The answer cannot be
-            // waited for here: this runs on the loop that scans the matrix, so a
-            // busy-wait guarantees the keypress is never seen — the same reason
-            // FW_UP_COMMIT answers '?' instead of blocking. doom_mode.c re-enters
-            // once the answer lands.
+            // Refuse THIS attempt and raise the dialog; the answer cannot be waited
+            // for on the matrix-scan loop. doom_mode.c re-enters once it arrives.
             printf("doom: pack is unsigned — asking on the keycaps (A = accept, R = reject)\n");
             doom_pack_confirm_arm(hdr->image_crc);
             pack_refusal_latch(hdr->image_crc, auth_crc, entry);
@@ -379,10 +336,9 @@ bool doom_pack_load(uint8_t *pool, uint32_t pool_size, enum doom_pack_entry entr
     (void)entry;
 #endif
 
-    // Entry: image offset -> XIP address, Thumb bit set. init runs the pack
-    // crt0 (.data copy + .bss zero inside the pool — virgin engine statics
-    // AND .data every session, which the monolith's doom_shim_set_role reset
-    // list only approximates) and returns the export table.
+    // Entry: image offset -> XIP address, Thumb bit set. init runs the pack crt0
+    // (.data copy + .bss zero in the pool, so every session gets fresh statics) and
+    // returns the export table.
     doom_pack_init_fn init =
         (doom_pack_init_fn)(uintptr_t)((uint32_t)(uintptr_t)(slot + sizeof(*hdr)) + hdr->entry_off + 1u);
     const doom_pack_api_t *api = init(&s_fw_api);

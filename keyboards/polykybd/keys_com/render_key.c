@@ -1,17 +1,13 @@
 // Copyright 2026 thpoll83
 // SPDX-License-Identifier: GPL-2.0-or-later
 //
-// The keycap renderers, split out of poly_keymap.c: render_key(), the menu,
-// macro-picker, macro, MRU and region-tab keys, and their private helpers.
-//
-// ⚠️ render_key() and to_static_text() are still a PAIR: render_key() runs only when
-// to_static_text() returns NULL. to_static_text() stays in poly_keymap.c because
-// PolyKybdHost parses it from that file (tools/lang_demo.py parse_to_static_text_map).
-// Helpers and tables still shared with poly_keymap.c are in poly_keymap_internal.h.
-//
-// ⚠️ The font headers DEFINE their GFXfont data, so they are included only in
-// poly_keymap.c; this file reaches the fonts it draws with through extern
-// declarations.
+// The keycap renderers: render_key(), the menu, macro-picker, macro, MRU and
+// region-tab keys, and their helpers.
+// ⚠️ render_key() runs only when to_static_text() returns NULL. to_static_text() stays
+// in poly_keymap.c because PolyKybdHost parses it there (tools/lang_demo.py
+// parse_to_static_text_map). Shared helpers: poly_keymap_internal.h.
+// ⚠️ The font headers define their data, so they are included only in poly_keymap.c;
+// this file uses extern declarations.
 #include QMK_KEYBOARD_H
 
 #include "poly_keymap.h"   // our own exports — declarations checked against the definitions below
@@ -27,22 +23,19 @@
 
 extern const GFXfont NotoSans_Regular_Nano_10px7b;
 
-// C64 keycap script, LETTER keys only: the letter at 22 px on top and the key's two
-// PETSCII graphics (14x14 framed cells) side by side below it, the way a real C64 key
-// prints them on its front: Commodore+key on the left, Shift+key on the right. They
-// are drawn, never typed. Each glyph comes from its own block in the fantasy bundle
-// (fonts.yaml _C64KeyLtr_ / _C64Petscii_): letters a..z at LETTER_BASE, then the
-// Commodore graphics a..z and the Shift graphics a..z at PETSCII_BASE.
+// C64 keycap script, letter keys only: the letter at 22 px on top, the key's two
+// PETSCII graphics (14x14 framed cells) below, Commodore+key left and Shift+key right,
+// drawn only. Glyph blocks in the fantasy bundle (fonts.yaml _C64KeyLtr_ /
+// _C64Petscii_): letters a..z at LETTER_BASE; Commodore a..z then Shift a..z at
+// PETSCII_BASE.
 #define C64KEYS_LETTER_BASE  0xEAC0u
 #define C64KEYS_PETSCII_BASE 0xEB00u
 #define C64KEYS_LETTER_TOP   1    // 22 px capitals: y 1..22
 #define C64KEYS_CELL_TOP     25   // 14 px cells: y 25..38, 2 px under the letter
 #define C64KEYS_CELL_LEFT_CX  (SCREEN_WIDTH / 2 - 12)
 #define C64KEYS_CELL_RIGHT_CX (SCREEN_WIDTH / 2 + 12)
-// GLYPH_PLACE_TOP_LEFT: the same three glyphs packed against the left edge. The two
-// 14 px cells sit at x 1..14 and 17..30 (centres 8 and 24, 2 px apart), and the letter
-// is centred over them, so the whole key uses x 1..30 and leaves the right half free
-// for an overlay icon.
+// GLYPH_PLACE_TOP_LEFT: the same glyphs packed left (cells at x 1..14 and 17..30), so
+// the right half is free for an overlay icon.
 #define C64KEYS_TL_CELL_LEFT_CX   8
 #define C64KEYS_TL_CELL_RIGHT_CX  24
 #define C64KEYS_TL_LETTER_CX      16
@@ -50,44 +43,26 @@ extern const GFXfont NotoSans_Regular_Nano_10px7b;
 // The AltGr hint is drawn half-scale unless its ink is this tall or shorter. See
 // the comment at the use site for why 7 is a measured gap and not a taste call.
 #define ALTGR_HALF_MIN_INK_H 7
-// Longest AltGr cell the halving scratch can hold. The longest in the LUT today is
-// 9 codepoints (ps-AF KC_Z, five cursor nudges then the glyph); a longer one simply
-// stays full size rather than being truncated.
+// Longest AltGr cell the halving scratch holds (longest in the LUT: 9 codepoints); a
+// longer one stays full size.
 #define ALTGR_HALF_MAX_LEN   12
 
-// The MACRO caption band has two faces, largest first. _Nano_ 10px was the only one
-// and is far smaller than the band can carry: "Macro 0" measures 40 px in a 72 px
-// panel, and the caption is what a reader is meant to read. _Small_ 15px draws the
-// same string at 57 px and still leaves 30 rows for the mark, which every stock
-// numeral (4..19 px ink) clears with room to spare.
-//
-// ⚠️ A label too wide for _Small_ drops to _Nano_ with its TEXT INTACT rather than
-// being truncated at the bigger face -- losing characters is worse than losing size,
-// and the truncation loop below is the floor face's last resort, not the ladder's.
-//
-// ⚠️ extern, not #include: NotoSans_Medium_Base_8pt.h DEFINES the font (non-static),
-// and each variant's status_oled.c already includes it. A second include here is a
-// multiple-definition LINK error that compiles cleanly -- the pattern oled_helper.c
-// uses for the same font, and the trap util_font.h/nano_font.h documented first.
+// The macro caption band has two faces, largest first: _Small_ 15px, then _Nano_ 10px.
+// ⚠️ A label too wide for _Small_ drops to _Nano_ with its text intact; truncation is
+// the last resort of the smallest face.
+// ⚠️ extern, not #include: the font header defines the data, and a second include is
+// a multiple-definition link error.
 extern const GFXfont NotoSans_Regular_Small_15px7b;
 
-// Language region tab — the continent name centred in the keycap (continent
-// silhouettes will replace the text later). The active-tab frame / inactive
-// bottom bar is drawn separately by lang_draw_tab_indicator/bottom.
-//
-// In the _Small_ 15px face, the macro caption's ladder: the 10px _Nano_ face read as
-// "really small" (hardware). Measured from the glyph tables, the widest label ("Mid
-// East") is 60 px against the 66 px between the active frame's 3-px rails; _Mid_ 19px
-// would be 77 px and overflow on four of the six. A future label too wide for _Small_
-// drops to _Nano_ with its text intact rather than being clipped.
+// Language region tab: the continent name centred in the keycap. The active-tab frame
+// and inactive bottom bar are drawn by lang_draw_tab_indicator/bottom.
+// _Small_ 15px: the widest label ("Mid East", 60 px) fits the 66 px between the
+// frame's rails; a wider one drops to _Nano_.
 #define LANG_TAB_MAX_W  (SCREEN_WIDTH - 8)   // inside the rails, 1 px air each side
 
-// Slide a hint's origin so its measured ink lands on the panel. The main legend
-// gets this inside legend_plan_main(); the Shift preview and the AltGr hint call it
-// here, so all three elements share ONE definition of the panel edge.
-//
-// `keep_top`: the cell carries HINT_TOP (cell_keeps_top), so a legend taller than the
-// panel keeps its top instead of its bottom.
+// Slide a hint's origin so its measured ink is on the panel; the main legend gets the
+// same in legend_plan_main(), so all three elements share one panel-edge definition.
+// `keep_top`: the cell has HINT_TOP (cell_keeps_top), so a too-tall legend keeps its top.
 static inline void clamp_legend(int8_t* x, int8_t* y,
                                 int8_t xmin, int8_t xmax, int8_t ymin, int8_t ymax,
                                 bool keep_top) {
@@ -98,18 +73,10 @@ static inline void clamp_legend(int8_t* x, int8_t* y,
 static void render_macro_key(uint8_t id);   // defined below, used from render_key()
 
 // Draws `mark` centred in the `free_rows` a caption left above it, and reports
-// whether it landed.
-//
-// ⚠️ An ICON that overflows at its native size is HALVED rather than dropped, and
-// that is the whole point of this function existing. A pack emoji is rendered at
-// 40 px while a captioned keycap leaves about 29 rows, so the earlier
-// native-size-or-nothing rule drew NOTHING for most icons a user could pick --
-// measured over the picker's own set, four in five (field, 2026-08-27: "after
-// selecting the icon I cannot see it ... also not on the keyboard"). The failure
-// was silent on both ends because the host preview mirrors this placement.
-//
-// The 2x2-OR downsample keeps thin strokes that plain decimation loses, and half of
-// even the tallest pack glyph is ~20 px, which fits any single-line caption.
+// whether it was drawn.
+// ⚠️ An icon that overflows at native size is halved (2x2-OR), not dropped: a 40 px
+// pack emoji does not fit the ~29 rows a caption leaves, and the host preview mirrors
+// this placement.
 static bool draw_macro_mark(const GFXfont* const* fonts, uint8_t count,
                             const uint32_t* mark, int8_t free_rows,
                             const GFXglyph* glyph, uint32_t cp) {
@@ -123,10 +90,8 @@ static bool draw_macro_mark(const GFXfont* const* fonts, uint8_t count,
         return true;
     }
     if (glyph == NULL) return false;   // text marks (the index) are never rescaled
-    // ⚠️ kdisp_draw_glyph_half_at takes the literal TOP-LEFT of the ink -- no baseline
-    // align, no xOffset -- so the position comes from the glyph's own halved extents
-    // and NOT from the bbox above. Halve rounding UP, or an odd-width glyph loses its
-    // last column.
+    // ⚠️ kdisp_draw_glyph_half_at takes the ink's literal top-left, so position from the
+    // halved glyph extents. Round up, or an odd-width glyph loses its last column.
     const int8_t hw = (int8_t)((pgm_read_byte(&glyph->width) + 1) / 2);
     const int8_t hh = (int8_t)((pgm_read_byte(&glyph->height) + 1) / 2);
     if (hh >= free_rows) return false;
@@ -137,25 +102,14 @@ static bool draw_macro_mark(const GFXfont* const* fonts, uint8_t count,
 }
 
 
-// True if `s` is a single bare combining mark (ignoring positioning control codes) —
-// e.g. the Devanagari/Bengali nukta used as an AltGr "+nukta" hint. Drawn on its own
-// such a mark is invisible, so the AltGr-held view composes it onto the base glyph.
-// A cell that STARTS with \x10 (HINT_SMALL) is a preview: the tuner's per-cell ½
-// box shrinks a Shift or AltGr hint that does not fit at full size, and the 2px
-// nudges right after it place that small hint. When the modifier is held, the same
-// cell is the legend, and it must draw full size at the legend position. So the
-// held view skips the \x10 and the nudges that follow it. A \x10 later in a cell,
-// and a ½ on the base cell, are drawn as they are.
-//
-// A cell that STARTS with \x19 (HINT_HELD) is held-only: the resting keycap draws no
-// preview for it (cell_is_held_only), and the held view drops the \x19 here. It is
-// for a Shift or AltGr legend that looks the same as the base glyph at preview size,
-// e.g. the dz-BT subjoined consonants: the preview would repeat the base letter, but
-// with Shift held the keycap must show what Shift types. \x19 can be followed by
-// a \x10 prefix and its nudges, so it is removed first.
-//
-// A cell can also start with \x1A (HINT_TOP), alone or right after \x19: an
-// over-size legend keeps its top (cell_keeps_top). It is removed here too.
+// True if `s` is a single bare combining mark (ignoring positioning codes), e.g. a
+// nukta AltGr hint; the held view composes it onto the base glyph.
+// Held-view prefixes, removed here so the cell draws full size at the legend position:
+//   \x10 (HINT_SMALL) at the start, with the nudges after it: a shrunk preview.
+//   \x19 (HINT_HELD): held-only, no resting preview (cell_is_held_only); may be
+//        followed by a \x10 prefix, so it is removed first.
+//   \x1A (HINT_TOP), alone or after \x19: an over-size legend keeps its top.
+// A \x10 later in a cell, and a ½ on the base cell, are drawn as they are.
 static const uint32_t* skip_preview_prefix(const uint32_t* s) {
     if (s != NULL && s[0] == U'\x19') ++s;
     if (s != NULL && s[0] == U'\x1A') ++s;
@@ -165,12 +119,10 @@ static const uint32_t* skip_preview_prefix(const uint32_t* s) {
     return s;
 }
 
-// A stacked AltGr cell (the keycap tuner's "stacked"): the AltGr glyph, \x18 back to
-// the legend origin, nudges up, then the Shift+AltGr glyph above it. The held view
-// draws the legend full size, where two rows do not fit, so it drops the \x18 and
-// the nudges right after it: the two characters stand side by side. The copy goes
-// to `buf` (n code points with the terminator); a cell that does not fit is drawn
-// as stored.
+// A stacked AltGr cell: AltGr glyph, \x18 back to the origin, nudges up, then the
+// Shift+AltGr glyph. The held view drops the \x18 and its nudges, so the two stand
+// side by side. Copies into `buf` (n code points with terminator); a cell that does
+// not fit is drawn as stored.
 static const uint32_t* unstack_held(const uint32_t* s, uint32_t* buf, size_t n) {
     if (s == NULL) return s;
     size_t len = 0;
@@ -250,14 +202,8 @@ static inline void draw_main_legend(const main_legend_t* p) {
 }
 
 bool render_key(uint16_t keycode, led_t state, uint8_t mods) {
-    // ⚠️ A mod-tap's LEGEND is its tap keycode's legend. to_static_text() unwraps
-    // this one function away, and update_displays() consults render_key() exactly
-    // when to_static_text() returned NULL -- which is every letter, since the
-    // language translation lives down here. So without the same unwrap a
-    // RSFT_T(KC_A) fell through every branch below (is_letter is false for 0x3204,
-    // and translate_keycode() has no row for it) and the keycap drew NO letter at
-    // all: only the mod-tap hint badge, floating in an empty cell (field, 2026-08-18).
-    // The two legend producers have to agree; keep the unwrap in both.
+    // ⚠️ A mod-tap's legend is its tap keycode's legend. to_static_text() unwraps it
+    // too; without the same unwrap here RSFT_T(KC_A) drew only the mod-tap badge.
     keycode = poly_mt_tap(keycode);
 
     const poly_layer_t* local_layer = get_local_layer();
@@ -267,43 +213,31 @@ bool render_key(uint16_t keycode, led_t state, uint8_t mods) {
     const bool picker_mod = ((local_layer->mods & LATIN_PICKER_MOD) != 0);
     const bool is_letter = keycode>=KC_A && keycode<=KC_Z;
 
-    // --- letter-remap mode: the board becomes a "which key?" / "which letter?"
-    // prompt.  Everything outside the set being chosen from blanks out, so the only
-    // thing to look at is that set.
+    // Letter-remap mode: everything outside the set being chosen from blanks out.
     if(add_lang && local_layer->remap_mode != LATIN_REMAP_OFF) {
         const int8_t  slot   = latin_target_slot(keycode);
         const bool    picked = (local_layer->remap_mode == LATIN_REMAP_PICKLTR) &&
                                (slot >= 0) && ((uint8_t)slot == local_layer->remap_target);
-        // The two steps offer DIFFERENT sets. PICKKEY picks the key to change, so
-        // every TARGET is live — the letters and the twelve punctuation keys alike.
-        // PICKLTR picks the letter that key should host, and only a letter can be a
-        // source, so the punctuation keys go dark again — EXCEPT the one that was
-        // just picked, which has to stay visible (inverted) or the board stops
-        // showing what is being changed.
+        // PICKKEY picks the key to change: every target is live (letters and the twelve
+        // punctuation keys). PICKLTR picks the letter: punctuation goes dark, except the
+        // picked key, which stays visible (inverted).
         const bool selectable = (local_layer->remap_mode == LATIN_REMAP_PICKKEY) ? (slot >= 0)
                                                                                  : (is_letter || picked);
         if(!selectable) {
             return false;                   // blank — nothing else is pressable now
         }
-        // ⚠️ Render the inversion, do NOT call kdisp_invert(): matrix_scan_kb toggles
-        // that on every press/release independently of process_record, so a latched
-        // indicator driven through it is undone by the next keypress.  Fill the
-        // ground and erase the glyph out of it instead — and with cy_radius 0, or
-        // the courtyard clear eats a dark halo and the key reads as outlined.
+        // ⚠️ Render the inversion, do not call kdisp_invert(): matrix_scan_kb toggles that
+        // on every press. cy_radius 0, or the courtyard clear leaves a dark halo.
         if(picked) {
             kdisp_set_buffer(0xFF);
             kdisp_set_gfx_erase(true);
         }
-        // In PICKKEY every target still shows what it currently hosts (so you can
-        // see what you are about to change); in PICKLTR the letters are the SOURCE
-        // menu, so each shows its own plain letter.
+        // PICKKEY: each target shows what it hosts now. PICKLTR: each letter shows itself.
         bool drawn;
         if(local_layer->remap_mode == LATIN_REMAP_PICKKEY) {
             const uint32_t* variation = latin_variation(keycode, shift || state.caps_lock);
             if(variation == NULL) {
-                // A punctuation key that has not been mapped yet hosts nothing —
-                // draw its own symbol, so the set you are choosing from reads as the
-                // actual keyboard rather than a row of holes.
+                // An unmapped punctuation key draws its own symbol.
                 variation = translate_keycode(get_local_state()->lang, keycode,
                                               shift, state.caps_lock);
             }
@@ -316,9 +250,7 @@ bool render_key(uint16_t keycode, led_t state, uint8_t mods) {
             kdisp_write_gfx_text_cy(g_all_fonts, g_all_font_count, BUFFER_X, 23, letter, 0);
             drawn = true;
         } else {
-            // Only reachable for a PICKED punctuation target (see `selectable`), so
-            // it must draw its own symbol -- 'a' + (keycode - KC_A) would be a
-            // nonsense codepoint here.
+            // Only a picked punctuation target gets here; draw its own symbol.
             const uint32_t* sym = translate_keycode(get_local_state()->lang, keycode,
                                                     shift, state.caps_lock);
             drawn = (sym != NULL);
@@ -333,10 +265,8 @@ bool render_key(uint16_t keycode, led_t state, uint8_t mods) {
         return drawn;
     }
 
-    // ⚠️ Gated on "hosts a row", not on is_letter: a punctuation key that has been
-    // remapped shows its host letter's variation here, and an unmapped one must
-    // fall THROUGH to the normal translate_keycode path below so it keeps drawing
-    // (and typing) its own symbol.
+    // ⚠️ Gated on "hosts a row", not is_letter: a remapped punctuation key shows its host
+    // letter's variation; an unmapped one falls through and keeps its own symbol.
     if(add_lang && latin_has_row(keycode)) {
         //display the previously selected latin variation of the letter
         const uint32_t* variation = latin_variation(keycode, shift || state.caps_lock);
@@ -369,9 +299,7 @@ bool render_key(uint16_t keycode, led_t state, uint8_t mods) {
         return false;
     }
     if(keycode==KC_LAT_PAGE_PREV || keycode==KC_LAT_PAGE_NEXT) {
-        // Blank unless this letter actually pages — same rule (and legend: arrow plus
-        // "page/pages") as the language and emoji layers' page keys, so a row that
-        // fits on one page shows nothing rather than a control that does nothing.
+        // Blank unless this letter pages (same legend as the language/emoji page keys).
         if(picker_open) {
             const uint8_t pages = latin_page_count(latin_picker_row(local_last_latin_keycode, shift || state.caps_lock));
             if(pages > 1) {
@@ -390,15 +318,10 @@ bool render_key(uint16_t keycode, led_t state, uint8_t mods) {
 
     const poly_sync_t* local_state = get_local_state();
 
-    // Glyph-script override: on the normal language layer, replace a letter/digit's
-    // legend with the selected alternative script (e.g. Tengwar), centered in the
-    // keycap. Overlays and OS-hints are drawn elsewhere and are untouched. Falls
-    // through to the normal legend when the script has no glyph for this key OR the
-    // font-pack bundle providing it is not present (so a keyboard without the
-    // "fantasy" bundle still shows Latin rather than blanks). While AltGr is held we
-    // fall through to the real AltGr symbol (translate_keycode_only_altgr below) —
-    // the override is only for the resting/base letter legend, and the AltGr output
-    // is a genuinely different character, not a cased form of the same letter.
+    // Glyph-script override on the normal language layer: a letter/digit's legend is
+    // replaced by the selected script, centred. Falls through when the script has no
+    // glyph for the key or its font-pack bundle is missing. Not while AltGr is held:
+    // the AltGr output is a different character.
     if (local_state->glyph_script != GLYPH_STD && !add_lang && !(mods & MOD_RALT)) {
         const uint8_t place = local_state->glyph_place;
         if (local_state->glyph_script == GLYPH_C64KEYS && render_c64_keycap(keycode, place)) {
@@ -407,13 +330,8 @@ bool render_key(uint16_t keycode, led_t state, uint8_t mods) {
         uint32_t cp = glyph_script_codepoint(local_state->glyph_script, keycode);
         if (cp != 0 && kdisp_gfx_glyph(g_all_fonts, g_all_font_count, cp) != NULL) {
             const uint32_t s[2] = { cp, 0 };
-            // Center the glyph in BOTH axes from its full pixel bbox, rather than
-            // drawing at the base font's fixed y=23 baseline. The script fonts are
-            // rendered taller (~30 px) than the 14 px Latin base, so at baseline 23
-            // a tall glyph's top (23 + yOffset) lands above 0 and clips off the top
-            // of the 40 px display (Amiga/C64/APL ran ~10 px off-screen). bbox gives
-            // the y extent too, so we place the baseline to fit — same idea the idle
-            // jitter uses (roll_idle_offset).
+            // Centre from the full pixel bbox, not the base font's y=23 baseline: the
+            // script fonts are ~30 px tall and would clip off the top.
             int8_t xmin, xmax, ymin, ymax;
             kdisp_gfx_text_bbox(g_all_fonts, g_all_font_count, s, &xmin, &xmax, &ymin, &ymax);
             int8_t gx = (int8_t)(BUFFER_X + (SCREEN_WIDTH  - (xmax - xmin + 1)) / 2 - xmin);
@@ -429,13 +347,11 @@ bool render_key(uint16_t keycode, led_t state, uint8_t mods) {
         }
     }
 
-    // Macro keys draw their own cell: the index, and the label along the bottom edge.
-    // Reached because to_static_text() has no case for QK_MACRO_*, which is exactly the
-    // seam update_displays() uses -- a key WITH a legend never gets here.
+    // Macro keys draw their own cell. Reached because to_static_text() has no case for
+    // QK_MACRO_*.
     if (keycode >= QK_MACRO && keycode <= QK_MACRO_MAX) {
-        // Shift reaches the second bank (see poly_macro_banked_id). `shift` here is the
-        // SYNCED modifier state, not get_mods(): the slave draws the macro keys that
-        // land on its own half and only ever sees poly_layer_t.
+        // Shift reaches the second bank (poly_macro_banked_id). `shift` is the synced
+        // modifier state (poly_layer_t), so the slave draws its keys too.
         const uint8_t id = poly_macro_banked_id((uint8_t)(keycode - QK_MACRO), shift);
         if (id != POLY_MACRO_NONE) {
             render_macro_key(id);
@@ -454,19 +370,9 @@ bool render_key(uint16_t keycode, led_t state, uint8_t mods) {
         const uint32_t* letter = unstack_held(skip_preview_prefix(raw_altgr), unstacked,
                                               sizeof unstacked / sizeof unstacked[0]);
         if (letter != NULL) {
-            // Draw it WHERE THE RESTING VIEW DRAWS THE HINT: this key's own category
-            // and its VAR_ALTGR offsets, so holding AltGr enlarges the glyph in place
-            // instead of teleporting it across the keycap. Measured over the 1719
-            // AltGr cells, 1148 (67%) land exactly on the hint's position and the
-            // rest are pulled back a median 5 px by the clamp below — which is the
-            // only reason this is safe to do at all (worst: the ar-* KC_F letters at
-            // 34-38 px, where a wide script glyph cannot fit at x=+55).
-            //
-            // ⚠️ This replaced a defensive MIXTURE that predates the clamp: the
-            // NUM-or-SYM category even on a LETTER key, H from VAR_SMALL, and V as
-            // PK_MIN(VAR_SMALL, VAR_ALTGR). That kept the glyph near the base legend
-            // where it could not fall off, at the cost of using offsets belonging to
-            // a different category and a different variation than the glyph drawn.
+            // Draw it where the resting view draws the hint (this key's category and
+            // its VAR_ALTGR offsets), so holding AltGr enlarges the glyph in place. The
+            // clamp below pulls back the cells that would leave the panel.
             int8_t v_set;
             int8_t h_set;
             int8_t held_v_set;   // {<cat>.heldvoffset} — the delta from the hint position
@@ -483,17 +389,12 @@ bool render_key(uint16_t keycode, led_t state, uint8_t mods) {
                 held_v_set = is_num ? SETTING_NUM_HELDVOFFSET  : SETTING_SYM_HELDVOFFSET;
                 held_h_set = is_num ? SETTING_NUM_HELDHOFFSET  : SETTING_SYM_HELDHOFFSET;
             }
-            // HIDE on either axis falls through to the resting legend, as before —
-            // hiding the hint says "do not show the AltGr" for this layout. Measured:
-            // no layout hides its AltGr offsets today, and H/V never disagree, so
-            // this is a semantic tidy-up rather than a behaviour change.
+            // HIDE on either axis falls through to the resting legend.
             int8_t v_off = get_setting(v_set, local_state->lang, VAR_ALTGR);
             int8_t h_off = get_setting(h_set, local_state->lang, VAR_ALTGR);
             if(v_off!=HIDE_KEY && h_off!=HIDE_KEY) {
-                // A bare combining mark (the nukta "+nukta" AltGr hint) is invisible on
-                // its own when AltGr is actually held — compose it onto the base
-                // consonant (क + ़ = क़) so the held view shows the real output. The
-                // unshifted preview still draws the lone dot via the cell's own controls.
+                // A bare combining mark is invisible alone: compose it onto the base
+                // consonant (क + ़ = क़) so the held view shows the real output.
                 uint32_t composed[10];
                 if (altgr_is_bare_combining(letter)) {
                     const uint32_t* base = translate_keycode(local_state->lang, keycode, false, false);
@@ -505,39 +406,20 @@ bool render_key(uint16_t keycode, led_t state, uint8_t mods) {
                         letter = composed;
                     }
                 }
-                // Clamp onto the panel, exactly as the resting view's three elements
-                // do. This branch was the ONE element still drawn at a raw origin, and
-                // it is the same defect the four-edge clamp closed for the small base
-                // legend: the offsets here are the NUM/SYM ones, tuned against those
-                // categories' own glyphs, while the glyph drawn is the AltGr cell's —
-                // so a layout whose AltGr glyphs are wider or taller silently pushed
-                // ink off an edge with nothing to report it. Measured over all 160
-                // layouts: 191 keys / 1528 px across 69 layouts, down to the single
-                // he-IL KC_BACKSLASH nikud that is 43 px tall in a 40 px panel.
-                // {<cat>.heldhoffset} / {<cat>.heldvoffset}: a per-layout, per-category
-                // DELTA from the hint position, defaulting to 0 so nothing moves until a
-                // layout is tuned. It exists because the hint's own offsets place a glyph
-                // that shares the keycap with the base legend and the Shift preview, while
-                // the held view has the panel to itself — so the best spot is not
-                // necessarily the same one, and that is a per-layout judgement.
-                //
-                // ⚠️ HIDE_KEY is treated as 0, NOT as -128. It is the tuner's "hide this
-                // variation" sentinel and is meaningless for a delta; taken literally it
-                // would fling the glyph a hundred pixels off the panel. Hiding the held
-                // view is what the AltGr offsets above already do.
+                // Clamp onto the panel, as the resting view's elements do: the offsets
+                // were tuned for the NUM/SYM glyphs, not this AltGr cell.
+                // {<cat>.heldhoffset} / {<cat>.heldvoffset}: per-layout, per-category
+                // delta from the hint position (default 0), because the held view has
+                // the panel to itself.
+                // ⚠️ HIDE_KEY counts as 0 here, not -128.
                 int8_t held_h = get_setting(held_h_set, local_state->lang, VAR_ALTGR);
                 int8_t held_v = get_setting(held_v_set, local_state->lang, VAR_ALTGR);
                 if (held_h == HIDE_KEY) held_h = 0;
                 if (held_v == HIDE_KEY) held_v = 0;
 
                 int8_t axmin, axmax, aymin, aymax;
-                // ⚠️ SATURATE, don't narrow. Three int8_t values are summed here and the
-                // promoted result can leave int8_t range: ps-AF already carries a letter
-                // H offset of 65, so 28+65 leaves only +34 of headroom and a hand-tuned
-                // held delta of +35 would WRAP to a negative x — drawing the glyph at the
-                // wrong place instead of letting clamp_legend pin it at the edge. That is
-                // exactly the failure kdisp_sat8()'s comment describes, so use it rather
-                // than bounding the tuner's input and hoping the tables agree.
+                // ⚠️ Saturate (kdisp_sat8()), do not narrow: the sum of three int8_t
+                // values can wrap to a negative x, and clamp_legend could not fix it.
                 int8_t hx = kdisp_sat8((int16_t)(28+h_off+held_h));
                 int8_t hy = kdisp_sat8((int16_t)(23+v_off+held_v));
                 kdisp_gfx_text_bbox(g_all_fonts, g_all_font_count, letter,
@@ -582,26 +464,18 @@ bool render_key(uint16_t keycode, led_t state, uint8_t mods) {
         int8_t base_x = 28+h_small;
         int8_t base_v = v_small;
 
-        // Plan the base legend first: at a bigger legend size it is a different,
-        // relocated glyph at a different origin, and everything below lays out
-        // around its ink. At GLYPH_SIZE_S the plan is exactly the old placement.
+        // Plan the base legend first: at a bigger size it is a relocated glyph, and the
+        // rest is laid out around its ink.
         uint32_t      base_scratch[GLYPH_SIZE_MAX_LEN + 1];
         main_legend_t base_plan;
         plan_main_legend(letter, base_x, (int8_t)(23+base_v), base_scratch,
                          (uint8_t)(GLYPH_SIZE_MAX_LEN + 1), &base_plan);
 
-        // Resolve the shift preview BEFORE drawing, so a wide base + wide preview
-        // (e.g. the Arabic SAD/DAD key — both ~39 px) can be laid out as a pair:
-        // the preview is placed clear of the base and clamped on screen; if it then
-        // still has to overlap (two such glyphs cannot both fit a 72 px window) the
-        // flat base is lifted and the preview dropped so the two read diagonally
-        // instead of as one connected glyph.  Only this unshifted preview view is
-        // affected — when shift is held there is no preview and the active glyph
-        // keeps the normal VAR_SMALL baseline, so tall letters / high marks never
-        // clip.  All of this is generic and glyph-width driven (no per-language code).
-        //
-        // ⚠️ The preview stays at the SMALL size by design: a keycap has room for one
-        // big thing, and the whole point of the size setting is the main legend.
+        // Resolve the shift preview before drawing, so a wide base + wide preview can be
+        // laid out as a pair: the preview is placed clear of the base and clamped; if
+        // they must still overlap, the flat base is lifted and the preview dropped so
+        // they read diagonally. Only the unshifted preview view is affected.
+        // ⚠️ The preview stays at the small size by design.
         const uint32_t* shift_letter = NULL;
         bool shift_keep_top = false;
         int8_t preview_x = 0, preview_y = 0;
@@ -609,11 +483,10 @@ bool render_key(uint16_t keycode, led_t state, uint8_t mods) {
         if(!shift && !state.caps_lock) {
             int8_t v_pv = get_setting(v_set, local_state->lang, VAR_SHIFT);
             int8_t h_pv = get_setting(h_set, local_state->lang, VAR_SHIFT);
-            // A layout hides the letter Shift preview because on most A-Z keys it only
-            // repeats the capital, and translate_keycode_only_shift() already drops
-            // those (shift_preview_redundant). A Shift legend that is left is not the
-            // capital: AZERTY M (, ?), Greek Q (; :), seven Georgian keys. It takes the
-            // symbol keys' preview position instead of being hidden with the capitals.
+            // Layouts hide the letter Shift preview because it repeats the capital, and
+            // translate_keycode_only_shift() already drops those (shift_preview_redundant).
+            // A remaining Shift legend (AZERTY M, Greek Q, Georgian) takes the symbol
+            // keys' preview position instead.
             if(is_letter && (v_pv==HIDE_KEY || h_pv==HIDE_KEY)) {
                 v_pv = get_setting(SETTING_SYM_VOFFSET, local_state->lang, VAR_SHIFT);
                 h_pv = get_setting(SETTING_SYM_HOFFSET, local_state->lang, VAR_SHIFT);
@@ -631,10 +504,7 @@ bool render_key(uint16_t keycode, led_t state, uint8_t mods) {
                     preview_y = (int8_t)(23 + v_pv);
                     clamp_legend(&preview_x, &preview_y, pmin, pmax, pymin, pymax, shift_keep_top);
                     if (preview_x + pmin <= base_plan.ink_max) {          // forced to overlap -> stagger
-                        // Both moves are re-clamped: the panel edge wins over the
-                        // stagger, which is a readability nicety and not worth a
-                        // clipped glyph. (Before the clamp covered the small base
-                        // too, this lift could push a tall flat legend off the top.)
+                        // Both moves are re-clamped: the panel edge takes priority.
                         if (!base_plan.big) {
                             base_plan.y -= 6;                             // lift the flat base
                             clamp_legend(&base_plan.x, &base_plan.y, base_plan.box_xmin,
@@ -649,9 +519,7 @@ bool render_key(uint16_t keycode, led_t state, uint8_t mods) {
             }
         }
 
-        // Resolve the AltGr hint BEFORE anything is drawn, for the same reason the
-        // shift preview above is resolved first: the two hints have to be laid out
-        // as a pair (see the separation block below).
+        // Resolve the AltGr hint before drawing too; the two hints are laid out as a pair.
         const uint32_t* alt_letter = NULL;
         int8_t alt_x = 0, alt_y = 0, aymin = 0, aymax = 0;
         uint32_t alt_scratch[ALTGR_HALF_MAX_LEN + 2];   // HINT_SMALL + the cell + NUL
@@ -665,33 +533,12 @@ bool render_key(uint16_t keycode, led_t state, uint8_t mods) {
                 int8_t amin, amax;
                 kdisp_gfx_text_bbox(g_all_fonts, g_all_font_count, letter, &amin, &amax, &aymin, &aymax);
 
-                // The AltGr glyph is a HINT — what this key would type under a
-                // modifier nobody is holding — so on a script whose letters fill the
-                // keycap it is drawn at HALF size: it reads as subordinate to the
-                // base legend, and a full-size script glyph is most of what made the
-                // two hints fight for the right-hand side.
-                //
-                // ⚠️ WHICH layouts is DATA, not a size test, and the measurement is
-                // why. The intuition is "Arabic and Indic have very large glyphs",
-                // but AltGr ink HEIGHT does not separate them at all — median 20 px
-                // on Arabic letters against 21 px on Latin ones. What is actually
-                // different is that on those layouts the base and the Shift hint are
-                // wide too, so the row reads crowded. That is a per-LAYOUT judgement
-                // no glyph measurement can make, so it lives where layout decisions
-                // live: `{letter|num|sym.altgrhalf}` in lang/lut/key_lut/, one cell per
-                // language PER CATEGORY — the same three-way split the H/V offsets
-                // already use, so a layout can halve its letters while its digit and
-                // symbol rows keep full-size hints. Flip one by editing that cell,
-                // not by tuning a threshold here. Only `{letter.…}` is set today.
-                //
-                // ⚠️ The size test that REMAINS is only the mark guard: halving a
-                // glyph that is already tiny destroys it — a Hebrew nikud is 2×3 px
-                // and comes out a dot. That threshold IS measured: over the 318
-                // distinct AltGr cells the ink-height histogram has an EMPTY BIN at
-                // 8 px, marks below it (44 cells — nikud, diaeresis, middle dot,
-                // hyphen) and letterforms from 9 px up (274). It matters most on the
-                // Indic layouts, whose letter AltGr hints are mostly bare combining
-                // marks — median 4 px — so most of them stay full size even here.
+                // The AltGr hint is drawn at half size where the layout says so:
+                // `{letter|num|sym.altgrhalf}` in lang/lut/key_lut/, one cell per language
+                // and category. ⚠️ This is data, not a size test: glyph height does not
+                // separate the crowded layouts. Change the cell, not a threshold here.
+                // ⚠️ Glyphs below 9 px ink (marks: nikud, diaeresis) stay full size;
+                // halving destroys them. The AltGr cells' height histogram is empty at 8 px.
                 if (get_setting(half_set, local_state->lang, VAR_ALTGR) != 0
                     && aymax - aymin + 1 > ALTGR_HALF_MIN_INK_H && letter[0] != U'\x10') {
                     uint8_t n = 0;
@@ -706,31 +553,17 @@ bool render_key(uint16_t keycode, led_t state, uint8_t mods) {
                     }
                 }
                 alt_x = 28+h_off;
-                // At the small size this mark is kept off the legend by its VERTICAL
-                // offset — it sits below the base glyph. A big legend fills that
-                // height, so there the only separation left is horizontal: push it
-                // clear of the base's ink, exactly as the shift preview does.
+                // A big legend fills the height, so separate the mark horizontally.
                 if (base_plan.big && alt_x + amin < base_plan.ink_max + 2)
                     alt_x = (int8_t)(base_plan.ink_max + 2 - amin);
                 alt_y = (int8_t)(23 + v_off);
                 clamp_legend(&alt_x, &alt_y, amin, amax, aymin, aymax, alt_keep_top);
                 alt_letter = letter;
 
-                // Keep the two hints off EACH OTHER. Both sit right of the base —
-                // shift upper, AltGr lower — and it is their VERTICAL offsets that
-                // hold them apart. True for a narrow Latin pair, false for a tall
-                // script: on every ar-* KC_F the shift tick lands inside the AltGr's
-                // 29 px box, and bn-BD KC_D shares 57 px. A per-language offset
-                // cannot fix that — the room left over is decided by the WIDTH of
-                // this key's three glyphs, so one number per language would have to
-                // satisfy the worst key and would crush the rest into the base.
-                //
-                // The base is bottom-left and narrow on exactly these keys, so the
-                // free space is between it and the (right-clamped) AltGr: pull the
-                // shift LEFT into that gap, never past the base's own 2 px margin,
-                // and never to the right — which could only walk it into the clamp.
-                // Where three wide glyphs genuinely do not fit on 72 px the pull
-                // still shrinks the overlap rather than removing it.
+                // Keep the two hints off each other. On tall scripts their vertical
+                // offsets do not separate them, and the space depends on each key's
+                // glyph widths. Pull the shift preview left into the gap between base
+                // and AltGr, never past the base's 2 px margin and never right.
                 if (shift_letter != NULL) {
                     const int8_t sy0 = (int8_t)(preview_y + pymin);
                     const int8_t sy1 = (int8_t)(preview_y + pymax);
@@ -742,9 +575,7 @@ bool render_key(uint16_t keycode, led_t state, uint8_t mods) {
                         const int16_t floor_x = (int16_t)(base_plan.ink_max + 2 - pmin);
                         if (want < floor_x) want = floor_x;
                         if (want < preview_x) preview_x = (int8_t)want;
-                        // The pull only ever moves LEFT, so only the west edge can be
-                        // violated — but re-clamp through the shared helper rather
-                        // than open-coding that one test here.
+                        // The pull only moves left; re-clamp through the shared helper.
                         clamp_legend(&preview_x, &preview_y, pmin, pmax, pymin, pymax, shift_keep_top);
                     }
                 }
@@ -761,18 +592,9 @@ bool render_key(uint16_t keycode, led_t state, uint8_t mods) {
     return false;
 }
 
-// Compose the prompt keycap into the scratch buffer: a big 2x letter above a tiny
-// caption. Everything is measured from the font metrics rather than hardcoded —
-// "REJECT" descends 2px below the baseline (the J) where "ACCEPT" does not, so a
-// fixed bottom baseline would clip one of them.
-// The slot picker: while the gesture is open the board becomes a list of macros, so
-// choosing one is a keypress rather than a number to remember. Draws the slot exactly
-// as it will look when recorded -- render_macro_key() -- with a frame around the one
-// that is armed, the same way the language layer frames the selected language.
-//
-// ⚠️ Reuses render_macro_key rather than drawing "M3": the whole point of a picker on
-// a display keyboard is that you pick the CAPTION, and duplicating the composition
-// here is how the two would drift.
+// The slot picker: the board shows the macros, drawn by render_macro_key() with a
+// frame around the armed one. ⚠️ Reuses render_macro_key() so the picker shows the
+// same caption.
 void render_macro_picker_key(uint8_t id, bool armed) {
     render_macro_key(id);
     if (armed) {
@@ -780,30 +602,10 @@ void render_macro_picker_key(uint8_t id, bool armed) {
     }
 }
 
-// Compose a macro keycap: the macro's index above, its label along the bottom edge.
-//
-// Same split as render_lang_flag_key -- identity on top, a tiny _Nano_ caption below --
-// because it is the shape this board already uses for "what is this, and which one".
-// The INDEX rather than a generic macro glyph: a generic glyph would be identical on
-// all sixteen keys, so it says "this is a macro" and nothing else, while the index says
-// which one and needs no font pack (the pack glyphs are the one thing a fresh keyboard
-// might not have). When a label is set it carries the meaning and the index shrinks
-// out of the way; when it is not, the index is all there is, so it takes the cell.
-//
-// The label is truncated by MEASURED WIDTH, never by character count: in this face a
-// 'W' is about three times an 'i', so a fixed cut either clips a wide label off the
-// panel or wastes half the band on a narrow one. The host runs the same measurement in
-// its editor, so what you type is what the keycap shows.
-// Draw `text` centred in the whole cell at the largest face that fits it, biggest
-// first. Returns false when even the smallest face overflows, which the caller treats
-// as "nothing to draw" rather than clipping.
-//
-// The ladder is the point: a caption alone has the entire 72x40 to spend, and the
-// _Nano_ 10 px face the bottom band uses would waste it. The two big tiers live in the
-// `latinbig` PACK bundle, so they are simply absent on a keyboard with no font pack --
-// glyph_size_remap() is all-or-nothing and returns false there, and the ladder walks
-// past them to the resident faces. That is why the resident 27 px face is on the list
-// rather than being the assumed floor.
+// Draw `text` centred in the cell at the largest face that fits, biggest first.
+// Returns false when even the smallest face overflows. The two big tiers are in the
+// `latinbig` pack bundle; without it glyph_size_remap() returns false and the ladder
+// continues with the resident faces.
 static bool draw_macro_caption_big(const uint32_t* text) {
     uint32_t scratch[POLY_MACRO_LABEL_LEN + 1];
 
@@ -815,9 +617,7 @@ static bool draw_macro_caption_big(const uint32_t* text) {
         switch (tier) {
             case 0:
             case 1:
-                // GLYPH_SIZE_L then _M, relocated into the supplementary PUA planes the
-                // latinbig entries are emitted at. Same helper the legend-size feature
-                // uses, so a caption cannot end up at a size the legends cannot reach.
+                // GLYPH_SIZE_L then _M, the same helper the legend-size feature uses.
                 if (!glyph_size_remap((uint8_t)(tier == 0 ? GLYPH_SIZE_L : GLYPH_SIZE_M),
                                       text, scratch,
                                       (uint8_t)(POLY_MACRO_LABEL_LEN + 1))) {
@@ -853,6 +653,8 @@ static bool draw_macro_caption_big(const uint32_t* text) {
     return false;
 }
 
+// A macro keycap: the index (or an icon) above, the label along the bottom edge. The
+// label is truncated by measured width; the host editor measures the same way.
 static void render_macro_key(uint8_t id) {
     poly_macro_look_t look;
     poly_macro_look_get(id, &look);
@@ -868,8 +670,7 @@ static void render_macro_key(uint8_t id) {
     text[tlen] = 0;
 
     // Caption alone, filling the cell. Falls through to the captioned styles when the
-    // caption is empty (there would be nothing to draw) or when even the smallest face
-    // overflows -- an empty keycap is worse than the small one it replaced.
+    // caption is empty or even the smallest face overflows.
     if (look.style == POLY_MACRO_STYLE_TEXT && tlen > 0) {
         if (draw_macro_caption_big(text)) return;
     }
@@ -883,13 +684,10 @@ static void render_macro_key(uint8_t id) {
     index_text[n++] = (uint32_t)('0' + id % 10);
     index_text[n]   = 0;
 
-    // The mark above the caption: a chosen glyph, or the index. The icon is looked up
-    // through its OWN single-font array once found, because kdisp_write_gfx_char
-    // baseline-aligns every glyph to fonts[0] -- with g_all_fonts that is IconsFont
-    // (yAdvance 40) and a taller pack glyph is shifted down by the difference, which is
-    // exactly the language-flag gap-at-top regression. An icon this keyboard has no
-    // glyph for falls back to the index rather than drawing nothing, so a caption
-    // picked on a host with a richer font pack still names its macro here.
+    // The mark above the caption: a chosen glyph, or the index. ⚠️ The icon is drawn
+    // through its own single-font array: kdisp_write_gfx_char baseline-aligns to
+    // fonts[0], which would shift a taller pack glyph down. A missing icon falls back
+    // to the index.
     const GFXfont*       icon_font  = NULL;
     const GFXglyph*      icon_glyph = NULL;
     const GFXfont*       icon_arr[1];
@@ -912,17 +710,12 @@ static void render_macro_key(uint8_t id) {
         }
     }
 
-    // ICON_ONLY draws the icon alone, centred in the whole cell, exactly as an
-    // uncaptioned key does -- the caption is KEPT in storage so switching back does
-    // not lose it, it is simply not drawn. An icon this keyboard has no glyph for
-    // leaves icon_glyph NULL and falls through to the captioned index, which is the
-    // same fallback every other icon path takes: a keycap is never left blank.
+    // ICON_ONLY: the icon alone, centred. The caption stays stored. A missing icon falls
+    // through to the captioned index.
     const bool icon_only = (look.style == POLY_MACRO_STYLE_ICON_ONLY && icon_glyph != NULL);
 
     if (label[0] == '\0' || icon_only) {
-        // No caption to place around: centre the mark in the whole cell. No fit check
-        // and no halving here -- the tallest pack glyph is exactly SCREEN_HEIGHT, and
-        // filling the cell is the point of this branch.
+    // Centre the mark in the whole cell; the tallest pack glyph is SCREEN_HEIGHT.
         int8_t ixmin, ixmax, iymin, iymax;
         kdisp_gfx_text_bbox(mark_fonts, mark_count, mark, &ixmin, &ixmax, &iymin, &iymax);
         kdisp_write_gfx_text(mark_fonts, mark_count,
@@ -932,9 +725,7 @@ static void render_macro_key(uint8_t id) {
         return;
     }
 
-    // Pick the caption face: the larger one when the WHOLE label fits it, else the
-    // floor face. A single-font array either way, so kdisp_write_gfx_char's baseline
-    // align is a no-op and the two cannot land on different baselines.
+    // Caption face: the larger one when the whole label fits, else the smaller.
     int8_t lxmin = 0, lxmax = 0, lymin = 0, lymax = 0;
     const GFXfont* cap_arr[1] = { &NotoSans_Regular_Small_15px7b };
     kdisp_gfx_text_bbox(cap_arr, 1, text, &lxmin, &lxmax, &lymin, &lymax);
@@ -942,9 +733,7 @@ static void render_macro_key(uint8_t id) {
         cap_arr[0] = lang_label_fonts[0];
     }
 
-    // Drop trailing characters until the caption fits the panel. Measuring after each
-    // drop rather than estimating from a per-character width is the point -- the face
-    // is proportional, so an estimate is wrong in both directions.
+    // Drop trailing characters until the caption fits (proportional face: measure).
     uint8_t len = tlen;
     while (len > 0) {
         kdisp_gfx_text_bbox(cap_arr, 1, text, &lxmin, &lxmax, &lymin, &lymax);
@@ -953,9 +742,7 @@ static void render_macro_key(uint8_t id) {
     }
     if (len == 0) return;
 
-    // Pin the caption's lowest lit pixel to the last screen row, exactly as the FW-2
-    // prompt does -- the descender budget differs per string, so a fixed baseline
-    // clips whichever label happens to carry a 'y'.
+    // Pin the caption's lowest lit pixel to the last row (descenders vary).
     const int8_t cap_base  = (int8_t)(SCREEN_HEIGHT - 1 - lymax);
     const int8_t free_rows = (int8_t)(cap_base + lymin);   // rows above the caption
 
@@ -963,20 +750,15 @@ static void render_macro_key(uint8_t id) {
                          (int8_t)(BUFFER_X + (SCREEN_WIDTH - (lxmax - lxmin + 1)) / 2 - lxmin),
                          cap_base, text);
 
-    // The mark, centred in whatever the caption left: native size, else halved.
-    // An icon that fits at NO size falls back to the index, which always does --
-    // the same fallback a missing glyph already takes, so an icon can never leave
-    // the keycap without a mark.
+    // The mark, centred in the rows left: native size, else halved, else the index.
     if (!draw_macro_mark(mark_fonts, mark_count, mark, free_rows, icon_glyph, look.icon)
         && icon_glyph != NULL) {
         draw_macro_mark(mid_fonts, 1, index_text, free_rows, NULL, 0);
     }
 }
 
-// The "Preset" / "Clear" MRU control keys that bracket the top recents row.
-// The label sits next to the recents (Preset right-aligned on the left corner,
-// Clear left-aligned on the right corner) with an arrow pointing into the row.
-// (lang_label_fonts is defined above render_lang_flag_key, in key_render_helpers.c.)
+// The "Preset" / "Clear" MRU control keys beside the recents row: label next to the
+// recents with an arrow pointing into the row (lang_label_fonts: key_render_helpers.c).
 static void render_mru_ctrl_key(bool preset) {
     if (preset) {
         kdisp_write_gfx_text(lang_label_fonts, 1, BUFFER_X + 14, 18, U"Preset");
@@ -1006,13 +788,10 @@ static void render_lang_region_tab(uint16_t keycode) {
     kdisp_write_gfx_text(f, 1, x, baseline, label);
 }
 
-// The language menu's keys that are drawn by a bespoke renderer rather than from a
-// legend: a language slot or MRU recent (country flag + tiny code), an MRU Preset/Clear
-// control, a region tab. Draws into the CLEARED buffer and returns true, or returns
-// false for any other key. ⚠️ ONE copy for update_displays() and the tutorial's focus
-// ring: the ring redraws the legend under itself, and while it knew only the static-text
-// / render_key() pair, every flag and tab it crossed on the language layer went BLANK
-// ("the screen is totally blank as soon as the ring touches them", hardware).
+// The language menu's bespoke keys: language slot or MRU recent (flag + code), MRU
+// Preset/Clear, region tab. Draws into the cleared buffer and returns true, else false.
+// ⚠️ One copy for update_displays() and the tutorial's focus ring, or the ring blanks
+// the flags and tabs it crosses.
 bool render_menu_key(uint16_t keycode, led_t state, uint8_t current_lang) {
     const int16_t lang_idx = lang_index_for_keycode(keycode);
     if (lang_idx >= 0) {

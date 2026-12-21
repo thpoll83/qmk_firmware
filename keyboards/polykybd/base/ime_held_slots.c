@@ -6,19 +6,17 @@
 // process_record_user (the macro picker, a confirm prompt) can swallow a KC_IME
 // release after clear_keyboard() has already emptied the report; the slot it leaves
 // behind must not count as "another key still holds this usage", or every later
-// release skips its unregister and Right Alt stays down (Greptile on #355).
+// release skips its unregister and Right Alt stays down.
 static bool slot_live(const ime_slots_t* t, uint8_t i, const ime_slot_io_t* io) {
     return t->slot[i].usage != 0 && io->key_down(t->slot[i].row, t->slot[i].col);
 }
 
 // Drop slot i AND let go of its usage, unless a live slot still holds the same one
 // (the report carries a usage once, so releasing it would drop it under the other
-// finger). Retiring must release, not just forget: QMK updates the whole matrix
-// before it delivers a scan's events in row/column order, so a slot can read as dead
-// while its own release event is still queued behind this press. Forgetting it there
-// left that release nothing to undo, and a usage registered before a language switch
-// stayed down (Greptile on #355). Unregistering a usage the report no longer carries
-// is a no-op.
+// finger). Retiring must release, not just forget: QMK updates the whole matrix before
+// it delivers a scan's events, so a slot can read as dead while its own release is
+// still queued, and that release would then have nothing to undo. Unregistering a
+// usage the report no longer carries is a no-op.
 static void slot_retire(ime_slots_t* t, uint8_t i, const ime_slot_io_t* io) {
     const uint8_t usage = t->slot[i].usage;
     t->slot[i].usage = 0;
@@ -57,7 +55,7 @@ void ime_slots_press(ime_slots_t* t, uint8_t row, uint8_t col, uint8_t usage, co
     // More KC_IME keys down at once than there are slots: a held key nobody could
     // release would be stuck, so this press gets a tap instead -- unless a slot
     // already holds the same usage, whose release the tap would steal from the keys
-    // still down (Greptile on #355).
+    // still down.
     for (uint8_t i = 0; i < IME_HELD_SLOTS; ++i) {
         if (t->slot[i].usage == usage) return;
     }

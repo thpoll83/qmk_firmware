@@ -20,17 +20,11 @@ enum poly_os {
     POLY_OS_MACOS   = 2,
     POLY_OS_LINUX   = 3,
     POLY_OS_ANDROID = 4,
-    // 5 = reserved, **currently not used**. Was POLY_OS_IOS; folded into macOS
-    // (identical Cmd/Opt behaviour, and the host never runs on iOS). The slot is
-    // kept and never reused, to honour the append-only wire contract (cmd 29 /
-    // persisted os_state — a protocol-7 keyboard may still hold this value) and to
-    // keep the GNOME/KDE values below pinned at 6/7, matching the host.
+    // 5 = reserved, not used (was POLY_OS_IOS, folded into macOS). Never reuse it: the
+    // values are append-only (cmd 29, persisted os_state) and match the host.
     POLY_OS_IOS = 5, // reserved / not used — folded into POLY_OS_MACOS
-    // Host-detected Linux desktop environments (from XDG_CURRENT_DESKTOP, pushed
-    // over cmd 29). They refine the Super-key shortcut hints — GNOME and KDE bind
-    // the launcher/window-switcher differently — and otherwise behave as Linux.
-    // Not manually pinnable (the KC_OS_SET_* keys stop at Android); a manual Linux
-    // pin or USB detection yields the generic POLY_OS_LINUX.
+    // Host-detected Linux desktops (XDG_CURRENT_DESKTOP, pushed over cmd 29). They change
+    // only the Super-key shortcut hints and otherwise behave as Linux. Not pinnable.
     POLY_OS_LINUX_GNOME = 6,
     POLY_OS_LINUX_KDE   = 7,
     // Protocol 45: four more host-detected desktops, each with its own Super/Ctrl+Alt
@@ -56,18 +50,10 @@ static inline bool poly_os_is_linux(uint8_t os) {
 #define POLY_OS_VALUE_MASK 0x7Fu
 #define POLY_OS_AUTO_FLAG 0x80u
 
-// Map a bare poly_os value (already masked with POLY_OS_VALUE_MASK) to an
-// OS-action chord-table column (polymod_os_actions, enum polymod_os_action_os):
-// the Linux desktop refinements emit the LINUX chords — GNOME/KDE only refine
-// the Super-key *hints*, the poly_os.h note above says they "otherwise behave
-// as Linux" — and everything else passes through (values the module doesn't
-// know fall back to its Unknown column there). Before this fold existed,
-// GNOME/KDE indexed columns the 6-wide table never initialised, so every
-// KC_OS_* action key was silently dead exactly when the host had pushed a
-// Linux desktop environment over cmd 29 (latent since the DE refinements
-// landed; found during the polymod_os_actions extraction). poly_keymap.c
-// _Static_asserts pin POLY_OS_* == OSA_OS_* for the six shared values, which
-// is what makes the pass-through half of this correct.
+// Map a poly_os value (masked with POLY_OS_VALUE_MASK) to a polymod_os_actions chord
+// column: the Linux desktops use the LINUX chords, the rest pass through (unknown values
+// use the module's Unknown column). The _Static_asserts in poly_keymap.c pin
+// POLY_OS_* == OSA_OS_* for the six shared values.
 static inline uint8_t poly_os_action_column(uint8_t os) {
     return poly_os_is_linux(os) ? (uint8_t)POLY_OS_LINUX : os;
 }

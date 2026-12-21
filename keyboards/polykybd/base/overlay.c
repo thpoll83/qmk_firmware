@@ -19,32 +19,23 @@ static volatile uint8_t display_has_overlay_bits[(OVERLAY_MAP_TABLE_CNT/8)+1];
 // Display positions whose overlay is drawn dimmed (cmd 33's OVERLAY_MAP_W_DIM, v23).
 // Indexed like display_has_overlay_bits and cleared with it.
 static volatile uint8_t display_dim_bits[(OVERLAY_MAP_TABLE_CNT/8)+1];
-// ⚠️ overlay_pool[] IS the doom easter-egg's entire game arena (borrowed as RAM). Its
-// size = NUM_OVERLAY_SLOTS*360 = 216,000 B today. If you SHRINK the pool
-// to reclaim RAM, keep it >= ~205 KB or the doom build won't fit: the engine floor
-// is ~144 KB of fixed structure (frame buffer 53,760 + pd_render 58,880 + statics
-// 20,824 + vpatch/compose/mirror/stack) plus a >=~58 KB zone heap. The monolith
-// link fails loudly if it overflows (.doom_shared is pool-sized), but the DoomPack
-// pins its statics at this array's address, so verify both flavours. See
-// doom/doom_arena.h + doom/README.md "Engine integration state" for the breakdown.
+// ⚠️ overlay_pool[] is the doom easter egg's entire game arena (NUM_OVERLAY_SLOTS*360
+// B). Keep it >= ~205 KB: the engine needs ~144 KB of fixed structure plus a >= ~58 KB
+// zone heap. The monolith link fails on overflow (.doom_shared is pool-sized), but the
+// DoomPack pins its statics at this array's address, so verify both flavours
+// (doom/doom_arena.h, doom/README.md "Engine integration state").
 #if defined(POLYKYBD_DOOM) && !defined(POLYKYBD_DOOM_PACK)
-// Doom dev builds: the pool is the linker's .doom_shared block, shared with
-// the game engine's zero-init statics (keyboards/polykybd/ld/
-// RP2040_FLASH_TIMECRIT_DOOM.ld) — game mode and overlay use are mutually
-// exclusive, and the block is exactly pool-sized. NOT zeroed by crt0: the
-// usage bits above gate every read, and reset/refill paths memset it.
-// (The DoomPack flavour keeps the plain array below: the flashed pack links
-// its statics AT the array's measured address instead — docs/design/doom-pack.md.)
+// Doom dev builds: the pool is the linker's .doom_shared block, shared with the
+// engine's zero-init statics (ld/RP2040_FLASH_TIMECRIT_DOOM.ld); game and overlays are
+// mutually exclusive. Not zeroed by crt0: the usage bits gate every read, and the reset
+// and refill paths memset it.
 extern uint8_t __doom_shared_base__[];
 #define overlay_pool ((uint8_t (*)[72*40/8])__doom_shared_base__)
 #define OVERLAY_POOL_SIZE (NUM_OVERLAY_SLOTS*(72*40/8))
 #elif defined(POLYKYBD_DOOM_PACK)
-// DoomPack flavour: the pool is PINNED at the RAM origin (0x20000000) via
-// the dedicated .overlay_pool section (ld/RP2040_FLASH_TIMECRIT_DOOMPACK.ld)
-// so the flashed engine pack's RAM base is a build-independent constant.
-// Like the monolith's .doom_shared the section is NOLOAD (crt0 does not
-// zero it) — the usage bits above gate every read and the reset/refill
-// paths memset it, so boot behaviour is unchanged.
+// DoomPack flavour: the pool is pinned at 0x20000000 (.overlay_pool,
+// ld/RP2040_FLASH_TIMECRIT_DOOMPACK.ld), so the engine pack's RAM base is constant.
+// NOLOAD like .doom_shared.
 static uint8_t overlay_pool [NUM_OVERLAY_SLOTS][72*40/8] __attribute__((section(".overlay_pool")));
 #define OVERLAY_POOL_SIZE sizeof(overlay_pool)
 #else
@@ -87,14 +78,10 @@ roi_bounds_t set_fragment_context_from_buffer(const uint8_t *buffer) {
     g_fragment_context.roi.x = buffer[3];
     g_fragment_context.roi.xx = buffer[4]&0x7f;
     g_fragment_context.roi.compressed = ((buffer[4]&0x80)!=0);
-    // SECURITY: the ROI bounds are raw host bytes (y/yy up to 63, x up to 255,
-    // xx up to 127) but the keycap is only 72x40. Unclamped, copy_rectangle_to_overlay_xy
-    // would index a 360-byte overlay row well past its end (OOB write into adjacent
-    // overlay_pool[]). Clip to the visible window so x/y are valid start coords and
-    // xx/yy are valid exclusive ends. (A second backstop lives in the copy loop.)
-    // NOTE: x/y are INCLUSIVE start pixels (max SCREEN_-1) while xx/yy are
-    // EXCLUSIVE ends (max SCREEN_); width = xx-x, so a 1px ROI (xx==x+1) is valid
-    // and x==xx is an empty (no-write) region — this clamp imposes no min size.
+    // SECURITY: the ROI bounds are raw host bytes, but the keycap is 72x40; unclamped,
+    // copy_rectangle_to_overlay_xy would write past the overlay. Clip to the window.
+    // x/y are inclusive starts (max SCREEN_-1), xx/yy exclusive ends (max SCREEN_);
+    // x == xx is an empty region. The copy loop has a second check.
     bool clamped = false;
     if (g_fragment_context.roi.xx > SCREEN_WIDTH)   { g_fragment_context.roi.xx = SCREEN_WIDTH;      clamped = true; }
     if (g_fragment_context.roi.yy > SCREEN_HEIGHT)  { g_fragment_context.roi.yy = SCREEN_HEIGHT;     clamped = true; }
@@ -145,13 +132,9 @@ uint8_t (* get_overlay_pool(void))[72*40/8] {
 static uint8_t s_overlay_discard[72*40/8];
 
 uint8_t* get_overlay(uint16_t overlay_idx) {
-    // SECURITY: this is the single place overlay_pool[] is dereferenced. The index
-    // arrives from the host-programmed mapping (get_display_pool_slot -> display_to_pool[],
-    // cmd 21) and is only validated at write time today, so an out-of-range value
-    // here would read/write past the pool. Route it to a discard row instead —
-    // memory-safe AND non-destructive (no real slot is read or overwritten; slot 0
-    // would have been a legitimate keycap image). Logged once so a stale/buggy
-    // mapping doesn't disappear silently, one-shot to avoid flooding the render path.
+    // SECURITY: the only place overlay_pool[] is dereferenced. The index comes from the
+    // host-programmed mapping (display_to_pool[], cmd 21), so an out-of-range value goes
+    // to a discard row (no real slot is read or overwritten), logged once.
     if (overlay_idx >= NUM_OVERLAY_SLOTS) {
         static bool s_logged = false;
         if (!s_logged) {
@@ -224,26 +207,15 @@ void set_all_display_has_overlay(void) {
     }
 }
 
-// Reset every (keycode-slot, modifier-variant) -> pool-slot association to the
-// identity, which is the state uploads address the pool through.
-//
-// The pool is no longer *indexed* by (slot, variant) for RENDERING — it is a
-// plain bank of NUM_OVERLAY_SLOTS images the host assigns to display positions
-// via cmd 21 — but the flat (slot, variant) index is still the only ADDRESS the
-// upload wire format has, so the identity is what makes "write pool slot N"
-// expressible. See the warning in the body before changing anything here.
+// Reset every (keycode-slot, modifier-variant) -> pool-slot entry to the identity.
+// Rendering uses the host's mapping (cmd 21), but uploads still address a pool slot by
+// its flat (slot, variant) index, through this table.
 void reset_display_to_pool(void) {
-    // ⚠️ IDENTITY IS LOAD-BEARING FOR UPLOADS — do not "simplify" this to a zero
-    // fill. Every upload path resolves its destination THROUGH this table
-    // (fill_overlay.c: adjust_overlay_idx_to_mod() then get_display_pool_slot()),
-    // and an MRU upload addresses pool slot N by sending the (keycode, modifier)
-    // pair whose flat index IS N — host OverlayMRUCache.pool_slot_to_firmware_address:
-    //     keycode_slot = N % 90 ; modifier_var = N / 90
-    // The host uploads images FIRST and sends the real display->pool mapping
-    // afterwards, so throughout that window this table must be the identity or
-    // every image lands in whatever slot the table happens to point at. Zeroing it
-    // sent all of them to slot 0: nearly every keycap went blank and the Esc
-    // position (which maps to slot 0) showed the pile-up (field, 2026-08-01).
+    // ⚠️ The identity is required for uploads; do not zero-fill. Every upload resolves
+    // its destination through this table (fill_overlay.c: adjust_overlay_idx_to_mod(),
+    // get_display_pool_slot()), and the host uploads images before it sends the
+    // mapping (OverlayMRUCache.pool_slot_to_firmware_address: keycode_slot = N % 90,
+    // modifier_var = N / 90). Zeroed, every image went to slot 0.
     for(int16_t i = 0; i < NUM_OVERLAY_SLOTS; ++i) {
         display_to_pool[i] = i;
     }

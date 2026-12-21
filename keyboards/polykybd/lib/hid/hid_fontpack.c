@@ -1,13 +1,10 @@
 // Copyright 2026 thpoll83
 // SPDX-License-Identifier: GPL-2.0-or-later
 //
-// HID transport for flashing the external-flash "PlyF" font pack to BOTH halves.
-// It reuses the firmware-update machinery: fw_staging with FW_TARGET_FONTPACK
-// (deferred erase, page accumulation, dual-core flash safety, the slave bridge
-// and relay-first chunk protocol) — only the flash region and the finalize
-// action differ (write in place at the resource region; on commit re-load fonts
-// with NO reboot). The slave routes by the `target` byte carried in the BEGIN
-// transaction and remembers it for the chunk/commit transactions.
+// HID transport for flashing the "PlyF" font pack to both halves, on the
+// firmware-update machinery (fw_staging with FW_TARGET_FONTPACK). It writes in place
+// at the resource region and reloads fonts on commit, with no reboot. The slave
+// takes the `target` from BEGIN.
 
 #include "hid_fontpack.h"
 
@@ -20,7 +17,7 @@
 #include "lib/drivers/fw_staging.h"
 #include "base/fontpack.h"
 #include "base/update.h"        // poly_prepare_for_flash()
-#include "doom/doom_mode.h"     // doom_mode_active() (inline false unless POLYKYBD_DOOM)
+#include "doom/doom_mode.h"     // doom_mode_active()
 
 #include <print.h>
 #include <string.h>
@@ -28,20 +25,11 @@
 
 #define HID_DATA_IDX 2
 
-// Which bundle the in-progress BEGIN/CHUNK/COMMIT sequence targets — remembered
-// so COMMIT can report the just-flashed bundle's content_version.
+// Bundle of the current BEGIN/CHUNK/COMMIT sequence, for COMMIT's content_version.
 static uint8_t s_fontpack_bundle = 0;
 
-// Writes the 3-byte reply header for a command whose status is one of several
-// values: 'P', the command id, then the status byte. The sibling of hid_com.c's
-// boolean `hid_reply()`, which cannot express COMMIT's three outcomes.
-//
-// Building the bytes instead of writing a `"P\x52R"` literal is deliberate twice
-// over: the status comes from the FONTPACK_COMMIT_* constants (so the header owns
-// the wire values and cannot drift from what is emitted), and there is no `\xHH`
-// escape for a following letter to be swallowed into — `"P\x52C"` would be a
-// single 0x52C character constant, not three bytes, and 'C' being a hex digit is
-// the only thing that decides it. Nothing here can hit that trap.
+// 'P', cmd, status: hid_reply() is boolean and cannot express COMMIT's three
+// outcomes. ⚠️ No string literal: in `"P\x52C"` the 'C' joins the hex escape.
 static inline void fontpack_reply_status(uint8_t *data, uint8_t cmd, uint8_t status) {
     data[0] = 'P';
     data[1] = cmd;
@@ -58,19 +46,16 @@ bool hid_fontpack_receive(uint8_t *data, uint8_t length) {
             uint8_t  bundle = data[HID_DATA_IDX + 8];
             s_fontpack_bundle = bundle;
 
-            // The pseudo bundles FONTPACK_BUNDLE_DOOMWAD / _DOOMPACK select the
-            // doom targets (the WHX slot / the executable engine pack slot in
-            // the upper resource region — docs/design/doom-pack.md) — same
-            // transport, different fixed slot + finalize.
+            // FONTPACK_BUNDLE_DOOMWAD / _DOOMPACK select the doom slots
+            // (docs/design/doom-pack.md): same transport, other slot and finalize.
             bool    is_doomwad  = (bundle == FONTPACK_BUNDLE_DOOMWAD);
             bool    is_doompack = (bundle == FONTPACK_BUNDLE_DOOMPACK);
             uint8_t target      = is_doomwad  ? FW_TARGET_DOOMWAD
                                 : is_doompack ? FW_TARGET_DOOMPACK
                                               : FW_TARGET_FONTPACK;
 
-            // Resolve the fixed slot; an unknown id (or a pack bigger than the
-            // slot) is rejected. The stager writes in place at the slot. Never
-            // while game mode holds core1/the pool — the stager halts core1.
+            // An unknown id or a pack bigger than the slot is rejected. Never in game
+            // mode: the stager halts core1.
             uint32_t slot_off = 0, slot_size = 0;
             bool     slot_ok;
             if (is_doomwad) {
@@ -84,14 +69,14 @@ bool hid_fontpack_receive(uint8_t *data, uint8_t length) {
             } else {
                 slot_ok = fontpack_slot(bundle, &slot_off, &slot_size);
             }
-            // Doom targets: just a magic-sized floor (finalize/loader do the rest).
+            // Doom targets: a magic-sized floor; finalize checks the rest.
             uint32_t min_size  = (is_doomwad || is_doompack) ? 8u : (uint32_t)sizeof(fontpack_header_t);
             bool     master_ok = (slot_ok && !doom_mode_active() &&
                                   pack_size >= min_size && pack_size <= slot_size);
             if (slot_ok) fw_staging_set_fontpack_slot(slot_off, slot_size);
 
             fw_up_begin_sync_t begin_msg;
-            memset(&begin_msg, 0, sizeof(begin_msg));   // deterministic padding for the CRC
+            memset(&begin_msg, 0, sizeof(begin_msg));   // padding is in the CRC
             begin_msg.op         = FLASH_STAGE_BEGIN;
             begin_msg.image_size = pack_size;
             begin_msg.image_crc  = pack_crc;
@@ -99,16 +84,9 @@ bool hid_fontpack_receive(uint8_t *data, uint8_t length) {
             begin_msg.bundle     = bundle;
             begin_msg.crc32      = 0;
 
-            // Dedup re-polls so a new image kicks the erase once (mirrors hid_fw_up).
-            // Keyed on bundle too, so switching bundles re-triggers the slot erase.
+            // A new image (or bundle) starts the erase once; re-polls do not.
             static fw_up_xfer_key_t s_erased = FW_UP_XFER_KEY_NONE;
-            // One-shot dedup for the "slave not ready" diagnostic below. Hoisted
-            // here (not local to the telemetry block) so a fresh flash re-arms it:
-            // otherwise a second flash whose slave_ack equals the first's is
-            // suppressed — which is exactly why the FW-9 unsigned test logged no
-            // snapshot last round (same 0xe4 as the tampered test). It is keyed on
-            // the image, not the bundle: tampered/unsigned share bundle 0x7e but
-            // differ in pack_crc, so new_image re-arms between them.
+            // Dedup for the "slave not ready" line; a new image re-arms it.
             static uint8_t  s_last_begin_slave_ack = 0xFF;
             fw_up_xfer_begin_t r;
             const char status = fw_up_xfer_begin(&begin_msg, master_ok, &s_erased, &r);
@@ -116,32 +94,20 @@ bool hid_fontpack_receive(uint8_t *data, uint8_t length) {
             const bool    slave_ok    = r.slave_ok;
             const bool    master_done = r.master_done;
             if (r.new_image && master_ok) {
-                s_last_begin_slave_ack = 0xFF;   // re-arm the not-ready diagnostic for this flash
+                s_last_begin_slave_ack = 0xFF;
                 uprintf("FONTPACK_BEGIN: bundle=%u size=%lu crc=0x%08lx (master+slave staging)\n",
                         bundle, (unsigned long)pack_size, (unsigned long)pack_crc);
             }
 
-            // Telemetry for the FW-9 3rd-doom-flash hang: when OUR erase is done but
-            // the slave still isn't ready, surface WHAT the slave answered. The rig
-            // reads the master console only, so this is the one place that can tell
-            // "slave alive, still erasing" (SYNC_ACK_SIG / SYNC_BUSY) apart from
-            // "slave not answering / wedged" (SYNC_GIVEUP / SYNC_CRC32_ERR). Change-
-            // triggered so it never floods the ~1 Hz re-poll.
+            // Master erased but slave not ready: log the slave's answer, on change
+            // only. Tells "still erasing" (SYNC_ACK_SIG / SYNC_BUSY) from "not
+            // answering" (SYNC_GIVEUP / SYNC_CRC32_ERR); the rig reads only the master.
             if (master_ok && master_done && !slave_ok) {
                 if (slave_ack != s_last_begin_slave_ack) {
                     s_last_begin_slave_ack = slave_ack;
                     uprintf("FONTPACK_BEGIN: master erased, slave not ready (bundle=%u slave_ack=0x%02x)\n",
                             bundle, slave_ack);
-                    // A) slave visibility for the FW-9 doom re-flash wedge. The rig
-                    // reads the master console only, so dump the slave's fw_staging
-                    // counters over the read-only STATUS op (its own transaction, not
-                    // a core1/erase change). It answers the exact question the
-                    // slave_ack alone can't: is the slave DARK ("RPC FAILED — slave
-                    // unresponsive") or ALIVE-BUT-STUCK — and if alive, whether it
-                    // even saw the BEGIN (begin_handler_calls), started erasing
-                    // (erase_sector_next/count), and is still ticking process_deferred.
-                    // Change-triggered like the line above, so one snapshot per state,
-                    // no re-poll flood. Read-only: adds a probe path, changes nothing.
+                    // The slave's fw_staging counters over the read-only STATUS op.
                     fw_up_log_slave_status("begin-not-ready", NULL);
                 }
             }
@@ -154,10 +120,8 @@ bool hid_fontpack_receive(uint8_t *data, uint8_t length) {
         }
 
         case CMD_FONTPACK_CHUNK: {   // data[2..5]=offset, data[6..]=FW_UP_CHUNK_SIZE bytes
-            // Relay to the slave FIRST (identity-bound reply: a chunk only counts
-            // once the slave's write cursor moved PAST this offset), then write the
-            // master's own copy — so a failed relay leaves both cursors in lock-step.
-            // A NACK reports the lower of the two halves' cursors.
+            // Slave first (a chunk counts once its cursor moved past this offset),
+            // then the master. A NACK reports the lower of the two cursors.
             (void)fw_up_xfer_chunk(data, length, CMD_FONTPACK_CHUNK, "FONTPACK_CHUNK", NULL);
             raw_hid_send(data, length);
             return true;
@@ -165,57 +129,35 @@ bool hid_fontpack_receive(uint8_t *data, uint8_t length) {
 
         case CMD_FONTPACK_COMMIT: {   // slave finalize+reload, then master finalize+reload (no reboot)
             uint8_t slave_ack = fw_up_xfer_commit_slave();
-            bool master_ok = fw_staging_finalize();   // FONTPACK target: verifies CRC + fontpack_reload()
+            bool master_ok = fw_staging_finalize();   // verifies CRC + fontpack_reload()
             bool is_doom = s_fontpack_bundle == FONTPACK_BUNDLE_DOOMWAD ||
                            s_fontpack_bundle == FONTPACK_BUNDLE_DOOMPACK;
             bool slave_ok = (slave_ack == SYNC_ACK);
             bool ok = slave_ok && master_ok;
 
-            // THREE distinct statuses, not one '!'. A dropped split-link ACK and a
-            // staged-CRC mismatch are opposite events with opposite remedies, and
-            // collapsing them made the host report "CRC mismatch or the font pack was
-            // rejected" for a pack whose CRC was perfect and whose data was already
-            // live on the master (field 2026-08-17) — which sent the diagnosis the
-            // wrong way for two rounds. Exactly the confusion FW_UP_COMMIT was split
-            // into four statuses to end; this is the same mistake one command over.
-            //   '.' both halves finalized (the slave's font-table reload is deferred to
-            //       its housekeeping by design, and cannot fail — see hid_fontpack.h)
-            //   'R' the MASTER's finalize REJECTED the image (staged CRC mismatch, or
-            //       the flashed slot did not load as a valid PlyF) — a real data
-            //       problem; the host must re-flash.
-            //   'L' the master committed but the slave did not ANSWER within the
-            //       bridge's retries (a LINK failure). The master's copy is live and
-            //       correct; re-sending COMMIT is free (finalize leaves
-            //       s_staged_crc/s_image_crc and the write cursor untouched, and the
-            //       slave's flash_stage_commit is likewise idempotent), so the host
-            //       retries rather than re-streams. A slave that ANSWERED and refused
-            //       is NOT this case — it is 'R', because retrying cannot change what
-            //       is in that half's flash.
-            // Only ask the slave when its answer is genuinely ambiguous: a refusal ack
-            // is self-describing, and if the MASTER already rejected the image the
-            // status is 'R' regardless — so short-circuit rather than spend an RPC
-            // inside raw_hid_receive(), which runs on the main loop.
+            // A lost ACK and a bad image need different remedies:
+            //   '.' both halves finalized (hid_fontpack.h)
+            //   'R' rejected: master CRC mismatch / invalid PlyF, or the slave refused.
+            //       The host re-flashes.
+            //   'L' master live, slave did not answer. COMMIT is idempotent on both
+            //       halves, so the host may resend it.
+            // Probe the slave only when its answer is ambiguous (it costs an RPC on
+            // the main loop).
             bool slave_refused = !slave_ok && master_ok &&
                                  fw_up_slave_refused_commit(slave_ack, "FONTPACK_COMMIT");
             uint8_t status = fontpack_commit_status(master_ok, slave_ok, slave_refused);
             memset(data, 0, length);
             fontpack_reply_status(data, CMD_FONTPACK_COMMIT, status);
-            // Report the slot's content_version whenever the MASTER's copy is live —
-            // including 'L', where it is precisely what tells the host the data landed
-            // and only the acknowledgement was lost.
+            // content_version whenever the master's copy is live, 'L' included.
             if (master_ok && !is_doom) {
                 uint16_t cver = fontpack_bundle_version(s_fontpack_bundle);
                 memcpy(&data[3], &cver, 2);
-                // The 'V' block combines both halves (v20): record what the slave
-                // just committed so a perfect flash does not read as behind.
+                // The 'V' block combines both halves: record the slave's version.
                 if (slave_ok) {
                     fw_up_note_slave_bundle(s_fontpack_bundle, cver);
                 }
             }
-            // Any other outcome may still have changed the slave's copy (its ACK
-            // lost, or the master's finalize failed after the slave's succeeded),
-            // so the cached slave versions must be read again rather than combined
-            // with the master's as if nothing happened.
+            // Any other outcome may have changed the slave's copy: re-read its versions.
             if (!is_doom && !(master_ok && slave_ok)) {
                 fw_up_slave_versions_invalidate(s_fontpack_bundle);
             }

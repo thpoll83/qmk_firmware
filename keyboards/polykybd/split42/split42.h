@@ -29,34 +29,21 @@ struct display_info {
 };
 
 /*
- * BITMASK macros select ONE keycap display by pulling one shift-register output
- * low (all others high). split42 has 3 registers, so 3 mask bytes. bitmask[0] is
- * the byte shifted in LAST (farthest from the MCU in the chain) — same convention
- * as split72's 5-register macros.
+ * BITMASK macros select one keycap display by pulling one shift-register output low.
+ * bitmask[0] is the byte shifted in last, as in split72.
  */
 #define BITMASK1(x) .bitmask = {~0, ~0, (uint8_t)(~(1<<(x)))}
 #define BITMASK2(x) .bitmask = {~0, (uint8_t)(~(1<<(x))), ~0}
 #define BITMASK3(x) .bitmask = {(uint8_t)(~(1<<(x))), ~0, ~0}
 
 // Variant parameters consumed by the shared poly_keymap.c:
-//   POLY_DISP_ROW_0 / _3 — the shift-register seed update_displays() latches to
-//                          select the FIRST keycap display of the row-0 scan and of
-//                          the second-half (row-3) scan, then shifts across.
+//   POLY_DISP_ROW_0 / _3 — unused here (table mode), kept for the shared declarations.
 //   POLY_SPLASH_*        — the right-half boot splash (128x32 status OLED, 2 rows).
 //
-// split42's 6-column matrix occupies only the low 6 bits of each 8-bit shift
-// register (the 2 high bits carry the thumb OLEDs), so the split72-style scan
-// (one 0-bit walked one shift per column) under-shifts by 2 per row and mis-aligns
-// every row below row 0. POLY_DISP_SELECT_BY_TABLE switches the shared render/idle
-// scans (poly_keymap.c) to select each key straight from key_display[] instead — the
-// SAME table keypress-invert uses — so render and invert can never drift and the
-// only place physical-wiring knowledge lives is that one table. Consequently
-// POLY_DISP_ROW_0/_3 are unused for split42 (the seed is a no-op in table mode);
-// they are kept only to satisfy the shared declarations.
-//
-// ⚠️ HARDWARE-VERIFY (bench): the THUMB entries in key_display[] (split42.c) are still
-// a best guess — press each thumb, note which OLED inverts, and correct that one
-// table. The letter rows are confirmed correct.
+// The 6 columns use only the low 6 bits of each register, so the split72-style walk
+// would misalign every row. POLY_DISP_SELECT_BY_TABLE makes the shared scans select
+// each key from key_display[], the same table keypress-invert uses.
+// ⚠️ The thumb entries in key_display[] (split42.c) are not verified on a right half.
 #define POLY_DISP_SELECT_BY_TABLE 1
 #define POLY_DISP_ROW_0    BITMASK1(0)
 #define POLY_DISP_ROW_3    BITMASK3(2)
@@ -64,42 +51,30 @@ struct display_info {
 #define POLY_SPLASH_R2     U" 4 2"
 #define POLY_SPLASH_R2_ROW 2
 
-// The picker row is only 6 positions per half (12 total).  The page arrows take the
-// OUTER ENDS — prev at the far left, next at the far right — as on split72 and on
-// the emoji / language layers, leaving 5 variation slots per block, 10 vs split72's
-// 12.  The stored pick is an ABSOLUTE variation index either way, so the two page
-// sizes cost nothing: the same accent survives moving between the models.
+// The picker row has 6 positions per half. The page arrows take the outer ends,
+// leaving 5 variation slots per block. The stored pick is an absolute variation index,
+// so it survives moving between the models.
 #define LATIN_PICKER_SLOTS 10
 
-// Board name reported in the GET_ID (cmd 6) string, so the host shows the right
-// variant. hid_com.c falls back to "Split72" when a variant doesn't define this,
-// so split72's GET_ID stays byte-identical (it relies on that fallback).
+// Board name in the GET_ID (cmd 6) string. hid_com.c falls back to "Split72".
 #define POLY_KB_NAME "Split42"
 
 void invert_display(uint8_t r, uint8_t c, bool state);
 
 /*
- * The DISPLAY index (0..N, = disp_row*MATRIX_COLS + disp_col) behind matrix (r,c),
- * or 255 when there is no panel. split42 is a symmetric CRKBD — both halves carry
- * all 6 columns — so there is NO right-half column fold and this is just the matrix
- * index folded into this half's row range. It exists so the shared poly_keymap.c can
- * address a panel the same way on both variants; see split72.h for the fold that
- * makes the distinction matter there.
+ * The display index behind matrix (r,c), or 255 when there is no panel. No column
+ * fold here (see split72.h); only the row offset.
  */
 uint8_t key_display_index(uint8_t r, uint8_t c);
 
-/* Inverse of key_display_index(): display index on the left/right half -> matrix
- * (row, col). split42 has no column fold, only the row offset. */
+/* Inverse of key_display_index(); only the row offset. */
 bool display_index_to_matrix(bool right, uint8_t idx, uint8_t *row, uint8_t *col);
 
 const uint8_t* get_key_disp_bitmask(uint8_t index);
 
 /*
- * True when a real per-keycap OLED sits behind matrix (r,c). Every split42 key
- * has one (42 keys, 42 OLEDs; the 6 NO_LED entries in g_led_config are matrix
- * slots with no key at all), so this is unconditionally true here. It exists so
- * the shared HID and split-sync call sites can guard uniformly — see the
- * split72 header, where one key per half genuinely has no display.
+ * True when a per-keycap OLED sits behind matrix (r,c): always true on split42. The
+ * shared call sites need it for split72.
  */
 bool key_has_display(uint8_t r, uint8_t c);
 

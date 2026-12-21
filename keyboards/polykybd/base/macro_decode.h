@@ -5,36 +5,27 @@
 #include <stdbool.h>
 #include <stdint.h>
 
-// Pure decoding for the dynamic-macro buffer: where macro N starts, how much of the
-// buffer is in use, and what the next step is. Deliberately dependency-free -- no
-// quantum.h, no EEPROM, no timer -- so it links against a RAM buffer in a unit test.
+// Pure decoding for the dynamic-macro buffer (where macro N starts, how much is used,
+// the next step), with no QMK dependency, so it is unit-tested on a RAM buffer.
 //
-// This is the same split as base/fw_up_verdict.c: the part with a bug history is the
-// arithmetic, and the arithmetic is the part that was unreachable while it lived
-// inside a function that also did I/O.
-//
-// WIRE FORMAT -- QMK's own send-string encoding, NOT Vial's extension of it.
-// A macro is a run of bytes terminated by NUL; macro N is found by skipping N NULs.
+// WIRE FORMAT: QMK's send-string encoding (not Vial's extension), so QMK's
+// dynamic_keymap_macro_send() plays the same buffer. A macro is a run of bytes
+// terminated by NUL; macro N is found by skipping N NULs.
 //
 //   <printable>              type that character
 //   0x01 0x01 <kc>           tap keycode
 //   0x01 0x02 <kc>           press keycode
 //   0x01 0x03 <kc>           release keycode
 //   0x01 0x04 <ascii digits> wait N ms, terminated by the first non-digit (which is
-//                            re-read as the next step, exactly as send_string does)
+//                            re-read as the next step, as send_string does)
 //
-// Keycodes are 8-bit, i.e. basic keycodes only. That covers every modifier
-// (KC_LCTL..KC_RGUI are 0xE0..0xE7), so chords are expressible; mod-taps and layer
-// keycodes are not, and a 16-bit extension opcode can be added if that ever bites.
-// Staying on the base encoding rather than Vial's means QMK's own
-// dynamic_keymap_macro_send() can still play the very same buffer, which is a real
-// cross-check rather than a theoretical one.
+// Keycodes are 8-bit (basic keycodes, including the modifiers 0xE0..0xE7); mod-taps
+// and layer keycodes cannot be expressed.
 
-// Written into the buffer's LAST byte while a body write is in flight, so an
-// interrupted write reads as not-intact and playback refuses it. Any non-zero value
-// works -- poly_macro_buffer_intact() only asks "is the final byte NUL" -- and it is
-// the same marker the host raises before it streams. It lives here, with the format,
-// because poly_macro_buffer_intact() below is what reads it.
+// Written into the buffer's last byte while a body write is in flight, so an
+// interrupted write reads as not intact and playback refuses it. Any non-zero value
+// works (poly_macro_buffer_intact() checks for a final NUL); the host raises the same
+// marker before it streams.
 #define POLY_MACRO_INCOMPLETE 0xFF
 
 #define POLY_MACRO_PREFIX    0x01

@@ -7,10 +7,8 @@
 // the RAM tables and the QMK hooks are in poly_combos.c.
 //
 // Storage: two 4 KB flash sectors of their own at FW_COMBO_STORE_OFFSET (top of the
-// staging region, below the handedness stamp), NOT the emulated EEPROM. The EEPROM
-// is full (the macro body buffer takes all the space it leaves), every EEPROM byte
-// is also a RAM byte (the wear-levelling cache), and a wear-levelling recovery
-// clears the whole store; sectors of our own have none of those costs.
+// staging region, below the handedness stamp), not the emulated EEPROM: that is full,
+// costs RAM per byte (wear-levelling cache) and can be cleared whole by a recovery.
 //
 // A record is five little-endian uint16 values (10 bytes on the wire and in flash):
 //   combo      keys[0..3], result        keys packed from the front, 0 = unused
@@ -208,20 +206,15 @@ static inline poly_td_plan_t poly_td_plan(const poly_tap_dance_rec_t *r, uint8_t
 }
 
 // ---- Where the next store image goes -------------------------------------------
-//
-// The store is POLY_COMBO_STORE_SECTORS sectors of POLY_COMBO_STORE_SLOTS slots,
-// one image per slot (poly_combos.c). clean[s][i] is true when slot i of sector s
-// is fully erased; tried[s][i] when this commit already programmed it (a write that
-// did not take can leave a slot erased); newest is the sector of the newest valid
-// image, or
+// POLY_COMBO_STORE_SECTORS sectors of POLY_COMBO_STORE_SLOTS slots, one image per slot
+// (poly_combos.c). clean[s][i]: slot i of sector s is fully erased. tried[s][i]: this
+// commit already programmed it. newest: sector of the newest valid image, or
 // POLY_COMBO_STORE_SECTORS when there is none. The rule:
 //   1. a clean slot in the newest image's sector (or sector 0 with no image);
 //   2. else a clean slot in another sector, without an erase;
-//   3. else erase a sector that does NOT hold the newest image, and use its first
+//   3. else erase a sector that does not hold the newest image, and use its first
 //      untried slot.
-// Tried slots are never picked again within a commit.
-// So the newest valid image is never erased, and a slot that failed to program is
-// skipped (it is no longer clean) instead of being erased and retried.
+// The newest valid image is never erased, and a slot that failed to program is skipped.
 #define POLY_COMBO_STORE_SECTORS 2u
 #define POLY_COMBO_STORE_SLOTS   8u
 

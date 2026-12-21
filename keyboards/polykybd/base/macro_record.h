@@ -7,26 +7,17 @@
 
 #include "macro_decode.h"
 
-// Recording a macro ON THE KEYBOARD: the encoder that turns live key events into a
-// dynamic-macro body, and the splice that puts that body into the shared buffer.
-//
-// Pure by construction -- a byte reader/writer callback, a caller-supplied clock, no
-// quantum.h, no EEPROM, no timer -- so both link against a RAM buffer in a unit test.
-// Same seam as base/macro_decode.c and base/fw_up_verdict.c, and for the same reason:
-// the arithmetic is the part with a bug future, and it is only unreachable while it
-// shares a function with the I/O.
-//
-// The output is QMK's own send-string encoding (see macro_decode.h), unchanged, so a
-// recorded body is still playable by dynamic_keymap_macro_send(). Design notes and the
-// decisions behind the gesture live in ../docs/design/macro-record.md.
+// Recording a macro on the keyboard: the encoder that turns live key events into a
+// dynamic-macro body, and the splice that puts the body into the shared buffer. Pure
+// (byte reader/writer callbacks, caller-supplied clock), so it is unit-tested on RAM.
+// The output is QMK's send-string encoding (macro_decode.h), playable by
+// dynamic_keymap_macro_send(). Design: ../docs/design/macro-record.md.
 
 // ---------------------------------------------------------------------------
 // Encoder
 
-// A gap shorter than this is not worth a step: replay already spaces steps by
-// POLY_MACRO_STEP_MS, and recording every real gap roughly triples the size of a body
-// for no benefit. Above it the pause was deliberate (waiting for a dialog, a menu),
-// which is exactly what a macro has to reproduce.
+// Gaps shorter than this are not recorded (replay spaces steps by POLY_MACRO_STEP_MS);
+// longer pauses were deliberate and are reproduced.
 #ifndef POLY_MACRO_REC_GAP_MS
 #    define POLY_MACRO_REC_GAP_MS 150
 #endif
@@ -76,32 +67,20 @@ bool poly_macro_rec_key(poly_macro_rec_t *r, uint8_t code, bool pressed, uint32_
 bool poly_macro_rec_full(const poly_macro_rec_t *r);
 
 // Close the recording: append an UP for every key still down, in reverse press order,
-// and return the body length. Derived by WALKING the body through poly_macro_decode()
-// rather than from a parallel "held" list kept during capture -- the guarantee that
-// matters is "every DOWN in this body has an UP", and reading it back is what proves
-// it. Idempotent: calling it twice adds nothing the second time.
-//
-// No trailing delay: a release at the end of a recording is the user stopping, not
-// the macro waiting, so the flush takes no clock at all.
+// and return the body length. Found by walking the body with poly_macro_decode(), which
+// proves every DOWN has an UP. Idempotent. No trailing delay.
 uint16_t poly_macro_rec_finish(poly_macro_rec_t *r);
 
 // ---------------------------------------------------------------------------
 // Report diff
 
-// Capture happens at the REPORT, not at the keycode: the shim wraps QMK's host driver
-// and diffs successive keyboard reports, so it records what the host actually
-// receives. That removes the whole "what cannot be recorded" category -- mod-taps,
-// the macOS GUI/Alt swap, the Intl picker's registered Ctrl and unicode input all
-// arrive here as plain 0x04..0xFF keycodes with no special cases.
-//
-// Kept pure by taking BYTES rather than report_keyboard_t: `mods` plus either the six
-// 6KRO slots or the 30-byte NKRO bitmap. The caller is what knows which QMK is
-// sending, and this file never learns.
+// Capture is at the report: the shim wraps QMK's host driver and diffs successive
+// keyboard reports, so mod-taps, the macOS swap, the Intl Ctrl and unicode input all
+// arrive as plain keycodes. Takes bytes (`mods` plus the six 6KRO slots or the 30-byte
+// NKRO bitmap); the caller knows which.
 
-// A 6KRO report's key array. The slots are an unordered SET -- QMK compacts them on
-// release, so a key can move between slots with nothing having happened to it, and a
-// slot-by-slot comparison would report a spurious release AND press for every key
-// after the one that was let go.
+// A 6KRO key array is an unordered set: QMK compacts it on release, so compare
+// membership, not slot by slot.
 #define POLY_MACRO_REC_KRO_KEYS 6
 // An NKRO report's bitmap: 30 bytes, one bit per keycode, LSB first.
 #define POLY_MACRO_REC_NKRO_BYTES 30
@@ -110,13 +89,9 @@ uint16_t poly_macro_rec_finish(poly_macro_rec_t *r);
 typedef void (*poly_macro_rec_event_fn)(uint8_t code, bool pressed, void *ctx);
 
 // Diff two 6KRO reports and report every transition.
-//
-// ⚠️ ORDER IS THE CONTRACT, and it is not the obvious one: key releases, then modifier
-// releases, then modifier presses, then key presses. A macro replays its steps in the
-// order they were recorded, so emitting a modifier press before the release of the key
-// it does not belong to would replay as a chord the user never typed -- and emitting
-// the new key before its modifier types the unmodified character. This is the same
-// reasoning the Intl picker's release-swallow ownership rule rests on.
+// ⚠️ Order is the contract: key releases, modifier releases, modifier presses, key
+// presses. Otherwise replay produces chords the user never typed, or a key without
+// its modifier.
 void poly_macro_rec_diff_6kro(uint8_t prev_mods, const uint8_t *prev_keys,
                               uint8_t next_mods, const uint8_t *next_keys,
                               poly_macro_rec_event_fn emit, void *ctx);
@@ -179,11 +154,8 @@ poly_macro_splice_result_t poly_macro_commit_begin(poly_macro_commit_t *c,
                                                    uint16_t len, uint16_t end);
 
 // Does at most `budget` byte writes. Returns true while work remains.
-//
-// ⚠️ The buffer reads as NOT intact from the first step until the last one, on purpose.
-// Interrupting a splice -- a power cut, a reset -- must leave something poly_macro_start()
-// refuses, or the tail of a former macro is promoted into a macro of its own and a
-// keypress types a fragment of whatever it used to hold.
+// ⚠️ The buffer reads as not intact from the first step to the last, so an interrupted
+// splice leaves something poly_macro_start() refuses.
 bool poly_macro_commit_step(poly_macro_commit_t *c, uint16_t budget);
 
 bool poly_macro_commit_done(const poly_macro_commit_t *c);

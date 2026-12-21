@@ -121,12 +121,9 @@ def draw(setpix, font, x, y, text):
         if not (f['first'] <= cp <= f['last']):
             continue
         g = gl[cp - f['first']]
-        # COLUMN-NATIVE (OLED page) layout, matching kdisp_write_gfx_char and the
-        # host's tools/gfx_font.py: 1 byte = 8 VERTICAL pixels, cb bytes per
-        # column, LSB = top of the page. NOT the classic row-major Adafruit
-        # layout — reading it that way renders scrambled glyphs that look like
-        # dither noise (which is what this tool did before the ABI-2 transpose
-        # was accounted for here).
+        # COLUMN-NATIVE (OLED page) layout, as kdisp_write_gfx_char and the host's
+        # tools/gfx_font.py: 1 byte = 8 VERTICAL pixels, cb bytes per column, LSB =
+        # top of the page. Read row-major (classic Adafruit), glyphs look like noise.
         cb = (g['h'] + 7) >> 3
         for gx in range(g['w']):
             col = g['off'] + gx * cb
@@ -337,17 +334,13 @@ def build_telemetry_panel(usb_side, small, fw="0.16.18", proto=15, hw="0x0320", 
     if not usb_side:
         l_link = "Lnk n/a"
     elif link is None or link[1] == 0:
-        # ⚠️ frames == 0 is the SAME branch, because the C tests `ls.attempts == 0U`
-        # BEFORE it computes a rate -- so a zero-frame panel showing a percentage is
-        # a reading no keyboard can produce. Mirroring only the None case let
-        # `--link 0,0` render "Lnk 0.0% 0", i.e. the preview drifting from the C in
-        # exactly the direction it exists to catch.
+        # ⚠️ frames == 0 takes the SAME branch: the C tests `ls.attempts == 0U` before
+        # computing a rate, so a zero-frame percentage is a reading no keyboard shows.
         l_link = "Lnk idle"
     else:
         pm, frames = link
-        # Same compaction as the C: the count climbs into the millions, so it is
-        # abbreviated, and the rate drops its decimal at/above 10% -- both so the
-        # WORST case fits the 128px panel rather than only the fresh-boot one.
+        # Same compaction as the C: the count is abbreviated and the rate drops its
+        # decimal at/above 10%, so the WORST case fits the 128px panel.
         if frames < 1000:
             tx = "%d" % frames
         elif frames < 1000000:
@@ -793,10 +786,8 @@ def main():
     ap.add_argument('--uptime', default='1:23:45', help='uptime string shown by --telemetry')
 
     def link_arg(v):
-        # Validated here rather than at use: an unparsable value otherwise reached
-        # the "pm, frames = link" unpack and came out as a raw traceback, and a
-        # negative / >100% rate rendered a reading the firmware counters cannot
-        # produce. argparse reports it as an ordinary usage error instead.
+        # Validated here so an unparsable value or a rate outside 0..100% is a usage
+        # error, not a traceback or a reading the firmware cannot produce.
         if v == 'idle':
             return None
         parts = v.split(',')
@@ -813,8 +804,7 @@ def main():
         if not 0 <= frames <= 0xFFFFFFFF:
             raise argparse.ArgumentTypeError('frames must be 0..4294967295 (the uint32_t counter)')
         # poly_link_err_permille() returns 0 when attempts is 0, so a non-zero rate
-        # over no frames describes no device. (Zero frames alone is fine -- it is
-        # spelled "idle", which the renderer above produces either way.)
+        # over no frames describes no device. Zero frames alone renders as "idle".
         if frames == 0 and pm != 0:
             raise argparse.ArgumentTypeError('a non-zero err_permille needs frames > 0 (the firmware reports "idle" at 0 frames)')
         return (pm, frames)

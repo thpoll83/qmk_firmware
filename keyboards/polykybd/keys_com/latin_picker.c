@@ -16,17 +16,13 @@
 #include "lang/lang_lut_ext.h"      // latin_ex_map, LATIN_EX_VARIATIONS
 
 // ── Intl latin-variation picker: slots and pages ─────────────────────────────
-//
-// The picker row shows LATIN_PICKER_SLOTS variations at a time (12 on split72, 10
-// on split42 — the variant headers) and pages through any beyond that.  What is
-// STORED is always the absolute variation index, so the two page sizes cost
-// nothing and a pick made on one variant reads back correctly on the other.
+// The picker row shows LATIN_PICKER_SLOTS variations at a time (12 on split72, 10 on
+// split42) and pages through the rest. The stored pick is the absolute variation
+// index, so it reads back correctly on either variant.
 
-// ⚠️ KC_LAT0..KC_LAT9 are contiguous but KC_LAT10/KC_LAT11 are NOT — they were
-// appended further down the enum so widening the cog range could not renumber
-// KC_DAUTO/KC_IDDQD out from under the dynamic-keymap EEPROM (keycode_helper.h).
-// So resolve a picker keycode HERE; never write `keycode - KC_LAT0` or a
-// `KC_LAT0 ... KC_LAT11` case range.
+// ⚠️ KC_LAT0..KC_LAT9 are contiguous but KC_LAT10/KC_LAT11 are not (appended later so
+// the dynamic-keymap keycodes kept their values, keycode_helper.h). Resolve a picker
+// keycode here; never write `keycode - KC_LAT0` or a `KC_LAT0 ... KC_LAT11` range.
 int8_t latin_picker_slot(uint16_t keycode) {
     int8_t slot = -1;
     if (keycode >= KC_LAT0 && keycode <= KC_LAT9) slot = (int8_t)(keycode - KC_LAT0);
@@ -56,20 +52,15 @@ uint8_t latin_page_count(uint8_t row) {
 }
 
 // --- target slots and the assignment indirection ------------------------------
-//
-// A "target" is a key that can carry an Intl variation.  Today that is A..Z and
-// slot == letter index, but the two are deliberately separate concepts: the slot
-// addresses the STORAGE (which key), the letter addresses the TABLE (whose
-// variations).  They diverge the moment a key is remapped -- which is the whole
-// point, since French wants e, and two other keys, all showing forms of e.
+// A target is a key that can carry an Intl variation. The slot addresses the storage
+// (which key), the letter addresses the table (whose variations); they differ once a
+// key is remapped.
 int8_t latin_target_slot(uint16_t keycode) {
     if(keycode >= KC_A && keycode <= KC_Z) {
         return (int8_t)(keycode - KC_A);
     }
-    // KC_MINUS .. KC_SLASH is a contiguous run of the twelve printable punctuation
-    // keycodes, so no table. Whether a given board can actually REACH one is the
-    // keymap's business: a position masked with KC_NO on _ADDLANG1 (split42's ')
-    // or absent entirely (split42 has no [ ] `) simply never produces the keycode.
+    // KC_MINUS .. KC_SLASH are the twelve contiguous printable punctuation keycodes. A
+    // position masked with KC_NO on _ADDLANG1 simply never produces its keycode.
     if(keycode >= KC_MINUS && keycode <= KC_SLASH) {
         return (int8_t)(LATIN_LETTER_TARGETS + (keycode - KC_MINUS));
     }
@@ -86,19 +77,15 @@ static int8_t latin_slot_letter(int8_t slot) {
     return latin_assign_get(get_global_latin_table()->assign, (uint8_t)slot);
 }
 
-// True when this key currently HOSTS a variation row.  Every letter does by
-// default; a punctuation key only once it has deliberately been mapped, so an
-// unmapped one keeps typing and drawing its own symbol on the Intl layer.  This
-// is the gate the picker and the emit path use -- NOT `keycode >= KC_A`, which
-// was the same test only while the letters were the only targets.
+// True when this key hosts a variation row: every letter, and a punctuation key only
+// once mapped (an unmapped one keeps its own symbol). Use this, not `keycode >= KC_A`.
 bool latin_has_row(uint16_t keycode) {
     return latin_slot_letter(latin_target_slot(keycode)) >= 0;
 }
 
-// The row the picker is currently showing, for the key last touched.  Both the
-// render and the press path must agree on this, so it lives in one place.
-// ⚠️ Precondition: latin_has_row(last_latin_keycode).  The clamp is only so a
-// stray call can never index latin_ex_map out of bounds.
+// The row the picker shows for the key last touched; render and press path both use it.
+// ⚠️ Precondition: latin_has_row(last_latin_keycode). The clamp only prevents an
+// out-of-bounds index on a stray call.
 uint8_t latin_picker_row(uint16_t last_latin_keycode, bool upper_case) {
     const int8_t letter = latin_slot_letter(latin_target_slot(last_latin_keycode));
     return (uint8_t)((upper_case ? 0 : 26) + (letter < 0 ? 0 : letter));
@@ -110,16 +97,10 @@ int8_t latin_picker_index(uint8_t row, uint8_t page, int8_t slot) {
     if (slot < 0) {
         return -1;
     }
-    // ⚠️ Clamp, don't rely on the reset: the CASE selects a different row with its
-    // own variation count and it can change while the picker is open (Shift/Caps),
-    // which latin_picker_reset_page() does NOT cover — it only fires on a letter
-    // change.  Shifting from a two-page row onto a one-page one then left the page
-    // out of range, and every exit was blocked at once: every slot returned -1 (a
-    // blank picker row), latin_page_count() said 1 so the arrows were blanked AND
-    // the KC_LAT_PAGE_* handler's `pages > 1` guard did nothing.  Reachable today on
-    // split42 (10 slots): lowercase y has 11 variations, uppercase Y has 10.
-    // Clamping here rather than resetting on the case change keeps this the single
-    // place the render path and the press path agree on — both go through it.
+    // ⚠️ Clamp here: Shift/Caps can switch to a row with fewer pages while the picker is
+    // open, which latin_picker_reset_page() does not cover. An out-of-range page blanks
+    // every slot and the arrows, so the picker cannot be left (split42: y has 11
+    // variations, Y has 10).
     const uint8_t pages = latin_page_count(row);
     if (page >= pages) {
         page = (uint8_t)(pages - 1);
@@ -140,11 +121,9 @@ void latin_remap_cancel(void) {
 // are the same — so re-picking a key's own letter is the per-key reset, with no
 // separate gesture to learn.
 void latin_remap_apply(uint8_t slot, uint8_t letter) {
-    // ⚠️ The two bounds are deliberately DIFFERENT. Any target can be remapped, but
-    // only a LETTER can be the source — a punctuation key hosts a letter's row,
-    // never the reverse. The one exception is slot == letter, the "point this key
-    // back at itself" clear, which is the only per-key way to unmap a punctuation
-    // key (it has no own letter to re-pick).
+    // ⚠️ Different bounds on purpose: any target can be remapped, but only a letter can
+    // be the source. Exception: slot == letter, "point this key back at itself", the
+    // only per-key way to unmap a punctuation key.
     if(slot >= LATIN_TARGETS) {
         return;
     }
@@ -162,15 +141,9 @@ void latin_remap_apply(uint8_t slot, uint8_t letter) {
     mark_latin_dirty();
 }
 
-// Clear every assignment. Reached by tapping the remap key on the Intl layer
-// WITHOUT opening the mode — see process_record_user.
-//
-// ⚠️ Clears the picks of the REMAPPED slots only, not the whole ex[] array. A key
-// that was never remapped still hosts its own letter, so its pick is still valid
-// and is the user's own choice — wiping it would make "clear the assignments" also
-// silently discard every accent anyone had ever chosen (caught in review, #206).
-// A remapped slot's pick, by contrast, indexes the row it is losing and may be past
-// the end of its own, so that one must go back to 0.
+// Clear every assignment (tap the remap key on the Intl layer without opening the mode).
+// ⚠️ Clears the picks of remapped slots only: an unremapped key's pick is still the
+// user's choice, while a remapped slot's pick may be past the end of its own row.
 void latin_remap_reset_all(void) {
     latin_sync_t* table = access_global_latin_table();
     for(uint8_t slot = 0; slot < LATIN_TARGETS; slot++) {
@@ -194,27 +167,18 @@ void latin_picker_reset_page(void) {
     access_local_layer()->picker_page = 0;
 }
 
-// Resolve the latin variation a letter key should display/emit on the _ADDLANG1
-// layer, honouring the persisted per-case pick in latin_sync_t.ex (high nibble =
-// uppercase, low nibble = lowercase).
-//
-// Returns NULL when the letter has no variations at all.  A pick that lands on an
-// empty slot falls back to variation 0 instead of handing back the NULL cell: the
-// nibble can hold 0..15 while only LATIN_EX_VARIATIONS exist, and nothing
-// re-validates a stored pick against a row that later shrank.  Feeding that NULL
-// to kdisp_write_gfx_text() / register_unicode() reads address 0 — mapped boot ROM
-// on RP2040, so no fault, just a garbage codepoint and junk on the keycap.  The
-// picker now refuses to store an empty slot (see process_record_user), but a byte
-// written before that guard — or a stale/garbage EEPROM — still arrives here.
+// The latin variation a letter key shows/emits on _ADDLANG1, from the per-case pick in
+// latin_sync_t.ex (high nibble = uppercase, low = lowercase).
+// Returns NULL when the letter has no variations. A pick on an empty slot (stale
+// EEPROM, or a row that shrank) falls back to variation 0: a NULL cell would read
+// address 0 (boot ROM on RP2040) and show garbage.
 const uint32_t* latin_variation(uint16_t keycode, bool upper_case) {
     const int8_t slot = latin_target_slot(keycode);
     if (slot < 0) {
         return NULL;
     }
-    // ⚠️ Two DIFFERENT indices. The row comes from the letter this key HOSTS (its
-    // own, unless reassigned); the pick comes from the KEY's own storage slot. They
-    // must not be collapsed back into one: two keys assigned to the same letter
-    // share a row but need independent picks -- that is the entire feature.
+    // ⚠️ Two indices: the row comes from the letter this key hosts, the pick from the
+    // key's own slot. Two keys assigned to one letter need independent picks.
     const int8_t letter = latin_slot_letter(slot);
     if (letter < 0) {
         return NULL;                        // punctuation key, not mapped to anything
@@ -225,11 +189,8 @@ const uint32_t* latin_variation(uint16_t keycode, bool upper_case) {
     }
     const uint8_t   idx    = latin_pick_get(get_global_latin_table()->ex, latin_pick_field(slot, upper_case));
     const uint32_t* chosen = (idx < LATIN_EX_VARIATIONS) ? latin_ex_map[row][idx] : NULL;
-    // Fall back when the pick names a slot this build does not have (a stale
-    // EEPROM), and ALSO when it names a real variation whose GLYPH is missing --
-    // the table is static but the font set is not, so a variation drawn from a
-    // font-pack bundle disappears if that bundle is absent or older. Without this
-    // the keycap renders blank and the key emits a character with no legend.
+    // Fall back also when the variation's glyph is missing (font-pack bundle absent or
+    // older); otherwise the keycap is blank and the key types an unlabelled character.
     if (chosen != NULL && kdisp_gfx_glyph(g_all_fonts, g_all_font_count, chosen[0]) == NULL) {
         chosen = NULL;
     }
@@ -237,11 +198,11 @@ const uint32_t* latin_variation(uint16_t keycode, bool upper_case) {
 }
 
 // ---- the Intl keys in process_record_user() ----------------------------------------
-// Moved from poly_keymap.c. Each returns true when it decided the event, with the value
-// process_record_user() must return in *ret, and false to let the event go on.
+// Each returns true when it decided the event (value for process_record_user() in
+// *ret), false to let the event go on.
 
-// True only while the Ctrl the picker is riding on was registered BY the latch, so
-// dropping it on layer exit can never release a Ctrl the user is really holding.
+// True only while the picker's Ctrl was registered by the latch, so leaving the layer
+// never releases a Ctrl the user holds.
 static bool s_picker_latched = false;
 bool latin_picker_latched(void) {
     return s_picker_latched;
@@ -263,13 +224,9 @@ bool latin_picker_record_early(uint16_t keycode, keyrecord_t *record, bool addla
     // Runs BEFORE the letter / picker handling below, because in remap mode a
     // letter press means "this one", not "emit your variation".
     if(addlang && access_local_layer()->remap_mode != LATIN_REMAP_OFF) {
-        // ⚠️ Modifiers and LAYER keys must fall through — this block used to
-        // `return false` for every release, which swallowed the release of
-        // MO(_ADDLANG1) ITSELF.  QMK therefore never unregistered the layer: Intl
-        // went down and never came back up, so releasing it did not leave the
-        // prompt and there was no way out of the mode (field).  A held Shift was
-        // stuck the same way.  This is the picker's documented "gate the swallow on
-        // OWNERSHIP, not on the keycode" rule, which this block ignored.
+        // ⚠️ Modifiers and layer keys must fall through. Swallowing the release of
+        // MO(_ADDLANG1) left the layer on with no way out. Gate the swallow on
+        // ownership, not on the keycode.
         if(IS_MODIFIER_KEYCODE(keycode) || IS_QK_MOMENTARY(keycode) || IS_QK_TO(keycode)) {
             { *ret = true; return true; }
         }
@@ -285,12 +242,9 @@ bool latin_picker_record_early(uint16_t keycode, keyrecord_t *record, bool addla
                 ll->remap_target = (uint8_t)slot;
                 ll->remap_mode   = LATIN_REMAP_PICKLTR;
             } else if((uint8_t)slot == ll->remap_target || slot < LATIN_LETTER_TARGETS) {
-                // Only a LETTER can be a source, so a punctuation key is inert as a
-                // choice here (and renders blank) — with one exception: the TARGET
-                // itself, which is how a key is cleared. For a letter that is
-                // "re-pick your own letter"; for a punctuation key, which has no own
-                // letter, it is the only per-key way back to plain typing. Both land
-                // on LATIN_ASSIGN_NONE inside latin_remap_apply().
+                // Only a letter can be a source; a punctuation key is inert here and
+                // blank, except the target itself, which clears the key. Both store
+                // LATIN_ASSIGN_NONE in latin_remap_apply().
                 latin_remap_apply(ll->remap_target, (uint8_t)slot);
                 latin_remap_cancel();
             }
@@ -301,12 +255,9 @@ bool latin_picker_record_early(uint16_t keycode, keyrecord_t *record, bool addla
     }
     if(keycode == KC_LAT_REMAP) {
         if(record->event.pressed && addlang) {
-            // Shift+remap clears EVERY assignment. Once the board is remapped the
-            // Intl legends no longer match the printed letters, so there has to be
-            // one way back that does not depend on remembering what was changed.
-            // (The per-key reset needs no gesture of its own: re-assigning a key to
-            // its own letter is the same thing, and latin_remap_apply stores
-            // LATIN_ASSIGN_NONE for it.)
+            // Shift+remap clears every assignment: the one way back that does not need
+            // remembering what was changed. A per-key reset is re-assigning a key to its
+            // own letter.
             if((get_mods() & MOD_MASK_SHIFT) != 0) {
                 latin_remap_reset_all();
                 { *ret = false; return true; }
@@ -316,12 +267,9 @@ bool latin_picker_record_early(uint16_t keycode, keyrecord_t *record, bool addla
             poly_layer_t* ll = access_local_layer();
             ll->remap_mode   = LATIN_REMAP_PICKKEY;
             ll->remap_target = 0;
-            // ⚠️ The prompt swallows every non-modifier release from here on, so a key
-            // QMK had ALREADY registered when the mode opened would never be
-            // unregistered — the host would hold it down and auto-repeat until USB
-            // dropped. Reachable: a letter with no variation falls through to QMK on
-            // this layer, so it can genuinely be down at this moment. Same remedy the
-            // firmware-confirm prompt and doom_begin() use for the same reason.
+            // ⚠️ The prompt swallows every non-modifier release, so release keys QMK
+            // already registered (a letter without variations can be down now), or the
+            // host auto-repeats them. Same as the confirm prompt and doom_begin().
             clear_keyboard();
             // Drop the variation picker if it was open: the two prompts would
             // otherwise both claim the keycaps.
@@ -331,16 +279,10 @@ bool latin_picker_record_early(uint16_t keycode, keyrecord_t *record, bool addla
         }
         { *ret = false; return true; }
     }
-    // The latch toggles on the PRESS, so the release of the tap that ARMED it must
-    // be swallowed too — otherwise QMK unregisters the modifier we just registered
-    // and the latch is over before the finger lifts.
-    //
-    // ⚠️ Gated on s_picker_latched, i.e. on us owning the modifier — NOT on the key
-    // alone. A Ctrl held down before Intl was pressed is registered by QMK, and
-    // swallowing that release would leave it registered forever, turning every
-    // later keystroke into Ctrl+key. The other two cases fall through harmlessly:
-    // the toggle-OFF press already unregistered, so QMK's release handler just
-    // unregisters nothing.
+    // The latch toggles on the press, so swallow the release of the arming tap too, or
+    // QMK unregisters the modifier at once.
+    // ⚠️ Gated on s_picker_latched (we own the modifier), not on the key: a Ctrl held
+    // before Intl belongs to QMK, and swallowing its release leaves it stuck.
     if(addlang && !record->event.pressed && s_picker_latched &&
        (keycode == KC_LEFT_CTRL || keycode == KC_RIGHT_CTRL)) {
         { *ret = false; return true; }
@@ -355,18 +297,13 @@ bool latin_picker_record_pressed(uint16_t keycode, bool addlang, bool *ret) {
     switch (keycode) {
         case KC_A ... KC_Z:
         case KC_MINUS ... KC_SLASH:
-            // A punctuation key is a target too, but ONLY once it has been
-            // mapped. Until then it must behave exactly as it does everywhere
-            // else — never become the picker's subject, never swallow its own
-            // keystroke — so it leaves here before touching any of that. The
-            // guard is a no-op for letters, which always host themselves.
+            // An unmapped punctuation key behaves as everywhere else and leaves here.
+            // No-op for letters.
             if(!latin_has_row(keycode)) {
                 break;
             }
-            // A different letter has a different variation count, so the page
-            // that was showing may not exist on it.  Reset here rather than in
-            // the picker-open branch below: this case runs on EVERY letter press,
-            // picker open or not, so it cannot be bypassed.
+            // A different letter may have fewer pages: reset on every letter press,
+            // picker open or not.
             if(keycode != get_local_last_latin_keycode()) {
                 latin_picker_reset_page();
             }
@@ -391,16 +328,10 @@ bool latin_picker_record_pressed(uint16_t keycode, bool addlang, bool *ret) {
     }
     uint16_t last_latin_keycode = get_local_last_latin_keycode();
 
-    // The picker LATCHES: tap Ctrl to open it, tap again to close, and it also
-    // closes as soon as a variation is chosen. Holding Intl+Ctrl+Shift+digit is
-    // four keys at once, which is what made it awkward in practice.
-    //
-    // It latches by registering the REAL modifier rather than a private flag,
-    // because poly_layer_t.mods is already synced to the other half — the slave
-    // draws the picker digits on ITS keys from that same bit, and both flag
-    // bytes in base/com.h are full, so a private flag would have nowhere to
-    // ride. s_picker_latched only records that WE registered it, so leaving the
-    // layer never unregisters a Ctrl the user is genuinely holding.
+    // The picker latches: tap Ctrl to open, tap again to close; choosing a variation
+    // also closes it. It registers the real modifier because poly_layer_t.mods is
+    // already synced (the slave draws the picker digits from it, and base/com.h has no
+    // free flag bit). s_picker_latched records that we registered it.
     if(addlang && (keycode == KC_LEFT_CTRL || keycode == KC_RIGHT_CTRL)) {
         if(s_picker_latched) {
             unregister_mods(MOD_MASK_CTRL);
@@ -414,14 +345,8 @@ bool latin_picker_record_pressed(uint16_t keycode, bool addlang, bool *ret) {
     }
 
     if((get_mods() & LATIN_PICKER_MOD) != 0 && addlang) {
-        // A modifier must still reach QMK while the picker is open.  This
-        // block used to `return false` for EVERY press, so the Shift PRESS
-        // was swallowed, get_mods() never gained the bit, and pick_upper
-        // below could only ever be true if Shift had been held BEFORE the
-        // picker was opened — "press Shift first or you cannot choose the
-        // capital".  Letting it through also flips the keycaps to the
-        // upper-case row for free: `mods` is part of poly_layer_t, so the
-        // change shows up as a layer_diff and housekeeping redraws.
+        // A modifier must still reach QMK while the picker is open, so Shift selects the
+        // capital; `mods` is in poly_layer_t, so the keycaps redraw the upper-case row.
         if(IS_MODIFIER_KEYCODE(keycode)) {
             { *ret = true; return true; }
         }
@@ -432,23 +357,15 @@ bool latin_picker_record_pressed(uint16_t keycode, bool addlang, bool *ret) {
             if( latin_has_row(last_latin_keycode)) {
                 const bool pick_upper = ((get_mods() & MOD_MASK_SHIFT) != 0) || global_layer->led_state.caps_lock;
                 const uint8_t pick_row = latin_picker_row(last_latin_keycode, pick_upper);
-                // Only the slots that exist are drawn on the picker keycaps
-                // (render_key returns false for the rest), so a press on an
-                // empty one is a press on a blank key.  Ignore it — storing
-                // the index would leave ex[] pointing at a NULL cell, which
-                // the letter then "emits" as whatever lies at address 0.
-                // On a paged row this also covers the tail slots of the last
-                // page, which are blank for exactly the same reason.
+                // Only existing slots are drawn (render_key returns false for the rest).
+                // Ignore a press on an empty one, including the tail of the last page:
+                // storing it would point ex[] at a NULL cell.
                 const int8_t pick_idx = latin_picker_index(pick_row, get_local_layer()->picker_page, pick_slot);
                 if(pick_idx >= 0) {
                     latin_sync_t* global_latin_table = access_global_latin_table();
-                    // The ABSOLUTE variation index is what gets stored, not the
-                    // slot — so a pick made on page 1 still reads back correctly,
-                    // and on a variant with a different LATIN_PICKER_SLOTS.
-                    // ⚠️ Stored against the KEY's field, read from the HOSTED
-                    // row (pick_row above). Writing it at pick_row would work
-                    // only while nothing is remapped, then silently overwrite
-                    // the pick of whichever key owns that letter.
+                    // Store the absolute variation index (page- and variant-independent).
+                    // ⚠️ Stored in the key's field, read from the hosted row (pick_row);
+                    // writing at pick_row would overwrite another key's pick.
                     const int8_t pick_target = latin_target_slot(last_latin_keycode);
                     latin_pick_set(global_latin_table->ex, latin_pick_field(pick_target, pick_upper), (uint8_t)pick_idx);
                     latin_publish();
@@ -469,10 +386,7 @@ bool latin_picker_record_pressed(uint16_t keycode, bool addlang, bool *ret) {
                     const bool pg_upper = ((get_mods() & MOD_MASK_SHIFT) != 0) || global_layer->led_state.caps_lock;
                     const uint8_t pages = latin_page_count(latin_picker_row(last_latin_keycode, pg_upper));
                     if(pages > 1) {
-                        // Wrap both ways, like the language/emoji layers: with at
-                        // most two pages on the current table, "next" and "prev"
-                        // are the same gesture and a dead end at either edge would
-                        // just be a key that sometimes does nothing.
+                        // Wrap both ways, like the language/emoji layers.
                         poly_layer_t* lyr = access_local_layer();
                         uint8_t page = lyr->picker_page;
                         // Same clamp as latin_picker_index(): the case may have
@@ -490,10 +404,7 @@ bool latin_picker_record_pressed(uint16_t keycode, bool addlang, bool *ret) {
                 break;
             case KC_A ... KC_Z:
             case KC_MINUS ... KC_SLASH:
-                // Switching the picker's subject: redraw so the slots show the
-                // new row. Punctuation is included because a mapped one is a
-                // subject like any letter; an unmapped one already left the
-                // outer switch without becoming one, so this is just a repaint.
+                // New picker subject (a letter or a mapped punctuation key): redraw.
                 request_disp_refresh();
                 break;
             default:

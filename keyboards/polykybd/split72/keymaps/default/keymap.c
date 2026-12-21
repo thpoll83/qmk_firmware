@@ -1,12 +1,9 @@
 // Copyright 2025 thpoll83
 // SPDX-License-Identifier: GPL-2.0-or-later
 //
-// split72 VARIANT DATA ONLY. All shared keymap behaviour lives in
-// keyboards/polykybd/keys_com/poly_keymap.c (compiled for every variant).
-// This file defines just the data the linker pulls from the keymap TU:
-//   * keymaps[]      — the layer definitions (LAYOUT_left_right_stacked)
-//   * g_led_config   — the RGB matrix LED layout (split72 has 72 LEDs)
-//   * encoder_map[]  — the rotary-encoder action map
+//
+// split72 variant data only; shared keymap behaviour is in keys_com/poly_keymap.c.
+// This file defines keymaps[], g_led_config (72 LEDs) and encoder_map[].
 #include QMK_KEYBOARD_H
 #include "split72/split72.h"
 #include "keys_com/layers.h"
@@ -238,51 +235,35 @@ const uint16_t keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
         ),
     //Util Layer
     [_UL] = LAYOUT_left_right_stacked(
-        // MACRO ROW. F13..F24 used to live here; they are a set almost nobody presses,
-        // and this is the only place on the board where sixteen macros can be reached
-        // without the host app. Shift reaches M12..M15 on the first four (see
-        // poly_macro_banked_id); the other eight draw blank when shifted, which on a
-        // keyboard whose keycaps are displays needs no explaining. F13..F24 remain
-        // assignable to any key from the host's layout editor.
-        // REC heads its own row, on the outer column the macros deliberately left
-        // free: the gesture is tap REC, pick a slot from the row beside it, tap REC
-        // again to stop. Nothing else on the board records a macro.
+        // Macro row: sixteen macros without the host app. Shift reaches M12..M15 on the
+        // first four (poly_macro_banked_id). REC heads the row: tap REC, pick a slot,
+        // tap REC again to stop. Nothing else records a macro.
         KC_MACRO_REC, QK_MACRO_0, QK_MACRO_1, QK_MACRO_2, QK_MACRO_3, QK_MACRO_4, QK_MACRO_5,
-        // Shifted one column INWARD so the outer column (Tab on the base layers)
-        // stays free, and each key lines up under an F-key above it.
+        // One column inward, so the outer column stays free and each key is under an F-key.
         KC_NO,      KC_MYCM,    KC_CALC,    KC_PSCR,    KC_SCRL,    KC_BRK,     KC_IDDQD,
         KC_NO,      KC_DMIN,    KC_D1Q,     KC_DHLF,    KC_D3Q,     KC_DMAX,    KC_NO,      _______,
-        // Centred under the five presets above (cols 1-5): three keys centre on col 3.
-        // Auto/manual sits BETWEEN - and +, so the row reads dimmer / mode / brighter.
+        // Centred under the five presets (cols 1-5); auto/manual sits between - and +.
         KC_LSFT,    KC_NO,      KC_DDIM,    KC_DAUTO,   KC_DBRI,    KC_NO,      KC_NO,      KC_NO,
         KC_BASE,    KC_NO,      KC_NO,      KC_NO,                  KC_NO,      KC_NO,      KC_NO,
 
                     QK_MACRO_6, QK_MACRO_7, QK_MACRO_8, QK_MACRO_9, QK_MACRO_10, QK_MACRO_11, KC_NO,
                     KC_NO,      KC_MPRV,    KC_MPLY,    KC_MSTP,    KC_MNXT,    KC_IDDQD,   TO(_SL),
-        // Sound sits directly under the transport row so the whole media block reads as
-        // one group: MRWD/MFFD bracket the volume trio, each under its transport key.
-        // Shifted one column OUTWARD to make that alignment true - MRWD now sits under
-        // MPRV, MUTE under MPLY, and so on to MFFD under the IDDQD slot.
-        // TO(_ML) sits directly under TO(_SL), so both layer switches share the outer column.
+        // Sound is under the transport row: MRWD under MPRV, MUTE under MPLY, ...,
+        // MFFD under the IDDQD slot. TO(_ML) is under TO(_SL) on the outer column.
         _______,    KC_NO,      KC_MRWD,    KC_MUTE,    KC_VOLD,    KC_VOLU,    KC_MFFD,    TO(_ML),
-        // KC_GLYPH_SIZE_UP is the SINGLE legend-size key - Shift reverses the direction
-        // and the legend carries the current tier as a digit, so no second key is needed.
-        // It sits where Ctx (KC_APP) lives on the base layers.
+        // KC_GLYPH_SIZE_UP is the only legend-size key: Shift reverses it, the legend
+        // shows the current tier. It is where Ctx (KC_APP) is on the base layers.
         KC_NO,      KC_GLYPH_SIZE_UP, KC_NO, KC_NO,     KC_NO,      KC_NO,      KC_NO,      KC_RSFT,
         KC_NO,      KC_NO,      KC_NO,                  KC_NO,      KC_NO,      KC_NO,      KC_BASE
         ),
-    // MIDI layer (USB MIDI, send-only; reached with TO(_ML) on _UL, left with KC_BASE on
-    // the lower-left corner key, where Ctrl sits on the base layers). Esc is All Notes Off,
-    // the panic key; the number row's inner key returns to the home octave (OCT 4).
+    // MIDI layer (send-only; TO(_ML) on _UL, KC_BASE on the lower-left corner key).
+    // Esc is All Notes Off; the number row's inner key returns to OCT 4.
     // The piano follows the computer-keyboard mode of Ableton Live and Logic Pro: white
-    // keys C4..F5 on the home row, black keys above them, and blank keys where a piano
-    // has no black key (B-C, E-F). Z/X octave and C/V velocity are the same in both
-    // DAWs; Tab sustain and 1/2 pitch bend are Logic's. MI_C plays C4 because
-    // keyboard_post_init_user() starts the octave one above QMK's default.
-    // No function appears twice on one half; each half has its own pedals, octave,
-    // channel and panic keys, so one hand can use them while the other plays.
-    // The arguments follow the LAYOUT macro's order, not the visual rows: the two
-    // encoder positions (3,7) and (8,0) are transparent.
+    // keys C4..F5 on the home row, black keys above, blank where a piano has none.
+    // MI_C plays C4 because keyboard_post_init_user() starts one octave above QMK's
+    // default. Each half has its own pedals, octave, channel and panic keys.
+    // The arguments follow the LAYOUT macro's order; the two encoder positions (3,7)
+    // and (8,0) are transparent.
     [_ML] = LAYOUT_left_right_stacked(
         MI_AOFF, MI_BNDD, MI_BNDU, MI_MOD, MI_CHND, MI_CHNU, MI_OC3,
         MI_SUST, KC_NO, MI_Cs, MI_Ds, KC_NO, MI_Fs, MI_TR0,
@@ -298,79 +279,46 @@ const uint16_t keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
         MI_CHNU, MI_OC1, MI_OC2, MI_OC3, MI_OC4, MI_OCTU, MI_LEG,
         MI_SOFT, MI_SOST, MI_SUST, MI_OC5, MI_BNDD, MI_OCTD, MI_BNDU
         ),
-    //Settings Layer — row 2 hosts the OS selection keys: KC_OS_SET_AUTO returns to
-    // auto (host/USB detection) and the rest pin a specific OS. They are radio-style
-    // (the active choice shows a lit toggle in its legend). This replaces the single
-    // cycling KC_OS_ICON; the per-OS semantic action keys are not mapped here.
-    //
-    // ⚠️ EE_CLR and KC_STORE_EE are deliberately NOT mapped. Both cost more than they
-    // give on a board whose persistence is automatic: KC_STORE_EE only forces a flush
-    // the next suspend/shutdown would do anyway (save_all_dirty() runs on suspend, on
-    // the host shutdown signal and before a firmware apply), so its whole value is
-    // saving a few seconds — while EE_CLR wipes every stored setting AND the dynamic
-    // keymap, with no confirmation and no undo, from a layer reached by two taps.
-    // A destructive key that near-duplicates a no-op key is the wrong trade; both stay
-    // reachable from PolyKybdHost, where a mis-click can be reconsidered.
+    // Settings layer. Row 2: KC_OS_SET_AUTO and the OS pins (radio-style).
+    // ⚠️ EE_CLR and KC_STORE_EE are deliberately not mapped: settings are saved
+    // automatically (save_all_dirty() on suspend, shutdown and before a firmware
+    // apply), and EE_CLR wipes all settings and the keymap without confirmation. Both
+    // are available in PolyKybdHost.
     [_SL] = LAYOUT_left_right_stacked(
-        // ROW 3 (both halves) is the ADVANCED row: every key on it is blank and inert
-        // until KC_SETTINGS_MORE is tapped, and re-hides itself on leaving the layer
-        // (see settings_key_is_gated / layer_state_set_user). Rows 0-2 keep the
-        // everyday settings — OS pins, base-layer picks — visible at all times.
-        //
-        // The gated keys were scattered across rows 0 and 4 before; collecting them
-        // on one row is what makes "these are the ones behind the button" legible
-        // from the board rather than from this file. QK_MAKE is gone entirely — it
-        // rebuilds firmware from a keypress, which is a developer affordance that has
-        // no business one tap from the layer a user opens to change the OS pin.
+        // Row 3 (both halves) is the advanced row: blank and inert until
+        // KC_SETTINGS_MORE is tapped, hidden again on leaving the layer
+        // (settings_key_is_gated / layer_state_set_user).
         KC_NO,      KC_NO,      KC_NO,      KC_NO,      KC_NO,      KC_NO,      KC_NO,
         KC_NO,      KC_OS_SET_AUTO, KC_OS_SET_WINDOWS, KC_OS_SET_MACOS, KC_OS_SET_LINUX, KC_OS_SET_ANDROID, KC_NO,
         KC_NO,      KC_L0,      KC_L1,      KC_L2,      KC_L3,      KC_L4,      KC_NO,      _______,
-        // More sits on the OUTER edge, where the row starts reading.
-        // KC_IDLE_TIMEOUT sits NEXT TO KC_IDLE_STYLE, not at the row's far end: the two
-        // are one setting split in half ("which animation" / "after how long"), and the
-        // row fills inward from the outer edge with its slack at the far end, so this
-        // is the next slot either rule would pick. KC_DEMO takes the next free slot after
-        // the toggles: it swallows every key until Esc is held, so it belongs behind More
-        // with the other keys a stray tap should not reach. KC_DEMO_KEYS (the same loop,
-        // typing into the host) takes the last slot beside it.
+        // More is on the outer edge. KC_IDLE_TIMEOUT is next to KC_IDLE_STYLE (one
+        // setting in two halves). KC_DEMO swallows every key until Esc is held, so it
+        // is behind More; KC_DEMO_KEYS (the same loop, typing into the host) is beside it.
         KC_SETTINGS_MORE, KC_IDLE_STYLE, KC_IDLE_TIMEOUT, KC_GLYPH_SCRIPT, KC_TOGMODS, KC_TOGTEXT, KC_DEMO, KC_DEMO_KEYS,
         KC_BASE,    KC_NO,      KC_NO,      KC_NO,                  KC_NO,      KC_NO,      KC_NO,
 
 
-        //             RM_PREV,    RGB_M_SW,   RGB_M_R,    KC_RGB_TOG, RGB_M_P,    RGB_M_B,    RM_NEXT,
-        //             KC_NO,      RM_SPDD,    RM_SPDU,    KC_NO,      RM_HUED,    RM_HUEU,    KC_NO,
-        // _______,    KC_NO,      RM_VALD,    RM_VALU,    KC_NO,      RM_SATD,    RM_SATU,    KC_NO,
                     RM_PREV,   RGB_M_SW,   RGB_M_R,    KC_RGB_TOG, RGB_M_P,    RGB_M_B,    RM_NEXT,
                     KC_NO,      RM_SPDD,    RM_SPDU,    KC_NO,      RM_HUED,    RM_HUEU,    KC_NO,
         _______,    KC_NO,      RM_VALD,    RM_VALU,    KC_NO,      RM_SATD,    RM_SATU,    KC_NO,
-        // EE_CLR and KC_STORE_EE are deliberately UNMAPPED — see the note above [_SL].
-        // Row 3 again: the two IRREVERSIBLE keys (Restart, Boot) sit at the OUTER end,
-        // away from the toggles, so a slip while reaching for Dbg cannot land on them —
-        // but with no GAP before them. A blank key mid-row reads as a key that failed to
-        // render rather than as spacing, which is the one thing a row of keys that are
-        // blank until revealed must not look like; the row's slack sits at the far edge
-        // instead, where the left half already puts its own.
+        // EE_CLR and KC_STORE_EE are deliberately unmapped (see above [_SL]).
+        // Row 3: the irreversible keys (Restart, Boot) are at the outer end, away from
+        // the toggles, with no gap before them: a blank key mid-row looks like a failed
+        // render.
         KC_NO,      KC_NO,      DB_TOGG,    KC_DEADKEY, KC_EDEN,    QK_RBT,     QK_BOOT,    KC_NO,
         KC_NO,      KC_NO,      KC_NO,                  KC_NO,      KC_NO,      KC_NO,      KC_BASE
         ),
-    // Language Selection Layer — mirrors the emoji picker. TOP row of the LEFT
-    // block = the six continent region tabs (LCAT) with the wrapping page-prev
-    // arrow on the outer end; TOP row of the RIGHT block = the six unicode-input
-    // mode keys with page-next on the outer end. The active region's language
-    // slots (LSLOT) fill the middle rows; the 12 MRU recents sit on the BOTTOM
-    // row of each block (top-bar marked). No Preset key — Clear is on the right
-    // thumb (former right base key); the left base key still exits.
+    // Language selection layer, like the emoji picker. Left top row: the six region
+    // tabs (LCAT) and page-prev on the outer end; right top row: the six unicode-input
+    // mode keys and page-next. Language slots (LSLOT) fill the middle rows, the 12 MRU
+    // recents the bottom row of each block. Clear is on the right thumb.
     //
-    // Slot numbering is ROW-MAJOR ACROSS BOTH HALVES: each physical row is filled
-    // left-half then right-half before moving down, so languages read
-    // left-to-right across the whole keyboard rather than down the left half and
-    // then down the right. Per-row counts are 6+6, 6+6, 7+7 (= 38 slots):
+    // Slots are numbered row by row across both halves (6+6, 6+6, 7+7 = 38):
     //   row 1  left 0..5   right 6..11
     //   row 2  left 12..17 right 18..23
     //   row 3  left 24..30 right 31..37
     // The left outer column below the page arrow holds the user language keys
-    // (LUSER(n) = slot n): each shows its slot's language unless the slot is empty
-    // or an override, else blank.
+    // (LUSER(n) = slot n): blank unless the slot holds a new language.
     [_LL] = LAYOUT_left_right_stacked(
         KC_LANG_PAGE_PREV, LCAT(0),    LCAT(1),    LCAT(2),    LCAT(3),    LCAT(4),    LCAT(5),
         LUSER(0),          LSLOT(0),   LSLOT(1),   LSLOT(2),   LSLOT(3),   LSLOT(4),   LSLOT(5),
@@ -385,24 +333,16 @@ const uint16_t keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
         LMRU(6),    LMRU(7),    LMRU(8),                LMRU(9),    LMRU(10),   LMRU(11),   KC_LANG_CLEAR
         ),
     [_ADDLANG1] = LAYOUT_left_right_stacked(
-        // Page arrows on the OUTER ENDS — prev at the far left of this block, next at
-        // the far right of the other one — with the 12 variation slots between them.
-        // That is the same arrangement as the emoji and language layers below
-        // (KC_EMJ_PAGE_PREV / _NEXT, KC_LANG_PAGE_PREV / _NEXT), so paging is the same
-        // gesture everywhere; split42 matches it too.
+        // Page arrows on the outer ends with the 12 variation slots between, as on the
+        // emoji and language layers; split42 matches.
         KC_LAT_PAGE_PREV, KC_LAT0, KC_LAT1, KC_LAT2, KC_LAT3, KC_LAT4, KC_LAT5,
         KC_NO,      _______,    _______,    _______,    _______,    _______,    _______,
         KC_NO,      _______,    _______,    _______,    _______,    _______,    _______,    _______,
         _______,    _______,    _______,    _______,    _______,    _______,    _______,    _______,
-        // Ctrl is the variation-picker modifier (LATIN_PICKER_MOD), so it MUST fall
-        // through to the base layer here -- it used to be KC_NO, which is why the
-        // picker was on Alt.  Alt is now KC_NO instead: the picker swallows the keys
-        // it handles, so the host saw a bare Alt tap and Windows moved focus to the
-        // menu bar, right in the middle of typing an accented letter.
-        // [4,1] (GUI on the base layers) carries KC_LAT_REMAP: it is dead on this
-        // layer and sits directly beside the Ctrl at [4,0], so the two picker
-        // gestures -- Ctrl picks another FORM, this picks another LETTER -- are
-        // adjacent on the same hand.
+        // ⚠️ Ctrl is the picker modifier (LATIN_PICKER_MOD) and must fall through to the
+        // base layer. Alt is KC_NO: a bare Alt tap moved Windows focus to the menu bar.
+        // [4,1] is KC_LAT_REMAP, next to Ctrl: Ctrl picks another form, this another
+        // letter.
         _______,    KC_LAT_REMAP, KC_NO,    _______,                _______,    _______,    _______,
 
                     KC_LAT6,    KC_LAT7,    KC_LAT8,    KC_LAT9,    KC_LAT10,   KC_LAT11,   KC_LAT_PAGE_NEXT,
@@ -411,13 +351,10 @@ const uint16_t keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
         _______,    _______,    _______,    _______,    _______,    _______,    _______,    _______,
         _______,    _______,    _______,                _______,    _______,    _______,    _______
         ),
-    // Emoji picker. The tab order is set here, not by the category number: the two
-    // symbol tabs (10 Marks & Icons, 3 Symbols & Math) sit together before Latin (11).
-    // TOP row = the 12 category tabs with the wrapping page arrows
-    // on the outer ends; the 38 emoji slots of the current category/page fill the
-    // middle rows; the 12 MRU recents sit on the BOTTOM row of each block
-    // (top-bar marked). No Preset key — Clear is on the right thumb (former right
-    // base key); the left base key still exits.
+    // Emoji picker. Tab order is set here, not by category number: the two symbol tabs
+    // (10, 3) sit before Latin (11). Top row: the 12 category tabs and the page arrows on
+    // the outer ends; 38 emoji slots in the middle rows; 12 MRU recents on the bottom
+    // row of each block. Clear is on the right thumb.
     [_EMJ] = LAYOUT_left_right_stacked(
         KC_EMJ_PAGE_PREV, KC_EMJ_CAT(0),  KC_EMJ_CAT(1),  KC_EMJ_CAT(2),  KC_EMJ_CAT(4),  KC_EMJ_CAT(5),  KC_EMJ_CAT(6),
         KC_EMJ_MODE,      ESLOT(0),       ESLOT(1),       ESLOT(2),       ESLOT(3),       ESLOT(4),       ESLOT(5),
@@ -435,25 +372,11 @@ const uint16_t keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 
 
 #define LX(x,y) ((x)/2),y
-// Placed in .rodata so the 296-byte table sits in flash rather than RAM.
-// QMK only reads g_led_config (verified in quantum/{led,rgb}_matrix/*.c); the
-// type stays non-const to match the upstream extern declaration in
-// quantum/rgb_matrix/rgb_matrix.h, so this is a placement override only.
-//
-// ⚠️ EXPECTED BUILD WARNING, and it is OURS despite where it points. This line is
-// what makes every build print
-//     /tmp/ccXXXXXX.s: Assembler messages:
-//     /tmp/ccXXXXXX.s:NNN: Warning: setting incorrect section attributes for .rodata
-// attributed to `quantum/keymap_introspection.c` — which is STOCK UPSTREAM and
-// contains no section attribute at all. It compiles this file (`#include KEYMAP_C`),
-// so the warning is reported against it. Mechanism: g_led_config cannot be const (it
-// must match the upstream `extern led_config_t g_led_config`), so GCC emits
-// `.section .rodata,"aw"` — allocatable AND writable — while .rodata already exists
-// as "a", read-only. The first definition's attributes win, so the table really does
-// end up read-only in flash: `arm-none-eabi-objdump -t <elf> | grep g_led_config`
-// shows it in .rodata at a 0x10xxxxxx (flash) address, not 0x20xxxxxx (RAM).
-// Benign — do NOT "fix" it by dropping the attribute (that costs the RAM this saves)
-// or by adding const (it would clash with the upstream extern).
+// In .rodata so the 296-byte table is in flash. Non-const to match QMK's extern.
+// ⚠️ Expected build warning "setting incorrect section attributes for .rodata",
+// reported against quantum/keymap_introspection.c (which includes this file). It is
+// harmless: the table ends up read-only in flash. Do not drop the attribute (costs
+// RAM) or add const (clashes with the upstream extern).
 __attribute__((section(".rodata"))) led_config_t g_led_config = { {// Key Matrix to LED Index
                               {6, 5, 4, 3, 2, 1, 0, NO_LED},
                               {13, 12, 11, 10, 9, 8, 7, NO_LED},

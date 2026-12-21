@@ -4,20 +4,15 @@
 // User language slots (HID cmd 51, protocol v41). Format: base/user_lang_store.h.
 // API and the language-number rules: user_lang.h.
 //
-// RAM: about 55 bytes. Like a built-in language, a slot is read in place: the legends,
-// the tag, the "haw-US" text and the flag are all in the slot's flash sector (XIP).
-// RAM holds a bit per slot for "valid" (checked at boot and after every write), the
-// upload and copy counters, and one 32-byte copy chunk on the other half. A slot's
-// bit is cleared before its sector is erased, so no lookup reads an erased or
-// half-written sector.
-//
-// Writing: every program goes through a 256 B page on the STACK, 0xFF except the new
-// bytes; NOR flash only clears bits, so the 0xFF bytes leave the page as it was. BEGIN
-// erases the sector and programs the header without its magic and CRCs; each DATA
-// chunk is programmed as it arrives; COMMIT checks the legends and programs the magic
-// and CRCs last. The other half gets the same bytes from the master's housekeeping, one
-// bridge message at a time, and does its flash work in its own housekeeping: the
-// split handler only stores the message (docs: never flash work there).
+// RAM: about 55 bytes. A slot is read in place from its flash sector (XIP). RAM holds a
+// "valid" bit per slot, the upload and copy counters, and one 32-byte copy chunk on the
+// other half. A slot's bit is cleared before its sector is erased, so no lookup reads
+// a half-written sector.
+// Writing: each program uses a 256 B stack page that is 0xFF except the new bytes (NOR
+// only clears bits). BEGIN erases and writes the header without magic and CRCs; DATA
+// chunks are programmed as they arrive; COMMIT checks the legends and writes magic and
+// CRCs last. The other half gets the same bytes from the master's housekeeping and
+// does its flash work in its own housekeeping, never in the split handler.
 
 #include "user_lang.h"
 #include "quantum.h"

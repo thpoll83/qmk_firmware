@@ -5,29 +5,15 @@
 #include <stdbool.h>
 #include <stdint.h>
 
-// Pure bit codec for the packed overlay-mapping format (HID cmd 21 fixed 10-bit,
-// cmd 33 host-chosen width, and the slave-repair bridge frames): consecutive
-// `width`-bit values packed LSB-first into a byte buffer.
-//
-// Extracted from fill_overlay.c so the encoder and decoder are ONE pair in one
-// place and unit-testable off-hardware (make test:polykybd_map_codec). Both of
-// this codec's historical bugs were in exactly this arithmetic, and neither was
-// observable from the rig — cmd 33 is silent by design, so the HIL test can only
-// assert liveness, never the decoded values:
-//   - an unconditional second-byte read ran past the last data byte at width 8
-//     (every value is one whole byte there, gcd(8,8) == 8);
-//   - a fixed `0xff >> (8 - n)` mask shifted by a negative count at the offsets
-//     only the odd widths 9/11 reach (gcd 1 walks all eight bit offsets).
-//
-// ⚠️ How many bytes a value spans depends on the width, so BOTH the second and
-// third byte accesses are conditional — a read must never touch past the last
-// data byte a value actually occupies, and the writer mirrors the reader exactly
-// so it can never dirty a byte the reader would not consume. The unit tests pin
-// this with guard bytes; verify any change there, not by eye.
-//
-// Widths up to 16 bits are representable (16 + 7 offset bits = 23 < 24); the
-// protocol bounds live in config.h (OVERLAY_MAP_WIDTH_MIN/MAX) and stay with the
-// command handlers — this codec is just the arithmetic.
+// Pure bit codec for the packed overlay-mapping format (HID cmd 21 fixed 10-bit, cmd 33
+// host-chosen width, the slave-repair bridge frames): `width`-bit values packed
+// LSB-first. Encoder and decoder are one pair, unit-tested
+// (make test:polykybd_map_codec); the HIL test cannot see decoded values.
+// ⚠️ The second and third byte accesses are both conditional on the width: a read must
+// never touch past the last byte a value occupies, and the writer mirrors the reader.
+// The unit tests pin this with guard bytes.
+// Widths up to 16 bits fit (16 + 7 offset bits < 24); the protocol bounds
+// (OVERLAY_MAP_WIDTH_MIN/MAX, config.h) stay in the command handlers.
 
 // Reads value `idx` of `width` bits from `buf`.
 static inline uint16_t map_codec_read(const uint8_t* buf, uint16_t idx, uint8_t width) {

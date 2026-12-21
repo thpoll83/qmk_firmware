@@ -39,6 +39,12 @@ import gen_altgr_levels as gal  # noqa: E402
 from shift_preview import _fold_dead_keys, resolve_cell  # noqa: E402
 
 LEVELS = ("base", "shift")
+# Locales whose Windows layout is not the CLDR file of their language code: every
+# Latin-American Spanish table follows Windows Latin American, and Portuguese outside
+# Brazil follows Windows Portuguese (Portugal), not pt-t-k0-windows (Brazil ABNT2).
+gal.CLDR_ALIAS.update({t: "es-419" for t in "es-EC es-GT es-DO es-BO es-PY es-CR es-SV "
+                       "es-HN es-PA es-UY es-NI".split()})
+gal.CLDR_ALIAS.update({"pt-AO": "pt-PT", "pt-MZ": "pt-PT"})
 ACCEPT = os.path.join(LANG, "legend_os_accept.yaml")
 SAME = str.maketrans({"˜": "~", "ˆ": "^", "˚": "°"})
 # ISO name -> key_lut row. The key beside Enter is KC_BACKSLASH (its twin

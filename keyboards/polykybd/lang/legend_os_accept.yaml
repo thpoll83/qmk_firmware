@@ -1838,33 +1838,16 @@ differences:
         shift: '='
       KC_2:
         shift: '"'
-      KC_3:
-        shift: ·
       KC_7:
         shift: /
       KC_8:
         shift: (
       KC_9:
         shift: )
-      KC_BACKSLASH:
-        base: ç
-        shift: Ç
       KC_COMMA:
         shift: ;
       KC_DOT:
         shift: ':'
-      KC_EQUAL:
-        base: ¡
-        shift: ¿
-      KC_GRAVE:
-        base: º
-        shift: ª
-      KC_LBRC:
-        base: '`'
-        shift: ^
-      KC_QUOTE:
-        base: ´
-        shift: ¨
       KC_SLASH:
         base: '-'
         shift: _
@@ -1966,33 +1949,16 @@ differences:
         shift: '='
       KC_2:
         shift: '"'
-      KC_3:
-        shift: ·
       KC_7:
         shift: /
       KC_8:
         shift: (
       KC_9:
         shift: )
-      KC_BACKSLASH:
-        base: ç
-        shift: Ç
       KC_COMMA:
         shift: ;
       KC_DOT:
         shift: ':'
-      KC_EQUAL:
-        base: ¡
-        shift: ¿
-      KC_GRAVE:
-        base: º
-        shift: ª
-      KC_LBRC:
-        base: '`'
-        shift: ^
-      KC_QUOTE:
-        base: ´
-        shift: ¨
       KC_SLASH:
         base: '-'
         shift: _
@@ -2020,33 +1986,16 @@ differences:
         shift: '='
       KC_2:
         shift: '"'
-      KC_3:
-        shift: ·
       KC_7:
         shift: /
       KC_8:
         shift: (
       KC_9:
         shift: )
-      KC_BACKSLASH:
-        base: ç
-        shift: Ç
       KC_COMMA:
         shift: ;
       KC_DOT:
         shift: ':'
-      KC_EQUAL:
-        base: ¡
-        shift: ¿
-      KC_GRAVE:
-        base: º
-        shift: ª
-      KC_LBRC:
-        base: '`'
-        shift: ^
-      KC_QUOTE:
-        base: ´
-        shift: ¨
       KC_SLASH:
         base: '-'
         shift: _
@@ -2074,33 +2023,16 @@ differences:
         shift: '='
       KC_2:
         shift: '"'
-      KC_3:
-        shift: ·
       KC_7:
         shift: /
       KC_8:
         shift: (
       KC_9:
         shift: )
-      KC_BACKSLASH:
-        base: ç
-        shift: Ç
       KC_COMMA:
         shift: ;
       KC_DOT:
         shift: ':'
-      KC_EQUAL:
-        base: ¡
-        shift: ¿
-      KC_GRAVE:
-        base: º
-        shift: ª
-      KC_LBRC:
-        base: '`'
-        shift: ^
-      KC_QUOTE:
-        base: ´
-        shift: ¨
       KC_SLASH:
         base: '-'
         shift: _
@@ -2128,33 +2060,16 @@ differences:
         shift: '='
       KC_2:
         shift: '"'
-      KC_3:
-        shift: ·
       KC_7:
         shift: /
       KC_8:
         shift: (
       KC_9:
         shift: )
-      KC_BACKSLASH:
-        base: ç
-        shift: Ç
       KC_COMMA:
         shift: ;
       KC_DOT:
         shift: ':'
-      KC_EQUAL:
-        base: ¡
-        shift: ¿
-      KC_GRAVE:
-        base: º
-        shift: ª
-      KC_LBRC:
-        base: '`'
-        shift: ^
-      KC_QUOTE:
-        base: ´
-        shift: ¨
       KC_SLASH:
         base: '-'
         shift: _
@@ -2182,33 +2097,16 @@ differences:
         shift: '='
       KC_2:
         shift: '"'
-      KC_3:
-        shift: ·
       KC_7:
         shift: /
       KC_8:
         shift: (
       KC_9:
         shift: )
-      KC_BACKSLASH:
-        base: ç
-        shift: Ç
       KC_COMMA:
         shift: ;
       KC_DOT:
         shift: ':'
-      KC_EQUAL:
-        base: ¡
-        shift: ¿
-      KC_GRAVE:
-        base: º
-        shift: ª
-      KC_LBRC:
-        base: '`'
-        shift: ^
-      KC_QUOTE:
-        base: ´
-        shift: ¨
       KC_SLASH:
         base: '-'
         shift: _
@@ -2273,33 +2171,16 @@ differences:
         shift: '='
       KC_2:
         shift: '"'
-      KC_3:
-        shift: ·
       KC_7:
         shift: /
       KC_8:
         shift: (
       KC_9:
         shift: )
-      KC_BACKSLASH:
-        base: ç
-        shift: Ç
       KC_COMMA:
         shift: ;
       KC_DOT:
         shift: ':'
-      KC_EQUAL:
-        base: ¡
-        shift: ¿
-      KC_GRAVE:
-        base: º
-        shift: ª
-      KC_LBRC:
-        base: '`'
-        shift: ^
-      KC_QUOTE:
-        base: ´
-        shift: ¨
       KC_SLASH:
         base: '-'
         shift: _
@@ -2327,33 +2208,16 @@ differences:
         shift: '='
       KC_2:
         shift: '"'
-      KC_3:
-        shift: ·
       KC_7:
         shift: /
       KC_8:
         shift: (
       KC_9:
         shift: )
-      KC_BACKSLASH:
-        base: ç
-        shift: Ç
       KC_COMMA:
         shift: ;
       KC_DOT:
         shift: ':'
-      KC_EQUAL:
-        base: ¡
-        shift: ¿
-      KC_GRAVE:
-        base: º
-        shift: ª
-      KC_LBRC:
-        base: '`'
-        shift: ^
-      KC_QUOTE:
-        base: ´
-        shift: ¨
       KC_SLASH:
         base: '-'
         shift: _
@@ -2418,33 +2282,16 @@ differences:
         shift: '='
       KC_2:
         shift: '"'
-      KC_3:
-        shift: ·
       KC_7:
         shift: /
       KC_8:
         shift: (
       KC_9:
         shift: )
-      KC_BACKSLASH:
-        base: ç
-        shift: Ç
       KC_COMMA:
         shift: ;
       KC_DOT:
         shift: ':'
-      KC_EQUAL:
-        base: ¡
-        shift: ¿
-      KC_GRAVE:
-        base: º
-        shift: ª
-      KC_LBRC:
-        base: '`'
-        shift: ^
-      KC_QUOTE:
-        base: ´
-        shift: ¨
       KC_SLASH:
         base: '-'
         shift: _
@@ -2472,33 +2319,16 @@ differences:
         shift: '='
       KC_2:
         shift: '"'
-      KC_3:
-        shift: ·
       KC_7:
         shift: /
       KC_8:
         shift: (
       KC_9:
         shift: )
-      KC_BACKSLASH:
-        base: ç
-        shift: Ç
       KC_COMMA:
         shift: ;
       KC_DOT:
         shift: ':'
-      KC_EQUAL:
-        base: ¡
-        shift: ¿
-      KC_GRAVE:
-        base: º
-        shift: ª
-      KC_LBRC:
-        base: '`'
-        shift: ^
-      KC_QUOTE:
-        base: ´
-        shift: ¨
       KC_SLASH:
         base: '-'
         shift: _
@@ -2526,33 +2356,16 @@ differences:
         shift: '='
       KC_2:
         shift: '"'
-      KC_3:
-        shift: ·
       KC_7:
         shift: /
       KC_8:
         shift: (
       KC_9:
         shift: )
-      KC_BACKSLASH:
-        base: ç
-        shift: Ç
       KC_COMMA:
         shift: ;
       KC_DOT:
         shift: ':'
-      KC_EQUAL:
-        base: ¡
-        shift: ¿
-      KC_GRAVE:
-        base: º
-        shift: ª
-      KC_LBRC:
-        base: '`'
-        shift: ^
-      KC_QUOTE:
-        base: ´
-        shift: ¨
       KC_SLASH:
         base: '-'
         shift: _
@@ -4654,96 +4467,6 @@ differences:
       KC_Z:
         base: ظ
         shift: ئ
-  pt-AO:
-    windows:
-      KC_0:
-        shift: )
-      KC_2:
-        shift: '@'
-      KC_6:
-        shift: ¨
-      KC_7:
-        shift: '&'
-      KC_8:
-        shift: '*'
-      KC_9:
-        shift: (
-      KC_BACKSLASH:
-        base: ']'
-        shift: '}'
-      KC_COMMA:
-        shift: <
-      KC_DOT:
-        shift: '>'
-      KC_EQUAL:
-        base: '='
-        shift: +
-      KC_GRAVE:
-        base: ''''
-        shift: '"'
-      KC_LBRC:
-        base: ´
-        shift: '`'
-      KC_MINUS:
-        base: '-'
-        shift: _
-      KC_NONUS_BACKSLASH:
-        base: \
-        shift: '|'
-      KC_QUOTE:
-        base: '~'
-        shift: ^
-      KC_RBRC:
-        base: '['
-        shift: '{'
-      KC_SLASH:
-        base: ;
-        shift: ':'
-  pt-MZ:
-    windows:
-      KC_0:
-        shift: )
-      KC_2:
-        shift: '@'
-      KC_6:
-        shift: ¨
-      KC_7:
-        shift: '&'
-      KC_8:
-        shift: '*'
-      KC_9:
-        shift: (
-      KC_BACKSLASH:
-        base: ']'
-        shift: '}'
-      KC_COMMA:
-        shift: <
-      KC_DOT:
-        shift: '>'
-      KC_EQUAL:
-        base: '='
-        shift: +
-      KC_GRAVE:
-        base: ''''
-        shift: '"'
-      KC_LBRC:
-        base: ´
-        shift: '`'
-      KC_MINUS:
-        base: '-'
-        shift: _
-      KC_NONUS_BACKSLASH:
-        base: \
-        shift: '|'
-      KC_QUOTE:
-        base: '~'
-        shift: ^
-      KC_RBRC:
-        base: '['
-        shift: '{'
-      KC_SLASH:
-        base: ;
-        shift: ':'
   pz-PL:
     linux:
       KC_GRAVE:

@@ -473,6 +473,20 @@ uk-UA:
     # Windows Ukrainian types ё Ё on the key left of 1 (the column follows it); xkb ua types
     # ' and ʼ (U+02BC). No font has U+02BC, so the Shift legend is the same-looking ’.
     KC_GRAVE: {base: "'", shift: "PUNCT_2019", caps: "'"}
+  windows:
+    # The column has the AltGr legends of xkb ua. Windows Ukrainian (Enhanced) types
+    # nothing on AltGr there: ў љ ђ ј ы ё џ ћ њ ъ э
+    KC_E: {altgr: ""}
+    KC_K: {altgr: ""}
+    KC_L: {altgr: ""}
+    KC_Q: {altgr: ""}
+    KC_S: {altgr: ""}
+    KC_T: {altgr: ""}
+    KC_W: {altgr: ""}
+    KC_X: {altgr: ""}
+    KC_Y: {altgr: ""}
+    KC_RBRC: {altgr: ""}
+    KC_QUOTE: {altgr: ""}
 
 ar-EG:
   linux:
@@ -833,3 +847,471 @@ pz-PL:
     KC_E: {altgr: "EURO_SIGN"}
     KC_W: {altgr: "|"}
     KC_4: {shift: "$"}
+
+ba-RU:
+  windows:
+    # The column has the AltGr legends of xkb ru(bak). Windows Bashkir types nothing
+    # on AltGr there: 1 2 3 4 5 6 7 9 0
+    KC_1: {altgr: ""}
+    KC_2: {altgr: ""}
+    KC_3: {altgr: ""}
+    KC_4: {altgr: ""}
+    KC_5: {altgr: ""}
+    KC_6: {altgr: ""}
+    KC_7: {altgr: ""}
+    KC_9: {altgr: ""}
+    KC_0: {altgr: ""}
+
+be-BY:
+  windows:
+    # The column has the AltGr legends of xkb by. Windows Belarusian types nothing on
+    # AltGr there: ґ
+    KC_U: {altgr: ""}
+
+da-DK:
+  windows:
+    # The column has the AltGr legends of xkb dk. Windows Danish types nothing on
+    # AltGr there: @
+    KC_Q: {altgr: ""}
+
+en-CA:
+  windows:
+    # The column has the AltGr legends of xkb ca. Windows US types nothing on AltGr
+    # there: € µ § ¶ ± £ ½ } {
+    KC_E: {altgr: ""}
+    KC_M: {altgr: ""}
+    KC_O: {altgr: ""}
+    KC_P: {altgr: ""}
+    KC_1: {altgr: ""}
+    KC_3: {altgr: ""}
+    KC_MINUS: {altgr: ""}
+    KC_BACKSLASH: {altgr: ""}
+    KC_QUOTE: {altgr: ""}
+
+en-NG:
+  windows:
+    # The column has the AltGr legends of xkb ng. Windows US types nothing on AltGr
+    # there: $
+    KC_4: {altgr: ""}
+
+en-PH:
+  windows:
+    # The column has the AltGr legends of xkb ph. Windows US types nothing on AltGr
+    # there: æ œ ñ ø ₱
+    KC_A: {altgr: ""}
+    KC_E: {altgr: ""}
+    KC_N: {altgr: ""}
+    KC_O: {altgr: ""}
+    KC_P: {altgr: ""}
+
+en-ZA:
+  windows:
+    # The column has the AltGr legends of xkb za. Windows US types nothing on AltGr
+    # there: ä ë ï ö ô ê š ü û ¥ £ € ¨ ´ ˙
+    KC_A: {altgr: ""}
+    KC_E: {altgr: ""}
+    KC_I: {altgr: ""}
+    KC_O: {altgr: ""}
+    KC_P: {altgr: ""}
+    KC_R: {altgr: ""}
+    KC_S: {altgr: ""}
+    KC_U: {altgr: ""}
+    KC_Y: {altgr: ""}
+    KC_2: {altgr: ""}
+    KC_3: {altgr: ""}
+    KC_5: {altgr: ""}
+    KC_SEMICOLON: {altgr: ""}
+    KC_QUOTE: {altgr: ""}
+    KC_DOT: {altgr: ""}
+
+es-AR:
+  windows:
+    # The column has the AltGr legends of xkb latam. Windows Latin American types
+    # nothing on AltGr there: | · ~ ¬ \
+    KC_1: {altgr: ""}
+    KC_3: {altgr: ""}
+    KC_4: {altgr: ""}
+    KC_6: {altgr: ""}
+    KC_NONUS_BACKSLASH: {altgr: ""}
+
+es-BO:
+  windows:
+    # The column has the AltGr legends of xkb latam. Windows Latin American types
+    # nothing on AltGr there: | · ~ ¬ \
+    KC_1: {altgr: ""}
+    KC_3: {altgr: ""}
+    KC_4: {altgr: ""}
+    KC_6: {altgr: ""}
+    KC_NONUS_BACKSLASH: {altgr: ""}
+
+es-CL:
+  windows:
+    # The column has the AltGr legends of xkb latam. Windows Latin American types
+    # nothing on AltGr there: | · ~ ¬ \
+    KC_1: {altgr: ""}
+    KC_3: {altgr: ""}
+    KC_4: {altgr: ""}
+    KC_6: {altgr: ""}
+    KC_NONUS_BACKSLASH: {altgr: ""}
+
+es-CO:
+  windows:
+    # The column has the AltGr legends of xkb latam. Windows Latin American types
+    # nothing on AltGr there: | · ~ ¬ \
+    KC_1: {altgr: ""}
+    KC_3: {altgr: ""}
+    KC_4: {altgr: ""}
+    KC_6: {altgr: ""}
+    KC_NONUS_BACKSLASH: {altgr: ""}
+
+es-CR:
+  windows:
+    # The column has the AltGr legends of xkb latam. Windows Latin American types
+    # nothing on AltGr there: | · ~ ¬ \
+    KC_1: {altgr: ""}
+    KC_3: {altgr: ""}
+    KC_4: {altgr: ""}
+    KC_6: {altgr: ""}
+    KC_NONUS_BACKSLASH: {altgr: ""}
+
+es-DO:
+  windows:
+    # The column has the AltGr legends of xkb latam. Windows Latin American types
+    # nothing on AltGr there: | · ~ ¬ \
+    KC_1: {altgr: ""}
+    KC_3: {altgr: ""}
+    KC_4: {altgr: ""}
+    KC_6: {altgr: ""}
+    KC_NONUS_BACKSLASH: {altgr: ""}
+
+es-EC:
+  windows:
+    # The column has the AltGr legends of xkb latam. Windows Latin American types
+    # nothing on AltGr there: | · ~ ¬ \
+    KC_1: {altgr: ""}
+    KC_3: {altgr: ""}
+    KC_4: {altgr: ""}
+    KC_6: {altgr: ""}
+    KC_NONUS_BACKSLASH: {altgr: ""}
+
+es-GT:
+  windows:
+    # The column has the AltGr legends of xkb latam. Windows Latin American types
+    # nothing on AltGr there: | · ~ ¬ \
+    KC_1: {altgr: ""}
+    KC_3: {altgr: ""}
+    KC_4: {altgr: ""}
+    KC_6: {altgr: ""}
+    KC_NONUS_BACKSLASH: {altgr: ""}
+
+es-HN:
+  windows:
+    # The column has the AltGr legends of xkb latam. Windows Latin American types
+    # nothing on AltGr there: | · ~ ¬ \
+    KC_1: {altgr: ""}
+    KC_3: {altgr: ""}
+    KC_4: {altgr: ""}
+    KC_6: {altgr: ""}
+    KC_NONUS_BACKSLASH: {altgr: ""}
+
+es-MX:
+  windows:
+    # The column has the AltGr legends of xkb latam. Windows Latin American types
+    # nothing on AltGr there: | · ~ ¬ \
+    KC_1: {altgr: ""}
+    KC_3: {altgr: ""}
+    KC_4: {altgr: ""}
+    KC_6: {altgr: ""}
+    KC_NONUS_BACKSLASH: {altgr: ""}
+
+es-NI:
+  windows:
+    # The column has the AltGr legends of xkb latam. Windows Latin American types
+    # nothing on AltGr there: | · ~ ¬ \
+    KC_1: {altgr: ""}
+    KC_3: {altgr: ""}
+    KC_4: {altgr: ""}
+    KC_6: {altgr: ""}
+    KC_NONUS_BACKSLASH: {altgr: ""}
+
+es-PA:
+  windows:
+    # The column has the AltGr legends of xkb latam. Windows Latin American types
+    # nothing on AltGr there: | · ~ ¬ \
+    KC_1: {altgr: ""}
+    KC_3: {altgr: ""}
+    KC_4: {altgr: ""}
+    KC_6: {altgr: ""}
+    KC_NONUS_BACKSLASH: {altgr: ""}
+
+es-PE:
+  windows:
+    # The column has the AltGr legends of xkb latam. Windows Latin American types
+    # nothing on AltGr there: | · ~ ¬ \
+    KC_1: {altgr: ""}
+    KC_3: {altgr: ""}
+    KC_4: {altgr: ""}
+    KC_6: {altgr: ""}
+    KC_NONUS_BACKSLASH: {altgr: ""}
+
+es-PY:
+  windows:
+    # The column has the AltGr legends of xkb latam. Windows Latin American types
+    # nothing on AltGr there: | · ~ ¬ \
+    KC_1: {altgr: ""}
+    KC_3: {altgr: ""}
+    KC_4: {altgr: ""}
+    KC_6: {altgr: ""}
+    KC_NONUS_BACKSLASH: {altgr: ""}
+
+es-SV:
+  windows:
+    # The column has the AltGr legends of xkb latam. Windows Latin American types
+    # nothing on AltGr there: | · ~ ¬ \
+    KC_1: {altgr: ""}
+    KC_3: {altgr: ""}
+    KC_4: {altgr: ""}
+    KC_6: {altgr: ""}
+    KC_NONUS_BACKSLASH: {altgr: ""}
+
+es-UY:
+  windows:
+    # The column has the AltGr legends of xkb latam. Windows Latin American types
+    # nothing on AltGr there: | · ~ ¬ \
+    KC_1: {altgr: ""}
+    KC_3: {altgr: ""}
+    KC_4: {altgr: ""}
+    KC_6: {altgr: ""}
+    KC_NONUS_BACKSLASH: {altgr: ""}
+
+es-VE:
+  windows:
+    # The column has the AltGr legends of xkb latam. Windows Latin American types
+    # nothing on AltGr there: | · ~ ¬ \
+    KC_1: {altgr: ""}
+    KC_3: {altgr: ""}
+    KC_4: {altgr: ""}
+    KC_6: {altgr: ""}
+    KC_NONUS_BACKSLASH: {altgr: ""}
+
+fo-FO:
+  windows:
+    # The column has the AltGr legends of xkb fo. Windows Faeroese types nothing on
+    # AltGr there: @
+    KC_Q: {altgr: ""}
+
+fr-BE:
+  windows:
+    # The column has the AltGr legends of xkb be. Windows Belgian French types nothing
+    # on AltGr there: { [ \ ¬
+    KC_7: {altgr: ""}
+    KC_8: {altgr: ""}
+    KC_MINUS: {altgr: ""}
+    KC_GRAVE: {altgr: ""}
+
+fr-CA:
+  windows:
+    # The column has the AltGr legends of xkb ca. Windows Canadian French types
+    # nothing on AltGr there: €
+    KC_E: {altgr: ""}
+
+fr-CI:
+  windows:
+    # The column has the AltGr legends of xkb fr. Windows French types nothing on
+    # AltGr there: |
+    KC_NONUS_BACKSLASH: {altgr: ""}
+
+fr-CM:
+  windows:
+    # The column has the AltGr legends of xkb cm. Windows French types nothing on
+    # AltGr there: |
+    KC_NONUS_BACKSLASH: {altgr: ""}
+
+fr-FR:
+  windows:
+    # The column has the AltGr legends of xkb fr. Windows French types nothing on
+    # AltGr there: |
+    KC_NONUS_BACKSLASH: {altgr: ""}
+
+fr-MG:
+  windows:
+    # The column has the AltGr legends of xkb fr. Windows French types nothing on
+    # AltGr there: |
+    KC_NONUS_BACKSLASH: {altgr: ""}
+
+fr-NC:
+  windows:
+    # The column has the AltGr legends of xkb fr. Windows French types nothing on
+    # AltGr there: |
+    KC_NONUS_BACKSLASH: {altgr: ""}
+
+fr-SN:
+  windows:
+    # The column has the AltGr legends of xkb sn. Windows French types nothing on
+    # AltGr there: |
+    KC_NONUS_BACKSLASH: {altgr: ""}
+
+gn-PY:
+  windows:
+    # The column has the AltGr legends of xkb latam. Windows Guarani types nothing on
+    # AltGr there: | · ~ ¬ \
+    KC_1: {altgr: ""}
+    KC_3: {altgr: ""}
+    KC_4: {altgr: ""}
+    KC_6: {altgr: ""}
+    KC_NONUS_BACKSLASH: {altgr: ""}
+
+kk-KZ:
+  windows:
+    # The column has the AltGr legends of xkb kz. Windows Kazakh types nothing on
+    # AltGr there: ё
+    KC_GRAVE: {altgr: ""}
+
+kl-GL:
+  windows:
+    # The column has the AltGr legends of xkb dk. Windows Greenlandic types nothing on
+    # AltGr there: @
+    KC_Q: {altgr: ""}
+
+lt-LT:
+  windows:
+    # The column has the AltGr legends of xkb lt. Windows Lithuanian types nothing on
+    # AltGr there: @
+    KC_Q: {altgr: ""}
+  macos:
+    # macOS Lithuanian types nothing on Option there either.
+    KC_Q: {altgr: ""}
+
+lv-LV:
+  windows:
+    # The column has the AltGr legends of xkb lv. Windows Latvian (Standard) has [ ] { }
+    # on the two keys right of P and types « » ’ on AltGr+2 3 6; AltGr+1 is a no-break
+    # space, and 5 7 8 9 0 type nothing on AltGr.
+    KC_1: {altgr: ""}
+    KC_2: {altgr: "DBL_ANGLE_QMARK_L"}
+    KC_3: {altgr: "DBL_ANGLE_QMARK_R"}
+    KC_5: {altgr: ""}
+    KC_6: {altgr: "PUNCT_2019"}
+    KC_7: {altgr: ""}
+    KC_8: {altgr: ""}
+    KC_9: {altgr: ""}
+    KC_0: {altgr: ""}
+  macos:
+    # macOS Latvian types only ! and % on Option+1 and Option+5.
+    KC_1: {altgr: ""}
+    KC_5: {altgr: ""}
+
+mi-NZ:
+  windows:
+    # The column has the AltGr legends of xkb nz(mao). Windows Maori types nothing on
+    # AltGr there: ā ē ī ō ū
+    KC_A: {altgr: ""}
+    KC_E: {altgr: ""}
+    KC_I: {altgr: ""}
+    KC_O: {altgr: ""}
+    KC_U: {altgr: ""}
+
+mn-MN:
+  windows:
+    # The column has the AltGr legends of xkb mn. Windows Mongolian Cyrillic types
+    # nothing on AltGr there: ы Ы э Э
+    KC_G: {altgr: ""}
+    KC_H: {altgr: ""}
+    KC_J: {altgr: ""}
+    KC_K: {altgr: ""}
+  macos:
+    # macOS Mongolian-Cyrillic types nothing on Option there either.
+    KC_G: {altgr: ""}
+    KC_H: {altgr: ""}
+    KC_K: {altgr: ""}
+
+mt-MT:
+  windows:
+    # The column has the AltGr legends of xkb mt. Windows Maltese 47-key types nothing
+    # on AltGr there: ² € ^
+    KC_2: {altgr: ""}
+    KC_4: {altgr: ""}
+    KC_QUOTE: {altgr: ""}
+
+nb-NO:
+  windows:
+    # The column has the AltGr legends of xkb no. Windows Norwegian types nothing on
+    # AltGr there: @
+    KC_Q: {altgr: ""}
+
+nl-BE:
+  windows:
+    # The column has the AltGr legends of xkb be. Windows Belgian (Comma) types
+    # nothing on AltGr there: { [ \ ¬
+    KC_7: {altgr: ""}
+    KC_8: {altgr: ""}
+    KC_MINUS: {altgr: ""}
+    KC_GRAVE: {altgr: ""}
+
+nl-NL:
+  windows:
+    # The column has the AltGr legends of xkb nl. Windows Dutch types nothing on AltGr
+    # there: á ï ñ ò ü ÿ
+    KC_A: {altgr: ""}
+    KC_I: {altgr: ""}
+    KC_N: {altgr: ""}
+    KC_O: {altgr: ""}
+    KC_U: {altgr: ""}
+    KC_Y: {altgr: ""}
+
+nn-NO:
+  windows:
+    # The column has the AltGr legends of xkb no. Windows Norwegian types nothing on
+    # AltGr there: @
+    KC_Q: {altgr: ""}
+
+ps-AF:
+  windows:
+    # The column has the AltGr legends of xkb af(ps). Windows Pashto (Afghanistan) types
+    # nothing on AltGr+B and S, ى on AltGr+E, إ on AltGr+H and ~ on AltGr+1.
+    KC_B: {altgr: ""}
+    KC_E: {altgr: "ى"}
+    KC_H: {altgr: "إ"}
+    KC_S: {altgr: ""}
+    KC_1: {altgr: "~"}
+
+se-NO:
+  windows:
+    # The column has the AltGr legends of xkb no(smi). Windows Sami Extended Norway
+    # types nothing on AltGr there: ð œ ß ü
+    KC_D: {altgr: ""}
+    KC_P: {altgr: ""}
+    KC_S: {altgr: ""}
+    KC_U: {altgr: ""}
+
+sl-SI:
+  windows:
+    # The column has the AltGr legends of xkb si. Windows Slovenian types nothing on
+    # AltGr there: |
+    KC_NONUS_BACKSLASH: {altgr: ""}
+
+sq-AL:
+  windows:
+    # The column has the AltGr legends of xkb al. Windows Albanian types nothing on
+    # AltGr there: €
+    KC_E: {altgr: ""}
+
+de-CH:
+  windows:
+    # xkb ch has | on AltGr+1; Windows Swiss German types ¦ there.
+    KC_1: {altgr: "BROKEN_BAR"}
+
+en-GB:
+  windows:
+    # xkb gb has | on AltGr and the key left of 1; Windows United Kingdom types ¦ there.
+    KC_GRAVE: {altgr: "BROKEN_BAR"}
+
+fr-CH:
+  windows:
+    # xkb ch(fr) has | on AltGr+1; Windows Swiss French types ¦ there.
+    KC_1: {altgr: "BROKEN_BAR"}
+
+lb-LU:
+  windows:
+    # xkb ch has | on AltGr+1; Windows Luxembourgish types ¦ there.
+    KC_1: {altgr: "BROKEN_BAR"}

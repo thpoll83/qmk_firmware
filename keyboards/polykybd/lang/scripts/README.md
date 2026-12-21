@@ -63,9 +63,9 @@ Developers run these by hand, mostly while adding languages (the
   release-42 Windows layouts (`--cldr <checkout>/keyboards`), and plus the linux entries
   against xkb with the layout the host picks (`--host`). Known differences are in
   `lang/legend_os_accept.yaml`; the script exits 1 on a new one and on a listed one that no
-  longer differs. A language where more than a third of the letters differ is reported as
+  longer differs. A language where more than a third of the 26 letter keys differ is reported as
   "the reference is another layout" and not compared. `--update-baseline` rewrites the
-  list. Linux only (libxkbcommon); macOS is not checked. See
+  list (with `--only`, only those languages' entries). Linux only (libxkbcommon); macOS is not checked. See
   [`docs/lang/os-legends.md`](../../docs/lang/os-legends.md#checking-the-tables).
 - `dead_key_cells.py`: lists, or with `--apply` rewrites, the `key_lut` cells of dead
   keys that show only their accent: the base and Caps cells of a key whose base level is

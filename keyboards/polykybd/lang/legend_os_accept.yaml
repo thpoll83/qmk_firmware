@@ -1,5 +1,6 @@
 # Known differences between the keycap legends and what the OS layout types,
-# base and Shift levels: lang -> os -> key_lut row -> {level: what the OS types}.
+# base and Shift levels: lang -> os -> key_lut row -> {level: [what the OS types,
+# what the keyboard draws]}; null is an empty legend.
 # Written by lang/scripts/check_legends_os.py --update-baseline. Each entry is
 # either intended (say why in docs/lang/os-legends.md) or a legend still to fix.
 # Fixing one: correct the table or os_legends.yaml, then delete the entry.
@@ -7,5281 +8,4518 @@ differences:
   am-ET:
     linux:
       KC_0:
-        base: ፻
-        shift: ፼
+        base: [፻, '0']
+        shift: [፼, )]
       KC_1:
-        base: ፩
-        shift: ፲
+        base: [፩, '1']
+        shift: [፲, '!']
       KC_2:
-        base: ፪
-        shift: ፳
+        base: [፪, '2']
+        shift: [፳, '@']
       KC_3:
-        base: ፫
-        shift: ፴
+        base: [፫, '3']
+        shift: [፴, '#']
       KC_4:
-        base: ፬
-        shift: ፵
+        base: [፬, '4']
+        shift: [፵, $]
       KC_5:
-        base: ፭
-        shift: ፶
+        base: [፭, '5']
+        shift: [፶, '%']
       KC_6:
-        base: ፮
-        shift: ፷
+        base: [፮, '6']
+        shift: [፷, ^]
       KC_7:
-        base: ፯
-        shift: ፸
+        base: [፯, '7']
+        shift: [፸, '&']
       KC_8:
-        base: ፰
-        shift: ፹
+        base: [፰, '8']
+        shift: [፹, '*']
       KC_9:
-        base: ፱
-        shift: ፺
+        base: [፱, '9']
+        shift: [፺, (]
       KC_BACKSLASH:
-        shift: ‐
+        shift: [‐, '|']
       KC_LBRC:
-        base: ፀ
-        shift: ጸ
+        base: [ፀ, '[']
+        shift: [ጸ, '{']
       KC_RBRC:
-        base: ጨ
-        shift: ኀ
+        base: [ጨ, ']']
+        shift: [ኀ, '}']
   ar-AE:
     linux:
       KC_0:
-        shift: (
+        shift: [(, )]
       KC_9:
-        shift: )
+        shift: [), (]
       KC_C:
-        shift: '}'
+        shift: ['}', '{']
       KC_D:
-        shift: ']'
+        shift: [']', '[']
       KC_F:
-        shift: '['
+        shift: ['[', ']']
       KC_LBRC:
-        shift: <
+        shift: [<, '>']
       KC_M:
-        shift: ''''
+        shift: ['''', ’]
       KC_NONUS_BACKSLASH:
-        base: '|'
-        shift: …
+        base: ['|', \]
+        shift: […, '|']
       KC_RBRC:
-        shift: '>'
+        shift: ['>', <]
       KC_U:
-        shift: '`'
+        shift: ['`', ‘]
       KC_V:
-        shift: '{'
+        shift: ['{', '}']
     windows:
       KC_0:
-        shift: (
+        shift: [(, )]
       KC_9:
-        shift: )
+        shift: [), (]
       KC_B:
-        base: لا
-        shift: لآ
+        base: [لا, ﻻ]
+        shift: [لآ, ﻵ]
       KC_C:
-        shift: '}'
+        shift: ['}', '{']
       KC_D:
-        shift: ']'
+        shift: [']', '[']
       KC_F:
-        shift: '['
+        shift: ['[', ']']
       KC_G:
-        shift: لأ
+        shift: [لأ, ﻷ]
       KC_LBRC:
-        shift: <
+        shift: [<, '>']
       KC_RBRC:
-        shift: '>'
+        shift: ['>', <]
       KC_T:
-        shift: لإ
+        shift: [لإ, ﻹ]
       KC_V:
-        shift: '{'
+        shift: ['{', '}']
   ar-BH:
     linux:
       KC_0:
-        shift: (
+        shift: [(, )]
       KC_9:
-        shift: )
+        shift: [), (]
       KC_C:
-        shift: '}'
+        shift: ['}', '{']
       KC_D:
-        shift: ']'
+        shift: [']', '[']
       KC_F:
-        shift: '['
+        shift: ['[', ']']
       KC_LBRC:
-        shift: <
+        shift: [<, '>']
       KC_M:
-        shift: ''''
+        shift: ['''', ’]
       KC_NONUS_BACKSLASH:
-        base: '|'
-        shift: …
+        base: ['|', \]
+        shift: […, '|']
       KC_RBRC:
-        shift: '>'
+        shift: ['>', <]
       KC_U:
-        shift: '`'
+        shift: ['`', ‘]
       KC_V:
-        shift: '{'
+        shift: ['{', '}']
     windows:
       KC_0:
-        shift: (
+        shift: [(, )]
       KC_9:
-        shift: )
+        shift: [), (]
       KC_B:
-        base: لا
-        shift: لآ
+        base: [لا, ﻻ]
+        shift: [لآ, ﻵ]
       KC_C:
-        shift: '}'
+        shift: ['}', '{']
       KC_D:
-        shift: ']'
+        shift: [']', '[']
       KC_F:
-        shift: '['
+        shift: ['[', ']']
       KC_G:
-        shift: لأ
+        shift: [لأ, ﻷ]
       KC_LBRC:
-        shift: <
+        shift: [<, '>']
       KC_RBRC:
-        shift: '>'
+        shift: ['>', <]
       KC_T:
-        shift: لإ
+        shift: [لإ, ﻹ]
       KC_V:
-        shift: '{'
+        shift: ['{', '}']
   ar-DZ:
     windows:
       KC_0:
-        shift: (
+        shift: [(, )]
       KC_9:
-        shift: )
+        shift: [), (]
       KC_B:
-        base: لا
-        shift: لآ
+        base: [لا, ﻻ]
+        shift: [لآ, ﻵ]
       KC_C:
-        shift: '}'
+        shift: ['}', '{']
       KC_D:
-        shift: ']'
+        shift: [']', '[']
       KC_F:
-        shift: '['
+        shift: ['[', ']']
       KC_G:
-        shift: لأ
+        shift: [لأ, ﻷ]
       KC_LBRC:
-        shift: <
+        shift: [<, '>']
       KC_RBRC:
-        shift: '>'
+        shift: ['>', <]
       KC_T:
-        shift: لإ
+        shift: [لإ, ﻹ]
       KC_V:
-        shift: '{'
+        shift: ['{', '}']
   ar-EG:
     linux:
       KC_0:
-        shift: (
+        shift: [(, )]
       KC_9:
-        shift: )
+        shift: [), (]
       KC_C:
-        shift: '}'
+        shift: ['}', '{']
       KC_D:
-        shift: ']'
+        shift: [']', '[']
       KC_F:
-        shift: '['
+        shift: ['[', ']']
       KC_LBRC:
-        shift: <
+        shift: [<, '>']
       KC_M:
-        shift: ''''
+        shift: ['''', ’]
       KC_NONUS_BACKSLASH:
-        base: '|'
-        shift: …
+        base: ['|', \]
+        shift: […, '|']
       KC_RBRC:
-        shift: '>'
+        shift: ['>', <]
       KC_U:
-        shift: '`'
+        shift: ['`', ‘]
       KC_V:
-        shift: '{'
+        shift: ['{', '}']
     windows:
       KC_0:
-        shift: (
+        shift: [(, )]
       KC_9:
-        shift: )
+        shift: [), (]
       KC_B:
-        base: لا
-        shift: لآ
+        base: [لا, ﻻ]
+        shift: [لآ, ﻵ]
       KC_C:
-        shift: '}'
+        shift: ['}', '{']
       KC_D:
-        shift: ']'
+        shift: [']', '[']
       KC_F:
-        shift: '['
+        shift: ['[', ']']
       KC_G:
-        shift: لأ
+        shift: [لأ, ﻷ]
       KC_LBRC:
-        shift: <
+        shift: [<, '>']
       KC_RBRC:
-        shift: '>'
+        shift: ['>', <]
       KC_T:
-        shift: لإ
+        shift: [لإ, ﻹ]
       KC_V:
-        shift: '{'
+        shift: ['{', '}']
   ar-IQ:
     linux:
       KC_0:
-        shift: (
+        shift: [(, )]
       KC_9:
-        shift: )
+        shift: [), (]
       KC_C:
-        shift: '}'
+        shift: ['}', '{']
       KC_D:
-        shift: ']'
+        shift: [']', '[']
       KC_F:
-        shift: '['
+        shift: ['[', ']']
       KC_LBRC:
-        shift: <
+        shift: [<, '>']
       KC_M:
-        shift: ''''
+        shift: ['''', ’]
       KC_NONUS_BACKSLASH:
-        base: '|'
-        shift: …
+        base: ['|', \]
+        shift: […, '|']
       KC_RBRC:
-        shift: '>'
+        shift: ['>', <]
       KC_U:
-        shift: '`'
+        shift: ['`', ‘]
       KC_V:
-        shift: '{'
+        shift: ['{', '}']
     windows:
       KC_0:
-        shift: (
+        shift: [(, )]
       KC_9:
-        shift: )
+        shift: [), (]
       KC_B:
-        base: لا
-        shift: لآ
+        base: [لا, ﻻ]
+        shift: [لآ, ﻵ]
       KC_C:
-        shift: '}'
+        shift: ['}', '{']
       KC_D:
-        shift: ']'
+        shift: [']', '[']
       KC_F:
-        shift: '['
+        shift: ['[', ']']
       KC_G:
-        shift: لأ
+        shift: [لأ, ﻷ]
       KC_LBRC:
-        shift: <
+        shift: [<, '>']
       KC_RBRC:
-        shift: '>'
+        shift: ['>', <]
       KC_T:
-        shift: لإ
+        shift: [لإ, ﻹ]
       KC_V:
-        shift: '{'
+        shift: ['{', '}']
   ar-JO:
     linux:
       KC_0:
-        shift: (
+        shift: [(, )]
       KC_9:
-        shift: )
+        shift: [), (]
       KC_C:
-        shift: '}'
+        shift: ['}', '{']
       KC_D:
-        shift: ']'
+        shift: [']', '[']
       KC_F:
-        shift: '['
+        shift: ['[', ']']
       KC_LBRC:
-        shift: <
+        shift: [<, '>']
       KC_M:
-        shift: ''''
+        shift: ['''', ’]
       KC_NONUS_BACKSLASH:
-        base: '|'
-        shift: …
+        base: ['|', \]
+        shift: […, '|']
       KC_RBRC:
-        shift: '>'
+        shift: ['>', <]
       KC_U:
-        shift: '`'
+        shift: ['`', ‘]
       KC_V:
-        shift: '{'
+        shift: ['{', '}']
     windows:
       KC_0:
-        shift: (
+        shift: [(, )]
       KC_9:
-        shift: )
+        shift: [), (]
       KC_B:
-        base: لا
-        shift: لآ
+        base: [لا, ﻻ]
+        shift: [لآ, ﻵ]
       KC_C:
-        shift: '}'
+        shift: ['}', '{']
       KC_D:
-        shift: ']'
+        shift: [']', '[']
       KC_F:
-        shift: '['
+        shift: ['[', ']']
       KC_G:
-        shift: لأ
+        shift: [لأ, ﻷ]
       KC_LBRC:
-        shift: <
+        shift: [<, '>']
       KC_RBRC:
-        shift: '>'
+        shift: ['>', <]
       KC_T:
-        shift: لإ
+        shift: [لإ, ﻹ]
       KC_V:
-        shift: '{'
+        shift: ['{', '}']
   ar-KW:
     linux:
       KC_0:
-        shift: (
+        shift: [(, )]
       KC_9:
-        shift: )
+        shift: [), (]
       KC_C:
-        shift: '}'
+        shift: ['}', '{']
       KC_D:
-        shift: ']'
+        shift: [']', '[']
       KC_F:
-        shift: '['
+        shift: ['[', ']']
       KC_LBRC:
-        shift: <
+        shift: [<, '>']
       KC_M:
-        shift: ''''
+        shift: ['''', ’]
       KC_NONUS_BACKSLASH:
-        base: '|'
-        shift: …
+        base: ['|', \]
+        shift: […, '|']
       KC_RBRC:
-        shift: '>'
+        shift: ['>', <]
       KC_U:
-        shift: '`'
+        shift: ['`', ‘]
       KC_V:
-        shift: '{'
+        shift: ['{', '}']
     windows:
       KC_0:
-        shift: (
+        shift: [(, )]
       KC_9:
-        shift: )
+        shift: [), (]
       KC_B:
-        base: لا
-        shift: لآ
+        base: [لا, ﻻ]
+        shift: [لآ, ﻵ]
       KC_C:
-        shift: '}'
+        shift: ['}', '{']
       KC_D:
-        shift: ']'
+        shift: [']', '[']
       KC_F:
-        shift: '['
+        shift: ['[', ']']
       KC_G:
-        shift: لأ
+        shift: [لأ, ﻷ]
       KC_LBRC:
-        shift: <
+        shift: [<, '>']
       KC_RBRC:
-        shift: '>'
+        shift: ['>', <]
       KC_T:
-        shift: لإ
+        shift: [لإ, ﻹ]
       KC_V:
-        shift: '{'
+        shift: ['{', '}']
   ar-LB:
     linux:
       KC_0:
-        shift: (
+        shift: [(, )]
       KC_9:
-        shift: )
+        shift: [), (]
       KC_C:
-        shift: '}'
+        shift: ['}', '{']
       KC_D:
-        shift: ']'
+        shift: [']', '[']
       KC_F:
-        shift: '['
+        shift: ['[', ']']
       KC_LBRC:
-        shift: <
+        shift: [<, '>']
       KC_M:
-        shift: ''''
+        shift: ['''', ’]
       KC_NONUS_BACKSLASH:
-        base: '|'
-        shift: …
+        base: ['|', \]
+        shift: […, '|']
       KC_RBRC:
-        shift: '>'
+        shift: ['>', <]
       KC_U:
-        shift: '`'
+        shift: ['`', ‘]
       KC_V:
-        shift: '{'
+        shift: ['{', '}']
     windows:
       KC_0:
-        shift: (
+        shift: [(, )]
       KC_9:
-        shift: )
+        shift: [), (]
       KC_B:
-        base: لا
-        shift: لآ
+        base: [لا, ﻻ]
+        shift: [لآ, ﻵ]
       KC_C:
-        shift: '}'
+        shift: ['}', '{']
       KC_D:
-        shift: ']'
+        shift: [']', '[']
       KC_F:
-        shift: '['
+        shift: ['[', ']']
       KC_G:
-        shift: لأ
+        shift: [لأ, ﻷ]
       KC_LBRC:
-        shift: <
+        shift: [<, '>']
       KC_RBRC:
-        shift: '>'
+        shift: ['>', <]
       KC_T:
-        shift: لإ
+        shift: [لإ, ﻹ]
       KC_V:
-        shift: '{'
+        shift: ['{', '}']
   ar-LY:
     linux:
       KC_0:
-        shift: (
+        shift: [(, )]
       KC_9:
-        shift: )
+        shift: [), (]
       KC_C:
-        shift: '}'
+        shift: ['}', '{']
       KC_D:
-        shift: ']'
+        shift: [']', '[']
       KC_F:
-        shift: '['
+        shift: ['[', ']']
       KC_LBRC:
-        shift: <
+        shift: [<, '>']
       KC_M:
-        shift: ''''
+        shift: ['''', ’]
       KC_NONUS_BACKSLASH:
-        base: '|'
-        shift: …
+        base: ['|', \]
+        shift: […, '|']
       KC_RBRC:
-        shift: '>'
+        shift: ['>', <]
       KC_U:
-        shift: '`'
+        shift: ['`', ‘]
       KC_V:
-        shift: '{'
+        shift: ['{', '}']
     windows:
       KC_0:
-        shift: (
+        shift: [(, )]
       KC_9:
-        shift: )
+        shift: [), (]
       KC_B:
-        base: لا
-        shift: لآ
+        base: [لا, ﻻ]
+        shift: [لآ, ﻵ]
       KC_C:
-        shift: '}'
+        shift: ['}', '{']
       KC_D:
-        shift: ']'
+        shift: [']', '[']
       KC_F:
-        shift: '['
+        shift: ['[', ']']
       KC_G:
-        shift: لأ
+        shift: [لأ, ﻷ]
       KC_LBRC:
-        shift: <
+        shift: [<, '>']
       KC_RBRC:
-        shift: '>'
+        shift: ['>', <]
       KC_T:
-        shift: لإ
+        shift: [لإ, ﻹ]
       KC_V:
-        shift: '{'
+        shift: ['{', '}']
   ar-MA:
     linux:
       KC_0:
-        base: à
-        shift: '0'
+        base: [à, '0']
+        shift: ['0', )]
       KC_1:
-        base: '&'
-        shift: '1'
+        base: ['&', '1']
+        shift: ['1', '!']
       KC_2:
-        base: é
-        shift: '2'
+        base: [é, '2']
+        shift: ['2', '@']
       KC_3:
-        base: '"'
-        shift: '3'
+        base: ['"', '3']
+        shift: ['3', '#']
       KC_4:
-        base: ''''
-        shift: '4'
+        base: ['''', '4']
+        shift: ['4', $]
       KC_5:
-        base: (
-        shift: '5'
+        base: [(, '5']
+        shift: ['5', '%']
       KC_6:
-        base: '-'
-        shift: '6'
+        base: ['-', '6']
+        shift: ['6', ^]
       KC_7:
-        base: è
-        shift: '7'
+        base: [è, '7']
+        shift: ['7', '&']
       KC_8:
-        base: _
-        shift: '8'
+        base: [_, '8']
+        shift: ['8', '*']
       KC_9:
-        base: ç
-        shift: '9'
+        base: [ç, '9']
+        shift: ['9', (]
       KC_C:
-        shift: '}'
+        shift: ['}', '{']
       KC_D:
-        shift: ']'
+        shift: [']', '[']
       KC_F:
-        shift: '['
+        shift: ['[', ']']
       KC_LBRC:
-        shift: <
+        shift: [<, '>']
       KC_M:
-        shift: ''''
+        shift: ['''', ’]
       KC_MINUS:
-        base: )
-        shift: °
+        base: [), '-']
+        shift: [°, _]
       KC_NONUS_BACKSLASH:
-        base: '|'
-        shift: …
+        base: ['|', \]
+        shift: […, '|']
       KC_RBRC:
-        shift: '>'
+        shift: ['>', <]
       KC_U:
-        shift: '`'
+        shift: ['`', ‘]
       KC_V:
-        shift: '{'
+        shift: ['{', '}']
     windows:
       KC_0:
-        shift: (
+        shift: [(, )]
       KC_9:
-        shift: )
+        shift: [), (]
       KC_B:
-        base: لا
-        shift: لآ
+        base: [لا, ﻻ]
+        shift: [لآ, ﻵ]
       KC_C:
-        shift: '}'
+        shift: ['}', '{']
       KC_D:
-        shift: ']'
+        shift: [']', '[']
       KC_F:
-        shift: '['
+        shift: ['[', ']']
       KC_G:
-        shift: لأ
+        shift: [لأ, ﻷ]
       KC_LBRC:
-        shift: <
+        shift: [<, '>']
       KC_RBRC:
-        shift: '>'
+        shift: ['>', <]
       KC_T:
-        shift: لإ
+        shift: [لإ, ﻹ]
       KC_V:
-        shift: '{'
+        shift: ['{', '}']
   ar-OM:
     linux:
       KC_0:
-        shift: (
+        shift: [(, )]
       KC_9:
-        shift: )
+        shift: [), (]
       KC_C:
-        shift: '}'
+        shift: ['}', '{']
       KC_D:
-        shift: ']'
+        shift: [']', '[']
       KC_F:
-        shift: '['
+        shift: ['[', ']']
       KC_LBRC:
-        shift: <
+        shift: [<, '>']
       KC_M:
-        shift: ''''
+        shift: ['''', ’]
       KC_NONUS_BACKSLASH:
-        base: '|'
-        shift: …
+        base: ['|', \]
+        shift: […, '|']
       KC_RBRC:
-        shift: '>'
+        shift: ['>', <]
       KC_U:
-        shift: '`'
+        shift: ['`', ‘]
       KC_V:
-        shift: '{'
+        shift: ['{', '}']
     windows:
       KC_0:
-        shift: (
+        shift: [(, )]
       KC_9:
-        shift: )
+        shift: [), (]
       KC_B:
-        base: لا
-        shift: لآ
+        base: [لا, ﻻ]
+        shift: [لآ, ﻵ]
       KC_C:
-        shift: '}'
+        shift: ['}', '{']
       KC_D:
-        shift: ']'
+        shift: [']', '[']
       KC_F:
-        shift: '['
+        shift: ['[', ']']
       KC_G:
-        shift: لأ
+        shift: [لأ, ﻷ]
       KC_LBRC:
-        shift: <
+        shift: [<, '>']
       KC_RBRC:
-        shift: '>'
+        shift: ['>', <]
       KC_T:
-        shift: لإ
+        shift: [لإ, ﻹ]
       KC_V:
-        shift: '{'
+        shift: ['{', '}']
   ar-PS:
     linux:
       KC_0:
-        shift: (
+        shift: [(, )]
       KC_9:
-        shift: )
+        shift: [), (]
       KC_C:
-        shift: '}'
+        shift: ['}', '{']
       KC_D:
-        shift: ']'
+        shift: [']', '[']
       KC_F:
-        shift: '['
+        shift: ['[', ']']
       KC_LBRC:
-        shift: <
+        shift: [<, '>']
       KC_M:
-        shift: ''''
+        shift: ['''', ’]
       KC_NONUS_BACKSLASH:
-        base: '|'
-        shift: …
+        base: ['|', \]
+        shift: […, '|']
       KC_RBRC:
-        shift: '>'
+        shift: ['>', <]
       KC_U:
-        shift: '`'
+        shift: ['`', ‘]
       KC_V:
-        shift: '{'
+        shift: ['{', '}']
     windows:
       KC_0:
-        shift: (
+        shift: [(, )]
       KC_9:
-        shift: )
+        shift: [), (]
       KC_B:
-        base: لا
-        shift: لآ
+        base: [لا, ﻻ]
+        shift: [لآ, ﻵ]
       KC_C:
-        shift: '}'
+        shift: ['}', '{']
       KC_D:
-        shift: ']'
+        shift: [']', '[']
       KC_F:
-        shift: '['
+        shift: ['[', ']']
       KC_G:
-        shift: لأ
+        shift: [لأ, ﻷ]
       KC_LBRC:
-        shift: <
+        shift: [<, '>']
       KC_RBRC:
-        shift: '>'
+        shift: ['>', <]
       KC_T:
-        shift: لإ
+        shift: [لإ, ﻹ]
       KC_V:
-        shift: '{'
+        shift: ['{', '}']
   ar-QA:
     linux:
       KC_0:
-        shift: (
+        shift: [(, )]
       KC_9:
-        shift: )
+        shift: [), (]
       KC_C:
-        shift: '}'
+        shift: ['}', '{']
       KC_D:
-        shift: ']'
+        shift: [']', '[']
       KC_F:
-        shift: '['
+        shift: ['[', ']']
       KC_LBRC:
-        shift: <
+        shift: [<, '>']
       KC_M:
-        shift: ''''
+        shift: ['''', ’]
       KC_NONUS_BACKSLASH:
-        base: '|'
-        shift: …
+        base: ['|', \]
+        shift: […, '|']
       KC_RBRC:
-        shift: '>'
+        shift: ['>', <]
       KC_U:
-        shift: '`'
+        shift: ['`', ‘]
       KC_V:
-        shift: '{'
+        shift: ['{', '}']
     windows:
       KC_0:
-        shift: (
+        shift: [(, )]
       KC_9:
-        shift: )
+        shift: [), (]
       KC_B:
-        base: لا
-        shift: لآ
+        base: [لا, ﻻ]
+        shift: [لآ, ﻵ]
       KC_C:
-        shift: '}'
+        shift: ['}', '{']
       KC_D:
-        shift: ']'
+        shift: [']', '[']
       KC_F:
-        shift: '['
+        shift: ['[', ']']
       KC_G:
-        shift: لأ
+        shift: [لأ, ﻷ]
       KC_LBRC:
-        shift: <
+        shift: [<, '>']
       KC_RBRC:
-        shift: '>'
+        shift: ['>', <]
       KC_T:
-        shift: لإ
+        shift: [لإ, ﻹ]
       KC_V:
-        shift: '{'
+        shift: ['{', '}']
   ar-SA:
     linux:
       KC_0:
-        shift: (
+        shift: [(, )]
       KC_9:
-        shift: )
+        shift: [), (]
       KC_C:
-        shift: '}'
+        shift: ['}', '{']
       KC_D:
-        shift: ']'
+        shift: [']', '[']
       KC_F:
-        shift: '['
+        shift: ['[', ']']
       KC_LBRC:
-        shift: <
+        shift: [<, '>']
       KC_M:
-        shift: ''''
+        shift: ['''', ’]
       KC_NONUS_BACKSLASH:
-        base: '|'
-        shift: …
+        base: ['|', \]
+        shift: […, '|']
       KC_RBRC:
-        shift: '>'
+        shift: ['>', <]
       KC_U:
-        shift: '`'
+        shift: ['`', ‘]
       KC_V:
-        shift: '{'
+        shift: ['{', '}']
     windows:
       KC_0:
-        shift: (
+        shift: [(, )]
       KC_9:
-        shift: )
+        shift: [), (]
       KC_B:
-        base: لا
-        shift: لآ
+        base: [لا, ﻻ]
+        shift: [لآ, ﻵ]
       KC_C:
-        shift: '}'
+        shift: ['}', '{']
       KC_D:
-        shift: ']'
+        shift: [']', '[']
       KC_F:
-        shift: '['
+        shift: ['[', ']']
       KC_G:
-        shift: لأ
+        shift: [لأ, ﻷ]
       KC_LBRC:
-        shift: <
+        shift: [<, '>']
       KC_RBRC:
-        shift: '>'
+        shift: ['>', <]
       KC_T:
-        shift: لإ
+        shift: [لإ, ﻹ]
       KC_V:
-        shift: '{'
+        shift: ['{', '}']
   ar-SD:
     linux:
       KC_0:
-        shift: (
+        shift: [(, )]
       KC_9:
-        shift: )
+        shift: [), (]
       KC_C:
-        shift: '}'
+        shift: ['}', '{']
       KC_D:
-        shift: ']'
+        shift: [']', '[']
       KC_F:
-        shift: '['
+        shift: ['[', ']']
       KC_LBRC:
-        shift: <
+        shift: [<, '>']
       KC_M:
-        shift: ''''
+        shift: ['''', ’]
       KC_NONUS_BACKSLASH:
-        base: '|'
-        shift: …
+        base: ['|', \]
+        shift: […, '|']
       KC_RBRC:
-        shift: '>'
+        shift: ['>', <]
       KC_U:
-        shift: '`'
+        shift: ['`', ‘]
       KC_V:
-        shift: '{'
+        shift: ['{', '}']
     windows:
       KC_0:
-        shift: (
+        shift: [(, )]
       KC_9:
-        shift: )
+        shift: [), (]
       KC_B:
-        base: لا
-        shift: لآ
+        base: [لا, ﻻ]
+        shift: [لآ, ﻵ]
       KC_C:
-        shift: '}'
+        shift: ['}', '{']
       KC_D:
-        shift: ']'
+        shift: [']', '[']
       KC_F:
-        shift: '['
+        shift: ['[', ']']
       KC_G:
-        shift: لأ
+        shift: [لأ, ﻷ]
       KC_LBRC:
-        shift: <
+        shift: [<, '>']
       KC_RBRC:
-        shift: '>'
+        shift: ['>', <]
       KC_T:
-        shift: لإ
+        shift: [لإ, ﻹ]
       KC_V:
-        shift: '{'
+        shift: ['{', '}']
   ar-SY:
     linux:
       KC_0:
-        shift: (
+        shift: [(, )]
       KC_9:
-        shift: )
+        shift: [), (]
       KC_C:
-        shift: '}'
+        shift: ['}', '{']
       KC_D:
-        shift: ']'
+        shift: [']', '[']
       KC_F:
-        shift: '['
+        shift: ['[', ']']
       KC_LBRC:
-        shift: <
+        shift: [<, '>']
       KC_M:
-        shift: ''''
+        shift: ['''', ’]
       KC_NONUS_BACKSLASH:
-        base: '|'
-        shift: …
+        base: ['|', \]
+        shift: […, '|']
       KC_RBRC:
-        shift: '>'
+        shift: ['>', <]
       KC_U:
-        shift: '`'
+        shift: ['`', ‘]
       KC_V:
-        shift: '{'
+        shift: ['{', '}']
     windows:
       KC_0:
-        shift: (
+        shift: [(, )]
       KC_9:
-        shift: )
+        shift: [), (]
       KC_B:
-        base: لا
-        shift: لآ
+        base: [لا, ﻻ]
+        shift: [لآ, ﻵ]
       KC_C:
-        shift: '}'
+        shift: ['}', '{']
       KC_D:
-        shift: ']'
+        shift: [']', '[']
       KC_F:
-        shift: '['
+        shift: ['[', ']']
       KC_G:
-        shift: لأ
+        shift: [لأ, ﻷ]
       KC_LBRC:
-        shift: <
+        shift: [<, '>']
       KC_RBRC:
-        shift: '>'
+        shift: ['>', <]
       KC_T:
-        shift: لإ
+        shift: [لإ, ﻹ]
       KC_V:
-        shift: '{'
+        shift: ['{', '}']
   ar-TN:
     linux:
       KC_0:
-        shift: (
+        shift: [(, )]
       KC_9:
-        shift: )
+        shift: [), (]
       KC_C:
-        shift: '}'
+        shift: ['}', '{']
       KC_D:
-        shift: ']'
+        shift: [']', '[']
       KC_F:
-        shift: '['
+        shift: ['[', ']']
       KC_LBRC:
-        shift: <
+        shift: [<, '>']
       KC_M:
-        shift: ''''
+        shift: ['''', ’]
       KC_NONUS_BACKSLASH:
-        base: '|'
-        shift: …
+        base: ['|', \]
+        shift: […, '|']
       KC_RBRC:
-        shift: '>'
+        shift: ['>', <]
       KC_U:
-        shift: '`'
+        shift: ['`', ‘]
       KC_V:
-        shift: '{'
+        shift: ['{', '}']
     windows:
       KC_0:
-        shift: (
+        shift: [(, )]
       KC_9:
-        shift: )
+        shift: [), (]
       KC_B:
-        base: لا
-        shift: لآ
+        base: [لا, ﻻ]
+        shift: [لآ, ﻵ]
       KC_C:
-        shift: '}'
+        shift: ['}', '{']
       KC_D:
-        shift: ']'
+        shift: [']', '[']
       KC_F:
-        shift: '['
+        shift: ['[', ']']
       KC_G:
-        shift: لأ
+        shift: [لأ, ﻷ]
       KC_LBRC:
-        shift: <
+        shift: [<, '>']
       KC_RBRC:
-        shift: '>'
+        shift: ['>', <]
       KC_T:
-        shift: لإ
+        shift: [لإ, ﻹ]
       KC_V:
-        shift: '{'
+        shift: ['{', '}']
   ar-YE:
     linux:
       KC_0:
-        shift: (
+        shift: [(, )]
       KC_9:
-        shift: )
+        shift: [), (]
       KC_C:
-        shift: '}'
+        shift: ['}', '{']
       KC_D:
-        shift: ']'
+        shift: [']', '[']
       KC_F:
-        shift: '['
+        shift: ['[', ']']
       KC_LBRC:
-        shift: <
+        shift: [<, '>']
       KC_M:
-        shift: ''''
+        shift: ['''', ’]
       KC_NONUS_BACKSLASH:
-        base: '|'
-        shift: …
+        base: ['|', \]
+        shift: […, '|']
       KC_RBRC:
-        shift: '>'
+        shift: ['>', <]
       KC_U:
-        shift: '`'
+        shift: ['`', ‘]
       KC_V:
-        shift: '{'
+        shift: ['{', '}']
     windows:
       KC_0:
-        shift: (
+        shift: [(, )]
       KC_9:
-        shift: )
+        shift: [), (]
       KC_B:
-        base: لا
-        shift: لآ
+        base: [لا, ﻻ]
+        shift: [لآ, ﻵ]
       KC_C:
-        shift: '}'
+        shift: ['}', '{']
       KC_D:
-        shift: ']'
+        shift: [']', '[']
       KC_F:
-        shift: '['
+        shift: ['[', ']']
       KC_G:
-        shift: لأ
+        shift: [لأ, ﻷ]
       KC_LBRC:
-        shift: <
+        shift: [<, '>']
       KC_RBRC:
-        shift: '>'
+        shift: ['>', <]
       KC_T:
-        shift: لإ
+        shift: [لإ, ﻹ]
       KC_V:
-        shift: '{'
-  as-IN:
-    linux:
-      KC_1:
-        shift: ১
-      KC_2:
-        shift: ২
-      KC_3:
-        shift: ৩
-      KC_5:
-        shift: ৫
-      KC_6:
-        shift: ৬
-      KC_7:
-        shift: ৭
-      KC_8:
-        shift: ৮
-      KC_A:
-        base: ো
-      KC_B:
-        shift: ব
-      KC_D:
-        base: ্
-      KC_DOT:
-        shift: ।
-      KC_E:
-        base: া
-      KC_EQUAL:
-        base: ঋ
-        shift: ৃ
-      KC_F:
-        base: ি
-      KC_G:
-        base: ু
-      KC_MINUS:
-        shift: ঃ
-      KC_N:
-        shift: ল
-      KC_Q:
-        base: ৌ
-      KC_R:
-        base: ী
-      KC_RBRC:
-        base: ়
-      KC_S:
-        base: ে
-      KC_SLASH:
-        base: য়
-        shift: য
-      KC_T:
-        base: ূ
-      KC_V:
-        shift: ন
-      KC_W:
-        base: ৈ
-      KC_X:
-        base: ং
-        shift: ঁ
-    windows:
-      KC_1:
-        shift: '!'
-      KC_2:
-        shift: '@'
-      KC_3:
-        shift: ্ৰ
-      KC_4:
-        shift: ৰ্
-      KC_5:
-        shift: জ্ঞ
-      KC_6:
-        shift: ত্ৰ
-      KC_7:
-        shift: ক্ষ
-      KC_8:
-        shift: শ্ৰ
-      KC_A:
-        base: ো
-      KC_D:
-        base: ্
-      KC_DOT:
-        shift: ।
-      KC_E:
-        base: া
-      KC_EQUAL:
-        base: ৃ
-      KC_F:
-        base: ি
-      KC_G:
-        base: ু
-      KC_GRAVE:
-        base: ॥
-      KC_MINUS:
-        shift: ঃ
-      KC_Q:
-        base: ৌ
-      KC_R:
-        base: ী
-      KC_RBRC:
-        base: ়
-      KC_S:
-        base: ে
-      KC_SLASH:
-        base: য়
-        shift: য
-      KC_T:
-        base: ূ
-      KC_W:
-        base: ৈ
-      KC_X:
-        base: ং
-        shift: ঁ
+        shift: ['{', '}']
   ay-BO:
     linux:
       KC_0:
-        shift: '='
+        shift: ['=', )]
       KC_2:
-        shift: '"'
+        shift: ['"', '@']
       KC_7:
-        shift: /
+        shift: [/, '&']
       KC_8:
-        shift: (
+        shift: [(, '*']
       KC_9:
-        shift: )
+        shift: [), (]
       KC_COMMA:
-        shift: ;
+        shift: [;, <]
       KC_DOT:
-        shift: ':'
+        shift: [':', '>']
       KC_SLASH:
-        base: '-'
-        shift: _
+        base: ['-', /]
+        shift: [_, '?']
   az-AZ:
     windows:
       KC_NONUS_BACKSLASH:
-        base: \
-        shift: /
+        base: [\, <]
+        shift: [/, '>']
   ba-RU:
     linux:
       KC_NONUS_BACKSLASH:
-        base: /
-        shift: '|'
+        base: [/, \]
+        shift: ['|', /]
   be-BY:
     linux:
       KC_NONUS_BACKSLASH:
-        base: /
-        shift: '|'
+        base: [/, \]
+        shift: ['|', /]
   bg-BG:
     linux:
       KC_9:
-        shift: –
+        shift: [–, --]
       KC_BACKSLASH:
-        base: „
-        shift: “
+        base: [„, ',,']
+        shift: [“, \xb4\xb4]
     windows:
       KC_9:
-        shift: –
+        shift: [–, --]
       KC_BACKSLASH:
-        base: „
-        shift: “
+        base: [„, ',,']
+        shift: [“, \xb4\xb4]
   bm-ML:
     linux:
       KC_GRAVE:
-        shift: '~'
-  bn-BD:
-    windows:
-      KC_1:
-        shift: '!'
-      KC_2:
-        shift: '@'
-      KC_3:
-        shift: ্র
-      KC_4:
-        shift: র্
-      KC_5:
-        shift: জ্ঞ
-      KC_6:
-        shift: ত্র
-      KC_7:
-        shift: ক্ষ
-      KC_8:
-        shift: শ্র
-      KC_A:
-        base: ো
-      KC_B:
-        base: ব
-      KC_D:
-        base: ্
-      KC_DOT:
-        shift: ।
-      KC_E:
-        base: া
-      KC_EQUAL:
-        base: ৃ
-      KC_F:
-        base: ি
-      KC_G:
-        base: ু
-      KC_GRAVE:
-        base: ॥
-        shift: অ্যা
-      KC_J:
-        shift: ৎ
-      KC_MINUS:
-        shift: ঃ
-      KC_Q:
-        base: ৌ
-      KC_R:
-        base: ী
-      KC_RBRC:
-        base: ়
-      KC_S:
-        base: ে
-      KC_SLASH:
-        base: য়
-        shift: য
-      KC_T:
-        base: ূ
-      KC_W:
-        base: ৈ
-      KC_X:
-        base: ং
-        shift: ঁ
-  bn-IN:
-    linux:
-      KC_1:
-        shift: ১
-      KC_2:
-        shift: ২
-      KC_3:
-        shift: ৩
-      KC_5:
-        shift: ৫
-      KC_6:
-        shift: ৬
-      KC_7:
-        shift: ৭
-      KC_8:
-        shift: ৮
-      KC_A:
-        base: ো
-      KC_B:
-        base: ব
-        shift: ব
-      KC_D:
-        base: ্
-      KC_DOT:
-        shift: ।
-      KC_E:
-        base: া
-      KC_EQUAL:
-        base: ঋ
-        shift: ৃ
-      KC_F:
-        base: ি
-      KC_G:
-        base: ু
-      KC_J:
-        shift: ঢ়
-      KC_MINUS:
-        shift: ঃ
-      KC_N:
-        shift: ল
-      KC_Q:
-        base: ৌ
-      KC_R:
-        base: ী
-      KC_RBRC:
-        base: ়
-      KC_S:
-        base: ে
-      KC_SLASH:
-        base: য়
-        shift: য
-      KC_T:
-        base: ূ
-      KC_V:
-        shift: ন
-      KC_W:
-        base: ৈ
-      KC_X:
-        base: ং
-        shift: ঁ
-    windows:
-      KC_1:
-        shift: '!'
-      KC_2:
-        shift: '@'
-      KC_3:
-        shift: ্র
-      KC_4:
-        shift: র্
-      KC_5:
-        shift: জ্ঞ
-      KC_6:
-        shift: ত্র
-      KC_7:
-        shift: ক্ষ
-      KC_8:
-        shift: শ্র
-      KC_A:
-        base: ো
-      KC_B:
-        base: ব
-      KC_D:
-        base: ্
-      KC_DOT:
-        shift: ।
-      KC_E:
-        base: া
-      KC_EQUAL:
-        base: ৃ
-      KC_F:
-        base: ি
-      KC_G:
-        base: ু
-      KC_GRAVE:
-        base: ॥
-        shift: অ্যা
-      KC_J:
-        shift: ৎ
-      KC_MINUS:
-        shift: ঃ
-      KC_Q:
-        base: ৌ
-      KC_R:
-        base: ী
-      KC_RBRC:
-        base: ়
-      KC_S:
-        base: ে
-      KC_SLASH:
-        base: য়
-        shift: য
-      KC_T:
-        base: ূ
-      KC_W:
-        base: ৈ
-      KC_X:
-        base: ং
-        shift: ঁ
+        shift: ['~', null]
   bo-CN:
     linux:
       KC_A:
-        shift: ཱ
+        shift: [ཱ, ]
       KC_B:
-        shift: ྆
+        shift: [྆, ]
       KC_E:
-        base: ེ
+        base: [ེ, ]
       KC_F:
-        shift: ༾
+        shift: [༾, ]
       KC_G:
-        shift: ༿
+        shift: [༿, ]
       KC_I:
-        base: ི
-        shift: ༙
+        base: [ི, ]
+        shift: [༙, ]
       KC_O:
-        base: ོ
+        base: [ོ, ]
       KC_R:
-        shift: ྼ
+        shift: [ྼ, ]
       KC_U:
-        base: ུ
-        shift: ༘
+        base: [ུ, ]
+        shift: [༘, ]
       KC_V:
-        shift: ྇
+        shift: [྇, ]
       KC_Y:
-        shift: ྻ
+        shift: [ྻ, ]
     windows:
       KC_A:
-        shift: ཱ
+        shift: [ཱ, ]
       KC_B:
-        shift: ྆
+        shift: [྆, ]
       KC_E:
-        base: ེ
+        base: [ེ, ]
       KC_F:
-        shift: ༾
+        shift: [༾, ]
       KC_G:
-        shift: ༿
+        shift: [༿, ]
       KC_I:
-        base: ི
-        shift: ༙
+        base: [ི, ]
+        shift: [༙, ]
       KC_O:
-        base: ོ
+        base: [ོ, ]
       KC_R:
-        shift: ྼ
+        shift: [ྼ, ]
       KC_U:
-        base: ུ
-        shift: ༘
+        base: [ུ, ]
+        shift: [༘, ]
       KC_V:
-        shift: ྇
+        shift: [྇, ]
       KC_Y:
-        shift: ྻ
+        shift: [ྻ, ]
   br-FR:
     linux:
       KC_GRAVE:
-        shift: '~'
+        shift: ['~', null]
   bs-BA:
     linux:
       KC_BACKSLASH:
-        base: ž
-        shift: Ž
+        base: [ž, \]
+        shift: [Ž, '|']
       KC_COMMA:
-        shift: ;
+        shift: [;, <]
       KC_DOT:
-        shift: ':'
+        shift: [':', '>']
       KC_GRAVE:
-        base: '`'
-        shift: '~'
+        base: ['`', ¸]
+        shift: ['~', ¨]
       KC_SLASH:
-        base: '-'
-        shift: _
+        base: ['-', /]
+        shift: [_, '?']
   cg-ME:
     linux:
       KC_BACKSLASH:
-        base: ž
-        shift: Ž
+        base: [ž, \]
+        shift: [Ž, '|']
       KC_COMMA:
-        shift: ;
+        shift: [;, <]
       KC_DOT:
-        shift: ':'
+        shift: [':', '>']
       KC_GRAVE:
-        base: '`'
-        shift: '~'
+        base: ['`', ¸]
+        shift: ['~', ¨]
       KC_SLASH:
-        base: '-'
-        shift: _
+        base: ['-', /]
+        shift: [_, '?']
   co-FR:
     linux:
       KC_GRAVE:
-        shift: '~'
+        shift: ['~', null]
   cr-CA:
     linux:
       KC_2:
-        shift: '"'
+        shift: ['"', '@']
       KC_3:
-        shift: /
+        shift: [/, '#']
       KC_6:
-        shift: '?'
+        shift: ['?', ^]
       KC_BACKSLASH:
-        base: <
-        shift: '>'
+        base: [<, \]
+        shift: ['>', '|']
       KC_COMMA:
-        shift: ''''
+        shift: ['''', <]
       KC_DOT:
-        shift: .
+        shift: [., '>']
       KC_GRAVE:
-        base: '#'
-        shift: '|'
+        base: ['#', '`']
+        shift: ['|', '~']
       KC_LBRC:
-        base: ^
-        shift: ^
+        base: [^, '[']
+        shift: [^, '{']
       KC_NONUS_BACKSLASH:
-        base: «
-        shift: »
+        base: [«, <]
+        shift: [», '>']
       KC_QUOTE:
-        base: '`'
-        shift: '`'
+        base: ['`', '''']
+        shift: ['`', '"']
       KC_RBRC:
-        base: ¸
-        shift: ¨
+        base: [¸, ']']
+        shift: [¨, '}']
       KC_SLASH:
-        base: é
-        shift: É
+        base: [é, /]
+        shift: [É, '?']
   cv-RU:
     linux:
       KC_NONUS_BACKSLASH:
-        base: /
-        shift: '|'
+        base: [/, \]
+        shift: ['|', /]
   dv-MV:
     linux:
       KC_0:
-        shift: )
+        shift: [), (]
       KC_9:
-        shift: (
+        shift: [(, )]
       KC_A:
-        base: ަ
-        shift: ާ
+        base: [ަ, ]
+        shift: [ާ, ]
       KC_COMMA:
-        shift: <
+        shift: [<, '>']
       KC_DOT:
-        shift: '>'
+        shift: ['>', <]
       KC_E:
-        base: ެ
-        shift: ޭ
+        base: [ެ, ]
+        shift: [ޭ, ]
       KC_F:
-        shift: ﷲ
+        shift: [ﷲ, null]
       KC_I:
-        base: ި
-        shift: ީ
+        base: [ި, ]
+        shift: [ީ, ]
       KC_LBRC:
-        base: '['
-        shift: '{'
+        base: ['[', ']']
+        shift: ['{', '}']
       KC_O:
-        base: ޮ
-        shift: ޯ
+        base: [ޮ, ]
+        shift: [ޯ, ]
       KC_Q:
-        base: ް
+        base: [ް, ]
       KC_RBRC:
-        base: ']'
-        shift: '}'
+        base: [']', '[']
+        shift: ['}', '{']
       KC_U:
-        base: ު
-        shift: ޫ
+        base: [ު, ]
+        shift: [ޫ, ]
     windows:
       KC_0:
-        shift: (
+        shift: [(, )]
       KC_9:
-        shift: )
+        shift: [), (]
       KC_A:
-        base: ަ
-        shift: ާ
+        base: [ަ, ]
+        shift: [ާ, ]
       KC_COMMA:
-        shift: '>'
+        shift: ['>', <]
       KC_DOT:
-        shift: <
+        shift: [<, '>']
       KC_E:
-        base: ެ
-        shift: ޭ
+        base: [ެ, ]
+        shift: [ޭ, ]
       KC_F:
-        shift: ﷲ
+        shift: [ﷲ, null]
       KC_I:
-        base: ި
-        shift: ީ
+        base: [ި, ]
+        shift: [ީ, ]
       KC_LBRC:
-        base: ']'
-        shift: '}'
+        base: [']', '[']
+        shift: ['}', '{']
       KC_O:
-        base: ޮ
-        shift: ޯ
+        base: [ޮ, ]
+        shift: [ޯ, ]
       KC_Q:
-        base: ް
+        base: [ް, ]
       KC_RBRC:
-        base: '['
-        shift: '{'
+        base: ['[', ']']
+        shift: ['{', '}']
       KC_U:
-        base: ު
-        shift: ޫ
+        base: [ު, ]
+        shift: [ޫ, ]
   dz-BT:
     linux:
       KC_4:
-        shift: ཈
+        shift: [཈, null]
       KC_A:
-        shift: ྟ
+        shift: [ྟ, ]
       KC_B:
-        shift: ྲ
+        shift: [ྲ, ]
       KC_BACKSLASH:
-        shift: ྭ
+        shift: [ྭ, ]
       KC_C:
-        shift: ཱ
+        shift: [ཱ, ]
       KC_COMMA:
-        shift: ྶ
+        shift: [ྶ, ]
       KC_D:
-        shift: ྡ
+        shift: [ྡ, ]
       KC_DOT:
-        shift: ྷ
+        shift: [ྷ, ]
       KC_E:
-        shift: ྒ
+        shift: [ྒ, ]
       KC_F:
-        shift: ྣ
+        shift: [ྣ, ]
       KC_G:
-        shift: ྤ
+        shift: [ྤ, ]
       KC_H:
-        shift: ྥ
+        shift: [ྥ, ]
       KC_I:
-        base: ོ
-        shift: ཽ
+        base: [ོ, ]
+        shift: [ཽ, ]
       KC_J:
-        shift: ྦ
+        shift: [ྦ, ]
       KC_K:
-        shift: ྨ
+        shift: [ྨ, ]
       KC_L:
-        shift: ྩ
+        shift: [ྩ, ]
       KC_LBRC:
-        shift: ྗ
+        shift: [ྗ, ]
       KC_M:
-        shift: ྴ
+        shift: [ྴ, ]
       KC_MINUS:
-        shift: ཿ
+        shift: [ཿ, ]
       KC_N:
-        shift: ླ
+        shift: [ླ, ]
       KC_O:
-        shift: ྕ
+        shift: [ྕ, ]
       KC_P:
-        shift: ྖ
+        shift: [ྖ, ]
       KC_Q:
-        shift: ྐ
+        shift: [ྐ, ]
       KC_QUOTE:
-        shift: ྫ
+        shift: [ྫ, ]
       KC_R:
-        shift: ྔ
+        shift: [ྔ, ]
       KC_RBRC:
-        shift: ྙ
+        shift: [ྙ, ]
       KC_S:
-        shift: ྠ
+        shift: [ྠ, ]
       KC_SEMICOLON:
-        shift: ྪ
+        shift: [ྪ, ]
       KC_SLASH:
-        shift: ྸ
+        shift: [ྸ, ]
       KC_T:
-        base: ི
-        shift: ྀ
+        base: [ི, ]
+        shift: [ྀ, ]
       KC_U:
-        base: ེ
-        shift: ཻ
+        base: [ེ, ]
+        shift: [ཻ, ]
       KC_V:
-        shift: ྱ
+        shift: [ྱ, ]
       KC_W:
-        shift: ྑ
+        shift: [ྑ, ]
       KC_X:
-        shift: ྯ
+        shift: [ྯ, ]
       KC_Y:
-        base: ུ
-        shift: ྄
+        base: [ུ, ]
+        shift: [྄, ]
       KC_Z:
-        shift: ྮ
+        shift: [ྮ, ]
     windows:
       KC_A:
-        shift: ྟ
+        shift: [ྟ, ]
       KC_B:
-        shift: ྲ
+        shift: [ྲ, ]
       KC_BACKSLASH:
-        shift: ྭ
+        shift: [ྭ, ]
       KC_C:
-        shift: ཱ
+        shift: [ཱ, ]
       KC_COMMA:
-        shift: ྶ
+        shift: [ྶ, ]
       KC_D:
-        shift: ྡ
+        shift: [ྡ, ]
       KC_DOT:
-        shift: ྷ
+        shift: [ྷ, ]
       KC_E:
-        shift: ྒ
+        shift: [ྒ, ]
       KC_F:
-        shift: ྣ
+        shift: [ྣ, ]
       KC_G:
-        shift: ྤ
+        shift: [ྤ, ]
       KC_H:
-        shift: ྥ
+        shift: [ྥ, ]
       KC_I:
-        base: ོ
-        shift: ཽ
+        base: [ོ, ]
+        shift: [ཽ, ]
       KC_J:
-        shift: ྦ
+        shift: [ྦ, ]
       KC_K:
-        shift: ྨ
+        shift: [ྨ, ]
       KC_L:
-        shift: ྩ
+        shift: [ྩ, ]
       KC_LBRC:
-        shift: ྗ
+        shift: [ྗ, ]
       KC_M:
-        shift: ྴ
+        shift: [ྴ, ]
       KC_MINUS:
-        shift: ཿ
+        shift: [ཿ, ]
       KC_N:
-        shift: ླ
+        shift: [ླ, ]
       KC_O:
-        shift: ྕ
+        shift: [ྕ, ]
       KC_P:
-        shift: ྖ
+        shift: [ྖ, ]
       KC_Q:
-        shift: ྐ
+        shift: [ྐ, ]
       KC_QUOTE:
-        shift: ྫ
+        shift: [ྫ, ]
       KC_R:
-        shift: ྔ
+        shift: [ྔ, ]
       KC_RBRC:
-        shift: ྙ
+        shift: [ྙ, ]
       KC_S:
-        shift: ྠ
+        shift: [ྠ, ]
       KC_SEMICOLON:
-        shift: ྪ
+        shift: [ྪ, ]
       KC_SLASH:
-        shift: ྸ
+        shift: [ྸ, ]
       KC_T:
-        base: ི
-        shift: ྀ
+        base: [ི, ]
+        shift: [ྀ, ]
       KC_U:
-        base: ེ
-        shift: ཻ
+        base: [ེ, ]
+        shift: [ཻ, ]
       KC_V:
-        shift: ྱ
+        shift: [ྱ, ]
       KC_W:
-        shift: ྑ
+        shift: [ྑ, ]
       KC_X:
-        shift: ྯ
+        shift: [ྯ, ]
       KC_Y:
-        base: ུ
-        shift: ྄
+        base: [ུ, ]
+        shift: [྄, ]
       KC_Z:
-        shift: ྮ
+        shift: [ྮ, ]
   el-GR:
     linux:
       KC_NONUS_BACKSLASH:
-        base: «
-        shift: »
+        base: [«, <]
+        shift: [», '>']
       KC_SEMICOLON:
-        base: ´
+        base: [´, ΄]
       KC_W:
-        shift: Σ
+        shift: [Σ, ΅]
       KC_Z:
-        shift: Ζ
+        shift: [Ζ, null]
     windows:
       KC_Z:
-        shift: Ζ
+        shift: [Ζ, null]
   en-AU:
     windows:
       KC_NONUS_BACKSLASH:
-        base: \
-        shift: '|'
+        base: [\, <]
+        shift: ['|', '>']
   en-CA:
     linux:
       KC_2:
-        shift: '"'
+        shift: ['"', '@']
       KC_3:
-        shift: /
+        shift: [/, '#']
       KC_6:
-        shift: '?'
+        shift: ['?', ^]
       KC_BACKSLASH:
-        base: <
-        shift: '>'
+        base: [<, \]
+        shift: ['>', '|']
       KC_COMMA:
-        shift: ''''
+        shift: ['''', <]
       KC_DOT:
-        shift: .
+        shift: [., '>']
       KC_GRAVE:
-        base: '#'
-        shift: '|'
+        base: ['#', '`']
+        shift: ['|', '~']
       KC_LBRC:
-        base: ^
-        shift: ^
+        base: [^, '[']
+        shift: [^, '{']
       KC_NONUS_BACKSLASH:
-        base: «
-        shift: »
+        base: [«, <]
+        shift: [», '>']
       KC_QUOTE:
-        base: '`'
-        shift: '`'
+        base: ['`', '''']
+        shift: ['`', '"']
       KC_RBRC:
-        base: ¸
-        shift: ¨
+        base: [¸, ']']
+        shift: [¨, '}']
       KC_SLASH:
-        base: é
-        shift: É
+        base: [é, /]
+        shift: [É, '?']
     windows:
       KC_NONUS_BACKSLASH:
-        base: \
-        shift: '|'
+        base: [\, <]
+        shift: ['|', '>']
   en-FM:
     windows:
       KC_NONUS_BACKSLASH:
-        base: \
-        shift: '|'
+        base: [\, <]
+        shift: ['|', '>']
   en-GH:
     linux:
       KC_4:
-        shift: ₵
+        shift: [₵, $]
     windows:
       KC_NONUS_BACKSLASH:
-        base: \
-        shift: '|'
+        base: [\, <]
+        shift: ['|', '>']
   en-GU:
     windows:
       KC_NONUS_BACKSLASH:
-        base: \
-        shift: '|'
+        base: [\, <]
+        shift: ['|', '>']
   en-IE:
     windows:
       KC_2:
-        shift: '@'
+        shift: ['@', '"']
       KC_3:
-        shift: '#'
+        shift: ['#', £]
       KC_BACKSLASH:
-        base: \
-        shift: '|'
+        base: [\, '#']
+        shift: ['|', '~']
       KC_GRAVE:
-        shift: '~'
+        shift: ['~', ¬]
       KC_QUOTE:
-        shift: '"'
+        shift: ['"', '@']
   en-IN:
     windows:
       KC_NONUS_BACKSLASH:
-        base: \
-        shift: '|'
+        base: [\, <]
+        shift: ['|', '>']
   en-LK:
     windows:
       KC_NONUS_BACKSLASH:
-        base: \
-        shift: '|'
+        base: [\, <]
+        shift: ['|', '>']
   en-NG:
     windows:
       KC_4:
-        shift: $
+        shift: [$, ₦]
       KC_NONUS_BACKSLASH:
-        base: \
-        shift: '|'
+        base: [\, <]
+        shift: ['|', '>']
   en-NZ:
     windows:
       KC_NONUS_BACKSLASH:
-        base: \
-        shift: '|'
+        base: [\, <]
+        shift: ['|', '>']
   en-PG:
     windows:
       KC_NONUS_BACKSLASH:
-        base: \
-        shift: '|'
+        base: [\, <]
+        shift: ['|', '>']
   en-PH:
     windows:
       KC_NONUS_BACKSLASH:
-        base: \
-        shift: '|'
+        base: [\, <]
+        shift: ['|', '>']
   en-PK:
     windows:
       KC_NONUS_BACKSLASH:
-        base: \
-        shift: '|'
+        base: [\, <]
+        shift: ['|', '>']
   en-SB:
     windows:
       KC_NONUS_BACKSLASH:
-        base: \
-        shift: '|'
+        base: [\, <]
+        shift: ['|', '>']
   en-SG:
     windows:
       KC_NONUS_BACKSLASH:
-        base: \
-        shift: '|'
+        base: [\, <]
+        shift: ['|', '>']
   en-UG:
     windows:
       KC_NONUS_BACKSLASH:
-        base: \
-        shift: '|'
+        base: [\, <]
+        shift: ['|', '>']
   en-US:
     windows:
       KC_NONUS_BACKSLASH:
-        base: \
-        shift: '|'
+        base: [\, <]
+        shift: ['|', '>']
   en-VU:
     windows:
       KC_NONUS_BACKSLASH:
-        base: \
-        shift: '|'
+        base: [\, <]
+        shift: ['|', '>']
   en-ZA:
     windows:
       KC_NONUS_BACKSLASH:
-        base: \
-        shift: '|'
+        base: [\, <]
+        shift: ['|', '>']
   en-ZM:
     windows:
       KC_NONUS_BACKSLASH:
-        base: \
-        shift: '|'
+        base: [\, <]
+        shift: ['|', '>']
   es-AR:
     linux:
       KC_0:
-        shift: '='
+        shift: ['=', )]
       KC_2:
-        shift: '"'
+        shift: ['"', '@']
       KC_7:
-        shift: /
+        shift: [/, '&']
       KC_8:
-        shift: (
+        shift: [(, '*']
       KC_9:
-        shift: )
+        shift: [), (]
       KC_COMMA:
-        shift: ;
+        shift: [;, <]
       KC_DOT:
-        shift: ':'
+        shift: [':', '>']
       KC_SLASH:
-        base: '-'
-        shift: _
+        base: ['-', /]
+        shift: [_, '?']
     windows:
       KC_0:
-        shift: '='
+        shift: ['=', )]
       KC_2:
-        shift: '"'
+        shift: ['"', '@']
       KC_7:
-        shift: /
+        shift: [/, '&']
       KC_8:
-        shift: (
+        shift: [(, '*']
       KC_9:
-        shift: )
+        shift: [), (]
       KC_COMMA:
-        shift: ;
+        shift: [;, <]
       KC_DOT:
-        shift: ':'
+        shift: [':', '>']
       KC_SLASH:
-        base: '-'
-        shift: _
+        base: ['-', /]
+        shift: [_, '?']
   es-BO:
     linux:
       KC_0:
-        shift: '='
+        shift: ['=', )]
       KC_2:
-        shift: '"'
+        shift: ['"', '@']
       KC_7:
-        shift: /
+        shift: [/, '&']
       KC_8:
-        shift: (
+        shift: [(, '*']
       KC_9:
-        shift: )
+        shift: [), (]
       KC_COMMA:
-        shift: ;
+        shift: [;, <]
       KC_DOT:
-        shift: ':'
+        shift: [':', '>']
       KC_SLASH:
-        base: '-'
-        shift: _
+        base: ['-', /]
+        shift: [_, '?']
     windows:
       KC_0:
-        shift: '='
+        shift: ['=', )]
       KC_2:
-        shift: '"'
+        shift: ['"', '@']
       KC_7:
-        shift: /
+        shift: [/, '&']
       KC_8:
-        shift: (
+        shift: [(, '*']
       KC_9:
-        shift: )
+        shift: [), (]
       KC_COMMA:
-        shift: ;
+        shift: [;, <]
       KC_DOT:
-        shift: ':'
+        shift: [':', '>']
       KC_SLASH:
-        base: '-'
-        shift: _
+        base: ['-', /]
+        shift: [_, '?']
   es-CL:
     linux:
       KC_0:
-        shift: '='
+        shift: ['=', )]
       KC_2:
-        shift: '"'
+        shift: ['"', '@']
       KC_7:
-        shift: /
+        shift: [/, '&']
       KC_8:
-        shift: (
+        shift: [(, '*']
       KC_9:
-        shift: )
+        shift: [), (]
       KC_COMMA:
-        shift: ;
+        shift: [;, <]
       KC_DOT:
-        shift: ':'
+        shift: [':', '>']
       KC_SLASH:
-        base: '-'
-        shift: _
+        base: ['-', /]
+        shift: [_, '?']
     windows:
       KC_0:
-        shift: '='
+        shift: ['=', )]
       KC_2:
-        shift: '"'
+        shift: ['"', '@']
       KC_7:
-        shift: /
+        shift: [/, '&']
       KC_8:
-        shift: (
+        shift: [(, '*']
       KC_9:
-        shift: )
+        shift: [), (]
       KC_COMMA:
-        shift: ;
+        shift: [;, <]
       KC_DOT:
-        shift: ':'
+        shift: [':', '>']
       KC_SLASH:
-        base: '-'
-        shift: _
+        base: ['-', /]
+        shift: [_, '?']
   es-CO:
     linux:
       KC_0:
-        shift: '='
+        shift: ['=', )]
       KC_2:
-        shift: '"'
+        shift: ['"', '@']
       KC_7:
-        shift: /
+        shift: [/, '&']
       KC_8:
-        shift: (
+        shift: [(, '*']
       KC_9:
-        shift: )
+        shift: [), (]
       KC_COMMA:
-        shift: ;
+        shift: [;, <]
       KC_DOT:
-        shift: ':'
+        shift: [':', '>']
       KC_SLASH:
-        base: '-'
-        shift: _
+        base: ['-', /]
+        shift: [_, '?']
     windows:
       KC_0:
-        shift: '='
+        shift: ['=', )]
       KC_2:
-        shift: '"'
+        shift: ['"', '@']
       KC_7:
-        shift: /
+        shift: [/, '&']
       KC_8:
-        shift: (
+        shift: [(, '*']
       KC_9:
-        shift: )
+        shift: [), (]
       KC_COMMA:
-        shift: ;
+        shift: [;, <]
       KC_DOT:
-        shift: ':'
+        shift: [':', '>']
       KC_SLASH:
-        base: '-'
-        shift: _
+        base: ['-', /]
+        shift: [_, '?']
   es-CR:
     linux:
       KC_0:
-        shift: '='
+        shift: ['=', )]
       KC_2:
-        shift: '"'
+        shift: ['"', '@']
       KC_7:
-        shift: /
+        shift: [/, '&']
       KC_8:
-        shift: (
+        shift: [(, '*']
       KC_9:
-        shift: )
+        shift: [), (]
       KC_COMMA:
-        shift: ;
+        shift: [;, <]
       KC_DOT:
-        shift: ':'
+        shift: [':', '>']
       KC_SLASH:
-        base: '-'
-        shift: _
+        base: ['-', /]
+        shift: [_, '?']
     windows:
       KC_0:
-        shift: '='
+        shift: ['=', )]
       KC_2:
-        shift: '"'
+        shift: ['"', '@']
       KC_7:
-        shift: /
+        shift: [/, '&']
       KC_8:
-        shift: (
+        shift: [(, '*']
       KC_9:
-        shift: )
+        shift: [), (]
       KC_COMMA:
-        shift: ;
+        shift: [;, <]
       KC_DOT:
-        shift: ':'
+        shift: [':', '>']
       KC_SLASH:
-        base: '-'
-        shift: _
+        base: ['-', /]
+        shift: [_, '?']
   es-DO:
     linux:
       KC_0:
-        shift: '='
+        shift: ['=', )]
       KC_2:
-        shift: '"'
+        shift: ['"', '@']
       KC_7:
-        shift: /
+        shift: [/, '&']
       KC_8:
-        shift: (
+        shift: [(, '*']
       KC_9:
-        shift: )
+        shift: [), (]
       KC_COMMA:
-        shift: ;
+        shift: [;, <]
       KC_DOT:
-        shift: ':'
+        shift: [':', '>']
       KC_SLASH:
-        base: '-'
-        shift: _
+        base: ['-', /]
+        shift: [_, '?']
     windows:
       KC_0:
-        shift: '='
+        shift: ['=', )]
       KC_2:
-        shift: '"'
+        shift: ['"', '@']
       KC_7:
-        shift: /
+        shift: [/, '&']
       KC_8:
-        shift: (
+        shift: [(, '*']
       KC_9:
-        shift: )
+        shift: [), (]
       KC_COMMA:
-        shift: ;
+        shift: [;, <]
       KC_DOT:
-        shift: ':'
+        shift: [':', '>']
       KC_SLASH:
-        base: '-'
-        shift: _
+        base: ['-', /]
+        shift: [_, '?']
   es-EC:
     linux:
       KC_0:
-        shift: '='
+        shift: ['=', )]
       KC_2:
-        shift: '"'
+        shift: ['"', '@']
       KC_7:
-        shift: /
+        shift: [/, '&']
       KC_8:
-        shift: (
+        shift: [(, '*']
       KC_9:
-        shift: )
+        shift: [), (]
       KC_COMMA:
-        shift: ;
+        shift: [;, <]
       KC_DOT:
-        shift: ':'
+        shift: [':', '>']
       KC_SLASH:
-        base: '-'
-        shift: _
+        base: ['-', /]
+        shift: [_, '?']
     windows:
       KC_0:
-        shift: '='
+        shift: ['=', )]
       KC_2:
-        shift: '"'
+        shift: ['"', '@']
       KC_7:
-        shift: /
+        shift: [/, '&']
       KC_8:
-        shift: (
+        shift: [(, '*']
       KC_9:
-        shift: )
+        shift: [), (]
       KC_COMMA:
-        shift: ;
+        shift: [;, <]
       KC_DOT:
-        shift: ':'
+        shift: [':', '>']
       KC_SLASH:
-        base: '-'
-        shift: _
+        base: ['-', /]
+        shift: [_, '?']
   es-GT:
     linux:
       KC_0:
-        shift: '='
+        shift: ['=', )]
       KC_2:
-        shift: '"'
+        shift: ['"', '@']
       KC_7:
-        shift: /
+        shift: [/, '&']
       KC_8:
-        shift: (
+        shift: [(, '*']
       KC_9:
-        shift: )
+        shift: [), (]
       KC_COMMA:
-        shift: ;
+        shift: [;, <]
       KC_DOT:
-        shift: ':'
+        shift: [':', '>']
       KC_SLASH:
-        base: '-'
-        shift: _
+        base: ['-', /]
+        shift: [_, '?']
     windows:
       KC_0:
-        shift: '='
+        shift: ['=', )]
       KC_2:
-        shift: '"'
+        shift: ['"', '@']
       KC_7:
-        shift: /
+        shift: [/, '&']
       KC_8:
-        shift: (
+        shift: [(, '*']
       KC_9:
-        shift: )
+        shift: [), (]
       KC_COMMA:
-        shift: ;
+        shift: [;, <]
       KC_DOT:
-        shift: ':'
+        shift: [':', '>']
       KC_SLASH:
-        base: '-'
-        shift: _
+        base: ['-', /]
+        shift: [_, '?']
   es-HN:
     linux:
       KC_0:
-        shift: '='
+        shift: ['=', )]
       KC_2:
-        shift: '"'
+        shift: ['"', '@']
       KC_7:
-        shift: /
+        shift: [/, '&']
       KC_8:
-        shift: (
+        shift: [(, '*']
       KC_9:
-        shift: )
+        shift: [), (]
       KC_COMMA:
-        shift: ;
+        shift: [;, <]
       KC_DOT:
-        shift: ':'
+        shift: [':', '>']
       KC_SLASH:
-        base: '-'
-        shift: _
+        base: ['-', /]
+        shift: [_, '?']
     windows:
       KC_0:
-        shift: '='
+        shift: ['=', )]
       KC_2:
-        shift: '"'
+        shift: ['"', '@']
       KC_7:
-        shift: /
+        shift: [/, '&']
       KC_8:
-        shift: (
+        shift: [(, '*']
       KC_9:
-        shift: )
+        shift: [), (]
       KC_COMMA:
-        shift: ;
+        shift: [;, <]
       KC_DOT:
-        shift: ':'
+        shift: [':', '>']
       KC_SLASH:
-        base: '-'
-        shift: _
+        base: ['-', /]
+        shift: [_, '?']
   es-MX:
     linux:
       KC_0:
-        shift: '='
+        shift: ['=', )]
       KC_2:
-        shift: '"'
+        shift: ['"', '@']
       KC_7:
-        shift: /
+        shift: [/, '&']
       KC_8:
-        shift: (
+        shift: [(, '*']
       KC_9:
-        shift: )
+        shift: [), (]
       KC_COMMA:
-        shift: ;
+        shift: [;, <]
       KC_DOT:
-        shift: ':'
+        shift: [':', '>']
       KC_SLASH:
-        base: '-'
-        shift: _
+        base: ['-', /]
+        shift: [_, '?']
     windows:
       KC_0:
-        shift: '='
+        shift: ['=', )]
       KC_2:
-        shift: '"'
+        shift: ['"', '@']
       KC_7:
-        shift: /
+        shift: [/, '&']
       KC_8:
-        shift: (
+        shift: [(, '*']
       KC_9:
-        shift: )
+        shift: [), (]
       KC_COMMA:
-        shift: ;
+        shift: [;, <]
       KC_DOT:
-        shift: ':'
+        shift: [':', '>']
       KC_SLASH:
-        base: '-'
-        shift: _
+        base: ['-', /]
+        shift: [_, '?']
   es-NI:
     linux:
       KC_0:
-        shift: '='
+        shift: ['=', )]
       KC_2:
-        shift: '"'
+        shift: ['"', '@']
       KC_7:
-        shift: /
+        shift: [/, '&']
       KC_8:
-        shift: (
+        shift: [(, '*']
       KC_9:
-        shift: )
+        shift: [), (]
       KC_COMMA:
-        shift: ;
+        shift: [;, <]
       KC_DOT:
-        shift: ':'
+        shift: [':', '>']
       KC_SLASH:
-        base: '-'
-        shift: _
+        base: ['-', /]
+        shift: [_, '?']
     windows:
       KC_0:
-        shift: '='
+        shift: ['=', )]
       KC_2:
-        shift: '"'
+        shift: ['"', '@']
       KC_7:
-        shift: /
+        shift: [/, '&']
       KC_8:
-        shift: (
+        shift: [(, '*']
       KC_9:
-        shift: )
+        shift: [), (]
       KC_COMMA:
-        shift: ;
+        shift: [;, <]
       KC_DOT:
-        shift: ':'
+        shift: [':', '>']
       KC_SLASH:
-        base: '-'
-        shift: _
+        base: ['-', /]
+        shift: [_, '?']
   es-PA:
     linux:
       KC_0:
-        shift: '='
+        shift: ['=', )]
       KC_2:
-        shift: '"'
+        shift: ['"', '@']
       KC_7:
-        shift: /
+        shift: [/, '&']
       KC_8:
-        shift: (
+        shift: [(, '*']
       KC_9:
-        shift: )
+        shift: [), (]
       KC_COMMA:
-        shift: ;
+        shift: [;, <]
       KC_DOT:
-        shift: ':'
+        shift: [':', '>']
       KC_SLASH:
-        base: '-'
-        shift: _
+        base: ['-', /]
+        shift: [_, '?']
     windows:
       KC_0:
-        shift: '='
+        shift: ['=', )]
       KC_2:
-        shift: '"'
+        shift: ['"', '@']
       KC_7:
-        shift: /
+        shift: [/, '&']
       KC_8:
-        shift: (
+        shift: [(, '*']
       KC_9:
-        shift: )
+        shift: [), (]
       KC_COMMA:
-        shift: ;
+        shift: [;, <]
       KC_DOT:
-        shift: ':'
+        shift: [':', '>']
       KC_SLASH:
-        base: '-'
-        shift: _
+        base: ['-', /]
+        shift: [_, '?']
   es-PE:
     linux:
       KC_0:
-        shift: '='
+        shift: ['=', )]
       KC_2:
-        shift: '"'
+        shift: ['"', '@']
       KC_7:
-        shift: /
+        shift: [/, '&']
       KC_8:
-        shift: (
+        shift: [(, '*']
       KC_9:
-        shift: )
+        shift: [), (]
       KC_COMMA:
-        shift: ;
+        shift: [;, <]
       KC_DOT:
-        shift: ':'
+        shift: [':', '>']
       KC_SLASH:
-        base: '-'
-        shift: _
+        base: ['-', /]
+        shift: [_, '?']
     windows:
       KC_0:
-        shift: '='
+        shift: ['=', )]
       KC_2:
-        shift: '"'
+        shift: ['"', '@']
       KC_7:
-        shift: /
+        shift: [/, '&']
       KC_8:
-        shift: (
+        shift: [(, '*']
       KC_9:
-        shift: )
+        shift: [), (]
       KC_COMMA:
-        shift: ;
+        shift: [;, <]
       KC_DOT:
-        shift: ':'
+        shift: [':', '>']
       KC_SLASH:
-        base: '-'
-        shift: _
+        base: ['-', /]
+        shift: [_, '?']
   es-PY:
     linux:
       KC_0:
-        shift: '='
+        shift: ['=', )]
       KC_2:
-        shift: '"'
+        shift: ['"', '@']
       KC_7:
-        shift: /
+        shift: [/, '&']
       KC_8:
-        shift: (
+        shift: [(, '*']
       KC_9:
-        shift: )
+        shift: [), (]
       KC_COMMA:
-        shift: ;
+        shift: [;, <]
       KC_DOT:
-        shift: ':'
+        shift: [':', '>']
       KC_SLASH:
-        base: '-'
-        shift: _
+        base: ['-', /]
+        shift: [_, '?']
     windows:
       KC_0:
-        shift: '='
+        shift: ['=', )]
       KC_2:
-        shift: '"'
+        shift: ['"', '@']
       KC_7:
-        shift: /
+        shift: [/, '&']
       KC_8:
-        shift: (
+        shift: [(, '*']
       KC_9:
-        shift: )
+        shift: [), (]
       KC_COMMA:
-        shift: ;
+        shift: [;, <]
       KC_DOT:
-        shift: ':'
+        shift: [':', '>']
       KC_SLASH:
-        base: '-'
-        shift: _
+        base: ['-', /]
+        shift: [_, '?']
   es-SV:
     linux:
       KC_0:
-        shift: '='
+        shift: ['=', )]
       KC_2:
-        shift: '"'
+        shift: ['"', '@']
       KC_7:
-        shift: /
+        shift: [/, '&']
       KC_8:
-        shift: (
+        shift: [(, '*']
       KC_9:
-        shift: )
+        shift: [), (]
       KC_COMMA:
-        shift: ;
+        shift: [;, <]
       KC_DOT:
-        shift: ':'
+        shift: [':', '>']
       KC_SLASH:
-        base: '-'
-        shift: _
+        base: ['-', /]
+        shift: [_, '?']
     windows:
       KC_0:
-        shift: '='
+        shift: ['=', )]
       KC_2:
-        shift: '"'
+        shift: ['"', '@']
       KC_7:
-        shift: /
+        shift: [/, '&']
       KC_8:
-        shift: (
+        shift: [(, '*']
       KC_9:
-        shift: )
+        shift: [), (]
       KC_COMMA:
-        shift: ;
+        shift: [;, <]
       KC_DOT:
-        shift: ':'
+        shift: [':', '>']
       KC_SLASH:
-        base: '-'
-        shift: _
+        base: ['-', /]
+        shift: [_, '?']
   es-UY:
     linux:
       KC_0:
-        shift: '='
+        shift: ['=', )]
       KC_2:
-        shift: '"'
+        shift: ['"', '@']
       KC_7:
-        shift: /
+        shift: [/, '&']
       KC_8:
-        shift: (
+        shift: [(, '*']
       KC_9:
-        shift: )
+        shift: [), (]
       KC_COMMA:
-        shift: ;
+        shift: [;, <]
       KC_DOT:
-        shift: ':'
+        shift: [':', '>']
       KC_SLASH:
-        base: '-'
-        shift: _
+        base: ['-', /]
+        shift: [_, '?']
     windows:
       KC_0:
-        shift: '='
+        shift: ['=', )]
       KC_2:
-        shift: '"'
+        shift: ['"', '@']
       KC_7:
-        shift: /
+        shift: [/, '&']
       KC_8:
-        shift: (
+        shift: [(, '*']
       KC_9:
-        shift: )
+        shift: [), (]
       KC_COMMA:
-        shift: ;
+        shift: [;, <]
       KC_DOT:
-        shift: ':'
+        shift: [':', '>']
       KC_SLASH:
-        base: '-'
-        shift: _
+        base: ['-', /]
+        shift: [_, '?']
   es-VE:
     linux:
       KC_0:
-        shift: '='
+        shift: ['=', )]
       KC_2:
-        shift: '"'
+        shift: ['"', '@']
       KC_7:
-        shift: /
+        shift: [/, '&']
       KC_8:
-        shift: (
+        shift: [(, '*']
       KC_9:
-        shift: )
+        shift: [), (]
       KC_COMMA:
-        shift: ;
+        shift: [;, <]
       KC_DOT:
-        shift: ':'
+        shift: [':', '>']
       KC_SLASH:
-        base: '-'
-        shift: _
+        base: ['-', /]
+        shift: [_, '?']
     windows:
       KC_0:
-        shift: '='
+        shift: ['=', )]
       KC_2:
-        shift: '"'
+        shift: ['"', '@']
       KC_7:
-        shift: /
+        shift: [/, '&']
       KC_8:
-        shift: (
+        shift: [(, '*']
       KC_9:
-        shift: )
+        shift: [), (]
       KC_COMMA:
-        shift: ;
+        shift: [;, <]
       KC_DOT:
-        shift: ':'
+        shift: [':', '>']
       KC_SLASH:
-        base: '-'
-        shift: _
+        base: ['-', /]
+        shift: [_, '?']
   et-EE:
     linux:
       KC_BACKSLASH:
-        base: ''''
-        shift: '*'
+        base: ['''', \]
+        shift: ['*', '|']
       KC_COMMA:
-        shift: ;
+        shift: [;, <]
       KC_DOT:
-        shift: ':'
+        shift: [':', '>']
       KC_GRAVE:
-        base: ˇ
+        base: [ˇ, '`']
       KC_SLASH:
-        base: '-'
-        shift: _
+        base: ['-', /]
+        shift: [_, '?']
     windows:
       KC_BACKSLASH:
-        base: ''''
-        shift: '*'
+        base: ['''', \]
+        shift: ['*', '|']
       KC_COMMA:
-        shift: ;
+        shift: [;, <]
       KC_DOT:
-        shift: ':'
+        shift: [':', '>']
       KC_GRAVE:
-        base: ˇ
+        base: [ˇ, '`']
       KC_SLASH:
-        base: '-'
-        shift: _
+        base: ['-', /]
+        shift: [_, '?']
   fa-IR:
     linux:
       KC_0:
-        base: ۰
-        shift: (
+        base: [۰, '0']
+        shift: [(, )]
       KC_1:
-        base: ۱
+        base: [۱, '1']
       KC_2:
-        base: ۲
-        shift: ٬
+        base: [۲, '2']
+        shift: [٬, '@']
       KC_3:
-        base: ۳
-        shift: ٫
+        base: [۳, '3']
+        shift: [٫, '#']
       KC_4:
-        base: ۴
-        shift: ﷼
+        base: [۴, '4']
+        shift: [﷼, $]
       KC_5:
-        base: ۵
-        shift: ٪
+        base: [۵, '5']
+        shift: [٪, '%']
       KC_6:
-        base: ۶
-        shift: ×
+        base: [۶, '6']
+        shift: [×, ^]
       KC_7:
-        base: ۷
-        shift: ،
+        base: [۷, '7']
+        shift: [،, '&']
       KC_8:
-        base: ۸
+        base: [۸, '8']
       KC_9:
-        base: ۹
-        shift: )
+        base: [۹, '9']
+        shift: [), (]
       KC_A:
-        shift: ؤ
+        shift: [ؤ, null]
       KC_B:
-        shift: ‌
+        shift: [‌, null]
       KC_D:
-        shift: ي
+        shift: [ي, null]
       KC_DOT:
-        shift: <
+        shift: [<, '>']
       KC_E:
-        shift: ٍ
+        shift: [ٍ, null]
       KC_F:
-        shift: إ
+        shift: [إ, null]
       KC_G:
-        shift: أ
+        shift: [أ, null]
       KC_GRAVE:
-        base: ‍
-        shift: ÷
+        base: [‍, '`']
+        shift: [÷, '~']
       KC_H:
-        shift: آ
+        shift: [آ, null]
       KC_I:
-        shift: ّ
+        shift: [ّ, '[']
       KC_J:
-        shift: ة
+        shift: [ة, null]
       KC_LBRC:
-        shift: '}'
+        shift: ['}', '{']
       KC_M:
-        shift: ء
+        shift: [ء, null]
       KC_MINUS:
-        shift: ـ
+        shift: [ـ, _]
       KC_N:
-        shift: ٔ
+        shift: [ٔ, null]
       KC_NONUS_BACKSLASH:
-        base: <
-        shift: '>'
+        base: [<, پ]
+        shift: ['>', '|']
       KC_P:
-        shift: '['
+        shift: ['[', null]
       KC_Q:
-        shift: ْ
+        shift: [ْ, null]
       KC_QUOTE:
-        shift: ؛
+        shift: [؛, null]
       KC_R:
-        shift: ً
+        shift: [ً, null]
       KC_RBRC:
-        shift: '{'
+        shift: ['{', '}']
       KC_S:
-        shift: ئ
+        shift: [ئ, null]
       KC_SEMICOLON:
-        shift: ':'
+        shift: [':', null]
       KC_SLASH:
-        shift: ؟
+        shift: [؟, '?']
       KC_T:
-        shift: ُ
+        shift: [ُ, null]
       KC_U:
-        shift: َ
+        shift: [َ, null]
       KC_V:
-        shift: ٰ
+        shift: [ٰ, null]
       KC_W:
-        shift: ٌ
+        shift: [ٌ, null]
       KC_X:
-        shift: ٓ
+        shift: [ٓ, null]
       KC_Y:
-        shift: ِ
+        shift: [ِ, null]
       KC_Z:
-        shift: ك
+        shift: [ك, null]
     windows:
       KC_0:
-        shift: (
+        shift: [(, )]
       KC_9:
-        shift: )
+        shift: [), (]
       KC_A:
-        shift: َ
+        shift: [َ, null]
       KC_B:
-        shift: إ
+        shift: [إ, null]
       KC_BACKSLASH:
-        base: پ
+        base: [پ, \]
       KC_COMMA:
-        shift: <
+        shift: [<, '>']
       KC_D:
-        shift: ِ
+        shift: [ِ, null]
       KC_E:
-        shift: ٍ
+        shift: [ٍ, null]
       KC_F:
-        shift: ّ
+        shift: [ّ, null]
       KC_G:
-        shift: ۀ
+        shift: [ۀ, null]
       KC_GRAVE:
-        base: ÷
-        shift: ×
+        base: [÷, '`']
+        shift: [×, '~']
       KC_H:
-        shift: آ
+        shift: [آ, null]
       KC_I:
-        shift: ']'
+        shift: [']', '[']
       KC_J:
-        shift: ـ
+        shift: [ـ, null]
       KC_K:
-        shift: «
+        shift: [«, »]
       KC_L:
-        shift: »
+        shift: [», «]
       KC_LBRC:
-        shift: '}'
+        shift: ['}', '{']
       KC_M:
-        base: ئ
-        shift: ء
+        base: [ئ, پ]
+        shift: [ء, null]
       KC_N:
-        shift: أ
+        shift: [أ, null]
       KC_O:
-        shift: '['
+        shift: ['[', ']']
       KC_P:
-        shift: \
+        shift: [\, null]
       KC_Q:
-        shift: ً
+        shift: [ً, null]
       KC_QUOTE:
-        shift: '"'
+        shift: ['"', null]
       KC_R:
-        shift: ريال
+        shift: [ريال, null]
       KC_RBRC:
-        shift: '{'
+        shift: ['{', '}']
       KC_S:
-        shift: ُ
+        shift: [ُ, null]
       KC_SEMICOLON:
-        shift: ':'
+        shift: [':', null]
       KC_SLASH:
-        shift: ؟
+        shift: [؟, '?']
       KC_T:
-        shift: ،
+        shift: [،, null]
       KC_U:
-        shift: ','
+        shift: [',', null]
       KC_V:
-        shift: ؤ
+        shift: [ؤ, null]
       KC_W:
-        shift: ٌ
+        shift: [ٌ, null]
       KC_X:
-        shift: ي
+        shift: [ي, null]
       KC_Y:
-        shift: ؛
+        shift: [؛, null]
       KC_Z:
-        shift: ة
+        shift: [ة, null]
   fo-FO:
     linux:
       KC_QUOTE:
-        base: ø
-        shift: Ø
+        base: [ø, Æ]
+        shift: [Ø, æ]
       KC_RBRC:
-        base: ð
-        shift: Ð
+        base: [ð, ¨]
+        shift: [Ð, ^]
       KC_SEMICOLON:
-        base: æ
-        shift: Æ
+        base: [æ, Ø]
+        shift: [Æ, ø]
     windows:
       KC_QUOTE:
-        base: ø
-        shift: Ø
+        base: [ø, Æ]
+        shift: [Ø, æ]
       KC_RBRC:
-        base: ð
-        shift: Ð
+        base: [ð, ¨]
+        shift: [Ð, ^]
       KC_SEMICOLON:
-        base: æ
-        shift: Æ
+        base: [æ, Ø]
+        shift: [Æ, ø]
   fr-CA:
     linux:
       KC_COMMA:
-        shift: ''''
+        shift: ['''', <]
       KC_DOT:
-        shift: .
+        shift: [., '>']
       KC_SLASH:
-        base: é
-        shift: É
+        base: [é, /]
+        shift: [É, '?']
     windows:
       KC_2:
-        shift: '@'
+        shift: ['@', '"']
       KC_3:
-        shift: '#'
+        shift: ['#', /]
       KC_BACKSLASH:
-        base: à
-        shift: À
+        base: [à, <]
+        shift: [À, '>']
       KC_COMMA:
-        shift: ''''
+        shift: ['''', <]
       KC_DOT:
-        shift: '"'
+        shift: ['"', '>']
       KC_GRAVE:
-        base: /
-        shift: \
+        base: [/, '#']
+        shift: [\, '|']
       KC_LBRC:
-        shift: ¨
+        shift: [¨, ^]
       KC_NONUS_BACKSLASH:
-        base: ù
-        shift: Ù
+        base: [ù, «]
+        shift: [Ù, »]
       KC_QUOTE:
-        base: è
-        shift: È
+        base: [è, '`']
+        shift: [È, '`']
       KC_RBRC:
-        base: ç
-        shift: Ç
+        base: [ç, ¸]
+        shift: [Ç, ¨]
       KC_SLASH:
-        base: é
-        shift: É
+        base: [é, /]
+        shift: [É, '?']
   fr-CD:
     linux:
       KC_0:
-        base: ̈
+        base: [̈, à]
       KC_2:
-        base: ́
+        base: [́, é]
       KC_3:
-        base: ̀
+        base: [̀, '"']
       KC_4:
-        base: (
+        base: [(, '''']
       KC_5:
-        base: '{'
+        base: ['{', (]
       KC_6:
-        base: '}'
+        base: ['}', '-']
       KC_7:
-        base: )
+        base: [), è]
       KC_8:
-        base: ̂
+        base: [̂, _]
       KC_9:
-        base: ̌
+        base: [̌, ç]
       KC_BACKSLASH:
-        base: '"'
-        shift: \
+        base: ['"', '*']
+        shift: [\, µ]
       KC_GRAVE:
-        base: '`'
-        shift: '~'
+        base: ['`', ²]
+        shift: ['~', null]
       KC_LBRC:
-        base: ɛ
-        shift: Ɛ
+        base: [ɛ, ^]
+        shift: [Ɛ, ¨]
       KC_MINUS:
-        base: '-'
-        shift: _
+        base: ['-', )]
+        shift: [_, °]
       KC_NONUS_BACKSLASH:
-        base: \
-        shift: '|'
+        base: [\, <]
+        shift: ['|', '>']
       KC_QUOTE:
-        base: ɔ
-        shift: Ɔ
+        base: [ɔ, Ù]
+        shift: [Ɔ, '%']
       KC_RBRC:
-        base: '*'
-        shift: ^
+        base: ['*', $]
+        shift: [^, £]
       KC_SLASH:
-        shift: ''''
+        shift: ['''', §]
     windows:
       KC_QUOTE:
-        base: ù
+        base: [ù, Ù]
   fr-CH:
     linux:
       KC_LBRC:
-        base: è
-        shift: ü
+        base: [è, ü]
+        shift: [ü, è]
       KC_QUOTE:
-        base: à
-        shift: ä
+        base: [à, ä]
+        shift: [ä, à]
       KC_SEMICOLON:
-        base: é
-        shift: ö
+        base: [é, ö]
+        shift: [ö, é]
     windows:
       KC_LBRC:
-        base: è
-        shift: ü
+        base: [è, ü]
+        shift: [ü, è]
       KC_QUOTE:
-        base: à
-        shift: ä
+        base: [à, ä]
+        shift: [ä, à]
       KC_SEMICOLON:
-        base: é
-        shift: ö
+        base: [é, ö]
+        shift: [ö, é]
   fr-CI:
     linux:
       KC_GRAVE:
-        shift: '~'
+        shift: ['~', null]
       KC_QUOTE:
-        base: ù
+        base: [ù, Ù]
     windows:
       KC_QUOTE:
-        base: ù
+        base: [ù, Ù]
   fr-CM:
+    linux:
+      KC_0:
+        base: ['0', à]
+        shift: [), '0']
+      KC_1:
+        base: ['1', '&']
+        shift: ['!', '1']
+      KC_2:
+        base: ['2', é]
+        shift: ['@', '2']
+      KC_3:
+        base: ['3', '"']
+        shift: ['#', '3']
+      KC_4:
+        base: ['4', '''']
+        shift: [$, '4']
+      KC_5:
+        base: ['5', (]
+        shift: ['%', '5']
+      KC_6:
+        base: ['6', '-']
+        shift: [^, '6']
+      KC_7:
+        base: ['7', è]
+        shift: ['&', '7']
+      KC_8:
+        base: ['8', _]
+        shift: ['*', '8']
+      KC_9:
+        base: ['9', ç]
+        shift: [(, '9']
+      KC_A:
+        base: [a, q]
+        shift: [A, Q]
+      KC_BACKSLASH:
+        base: [\, '*']
+        shift: ['|', µ]
+      KC_COMMA:
+        base: [',', ;]
+        shift: [<, .]
+      KC_DOT:
+        base: [., ':']
+        shift: ['>', /]
+      KC_GRAVE:
+        base: ['`', ²]
+        shift: ['~', null]
+      KC_LBRC:
+        base: ['[', ^]
+        shift: ['{', ¨]
+      KC_M:
+        base: [m, ',']
+        shift: [M, '?']
+      KC_MINUS:
+        base: ['-', )]
+        shift: [_, °]
+      KC_Q:
+        base: [q, a]
+        shift: [Q, A]
+      KC_QUOTE:
+        base: ['''', Ù]
+        shift: ['"', '%']
+      KC_RBRC:
+        base: [']', $]
+        shift: ['}', £]
+      KC_SEMICOLON:
+        base: [;, m]
+        shift: [':', M]
+      KC_SLASH:
+        base: [/, '!']
+        shift: ['?', §]
+      KC_W:
+        base: [w, z]
+        shift: [W, Z]
+      KC_Z:
+        base: [z, w]
+        shift: [Z, W]
     windows:
       KC_QUOTE:
-        base: ù
+        base: [ù, Ù]
   fr-FR:
     linux:
       KC_GRAVE:
-        shift: '~'
+        shift: ['~', null]
       KC_QUOTE:
-        base: ù
+        base: [ù, Ù]
     windows:
       KC_QUOTE:
-        base: ù
+        base: [ù, Ù]
   fr-MG:
     linux:
       KC_GRAVE:
-        shift: '~'
+        shift: ['~', null]
       KC_QUOTE:
-        base: ù
+        base: [ù, Ù]
     windows:
       KC_QUOTE:
-        base: ù
+        base: [ù, Ù]
   fr-NC:
     linux:
       KC_GRAVE:
-        shift: '~'
+        shift: ['~', null]
       KC_QUOTE:
-        base: ù
+        base: [ù, Ù]
     windows:
       KC_QUOTE:
-        base: ù
+        base: [ù, Ù]
   fr-SN:
     linux:
       KC_BACKSLASH:
-        base: µ
-        shift: £
+        base: [µ, '*']
+        shift: [£, µ]
       KC_GRAVE:
-        shift: '%'
+        shift: ['%', null]
       KC_LBRC:
-        base: ŋ
-        shift: Ŋ
+        base: [ŋ, ^]
+        shift: [Ŋ, ¨]
       KC_QUOTE:
-        base: ñ
-        shift: Ñ
+        base: [ñ, Ù]
+        shift: [Ñ, '%']
     windows:
       KC_QUOTE:
-        base: ù
+        base: [ù, Ù]
   gn-PY:
     linux:
       KC_0:
-        shift: '='
+        shift: ['=', )]
       KC_2:
-        shift: '"'
+        shift: ['"', '@']
       KC_7:
-        shift: /
+        shift: [/, '&']
       KC_8:
-        shift: (
+        shift: [(, '*']
       KC_9:
-        shift: )
+        shift: [), (]
       KC_COMMA:
-        shift: ;
+        shift: [;, <]
       KC_DOT:
-        shift: ':'
+        shift: [':', '>']
       KC_SLASH:
-        base: '-'
-        shift: _
+        base: ['-', /]
+        shift: [_, '?']
     windows:
       KC_0:
-        shift: '='
+        shift: ['=', )]
       KC_2:
-        shift: '"'
+        shift: ['"', '@']
       KC_7:
-        shift: /
+        shift: [/, '&']
       KC_8:
-        shift: (
+        shift: [(, '*']
       KC_9:
-        shift: )
+        shift: [), (]
       KC_COMMA:
-        shift: ;
+        shift: [;, <]
       KC_DOT:
-        shift: ':'
+        shift: [':', '>']
       KC_SLASH:
-        base: '-'
-        shift: _
-  gu-IN:
-    linux:
-      KC_2:
-        shift: ૅ
-      KC_3:
-        shift: ૩
-      KC_5:
-        shift: ૫
-      KC_6:
-        shift: ૬
-      KC_7:
-        shift: ૭
-      KC_8:
-        shift: ૮
-      KC_A:
-        base: ો
-      KC_B:
-        shift: વ
-      KC_BACKSLASH:
-        base: ૉ
-      KC_D:
-        base: ્
-      KC_E:
-        base: ા
-      KC_EQUAL:
-        base: ઋ
-        shift: ૃ
-      KC_F:
-        base: િ
-      KC_G:
-        base: ુ
-      KC_J:
-        shift: ર
-      KC_MINUS:
-        shift: ઃ
-      KC_Q:
-        base: ૌ
-      KC_R:
-        base: ી
-      KC_RBRC:
-        base: ઼
-      KC_S:
-        base: ે
-      KC_SLASH:
-        shift: '?'
-      KC_T:
-        base: ૂ
-      KC_V:
-        shift: ન
-      KC_W:
-        base: ૈ
-      KC_X:
-        base: ં
-        shift: ઁ
+        base: ['-', /]
+        shift: [_, '?']
   ha-NG:
     linux:
       KC_NONUS_BACKSLASH:
-        base: <
-        shift: '>'
+        base: [<, \]
+        shift: ['>', '|']
   he-IL:
     linux:
       KC_0:
-        shift: (
+        shift: [(, )]
       KC_9:
-        shift: )
+        shift: [), (]
       KC_A:
-        shift: A
+        shift: [A, null]
       KC_B:
-        shift: B
+        shift: [B, null]
       KC_C:
-        shift: C
+        shift: [C, null]
       KC_COMMA:
-        shift: '>'
+        shift: ['>', null]
       KC_D:
-        shift: D
+        shift: [D, null]
       KC_DOT:
-        shift: <
+        shift: [<, '>']
       KC_E:
-        shift: E
+        shift: [E, null]
       KC_F:
-        shift: F
+        shift: [F, null]
       KC_G:
-        shift: G
+        shift: [G, ׳]
       KC_H:
-        shift: H
+        shift: [H, null]
       KC_I:
-        shift: I
+        shift: [I, null]
       KC_J:
-        shift: J
+        shift: [J, null]
       KC_K:
-        shift: K
+        shift: [K, null]
       KC_L:
-        shift: L
+        shift: [L, null]
       KC_LBRC:
-        base: ']'
-        shift: '}'
+        base: [']', '[']
+        shift: ['}', '{']
       KC_M:
-        shift: M
+        shift: [M, null]
       KC_N:
-        shift: N
+        shift: [N, null]
       KC_NONUS_BACKSLASH:
-        base: <
-        shift: '>'
+        base: [<, \]
+        shift: ['>', '|']
       KC_O:
-        shift: O
+        shift: [O, ּ]
       KC_P:
-        shift: P
+        shift: [P, null]
       KC_Q:
-        shift: Q
+        shift: [Q, null]
       KC_R:
-        shift: R
+        shift: [R, null]
       KC_RBRC:
-        base: '['
-        shift: '{'
+        base: ['[', ']']
+        shift: ['{', '}']
       KC_S:
-        shift: S
+        shift: [S, null]
       KC_T:
-        shift: T
+        shift: [T, null]
       KC_U:
-        shift: U
+        shift: [U, null]
       KC_V:
-        shift: V
+        shift: [V, null]
       KC_W:
-        shift: W
+        shift: [W, null]
       KC_X:
-        shift: X
+        shift: [X, null]
       KC_Y:
-        shift: Y
+        shift: [Y, null]
       KC_Z:
-        shift: Z
+        shift: [Z, null]
     windows:
       KC_0:
-        shift: (
+        shift: [(, )]
       KC_9:
-        shift: )
+        shift: [), (]
       KC_A:
-        shift: A
+        shift: [A, null]
       KC_B:
-        shift: B
+        shift: [B, null]
       KC_C:
-        shift: C
+        shift: [C, null]
       KC_COMMA:
-        shift: '>'
+        shift: ['>', null]
       KC_D:
-        shift: D
+        shift: [D, null]
       KC_DOT:
-        shift: <
+        shift: [<, '>']
       KC_E:
-        shift: E
+        shift: [E, null]
       KC_F:
-        shift: F
+        shift: [F, null]
       KC_G:
-        shift: G
+        shift: [G, ׳]
       KC_H:
-        shift: H
+        shift: [H, null]
       KC_I:
-        shift: I
+        shift: [I, null]
       KC_J:
-        shift: J
+        shift: [J, null]
       KC_K:
-        shift: K
+        shift: [K, null]
       KC_L:
-        shift: L
+        shift: [L, null]
       KC_LBRC:
-        base: ']'
-        shift: '}'
+        base: [']', '[']
+        shift: ['}', '{']
       KC_M:
-        shift: M
+        shift: [M, null]
       KC_N:
-        shift: N
+        shift: [N, null]
       KC_O:
-        shift: O
+        shift: [O, ּ]
       KC_P:
-        shift: P
+        shift: [P, null]
       KC_Q:
-        shift: Q
+        shift: [Q, null]
       KC_R:
-        shift: R
+        shift: [R, null]
       KC_RBRC:
-        base: '['
-        shift: '{'
+        base: ['[', ']']
+        shift: ['{', '}']
       KC_S:
-        shift: S
+        shift: [S, null]
       KC_T:
-        shift: T
+        shift: [T, null]
       KC_U:
-        shift: U
+        shift: [U, null]
       KC_V:
-        shift: V
+        shift: [V, null]
       KC_W:
-        shift: W
+        shift: [W, null]
       KC_X:
-        shift: X
+        shift: [X, null]
       KC_Y:
-        shift: Y
+        shift: [Y, null]
       KC_Z:
-        shift: Z
-  hi-IN:
-    linux:
-      KC_2:
-        shift: ॅ
-      KC_A:
-        base: ो
-      KC_BACKSLASH:
-        base: ॉ
-      KC_D:
-        base: ्
-      KC_E:
-        base: ा
-      KC_EQUAL:
-        base: ृ
-      KC_F:
-        base: ि
-      KC_G:
-        base: ु
-      KC_GRAVE:
-        base: ॊ
-      KC_MINUS:
-        shift: ः
-      KC_Q:
-        base: ौ
-      KC_R:
-        base: ी
-      KC_RBRC:
-        base: ़
-      KC_S:
-        base: े
-      KC_T:
-        base: ू
-      KC_W:
-        base: ै
-      KC_X:
-        base: ं
-        shift: ँ
-      KC_Z:
-        base: ॆ
+        shift: [Z, null]
   hr-HR:
     linux:
       KC_BACKSLASH:
-        base: ž
-        shift: Ž
+        base: [ž, \]
+        shift: [Ž, '|']
       KC_COMMA:
-        shift: ;
+        shift: [;, <]
       KC_DOT:
-        shift: ':'
+        shift: [':', '>']
       KC_GRAVE:
-        base: '`'
-        shift: '~'
+        base: ['`', ¸]
+        shift: ['~', ¨]
       KC_SLASH:
-        base: '-'
-        shift: _
+        base: ['-', /]
+        shift: [_, '?']
   hu-HU:
     linux:
       KC_1:
-        shift: ''''
+        shift: ['''', '!']
       KC_2:
-        shift: '"'
+        shift: ['"', '@']
       KC_3:
-        shift: +
+        shift: [+, '#']
       KC_4:
-        shift: '!'
+        shift: ['!', $]
       KC_6:
-        shift: /
+        shift: [/, ^]
       KC_7:
-        shift: '='
+        shift: ['=', '&']
       KC_8:
-        shift: (
+        shift: [(, '*']
       KC_9:
-        shift: )
+        shift: [), (]
       KC_BACKSLASH:
-        base: ű
-        shift: Ű
+        base: [ű, â]
+        shift: [Ű, Â]
       KC_GRAVE:
-        shift: §
+        shift: [§, \xb4\xb4]
       KC_LBRC:
-        base: ő
-        shift: Ő
+        base: [ő, ă]
+        shift: [Ő, Ă]
       KC_MINUS:
-        shift: Ü
+        shift: [Ü, ü]
       KC_SLASH:
-        base: '-'
-        shift: _
+        base: ['-', /]
+        shift: [_, '?']
     windows:
       KC_1:
-        shift: ''''
+        shift: ['''', '!']
       KC_2:
-        shift: '"'
+        shift: ['"', '@']
       KC_3:
-        shift: +
+        shift: [+, '#']
       KC_4:
-        shift: '!'
+        shift: ['!', $]
       KC_6:
-        shift: /
+        shift: [/, ^]
       KC_7:
-        shift: '='
+        shift: ['=', '&']
       KC_8:
-        shift: (
+        shift: [(, '*']
       KC_9:
-        shift: )
+        shift: [), (]
       KC_BACKSLASH:
-        base: ű
-        shift: Ű
+        base: [ű, â]
+        shift: [Ű, Â]
       KC_GRAVE:
-        shift: §
+        shift: [§, \xb4\xb4]
       KC_LBRC:
-        base: ő
-        shift: Ő
+        base: [ő, ă]
+        shift: [Ő, Ă]
       KC_MINUS:
-        shift: Ü
+        shift: [Ü, ü]
       KC_SLASH:
-        base: '-'
-        shift: _
+        base: ['-', /]
+        shift: [_, '?']
   hw-US:
     linux:
       KC_QUOTE:
-        base: ''''
+        base: ['''', ʻ]
   hy-AM:
     linux:
       KC_7:
-        base: ․
+        base: [․, .]
     windows:
       KC_3:
-        base: '-'
+        base: ['-', ֊]
       KC_4:
-        shift: ֏
+        shift: [֏, $]
       KC_5:
-        shift: ֊
+        shift: [֊, …]
       KC_6:
-        shift: —
+        shift: [—, '%']
       KC_7:
-        base: ․
+        base: [․, .]
   ig-NG:
     linux:
       KC_NONUS_BACKSLASH:
-        base: <
-        shift: '>'
+        base: [<, \]
+        shift: ['>', '|']
   is-IS:
     linux:
       KC_0:
-        shift: '='
+        shift: ['=', )]
       KC_6:
-        shift: '&'
+        shift: ['&', ^]
       KC_7:
-        shift: /
+        shift: [/, '&']
       KC_8:
-        shift: (
+        shift: [(, '*']
       KC_9:
-        shift: )
+        shift: [), (]
       KC_COMMA:
-        shift: ;
+        shift: [;, <]
       KC_DOT:
-        shift: ':'
+        shift: [':', '>']
     windows:
       KC_0:
-        shift: '='
+        shift: ['=', )]
       KC_6:
-        shift: '&'
+        shift: ['&', ^]
       KC_7:
-        shift: /
+        shift: [/, '&']
       KC_8:
-        shift: (
+        shift: [(, '*']
       KC_9:
-        shift: )
+        shift: [), (]
       KC_COMMA:
-        shift: ;
+        shift: [;, <]
       KC_DOT:
-        shift: ':'
+        shift: [':', '>']
       KC_QUOTE:
-        shift: ''''
+        shift: ['''', ´]
   iu-CA:
     linux:
       KC_RBRC:
-        base: ˙
-        shift: ᐞ
+        base: [˙, ']']
+        shift: [ᐞ, '}']
   ja-JP:
     linux:
       KC_0:
-        shift: '~'
+        shift: ['~', null]
     windows:
       KC_0:
-        shift: )
+        shift: [), null]
       KC_2:
-        shift: '@'
+        shift: ['@', '"']
       KC_6:
-        shift: ^
+        shift: [^, '&']
       KC_7:
-        shift: '&'
+        shift: ['&', '''']
       KC_8:
-        shift: '*'
+        shift: ['*', (]
       KC_9:
-        shift: (
+        shift: [(, )]
       KC_BACKSLASH:
-        base: \
-        shift: '|'
+        base: [\, ']']
+        shift: ['|', '}']
       KC_EQUAL:
-        base: '='
-        shift: +
+        base: ['=', ^]
+        shift: [+, '~']
       KC_GRAVE:
-        base: '`'
-        shift: '~'
+        base: ['`', 􀀧]
+        shift: ['~', null]
       KC_LBRC:
-        base: '['
-        shift: '{'
+        base: ['[', '@']
+        shift: ['{', '`']
       KC_MINUS:
-        shift: _
+        shift: [_, '=']
       KC_NONUS_BACKSLASH:
-        base: \
-        shift: '|'
+        base: [\, <]
+        shift: ['|', '>']
       KC_QUOTE:
-        base: ''''
-        shift: '"'
+        base: ['''', ':']
+        shift: ['"', '*']
       KC_RBRC:
-        base: ']'
-        shift: '}'
+        base: [']', '[']
+        shift: ['}', '{']
       KC_SEMICOLON:
-        shift: ':'
+        shift: [':', +]
   ja-US:
     windows:
       KC_NONUS_BACKSLASH:
-        base: \
-        shift: '|'
+        base: [\, <]
+        shift: ['|', '>']
   ka-GE:
     linux:
       KC_A:
-        shift: A
+        shift: [A, null]
       KC_B:
-        shift: B
+        shift: [B, null]
       KC_D:
-        shift: D
+        shift: [D, null]
       KC_E:
-        shift: E
+        shift: [E, null]
       KC_F:
-        shift: F
+        shift: [F, null]
       KC_G:
-        shift: G
+        shift: [G, null]
       KC_GRAVE:
-        base: „
-        shift: “
+        base: [„, '`']
+        shift: [“, '~']
       KC_H:
-        shift: H
+        shift: [H, null]
       KC_I:
-        shift: I
+        shift: [I, null]
       KC_K:
-        shift: K
+        shift: [K, null]
       KC_L:
-        shift: L
+        shift: [L, null]
       KC_M:
-        shift: M
+        shift: [M, null]
       KC_N:
-        shift: N
+        shift: [N, null]
       KC_NONUS_BACKSLASH:
-        base: «
-        shift: »
+        base: [«, <]
+        shift: [», '>']
       KC_O:
-        shift: O
+        shift: [O, null]
       KC_P:
-        shift: P
+        shift: [P, null]
       KC_Q:
-        shift: Q
+        shift: [Q, null]
       KC_U:
-        shift: U
+        shift: [U, null]
       KC_V:
-        shift: V
+        shift: [V, null]
       KC_X:
-        shift: X
+        shift: [X, null]
       KC_Y:
-        shift: Y
+        shift: [Y, null]
     windows:
       KC_3:
-        shift: №
+        shift: [№, '#']
       KC_A:
-        shift: A
+        shift: [A, null]
       KC_B:
-        shift: B
+        shift: [B, null]
       KC_BACKSLASH:
-        base: '='
-        shift: /
+        base: ['=', \]
+        shift: [/, '|']
       KC_C:
-        shift: C
+        shift: [C, ჩ]
       KC_COMMA:
-        shift: ;
+        shift: [;, <]
       KC_D:
-        shift: D
+        shift: [D, null]
       KC_DOT:
-        shift: ':'
+        shift: [':', '>']
       KC_E:
-        shift: E
+        shift: [E, null]
       KC_EQUAL:
-        base: ჟ
+        base: [ჟ, '=']
       KC_F:
-        shift: F
+        shift: [F, null]
       KC_G:
-        shift: G
+        shift: [G, null]
       KC_GRAVE:
-        base: ჭ
-        shift: \
+        base: [ჭ, '`']
+        shift: [\, '~']
       KC_H:
-        shift: H
+        shift: [H, null]
       KC_I:
-        shift: I
+        shift: [I, null]
       KC_J:
-        shift: J
+        shift: [J, ჟ]
       KC_K:
-        shift: K
+        shift: [K, null]
       KC_L:
-        shift: L
+        shift: [L, null]
       KC_LBRC:
-        base: შ
-        shift: '['
+        base: [შ, '[']
+        shift: ['[', '{']
       KC_M:
-        shift: M
+        shift: [M, null]
       KC_N:
-        shift: N
+        shift: [N, null]
       KC_NONUS_BACKSLASH:
-        base: /
-        shift: '?'
+        base: [/, <]
+        shift: ['?', '>']
       KC_O:
-        shift: O
+        shift: [O, null]
       KC_P:
-        shift: P
+        shift: [P, null]
       KC_Q:
-        shift: Q
+        shift: [Q, null]
       KC_QUOTE:
-        base: ჩ
+        base: [ჩ, '''']
       KC_R:
-        shift: R
+        shift: [R, ღ]
       KC_RBRC:
-        base: ღ
-        shift: ']'
+        base: [ღ, ']']
+        shift: [']', '}']
       KC_S:
-        shift: S
+        shift: [S, შ]
       KC_SEMICOLON:
-        base: თ
+        base: [თ, ;]
       KC_SLASH:
-        base: ძ
+        base: [ძ, /]
       KC_T:
-        shift: T
+        shift: [T, თ]
       KC_U:
-        shift: U
+        shift: [U, null]
       KC_V:
-        shift: V
+        shift: [V, null]
       KC_W:
-        shift: W
+        shift: [W, ჭ]
       KC_X:
-        shift: X
+        shift: [X, null]
       KC_Y:
-        shift: Y
+        shift: [Y, null]
       KC_Z:
-        shift: Z
+        shift: [Z, ძ]
   kb-DZ:
     linux:
       KC_GRAVE:
-        shift: ³
+        shift: [³, null]
   kk-KZ:
     linux:
       KC_NONUS_BACKSLASH:
-        base: <
-        shift: '>'
+        base: [<, \]
+        shift: ['>', '|']
   km-KH:
     linux:
       KC_6:
-        shift: ៍
+        shift: [៍, ]
       KC_7:
-        shift: ័
+        shift: [័, ]
       KC_8:
-        shift: ៏
+        shift: [៏, ]
       KC_A:
-        base: ា
-        shift: ៿
+        base: [ា, ]
+        shift: [៿, null]
       KC_COMMA:
-        base: ៼
-        shift: ៻
+        base: [៼, ',']
+        shift: [៻, <]
       KC_E:
-        base: េ
-        shift: ែ
+        base: [េ, ]
+        shift: [ែ, ]
       KC_GRAVE:
-        base: «
-        shift: »
+        base: [«, '`']
+        shift: [», '~']
       KC_H:
-        shift: ះ
+        shift: [ះ, ]
       KC_I:
-        base: ិ
-        shift: ី
+        base: [ិ, ]
+        shift: [ី, ]
       KC_J:
-        base: ្
+        base: [្, ]
       KC_LBRC:
-        base: ៀ
-        shift: ឿ
+        base: [ៀ, ]
+        shift: [ឿ, ]
       KC_M:
-        shift: ំ
+        shift: [ំ, ]
       KC_MINUS:
-        shift: ៌
+        shift: [៌, ]
       KC_O:
-        base: ោ
-        shift: ៅ
+        base: [ោ, ]
+        shift: [ៅ, ]
       KC_QUOTE:
-        base: ់
-        shift: ៉
+        base: [់, ]
+        shift: [៉, ]
       KC_S:
-        shift: ៃ
+        shift: [ៃ, ]
       KC_SEMICOLON:
-        base: ើ
-        shift: ៾
+        base: [ើ, ]
+        shift: [៾, null]
       KC_SLASH:
-        base: ៊
+        base: [៊, ]
       KC_U:
-        base: ុ
-        shift: ូ
+        base: [ុ, ]
+        shift: [ូ, ]
       KC_V:
-        shift: ៽
+        shift: [៽, null]
       KC_W:
-        base: ឹ
-        shift: ឺ
+        base: [ឹ, ]
+        shift: [ឺ, ]
       KC_Y:
-        shift: ួ
+        shift: [ួ, ]
     windows:
       KC_0:
-        shift: ៑
+        shift: [៑, ]
       KC_3:
-        shift: ៊
+        shift: [៊, ]
       KC_5:
-        shift: ័
+        shift: [័, ]
       KC_6:
-        shift: ៌
+        shift: [៌, ]
       KC_7:
-        shift: ៍
+        shift: [៍, ]
       KC_8:
-        shift: ៏
+        shift: [៏, ]
       KC_9:
-        shift: ៎
+        shift: [៎, ]
       KC_A:
-        base: ា
-        shift: ៃ
+        base: [ា, ]
+        shift: [ៃ, ]
       KC_E:
-        base: េ
-        shift: ែ
+        base: [េ, ]
+        shift: [ែ, ]
       KC_G:
-        shift: ុះ
+        shift: [ុះ, null]
       KC_GRAVE:
-        base: ‌
-        shift: ‍
+        base: [‌, ZWNJ]
+        shift: [‍, ZWJ]
       KC_H:
-        shift: ះ
+        shift: [ះ, ]
       KC_I:
-        base: ិ
-        shift: ី
+        base: [ិ, ]
+        shift: [ី, ]
       KC_J:
-        shift: ុំ
+        shift: [ុំ, null]
       KC_LBRC:
-        base: ើ
-        shift: ោះ
+        base: [ើ, ]
+        shift: [ោះ, null]
       KC_M:
-        shift: ំ
+        shift: [ំ, ]
       KC_O:
-        base: ោ
-        shift: ៅ
+        base: [ោ, ]
+        shift: [ៅ, ]
       KC_QUOTE:
-        base: ់
-        shift: ៉
+        base: [់, ]
+        shift: [៉, ]
       KC_RBRC:
-        base: ឿ
-        shift: ៀ
+        base: [ឿ, ]
+        shift: [ៀ, ]
       KC_S:
-        shift: ាំ
+        shift: [ាំ, null]
       KC_SEMICOLON:
-        base: ៈ
+        base: [ៈ, ]
       KC_SLASH:
-        base: ​
+        base: [​, ZWSP]
       KC_U:
-        base: ុ
-        shift: ូ
+        base: [ុ, ]
+        shift: [ូ, ]
       KC_V:
-        shift: េះ
+        shift: [េះ, null]
       KC_W:
-        base: ឹ
-        shift: ឺ
+        base: [ឹ, ]
+        shift: [ឺ, ]
       KC_Y:
-        shift: ួ
-  kn-IN:
-    linux:
-      KC_0:
-        shift: ೦
-      KC_1:
-        shift: ೧
-      KC_2:
-        shift: ೨
-      KC_3:
-        shift: ೩
-      KC_5:
-        shift: ೫
-      KC_6:
-        shift: ೬
-      KC_7:
-        shift: ೭
-      KC_8:
-        shift: ೮
-      KC_9:
-        shift: ೯
-      KC_A:
-        base: ೋ
-      KC_B:
-        shift: ಴
-      KC_D:
-        base: ್
-      KC_DOT:
-        shift: .
-      KC_E:
-        base: ಾ
-      KC_EQUAL:
-        base: ೃ
-      KC_F:
-        base: ಿ
-      KC_G:
-        base: ು
-      KC_GRAVE:
-        base: ೊ
-      KC_MINUS:
-        base: ಃ
-        shift: ಃ
-      KC_Q:
-        base: ೌ
-      KC_R:
-        base: ೀ
-      KC_RBRC:
-        base: ಼
-      KC_S:
-        base: ೇ
-      KC_T:
-        base: ೂ
-      KC_V:
-        shift: ನ
-      KC_W:
-        base: ೈ
-      KC_X:
-        base: ಂ
-        shift: ಂ
-      KC_Z:
-        base: ೆ
+        shift: [ួ, ]
   ks-IN:
     linux:
       KC_0:
-        shift: (
+        shift: [(, )]
       KC_5:
-        shift: ٪
+        shift: [٪, null]
       KC_7:
-        shift: ۖ
+        shift: [ۖ, null]
       KC_8:
-        shift: ٭
+        shift: [٭, null]
       KC_9:
-        shift: )
+        shift: [), (]
       KC_COMMA:
-        shift: '>'
+        shift: ['>', <]
       KC_DOT:
-        shift: <
+        shift: [<, '>']
       KC_LBRC:
-        base: ']'
-        shift: '}'
+        base: [']', '[']
+        shift: ['}', '{']
       KC_M:
-        shift: ‏
+        shift: [‏, null]
       KC_NONUS_BACKSLASH:
-        base: '|'
-        shift: ¦
+        base: ['|', \]
+        shift: [¦, '|']
       KC_RBRC:
-        base: '['
-        shift: '{'
+        base: ['[', ']']
+        shift: ['{', '}']
       KC_V:
-        shift: ‎
+        shift: [‎, null]
       KC_X:
-        shift: ‌
+        shift: [‌, null]
       KC_Z:
-        shift: ‍
+        shift: [‍, null]
   ku-IQ:
     linux:
       KC_0:
-        base: ٠
-        shift: (
+        base: [٠, '0']
+        shift: [(, )]
       KC_1:
-        base: ١
+        base: [١, '1']
       KC_2:
-        base: ٢
+        base: [٢, '2']
       KC_3:
-        base: ٣
+        base: [٣, '3']
       KC_4:
-        base: ٤
+        base: [٤, '4']
       KC_5:
-        base: ٥
+        base: [٥, '5']
       KC_6:
-        base: ٦
+        base: [٦, '6']
       KC_7:
-        base: ٧
+        base: [٧, '7']
       KC_8:
-        base: ٨
+        base: [٨, '8']
       KC_9:
-        base: ٩
-        shift: )
+        base: [٩, '9']
+        shift: [), (]
       KC_COMMA:
-        shift: '>'
+        shift: ['>', <]
       KC_DOT:
-        shift: <
+        shift: [<, '>']
       KC_GRAVE:
-        base: ‍
+        base: [‍, '`']
       KC_H:
-        shift: ‌
+        shift: [‌, null]
       KC_LBRC:
-        base: ']'
-        shift: '}'
+        base: [']', '[']
+        shift: ['}', '{']
       KC_NONUS_BACKSLASH:
-        base: <
-        shift: '>'
+        base: [<, \]
+        shift: ['>', '|']
       KC_Q:
-        shift: X
+        shift: [X, null]
       KC_RBRC:
-        base: '['
-        shift: '{'
+        base: ['[', ']']
+        shift: ['{', '}']
       KC_W:
-        shift: X
+        shift: [X, null]
   ky-KG:
     linux:
       KC_BACKSLASH:
-        base: ү
-        shift: Ү
+        base: [ү, \]
+        shift: [Ү, /]
       KC_EQUAL:
-        base: ң
-        shift: Ң
+        base: [ң, '=']
+        shift: [Ң, +]
       KC_MINUS:
-        base: ө
-        shift: Ө
+        base: [ө, '-']
+        shift: [Ө, _]
       KC_NONUS_BACKSLASH:
-        base: /
-        shift: '|'
+        base: [/, \]
+        shift: ['|', /]
   lb-LU:
     windows:
       KC_LBRC:
-        base: è
-        shift: ü
+        base: [è, ü]
+        shift: [ü, è]
       KC_QUOTE:
-        base: à
-        shift: ä
+        base: [à, ä]
+        shift: [ä, à]
       KC_SEMICOLON:
-        base: é
-        shift: ö
+        base: [é, ö]
+        shift: [ö, é]
   ln-CD:
     linux:
       KC_0:
-        base: ̈
+        base: [̈, à]
       KC_2:
-        base: ́
+        base: [́, é]
       KC_3:
-        base: ̀
+        base: [̀, '"']
       KC_4:
-        base: (
+        base: [(, '''']
       KC_5:
-        base: '{'
+        base: ['{', (]
       KC_6:
-        base: '}'
+        base: ['}', '-']
       KC_7:
-        base: )
+        base: [), è]
       KC_8:
-        base: ̂
+        base: [̂, _]
       KC_9:
-        base: ̌
+        base: [̌, ç]
       KC_BACKSLASH:
-        base: '"'
-        shift: \
+        base: ['"', '*']
+        shift: [\, µ]
       KC_GRAVE:
-        base: '`'
-        shift: '~'
+        base: ['`', ²]
+        shift: ['~', null]
       KC_LBRC:
-        base: ɛ
-        shift: Ɛ
+        base: [ɛ, ^]
+        shift: [Ɛ, ¨]
       KC_MINUS:
-        base: '-'
-        shift: _
+        base: ['-', )]
+        shift: [_, °]
       KC_NONUS_BACKSLASH:
-        base: \
-        shift: '|'
+        base: [\, <]
+        shift: ['|', '>']
       KC_QUOTE:
-        base: ɔ
-        shift: Ɔ
+        base: [ɔ, ù]
+        shift: [Ɔ, '%']
       KC_RBRC:
-        base: '*'
-        shift: ^
+        base: ['*', $]
+        shift: [^, £]
       KC_SLASH:
-        shift: ''''
+        shift: ['''', §]
   lo-LA:
     linux:
       KC_5:
-        base: ຸ
-        shift: ໌
+        base: [ຸ, ]
+        shift: [໌, ]
       KC_6:
-        base: ູ
-        shift: ຼ
+        base: [ູ, ]
+        shift: [ຼ, ]
       KC_A:
-        base: ັ
-        shift: ັ
+        base: [ັ, ]
+        shift: [ັ, null]
       KC_B:
-        base: ຶ
-        shift: ຶ
+        base: [ຶ, ]
+        shift: [ຶ, null]
       KC_E:
-        shift: ຳ
+        shift: [ຳ, null]
       KC_EQUAL:
-        base: ໍ
-        shift: ໍ
+        base: [ໍ, ]
+        shift: [ໍ, null]
       KC_GRAVE:
-        base: ‍
-        shift: ‍
+        base: [‍, '`']
+        shift: [‍, '~']
       KC_H:
-        base: ້
-        shift: ໊
+        base: [້, ]
+        shift: [໊, ]
       KC_J:
-        base: ່
-        shift: ໋
+        base: [່, ]
+        shift: [໋, ]
       KC_N:
-        base: ື
-        shift: ື
+        base: [ື, ]
+        shift: [ື, null]
       KC_O:
-        shift: ນ
+        shift: [ນ, null]
       KC_Q:
-        base: ົ
-        shift: ົ
+        base: [ົ, ]
+        shift: [ົ, null]
       KC_U:
-        base: ີ
-        shift: ີ
+        base: [ີ, ]
+        shift: [ີ, null]
       KC_V:
-        shift: ອ
+        shift: [ອ, null]
       KC_Y:
-        base: ິ
-        shift: ິ
+        base: [ິ, ]
+        shift: [ິ, null]
     windows:
       KC_5:
-        base: ຸ
-        shift: ໌
+        base: [ຸ, ]
+        shift: [໌, ]
       KC_6:
-        base: ູ
-        shift: ຼ
+        base: [ູ, ]
+        shift: [ຼ, ]
       KC_A:
-        base: ັ
-        shift: ັ້
+        base: [ັ, ]
+        shift: [ັ້, null]
       KC_B:
-        base: ຶ
-        shift: ຶ້
+        base: [ຶ, ]
+        shift: [ຶ້, null]
       KC_EQUAL:
-        base: ໍ
-        shift: ໍ່
+        base: [ໍ, ]
+        shift: [ໍ່, null]
       KC_H:
-        base: ້
-        shift: ໊
+        base: [້, ]
+        shift: [໊, ]
       KC_J:
-        base: ່
-        shift: ໋
+        base: [່, ]
+        shift: [໋, ]
       KC_N:
-        base: ື
-        shift: ື້
+        base: [ື, ]
+        shift: [ື້, null]
       KC_Q:
-        base: ົ
-        shift: ົ້
+        base: [ົ, ]
+        shift: [ົ້, null]
       KC_RBRC:
-        shift: ຫຼ
+        shift: [ຫຼ, null]
       KC_U:
-        base: ີ
-        shift: ີ້
+        base: [ີ, ]
+        shift: [ີ້, null]
       KC_Y:
-        base: ິ
-        shift: ິ້
+        base: [ິ, ]
+        shift: [ິ້, null]
   lt-LT:
     linux:
       KC_0:
-        base: “
+        base: [“, '0']
       KC_9:
-        base: „
+        base: [„, '9']
       KC_NONUS_BACKSLASH:
-        base: –
-        shift: €
+        base: [–, <]
+        shift: [€, '>']
     windows:
       KC_NONUS_BACKSLASH:
-        base: \
-        shift: '|'
+        base: [\, <]
+        shift: ['|', '>']
   mg-MG:
     linux:
       KC_GRAVE:
-        shift: '~'
+        shift: ['~', null]
   mi-NZ:
     windows:
       KC_NONUS_BACKSLASH:
-        base: \
-        shift: '|'
+        base: [\, <]
+        shift: ['|', '>']
   mk-MK:
     linux:
       KC_0:
-        shift: )
+        shift: [), '=']
       KC_2:
-        shift: „
+        shift: [„, '"']
       KC_3:
-        shift: “
+        shift: [“, '#']
       KC_6:
-        shift: ^
+        shift: [^, '&']
       KC_7:
-        shift: '&'
+        shift: ['&', /]
       KC_8:
-        shift: '*'
+        shift: ['*', (]
       KC_9:
-        shift: (
+        shift: [(, )]
       KC_BACKSLASH:
-        base: ж
-        shift: Ж
+        base: [ж, \]
+        shift: [Ж, '|']
       KC_COMMA:
-        shift: ;
+        shift: [;, <]
       KC_DOT:
-        shift: ':'
+        shift: [':', '>']
       KC_EQUAL:
-        base: '='
-        shift: +
+        base: ['=', +]
+        shift: [+, '*']
       KC_MINUS:
-        base: '-'
-        shift: _
+        base: ['-', '''']
+        shift: [_, '?']
     windows:
       KC_0:
-        shift: )
+        shift: [), '=']
       KC_2:
-        shift: „
+        shift: [„, '"']
       KC_3:
-        shift: “
+        shift: [“, '#']
       KC_4:
-        shift: ''''
+        shift: ['''', $]
       KC_6:
-        shift: ‚
+        shift: [‚, '&']
       KC_7:
-        shift: ‘
+        shift: [‘, /]
       KC_8:
-        shift: '*'
+        shift: ['*', (]
       KC_9:
-        shift: (
+        shift: [(, )]
       KC_BACKSLASH:
-        base: ж
-        shift: Ж
+        base: [ж, \]
+        shift: [Ж, '|']
       KC_COMMA:
-        shift: ;
+        shift: [;, <]
       KC_DOT:
-        shift: ':'
+        shift: [':', '>']
       KC_EQUAL:
-        base: '='
-        shift: +
+        base: ['=', +]
+        shift: [+, '*']
       KC_GRAVE:
-        base: ѝ
-        shift: Ѝ
+        base: [ѝ, '`']
+        shift: [Ѝ, '~']
       KC_MINUS:
-        base: '-'
-        shift: '-'
+        base: ['-', '''']
+        shift: ['-', '?']
       KC_NONUS_BACKSLASH:
-        base: ѐ
-        shift: Ѐ
-  ml-IN:
-    linux:
-      KC_A:
-        base: ോ
-      KC_BACKSLASH:
-        base: ‌
-        shift: \
-      KC_D:
-        base: ്
-      KC_DOT:
-        shift: ‍
-      KC_E:
-        base: ാ
-      KC_EQUAL:
-        base: ൃ
-      KC_F:
-        base: ി
-      KC_G:
-        base: ു
-      KC_GRAVE:
-        base: ൊ
-      KC_MINUS:
-        shift: ഃ
-      KC_Q:
-        base: ൌ
-      KC_R:
-        base: ീ
-      KC_RBRC:
-        base: ‍
-      KC_S:
-        base: േ
-      KC_T:
-        base: ൂ
-      KC_V:
-        shift: ന
-      KC_W:
-        base: ൈ
-      KC_X:
-        base: ം
-        shift: ​
-      KC_Z:
-        base: െ
+        base: [ѐ, <]
+        shift: [Ѐ, '>']
   mn-MN:
     linux:
       KC_4:
-        shift: ₮
+        shift: [₮, null]
     windows:
       KC_0:
-        base: '?'
-        shift: '0'
+        base: ['?', '0']
+        shift: ['0', '?']
       KC_1:
-        base: №
-        shift: '1'
+        base: [№, '1']
+        shift: ['1', №]
       KC_2:
-        base: '-'
-        shift: '2'
+        base: ['-', '2']
+        shift: ['2', '-']
       KC_3:
-        base: '"'
-        shift: '3'
+        base: ['"', '3']
+        shift: ['3', '"']
       KC_4:
-        base: ₮
-        shift: '4'
+        base: [₮, '4']
+        shift: ['4', null]
       KC_5:
-        base: ':'
-        shift: '5'
+        base: [':', '5']
+        shift: ['5', ':']
       KC_6:
-        base: .
-        shift: '6'
+        base: [., '6']
+        shift: ['6', .]
       KC_7:
-        base: _
-        shift: '7'
+        base: [_, '7']
+        shift: ['7', _]
       KC_8:
-        base: ','
-        shift: '8'
+        base: [',', '8']
+        shift: ['8', ',']
       KC_9:
-        base: '%'
-        shift: '9'
+        base: ['%', '9']
+        shift: ['9', '%']
       KC_BACKSLASH:
-        base: \
+        base: [\, '!']
       KC_NONUS_BACKSLASH:
-        base: \
-        shift: '|'
-  mr-IN:
-    linux:
-      KC_1:
-        shift: '!'
-      KC_2:
-        shift: ॅ
-      KC_3:
-        shift: ऽ
-      KC_4:
-        shift: ₹
-      KC_7:
-        shift: ॰
-      KC_8:
-        shift: ॐ
-      KC_A:
-        base: ो
-      KC_B:
-        shift: ꣻ
-      KC_BACKSLASH:
-        base: ॉ
-      KC_D:
-        base: ्
-      KC_E:
-        base: ा
-      KC_EQUAL:
-        base: ृ
-      KC_F:
-        base: ि
-      KC_G:
-        base: ु
-      KC_GRAVE:
-        base: ॢ
-        shift: ऌ
-      KC_MINUS:
-        shift: ः
-      KC_Q:
-        base: ौ
-      KC_R:
-        base: ी
-      KC_RBRC:
-        base: ़
-      KC_S:
-        base: े
-      KC_SLASH:
-        shift: '?'
-      KC_T:
-        base: ू
-      KC_V:
-        shift: '"'
-      KC_W:
-        base: ै
-      KC_X:
-        base: ं
-        shift: ँ
-      KC_Z:
-        base: ''''
-        shift: ॲ
-    windows:
-      KC_2:
-        shift: ॅ
-      KC_3:
-        shift: ्र
-      KC_4:
-        shift: र्
-      KC_5:
-        shift: ज्ञ
-      KC_6:
-        shift: त्र
-      KC_7:
-        shift: क्ष
-      KC_8:
-        shift: श्र
-      KC_A:
-        base: ो
-      KC_BACKSLASH:
-        base: ॉ
-      KC_D:
-        base: ्
-      KC_E:
-        base: ा
-      KC_EQUAL:
-        base: ृ
-      KC_F:
-        base: ि
-      KC_G:
-        base: ु
-      KC_MINUS:
-        shift: ः
-      KC_NONUS_BACKSLASH:
-        base: ॉ
-        shift: ऑ
-      KC_Q:
-        base: ौ
-      KC_R:
-        base: ी
-      KC_RBRC:
-        base: ़
-      KC_S:
-        base: े
-      KC_T:
-        base: ू
-      KC_W:
-        base: ै
-      KC_X:
-        base: ं
-        shift: ँ
-  my-MM:
-    linux:
-      KC_A:
-        base: ေ
-      KC_D:
-        base: ိ
-        shift: ီ
-      KC_F:
-        base: ်
-        shift: ္
-      KC_G:
-        base: ါ
-        shift: ွ
-      KC_H:
-        base: ့
-        shift: ံ
-      KC_J:
-        base: ြ
-        shift: ဲ
-      KC_K:
-        base: ု
-      KC_L:
-        base: ူ
-      KC_M:
-        base: ာ
-      KC_S:
-        base: ျ
-        shift: ှ
-      KC_SEMICOLON:
-        base: း
-    windows:
-      KC_A:
-        base: ေ
-      KC_D:
-        base: ိ
-        shift: ီ
-      KC_F:
-        base: ်
-        shift: ္
-      KC_G:
-        base: ါ
-        shift: ွ
-      KC_H:
-        base: ့
-        shift: ံ
-      KC_J:
-        base: ြ
-        shift: ဲ
-      KC_K:
-        base: ု
-      KC_L:
-        base: ူ
-      KC_M:
-        base: ာ
-      KC_S:
-        base: ျ
-        shift: ှ
-      KC_SEMICOLON:
-        base: း
+        base: [\, (]
+        shift: ['|', )]
   nh-MX:
     linux:
       KC_0:
-        shift: '='
+        shift: ['=', )]
       KC_2:
-        shift: '"'
+        shift: ['"', '@']
       KC_7:
-        shift: /
+        shift: [/, '&']
       KC_8:
-        shift: (
+        shift: [(, '*']
       KC_9:
-        shift: )
+        shift: [), (]
       KC_COMMA:
-        shift: ;
+        shift: [;, <]
       KC_DOT:
-        shift: ':'
+        shift: [':', '>']
       KC_SLASH:
-        base: '-'
-        shift: _
+        base: ['-', /]
+        shift: [_, '?']
   nn-NO:
     linux:
       KC_NONUS_BACKSLASH:
-        base: <
-        shift: '>'
+        base: [<, '''']
+        shift: ['>', '*']
     windows:
       KC_NONUS_BACKSLASH:
-        base: <
-        shift: '>'
+        base: [<, '''']
+        shift: ['>', '*']
   nq-GN:
     linux:
       KC_0:
-        base: ߮
+        base: [߮, ]
       KC_1:
-        base: ߱
+        base: [߱, ]
       KC_2:
-        base: ߫
+        base: [߫, ]
       KC_5:
-        base: (
+        base: [(, )]
       KC_7:
-        base: ߬
+        base: [߬, ]
       KC_9:
-        base: ߭
+        base: [߭, ]
       KC_A:
-        base: ߫
-        shift: ߫
+        base: [߫, ]
+        shift: [߫, null]
       KC_B:
-        shift: ߓ
+        shift: [ߓ, null]
       KC_COMMA:
-        shift: ؛
+        shift: [؛, null]
       KC_D:
-        shift: ߘ
+        shift: [ߘ, null]
       KC_F:
-        shift: ߝ
+        shift: [ߝ, null]
       KC_GRAVE:
-        base: ߬
+        base: [߬, ]
       KC_H:
-        shift: ߤ
+        shift: [ߤ, null]
       KC_I:
-        shift: ߌ
+        shift: [ߌ, null]
       KC_K:
-        shift: ߞ
+        shift: [ߞ, null]
       KC_LBRC:
-        base: ߳
-        shift: ߳
+        base: [߳, ]
+        shift: [߳, null]
       KC_MINUS:
-        base: )
-        shift: )
+        base: [), (]
+        shift: [), null]
       KC_P:
-        shift: ߔ
+        shift: [ߔ, null]
       KC_Q:
-        shift: ߊ
+        shift: [ߊ, null]
       KC_QUOTE:
-        base: ߯
+        base: [߯, ]
       KC_S:
-        shift: ߛ
+        shift: [ߛ, null]
       KC_SEMICOLON:
-        shift: ߡ
+        shift: [ߡ, null]
       KC_SLASH:
-        shift: ߹
+        shift: [߹, null]
       KC_T:
-        shift: ߕ
+        shift: [ߕ, null]
       KC_V:
-        shift: ߢ
+        shift: [ߢ, null]
       KC_W:
-        shift: <
+        shift: [<, '>']
       KC_X:
-        shift: ،
+        shift: [،, null]
       KC_Z:
-        shift: ߥ
+        shift: [ߥ, null]
   oc-FR:
     linux:
       KC_GRAVE:
-        shift: ³
-  or-IN:
-    linux:
-      KC_0:
-        shift: ୦
-      KC_1:
-        shift: ୧
-      KC_2:
-        shift: ୨
-      KC_3:
-        shift: ୩
-      KC_5:
-        shift: ୫
-      KC_6:
-        shift: ୬
-      KC_7:
-        shift: ୭
-      KC_8:
-        shift: ୮
-      KC_9:
-        shift: ୯
-      KC_A:
-        base: ୋ
-      KC_B:
-        shift: ଵ
-      KC_D:
-        base: ୍
-      KC_DOT:
-        shift: .
-      KC_E:
-        base: ା
-      KC_EQUAL:
-        base: ୃ
-      KC_F:
-        base: ି
-      KC_G:
-        base: ୁ
-      KC_J:
-        shift: ର
-      KC_MINUS:
-        base: ଃ
-        shift: ଃ
-      KC_Q:
-        base: ୌ
-      KC_R:
-        base: ୀ
-      KC_RBRC:
-        base: ଼
-      KC_S:
-        base: େ
-      KC_T:
-        base: ୂ
-      KC_V:
-        shift: ନ
-      KC_W:
-        base: ୈ
-      KC_X:
-        base: ଂ
-        shift: ଁ
+        shift: [³, null]
   os-RU:
     linux:
       KC_NONUS_BACKSLASH:
-        base: /
-        shift: '|'
-  pa-IN:
-    linux:
-      KC_1:
-        shift: ੧
-      KC_2:
-        shift: ੨
-      KC_3:
-        shift: ੱ
-      KC_4:
-        shift: ੴ
-      KC_5:
-        shift: ☬
-      KC_6:
-        shift: ੬
-      KC_7:
-        shift: ੭
-      KC_8:
-        shift: ੮
-      KC_A:
-        base: ੋ
-      KC_B:
-        shift: ਵ
-      KC_COMMA:
-        shift: <
-      KC_D:
-        base: ੍
-      KC_E:
-        base: ਾ
-      KC_F:
-        base: ਿ
-      KC_G:
-        base: ੁ
-      KC_MINUS:
-        base: ਃ
-        shift: ਃ
-      KC_Q:
-        base: ੌ
-      KC_R:
-        base: ੀ
-      KC_RBRC:
-        base: ਼
-      KC_S:
-        base: ੇ
-      KC_SLASH:
-        shift: '?'
-      KC_T:
-        base: ੂ
-      KC_V:
-        shift: ਨ
-      KC_W:
-        base: ੈ
-      KC_X:
-        base: ਂ
-        shift: ੰ
-      KC_Z:
-        shift: ਁ
+        base: [/, \]
+        shift: ['|', /]
   pl-PL:
     windows:
       KC_0:
-        shift: '='
+        shift: ['=', )]
       KC_2:
-        shift: '"'
+        shift: ['"', '@']
       KC_4:
-        shift: ¤
+        shift: [¤, $]
       KC_6:
-        shift: '&'
+        shift: ['&', ^]
       KC_7:
-        shift: /
+        shift: [/, '&']
       KC_8:
-        shift: (
+        shift: [(, '*']
       KC_9:
-        shift: )
+        shift: [), (]
       KC_BACKSLASH:
-        base: ó
-        shift: ź
+        base: [ó, \]
+        shift: [ź, '|']
       KC_COMMA:
-        shift: ;
+        shift: [;, <]
       KC_DOT:
-        shift: ':'
+        shift: [':', '>']
       KC_EQUAL:
-        base: ''''
-        shift: '*'
+        base: ['''', '=']
+        shift: ['*', +]
       KC_GRAVE:
-        base: ˛
-        shift: ·
+        base: [˛, '`']
+        shift: [·, '~']
       KC_LBRC:
-        base: ż
-        shift: ń
+        base: [ż, '[']
+        shift: [ń, '{']
       KC_MINUS:
-        base: +
-        shift: '?'
+        base: [+, '-']
+        shift: ['?', _]
       KC_QUOTE:
-        base: ą
-        shift: ę
+        base: [ą, '''']
+        shift: [ę, '"']
       KC_RBRC:
-        base: ś
-        shift: ć
+        base: [ś, ']']
+        shift: [ć, '}']
       KC_SEMICOLON:
-        base: ł
-        shift: Ł
+        base: [ł, ;]
+        shift: [Ł, ':']
       KC_SLASH:
-        base: '-'
-        shift: _
+        base: ['-', /]
+        shift: [_, '?']
       KC_Y:
-        base: z
-        shift: Z
+        base: [z, y]
+        shift: [Z, Y]
       KC_Z:
-        base: y
-        shift: Y
+        base: [y, z]
+        shift: [Y, Z]
   ps-AF:
     linux:
       KC_0:
-        shift: (
+        shift: [(, )]
       KC_4:
-        shift: 
+        shift: [, null]
       KC_6:
-        shift: ×
+        shift: [×, null]
       KC_7:
-        shift: »
+        shift: [», «]
       KC_8:
-        shift: «
+        shift: [«, »]
       KC_9:
-        shift: )
+        shift: [), (]
       KC_B:
-        shift: ‌
+        shift: [‌, null]
       KC_E:
-        shift: ٍ
+        shift: [ٍ, null]
       KC_GRAVE:
-        base: ‍
-        shift: ÷
+        base: [‍, '`']
+        shift: [÷, '~']
       KC_I:
-        shift: ّ
+        shift: [ّ, null]
       KC_LBRC:
-        shift: ']'
+        shift: [']', '[']
       KC_Q:
-        shift: ْ
+        shift: [ْ, null]
       KC_R:
-        shift: ً
+        shift: [ً, null]
       KC_RBRC:
-        shift: '['
+        shift: ['[', ']']
       KC_T:
-        shift: ُ
+        shift: [ُ, null]
       KC_U:
-        shift: َ
+        shift: [َ, null]
       KC_W:
-        shift: ٌ
+        shift: [ٌ, null]
       KC_Y:
-        shift: ِ
+        shift: [ِ, null]
     windows:
       KC_0:
-        shift: (
+        shift: [(, )]
       KC_4:
-        shift: ؋
+        shift: [؋, null]
       KC_6:
-        shift: ×
+        shift: [×, null]
       KC_7:
-        shift: »
+        shift: [», «]
       KC_8:
-        shift: «
+        shift: [«, »]
       KC_9:
-        shift: )
+        shift: [), (]
       KC_B:
-        shift: ‌
+        shift: [‌, null]
       KC_E:
-        shift: ٍ
+        shift: [ٍ, null]
       KC_GRAVE:
-        base: ‍
-        shift: ٔ
+        base: [‍, '`']
+        shift: [ٔ, '~']
       KC_I:
-        shift: ّ
+        shift: [ّ, null]
       KC_LBRC:
-        shift: ']'
+        shift: [']', '[']
       KC_Q:
-        shift: ْ
+        shift: [ْ, null]
       KC_R:
-        shift: ً
+        shift: [ً, null]
       KC_RBRC:
-        shift: '['
+        shift: ['[', ']']
       KC_S:
-        shift: ۍ
+        shift: [ۍ, ئ]
       KC_T:
-        shift: ُ
+        shift: [ُ, null]
       KC_U:
-        shift: َ
+        shift: [َ, null]
       KC_W:
-        shift: ٌ
+        shift: [ٌ, null]
       KC_X:
-        base: ط
-        shift: ې
+        base: [ط, ې]
+        shift: [ې, ط]
       KC_Y:
-        shift: ِ
+        shift: [ِ, null]
       KC_Z:
-        base: ظ
-        shift: ئ
+        base: [ظ, ۍ]
+        shift: [ئ, ظ]
   pz-PL:
     linux:
       KC_GRAVE:
-        base: ˙
-        shift: ˛
+        base: [˙, ˛]
+        shift: [˛, ˙]
   qu-PE:
     linux:
       KC_0:
-        shift: '='
+        shift: ['=', )]
       KC_2:
-        shift: '"'
+        shift: ['"', '@']
       KC_7:
-        shift: /
+        shift: [/, '&']
       KC_8:
-        shift: (
+        shift: [(, '*']
       KC_9:
-        shift: )
+        shift: [), (]
       KC_COMMA:
-        shift: ;
+        shift: [;, <]
       KC_DOT:
-        shift: ':'
+        shift: [':', '>']
       KC_SLASH:
-        base: '-'
-        shift: _
+        base: ['-', /]
+        shift: [_, '?']
   ro-MD:
     linux:
       KC_BACKSLASH:
-        base: \
-        shift: '|'
+        base: [\, â]
+        shift: ['|', Â]
       KC_COMMA:
-        shift: <
+        shift: [<, ;]
       KC_DOT:
-        shift: '>'
+        shift: ['>', ':']
       KC_GRAVE:
-        base: '`'
-        shift: '~'
+        base: ['`', „]
+        shift: ['~', ”]
       KC_LBRC:
-        base: '['
-        shift: '{'
+        base: ['[', ă]
+        shift: ['{', Ă]
       KC_QUOTE:
-        base: ''''
-        shift: '"'
+        base: ['''', ț]
+        shift: ['"', Ț]
       KC_RBRC:
-        base: ']'
-        shift: '}'
+        base: [']', î]
+        shift: ['}', Î]
       KC_SEMICOLON:
-        base: ;
-        shift: ':'
+        base: [;, ș]
+        shift: [':', Ș]
   ro-RO:
     linux:
       KC_BACKSLASH:
-        base: \
-        shift: '|'
+        base: [\, â]
+        shift: ['|', Â]
       KC_COMMA:
-        shift: <
+        shift: [<, ;]
       KC_DOT:
-        shift: '>'
+        shift: ['>', ':']
       KC_GRAVE:
-        base: '`'
-        shift: '~'
+        base: ['`', „]
+        shift: ['~', ”]
       KC_LBRC:
-        base: '['
-        shift: '{'
+        base: ['[', ă]
+        shift: ['{', Ă]
       KC_QUOTE:
-        base: ''''
-        shift: '"'
+        base: ['''', ț]
+        shift: ['"', Ț]
       KC_RBRC:
-        base: ']'
-        shift: '}'
+        base: [']', î]
+        shift: ['}', Î]
       KC_SEMICOLON:
-        base: ;
-        shift: ':'
+        base: [;, ș]
+        shift: [':', Ș]
   ru-RU:
     linux:
       KC_NONUS_BACKSLASH:
-        base: /
-        shift: '|'
+        base: [/, \]
+        shift: ['|', /]
   sd-PK:
     linux:
       KC_0:
-        shift: (
+        shift: [(, )]
       KC_9:
-        shift: )
+        shift: [), (]
       KC_G:
-        shift: گ
+        shift: [گ, null]
       KC_J:
-        shift: ج
+        shift: [ج, null]
   se-FI:
     linux:
       KC_EQUAL:
-        base: \
+        base: [\, ´]
   se-NO:
     linux:
       KC_0:
-        shift: '='
+        shift: ['=', )]
       KC_2:
-        shift: '"'
+        shift: ['"', '@']
       KC_4:
-        shift: ¤
+        shift: [¤, $]
       KC_6:
-        shift: '&'
+        shift: ['&', ^]
       KC_7:
-        shift: /
+        shift: [/, '&']
       KC_8:
-        shift: (
+        shift: [(, '*']
       KC_9:
-        shift: )
+        shift: [), (]
       KC_COMMA:
-        shift: ;
+        shift: [;, <]
       KC_DOT:
-        shift: ':'
+        shift: [':', '>']
       KC_EQUAL:
-        base: \
-        shift: '`'
+        base: [\, '=']
+        shift: ['`', +]
       KC_GRAVE:
-        base: '|'
-        shift: §
+        base: ['|', '`']
+        shift: [§, '~']
       KC_MINUS:
-        base: +
-        shift: '?'
+        base: [+, '-']
+        shift: ['?', _]
       KC_SLASH:
-        base: '-'
-        shift: _
+        base: ['-', /]
+        shift: [_, '?']
     windows:
       KC_0:
-        shift: '='
+        shift: ['=', )]
       KC_2:
-        shift: '"'
+        shift: ['"', '@']
       KC_4:
-        shift: ¤
+        shift: [¤, $]
       KC_6:
-        shift: '&'
+        shift: ['&', ^]
       KC_7:
-        shift: /
+        shift: [/, '&']
       KC_8:
-        shift: (
+        shift: [(, '*']
       KC_9:
-        shift: )
+        shift: [), (]
       KC_COMMA:
-        shift: ;
+        shift: [;, <]
       KC_DOT:
-        shift: ':'
+        shift: [':', '>']
       KC_EQUAL:
-        base: \
-        shift: '`'
+        base: [\, '=']
+        shift: ['`', +]
       KC_GRAVE:
-        base: '|'
-        shift: §
+        base: ['|', '`']
+        shift: [§, '~']
       KC_MINUS:
-        base: +
-        shift: '?'
+        base: [+, '-']
+        shift: ['?', _]
       KC_SLASH:
-        base: '-'
-        shift: _
+        base: ['-', /]
+        shift: [_, '?']
   se-SE:
     linux:
       KC_EQUAL:
-        base: \
+        base: [\, ´]
   si-LK:
     linux:
       KC_H:
-        shift: ඃ
+        shift: [ඃ, ]
       KC_R:
-        shift: ්
+        shift: [්, ]
       KC_Y:
-        shift: ්
+        shift: [්, ]
     windows:
       KC_A:
-        base: ්
-        shift: ෟ
+        base: [්, ]
+        shift: [ෟ, ]
       KC_BACKSLASH:
-        base: ්‍
+        base: [්‍, \]
       KC_D:
-        base: ා
-        shift: ෘ
+        base: [ා, ]
+        shift: [ෘ, ]
       KC_E:
-        base: ැ
-        shift: ෑ
+        base: [ැ, ]
+        shift: [ෑ, ]
       KC_F:
-        base: ෙ
+        base: [ෙ, ]
       KC_GRAVE:
-        base: ්‍ර
-        shift: ර්‍
+        base: [්‍ර, '`']
+        shift: [ර්‍, '~']
       KC_H:
-        shift: ්‍ය
+        shift: [්‍ය, null]
       KC_J:
-        shift: ළු
+        shift: [ළු, null]
       KC_Q:
-        base: ු
-        shift: ූ
+        base: [ු, ]
+        shift: [ූ, ]
       KC_S:
-        base: ි
-        shift: ී
+        base: [ි, ]
+        shift: [ී, ]
       KC_X:
-        base: ං
-        shift: ඃ
+        base: [ං, ]
+        shift: [ඃ, ]
   sk-SK:
     linux:
       KC_BACKSLASH:
-        base: ň
-        shift: )
+        base: [ň, \]
+        shift: [), '|']
       KC_COMMA:
-        shift: '?'
+        shift: ['?', <]
       KC_DOT:
-        shift: ':'
+        shift: [':', '>']
       KC_NONUS_BACKSLASH:
-        base: \
-        shift: '|'
+        base: [\, <]
+        shift: ['|', '>']
       KC_SLASH:
-        base: '-'
-        shift: _
+        base: ['-', /]
+        shift: [_, '?']
     windows:
       KC_BACKSLASH:
-        base: ň
-        shift: )
+        base: [ň, \]
+        shift: [), '|']
       KC_COMMA:
-        shift: '?'
+        shift: ['?', <]
       KC_DOT:
-        shift: ':'
+        shift: [':', '>']
       KC_NONUS_BACKSLASH:
-        base: '&'
-        shift: '*'
+        base: ['&', <]
+        shift: ['*', '>']
       KC_SLASH:
-        base: '-'
-        shift: _
+        base: ['-', /]
+        shift: [_, '?']
   sl-SI:
     linux:
       KC_BACKSLASH:
-        base: ž
-        shift: Ž
+        base: [ž, \]
+        shift: [Ž, '|']
       KC_COMMA:
-        shift: ;
+        shift: [;, <]
       KC_DOT:
-        shift: ':'
+        shift: [':', '>']
       KC_SLASH:
-        base: '-'
-        shift: _
+        base: ['-', /]
+        shift: [_, '?']
     windows:
       KC_BACKSLASH:
-        base: ž
-        shift: Ž
+        base: [ž, \]
+        shift: [Ž, '|']
       KC_COMMA:
-        shift: ;
+        shift: [;, <]
       KC_DOT:
-        shift: ':'
+        shift: [':', '>']
       KC_SLASH:
-        base: '-'
-        shift: _
+        base: ['-', /]
+        shift: [_, '?']
   sr-RS:
     linux:
       KC_BACKSLASH:
-        base: ж
-        shift: Ж
+        base: [ж, \]
+        shift: [Ж, '|']
       KC_COMMA:
-        shift: ;
+        shift: [;, <]
       KC_DOT:
-        shift: ':'
+        shift: [':', '>']
       KC_SLASH:
-        base: '-'
-        shift: _
+        base: ['-', /]
+        shift: [_, '?']
       KC_Z:
-        base: ж
-        shift: Ж
+        base: [ж, ѕ]
+        shift: [Ж, Ѕ]
     windows:
       KC_BACKSLASH:
-        base: ж
-        shift: Ж
+        base: [ж, \]
+        shift: [Ж, '|']
       KC_COMMA:
-        shift: ;
+        shift: [;, <]
       KC_DOT:
-        shift: ':'
+        shift: [':', '>']
       KC_SLASH:
-        base: '-'
-        shift: _
-  te-IN:
-    linux:
-      KC_1:
-        shift: ౧
-      KC_2:
-        shift: ౨
-      KC_A:
-        base: ో
-      KC_B:
-        shift: వ
-      KC_D:
-        base: ్
-      KC_DOT:
-        shift: .
-      KC_E:
-        base: ా
-      KC_EQUAL:
-        base: ృ
-      KC_F:
-        base: ి
-      KC_G:
-        base: ు
-      KC_GRAVE:
-        base: ొ
-      KC_MINUS:
-        base: ః
-        shift: _
-      KC_Q:
-        base: ౌ
-      KC_R:
-        base: ీ
-      KC_RBRC:
-        base: ఞ
-      KC_S:
-        base: ే
-      KC_SLASH:
-        shift: '@'
-      KC_T:
-        base: ూ
-      KC_V:
-        shift: న
-      KC_W:
-        base: ై
-      KC_X:
-        base: ం
-        shift: ఁ
-      KC_Z:
-        base: ె
+        base: ['-', /]
+        shift: [_, '?']
   tg-TJ:
     linux:
       KC_EQUAL:
-        base: ӯ
-        shift: Ӯ
+        base: [ӯ, '=']
+        shift: [Ӯ, +]
       KC_M:
-        base: ӣ
-        shift: Ӣ
+        base: [ӣ, ь]
+        shift: [Ӣ, Ь]
       KC_MINUS:
-        base: ғ
-        shift: Ғ
+        base: [ғ, '-']
+        shift: [Ғ, _]
       KC_NONUS_BACKSLASH:
-        base: /
-        shift: '|'
+        base: [/, \]
+        shift: ['|', /]
       KC_O:
-        base: ҳ
-        shift: Ҳ
+        base: [ҳ, щ]
+        shift: [Ҳ, Щ]
       KC_S:
-        base: ҷ
-        shift: Ҷ
+        base: [ҷ, ы]
+        shift: [Ҷ, Ы]
       KC_W:
-        base: қ
-        shift: Қ
+        base: [қ, ц]
+        shift: [Қ, Ц]
     windows:
       KC_EQUAL:
-        base: ӯ
-        shift: Ӯ
+        base: [ӯ, '=']
+        shift: [Ӯ, +]
       KC_M:
-        base: ӣ
-        shift: Ӣ
+        base: [ӣ, ь]
+        shift: [Ӣ, Ь]
       KC_MINUS:
-        base: ғ
-        shift: Ғ
+        base: [ғ, '-']
+        shift: [Ғ, _]
       KC_O:
-        base: ҳ
-        shift: Ҳ
+        base: [ҳ, щ]
+        shift: [Ҳ, Щ]
       KC_S:
-        base: ҷ
-        shift: Ҷ
+        base: [ҷ, ы]
+        shift: [Ҷ, Ы]
       KC_W:
-        base: қ
-        shift: Қ
+        base: [қ, ц]
+        shift: [Қ, Ц]
   th-TH:
     linux:
       KC_6:
-        base: ุ
-        shift: ู
+        base: [ุ, ]
+        shift: [ู, ]
       KC_7:
-        base: ึ
+        base: [ึ, ]
       KC_B:
-        base: ิ
-        shift: ฺ
+        base: [ิ, ]
+        shift: [ฺ, ]
       KC_H:
-        base: ้
-        shift: ็
+        base: [้, ]
+        shift: [็, ]
       KC_J:
-        base: ่
-        shift: ๋
+        base: [่, ]
+        shift: [๋, ]
       KC_N:
-        base: ื
-        shift: ์
+        base: [ื, ]
+        shift: [์, ]
       KC_U:
-        base: ี
-        shift: ๊
+        base: [ี, ]
+        shift: [๊, ]
       KC_Y:
-        base: ั
-        shift: ํ
+        base: [ั, ]
+        shift: [ํ, ]
     windows:
       KC_6:
-        base: ุ
-        shift: ู
+        base: [ุ, ]
+        shift: [ู, ]
       KC_7:
-        base: ึ
+        base: [ึ, ]
       KC_B:
-        base: ิ
-        shift: ฺ
+        base: [ิ, ]
+        shift: [ฺ, ]
       KC_H:
-        base: ้
-        shift: ็
+        base: [้, ]
+        shift: [็, ]
       KC_J:
-        base: ่
-        shift: ๋
+        base: [่, ]
+        shift: [๋, ]
       KC_N:
-        base: ื
-        shift: ์
+        base: [ื, ]
+        shift: [์, ]
       KC_NONUS_BACKSLASH:
-        base: ฃ
-        shift: ฅ
+        base: [ฃ, <]
+        shift: [ฅ, '>']
       KC_U:
-        base: ี
-        shift: ๊
+        base: [ี, ]
+        shift: [๊, ]
       KC_Y:
-        base: ั
-        shift: ํ
+        base: [ั, ]
+        shift: [ํ, ]
   ti-ER:
     linux:
       KC_0:
-        base: ፻
-        shift: ፼
+        base: [፻, '0']
+        shift: [፼, )]
       KC_1:
-        base: ፩
-        shift: ፲
+        base: [፩, '1']
+        shift: [፲, '!']
       KC_2:
-        base: ፪
-        shift: ፳
+        base: [፪, '2']
+        shift: [፳, '@']
       KC_3:
-        base: ፫
-        shift: ፴
+        base: [፫, '3']
+        shift: [፴, '#']
       KC_4:
-        base: ፬
-        shift: ፵
+        base: [፬, '4']
+        shift: [፵, $]
       KC_5:
-        base: ፭
-        shift: ፶
+        base: [፭, '5']
+        shift: [፶, '%']
       KC_6:
-        base: ፮
-        shift: ፷
+        base: [፮, '6']
+        shift: [፷, ^]
       KC_7:
-        base: ፯
-        shift: ፸
+        base: [፯, '7']
+        shift: [፸, '&']
       KC_8:
-        base: ፰
-        shift: ፹
+        base: [፰, '8']
+        shift: [፹, '*']
       KC_9:
-        base: ፱
-        shift: ፺
+        base: [፱, '9']
+        shift: [፺, (]
       KC_BACKSLASH:
-        shift: ‐
+        shift: [‐, '|']
       KC_LBRC:
-        base: ፀ
-        shift: ጸ
+        base: [ፀ, '[']
+        shift: [ጸ, '{']
       KC_RBRC:
-        base: ጨ
-        shift: ኀ
+        base: [ጨ, ']']
+        shift: [ኀ, '}']
   ti-ET:
     linux:
       KC_0:
-        base: ፻
-        shift: ፼
+        base: [፻, '0']
+        shift: [፼, )]
       KC_1:
-        base: ፩
-        shift: ፲
+        base: [፩, '1']
+        shift: [፲, '!']
       KC_2:
-        base: ፪
-        shift: ፳
+        base: [፪, '2']
+        shift: [፳, '@']
       KC_3:
-        base: ፫
-        shift: ፴
+        base: [፫, '3']
+        shift: [፴, '#']
       KC_4:
-        base: ፬
-        shift: ፵
+        base: [፬, '4']
+        shift: [፵, $]
       KC_5:
-        base: ፭
-        shift: ፶
+        base: [፭, '5']
+        shift: [፶, '%']
       KC_6:
-        base: ፮
-        shift: ፷
+        base: [፮, '6']
+        shift: [፷, ^]
       KC_7:
-        base: ፯
-        shift: ፸
+        base: [፯, '7']
+        shift: [፸, '&']
       KC_8:
-        base: ፰
-        shift: ፹
+        base: [፰, '8']
+        shift: [፹, '*']
       KC_9:
-        base: ፱
-        shift: ፺
+        base: [፱, '9']
+        shift: [፺, (]
       KC_BACKSLASH:
-        shift: ‐
+        shift: [‐, '|']
       KC_LBRC:
-        base: ፀ
-        shift: ጸ
+        base: [ፀ, '[']
+        shift: [ጸ, '{']
       KC_RBRC:
-        base: ጨ
-        shift: ኀ
+        base: [ጨ, ']']
+        shift: [ኀ, '}']
   tk-TM:
     linux:
       KC_6:
-        shift: ^
+        shift: [^, №]
       KC_NONUS_BACKSLASH:
-        base: <
-        shift: '>'
+        base: [<, \]
+        shift: ['>', '|']
   tn-BW:
     linux:
       KC_NONUS_BACKSLASH:
-        base: <
-        shift: '>'
+        base: [<, \]
+        shift: ['>', '|']
   tt-RU:
     linux:
       KC_NONUS_BACKSLASH:
-        base: /
-        shift: '|'
+        base: [/, \]
+        shift: ['|', /]
   ty-PF:
     linux:
       KC_GRAVE:
-        shift: '~'
+        shift: ['~', null]
       KC_QUOTE:
-        base: ù
+        base: [ù, Ù]
   ug-CN:
     linux:
       KC_0:
-        shift: (
+        shift: [(, )]
       KC_9:
-        shift: )
+        shift: [), (]
       KC_COMMA:
-        shift: ›
+        shift: [›, ‹]
       KC_DOT:
-        shift: ‹
+        shift: [‹, ›]
       KC_LBRC:
-        base: ']'
-        shift: »
+        base: [']', '[']
+        shift: [», null]
       KC_RBRC:
-        base: '['
-        shift: «
+        base: ['[', ']']
+        shift: [«, null]
     windows:
       KC_0:
-        shift: (
+        shift: [(, )]
       KC_9:
-        shift: )
+        shift: [), (]
       KC_COMMA:
-        shift: '>'
+        shift: ['>', <]
       KC_DOT:
-        shift: <
+        shift: [<, '>']
       KC_L:
-        shift: لا
+        shift: [لا, ﻻ]
       KC_LBRC:
-        base: ']'
-        shift: »
+        base: [']', '[']
+        shift: [», «]
       KC_RBRC:
-        base: '['
-        shift: «
+        base: ['[', ']']
+        shift: [«, »]
   uk-UA:
     linux:
       KC_BACKSLASH:
-        base: ґ
-        shift: Ґ
+        base: [ґ, \]
+        shift: [Ґ, /]
       KC_GRAVE:
-        shift: ʼ
+        shift: [ʼ, ’]
       KC_NONUS_BACKSLASH:
-        base: /
-        shift: '|'
+        base: [/, ґ]
+        shift: ['|', Ґ]
   ur-PK:
     windows:
       KC_0:
-        shift: (
+        shift: [(, )]
       KC_5:
-        shift: ٪
+        shift: [٪, null]
       KC_7:
-        shift: ۖ
+        shift: [ۖ, null]
       KC_8:
-        shift: ٭
+        shift: [٭, null]
       KC_9:
-        shift: )
+        shift: [), (]
       KC_COMMA:
-        shift: '>'
+        shift: ['>', <]
       KC_DOT:
-        shift: <
+        shift: [<, '>']
       KC_LBRC:
-        base: ']'
-        shift: '}'
+        base: [']', '[']
+        shift: ['}', '{']
       KC_M:
-        shift: ‏
+        shift: [‏, null]
       KC_RBRC:
-        base: '['
-        shift: '{'
+        base: ['[', ']']
+        shift: ['{', '}']
       KC_V:
-        shift: ‎
+        shift: [‎, null]
       KC_X:
-        shift: ‌
+        shift: [‌, null]
       KC_Z:
-        shift: ‍
+        shift: [‍, null]
   vi-VN:
     linux:
       KC_5:
-        base: ̀
+        base: [̀, ]
       KC_6:
-        base: ̉
+        base: [̉, ]
       KC_7:
-        base: ̃
+        base: [̃, ]
       KC_8:
-        base: ́
+        base: [́, ]
       KC_9:
-        base: ̣
+        base: [̣, ]
     windows:
       KC_5:
-        base: ̀
-        shift: ̀
+        base: [̀, ]
+        shift: [̀, '%']
       KC_6:
-        base: ̉
-        shift: ̉
+        base: [̉, ]
+        shift: [̉, ^]
       KC_7:
-        base: ̃
-        shift: ̃
+        base: [̃, ]
+        shift: [̃, '&']
       KC_8:
-        base: ́
-        shift: ́
+        base: [́, ]
+        shift: [́, '*']
       KC_9:
-        base: ̣
-        shift: ̣
+        base: [̣, ]
+        shift: [̣, (]
       KC_NONUS_BACKSLASH:
-        base: \
-        shift: '|'
+        base: [\, <]
+        shift: ['|', '>']
   wo-SN:
     linux:
       KC_7:
-        base: è
+        base: [è, ñ]
       KC_9:
-        base: ç
+        base: [ç, ŋ]
       KC_BACKSLASH:
-        base: µ
-        shift: £
+        base: [µ, '*']
+        shift: [£, Ñ]
       KC_GRAVE:
-        base: ²
-        shift: '%'
+        base: [², ã]
+        shift: ['%', Ã]
       KC_LBRC:
-        base: ŋ
-        shift: Ŋ
+        base: [ŋ, ^]
+        shift: [Ŋ, ¨]
       KC_MINUS:
-        shift: °
+        shift: [°, É]
       KC_QUOTE:
-        base: ñ
-        shift: Ñ
+        base: [ñ, ù]
+        shift: [Ñ, À]
       KC_RBRC:
-        base: $
-        shift: £
+        base: [$, ó]
+        shift: [£, Ó]
       KC_SLASH:
-        shift: §
+        shift: [§, Ŋ]
   yi-IL:
     linux:
       KC_0:
-        shift: (
+        shift: [(, )]
       KC_9:
-        shift: )
+        shift: [), (]
       KC_A:
-        shift: A
+        shift: [A, null]
       KC_B:
-        shift: B
+        shift: [B, null]
       KC_C:
-        shift: C
+        shift: [C, null]
       KC_COMMA:
-        shift: '>'
+        shift: ['>', null]
       KC_D:
-        shift: D
+        shift: [D, null]
       KC_DOT:
-        shift: <
+        shift: [<, '>']
       KC_E:
-        shift: E
+        shift: [E, null]
       KC_F:
-        shift: F
+        shift: [F, null]
       KC_G:
-        shift: G
+        shift: [G, ׳]
       KC_H:
-        shift: H
+        shift: [H, null]
       KC_I:
-        shift: I
+        shift: [I, null]
       KC_J:
-        shift: J
+        shift: [J, null]
       KC_K:
-        shift: K
+        shift: [K, null]
       KC_L:
-        shift: L
+        shift: [L, null]
       KC_LBRC:
-        base: ']'
-        shift: '}'
+        base: [']', '[']
+        shift: ['}', '{']
       KC_M:
-        shift: M
+        shift: [M, null]
       KC_N:
-        shift: N
+        shift: [N, null]
       KC_NONUS_BACKSLASH:
-        base: <
-        shift: '>'
+        base: [<, \]
+        shift: ['>', '|']
       KC_O:
-        shift: O
+        shift: [O, ּ]
       KC_P:
-        shift: P
+        shift: [P, null]
       KC_Q:
-        shift: Q
+        shift: [Q, null]
       KC_R:
-        shift: R
+        shift: [R, null]
       KC_RBRC:
-        base: '['
-        shift: '{'
+        base: ['[', ']']
+        shift: ['{', '}']
       KC_S:
-        shift: S
+        shift: [S, null]
       KC_T:
-        shift: T
+        shift: [T, null]
       KC_U:
-        shift: U
+        shift: [U, null]
       KC_V:
-        shift: V
+        shift: [V, null]
       KC_W:
-        shift: W
+        shift: [W, null]
       KC_X:
-        shift: X
+        shift: [X, null]
       KC_Y:
-        shift: Y
+        shift: [Y, null]
       KC_Z:
-        shift: Z
+        shift: [Z, null]
   yo-NG:
     windows:
       KC_NONUS_BACKSLASH:
-        base: \
-        shift: '|'
+        base: [\, <]
+        shift: ['|', '>']
   zg-MA:
     linux:
       KC_0:
-        shift: '0'
+        shift: ['0', )]
       KC_2:
-        shift: '2'
+        shift: ['2', '@']
       KC_7:
-        shift: '7'
+        shift: ['7', '&']
       KC_9:
-        shift: '9'
+        shift: ['9', (]
       KC_A:
-        shift: ⵇ
+        shift: [ⵇ, null]
       KC_B:
-        shift: ⴱ
+        shift: [ⴱ, null]
       KC_C:
-        shift: ⵛ
+        shift: [ⵛ, null]
       KC_F:
-        shift: ⴼ
+        shift: [ⴼ, null]
       KC_G:
-        shift: ⴳ
+        shift: [ⴳ, null]
       KC_H:
-        shift: ⵀ
+        shift: [ⵀ, null]
       KC_I:
-        shift: ⵉ
+        shift: [ⵉ, null]
       KC_J:
-        shift: ⵊ
+        shift: [ⵊ, null]
       KC_K:
-        shift: ⴽ
+        shift: [ⴽ, null]
       KC_L:
-        shift: ⵍ
+        shift: [ⵍ, null]
       KC_LBRC:
-        shift: ⵯ
+        shift: [ⵯ, null]
       KC_N:
-        shift: ⵏ
+        shift: [ⵏ, null]
       KC_O:
-        shift: ⵄ
+        shift: [ⵄ, null]
       KC_P:
-        shift: ⵃ
+        shift: [ⵃ, null]
       KC_Q:
-        shift: ⴰ
+        shift: [ⴰ, null]
       KC_QUOTE:
-        shift: '%'
+        shift: ['%', '"']
       KC_SEMICOLON:
-        shift: ⵎ
+        shift: [ⵎ, null]
       KC_U:
-        shift: ⵓ
+        shift: [ⵓ, null]
       KC_V:
-        shift: ⵖ
+        shift: [ⵖ, null]
       KC_X:
-        shift: ⵅ
+        shift: [ⵅ, null]
       KC_Y:
-        shift: ⵢ
+        shift: [ⵢ, null]
       KC_Z:
-        shift: ⵡ
+        shift: [ⵡ, null]
   zh-CN:
     windows:
       KC_NONUS_BACKSLASH:
-        base: \
-        shift: '|'
+        base: [\, <]
+        shift: ['|', '>']
 other_layout:
-  linux:
-  - ar-DZ
-  - bn-BD
-  - ck-US
-  - en-LK
-  - en-PK
-  - fr-CM
-  - ko-KR
-  - ms-MY
-  - ne-NP
-  - om-ET
-  - sw-TZ
-  - ta-IN
-  - ur-PK
-  - uz-UZ
-  - zh-TW
-  windows:
-  - bm-ML
-  - gu-IN
-  - hi-IN
-  - iu-CA
-  - jv-ID
-  - kn-IN
-  - ko-KR
-  - lv-LV
-  - ml-IN
-  - ne-NP
-  - or-IN
-  - pa-IN
-  - ta-IN
-  - te-IN
-  - uz-UZ
-  - zh-HK
-  - zh-TW
+  linux: [ar-DZ, as-IN, bn-BD, bn-IN, ck-US, en-LK, en-PK, gu-IN, hi-IN, kn-IN, ko-KR, ml-IN, mr-IN, ms-MY, my-MM, ne-NP,
+    om-ET, or-IN, pa-IN, sw-TZ, ta-IN, te-IN, ur-PK, uz-UZ, zh-TW]
+  windows: [as-IN, bm-ML, bn-BD, bn-IN, gu-IN, hi-IN, iu-CA, jv-ID, kn-IN, ko-KR, lv-LV, ml-IN, mr-IN, my-MM, ne-NP, or-IN,
+    pa-IN, ta-IN, te-IN, uz-UZ, zh-HK, zh-TW]

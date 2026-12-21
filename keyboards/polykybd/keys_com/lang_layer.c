@@ -9,6 +9,7 @@
 #include "base/update.h"
 #include "lib/drivers/disp_array.h"
 #include "user_lang.h"
+#include "quantum.h"   // is_keyboard_master
 
 // ── Region grouping ─────────────────────────────────────────�
 // Languages are grouped by continent like the PolyHost "Select language" menu
@@ -79,16 +80,76 @@ static const uint32_t *const REGION_LABELS[NUM_LANG_REGIONS] = {
     U"Oceania",
 };
 
-_Static_assert(LANG_SLOTS_PER_PAGE <= LANG_USER_KEY_OFFSET,
+_Static_assert(LANG_SLOTS_PER_PAGE <= LANG_USER_KEY_OFFSET2,
                "the region pages must not reach the user language keys");
-_Static_assert(LANG_USER_KEYS >= ULANG_SLOTS, "one user language key per slot");
+_Static_assert(NUM_LANG_REGIONS <= 8, "the region fits 3 bits of lang_pack_state()");
 
-static uint8_t s_region = 0;
-static uint8_t s_page   = 0;
+static uint8_t s_region    = 0;
+static uint8_t s_page      = 0;
+static uint8_t s_user_page = 0;   // with more user languages than user keys
+
+static uint16_t s_synced_user_mask = 0;   // the slave's copy of the master's mask
+
+uint16_t lang_user_mask(void) {
+    if (!is_keyboard_master()) return s_synced_user_mask;
+    uint16_t mask = 0;
+    for (uint8_t s = 0; s < ULANG_SLOTS; s++) {
+        const poly_lang_t lang = user_lang_number(s);
+        if (user_lang_filled(lang) && user_lang_base(lang) == LANG_NONE && user_lang_halves_agree(lang)) {
+            mask |= (uint16_t)(1u << s);
+        }
+    }
+    return mask;
+}
+
+void lang_apply_user_mask(uint16_t mask) {
+    if (mask != s_synced_user_mask) {
+        s_synced_user_mask = mask;
+        request_disp_refresh();
+    }
+}
+
+// The user languages the user keys show, in index order. Both halves list the same
+// ones (lang_user_mask), so a key shows the language it selects: the slave draws a
+// listed language from its own copy, which matched the master's at the last CHECK.
+static uint8_t user_langs(poly_lang_t out[ULANG_SLOTS]) {
+    const uint16_t mask = lang_user_mask();
+    uint8_t n = 0;
+    for (uint8_t s = 0; s < ULANG_SLOTS; s++) {
+        if (mask & (1u << s)) out[n++] = user_lang_number(s);
+    }
+    return n;
+}
+
+#define USER_KEYS_PER_PAGE (LANG_USER_KEYS - 1)   // the last key pages
+_Static_assert((ULANG_SLOTS + USER_KEYS_PER_PAGE - 1) / USER_KEYS_PER_PAGE <= 4, "the user page fits 2 bits");
+
+static uint8_t user_page_count(uint8_t n) {
+    return n <= LANG_USER_KEYS ? 1u : (uint8_t)((n + USER_KEYS_PER_PAGE - 1) / USER_KEYS_PER_PAGE);
+}
+
+int8_t lang_user_key(uint16_t keycode) {
+    for (uint8_t k = 0; k < LANG_USER_KEYS; k++) {
+        if (keycode == LUSER(k)) return (int8_t)k;
+    }
+    return -1;
+}
+
+bool lang_user_key_is_more(uint16_t keycode) {
+    poly_lang_t langs[ULANG_SLOTS];
+    return lang_user_key(keycode) == LANG_USER_KEYS - 1 && user_langs(langs) > LANG_USER_KEYS;
+}
+
+void lang_user_page_next(void) {
+    poly_lang_t langs[ULANG_SLOTS];
+    s_user_page = (uint8_t)((s_user_page + 1u) % user_page_count(user_langs(langs)));
+    request_disp_refresh();
+}
 
 void lang_init(void) {
-    s_region = 0;
-    s_page   = 0;
+    s_region    = 0;
+    s_page      = 0;
+    s_user_page = 0;
 }
 
 uint8_t lang_active_region(void) { return s_region; }
@@ -124,16 +185,18 @@ void lang_page_prev(void) {
 }
 
 uint8_t lang_pack_state(void) {
-    return (uint8_t)(((s_region & 0x0F) << 4) | (s_page & 0x0F));
+    return (uint8_t)(((s_region & 0x07u) << 5) | ((s_page & 0x07u) << 2) | (s_user_page & 0x03u));
 }
 
 void lang_apply_sync(uint8_t packed) {
-    uint8_t region = (uint8_t)(packed >> 4);
-    uint8_t page   = (uint8_t)(packed & 0x0F);
+    uint8_t region    = (uint8_t)(packed >> 5);
+    uint8_t page      = (uint8_t)((packed >> 2) & 0x07u);
+    uint8_t user_page = (uint8_t)(packed & 0x03u);
     if (region >= NUM_LANG_REGIONS) region = 0;
-    if (region != s_region || page != s_page) {
-        s_region = region;
-        s_page   = page;
+    if (region != s_region || page != s_page || user_page != s_user_page) {
+        s_region    = region;
+        s_page      = page;
+        s_user_page = user_page;
         request_disp_refresh();
     }
 }
@@ -150,14 +213,19 @@ int16_t lang_index_for_keycode(uint16_t keycode) {
         if (lang == MRU_LANG_EMPTY || (user_lang_is_slot(lang) && !user_lang_filled(lang))) return -1;
         return (int16_t)lang;
     }
-    if (keycode >= LUSER(0) && keycode < LUSER(LANG_USER_KEYS)) {
-        // Key n is slot n when it holds a new language (not an override), else blank and
-        // inert. On the master only once the other half has the same copy, so both
-        // halves select the same language.
-        const poly_lang_t lang = (poly_lang_t)(USER_LANG_FIRST + (keycode - LUSER(0)));
-        return (lang < USER_LANG_END && user_lang_filled(lang) && user_lang_base(lang) == LANG_NONE &&
-                user_lang_halves_agree(lang))
-                   ? (int16_t)lang : -1;
+    const int8_t user_key = lang_user_key(keycode);
+    if (user_key >= 0) {
+        // Key n is the n-th slot with a new language (user_langs), else blank and inert.
+        // With more of them than keys, keys 0..4 show a page of five and the last key
+        // pages (lang_display_text).
+        poly_lang_t langs[ULANG_SLOTS];
+        const uint8_t n = user_langs(langs);
+        uint8_t idx = (uint8_t)user_key;
+        if (n > LANG_USER_KEYS) {
+            if (user_key == LANG_USER_KEYS - 1) return -1;
+            idx = (uint8_t)((s_user_page % user_page_count(n)) * USER_KEYS_PER_PAGE + (uint8_t)user_key);
+        }
+        return idx < n ? (int16_t)langs[idx] : -1;
     }
     if (keycode >= KC_LANG_SLOT_BASE && keycode < KC_LANG_SLOT_BASE + LANG_SLOTS_PER_PAGE) {
         uint8_t  slot  = (uint8_t)(keycode - KC_LANG_SLOT_BASE);
@@ -175,6 +243,11 @@ const uint32_t* lang_display_text(uint16_t keycode) {
     }
     if (keycode == KC_LANG_PAGE_NEXT) {
         return kdisp_page_key_legend(ICON_RIGHT[0], s_page, lang_region_page_count(s_region));
+    }
+    if (lang_user_key_is_more(keycode)) {
+        poly_lang_t langs[ULANG_SLOTS];
+        const uint8_t pages = user_page_count(user_langs(langs));
+        return kdisp_page_key_legend(ICON_RIGHT[0], (uint8_t)(s_user_page % pages), pages);
     }
     return NULL;
 }

@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 #define ENABLE_COMPILE_KEYCODE
 
-#define EECONFIG_USER_DATA_SIZE 183  // = sizeof(poly_eeconf_t), asserted in state.h
+#define EECONFIG_USER_DATA_SIZE 197  // = sizeof(poly_eeconf_t), asserted in state.h
 // ⚠️ The user datablock's VERSION is fixed at 159 and must never change: when it
 // differs QMK zeroes the whole block, and the stored keymap and macros are lost. An
 // appended byte reads 0 on a board that never wrote it, so 0 must be its default,

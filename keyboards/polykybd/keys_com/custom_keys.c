@@ -327,6 +327,10 @@ static bool lang_key(uint16_t keycode, bool act) {
         case KC_LANG_MRU_BASE ... KC_LANG_SLOT_BASE - 1:
         case KC_LANG_SLOT_BASE ... KC_LANG_END - 1: {
             if (!act) break;
+            if (lang_user_key_is_more(keycode)) {   // more user languages than keys: page
+                lang_user_page_next();
+                break;
+            }
             int16_t li = lang_index_for_keycode(keycode);
             if (li >= 0) {
                 poly_select_lang(local_state, (poly_lang_t)li, true);

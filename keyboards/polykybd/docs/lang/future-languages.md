@@ -245,7 +245,7 @@ new flags: AL MD TM SO RW).
 | Limit | Used | Max | Left |
 |---|---|---|---|
 | Language keycodes: `0xA000 + enum lang` (protocol v47) | 241 | 8192 (0xA000..0xBFFF, above `UM(0x1FFF)`) | more than the language numbers allow |
-| Language numbers: 16 bits, `NUM_LANG <= 8189`, user slots fixed at 8189..8191 (protocol v49) | 241 | 8189 | 7948; the language recents keep only languages below 252 |
+| Language numbers: 16 bits, `NUM_LANG <= 8176`, 16 user languages fixed at 8176..8191 (protocol v51) | 241 | 8176 | 7935 |
 | Fonts: resident + pack, `FONTPACK_MAX_FONTS` | 24 + 195 | 255 | 36 (`dev/tools/tests/fontpack_capacity_test.py`) |
 | Firmware image (split72, text + data) | 702 KB | 2 MB partition | about 1.3 MB; one Latin column costs about 1 KB, one Indic column about 1.5 KB |
 | Flags font: the glyph bitmap offset is 32 bits (pack ABI 4) | last flag starts at 61,446 B | 4 GB | no limit of its own |

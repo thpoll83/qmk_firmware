@@ -152,17 +152,19 @@ void save_user_mru_if_dirty(void) {
     uint8_t packed[MRU_EMOJI_PACKED];
     mru_emoji_pack(packed);
     eeconfig_update_user_datablock(packed, offsetof(poly_eeconf_t, mru_emoji), MRU_EMOJI_PACKED);
-    uint8_t lang_packed[MRU_CAP];
-    mru_lang_pack(lang_packed);
-    eeconfig_update_user_datablock(lang_packed, offsetof(poly_eeconf_t, mru_lang),
-                                   MRU_CAP * sizeof(uint8_t));
+    uint8_t lang_lo[MRU_CAP];
+    uint8_t lang_hi[1u + MRU_CAP];          // tail6_fmt, then mru_lang_hi
+    mru_lang_pack(lang_lo, &lang_hi[1]);
+    lang_hi[0] = TAIL6_FMT_OK;
+    eeconfig_update_user_datablock(lang_lo, offsetof(poly_eeconf_t, mru_lang), MRU_CAP);
+    eeconfig_update_user_datablock(lang_hi, offsetof(poly_eeconf_t, tail6_fmt), sizeof(lang_hi));
     mru_clear_dirty();
 }
 
 void load_user_mru(void) {
     poly_eeconf_t ee;
     eeconfig_read_user_datablock(&ee, 0, sizeof(ee));
-    mru_load(ee.mru_emoji, ee.mru_lang);
+    mru_load(ee.mru_emoji, ee.mru_lang, ee.tail6_fmt == TAIL6_FMT_OK ? ee.mru_lang_hi : NULL);
 }
 
 // The active language stored in `ee`: the 16-bit number since v49 (TAIL4_FMT_LANG16),

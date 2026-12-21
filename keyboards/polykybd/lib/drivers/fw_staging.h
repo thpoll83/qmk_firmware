@@ -50,12 +50,15 @@
 // so the newest valid copy is never the one erased.
 #define FW_COMBO_STORE_BYTES   8192UL
 #define FW_COMBO_STORE_OFFSET  (FW_HAND_STAMP_OFFSET - FW_COMBO_STORE_BYTES)
-// Below the combo store: the user language slots (cmd 51, keys_com/user_lang.c), one
-// sector each. Valid only after COMMIT writes the magic.
-#define FW_USER_LANG_SLOTS     3UL
+// Below the combo store: the user languages (cmd 51, keys_com/user_lang.c), one sector
+// each, index i at FW_USER_LANG_OFFSET + i * 4096. Valid only after COMMIT writes the
+// magic. 16 since v51: the three sectors before v51 are indices 13..15.
+#define FW_USER_LANG_SLOTS     16UL
 #define FW_USER_LANG_BYTES     (FW_USER_LANG_SLOTS * 4096UL)
 #define FW_USER_LANG_OFFSET    (FW_COMBO_STORE_OFFSET - FW_USER_LANG_BYTES)
-#define FW_UP_MAX_SIZE         0x1F0000UL      // staging minus the header and the sectors above; mirrored by PolyKybdHost hid_fw_up.py
+// Staging minus the header and the sectors above (1,932 KB since v51; 1,984 KB before);
+// mirrored by PolyKybdHost hid_fw_up.py.
+#define FW_UP_MAX_SIZE         0x1E3000UL
 #define FW_STAGING_MAGIC       0xD1F1A51BUL
 
 // Per HID chunk: 2 framing + 4 offset + 56 data + 2 spare = 64 bytes.

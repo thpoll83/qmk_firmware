@@ -36,8 +36,8 @@ void lang_select_region(uint8_t region);
 void lang_page_next(void);
 void lang_page_prev(void);
 
-// Region + page packed into one byte for split sync (poly_sync_t.lang_page):
-// high nibble = region, low nibble = page.
+// Region, page and user-key page packed into one byte for split sync
+// (poly_sync_t.lang_page): bits 5..7 region, bits 2..4 page, bits 0..1 user-key page.
 uint8_t lang_pack_state(void);
 void    lang_apply_sync(uint8_t packed);
 
@@ -56,4 +56,16 @@ const uint32_t* lang_display_text(uint16_t keycode);
 // Draws the active region tab's 3-px frame (mirror of emj_draw_tab_indicator),
 // or the inactive tab's bottom bar. Call after the label but before send_buffer.
 void lang_draw_tab_indicator(uint16_t keycode);
+
+// The user languages the user keys list (bit i = index i): on the master the filled
+// ones with a new language whose copy on the other half matches; on the slave the
+// mask the master sent (lang_apply_user_mask), so both halves list the same ones.
+uint16_t lang_user_mask(void);
+void     lang_apply_user_mask(uint16_t mask);
+
+// The user language key index of a keycode (0 .. LANG_USER_KEYS-1), or -1.
+int8_t lang_user_key(uint16_t keycode);
+// The last user key pages when more slots hold a new language than there are keys.
+bool lang_user_key_is_more(uint16_t keycode);
+void lang_user_page_next(void);
 void lang_draw_tab_bottom(uint16_t keycode);

@@ -134,8 +134,6 @@ class CodepointRuleTest(unittest.TestCase):
         self.assertFalse(sp.redundant_from_codepoints([0xE4], None))
 
 
-if __name__ == '__main__':
-    unittest.main()
 
 
 class DeadKeyGlyphTest(unittest.TestCase):
@@ -158,3 +156,7 @@ class DeadKeyGlyphTest(unittest.TestCase):
                    re.findall(r'\("(DK_\w+)", "\\u([0-9A-Fa-f]{4})"', src)}
         self.assertEqual(len(accents), 13)
         self.assertEqual(sp.DK_SPACING, accents)
+
+
+if __name__ == '__main__':
+    unittest.main()

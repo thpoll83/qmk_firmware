@@ -2,15 +2,12 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 //
 // User language slots (HID cmd 51, protocol v41): three keycap languages the host
-// defines at run time. Slot s is language number USER_LANG_FIRST + s, selected like any
-// built-in language. A slot either has a new language code (it is added to the
-// language list) or overrides the built-in language with the same code (it replaces
-// that language while it is filled). The stored format is base/user_lang_store.h;
-// the flash, the lookup and the copy to the other half are user_lang.c.
-//
-// Compiled into every build except the DOOM monolith (rules.mk, as the combos):
-// without POLY_USER_LANG the inline stubs below report every slot as empty, so the
-// callers need no #ifdef.
+// defines at run time. Slot s is language number ULANG_FIRST_LANG + s (8189..8191 since v49),
+// selected like a built-in. A slot either adds a new language code or overrides the
+// built-in with the same code while it is filled. Format: base/user_lang_store.h;
+// flash, lookup and copy to the other half: user_lang.c.
+// Not in the DOOM monolith (rules.mk): without POLY_USER_LANG the inline stubs below
+// report every slot empty, so callers need no #ifdef.
 
 #pragma once
 

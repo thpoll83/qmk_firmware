@@ -5,30 +5,17 @@
 // the tap-dance decision are in base/combo_store.h; this file holds the flash
 // sectors, the RAM tables QMK's engines read, and the copy to the other half.
 //
-// Compiled into every build except the DOOM monolith (POLYKYBD_DOOM without the
-// pack flavour, rules.mk): the monolith is a developer build with ~3.3 KB of RAM
-// left, and the release workflow still has to link it.
+// Compiled into every build except the DOOM monolith (~3.3 KB RAM left).
 //
-// RAM: QMK's combo and tap-dance engines read their tables through the weak hooks
-// combo_count()/combo_get() and tap_dance_count()/tap_dance_get(), and both keep
-// state inside the entries, so each entry is a full QMK struct in RAM. Measured on
-// split72 against the same build without it: 1.26 KB for 16 + 16 entries with both
-// engines (engines ~216 B, the stored records 336 B, combo_t + key lists 352 B,
-// tap_dance_action_t 320 B, per-dance state 64 B). The shipped pack flavour had
-// 8132 B free before and 6876 B after (local gcc; CI's shows ~450 B less).
-//
-// ⚠️ If RAM gets tight, about 800 B of this can go, at the cost of more code paths:
-//   - read the records from the memory-mapped flash sector (XIP) instead of the
-//     s_store copy (-336 B); a set then has to write the sector every time, or
-//     keep only the slots being edited in RAM until the commit;
-//   - point combo_t.keys into that sector instead of s_combo_keys (-160 B); a
-//     4-key combo then needs a 0 after its keys, i.e. a format with a terminator;
-//   - share ONE tap_dance_action_t across all dances and pick the record by index
-//     in the callbacks (-300 B). This relies on QMK never holding two action
-//     pointers at once, which is not a documented contract -- check
-//     process_tap_dance.c after every upstream merge if this is done.
-// The sector is only rewritten from the main loop, the same loop the combo and
-// tap-dance engines run in, so pointers into XIP never see a half-written sector.
+// RAM: QMK's combo and tap-dance engines keep state inside their table entries
+// (combo_get()/tap_dance_get()), so each entry is a full QMK struct in RAM: 1.26 KB
+// for 16 + 16 entries on split72.
+// If RAM gets tight, ~800 B can go: read the records from XIP instead of s_store
+// (-336 B), point combo_t.keys into the sector (-160 B, needs a terminated format), or
+// share one tap_dance_action_t (-300 B; relies on undocumented QMK behaviour, check
+// process_tap_dance.c after each upstream merge).
+// The sector is rewritten only from the main loop, where the engines run, so pointers
+// into XIP never see a half-written sector.
 
 #include "poly_combos.h"
 
@@ -226,14 +213,11 @@ static bool store_valid(const poly_combo_store_t *st) {
     return true;
 }
 
-// Two sectors of eight 512 B slots each, one image of the store per slot. A commit
-// appends to the next erased slot of the sector that holds the newest image, so it
-// only programs. When that sector is full, the commit erases the OTHER sector and
-// writes its slot 0. The newest valid image is therefore never in the sector being
-// erased or programmed, and power lost at any point of a commit leaves the previous
-// records in force. Boot loads the valid image with the highest `seq`. An erase
-// happens once every STORE_SLOTS_PER_SECTOR commits, so each sector is erased once
-// every 16 commits.
+// Two sectors of eight 512 B slots, one store image per slot. A commit programs the
+// next erased slot of the sector with the newest image; when that sector is full it
+// erases the other sector and writes its slot 0. The newest valid image is never in
+// the sector being written, so a power loss keeps the previous records. Boot loads the
+// valid image with the highest `seq`. Each sector is erased once every 16 commits.
 #define STORE_SECTORS          POLY_COMBO_STORE_SECTORS
 #define STORE_SLOT_BYTES       512u
 #define STORE_SLOTS_PER_SECTOR POLY_COMBO_STORE_SLOTS
@@ -294,11 +278,9 @@ static bool slot_erased(uint32_t sector, uint32_t slot) {
 }
 
 // Picks the slot for the next image (poly_combo_pick_slot(), base/combo_store.h) and
-// programs it. A slot counts as clean only when all of it is erased: a write cut off
-// by power loss can leave its first word erased and other bytes programmed, and NOR
-// flash cannot program those back.
-// `tried` marks the slots this commit has already programmed: a write that did not
-// take can leave a slot fully erased, and it must not be picked again.
+// programs it. A slot is clean only when fully erased (a cut write can leave its first
+// word erased). `tried` marks slots this commit already programmed, so a write that
+// did not take is not picked again.
 static void program_next_slot(uint32_t newest_sector, const bool tried[STORE_SECTORS][STORE_SLOTS_PER_SECTOR],
                               uint32_t *out_sector, uint32_t *out_slot) {
     bool clean[STORE_SECTORS][STORE_SLOTS_PER_SECTOR];
@@ -379,12 +361,10 @@ static bool    s_migrate_pending;
 static uint8_t s_migrate_tries;
 #define MIGRATE_WRITE_TRIES 3u
 
-// Protocol 47 moved the language keycodes to KCL_ENUS + n. A combo stored by older
-// firmware can name an old one as a trigger or as its result: rewrite those in RAM and
-// write the store back from the main loop (poly_combos_drain_pending). Only a store
-// without POLY_COMBO_STORE_FLAG_LANG_A000 (written by older firmware) is moved; every
-// write sets the flag, so a later keycode in the freed ranges is never rewritten. Each
-// half rewrites its own copy by the same rule, so their record CRCs still agree.
+// Protocol 47 moved the language keycodes to KCL_ENUS + n. Combos from a store without
+// POLY_COMBO_STORE_FLAG_LANG_A000 are rewritten in RAM and written back from the main
+// loop (poly_combos_drain_pending); every write sets the flag. Each half applies the
+// same rule, so their record CRCs agree.
 static bool migrate_old_lang_keycodes(void) {
     bool changed = false;
     for (uint8_t i = 0; i < POLY_COMBO_SLOTS; i++) {
@@ -501,11 +481,9 @@ uint8_t poly_combos_commit(void) {
 }
 
 // ---- The master's periodic check ----------------------------------------------------
-//
-// The other half can miss a commit: a link that drops during the copy, a restart
-// between the ACK and its flash write, a half swapped in from another keyboard. Every
-// COMBO_CHECK_PERIOD_MS, and 3 s after boot, the master asks; a mismatch makes it send
-// every record and the commit again. One 9-byte message per minute while they match.
+// The other half can miss a commit (link drop, restart, swapped half). Every
+// COMBO_CHECK_PERIOD_MS, and 3 s after boot, the master asks; a mismatch resends every
+// record and the commit.
 #define COMBO_CHECK_FIRST_MS  3000u
 #define COMBO_CHECK_PERIOD_MS 60000u
 #define COMBO_CHECK_RETRY_MS  2000u
@@ -532,16 +510,12 @@ static void master_check(void) {
 }
 
 // ---- The slave side ---------------------------------------------------------------
-//
-// ⚠️ The split handler runs on the slave's split-protocol thread, concurrently with
-// its main loop. It validates each record and writes it into s_store (the slave
-// never reads s_store while it is the slave: it processes no keys), and only flags
-// the commit; the flash write happens in housekeeping (poly_combos_drain_pending()).
-// There is no second copy of the store for the incoming records, to save its 336 B.
-// A link that drops before the commit leaves this half's RAM records new and its
-// flash old; the flash is what the next boot loads.
-
-// Declared above poly_combos_init(); false until a commit or the boot migration.
+// ⚠️ The split handler runs on the slave's split-protocol thread, concurrently with its
+// main loop. It validates each record into s_store (unused on the slave otherwise) and
+// only flags the commit; the flash write is in housekeeping
+// (poly_combos_drain_pending()). A link drop before the commit leaves RAM new and
+// flash old; the next boot loads flash.
+// s_commit_pending: false until a commit or the boot migration.
 
 // Refused (false) while the previous commit's flash write is still pending: the
 // write takes s_store as it is then, and a record of the next transfer must not get

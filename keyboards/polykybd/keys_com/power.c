@@ -4,7 +4,6 @@
 // Suspend, wake and shutdown: the boot splash's first step, the keycap contrast
 // (set_displays()), the wake paths (key press, host "stop idle", USB resume), the USB
 // suspend hook with its core1 hold and EEPROM flush, and the flush before every reset.
-// Moved out of keys_com/poly_keymap.c; the calls and their order are unchanged.
 
 #include QMK_KEYBOARD_H
 
@@ -29,26 +28,18 @@
 
 #include "hardware/structs/usb.h"            // usb_hw: SOF_RD, INTE (the stuck-suspend watch)
 
-// Progressive boot splash — an always-on boot-progress indicator (no compile
-// flag). The splash fills in ONE glyph at a time as boot advances, so a boot that
-// HANGS freezes the reveal at the exact glyph where it stalled — count the lit
-// letters to read how far boot got. A healthy boot fills to the full "POLY KYBD" /
-// "SPLIT 72" in well under a second and then hands the keycaps to the real key
-// legends.
-//
-// splash_progress() and its SPLASH_DONE constant moved to boot_diag.c/.h.
-// Displays the FIRST boot-splash glyph. Kept as the external symbol / pre-init
-// call site; later reveal steps are driven from keyboard_post_init_user().
+// Progressive boot splash (always on): one glyph per boot step, so a hung boot shows
+// how far it got. splash_progress() and SPLASH_DONE are in boot_diag.c/.h.
+// Displays the first glyph; later steps come from keyboard_post_init_user().
 void show_splash_screen(void) {
     splash_progress(1);
 }
 
 // Configures all displays with contrast level; shows idle pulsating animation if enabled.
 void set_displays(uint8_t contrast, bool idle) {
-    // The tutorial runs every keycap at the one first-run level (POLY_INTRO_CONTRAST),
-    // whatever brightness is set or pushed meanwhile; OFF (suspend) still turns them off.
-    // The finish edge calls this again once the tutorial is no longer active, which is
-    // what hands the user's own level back.
+    // The tutorial keeps every keycap at POLY_INTRO_CONTRAST whatever brightness is set;
+    // OFF (suspend) still turns them off. The finish edge calls this again to restore
+    // the user's level.
     if (!idle && contrast != DISP_OFF && tutorial_active()) {
         contrast = (uint8_t)(POLY_INTRO_CONTRAST + 1u);   // this function stores level+1
     }
@@ -73,11 +64,9 @@ void poly_set_awake_state(poly_sync_t* local_state) {
     restore_suspended_overlays(local_state);
 }
 
-// Wake the board out of idle (or out of a suspend that left the status display off)
-// without a keypress: the host's "stop idle" (HID cmd 15) and the demo's end of an idle
-// segment. ONE copy, because a wake that forgets one of these leaves a dark half: the
-// DOOM attract screensaver runs with DISP_IDLE clear, so only the explicit stop reaches
-// it; the pulsing contrast must be put back or the woken legends stay dark.
+// Wake from idle (or from a suspend that left the status display off) without a
+// keypress: host "stop idle" (HID cmd 15) and the demo's end of an idle segment. One
+// copy: DOOM attract runs with DISP_IDLE clear, and the pulsed contrast must be restored.
 void poly_wake_from_idle(void) {
     poly_sync_t* local_state = access_local_state();
     doom_screensaver_stop();
@@ -112,13 +101,8 @@ bool display_wakeup(keyrecord_t* record) {
         uprint("Wake by keypress\n");
         poly_set_awake_state(local_state);
         update_performed();
-        // Wake-from-idle is the single worst render stall (measured ~107 ms in one
-        // pass — the user is pressing a key to wake it, so it is also the most likely
-        // to swallow a keystroke). Split it across two housekeeping passes via the
-        // existing two-pass path (rows 0-2, matrix scan, rows 3-4) instead of the
-        // one-shot ALL_AT_ONCE request_disp_refresh(). A subsequent overlay burst
-        // (program-switch wake) may still re-request ALL_AT_ONCE, but coalescing then
-        // collapses that to one render; a plain wake keeps the two-pass split.
+        // Waking is the worst render stall (~107 ms in one pass, likely to swallow the
+        // waking keystroke), so use the two-pass path (rows 0-2, matrix scan, rows 3-4).
         set_disp_refresh(START_FIRST_HALF);
     }
 
@@ -126,13 +110,9 @@ bool display_wakeup(keyrecord_t* record) {
 }
 
 
-// Whether poly_suspend() switched the app overlays off. The suspend clears
-// DISPLAY_OVERLAYS so the dark panels draw nothing, but the overlay images,
-// usage bits and mapping stay in RAM; the wake turns the flag back on, so a
-// game that kept the focus during the turn-off (get_turn_off_deadline_ms()) gets its
-// overlays back without the host noticing anything. The host only re-sends
-// overlays on a focus change, and the keyboard tells it nothing on turn-off
-// or wake.
+// Whether poly_suspend() switched the app overlays off. Images, usage and mapping stay
+// in RAM, and the wake turns the flag back on, so an app that kept the focus gets its
+// overlays back; the host re-sends overlays only on a focus change.
 static bool overlays_off_by_suspend = false;
 
 // The host turned the overlays off (cmd 12) while the board slept: the wake
@@ -141,11 +121,10 @@ void poly_forget_suspended_overlays(void) {
     overlays_off_by_suspend = false;
 }
 
-// Turns the overlays back on that poly_suspend() turned off; true when it did.
-// Called from both wake paths (poly_set_awake_state(), suspend_wakeup_init_kb()).
-// It requests no refresh: the key wake splits its render across two passes on
-// purpose (display_wakeup()). The slave gets the flag through the periodic
-// diff sync (OVERLAY_SYNCED_STATE_FLAGS).
+// Turns the overlays poly_suspend() turned off back on; true when it did. Called from
+// both wake paths (poly_set_awake_state(), suspend_wakeup_init_kb()). Requests no
+// refresh (display_wakeup() splits it). The slave gets the flag through the diff sync
+// (OVERLAY_SYNCED_STATE_FLAGS).
 bool restore_suspended_overlays(poly_sync_t* local_state) {
     if (!overlays_off_by_suspend) {
         return false;
@@ -160,10 +139,8 @@ bool restore_suspended_overlays(poly_sync_t* local_state) {
 
 // Clears overlay display flags, disables overlays and status display, sets contrast to OFF.
 void poly_suspend(void) {
-    // A host-initiated sleep can land while the doom attract screensaver runs —
-    // tear it down first (engine stopped, pool handed back) so the demo doesn't
-    // keep blitting into panels this function is about to switch off. No-op for
-    // a real game session and on the slave.
+    // Stop the doom attract screensaver first, so it does not draw into panels being
+    // switched off. No-op for a real game and on the slave.
     doom_screensaver_stop();
     startup_anim_stop();   // tear down the looping Eden idle screensaver on suspend
     poly_sync_t* local_state = access_local_state();
@@ -176,25 +153,15 @@ void poly_suspend(void) {
     reset_idle_jitter();
 }
 
-// ── The stuck-suspend watch ────────────────────────────────────────────────────
-// QMK's suspend loop (protocol_pre_task) runs `while (USB_DRIVER.state ==
-// USB_SUSPENDED)`, and this hook feeds the watchdog on every pass. So if the driver
-// misses the host's resume or bus reset, the board waits in suspend for ever:
-// displays dark, no USB interface, keys ignored, no watchdog reset and no record.
-// Field, 2026-11-25: a PC shut down overnight behind a powered hub (VBUS stays up),
-// and at the next PC start the keyboard stayed dark until it was replugged.
-//
-// A host sends start-of-frame (SOF) packets once per ms while the bus is active,
-// and the SIE counts them in SOF_RD whether or not the interrupt runs. A frame
-// number that keeps advancing for SUSPEND_STUCK_MS while the driver still says
-// SUSPENDED means the host is awake and the driver missed it. Then record a HALT
-// (phase SUSPEND, arg = seconds spent suspended) and reboot: the board
-// re-enumerates by itself and the host reads the record. A real resume leaves
-// SUSPENDED within a few ms of the first SOF, and an asleep host sends no SOF.
-//
-// ⚠️ Reading SOF_RD clears a pending SOF interrupt. When the driver has the SOF
-// interrupt enabled (a sof_cb, or after a remote wakeup) its ISR wakes the driver
-// on the first SOF, so the watch does not read the register then.
+// ── The stuck-suspend watch ──────────────────────────────────────────
+// QMK's suspend loop waits while USB_DRIVER.state == USB_SUSPENDED and this hook feeds
+// the watchdog, so a missed resume or bus reset leaves the board dark for ever (seen
+// behind a powered hub). The host sends SOF once per ms while the bus is active, and
+// SOF_RD counts them without the interrupt. If the frame number advances for
+// SUSPEND_STUCK_MS while the driver still says SUSPENDED, record a HALT (phase
+// SUSPEND, arg = seconds suspended) and reboot.
+// ⚠️ Reading SOF_RD clears a pending SOF interrupt, so the watch does not read it while
+// the driver has the SOF interrupt enabled.
 #define SUSPEND_STUCK_MS   2000u   // agreed with the maintainer, 2026-11-25
 #define SUSPEND_GAP_MS      100u   // a longer gap between calls is a new suspend
 
@@ -269,56 +236,21 @@ void suspend_power_down_kb(void) {
     rgb_matrix_disable_noeeprom();
 #endif
     sync_and_refresh_displays();
-    // Flush all dirty user state to EEPROM on real power suspension — on each
-    // half independently. This is the single routine save point: settings, latin,
-    // default layer and the MRU recents are otherwise only held in RAM during a
-    // session. Every block is dirty-gated, and the write sits at the very end of
-    // the suspend sequence (after the final sync), so a flash consolidation can't
-    // corrupt a live split transaction.
-    //
-    // ⚠️ …but ONLY while USB is still supplying power. This hook fires ~3 ms after
-    // the bus goes idle, and a hub or cable being cut looks exactly like a host
-    // sleeping: the board then runs a few more ms on the regulator's output
-    // capacitance while this starts a flash write that takes tens of ms. The cost
-    // of losing that race is not one setting — QMK's wear-levelling recovery
-    // clears the WHOLE store on any inconsistency it cannot replay, so a torn
-    // write takes the brightness, the language, the Intl map, the dynamic keymap
-    // and (before the flash stamp) the handedness with it. That is the
-    // 2026-09-07 field report: hub interrupted mid-flush, and the half came back
-    // as `right master` with the RGB matrix on and the keymap reset.
-    //
-    // Nothing is lost by skipping: the dirty flags stay set, so the next suspend
-    // with power present, KC_STORE_EE, or the host's shutdown signal writes them.
-    // usb_vbus_state() is QMK's own accessor for USB_VBUS_PIN (GP24, set in each
-    // keymap's config.h), and this is not a new dependency on it: with that pin
-    // defined, chibios_config.h stops force-defining SPLIT_USB_DETECT, so the SAME
-    // read already decides which half is master. A GP24 this gate could not trust
-    // is a board whose split link never comes up, so it fails loudly long before
-    // it reaches here.
-    //
-    // What makes the reading useful in time is where the divider is tapped. The
-    // hardware runs USB1 -> [R8 5.6k taps here] -> D2 (1N5819WS) -> U1 (TLV62569
-    // buck), with R15 10k to ground: BEFORE the VSYS Schottky. So the node is
-    // pulled down within microseconds of the host cutting power, while the MCU
-    // runs on for milliseconds on the regulated side's capacitance. A tap after
-    // D2 would be held up by that same capacitance and could never report a loss
-    // this hook could act on.
-    // ⚠️ Gated on being the USB half as well, because on the other one the reading
-    // carries no information: a non-USB half has no VBUS of its own, so its GP24
-    // reads low always. It is powered over the split cable, so its rail really
-    // does die with the master's — it simply cannot see that coming from this pin.
-    // Without this clause the slave would silently stop flushing at suspend
-    // forever, which is a bigger behaviour change than the one being fixed.
+    // Flush dirty user state to EEPROM on suspend, on each half: the one routine save
+    // point. Every block is dirty-gated, and the write comes after the final sync.
+    // ⚠️ Only while USB still supplies power. A cut hub looks like a sleeping host, and
+    // a flash write torn by power loss makes QMK's wear levelling clear the whole store
+    // (settings, keymap). Skipping loses nothing: the dirty flags stay set for the
+    // next flush. usb_vbus_state() reads GP24; the divider is tapped before the VSYS
+    // Schottky (D2), so it drops within microseconds of a power cut.
+    // ⚠️ Only on the USB half: the other half has no VBUS of its own (GP24 always low),
+    // and without this clause it would never flush.
     if (!core1_suspend_flush_ready()) {
-        // core1 may still be running an Eden job from flash; a flash write now wedges
-        // it or the bus (multicore_exec.h). The master's hold comes within a few ms,
-        // or after 500 ms as a recorded stall; the slave's jobs finish within a few
-        // ms. A later tick of this suspend flushes.
+        // core1 may still run an Eden job from flash, and a flash write would wedge it
+        // (multicore_exec.h). A later tick of this suspend flushes.
     } else if (is_keyboard_master() && !usb_vbus_state()) {
-        // Seen on resume when a host cuts VBUS to sleep — there the flush was
-        // skipped for a rail that was never in danger, and the next one takes it.
-        // Unseen when the power really was going, because the console goes with
-        // it; that silence IS the feature working.
+        // Seen on resume when a host cuts VBUS to sleep; when power really goes, the
+        // console goes with it.
         uprintf("suspend: VBUS low — EEPROM flush deferred (a torn write clears the whole store)\n");
     } else {
         save_all_dirty();
@@ -327,28 +259,14 @@ void suspend_power_down_kb(void) {
     disable_idle_tracking();
 }
 
-// Called by QMK before every reset (QK_REBOOT, QK_BOOTLOADER, and the host-triggered
-// HID bootloader command, all via shutdown_quantum). Flush dirty user state to EEPROM
-// here too — without this, a reboot/bootloader jump that isn't preceded by a USB
-// suspend would discard any MRU/settings/layer changes still held in RAM.
+// Called by QMK before every reset (QK_REBOOT, QK_BOOTLOADER, the HID bootloader
+// command, via shutdown_quantum). Flush dirty state here too, for resets without a
+// suspend before them.
 bool shutdown_user(bool jump_to_bootloader) {
-    // ⚠️ Do NOT paint a "Restart" screen here, though shutdown_quantum makes this the
-    // one hook that catches every deliberate reset. It was tried (2026-09-16) and
-    // backed out, for two reasons that compound:
-    //
-    //  * it is not visible. mcu_reset() follows within microseconds and the board is
-    //    back in keyboard_pre_init_user()'s splash — which opens with
-    //    clear_all_displays() — inside a couple of hundred ms. The user reported
-    //    seeing nothing, which is what the timing predicts.
-    //  * the cost is a 72-panel SPI broadcast plus a blocking ~26 ms I2C flush added
-    //    to the reset path, and the reset path is the ONE place where a stall leaves
-    //    a dead board: the watchdog is deliberately not armed until the END of
-    //    post_init (crash_watchdog_start()), so nothing recovers a board that does
-    //    not make it back through boot.
-    //
-    // A restart genuinely worth announcing announces itself from a path that DWELLS —
-    // the slave's reboot_pending branch in housekeeping still does, because it holds
-    // the screen while it flushes handedness and EEPROM before mcu_reset().
+    // ⚠️ Do not paint a "Restart" screen here: mcu_reset() follows within microseconds,
+    // so it is not seen, and it adds SPI and ~26 ms of I2C to the reset path, where a
+    // stall leaves a dead board (the watchdog is armed only at the end of post_init).
+    // The slave's reboot_pending branch in housekeeping shows one, because it waits.
     save_all_dirty();
     // Disarm the watchdog before any deliberate reset / bootloader jump. Left
     // armed across a BOOTSEL entry it would reset the bootrom out from under a

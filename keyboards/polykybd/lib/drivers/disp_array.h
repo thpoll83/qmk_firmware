@@ -4,31 +4,24 @@
 #pragma once
 
 #include "fonts/gfxfont.h"
-// The pure lookup + measurement half (kdisp_gfx_glyph / kdisp_gfx_glyph_font /
-// kdisp_gfx_text_bbox_in) lives in font_lookup.h so it links on the host without
-// the SPI/display plumbing; re-exported here so consumers are unchanged (the same
-// pattern as split_sync.h re-exporting base/sync_ack.h).
+// Glyph lookup and measurement (kdisp_gfx_glyph, kdisp_gfx_text_bbox_in); separate
+// so it links on the host for tests.
 #include "base/font_lookup.h"
 
 #include <stdint.h>
 #include <stdbool.h>
 
-// The VISIBLE window of one keycap OLED, and where it sits in the scratch buffer.
+// The visible window of one keycap OLED, and its x in the scratch buffer.
 #define SCREEN_WIDTH 72
 #define SCREEN_HEIGHT 40
 #define BUFFER_X 28
 
-// The scratch buffer itself — 128x64 px (8 SSD1306 pages of 8 rows), deliberately
-// LARGER than the window, which occupies columns BUFFER_X..BUFFER_X+71 of pages
-// 0..4. kdisp_send_window() streams that window and nothing else, so ink written
-// into the surrounding slack is addressable, harmless and simply never shown.
-//
-// ⚠️ The slack is NOT symmetric: 28 px west, 28 px east, 24 px south and NOTHING
-// north, because row 0 is the first row of storage. That is why the idle styles'
-// off-window travel (legend_plan_idle_travel) may hang a legend off the bottom,
-// left and right edges but never off the top — a negative y is not a cheaper
-// clip, it is outside the array, and it also drops the glyph out of the two
-// in-buffer draw paths in disp_array.c onto the per-pixel clipped one.
+// The scratch buffer: 128x64 px (8 SSD1306 pages). The window is columns
+// BUFFER_X..BUFFER_X+71 of pages 0..4; kdisp_send_window() sends only that, so ink
+// in the slack is never shown.
+// ⚠️ The slack is not symmetric: 28 px west, 28 east, 24 south, none north. So
+// legend_plan_idle_travel may move a legend off any edge but the top: a negative y
+// is outside the array and takes the per-pixel clipped draw path.
 #define BUFFER_BYTE_VIS_WIDTH SCREEN_WIDTH
 #define BUFFER_BYTE_VIS_HEIGHT 5
 #define BUFFER_BYTE_WIDTH 128
@@ -41,120 +34,73 @@
 #define BUFFER_SLACK_W BUFFER_X
 #define BUFFER_SLACK_E (BUFFER_PIXEL_WIDTH - BUFFER_X - SCREEN_WIDTH)
 
-// Courtyard radius (Chebyshev) for the glyph-mask dilation behind a glyph.
-// `cy_radius` 0 disables the courtyard clear; KDISP_CY_DEFAULT is the standard
-// margin used behind overlay glyphs. The lang-layer flags use a smaller radius.
+// Courtyard radius (Chebyshev) cleared behind a glyph; `cy_radius` 0 disables it.
 #define KDISP_CY_DEFAULT 3
 
 int8_t kdisp_write_gfx_char(const GFXfont *const *fonts, uint8_t num_fonts, int8_t x, int8_t y, uint32_t c, int8_t cy_radius);
 
-// Sets a global pixel offset added to every subsequent gfx-char/text draw, used by
-// the idle "jitter" anti-burn-in relocation redraw. Pass 0,0 to disable.
+// Pixel offset added to every following gfx-char/text draw (idle jitter). 0,0 = off.
 void kdisp_set_draw_offset(int8_t ox, int8_t oy);
 
-// When true, subsequent gfx-char/text draws CLEAR their glyph pixels instead of
-// setting them (erase mode). Used to cut a legend out of the Eden idle comet field.
-// Remember to restore it to false after the draw.
+// Erase mode: following draws clear glyph pixels. Restore to false after the draw.
 void kdisp_set_gfx_erase(bool erase);
 
-// When set, the glyph plotter lights only every other buffer row — a scanline
-// half-brightness look used by the Eden idle screensaver's lit legend. Restore
-// with (false, 0) after the draw.
-//
-// The gate is on ABSOLUTE buffer y, so `phase` (0..1) picks WHICH panel rows the
-// stripes land on. An anti-burn-in caller must roll it: at a fixed phase the same
-// physical rows light forever, and the draw offset cannot spread that (it moves
-// the glyph past a stationary pattern, not the pattern). Pass 0 only where the
-// draw is transient — a boot splash — or where a stable pattern is the point.
+// Lights only every other buffer row (half brightness). Restore with (false, 0).
+// ⚠️ The gate is on absolute buffer y; `phase` (0..1) picks the rows. An
+// anti-burn-in caller must roll the phase: the draw offset does not move the rows.
 void kdisp_set_gfx_scanline(bool scanline, uint8_t phase);
 
-// Coarser 2-on/2-off scanline band (vs the 1-on/1-off of kdisp_set_gfx_scanline).
-// Reads as a cleaner intentional dim on large glyphs (the boot-splash logo), where
-// the fine scanline looks like flicker. `phase` is 0..3 here — four band
-// alignments rather than two. Restore with (false, 0) after the draw.
+// 2-on/2-off scanline, for large glyphs where 1-on/1-off flickers. `phase` 0..3.
+// Restore with (false, 0).
 void kdisp_set_gfx_scanline2(bool scanline, uint8_t phase);
 
-// kdisp_gfx_glyph / kdisp_gfx_glyph_font (glyph lookup, NULL when uncovered, gap
-// glyphs skipped) are declared in font_lookup.h, included above.
-
-// Composite a glyph downsampled 2x (2x2-OR) with its top-left at buffer coords
-// (x,y) — no baseline align, (x,y) is the literal top-left. OR-combining each 2x2
-// source block keeps thin strokes visible at half size (plain decimation drops
-// them). Used to overlay a small secondary icon inside another glyph (the
-// Win+Ctrl+Shift+B reload 🗘 drawn into the monitor's screen cavity).
+// Glyph halved (2x2 OR) with its top-left at (x,y); no baseline align.
 void kdisp_draw_glyph_half_at(const GFXfont *const *fonts, uint8_t num_fonts, int8_t x, int8_t y, uint32_t c);
 
-// Same 2x downsample, but sampling ONE pixel per 2x2 block (decimation) instead
-// of OR-ing all four. The two are complementary and neither is better in
-// general — pick per glyph:
-//   _half_at (OR)   thickens strokes, so a thin line survives; but it CLOSES thin
-//                   gaps, which turns a glyph whose meaning is in its negative
-//                   space into a blob (the Windows logo becomes a solid square,
-//                   the Ctrl helm's spokes fill in).
-//   _thin_at (this) keeps gaps, so structured icons stay readable; but a 1px
-//                   stroke on an odd row/column is dropped entirely (measured:
-//                   the alt symbol keeps 54% of its lit pixels, the worst of the
-//                   set, which is why the mod-tap badge draws Ctrl and the OS
-//                   logos through here and Alt through _half_at).
+// Halved by decimation (one pixel per 2x2). Pick per glyph: _half_at keeps thin
+// strokes but closes gaps (the Windows logo becomes a square); _thin_at keeps gaps
+// but drops a 1 px stroke on an odd row/column (Alt keeps 54%, so it uses _half_at).
 void kdisp_draw_glyph_thin_at(const GFXfont *const *fonts, uint8_t num_fonts, int8_t x, int8_t y, uint32_t c);
 
-// Rotate a glyph counter-clockwise by `step` * 15 degrees, halve it, and plot it at
-// the literal (x, y). Same contract as kdisp_draw_glyph_half_at (no baseline align,
-// no advance); `step` is 1..24. Exists because the font pack contains NO diagonal
-// arrow and no filled triangle at all — every arrowhead in it points along an axis —
-// so a pointer/cursor can only be had by turning one.
+// Rotates counter-clockwise by `step` (1..24) * 15 degrees, halves, plots at (x,y)
+// like _half_at. The font pack has no diagonal arrow.
 void kdisp_draw_glyph_rot_half_at(const GFXfont *const *fonts, uint8_t num_fonts, int8_t x, int8_t y, uint32_t ch, uint8_t step);
 
-// The mirror of the above: composite a glyph scaled 2x (nearest, each source
-// pixel becomes a 2x2 block) with its top-left at buffer coords (x,y) — again no
-// baseline align, (x,y) is the literal top-left. The keycap fonts top out at the
-// 27px _Base_ face, so this is the only way to fill a 72x40 panel with a single
-// character; used for the unsigned-firmware A/R confirmation prompt.
+// Glyph doubled (nearest) with its top-left at (x,y). For the A/R confirm prompt:
+// the largest face is 27 px.
 void kdisp_draw_glyph_double_at(const GFXfont *const *fonts, uint8_t num_fonts, int8_t x, int8_t y, uint32_t c);
 
 void kdisp_write_gfx_text(const GFXfont *const *fonts, uint8_t num_fonts, int8_t x, int8_t y, const uint32_t *text);
 
 void kdisp_write_gfx_text_cy(const GFXfont *const *fonts, uint8_t num_fonts, int8_t x, int8_t y, const uint32_t *text, int8_t cy_radius);
 
-// Measure the horizontal pixel bounding box of `text` (relative to the draw
-// origin x) without drawing — mirrors the cursor advance of kdisp_write_gfx_text.
-// *out_min / *out_max receive the leftmost / rightmost lit pixel offset, so a
-// caller can place adjacent text clear of it (e.g. a shift-preview next to a wide
-// base glyph).  Both are 0 for empty/blank text.
+// Leftmost / rightmost lit pixel of `text` relative to origin x, without drawing.
+// Both 0 for blank text.
 void kdisp_gfx_text_bounds(const GFXfont *const *fonts, uint8_t num_fonts, const uint32_t *text, int8_t *out_min, int8_t *out_max);
 
-// Full pixel bounding box of `text` relative to the draw origin (x from the origin
-// x, y from the baseline), mirroring every cursor rule — and the per-glyph vertical
-// shift — of kdisp_write_gfx_text_cy. Lets a caller clamp a draw offset so the
-// glyph stays fully on-screen (idle anti-burn-in jitter). All four are 0 for blank text.
-// A wrapper over font_lookup.h's kdisp_gfx_text_bbox_in binding the firmware's
-// resident HINT_MID face (the same s_mid_font the draw uses).
+// Pixel box of `text` relative to origin x and the baseline, as
+// kdisp_write_gfx_text_cy draws it. All 0 for blank text. Binds s_mid_font.
 void kdisp_gfx_text_bbox(const GFXfont *const *fonts, uint8_t num_fonts, const uint32_t *text,
                          int8_t *out_xmin, int8_t *out_xmax, int8_t *out_ymin, int8_t *out_ymax);
 
-// The ABSOLUTE-buffer sibling, binding the same mid face: the box this display list
-// would ink if drawn at (origin_x, origin_y). Resolves MOVE and measures the
-// composite ops, which the relative form cannot — see font_lookup.h.
+// Absolute-buffer box if drawn at (origin_x, origin_y). Resolves MOVE and the
+// composite ops, which the relative form cannot (font_lookup.h).
 void kdisp_gfx_text_bbox_abs(const GFXfont *const *fonts, uint8_t num_fonts, int8_t origin_x, int8_t origin_y,
                              const uint32_t *text,
                              int8_t *out_xmin, int8_t *out_xmax, int8_t *out_ymin, int8_t *out_ymax);
 
-// Vertical (rotated -90°, bottom-to-top) single-font text, centred in the visible
-// height with its baseline along x = col_x.  `selected` draws it as dark text on
-// a filled bar (else lit text on the dark background).  Used by the lang layer.
+// Text rotated -90° (bottom-to-top), centred vertically, baseline at x = col_x.
+// `selected`: dark text on a filled bar.
 void kdisp_write_gfx_vtext(const GFXfont *font, int8_t col_x, const uint32_t *text, bool selected);
 
 void kdisp_write_base_char(int8_t x, int8_t y, char c);
 
 void kdisp_draw_bitmap(int8_t x, int8_t y, const uint8_t pgm_bmp[], int8_t bmp_width, int8_t bmp_height);
-// Like kdisp_draw_bitmap, but draws only every other row and every other column of
-// the bitmap (25% of its pixels), counted from the bitmap's own origin. Used for a
-// dimmed overlay icon (cmd 33, v23); a 1-bit panel has no grey, so less ink is dim.
+// Every other row and column (25% of the pixels): a dimmed overlay icon (cmd 33).
 void kdisp_draw_bitmap_dimmed(int8_t x, int8_t y, const uint8_t pgm_bmp[], int8_t bmp_width, int8_t bmp_height);
 
-// Clear a dilated "courtyard" behind artwork about to be drawn. ⚠️ The two variants
-// differ ONLY in how they read the source bits — pick the one matching the draw call
-// you pair it with (a mismatch silently dilates a garbage mask; see disp_array.c):
+// Clears a dilated courtyard behind artwork. ⚠️ Match the variant to the draw call
+// (a mismatch dilates a garbage mask):
 //   _courtyard()          column-native page-format, pairs with kdisp_write_gfx_char
 //   _rowmajor_courtyard() row-major MSB-first,       pairs with kdisp_draw_bitmap
 void kdisp_clear_bitmap_courtyard(int8_t x, int8_t y, const uint8_t pgm_bmp[], int8_t bmp_width, int8_t bmp_height, int8_t radius);
@@ -166,16 +112,12 @@ void kdisp_send_buffer(void);
 
 void kdisp_send_window(void);
 
-// Dirty-window send: mark which panel the NEXT kdisp_send_window() draws, so it can
-// stream only the changed sub-rectangle (union of this panel's previously-sent box
-// and the new content). The awake per-keycap render loop calls this right after
-// selecting the keycap; the tracking is consumed by that one send. Idle / Eden /
-// DOOM sends don't call it and so stream the whole window.
+// Marks the panel of the next kdisp_send_window(), which then sends only the union
+// of the previous and the new box. Untracked sends (idle, Eden, DOOM) send it whole.
 void kdisp_track_panel(uint8_t idx);
 
-// Force every panel's remembered window to "full" so the next tracked send to each
-// erases the whole visible window. Call on boot and on any mode->awake transition
-// (idle / Eden / DOOM exit), where an untracked path drew the panels.
+// Next tracked send to each panel is full. Call at boot and when returning from an
+// untracked mode (idle, Eden, DOOM).
 void kdisp_invalidate_all_windows(void);
 
 void kdisp_invert(bool invert);
@@ -201,46 +143,32 @@ uint8_t* get_scratch_buffer(void);
 int16_t get_scratch_buffer_size(void);
 
 void kdisp_fill_rect(int8_t x_start, int8_t y_start, int8_t width, int8_t height);
-// The same rectangle, cleared to black (buffer coordinates, like kdisp_fill_rect).
 void kdisp_clear_rect(int8_t x_start, int8_t y_start, int8_t width, int8_t height);
-// Shrink the keycap window's contents to half size about its centre (2x2 OR).
+// Halves the window's contents about its centre (2x2 OR).
 void kdisp_zoom_half_window(void);
 // True when the keycap window of the scratch buffer has no pixel set.
 bool kdisp_window_is_blank(void);
 
 void kdisp_draw_round_rect(int8_t x, int8_t y, int8_t width, int8_t height, int8_t r);
-// The lock-badge shape: solid when `border` is 0, otherwise a ring that thick.
-// Both states come from one scanline fill, so they share a silhouette exactly.
+// Lock badge: solid when `border` is 0, else a ring that thick (same silhouette).
 void kdisp_draw_badge_rect(int8_t x, int8_t y, int8_t width, int8_t height, int8_t r, int8_t border);
 
-// Corner radius of a lock-indicator badge (HINT_BADGE, \x13). Measured, not chosen:
-// the baked ICON_CAPSLOCK_* / ICON_NUMLOCK_* glyphs inset their corners 2,1,0 px,
-// which is exactly a radius-2 arc — so a drawn badge at this radius is
-// indistinguishable from them. HINT_FRAME (\x12) keeps its own rounder radius for
-// the run-dialog hint.
+// Lock badge (HINT_BADGE, \x13): matches the ICON_CAPSLOCK_* / ICON_NUMLOCK_* glyphs
+// (corner insets 2,1,0 px).
 #define KDISP_BADGE_RADIUS 2
-#define KDISP_BADGE_BORDER 2   // the released badge's stroke, matching those glyphs
+#define KDISP_BADGE_BORDER 2
 
-// Shared tab chrome for the emoji and language selection layers: the selected-tab
-// frame (3px north/east/west border, open at the bottom, with chamfered top
-// corners) and the non-selected-tab bottom underline. Drawn page-wise straight
-// into the keycap buffer (see disp_array.c). The keycode-range gating stays in
-// each layer (the ranges differ); only the drawing is shared here.
+// Tab chrome for the emoji and language layers: the selected-tab frame (3 px N/E/W,
+// open at the bottom, chamfered top corners) and the underline of the others.
 void kdisp_draw_tab_frame(void);
 void kdisp_draw_tab_underline(void);
 
-// Legend for a picker's page key: the arrow glyph, then "page/pages" (1-based) in
-// the HINT_MID face, e.g. "▶ 3/9". Measured for every label up to 19 pages (split42's
-// Latin tab): the widest is "14/14", which keeps 2 px clear of both keycap edges. Returns "" when pages <= 1,
-// so a one-page tab shows no page control. The pointer is valid until the next call.
+// Page-key legend: arrow, then "page/pages" (1-based) in HINT_MID, e.g. "▶ 3/9".
+// Fits up to 19 pages with 2 px clear. "" when pages <= 1. Valid until the next call.
 const uint32_t *kdisp_page_key_legend(uint32_t arrow, uint8_t page, uint8_t pages);
 
-// Saturating narrow to int8_t. Buffer coordinates, the jitter offset and the
-// per-layout legend offsets are all int8_t, and their sum can leave the range —
-// where a silent wrap draws the art at a WRONG place instead of letting the panel
-// clamp pin it at the edge. Shared rather than duplicated because poly_keymap.c's
-// AltGr-held placement adds two of those offsets together (ps-AF's letter H offset
-// is already 65, leaving +34 before 28+H+held wraps).
+// Saturating narrow to int8_t: a sum of int8_t offsets can wrap and draw the art
+// at a wrong place instead of clamped at the edge.
 static inline int8_t kdisp_sat8(int16_t v) {
     return (int8_t)((v < -128) ? -128 : ((v > 127) ? 127 : v));
 }

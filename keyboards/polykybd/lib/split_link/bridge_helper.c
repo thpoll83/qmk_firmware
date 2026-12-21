@@ -9,9 +9,9 @@
 #include "split_sync.h"
 #include "config.h"
 #include "dev/profiling/loop_profile.h"
-#include "lib/drivers/crash_record.h"   // crash_phase_enter()/leave() around the blocking bridge
+#include "lib/drivers/crash_record.h"   // crash_phase_enter()/leave()
 #ifdef POLYKYBD_LOOP_PROFILE
-#    include "hardware/structs/timer.h"   // timer_hw->timerawl — raw 1 MHz us counter
+#    include "hardware/structs/timer.h"   // timer_hw->timerawl (1 MHz)
 #endif
 
 #include <print.h>
@@ -21,29 +21,18 @@
 
 static enum com_state com = NOT_INITIALIZED;
 
-// ── Split-link quality counters (master side) ───────────────────────────────
-// Each transaction_rpc_exec() call is one frame on the split UART link. The
-// QMK vendor transport carries the payload with no integrity check of its own
-// (only a 1-byte handshake token + a 20 ms timeout), so the per-transaction
-// CRC32 in split_sync.c is the only thing that detects a bit flipped in flight.
-// Counting the outcomes here lets us measure the link's real error behaviour
-// (the bit-error rate `p`) and quantitatively compare cable / baud / drive
-// changes instead of guessing. Cumulative since boot; a compact summary is
-// emitted from send_to_bridge() every LINK_STATS_LOG_EVERY frames — count-based,
-// so the cadence follows real traffic (dense during overlay bursts, sparse when
-// idle, silent with no traffic) without needing a timer. Touched only on core0
-// (the master's main loop) — no ISR access, so plain (non-volatile) is fine.
+// Split-link counters (master, core0 only, since boot). The QMK transport has no
+// payload check, so the per-transaction CRC32 (split_sync.c) is the only detection
+// of a flipped bit. A summary line is printed every LINK_STATS_LOG_EVERY frames.
 #ifndef LINK_STATS_LOG_EVERY
-#    define LINK_STATS_LOG_EVERY 200   // emit one health line per N frames sent
+#    define LINK_STATS_LOG_EVERY 200
 #endif
-static uint32_t ls_attempts       = 0;  // frames sent (transaction_rpc_exec calls)
-static uint32_t ls_crc_err        = 0;  // reply was SYNC_CRC32_ERR → payload corrupted in flight
-static uint32_t ls_nack           = 0;  // reply was a valid non-ACK (BUSY / REFUSED) → NOT a link fault
-static uint32_t ls_transport_fail = 0;  // transport returned false (timeout / handshake / no reply)
-static uint32_t ls_call_giveup    = 0;  // calls that exhausted every retry on a LINK fault
-                                        // (not counted when the slave answered BUSY/REFUSED —
-                                        //  see the note where it is incremented)
-static uint32_t ls_last_log       = 0;  // ls_attempts at the last emitted summary
+static uint32_t ls_attempts       = 0;  // transaction_rpc_exec calls
+static uint32_t ls_crc_err        = 0;  // SYNC_CRC32_ERR: corrupted in flight
+static uint32_t ls_nack           = 0;  // valid non-ACK (BUSY / REFUSED): not a link fault
+static uint32_t ls_transport_fail = 0;  // timeout / handshake / no reply
+static uint32_t ls_call_giveup    = 0;  // calls that ended on a link fault
+static uint32_t ls_last_log       = 0;  // ls_attempts at the last summary
 
 void poly_get_link_stats(poly_link_stats_t* out) {
     if (!out) return;
@@ -55,8 +44,7 @@ void poly_get_link_stats(poly_link_stats_t* out) {
 }
 
 uint32_t poly_link_err_permille(void) {
-    // Same expression as the periodic console summary above — kept here rather than
-    // duplicated at the caller so the panel and the log can never diverge.
+    // Same expression as the console summary in send_to_bridge_impl().
     const uint32_t errs = ls_crc_err + ls_transport_fail;
     return ls_attempts ? (uint32_t)(((uint64_t)errs * 1000U) / ls_attempts) : 0U;
 }
@@ -90,8 +78,8 @@ const char* tid_to_str(int8_t tid) {
 
 static uint8_t send_to_bridge_impl(int8_t tid, void* buffer_with4crc_bytes, const uint8_t num_bytes, const uint8_t max_retries);
 
-// Tags the crash-record phase breadcrumb around the blocking bridge: a watchdog
-// timeout inside a split transaction then names the transaction it was in.
+// Crash-record phase around the blocking bridge, so a watchdog reset names the
+// transaction.
 uint8_t send_to_bridge(int8_t tid, void* buffer_with4crc_bytes, const uint8_t num_bytes, const uint8_t max_retries) {
     uint32_t tag = crash_phase_enter(CRASH_PHASE_BRIDGE, (uint16_t)(uint8_t)tid);
     uint8_t  ack = send_to_bridge_impl(tid, buffer_with4crc_bytes, num_bytes, max_retries);
@@ -103,20 +91,10 @@ static uint8_t send_to_bridge_impl(int8_t tid, void* buffer_with4crc_bytes, cons
     poly_sync_reply_t reply;
     uint8_t retry = 0;
 
-    // Periodic split-link health line, once per LINK_STATS_LOG_EVERY frames sent.
-    // Count-based (no timer): the cadence tracks real traffic. Checked once per
-    // call on fully-settled cumulative counts, so it covers every exit path.
-    // Emitted unconditionally (uprintf, not debug_enable-gated): this is a passive
-    // wire-health diagnostic with no key content, so it stays available even with
-    // debug off (debug_enable now defaults false to suppress keystroke logging).
+    // Not gated on debug_enable: no key content in it.
     if ((ls_attempts - ls_last_log) >= LINK_STATS_LOG_EVERY) {
         ls_last_log = ls_attempts;
-        // err% counts only real LINK faults — a corrupted frame or no answer at
-        // all. `nack` (a valid SYNC_BUSY / SYNC_NACK_REFUSED answer) is deliberately
-        // excluded: the wire worked, the slave simply said something other than yes.
-        // Counting those would inflate the one number used to judge cable / baud /
-        // drive changes — and SYNC_BUSY arrives on EVERY erase re-poll of a flash,
-        // so a font-pack update alone would have added hundreds of phantom "errors".
+        // err% excludes `nack`: SYNC_BUSY comes on every erase re-poll.
         uint32_t errs    = ls_crc_err + ls_transport_fail;
         uint32_t permille = ls_attempts ? (uint32_t)(((uint64_t)errs * 1000U) / ls_attempts) : 0U;
         uprintf("Split link: %lu tx crc_err=%lu nack=%lu transport_fail=%lu giveup=%lu err=%lu.%lu%%\n",
@@ -126,46 +104,29 @@ static uint8_t send_to_bridge_impl(int8_t tid, void* buffer_with4crc_bytes, cons
     }
 
     *((uint32_t *)buffer_with4crc_bytes) = crc32_1byte(&((uint8_t *)buffer_with4crc_bytes)[4], num_bytes-4, 0);
-    // What the slave ACTUALLY said, kept across retries. Returning a constant on
-    // give-up threw this away, which made every non-ACK answer indistinguishable
-    // from silence — see the note at the return below.
+    // What the slave said, kept across retries.
     uint8_t last_ack  = SYNC_GIVEUP;
     bool    got_reply = false;
     for(; retry<max_retries; ++retry) {
-        // Reset the reply each iteration: transaction_rpc_exec() leaves it
-        // untouched when transport_write/read fails, so without this the log
-        // line below would print the previous successful call's ack value.
-        // SYNC_GIVEUP is the honest sentinel — "no answer obtained" — so a
-        // transport failure no longer reports itself as a CRC error in the log.
+        // transaction_rpc_exec() leaves the reply untouched on a transport failure.
         reply.ack = SYNC_GIVEUP;
 #ifdef POLYKYBD_LOOP_PROFILE
         uint32_t _lp_t0 = timer_hw->timerawl;
 #endif
         bool sync_success = transaction_rpc_exec(tid, num_bytes, buffer_with4crc_bytes, sizeof(poly_sync_reply_t), &reply);
 #ifdef POLYKYBD_LOOP_PROFILE
-        // Account the blocking transport time (this retry) against the current
-        // main-loop iteration, so the profiler can attribute stalls to the bridge.
+        // Bridge time for the loop profiler.
         loop_profile_add_bridge_us(timer_hw->timerawl - _lp_t0);
 #endif
         ls_attempts++;
         if(sync_success) {
-            // The transport delivered an answer. Remember it even if we go on to
-            // retry, so the caller can still learn what the slave said.
             got_reply = true;
             last_ack  = reply.ack;
         }
         if(sync_success && (reply.ack == SYNC_ACK || reply.ack == SYNC_ACK_SIG)) {
-            // A recovered retry is a non-event — the LINK_STATS summary already
-            // counts retries/errors. Announcing every success spammed the console
-            // unusably during a font-pack flash (thousands of bridged frames).
             return reply.ack;
         }
-        // Failed attempt — but classify WHY, because only some of these are link
-        // faults. A SYNC_CRC32_ERR reply is a payload-integrity miss (the frame
-        // arrived corrupted). SYNC_BUSY / SYNC_NACK_REFUSED are valid protocol
-        // answers over a perfectly good wire and must not be counted as errors.
-        // sync_success==false means the transport gave up (timeout / bad
-        // handshake / no reply).
+        // Only CRC errors and transport failures are link faults.
         if(!sync_success) {
             ls_transport_fail++;
         } else if(sync_is_link_fault(true, reply.ack)) {
@@ -173,8 +134,7 @@ static uint8_t send_to_bridge_impl(int8_t tid, void* buffer_with4crc_bytes, cons
         } else {
             ls_nack++;
         }
-        // A refusal is final: the same request gets the same refusal, so stop
-        // here instead of spending the remaining retries on it (sync_ack.h).
+        // A refusal is final (sync_ack.h).
         if(sync_success && !sync_retry_may_help(reply.ack)) {
             break;
         }
@@ -182,17 +142,8 @@ static uint8_t send_to_bridge_impl(int8_t tid, void* buffer_with4crc_bytes, cons
             uprintf("Bridge sync retry %d (tid: %s, success: %d, ack: %d, bytes: %d)\n", retry, tid_to_str(tid), sync_success, reply.ack, num_bytes);
         }
     }
-    // Count a give-up only when the call ended on a LINK fault. A call whose last
-    // answer was a protocol verdict — SYNC_BUSY above all — did not give up on
-    // anything: the slave answered, and the answer was simply not yes.
-    //
-    // This matters because it is the COMMON case, not an edge one. The
-    // flash_stage_begin re-poll runs with max_retries=1, so EVERY poll of a
-    // deferred erase used to land here: a healthy font-pack sync measured
-    // `nack=11 transport_fail=1 giveup=12` on hardware (2026-08-18) — a link with
-    // one real fault reporting twelve give-ups. `giveup` is read as "the link is
-    // failing", so inflating it with normal polling is the same category error
-    // that made err% read 6.0% on that link instead of 0.5%.
+    // A give-up only when the call ended on a link fault: the flash_stage_begin
+    // re-poll (max_retries=1) ends on SYNC_BUSY in normal operation.
     if(sync_is_link_fault(got_reply, last_ack)) {
         ls_call_giveup++;
     }
@@ -200,27 +151,9 @@ static uint8_t send_to_bridge_impl(int8_t tid, void* buffer_with4crc_bytes, cons
         uprintf("Failed to sync %d bytes for transaction %s!\n", num_bytes, tid_to_str(tid));
     }
 
-    // Return what the slave SAID, and SYNC_GIVEUP only when it never answered.
-    //
-    // ⚠️ This used to return a constant, discarding reply.ack — and that silently
-    // defeated the whole point of having distinct failure values. It worked before
-    // only by COINCIDENCE: the constant was SYNC_CRC32_ERR, which happened to equal
-    // what the slave sent in every case that mattered.
-    //
-    // fw_up_slave_refused_commit()'s "a refusal is self-describing, so don't spend
-    // a STATUS RPC" short-circuit was DEAD CODE because of it: a refusal arrived
-    // here as the give-up constant, never as SYNC_NACK_REFUSED, so every refusal
-    // paid for a probe.
-    //
-    // hid_fw_up.c's erase-progress counter is the instructive near-miss — it kept
-    // working, but not for the reason it reads as. Its guard accepts SYNC_BUSY
-    // *or* SYNC_CRC32_ERR, a compat arm added for transiently-mismatched halves,
-    // and that arm happened to match the give-up constant too. So a defensive
-    // clause written for one hazard silently covered the discard, and the counter
-    // fired on a value the slave had not sent. It now matches SYNC_BUSY because
-    // the slave actually said SYNC_BUSY.
-    // Callers that only ask sync_succeeded() are unaffected — it is a whitelist,
-    // and none of these values is an ACK.
+    // ⚠️ Return what the slave said, SYNC_GIVEUP only when it never answered. Callers
+    // (fw_up_slave_refused_commit(), the erase-progress counter) depend on the real
+    // value.
     return got_reply ? last_ack : SYNC_GIVEUP;
 }
 

@@ -7,9 +7,6 @@
 
 #define HID_CMD_IDX 1
 #define HID_DATA_IDX 2
-// LANG_TO_UI32 / LANG_TO_UI32_ARR moved to lang/lang_lut.h — they are the
-// lang-code encoding, and keeping them here made the generated lang_lut.c
-// include the HID layer for one macro.
 
 enum legacy_command_id {
     id_get_protocol_version                 = 0x01, // always 0x01
@@ -36,27 +33,22 @@ enum legacy_command_id {
     id_unhandled                            = 0xFF,
 };
 
-// Re-raise the GET_ID "fresh boot" marker (the '*' the host reads as "firmware
-// just restarted"). The host's next reconnect probe pops it, resets its overlay
-// MRU cache and re-pushes the current app's overlays. Used when the firmware has
-// silently wiped its overlay memory mid-session (the doom easter egg borrows the
-// overlay arena as game RAM and hands it back blank on exit), so the host — which
-// otherwise only re-pushes on an app switch / reconnect — learns to resend.
+// Re-raises the GET_ID "fresh boot" marker ('*'), so the host re-pushes its overlays.
+// For when the firmware wiped overlay memory mid-session (doom borrows the arena).
 void poly_mark_fresh_boot(void);
 
-// raw_hid_send(), then wait (at most 200 ms) until the USB endpoint has sent the
-// reply. For a reply followed by a deliberate reset, which would otherwise cut it off.
+// raw_hid_send(), then waits (max 200 ms) until the endpoint sent it. For a reply
+// followed by a reset, which would otherwise cut it off.
 void raw_hid_send_before_reset(uint8_t *data, uint8_t length);
 
-// HIL builds only (POLYKYBD_HIL): console lines about the raw HID reply endpoint, to
-// find where a reply is lost (qmk run 48733539491: three cmd 29 replies did not reach
-// the host after a USB wake). The other builds get empty inline stubs.
+// POLYKYBD_HIL only: console lines about the raw HID reply endpoint, to find lost
+// replies.
 #ifdef POLYKYBD_HIL
-// Housekeeping: log a change of the USB driver state or the endpoint's timed_out flag,
-// and an IN transfer or queue that stays busy for RAW_WATCH_STUCK_MS.
+// Logs USB driver state / timed_out changes and an IN transfer busy for
+// RAW_WATCH_STUCK_MS.
 void hid_usb_watch_tick(void);
-// raw_hid_receive(): log a command whose reply goes out while the driver is not active
-// or the endpoint is marked timed out (QMK then drops it or sends it without waiting).
+// Logs a command whose reply goes out while the driver is inactive or the endpoint
+// is timed out (QMK then drops it or sends it without waiting).
 void hid_usb_watch_note_cmd(uint8_t cmd);
 #else
 static inline void hid_usb_watch_tick(void) {}

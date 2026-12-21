@@ -8,7 +8,7 @@
 //
 // Each half stores its own copy of the keymap in its EEPROM and draws its legends
 // from that copy. A write the slave did not receive leaves its keycaps on the old
-// keymap. The master used to answer the host with success in that case.
+// keymap, so the master must not report success to the host then.
 //
 // Pure (stdint/stdbool and sync_ack.h only), so it is unit-tested:
 // make test:polykybd_keymap_relay. The firmware binding is in split_sync.c.

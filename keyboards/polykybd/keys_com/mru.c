@@ -37,13 +37,10 @@ static const uint8_t s_lang_preset[MRU_CAP] = {
     LANG_ARSA,  // ar-SA
 };
 
-// ── Generic front-insert with de-dup ─────────────────────────────────────────
-// Both lists (emoji u16, lang u8) need the same "move-to-front, de-dup" push, so
-// the logic lives once in a byte-wise helper and the two typed wrappers below
-// adapt it. Move `value` to the front of `count` `elem_size`-byte elements: a
-// re-pick bumps the existing entry to the front, a new value evicts the oldest,
-// and the `empty` sentinel is never inserted. Returns true if the list changed.
-// Byte comparison is exact for the unsigned-integer element types used here.
+// ── Generic front-insert with de-dup ───────────────────────────────────�
+// Move `value` to the front of `count` `elem_size`-byte elements (shared by the emoji
+// u16 and language u8 lists): a re-pick moves the entry up, a new value evicts the
+// oldest, `empty` is never inserted. Returns true if the list changed.
 static bool mru_push(void *list, uint8_t count, size_t elem_size,
                      const void *empty, const void *value) {
     uint8_t *base = (uint8_t *)list;

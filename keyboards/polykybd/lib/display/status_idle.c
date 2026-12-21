@@ -4,65 +4,36 @@
 // The status panel's idle screen (split72): plasma bands with "Poly Kybd" being typed,
 // then a short poem typed across both panels.
 //
-// The background is a classic demoscene plasma — a sum of four sines of Eden's sine
-// table, one of them fed by a distance from the centre — drawn as CONTOUR BANDS rather
-// than dithered, because on a 1-bit panel a dithered plasma reads as grey noise while
-// its contour lines are native. Both panels are one field: the right panel continues
-// the left one after the physical gap, so the bands flow across the keyboard.
+// The plasma (four sines of Eden's table, one fed by the distance from the centre) is
+// drawn as contour bands: a dithered plasma reads as noise on a 1-bit panel. Both
+// panels are one field across the physical gap.
 //
-// Over it, "Poly Kybd" in FreeSansBold24pt7b — the face Eden writes its keycap letters
-// in — is ONE LINE of text across both panels ("Poly" centred on the left, "Kybd" on
-// the right), typed and then edited away with an underscore cursor (see SI_KEY_MS).
-// Every letter, and the cursor, is drawn as a 1 px outline (the ink minus the ink shrunk
-// by 1 px), dark inside, and cut out of the bands by a 2 px black ring (the shape grown
-// by a radius-2 disc) and nothing more: the bands keep flowing between the letters and
-// through the counters. The bands are scanlines (one row lit, one dark), and the dark
-// rows are never computed, which halves the plasma's cost per frame. ⚠️ Which rows are
-// lit swaps every cycle (si_band_parity()): with the even rows always lit, they would
-// age faster than the odd ones and leave faint stripes on a panel that idles for hours. Hollow letters and
-// scanline bands take the light down. Letters in scanlines were tried first and looked
-// too sparse at one row lit in three; a 2 px outline was brighter than it needed to be.
-// The idle panel is already at contrast register 0, the SSD1306 floor. Dimming it
-// further through the panel's VCOMH or pre-charge registers flickered on hardware, with
-// brighter strips, so the light comes off the content.
+// "Poly Kybd" (FreeSansBold24pt7b) is one line across both panels, typed and erased
+// with an underscore cursor. Letters and cursor are a 1 px outline, dark inside, cut
+// out of the bands by a 2 px black ring. The bands are scanlines (dark rows are not
+// computed). ⚠️ The lit rows swap every cycle (si_band_parity()), so both age alike.
+// The panel is already at contrast 0; dimming through VCOMH or pre-charge flickered,
+// so the light comes off the content.
 //
-// After "Poly Kybd" is deleted, a short poem (one of idle_poems in base/idle_poem_plan.c, picked at random each cycle)
-// is typed in a smaller face
-// (NotoSans_Regular_Base_14pt7b, the resident keycap face, ~10 letters a panel) as one
-// line across both panels. Once the line reaches the right edge, every keystroke pushes
-// the whole line left by that character's advance, so the text leaves on the left as a
-// typewriter's would; letters crossing the physical gap between the panels are simply
-// not shown. It is then deleted again with Backspace, from the end, and the start of
-// the line slides back in from the left as the line shortens. Its letters are drawn
-// like the big ones: a 1 px outline, dark inside, in a 2 px black ring. At this size
-// many strokes are only 2 px wide, and their outline is the whole stroke, so only the
-// wider parts read as hollow. ⚠️ So the poem's outline is drawn 1 px OUTSIDE the glyph
-// instead (the glyph grown by one px in all eight directions, minus the glyph): the
-// whole glyph is the dark inside, which keeps even a 2 px stroke hollow, and the ring
-// goes around the outline. "Poly Kybd" keeps the outline inside its 24 pt strokes.
+// Then a poem (idle_poems in base/idle_poem_plan.c, random per cycle) is typed in
+// NotoSans_Regular_Base_14pt7b as one line; past the right edge each keystroke shifts
+// the line left, and Backspace deletes it from the end. Letters in the panel gap are
+// not shown. ⚠️ Its outline is 1 px outside the glyph: at this size the strokes are
+// 2 px wide, and an inside outline would fill them.
 //
-// Nothing is stored: every frame is computed from the fonts' column bytes in flash and
-// Eden's tables; RAM is a handful of statics.
+// Nothing is stored: each frame is computed from the fonts and Eden's tables.
 //
-// ⚠️ Frame pacing: the bands move everywhere, so nearly all 16 blocks are dirty every
-// frame, and QMK sends them over I2C a few per main-loop pass (OLED_UPDATE_PROCESS_LIMIT
-// in config.h), blocking the loop ~3 ms per pass and ~23 ms per frame. Three rules:
-//   - a new frame is composed only once the previous one has been sent completely
-//     (oled_dirty == 0): writing over a half-sent frame showed the top of one frame
-//     over the bottom of the other;
-//   - at most one frame per SI_FRAME_MS, because every frame costs the main loop its
-//     flush and the Eden idle loop on the keycaps runs in that same loop
-//     (SI_FRAME_FAST_MS while Eden computes on core1);
-//   - the panel and Eden TAKE TURNS: no frame is composed while Eden is part-way
-//     through a keycap frame, and Eden starts no frame while ours is still being sent
-//     (status_idle_holds_bus()). Interleaved, each 3 ms Eden slice waited behind ~6 ms
-//     of I2C, stretching its frames two- to threefold.
-// So the frames are composed from status_idle_task(), every main-loop pass, rather than
-// from oled_task_user(), which runs only every OLED_UPDATE_INTERVAL (66 ms) and would
-// rarely land in Eden's short gap between frames. oled_task_user() only says the panel
-// is ours (status_idle_screen()) or not (status_idle_release()).
-// All motion is a function of time, so pacing lowers the frame rate, never the speed.
-// oled_render_dirty(true) would instead block the matrix scan ~26 ms per frame.
+// ⚠️ Frame pacing: nearly all 16 blocks are dirty every frame, and QMK sends a few per
+// pass (OLED_UPDATE_PROCESS_LIMIT), ~3 ms per pass, ~23 ms per frame. So:
+//   - compose only when the previous frame is fully sent (oled_dirty == 0), or the
+//     halves of two frames show;
+//   - at most one frame per SI_FRAME_MS (SI_FRAME_FAST_MS with Eden on core1), because
+//     Eden's idle loop runs in the same main loop;
+//   - the panel and Eden take turns (status_idle_holds_bus()); interleaved, Eden's
+//     frames took two to three times as long.
+// Frames are composed from status_idle_task() on every pass, not from oled_task_user()
+// (every 66 ms), which would rarely hit Eden's gap. Motion is a function of time.
+// oled_render_dirty(true) would block the matrix scan ~26 ms per frame.
 
 #include "status_idle.h"
 
@@ -90,26 +61,18 @@ extern OLED_BLOCK_TYPE oled_dirty;   // drivers/oled/oled_driver.c: blocks not y
 #define SI_FIELD_CX ((2 * SI_W + SI_GAP_PX) / 2)
 #define SI_FIELD_CY (SI_H / 2)
 
-// The line is typed and edited away the way a person would:
-//   1. the cursor blinks under the P's place, nothing written yet;
-//   2. "Poly Kybd" is typed a key at a time, the cursor under the next character's place;
-//      the gap between the words is TWO spaces for the cursor — one stop after the y,
-//      one at the start of the right panel — so it does not leap the whole gap in one
-//      keystroke; the key that completes the line takes the cursor away;
-//   3. the finished text stands on its own;
-//   4. the cursor comes back under the d, blinks, and walks back to the P while the
-//      text stays;
-//   5. Del, a key at a time: the character under the cursor goes and the rest of the
-//      line moves LEFT to close the gap, as in an editor — so "Kybd" slides across the
-//      physical gap into the left panel as the line empties;
-//   then the poem (phases 6..8, below), and it starts over.
-// Both halves run the same timeline from the same idle-session clock, and each lays
-// out the WHOLE line in field columns, since letters cross from one panel to the other.
-// Slots number the line: 0..NL-1 the left letters, NL..NL+SP-1 the spaces, the right
-// letters after them.
-// ⚠️ The place AFTER the d is never used, on purpose: "Kybd" is 112 px of ink, so
-// centred it leaves the underscore 4 px of panel. The cursor leaves as the line
-// completes and comes back ON the d, which keeps both words exactly centred.
+// The timeline:
+//   1. the cursor blinks under the P's place;
+//   2. "Poly Kybd" is typed; the word gap is two cursor stops (after the y, at the right
+//      panel's start); the last key removes the cursor;
+//   3. the text stands alone;
+//   4. the cursor returns under the d and walks back to the P;
+//   5. Del, one key at a time; the rest of the line moves left, across the gap;
+//   then the poem (phases 6..8), and it starts over.
+// Both halves run the same timeline and lay out the whole line in field columns.
+// Slots: 0..NL-1 left letters, NL..NL+SP-1 spaces, then the right letters.
+// ⚠️ The place after the d is never used: "Kybd" centred leaves the underscore only
+// 4 px there.
 #define SI_KEY_MS     300u     // one keystroke: letter, space or Del
 #define SI_STEP_MS    150u     // one cursor step while walking back
 #define SI_WAIT_MS    4000u    // 1: cursor blinking before typing
@@ -119,35 +82,23 @@ extern OLED_BLOCK_TYPE oled_dirty;   // drivers/oled/oled_driver.c: blocks not y
 #define SI_GAP_MS     3000u    // 8: nothing, before starting over
 #define SI_BLINK_MS   530u     // cursor half-period while it waits
 #define SI_RING       2        // the black ring's radius, px
-// How far a pixel's look-up reaches sideways: the ring, plus the poem's outline, which
-// sits 1 px OUTSIDE its glyphs. The window holds the line's columns x-REACH .. x+REACH.
+// Sideways reach of a pixel's look-up: the ring plus the poem's outside outline.
 #define SI_REACH      (SI_RING + 1)
 #define SI_WIN        (2 * SI_REACH + 1)
-// The panel's frame period. 150 ms divides SI_STEP_MS and SI_KEY_MS, so every cursor
-// step and keystroke lasts a whole number of frames and the typing stays even.
+// Divides SI_STEP_MS and SI_KEY_MS, so the typing stays even.
 #define SI_FRAME_MS   150u
-// With Eden's keycaps computed on core1 there is no turn-taking, and core0 spends
-// ~40 ms of each ~190 ms Eden frame, so the panel can go faster. 75 ms also divides
-// SI_STEP_MS and SI_KEY_MS. 50 ms looked smooth here but visibly slowed Eden on
-// hardware: each frame still holds core0 ~31 ms (compose + I2C), and Eden's legend
-// cut and SPI push wait behind it. Every other idle style keeps SI_FRAME_MS.
+// With Eden on core1 (no turn-taking). Also divides SI_STEP_MS and SI_KEY_MS. 50 ms
+// slowed Eden on hardware: each frame still holds core0 ~31 ms.
 #define SI_FRAME_FAST_MS 75u
 // Eden waits for our flush at most this long, so a stuck bus cannot freeze the keycaps.
 #define SI_HOLD_MAX_MS 100u
-// The poem (phases 6 and 7), typed after "Poly Kybd" has been deleted:
-//   6. the cursor blinks at the start of the left panel, then the poem is typed a key at
-//      a time; after each line break it waits, blinking, as a typist would;
-//   7. the last line stands with the cursor blinking after it, then Backspace deletes
-//      it a character at a time from the end, at the pace of a held key, and the empty
-//      cursor blinks a moment;
-//   8. then the cursor goes, a pause, and it starts over.
-// The timing lives in base/idle_poem_plan.h (pure, unit-tested); these are the layout.
+// The poem: 6. typed, pausing at each line break; 7. Backspace deletes it from the
+// end; 8. pause, then start over. Timing in base/idle_poem_plan.h; these are layout.
 #define SI_POEM_X0      4      // field column the poem starts at
 #define SI_POEM_MARGIN  4      // px kept free at the right panel's right edge
 #define SI_POEM_NL_SP   3u     // a line break takes the room of this many spaces
-// Glyphs one panel's columns (plus the ring's window) can show at once. The narrowest
-// glyph in the poem advances 4 px, so 132 columns hold at most 33; a longer run is
-// cut at the right edge rather than overflowing (see si_poem_visible()).
+// Glyphs one panel (plus the ring's window) can show: the narrowest advances 4 px.
+// A longer run is cut at the right edge (si_poem_visible()).
 #define SI_POEM_VIS_MAX 34u
 // The plasma bands run on a slowed clock (5/32 of real time).
 #define SI_PLASMA_NUM 5u
@@ -163,12 +114,10 @@ static const uint32_t SI_WORD_RIGHT[] = U"Kybd";
 #define SI_NAME_MS (SI_WAIT_MS + SI_SLOTS * SI_KEY_MS + SI_DONE_MS + SI_APPEAR_MS + \
                     (SI_SLOTS - 1u) * SI_STEP_MS + SI_PAUSE_MS + SI_SLOTS * SI_KEY_MS)
 
-// Defined in poly_keymap.c's translation unit (gfx_used_fonts.h, RESIDENT_FONTS);
-// extern here so its PROGMEM tables are not linked twice (see oled_helper.c).
+// extern so its tables are not linked twice (gfx_used_fonts.h, RESIDENT_FONTS).
 extern const GFXfont NotoSans_Regular_Base_14pt7b;
 
-// One slot of the line, laid out once per session, in FIELD columns (x) and in rows
-// relative to the top of the tallest letter (top).
+// One slot, laid out per session: field column x, row relative to the tallest top.
 typedef struct {
     int16_t  x;          // first field column of the ink
     int16_t  pen0, pen1; // pen before / after: the underscore spans this advance
@@ -181,8 +130,7 @@ static si_slot_t      s_slot[SI_SLOTS];
 static uint8_t        s_base;        // baseline row, below the tallest letter's top
 static const uint8_t *s_bitmap;
 
-// The poem's layout, measured once per session: its baseline below the tallest
-// letter's top, the cursor's width, how long typing it takes, and the whole cycle.
+// The poem's layout, measured once per session.
 static const uint8_t *s_pbitmap;
 static uint8_t        s_pbase;
 static uint8_t        s_pcur_w;
@@ -211,8 +159,8 @@ static uint32_t s_next_log;
 
 static inline int16_t si_s8(int32_t t) { return (int16_t)startup_anim_sin((uint8_t)t) - 128; }
 
-// Lay one word out into slots [first, first + n), centred on the panel whose field
-// column 0 is `panel_x0`. Returns the lowest yOffset (the tallest letter's top).
+// Lays a word into slots [first, first + n), centred on its panel. Returns the lowest
+// yOffset.
 static int8_t si_layout_word(const uint32_t *text, uint8_t first, int16_t panel_x0) {
     const GFXfont *const face[] = {poly_heavy_font()};
     int16_t pen = 0, left = 32767, right = -32767;
@@ -267,16 +215,13 @@ static uint64_t si_glyph_col(const uint8_t *bitmap, uint32_t bo, uint8_t h, uint
     return v;
 }
 
-// The line in field column `fx` as a 64-bit column, bit 0 = the tallest letter's top:
-// slots [from, to) drawn `shift` px to the left, plus the underscore under slot `cur`
-// (-1: none), 5 px thick just below the baseline.
+// Field column `fx` as 64 bits (bit 0 = tallest top): slots [from, to) shifted left
+// by `shift`, plus a 5 px underscore under slot `cur` (-1: none).
 static uint64_t si_line_col(int16_t fx, uint8_t from, uint8_t to, int16_t shift, int8_t cur) {
     uint64_t col = 0;
     fx = (int16_t)(fx + shift);
     if (cur >= 0) {
-        // Under a letter: its advance. Under a space: the space's run, which lies partly
-        // in the gap between the panels, so the second stop shows at the right panel's
-        // left edge.
+        // A letter's advance, or a space's run (partly in the panel gap).
         const si_slot_t *c  = &s_slot[cur];
         const int16_t    x0 = (int16_t)(c->pen0 + (c->w ? 1 : 2));
         const int16_t    x1 = (int16_t)(c->pen1 - (c->w ? 1 : 2));
@@ -291,8 +236,7 @@ static uint64_t si_line_col(int16_t fx, uint8_t from, uint8_t to, int16_t shift,
     return col;
 }
 
-// The line `u` ms into the cycle: the slots showing, how far they are pushed left (Del
-// closes the gap), and the cursor's slot (-1 for none or blinked off).
+// The line `u` ms into the cycle: slots shown, left shift, cursor slot (-1: none).
 typedef struct {
     uint8_t from, to;
     int16_t shift;
@@ -319,8 +263,7 @@ static si_state_t si_state(uint32_t u) {
     if (u < SI_PAUSE_MS) return (si_state_t){0, S, 0, si_blink(u) ? 0 : -1};
     u -= SI_PAUSE_MS;
     if (u < S * SI_KEY_MS) {                                                                // 5
-        // Del: the first `gone` characters are removed and the rest closes up, so slot
-        // `gone` now stands where the P stood — and so does the cursor.
+        // Del: slot `gone` and the cursor now stand where the P stood.
         const uint8_t gone = (uint8_t)(u / SI_KEY_MS + 1u);
         if (gone >= S) return (si_state_t){0, 0, 0, -1};
         return (si_state_t){gone, S, (int16_t)(s_slot[gone].pen0 - s_slot[0].pen0), (int8_t)gone};
@@ -345,10 +288,8 @@ static uint8_t si_poem_advance(char c) {
     return c == '\n' ? (uint8_t)(a * SI_POEM_NL_SP) : a;
 }
 
-// Measure the poems once per session. They share one baseline (the tallest letter of
-// any poem) so the line sits at the same height whichever is typed, and one cycle
-// length (idle_poem_phase_ms() fits the longest poem), so the cycle arithmetic stays a
-// plain modulo; a shorter poem just leaves a longer blank pause before "Poly Kybd".
+// Once per session. All poems share one baseline and one cycle length (the longest
+// poem), so the cycle stays a plain modulo.
 static void si_poem_layout(void) {
     int8_t top = 0;
     for (uint8_t p = 0; p < idle_poem_count; ++p)
@@ -363,21 +304,13 @@ static void si_poem_layout(void) {
     s_cycle_ms = SI_NAME_MS + idle_poem_phase_ms() + SI_GAP_MS;
 }
 
-// Pick the poem for the cycle `t` falls in (at random, never the last one again).
-// ⚠️ idle_poem_pick() is a pure function of the seed and the cycle, and both must be the
-// same on both halves without a new sync field. The cycle is: both run the same cycle
-// clock. The seed is the last letter key typed (poly_last_t.latin_kc), which the
-// master already syncs to the slave (USER_SYNC_LASTKEY_DATA) and which has stopped
-// changing long before the board goes idle, so it varies from session to session and
-// both halves hold the same value when a session starts. A per-half counter of idle
-// sessions was tried first and drifts for good once one half reboots on its own. The
-// one gap left: a slave rebooted alone reads 0 until the next letter is typed, because
-// the master only resends a value that changed.
+// Random per cycle, never the same twice in a row. ⚠️ Seed and cycle must match on
+// both halves: the seed is the last letter key (poly_last_t.latin_kc, already synced
+// by USER_SYNC_LASTKEY_DATA). A slave rebooted alone reads 0 until the next letter.
 static void si_poem_select(uint32_t t) { s_poem = idle_poems[idle_poem_pick(s_seed, t / s_cycle_ms)]; }
 
-// Work out what of the poem shows `u` ms into phase 6, for the panel whose field column
-// 0 is `fx0`: the glyphs in view go to s_pvis, the cursor's first column to s_pcur_x.
-// Returns false when nothing of it shows anywhere (phase 8).
+// Visible glyphs into s_pvis and the cursor column into s_pcur_x, `u` ms into
+// phase 6. False when nothing shows (phase 8).
 static bool si_poem_visible(uint32_t u, int16_t fx0) {
     s_pnvis  = 0;
     s_pcur_x = -1;
@@ -388,8 +321,7 @@ static bool si_poem_visible(uint32_t u, int16_t fx0) {
 
     int16_t pen = SI_POEM_X0;
     for (uint8_t i = 0; i < typed; ++i) pen = (int16_t)(pen + si_poem_advance(s_poem[i]));
-    // Keep the cursor inside the right panel: once the line reaches it, the whole line
-    // moves left by what each new key adds, and the start leaves on the left.
+    // Keep the cursor inside the right panel; the line shifts left instead.
     const int16_t right = (int16_t)(SI_RIGHT_X0 + SI_W - SI_POEM_MARGIN - s_pcur_w - 1);
     const int16_t shift = pen > right ? (int16_t)(pen - right) : 0;
 
@@ -413,8 +345,7 @@ static bool si_poem_visible(uint32_t u, int16_t fx0) {
     return true;
 }
 
-// The poem in field column `fx`, bit 0 = the tallest letter's top, with the cursor
-// 3 px thick just below the baseline.
+// Like si_line_col(), with a 3 px cursor.
 static uint64_t si_poem_col(int16_t fx) {
     uint64_t col = 0;
     if (s_pcur_x >= 0 && fx >= s_pcur_x && fx < s_pcur_x + s_pcur_w) col = (uint64_t)0x7u << (s_pbase + 2u);
@@ -427,8 +358,7 @@ static uint64_t si_poem_col(int16_t fx) {
     return col;
 }
 
-// Which scanlines the bands use this cycle: even rows on one cycle, odd on the next, so
-// both age alike. The swap lands at the cycle's start, where only the bands show.
+// Even rows one cycle, odd the next.
 static uint8_t si_band_parity(uint32_t t) { return (uint8_t)((t / s_cycle_ms) & 1u); }
 
 // A column grown by `k` px up and down.
@@ -454,8 +384,7 @@ void status_idle_screen(void) {
         s_seed       = get_local_last_latin_keycode();
         s_t0         = now;
         s_last_frame = now - SI_FRAME_MS;   // the first frame is due at once
-        // The console line covers this session only: a count carried over from an
-        // earlier session read as "21 frames/60s" five minutes and a wake later.
+        // The console count is per session.
         s_frames     = 0;
         s_worst_ms   = 0;
         s_next_log   = now + 60000u;
@@ -473,8 +402,7 @@ bool status_idle_holds_bus(void) {
 }
 
 void status_idle_task(void) {
-    // Also re-check the idle flag: a wake between two oled_task_user() calls must not
-    // compose one more frame over the screen that is about to replace this one.
+    // A wake between two oled_task_user() calls must not compose one more frame.
     if (!s_owned || (get_local_state()->flags & DISP_IDLE) == 0) return;
     if (oled_dirty) return;   // the previous frame is still going out over I2C
     if (timer_elapsed32(s_last_frame) < si_frame_ms()) return;
@@ -494,42 +422,34 @@ void status_idle_task(void) {
     const bool       any    = poem ? si_poem_visible(u - SI_NAME_MS, fx0) : (st.to > st.from || st.cur >= 0);
     const uint8_t    parity = si_band_parity(t);
     const uint32_t   tp     = (t * SI_PLASMA_NUM) / SI_PLASMA_DEN;   // the bands' slowed clock
-    // Vertically centred on the letter BODY — the tallest letter's top to the baseline —
-    // not the ink box: the y's descender (and the underscore) hang below, as text does.
-    // Centring the whole ink box put the letters visibly high.
+    // Centred on the letter body (tallest top to baseline), not the ink box.
     const uint8_t    wy0 = (uint8_t)((SI_H - (poem ? s_pbase : s_base)) / 2);
 
     kdisp_set_buffer(0);
     uint8_t *buf = get_scratch_buffer();
 
-    // A seven-column window of the line's columns (x-3 .. x+3, centre win[3]) for the
-    // outline and the black ring. The ring is the shape grown by a radius-2 disc
-    // (offsets with dx*dx + dy*dy <= 4), minus the shape.
-    // ⚠️ Deliberately ONLY the ring. Closing the gaps between letters as well (any pixel
-    // with ink within N px on both sides) painted solid black wedges between them — a
-    // shadow, most visibly between K and y — so the bands show through the gaps and the
-    // counters, as they should.
+    // Columns x-3 .. x+3 (centre win[3]). The ring is the shape grown by a radius-2
+    // disc, minus the shape. ⚠️ Only the ring: closing the gaps between letters too
+    // painted black wedges between them.
     uint64_t win[SI_WIN];
     for (int8_t k = 0; k < SI_WIN; ++k)
         win[k] = any ? (si_col((int16_t)(fx0 - SI_REACH + k), &st, poem) << wy0) : 0;
 
     for (int16_t x = 0; x < SI_W; ++x) {
         const uint64_t ink = win[3];
-        // `shape` is what the letter covers (outline and dark inside), `edge` the lit
-        // outline in it, `ring` the black ring around it.
+        // shape: outline + dark inside; edge: the lit outline; ring: the black ring.
         uint64_t shape, edge, ring;
         if (poem) {
             // The glyph grown by 1 px in all eight directions; the outline is the growth.
             shape = si_spread(win[2], 1) | si_spread(ink, 1) | si_spread(win[4], 1);
             edge  = shape & ~ink;
-            // A radius-2 disc around that square growth: 3 px up and down within one
-            // column of x, 2 px at two columns, 1 px at three.
+            // Radius-2 disc around the square growth: 3 px within one column, 2 at two,
+            // 1 at three.
             ring = (si_spread(win[2], 3) | si_spread(ink, 3) | si_spread(win[4], 3) |
                     si_spread(win[1], 2) | si_spread(win[5], 2) |
                     si_spread(win[0], 1) | si_spread(win[6], 1)) & ~shape;
         } else {
-            // The letter shrunk by 1 px: ink whose four neighbours are all ink. What is
-            // left of the letter after taking that away is its 1 px outline.
+            // Shrunk by 1 px (all four neighbours ink); ink minus core = outline.
             const uint64_t core = ink & (ink << 1) & (ink >> 1) & win[2] & win[4];
             shape = ink;
             edge  = ink & ~core;
@@ -562,9 +482,7 @@ void status_idle_task(void) {
     const uint32_t took = timer_elapsed32(t_start);
     if (took > s_worst_ms) s_worst_ms = (uint8_t)(took > 255u ? 255u : took);
     if ((int32_t)(now - s_next_log) >= 0) {
-        // Once a minute, like Eden's idle line (startup_anim.c): every 5 s, the two
-        // lines buried everything else in a long idle log. A session shorter than a
-        // minute leaves no line here; Eden's first-frame line still marks it.
+        // Once a minute, like Eden's idle line (startup_anim.c).
         uprintf("Status idle: %u frames/60s, worst compose %ums\n", s_frames, s_worst_ms);
         s_frames   = 0;
         s_worst_ms = 0;

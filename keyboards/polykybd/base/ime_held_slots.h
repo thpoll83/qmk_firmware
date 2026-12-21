@@ -5,9 +5,8 @@
 // The usage each HELD KC_IME stroke registered on its press, per KEY POSITION, so a
 // release unregisters exactly what that key's press registered even if the language
 // or OS changed while it was down (the same latch reasoning as s_apple_swap_latch).
-// One latch shared by every KC_IME key was not enough: a second KC_IME key pressed
-// after a language switch overwrote the first key's usage, and the Right Alt it had
-// registered was never released (Greptile on #355).
+// Per key, not one shared latch: a second KC_IME key pressed after a language switch
+// would overwrite the first key's usage and leave its Right Alt down.
 //
 // Pure: everything QMK-side goes through ime_slot_io_t, so the table links without
 // QMK and is unit-tested (make test:polykybd_ime_held_slots). The binding is in
@@ -38,7 +37,7 @@ typedef struct {
 // (the macro picker, a confirm prompt, demo mode, ...) and took the hold with it, so
 // there is nothing left to release. Call it at the TOP of process_record_user, before
 // any gate can swallow the event and before a newer ordinary Right Alt can land in the
-// report and make a stale slot look like a live hold (Greptile on #355).
+// report and make a stale slot look like a live hold.
 void ime_slots_forget_cleared(ime_slots_t* t, const ime_slot_io_t* io);
 
 // A KC_IME key at (row, col) is pressed with a HELD stroke of `usage`.

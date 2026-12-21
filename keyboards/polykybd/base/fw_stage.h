@@ -6,15 +6,10 @@
 #include <stdint.h>
 
 // The stage of an fw_staging stream (firmware image, font-pack bundle, doom WHX or
-// pack), as one explicit state instead of the two flags it used to be
-// (s_fw_up_active + s_erase_pending). The fourth combination of those flags,
-// erase pending with no stream, was reachable only by finalizing mid-erase, and
-// it kept erasing after finalize had released core1. FINALIZED now ends the erase.
-// Pure, so the transitions are unit-tested (make test:polykybd_fw_stage).
-//
-// The FW-2 confirmation prompt is its own small machine inside fw_staging.c, and
-// the commit, reboot and font-pack-reload requests are independent armed flags;
-// none of them is a stage of the stream.
+// pack) as one explicit state. FINALIZED ends a running erase. Pure
+// (make test:polykybd_fw_stage).
+// The FW-2 prompt is its own machine in fw_staging.c, and the commit, reboot and
+// font-pack-reload requests are independent flags, not stages.
 typedef enum {
     FW_STAGE_IDLE = 0,  // no stream
     FW_STAGE_ERASING,   // a deferred BEGIN is erasing the slot, one sector per pass
@@ -31,13 +26,10 @@ typedef enum {
 
 fw_stage_t fw_stage_next(fw_stage_t stage, fw_stage_event_t ev);
 
-// Whether fw_staging_write_chunk() may write a chunk: only while a stream is open
-// and its slot is erased (RECEIVING). Not while the slot is still being erased, and
-// not with no stream (IDLE). IDLE used to accept chunks: after a finalize of an
-// incomplete stream the next chunk was written with no stream open, and the page
-// after it was programmed at an offset that is not page-aligned, because finalize
-// had already flushed the partly filled page. A finalize that stopped the erase
-// (erase_cut_short) also leaves IDLE; the flag only selects the refusal reason. Only
+// Whether fw_staging_write_chunk() may write a chunk: only while a stream is open and
+// its slot is erased (RECEIVING); not while erasing and not in IDLE (a chunk after a
+// finalize would be programmed at a non-page-aligned offset). A finalize that cut the
+// erase short also leaves IDLE (erase_cut_short only selects the refusal reason). Only
 // the next BEGIN, which erases again, opens the slot.
 bool fw_stage_accepts_chunk(fw_stage_t stage, bool erase_cut_short);
 

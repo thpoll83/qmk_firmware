@@ -7,26 +7,14 @@
 #include "base/lang_num.h"
 
 // ── Most-Recently-Used lists for the emoji and language selection layers ──────
-//
-// Both the emoji layer (_EMJ) and the language layer (_LL) share a unified top
-// row that shows the user's most-recently-selected items:
-//   * emoji recents store Unicode codepoints
-//   * language recents store LANG_* enum indices
-//
-// The lists live in RAM, are synced master->slave (both halves render the top
-// row), and are persisted to EEPROM only on a power-suspension event (and on an
-// explicit host save command) — and only when they actually changed since the
-// last save (the `dirty` flag), to avoid pointless flash wear.
+// Emoji recents store codepoint codes, language recents LANG_* indices. Kept in RAM,
+// synced master->slave, and saved to EEPROM only on suspend (or a host save) when dirty.
 
-// The emoji recents are stored as a compact code rather than the raw 32-bit
-// codepoint: 4 bits select the emoji category (tab) and 10 bits index the glyph
-// within that category (EMJ_CATEGORIES[cat].codepoints[offset]). The emoji layer
-// owns the pack/unpack; mru.c stores the 14-bit code in a uint16 at runtime and
-// bit-packs it for EEPROM / split-sync. Safe because the EEPROM is reset on every
-// firmware update (build-date magic + EECONFIG size), so a stored code is always
-// interpreted against the same table layout that produced it.
-//
-// 10-bit offset caps a category at 1024 glyphs (largest today is ~300).
+// Emoji recents are a 14-bit code: 4 bits category (tab), 10 bits index into
+// EMJ_CATEGORIES[cat].codepoints (max 1024 per category). The emoji layer packs and
+// unpacks; mru.c bit-packs it for EEPROM and split sync.
+// ⚠️ A stored code is decoded against the current category tables, so reordering a
+// category changes what saved recents show.
 
 #define MRU_CAP          12u    // visible MRU slots per layer (top row minus 2 ends)
 #define MRU_EMOJI_EMPTY  0x3FFFu  // 14-bit all-ones (cat 15) — never a valid code

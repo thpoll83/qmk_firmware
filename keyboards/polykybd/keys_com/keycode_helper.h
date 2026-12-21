@@ -14,60 +14,35 @@
 #include "led.h"
 #include "keys_com/layers.h"
 
-// A mod-tap's TAP keycode, or `kc` unchanged. ⚠️ Every legend producer must unwrap
-// the same way: render_key() and to_static_text() are a pair, and a mod-tap that one
-// unwrapped and the other did not drew no letter at all (field, 2026-08-18).
+// A mod-tap's TAP keycode, or `kc` unchanged. ⚠️ render_key() and to_static_text() must
+// both unwrap, or a mod-tap key draws no letter.
 static inline uint16_t poly_mt_tap(uint16_t kc) {
     return IS_QK_MOD_TAP(kc) ? QK_MOD_TAP_GET_TAP_KEYCODE(kc) : kc;
 }
 
-// Legends for the two Intl-layer keys that do something other than what their
-// base-layer symbol says. Both are plain RESIDENT latin, so they render with no
-// font pack flashed and cost no glyph: this layer is *about* latin letters, so
-// the letters are the icon. An earlier version drew a rounded-rect tile around
-// them as a custom IconsFont glyph — dropped, along with the glyph, once the
-// frame turned out to add nothing the letters were not already saying.
 // ---- layer-key notation ---------------------------------------------------
-// Every layer key draws ICON_LAYER; the MARK AFTER IT says what kind of layer key it
-// is. Three cases, and only two of them need a mark:
-//
-//   (none)          MOMENTARY — you are on that layer only while you hold the key.
-//   LAYER_ONESHOT   one-shot — the layer survives exactly one more keypress.
-//   LAYER_SWITCH    switch — the board STAYS there until something takes it back.
-//
-// ⚠️ Momentary is UNMARKED because it is the common case and the least surprising one:
-// let go and you are back. The two marks sit on the behaviours that outlive the finger,
-// which is what a new owner actually needs warning about. The `!` used to mean the
-// opposite (it marked momentary, on ONE of the two momentary keys), so a board with an
-// older firmware reads a mark it no longer has.
-//
-// ⚠️ The mark goes AFTER ICON_LAYER, never after the layer's NAME. On the second line
-// the icon ends at x=50 of 72, so a mark there is free no matter how long the name is —
-// "Base" plus a mark after the word measured 5px from the edge, and after the icon it
-// costs nothing at all. It also reads better: the mark modifies the LAYER, not the word.
-// ⚠️ ICON glyphs, not the ASCII characters they replaced. Both are 16 px tall with
-// ICON_LAYER's exact yOffset, because they sit directly beside it and a mark 4 px taller
-// than the icon reads as a mistake rather than as a style — the text face's '!' is h=20
-// against the icon's h=16.
-//
-// ⚠️ They are RESIDENT (IconsFont, plane-16 PUA, see docs/display/font-pack.md), not pack glyphs.
-// U+26A1 ⚡ does exist in the symbol bundle at h=29 — half-size would land near 15,
-// close enough — but a core layer key must not go blank on a keyboard whose font pack
-// was never flashed.
+// Every layer key draws ICON_LAYER, and the mark after it gives the kind:
+//   (none)          momentary: on that layer only while the key is held.
+//   LAYER_ONESHOT   one-shot: the layer lasts one more keypress.
+//   LAYER_SWITCH    switch: the board stays there.
+// The mark goes after ICON_LAYER, never after the layer name (the icon ends at x=50
+// of 72, so there is room whatever the name).
+// ⚠️ The marks are resident IconsFont glyphs (plane-16 PUA, docs/display/font-pack.md),
+// 16 px tall with ICON_LAYER's yOffset, so a core layer key never goes blank without a
+// font pack.
 #define LAYER_ONESHOT               ICON_LAYER_ONESHOT
 #define LAYER_SWITCH                ICON_LAYER_SWITCH
 
+// Legends for the two Intl-layer keys that do something other than their base-layer
+// symbol: resident latin letters, so they render without a font pack.
 #define INTL_LAYER_LEGEND   U"\x130\xF1\x21B\x142"   // Intl, spelled in accented latin
 #define INTL_PICKER_LEGEND  U"\xC1\xBB\xC6"           // Á»Æ — Ctrl: pick another variation
-// à»ñ — reassign which LETTER this key hosts (vs Á»Æ, which picks another form of
-// the SAME letter). Same "»" = "becomes" idiom, lower case and a different letter
-// on the right, so the pair reads as one family without looking identical.
-// ⚠️ à, NOT a: kdisp_write_gfx_char baseline-aligns every glyph by
-// `font->yAdvance - fonts[0]->yAdvance`, so glyphs from DIFFERENT fonts land on
-// different baselines. Plain 'a' is in _Base_ (yAdvance 37 => -3px) while » and ñ
-// are in _SupAndExtA_ (44 => +4px), which sat the 'a' SEVEN pixels high. Á»Æ above
-// is even only because all three of its glyphs are Latin-1, i.e. one font. Keep
-// every glyph in a multi-glyph legend inside one font, or position it explicitly.
+// à»ñ: reassign which letter this key hosts (Á»Æ picks another form of the same
+// letter).
+// ⚠️ à, not a: kdisp_write_gfx_char baseline-aligns by
+// `font->yAdvance - fonts[0]->yAdvance`, so glyphs from different fonts sit on
+// different baselines ('a' is in _Base_, » and ñ in _SupAndExtA_). Keep every glyph of
+// a multi-glyph legend in one font, or position it explicitly.
 #define INTL_REMAP_LEGEND   U"\xE0\xBB\xF1"
 
 /*[[[cog
@@ -125,24 +100,18 @@ enum my_keycodes {
     KC_LAT0, KC_LAT1, KC_LAT2, KC_LAT3, KC_LAT4, KC_LAT5, KC_LAT6, KC_LAT7, KC_LAT8, KC_LAT9,
     //[[[end]]]
     // Toggle host-driven (daylight/auto) display brightness vs. manual control.
-    // Appended at the end of the QK_KB_0 range so existing keycode values (incl.
-    // KC_LAT*) and the QK_USER_0-based KCL_* range below are NOT renumbered.
+    // ⚠️ Keycodes are appended at the end so stored keycode values (dynamic keymap in
+    // EEPROM) are not renumbered; this applies to every keycode added below.
     KC_DAUTO,
-    // Doom easter-egg menu item (utilities layer, doom builds only): renders
-    // blank and is inert until typing IDDQD arms it (doom_mode.c) — then it
-    // shows "IDDQD" on the master half and pressing it starts the game.
-    // Never emits HID output; a dead blank key in normal builds. Appended
-    // for the same no-renumbering reason as KC_DAUTO.
+    // Doom easter-egg menu item (utilities layer, doom builds only): blank and inert
+    // until typing IDDQD arms it (doom_mode.c); then it shows "IDDQD" on the master
+    // half and starts the game. Never emits HID output.
     KC_IDDQD,
-    // Latin-variation picker, keys 11 and 12, plus the two page arrows.
-    //
-    // ⚠️ These are APPENDED here rather than grown out of the cog block above
-    // (`range(10)` -> `range(12)`), for the same no-renumbering reason as KC_DAUTO
-    // and KC_IDDQD: widening that range would push KC_DAUTO/KC_IDDQD up by two, and
-    // those values are what a host-remapped key stores in the dynamic-keymap EEPROM.
-    // The cost is that KC_LAT0..KC_LAT9 and KC_LAT10..KC_LAT11 are NOT contiguous —
-    // use latin_picker_slot() (latin_picker.c) instead of `keycode - KC_LAT0`, and do
-    // not write `KC_LAT0 ... KC_LAT11` as a case range.
+    // Latin-variation picker keys 11 and 12, and the two page arrows.
+    // ⚠️ Appended, not grown from the cog block above, so KC_DAUTO/KC_IDDQD keep their
+    // values. KC_LAT0..KC_LAT9 and KC_LAT10..KC_LAT11 are therefore not contiguous:
+    // use latin_picker_slot() (latin_picker.c), never `keycode - KC_LAT0` or a
+    // `KC_LAT0 ... KC_LAT11` case range.
     KC_LAT10,
     KC_LAT11,
     // Page through a letter's variations when it has more than the picker can show
@@ -150,49 +119,36 @@ enum my_keycodes {
     // the position is the same muscle memory on split72 (12 slots) and split42 (10).
     KC_LAT_PAGE_PREV,
     KC_LAT_PAGE_NEXT,
-    // Reassign which LETTER a key hosts on the Intl layer, so several keys can carry
-    // variations of the same letter (French wants e, è, é and ê at once). Held with
-    // Intl it opens remap mode: pick the key, then pick the letter; Shift+it clears
-    // every assignment. See latin_remap_* in poly_keymap.c.
+    // Reassign which letter a key hosts on the Intl layer (several keys can carry
+    // variations of one letter). Held with Intl it opens remap mode: pick the key, then
+    // the letter; Shift+it clears every assignment. See latin_remap_* (latin_picker.c).
     KC_LAT_REMAP,
-    // Step the keycap legend SIZE (enum poly_glyph_size: small <-> medium <-> large),
-    // the same setting the host drives over HID cmd 34 — on keys, so the keyboard can
-    // be made readable without the host app. Two keys rather than one cycling key:
-    // the pair carries Unicode's own INCREASE/DECREASE FONT SIZE symbols, which say
-    // what they do with no text, and stepping CLAMPS at each end so a size is reached
-    // by pressing in one direction rather than by counting wraps. Appended at the tail
-    // for the same no-renumbering reason as KC_DAUTO/KC_IDDQD/KC_LAT*.
+    // Step the keycap legend size (enum poly_glyph_size, as HID cmd 34), clamped at each
+    // end. The pair carries Unicode's INCREASE/DECREASE FONT SIZE symbols.
     KC_GLYPH_SIZE_DOWN,
     KC_GLYPH_SIZE_UP,
-    // Emoji layer search mode (docs/features/emoji-search.md). KC_EMJ_MODE switches the
-    // layer between category tabs and keyword search; KC_EMJ_S_CLEAR clears the
-    // query; KC_EMJ_S_BKSP and KC_EMJ_S_SPACE are Backspace and Space in the query.
-    // All three are blank and inert in tab mode. Appended for the same
-    // no-renumbering reason as KC_DAUTO.
+    // Emoji layer search mode (docs/features/emoji-search.md). KC_EMJ_MODE switches
+    // between category tabs and keyword search; KC_EMJ_S_CLEAR clears the query;
+    // KC_EMJ_S_BKSP and KC_EMJ_S_SPACE are Backspace and Space in the query. All are
+    // blank and inert in tab mode.
     KC_EMJ_MODE,
     KC_EMJ_S_CLEAR,
     KC_EMJ_S_BKSP,
     KC_EMJ_S_SPACE,
-    // The AI key (ai_mode.h): turns the number row and ESC into the agent cards of
-    // the host's agent registry (cmd 45 / 46). Bound in no keymap; the user puts it
-    // on a key with the host's layout editor. Handled and SWALLOWED in
-    // process_record_user(). Appended for the same no-renumbering reason as KC_DAUTO.
+    // The AI key (ai_mode.h): the number row and ESC show the host's agent cards
+    // (cmd 45 / 46). Bound in no keymap; the user maps it with the host's layout
+    // editor. Swallowed in process_record_user().
     KC_AI,
-    // FREE for new keycodes: the first 160 language keycodes of firmware before
-    // protocol 47 (QK_USER_0 + n). Every language keycode is now KCL_ENUS (0xA000) + n,
-    // in its own enum below. A new keycode takes a value here with an explicit
-    // initialiser (KC_FREE_USER_FIRST + k); the placeholder keeps LBL_TEXT and every
-    // keycode after it at their values. board_init.c moves old stored language
-    // keycodes to the new values once (KEYMAP_MIG_LANG_A000), before anything reads a
-    // keymap; the firmware no longer reads the old values.
+    // Free for new keycodes: the first 160 language keycodes of firmware before
+    // protocol 47 (QK_USER_0 + n). Language keycodes are now KCL_ENUS (0xA000) + n. A new
+    // keycode takes a value here with an explicit initialiser (KC_FREE_USER_FIRST + k);
+    // the placeholder keeps LBL_TEXT and later keycodes at their values. board_init.c
+    // moves old stored language keycodes once (KEYMAP_MIG_LANG_A000).
     KC_FREE_USER_FIRST = QK_USER_0,
     KC_FREE_USER_LAST = KC_FREE_USER_FIRST + 159,
         //Lables, no functionality:
-    // ⚠️ UNMAPPED since the Mods/Cmds keys started naming their own state — the
-    // "Text:" label key that explained the two switches beside them has no job left.
-    // The entry STAYS: this block is append-only, and deleting one renumbers every
-    // keycode after it, which would silently repoint any dynamic keymap already
-    // stored in a keyboard's EEPROM.
+    // Unmapped, but ⚠️ the entry stays: this block is append-only, and deleting it would
+    // renumber every stored keycode after it.
     LBL_TEXT,
 
     // ── Emoji category layer keycodes ────────────────────────────────────────
@@ -212,10 +168,8 @@ enum my_keycodes {
     KC_EMJ_END = KC_EMJ_SLOT_BASE + 50,
 
     // ── Language selection layer keycodes (region tabs + paged slots) ─────────
-    // The _LL layer mirrors the emoji layer: a top row of continent region tabs
-    // (KC_LANG_CAT_BASE + n), then generic page-relative slot keycodes (resolved
-    // to a LANG_* index at render/press time) so the same physical keys can page
-    // through every language in the active region.
+    // Region tabs (KC_LANG_CAT_BASE + n), then page-relative slot keycodes resolved to
+    // a LANG_* index at render/press time.
     KC_LANG_CAT_BASE,                              // region tabs: + n (n = 0 .. NUM_LANG_REGIONS-1)
     // Page navigation (follow sequentially after CAT_BASE + 12 slots, like emoji)
     KC_LANG_PAGE_PREV = KC_LANG_CAT_BASE + 12,
@@ -226,15 +180,12 @@ enum my_keycodes {
     KC_LANG_SLOT_BASE = KC_LANG_MRU_BASE + 12,     // + n  (n = 0 .. LANG_SLOTS_PER_PAGE-1)
     KC_LANG_END = KC_LANG_SLOT_BASE + 58,          // headroom for all NUM_LANG slots
 
-    // ── OS-semantic action keycodes ──────────────────────────────────────────
-    // Each resolves at PRESS time to the correct key chord for the *active* OS
-    // (get_local_state()->active_os) via the [action][os] table in os_actions.c —
-    // e.g. KC_OS_COPY emits Ctrl+C on Windows/Linux but Cmd+C on macOS, KC_OS_LOCK
-    // emits Win+L / Ctrl+Cmd+Q / Super+L. Drop them into keymaps[] like any keycode;
-    // they give the "full palette on every OS" without per-OS layers. Append-only —
-    // the polymod_os_actions chord table (its enum polymod_os_action, pinned
-    // row-by-row by the _Static_asserts in poly_keymap.c) and the label switch
-    // in keycode_helper.c track this order.
+    // ── OS-semantic action keycodes ───────────────────────────────────────�
+    // Each resolves at press time to the chord for the active OS
+    // (get_local_state()->active_os), e.g. KC_OS_COPY is Ctrl+C or Cmd+C.
+    // ⚠️ Append-only: the polymod_os_actions chord table (enum polymod_os_action, pinned
+    // row by row by the _Static_asserts in poly_keymap.c) and the label switch in
+    // keycode_helper.c follow this order.
     KC_OS_ACTION_BASE,
     KC_OS_COPY = KC_OS_ACTION_BASE,
     KC_OS_CUT,
@@ -255,89 +206,51 @@ enum my_keycodes {
     KC_OS_LINE_END,       // move to end of line
     KC_OS_ACTION_END,
 
-    // OS status / control key: its legend shows the active OS + auto-or-pin badge
-    // (the "see and verify the mode" key); pressing it cycles auto -> pin Windows
-    // -> macOS -> Linux -> Android -> auto. (iOS is folded into macOS, and the
-    // host-detected GNOME/KDE desktops are not separately cyclable.) Not part of
-    // os_action_table.
+    // OS status key: the legend shows the active OS and the auto/pin badge; pressing it
+    // cycles auto -> Windows -> macOS -> Linux -> Android -> auto. Not in the action table.
     KC_OS_ICON,
 
-    // OS selection keys (settings layer): one key per choice instead of the single
-    // cycling KC_OS_ICON. KC_OS_SET_AUTO clears the manual pin (back to host/USB
-    // detection); the rest pin a specific OS. The offset from KC_OS_SET_BASE is the
-    // poly_os value, so KC_OS_SET_AUTO sits on the POLY_OS_UNKNOWN(0) slot and is
-    // treated as "auto", while KC_OS_SET_WINDOWS == base + POLY_OS_WINDOWS, etc.
-    // Append-only — the process_record range and the legend block track this order.
+    // OS selection keys (settings layer). The offset from KC_OS_SET_BASE is the poly_os
+    // value; KC_OS_SET_AUTO is the POLY_OS_UNKNOWN (0) slot and means auto.
+    // Append-only: the process_record range and the legend block follow this order.
     KC_OS_SET_BASE,
     KC_OS_SET_AUTO = KC_OS_SET_BASE,        // + POLY_OS_UNKNOWN (0) -> auto mode
     KC_OS_SET_WINDOWS,                       // + POLY_OS_WINDOWS (1)
     KC_OS_SET_MACOS,                         // + POLY_OS_MACOS   (2)
     KC_OS_SET_LINUX,                         // + POLY_OS_LINUX   (3)
     KC_OS_SET_ANDROID,                       // + POLY_OS_ANDROID (4)
-    // No KC_OS_SET_IOS: iOS is folded into macOS (identical keyboard operation), so
-    // it is not separately user-selectable. POLY_OS_IOS (enum slot 5) is kept only as
-    // a reserved tombstone — it is not a detection target (QMK OS_IOS maps to
-    // POLY_OS_MACOS) and a persisted legacy 5 is migrated to macOS on load.
+    // No KC_OS_SET_IOS: iOS is folded into macOS. POLY_OS_IOS (slot 5) is reserved; a
+    // stored 5 is migrated to macOS on load.
     KC_OS_SET_END,
 
     // Settings-layer key: replay the one-time startup ("Eden") animation on demand.
     // Appended at the very end (QK_USER range) so no existing keycode is renumbered.
     KC_EDEN,
-    // Settings-layer cycle keys for the two display settings that were previously
-    // reachable ONLY from the host (HID cmd 28 / 30), so a keyboard with no host app
-    // could not change them at all. Both CYCLE (wrap) rather than clamp, unlike
-    // KC_GLYPH_SIZE_UP/_DOWN: those carry a direction in their own glyph, while these
-    // are one key each, and the sets are short enough to walk. Appended at the very
-    // end for the same no-renumbering reason as KC_EDEN.
+    // Settings-layer cycle keys (wrap) for the idle style and glyph script (HID cmd 28 /
+    // 30), so they can be changed without the host app.
     KC_IDLE_STYLE,
     KC_GLYPH_SCRIPT,
-    // Reveals the advanced half of the settings layer. Everything gated behind it
-    // is either irreversible from the board (Boot, Restart), a debug affordance
-    // (Dbg, WakeX), or a setting you set once and forget (idle style, glyph script,
-    // the text-mode toggles) — so the layer opens with only the everyday keys and
-    // the rest stay BLANK AND INERT until this is tapped. The reveal is per-visit:
-    // layer_state_set_user clears it on the way out, so an accidental QK_BOOT needs
-    // two deliberate presses every time, not one press ever.
+    // Reveals the advanced half of the settings layer (Boot, Restart, debug keys and
+    // set-once settings), which stays blank and inert until this is tapped.
+    // layer_state_set_user clears it on leaving the layer.
     KC_SETTINGS_MORE,
-    // Record a macro ON THE KEYBOARD, with no host app. Tap to open the slot picker,
-    // pick a slot to start, tap again to stop and save. Appended at the very end for
-    // the same no-renumbering reason as KC_EDEN.
-    //
-    // ⚠️ Handled and SWALLOWED in process_record_user(), never left to
-    // post_process_record_user(): _UL is entered with OSL(), where a release-edge
-    // action fires up to THREE times (process_action's do_release_oneshot), which for
-    // a start/stop toggle is start, stop, start.
+    // Record a macro on the keyboard: tap to open the slot picker, pick a slot to start,
+    // tap again to stop and save.
+    // ⚠️ Swallowed in process_record_user(), never left to post_process_record_user():
+    // on an OSL() layer a release-edge action fires up to three times.
     KC_MACRO_REC,
-    // Settings-layer cycle key for the idle TIMEOUT (enum poly_idle_timeout): how
-    // long the keyboard waits before fading into the idle style. Sibling of
-    // KC_IDLE_STYLE one slot over — that one picks WHICH animation, this one picks
-    // WHEN. Same reasoning for existing at all: the setting was reachable only over
-    // HID (cmd 40), so a keyboard with no host app could not change it. CYCLES with
-    // wrap, like its two neighbours, because the set is six entries long and the key
-    // shows the active value. Appended at the very end for the same no-renumbering
-    // reason as KC_EDEN.
+    // Settings-layer cycle key (wrap) for the idle timeout (enum poly_idle_timeout,
+    // HID cmd 40), beside KC_IDLE_STYLE.
     KC_IDLE_TIMEOUT,
-    // Settings-layer key: start the showroom DEMO MODE (features/anim/demo_mode.h) — a ~15
-    // minute loop of typing, menus, language and script previews and the idle
-    // animation, until Esc is held for two seconds. Behind KC_SETTINGS_MORE because
-    // the demo swallows every key: a stray tap would leave a board that seems dead to
-    // anyone who does not know the Esc hold. Appended at the very end for the same
-    // no-renumbering reason as KC_EDEN.
+    // Start the showroom demo (features/anim/demo_mode.h), a ~15 minute loop until Esc
+    // is held for two seconds. Behind KC_SETTINGS_MORE: the demo swallows every key.
     KC_DEMO,
-    // Settings-layer key beside KC_DEMO: the KEY DEMO — the same loop, and the typed
-    // keys also reach the host as plain keystrokes (no modifier ever), so it can fill
-    // a notepad as a typing test. Gated behind More for the same reason as KC_DEMO,
-    // and more so: a stray tap would start typing into whatever has focus. Appended
-    // at the very end for the same no-renumbering reason as KC_EDEN.
+    // The key demo: the same loop, and the typed keys also reach the host as plain
+    // keystrokes (a typing test). Behind More: a stray tap would type into the focused app.
     KC_DEMO_KEYS,
-    // The INPUT-METHOD key (base/ime_key_plan.h): on ko-KR it is the 한/영 toggle,
-    // on ja-JP it walks off/hiragana (Shift: katakana) with absolute keys, on the
-    // ANSI English layouts (en-US and a short list) it is a second Right Alt, and
-    // on every other language it is a plain KC_NUBS — legend included — which is
-    // why it replaces KC_NUBS on the base layouts. The OS picks the actual stroke.
-    // Handled and SWALLOWED in process_record_user(), like every key here that
-    // sends something. Appended at the very end for the same no-renumbering
-    // reason as KC_EDEN.
+    // The input-method key (base/ime_key_plan.h): 한/영 on ko-KR, off/hiragana (Shift:
+    // katakana) on ja-JP, a second Right Alt on the ANSI English layouts, else a plain
+    // KC_NUBS, legend included. Swallowed in process_record_user().
     KC_IME,
 
     // Free from here to QK_USER_MAX (0x7FFF): the old second block of language
@@ -349,11 +262,9 @@ enum my_keycodes {
 #define KCL_OLD_TAIL_FIRST 0x7FA9u   // language 160 + k
 
 // One keycode per language, KCL_ENUS + LANG index, in the upper part of QMK's Unicode
-// Map range: UM(n) is 0x8000 + n, and this keyboard's unicode_map (uni.h) is limited to
-// UNICODE_MAP_MAX (0x2000) entries, so 0xA000..0xBFFF is never a UM keycode. 8192
-// values, so the language number is the limit, not the keycode. process_unicodemap_poly
-// skips this range. Generated from the same language list as enum lang_layer. A
-// language is only ever appended.
+// Map range: unicode_map (uni.h) has at most UNICODE_MAP_MAX (0x2000) entries, so
+// 0xA000..0xBFFF is never a UM keycode. process_unicodemap_poly skips this range.
+// Append-only.
 enum polykybd_lang_keycodes {
     /*[[[cog
         cog.out(", ".join("KCL_ENUS = 0xA000" if lang == "ENUS" else f"KCL_{lang}"
@@ -369,11 +280,8 @@ static_assert((int)LBL_TEXT == (int)QK_USER_0 + 160, "the free block before LBL_
 static_assert((int)KC_FREE_USER_FIRST == (int)KCL_OLD_FIRST, "the free block is the old first language block");
 static_assert((int)KC_IME == 0x7FA8, "KC_IME moved: stored keymaps and the docs use 0x7FA8");
 static_assert((int)KC_DAUTO <= (int)QK_KB_31, "Too many custom QK key codes");
-// ⚠️ Anchor the range guards on the LAST keyboard-range keycode, not on KC_DAUTO —
-// it stopped being last the moment KC_IDDQD and the four latin-picker keycodes were
-// appended after it, so the two asserts above silently stopped covering the tail
-// they exist to bound.  Re-anchor these whenever something is appended to the
-// QK_KB_0 block.
+// ⚠️ Anchor the range guards on the last keyboard-range keycode, and re-anchor them
+// whenever something is appended to the QK_KB_0 block.
 static_assert((int)KC_AI <= (int)QK_KB_MAX, "Too many custom QK key codes");
 static_assert((int)KC_AI < (int)KC_FREE_USER_FIRST, "Overlap detected");
 static_assert((int)KC_AI == 0x7E2A, "KC_AI moved: the host binds it as 0x7E2A");
@@ -381,12 +289,8 @@ static_assert((int)KC_EDEN == 0x7FA0, "KC_EDEN moved: the rig's tutorial test pr
 static_assert((int)KC_SETTINGS_MORE == 0x7FA3, "KC_SETTINGS_MORE moved: the rig's tutorial test presses it as 0x7FA3");
 static_assert((int)KC_LANG_END <= 0x7FFF, "Emoji/Lang keycodes exceed QK_USER_MAX");
 static_assert((int)KC_OS_SET_END <= 0x7FFF, "OS action keycodes exceed QK_USER_MAX");
-// ⚠️ Same re-anchoring rule as the QK_KB guards above, and the same way it goes
-// stale: the two asserts directly above name KC_LANG_END / KC_OS_SET_END, but
-// KC_EDEN, KC_IDLE_STYLE, KC_GLYPH_SCRIPT, KC_SETTINGS_MORE, KC_MACRO_REC,
-// KC_IDLE_TIMEOUT, KC_DEMO, KC_DEMO_KEYS and KC_IME are appended AFTER them, so neither
-// covers the tail of the QK_USER_0 block any more. Anchor on the LAST member and
-// re-anchor whenever something is appended.
+// ⚠️ Same rule for the QK_USER_0 block: anchor on its last member and re-anchor when
+// something is appended.
 static_assert((int)KC_IME + 1 == (int)KCL_OLD_TAIL_FIRST, "the old language tail started right after KC_IME");
 static_assert((int)KC_IME <= 0x7FFF, "QK_USER keycodes exceed QK_USER_MAX");
 static_assert((int)KCL_ENUS == 0xA000, "language keycodes start at 0xA000");
@@ -404,10 +308,9 @@ static_assert((int)KCL_END - 1 < (int)QK_UNICODEMAP_PAIR, "language keycodes run
 #define LCAT(n)        ((uint16_t)((uint16_t)KC_LANG_CAT_BASE  + (uint16_t)(n)))
 #define LSLOT(n)       ((uint16_t)((uint16_t)KC_LANG_SLOT_BASE + (uint16_t)(n)))
 #define LMRU(n)        ((uint16_t)((uint16_t)KC_LANG_MRU_BASE  + (uint16_t)(n)))
-// User language keys: key n shows user language slot n when it holds a language that
-// is not an override (an override is reached through the built-in it replaces). They take the
-// last three keycodes of the slot range, which the region pages never reach
-// (LANG_SLOTS_PER_PAGE, checked in lang_layer.c), so no keycode after them moves.
+// User language keys: key n shows user slot n when it holds a new language (not an
+// override). They take the last three keycodes of the slot range, which the region
+// pages never reach (LANG_SLOTS_PER_PAGE, checked in lang_layer.c).
 #define LANG_USER_KEYS        3
 #define LANG_USER_KEY_OFFSET  55
 #define LUSER(n)       ((uint16_t)((uint16_t)KC_LANG_SLOT_BASE + LANG_USER_KEY_OFFSET + (uint16_t)(n)))
@@ -416,8 +319,6 @@ static_assert(LANG_USER_KEY_OFFSET + LANG_USER_KEYS <= (int)KC_LANG_END - (int)K
 
 const uint32_t* keycode_to_static_text(uint16_t keycode, led_t state, uint8_t state_flags);
 
-// The input-method family (enum ime_family, base/ime_key_plan.h) of a language
-// index: Korean for ko-KR, Japanese for ja-JP, Right Alt for the ANSI English
-// layouts, none otherwise. One function, so the
-// legend, the display normalisation and the key action cannot disagree on it.
+// The input-method family (enum ime_family) of a language index: Korean, Japanese,
+// Right Alt (ANSI English) or none. One function for legend, display and action.
 uint8_t poly_ime_family(poly_lang_t lang);

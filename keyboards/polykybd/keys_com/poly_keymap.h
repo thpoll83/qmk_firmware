@@ -2,24 +2,11 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 #pragma once
 
-// Public interface of poly_keymap.c — the shared keymap logic compiled for every
-// variant (rendering, the display refresh pass, idle visuals, layer/keycode
-// resolution, and the suspend/flash entry points).
-//
-// This header exists because it did not, and that cost real safety: poly_keymap.c
-// exports ~20 symbols, and before this file each consumer found a declaration
-// wherever was convenient — base/update.h (an idle-timestamp module) carried
-// poly_prepare_for_flash / reset_idle_jitter / overlay_slot_displayed,
-// base/text_helper.h carried poly_lang_code with a comment apologising for it, and
-// five .c files simply re-typed a prototype locally. C diagnoses none of that: a
-// re-typed prototype that drifts from the definition links happily and misbehaves
-// at run time. poly_keymap.c now includes this header, so every definition is
-// checked against the declaration its callers see.
-//
-// QMK's own *_user / *_kb callbacks (process_record_user, housekeeping_task_user,
-// keyboard_post_init_user, suspend_power_down_kb, ...) are deliberately NOT listed
-// here — quantum declares those, and re-declaring them would be a second source of
-// truth for the exact thing this header exists to prevent.
+// Public interface of poly_keymap.c and the files split from it (rendering, the
+// display refresh, idle visuals, layer/keycode resolution, suspend/flash entry points).
+// poly_keymap.c includes this header, so every definition is checked against the
+// declaration its callers see; do not re-type a prototype in a .c file.
+// QMK's *_user / *_kb callbacks are not listed: quantum declares them.
 
 #include QMK_KEYBOARD_H
 
@@ -34,17 +21,14 @@
 // Display refresh
 // ---------------------------------------------------------------------------
 
-// Repaints the per-keycap OLEDs. `mode` splits the pass across housekeeping
-// iterations (START_FIRST_HALF / START_SECOND_HALF / DONE_ALL) or does the lot in
-// one go (ALL_AT_ONCE). Early-returns while DISP_IDLE is set or while an animation
-// (Eden / DOOM) owns the keycaps.
+// Repaints the per-keycap OLEDs, split across passes (START_FIRST_HALF /
+// START_SECOND_HALF / DONE_ALL) or in one go (ALL_AT_ONCE). Returns early while
+// DISP_IDLE is set or an animation (Eden / DOOM) owns the keycaps.
 void update_displays(enum refresh_mode mode);
 
-// Diffs local against global state/layer, pushes any difference to the other half,
-// and triggers a refresh when something the display depends on moved. The diff IS
-// the retry queue: global only advances on a successful sync, so a dropped frame
-// re-fires next pass. Called from housekeeping and from HID handlers that mutate
-// synced state.
+// Pushes local/global state and layer differences to the other half and triggers a
+// refresh when the display depends on them. The diff is the retry queue: global
+// advances only on a successful sync. Called from housekeeping and HID handlers.
 void sync_and_refresh_displays(void);
 
 // Applies `contrast` to every keycap panel on this half; `idle` selects the idle
@@ -151,13 +135,9 @@ bool poly_preview_renderable(bool script, uint8_t value);
 // still type plain characters and the keycaps show legible legends while the flash
 // holds the main loop. Must run before fw_up freezes display updates.
 void poly_prepare_for_flash(void);
-// True while a HELD firmware notice (today: the refused-apply "Update FAILED") still
-// owns the status OLED. oled_task_user() must draw that notice instead of the status
-// screen for as long as it is set — every other firmware notice is followed by a
-// reboot, so only this one can be repainted over.
-// Which firmware screen the status OLED owes right now, or POLY_FW_SCREEN_NONE.
-// One selector for every phase, so the panel cannot fall through to the status screen
-// between two of them — see poly_fw_hold_active() for the gaps this does NOT cover.
+// Which firmware screen the status OLED shows now, or POLY_FW_SCREEN_NONE. One
+// selector for every phase (POLY_FW_SCREEN_FAILED is held, then expires); see
+// poly_fw_hold_active() for the gaps between phases.
 typedef enum {
     POLY_FW_SCREEN_NONE = 0,
     POLY_FW_SCREEN_CONFIRM,   // FW-2 unsigned-image prompt
@@ -169,17 +149,13 @@ typedef enum {
 
 poly_fw_screen_t poly_fw_screen(void);
 
-// True for POLY_FW_HOLD_MS after the last live phase — i.e. in the GAP between two of
-// them: the transfer has ended but the confirm prompt is not up yet, or the prompt was
-// answered and the host's FW_UP_APPLY has not arrived. oled_task_user() must then
-// leave the panel ALONE (the SSD1306 keeps its GDDRAM, so the last firmware screen
-// simply stays up) rather than repaint the status screen for a few ticks.
+// True for POLY_FW_HOLD_MS after the last live phase, i.e. between phases (transfer
+// ended, prompt not yet up; or prompt answered, FW_UP_APPLY not yet here).
+// oled_task_user() then leaves the panel alone (the SSD1306 keeps the last screen).
 bool poly_fw_hold_active(void);
-// Why the last apply was refused, plus the numbers behind it (staged size, the CRC the
-// header promised, the CRC actually read back). FW_APPLY_OK when no apply has been
-// refused. Read by oled_fw_failed_screen(), which repaints from it on every tick the
-// notice is held, so the values have to outlive the housekeeping pass that recorded
-// them rather than being passed down the call.
+// Why the last apply was refused, with staged size, expected CRC and read-back CRC;
+// FW_APPLY_OK if none. oled_fw_failed_screen() repaints from it on every tick the
+// notice is held, so it must outlive the pass that recorded it.
 fw_apply_verdict_t poly_fw_failure_detail(uint32_t *size, uint32_t *want, uint32_t *got);
 
 // Arm the post-intro tutorial hand-off on this half. Called by the split handler on

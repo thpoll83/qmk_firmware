@@ -1,21 +1,15 @@
 // Copyright 2026 thpoll83
 // SPDX-License-Identifier: GPL-2.0-or-later
 //
-// Runtime loader for the "PlyF" external-flash font pack. Validates a pack image
-// (magic / ABI / CRC32 / bounds), resolves its position-independent offsets into
-// runtime GFXfont structs, and assembles g_all_fonts[] = resident ++ pack.
 //
-// SPLIT PACK (bundles): the pack is flashed as N independent PlyF "bundles" — one
-// per script family — each living in a fixed, sector-aligned slot inside the
-// fontpack window (the slot table is the generated fonts/generated/fontpack_layout.h).
-// The firmware reads every slot's header at boot; the set of valid slot headers
-// IS the directory (no separate directory sector to keep consistent). Each
-// bundle's per-font record carries the font's GLOBAL ALL_FONTS index (the spare
-// `reserved` u16), so the loader merges the fonts of all present bundles back into
-// global priority order before appending them after the resident set.
-//
-// The format and the firmware contract are in base/fontpack.h. The build-side
-// serializer/validator is fonts/fontpack.py.
+// Runtime loader for the "PlyF" external-flash font pack: validates a pack image
+// (magic / ABI / CRC32 / bounds), resolves its fonts, and assembles
+// g_all_fonts[] = resident ++ pack.
+// The pack is N independent bundles (one per script family), each in a fixed
+// sector-aligned slot (fonts/generated/fontpack_layout.h). The valid slot headers are
+// the directory. Each font record carries its global ALL_FONTS index (the `reserved`
+// u16), so the loader merges all bundles back into priority order after the resident
+// set. Format: base/fontpack.h; build-side serializer/validator: fonts/fontpack.py.
 
 #include "fontpack.h"
 #include "icon_lib.h"
@@ -98,11 +92,10 @@ static uint16_t s_slot_ver[FONTPACK_N_SLOTS]; // per-bundle content_version (0 i
 static bool     s_slot_present[FONTPACK_N_SLOTS];
 #endif
 
-// Validate the PlyF at `base` and APPEND its fonts (after the s_pack_count already loaded),
-// recording each font's global ALL_FONTS index. `cap` (0 = no cap) bounds the pack
-// to its slot so a corrupt total_size can't read past the slot into the next.
-// *out_ver gets the content_version on success. Returns true for a valid pack
-// (including the empty WIPE sentinel, which appends no fonts).
+// Validate the PlyF at `base` and append its fonts with their global ALL_FONTS index.
+// `cap` (0 = none) bounds the pack to its slot against a corrupt total_size.
+// *out_ver gets the content_version. Returns true for a valid pack (including the
+// empty WIPE sentinel).
 static bool validate_and_append(const uint8_t *base, uint32_t cap, uint16_t *out_ver) {
     if (out_ver) *out_ver = 0;
     if (!base) return false;
@@ -152,17 +145,11 @@ static bool validate_and_append(const uint8_t *base, uint32_t cap, uint16_t *out
         if (glyph_off >= h->total_size || bitmap_off >= h->total_size) {
             return false; // dangling address
         }
-        // ⚠️ glyph_addr is FILE-CONTROLLED and is used as a PolyColGlyph*, whose
-        // first member is a uint32_t (pack ABI 4) — so an address that is not
-        // 4-byte aligned makes every glyph lookup an unaligned 32-bit read, which
-        // is a HardFault on the M0+. A .plyf
-        // rides the UNSIGNED resource transport (SECURITY_AUDIT.md FW-9 tail:
-        // "the exposure is parser bugs"), and the pack lives in flash and is
-        // re-loaded at boot, so a crafted misaligned address is a PERSISTENT fault loop
-        // needing BOOTSEL to clear. Found by -Wcast-align (see rules.mk), which
-        // is the whole argument for that flag. (load_addr is the slot start, so
-        // the offset and the address have the same alignment; fontpack.py
-        // 4-aligns every block.)
+        // ⚠️ glyph_addr is file-controlled and used as a PolyColGlyph* (first member
+        // uint32_t): a misaligned address is a HardFault on the M0+, and the pack is
+        // reloaded at boot, so a crafted .plyf (unsigned transport, SECURITY_AUDIT.md
+        // FW-9) would fault every boot. Found by -Wcast-align (rules.mk). fontpack.py
+        // 4-aligns every block.
         if ((glyph_off & 3u) != 0u) {
             return false; // misaligned glyph array
         }
@@ -173,29 +160,20 @@ static bool validate_and_append(const uint8_t *base, uint32_t cap, uint16_t *out
             return false; // inverted range
         }
         {
-            // Division, not multiplication: `count * sizeof(GFXglyph)` overflows
-            // a uint32 for a hostile `last`. `total_size - glyph_off` cannot
-            // underflow — glyph_off < total_size is checked above.
-            //
-            // ⚠️ COMPARE SPANS, NOT COUNTS. `last - first + 1` is itself a uint32
-            // and wraps to ZERO for first=0, last=0xFFFFFFFF — which sails through
-            // any `count > limit` test and then declares the font to cover EVERY
-            // codepoint, so one lookup indexes megabytes past the pack. That is the
-            // crafted-range OOB this whole block exists to stop, and the first
-            // version of it had exactly that hole (caught in review of #264).
-            // `span = last - first` cannot overflow, because last >= first is
-            // already established.
+            // Division, not multiplication: `count * sizeof(GFXglyph)` overflows for a
+            // hostile `last`. `total_size - glyph_off` cannot underflow (checked above).
+            // ⚠️ Compare spans, not counts: `last - first + 1` wraps to 0 for first=0,
+            // last=0xFFFFFFFF and passes any count limit. `last - first` cannot overflow
+            // (last >= first is established).
             uint32_t span     = tbl[i].last - tbl[i].first;
             uint32_t capacity = (h->total_size - glyph_off) / sizeof(GFXglyph);
             if (capacity == 0u || span > capacity - 1u) {
                 return false; // glyph array runs past the end of the pack
             }
         }
-        // ⚠️ Every glyph's bitmap must lie inside the pack. bitmapOffset is a
-        // uint32 since ABI 4, so a CRC-valid pack could name an offset like
-        // 0x80000000, and the renderers would read unmapped memory (HardFault
-        // on every render, persistent across boots). Subtraction-only bounds:
-        // bitmap_off < total_size is checked above. An empty glyph reads nothing.
+        // ⚠️ Every glyph's bitmap must lie inside the pack (bitmapOffset is uint32 since
+        // ABI 4; an offset like 0x80000000 would fault every render, every boot).
+        // Subtraction-only bounds. An empty glyph reads nothing.
         {
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Wcast-align"

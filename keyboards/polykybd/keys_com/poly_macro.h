@@ -8,39 +8,22 @@
 #include "base/macro_decode.h"   // POLY_MACRO_INCOMPLETE, the wire format
 
 // Dynamic macros with a keycap legend.
-//
-// Storage is QMK's own dynamic-macro buffer (a run of NUL-terminated bodies at
-// DYNAMIC_KEYMAP_MACRO_EEPROM_ADDR) plus a fixed-stride label array carved off the top
-// of the same region -- see config.h for why the two are separate structures rather
-// than one.
-//
-// Playback is OURS, not QMK's. dynamic_keymap_macro_send() runs the whole macro inline
-// and implements its delay as `while (ms--) wait_ms(1)`. On a single-controller board
-// that is merely rude; here the same loop scans the matrix, drives the split UART to
-// the other half, services USB HID and pushes 72 SPI displays, so a macro with a half-
-// second delay would freeze the board, drop the split link and stall the keycaps
-// mid-render. poly_macro_tick() executes at most one step per housekeeping pass.
+// Storage: QMK's dynamic-macro buffer (NUL-terminated bodies at
+// DYNAMIC_KEYMAP_MACRO_EEPROM_ADDR) plus a fixed-stride label array at the top of the
+// same region (config.h).
+// ⚠️ Playback is ours: dynamic_keymap_macro_send() runs inline with a busy-wait delay,
+// which would stall the matrix scan, the split link, USB and the displays.
+// poly_macro_tick() runs at most one step per housekeeping pass.
 
 #define POLY_MACRO_NONE 0xFF
 
-// How many macro slots the utility layer shows at once. The layer hosts M0..M11 where
-// F13..F24 used to live, and SHIFT reaches the rest -- so the sixteen stored macros are
-// all playable from the board with no host app, on twelve keys.
-//
-// Shift banking rather than a second layer because _UL already uses Shift to modify a
-// key in place (KC_GLYPH_SIZE_UP reverses direction with it), and because a keyboard
-// whose keycaps are displays can just SHOW the second bank: the four shifted slots draw
-// M12..M15 and the other eight draw blank, which explains itself.
+// Macro slots on the utility layer: M0..M11 on twelve keys; Shift reaches M12..M15 on
+// the first four (the other eight draw blank). _UL already uses Shift to modify keys.
 #define POLY_MACRO_BANK 12
 
-// The macro a keymap slot plays, given the modifier state. Returns POLY_MACRO_NONE for
-// a shifted slot with nothing behind it, so the caller can leave the keycap blank and
-// the keypress inert.
-//
-// ⚠️ ONE implementation, called by both the action path and the render path. They are
-// the pair that must never disagree -- a keycap showing M13 while the key plays M1 is
-// the same class of defect as render_key()/to_static_text() unwrapping a mod-tap in
-// only one of the two.
+// The macro a keymap slot plays for the modifier state, or POLY_MACRO_NONE for a
+// shifted slot with nothing behind it (blank, inert keycap).
+// ⚠️ One implementation for the action and the render path, so they cannot disagree.
 static inline uint8_t poly_macro_banked_id(uint8_t slot, bool shift) {
     const uint16_t id = (uint16_t)slot + (shift ? POLY_MACRO_BANK : 0u);
     return (id < POLY_MACRO_COUNT) ? (uint8_t)id : POLY_MACRO_NONE;
@@ -71,8 +54,7 @@ void poly_macro_reset_all(void);
 // ---------------------------------------------------------------------------
 // Look: the caption, and how the keycap draws it
 
-// How a macro's keycap is composed. A macro owns its whole cell (it cannot ride a
-// modifier -- see config.h), so the cell can be more than a legend.
+// How a macro's keycap is composed. A macro owns its whole cell (config.h).
 enum poly_macro_style {
     POLY_MACRO_STYLE_INDEX = 0,  // "M3" above the caption. The default, and the only
                                  // one that needs no font pack and no decision.
@@ -82,26 +64,18 @@ enum poly_macro_style {
     POLY_MACRO_STYLE_COUNT
 };
 
-// The whole appearance of one macro, in one value. Passed by pointer rather than
-// assembled from three getters so a caller cannot read a caption and a style that came
-// from different moments -- the render path reads this per keycap per refresh.
-// Field order is for PADDING, not taste: icon first puts the 4-byte member on the
-// natural alignment, so the record is 20 B rather than the 24 B a leading uint8_t
-// forces -- 64 B of RAM across the sixteen, on a board whose tightest flavour has
-// about 3.5 KB of heap left.
+// The whole appearance of one macro in one value, so a caller cannot mix fields from
+// different moments. Field order is for padding: icon first gives 20 B instead of 24.
 typedef struct {
     uint32_t icon;                           // codepoint for STYLE_ICON, 0 = none
     uint8_t  style;                          // enum poly_macro_style
     char     text[POLY_MACRO_LABEL_LEN + 1]; // NUL-terminated caption
 } poly_macro_look_t;
 
-// Looks live in a RAM cache on BOTH halves, not just in EEPROM. Two reasons, and the
-// second is the binding one: the render path reads one for every macro keycap on
-// every refresh, and the slave has no other way to know them at all -- the host writes
-// macros to the master, and the slave's own EEPROM never sees them.
-//
-// Fills `out` for macro `id`. An unknown id yields the default look (index style, no
-// icon, empty caption) rather than leaving the caller's struct untouched.
+// Looks are cached in RAM on both halves: the render path reads one per macro keycap
+// per refresh, and the slave's EEPROM never sees macros.
+// Fills `out` for macro `id`; an unknown id gives the default look (index style, no
+// icon, empty caption).
 void poly_macro_look_get(uint8_t id, poly_macro_look_t *out);
 
 // Convenience for the callers that only want the caption. `out` must hold at least
@@ -109,11 +83,9 @@ void poly_macro_look_get(uint8_t id, poly_macro_look_t *out);
 void poly_macro_label_get(uint8_t id, char *out);
 
 // Stores the look and queues it for the slave. The caption keeps up to
-// POLY_MACRO_LABEL_LEN bytes, NUL-padded; non-ASCII bytes are dropped, because the
-// _Nano_ face covers 0x20..0x7E only and anything else would render as nothing, which
-// on a keycap is indistinguishable from a bug. An out-of-range style falls back to
-// STYLE_INDEX rather than being refused: it is the style that always draws something,
-// so a keyboard that does not know a style a newer host offers still shows the macro.
+// POLY_MACRO_LABEL_LEN bytes, NUL-padded; non-ASCII bytes are dropped (the _Nano_ face
+// covers 0x20..0x7E only). An unknown style falls back to STYLE_INDEX, which always
+// draws something.
 void poly_macro_look_set(uint8_t id, const poly_macro_look_t *look);
 
 // The ONE byte layout of a look, shared by EEPROM and the split link:
@@ -134,20 +106,11 @@ static inline uint32_t poly_macro_icon_get(const uint8_t *in) {
 // Fill the RAM cache from EEPROM. Master only -- called once at boot.
 void poly_macro_labels_load(void);
 
-// Give every EMPTY slot the stock look: the Mayan numeral for its own index, over the
-// caption "Macro N".
-// Master only; the slave gets them over the link like any other look.
-//
-// The condition is "empty", not "never seeded", and that is the whole design: a slot
-// with no body and no stored look is a slot nothing has claimed, so there is nothing
-// to overwrite and no migration sentinel to keep. It follows that clearing a macro
-// hands its keycap the stock look back rather than leaving it blank, which is what an
-// empty slot should look like.
-//
-// ⚠️ An unwritten look reads as ALL-ZERO here, not 0xFF -- QMK's wear levelling
-// normalises a cleared byte to zero, the fact that once made latin_assign read as
-// "every key hosts 'a'". Zero is also the default look, so the two are the same state
-// and the check is honest.
+// Give every empty slot (no body, no stored look) the stock look: the Mayan numeral
+// for its index over the caption "Macro". Master only; the slave gets it over the link.
+// Clearing a macro therefore gives its keycap the stock look back.
+// An unwritten look reads as all-zero (wear levelling clears to 0, not 0xFF), which
+// is also the default look.
 void poly_macro_seed_defaults(void);
 
 // Slave side: adopt a look pushed over the split link. RAM only; the slave never

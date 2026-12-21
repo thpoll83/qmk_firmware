@@ -2,25 +2,12 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 #pragma once
 
-// Column-native (OLED page format) glyph decoding, in one place.
-//
-// Five separate loops used to re-derive this: kdisp_write_gfx_char,
-// kdisp_draw_glyph_half_at and kdisp_draw_glyph_double_at in lib/drivers/disp_array.c,
-// and pdraw_glyph / pdraw_glyph_half in split42/status_oled.c. They exist
-// separately because the plotter writes to a file-scope scratch buffer through
-// macros and takes no target, so the portrait status OLED could not reuse it and
-// re-implemented the iteration around its own pset().
-//
-// Duplicating the *decode* is what actually cost a bug: pgm_read_byte() returns
-// uint8_t and zero-extends, so reading a glyph's signed xOffset/yOffset through it
-// turns a text glyph's yOffset of -8 into 248 and plots the glyph off-screen. That
-// shipped in the split42 portrait copy (PR #149) while disp_array.c's copy had the
-// (int8_t) cast all along — the exact failure mode you get from re-deriving logic
-// instead of sharing it. These accessors make the signedness impossible to get
-// wrong at a call site.
-//
-// Everything here is `static inline` over pgm_read_*, so the generated code is the
-// same as the open-coded version — verified with dev/tools/compare_codegen.py.
+// Column-native (OLED page format) glyph decoding, shared by the blit loops in
+// lib/drivers/disp_array.c and split42/status_oled.c.
+// ⚠️ xOffset/yOffset are signed; pgm_read_byte() zero-extends, which turns a yOffset of
+// -8 into 248. These accessors make the signedness hard to get wrong.
+// `static inline` over pgm_read_*: same code as open-coded (checked with
+// dev/tools/compare_codegen.py).
 
 #include "fonts/gfxfont.h"
 
@@ -73,22 +60,12 @@ static inline uint8_t glyph_col_bytes(uint8_t height) {
 
 // True when the pixel at (gx, gy) within the glyph is lit. `bitmap` is the font's
 // bitmap base, `bo` the glyph's bitmapOffset, `col_bytes` the value above.
-//
-// This is the REFERENCE form: it states the decode in one expression, and the
-// row-loop form below is verified against it over a whole glyph
-// (`RowFormAgreesWithTheDirectForm`). The blit loops deliberately do NOT call it —
-// they call the row pair, whose two halves are loop-invariant across a row.
-// Folding them back into one per-pixel call measurably grew three blit functions
-// (+18, +8 and +7 instructions) because the compiler stopped hoisting them.
-//
-// ⚠️ The two SCALING renderers in disp_array.c (kdisp_draw_glyph_half_at,
-// _double_at) also still open-code the decode, and that is measured, not an
-// oversight: _half_at probes four scattered source pixels per destination pixel,
-// and routing those through this function costs it **+18 instructions**; _double_at
-// iterates column-major (`for gx { for gy { } }`), so the row pair does not fit it
-// and a matching column-invariant pair still costs **+2**. Both were built and
-// diffed with dev/tools/compare_codegen.py. Re-measure before trying again rather than
-// assuming a `static inline` over pgm_read_* is always free.
+// The reference form; the row pair below is tested against it
+// (`RowFormAgreesWithTheDirectForm`). The blit loops use the row pair, which keeps the
+// loop-invariant half out of the inner loop.
+// The scaling renderers in disp_array.c (_half_at, _double_at) still open-code the
+// decode: routing them through these costs +18 and +2 instructions (measured with
+// dev/tools/compare_codegen.py). Re-measure before changing that.
 static inline bool glyph_pixel_lit(const uint8_t *bitmap, uint32_t bo, uint8_t col_bytes, uint16_t gx, uint16_t gy) {
     const uint8_t byte = pgm_read_byte(&bitmap[bo + (uint16_t)(gx * col_bytes) + (gy >> 3)]);
     return (byte & (uint8_t)(1u << (gy & 7u))) != 0u;

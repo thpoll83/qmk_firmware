@@ -1,22 +1,14 @@
 // Copyright 2026 thpoll83
 // SPDX-License-Identifier: GPL-2.0-or-later
 //
-// core1 across a USB suspend: hold it in reset while the host sleeps and relaunch it
-// on wake, so every wake starts with a fresh core1.
 //
-// Why: twice in the field (2026-10-09, 2026-10-12) core1 stopped inside an Eden idle
-// keycap job while no host was attached. The raw-HID gate (multicore_exec.c) recovers
-// such a core1, but only 500 ms into the first overlay switch, and the fragment in
-// flight is lost. A core1 that died before the host went to sleep now comes back at
-// the wake instead.
-//
-// Before the hold, the suspend checks whether core1 still owes work (a decode fragment
-// or an Eden job). A healthy core1 finishes either in a few ms, so work still owed
-// after CORE1_SUSPEND_STALL_MS is a stall, and it is recorded and reported like the
-// gate's own recoveries. The reset therefore does not hide the evidence.
-//
-// Pure decision logic, unit-tested (make test:polykybd_core1_suspend). The hardware
-// and the record live in multicore_exec.c.
+// core1 across a USB suspend: hold it in reset while the host sleeps and relaunch it on
+// wake, so a core1 that stopped (seen inside an Eden idle job with no host) comes back
+// at the wake instead of 500 ms into the first overlay switch.
+// Before the hold, work still owed after CORE1_SUSPEND_STALL_MS (a healthy core1
+// finishes in a few ms) is recorded and reported as a stall, so the reset does not
+// hide it. Pure decision logic (make test:polykybd_core1_suspend); hardware and
+// record: multicore_exec.c.
 #pragma once
 
 #include <stdbool.h>

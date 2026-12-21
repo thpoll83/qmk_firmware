@@ -2,9 +2,9 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 //
 // User language slots (HID cmd 51, protocol v41; 9-byte tags and fixed language
-// numbers since v48; 16-bit language numbers since v49): the stored format and its validation. Header-only and pure (no QMK headers), so it is unit-tested on the
-// host (make test:polykybd_user_lang_store). The flash sectors, the lookup and the
-// copy to the other half are in keys_com/user_lang.c.
+// numbers since v48; 16-bit language numbers since v49): the stored format and its
+// validation. Pure, header-only, unit-tested (make test:polykybd_user_lang_store).
+// Flash, lookup and copy to the other half: keys_com/user_lang.c.
 //
 // A slot is one 4 KB flash sector at FW_USER_LANG_OFFSET + slot * 4096 (top of the
 // staging region, below the combo store), read in place (XIP): no RAM copy.
@@ -66,14 +66,11 @@ ULANG_STATIC_ASSERT(LANG_SLOT_COUNT == ULANG_SLOTS, "lang_num.h and the slot cou
 #define ULANG_TAG_BYTES     9u
 #define ULANG_TEXT_WORDS    7u            // U"haw-US" and the 0
 
-// Page 0 of a slot. BEGIN programs every field except `magic` and the two CRCs (left
-// erased, 0xFF); COMMIT programs those three last. NOR flash only clears bits, so the
-// second program of the page changes nothing else. A slot is valid only with the
-// magic and both CRCs matching.
-//
-// The slot has no 4-character code of its own. On cmd 7, 9 and 27 an override has its
-// built-in's code, and a slot with a new language the fixed code of its slot
-// (ulang_slot_code: "qaZZ", "qbZZ", "qcZZ"); the host reads the tag with cmd 53 op 3.
+// Page 0 of a slot. BEGIN programs every field except `magic` and the two CRCs; COMMIT
+// programs those last (NOR only clears bits). Valid only with magic and both CRCs.
+// The slot has no 4-character code of its own: on cmd 7, 9 and 27 an override has its
+// built-in's code, a new language its slot's fixed code (ulang_slot_code: "qaZZ",
+// "qbZZ", "qcZZ"); the host reads the tag with cmd 53 op 3.
 typedef struct {
     uint32_t magic;                        // ULANG_MAGIC, written by COMMIT
     uint16_t version;

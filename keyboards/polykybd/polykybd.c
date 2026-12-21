@@ -5,26 +5,17 @@
 
 #include "base/hand_stamp.h"
 
-// QMK's weak is_keyboard_left() hands back split_config.left, which split_pre_init()
-// would fill from the EEPROM handedness byte -- and a wiped store makes that byte
-// read zero, i.e. a confident "right". Route every reader through the flash stamp, so
-// an EEPROM loss cannot move a half to the other side. This is the ONE choke point:
-// QMK's matrix row ownership, the RGB clipping range and our own set_side() geometry
-// all come through here, so nothing can be left reading the old source by accident.
-// hand_stamp.h has the failure this defends against.
+// ⚠️ QMK's weak is_keyboard_left() returns split_config.left, which QMK fills from the
+// EEPROM handedness byte, and a wiped store reads as "right". Every reader (matrix row
+// ownership, RGB range, set_side()) goes through here to the flash stamp instead
+// (hand_stamp.h).
 bool is_keyboard_left(void) {
     return poly_hand_is_left();
 }
 
-// ...and the impl QMK caches into split_config.left at split_pre_init(), so the
-// cached copy agrees with the answer above instead of holding a dead, wrong one.
-// Overriding this is also what lets config.h drop EE_HANDS: the stock body's
-// EE_HANDS branch runs `if (!eeconfig_is_enabled()) eeconfig_init()` -- an erase
-// of the whole store -- on its way to a decision the stamp has already made.
-// Both are overridden rather than just this one, because is_keyboard_left() is
-// the weak accessor over a value that is only filled at split_pre_init: anything
-// reading it before then would get the zero-initialised `right`, which is the
-// exact class of silent wrong answer this module exists to remove.
+// The impl QMK caches into split_config.left at split_pre_init(), overridden too so
+// the cached copy agrees. It also skips the stock EE_HANDS branch, which erases the
+// whole store when eeconfig is not enabled.
 bool is_keyboard_left_impl(void) {
     return poly_hand_is_left();
 }
@@ -32,37 +23,19 @@ bool is_keyboard_left_impl(void) {
 #ifdef POLYKYBD_HIL
 #    include "usb_util.h"
 
-// HIL test station only (enabled by the CI build via `-e POLYKYBD_HIL=left|right|stamp`).
-//
-// On the test rig both halves are cabled to the host's USB, so each half reads
-// 5 V on USB_VBUS_PIN (GP24). QMK's default master detection is purely VBUS
-// based, so *both* halves detect themselves as master and the split link never
-// forms. The Raspberry Pi 4's built-in USB ports cannot drop that VBUS via
-// uhubctl, so power switching can't disambiguate the halves either.
-//
-// For left|right the role does not come from stored state: in those builds the
-// rig provisions no handedness (an unprovisioned half reads
-// as "not left", which would make *both* halves slaves and leave zero masters). Instead the role is fixed at compile time per side: the
-// station flashes the POLYKYBD_HIL=left image (master) to the left board and the
-// POLYKYBD_HIL=right image (slave) to the right board. This runs in
-// split_pre_init(), before the split transport is up.
-//
-// Lives here at the keyboard level so split72 and split42 share one
-// implementation. Normal keyboards never define POLYKYBD_HIL and keep stock
-// VBUS detection, so plugging USB into either half still makes that half the
-// master.
+// HIL rig only (`-e POLYKYBD_HIL=left|right|stamp`). On the rig both halves see VBUS
+// on GP24, so stock detection makes both of them master. For left|right the role is
+// fixed at compile time (left = master); the rig provisions no handedness there.
+// Normal builds keep stock VBUS detection.
 bool is_keyboard_master_impl(void) {
 #    if defined(POLYKYBD_HIL_STAMP)
-    // Stamp mode: the handedness stamp, written by the rig's right image
-    // (POLYKYBD_FORCE_HAND=right) and kept across reflashes, picks the role. The
-    // same image then runs on both halves, so the firmware apply round-trip keeps
-    // one master. poly_hand_is_left() resolves on first use, so it is valid here.
+    // Stamp mode: the handedness stamp (kept across reflashes) picks the role, so one
+    // image runs on both halves. poly_hand_is_left() is valid this early.
     const bool master = poly_hand_is_left();
     if (!master) usb_disconnect();
     return master;
 #    elif defined(POLYKYBD_HIL_SLAVE)
-    // Right half: drop its USB so it does not enumerate as a second keyboard on
-    // the test host and confuse HID discovery.
+    // Right half: drop USB so the test host sees only one keyboard.
     usb_disconnect();
     return false;
 #    else
@@ -73,12 +46,10 @@ bool is_keyboard_master_impl(void) {
 #else
 #    include "usb_util.h"
 
-// Normal builds. A rev3+ board keeps the stock rule (USB_VBUS_PIN, GP24): the half
-// that sees VBUS is the master. A Rev.2 board passes VBUS over the split cable, so
-// GP24 reads high on both halves and both would be master; its stamp carries
-// POLY_HAND_FLAG_SPLIT_VBUS (hand_stamp.h), and then the half that ENUMERATES is the
-// master. That is QMK's SPLIT_USB_DETECT loop, with its default 2 s timeout, so on a
-// Rev.2 board the slave waits 2 s at boot before it gives up. Rev3 boards never wait.
+// Normal builds. Rev3+: the half that sees VBUS (GP24) is master. A Rev.2 board passes
+// VBUS over the split cable; its stamp has POLY_HAND_FLAG_SPLIT_VBUS (hand_stamp.h) and
+// the half that enumerates is master (QMK's SPLIT_USB_DETECT, so the slave waits 2 s
+// at boot).
 #    define POLY_SPLIT_USB_TIMEOUT_MS 2000
 #    define POLY_SPLIT_USB_POLL_MS 10
 

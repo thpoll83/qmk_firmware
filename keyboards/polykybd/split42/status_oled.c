@@ -16,11 +16,8 @@
 #include "../lang/named_glyphs.h"
 #include "../config.h"                          // FULL_BRIGHT
 
-// _Nano_ 10px carries BOTH the portrait body text (language code) and the layout
-// name — it replaced the old _Tiny_ 11px, which had the same cap height but was
-// too wide for the 32px layout-name column. The data lives in nano_font.h, already
-// compiled into poly_keymap.c — declare it extern here to avoid a duplicate
-// definition at link time (same pattern oled_helper.c uses).
+// _Nano_ 10px for the language code and the layout name. Defined in poly_keymap.c's
+// translation unit (nano_font.h); extern avoids a duplicate definition.
 extern const GFXfont NotoSans_Regular_Nano_10px7b;
 
 #include QMK_KEYBOARD_H
@@ -29,26 +26,19 @@ extern const GFXfont NotoSans_Regular_Nano_10px7b;
 #include <stdint.h>
 #include <stdio.h>
 
-// Status-OLED chrome (layer/lock icons, arrows) lives in the resident font set,
-// which sits at the front of the runtime g_all_fonts[] table.
+// Status-OLED chrome comes from the resident font set at the front of g_all_fonts[].
 #include "base/fontpack.h"
 #include "lib/drivers/fw_staging.h"  // fw_staging_active_target/image_size/next_offset, FW_TARGET_*
 #include "keys_com/poly_keymap.h"
 #include "base/user_lang_store.h"   // ulang_code_part(): "haw-US" over two lines
 
-// Role icons (usb_status_bitmap / link_status_bitmap) are shared with split72 and
-// live in oled_helper.c.
+// Role icons are shared with split72 (oled_helper.c).
 
 /*
- * PORTRAIT status screen for the 128x32 OLED. The panel is physically 128 wide x
- * 32 tall but MOUNTED ROTATED 90°, so the user reads it as 32 wide x 128 tall.
- * The poly render pipeline blits a raw page-format buffer via oled_write_raw()
- * (which bypasses QMK's OLED_ROTATION), so we compose the layout in a *logical*
- * 32x128 portrait space and software-rotate every lit pixel into the physical
- * 128x32 page buffer (pset() below). split42 has no RGB, so both halves share the
- * top chrome; the middle band differs by physical side (see the layout comment in
- * oled_update_buffer). Design/preview: dev/tools/status_oled42_preview.py mirrors this
- * (--diag for the clip check).
+ * Portrait status screen. The 128x32 OLED is mounted rotated 90°, so it reads as
+ * 32 wide x 128 tall. oled_write_raw() bypasses QMK's OLED_ROTATION, so the layout is
+ * composed in logical 32x128 space and pset() rotates each pixel. Preview:
+ * dev/tools/status_oled42_preview.py (--diag for the clip check).
  *
  *   logical portrait (both halves)          left side        right side
  *   ─────────────────────────────           ─────────        ──────────
@@ -62,9 +52,8 @@ extern const GFXfont NotoSans_Regular_Nano_10px7b;
 #define P_H 128                // logical portrait height (= physical panel width)
 #define STATUS_STRIDE 128      // scratch page-buffer stride (BUFFER_BYTE_WIDTH)
 
-// 90° mapping: logical portrait (lx,ly) -> physical panel (px,py) in page format.
-// If the screen comes up upside-down / mirrored on real hardware, flip this switch
-// (it is the ONLY orientation knob — everything else composes in logical space).
+// 90° mapping: logical (lx,ly) -> physical page format. The only orientation setting:
+// flip it if the screen is upside down or mirrored.
 #define POLY42_STATUS_ROT_CW 1
 static inline void pset(uint8_t* buf, int lx, int ly) {
     if ((unsigned)lx >= P_W || (unsigned)ly >= P_H) return;   // clips negative too
@@ -76,16 +65,14 @@ static inline void pset(uint8_t* buf, int lx, int ly) {
     buf[(py >> 3) * STATUS_STRIDE + px] |= (uint8_t)(1u << (py & 7));
 }
 
-// Blit a full-scale glyph: (x, baseline) in logical portrait coords, no baseline
-// align (uses the glyph's own y/xOffset). Returns the glyph's xAdvance (0 if none).
+// Blit a full-scale glyph at (x, baseline) in logical coords. Returns its xAdvance.
 static int pdraw_glyph(const GFXfont* const* fonts, uint8_t n, int x, int baseline, uint32_t cp, uint8_t* buf) {
     const GFXfont* f;
     const GFXglyph* g = kdisp_gfx_glyph_font(fonts, n, cp, &f);
     if (!g) return 0;
     uint32_t bo = glyph_bitmap_offset(g);
     int w = glyph_width(g), h = glyph_height(g);
-    // Signed — see base/glyph_meta.h. Reading these unsigned turned a text glyph's
-    // yOffset of -8 into 248 and plotted every glyph off-screen (PR #149).
+    // ⚠️ Signed (base/glyph_meta.h); read unsigned, a yOffset of -8 becomes 248.
     int xo = glyph_x_offset(g), yo = glyph_y_offset(g);
     const uint8_t* bmp = font_bitmap(f);
     const uint8_t cb = (h > 0) ? glyph_col_bytes((uint8_t)h) : 0;
@@ -120,8 +107,7 @@ static void pdraw_glyph_center(const GFXfont* const* fonts, uint8_t n, int basel
     pdraw_glyph(fonts, n, x, baseline, cp, buf);
 }
 
-// Draw a glyph downsampled 2x (raw top-left at (x, top_y), offsets ignored — like
-// kdisp_draw_glyph_half_at). Returns the halved height. Used for the globe.
+// Draw a glyph downsampled 2x, raw top-left at (x, top_y). Returns the halved height.
 static int pdraw_glyph_half(const GFXfont* const* fonts, uint8_t n, int x, int top_y, uint32_t cp, uint8_t* buf) {
     const GFXfont* f; const GFXglyph* g = kdisp_gfx_glyph_font(fonts, n, cp, &f); if (!g) return 0;
     uint32_t bo = glyph_bitmap_offset(g);
@@ -138,13 +124,8 @@ static int pdraw_glyph_half(const GFXfont* const* fonts, uint8_t n, int x, int t
     return (h + 1) / 2;
 }
 
-// The layout name is drawn at NATIVE size (see LAYOUT_NAME_BASE). It used to go
-// through a word-level 2x2-OR half-scale downsample of the 19px _Mid_ font; that
-// is the wrong tool for grid-fitted output -- ORing pixel pairs thickens every
-// stem back to ~2px and closes the counters, so "Qwrty" ran its w and r
-// together. A real 10px face (nano_font.h) is both crisper and narrower.
-// Cap top lands on logical row 52, where the half-scale render put it:
-// the _Nano_ cap height is 7, so baseline = 52 + 7.
+// The layout name is drawn at native size in the 10px face; a 2x2-OR downsample of a
+// larger face closes the counters. Cap top on logical row 52; cap height 7.
 #define LAYOUT_NAME_BASE 59
 
 static void pdraw_bitmap(const uint8_t* pgm, int ox, int oy, int w, int h, uint8_t* buf) {
@@ -155,10 +136,8 @@ static void pdraw_bitmap(const uint8_t* pgm, int ox, int oy, int w, int h, uint8
                 pset(buf, ox + gx, oy + gy);
 }
 
-// 10-segment brightness gauge (contrast 0..FULL_BRIGHT), left-aligned. Filled
-// segments step up in height left-to-right (same staircase as split72's gauge, at
-// half the pitch to fit 32px), so the level reads from the silhouette and not just
-// from where the bars stop. Unlit segments keep a 1px foot so the full scale shows.
+// 10-segment brightness gauge (contrast 0..FULL_BRIGHT), left-aligned staircase like
+// split72's at half the pitch. Unlit segments keep a 1px foot.
 #define P42_GAUGE_MIN_H 2
 static void pdraw_brightness(uint8_t contrast, int bottom_y, uint8_t* buf) {
     int bars = (contrast * 10 + FULL_BRIGHT / 2) / FULL_BRIGHT; if (bars > 10) bars = 10;
@@ -180,25 +159,19 @@ void oled_update_buffer(void) {
     const GFXfont* tinyFont[] = { &NotoSans_Regular_Nano_10px7b };
     uint32_t nbuf[8];
 
-    // Row 1: role icon (USB trident / Link ⇄) + word. Link icon runs half off the
-    // left edge (intentional); pset() clips the negative-x columns.
+    // Row 1: role icon + word. The Link icon is half off the left edge; pset() clips it.
     if (is_usb_host_side()) { pdraw_bitmap(usb_status_bitmap,  -3, 0, 16, 16, buf); pdraw_text(tinyFont, 1, 10, 12, U"Usb", buf); }
     else                    { pdraw_bitmap(link_status_bitmap, -8, 0, 16, 16, buf); pdraw_text(tinyFont, 1, 10, 12, U"Lnk", buf); }
 
-    // The two halves carry DIFFERENT panels rather than the same one twice: at 32px
-    // wide there is no room to repeat, and layer/layout/brightness/speed all describe
-    // the keyboard as a whole, so one copy is enough. The layout half keeps those; the
-    // lock half gets the locks and the language slot. Each is then spread over the
-    // full 128px column instead of bunching at the top.
+    // At 32px there is no room to repeat panels: the layout half shows layer, layout,
+    // brightness and speed; the lock half shows the locks and the language slot.
     const bool locks_side = (!side_is_undecided() && !is_left_side());
     if (!locks_side) {
         // Layer icon + number
         pdraw_glyph(g_all_fonts, g_all_font_count, 0, 41, ICON_LAYER[0], buf);
         hex_to_u32_string(nbuf, sizeof(nbuf), get_highest_layer(gl->layer));
         pdraw_text(tinyFont, 1, 18, 38, nbuf, buf);
-        // Layout name (short), Nano 10px at NATIVE size, centered. LAYOUT_NAME_BASE
-        // is picked so the cap top still lands on logical row 52, exactly where the
-        // old half-scale render put it.
+        // Layout name, native size, centred.
         pdraw_text_center(nanoFont, 1, LAYOUT_NAME_BASE, poly_layout_name_short(get_local_layer()->def_layer), buf);
         pdraw_brightness(ls->contrast, 82, buf);
         // Typing speed: dial over the value
@@ -208,9 +181,8 @@ void oled_update_buffer(void) {
     } else {
         pdraw_glyph_center(g_all_fonts, g_all_font_count, 36, gl->led_state.num_lock  ? ICON_NUMLOCK_ON[0] : ICON_NUMLOCK_OFF[0], buf);
         pdraw_glyph_center(g_all_fonts, g_all_font_count, 60, gl->led_state.caps_lock ? ICON_CAPSLOCK_ON[0] : ICON_CAPSLOCK_OFF[0], buf);
-        // Globe (half-scale) + the "xx-YY" code stacked under it, as split72 does in
-        // its RGB-off column. One line will not do: "en-US" is 32px at 6pt, the exact
-        // panel width, and the widest code ("mn-MN") is 40px.
+        // Globe (half-scale) with "xx-YY" stacked under it: one line does not fit
+        // ("mn-MN" is 40px at 6pt).
         const int gh = pdraw_glyph_half(g_all_fonts, g_all_font_count, (P_W - 20) / 2, 68, 0x1F310 /*🌐*/, buf);
         const uint32_t* code = poly_lang_code(ls->lang);
         for(uint8_t half = 0; half < 2 && code[0]; ++half) {
@@ -223,9 +195,8 @@ void oled_update_buffer(void) {
     pdraw_text_center(tinyFont, 1, 127, side_is_undecided() ? U"?" : (is_left_side() ? U"L" : U"R"), buf);
 }
 
-// "Updating fonts/firmware …" screen (128x32) shown while a flash is in progress.
-// kdisp_set_buffer(0) clears the scratch first. For a FIRMWARE flash the master can't
-// repaint a moving bar mid-stream, so it shows a static notice and the slave the bar.
+// Flash-in-progress screen (128x32). During a firmware flash the master shows a static
+// notice and the slave shows the progress bar.
 void oled_update_buffer_fw_update(void) {
     uint32_t buffer[8];
     kdisp_set_buffer(0);
@@ -241,8 +212,7 @@ void oled_update_buffer_fw_update(void) {
         return;
     }
 
-    // Until the first chunk lands the staging area is being erased; "0%" there
-    // looked like a stalled update. No bar either: it would sit empty.
+    // During the erase, "0%" and an empty bar looked stalled.
     const bool erasing = fw_update_erasing();
 
     if (fonts) {

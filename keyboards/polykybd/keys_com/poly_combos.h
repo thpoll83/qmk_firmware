@@ -1,12 +1,10 @@
 // Copyright 2026 Thomas Pollak
 // SPDX-License-Identifier: GPL-2.0-or-later
 //
-// Runtime combos and tap dance (HID cmd 48, protocol v33): the firmware side of the
-// store. The record format is base/combo_store.h; the implementation, the RAM cost
-// and the way to reduce it are described at the top of poly_combos.c.
-//
-// POLY_RUNTIME_COMBOS is defined by rules.mk for every build except the DOOM
-// monolith; without it every call below is an inline no-op.
+// Runtime combos and tap dance (HID cmd 48, protocol v33). Record format:
+// base/combo_store.h; implementation and RAM cost: poly_combos.c.
+// POLY_RUNTIME_COMBOS is defined by rules.mk except for the DOOM monolith; without it
+// every call below is an inline no-op.
 
 #pragma once
 

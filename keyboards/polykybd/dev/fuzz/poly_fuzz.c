@@ -721,7 +721,6 @@ int poly_fuzz_ai_events(const uint8_t *data, size_t size) {
             if (slot[i] != want) rc = 2;
             if (slot[i] != AI_SLOT_NONE && slot[i] >= NUM_OVERLAY_SLOTS) rc = 2;
         }
-        // 3: a finished agent rings at most AI_DONE_RIPPLES times.
         uint8_t prev[AI_NUM_KEYS];
         for (unsigned i = 0; i < AI_NUM_KEYS; ++i)
             prev[i] = (uint8_t)((state[i] + 1u) % AI_STATE_COUNT);

@@ -1,10 +1,9 @@
 // Copyright 2026 thpoll83
 // SPDX-License-Identifier: GPL-2.0-or-later
 //
-// Board init: keyboard_pre_init_user(), keyboard_post_init_user() and its
-// post_init_*() steps, eeconfig_init_kb() / eeconfig_init_user() and oled_init_user().
-// The steps run in boot order; the splash steps and boot sub-steps they report are
-// the ones a hang report names. Moved out of keys_com/poly_keymap.c.
+// Board init: keyboard_pre_init_user(), keyboard_post_init_user() and its post_init_*()
+// steps in boot order, eeconfig_init_kb() / eeconfig_init_user() and oled_init_user().
+// The splash steps and boot sub-steps are what a hang report names.
 
 #include QMK_KEYBOARD_H
 
@@ -62,10 +61,8 @@
 static enum lang_layer g_lang_init = INIT_LANG;
 
 #ifdef POLY_DUMMY_TXN_TEST
-// Root-cause experiment: a no-op split-transaction handler. Registering three of these
-// grows NUM_TOTAL_TRANSACTIONS by 3 (matching the working pointing build) without the
-// pointing device, to test whether split42's dead split link is transaction-count
-// dependent. Never actually invoked (the master never execs these ids).
+// split42 experiment: no-op handlers that grow NUM_TOTAL_TRANSACTIONS by 3 without the
+// pointing device. Never invoked.
 static void user_sync_dummy_handler(uint8_t in_len, const void* in_data, uint8_t out_len, void* out_data) {
     (void)in_len; (void)in_data; (void)out_len; (void)out_data;
 }
@@ -82,11 +79,9 @@ static void boot_trace(const uint32_t* digit) {
 #endif
 
 // ---- keyboard_post_init_user(), in the order it runs -----------------------------
-// Each step is called once, from keyboard_post_init_user() below. The order is the
-// boot order; the splash and sub-step numbers in the steps are what a hang report names.
 
-// The tables that come from flash and EEPROM before anything draws: MIDI octave,
-// handedness repair, combos, macro labels.
+// Tables from flash and EEPROM before anything draws: MIDI octave, handedness repair,
+// combos, macro labels.
 static void post_init_tables(void) {
 #ifdef MIDI_ENABLE
     // QMK starts at octave index 4 (OCTAVE_2), where MI_C plays MIDI note 48, C3. One
@@ -94,31 +89,22 @@ static void post_init_tables(void) {
     // row is drawn as. setup_midi() already ran from protocol_pre_init().
     midi_config.octave = QK_MIDI_OCTAVE_3 - MIDI_OCTAVE_MIN;
 #endif
-    // (The previous run's crash record was captured and archived at the top of
-    // keyboard_pre_init_user(); the boot banner reports it.)
-    // Put the EEPROM handedness byte back when the flash stamp outvoted it.
-    // Nothing in this build READS that byte (config.h drops EE_HANDS), so this is
-    // purely so a downgrade to firmware predating the stamp still comes up on the
-    // right side. Deliberately not in pre_init: quantum_init() runs between the
-    // two and erases the whole store when the magic reads invalid, which is
-    // exactly the state a wipe leaves behind. Ahead of emit_boot_banner() below,
-    // so the banner can report the repair.
+    // Put the EEPROM handedness byte back when the flash stamp outvoted it, so a
+    // downgrade to firmware without the stamp picks the right side. Not in pre_init:
+    // quantum_init() runs in between and may erase the store. Before
+    // emit_boot_banner(), which reports the repair.
     poly_hand_post_init();
     poly_combos_init();   // cmd 48: this half's flash sector into QMK's tables
     user_lang_init();     // cmd 51: this half's user language slots
-    // Labels live in RAM on both halves (the render path reads one per macro keycap per
-    // refresh). Each half loads its own EEPROM copy, then the master overwrites the
-    // slave's over the link -- so a role swap makes whichever half the host talks to
-    // the authority, with no handedness bookkeeping.
+    // Labels are in RAM on both halves. Each half loads its own EEPROM copy, then the
+    // master overwrites the slave's over the link.
     poly_macro_labels_load();
     // Give the slots nothing has claimed their stock look, so a keyboard that has never
     // met the host app still shows sixteen tellable-apart macro keycaps rather than
     // sixteen "M<n>" ones. Writes EEPROM only on the boot that finds a slot empty.
     poly_macro_seed_defaults();
-    // Queue them all. Nothing detects "the link is up" here and nothing needs to: the
-    // sync tick only clears a label's bit on a real ACK, so the queue simply drains
-    // once the slave starts answering. Same shape as the state diff being its own
-    // retry queue.
+    // Queue them all; a label's bit clears only on a real ACK, so the queue drains once
+    // the slave answers.
     poly_macro_labels_mark_all_dirty();
 #ifdef FW_UP_BOOT_TRACE
     boot_trace(U"1");
@@ -128,12 +114,9 @@ static void post_init_tables(void) {
 // QMK debug flags (debug_enable: POLYKYBD_DEBUG builds start with it on) and the
 // pointing device CPI.
 static void post_init_debug_flags(void) {
-    // Customise these values to desired behaviour
-    // SECURITY: default OFF. debug_enable now gates keystroke logging to the HID
-    // console (process_record_user) and the host-driven active-control HID commands
-    // (cmd 14 key injection, cmd 23 bootloader entry). Enable at runtime with the
-    // DB_TOGG key (physical access required) when you actually want demo/debug.
-    // A POLYKYBD_DEBUG build (rules.mk, test builds only) starts with it on.
+    // SECURITY: default off. debug_enable gates keystroke logging to the HID console
+    // (process_record_user), cmd 14 key injection and VIA switch matrix state. Turn it
+    // on with DB_TOGG (physical access). POLYKYBD_DEBUG test builds start with it on.
 #ifdef POLYKYBD_DEBUG
     debug_enable = true;
 #else
@@ -174,11 +157,9 @@ static void post_init_layers_and_side(void) {
     splash_progress(2);
 
 #ifdef COMMUNITY_MODULE_POLYMOD_LTR559_ENABLE
-    // The module's keyboard_post_init hook has already probed the sensor — QMK
-    // runs keyboard_post_init_modules() before keyboard_post_init_kb()/_user(),
-    // so ltr559_available() is answerable here. It probes on BOTH halves (the
-    // sensor can be soldered to either half's expansion port); the half that
-    // finds it uses it, the other stays disabled after bounded retries.
+    // The module's post_init hook has already probed the sensor (QMK runs
+    // keyboard_post_init_modules() first). Both halves probe; the half that finds it
+    // uses it.
     if (ltr559_available()) {
         uprint("LTR-559 sensor detected.\n");
     }
@@ -220,12 +201,8 @@ static void post_init_peripherals_and_core1(void) {
 
 // The split-link RPCs and fw-staging (boot sub-steps 1 to 4, splash step 6).
 static void post_init_split_rpcs(void) {
-    // ⚠️ Sub-steps, because 63% -> 75% is the gap a boot hang has repeatedly landed
-    // in and "somewhere in these four calls" is as far as the milestone can narrow
-    // it. Everything here is cheap on paper — array writes and XIP reads — which is
-    // exactly why the hang is interesting: it points at core1, launched immediately
-    // above, rather than at the calls themselves. The sub-step is what turns the
-    // next occurrence into a name instead of a photograph of a percentage.
+    // ⚠️ Sub-steps: boot hangs have repeatedly landed between 63% and 75%, right after
+    // core1 is launched. The sub-step names the call.
     boot_substep(1, 4);                    // core1 launched, about to register RPCs
     transaction_register_rpc(USER_SYNC_POLY_DATA,           user_sync_poly_data_handler);
     transaction_register_rpc(USER_SYNC_LAYER_DATA,          user_sync_layer_data_handler);
@@ -255,16 +232,12 @@ static void post_init_split_rpcs(void) {
     boot_substep(4, 4);                    // fw_staging_init() returned (apply-log + done-record read)
     splash_progress(6);                 // split RPCs registered, fw-staging up
 }
-// Writes one stored keycode (big-endian, as QMK stores it) with ONE 2-byte EEPROM
-// write. QMK's setters write the two bytes separately, and a reset between them leaves
-// a value that is neither the old nor the new keycode, which the next boot can no
-// longer recognise (0x7E41 -> 0xA041 is another language). With wear levelling, a
-// write of up to 5 bytes is one log entry, so no other value can come between the two
-// bytes. Falls back to QMK's setter when the read-back differs (an address mismatch).
-// ⚠️ Known limit: on the RP2040 the entry is itself three 16-bit flash programs. A
-// reset between the second and the third reads back as the new high byte with a low
-// byte of 0, i.e. KCL_ENUS. The window is a few flash programs per moved key, on the
-// first boot only; every QMK EEPROM write shares it (log entries have no checksum).
+// Writes one stored keycode (big-endian, as QMK stores it) with one 2-byte EEPROM
+// write; QMK's setters write the bytes separately, and a reset in between leaves an
+// unknown keycode. With wear levelling a write of up to 5 bytes is one log entry.
+// Falls back to QMK's setter when the read-back differs.
+// ⚠️ Known limit: the RP2040 log entry is three 16-bit flash programs; a reset between
+// the second and third reads back as KCL_ENUS. First boot only.
 static void migrate_word(uintptr_t addr, uint16_t keycode, bool is_key, uint8_t layer, uint8_t a, uint8_t b) {
     const uint8_t be[2] = {(uint8_t)(keycode >> 8), (uint8_t)(keycode & 0xFFu)};
     eeprom_update_block(be, (void *)addr, sizeof(be));
@@ -324,10 +297,8 @@ static void post_init_load_settings(poly_eeconf_t* ee) {
     local_state->lang = lang_resolve(eeconf_lang(ee));
     local_state->contrast = ee->brightness;
     note_user_brightness(ee->brightness);
-    // If host-auto brightness was engaged before the reboot, come up in auto mode
-    // at the last auto value instead of the deliberate manual brightness (which the
-    // host never refreshes, so a stale low manual value would otherwise show until
-    // the host re-engages). Overrides local_state->contrast when auto was on.
+    // If host-auto brightness was on before the reboot, come up in auto mode at the
+    // last auto value (overrides local_state->contrast).
     load_auto_brightness(ee->auto_brightness);
     note_idle_style(ee->idle_style);
     note_idle_timeout(ee->idle_timeout);   // BEFORE the banner below, which prints it
@@ -365,22 +336,14 @@ static void post_init_load_settings(poly_eeconf_t* ee) {
 
 // The stored keymap's format check and its one-time migrations.
 static void post_init_keymap_storage(poly_eeconf_t* ee) {
-    // The dynamic keymap is stored BY LAYER INDEX and QMK does not version it, so a
-    // build whose layer enum has shifted would read the previous occupant of every
-    // slot above the change. Discard it once, then stamp the revision so the next
-    // boot is a no-op. Done here rather than in eeconfig_init_user() because the
-    // user datablock and the keymap are separate blocks with separate lifetimes —
-    // the keymap survives a user-data re-init, which is exactly the case that would
-    // otherwise slip through.
-    // Timed and reported on the banner tick (note_keymap_storage) as well as printed
-    // here: this discard rewrites the capped keymap, the encoder map and the whole
-    // macro region -- a few kB of wear-levelled EEPROM -- inside post_init. USB is
-    // already connected by then (protocol_pre_init() runs before keyboard_init()), so
-    // the host is enumerating while this writes; a wear-levelling erase here masks
-    // the USB interrupt for tens of ms (docs/build/upstream-patches.md -> "ChibiOS-Contrib RP2040
-    // USB driver"). No console is attached yet either: the one-shot uprintf below is
-    // usually lost, so a board that spends a long time here (or never leaves) looks
-    // simply dead.
+    // The dynamic keymap is stored by layer index and QMK does not version it, so a
+    // build with a shifted layer enum would read the wrong layers. Discard it once and
+    // stamp the revision. Here, not in eeconfig_init_user(): the keymap survives a
+    // user-data re-init.
+    // ⚠️ The discard writes a few kB while USB enumerates; a wear-levelling erase masks
+    // the USB interrupt for tens of ms (docs/build/upstream-patches.md -> "ChibiOS-Contrib
+    // RP2040 USB driver"). No console yet, so it is timed and reported on the banner
+    // tick (note_keymap_storage).
     const uint8_t  stored_fmt = ee->keymap_layers_fmt;
     const bool     need_reset = (stored_fmt != KEYMAP_STORAGE_CURRENT);
     const uint32_t reset_t0   = timer_read32();
@@ -395,20 +358,15 @@ static void post_init_keymap_storage(poly_eeconf_t* ee) {
     }
     note_keymap_storage(stored_fmt, need_reset,
                         need_reset ? timer_elapsed32(reset_t0) : 0);
-    // The split72 default layouts have the AI key where Hyper was. A stored keymap
-    // takes priority over the defaults, so a board that stored one gets the change
-    // once here: only keys that still hold Hyper at those positions change, the rest
-    // of the keymap and the macros stay (state.h, keymap_mig).
+    // split72 defaults have the AI key where Hyper was. A stored keymap gets it once:
+    // only keys still holding Hyper there change (state.h, keymap_mig).
     if (ee->keymap_mig < KEYMAP_MIG_AI_KEY) {
         const uint8_t moved = dynamic_keymap_migrate_poly(KC_HYPR, KC_AI);
         stamp_keymap_mig(KEYMAP_MIG_AI_KEY);
         note_keymap_migration(KEYMAP_MIG_AI_KEY, moved);   // printed on the banner tick
     }
-    // Fn + the key above the right Shift opens the MIDI layer (split72 default, the
-    // key the host's MIDI guide points at). A stored Fn layer still has it
-    // transparent: change it there once, and only where it is still transparent.
-    // Only on _FL: the utility layer has TO(_ML) too, and a transparent key a user
-    // put there stays.
+    // Fn + the key above the right Shift opens the MIDI layer. Change a stored _FL once,
+    // only where that key is still transparent; the utility layer is not touched.
     if (ee->keymap_mig < KEYMAP_MIG_FN_MIDI) {
         const uint8_t moved = dynamic_keymap_migrate_layers_poly(_FL, _FL + 1, KC_TRNS, TO(_ML));
         stamp_keymap_mig(KEYMAP_MIG_FN_MIDI);
@@ -427,10 +385,8 @@ static void post_init_keymap_storage(poly_eeconf_t* ee) {
 // The OS state and the synced fields the first render reads.
 static void post_init_seed_state(poly_eeconf_t* ee) {
     poly_sync_t* local_state = access_local_state();
-    // Restore the active-OS state (auto/manual + last known OS). Auto by default, so
-    // a fresh EEPROM re-resolves per host via detection / host push; a manual pin
-    // (e.g. Android) sticks. Seed local_state->active_os so the first render before
-    // housekeeping runs already reflects the restored OS.
+    // Restore the active-OS state (auto by default; a manual pin sticks) and seed
+    // local_state->active_os for the first render.
     load_os_state(ee->os_state);
     // Seed with the same OS|auto-flag encoding housekeeping uses, so the first
     // render/sync before housekeeping runs shows the correct auto/pin badge.
@@ -451,31 +407,17 @@ static void post_init_seed_state(poly_eeconf_t* ee) {
 
 // The persisted Intl latin picks and assignments: migrate and normalise.
 static void post_init_latin_table(poly_eeconf_t* ee) {
-    // Normalise the persisted latin-variation picks.  Each nibble can hold 0..15
-    // while only LATIN_EX_VARIATIONS slots exist, and a row may have lost entries
-    // since the byte was written, so a stale EEPROM can name a slot that is empty
-    // or off the end.  latin_variation() falls back to slot 0 at read time either
-    // way; rewriting the byte here stops a dead index in one case's nibble being
-    // carried forward every time the other case is re-picked.
+    // Normalise the persisted variation picks: a nibble can name an empty or missing
+    // slot. latin_variation() falls back to slot 0 anyway; rewriting stops a dead index
+    // from being carried forward.
     latin_sync_t* latin_table = access_global_latin_table();
     bool latin_normalised = false;
-    // ⚠️ The assignment map MUST be gated on the version byte — do NOT infer "never
-    // written" from the bytes themselves. An earlier version of this relied on
-    // LATIN_ASSIGN_NONE being all-bits-set and an unwritten EEPROM reading 0xFF;
-    // that is wrong for this backend. QMK's wear-levelling normalises its backing
-    // store so cleared bytes arrive as ZERO (quantum/wear_leveling/wear_leveling.c
-    // clears the cache with memset(...,0) and requires a 0xFF store to return the
-    // complement), so the map read back as all 0x00 = "every key hosts letter 0",
-    // and every keycap on the Intl layer showed a variation of 'a' (field, first
-    // flash). LATIN_PICK_INTERLEAVED is only ever stamped by firmware that writes
-    // this field in the same breath, so it is the one trustworthy witness that the
-    // bytes mean anything.
-    // ⚠️ The letter block is copied at LATIN_*_BASE_BYTES, not sizeof(): EEPROM
-    // keeps the letters and the punctuation apart so the letter block can keep the
-    // size and offset it shipped with (see state.h). The punctuation half of both
-    // arrays is filled from the ext block further down — unconditionally, because
-    // the ASSIGN split is not byte-aligned (26 x 6 = 156 bits), so the 20th base
-    // byte carries four bits of the first punctuation field with it.
+    // ⚠️ Gate the assignment map on the version byte, never on the bytes: wear levelling
+    // returns cleared bytes as zero, not 0xFF, so an unwritten map reads as "every key
+    // hosts letter 0". LATIN_PICK_ASSIGN_OK is stamped only together with the field.
+    // ⚠️ The letter block is copied at LATIN_*_BASE_BYTES, not sizeof() (state.h). The
+    // punctuation half is filled from the ext block below unconditionally: 26 x 6 bits
+    // is not byte-aligned, so the last base byte has four bits of punctuation.
     if(ee->latin_pick_migrated == LATIN_PICK_ASSIGN_OK) {
         memcpy(latin_table->assign, ee->latin_assign, LATIN_ASSIGN_BASE_BYTES);
     } else {
@@ -508,11 +450,8 @@ static void post_init_latin_table(poly_eeconf_t* ee) {
         }
         latin_normalised = true;
     }
-    // The punctuation targets, from their own appended block. An EEPROM written
-    // before they existed reads this as zeros (wear-levelling clears to 0, NOT to
-    // 0xFF — see state.h), which is why "never written" is decided by the format
-    // byte and not by the bytes: zeroed assignments would mean "every punctuation
-    // key hosts A", the exact failure the letter map already shipped once.
+    // The punctuation targets, from their own block, gated on the format byte for the
+    // same reason (cleared EEPROM reads as zeros).
     if(ee->latin_ext_fmt == LATIN_EXT_OK) {
         memcpy(latin_table->ex + LATIN_PICK_BASE_BYTES, ee->latin_ex_ext, LATIN_PICK_EXT_BYTES);
         for(uint8_t i = 0; i < LATIN_PUNCT_TARGETS; i++) {
@@ -526,10 +465,7 @@ static void post_init_latin_table(poly_eeconf_t* ee) {
         }
         latin_normalised = true;           // stamp the ext block at the next flush
     }
-    // ⚠️ Validate each pick against the row its key actually HOSTS, not against the
-    // field index. Those are the same number only while every key is unassigned;
-    // once a key is remapped, checking latin_ex_map[field] would validate the pick
-    // against the wrong letter and zero perfectly good choices.
+    // ⚠️ Validate each pick against the row its key hosts, not the field index.
     for(uint8_t slot = 0; slot < LATIN_TARGETS; slot++) {
         const int8_t letter = latin_assign_get(latin_table->assign, slot);
         for(uint8_t c = 0; c < 2; c++) {
@@ -550,14 +486,8 @@ static void post_init_latin_table(poly_eeconf_t* ee) {
         }
     }
     if(latin_normalised) {
-        // access_global_latin_table() returns &g_latin, i.e. the very buffer
-        // save_user_latin() writes, so the normalised bytes are already in place --
-        // they only need scheduling for the next flush point.  Gate it on an actual
-        // change: marking latin dirty unconditionally would rewrite the 26-byte
-        // block on EVERY boot->suspend cycle with nothing to correct, and EEPROM
-        // write frequency is load-bearing here (the wear-levelling consolidation
-        // erase blocking a split transaction is what made the slave go
-        // unresponsive -- see the readme).  A corrupt byte thus converges once.
+        // The normalised bytes are already in g_latin; schedule a flush only on a real
+        // change, to avoid an EEPROM write on every boot.
         mark_latin_dirty();
     }
 }
@@ -581,53 +511,29 @@ void keyboard_post_init_user(void) {
     splash_progress(7);                 // EEPROM config (brightness/lang/OS/MRU) loaded
 
     set_displays(local_state->contrast, false);   // active brightness (auto value if restored, else manual)
-    // …and bring the status panel up on the same scale (local_state->contrast was
-    // just loaded from EEPROM above). QMK's oled_init() programs the contrast
-    // register to OLED_BRIGHTNESS unconditionally, so without this a board that
-    // booted with a stored brightness of 2 would light its status OLED at full
-    // until the first contrast change moved it.
+    // Bring the status panel to the stored brightness: QMK's oled_init() sets
+    // OLED_BRIGHTNESS unconditionally.
     oled_set_brightness(status_oled_level(false));
 
     // One-time startup animation: on the very first boot (fresh EEPROM), play the
     // procedural intro once, then persist BOOT_INTRO_DONE (in the housekeeping
     // finish edge). Each half reads its own flag and animates its own keycaps.
     note_boot_flags(ee.boot_flags);
-    // The boot-time auto-play of Eden that used to wedge a half is the first-run
-    // trigger below; see the note there for what the hang was and why it is fixed.
 #ifdef FW_UP_BOOT_TRACE
     boot_trace(U"4");
 #endif
     splash_progress(SPLASH_DONE);       // boot complete: full splash, dwell, then legends
     // First-run experience: Eden, then the tutorial. boot_intro_pending() reads the
-    // EEPROM marker — which is stamped only once the TUTORIAL has been seen or skipped,
-    // so an interrupted first run replays both and a completed one never returns. The
-    // marker survives a firmware flash: EEPROM is the last 8 KB of the chip
-    // (0x7FE000..0x800000), outside every region any flash path writes.
-    //
-    // ⚠️ boot_intro_pending() had NO callers before this — the marker, the pending check
-    // and the finish edge all existed, but nothing ever started the animation at boot.
-    //
-    // ON BY DEFAULT since 1.0.0 (`-e POLYKYBD_BOOT_INTRO=no` opts out; HIL images
-    // default it off, see rules.mk). It was off for a long time because boot auto-play
-    // had wedged a half and the hang was never understood. It is understood now: the
-    // master bumps anim_nonce at boot, and the SLAVE's poly-sync handler started Eden
-    // RIGHT THERE — on the split-protocol thread (serial_protocol.c's SlaveThread,
-    // HIGHPRIO), concurrently with the slave's own post_init. Both wrote the keycap SPI
-    // bus at once and the slave parked forever in a spiSend() with no timeout, status
-    // panel frozen at "100%" with no render sub-steps (hardware, 2026-09-25). The
-    // handler now only records the request and housekeeping starts it
-    // (split_sync_drain_anim_replay()). The rounds of tutorial testing since have run
-    // this exact path on every reset (POLYKYBD_TUTORIAL_TEST) without a recurrence.
-    // What runs HERE is cheap — arming, and startup_anim_start()'s contrast write; the
-    // frames render from housekeeping, after crash_watchdog_start() below.
+    // EEPROM marker, stamped when the tutorial is seen or skipped; it survives a
+    // firmware flash. On by default (`-e POLYKYBD_BOOT_INTRO=no` opts out; HIL images
+    // default off, rules.mk).
+    // ⚠️ The slave's poly-sync handler only records the Eden request; housekeeping
+    // starts it (split_sync_drain_anim_replay()). Starting it on the split-protocol
+    // thread raced the keycap SPI bus and hung the slave in spiSend().
 #if defined(POLYKYBD_BOOT_INTRO) || defined(POLYKYBD_TUTORIAL_TEST)
-    // ⚠️ The TEST build respects the marker too. It used to force this true on every
-    // reset, and a tester who had FINISHED the lesson saw it again after a restart. The
-    // test build's marker is keyed to the build instead (boot_done_value() in state.c),
-    // so each newly flashed image plays once and a finished lesson stays finished; RESET
-    // Eden replays it by hand. It still uses the Eden hand-off (ARMED is set right here,
-    // before the first sync), never a direct start from each half's own timer, which
-    // raced and left the slave on the default layer.
+    // The test build respects the marker too, keyed to the build (boot_done_value() in
+    // state.c), so each new image plays once. It uses the Eden hand-off (ARMED set
+    // here), never a start from each half's own timer.
     const bool first_run = boot_intro_pending();
 #    ifdef POLYKYBD_TUTORIAL_TEST
     uprintf("Tutorial TEST build: first-run %s\n", first_run ? "pending" : "already played");
@@ -635,13 +541,9 @@ void keyboard_post_init_user(void) {
     if (first_run) {
         arm_tutorial_after_intro();
         startup_anim_start();
-        // ⚠️ The master's marker decides for BOTH halves. RESET Eden runs on the
-        // master only and so clears only the master's marker; a slave that already
-        // saw the tutorial reads DONE and would sit out the first run. The nonce
-        // replays Eden there exactly as KC_EDEN does (split_sync.c's anim_replay), and
-        // is a no-op on a slave already animating from its own pending marker.
-        // is_keyboard_master(), not is_usb_host_side(): the bridge role is not known
-        // yet this early, while QMK's split role is.
+        // ⚠️ The master's marker decides for both halves: the nonce replays Eden on the
+        // slave (split_sync.c's anim_replay). is_keyboard_master(), not
+        // is_usb_host_side(): the bridge role is not known this early.
         if (is_keyboard_master()) local_state->anim_nonce++;
     }
 #endif
@@ -653,40 +555,25 @@ void keyboard_post_init_user(void) {
 
 // Pre-initialization setup: initializes display hardware, loads EEPROM config, shows splash screen.
 void keyboard_pre_init_user(void) {
-    // FIRST, before any of our own init and before QMK's (matrix, split link and
-    // status OLED all run between here and post_init): did the previous run end
-    // in a crash? Captures the NOLOAD record + reset cause into RAM and stamps
-    // the phase BOOT, so a fault anywhere in this boot is recorded as one and
-    // the previous record is already archived if it recurs. The flash write
-    // runs here without the core1 lockout, which is only safe because core1 has
-    // not been launched yet (see crash_record.h) -- keep this ahead of
-    // post_init's multicore_launch_core1().
+    // First, before any init: did the previous run crash? Captures the NOLOAD record
+    // and reset cause and stamps phase BOOT. ⚠️ Its flash write takes no core1 lockout,
+    // which is safe only before multicore_launch_core1() (crash_record.h).
     crash_record_init();
 
 #if defined(RGB_MATRIX_ENABLE) && defined(WS2812_VENDOR)
-    // Blank the LEDs now. They keep the last colour they were sent until the
-    // first rgb_matrix flush, and QMK runs rgb_matrix_init() only after
-    // split_pre_init(). On a Rev.2 board the slave waits 2 s there for USB
-    // (is_keyboard_master_impl(), polykybd.c), so after an apply its orange cue
-    // stayed on about 2 s longer than the master's (reported from hardware
-    // 2026-11-27). ws2812_init() runs once; rgb_matrix_init()'s call is a no-op.
+    // Blank the LEDs now: QMK's rgb_matrix_init() runs after split_pre_init(), where a
+    // Rev.2 slave waits 2 s for USB, so the apply cue stayed on longer there.
     ws2812_init();
     ws2812_set_color_all(0, 0, 0);
     ws2812_flush();
 #endif
 
-    // Resolve handedness while the EEPROM's own verdict is still readable. It has
-    // to be HERE, in keyboard_setup(), because keyboard_init() later runs
-    // quantum_init()'s `if (!eeconfig_is_enabled()) eeconfig_init()` -- an erase of
-    // the whole store -- and after that point "the store was wiped" and "the store
-    // is fine" look identical, which is the one input poly_hand_decide() needs.
-    // Same core1 rule as crash_record_init() above: the migration write takes no
-    // lockout because core1 has not been launched yet.
-    // Provisioning build (-e POLYKYBD_FORCE_HAND=left|right): stamp the side from
-    // the image, BEFORE the resolve below, so poly_hand_boot_init() reads it back
-    // and reports SRC_STAMP and drives the EEPROM repair through the ordinary path.
-    // Written as two plain #ifs rather than IS_DEFINED(), which needs the macro to
-    // expand to 0/1 -- OPT_DEFS passes these with no value at all.
+    // Resolve handedness while the EEPROM's verdict is readable: keyboard_init() later
+    // runs quantum_init(), which may erase the store, and then a wipe is invisible to
+    // poly_hand_decide(). No core1 lockout needed yet.
+    // Provisioning build (-e POLYKYBD_FORCE_HAND=left|right): stamp the side first, so
+    // poly_hand_boot_init() reads it back as SRC_STAMP. Plain #ifs: OPT_DEFS passes
+    // these without a value.
 #if defined(POLYKYBD_FORCE_HAND_LEFT)
     poly_hand_force_stamp(true);
 #elif defined(POLYKYBD_FORCE_HAND_RIGHT)
@@ -717,20 +604,9 @@ void keyboard_pre_init_user(void) {
 
     set_displays(50, false);
     set_local_last_latin_keycode(0);
-    // Resolve the side BEFORE the splash so each half shows its own logo
-    // (left = "POLY KYBD", right = "SPLIT 72") instead of both showing the
-    // right-side text.  set_side() otherwise runs only in post_init, after the
-    // splash, so the splash always saw side == UNDECIDED → both rendered "SPLIT 72".
-    //
-    // Resolve through poly_hand_is_left(), which poly_hand_boot_init() above has
-    // already settled from the flash stamp — so this is a cached read that touches
-    // no EEPROM at all.  That matters here specifically: any route through
-    // eeconfig this early — right after eeprom_driver_init() in keyboard_setup,
-    // before the wear-leveling store is validated — can see eeconfig as "not
-    // enabled" and run eeconfig_init() → nvm_eeconfig_erase() →
-    // eeprom_driver_format(), wiping the *entire* emulated EEPROM.  That is what
-    // the old eeconfig_read_handedness() call here had to be careful about, and
-    // what dropping EE_HANDS removed from split_pre_init() as well.
+    // Resolve the side before the splash so each half shows its own logo.
+    // poly_hand_is_left() is a cached read here. ⚠️ No eeconfig access this early: it
+    // can see eeconfig as "not enabled" and format the whole emulated EEPROM.
     set_side(poly_hand_is_left() ? LEFT_SIDE : RIGHT_SIDE);
     show_splash_screen();
 #ifdef FW_UP_BOOT_TRACE
@@ -745,20 +621,10 @@ void keyboard_pre_init_user(void) {
     usb_stress_start();
 }
 
-// Runs immediately after QMK's own dynamic_keymap_reset() in eeconfig_init_quantum().
-//
-// That call is the ONE remaining reachable use of the unbounded reset, and with the
-// encoder/macro regions rebased on DYNAMIC_KEYMAP_UPDATE_MAX_LAYER_COUNT (config.h) it
-// writes layers 9..12 straight over both of them. It cannot be prevented from here --
-// eeconfig.c is upstream and we deliberately do not patch it for this -- but it CAN be
-// repaired, because eeconfig_init_quantum() calls us three lines later, unconditionally,
-// in the same function. dynamic_keymap_reset_poly() rewrites layers 0..8 and the capped
-// encoder map from flash and zeroes the macro buffer, which is exactly the state a fresh
-// EEPROM should be in, so this is the normal initialisation rather than a fix-up that
-// happens to also repair.
-//
-// Nearly free despite running second: eeprom_update_byte() only writes a byte that
-// actually changed, and QMK's pass has already put the correct values in layers 0..8.
+// Runs right after QMK's dynamic_keymap_reset() in eeconfig_init_quantum(), which
+// writes layers 9..12 over the encoder map and macros (config.h). We repair it here:
+// dynamic_keymap_reset_poly() rewrites layers 0..8 and the encoder map from flash and
+// zeroes the macro buffer. eeprom_update_byte() writes only changed bytes.
 void eeconfig_init_kb(void) {
     // Replicate what the weak default does before adding the repair -- overriding it
     // replaces the whole body, and dropping either half here would be silent
@@ -781,17 +647,11 @@ void eeconfig_init_user(void) {
     ee.tail4_fmt = TAIL4_FMT_LANG16;
     ee.brightness = ~FULL_BRIGHT;
     ee.auto_brightness = 0;   // host-auto off on a fresh EEPROM
-    // Born with the board default already recorded as a real choice, rather than
-    // leaning on load_user_eeconf()'s pre-sentinel substitution. Same reasoning as
-    // latin_ex_wide being born widened: a fresh EEPROM should never have to be
-    // migrated, and the zero that {0} leaves here means PULSE, not "unset".
+    // Store the default as a real choice (0 means PULSE, not unset).
     ee.idle_style     = POLY_DEFAULT_IDLE_STYLE;
     ee.idle_style_fmt = IDLE_STYLE_FMT_OK;
-    // Likewise born with a real choice recorded. ⚠️ Through idle_timeout_pack(), not
-    // raw: the stored form is biased by one, and the zero {0} leaves here is the
-    // "never written" value — writing the enum directly would store IDLE_TIMEOUT_15S
-    // as a 0 that the loader then reads back as unset. Same class of trap as the
-    // latin_assign memset two blocks down, opposite direction.
+    // ⚠️ Through idle_timeout_pack(): the stored form is biased by one, and 0 means
+    // "never written".
     ee.idle_timeout   = idle_timeout_pack(POLY_DEFAULT_IDLE_TIMEOUT);
     // Biased like idle_timeout, for the same reason (base/tap_terms.h).
     ee.tapping_term   = tap_term_pack(POLY_DEFAULT_TAPPING_TERM_MS);
@@ -824,9 +684,7 @@ void eeconfig_init_user(void) {
 
 
 // Initializes OLED display: turns off, clears buffer, sets the scroll speed (the DOOM
-// attract logo's hardware scroll), then enables. The scrolling Poly/Kybd logos once
-// drawn here were removed: this runs before the driver is initialised, so they only
-// ever filled RAM and were never seen at boot.
+// attract logo's hardware scroll), then enables.
 oled_rotation_t oled_init_user(oled_rotation_t rotation){
     oled_off();
     oled_clear();

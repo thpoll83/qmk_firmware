@@ -1,26 +1,17 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 // Copyright 2026 PolyKybd
 //
-// The bulk pipe: a second USB channel next to raw HID, for large transfers.
-//
-// Transport: the CDC-ACM "virtual serial" interface QMK already ships
-// (VIRTSER_ENABLE). Its data interface is a pair of BULK endpoints, so the host
-// can send 64-byte packets back to back instead of one 64-byte HID report per
-// 1 ms frame. The host sees a serial port (COM port, /dev/ttyACM*,
-// /dev/cu.usbmodem*) with the keyboard's VID/PID. No driver is needed on
-// Windows 10+, Linux or macOS.
-//
-// Raw HID stays the control channel. The pipe carries framed payloads: the
-// measurement commands (throughput, integrity) and, since pipe protocol 2, the
-// firmware-update chunks. docs/protocol/bulk-pipe.md has the assessment, the measurements and
-// the firmware-update flow.
+// The bulk pipe: a CDC-ACM (VIRTSER_ENABLE) channel next to raw HID for large
+// transfers. Its BULK endpoints take 64-byte packets back to back instead of one
+// HID report per 1 ms frame. Raw HID stays the control channel; the pipe carries
+// the measurement commands and the firmware-update chunks.
+// See docs/protocol/bulk-pipe.md.
 //
 // Frame (both directions):
 //   'P' 'B'  cmd  len_lo len_hi  payload[len]  crc_lo .. crc_hi
-// crc32 (the same CRC32 as the split link, zlib.crc32 on the host) over
-// cmd, len_lo, len_hi and the payload. A reply carries cmd | 0x80. A frame
-// with a bad CRC is counted and dropped, never answered. Bytes outside a
-// frame (ModemManager probes, line noise) are counted as resync and dropped.
+// crc32 (zlib.crc32) over cmd, len_lo, len_hi and the payload. A reply has
+// cmd | 0x80. A bad-CRC frame is counted and dropped, never answered. Bytes
+// outside a frame (ModemManager probes, noise) are counted as resync and dropped.
 #pragma once
 
 #include <stdint.h>
@@ -30,9 +21,8 @@
 // the version PING reports; the HID PROTOCOL_VERSION does not cover the pipe.
 #define POLY_PIPE_PROTOCOL 2
 #define POLY_PIPE_MAX_PAYLOAD 512 // buffered commands (ECHO, FW_CHUNK); SINK streams any length
-// A frame whose bytes stop arriving for this long is dropped by poly_pipe_task()
-// (a host that died or closed the port mid-frame), so the next frame is parsed
-// from its magic. The bytes of one frame arrive within milliseconds of each other.
+// poly_pipe_task() drops a frame whose bytes stop for this long (host closed the
+// port mid-frame). A frame's bytes normally arrive within milliseconds.
 #define POLY_PIPE_FRAME_IDLE_MS 1000
 
 enum poly_pipe_cmd {
@@ -45,15 +35,12 @@ enum poly_pipe_cmd {
     POLY_PIPE_REPLY    = 0x80,
 };
 
-// FW_CHUNK is the firmware-update CHUNK step (hid_fw_up.c) on the pipe. BEGIN,
-// SIGNATURE, COMMIT and APPLY stay on raw HID. One frame carries up to
-// FW_UP_RELAY_CHUNK_MAX bytes, which the master relays to the slave in one split
-// RPC and then writes itself (fw_up_xfer_block). The reply's resume offset is the
-// master's cursor on '.', and on '!' the lower of the two halves' cursors, so the
-// host continues from it. The handler runs inside virtser_task() on the main loop,
-// which drains the whole OUT queue in one pass, so the host MUST pace itself by the
-// replies (a window of a few frames): a host that streams without reading replies
-// keeps the main loop inside virtser_task() for the whole transfer.
+// FW_CHUNK: the firmware-update CHUNK step on the pipe (BEGIN, SIGNATURE, COMMIT,
+// APPLY stay on raw HID). The master relays the chunk to the slave, then writes it
+// (fw_up_xfer_block). Resume offset: the master's cursor on '.', the lower of both
+// halves' cursors on '!'.
+// ⚠️ virtser_task() drains the whole OUT queue in one pass, so the host must pace
+// by the replies (a window of a few frames), or the main loop stays in it.
 #define POLY_PIPE_FW_CHUNK_REPLY_LEN 5
 
 typedef struct {

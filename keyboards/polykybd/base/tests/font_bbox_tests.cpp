@@ -1,18 +1,11 @@
 // Copyright 2026 thpoll83
 // SPDX-License-Identifier: GPL-2.0-or-later
 //
-// Host-side tests for base/font_lookup.c — the glyph resolver and the
-// display-list-aware bounding-box interpreter (kdisp_gfx_text_bbox_in).
-//
-// The interpreter's whole bug history is measurement arithmetic that nothing
-// could reach through the SPI driver: the '!' substitution measuring op
-// ARGUMENTS as glyphs, MOVE (\x0E) skipping no arguments so a coordinate byte
-// that is also an op byte latched a font for the rest of the run
-// (HINT_SZ_STOPSQ is (15,15) = HALF HALF), the SMALL halving rounding a
-// negative offset toward zero instead of flooring, and the MID fallback using
-// one baseline reference for the whole run instead of per glyph. Every one of
-// those is pinned here against synthetic fonts whose metrics are written out
-// by hand.
+// Host-side tests for base/font_lookup.c: the glyph resolver and the display-list
+// bounding-box interpreter (kdisp_gfx_text_bbox_in), against synthetic fonts with
+// hand-written metrics. Pinned: the '!' substitution, skipping op arguments (a MOVE
+// coordinate can be an op byte, e.g. HINT_SZ_STOPSQ = HALF HALF), floor rounding when
+// halving negative offsets, and the per-glyph MID baseline.
 
 #include "gtest/gtest.h"
 
@@ -552,13 +545,8 @@ TEST(FontLookupTest, HalfFloorFloorsNegativeValues) {
 
 
 // ---------------------------------------------------------------------------
-// The ABSOLUTE-frame measurement (kdisp_gfx_text_bbox_abs_in).
-//
-// This is what the idle anti-burn-in jitter clamps against, and the reason it
-// exists is a real field bug: the jitter offset moves the WHOLE display list, but
-// the relative box only covers what the cursor laid out — so composited art was
-// left out of the slack calculation entirely. The relative form's own behaviour is
-// unchanged and still pinned by the tests above; these pin the difference.
+// The absolute-frame measurement (kdisp_gfx_text_bbox_abs_in), which the idle jitter
+// clamps against: it includes composited art that the relative box leaves out.
 
 TEST_F(FontBboxTest, AbsoluteBoxIsTheRelativeBoxTranslatedToTheOrigin) {
     const Box rel = measure({'a', 'a'});

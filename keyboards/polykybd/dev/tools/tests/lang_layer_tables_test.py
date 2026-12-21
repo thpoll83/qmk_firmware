@@ -10,8 +10,8 @@ PolyKybdHost checkout, so CI runs them.
 
 The flag index (fonts/generated/lang_flag_glyph.h) is checked too: one valid glyph per
 language. Its length is also pinned by a static assert in the build. So are the regional
-flags and script badges (fonts/generated/lang_regional.h) against
-lang/regional_flags.yaml.
+flags and script badges (fonts/generated/lang_regional.h) against the "regional"
+record of fonts/generated/lang_flags.json.
 
 Run: python3 -m unittest discover -s keyboards/polykybd/dev/tools/tests -p '*_test.py'
 """
@@ -53,9 +53,11 @@ class LangLayerTablesTest(unittest.TestCase):
         cls.badge_langs = [int(m) for m in re.findall(r"^\s*\{\s*(\d+),\s*\d+,\s*\d+,\s*\d+,\s*\{",
                                                        regional[regional.index("LANG_BADGE["):],
                                                        re.M)]
-        import yaml
-        with open(PK / "lang" / "regional_flags.yaml", encoding="utf-8") as f:
-            cls.regional_yaml = yaml.safe_load(f)
+        # The "regional" record of lang_flags.json: lang/regional_flags.yaml as the same
+        # generator run wrote it (stdlib only; CI's tool job has no PyYAML).
+        import json
+        with open(PK / "fonts" / "generated" / "lang_flags.json", encoding="utf-8") as f:
+            cls.regional_yaml = json.load(f)["regional"]
 
     def test_every_language_is_in_exactly_one_tab(self):
         n = len(self.codes)

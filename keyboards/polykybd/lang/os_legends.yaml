@@ -813,3 +813,23 @@ ar-LY:
     KC_T: {altgr: "ARABIC_VEH"}
     KC_F: {altgr: "ARABIC_PEH"}
     KC_H: {altgr: "ARABIC_0671"}
+
+pl-PL:
+  linux:
+    # xkb pl has € on AltGr+5; AltGr+U types ↓. Windows Polish (Programmers) has € on
+    # AltGr+U.
+    KC_U: {altgr: ""}
+    KC_5: {altgr: "EURO_SIGN"}
+  macos:
+    # Apple Polish Pro has € on Option+3; Option+U is a dead ¨.
+    KC_U: {altgr: ""}
+    KC_3: {altgr: "EURO_SIGN"}
+
+pz-PL:
+  linux:
+    # The host selects xkb pl(qwertz). Its € is on AltGr+E and | on AltGr+W (Windows
+    # Polish (214): € on AltGr+U, ¦ on AltGr+W); Shift+4 is $, not ¤.
+    KC_U: {altgr: ""}
+    KC_E: {altgr: "EURO_SIGN"}
+    KC_W: {altgr: "|"}
+    KC_4: {shift: "$"}

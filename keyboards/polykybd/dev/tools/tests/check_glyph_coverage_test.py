@@ -114,9 +114,9 @@ class RealTreeTest(unittest.TestCase):
     def test_the_whole_table_parses(self):
         cells = list(cgc.lut_cells(str(pathlib.Path(cgc.KB) / "lang" / "lang_lut.c")))
         langs = {lang for _, lang, _, _ in cells}
-        self.assertEqual(len(langs), 240)   # NUM_LANG: update when a language is added
+        self.assertEqual(len(langs), 241)   # NUM_LANG: update when a language is added
         self.assertEqual(len(cells) % 4, 0)
-        self.assertGreater(len(cells), 240 * 4 * 40)
+        self.assertGreater(len(cells), 241 * 4 * 40)
 
     def test_the_os_legend_table_parses(self):
         """Every row of the generated table is read, so a pattern that stops matching

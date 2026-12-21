@@ -281,6 +281,7 @@ enum lang_layer {
     LANG_WABE,
     LANG_KWGB,
     LANG_GVIM,
+    LANG_PZPL,
     //[[[end]]]
     NUM_LANG };
 

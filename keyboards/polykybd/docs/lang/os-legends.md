@@ -81,6 +81,9 @@ layout the host selects (`polyhost/input/xkb_variants.py`).
 | ar-SA and the 17 other ar-* | Linux | xkb `ara`: the Arabic-Indic digits on AltGr+1..0 and چ گ ژ ڤ پ ٱ on AltGr+[ ; . T F H. The column follows Windows Arabic (101), which has no AltGr characters |
 | uk-UA | Linux | xkb `ua`: ' and ʼ on the key left of 1 (Windows: ё Ё); the Shift legend is ’, as no font has U+02BC |
 | se-SE se-FI | Linux | xkb `se(smi)`, `fi(smi)`: ± on AltGr+-, \| § on the key left of 1, no AltGr legend on å and ŋ |
+| pl-PL | Linux | xkb `pl`: € on AltGr+5 (Windows Polish (Programmers): AltGr+U, where xkb types ↓) |
+| pl-PL | macOS | Apple Polish Pro: € on Option+3; Option+U is a dead ¨ |
+| pz-PL | Linux | xkb `pl(qwertz)`: € on AltGr+E and \| on AltGr+W (Windows Polish (214): € on AltGr+U, ¦ on AltGr+W); Shift+4 types $, not ¤ |
 
 ## Audit of the other languages (2026-12)
 

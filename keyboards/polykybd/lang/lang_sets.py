@@ -52,7 +52,7 @@ PRIVATE_TAG_LANGS = {
     "hw": "haw", "nh": "nah", "ck": "chr", "zg": "zgh",
     "nq": "nqo", "kb": "kab", "tp": "tpi", "rr": "rar",
     "cg": "cnr", "ds": "dsb", "cb": "csb", "sz": "szl", "at": "ast", "fu": "fur",
-    "sx": "scn", "ct": "crh",
+    "sx": "scn", "ct": "crh", "pz": "pol",
 }
 
 TAG_RE = re.compile(r"([a-z]{2,3})(?:-([A-Z][a-z]{3}))?-([A-Z]{2})")   # used with fullmatch()

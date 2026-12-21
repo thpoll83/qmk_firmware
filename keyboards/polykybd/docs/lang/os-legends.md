@@ -85,6 +85,30 @@ layout the host selects (`polyhost/input/xkb_variants.py`).
 | pl-PL | macOS | Apple Polish Pro: € on Option+3; Option+U is a dead ¨ |
 | pz-PL | Linux | xkb `pl(qwertz)`: € on AltGr+E and \| on AltGr+W (Windows Polish (214): € on AltGr+U, ¦ on AltGr+W); Shift+4 types $, not ¤ |
 
+### AltGr hints that only Linux types (2026-12)
+
+Many `key_lut` columns show the AltGr legends of their xkb layout. Where the culture's
+default Windows layout does not type a hint on AltGr (nor on Shift+AltGr), the
+`windows` block clears it, or shows what Windows types on AltGr there. The `macos`
+block clears a hint only where macOS types nothing new on Option; where it types
+another character the hint stays, as for every other macOS Option key (see the audit
+below). Each block's comment names the xkb and Windows layouts. 205 keys in 54 layouts:
+
+- Cleared on Windows: ba-RU (digits), be-BY, da-DK, en-CA, en-NG, en-PH, en-ZA, the
+  Spanish layouts of Latin America and gn-PY (Windows Latin American), fo-FO, fr-BE,
+  fr-CA, the French layouts on the key left of Z, kk-KZ, kl-GL, lt-LT, mi-NZ (Windows
+  Maori types macrons with a dead key), mn-MN, mt-MT (Maltese 47-key), nb-NO, nl-BE,
+  nl-NL, nn-NO, se-NO, sl-SI, sq-AL, uk-UA (Ukrainian (Enhanced)).
+- Another character on Windows: lv-LV (Latvian (Standard): « » ’ on 2 3 6; the brackets
+  are on the keys right of P), ps-AF (ى إ ~), de-CH, fr-CH, lb-LU and en-GB (¦, not |).
+- Also cleared on macOS: lt-LT Q, lv-LV 1 5, mn-MN G H K.
+- sv-SE and fi-FI had @ on AltGr+Q, which no OS types (xkb ω or q, macOS •). The cell
+  is removed from `key_lut`.
+
+Not covered: en-IE, bm-ML, bn-BD and ka-GE, where CLDR has no file for the default
+Windows layout or the default is unclear. Dead-key glyphs that differ only in form
+(˜ for ~, ˚ for °) are a separate change.
+
 ## Audit of the other languages (2026-12)
 
 Each `key_lut` layout was compared with the xkb layout the host selects (libxkbcommon),

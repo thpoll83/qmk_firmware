@@ -2,9 +2,9 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 //
 // User language slots (HID cmd 51, protocol v41; 9-byte tags and fixed language
-// numbers since v48): the stored format and its validation. Pure, header-only,
-// unit-tested (make test:polykybd_user_lang_store). Flash, lookup and copy to the
-// other half: keys_com/user_lang.c.
+// numbers since v48; 16-bit language numbers since v49): the stored format and its
+// validation. Pure, header-only, unit-tested (make test:polykybd_user_lang_store).
+// Flash, lookup and copy to the other half: keys_com/user_lang.c.
 //
 // A slot is one 4 KB flash sector at FW_USER_LANG_OFFSET + slot * 4096 (top of the
 // staging region, below the combo store), read in place (XIP): no RAM copy.
@@ -23,6 +23,7 @@
 
 #include <stdbool.h>
 #include <stdint.h>
+#include "base/lang_num.h"
 
 #ifdef __cplusplus
 #    define ULANG_STATIC_ASSERT static_assert
@@ -45,13 +46,19 @@
 ULANG_STATIC_ASSERT(ULANG_IMAGE_BYTES <= ULANG_SECTOR_BYTES, "a slot image fits its sector");
 
 #define ULANG_MAGIC         0x474E4C55u   // "ULNG"
-#define ULANG_VERSION       2u            // 2: 9-byte tag (v48). A version 1 slot reads as empty.
+// 3: 16-bit base language (v49), its high byte in the byte that was `reserved`.
+// 2: 9-byte tag (v48), 8-bit base language; still read, so a slot survives the update.
+// A version 1 slot reads as empty.
+#define ULANG_VERSION       3u
+#define ULANG_VERSION_V2    2u
 #define ULANG_FLAG_OVERRIDE 0x01u         // the slot replaces the built-in language with its tag
-#define ULANG_NO_BASE       0xFFu
+#define ULANG_NO_BASE       LANG_NONE     // ulang_base(): the slot overrides no built-in
+#define ULANG_NO_BASE_BYTE  0xFFu         // the stored low byte of "no base"
 
-// The language numbers of the slots are fixed: 252, 253 and 254, whatever the number of
-// built-in languages (at most 252). 255 (0xFF) stays "no language".
-#define ULANG_FIRST_LANG    252u
+// The language numbers of the slots are fixed: 8189, 8190 and 8191 (base/lang_num.h),
+// whatever the number of built-in languages (at most 8189).
+#define ULANG_FIRST_LANG    LANG_FIRST_SLOT
+ULANG_STATIC_ASSERT(LANG_SLOT_COUNT == ULANG_SLOTS, "lang_num.h and the slot count agree");
 
 // A language tag (protocol v47, cmd 53): language (ISO 639, 2 or 3 lower-case letters),
 // an optional script (ISO 15924, one capital and three small letters), the country (ISO
@@ -70,9 +77,13 @@ typedef struct {
     uint8_t  slot;
     uint8_t  flags;                        // ULANG_FLAG_*
     uint8_t  tag[ULANG_TAG_BYTES];         // the language tag (ulang_tag_ok)
-    uint8_t  base_lang;                    // the built-in it overrides, else ULANG_NO_BASE
-    uint8_t  flag_lang;                    // the built-in whose flag it shows, else ULANG_NO_BASE
-    uint8_t  reserved;                     // 0
+    // The built-in it overrides: base_lang | base_hi << 8 (ulang_base). Version 2 had
+    // no high byte (base_hi 0) and 0xFF for none; version 3 writes 0xFFFF for none.
+    uint8_t  base_lang;
+    // Version 2: the built-in whose flag it showed. Version 3 writes the base's low byte
+    // (an override) or 0xFF and does not read it: the flag is found at boot (user_lang.c).
+    uint8_t  flag_lang;
+    uint8_t  base_hi;
     uint32_t code_text[ULANG_TEXT_WORDS];  // U"haw-US", drawn straight from flash
     uint32_t cells_crc;                    // CRC32 of the ULANG_CELLS_BYTES legend bytes, written by COMMIT
     uint32_t header_crc;                   // CRC32 of the bytes above, written by COMMIT
@@ -204,11 +215,21 @@ static inline uint32_t ulang_code_u32(const char code[4]) {
            ((uint32_t)(uint8_t)code[2] << 8) | (uint32_t)(uint8_t)code[3];
 }
 
+// The built-in language a slot overrides, else ULANG_NO_BASE: both header versions.
+static inline poly_lang_t ulang_base(const ulang_header_t *h) {
+    if (h->version == ULANG_VERSION_V2) {
+        return h->base_lang == ULANG_NO_BASE_BYTE ? ULANG_NO_BASE : (poly_lang_t)h->base_lang;
+    }
+    return (poly_lang_t)(h->base_lang | ((uint16_t)h->base_hi << 8));
+}
+
 // The header fields a valid slot must have, apart from the CRCs (those need the
 // firmware's CRC routine and are checked in user_lang.c).
 static inline bool ulang_header_fields_ok(const ulang_header_t *h, uint8_t slot) {
-    if (h->magic != ULANG_MAGIC || h->version != ULANG_VERSION || h->slot != slot) return false;
-    if ((h->flags & ~ULANG_FLAG_OVERRIDE) != 0u || !ulang_tag_ok(h->tag) || h->reserved != 0u) return false;
+    if (h->magic != ULANG_MAGIC || h->slot != slot) return false;
+    if (h->version != ULANG_VERSION && h->version != ULANG_VERSION_V2) return false;
+    if (h->version == ULANG_VERSION_V2 && h->base_hi != 0u) return false;
+    if ((h->flags & ~ULANG_FLAG_OVERRIDE) != 0u || !ulang_tag_ok(h->tag)) return false;
     uint32_t text[ULANG_TEXT_WORDS];
     ulang_tag_text(text, h->tag);
     for (uint32_t i = 0; i < ULANG_TEXT_WORDS; i++) {
@@ -216,7 +237,9 @@ static inline bool ulang_header_fields_ok(const ulang_header_t *h, uint8_t slot)
     }
     const bool override = (h->flags & ULANG_FLAG_OVERRIDE) != 0u;
     if (override && h->flag_lang != h->base_lang) return false;
-    return override ? h->base_lang != ULANG_NO_BASE : h->base_lang == ULANG_NO_BASE;
+    const poly_lang_t base = ulang_base(h);
+    if (override) return base != ULANG_NO_BASE && base < LANG_MAX_BUILTIN;
+    return base == ULANG_NO_BASE;
 }
 
 // The offset (in the slot image) and length of message `i` of the copy to the other

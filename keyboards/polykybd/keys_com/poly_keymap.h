@@ -74,7 +74,7 @@ const uint32_t* to_static_text(uint16_t keycode, led_t state);
 const uint32_t* keycode_to_disp_overlay(uint16_t keycode);
 
 // "xx-YY" for a language index (0..NUM_LANG-1), "" when out of range.
-const uint32_t* poly_lang_code(uint8_t lang);
+const uint32_t* poly_lang_code(poly_lang_t lang);
 
 // ---------------------------------------------------------------------------
 // Keycode / layer resolution

@@ -8,6 +8,7 @@
 #include <stdint.h>
 #include <stdbool.h>
 #include "named_glyphs.h"
+#include "base/lang_num.h"
 
 // Pack a 4-char language code ("enUS") into one big-endian uint32 — the form
 // decode_lang() answers with and the HID change-language command compares
@@ -285,11 +286,11 @@ enum lang_layer {
     //[[[end]]]
     NUM_LANG };
 
-const uint32_t* translate_keycode_only_shift(uint8_t used_lang, uint16_t keycode);
+const uint32_t* translate_keycode_only_shift(poly_lang_t used_lang, uint16_t keycode);
 
-const uint32_t* translate_keycode_only_altgr(uint8_t used_lang, uint16_t keycode);
+const uint32_t* translate_keycode_only_altgr(poly_lang_t used_lang, uint16_t keycode);
 
-const uint32_t* translate_keycode(uint8_t used_lang, uint16_t keycode, bool shift, bool caps_lock);
+const uint32_t* translate_keycode(poly_lang_t used_lang, uint16_t keycode, bool shift, bool caps_lock);
 
 enum settings_keys {
     /*[[[cog
@@ -335,9 +336,9 @@ enum settings_constants {
     HIDE_KEY = -128
 };
 
-int8_t get_setting(uint8_t setting, uint8_t lang, uint8_t variation);
+int8_t get_setting(uint8_t setting, poly_lang_t lang, uint8_t variation);
 
-uint32_t decode_lang(uint8_t index);
+uint32_t decode_lang(poly_lang_t index);
 
 uint8_t translate_a_to_z(uint8_t keycode);
 

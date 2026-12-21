@@ -566,7 +566,7 @@ static bool tut_preview_renderable(const tut_preview_t *e) {
 
 uint8_t tutorial_preview_prepare(void) {
     s_tut_preview_n = 0;
-    const uint8_t own = poly_reported_lang();
+    const poly_lang_t own = poly_reported_lang();
     for (uint8_t i = 0; i < TUT_PREVIEW_ALL; ++i) {
         const tut_preview_t *e = &s_tut_preview_all[i];
         // Skip the user's own language.
@@ -1197,27 +1197,27 @@ static void tut_draw_name_tile(const uint8_t *tile) {
     }
 }
 
-// s_tut_real_lang is the user's language under a preview (0xFF = none);
+// s_tut_real_lang is the user's language under a preview (LANG_NONE = none);
 // s_tut_written_lang is what we wrote, so a host SET_LANG mid-preview becomes the new
 // real value.
-static uint8_t s_tut_real_lang    = 0xFF;
-static uint8_t s_tut_written_lang = 0xFF;
+static poly_lang_t s_tut_real_lang    = LANG_NONE;
+static poly_lang_t s_tut_written_lang = LANG_NONE;
 
-uint8_t poly_reported_lang(void) {
-    const uint8_t cur = get_local_state()->lang;
-    if (s_tut_real_lang != 0xFF && cur == s_tut_written_lang) return s_tut_real_lang;
+poly_lang_t poly_reported_lang(void) {
+    const poly_lang_t cur = get_local_state()->lang;
+    if (s_tut_real_lang != LANG_NONE && cur == s_tut_written_lang) return s_tut_real_lang;
     return cur;
 }
 
-void poly_set_host_lang(uint8_t lang) {
+void poly_set_host_lang(poly_lang_t lang) {
     access_local_state()->lang = lang;
-    if (s_tut_real_lang != 0xFF) s_tut_real_lang = lang;
+    if (s_tut_real_lang != LANG_NONE) s_tut_real_lang = lang;
 }
 
 // The language to store. Only the master knows s_tut_real_lang, so during the lesson
 // the slave keeps the language it already stored.
-uint8_t poly_persisted_lang(void) {
-    if (!is_keyboard_master() && (tutorial_active() || demo_sync_active())) return load_user_eeconf().lang;
+poly_lang_t poly_persisted_lang(void) {
+    if (!is_keyboard_master() && (tutorial_active() || demo_sync_active())) { const poly_eeconf_t ee = load_user_eeconf(); return eeconf_lang(&ee); }
     return poly_reported_lang();
 }
 
@@ -1234,14 +1234,14 @@ static uint8_t poly_tutorial_apply_preview(void) {
     bool    script = has && e->script;
     uint8_t value  = has ? e->value : 0;
     if (!has) has = demo_preview(&script, &value);
-    bool    lang_has   = has && !script;
-    uint8_t lang_value = value;
+    bool        lang_has   = has && !script;
+    poly_lang_t lang_value = value;   // a preview item is a built-in below 256
     if (!lang_has && tutorial_active()) {
         lang_has   = true;
         lang_value = TUT_PARKED_LANG;
     }
     if (lang_has) {
-        if (s_tut_real_lang == 0xFF || ls->lang != s_tut_written_lang) {
+        if (s_tut_real_lang == LANG_NONE || ls->lang != s_tut_written_lang) {
             s_tut_real_lang = ls->lang;           // first write, or the host moved it
         }
         if (ls->lang != lang_value) {
@@ -1249,13 +1249,13 @@ static uint8_t poly_tutorial_apply_preview(void) {
             request_disp_refresh();
         }
         s_tut_written_lang = lang_value;
-    } else if (s_tut_real_lang != 0xFF) {
+    } else if (s_tut_real_lang != LANG_NONE) {
         if (ls->lang == s_tut_written_lang && ls->lang != s_tut_real_lang) {
             ls->lang = s_tut_real_lang;
             request_disp_refresh();
         }
-        s_tut_real_lang    = 0xFF;
-        s_tut_written_lang = 0xFF;
+        s_tut_real_lang    = LANG_NONE;
+        s_tut_written_lang = LANG_NONE;
     }
     return (has && script) ? value : get_glyph_script();
 }

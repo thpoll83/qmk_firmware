@@ -265,7 +265,7 @@ void render_fw_confirm_key(bool accept) {
 // than being its enum index.
 #include "fonts/generated/lang_flag_glyph.h"
 #include "fonts/generated/fontpack_layout.h"
-_Static_assert(sizeof(LANG_FLAG_GLYPH) == NUM_LANG,
+_Static_assert(sizeof(LANG_FLAG_GLYPH) / sizeof(LANG_FLAG_GLYPH[0]) == NUM_LANG,
                "lang_flag_glyph.h is stale: re-run fonts/gen-lang-fonts.sh");
 
 // The flags bundle's slot index, from the generated layout table.
@@ -281,19 +281,19 @@ enum {
 
 // A user slot shows the flag of the built-in it overrides, or of a built-in from its
 // country (user_lang.c); with neither, render_lang_flag_key draws an outline flag.
-#define LANG_FLAG_NONE 0xFFu
+#define LANG_FLAG_NONE 0xFFFFu
 
-static uint8_t lang_flag_glyph(uint8_t idx) {
+static uint16_t lang_flag_glyph(poly_lang_t idx) {
     if (user_lang_is_slot(idx)) {
         idx = user_lang_flag_lang(idx);
-        if (idx == 0xFF) return LANG_FLAG_NONE;
+        if (idx == LANG_NONE) return LANG_FLAG_NONE;
     }
     if (idx >= NUM_LANG) {
         return 0;
     }
     return fontpack_bundle_version(LANG_FLAG_SLOT_flags) >= LANG_FLAG_PER_COUNTRY_VERSION
                ? LANG_FLAG_GLYPH[idx]
-               : (idx == LANG_JAUS ? (uint8_t)LANG_JAJP : idx);
+               : (idx == LANG_JAUS ? (uint16_t)LANG_JAJP : idx);
 }
 
 // A user slot with no matching country flag draws an outline flag with the same wave
@@ -326,7 +326,7 @@ static void render_slot_flag(uint8_t slot) {
     }
 }
 
-void render_lang_flag_key(uint8_t idx, const uint32_t* label, uint8_t current_lang) {
+void render_lang_flag_key(poly_lang_t idx, const uint32_t* label, poly_lang_t current_lang) {
     if (user_lang_is_slot(idx) && lang_flag_glyph(idx) == LANG_FLAG_NONE) {
         render_slot_flag((uint8_t)(idx - USER_LANG_FIRST));
         kdisp_write_gfx_vtext(&NotoSans_Regular_Nano_10px7b, LABEL_COL_X, label,

@@ -263,7 +263,7 @@ static uint8_t migrate_lang_keycodes(void) {
                 if (li >= 0) {
                     const uintptr_t addr = (uintptr_t)DYNAMIC_KEYMAP_EEPROM_ADDR
                         + ((uintptr_t)layer * MATRIX_ROWS * MATRIX_COLS + (uintptr_t)row * MATRIX_COLS + col) * 2u;
-                    migrate_word(addr, kcl_for_lang((uint8_t)li), true, layer, row, col);
+                    migrate_word(addr, kcl_for_lang((poly_lang_t)li), true, layer, row, col);
                     if (moved < 255) moved++;
                 }
             }
@@ -276,7 +276,7 @@ static uint8_t migrate_lang_keycodes(void) {
                     // dynamic_keymap_encoder_to_eeprom_address(): clockwise first.
                     const uintptr_t addr = (uintptr_t)DYNAMIC_KEYMAP_ENCODER_EEPROM_ADDR
                         + ((uintptr_t)layer * NUM_ENCODERS + e) * 4u + (cw ? 0u : 2u);
-                    migrate_word(addr, kcl_for_lang((uint8_t)li), false, layer, e, cw);
+                    migrate_word(addr, kcl_for_lang((poly_lang_t)li), false, layer, e, cw);
                     if (moved < 255) moved++;
                 }
             }
@@ -294,7 +294,7 @@ static void post_init_load_settings(poly_eeconf_t* ee) {
     poly_sync_t* local_state = access_local_state();
     // Checked: a stored number past the built-ins is a user slot that may have been
     // cleared since, and a built-in may now be overridden by a slot (user_lang.h).
-    local_state->lang = lang_resolve(ee->lang);
+    local_state->lang = lang_resolve(eeconf_lang(ee));
     local_state->contrast = ee->brightness;
     note_user_brightness(ee->brightness);
     // If host-auto brightness was on before the reboot, come up in auto mode at the
@@ -641,7 +641,10 @@ void eeconfig_init_user(void) {
     // field is assigned here (os_state, glyph_script, boot_flags are not), so an
     // uninitialised local would persist stack garbage into a fresh EEPROM for those.
     poly_eeconf_t ee = {0};
-    ee.lang = g_lang_init;
+    ee.lang = lang_to_byte((poly_lang_t)g_lang_init);
+    ee.lang16_lo = (uint8_t)((poly_lang_t)g_lang_init & 0xFFu);
+    ee.lang16_hi = (uint8_t)((poly_lang_t)g_lang_init >> 8);
+    ee.tail4_fmt = TAIL4_FMT_LANG16;
     ee.brightness = ~FULL_BRIGHT;
     ee.auto_brightness = 0;   // host-auto off on a fresh EEPROM
     // Store the default as a real choice (0 means PULSE, not unset).

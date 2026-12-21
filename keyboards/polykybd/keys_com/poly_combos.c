@@ -371,10 +371,10 @@ static bool migrate_old_lang_keycodes(void) {
         poly_combo_rec_t *r = &s_store.combos[i];
         for (uint8_t k = 0; k < POLY_COMBO_MAX_KEYS; k++) {
             const int16_t li = kcl_old_lang_index(r->keys[k]);
-            if (li >= 0) { r->keys[k] = kcl_for_lang((uint8_t)li); changed = true; }
+            if (li >= 0) { r->keys[k] = kcl_for_lang((poly_lang_t)li); changed = true; }
         }
         const int16_t li = kcl_old_lang_index(r->result);
-        if (li >= 0) { r->result = kcl_for_lang((uint8_t)li); changed = true; }
+        if (li >= 0) { r->result = kcl_for_lang((poly_lang_t)li); changed = true; }
     }
     return changed;
 }

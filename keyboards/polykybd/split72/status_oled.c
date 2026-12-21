@@ -231,7 +231,7 @@ static void draw_brightness_row(const GFXfont* const* font, int8_t x, int8_t bas
 
 // Language slot for the indicator column: globe, then "xx-YY" on two lines, each
 // centred on the column.
-static void draw_lang_column(const GFXfont* const* font, int8_t x, uint8_t lang) {
+static void draw_lang_column(const GFXfont* const* font, int8_t x, poly_lang_t lang) {
     uint32_t line[4];
     const uint32_t* code = poly_lang_code(lang);
     // Wider than the column: pin it to the column origin.

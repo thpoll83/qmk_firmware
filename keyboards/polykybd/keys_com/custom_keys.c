@@ -26,7 +26,7 @@
 
 // Pick language `li` from the language layer and close it. `push_mru` puts it on the
 // recents row; the cycle key and the direct per-language selectors do not.
-static void poly_select_lang(poly_sync_t* local_state, uint8_t li, bool push_mru) {
+static void poly_select_lang(poly_sync_t* local_state, poly_lang_t li, bool push_mru) {
     // A built-in that a user slot overrides selects the slot (user_lang.h).
     li = lang_resolve(li);
     user_lang_selected();
@@ -329,7 +329,7 @@ static bool lang_key(uint16_t keycode, bool act) {
             if (!act) break;
             int16_t li = lang_index_for_keycode(keycode);
             if (li >= 0) {
-                poly_select_lang(local_state, (uint8_t)li, true);
+                poly_select_lang(local_state, (poly_lang_t)li, true);
             }
             break;
         }

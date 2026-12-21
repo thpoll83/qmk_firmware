@@ -44,6 +44,9 @@ _Static_assert(sizeof(ulang_header_t) <= ULANG_PAGE_BYTES, "the header fits page
 // ---- The slots, read in place ---------------------------------------------------------
 
 static uint8_t s_valid;   // bit per slot: the sector holds a checked language
+// The built-in whose flag each valid slot shows (flag_for, found by load_slot): a
+// version 3 header does not store it, a version 2 header stored only 8 bits.
+static poly_lang_t s_flag[ULANG_SLOTS];
 
 static bool slot_valid(uint8_t slot) {
     return (s_valid >> slot) & 1u;
@@ -84,9 +87,9 @@ static uint32_t cells_crc(uint8_t slot) {
 }
 
 // A slot with a new language shows the flag of a built-in from the same country, if any.
-static uint8_t flag_for(const uint8_t tag[ULANG_TAG_BYTES], uint8_t base) {
+static poly_lang_t flag_for(const uint8_t tag[ULANG_TAG_BYTES], poly_lang_t base) {
     if (base != ULANG_NO_BASE) return base;
-    for (uint8_t i = 0; i < NUM_LANG; i++) {
+    for (poly_lang_t i = 0; i < NUM_LANG; i++) {
         const uint32_t c = decode_lang(i);
         if ((uint8_t)((c >> 8) & 0xFFu) == tag[7] && (uint8_t)(c & 0xFFu) == tag[8]) return i;
     }
@@ -96,7 +99,8 @@ static uint8_t flag_for(const uint8_t tag[ULANG_TAG_BYTES], uint8_t base) {
 // The 4-character code of a filled slot: its built-in's for an override, else the
 // slot's fixed code (ulang_slot_code).
 static uint32_t slot_code_u32(uint8_t slot) {
-    if (hdr(slot)->base_lang != ULANG_NO_BASE) return decode_lang(hdr(slot)->base_lang);
+    const poly_lang_t base = ulang_base(hdr(slot));
+    if (base != ULANG_NO_BASE) return decode_lang(base);
     char code[4];
     ulang_slot_code(slot, code);
     return ulang_code_u32(code);
@@ -105,9 +109,11 @@ static uint32_t slot_code_u32(uint8_t slot) {
 // Checks the slot's sector and sets its valid bit.
 static void load_slot(uint8_t slot) {
     const ulang_header_t* h = hdr(slot);
-    set_valid(slot, ulang_header_fields_ok(h, slot) && h->header_crc == header_crc(h) &&
-                        (h->base_lang == ULANG_NO_BASE || h->base_lang < NUM_LANG) &&
-                        h->cells_crc == cells_crc(slot) && ulang_cells_ok(cells_xip(slot)));
+    const bool ok = ulang_header_fields_ok(h, slot) && h->header_crc == header_crc(h) &&
+                    (ulang_base(h) == ULANG_NO_BASE || ulang_base(h) < NUM_LANG) &&
+                    h->cells_crc == cells_crc(slot) && ulang_cells_ok(cells_xip(slot));
+    s_flag[slot] = ok ? flag_for(h->tag, ulang_base(h)) : LANG_NONE;
+    set_valid(slot, ok);
 }
 
 // ---- Flash writes (main loop only) --------------------------------------------------
@@ -152,46 +158,47 @@ static void flash_program_range(uint8_t slot, uint32_t off, const uint8_t* bytes
 
 // ---- Language-number queries ----------------------------------------------------------
 
-static const ulang_header_t* filled(uint8_t lang) {
+static const ulang_header_t* filled(poly_lang_t lang) {
     if (!user_lang_is_slot(lang)) return NULL;
     const uint8_t slot = (uint8_t)(lang - USER_LANG_FIRST);
     return slot_valid(slot) ? hdr(slot) : NULL;
 }
 
-bool user_lang_filled(uint8_t lang) {
+bool user_lang_filled(poly_lang_t lang) {
     return filled(lang) != NULL;
 }
 
-uint8_t user_lang_override_of(uint8_t builtin) {
+poly_lang_t user_lang_override_of(poly_lang_t builtin) {
+    if (builtin == LANG_NONE) return LANG_NONE;
     for (uint8_t s = 0; s < ULANG_SLOTS; s++) {
-        if (slot_valid(s) && hdr(s)->base_lang == builtin) return (uint8_t)(USER_LANG_FIRST + s);
+        if (slot_valid(s) && ulang_base(hdr(s)) == builtin) return (poly_lang_t)(USER_LANG_FIRST + s);
     }
-    return 0xFF;
+    return LANG_NONE;
 }
 
-uint8_t user_lang_base(uint8_t lang) {
+poly_lang_t user_lang_base(poly_lang_t lang) {
     const ulang_header_t* h = filled(lang);
-    return h != NULL ? h->base_lang : 0xFF;
+    return h != NULL ? ulang_base(h) : LANG_NONE;
 }
 
-uint8_t user_lang_flag_lang(uint8_t lang) {
-    const ulang_header_t* h = filled(lang);
-    return h != NULL ? h->flag_lang : 0xFF;
+poly_lang_t user_lang_flag_lang(poly_lang_t lang) {
+    if (filled(lang) == NULL) return LANG_NONE;
+    return s_flag[lang - USER_LANG_FIRST];
 }
 
-const uint32_t* user_lang_cell(uint8_t lang, uint8_t index, uint8_t variant) {
+const uint32_t* user_lang_cell(poly_lang_t lang, uint8_t index, uint8_t variant) {
     if (filled(lang) == NULL || index >= ULANG_KEYS || variant >= ULANG_VARIANTS) return NULL;
     const uint8_t   slot = (uint8_t)(lang - USER_LANG_FIRST);
     const uint32_t* cell = cells_xip(slot) + ((uint32_t)index * ULANG_VARIANTS + variant) * ULANG_CELL_WORDS;
     return cell[0] != 0u ? cell : NULL;
 }
 
-const uint32_t* user_lang_code_text(uint8_t lang) {
+const uint32_t* user_lang_code_text(poly_lang_t lang) {
     const ulang_header_t* h = filled(lang);
     return h != NULL ? h->code_text : U"";
 }
 
-bool user_lang_code(uint8_t lang, char out[4]) {
+bool user_lang_code(poly_lang_t lang, char out[4]) {
     if (filled(lang) == NULL) return false;
     const uint32_t c = slot_code_u32((uint8_t)(lang - USER_LANG_FIRST));
     out[0] = (char)(c >> 24);
@@ -201,29 +208,29 @@ bool user_lang_code(uint8_t lang, char out[4]) {
     return true;
 }
 
-uint8_t user_lang_find_code(uint32_t code) {
+poly_lang_t user_lang_find_code(uint32_t code) {
     for (uint8_t s = 0; s < ULANG_SLOTS; s++) {
-        if (slot_valid(s) && slot_code_u32(s) == code) return (uint8_t)(USER_LANG_FIRST + s);
+        if (slot_valid(s) && slot_code_u32(s) == code) return (poly_lang_t)(USER_LANG_FIRST + s);
     }
-    return 0xFF;
+    return LANG_NONE;
 }
 
-const uint8_t* user_lang_tag(uint8_t lang) {
+const uint8_t* user_lang_tag(poly_lang_t lang) {
     const ulang_header_t* h = filled(lang);
     return h != NULL ? h->tag : NULL;
 }
 
-uint8_t user_lang_find_tag(const uint8_t tag[ULANG_TAG_BYTES]) {
+poly_lang_t user_lang_find_tag(const uint8_t tag[ULANG_TAG_BYTES]) {
     for (uint8_t s = 0; s < ULANG_SLOTS; s++) {
-        if (slot_valid(s) && memcmp(hdr(s)->tag, tag, ULANG_TAG_BYTES) == 0) return (uint8_t)(USER_LANG_FIRST + s);
+        if (slot_valid(s) && memcmp(hdr(s)->tag, tag, ULANG_TAG_BYTES) == 0) return (poly_lang_t)(USER_LANG_FIRST + s);
     }
-    return 0xFF;
+    return LANG_NONE;
 }
 
 uint8_t user_lang_list_codes(char out[ULANG_SLOTS * 4]) {
     uint8_t n = 0;
     for (uint8_t s = 0; s < ULANG_SLOTS; s++) {
-        if (!slot_valid(s) || hdr(s)->base_lang != ULANG_NO_BASE) continue;
+        if (!slot_valid(s) || ulang_base(hdr(s)) != ULANG_NO_BASE) continue;
         ulang_slot_code(s, &out[n * 4]);
         n++;
     }
@@ -499,14 +506,14 @@ static void slave_flash_work(void) {
 
 static uint16_t s_up_next;          // next legend byte expected
 static uint16_t s_up_last;          // offset of the last chunk taken
-static uint8_t  s_up_was_lang;      // the language to return to after the commit, else 0xFF
+static poly_lang_t s_up_was_lang = LANG_NONE;   // the language to return to after the commit, else LANG_NONE
 
 static bool flash_busy(void) {
     return fw_staging_fw_up_active() || fw_staging_commit_pending() || fw_staging_reboot_pending();
 }
 
 // Leaves a slot that is about to change: the board shows `fallback` meanwhile.
-static void leave_slot(uint8_t slot, uint8_t fallback) {
+static void leave_slot(uint8_t slot, poly_lang_t fallback) {
     poly_sync_t* ls = access_local_state();
     if (ls->lang == USER_LANG_FIRST + slot) {
         ls->lang = fallback;
@@ -514,19 +521,19 @@ static void leave_slot(uint8_t slot, uint8_t fallback) {
     }
 }
 
-uint8_t user_lang_begin(uint8_t slot, uint8_t flags, const uint8_t tag[ULANG_TAG_BYTES], uint8_t builtin) {
+uint8_t user_lang_begin(uint8_t slot, uint8_t flags, const uint8_t tag[ULANG_TAG_BYTES], poly_lang_t builtin) {
     if (slot >= ULANG_SLOTS) return ULANG_ERR_SLOT;
     if (flash_busy()) return ULANG_ERR_BUSY;
     if ((flags & ~ULANG_FLAG_OVERRIDE) != 0u || !ulang_tag_ok(tag)) return ULANG_ERR_CODE;
     // The tag rules, checked before anything is erased.
-    if (builtin != 0xFF && builtin >= NUM_LANG) return ULANG_ERR_CODE;
+    if (builtin != LANG_NONE && builtin >= NUM_LANG) return ULANG_ERR_CODE;
     if (flags & ULANG_FLAG_OVERRIDE) {
-        if (builtin == 0xFF) return ULANG_ERR_NO_BASE;
-    } else if (builtin != 0xFF) {
+        if (builtin == LANG_NONE) return ULANG_ERR_NO_BASE;
+    } else if (builtin != LANG_NONE) {
         return ULANG_ERR_TAKEN;
     }
-    const uint8_t other = user_lang_find_tag(tag);
-    if (other != 0xFF && other != USER_LANG_FIRST + slot) return ULANG_ERR_TAKEN;
+    const poly_lang_t other = user_lang_find_tag(tag);
+    if (other != LANG_NONE && other != USER_LANG_FIRST + slot) return ULANG_ERR_TAKEN;
 
     if (s_upload_slot != 0xFF && s_upload_slot != slot) {
         // An upload the host never committed: its sector has no magic, so it reads as
@@ -534,10 +541,10 @@ uint8_t user_lang_begin(uint8_t slot, uint8_t flags, const uint8_t tag[ULANG_TAG
         mark_copy(s_upload_slot);
     }
     if (s_copy_state != COPY_IDLE && s_copy_slot == slot) s_copy_state = COPY_IDLE;   // the copy restarts after the commit
-    const uint8_t lang = (uint8_t)(USER_LANG_FIRST + slot);
+    const poly_lang_t lang = (poly_lang_t)(USER_LANG_FIRST + slot);
     // A repeated BEGIN (the host lost the reply) keeps the language noted by the first.
-    if (s_upload_slot != slot) s_up_was_lang = access_local_state()->lang == lang ? lang : 0xFF;
-    const uint8_t old  = slot_valid(slot) ? hdr(slot)->base_lang : ULANG_NO_BASE;
+    if (s_upload_slot != slot) s_up_was_lang = access_local_state()->lang == lang ? lang : LANG_NONE;
+    const poly_lang_t old = slot_valid(slot) ? ulang_base(hdr(slot)) : ULANG_NO_BASE;
     // Another tag is another language: it is not a recent one. The header's tag is
     // read also when the slot is not valid: an upload that stopped after BEGIN left
     // its tag there, and an erased header (0xFF) never matches.
@@ -556,9 +563,10 @@ uint8_t user_lang_begin(uint8_t slot, uint8_t flags, const uint8_t tag[ULANG_TAG
     h.slot        = slot;
     h.flags       = flags;
     memcpy(h.tag, tag, ULANG_TAG_BYTES);
-    h.base_lang   = (flags & ULANG_FLAG_OVERRIDE) ? builtin : ULANG_NO_BASE;
-    h.flag_lang   = flag_for(tag, h.base_lang);
-    h.reserved    = 0;
+    const poly_lang_t base = (flags & ULANG_FLAG_OVERRIDE) ? builtin : ULANG_NO_BASE;
+    h.base_lang   = (uint8_t)(base & 0xFFu);
+    h.base_hi     = (uint8_t)(base >> 8);
+    h.flag_lang   = (flags & ULANG_FLAG_OVERRIDE) ? h.base_lang : ULANG_NO_BASE_BYTE;
     ulang_tag_text(h.code_text, tag);
     flash_program_bytes(slot, 0, (const uint8_t*)&h, sizeof(h));
     request_disp_refresh();
@@ -622,8 +630,8 @@ uint8_t user_lang_commit(uint8_t slot, uint32_t crc) {
     // Back to the slot when it was selected at BEGIN and nothing else was selected
     // since; else the selection follows the new slot (an override of the selected
     // built-in takes its place).
-    const uint8_t now = s_up_was_lang != 0xFF ? s_up_was_lang : lang_resolve(ls->lang);
-    s_up_was_lang = 0xFF;
+    const poly_lang_t now = s_up_was_lang != LANG_NONE ? s_up_was_lang : lang_resolve(ls->lang);
+    s_up_was_lang = LANG_NONE;
     if (now != ls->lang) {
         ls->lang = now;
         mark_settings_dirty();
@@ -635,12 +643,12 @@ uint8_t user_lang_commit(uint8_t slot, uint32_t crc) {
 uint8_t user_lang_clear(uint8_t slot) {
     if (slot >= ULANG_SLOTS) return ULANG_ERR_SLOT;
     if (flash_busy()) return ULANG_ERR_BUSY;
-    const uint8_t base = slot_valid(slot) ? hdr(slot)->base_lang : ULANG_NO_BASE;
+    const poly_lang_t base = slot_valid(slot) ? ulang_base(hdr(slot)) : ULANG_NO_BASE;
     set_valid(slot, false);
     if (s_upload_slot == slot) s_upload_slot = 0xFF;
     if (s_copy_state != COPY_IDLE && s_copy_slot == slot) s_copy_state = COPY_IDLE;
     leave_slot(slot, base != ULANG_NO_BASE ? base : 0);
-    mru_lang_remove((uint8_t)(USER_LANG_FIRST + slot));
+    mru_lang_remove((poly_lang_t)(USER_LANG_FIRST + slot));
     flash_erase_slot(slot);
     mark_copy(slot);
     request_disp_refresh();
@@ -654,7 +662,7 @@ static bool other_half_matches(uint8_t slot) {
            !(s_copy_state != COPY_IDLE && s_copy_slot == slot);
 }
 
-bool user_lang_halves_agree(uint8_t lang) {
+bool user_lang_halves_agree(poly_lang_t lang) {
     if (!user_lang_is_slot(lang)) return true;
     // A slave draws from its own copy and does not act on key presses; a half with no
     // link has no other copy to differ from.
@@ -677,7 +685,7 @@ bool user_lang_read(uint8_t slot, uint16_t offset, uint8_t* out, uint8_t n) {
 }
 
 void user_lang_selected(void) {
-    s_up_was_lang = 0xFF;            // a choice made during an upload is kept after it
+    s_up_was_lang = LANG_NONE;       // a choice made during an upload is kept after it
 }
 
 // ---- Boot and housekeeping ------------------------------------------------------------

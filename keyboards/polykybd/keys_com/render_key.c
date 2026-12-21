@@ -792,13 +792,13 @@ static void render_lang_region_tab(uint16_t keycode) {
 // Preset/Clear, region tab. Draws into the cleared buffer and returns true, else false.
 // ⚠️ One copy for update_displays() and the tutorial's focus ring, or the ring blanks
 // the flags and tabs it crosses.
-bool render_menu_key(uint16_t keycode, led_t state, uint8_t current_lang) {
+bool render_menu_key(uint16_t keycode, led_t state, poly_lang_t current_lang) {
     const int16_t lang_idx = lang_index_for_keycode(keycode);
     if (lang_idx >= 0) {
         draw_mru_top_bar(keycode);
         // poly_lang_code(): a KCL_ keycode's text for a built-in, the code of a user slot.
         (void)state;
-        render_lang_flag_key((uint8_t)lang_idx, poly_lang_code((uint8_t)lang_idx), current_lang);
+        render_lang_flag_key((poly_lang_t)lang_idx, poly_lang_code((poly_lang_t)lang_idx), current_lang);
         return true;
     }
     if (keycode == KC_EMJ_PRESET || keycode == KC_LANG_PRESET || keycode == KC_EMJ_CLEAR ||

@@ -987,7 +987,7 @@ static void hid_cmd_7(uint8_t *data, uint8_t length, const poly_layer_t *local_l
     memset(data, 0, length);
     // poly_reported_lang(), not local_state->lang: the host switches the OS
     // layout to this answer, and the tutorial may be previewing another one.
-    const uint8_t lang = poly_reported_lang();
+    const poly_lang_t lang = poly_reported_lang();
     char slot_code[4];
     if (lang < NUM_LANG) {
         memcpy(data, "P\x07.", 3);
@@ -1014,16 +1014,16 @@ static void hid_cmd_9(uint8_t *data, uint8_t length, const poly_layer_t *local_l
     {
         uint8_t* start = &data[HID_DATA_IDX];
         uint32_t decoded = LANG_TO_UI32_ARR(start);
-        uint8_t new_lang = local_state->lang;
+        poly_lang_t new_lang = local_state->lang;
         bool matched = true;
 
         // A user slot first: one that overrides a built-in has the built-in's code.
-        const uint8_t slot_lang = user_lang_find_code(decoded);
-        if (slot_lang != 0xFF) {
+        const poly_lang_t slot_lang = user_lang_find_code(decoded);
+        if (slot_lang != LANG_NONE) {
             new_lang = slot_lang;
         } else {
             matched = false;
-            for(uint8_t idx=0;idx<NUM_LANG;++idx) {
+            for(poly_lang_t idx=0;idx<NUM_LANG;++idx) {
                 if(decode_lang(idx)==decoded) {
                     new_lang = idx;
                     matched = true;
@@ -1845,16 +1845,16 @@ static uint8_t iso_index(const char *table, size_t len, const char two[2]) {
 
 _Static_assert(LANG_TAG_BYTES == ULANG_TAG_BYTES, "a slot's tag has the cmd 53 tag format");
 
-// The built-in language with this 9-byte tag (cmd 51 BEGIN), else 0xFF.
-static uint8_t builtin_with_tag(const uint8_t tag[LANG_TAG_BYTES]) {
-    for (uint16_t i = 0; i < NUM_LANG; i++) {
-        if (memcmp(&k_lang_tags[i * LANG_TAG_BYTES], tag, LANG_TAG_BYTES) == 0) return (uint8_t)i;
+// The built-in language with this 9-byte tag (cmd 51 BEGIN), else LANG_NONE.
+static poly_lang_t builtin_with_tag(const uint8_t tag[LANG_TAG_BYTES]) {
+    for (poly_lang_t i = 0; i < NUM_LANG; i++) {
+        if (memcmp(&k_lang_tags[i * LANG_TAG_BYTES], tag, LANG_TAG_BYTES) == 0) return i;
     }
-    return 0xFF;
+    return LANG_NONE;
 }
 #endif
 
-static void hid_cmd_27(uint8_t *data, uint8_t length, const poly_layer_t *local_layer, poly_sync_t *local_state) { //packed lang list: 1 count byte + (ISO 639-1 idx, ISO 3166-1 idx) per lang
+static void hid_cmd_27(uint8_t *data, uint8_t length, const poly_layer_t *local_layer, poly_sync_t *local_state) { //packed lang list: 2 count bytes LE (v49; 1 byte before) + (ISO 639-1 idx, ISO 3166-1 idx) per lang
     // One (ISO 639, ISO 3166) index pair per built-in language
     // (lang/iso_lang_country.py), then one per user slot with a new language ("qaZZ"
     // for slot 0). An override adds no entry.
@@ -1874,7 +1874,10 @@ static void hid_cmd_27(uint8_t *data, uint8_t length, const poly_layer_t *local_
         }
     }
 #endif
-    const uint16_t total = (uint16_t)(1u + NUM_LANG * 2u + slots * 2u);   // count byte + pairs
+    // The count is 16 bits little-endian since v49 (one byte before), so the list can
+    // hold more than 255 languages.
+    const uint16_t count = (uint16_t)(NUM_LANG + slots);
+    const uint16_t total = (uint16_t)(2u + NUM_LANG * 2u + slots * 2u);   // count + pairs
     // 61 payload bytes per report after the 3-byte "P\x1b." header.
     const uint8_t chunk = (uint8_t)(RAW_EPSIZE - 3u);
     for (uint16_t off = 0; off < total; off = (uint16_t)(off + chunk)) {
@@ -1885,11 +1888,13 @@ static void hid_cmd_27(uint8_t *data, uint8_t length, const poly_layer_t *local_
             const uint16_t pos = (uint16_t)(off + i);
             uint8_t b;
             if (pos == 0u) {
-                b = (uint8_t)(NUM_LANG + slots);
-            } else if (pos <= NUM_LANG * 2u) {
-                b = k_lang_pairs[pos - 1u];
+                b = (uint8_t)(count & 0xFFu);
+            } else if (pos == 1u) {
+                b = (uint8_t)(count >> 8);
+            } else if (pos < 2u + NUM_LANG * 2u) {
+                b = k_lang_pairs[pos - 2u];
             } else {
-                b = slot_pairs[pos - 1u - NUM_LANG * 2u];
+                b = slot_pairs[pos - 2u - NUM_LANG * 2u];
             }
             data[3u + i] = b;
         }
@@ -2514,8 +2519,11 @@ static void hid_cmd_51(uint8_t *data, uint8_t length, const poly_layer_t *local_
         //   0 info    reply data[5] slots, [6] keys, [7] variants, [8] words per cell,
         //             [9] flags (bit 0 available, 1 filled, 2 override, 3 the other
         //             half matches), [10..18] the 9-byte tag, [19] the overridden
-        //             built-in (0xFF none), [20..23] legend CRC32 LE, [24] the slot's
-        //             language number (252 + slot), [25] largest chunk (v48)
+        //             built-in in the byte form (0xFF none or no byte form), [20..23]
+        //             legend CRC32 LE, [24] the slot's language number in the byte
+        //             form (252 + slot), [25] largest chunk (v48), [26..27] the
+        //             overridden built-in LE (0xFFFF none), [28..29] the slot's
+        //             language number LE (8189 + slot) (v49)
         //   1 begin   [4] flags (bit 0 override), [5..13] the 9-byte tag (v48). An
         //             override has the tag of a built-in, a new language none of a
         //             built-in or another slot. Checks the tag rules, then erases the
@@ -2549,19 +2557,25 @@ static void hid_cmd_51(uint8_t *data, uint8_t length, const poly_layer_t *local_
                 reply[3] = ULANG_CELL_WORDS;
                 reply[4] = (uint8_t)(0x01u | (filled ? 0x02u : 0u) |
                                      (filled && (h.flags & ULANG_FLAG_OVERRIDE) ? 0x04u : 0u) | (other ? 0x08u : 0u));
+                const poly_lang_t base = filled ? ulang_base(&h) : LANG_NONE;
                 if (filled) {
                     memcpy(&reply[5], h.tag, ULANG_TAG_BYTES);
-                    reply[14] = h.base_lang;
+                    reply[14] = lang_to_byte(base);
                     reply[15] = (uint8_t)h.cells_crc;
                     reply[16] = (uint8_t)(h.cells_crc >> 8);
                     reply[17] = (uint8_t)(h.cells_crc >> 16);
                     reply[18] = (uint8_t)(h.cells_crc >> 24);
                 } else {
-                    reply[14] = ULANG_NO_BASE;
+                    reply[14] = LANG_BYTE_NONE;
                 }
-                reply[19] = (uint8_t)(USER_LANG_FIRST + slot);
+                const poly_lang_t num = (poly_lang_t)(USER_LANG_FIRST + slot);
+                reply[19] = lang_to_byte(num);
                 reply[20] = 56;
-                reply_len = 21;
+                reply[21] = (uint8_t)(base & 0xFFu);
+                reply[22] = (uint8_t)(base >> 8);
+                reply[23] = (uint8_t)(num & 0xFFu);
+                reply[24] = (uint8_t)(num >> 8);
+                reply_len = 25;
             }
         } else if (op == 1) {
             if (hid_payload_avail(length, 4) >= 1u + ULANG_TAG_BYTES) {

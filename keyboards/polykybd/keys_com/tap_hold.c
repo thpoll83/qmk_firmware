@@ -27,7 +27,7 @@ _Static_assert(TAPPING_TERM == POLY_DEFAULT_TAPPING_TERM_MS,
 // becomes underscore only where Shift+Minus types "_". Digits, Backspace, Delete and
 // underscore continue the word without Shift; any other key ends it.
 bool caps_word_press_user(uint16_t keycode) {
-    const uint8_t lang = get_local_state()->lang;
+    const poly_lang_t lang = get_local_state()->lang;
     if ((keycode >= KC_A && keycode <= KC_SLASH) || keycode == KC_NONUS_BACKSLASH) {
         const uint32_t* plain   = translate_keycode(lang, keycode, false, false);
         const uint32_t* shifted = translate_keycode(lang, keycode, true, false);

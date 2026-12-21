@@ -16922,12 +16922,12 @@ static const int8_t poly_settings [SETTINGS_NUM][NUM_LANG * 4] = {
 //[[[end]]]
 };
 
-int8_t get_setting(uint8_t setting, uint8_t lang, uint8_t variation) {
+int8_t get_setting(uint8_t setting, poly_lang_t lang, uint8_t variation) {
     // A user slot uses the offsets of the built-in it overrides, or en-US's. Where
     // that language hides the Shift preview of a letter (it would only repeat the
     // letter), a slot places it like a number key's: its Shift legend can be any
     // character, and translate_keycode_only_shift drops the plain capitals.
-    const uint8_t t = lang_table_lang(lang);
+    const poly_lang_t t = lang_table_lang(lang);
     if (lang >= NUM_LANG && variation == VAR_SHIFT &&
         (setting == SETTING_LETTER_HOFFSET || setting == SETTING_LETTER_VOFFSET) &&
         poly_settings[setting][t*4+VAR_SHIFT] == HIDE_KEY) {
@@ -17272,7 +17272,7 @@ _Static_assert(POLY_OS_LINUX_KDE < 8, "os_legend_t.os_mask holds one bit per enu
 #define OS_LEGEND_MACOS   (1u << POLY_OS_MACOS)
 #define OS_LEGEND_LINUX   ((1u << POLY_OS_LINUX) | (1u << POLY_OS_LINUX_GNOME) | (1u << POLY_OS_LINUX_KDE))
 typedef struct {
-    uint8_t lang;
+    poly_lang_t lang;
     uint8_t os_mask;
     uint8_t index;    // lang_plane row
     uint8_t variant;  // enum variation_index
@@ -18660,7 +18660,7 @@ static const uint16_t os_legend_start[NUM_LANG + 1] = {
 //[[[end]]]
 
 // The OS override for one built-in cell: true and *glyph set when one applies.
-static bool os_legend(uint8_t used_lang, uint16_t index, uint8_t variant, const uint32_t** glyph) {
+static bool os_legend(poly_lang_t used_lang, uint16_t index, uint8_t variant, const uint32_t** glyph) {
     uint8_t os = get_local_state()->active_os & POLY_OS_VALUE_MASK;
     if (os >= POLY_OS_LINUX_XFCE && poly_os_is_linux(os)) os = POLY_OS_LINUX;
     if (os >= 8) return false;
@@ -18677,7 +18677,7 @@ static bool os_legend(uint8_t used_lang, uint16_t index, uint8_t variant, const 
 
 // One legend cell of a built-in language or a user slot (user_lang.h); NULL is an
 // empty cell, which the callers below fill from en-US.
-static const uint32_t* lang_cell(uint8_t used_lang, uint16_t index, uint8_t variant) {
+static const uint32_t* lang_cell(poly_lang_t used_lang, uint16_t index, uint8_t variant) {
     if (used_lang < NUM_LANG) {
         const uint32_t* glyph;
         if (os_legend(used_lang, index, variant, &glyph)) return glyph;
@@ -18686,7 +18686,7 @@ static const uint32_t* lang_cell(uint8_t used_lang, uint16_t index, uint8_t vari
     return user_lang_cell(used_lang, (uint8_t)index, variant);
 }
 
-const uint32_t* translate_keycode_only_shift(uint8_t used_lang, uint16_t keycode) {
+const uint32_t* translate_keycode_only_shift(poly_lang_t used_lang, uint16_t keycode) {
     uint16_t index = keycode - KC_A;
 
     if(keycode==KC_NONUS_BACKSLASH) {
@@ -18741,7 +18741,7 @@ const uint32_t* translate_keycode_only_shift(uint8_t used_lang, uint16_t keycode
     return glyph;
 }
 
-const uint32_t* translate_keycode_only_altgr(uint8_t used_lang, uint16_t keycode) {
+const uint32_t* translate_keycode_only_altgr(poly_lang_t used_lang, uint16_t keycode) {
     uint16_t index = keycode - KC_A;
 
     if(keycode==KC_NONUS_BACKSLASH) {
@@ -18756,7 +18756,7 @@ const uint32_t* translate_keycode_only_altgr(uint8_t used_lang, uint16_t keycode
     return glyph;
 }
 
-const uint32_t* translate_keycode(uint8_t used_lang, uint16_t keycode, bool shift, bool caps_lock) {
+const uint32_t* translate_keycode(poly_lang_t used_lang, uint16_t keycode, bool shift, bool caps_lock) {
     uint16_t index = keycode - KC_A;
 
     if(keycode==KC_NONUS_BACKSLASH) {
@@ -18769,14 +18769,14 @@ const uint32_t* translate_keycode(uint8_t used_lang, uint16_t keycode, bool shif
     // A user slot can fill Shift or Caps and leave the base legend empty: only the
     // empty cells come from en-US. A built-in with an empty base takes the whole key
     // from en-US.
-    const uint8_t slot_lang = used_lang >= NUM_LANG ? used_lang : 0xFF;
+    const poly_lang_t slot_lang = used_lang >= NUM_LANG ? used_lang : LANG_NONE;
     if(lower_case==NULL) {
         lower_case = lang_plane[index][0]; //english as backup
         used_lang = 0;
     }
 
     if(caps_lock) {
-        const uint32_t* caps_case = slot_lang != 0xFF ? lang_cell(slot_lang, index, VAR_CAPS) : NULL;
+        const uint32_t* caps_case = slot_lang != LANG_NONE ? lang_cell(slot_lang, index, VAR_CAPS) : NULL;
         if(caps_case==NULL) caps_case = lang_cell(used_lang, index, VAR_CAPS);
         if(caps_case!=NULL) {
             if(!shift) {
@@ -18788,7 +18788,7 @@ const uint32_t* translate_keycode(uint8_t used_lang, uint16_t keycode, bool shif
     }
 
     if(shift) {
-        const uint32_t* upper_case = slot_lang != 0xFF ? lang_cell(slot_lang, index, VAR_SHIFT) : NULL;
+        const uint32_t* upper_case = slot_lang != LANG_NONE ? lang_cell(slot_lang, index, VAR_SHIFT) : NULL;
         if(upper_case==NULL) upper_case = lang_cell(used_lang, index, VAR_SHIFT);
         if(upper_case!=NULL) {
             return upper_case;
@@ -19211,7 +19211,7 @@ static uint32_t lang_uint32 [] = {
     //[[[end]]]
 };
 
-uint32_t decode_lang(uint8_t index) {
+uint32_t decode_lang(poly_lang_t index) {
     return lang_uint32[index];
 }
 

@@ -858,7 +858,7 @@ inherited-upstream noise:
   `0e027fb` and `a4dcffbc` while the head was `6f41acc`. **Compare the event's
   `head_sha` against the PR's actual head before believing it**, which the envelope
   also asks for in the same breath ("verify the PR's overall state before acting").
-  Same family as the stale-walkthrough traps in `PolyKybdHost/CLAUDE.md`: the signal
+  Same family as the stale-walkthrough traps in `polykybd-claude/docs/repos/PolyKybdHost.md`: the signal
   is honest about what it covers and silent about what you assumed it covered.
 - The CodeRabbit **Docstring-Coverage** check is ignored per "Code review conventions"
   above.

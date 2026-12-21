@@ -256,7 +256,7 @@ reading before you change either one.
   lockstep.** ⚠️ The old note here said "the host connect gate is exact-match"; it is
   not, and has not been for a while — the host connects to any protocol `>=
   MIN_SUPPORTED_PROTOCOL` and gates each feature separately through
-  `FEATURE_MIN_PROTOCOL` (see `PolyKybdHost/CLAUDE.md`). So forgetting the bump no
+  `FEATURE_MIN_PROTOCOL` (see `polykybd-claude/docs/repos/PolyKybdHost.md`). So forgetting the bump no
   longer rejects the keyboard; it silently leaves the new feature disabled, which is
   quieter and worse.
   **v22** adds cmd `43` (**REBOOT**): reboot both halves, nothing persisted. It

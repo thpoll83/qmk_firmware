@@ -1315,3 +1315,8 @@ lb-LU:
   windows:
     # xkb ch has | on AltGr+1; Windows Luxembourgish types ¦ there.
     KC_1: {altgr: "BROKEN_BAR"}
+
+sk-SK:
+  linux:
+    # xkb sk types \ and | on the ISO key left of Y; Windows Slovak types & and * there.
+    KC_NONUS_BACKSLASH: {base: "BACKSLASH", shift: "|", caps: "BACKSLASH"}

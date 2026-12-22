@@ -78,7 +78,11 @@ layout the host selects (`polyhost/input/xkb_variants.py`).
 | km-KH lo-LA my-MM bo-CN dz-BT dv-MV | Linux | xkb `kh` `la` `mm` `cn(tib)` `bt` `mv` differ from the Windows layouts on 41, 21, 6, 48, 2 and 7 keys; the generator writes those keys with all four legends |
 | bo-CN | Linux | M is the subjoin key (no character); its legend is the halanta on the dotted circle, ྅ on AltGr |
 | gd-GB | Linux | xkb `gb(gla)`: à è ì ò ù on AltGr (Windows: á é í ó ú), nothing on AltGr+Y, the UK grave key |
-| ar-SA and the 17 other ar-* | Linux | xkb `ara`: the Arabic-Indic digits on AltGr+1..0 and چ گ ژ ڤ پ ٱ on AltGr+[ ; . T F H. The column follows Windows Arabic (101), which has no AltGr characters |
+| ar-SA and the other ar-* | Linux | xkb `ara`: the Arabic-Indic digits on AltGr+1..0 and چ گ ژ ڤ پ ٱ on AltGr+[ ; . T F H. The column follows Windows Arabic (101), which has no AltGr characters |
+| ar-DZ ar-MA ar-TN | Linux | The column follows Windows Arabic (102) AZERTY, the Windows default for the three countries. xkb `dz(ar)`, `ma` and `ara(azerty)` have the same number row, but the vowel signs and brackets of Arabic (101) on Shift+A S C V [ ], and ذ on the key left of 1 |
+| ar-DZ ar-MA ar-TN | macOS | Apple Arabic - AZERTY: the brackets on 5 and - are the other way round than on Windows; Shift+A S C V [ ] as on Linux. ⚠️ From a third-party layout list, not yet checked with `dump_macos_layout.py` |
+| sm-WS to-TO | Linux | xkb has no layout for them; the host selects `us(haw)`: ʻ on the ' key, ' on AltGr+' |
+| sm-WS to-TO | macOS | Apple Samoan has ʻ on the ' key, Apple Tongan on the key left of 1. ⚠️ Same source as the Arabic row above |
 | uk-UA | Linux | xkb `ua`: ' and ʼ on the key left of 1 (Windows: ё Ё); the Shift legend is ’, as no font has U+02BC |
 | se-SE se-FI | Linux | xkb `se(smi)`, `fi(smi)`: ± on AltGr+-, \| § on the key left of 1, no AltGr legend on å and ŋ |
 | pl-PL | Linux | xkb `pl`: € on AltGr+5 (Windows Polish (Programmers): AltGr+U, where xkb types ↓) |
@@ -157,17 +161,19 @@ git -C /tmp/cldr42 sparse-checkout set keyboards/windows
 python3 lang/scripts/check_legends_os.py --cldr /tmp/cldr42/keyboards --host ../../../PolyKybdHost
 ```
 
-- `lang/legend_os_accept.yaml` lists today's known differences (1,978 cells in 129
+- `lang/legend_os_accept.yaml` lists today's known differences (1,874 cells in 128
   languages on 2026-12-22), each as what the OS types and what the keyboard draws: a
   listed cell that changes to another wrong legend is reported too. Some are intended
   (the OS cases above); many are legends still to fix (fixed so far: #560
   Latin-American Spanish, #561 sk-SK, #562 French). Fix the table or this file, run the
   script, and delete the entries it reports as no longer different.
 - ⚠️ "The reference is another layout" means the host or CLDR picks a layout in another
-  script or arrangement for that language (for example xkb `my`, Jawi, for ms-MY; xkb
-  `pk`, Urdu, for en-PK; CLDR `pl` Polish (214) for pl-PL, which follows Polish
+  script or arrangement for that language (for example CLDR `pl` Polish (214) for pl-PL, which follows Polish
   (Programmers)). Those pairs are not compared. Check whether the host's pick is right.
 - The Windows file is chosen by locale, with the aliases in the script: the
-  Latin-American Spanish copies use `es-419`, pt-AO and pt-MZ use `pt-PT`.
+  Latin-American Spanish copies use `es-419`, pt-AO and pt-MZ use `pt-PT`. `CLDR_FILE`
+  names a variant file (ar-DZ, ar-MA and ar-TN: Arabic (102) AZERTY).
+- Arabic keycaps draw brackets mirrored, as right-to-left text shows them, so every
+  bracket of an ar-* layout is a listed difference.
 - Not in CI: it needs libxkbcommon, a PolyKybdHost checkout and the CLDR release-42 files.
 

@@ -510,7 +510,9 @@ ar-EG:
 
 ar-MA:
   linux:
-    # Same as ar-SA: Windows Arabic (101) in the column, xkb ara AltGr legends on Linux.
+    # The column follows Windows Arabic (102) AZERTY. xkb ma has its number row, but the
+    # vowel signs and brackets of Arabic (101): ِ ٍ on Shift+A S, } { on Shift+C V (drawn
+    # mirrored), ذ left of 1 and \ | beside Enter; the AltGr legends of xkb ara.
     KC_1: {altgr: "ARABIC_INDIC_1"}
     KC_2: {altgr: "ARABIC_INDIC_2"}
     KC_3: {altgr: "ARABIC_INDIC_3"}
@@ -521,12 +523,30 @@ ar-MA:
     KC_8: {altgr: "ARABIC_INDIC_8"}
     KC_9: {altgr: "ARABIC_INDIC_9"}
     KC_0: {altgr: "ARABIC_INDIC_0"}
-    KC_LBRC: {altgr: "ARABIC_TCHEH"}
     KC_SEMICOLON: {altgr: "ARABIC_GAF"}
     KC_DOT: {altgr: "ARABIC_JEH"}
     KC_T: {altgr: "ARABIC_VEH"}
     KC_F: {altgr: "ARABIC_PEH"}
     KC_H: {altgr: "ARABIC_0671"}
+    KC_A: {shift: "ARABIC_KASRA"}
+    KC_S: {shift: "ARABIC_KASRATAN"}
+    KC_C: {shift: "{"}
+    KC_V: {shift: "}"}
+    KC_LBRC: {shift: ">", altgr: "ARABIC_TCHEH"}
+    KC_RBRC: {shift: "<"}
+    KC_GRAVE: {base: "ARABIC_THAL", shift: "U\"\\v\" ARABIC_SHADDA", caps: "ARABIC_THAL"}
+    KC_BACKSLASH: {base: "BACKSLASH", shift: "|", caps: "BACKSLASH"}
+  macos:
+    # Apple Arabic - AZERTY: ) on 5 and ( on - (drawn mirrored; Windows has them the other
+    # way round), and the vowel signs and brackets of Arabic (101).
+    KC_5: {base: "(", caps: "("}
+    KC_MINUS: {base: ")", caps: ")"}
+    KC_A: {shift: "ARABIC_KASRA"}
+    KC_S: {shift: "ARABIC_KASRATAN"}
+    KC_C: {shift: "{"}
+    KC_V: {shift: "}"}
+    KC_LBRC: {shift: ">"}
+    KC_RBRC: {shift: "<"}
 
 ar-IQ:
   linux:
@@ -750,7 +770,9 @@ ar-BH:
 
 ar-DZ:
   linux:
-    # Same as ar-SA: Windows Arabic (101) in the column, xkb ara AltGr legends on Linux.
+    # The column follows Windows Arabic (102) AZERTY. xkb dz(ar) has its number row, but the
+    # vowel signs and brackets of Arabic (101): ِ ٍ on Shift+A S, } { on Shift+C V (drawn
+    # mirrored), ذ left of 1 and \ | beside Enter; the AltGr legends of xkb ara.
     KC_1: {altgr: "ARABIC_INDIC_1"}
     KC_2: {altgr: "ARABIC_INDIC_2"}
     KC_3: {altgr: "ARABIC_INDIC_3"}
@@ -761,12 +783,30 @@ ar-DZ:
     KC_8: {altgr: "ARABIC_INDIC_8"}
     KC_9: {altgr: "ARABIC_INDIC_9"}
     KC_0: {altgr: "ARABIC_INDIC_0"}
-    KC_LBRC: {altgr: "ARABIC_TCHEH"}
     KC_SEMICOLON: {altgr: "ARABIC_GAF"}
     KC_DOT: {altgr: "ARABIC_JEH"}
     KC_T: {altgr: "ARABIC_VEH"}
     KC_F: {altgr: "ARABIC_PEH"}
     KC_H: {altgr: "ARABIC_0671"}
+    KC_A: {shift: "ARABIC_KASRA"}
+    KC_S: {shift: "ARABIC_KASRATAN"}
+    KC_C: {shift: "{"}
+    KC_V: {shift: "}"}
+    KC_LBRC: {shift: ">", altgr: "ARABIC_TCHEH"}
+    KC_RBRC: {shift: "<"}
+    KC_GRAVE: {base: "ARABIC_THAL", shift: "U\"\\v\" ARABIC_SHADDA", caps: "ARABIC_THAL"}
+    KC_BACKSLASH: {base: "BACKSLASH", shift: "|", caps: "BACKSLASH"}
+  macos:
+    # Apple Arabic - AZERTY: ) on 5 and ( on - (drawn mirrored; Windows has them the other
+    # way round), and the vowel signs and brackets of Arabic (101).
+    KC_5: {base: "(", caps: "("}
+    KC_MINUS: {base: ")", caps: ")"}
+    KC_A: {shift: "ARABIC_KASRA"}
+    KC_S: {shift: "ARABIC_KASRATAN"}
+    KC_C: {shift: "{"}
+    KC_V: {shift: "}"}
+    KC_LBRC: {shift: ">"}
+    KC_RBRC: {shift: "<"}
 
 ar-SD:
   linux:
@@ -790,7 +830,9 @@ ar-SD:
 
 ar-TN:
   linux:
-    # Same as ar-SA: Windows Arabic (101) in the column, xkb ara AltGr legends on Linux.
+    # The column follows Windows Arabic (102) AZERTY. xkb ara(azerty) has its number row, but the
+    # vowel signs and brackets of Arabic (101): ِ ٍ on Shift+A S, } { on Shift+C V (drawn
+    # mirrored), ذ left of 1 and \ | beside Enter; the AltGr legends of xkb ara.
     KC_1: {altgr: "ARABIC_INDIC_1"}
     KC_2: {altgr: "ARABIC_INDIC_2"}
     KC_3: {altgr: "ARABIC_INDIC_3"}
@@ -801,12 +843,30 @@ ar-TN:
     KC_8: {altgr: "ARABIC_INDIC_8"}
     KC_9: {altgr: "ARABIC_INDIC_9"}
     KC_0: {altgr: "ARABIC_INDIC_0"}
-    KC_LBRC: {altgr: "ARABIC_TCHEH"}
     KC_SEMICOLON: {altgr: "ARABIC_GAF"}
     KC_DOT: {altgr: "ARABIC_JEH"}
     KC_T: {altgr: "ARABIC_VEH"}
     KC_F: {altgr: "ARABIC_PEH"}
     KC_H: {altgr: "ARABIC_0671"}
+    KC_A: {shift: "ARABIC_KASRA"}
+    KC_S: {shift: "ARABIC_KASRATAN"}
+    KC_C: {shift: "{"}
+    KC_V: {shift: "}"}
+    KC_LBRC: {shift: ">", altgr: "ARABIC_TCHEH"}
+    KC_RBRC: {shift: "<"}
+    KC_GRAVE: {base: "ARABIC_THAL", shift: "U\"\\v\" ARABIC_SHADDA", caps: "ARABIC_THAL"}
+    KC_BACKSLASH: {base: "BACKSLASH", shift: "|", caps: "BACKSLASH"}
+  macos:
+    # Apple Arabic - AZERTY: ) on 5 and ( on - (drawn mirrored; Windows has them the other
+    # way round), and the vowel signs and brackets of Arabic (101).
+    KC_5: {base: "(", caps: "("}
+    KC_MINUS: {base: ")", caps: ")"}
+    KC_A: {shift: "ARABIC_KASRA"}
+    KC_S: {shift: "ARABIC_KASRATAN"}
+    KC_C: {shift: "{"}
+    KC_V: {shift: "}"}
+    KC_LBRC: {shift: ">"}
+    KC_RBRC: {shift: "<"}
 
 ar-LY:
   linux:
@@ -1337,3 +1397,20 @@ pt-BR:
   linux:
     # xkb br types © on AltGr+C; Windows Portuguese (Brazil ABNT) types ₢.
     KC_C: {altgr: "COPYRIGHT_SIGN"}
+
+sm-WS:
+  linux:
+    # xkb has no Samoan layout; the host selects us(haw): ʻ on the ' key, ' on AltGr+'.
+    KC_QUOTE: {base: "OKINA", shift: "QUOTE", caps: "OKINA", altgr: "'"}
+  macos:
+    # Apple Samoan has the same keys as Apple Hawaiian.
+    KC_QUOTE: {base: "OKINA", shift: "QUOTE", caps: "OKINA", altgr: "'"}
+
+to-TO:
+  linux:
+    # xkb has no Tongan layout; the host selects us(haw): ʻ on the ' key, ' on AltGr+'.
+    KC_QUOTE: {base: "OKINA", shift: "QUOTE", caps: "OKINA", altgr: "'"}
+  macos:
+    # Apple Tongan has ʻ on the key left of 1, and a plain ' key.
+    KC_GRAVE: {base: "OKINA", shift: "~", caps: "OKINA"}
+    KC_QUOTE: {altgr: ""}

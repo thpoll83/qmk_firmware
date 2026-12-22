@@ -1857,14 +1857,14 @@ static poly_lang_t builtin_with_tag(const uint8_t tag[LANG_TAG_BYTES]) {
 
 static void hid_cmd_27(uint8_t *data, uint8_t length, const poly_layer_t *local_layer, poly_sync_t *local_state) { //packed lang list: 2 count bytes LE (v49; 1 byte before) + (ISO 639-1 idx, ISO 3166-1 idx) per lang
     // One (ISO 639, ISO 3166) index pair per built-in language
-    // (lang/iso_lang_country.py), then one per user slot with a new language ("qaZZ"
-    // for slot 0). An override adds no entry.
-    uint8_t slot_pairs[ULANG_SLOTS * 2u];
+    // (lang/iso_lang_country.py), then one per user language with a new language whose
+    // code the table has ("qaZZ".."qcZZ": indices 0..2). An override adds no entry.
+    uint8_t slot_pairs[ULANG_LIST_V49 * 2u];
     uint8_t slots = 0;
 #ifdef POLY_USER_LANG
     {
-        char codes[ULANG_SLOTS * 4u];
-        const uint8_t n = user_lang_list_codes(codes);
+        char codes[ULANG_LIST_V49 * 4u];
+        const uint8_t n = user_lang_list_codes(codes, ULANG_LIST_V49);
         for (uint8_t i = 0; i < n; i++) {
             const uint8_t a = iso_index(k_iso_lang, sizeof(k_iso_lang) - 1u, &codes[i * 4u]);
             const uint8_t b = iso_index(k_iso_country, sizeof(k_iso_country) - 1u, &codes[i * 4u + 2u]);
@@ -2522,9 +2522,10 @@ static void hid_cmd_51(uint8_t *data, uint8_t length, const poly_layer_t *local_
         //             half matches), [10..18] the 9-byte tag, [19] the overridden
         //             built-in in the byte form (0xFF none or no byte form), [20..23]
         //             legend CRC32 LE, [24] the slot's language number in the byte
-        //             form (252 + slot), [25] largest chunk (v48), [26..27] the
-        //             overridden built-in LE (0xFFFF none), [28..29] the slot's
-        //             language number LE (8189 + slot) (v49)
+        //             form (252..254 for the numbers 8189..8191, else 0xFF), [25] largest
+        //             chunk (v48), [26..27] the overridden built-in LE (0xFFFF none),
+        //             [28..29] the language number LE (v49; 8176 + index since v51).
+        //             [5] is 16 since v51.
         //   1 begin   [4] flags (bit 0 override), [5..13] the 9-byte tag (v48). An
         //             override has the tag of a built-in, a new language none of a
         //             built-in or another slot. Checks the tag rules, then erases the
@@ -2569,7 +2570,7 @@ static void hid_cmd_51(uint8_t *data, uint8_t length, const poly_layer_t *local_
                 } else {
                     reply[14] = LANG_BYTE_NONE;
                 }
-                const poly_lang_t num = (poly_lang_t)(USER_LANG_FIRST + slot);
+                const poly_lang_t num = user_lang_number(slot);
                 reply[19] = lang_to_byte(num);
                 reply[20] = 56;
                 reply[21] = (uint8_t)(base & 0xFFu);
@@ -2668,13 +2669,24 @@ static void hid_cmd_52(uint8_t *data, uint8_t length, const poly_layer_t *local_
 //                then n 9-byte language tags (k_lang_tags), n <= LANG_SET_TAGS_PER_REPORT
 //   op 3 (info, v47) reply: as op 0, with [5..8] the CRC32 of the tags
 //                (LANG_SET_TAG_CRC32) and 9 bytes per slot tag after [11]
+//   ⚠️ op 0 and op 3 list user languages 0..2 only (ULANG_LIST_V49), like cmd 27:
+//                the frozen table has codes for those only. op 4 lists every one.
+//   op 4 (user languages, v51) request: [3..4] first index. reply: [3] first index,
+//                [4] number of user languages (ULANG_SLOTS), [5] count n, then n entries
+//                of LANG_SET_SLOT_BYTES: [0] flags (bit 0 filled, bit 1 override), [1..4]
+//                the 4-character code (cmd 7 and 9; zeros when empty), [5..13] the 9-byte
+//                tag. Index i is language number 8176 + i (base/lang_num.h).
 // All numbers little-endian. A first index at or past NUM_LANG, or another op, is NACKed.
 #define LANG_SET_CODES_PER_REPORT 14u   // (64 - 3 header - 3 fields) / 4
 #define LANG_SET_TAGS_PER_REPORT  6u    // (64 - 3 header - 3 fields) / 9
 _Static_assert(6u + LANG_SET_TAGS_PER_REPORT * LANG_TAG_BYTES <= HID_REPORT_SIZE,
                "a cmd 53 tags page no longer fits one report");
-_Static_assert(12u + ULANG_SLOTS * LANG_TAG_BYTES <= HID_REPORT_SIZE,
+_Static_assert(12u + ULANG_LIST_V49 * LANG_TAG_BYTES <= HID_REPORT_SIZE,
                "the cmd 53 op 3 reply no longer fits one report");
+#define LANG_SET_SLOT_BYTES       14u   // flags, code, tag
+#define LANG_SET_SLOTS_PER_REPORT 4u    // (64 - 3 header - 3 fields) / 14
+_Static_assert(6u + LANG_SET_SLOTS_PER_REPORT * LANG_SET_SLOT_BYTES <= HID_REPORT_SIZE,
+               "a cmd 53 slots page no longer fits one report");
 
 static void lang_set_info(uint8_t *data, uint32_t crc) {
     data[3]  = (uint8_t)(LANG_SET_VERSION & 0xFFu);
@@ -2688,7 +2700,7 @@ static void lang_set_info(uint8_t *data, uint32_t crc) {
 }
 _Static_assert(6u + LANG_SET_CODES_PER_REPORT * 4u <= HID_REPORT_SIZE,
                "a cmd 53 codes page no longer fits one report");
-_Static_assert(12u + ULANG_SLOTS * 4u <= HID_REPORT_SIZE,
+_Static_assert(12u + ULANG_LIST_V49 * 4u <= HID_REPORT_SIZE,
                "the cmd 53 info reply no longer fits one report");
 
 static void hid_cmd_53(uint8_t *data, uint8_t length, const poly_layer_t *local_layer, poly_sync_t *local_state) { //language set (protocol v46+, tags v47+)
@@ -2700,17 +2712,33 @@ static void hid_cmd_53(uint8_t *data, uint8_t length, const poly_layer_t *local_
     if (op == 0u) {
         hid_reply(data, 53, true);
         lang_set_info(data, LANG_SET_CRC32);
-        data[11] = user_lang_list_codes((char *)&data[12]);
+        data[11] = user_lang_list_codes((char *)&data[12], ULANG_LIST_V49);
     } else if (op == 3u) {
         // The tags of the slots op 0 lists, in the same order (v48: the slot's own tag).
-        char codes[ULANG_SLOTS * 4u];
-        const uint8_t n = user_lang_list_codes(codes);
+        char codes[ULANG_LIST_V49 * 4u];
+        const uint8_t n = user_lang_list_codes(codes, ULANG_LIST_V49);
         hid_reply(data, 53, true);
         lang_set_info(data, LANG_SET_TAG_CRC32);
         data[11] = n;
         for (uint8_t i = 0; i < n; i++) {
             const uint8_t *tag = user_lang_tag(user_lang_find_code(ulang_code_u32(&codes[i * 4u])));
             if (tag != NULL) memcpy(&data[12u + i * LANG_TAG_BYTES], tag, LANG_TAG_BYTES);
+        }
+    } else if (op == 4u && first < ULANG_SLOTS) {
+        const uint8_t left = (uint8_t)(ULANG_SLOTS - first);
+        const uint8_t n    = (uint8_t)(left < LANG_SET_SLOTS_PER_REPORT ? left : LANG_SET_SLOTS_PER_REPORT);
+        hid_reply(data, 53, true);
+        data[3] = (uint8_t)first;
+        data[4] = ULANG_SLOTS;
+        data[5] = n;
+        for (uint8_t i = 0; i < n; i++) {
+            uint8_t *e = &data[6u + i * LANG_SET_SLOT_BYTES];
+            const poly_lang_t lang = user_lang_number((uint8_t)(first + i));
+            const uint8_t *tag = user_lang_tag(lang);
+            if (tag == NULL) continue;                       // empty: all zero
+            e[0] = (uint8_t)(0x01u | (user_lang_base(lang) != LANG_NONE ? 0x02u : 0u));
+            user_lang_code(lang, (char *)&e[1]);
+            memcpy(&e[5], tag, LANG_TAG_BYTES);
         }
     } else if (op == 2u && first < NUM_LANG) {
         const uint16_t left = (uint16_t)(NUM_LANG - first);

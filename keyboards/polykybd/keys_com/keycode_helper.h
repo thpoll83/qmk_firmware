@@ -308,14 +308,19 @@ static_assert((int)KCL_END - 1 < (int)QK_UNICODEMAP_PAIR, "language keycodes run
 #define LCAT(n)        ((uint16_t)((uint16_t)KC_LANG_CAT_BASE  + (uint16_t)(n)))
 #define LSLOT(n)       ((uint16_t)((uint16_t)KC_LANG_SLOT_BASE + (uint16_t)(n)))
 #define LMRU(n)        ((uint16_t)((uint16_t)KC_LANG_MRU_BASE  + (uint16_t)(n)))
-// User language keys: key n shows user slot n when it holds a new language (not an
-// override). They take the last three keycodes of the slot range, which the region
-// pages never reach (LANG_SLOTS_PER_PAGE, checked in lang_layer.c).
-#define LANG_USER_KEYS        3
-#define LANG_USER_KEY_OFFSET  55
-#define LUSER(n)       ((uint16_t)((uint16_t)KC_LANG_SLOT_BASE + LANG_USER_KEY_OFFSET + (uint16_t)(n)))
-static_assert(LANG_USER_KEY_OFFSET + LANG_USER_KEYS <= (int)KC_LANG_END - (int)KC_LANG_SLOT_BASE,
+// User language keys: key n shows the n-th user slot that holds a new language (not
+// an override); with more than LANG_USER_KEYS of them, the last key pages (lang_layer.c).
+// They take keycodes of the slot range that the region pages never reach
+// (LANG_SLOTS_PER_PAGE, checked in lang_layer.c): keys 0..2 the last three (their
+// keycodes before v51, which stored keymaps keep), keys 3..5 the three below.
+#define LANG_USER_KEYS        6
+#define LANG_USER_KEY_OFFSET  55     // keys 0..2
+#define LANG_USER_KEY_OFFSET2 52     // keys 3..5
+#define LUSER(n)       ((uint16_t)((uint16_t)KC_LANG_SLOT_BASE + \
+                                   (uint16_t)((n) < 3 ? (uint16_t)(LANG_USER_KEY_OFFSET + (n)) : (uint16_t)(LANG_USER_KEY_OFFSET2 + (n) - 3))))
+static_assert(LANG_USER_KEY_OFFSET + 3 <= (int)KC_LANG_END - (int)KC_LANG_SLOT_BASE,
               "the user language keys must stay inside the slot keycode range");
+static_assert(LANG_USER_KEY_OFFSET2 + 3 <= LANG_USER_KEY_OFFSET, "user keys 3..5 sit below keys 0..2");
 
 const uint32_t* keycode_to_static_text(uint16_t keycode, led_t state, uint8_t state_flags);
 

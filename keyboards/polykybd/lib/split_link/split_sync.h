@@ -71,10 +71,11 @@ typedef struct _overlay_map_sync_t {
 typedef struct _mru_sync_t {
     uint32_t crc32;
     uint8_t  emoji[MRU_EMOJI_PACKED];
-    uint8_t  lang[MRU_CAP];
+    uint8_t  lang[MRU_CAP];      // low bytes of lang+1 (mru.c)
+    uint8_t  lang_hi[MRU_CAP];   // high bytes (v51)
 } mru_sync_t;
 // Only these contiguous bytes are sent, not the struct's tail padding.
-#define MRU_SYNC_BYTES (4u + MRU_EMOJI_PACKED + MRU_CAP)
+#define MRU_SYNC_BYTES (4u + MRU_EMOJI_PACKED + 2u * MRU_CAP)
 
 void user_sync_poly_data_handler(uint8_t in_len, const void* in_data, uint8_t out_len, void* out_data);
 // Starts an Eden replay the master requested. Main thread only: the handler runs on

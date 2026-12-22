@@ -148,6 +148,8 @@ void user_sync_poly_data_handler(uint8_t in_len, const void* in_data, uint8_t ou
     emj_search_apply(incoming->emj_search[0], incoming->emj_search[1], incoming->emj_search[2],
                      incoming->emj_query);
     lang_apply_sync(incoming->lang_page);
+    lang_apply_user_mask(incoming->user_lang_mask);
+    lang_apply_user_page(incoming->user_lang_page);
     if(newly_set & OVERLAY_ACTION_FLAGS) {
         apply_overlay_action_flags(newly_set);
         // Clear the bits locally so housekeeping has nothing to do.
@@ -609,7 +611,7 @@ void user_sync_mru_data_handler(uint8_t in_len, const void* in_data, uint8_t out
         uint32_t crc32 = crc32_1byte(&((uint8_t *)in_data)[4], in_len-4, 0);
         const mru_sync_t* data = (const mru_sync_t *)in_data;
         if (crc32 == data->crc32) {
-            mru_apply_sync(data->emoji, data->lang);
+            mru_apply_sync(data->emoji, data->lang, data->lang_hi);
             request_disp_refresh();   // redraw the recents row on the slave
             ((poly_sync_reply_t*)out_data)->ack = SYNC_ACK;
         } else {

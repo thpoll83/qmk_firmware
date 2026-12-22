@@ -18,7 +18,7 @@ cells:
   KC_RBRC: [+, '*', +, '~']
   KC_BACKSLASH: ['}', ']', '}', GRAVE_ACCENT]
   KC_NONUS_HASH: ['}', ']', '}', GRAVE_ACCENT]
-  KC_SEMICOLON: [U"\f\f\f" N_WITH_TILDE_SMALL, N_WITH_TILDE, N_WITH_TILDE_SMALL, null]
+  KC_SEMICOLON: [U"\f\f\f" N_WITH_TILDE_SMALL, N_WITH_TILDE, null, null]
   KC_QUOTE: ['{', '[', '{', ^]
   KC_GRAVE: ['|', DEGREE, '|', NOT_SIGN]
   KC_NONUS_BACKSLASH: [<, '>', <, BACKSLASH]

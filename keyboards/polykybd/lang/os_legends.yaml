@@ -507,22 +507,22 @@ ar-MA:
     # vowel signs and brackets of Arabic (101): ِ ٍ on Shift+A S, } { on Shift+C V (drawn
     # mirrored), ذ left of 1 and \ | beside Enter; the AltGr legends of xkb ara.
     KC_1: {altgr: "ARABIC_INDIC_1"}
-    KC_2: {altgr: "ARABIC_INDIC_2"}
+    KC_2: {altgr: "ARABIC_INDIC_2", caps: "É"}
     KC_3: {altgr: "ARABIC_INDIC_3"}
     KC_4: {altgr: "ARABIC_INDIC_4"}
     KC_5: {altgr: "ARABIC_INDIC_5"}
     KC_6: {altgr: "ARABIC_INDIC_6"}
-    KC_7: {altgr: "ARABIC_INDIC_7"}
+    KC_7: {altgr: "ARABIC_INDIC_7", caps: "È"}
     KC_8: {altgr: "ARABIC_INDIC_8"}
-    KC_9: {altgr: "ARABIC_INDIC_9"}
-    KC_0: {altgr: "ARABIC_INDIC_0"}
+    KC_9: {altgr: "ARABIC_INDIC_9", caps: "Ç"}
+    KC_0: {altgr: "ARABIC_INDIC_0", caps: "À"}
     KC_SEMICOLON: {altgr: "ARABIC_GAF"}
     KC_DOT: {altgr: "ARABIC_JEH"}
     KC_T: {altgr: "ARABIC_VEH"}
     KC_F: {altgr: "ARABIC_PEH"}
     KC_H: {altgr: "ARABIC_0671"}
     KC_A: {shift: "ARABIC_KASRA"}
-    KC_S: {shift: "ARABIC_KASRATAN"}
+    KC_S: {shift: "ARABIC_KASRATAN", caps: "ARABIC_SEEN"}
     KC_C: {shift: "{"}
     KC_V: {shift: "}"}
     KC_LBRC: {shift: ">", altgr: "ARABIC_TCHEH"}
@@ -767,22 +767,22 @@ ar-DZ:
     # vowel signs and brackets of Arabic (101): ِ ٍ on Shift+A S, } { on Shift+C V (drawn
     # mirrored), ذ left of 1 and \ | beside Enter; the AltGr legends of xkb ara.
     KC_1: {altgr: "ARABIC_INDIC_1"}
-    KC_2: {altgr: "ARABIC_INDIC_2"}
+    KC_2: {altgr: "ARABIC_INDIC_2", caps: "É"}
     KC_3: {altgr: "ARABIC_INDIC_3"}
     KC_4: {altgr: "ARABIC_INDIC_4"}
     KC_5: {altgr: "ARABIC_INDIC_5"}
     KC_6: {altgr: "ARABIC_INDIC_6"}
-    KC_7: {altgr: "ARABIC_INDIC_7"}
+    KC_7: {altgr: "ARABIC_INDIC_7", caps: "È"}
     KC_8: {altgr: "ARABIC_INDIC_8"}
-    KC_9: {altgr: "ARABIC_INDIC_9"}
-    KC_0: {altgr: "ARABIC_INDIC_0"}
+    KC_9: {altgr: "ARABIC_INDIC_9", caps: "Ç"}
+    KC_0: {altgr: "ARABIC_INDIC_0", caps: "À"}
     KC_SEMICOLON: {altgr: "ARABIC_GAF"}
     KC_DOT: {altgr: "ARABIC_JEH"}
     KC_T: {altgr: "ARABIC_VEH"}
     KC_F: {altgr: "ARABIC_PEH"}
     KC_H: {altgr: "ARABIC_0671"}
     KC_A: {shift: "ARABIC_KASRA"}
-    KC_S: {shift: "ARABIC_KASRATAN"}
+    KC_S: {shift: "ARABIC_KASRATAN", caps: "ARABIC_SEEN"}
     KC_C: {shift: "{"}
     KC_V: {shift: "}"}
     KC_LBRC: {shift: ">", altgr: "ARABIC_TCHEH"}
@@ -827,22 +827,22 @@ ar-TN:
     # vowel signs and brackets of Arabic (101): ِ ٍ on Shift+A S, } { on Shift+C V (drawn
     # mirrored), ذ left of 1 and \ | beside Enter; the AltGr legends of xkb ara.
     KC_1: {altgr: "ARABIC_INDIC_1"}
-    KC_2: {altgr: "ARABIC_INDIC_2"}
+    KC_2: {altgr: "ARABIC_INDIC_2", caps: "É"}
     KC_3: {altgr: "ARABIC_INDIC_3"}
     KC_4: {altgr: "ARABIC_INDIC_4"}
     KC_5: {altgr: "ARABIC_INDIC_5"}
     KC_6: {altgr: "ARABIC_INDIC_6"}
-    KC_7: {altgr: "ARABIC_INDIC_7"}
+    KC_7: {altgr: "ARABIC_INDIC_7", caps: "È"}
     KC_8: {altgr: "ARABIC_INDIC_8"}
-    KC_9: {altgr: "ARABIC_INDIC_9"}
-    KC_0: {altgr: "ARABIC_INDIC_0"}
+    KC_9: {altgr: "ARABIC_INDIC_9", caps: "Ç"}
+    KC_0: {altgr: "ARABIC_INDIC_0", caps: "À"}
     KC_SEMICOLON: {altgr: "ARABIC_GAF"}
     KC_DOT: {altgr: "ARABIC_JEH"}
     KC_T: {altgr: "ARABIC_VEH"}
     KC_F: {altgr: "ARABIC_PEH"}
     KC_H: {altgr: "ARABIC_0671"}
     KC_A: {shift: "ARABIC_KASRA"}
-    KC_S: {shift: "ARABIC_KASRATAN"}
+    KC_S: {shift: "ARABIC_KASRATAN", caps: "ARABIC_SEEN"}
     KC_C: {shift: "{"}
     KC_V: {shift: "}"}
     KC_LBRC: {shift: ">", altgr: "ARABIC_TCHEH"}
@@ -899,7 +899,14 @@ pz-PL:
     KC_U: {altgr: ""}
     KC_E: {altgr: "EURO_SIGN"}
     KC_W: {altgr: "|"}
-    KC_4: {shift: "$"}
+    KC_4: {shift: "$", caps: "4"}
+    # Caps Lock on this OS; the column has the other OS.
+    KC_LBRC: {caps: "Ż"}
+    KC_BACKSLASH: {caps: "Ó"}
+    KC_QUOTE: {caps: "Ą"}
+  windows:
+    # Caps Lock on this OS; the column has the other OS.
+    KC_4: {caps: "4"}
 
 ba-RU:
   windows:
@@ -1161,6 +1168,13 @@ fr-BE:
     KC_8: {altgr: ""}
     KC_MINUS: {altgr: ""}
     KC_GRAVE: {altgr: ""}
+  linux:
+    # Caps Lock on this OS; the column has the other OS.
+    KC_2: {caps: "É"}
+    KC_7: {caps: "È"}
+    KC_9: {caps: "Ç"}
+    KC_0: {caps: "À"}
+    KC_QUOTE: {caps: "Ù"}
 
 fr-CA:
   windows:
@@ -1300,6 +1314,13 @@ nl-BE:
     KC_8: {altgr: ""}
     KC_MINUS: {altgr: ""}
     KC_GRAVE: {altgr: ""}
+  linux:
+    # Caps Lock on this OS; the column has the other OS.
+    KC_2: {caps: "É"}
+    KC_7: {caps: "È"}
+    KC_9: {caps: "Ç"}
+    KC_0: {caps: "À"}
+    KC_QUOTE: {caps: "Ù"}
 
 nl-NL:
   windows:
@@ -1363,16 +1384,31 @@ fr-CH:
   windows:
     # xkb ch(fr) has | on AltGr+1; Windows Swiss French types ¦ there.
     KC_1: {altgr: "BROKEN_BAR"}
+  linux:
+    # Caps Lock on this OS; the column has the other OS.
+    KC_LBRC: {caps: "È"}
+    KC_SEMICOLON: {caps: "É"}
+    KC_QUOTE: {caps: "À"}
 
 lb-LU:
   windows:
     # xkb ch has | on AltGr+1; Windows Luxembourgish types ¦ there.
     KC_1: {altgr: "BROKEN_BAR"}
+  linux:
+    # Caps Lock on this OS; the column has the other OS.
+    KC_LBRC: {caps: "Ü"}
+    KC_SEMICOLON: {caps: "Ö"}
+    KC_QUOTE: {caps: "Ä"}
 
 sk-SK:
   linux:
     # xkb sk types \ and | on the ISO key left of Y; Windows Slovak types & and * there.
     KC_NONUS_BACKSLASH: {base: "BACKSLASH", shift: "|", caps: "BACKSLASH"}
+    # Caps Lock on this OS; the column has the other OS.
+    KC_LBRC: {caps: "Ú"}
+    KC_RBRC: {caps: "Ä"}
+    KC_BACKSLASH: {caps: "Ň"}
+    KC_SEMICOLON: {caps: "Ô"}
   windows:
     # Windows Slovak leaves the number row lower case with Caps Lock (CLDR release-42
     # sk-t-k0-windows caps map); xkb sk and macOS Slovak type the capitals.
@@ -1574,6 +1610,19 @@ he-IL:
     KC_COMMA: {altgr: "HEBREW_DAGESH"}
     KC_DOT: {altgr: ""}
     KC_SLASH: {altgr: ""}
+  windows:
+    # Caps Lock on this OS; the column has the other OS.
+    KC_SEMICOLON: {caps: ";"}
+    KC_QUOTE: {caps: "'"}
+    KC_COMMA: {caps: ","}
+    KC_DOT: {caps: "."}
+    KC_SLASH: {caps: "/"}
+    KC_NONUS_BACKSLASH: {caps: "BACKSLASH"}
+  linux:
+    # Caps Lock on this OS; the column has the other OS.
+    KC_QUOTE: {caps: "COMMA"}
+    KC_SLASH: {caps: "."}
+    KC_NONUS_BACKSLASH: {base: ">", shift: "<", caps: ">"}
 
 ck-US:
   windows:
@@ -1583,3 +1632,21 @@ ck-US:
     KC_1: {base: 'U"\f\f\f\x1b" U"ᏣᎳᎩ"', shift: 'U"\x05\x05\x05\x05\x05\x05\x05\x05" CHEROKEE_13B1', caps: 'U"\f\f\f\x1b" U"ᏣᎳᎩ"', altgr: 'U"\x19" U"1"'}
     KC_2: {base: 'U"\f\f\f\x1b" U"ᎣᏏᏲ"', shift: 'U"\x05\x05\x05\x05\x05\x05\x05\x05" CHEROKEE_13C7', caps: 'U"\f\f\f\x1b" U"ᎣᏏᏲ"', altgr: 'U"\x19" U"2"'}
     KC_3: {base: 'U"\f\f\f\x1b" U"ᏩᏙ"', shift: 'U"\x05\x05\x05\x05\x05\x05\x05\x05" CHEROKEE_13E7', caps: 'U"\f\f\f\x1b" U"ᏩᏙ"', altgr: 'U"\x19" U"3"'}
+
+it-IT:
+  windows:
+    # Caps Lock on this OS; the column has the other OS.
+    KC_LBRC: {caps: 'U"\f\f" E_WITH_GRAVE_SMALL'}
+    KC_BACKSLASH: {caps: 'U"\f\f" U_WITH_GRAVE_SMALL'}
+    KC_SEMICOLON: {caps: "O_WITH_GRAVE_SMALL"}
+    KC_QUOTE: {caps: 'U"\f\f" A_WITH_GRAVE_SMALL'}
+
+ro-RO:
+  windows:
+    # Caps Lock on this OS; the column has the other OS.
+    KC_LBRC: {caps: ""}
+
+yi-IL:
+  linux:
+    # Caps Lock on this OS; the column has the other OS.
+    KC_NONUS_BACKSLASH: {base: ">", shift: "<", caps: ">"}

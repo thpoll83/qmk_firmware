@@ -27,7 +27,7 @@ cells:
   KC_W: [GREEK_SM_FINAL_SIGMA, GREEK_DIALYTIKA_TONOS, GREEK_SM_FINAL_SIGMA, null]
   KC_X: [GREEK_SM_CHI, GREEK_CHI, null, null]
   KC_Y: [GREEK_SM_UPSILON, GREEK_UPSILON, null, YEN_SIGN]
-  KC_Z: [GREEK_SM_ZETA, null, null, null]
+  KC_Z: [GREEK_SM_ZETA, null, GREEK_ZETA, null]
   KC_1: [1, '!', 1, null]
   KC_2: [2, '@', 2, U" " SUPER_SCRIPT_2]
   KC_3: [3, '#', 3, U" " SUPER_SCRIPT_3]

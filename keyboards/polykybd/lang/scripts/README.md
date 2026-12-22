@@ -58,6 +58,15 @@ Developers run these by hand, mostly while adding languages (the
   Windows XML (`--cldr`), xkb through libxkbcommon with the layout the host picks
   (`--host`), and `dump_macos_layout.py` JSON files (`--mac-dump`). Runs on Linux; an
   OS whose source is not given is left out.
+- `check_legends_os.py`: compares the base and Shift legend of every key with what the OS
+  layout types: the table plus `os_legends.yaml`'s windows entries against the CLDR
+  release-42 Windows layouts (`--cldr <checkout>/keyboards`), and plus the linux entries
+  against xkb with the layout the host picks (`--host`). Known differences are in
+  `lang/legend_os_accept.yaml`; the script exits 1 on a new one and on a listed one that no
+  longer differs. A language where more than a third of the 26 letter keys differ is reported as
+  "the reference is another layout" and not compared. `--update-baseline` rewrites the
+  list (with `--only`, only those languages' entries). Linux only (libxkbcommon); macOS is not checked. See
+  [`docs/lang/os-legends.md`](../../docs/lang/os-legends.md#checking-the-tables).
 - `dead_key_cells.py`: lists, or with `--apply` rewrites, the `key_lut` cells of dead
   keys that show only their accent: the base and Caps cells of a key whose base level is
   a dead key in the xkb layout the host picks (`--host`, through `gen_altgr_levels.py`).

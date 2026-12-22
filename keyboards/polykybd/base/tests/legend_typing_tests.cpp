@@ -1,0 +1,126 @@
+// Copyright 2026 Thomas Pollak
+// SPDX-License-Identifier: GPL-2.0-or-later
+//
+// Tests for base/legend_typing.h: what a key types when the computer has no layout for
+// the language on the keycaps (HID cmd 51 op 10, typing modes 3 and 4).
+
+#include "gtest/gtest.h"
+
+#include <string>
+
+extern "C" {
+#include "legend_typing.h"
+}
+
+namespace {
+
+constexpr uint8_t A = 0x04, E = 0x08, Q = 0x14, Y = 0x1C, Z = 0x1D, K1 = 0x1E, K2 = 0x1F, K7 = 0x24, ENTER = 0x28,
+                  MINUS = 0x2D, EQUAL = 0x2E, LBRC = 0x2F, RBRC = 0x30, BSLS = 0x31, SCLN = 0x33, GRAVE = 0x35, SLASH = 0x38,
+                  ISO = 0x64;
+
+uint32_t mark(uint32_t g) { return g == 0xE104 ? 0x93Eu : 0u; }
+
+uout_mods_t mods(const std::string& s) {
+    return {s.find('S') != s.npos, s.find('G') != s.npos, s.find('C') != s.npos, s.find('L') != s.npos};
+}
+
+// "key", "remap <keycode> <mods>" or "text <code points>".
+std::string press(const std::u32string& legend, uint8_t kc, const std::string& m = "", uint8_t typing = UOUT_TYPE_LEGENDS_US,
+                  const std::u32string& plain = U"") {
+    const auto cells = [](const std::u32string& s) { return reinterpret_cast<const uint32_t*>(s.c_str()); };
+    const uout_action_t a = ltype_resolve(cells(legend), cells(plain.empty() ? legend : plain), kc, mods(m), typing, mark);
+    char b[80];
+    if (a.what == UOUT_DO_KEY) return "key";
+    if (a.what == UOUT_DO_REMAP) { snprintf(b, sizeof b, "remap %02X %u", a.keycode, a.mods); return b; }
+    std::string out = "text";
+    for (int i = 0; i < a.n; i++) { snprintf(b, sizeof b, " %04X", (unsigned)a.text[i]); out += b; }
+    return out;
+}
+
+TEST(LegendTyping, UsKeysOfEveryAsciiCharacter) {
+    const std::string rows[] = {"abcdefghijklmnopqrstuvwxyz", "ABCDEFGHIJKLMNOPQRSTUVWXYZ", "1234567890", "!@#$%^&*()"};
+    uint8_t kc; bool shift;
+    for (int r = 0; r < 4; r++) {
+        for (size_t i = 0; i < rows[r].size(); i++) {
+            ASSERT_TRUE(ltype_us_key(rows[r][i], &kc, &shift)) << rows[r][i];
+            EXPECT_EQ(kc, (r < 2 ? A : K1) + i) << rows[r][i];
+            EXPECT_EQ(shift, r % 2 == 1) << rows[r][i];
+        }
+    }
+    const struct { char plain, shifted; uint8_t kc; } keys[] = {
+        {'-', '_', MINUS}, {'=', '+', EQUAL}, {'[', '{', LBRC}, {']', '}', RBRC}, {'\\', '|', BSLS}, {';', ':', SCLN},
+        {'\'', '"', 0x34}, {'`', '~', GRAVE}, {',', '<', 0x36}, {'.', '>', 0x37}, {'/', '?', SLASH}};
+    for (const auto& k : keys) {
+        ASSERT_TRUE(ltype_us_key(k.plain, &kc, &shift));
+        EXPECT_TRUE(kc == k.kc && !shift) << k.plain;
+        ASSERT_TRUE(ltype_us_key(k.shifted, &kc, &shift));
+        EXPECT_TRUE(kc == k.kc && shift) << k.shifted;
+    }
+    for (uint32_t cp : {0u, 1u, 0x20u, 0x7Fu, 0xE4u, 0x10041u}) EXPECT_FALSE(ltype_us_key(cp, &kc, &shift)) << cp;
+}
+
+TEST(LegendTyping, GermanOverAUsLayout) {
+    EXPECT_EQ(press(U"a", A), "key");
+    EXPECT_EQ(press(U"A", A, "S"), "key");
+    EXPECT_EQ(press(U"z", Y), "remap 1D 0");
+    EXPECT_EQ(press(U"Z", Y, "S"), "remap 1D 2");
+    EXPECT_EQ(press(U"\u00F6", SCLN), "text 00F6");
+    EXPECT_EQ(press(U"/", K7, "S"), "remap 38 0");
+    EXPECT_EQ(press(U"\b\b@", Q, "G"), "remap 1F 2");
+    EXPECT_EQ(press(U"\u20AC", E, "G"), "text 20AC");
+    EXPECT_EQ(press(U"<", ISO), "remap 36 2");
+    EXPECT_EQ(press(U"", A, "G"), "key");
+}
+
+TEST(LegendTyping, CapsLockOfTheComputerInvertsLetters) {
+    EXPECT_EQ(press(U"A", A, "L"), "key");
+    EXPECT_EQ(press(U"a", A, "LS"), "key");
+    EXPECT_EQ(press(U"Z", Y, "L"), "remap 1D 0");
+    EXPECT_EQ(press(U"1", K1, "L"), "key");
+    EXPECT_EQ(press(U"\u00D6", SCLN, "L"), "text 00D6");
+}
+
+TEST(LegendTyping, AnotherLayoutTakesEverythingAsUnicode) {
+    EXPECT_EQ(press(U"a", A, "", UOUT_TYPE_LEGENDS), "text 0061");
+    EXPECT_EQ(press(U"a", A, "C", UOUT_TYPE_LEGENDS), "key");
+    EXPECT_EQ(press(U"a", ENTER, "", UOUT_TYPE_LEGENDS), "key");
+    for (uint8_t t : {UOUT_TYPE_KEYS, UOUT_TYPE_REMAP, UOUT_TYPE_ALL}) EXPECT_EQ(press(U"z", Y, "", t), "key");
+}
+
+TEST(LegendTyping, ShortcutsFollowTheKeycap) {
+    EXPECT_EQ(press(U"z", Y, "C"), "remap 1D 0");
+    EXPECT_EQ(press(U"Z", Y, "CS", UOUT_TYPE_LEGENDS_US, U"z"), "remap 1D 2");
+    EXPECT_EQ(press(U"a", A, "C"), "key");
+    EXPECT_EQ(press(U"+", RBRC, "C"), "remap 2E 0");
+    EXPECT_EQ(press(U"&", K1, "C"), "key");          // French 1: Ctrl+1 stays
+    EXPECT_EQ(press(U"\u0444", A, "C"), "key");      // Russian: the physical key
+    EXPECT_EQ(press(U"z", Y, "CG"), "key");
+}
+
+TEST(LegendTyping, GlyphsThatStandForCharacters) {
+    EXPECT_EQ(press(U"\uE104", E), "text 093E");
+    EXPECT_EQ(press(U"\uE200", E), "key");
+    EXPECT_EQ(press(U"\U0010004E", EQUAL), "key");   // a dead key
+    EXPECT_EQ(press(U"\x10ZWNJ", E), "text 200C");
+    EXPECT_EQ(press(U"\x19ZWJ", E), "text 200D");
+    EXPECT_EQ(press(U"ZWSP", E), "text 200B");
+    EXPECT_EQ(press(U",,", E), "text 201E");
+    EXPECT_EQ(press(U"\u00B4\u00B4", E), "text 201C");
+    EXPECT_EQ(press(U"--", E), "text 2014");
+    EXPECT_EQ(press(U". . .", E), "text 2026");
+}
+
+TEST(LegendTyping, LegendsOfMoreThanOneCharacter) {
+    EXPECT_EQ(press(U" \u20AC", K2, "G"), "text 20AC");
+    EXPECT_EQ(press(U"[ {", LBRC, "G"), "remap 2F 0");
+    EXPECT_EQ(press(U"[ {", LBRC, "GS"), "remap 2F 2");
+    EXPECT_EQ(press(U"\u00A8\u2013", MINUS, "GS"), "text 2013");
+    EXPECT_EQ(press(U"\u20AC", E, "GS"), "key");       // no legend says what it types
+    EXPECT_EQ(press(U"\u0F71\u0F72", E, "G"), "text 0F71 0F72");
+    EXPECT_EQ(press(U"\u0F71\u0F72", E, "GS"), "key");
+    EXPECT_EQ(press(U"\u0F90\u0FB5", E, "S"), "text 0F90 0FB5");
+    EXPECT_EQ(press(U"ab", E), "key");
+    EXPECT_EQ(press(U"abcdefgh", E), "key");
+}
+
+}  // namespace

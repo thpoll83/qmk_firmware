@@ -2547,7 +2547,9 @@ static void hid_cmd_51(uint8_t *data, uint8_t length, const poly_layer_t *local_
         //   7 data    as op 2
         //   8 commit  [4..7] the last 4 bytes of the outputs (their CRC32)
         //   9 read    as op 5
-        //  10 typing  [4] 0 physical keys, 1 remaps only, 2 remaps and Unicode, 0xFF asks.
+        //  10 typing  [4] 0 physical keys, 1 remaps only, 2 remaps and Unicode, 3 and 4 also
+        //             the legends of a language without outputs (base/legend_typing.h), 3 on
+        //             a computer with the US layout; 0xFF asks.
         //             Reply [5] the mode. RAM only, 0 after a boot; for every slot.
         // Reply: data[3] status (ULANG_OK or ULANG_ERR_*, base/user_lang_store.h),
         // data[4] the slot. Format: base/user_lang_store.h. The DOOM monolith has no

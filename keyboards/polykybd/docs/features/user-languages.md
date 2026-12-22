@@ -135,7 +135,9 @@ Each of the 216 cells (54 keys, 4 legends) has one of four kinds:
 - **Typing mode** (cmd 51 op 10): 0 sends physical keys, 1 follows remaps only, 2
   follows remaps and Unicode. It is in RAM and 0 after a boot. The host sets it for the
   computer it runs on: 0 when the language is installed as a layout there (a remap would
-  apply twice), 1 when the computer takes no Unicode input.
+  apply twice), 1 when the computer takes no Unicode input. Modes 3 and 4 also type the
+  languages without outputs, the built-in ones included: *Typing from the legends*. A
+  user language with outputs behaves the same in modes 2, 3 and 4.
 - **Unicode input** uses the mode the host set with cmd 20 (IBus, WinCompose, macOS).
 - **Shortcuts**: with Ctrl, GUI or left Alt a remap cell sends its remapped key and
   every other cell the physical key.
@@ -143,12 +145,35 @@ Each of the 216 cells (54 keys, 4 legends) has one of four kinds:
 - **Caps Lock**: a cell with a Caps output uses it. An empty Caps legend makes Caps Lock
   act as Shift. A Caps legend equal to the normal or the Shift legend uses that cell. The
   installed layouts follow the same rule (PolyKybdHost `services/xkb_layout.py`).
-- ⚠️ **AltGr with WinCompose**: right Alt is WinCompose's compose key. In typing mode 2
-  the keyboard keeps a held AltGr back and sends it with the first key that needs it.
-  AltGr with the mouse is therefore not sent in this mode.
+- ⚠️ **AltGr with WinCompose**: right Alt is WinCompose's compose key. In typing modes 2
+  to 4 the keyboard keeps a held AltGr back and sends it with the first key that needs it.
+  AltGr with the mouse is therefore not sent in these modes.
 - A remap that needs the modifiers already held stays down with the key, so the computer
   repeats it. A remap that needs other modifiers is one tap. Unicode does not repeat.
 - Auto Shift does not apply to a key with an output: it types on the press.
+
+### Typing from the legends
+
+In typing modes 3 and 4 the keyboard types what the keycap shows, for a computer without a
+layout for the language. This works for every built-in language except Japanese, Korean and
+Chinese, which need an input method, and for a user language without outputs. The rule is
+`base/legend_typing.h` (pure, `make test:polykybd_legend_typing`).
+
+- **Mode 3**: the computer's layout is US English. A legend that is one ASCII character is
+  sent as its US key, which repeats while held and works in every program. Every other
+  legend is typed as Unicode.
+- **Mode 4**: the computer has another layout. Every legend is typed as Unicode.
+- **Shortcuts** in mode 3 follow the keycap when its character has a US key without Shift:
+  Ctrl+Z is on the German Z. Ctrl and `+` send Ctrl and `=`. Other shortcuts, and all in
+  mode 4, send the physical key.
+- **AltGr**: a legend of two characters (`[ {` on Romanian) shows AltGr and Shift + AltGr,
+  and types them. Shift + AltGr on every other key sends the physical key.
+- **Marks on a dotted circle** (Hindi, Thai, Tibetan and others) type the combining mark.
+  `lang_mark_text()` has the table, generated from the glyph names (`DEVA_DC_093E`).
+- **A dead key** sends the physical key: composing is not implemented yet.
+- Some legends are drawn with other characters than the key types: `ZWNJ`, `ZWJ`, `ZWSP`,
+  `,,` („), `´´` (“), `--` (—) and `. . .` (…). The list is in `ltype_text()`.
+- An empty legend sends the physical key.
 
 ## The host's upload
 

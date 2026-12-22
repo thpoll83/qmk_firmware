@@ -15,6 +15,7 @@ TEST_LIST += polykybd_caps_word_letter
 TEST_LIST += polykybd_combo_store
 TEST_LIST += polykybd_user_lang_store
 TEST_LIST += polykybd_user_lang_output
+TEST_LIST += polykybd_legend_typing
 TEST_LIST += polykybd_layer_names
 TEST_LIST += polykybd_midi_legend
 TEST_LIST += polykybd_legend_plan

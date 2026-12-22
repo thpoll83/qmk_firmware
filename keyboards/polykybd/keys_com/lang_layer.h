@@ -64,6 +64,12 @@ void lang_draw_tab_indicator(uint16_t keycode);
 uint16_t lang_user_mask_candidate(void);
 uint16_t lang_user_mask(void);
 void     lang_apply_user_mask(uint16_t mask);
+// A failed state sync (display_sync.c): the slave may hold a state the master does not
+// know it holds. The user keys stay inert and the state is sent again, even without a
+// difference, until lang_user_sync_delivered() after a successful send.
+void lang_user_sync_failed(void);
+void lang_user_sync_delivered(void);
+bool lang_user_sync_uncertain(void);
 // The user-key page (poly_sync_t.user_lang_page).
 uint8_t  lang_user_page(void);
 void     lang_apply_user_page(uint8_t page);

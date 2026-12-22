@@ -66,9 +66,9 @@ firmware v41..v47 (header version 1) reads as empty; a version 2 slot (v48) stil
   list as `poly_sync_t.user_lang_mask`; the slave lists exactly those. The master's
   keys use the list the slave acknowledged (the global state), not the new one, so a
   key never shows one language on one half and selects another before the list
-  arrives. While the master's new list or user page is not acknowledged (a pending
-  sync, or a lost acknowledgement after the slave applied it), the user keys do
-  nothing. A press also checks again that the listed language is still filled and
+  arrives. While the master's new list or user page is not acknowledged, and after any
+  failed state sync until a send succeeds (the slave may have applied it and only the
+  answer was lost), the user keys do nothing and the master sends the state again. A press also checks again that the listed language is still filled and
   matched; if not, the key does nothing. After a commit that replaces a user language, and for
   the first 4 s after boot, it is not listed.
   The keycodes of `LUSER(0..2)` are the last three of the slot range

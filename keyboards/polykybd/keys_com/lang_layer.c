@@ -129,8 +129,18 @@ void lang_apply_user_mask(uint16_t mask) {
 // Otherwise a sync is pending, or its acknowledgement was lost after the slave already
 // applied it, and the slave may show another assignment. The keys act again after the
 // next successful sync.
+// After a failed state sync the slave may have applied it (only the answer was lost),
+// so the acknowledged copy can be wrong even when the values return to it: the keys
+// stay inert and the state is sent again until a send succeeds.
+static bool s_user_sync_uncertain = false;
+
+void lang_user_sync_failed(void)    { s_user_sync_uncertain = true; }
+void lang_user_sync_delivered(void) { s_user_sync_uncertain = false; }
+bool lang_user_sync_uncertain(void) { return s_user_sync_uncertain; }
+
 static bool user_keys_settled(void) {
     if (!is_keyboard_master() || !is_transport_connected()) return true;
+    if (s_user_sync_uncertain) return false;
     const poly_sync_t* g = get_global_state();
     return lang_user_mask_candidate() == g->user_lang_mask && s_user_page == g->user_lang_page;
 }

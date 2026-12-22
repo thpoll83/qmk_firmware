@@ -122,7 +122,11 @@ static uint8_t master_fill_local_state(uint8_t global_flags) {
 // Master: push the synced state when it differs from the last synced copy. Returns
 // true only when there was a diff AND the slave acked it.
 static bool master_push_state(void) {
-    bool state_diff = differ(get_local_state(), get_global_state(), sizeof(poly_sync_t));
+    // After a failed send the slave may hold the state although its answer was lost: send
+    // again even when local equals global (lang_user_sync_uncertain()), while connected,
+    // so an unplugged half does not cost a failed send on every pass.
+    bool state_diff = differ(get_local_state(), get_global_state(), sizeof(poly_sync_t)) ||
+                      (lang_user_sync_uncertain() && is_transport_connected());
     if ( state_diff ) {
         // Few in-call retries: the diff re-fire only delivers state that persists, and a
         // transient (a briefly held layer) that reverts before the next successful sync
@@ -132,7 +136,10 @@ static bool master_push_state(void) {
             // Failed: clear state_diff so apply_state_diff() skips copy_global_state();
             // global stays != local and the send fires again next pass.
             state_diff = false;
+            lang_user_sync_failed();
             uprint("USER_SYNC_POLY_DATA failed to send\n");
+        } else {
+            lang_user_sync_delivered();
         }
     }
     return state_diff;

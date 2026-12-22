@@ -87,7 +87,6 @@ layout the host selects (`polyhost/input/xkb_variants.py`).
 | sk-SK | Linux | xkb `sk`: \\ \| on the ISO key left of Y (Windows Slovak: & *) |
 | sk-SK | Windows | Caps Lock leaves the number row lower case (ľ š č ť ž ý á í é); xkb `sk` and macOS Slovak type the capitals, which the table shows |
 | pt-BR | Linux | xkb `br`: © on AltGr+C (Windows Portuguese (Brazil ABNT): ₢, the table) |
-| pt-BR | macOS | Brazilian: ç on Option+C (only Brazilian – Pro types ₢) |
 
 ### AltGr hints that only Linux types (2026-12)
 

@@ -1337,7 +1337,3 @@ pt-BR:
   linux:
     # xkb br types © on AltGr+C; Windows Portuguese (Brazil ABNT) types ₢.
     KC_C: {altgr: "COPYRIGHT_SIGN"}
-  macos:
-    # macOS Brazilian types ç on Option+C (CLDR release-42 pt-t-k0-osx); only
-    # "Brazilian – Pro" types ₢.
-    KC_C: {altgr: "C_WITH_CEDILLA_SMALL"}

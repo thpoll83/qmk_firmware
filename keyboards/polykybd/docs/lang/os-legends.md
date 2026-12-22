@@ -155,10 +155,10 @@ git -C /tmp/cldr42 sparse-checkout set keyboards/windows
 python3 lang/scripts/check_legends_os.py --cldr /tmp/cldr42/keyboards --host ../../../PolyKybdHost
 ```
 
-- `lang/legend_os_accept.yaml` lists today's known differences (2,323 cells in 148
-  languages on 2026-12-21), each as what the OS types and what the keyboard draws: a
+- `lang/legend_os_accept.yaml` lists today's known differences (1,978 cells in 129
+  languages on 2026-12-22), each as what the OS types and what the keyboard draws: a
   listed cell that changes to another wrong legend is reported too. Some are intended
-  (the OS cases above); many are legends still to fix (the first fixes: #560
+  (the OS cases above); many are legends still to fix (fixed so far: #560
   Latin-American Spanish, #561 sk-SK, #562 French). Fix the table or this file, run the
   script, and delete the entries it reports as no longer different.
 - ⚠️ "The reference is another layout" means the host or CLDR picks a layout in another

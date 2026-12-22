@@ -190,6 +190,10 @@ free thumb keys. Search is two steps there: type the query, press Enter, and the
 letter keys show the results as the emoji slots do today, with the page keys for
 paging. The mode key or Backspace returns to typing.
 
+The letters appear at once: `poly_menu_signature()` is 0 in search mode, so the menu
+cascade (`features/anim/menu_cascade.c`, the zoom-in) does not run. It runs again when
+the mode key switches back to the emoji tabs.
+
 ## Firmware (prototype)
 
 - Layout v4 (`fonts/fonts.yaml`): emoji is a 384 KB slot that still advances 512 KB

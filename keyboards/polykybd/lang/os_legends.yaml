@@ -1320,3 +1320,20 @@ sk-SK:
   linux:
     # xkb sk types \ and | on the ISO key left of Y; Windows Slovak types & and * there.
     KC_NONUS_BACKSLASH: {base: "BACKSLASH", shift: "|", caps: "BACKSLASH"}
+  windows:
+    # Windows Slovak leaves the number row lower case with Caps Lock (CLDR release-42
+    # sk-t-k0-windows caps map); xkb sk and macOS Slovak type the capitals.
+    KC_2: {caps: "LATIN_013E"}
+    KC_3: {caps: "LATIN_0161"}
+    KC_4: {caps: "LATIN_010D"}
+    KC_5: {caps: "LATIN_0165"}
+    KC_6: {caps: "LATIN_017E"}
+    KC_7: {caps: "LATIN_00FD"}
+    KC_8: {caps: "LATIN_00E1"}
+    KC_9: {caps: "LATIN_00ED"}
+    KC_0: {caps: "LATIN_00E9"}
+
+pt-BR:
+  linux:
+    # xkb br types © on AltGr+C; Windows Portuguese (Brazil ABNT) types ₢.
+    KC_C: {altgr: "COPYRIGHT_SIGN"}

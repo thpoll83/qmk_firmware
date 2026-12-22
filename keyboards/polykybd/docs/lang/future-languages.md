@@ -269,15 +269,15 @@ new flags: AL MD TM SO RW).
 |---|---|---|---|
 | Language keycodes: `0xA000 + enum lang` (protocol v47) | 245 | 8192 (0xA000..0xBFFF, above `UM(0x1FFF)`) | more than the language numbers allow |
 | Language numbers: 16 bits, `NUM_LANG <= 8176`, 16 user languages fixed at 8176..8191 (protocol v51) | 245 | 8176 | 7931; the language recents hold 16-bit numbers since v51 |
-| Fonts: resident + pack, `FONTPACK_MAX_FONTS` | 24 + 195 | 255 | 36 (`dev/tools/tests/fontpack_capacity_test.py`) |
+| Fonts: resident + pack, `FONTPACK_MAX_FONTS` | 24 + 207 | 255 | 24 (`dev/tools/tests/fontpack_capacity_test.py`) |
 | Firmware image (split72, text + data) | 702 KB | 2 MB partition | about 1.3 MB; one Latin column costs about 1 KB, one Indic column about 1.5 KB |
 | Flags font: the glyph bitmap offset is 32 bits (pack ABI 4) | last flag starts at 61,446 B | 4 GB | no limit of its own |
 | `flags` bundle slot | 63,760 B | 131,072 B | about 163 new flags (399 B bitmap + 12 B record each) |
-| `asia` bundle slot (Indic and Southeast Asian fonts, layout v6) | 178,368 B | 262,144 B | 81 KB |
-| `mideast` bundle slot (layout v6) | 52,552 B | 81,920 B | 28 KB |
+| `asia` bundle slot (Indic and Southeast Asian fonts, layout v6) | 191,344 B | 262,144 B | 69 KB |
+| `mideast` bundle slot (layout v6) | 55,072 B | 81,920 B | 26 KB |
 | `symbol` bundle slot (layout v6) | 98,892 B | 114,688 B | 15 KB |
 
-The font limit runs out first if the new layouts need more than 36 new pack fonts (a
+The font limit runs out first if the new layouts need more than 24 new pack fonts (a
 new script usually needs one or two). The `flags` slot holds about 163 more flags. The
 language number (16 bits since v49) leaves room for 7935 more languages (16 user
 languages since v51); the recents row holds every language number since v51.

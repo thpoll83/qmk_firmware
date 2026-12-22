@@ -867,7 +867,8 @@ reading before you change either one.
   ([`docs/features/user-languages.md`](../features/user-languages.md) → *What the keys type*).
   cmd `51` ops 6 begin (`[4..5]` section length, 0 removes the outputs), 7 data, 8 commit
   (`[4..7]` CRC32), 9 read, 10 typing mode (`[4]` 0 keys, 1 remaps, 2 remaps and
-  Unicode, `0xFF` asks; reply `[5]`). Op 0 info also has `[30..31]` the output length (0
+  Unicode, 3 and 4 also the legends of a language without outputs, 3 on a computer with
+  the US layout, `0xFF` asks; reply `[5]`). Op 0 info also has `[30..31]` the output length (0
   without outputs), `[32..35]` their CRC32 and `[36]` the typing mode, and its bit 3
   covers the outputs. New status 11: the outputs are damaged or not of the format. The
   slot must be filled before op 6; op 1 and op 4 remove the outputs. On the split link

@@ -292,6 +292,9 @@ const uint32_t* translate_keycode_only_altgr(poly_lang_t used_lang, uint16_t key
 
 const uint32_t* translate_keycode(poly_lang_t used_lang, uint16_t keycode, bool shift, bool caps_lock);
 
+// The combining mark a glyph of the PUA mark fonts stands for (DEVA_DC_093E -> U+093E), or 0.
+uint32_t lang_mark_text(uint32_t glyph);
+
 enum settings_keys {
     /*[[[cog
     #skip all letters

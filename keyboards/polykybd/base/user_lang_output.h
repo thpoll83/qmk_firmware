@@ -53,6 +53,10 @@ enum {
     UOUT_TYPE_KEYS  = 0,        // the physical keys; the OS layout decides
     UOUT_TYPE_REMAP = 1,        // remaps only: the computer takes no Unicode input
     UOUT_TYPE_ALL   = 2,        // remaps and Unicode
+    // The same for a user language with outputs. Every other language types its legends
+    // (base/legend_typing.h):
+    UOUT_TYPE_LEGENDS_US = 3,   // the computer's layout is US English
+    UOUT_TYPE_LEGENDS    = 4,   // it is another one
 };
 
 #define UOUT_MAGIC 0x54554F55u  // "UOUT"
@@ -201,7 +205,7 @@ static inline uout_action_t uout_resolve(const uint8_t *s, const uint32_t *legen
         return a;
     }
     // Shortcuts keep the physical key, as an installed non-Latin layout does.
-    if (kind != UOUT_UNICODE || typing != UOUT_TYPE_ALL || m.command) return a;
+    if (kind != UOUT_UNICODE || typing < UOUT_TYPE_ALL || m.command) return a;
     const uint8_t *o = uout_override(s, (uint32_t)cell);
     const uint32_t *w = legends + (uint32_t)cell * ULANG_CELL_WORDS;
     for (uint32_t i = 0; i < UOUT_MAX_TEXT; i++) {

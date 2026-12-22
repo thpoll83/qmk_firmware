@@ -7,6 +7,8 @@
 #include "user_lang_type.h"
 #include "user_lang.h"
 #include "base/user_lang_output.h"
+#include "base/legend_typing.h"
+#include "lang/lang_lut.h"
 #include "base/ime_held_slots.h"
 #include "base/update.h"            // request_disp_refresh(), update_performed()
 #include "lib/system/state.h"       // get_local_state()
@@ -64,8 +66,8 @@ static void send_waiting_altgr(void) {
 }
 
 bool user_lang_set_typing(uint8_t typing) {
-    if (typing > UOUT_TYPE_ALL) return false;
-    if (typing != UOUT_TYPE_ALL) send_waiting_altgr();   // only that mode keeps it back
+    if (typing > UOUT_TYPE_LEGENDS) return false;
+    if (typing < UOUT_TYPE_ALL) send_waiting_altgr();   // only the modes with Unicode keep it back
     s_typing = typing;
     return true;
 }
@@ -90,6 +92,21 @@ static uint8_t key_row(uint16_t keycode, const keyrecord_t* record) {
     }
     if (keycode >= KC_A && keycode <= KC_SLASH) return (uint8_t)(keycode - KC_A);
     return keycode == KC_NONUS_BACKSLASH ? ULANG_KEYS - 1u : ULANG_KEYS;
+}
+
+// Languages the keycaps cannot type: the computer turns what is typed into the text. A
+// user language behaves like the built-in one it overrides.
+static bool needs_input_method(poly_lang_t lang) {
+    if (user_lang_is_slot(lang)) lang = user_lang_base(lang);
+    switch (lang) {
+        case LANG_JAJP:
+        case LANG_JAUS:
+        case LANG_KOKR:
+        case LANG_ZHCN:
+        case LANG_ZHHK:
+        case LANG_ZHTW: return true;
+        default:        return false;
+    }
 }
 
 static void type_text(const uout_action_t* a) {
@@ -140,9 +157,11 @@ bool user_lang_type_record(uint16_t keycode, keyrecord_t* record) {
     }
     const uint8_t*  section;
     const uint32_t* legends;
-    const bool active = s_typing != UOUT_TYPE_KEYS && user_lang_outputs(get_local_state()->lang, &section, &legends);
+    const poly_lang_t lang    = get_local_state()->lang;
+    const bool        outputs = s_typing != UOUT_TYPE_KEYS && user_lang_outputs(lang, &section, &legends);
+    const bool        active  = outputs || (s_typing >= UOUT_TYPE_LEGENDS_US && !needs_input_method(lang));
     if (keycode == KC_RIGHT_ALT) {
-        if (!active || s_typing != UOUT_TYPE_ALL || get_unicode_input_mode() != UNICODE_MODE_WINCOMPOSE) return false;
+        if (!active || s_typing < UOUT_TYPE_ALL || get_unicode_input_mode() != UNICODE_MODE_WINCOMPOSE) return false;
         s_altgr_waiting = true;
         update_performed();
         return true;
@@ -163,7 +182,14 @@ bool user_lang_type_record(uint16_t keycode, keyrecord_t* record) {
             .command   = (mods & (MOD_MASK_CTRL | MOD_MASK_GUI | MOD_BIT_LALT)) != 0,
             .caps_lock = host_keyboard_led_state().caps_lock,
         };
-        const uout_action_t a = uout_resolve(section, legends, row, m, s_typing);
+        uout_action_t a;
+        if (outputs) {
+            a = uout_resolve(section, legends, row, m, s_typing);
+        } else {
+            const uint8_t   kc     = row == ULANG_KEYS - 1u ? KC_NONUS_BACKSLASH : (uint8_t)(KC_A + row);
+            const uint32_t* legend = m.altgr ? translate_keycode_only_altgr(lang, kc) : translate_keycode(lang, kc, m.shift, m.caps_lock);
+            a = ltype_resolve(legend, translate_keycode(lang, kc, false, false), kc, m, s_typing, lang_mark_text);
+        }
         if (a.what != UOUT_DO_KEY) {
 #ifdef AUTO_SHIFT_ENABLE
             // Auto Shift may still hold the letter pressed before this one. As for any

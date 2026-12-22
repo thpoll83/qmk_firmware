@@ -47,7 +47,7 @@ cells:
   KC_COMMA: [SINHALA_0DBD, SINHALA_0DC5, COMMA, SINHALA_0D8F]
   KC_DOT: [SINHALA_0D9C, SINHALA_0D9D, ., SINHALA_0D9F]
   KC_SLASH: [/, '?', /, null]
-  '{letter.hoffset}': [null, 33, null, 57]
+  '{letter.hoffset}': [null, 33, null, 60]
   '{letter.voffset}': [null, 0, null, 18]
   '{num.hoffset}': [null, 28, null, 60]
   '{num.voffset}': [null, 0, null, 16]

@@ -37,7 +37,7 @@ def probe(raw, log):
 
 `raw` is the rig's `RawHID`; `log` writes into the run log. Return `True` to
 pass. The probe runs with the flash, the readiness gates and the console tap
-already done — see `polykybd-ctnd/CLAUDE.md` § *Debug loop* for the runner side
+already done — see `polykybd-ctnd/docs/PROBES.md` § *Debug loop* for the runner side
 and `station/probe.py` for the loader.
 
 To read what the firmware printed *while the probe ran*, use the shared tap:

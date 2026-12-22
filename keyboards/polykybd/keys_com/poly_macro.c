@@ -53,21 +53,11 @@ void poly_macro_write(uint16_t offset, uint16_t size, const uint8_t *data) {
     const uint16_t cap = poly_macro_capacity();
     if (cap == 0 || size == 0) return;
 
-    // A window that does NOT carry the buffer's final byte invalidates it first, so a
-    // stream that stops early reads as not-intact and poly_macro_start() refuses it.
-    // Without this, an interrupted upload leaves a playable splice of the new text and
-    // whatever preceded it -- which can promote the tail of a former macro (a password,
-    // say) into a macro of its own.
-    //
-    // ⚠️ The HOST also raises a marker before it streams, and that is NOT redundant: it
-    // is the tested half (a mocked write cannot exercise EEPROM), while this half is
-    // what makes the guarantee hold for a host that never learned to. The firmware must
-    // not depend on the host to arm its own integrity guard.
-    //
-    // The consequence to know: a deliberate PREFIX write leaves the buffer unplayable
-    // until something writes the tail. That is correct -- a partially rewritten buffer
-    // is exactly what must not play -- but it means a caller probing a prefix has to
-    // restore the final byte too.
+    // A window that does not carry the buffer's final byte invalidates it first, so an
+    // interrupted upload reads as not intact and poly_macro_start() refuses it
+    // (otherwise the tail of an old macro, maybe a password, could become playable).
+    // The host also raises a marker before it streams; both halves are needed.
+    // A prefix-only write leaves the buffer unplayable until the tail is written.
     if ((uint32_t)offset + size < cap) {
         eeprom_update_byte((uint8_t *)(uintptr_t)(DYNAMIC_KEYMAP_MACRO_EEPROM_ADDR + cap - 1),
                            POLY_MACRO_INCOMPLETE);
@@ -82,16 +72,9 @@ void poly_macro_write(uint16_t offset, uint16_t size, const uint8_t *data) {
 // ---------------------------------------------------------------------------
 // Labels
 
-// Push ONE macro's whole look to the slave over the dynamic-keymap transaction.
-//
-// The style, the icon and the caption travel together, so the slave can never render a
-// caption in a style the master has already replaced -- that is the reason they are one
-// record rather than three.
-//
-// Classified with sync_succeeded() rather than bool-tested: send_to_bridge returns the
-// byte the slave SAID, and every possible return is non-zero, so `if(!send_to_bridge())`
-// is dead code (the 2026-06-18 stuck-slave bug). Returning the verdict lets the caller
-// keep the look queued and re-send, which is what makes the dirty mask a retry queue.
+// Push one macro's whole look (style, icon, caption as one record) to the slave over
+// the dynamic-keymap transaction. Classified with sync_succeeded(): every
+// send_to_bridge() return is non-zero. The verdict lets the caller keep it queued.
 void poly_macro_look_pack(const poly_macro_look_t *look, uint8_t out[POLY_MACRO_LOOK_LEN]) {
     out[0] = look->style;
     poly_macro_icon_put(&out[1], look->icon);
@@ -125,13 +108,9 @@ bool poly_macro_look_bridge(uint8_t id, const poly_macro_look_t *look) {
 }
 
 
-// RAM cache, on both halves. It buys two things: the render path never touches EEPROM
-// (it runs for every macro keycap on every refresh), and the slave -- whose own EEPROM
-// never sees a macro -- has somewhere to put what the master pushes it.
-//
-// The caption, the style and the icon are ONE record rather than three arrays, so a
-// render can never compose a caption with a style that was written at a different
-// moment, and the whole appearance crosses the split link in a single message.
+// RAM cache on both halves: the render path never reads EEPROM, and the slave (whose
+// EEPROM never sees a macro) stores what the master pushes. One record per macro, so
+// the look crosses the link in one message.
 static poly_macro_look_t s_looks[POLY_MACRO_COUNT];
 static uint16_t          s_label_dirty;   // one bit per macro, master -> slave queue
 
@@ -155,40 +134,22 @@ void poly_macro_labels_load(void) {
         for (uint8_t n = 0; n < POLY_MACRO_LOOK_LEN; n++) {
             raw[n] = eeprom_read_byte((const uint8_t *)(uintptr_t)(base + n));
         }
-        // Same layout as the wire. An unwritten record reads as all-zero (QMK's
-        // wear levelling normalises a cleared byte to 0, NOT 0xFF -- the fact that
-        // made latin_assign read as "every key hosts 'a'"), which is exactly the
-        // default look, so no migration sentinel is needed here.
+        // Same layout as the wire. An unwritten record reads as all-zero (wear levelling
+        // clears to 0, not 0xFF), which is the default look.
         poly_macro_look_unpack(raw, &s_looks[id]);
         s_looks[id].style = style_or_default(s_looks[id].style);
     }
 }
 
-// The stock look of an unclaimed slot: the Mayan numeral for its own index, captioned
-// "Macro N".
-//
-// A COUNTING system rather than a set of pictures, so the icon states the same fact the
-// caption does and a slot has no purpose read into it -- a gear or an envelope is a
-// wrong label on a macro nobody has written yet, not a neutral one. Mayan is the one
-// numeral system that fits: it is base-20, so 0..15 are each a SINGLE glyph, it has a
-// real glyph for ZERO (the shell) rather than an absence, and bar-and-dot is exactly
-// what a 1-bit 72x40 panel draws well -- three bars and four dots at most, no strokes
-// thinner than the ones the dice pips already use.
-//
-// The codepoints are contiguous (U+1D2E0 + value), which is why this is an expression
-// rather than a table: a sixteen-entry array of consecutive numbers is a table that can
-// disagree with itself.
-//
-// ⚠️ Measured, not assumed: a captioned keycap leaves 32 rows above the label and
-// draw_macro_mark() draws at native size only while the glyph is SHORTER than that.
-// As emitted these ink 4..19 px tall (M15, three bars, is the tallest), so none is
-// halved. Re-measure after any change to the `symbols` category size -- the check is
-// PolyKybdHost's macro_look.find_glyph() against the committed header, then rendering
-// the keycap and looking at it.
-//
-// ⚠️ These are PACK glyphs (`_Mayan_` in the `symbol` bundle), so a keyboard with no
-// font pack draws the index "M3" instead -- render_macro_key() already falls back that
-// way for an icon it has no glyph for, so nothing here can leave a keycap blank.
+// The stock look of an unclaimed slot: the Mayan numeral for its index, captioned
+// "Macro". A counting system gives the slot no implied purpose; base-20 makes 0..15
+// single glyphs (zero is the shell), drawn as bars and dots. Codepoints are
+// contiguous (U+1D2E0 + value).
+// ⚠️ Measured: they ink 4..19 px tall, below the 32 rows a captioned keycap leaves, so
+// none is halved. Re-measure after changing the `symbols` category size (PolyKybdHost's
+// macro_look.find_glyph() against the committed header, then render the keycap).
+// ⚠️ Pack glyphs (`_Mayan_`, `symbol` bundle): without a font pack render_macro_key()
+// draws the index instead.
 #define POLY_MACRO_ICON_BASE 0x1D2E0u   // MAYAN NUMERAL ZERO
 // Base-20, so the numerals run 0..19 as single glyphs. Growing the macro count past
 // that would silently seed codepoints outside the emitted range, which resolves to no
@@ -196,24 +157,14 @@ void poly_macro_labels_load(void) {
 _Static_assert(POLY_MACRO_COUNT <= 20,
                "Mayan numerals are single glyphs only for 0..19");
 
-// True when nothing has claimed slot `id`: no body, and no stored look. An empty body
-// is a bare NUL (or a slot the buffer never reached), matching poly_macro_start()'s own
-// emptiness test -- so "the keycap shows a stock look" and "the key plays nothing" are
-// decided by the same fact rather than by two rules that can drift apart.
-// Does this slot still hold a look THIS firmware seeded under an older scheme, over an
-// empty body? Only one such scheme has shipped: the caption used to repeat the index
-// ("Macro 0" .. "Macro 15") that the Mayan numeral above it already states.
-//
-// ⚠️ Both halves of the test are load-bearing. The BODY must be empty, so nothing a
-// user has actually recorded is ever touched; and the look must match byte for byte,
-// icon and style included, so a caption someone typed themselves is left alone even
-// when it happens to read the same. A slot that passes is by definition one nobody has
-// used, so re-seeding it loses nothing.
-//
-// Delete this once no board in the field predates the change — it exists only so an
-// already-flashed keyboard picks the new caption up, which is otherwise impossible:
-// the stock look is stamped into EEPROM on the first boot and slot_unclaimed() is
-// false from then on.
+// True when nothing has claimed slot `id`: no body and no stored look. An empty body
+// is a bare NUL (or a slot the buffer never reached), the same test as
+// poly_macro_start().
+// Does this slot still hold the look an older firmware seeded ("Macro 0".."Macro 15"),
+// over an empty body?
+// ⚠️ Both tests are required: an empty body (nothing recorded) and a byte-for-byte
+// match (a typed caption stays). Delete once no board predates the change; it exists
+// because the stock look is stamped into EEPROM on first boot.
 static bool slot_holds_legacy_seed(uint8_t id, const uint8_t *rec) {
     static const char legacy[]  = "Macro ";
     typedef char      want_buf[POLY_MACRO_LABEL_LEN + 1];
@@ -223,12 +174,9 @@ static bool slot_holds_legacy_seed(uint8_t id, const uint8_t *rec) {
         icon |= (uint32_t)rec[1 + n] << (8 * n);
     }
     if (icon != POLY_MACRO_ICON_BASE + id) return false;
-    // Rebuild the caption that scheme produced and compare, rather than parsing the
-    // stored one: "does this equal what we would have written" is the question, and
-    // it stays answerable if the scheme is ever changed again. The longest form is
-    // the word plus two digits, so the length is a build-time fact and the copy needs
-    // no runtime bound -- which is also what stops cppcheck reading the word's own
-    // 7-byte array through a 12-byte label bound.
+    // Rebuild the old caption and compare. The longest form is the word plus two digits,
+    // so the length is known at build time (also keeps cppcheck from reading the word's
+    // 7-byte array through a 12-byte bound).
     _Static_assert(sizeof(legacy) + 1u <= sizeof(want_buf),
                    "the legacy stock caption no longer fits a macro label");
     char    want[sizeof(want_buf)];
@@ -258,10 +206,8 @@ static bool slot_unclaimed(uint8_t id) {
 }
 
 void poly_macro_seed_defaults(void) {
-    // Master only, the same rule the look cache follows: the slave's own EEPROM never
-    // sees a macro, and the master pushes every look over the link anyway. Called both
-    // from post_init and from the reset path, so a role that is not yet resolved early
-    // in boot costs nothing -- post_init runs it again.
+    // Master only (the slave's EEPROM never sees a macro). Called from post_init and the
+    // reset path; an unresolved role early in boot is fixed by the post_init call.
     if (!is_keyboard_master()) return;
     for (uint8_t id = 0; id < POLY_MACRO_COUNT; id++) {
         if (!slot_unclaimed(id)) continue;
@@ -269,11 +215,8 @@ void poly_macro_seed_defaults(void) {
             .icon  = POLY_MACRO_ICON_BASE + id,
             .style = POLY_MACRO_STYLE_ICON,
         };
-        // The caption does NOT repeat the index -- the Mayan numeral above it already
-        // states which slot this is, and saying it twice spends the widest thing on
-        // the keycap on the one fact the mark carries best. Plain "Macro" also drops
-        // to 41 px in the _Small_ face (against 57 px for "Macro 15"), so the caption
-        // band has room to spare on every slot rather than only the single digits.
+        // The caption does not repeat the index: the numeral shows it, and "Macro" fits
+        // the _Small_ face in 41 px.
         uint8_t n = 0;
         const char *word = "Macro";
         for (; word[n] != '\0'; n++) look.text[n] = word[n];
@@ -356,10 +299,8 @@ bool poly_macro_label_sync_tick(void) {
         if (!(s_label_dirty & bit)) continue;
         poly_macro_look_t look;
         poly_macro_look_get(id, &look);
-        // Clear the bit only on a real ACK: send_to_bridge returns what the slave SAID,
-        // and every return value is non-zero, so it must be classified rather than
-        // bool-tested. On a give-up the bit stays set and the next pass re-sends -- the
-        // dirty mask IS the retry queue, the same shape the state diff uses.
+        // Clear the bit only on a real ACK (classify, every return is non-zero). On a
+        // give-up the bit stays set: the dirty mask is the retry queue.
         if (poly_macro_look_bridge(id, &look)) {
             s_label_dirty &= (uint16_t)~bit;
         }
@@ -376,11 +317,8 @@ void poly_macro_reset_all(void) {
     for (uint16_t i = 0; i < (uint16_t)POLY_MACRO_LABEL_BYTES; i++) {
         eeprom_update_byte((uint8_t *)(uintptr_t)(POLY_MACRO_LABEL_ADDR + i), 0);
     }
-    // The EEPROM is only half of it: both halves RENDER from the RAM cache, so leaving
-    // it populated makes poly_macro_look_get() and render_macro_key() keep drawing the
-    // look of a macro that no longer exists -- and the pending dirty bits would then
-    // push those stale looks to the slave. Marking all dirty is what sends the cleared
-    // ones across.
+    // Clear the RAM cache too (both halves render from it), and mark all dirty so the
+    // cleared looks reach the slave.
     memset(s_looks, 0, sizeof(s_looks));
     poly_macro_labels_mark_all_dirty();
     // Every slot is empty now, so this hands them all the stock look back rather than

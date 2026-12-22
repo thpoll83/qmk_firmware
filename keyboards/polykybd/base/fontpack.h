@@ -2,36 +2,26 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 #pragma once
 
+#include <stddef.h>
 #include <stdint.h>
 #include "fonts/gfxfont.h"
 
-// Upper bound on resident + pack fonts. RAM cost: FONTPACK_MAX_FONTS * 4 bytes for
-// the assembled pointer table (~1 KB at 255); the pack's own font records stay in
-// flash (ABI 3, below). The counters are uint8_t, so 255 is the
-// most without a type change. At 200, tier 3a's 24 resident + 181 pack fonts did
-// not fit: fontpack_assemble() cut the last 5 (dev/tools/tests/
-// fontpack_capacity_test.py now fails on that).
+// Upper bound on resident + pack fonts. RAM: 4 bytes each for the pointer table; the
+// records stay in flash. 255 is the uint8_t counter limit.
+// dev/tools/tests/fontpack_capacity_test.py fails when fontpack_assemble() would cut fonts.
 #define FONTPACK_MAX_FONTS 255
 
 // ── PolyKybd "PlyF" font pack — on-flash format (position-independent) ───────
-//
-// The font pack is the bulk glyph-bitmap data (emoji, symbols, CJK, Indic,
-// Arabic, …) split OUT of the firmware image and stored in the resource region
-// of the external QSPI flash, so the firmware partition shrinks and the fonts
-// can be updated independently over HID (see fw_staging.h for the flash map).
-//
-// A small "functional minimum" set of fonts stays compiled into the firmware
-// (IconsFont + the Latin/Cyrillic/Greek `latin` category + the status-OLED
-// fonts) so the keyboard is fully usable even with NO pack present.
+// The bulk glyph data (emoji, symbols, CJK, Indic, Arabic, ...) is in the resource
+// region of the QSPI flash and updated over HID (flash map: fw_staging.h). A functional
+// minimum stays resident (IconsFont, the `latin` category, the status-OLED fonts), so
+// the keyboard works without a pack.
 //
 // FIXED LOAD ADDRESS (ABI 3)
-//   Each bundle is built for one XIP address: its slot in the layout
-//   (fonts/generated/fontpack_layout.h), XIP_BASE + FW_RESOURCE_OFFSET + slot
-//   offset. The header's load_addr says which, and the two references in every
-//   font record are absolute addresses at that location. A font record then has
-//   the byte layout of a GFXfont, so the firmware points g_all_fonts straight at
-//   the records in flash and keeps no GFXfont copies in RAM. The loader rejects
-//   a pack whose load_addr is not the address it is read from.
+//   Each bundle is built for its slot's XIP address (XIP_BASE + FW_RESOURCE_OFFSET +
+//   slot offset, fonts/generated/fontpack_layout.h), named by the header's load_addr;
+//   the loader rejects any other. Font records hold absolute addresses and have the
+//   byte layout of a GFXfont, so g_all_fonts points at the records in flash.
 //
 // ENDIANNESS / ALIGNMENT
 //   All integers are little-endian (RP2040). Every block is 4-byte aligned.
@@ -41,28 +31,25 @@
 //   [ fontpack_font_t  × font_count ]   @ font_table_off
 //   [ per-font GFXglyph[] arrays ]      (at glyph_addr)
 //   [ per-font bitmap blobs ]           (at bitmap_addr)
-//
-//   The per-glyph GFXglyph.bitmapOffset stays relative to that font's own
-//   bitmap blob (exactly as Adafruit-GFX already uses it), so the renderer in
-//   lib/drivers/disp_array.c reads a pack font like a resident one.
+//   GFXglyph.bitmapOffset is relative to the font's bitmap blob, as in Adafruit-GFX.
 
 #define FONTPACK_MAGIC0 'P'
 #define FONTPACK_MAGIC1 'l'
 #define FONTPACK_MAGIC2 'y'
 #define FONTPACK_MAGIC3 'F'
 
-// Structural ABI of the pack format below. The firmware refuses a pack whose
-// abi_version != FONTPACK_ABI_VERSION (the loader falls back to resident-only
-// fonts and flags the mismatch so the host can push a matching pack). Bump ONLY
-// when the byte layout of the header / font record changes — NOT when the font
-// list content changes (that is content_version).
-// v2: glyph bitmaps are COLUMN-NATIVE (OLED page format) — per-glyph length is
-// w*((h+7)>>3), not (w*h+7)/8 (see fonts/gfxfont.h). Old row-major v1 packs are
-// rejected (resident-only) until the host reflashes the matching column bundles.
-// v3: font records hold absolute addresses and the header the pack's load
-// address, so the records are GFXfonts in flash (see FIXED LOAD ADDRESS). The
-// PlyI icon library and the emoji dictionary share this header and this number.
-#define FONTPACK_ABI_VERSION 3u
+// Structural ABI of the pack format. A pack with another abi_version is refused (the
+// loader runs resident-only and flags it so the host pushes a matching pack). Bump only
+// when the header / font record layout changes, not for font content (content_version).
+// v2: column-native glyph bitmaps, w*((h+7)>>3) bytes (fonts/gfxfont.h).
+// v3: absolute addresses and the header's load address (FIXED LOAD ADDRESS). The PlyI
+//     icon library shares this header and this number.
+// v4: 32-bit GFXglyph.bitmapOffset (12-byte glyph records).
+#define FONTPACK_ABI_VERSION 4u
+// The emoji dictionary shares the header but has no glyph records: its layout did
+// not change with ABI 4, so it keeps its own number (features/emoji/emoji_dict.py
+// PLYF_ABI).
+#define EMOJI_DICT_ABI_VERSION 3u
 
 // 32-byte pack header. crc32 covers every byte AFTER the header
 // (i.e. [sizeof(fontpack_header_t) .. total_size)).
@@ -95,16 +82,14 @@ _Static_assert(sizeof(fontpack_font_t) == 20, "fontpack font record must be 20 b
 // The serialized per-glyph record is the compiler's GFXglyph layout (8 bytes:
 // uint16 + 5×int8 + 1 pad). The firmware casts glyph_off straight to GFXglyph*,
 // so this MUST hold on the target. The Python serializer emits the same 8 bytes.
-_Static_assert(sizeof(GFXglyph) == 8, "GFXglyph must be 8 bytes for direct pack cast");
+_Static_assert(sizeof(GFXglyph) == 12, "GFXglyph must be 12 bytes for direct pack cast (ABI 4)");
+_Static_assert(offsetof(GFXglyph, width) == 4, "GFXglyph: 32-bit bitmapOffset first");
 
-// ── Runtime loader (firmware) ────────────────────────────────────────────────
-//
-// The rendered font table is assembled at boot as:
+// ── Runtime loader (firmware) ──────────────────────────────────────
 //     g_all_fonts = RESIDENT_FONTS[]  ++  <pack fonts resolved from flash>
-// and the renderer (lib/drivers/disp_array.c) uses g_all_fonts / g_all_font_count in
-// place of the old static ALL_FONTS[]. Resident-first is safe because no
-// resident font and pack font ever render the same codepoint (build-time
-// invariant; the resident set is the functional minimum — see fonts/README.md).
+// The renderer (lib/drivers/disp_array.c) uses g_all_fonts / g_all_font_count.
+// Resident-first is safe because no resident and pack font render the same codepoint
+// (build-time invariant, fonts/README.md).
 
 #include <stdbool.h>
 
@@ -113,11 +98,9 @@ _Static_assert(sizeof(GFXglyph) == 8, "GFXglyph must be 8 bytes for direct pack 
 extern const GFXfont *const *g_all_fonts;
 extern uint8_t               g_all_font_count;
 
-// Validate + load the pack from `base` (a raw XIP pointer to a "PlyF" image).
-// Returns true on a valid pack (magic + ABI + CRC + bounds); false (erased /
-// corrupt / ABI mismatch) leaves the loader in the resident-only state.
-// fontpack_load() uses the firmware's flash slot; fontpack_load_at() is the
-// position-independent core (testable from any base pointer).
+// Validate + load the pack from `base` (a raw XIP pointer to a "PlyF" image). False
+// (erased / corrupt / ABI mismatch) leaves the loader resident-only. fontpack_load()
+// uses the firmware's flash slot; fontpack_load_at() is the testable core.
 bool fontpack_load_at(const uint8_t *base);
 bool fontpack_load(void);
 

@@ -3,9 +3,7 @@
 //
 // Phases of housekeeping_task_user() that need nothing private to poly_keymap.c: the
 // macro-recorder and confirm-prompt state the slave mirrors, the LTR-559 telemetry and
-// drive, the idle fade state machine, and the master-authoritative fields of the synced
-// state. Moved out of keys_com/poly_keymap.c; housekeeping_task_user() still calls them
-// in the same order as when the code was inline.
+// drive, the idle fade state machine, and the master-authoritative synced fields.
 
 #include QMK_KEYBOARD_H
 
@@ -36,11 +34,9 @@
 #include "lib/peripherals/ltr559_policy.h"   // poly_ltr559_drive() (POLYKYBD_LTR559_DRIVE)
 
 
-// On-keyboard macro recording. The master owns the gesture (only it runs
-// process_record -- the slave's matrix is pulled over the link), and the state is
-// mirrored into the synced struct so the SLAVE draws its half of the slot picker.
-// Outside housekeeping_task_user()'s !fw_up_active gate for the same reason the FW-2
-// prompt is: a dialog that could not be drawn or advanced would be unanswerable.
+// On-keyboard macro recording. The master owns the gesture; the state is mirrored into
+// the synced struct so the slave draws its half of the slot picker. Outside the
+// !fw_up_active gate, like the FW-2 prompt, so the dialog can always be answered.
 void macro_rec_sync_tick(void) {
     if (is_keyboard_master()) {
         poly_macro_rec_tick();
@@ -52,34 +48,24 @@ void macro_rec_sync_tick(void) {
             rec_state->rec_slot  = rl;
             request_disp_refresh();
         }
-        // Hold the idle countdown off for the whole gesture, the same way the FW-2
-        // prompt in fw_confirm_sync_tick() does. The panel IS the only indicator a recording has, and
-        // update_displays() early-returns once DISP_IDLE is set — so a slow-typed
-        // macro that crossed the idle timeout would dim the picker and the REC readout
-        // out from under the user, with no way back short of a keypress that the
-        // recorder would then capture.
+        // Hold the idle countdown off during the gesture, as for the FW-2 prompt: idle
+        // would dim the picker, and the waking key would be recorded.
         if (rs != (uint8_t)POLY_REC_IDLE) {
             update_performed();
         }
     }
 }
 
-// FW-2: drive the unsigned-image confirmation prompt. The master owns the
-// decision, but poly_sync_t.fw_confirm is synced so BOTH halves turn their
-// keycaps into the dialog (the slave's own render is driven by the sync
-// handler's refresh). Deliberately outside housekeeping_task_user()'s !fw_up_active
-// gate: the prompt only goes up at COMMIT, i.e. after finalize has already cleared
-// fw_up_active, and a prompt that could not be drawn would be unanswerable.
-// is_keyboard_master(), not is_usb_host_side(): the confirmation state only
-// ever exists on the half that verified the signature, and fw_staging gates
-// that on is_keyboard_master() (which the HIL images override per side).
+// FW-2: drive the unsigned-image confirmation prompt. The master decides;
+// poly_sync_t.fw_confirm is synced so both halves show the dialog. Outside the
+// !fw_up_active gate: the prompt goes up at COMMIT, after fw_up_active is cleared.
+// is_keyboard_master(), not is_usb_host_side(): fw_staging verifies the signature on
+// is_keyboard_master() (which the HIL images override per side).
 void fw_confirm_sync_tick(void) {
     if (is_keyboard_master()) {
         fw_staging_confirm_tick();
-        // Which dialog the board IS right now. FW-2's unsigned image outranks
-        // FW-9's unsigned pack: a flash in flight is the more consequential
-        // question, and doom_session_start() refuses to take the pool while the
-        // stager owns the link anyway, so the two cannot really coincide.
+        // Which dialog is up. FW-2 (unsigned image) outranks FW-9 (unsigned pack); they
+        // cannot really coincide (doom_session_start() refuses while the stager owns the link).
         const uint8_t want = fw_staging_awaiting_confirm() ? POLY_CONFIRM_FW_IMAGE
                            : doom_pack_confirm_pending()   ? POLY_CONFIRM_DOOM_PACK
                                                            : POLY_CONFIRM_NONE;
@@ -91,12 +77,8 @@ void fw_confirm_sync_tick(void) {
         if (cfm_state->fw_confirm != want) {
             cfm_state->fw_confirm = want;
             if (want) {
-                // Release anything still registered host-side BEFORE we start
-                // swallowing events. A key held when the prompt goes up would
-                // otherwise never have its release forwarded — the host keeps the
-                // keycode down and auto-repeats it for the whole window (field:
-                // "a few hundred repetitions until the keyboard rebooted"). Same
-                // reasoning, same fix as doom_begin().
+                // Release keys still registered host-side before swallowing events, or
+                // the host auto-repeats them for the whole prompt. Same as doom_begin().
                 clear_keyboard();
             }
             request_disp_refresh();
@@ -112,19 +94,11 @@ void fw_confirm_sync_tick(void) {
 
 void ltr559_housekeeping_tick(void) {
 #ifdef COMMUNITY_MODULE_POLYMOD_LTR559_ENABLE
-    // The module's own housekeeping hook has already polled the sensor this
-    // pass — quantum/keyboard.c runs housekeeping_task_modules() before
-    // housekeeping_task_user(), so the reading below is this pass's, not the
-    // previous one's. It polls on BOTH halves (the sensor is auto-detected on
-    // whichever half it is soldered to); the half without it gives up after a
-    // bounded number of retries so it can't stall the loop.
-    //
-    // Sensor telemetry heartbeat: only the half that actually has the sensor
-    // logs (gated on ltr559_available()), and only every LTR559_LOG_MS (10 min)
-    // so it's a periodic reading, not spam. This replaces the live status-OLED
-    // readout used during bring-up. NOTE: this rolls its own timer; if a third
-    // timed log ever appears, factor them into one shared timer — see
-    // readme.md "Diagnostics" -> "Timed console logs".
+    // The module's housekeeping hook already polled the sensor this pass
+    // (housekeeping_task_modules() runs first), on both halves.
+    // Telemetry: only the half with the sensor logs, every LTR559_LOG_MS (10 min). This
+    // rolls its own timer; if a third timed log appears, share one timer (readme.md
+    // "Diagnostics" -> "Timed console logs").
     if (ltr559_available()) {
         static uint32_t s_ltr_log = 0;
         if (timer_elapsed32(s_ltr_log) >= LTR559_LOG_MS) {
@@ -163,10 +137,8 @@ void idle_fade_tick(void) {
             flags |= STATUS_DISP_ON;
             flags &= ~((uint8_t)IDLE_TRANSITION);
 
-            // The idle delay is a per-board SETTING now (enum poly_idle_timeout, HID
-            // cmd 40), read fresh every pass rather than latched: a host that shortens
-            // it below the time already elapsed must drop the board into idle on the
-            // very next pass, not at the next key press.
+            // The idle delay is a setting (enum poly_idle_timeout, HID cmd 40), read every
+            // pass, so shortening it below the elapsed time idles on the next pass.
             const uint32_t idle_after_ms = get_idle_timeout_ms();
             if(elapsed_time_since_update > idle_after_ms && contrast >= MIN_BRIGHT && (flags & DISP_IDLE)==0) {
                 int32_t time_after = elapsed_time_since_update - idle_after_ms;
@@ -174,29 +146,20 @@ void idle_fade_tick(void) {
 
                 //transition to pulsing mode
                 if(brightness<=MIN_BRIGHT) {
-                    // Log the CONFIGURED style on every transition: three different
-                    // styles land in the pulse branch below (pulse, jitter, and an
-                    // iddqd that could not start its demo), so an unnamed
-                    // "Transition to pulsing" cannot tell you which one is active.
+                    // Log the configured style: pulse, jitter and a failed iddqd all take
+                    // the pulse branch below.
                     const uint8_t            style = get_idle_style();
                     const idle_style_desc_t *desc  = idle_style_desc(style);
                     if (desc->enter == IDLE_ENTER_DOOM && doom_screensaver_start()) {
-                        // Doom attract screensaver instead of the pulse: the demo
-                        // owns the keycaps at the user brightness — no DISP_IDLE,
-                        // and IDLE_TRANSITION stays dropped (cleared above), which
-                        // fires the back_from_idle_transition brightness restore.
-                        // doom_tick() holds last_update while the demo runs and
-                        // hands over to the normal TURN_OFF suspend at its own
-                        // deadline.
+                        // Doom attract screensaver: no DISP_IDLE, IDLE_TRANSITION cleared
+                        // (which restores brightness). doom_tick() holds last_update and
+                        // hands over to the TURN_OFF suspend at its deadline.
                         contrast = get_active_brightness();
                         uprintf("Transition to idle [style=%s] - doom screensaver\n", desc->name);
                     } else if (desc->enter == IDLE_ENTER_STEADY) {
-                        // A style that draws the keycaps itself (Eden): enter DISP_IDLE
-                        // like the pulse, so wake-on-key, the TURN_OFF suspend and the
-                        // slave's copy of the flag work unchanged, but hold contrast DIM
-                        // and steady. Its renderer owns the pixels every pass and
-                        // migrates them itself, so there is no burn-in and no per-pass
-                        // pulse contrast to fight.
+                        // A style that draws the keycaps itself (Eden): DISP_IDLE as for the
+                        // pulse (wake-on-key, TURN_OFF and the slave's flag work), but a dim,
+                        // steady contrast; the renderer moves its own pixels.
                         contrast = desc->steady_contrast;
                         flags |= DISP_IDLE;
                         uprintf("Transition to idle [style=%s] - %s screensaver\n", desc->name, desc->name);
@@ -204,10 +167,8 @@ void idle_fade_tick(void) {
                         contrast = DISP_OFF;
                         flags |= DISP_IDLE;
                         flags |= IDLE_TRANSITION;
-                        // A DOOM style here means doom_screensaver_start() refused (no
-                        // doom build / fw staging active) and we silently degraded to
-                        // the legacy pulse — say so rather than reporting a plain
-                        // "pulsing" the user never selected.
+                        // A DOOM style here means doom_screensaver_start() refused, and the
+                        // pulse runs instead; log that.
                         uprintf("Transition to idle [style=%s] - pulsing%s\n", desc->name,
                                 desc->enter == IDLE_ENTER_DOOM ? " (doom unavailable)" : "");
                     }
@@ -252,23 +213,18 @@ void idle_fade_tick(void) {
 }
 
 void master_state_sync_tick(void) {
-    // Refresh the synced active-OS on the MASTER every pass — it is the single
-    // source of truth (resolves manual pin / host push / USB detection); the slave
-    // adopts it via copy_local_state for its legends/actions. Must be master-only:
-    // get_active_os() reads this half's own state, which on the slave is empty and
-    // would clobber the just-synced value. Cheap (a couple of branches) and the
-    // diff-gated poly sync only crosses the UART when the value actually changes.
+    // Refresh the synced active OS every pass, on the master only: it resolves pin, host
+    // push and USB detection, and on the slave get_active_os() would overwrite the
+    // synced value. The diff sync sends it only on change.
     if (is_usb_host_side()) {
         uint8_t os = (uint8_t)(get_active_os() | (get_os_auto_mode() ? POLY_OS_AUTO_FLAG : 0));
         if (access_local_state()->active_os != os) {
             access_local_state()->active_os = os;
             request_disp_refresh();   // OS or auto/pin mode changed -> re-render legends + icon
         }
-        // Master-authoritative glyph-script override; the slave adopts it via
-        // copy_local_state and re-renders its own legends on the synced diff.
-        // The tutorial's chapter 3 may be previewing a language or script: it writes
-        // that over the board's state for a couple of seconds at a time and hands back
-        // the script to draw. Outside the tutorial this is get_glyph_script().
+        // Master-authoritative glyph script; the slave re-renders on the diff. During
+        // the tutorial's chapter 3 the preview's script is used instead
+        // (poly_apply_draw_script()); otherwise get_glyph_script().
         poly_apply_draw_script();
         // Master-authoritative keycap legend size, adopted + re-rendered by the
         // slave the same way.
@@ -290,13 +246,10 @@ void master_state_sync_tick(void) {
             access_local_state()->idle_timeout = get_idle_timeout();
             request_disp_refresh();   // re-render the two setting legends
         }
-        // Doom game mode: synced so the SLAVE strips its legends down to the
-        // game controls (the split_sync poly handler refreshes on the diff).
-        // No master-side refresh — its keycaps are owned by the game blitter
-        // while active, and doom_exit() restores them itself. The weapon-pad
-        // state rides along; a change re-renders the slave's pad keys.
-        // 2 = attract screensaver: chrome-free — the slave renders NO pad/ESC
-        // legends, every keycap belongs to the mirror blitter (full-bleed demo).
+        // Doom game mode, synced so the slave shows only the game controls (and the
+        // weapon pad). No master refresh: the game blitter owns its keycaps and
+        // doom_exit() restores them. 2 = attract screensaver: no pad/ESC legends, every
+        // keycap belongs to the mirror blitter.
         uint8_t doom_want = doom_mode_active() ? (doom_mode_screensaver() ? 2 : 1) : 0;
         if (access_local_state()->doom_ctl != doom_want) {
             // Breadcrumb: this is the value the next POLY sync carries to the

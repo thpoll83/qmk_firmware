@@ -39,6 +39,8 @@ LAYOUTS=(
   "wo:windows"    # Wolof (AZERTY)
   # 2026-12 tier 2 batch (_gen_tier2_cols.py reads these)
   "ug:windows"    # Uyghur
+  # 2026-12 tier 4 batch (_gen_tier4_cols.py reads these)
+  "tn:windows"    # Setswana: US + US-International AltGr
   # lang/os_legends.yaml (docs/lang/os-legends.md)
   "yo:windows"    # Yoruba: US + \ dead key for ẹ ọ ṣ (the yo-NG column follows xkb ng(yoruba))
 )

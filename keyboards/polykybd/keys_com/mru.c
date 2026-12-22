@@ -15,14 +15,14 @@ _Static_assert(MRU_CAP == 12, "MRU_CAP must match the +12 offset in keycode_help
 
 // ── Backing storage ──────────────────────────────────────────────────────────
 static uint16_t s_emoji[MRU_CAP];   // packed category|offset codes
-static uint8_t  s_lang[MRU_CAP];
+static poly_lang_t s_lang[MRU_CAP];   // language numbers, MRU_LANG_EMPTY when empty
 
 static bool s_dirty        = false;   // differs from EEPROM
 static bool s_sync_pending = false;   // master needs to push to slave
 
 // Common everyday languages, by LANG_* enum symbol (lang/lang_lut.h) so the
 // preset stays correct if the enum is ever reordered.
-static const uint8_t s_lang_preset[MRU_CAP] = {
+static const poly_lang_t s_lang_preset[MRU_CAP] = {
     LANG_ENUS,  // en-US
     LANG_ENGB,  // en-GB
     LANG_DEDE,  // de-DE
@@ -37,13 +37,10 @@ static const uint8_t s_lang_preset[MRU_CAP] = {
     LANG_ARSA,  // ar-SA
 };
 
-// ── Generic front-insert with de-dup ─────────────────────────────────────────
-// Both lists (emoji u16, lang u8) need the same "move-to-front, de-dup" push, so
-// the logic lives once in a byte-wise helper and the two typed wrappers below
-// adapt it. Move `value` to the front of `count` `elem_size`-byte elements: a
-// re-pick bumps the existing entry to the front, a new value evicts the oldest,
-// and the `empty` sentinel is never inserted. Returns true if the list changed.
-// Byte comparison is exact for the unsigned-integer element types used here.
+// ── Generic front-insert with de-dup ───────────────────────────────────�
+// Move `value` to the front of `count` `elem_size`-byte elements (shared by the emoji
+// u16 and language u8 lists): a re-pick moves the entry up, a new value evicts the
+// oldest, `empty` is never inserted. Returns true if the list changed.
 static bool mru_push(void *list, uint8_t count, size_t elem_size,
                      const void *empty, const void *value) {
     uint8_t *base = (uint8_t *)list;
@@ -65,9 +62,6 @@ static bool push_u16(uint16_t *list, uint16_t empty, uint16_t value) {
     return mru_push(list, MRU_CAP, sizeof value, &empty, &value);
 }
 
-static bool push_u8(uint8_t *list, uint8_t empty, uint8_t value) {
-    return mru_push(list, MRU_CAP, sizeof value, &empty, &value);
-}
 
 // ── 14-bit-per-entry bit packing (LSB-first) for the emoji codes ─────────────
 // Serialised form uses 0 == empty (so a zeroed/cleared EEPROM block decodes to
@@ -95,16 +89,25 @@ static void emoji_unpack(const uint8_t in[MRU_EMOJI_PACKED], uint16_t codes[MRU_
     }
 }
 
-// Serialise the language list with the same 0 == empty convention (lang+1, or 0).
-static void lang_pack_into(uint8_t out[MRU_CAP]) {
+// Serialise the language list with the same 0 == empty convention: lang+1 as 16 bits,
+// the low byte in lo[], the high byte in hi[] (v51). Before v51 there was only lo[],
+// holding the byte form + 1 (lang_to_byte): lang_unpack_into() reads that when hi is NULL.
+static void lang_pack_into(uint8_t lo[MRU_CAP], uint8_t hi[MRU_CAP]) {
     for (uint8_t i = 0; i < MRU_CAP; ++i) {
-        out[i] = (s_lang[i] == MRU_LANG_EMPTY) ? 0u : (uint8_t)(s_lang[i] + 1u);
+        const uint16_t v = (s_lang[i] == MRU_LANG_EMPTY) ? 0u : (uint16_t)(s_lang[i] + 1u);
+        lo[i] = (uint8_t)(v & 0xFFu);
+        hi[i] = (uint8_t)(v >> 8);
     }
 }
 
-static void lang_unpack_into(const uint8_t in[MRU_CAP], uint8_t dst[MRU_CAP]) {
+static void lang_unpack_into(const uint8_t lo[MRU_CAP], const uint8_t hi[MRU_CAP], poly_lang_t dst[MRU_CAP]) {
     for (uint8_t i = 0; i < MRU_CAP; ++i) {
-        dst[i] = (in[i] == 0u) ? MRU_LANG_EMPTY : (uint8_t)(in[i] - 1u);
+        if (hi == NULL) {                       // the byte form of a board before v51
+            dst[i] = (lo[i] == 0u) ? MRU_LANG_EMPTY : lang_from_byte((uint8_t)(lo[i] - 1u));
+        } else {
+            const uint16_t v = (uint16_t)(lo[i] | ((uint16_t)hi[i] << 8));
+            dst[i] = (v == 0u) ? MRU_LANG_EMPTY : (poly_lang_t)(v - 1u);
+        }
     }
 }
 
@@ -143,12 +146,14 @@ void mru_emoji_set_all(const uint16_t codes[MRU_CAP]) {
     mark_changed();
 }
 
-void mru_lang_push(uint8_t lang) {
-    if (push_u8(s_lang, MRU_LANG_EMPTY, lang)) mark_changed();
+void mru_lang_push(poly_lang_t lang) {
+    if (lang == MRU_LANG_EMPTY) return;
+    if (push_u16(s_lang, MRU_LANG_EMPTY, lang)) mark_changed();
 }
 
 // Drops `lang` from the recents and closes the gap (a cleared or recoded user slot).
-void mru_lang_remove(uint8_t lang) {
+void mru_lang_remove(poly_lang_t lang) {
+    if (lang == MRU_LANG_EMPTY) return;
     uint8_t w = 0;
     bool changed = false;
     for (uint8_t i = 0; i < MRU_CAP; ++i) {
@@ -159,7 +164,7 @@ void mru_lang_remove(uint8_t lang) {
     if (changed) mark_changed();
 }
 
-uint8_t mru_lang_get(uint8_t pos) {
+poly_lang_t mru_lang_get(uint8_t pos) {
     return (pos < MRU_CAP) ? s_lang[pos] : MRU_LANG_EMPTY;
 }
 
@@ -176,11 +181,12 @@ void mru_lang_preset(void) {
 bool mru_dirty(void)           { return s_dirty; }
 void mru_clear_dirty(void)     { s_dirty = false; }
 void mru_emoji_pack(uint8_t out[MRU_EMOJI_PACKED]) { emoji_pack(s_emoji, out); }
-void mru_lang_pack(uint8_t out[MRU_CAP])           { lang_pack_into(out); }
+void mru_lang_pack(uint8_t lo[MRU_CAP], uint8_t hi[MRU_CAP]) { lang_pack_into(lo, hi); }
 
-void mru_load(const uint8_t emoji_packed[MRU_EMOJI_PACKED], const uint8_t lang[MRU_CAP]) {
+void mru_load(const uint8_t emoji_packed[MRU_EMOJI_PACKED], const uint8_t lang_lo[MRU_CAP],
+              const uint8_t lang_hi[MRU_CAP]) {
     emoji_unpack(emoji_packed, s_emoji);
-    lang_unpack_into(lang, s_lang);
+    lang_unpack_into(lang_lo, lang_hi, s_lang);
     s_dirty        = false;   // freshly loaded == matches EEPROM
     s_sync_pending = true;    // but the slave still needs a copy
 }
@@ -188,11 +194,12 @@ void mru_load(const uint8_t emoji_packed[MRU_EMOJI_PACKED], const uint8_t lang[M
 bool mru_sync_pending(void)       { return s_sync_pending; }
 void mru_clear_sync_pending(void) { s_sync_pending = false; }
 
-void mru_apply_sync(const uint8_t emoji_packed[MRU_EMOJI_PACKED], const uint8_t lang[MRU_CAP]) {
-    uint16_t emoji[MRU_CAP];
-    uint8_t  lng[MRU_CAP];
+void mru_apply_sync(const uint8_t emoji_packed[MRU_EMOJI_PACKED], const uint8_t lang_lo[MRU_CAP],
+                    const uint8_t lang_hi[MRU_CAP]) {
+    uint16_t    emoji[MRU_CAP];
+    poly_lang_t lng[MRU_CAP];
     emoji_unpack(emoji_packed, emoji);
-    lang_unpack_into(lang, lng);
+    lang_unpack_into(lang_lo, lang_hi, lng);
     if (memcmp(s_emoji, emoji, sizeof(s_emoji)) != 0 ||
         memcmp(s_lang,  lng,   sizeof(s_lang))  != 0) {
         memcpy(s_emoji, emoji, sizeof(s_emoji));

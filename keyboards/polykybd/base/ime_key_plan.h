@@ -2,24 +2,15 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 #pragma once
 
-// KC_IME: one key that switches the input method of the active language, is a
-// second Right Alt on the ANSI English layouts, and a plain Non-US Backslash
-// everywhere else. This file is the DECISION only —
-// which HID usage, with which modifiers, held or tapped — so it links without
-// QMK and is unit-tested (make test:polykybd_ime_key_plan). The firmware binding
-// is in poly_keymap.c (process_record_user + the display normalisation).
-//
-// Why the language decides "is there an IME": the firmware cannot see the host's
-// input methods, but the host selects ko-KR / ja-JP on the board only when it has
-// switched the OS to Korean / Japanese. The ANSI English layouts get Right Alt,
-// because their NUBS only repeats Backslash; every other language gets the NUBS
-// key the base layout carried before.
-//
-// Korean has no absolute "Hangul on" key on any OS, so its stroke is a TOGGLE.
-// Japanese has absolute keys (Mac 英数/かな, MS-IME katakana/hiragana), so the
-// firmware walks its own state and sends a "go to X" each time: a wrong guess
-// (the user changed mode with the mouse) costs one press, never a permanent
-// inversion the way a toggle would.
+// KC_IME: switches the input method of the active language, is a second Right Alt on
+// the ANSI English layouts, and a plain Non-US Backslash elsewhere. This file is the
+// decision only (HID usage, modifiers, held or tapped), unit-tested
+// (make test:polykybd_ime_key_plan). Binding: keys_com/record.c (ime_key_record) and
+// the display normalisation in key_render_helpers.c.
+// The host selects ko-KR / ja-JP on the board only when the OS is switched to Korean /
+// Japanese, so the language decides. Korean has no absolute "Hangul on" key, so it is
+// a toggle. Japanese has absolute keys (Mac 英数/かな, MS-IME), so the firmware tracks
+// its own state and sends "go to X"; a wrong guess costs one press.
 
 #include <stdbool.h>
 #include <stdint.h>

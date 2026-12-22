@@ -59,10 +59,19 @@ flashes all stale bundles, `flash <id>` force-flashes one).
     loader rejects a bundle whose `load_addr` is not the address it is read from.
     A 64-bit host build (unit tests, fuzzer) still builds `GFXfont` copies, because
     its pointers are 8 bytes. The PlyI icon library and the emoji dictionary share
-    the header and the ABI number but keep offsets (`load_addr` 0).
+    the header but keep offsets (`load_addr` 0).
     ⚠️ An ABI 2 bundle on an ABI 3 keyboard loads as absent (resident fonts only)
     until a host with ABI 3 bundles re-flashes it; an ABI 3 host skips the flash
     to an ABI 2 keyboard. Release the host first.
+  - **ABI 4: 32-bit glyph bitmap offsets.** `GFXglyph.bitmapOffset` is `uint32_t`,
+    so a glyph record is 12 bytes (was 8) and one font may hold more than 64 KB of
+    bitmaps (the flags font reached 60 KB). Every bundle and the PlyI icon library
+    grow by 4 bytes per glyph. The emoji dictionary has no glyph records and keeps
+    its own number, `EMOJI_DICT_ABI_VERSION` 3. Layout v6 came with it: `symbol`
+    grew 96 -> 112 KB (98,892 B at ABI 4), `mideast` shrank 96 -> 80 KB and still
+    ends where it did, so no later slot moved. The same rule as ABI 3 applies:
+    release the host first; an ABI 3 keyboard keeps its bundles until its firmware
+    is updated.
   - **Auto on connect:** the firmware reports every bundle's `content_version` in the
     `GET_ID` v6 block; the host (`fontpack_bundle.py` + `PolyCore._fontpack_autocheck_job`)
     flashes only the bundles the device is missing/behind on, each to its slot. The
@@ -298,13 +307,24 @@ flashes all stale bundles, `flash <id>` force-flashes one).
   headers previously had **no generator at all** (hand-made from a long-gone local
   `NotoSans-Medium.ttf`); `gen-lang-fonts.sh` now owns only the flag font.
   - A language with no country flag of its own gets a drawn flag:
-    `fonts/custom_flags.py` (`FLAGS`, today only `yi` for yi-IL). `gen-lang-fonts.sh`
-    appends each drawn glyph after the emoji flags, so the emoji glyph indices do not
-    move, and lists its id under `custom` in `lang_flags.json`. The host shows
-    `polyhost/res/flags/custom-<id>.png` for it in the language menu. To preview a
-    drawing, run `python fonts/custom_flags.py png <id> fonts/flag_fonts.h out.png 8`
-    from `keyboards/polykybd`. It draws the flag again from the country flag in the
-    header; it does not read the glyph that `append` stored.
+    `fonts/custom_flags.py` (`FLAGS`: `yi` for yi-IL, `amazigh` for zg-MA).
+    `gen-lang-fonts.sh` renders the drawn flag's base country flag at its glyph and
+    `custom_flags.py replace` draws over it, and `lang_flags.json` lists the ids and
+    glyph indices under `custom`. The host shows `polyhost/res/flags/custom-<id>.png`
+    for it in the language menu. To preview a drawing, run
+    `python fonts/custom_flags.py png <id> fonts/flag_fonts.h out.png 8` from
+    `keyboards/polykybd`. It draws the flag again from the country flag in the header.
+  - Regional flags (`lang/regional_flags.yaml`, `fonts/regional_flags.py`) are drawn
+    the same way and come after the drawn flags of the language set the YAML names.
+    `fonts/gen_regional.py` writes `fonts/generated/lang_regional.h` and the `regional`
+    record of `lang_flags.json`. [`docs/lang/regional-flags.md`](../lang/regional-flags.md).
+  - ⚠️ **The flag glyph order is append-only, per language set (`lang/lang_sets.json`).**
+    Set N's new countries, then its new drawn flags, come after every glyph of the
+    earlier sets. A newer flags bundle therefore keeps every glyph an older
+    firmware's `LANG_FLAG_GLYPH` points at, and the host can send it to any firmware.
+    Before flags v8 the drawn flags followed all emoji flags; set 2 would have moved
+    yi and amazigh from glyphs 143/144 to 151/152, and firmware 1.21.4 would then
+    have drawn Mali and Botswana for them.
   - ⚠️ **These four are built `-Hauto` (grid-fitted) and sized with `-p` (pixels),
     and that is load-bearing — do not regenerate them with plain `-s`.** NotoSans
     ships as a variable font with **no hinting bytecode** (`maxSizeOfInstructions
@@ -391,8 +411,8 @@ flashes all stale bundles, `flash <id>` force-flashes one).
     stream reads back as present at the shipped `content_version` even if COMMIT never
     succeeded (a truncated one fails that CRC and reads as absent, which is why a partial
     write cannot fake a version). The host consequences — never trusting the version
-    comparison alone to decide a re-flash — are written up in `PolyKybdHost/CLAUDE.md`
-    under the font-pack bundles note.
+    comparison alone to decide a re-flash — are in `polykybd-claude/docs/repos/PolyKybdHost.md`
+    → *Font pack, icon library and overlays*.
 - **Wipe** = flash a 32-byte **empty pack** (`font_count == 0`), a valid empty PlyF
   sentinel → that slot contributes no fonts. `polyctl fontpack wipe [id]` wipes one
   slot, or **all** slots when `id` is omitted. ⚠️ **The FONTPACK COMMIT gates success

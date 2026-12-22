@@ -42,13 +42,38 @@ Developers run these by hand, mostly while adding languages (the
   the Gujarati and Gurmukhi blocks, drops codepoints the target block does not have,
   and applies the Punjabi CLDR Windows overrides. Imports `_gen_tier1_cols.py` for
   the sheet helpers; writes `/tmp/indic_cols.json` and `/tmp/indic_named.json`.
+- `_gen_tier4_cols.py`: the 2026-12 "tier 4" batch, 20 African and Pacific layouts
+  (ak-GH, ee-GH, ff-GH, ki-KE, tn-BW, bm-ML, kb-DZ and 13 folds). xkb is the source
+  where Windows has no layout; Tswana reads `lang/layouts/tn-windows.xml`. Imports
+  `_gen_tier1_cols.py` for the sheet helpers; writes `/tmp/tier4_cols.json` and
+  `/tmp/tier4_named.json`.
 - `gen_altgr_levels.py`: writes `lang/altgr_levels.yaml`, what AltGr and Shift+AltGr
-  type on each key per OS, for every key with a Shift+AltGr character. The keycap
+  type on each key per OS, for every key with a Shift+AltGr character, and how often
+  everyday writing needs those characters (`usage`, from the hand-written
+  `lang/altgr_usage.yaml`; the script stops when a layout whose Shift+AltGr types
+  letters of the language has no answer there). A character that a dead key also
+  types counts as on another layer (macOS dump and CLDR results, xkb Compose). The keycap
   tuner (`PolyKybdHost/tools/gen_keycap_tuner.py`) offers these two characters as the
   AltGr legend choice; the firmware does not read the file. Sources: CLDR release-42
   Windows XML (`--cldr`), xkb through libxkbcommon with the layout the host picks
   (`--host`), and `dump_macos_layout.py` JSON files (`--mac-dump`). Runs on Linux; an
   OS whose source is not given is left out.
+- `check_legends_os.py`: compares the base and Shift legend of every key with what the OS
+  layout types: the table plus `os_legends.yaml`'s windows entries against the CLDR
+  release-42 Windows layouts (`--cldr <checkout>/keyboards`), and plus the linux entries
+  against xkb with the layout the host picks (`--host`). Known differences are in
+  `lang/legend_os_accept.yaml`; the script exits 1 on a new one and on a listed one that no
+  longer differs. A language where more than a third of the 26 letter keys differ is reported as
+  "the reference is another layout" and not compared. `--update-baseline` rewrites the
+  list (with `--only`, only those languages' entries). Linux only (libxkbcommon); macOS is not checked. See
+  [`docs/lang/os-legends.md`](../../docs/lang/os-legends.md#checking-the-tables).
+- `dead_key_cells.py`: lists, or with `--apply` rewrites, the `key_lut` cells of dead
+  keys that show only their accent: the base and Caps cells of a key whose base level is
+  a dead key in the xkb layout the host picks (`--host`, through `gen_altgr_levels.py`).
+  Such a cell becomes the larger accent glyph `DK_ACUTE`, `DK_CIRCUMFLEX`, … from
+  `dev/tools/accent_glyphs.py`. Shift and AltGr cells are left alone, because they are
+  also drawn as small previews. A key that is a dead key only on Windows or macOS keeps
+  its small legend. Run `dev/scripts/run_cog.sh` after `--apply`.
 - `_gen_region_tables.py`: prints the `REGION_OFFSET` / `REGION_LANGS` C block for
   `keys_com/lang_layer.c`, from the `key_lut` language order and the host's
   `lang_regions.py`. Paste the output into `lang_layer.c`.

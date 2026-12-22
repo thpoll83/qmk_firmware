@@ -2,16 +2,11 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 //
 // Keycap blitter: carve the 320x200 8bpp framebuffer into 72x40 keycap tiles,
-// ordered-dither to 1bpp and push each tile over the existing shift-register +
-// SPI path. Bayer (not Floyd–Steinberg): O(1) per pixel, no error propagation
-// across frames, so animated frames don't "crawl" (docs/archive/doom-feasibility.md,
-// Challenge 1).
-//
-// Every tile is composed into the visible 72x40 window (cleared scratch, drawn
-// at column BUFFER_X), so we push it with kdisp_send_window() (360 B, pages 0-4
-// at BUFFER_X) rather than kdisp_send_buffer() (full 128x64 = 1024 B). The
-// off-window controller RAM is never displayed, so this is visually identical
-// and ~2.9x less SPI per key (~21 ms -> ~8 ms per 25-key frame at 10 MHz).
+// ordered-dither to 1bpp and push each over the shift-register + SPI path.
+// Bayer, not Floyd-Steinberg: O(1) per pixel and no error propagation, so
+// animated frames do not "crawl" (docs/archive/doom-feasibility.md, Challenge 1).
+// Tiles are drawn in the visible window only, so kdisp_send_window() (360 B)
+// replaces kdisp_send_buffer() (1024 B): ~2.9x less SPI per key.
 #include QMK_KEYBOARD_H
 
 #include "doom_blit.h"
@@ -43,29 +38,17 @@ static const uint8_t BAYER4[4][4] = {
 #define OLED_PAGES  (SCREEN_HEIGHT / 8)
 
 // Viewport column -> display column, from the physical positions in
-// keyboard.json / g_led_config (field rounds 6+8). The viewport sits one
-// column IN from the outer edge on both halves so the outermost column is
-// free for the vitals HUD:
-//  * left half:  upper viewport = display cols 1-5 (x=1.5..5.5; col 0 at
-//    x=0 is the outer/HUD column, separated by an extra 0.5u anyway). The
-//    bottom row's keys sit at x=0.5,1.5,2.5,3.5,5.25 — under viewport cols
-//    0,1,2 and (nearly) 4, with the thumb-cluster gap at viewport col 3.
-//  * right half: upper viewport = display cols 0-4 (x=13.5..17.5 after the
-//    matrix col-1 shift of rows 5-8 — see split72.c invert_display; col 6 at
-//    x=19.75 is the outer/HUD column). The bottom row keeps raw matrix cols:
-//    keys at x=13.5 (col 2), 14.5 (col 3), 16.5 (col 4), 17.5 (col 5) — gap
-//    under viewport col 2 (x=15.5).
+// keyboard.json / g_led_config. The viewport sits inward from the outer edge so
+// the outer column(s) stay free for the vitals HUD (master) or the ESC/weapon pad
+// (slave). The bottom row keeps raw matrix columns (split72.c invert_display
+// shifts rows 5-8 only) and has a thumb-cluster gap.
 // A 0xFF entry = physical gap: that canvas tile has no display.
 static inline uint8_t view_to_disp_col(uint8_t view_row, uint8_t view_col) {
 #if defined(KEYBOARD_polykybd_split72)
-    // BOTH halves' inward shift depends on their ROLE (field rounds 24+25):
-    //  * left half:  as MASTER the outer col 0 is the vitals HUD (viewport
-    //    cols 1-5); as SLAVE the outer TWO display columns (0+1) are the
-    //    ESC/weapon pad, so the viewport sits one further in (cols 2-6).
-    //  * right half: as SLAVE its pad is cols 5+6, viewport 0-4; as MASTER
-    //    the HUD is col 6 and the viewport hugs it at cols 1-5 (round 25:
-    //    "move one column further out (right)" — 0-4 left a dark column
-    //    between viewport and HUD, mirroring nothing).
+    // The inward shift depends on the ROLE:
+    //  * left:  MASTER viewport cols 1-5 (col 0 = HUD); SLAVE cols 2-6 (0+1 = pad).
+    //  * right: SLAVE cols 0-4 (5+6 = pad); MASTER cols 1-5 (col 6 = HUD), so no
+    //    dark column between viewport and HUD.
     const bool master = is_usb_host_side();
     if (view_row == DOOM_VIEW_ROWS - 1) {
         static const uint8_t bottom_left_m[DOOM_VIEW_COLS]  = {1, 2, 3, 0xFF, 4};
@@ -85,10 +68,9 @@ static inline uint8_t view_to_disp_col(uint8_t view_row, uint8_t view_col) {
     return view_col;
 }
 
-// Select the keycap display at viewport (row, col); false when that slot does
-// not exist on this variant (split42 has 24 display slots, so the 5x5 viewport
-// only partially maps — the demo targets split72's 40-slot halves) or the
-// viewport cell sits in the bottom row's thumb-cluster gap.
+// Select the keycap display at viewport (row, col); false when the slot does not
+// exist on this variant (split42 has 24 slots, so the viewport maps only partly)
+// or the cell is in the bottom row's thumb-cluster gap.
 static inline bool select_display(uint8_t view_row, uint8_t view_col) {
     const uint8_t disp_col = view_to_disp_col(view_row, view_col);
     if (disp_col == 0xFF) {
@@ -102,26 +84,18 @@ static inline bool select_display(uint8_t view_row, uint8_t view_col) {
     return true;
 }
 
-// Placement-aware select for the IDDQD attract screensaver. `inset` < 0 means
-// "no placement" — behaves EXACTLY like select_display() (the game/mirror path,
-// byte-identical). `inset` 0..4 is the anti-burn-in placement: the 5x4 block is
-// drawn `row_off` keycap rows lower and slid `inset` GRID columns inward.
+// Placement-aware select for the IDDQD screensaver. `inset` < 0 = no placement,
+// exactly select_display() (game/mirror path). `inset` 0..4 = anti-burn-in
+// placement: the 5x4 block is drawn `row_off` rows lower and `inset` GRID columns
+// inward.
 //
-// GRID columns run OUTER(0) -> INNER on both halves — but the display-column
-// numbering does NOT: composing split72.c invert_display + the BITMASK chip-select
-// with g_led_config's physical x shows disp_col 0 is the OUTER edge on the LEFT yet
-// the INNER edge on the RIGHT (the `c--` fold reverses the right's upper rows), and
-// the bottom matrix row is physically STAGGERED vs the rows above — it has a gap
-// where an upper key has no key below it, and the two inner thumb keys are stacked
-// (same x, two rows) inboard of everything. So a naive contiguous disp_col sweep is
-// backwards on the right and misaligns the bottom row (field: "right bottom shifted
-// left by one"; "left bottom col-5 is a missing display"). Instead we work in grid
-// space and translate per half + per row from the physical alignment (offline model
-// in tools, validated against hardware): the upper rows are 7 real columns
-// (grid 0..6; grid 7/8 = inner phantoms with no OLED), the bottom row maps grid ->
-// display col with an explicit GAP and the two thumbs at grid 7/8. Over the inset
-// 0..4 cycle this covers every real display on the half — both thumbs and the
-// in-between key included — as a physically coherent block.
+// GRID columns run OUTER(0) -> INNER on both halves, but display columns do not:
+// disp_col 0 is the OUTER edge on the left and the INNER edge on the right
+// (invert_display's `c--` fold), and the bottom row is STAGGERED (gaps, and two
+// stacked inner thumb keys). So this works in grid space and translates per half
+// and row: upper rows have 7 real columns (grid 0..6; 7/8 are phantoms without an
+// OLED); the bottom row maps grid -> display col with explicit GAPs and the thumbs
+// at grid 7/8. The inset cycle covers every real display on the half.
 static inline bool select_display_placed(uint8_t view_row, uint8_t view_col,
                                          uint8_t row_off, int8_t inset) {
     if (inset < 0) {
@@ -129,25 +103,17 @@ static inline bool select_display_placed(uint8_t view_row, uint8_t view_col,
     }
     const uint8_t disp_row = (uint8_t)(view_row + row_off);
     const bool    left     = is_left_side();
-    // Content column order must read LEFT->RIGHT on both halves (view_col 0 = the
-    // left edge of the doom frame -> the physically-leftmost lit keycap). The halves
-    // are physical mirror-images (grid runs outer->inner, and the right half's outer
-    // edge is its HIGH display columns), so on the RIGHT the view column is mirrored
-    // within the block before mapping to a grid slot — otherwise the frame renders
-    // column-reversed (field: slave showed "5 4 3 2 1"). This only reverses the
-    // per-frame content assignment; the SET of grid slots swept is unchanged, so
-    // thumb/in-between coverage is preserved.
+    // Content must read LEFT->RIGHT on both halves. Grid runs outer->inner, so on the
+    // RIGHT the view column is mirrored within the block (else the frame renders
+    // column-reversed). The set of grid slots swept is unchanged.
     const uint8_t vc       = left ? view_col : (uint8_t)(DOOM_VIEW_COLS - 1 - view_col);
     const uint8_t grid     = (uint8_t)(vc + inset);         // 0..7, outer -> inner
     int16_t       disp_col;
     if (grid == 7) {
-        // Innermost grid slot = the two STACKED thumb keys (same physical x, two
-        // heights), BOTH electrically on the bottom matrix row. The UPPER thumb
-        // sits at the row-ABOVE height, the LOWER at the bottom height — so render
-        // the upper from the row-above band (disp_row 3) and the lower from the
-        // bottom band (disp_row 4). A single inner placement (inset 3, no
-        // over-slide) lights both; the block never needs a 4th empty outer column
-        // to reach them. (LEFT upper=col7/lower=col6; RIGHT upper=col0/lower=col1.)
+        // Innermost grid slot = the two STACKED thumb keys, both on the bottom
+        // matrix row: the upper one renders the row-above band (disp_row 3), the
+        // lower one the bottom band (disp_row 4). Inset 3 lights both.
+        // (LEFT upper=col7/lower=col6; RIGHT upper=col0/lower=col1.)
         uint8_t tcol;
         if (disp_row == 3) {
             tcol = left ? 7 : 0;      // upper thumb
@@ -173,8 +139,8 @@ static inline bool select_display_placed(uint8_t view_row, uint8_t view_col,
         }
         disp_col = left ? (int16_t)grid : (int16_t)(6 - grid);
     } else {
-        // Bottom row grid 0..6: staggered. grid -> display col, GAP(0xFF) where no
-        // key sits under that upper slot. (Derived from the physical keycap map.)
+        // Bottom row grid 0..6 is staggered: grid -> display col, GAP (0xFF) where
+        // no key sits under that upper slot.
         static const uint8_t bottom_left[7]  = {0, 1, 2, 3, 0xFF, 4, 5};
         static const uint8_t bottom_right[7] = {7, 6, 5, 4, 0xFF, 3, 2};
         const uint8_t c = left ? bottom_left[grid] : bottom_right[grid];
@@ -234,12 +200,10 @@ void doom_blit_frame(const uint8_t *fb, uint16_t fb_rows, const uint8_t *luma256
     }
 }
 
-// Scanline-major engine path: canvas rows advance strictly 0..199 so the
-// shim's vpatch overlay bookkeeping (sequential per-patch data offsets, like
-// upstream's beam-ordered scanout) holds. Each composed 320 px line is
-// dithered into per-column band buffers (5 x 360 B OLED tiles, carved from
-// the arena next to the 320 B line — no spare .bss in a doom build), and a
-// finished 40-row band is pushed to its 5 keycaps.
+// Scanline-major engine path: canvas rows advance strictly 0..199 so the shim's
+// sequential vpatch data offsets hold. Each composed 320 px line is dithered into
+// 5 per-column band buffers (360 B tiles, carved from the arena next to the 320 B
+// line; no spare .bss), and a finished 40-row band is pushed to its 5 keycaps.
 void doom_blit_frame_engine(const uint8_t *luma256, bool skip_bottom_row, bool map_frame,
                             uint8_t place_row_off, int8_t place_col_inset) {
     uint8_t *scratch = doom_arena_at(DOOM_ARENA_COMPOSE_OFF);
@@ -274,9 +238,8 @@ void doom_blit_frame_engine(const uint8_t *luma256, bool skip_bottom_row, bool m
                 }
             }
             if (map_frame) {
-                // 2 px frame around the blitted block ("a frame around the
-                // 5x4 keys", field round 17) — display space, so it hugs
-                // the visible key edges incl. the canvas margins.
+                // 2 px frame around the blitted block, in display space, so it
+                // hugs the visible key edges including the canvas margins.
                 if (y <= 1 || y + 2 > total_rows) {
                     for (uint8_t vc = 0; vc < DOOM_VIEW_COLS; ++vc) {
                         uint8_t *row = bands + (size_t)vc * band_bytes + page_off;
@@ -310,9 +273,8 @@ void doom_blit_frame_engine(const uint8_t *luma256, bool skip_bottom_row, bool m
     }
 }
 
-// Select a display by raw DISPLAY coordinates (no viewport column mapping) —
-// the HUD lives on the outer columns, addressed the same way the normal
-// legend renderer does.
+// Select a display by raw DISPLAY coordinates (no viewport mapping), as the
+// normal legend renderer does; the HUD is on the outer columns.
 static bool select_display_raw(uint8_t row, uint8_t disp_col) {
     const uint8_t disp_idx = (uint8_t)LAYOUT_TO_INDEX(row, disp_col);
     if (disp_idx >= (uint8_t)(NUM_SHIFT_REGISTERS * 8)) {
@@ -322,9 +284,8 @@ static bool select_display_raw(uint8_t row, uint8_t disp_col) {
     return true;
 }
 
-// 10 px label font for the stat keys — defined by poly_keymap.c's inclusion
-// of fonts/util_font.h (external linkage; including the data header a
-// second time would duplicate the arrays).
+// 10 px label font for the stat keys, defined via poly_keymap.c's inclusion of
+// fonts/util_font.h (including the data header again would duplicate the arrays).
 extern const GFXfont NotoSans_Regular_Mid_19px7b;
 static const GFXfont *const hud_label_fonts[] = {&NotoSans_Regular_Mid_19px7b};
 
@@ -334,14 +295,11 @@ static int8_t center_x(const GFXfont *const *fonts, uint8_t n, const uint32_t *t
     return (int8_t)(BUFFER_X + (SCREEN_WIDTH - (gmax - gmin)) / 2 - gmin);
 }
 
-// Word label in the game's own small HUD font (STCFN, decoded from the WHX —
-// round 16 "use the font to write Ammo etc"), centred in the top band (rows
-// 0..13, above the digits at 14+). Glyphs are upscaled 3:2 VERTICALLY only
-// (7 px -> ~11 px) and thresholded at the digits' 64 — taller text with
-// unchanged stroke width (field round 17: "maybe 2px too small and could be
-// a bit skinnier"). False when any glyph is unavailable or the label doesn't
-// fit — the caller draws the 10 px mid font label instead (nothing has been
-// drawn then: sizes are probed up front).
+// Word label in the game's small HUD font (STCFN, from the WHX), centred in the
+// top band (rows 0..13, digits at 14+). Glyphs are upscaled 3:2 VERTICALLY only
+// (7 px -> ~11 px) and thresholded at 64: taller text, same stroke width. False
+// when a glyph is unavailable or the label does not fit; nothing is drawn then
+// (sizes are probed first) and the caller uses the 10 px mid font.
 static bool draw_hufont_label(const uint32_t *label, const uint8_t *luma256) {
     uint8_t chs[10];
     uint8_t n = 0;
@@ -399,9 +357,8 @@ static bool draw_hufont_label(const uint32_t *label, const uint8_t *luma256) {
     return true;
 }
 
-// One HU-font word at 2x, top-aligned-centred in the value band (rows
-// 14..39), solid at the digits' 64 threshold — the ESC hint's "ESC". False
-// when a glyph is unavailable — the caller draws the legacy font pair.
+// One HU-font word at 2x, top-centred in the value band (rows 14..39), threshold
+// 64: the ESC hint's "ESC". False when a glyph is unavailable.
 static bool draw_hufont_word2x(const uint32_t *word, const uint8_t *luma256) {
     uint8_t chs[6];
     uint8_t n = 0;
@@ -461,11 +418,9 @@ static bool draw_hufont_word2x(const uint32_t *word, const uint8_t *luma256) {
     return true;
 }
 
-// Shared ESC exit-hint face — IDENTICAL on the master's HUD corner and the
-// slave pad's aliased corner (field round 18: "make sure the layout on both
-// ESC keys is the same"): "hold" in the game's small HUD font on the top
-// band, "ESC" in the same font at 2x below. Legacy font pair when the STCFN
-// glyphs are unavailable (no WHX / engine down).
+// ESC exit-hint face, IDENTICAL on the master's HUD corner and the slave pad's
+// corner: "hold" in the small HUD font on top, "ESC" at 2x below. Legacy font
+// pair when the STCFN glyphs are unavailable (no WHX / engine down).
 void doom_render_esc_key(void) {
     kdisp_set_buffer(0x00);
     if (draw_hufont_label(U"hold", DOOM_PLAYPAL_LUMA) &&
@@ -486,13 +441,11 @@ void doom_blit_esc_key(uint8_t row, uint8_t disp_col) {
     kdisp_send_window();
 }
 
-// Vitals value in the game's own tall red status-bar digits (STTNUM/STTMINUS
-// decoded from the WHX, field round 14 "extract the font"): word label on top
-// (STCFN HUD font, mid-font fallback), the DOOM digits centred in the
-// band below at native size, thresholded on the saturation-floored luma so the
-// red gradient renders solid with its dark outline. False when the glyphs are
-// unavailable (engine down / patch missing) — the caller falls back to
-// doom_blit_stat_key with font digits; nothing is drawn then.
+// Vitals value in the game's tall red status-bar digits (STTNUM/STTMINUS from the
+// WHX): word label on top (STCFN, mid-font fallback), digits centred below at
+// native size, thresholded on saturation-floored luma so the red gradient renders
+// solid. False when the glyphs are unavailable; nothing is drawn, and the caller
+// uses doom_blit_stat_key with font digits.
 bool doom_blit_stat_num_key(uint8_t row, uint8_t disp_col, const uint32_t *label,
                             int value, const uint8_t *luma256) {
     // Digits first — bail before touching the display on any decode problem.
@@ -544,11 +497,8 @@ bool doom_blit_stat_num_key(uint8_t row, uint8_t disp_col, const uint32_t *label
         const uint8_t gy = (uint8_t)(y0 + hmax - h);
         for (uint8_t sy = 0; sy < h; ++sy) {
             for (uint8_t sx = 0; sx < w; ++sx) {
-                // Threshold inside the digit gradient (saturation-floored
-                // luma 40..153): 96 kept only the brightest half — patchy
-                // (round 15 "unreadable"); 36 took the whole body — "a bit
-                // too thick" (round 16). 64 drops just the darkest edge
-                // shades, thinning the strokes while staying contiguous.
+                // Threshold inside the digit gradient (luma 40..153): 96 was
+                // patchy, 36 too thick; 64 drops only the darkest edge shades.
                 if (luma256[dec[(size_t)sy * w + sx]] >= 64) {
                     const uint16_t X = x + sx;
                     const uint8_t  Y = (uint8_t)(gy + sy);
@@ -567,22 +517,17 @@ void doom_blit_stat_key(uint8_t row, uint8_t disp_col, const uint32_t *label, co
         return;
     }
     kdisp_set_buffer(0x00);
-    // Word label in the 10 px mid font on the top line (y=13 — a 10 px glyph
-    // occupies roughly [y-10, y], so this clears the top edge; y=10 clipped
-    // ascenders, field round 9); the value full-size below it (y=36 — 33
-    // still overlapped the label on hardware, field round 10).
+    // Label in the 10 px mid font at y=13 (a glyph occupies ~[y-10, y]; y=10
+    // clipped ascenders); value full-size at y=36 (33 overlapped the label).
     kdisp_write_gfx_text(hud_label_fonts, 1, center_x(hud_label_fonts, 1, label), 13, label);
     kdisp_write_gfx_text(g_all_fonts, g_all_font_count,
                          center_x(g_all_fonts, g_all_font_count, value), 36, value);
     kdisp_send_window();
 }
 
-// Fire/attack symbol for the slave pad's Ctrl keys (Ctrl is DOOM's fire
-// binding — round 16 "the CTRL would need a symbol for fire or attack"):
-// a crosshair reticle — 2 px ring, four axis ticks crossing it, centre dot —
-// drawn into the CURRENTLY selected display's buffer. The update_displays
-// doom_ctl branch owns selection, buffer clear and send (like the weapon
-// icons), so this only sets pixels.
+// Fire symbol for the slave pad's Ctrl keys (Ctrl = DOOM's fire): a reticle (2 px
+// ring, four axis ticks, centre dot) drawn into the CURRENTLY selected display's
+// buffer. The update_displays doom_ctl branch selects, clears and sends.
 void doom_render_fire_key(void) {
     uint8_t      *buf    = get_scratch_buffer();
     const int16_t stride = get_scratch_buffer_size() / 8;
@@ -609,11 +554,9 @@ void doom_render_fire_key(void) {
     }
 }
 
-// Fire hint on the MASTER's own Ctrl key (round 17 "I cannot see a symbol
-// on the CTRL key": the v17 reticle hung off the slave pad's Ctrl keycode,
-// but the right half — the usual slave — has no Ctrl at all; the fire key
-// the player actually presses is the LEFT half's Ctrl, which sits at the
-// bottom of the master's outer HUD column, outside the viewport).
+// Fire hint on the MASTER's own Ctrl key: the fire key the player presses is the
+// left half's Ctrl, at the bottom of the master's outer HUD column, outside the
+// viewport (the right half, usually the slave, has no Ctrl).
 void doom_blit_fire_key(uint8_t row, uint8_t disp_col) {
     if (!select_display_raw(row, disp_col)) {
         return;
@@ -623,10 +566,8 @@ void doom_blit_fire_key(uint8_t row, uint8_t disp_col) {
     kdisp_send_window();
 }
 
-// Use/open symbol for the pad's Space key (DOOM's use binding — round 17
-// "for the space key we could use a door symbol"): a door leaf with a knob
-// and a recessed panel, same currently-selected-display contract as the
-// fire reticle below.
+// Use/open symbol for the pad's Space key (DOOM's use): a door leaf with a knob
+// and a recessed panel; same contract as the fire reticle above.
 void doom_render_use_key(void) {
     uint8_t      *buf    = get_scratch_buffer();
     const int16_t stride = get_scratch_buffer_size() / 8;
@@ -647,12 +588,10 @@ void doom_render_use_key(void) {
     }
 }
 
-// Readable menu mirror on the slave viewport (field round 17): rows 0-3 of
-// the 5x5 block carry the master's menu — items in the game's big menu font
-// at 2x, the blinking skull on the selected row's first column, everything
-// else dark. `full` repaints all 4x5 keys (snapshot changed); !full only
-// column 0 (the skull blink). The per-key tiles come from the shim (it
-// decodes this half's own WHX vpatches).
+// Readable menu mirror on the slave viewport: rows 0-3 of the 5x5 block show the
+// master's menu (items in the big menu font at 2x, skull on the selected row's
+// first column). `full` repaints all 4x5 keys (snapshot changed); !full only
+// column 0 (skull blink). Tiles come from the shim (this half's own WHX).
 void doom_blit_menu(const uint8_t *luma256, bool skull_alt, bool full) {
     uint8_t       tile[(SCREEN_HEIGHT / 8) * SCREEN_WIDTH];
     uint8_t      *buf    = get_scratch_buffer();

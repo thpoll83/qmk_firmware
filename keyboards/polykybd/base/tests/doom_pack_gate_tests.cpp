@@ -1,14 +1,10 @@
 // Copyright 2026 thpoll83
 // SPDX-License-Identifier: GPL-2.0-or-later
 //
-// FW-9: what happens when the DOOM engine pack's signature does not check out.
-//
-// The cryptography is Monocypher's and is not retested here. What IS tested is
-// the policy around it, because that is where the interesting mistakes live: the
-// unsigned/invalid asymmetry (getting it backwards hands an attacker a keypress
-// on a tampered pack), the interactive/automatic axis (getting it wrong puts a
-// dialog on 72 keycaps with nobody to answer), and the authorisation's binding to
-// one pack (getting it wrong lets an accepted build authorise the next one).
+// FW-9: the policy when the DOOM engine pack's signature does not check out (the
+// Monocypher cryptography is not retested): the unsigned/invalid asymmetry, the
+// interactive/automatic axis (no dialog without someone to answer it), and the
+// authorisation's binding to one pack.
 #include "gtest/gtest.h"
 
 extern "C" {

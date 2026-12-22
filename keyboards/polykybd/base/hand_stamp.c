@@ -87,12 +87,10 @@ uint8_t poly_hand_board_flags(void) {
     return s_flags;
 }
 
-// `lockout` = park core1 around the write (it serves RLE from XIP, so it must not
-// be fetching while the bootrom rewrites flash). MUST be false from
-// poly_hand_boot_init(): at pre_init core1 has never been launched, and the
-// hold's release would do a bounded relaunch that leaves post_init's own
-// unbounded multicore_launch_core1() handshake blocked forever. Same rule, and
-// the same reason, as crash_record.c's flash_guarded().
+// `lockout` = park core1 around the write (it reads from XIP). ⚠️ Must be false from
+// poly_hand_boot_init(): core1 is not launched at pre_init, and the hold's relaunch
+// would block post_init's multicore_launch_core1() for ever (as crash_record.c's
+// flash_guarded()).
 static void stamp_flash(bool erase, uint32_t off, const uint8_t *page, bool lockout) {
     uint32_t tag = crash_phase_enter(CRASH_PHASE_FLASH, erase ? 2 : 1);
     if (lockout) core1_hold();
@@ -148,12 +146,8 @@ static void resolve(bool may_migrate) {
         s_source = POLY_HAND_SRC_STAMP;
     } else if (d.migrate && may_migrate) {
         stamp_write(d.is_left, s_flags, /*lockout=*/false);
-        // Re-scan so slot/count/writer describe the record that is NOW in flash.
-        // stamp_read() above ran BEFORE the write and left them at "no record"
-        // (0xFF / 0), so without this the banner reports slot=255/0 on the one
-        // boot that actually creates a stamp -- exactly the boot where somebody
-        // reading the line wants to know where it landed. The fields say which
-        // record answered; after a migration that record exists.
+        // Re-scan so slot/count/writer describe the record now in flash (stamp_read()
+        // ran before the write), so the banner reports where the new stamp was written.
         bool written_is_left = false;
         (void)stamp_read(&written_is_left);
         s_source = POLY_HAND_SRC_MIGRATED;

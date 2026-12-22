@@ -49,31 +49,24 @@ static uint8_t s_pick_press_col = POLY_PICK_NO_PRESS;
 static uint8_t s_apple_swap_latch = 0;
 
 // ---- process_record_user() handlers ----------------------------------------------
-// Each handler covers one step of process_record_user(), in the order it calls them.
-// A handler that returns true has decided the event, and process_record_user() returns
-// at once: *ret where the handler has one, false for a handler that swallows, and true
-// for record_reset_keys(). A handler that returns false lets the event go on.
+// Called in this order. A handler returning true has decided the event, and
+// process_record_user() returns at once (*ret where the handler has one, false for a
+// swallowing handler, true for record_reset_keys()). False lets the event go on.
 
-// The modes in which the board IS the dialog or the game: the crash-test chord, the
-// startup animation, the confirm prompt, the demo, the first-run tutorial, the mine
-// sweeper and AI mode. Also feeds the host tutorial's key conditions, which never swallow.
+// Modes in which the board is the dialog or the game: crash-test chord, startup
+// animation, confirm prompt, demo, first-run tutorial, mine sweeper and AI mode. Also
+// feeds the host tutorial's key conditions, which never swallow.
 static bool record_board_modes(uint16_t keycode, keyrecord_t* record, bool* ret) {
-    // TEST BUILDS ONLY (-e POLYKYBD_CRASH_TEST=yes): the deliberate-crash chord.
-    // FIRST, so it works even while another mode below would swallow the event --
-    // the whole point is to be able to fault the board on demand. Compiles to an
-    // inline `return false` in every normal build.
+    // Test builds only (-e POLYKYBD_CRASH_TEST=yes): the crash chord, first so no mode
+    // below can swallow it. An inline `return false` otherwise.
     if (crash_test_process_record(keycode, record->event.pressed)) {
         *ret = false;
         return true;
     }
 
-    // While the ONE-SHOT startup ("Eden") animation is playing, swallow every key
-    // event — no typing is wanted (or needed) during the intro. Keys from both
-    // halves funnel through the master's process_record before USB reporting, so
-    // gating here stops all input from reaching the host until the intro ends.
-    // The LOOPING idle Eden screensaver is deliberately NOT swallowed: like the
-    // pulse, the first key press should dismiss it and pass through to the wake
-    // (display_wakeup clears DISP_IDLE → eden_idle_tick stops the loop next pass).
+    // Swallow every key during the one-shot Eden animation (both halves' keys pass
+    // through the master here). The looping Eden screensaver is not swallowed: a key
+    // press wakes the board (display_wakeup clears DISP_IDLE).
     if (startup_anim_active() && !startup_anim_is_loop()) {
         *ret = false;
         return true;
@@ -84,22 +77,14 @@ static bool record_board_modes(uint16_t keycode, keyrecord_t* record, bool* ret)
     host_tutorial_note_key(record->event.key.row, record->event.key.col, keycode,
                            record->event.pressed);
 
-    // ⚠️ ORDER: the confirm prompt outranks the tutorial. Both are "the board IS the
-    // dialog" modes and both swallow every key, so whichever runs first wins — and
-    // with the tutorial first its swallow ate the ACCEPT / REJECT presses while the
-    // prompt was rendered on the keycaps and the status panel, leaving a dialog
-    // nobody could answer. The prompt is the one that must never be unanswerable.
-    // FW-2: while the unsigned-image prompt is up the whole board IS the dialog —
-    // every key event is swallowed (nothing should reach the host mid-decision)
-    // and only the two prompt keys mean anything. Only the master runs
-    // process_record — the slave's matrix is pulled over the split link — so a
-    // press on EITHER half arrives here, and the matrix row is what says which.
+    // ⚠️ The confirm prompt runs before the tutorial: both swallow every key, and the
+    // prompt must never be unanswerable.
+    // FW-2: while the unsigned-image prompt is up every key event is swallowed and
+    // only the two prompt keys count. The slave's matrix arrives here too; the matrix
+    // row says which half.
     if (fw_staging_awaiting_confirm() || doom_pack_confirm_pending()) {
-        // Answer on the RELEASE, not the press. split72.c's matrix_scan_kb inverts a
-        // keycap on press and un-inverts it on release, entirely independently of
-        // process_record — so acting on the press tears the prompt down and redraws
-        // the normal legend while that keycap is still inverted, and it stays
-        // inverted until the finger lifts.
+        // Answer on the release: matrix_scan_kb inverts a keycap on press and restores
+        // it on release, so acting on the press leaves the redrawn legend inverted.
         if (!record->event.pressed && record->event.key.col == FW_CONFIRM_COL) {
             // Route to whichever dialog is up. Both answer functions ignore a
             // call while they are not pending, so the pair is safe even in the
@@ -116,30 +101,23 @@ static bool record_board_modes(uint16_t keycode, keyrecord_t* record, bool* ret)
         return true;
     }
 
-    // The showroom demo IS the board while it runs: every event is swallowed — nothing
-    // reaches the host, not even a modifier, because the demo draws its own Shift and
-    // owns the layer stack (clear_keyboard() ran at its start, and it restores the
-    // layers on exit). Holding Esc for DEMO_EXIT_HOLD_MS ends it; the exit fires while
-    // Esc is still down, and this also swallows that release. Below the confirm prompt,
-    // which outranks it (the demo stops itself when a firmware screen comes up).
+    // The showroom demo swallows every event (it draws its own Shift and owns the layer
+    // stack). Holding Esc for DEMO_EXIT_HOLD_MS ends it; its release is swallowed too.
+    // Below the confirm prompt (the demo stops itself for a firmware screen).
     if (demo_process_record(keycode, record)) {
         *ret = false;
         return true;
     }
 
-    // The first-run tutorial IS the board while it runs: every key event is swallowed
-    // (nothing should reach the host mid-lesson) and consumed here instead. Swallowed
-    // in process_record_user rather than on the release edge — an OSL layer
-    // re-dispatches a release-edge action up to three times.
+    // The first-run tutorial swallows every key event and consumes it here, on the
+    // press: an OSL layer re-dispatches a release-edge action up to three times.
     if (tutorial_active() && !poly_tutorial_tour_passes(record)) {
         *ret = poly_tutorial_record(record);
         return true;
     }
 
-    // The idle-screen mine sweeper IS the board while it runs: every key event is
-    // swallowed and answered there, so nothing reaches the host. Holding Hyper or the AI key for 1 s
-    // while an idle animation runs starts it, or resumes the board hidden last
-    // (mines_mode.h); a shorter tap only wakes the board.
+    // The idle mine sweeper swallows every key event. Holding Hyper or the AI key for
+    // 1 s during an idle animation starts or resumes it (mines_mode.h); a tap only wakes.
     if (mines_active()) {
         *ret = !mines_process_record(keycode, record);
         return true;
@@ -163,41 +141,25 @@ static bool record_board_modes(uint16_t keycode, keyrecord_t* record, bool* ret)
 
 // Macro playback abort, the slot picker, the record key and the macro keycodes.
 static bool record_macros(uint16_t keycode, keyrecord_t* record, bool* ret) {
-    // A macro is interruptible: any PRESS while one is playing stops it. That is the
-    // "make it stop" a user reaches for, and it is also what keeps a macro from
-    // interleaving its own keystrokes with live typing. The aborting key then falls
-    // through and behaves normally -- the abort is not a swallow.
+    // Any press while a macro plays stops it, and the key then acts normally.
     if (poly_macro_active() && record->event.pressed) {
         poly_macro_abort();
     }
 
-    // While the slot picker is open the board IS the dialog: every key event is
-    // swallowed, and only a macro key or the REC key means anything. It sits AHEAD of
-    // the KC_MACRO_REC and macro-keycode blocks below so picking a slot arms the
-    // recording instead of PLAYING that macro, and so the cancel is answered here --
-    // by this point `keycode` is the BASE layer's, because opening the picker dropped
-    // the OSL(_UL) that reached the REC key, so neither of those blocks can match.
-    //
-    // Answered on the RELEASE for the same reason the FW-2 prompt is: matrix_scan_kb
-    // inverts a keycap on press and un-inverts on release independently of
-    // process_record, so acting on the press tears the picker down while the keycap is
-    // still inverted and it stays that way until the finger lifts.
+    // While the slot picker is open every key event is swallowed; only a macro key or
+    // REC counts. Ahead of the KC_MACRO_REC and macro blocks below: picking arms a
+    // recording instead of playing the macro, and `keycode` is already the base
+    // layer's (opening the picker dropped OSL(_UL)). Answered on the release, as the
+    // FW-2 prompt.
     if (poly_macro_rec_state() == POLY_REC_PICKING) {
-        // ⚠️ A MODIFIER falls THROUGH to QMK instead of being swallowed. Shift is what
-        // banks the row to M12..M15, and poly_macro_banked_id() reads it from
-        // get_mods() -- which only ever moves if process_action() sees the event, so
-        // swallowing Shift makes the top four slots unpickable and leaves the render's
-        // synced copy of the mods clear as well. A bare Shift tap does nothing on the
-        // host, the same reasoning the Intl picker's Ctrl latch rests on.
-        // ⚠️ The clear_keyboard() that opened the picker drops a Shift that was ALREADY
-        // held, so it has to be pressed again once the picker is up.
+        // ⚠️ A modifier falls through: Shift banks the row to M12..M15 and
+        // poly_macro_banked_id() reads get_mods(), which moves only if process_action()
+        // sees the event. A Shift held before the picker opened was dropped by
+        // clear_keyboard() and must be pressed again.
         if (IS_MODIFIER_KEYCODE(keycode)) { *ret = true; return true; }
 
-        // ⚠️ Act only on a release whose PRESS this picker saw. The tap that opens the
-        // picker is handled one block down while the state is still IDLE, so its
-        // release arrives here and resolves to KC_MACRO_REC -- without this the opening
-        // tap would open the picker and immediately cancel it again. Owning the whole
-        // press/release pair closes that for every key, not just REC.
+        // ⚠️ Act only on a release whose press this picker saw; otherwise the opening
+        // REC tap's release would cancel the picker at once.
         if (record->event.pressed) {
             s_pick_press_row = record->event.key.row;
             s_pick_press_col = record->event.key.col;
@@ -219,18 +181,14 @@ static bool record_macros(uint16_t keycode, keyrecord_t* record, bool* ret) {
         return true;
     }
 
-    // The record gesture. SWALLOWED on the press, never left to the release edge:
-    // _UL is entered with OSL(), where a release-edge action fires up to three times
-    // (process_action's do_release_oneshot) -- for a start/stop toggle that is start,
-    // stop, start, i.e. the recording you just made is thrown away and a new one
-    // begins. Same rule the settings keys follow, and the reason they were moved.
+    // The record gesture, swallowed on the press: on an OSL() layer a release-edge
+    // action fires up to three times (do_release_oneshot), which would discard the
+    // recording.
     if (keycode == KC_MACRO_REC) {
         if (record->event.pressed) {
-            // Anything the finger is holding is released BEFORE the mode changes, for
-            // the reason doom_begin() and the FW-2 prompt do it: the picker swallows
-            // the RELEASE of a key that was already down, so the host keeps it
-            // registered and auto-repeats it. It also stops the modifier that reached
-            // this key from being the first thing a recording captures.
+            // Release held keys before the mode changes: the picker swallows their
+            // releases, so the host would auto-repeat them. Also keeps the modifier
+            // that reached this key out of the recording.
             clear_keyboard();
             // This press is NOT seen by the picker block above (the state is still
             // IDLE here), so start the session with no pending press -- its release
@@ -244,27 +202,17 @@ static bool record_macros(uint16_t keycode, keyrecord_t* record, bool* ret) {
         return true;
     }
 
-    // Macro keycodes (QK_MACRO_0..QK_MACRO_MAX). Nothing else in the build consumes
-    // them -- via.c is the only core dispatcher and VIA_ENABLE is unset -- so they are
-    // ours, and they are SWALLOWED here rather than handled on the release edge: an
-    // OSL() layer re-dispatches a release-edge action up to three times
-    // (process_action's do_release_oneshot), which for a macro would mean playing it
-    // two or three times over.
+    // Macro keycodes, ours alone (VIA_ENABLE is unset), swallowed on the press: an OSL()
+    // layer would replay a release-edge macro up to three times.
     if (keycode >= QK_MACRO && keycode <= QK_MACRO_MAX) {
         if (record->event.pressed) {
-            // The LIVE modifier state here, not the synced snapshot the legend uses:
-            // this runs on the master at the instant of the press and must follow the
-            // finger, while the legend must render identically on a half that only sees
-            // the housekeeping snapshot. Same deliberate asymmetry as KC_GLYPH_SIZE_UP.
+            // The live modifier state at the press, not the synced snapshot the legend
+            // uses (same asymmetry as KC_GLYPH_SIZE_UP).
             const uint8_t id = poly_macro_banked_id((uint8_t)(keycode - QK_MACRO),
                                                     (get_mods() & MOD_MASK_SHIFT) != 0);
             if (id != POLY_MACRO_NONE) {
-                // ⚠️ Release everything the FINGER is holding before the macro types.
-                // Reaching the second bank means holding Shift, and playback replays
-                // through register_code/tap_code -- so without this the host applies
-                // that Shift to every keystroke the macro sends and M12..M15 type in
-                // caps. The physical release afterwards unregisters an already-clear
-                // modifier, which is harmless.
+                // ⚠️ Release held keys before the macro types, or the Shift that reached
+                // the second bank applies to every keystroke of the macro.
                 clear_keyboard();
                 poly_macro_start(id);
             }
@@ -277,10 +225,8 @@ static bool record_macros(uint16_t keycode, keyrecord_t* record, bool* ret) {
 }
 
 static void record_debug_log(uint16_t keycode, keyrecord_t* record) {
-    // SECURITY: the keycode of every keystroke (passwords included) must NOT be
-    // streamed to the HID console in normal operation — any local process can open
-    // that console interface and read it. Gate this logging on debug_enable (off by
-    // default; toggle at runtime with the DB_TOGG key, which needs physical access).
+    // SECURITY: keystrokes must not go to the HID console in normal operation (any
+    // local process can read it). Gated on debug_enable (DB_TOGG, physical access).
     if (debug_enable) {
         uint32_t t = get_time_since_last_update();
         if(record->event.pressed) {
@@ -293,13 +239,10 @@ static void record_debug_log(uint16_t keycode, keyrecord_t* record) {
     }
 }
 
-// macOS: swap the GUI and Alt keys (keycode here, legend in keycode_helper)
-// so the physical modifier row matches a Mac's Ctrl–Option–Command order — the
-// GUI key acts as Option/Alt and the Alt key as Command/GUI, on both halves.
-// Only the four basic modifier keycodes are remapped, and only on macOS.
-// The swap is LATCHED per key (s_apple_swap_latch) at press time and reused at
-// release, so an active_os change mid-hold can't unregister the opposite mod and
-// leave a stuck modifier — the key always releases whatever it pressed.
+// macOS: swap the GUI and Alt keycodes (legend in keycode_helper) so the modifier row
+// reads Ctrl-Option-Command, on both halves. Only the four basic modifier keycodes.
+// The swap is latched per key at press (s_apple_swap_latch) and reused at release, so
+// an OS change mid-hold cannot leave a stuck modifier.
 // Returns true when it swallowed the event.
 static bool record_apple_swap(uint16_t keycode, keyrecord_t* record) {
     uint8_t  bit = 0;
@@ -339,19 +282,10 @@ static bool record_action_keys(uint16_t keycode, keyrecord_t* record) {
                 rgb_adjust_key_up();
             }
             return true;
-        // The settings layer's four effect presets. These are the legacy UNDERGLOW
-        // mode keycodes (RGB_MODE_PLAIN/BREATHE/RAINBOW/SWIRL, 0x782B..0x782E), and
-        // QMK does route that range through process_underglow() even on an
-        // RGB-matrix-only board — but its switch only covers toggle / next / prev /
-        // hue / sat / val / speed. The four mode presets have no case there, none in
-        // process_rgb_matrix() (which owns the RM_* range only), and IS_RGB_KEYCODE /
-        // RGB_KEYCODE_RANGE are defined in keycodes.h and dispatched nowhere. So
-        // these keycaps drew a legend (keycode_helper.c: "Plan", "Brth", "Rnbw",
-        // "Swrl") and did nothing at all. Map each onto the closest effect that is
-        // enabled on BOTH variants — CYCLE_SPIRAL is split72-only, so Swirl takes
-        // CYCLE_PINWHEEL. rgb_matrix_mode() persists the pick the way RM_NEXT does
-        // (a deferred eeconfig flag, not a blocking write), and like RM_NEXT it is a
-        // no-op while RGB is off.
+        // The four effect presets (RGB_MODE_PLAIN/BREATHE/RAINBOW/SWIRL) are handled by
+        // nothing in QMK on an RGB-matrix board, so map each to the closest effect
+        // enabled on both variants (Swirl -> CYCLE_PINWHEEL; CYCLE_SPIRAL is split72
+        // only). rgb_matrix_mode() persists like RM_NEXT and is a no-op while RGB is off.
         case RGB_M_P:  case RGB_M_B:
         case RGB_M_R:  case RGB_M_SW:
             if (record->event.pressed) {
@@ -377,12 +311,9 @@ static bool record_action_keys(uint16_t keycode, keyrecord_t* record) {
             uprint("Select Line.\n");
             return true;
         case KC_OS_ACTION_BASE ... KC_OS_ACTION_END - 1:
-            // OS-semantic action key: emit the chord for the active OS. active_os
-            // is synced from the master, so this resolves correctly on either half.
-            // poly_os_action_column() folds the Linux-DE refinements (GNOME/KDE)
-            // to the LINUX column — without it they indexed columns the 6-wide
-            // chord table never had, and every action key was dead on those
-            // desktops (see the note on the helper in poly_os.h).
+            // OS-semantic action key: the chord for the active OS (synced, so either
+            // half). poly_os_action_column() folds the Linux desktops to the LINUX
+            // column of the 6-wide chord table (poly_os.h).
             if (record->event.pressed) {
                 emit_os_action((uint16_t)(keycode - KC_OS_ACTION_BASE),
                                poly_os_action_column(get_local_state()->active_os & POLY_OS_VALUE_MASK));
@@ -413,11 +344,9 @@ static bool record_action_keys(uint16_t keycode, keyrecord_t* record) {
 }
 
 #ifdef AUTO_SHIFT_ENABLE
-// The Auto Shift keycodes change the persisted setting (cmd 44), not only QMK's
-// live state, so the host and the next boot see the same value. Swallowed on
-// both edges, acted on at the press, before process_auto_shift() sees them.
-// AS_UP/AS_DOWN step 10 ms, not QMK's 5, to stay on the setting's grid.
-// AS_RPT (types the timeout) is left to QMK.
+// The Auto Shift keycodes change the persisted setting (cmd 44), not only QMK's live
+// state. Swallowed on both edges, acted on at the press, before process_auto_shift().
+// AS_UP/AS_DOWN step 10 ms (the setting's grid). AS_RPT is left to QMK.
 // Returns true when it swallowed the event.
 static bool record_auto_shift(uint16_t keycode, keyrecord_t* record) {
     switch (keycode) {
@@ -453,19 +382,10 @@ static bool record_reset_keys(uint16_t keycode) {
         }
         case QK_REBOOT: {
             uprintf("Reboot requested — rebooting both halves.\n");
-            // Reboot the slave too, so both halves restart together (like a
-            // replug).  A master-only reset leaves the slave running stale →
-            // the rebooted master can't re-sync to it and hangs on the boot
-            // splash.  QMK resets the master right after we return true (before
-            // housekeeping runs again), so the slave must be told here.
-            //
-            // Hardened handoff — same rationale as CMD_FW_UP_APPLY (hid_fw_up.c,
-            // field 2026-06-22).  This is the reset-key twin of that path and had
-            // the identical flaw: a single dropped reboot frame at only 5 retries
-            // left the slave alive on stale state, the master rebooted alone and
-            // hung on the boot splash until the slave was replugged (field 2026-07
-            // — plain reset key, no firmware apply).  fw_up_send_slave_reset()
-            // carries the hardened retry policy for every reboot handoff.
+            // Reboot the slave too: a master-only reset leaves the slave on stale state
+            // and the master hangs on the boot splash. QMK resets the master right after
+            // we return, so tell the slave now. fw_up_send_slave_reset() has the
+            // hardened retry policy, as for CMD_FW_UP_APPLY.
             poly_reset_sync_t reboot_msg = { .crc32 = 0, .magic = POLY_RESET_MAGIC,
                                              .action = RESET_ACTION_REBOOT };
             uint8_t ack = fw_up_send_slave_reset(&reboot_msg);
@@ -536,10 +456,8 @@ static void ime_key_record(keyrecord_t* record) {
         ime_slots_release(&s_ime_held, record->event.key.row, record->event.key.col, &s_ime_io);
         return;
     }
-    // One-shot Shift counts as Shift: QMK's send_keyboard_report() adds pending
-    // one-shot mods to the very report this stroke sends (and clears them there),
-    // so ignoring it sent Shift+カタカナひらがな — katakana — while recording
-    // hiragana, and Shift+LANG1 instead of Ctrl+Shift+K on macOS (Greptile, #355).
+    // Pending one-shot Shift counts as Shift: send_keyboard_report() adds it to this
+    // stroke's report.
     const uint8_t shift_mods = (uint8_t)((get_mods() | get_oneshot_mods()) & MOD_MASK_SHIFT);
     const poly_sync_t* st = get_local_state();
     const ime_stroke_t s = ime_key_stroke(poly_ime_family(st->lang),
@@ -553,11 +471,9 @@ static void ime_key_record(keyrecord_t* record) {
         ime_slots_press(&s_ime_held, record->event.key.row, record->event.key.col, s.usage, &s_ime_io);
         return;
     }
-    // A tap with a chord. Add only the modifiers that are not already down, and
-    // release only those: Shift+tap for katakana arrives with the user's own Shift
-    // held, and releasing it here would drop a key the finger is still holding.
-    // drop_shift: lift the user's Shift (real and pending one-shot) for this one
-    // stroke and put the real one back after, so the host sees exactly s.mods.
+    // A tap with a chord. Add and release only the modifiers not already down (the
+    // user may hold Shift). drop_shift: lift the user's Shift (real and one-shot) for
+    // this stroke and restore the real one, so the host sees exactly s.mods.
     const uint8_t lifted = s.drop_shift ? (uint8_t)(get_mods() & MOD_MASK_SHIFT) : 0;
     if (s.drop_shift) {
         del_oneshot_mods(MOD_MASK_SHIFT);
@@ -595,12 +511,9 @@ bool process_record_user(uint16_t keycode, keyrecord_t* record) {
         return false;
     }
 
-    // The input-method key. Swallowed on BOTH edges: the press sends (or holds) the
-    // stroke, the release lets go of a held one. Never on the release edge alone — on
-    // an OSL() layer that edge fires up to three times, and a toggle fired three
-    // times is a toggle fired once with two stray switches. AFTER the Doom hook, so a
-    // game swallows it like any other key instead of sending Right Alt or an IME
-    // shortcut to the host (Greptile on #355).
+    // The input-method key, swallowed on both edges (press sends or holds, release lets
+    // go); a release-edge toggle would fire up to three times on an OSL() layer. After
+    // the Doom hook, so a game swallows it.
     if (keycode == KC_IME) {
         ime_key_record(record);
         display_wakeup(record);
@@ -631,17 +544,11 @@ bool process_record_user(uint16_t keycode, keyrecord_t* record) {
     if (latin_picker_record_early(keycode, record, addlang, &intl_ret)) {
         return intl_ret;
     }
-    // A gated settings key is BLANK, so it must also be INERT — swallow both edges
-    // before anything can act on it.
-    //
-    // ⚠️ MUST stay above the record_reset_keys() call below. That handler
-    // intercepts QK_BOOTLOADER and QK_REBOOT and returns true for both (the
-    // bootloader announce; the reboot's bridged handoff so the slave restarts too),
-    // so a gate placed after them never ran for the only two keys on the row that
-    // cannot be undone — the blank Restart keycap rebooted the board (field
-    // 2026-09-08). QK_DEBUG_TOGGLE really is left to process_action(), which is why
-    // it alone was gated. Every other gated keycode is handled further down in
-    // poly_custom_key_action(), already below this point.
+    // A hidden settings key is blank, so it must also be inert: swallow both edges.
+    // ⚠️ Must stay above record_reset_keys(), which handles QK_BOOTLOADER and QK_REBOOT;
+    // a gate after it let the blank Restart key reboot the board. QK_DEBUG_TOGGLE is
+    // left to process_action(); the other gated keycodes are handled later in
+    // poly_custom_key_action().
     if (settings_more_hidden(keycode)) {
         return false;
     }
@@ -663,19 +570,11 @@ bool process_record_user(uint16_t keycode, keyrecord_t* record) {
         }
     }
 
-    // A PolyKybd settings/utility keycode: act on it and swallow it here rather
-    // than in post_process_record_user — see poly_custom_key_action for why that
-    // is what makes one physical press produce exactly one action.
-    //
-    // ⚠️ Wake FIRST and honour the verdict, which also restores the ORDER this had
-    // before the switch moved here (display_wakeup ran at the tail of
-    // process_record_user, i.e. before process_action and therefore before
-    // post_process_record_user). A dead wake press — displays off, DEAD_KEY_ON_WAKEUP
-    // set, past get_turn_off_deadline_ms() — is meant to be thrown away, and it used to be: a false
-    // return made process_record_user() end the whole dispatch, so the action never
-    // ran. Only a PRESS can be rejected, so every release-edge settings key is
-    // unaffected; KC_LANG is the one press-edge case here and would otherwise open _LL
-    // / advance the language on the very press that exists only to wake the board.
+    // A PolyKybd settings/utility keycode: act and swallow here (see
+    // poly_custom_key_action for why this gives one action per press).
+    // ⚠️ Wake first and honour the verdict: a dead wake press (DEAD_KEY_ON_WAKEUP, past
+    // get_turn_off_deadline_ms()) must be thrown away. Only presses can be rejected;
+    // KC_LANG is the one press-edge case here.
     const bool wake_accepted = display_wakeup(record);
     if (wake_accepted && poly_custom_key_action(keycode, record)) {
         return false;
@@ -689,12 +588,9 @@ void post_process_record_user(uint16_t keycode, keyrecord_t* record) {
     if (keycode == KC_CAPS_LOCK) {
         request_disp_refresh();
     }
-    // Only REAL keycodes are left here — ones that must reach process_action() and
-    // the host, so they cannot be handled-and-swallowed the way the PolyKybd
-    // settings keycodes now are (see poly_custom_key_action). All three actions are
-    // idempotent repaints, so the extra dispatches a one-shot layer produces are
-    // harmless; a modifier does not get them at all (process_action() excludes
-    // IS_MODIFIER_KEYCODE from the re-dispatch).
+    // Only real keycodes remain, which must reach process_action() and the host. The
+    // three actions are idempotent repaints, so one-shot re-dispatches are harmless;
+    // modifiers are not re-dispatched (IS_MODIFIER_KEYCODE).
     if (!record->event.pressed) {
         switch (keycode) {
         case KC_RIGHT_SHIFT:

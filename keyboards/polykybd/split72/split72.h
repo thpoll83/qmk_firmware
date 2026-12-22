@@ -49,10 +49,9 @@ struct display_info {
 #define POLY_SPLASH_R2    U" 7 2"
 #define POLY_SPLASH_R2_ROW 3
 
-// The picker row is 7 positions per half.  The page arrows take the OUTER ENDS —
-// prev at the far left, next at the far right — the same arrangement as the emoji
-// and language layers, leaving 6 variation slots per block.  Rows longer than this
-// page; see latin_page_count().
+// The picker row has 7 positions per half. The page arrows take the outer ends (as on
+// the emoji and language layers), leaving 6 variation slots per block; see
+// latin_page_count().
 #define LATIN_PICKER_SLOTS 12
 
 void invert_display(uint8_t r, uint8_t c, bool state);
@@ -60,51 +59,29 @@ void invert_display(uint8_t r, uint8_t c, bool state);
 const uint8_t* get_key_disp_bitmask(uint8_t index);
 
 /*
- * True when a real per-keycap OLED sits behind matrix (r,c).
- *
- * split72 has 74 keys but only 72 OLEDs: one key per half — the inner key at
- * matrix (3,7) on the left and (8,0) on the right — has no OLED and no RGB LED
- * (both read NO_LED in g_led_config). Callers must consult this BEFORE
- * invert_display() so that stays a general "invert the display at (r,c)"
- * primitive rather than carrying this board's key geometry.
- *
- * Without the check, (8,0) underflows invert_display's right-half `c--` to 255
- * and wraps to display index 23, and (3,7) indexes 31 directly; both are the
- * phantom inner column, so each press/release latched a chip-select for a slot
- * the key does not own. Found by cppcheck, which flagged the dead
- * `disp_idx != 255` guard that was meant to cover exactly this.
+ * True when a per-keycap OLED sits behind matrix (r,c). split72 has 74 keys and 72
+ * OLEDs: (3,7) on the left and (8,0) on the right have no OLED and no RGB LED.
+ * ⚠️ Call this before invert_display(); without it those keys select the chip of a
+ * slot they do not own.
  */
 bool key_has_display(uint8_t r, uint8_t c);
 
 /*
- * The DISPLAY index (0..39, = disp_row*8 + disp_col) behind matrix (r,c), or 255
- * when that position has no panel of its own.
+ * The display index (0..39, = disp_row*8 + disp_col) behind matrix (r,c), or 255
+ * when that position has no panel.
  *
- * ⚠️ THE MATRIX INDEX AND THE DISPLAY INDEX ARE DIFFERENT SPACES ON THE RIGHT HALF.
- * The right half's upper four matrix rows (5..8) carry no col-0 key, so matrix col
- * `c` sits behind display col `c-1`. Everything that addresses a panel — the
- * chip-select table `key_display[]`, the animation geometry `SA_GEOM_RIGHT[]`, the
- * per-panel dirty-window bboxes — is indexed in DISPLAY space; only the keymap walk
- * is in matrix space. `LAYOUT_TO_INDEX(r, c)` performs NO fold, so using it to
- * address a panel is right on the left half and one column out on the right.
- *
- * That is not theoretical: update_displays() tracked each right-half panel's
- * dirty-window bbox under its NEIGHBOUR's index for as long as the feature has
- * existed. It stayed invisible because legends are similar centred boxes, so
- * union(neighbour's previous, new) happened to cover the old ink — until an animation
- * drew a thin off-centre arc, whose bbox is nothing like a legend's, and parts of that
- * shape stopped being erased on the slave.
- *
- * So: ONE fold, here. invert_display() calls it rather than carrying a second copy.
+ * ⚠️ Matrix and display index differ on the right half: rows 5..8 have no col-0 key,
+ * so matrix col `c` is display col `c-1`. key_display[], SA_GEOM_RIGHT[] and the
+ * dirty-window bboxes use display space. `LAYOUT_TO_INDEX(r, c)` does not fold, so
+ * it addresses the wrong panel on the right half. This is the one fold;
+ * invert_display() calls it.
  */
 uint8_t key_display_index(uint8_t r, uint8_t c);
 
 /*
- * The INVERSE of key_display_index(): display index `idx` on the left
- * (`right == false`) or right half -> matrix (row, col). Undoes the right-half
- * column fold, so this and key_display_index() are the only two places that know
- * it. Returns false when the index maps to no matrix position (the phantom slot
- * past the last column). dev/tools/check_disp_index.py checks the round trip.
+ * Inverse of key_display_index(): display index `idx` on the left (`right == false`)
+ * or right half -> matrix (row, col). Returns false for the phantom slot.
+ * dev/tools/check_disp_index.py checks the round trip.
  */
 bool display_index_to_matrix(bool right, uint8_t idx, uint8_t *row, uint8_t *col);
 

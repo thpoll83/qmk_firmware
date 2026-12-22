@@ -2,7 +2,7 @@
 // Font-pack bundle flash layout (slots are relative to FW_RESOURCE_OFFSET).
 #pragma once
 
-#define FONTPACK_LAYOUT_VERSION 5u
+#define FONTPACK_LAYOUT_VERSION 6u
 #define FONTPACK_REGION_SIZE    0x200000UL
 #define FONTPACK_DIR_OFFSET     0x0UL
 #define FONTPACK_DIR_SIZE       0x1000UL
@@ -19,8 +19,8 @@
 
 // X(id, index, slot_offset, slot_size)
 #define FONTPACK_BUNDLE_LIST \
-    X(symbol, 0, 0x1000UL, 0x18000UL) \
-    X(mideast, 1, 0x19000UL, 0x18000UL) \
+    X(symbol, 0, 0x1000UL, 0x1C000UL) \
+    X(mideast, 1, 0x1D000UL, 0x14000UL) \
     X(syllabic, 2, 0x31000UL, 0x18000UL) \
     X(asia, 3, 0x49000UL, 0x40000UL) \
     X(flags, 4, 0x89000UL, 0x20000UL) \

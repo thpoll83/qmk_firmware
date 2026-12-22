@@ -1,48 +1,29 @@
 // Copyright 2026 thpoll83
 // SPDX-License-Identifier: GPL-2.0-or-later
 //
-// Crash diagnostics: what a HardFault, an unhandled exception or a watchdog
-// timeout leaves behind, and how the next boot reports it.
+// Crash diagnostics: what a HardFault, an unhandled exception or a watchdog timeout
+// leaves behind, and how the next boot reports it.
 //
-// The Cortex-M0+ has ONE fault vector (HardFault) and no fault-status or
-// fault-address registers, so the only evidence a fault leaves is the stacked
-// exception frame: r0-r3, r12, LR, the faulting PC and xPSR. Before this module
-// the firmware's HardFault vector was ChibiOS's weak `b .` loop -- a fault on
-// either core was an instant, silent lockup with no trace anywhere, which is how
-// the HID-apply brick (qmk#258) cost ten probe rounds.
-//
-// Three RP2040 facts this design rests on:
-//   1. SRAM survives a watchdog / soft reset, not a power cycle. So the crash
-//      record lives in a NOLOAD RAM block (`.ram0.crash_record`, the same trick
-//      the double-tap bootloader uses for its magic word), guarded by a magic +
-//      CRC because after a power-on the block is random.
-//   2. The reset cause is readable: VREG_AND_CHIP_RESET.CHIP_RESET says POR vs
-//      RUN-pin vs PSM restart, WATCHDOG.REASON says timer vs forced. Nothing in
-//      the firmware read either before this.
-//   3. A watchdog reset resets the whole chip cleanly (it is what mcu_reset()
-//      already uses), so the fault handler can record and REBOOT instead of
-//      hanging -- the board comes back on its own, with the record intact.
+// The Cortex-M0+ has one fault vector and no fault-status registers: the only
+// evidence is the stacked frame (r0-r3, r12, LR, PC, xPSR).
+//   1. SRAM survives a watchdog / soft reset, not a power cycle: the record is in a
+//      NOLOAD block (`.ram0.crash_record`), guarded by magic + CRC.
+//   2. CHIP_RESET (POR / RUN / PSM) and WATCHDOG.REASON (timer / forced) give the
+//      reset cause.
+//   3. A watchdog reset resets the whole chip, so the handler records and reboots.
 //
 // Lifecycle:
-//   fault / halt / timeout  -> record into the NOLOAD block (+ watchdog reboot)
-//   next boot, crash_record_init()
-//                           -> validate the block, read the reset cause,
-//                              archive the record to one flash sector below the
-//                              apply log (survives a later power cycle / BOOTSEL
-//                              recovery), clear the RAM copy, remember it as
-//                              "fresh" for THIS boot
-//   boot banner             -> `   crash: side=master kind=...` once per crash,
-//                              re-emitted with the banner for a late console
-//   HID cmd 39              -> read the archived record (master or the last
-//                              pulled slave one) / clear the archive
-//   slave                   -> the master pulls the slave's record over
-//                              USER_SYNC_SLAVE_DATA once per link-up and prints
-//                              it as `side=slave`; the slave has no console.
+//   fault / halt / timeout  -> record into the NOLOAD block, watchdog reboot
+//   crash_record_init()     -> validate, read the reset cause, archive to a flash
+//                              sector below the apply log, clear RAM, mark "fresh"
+//   boot banner             -> `   crash: side=master kind=...`, repeated for a
+//                              late console
+//   HID cmd 39              -> read (master or pulled slave record) / clear
+//   slave                   -> pulled over USER_SYNC_SLAVE_DATA once per link-up,
+//                              printed as `side=slave` (the slave has no console)
 //
-// The PHASE breadcrumb is the piece that makes a HANG diagnosable: a watchdog
-// timeout leaves no exception frame, so the loop tags what it is doing (which HID
-// command, which split transaction, a core1 wait, a flash program) into the same
-// NOLOAD block, and the timeout record carries the last tag.
+// A watchdog timeout has no frame, so the loop tags what it is doing (the phase
+// breadcrumb) into the same block, and the record has the last tag.
 #pragma once
 
 #include <stdbool.h>
@@ -70,16 +51,16 @@ enum crash_kind {
 
 #define CRASH_FW_LEN 8
 
-// 48 bytes, packed: fits a HID report beside its header and the slave->master
-// pull beside its flags byte (RPC_S2M_BUFFER_SIZE 72). Field order is the wire
-// order -- PolyKybdHost decodes it with a struct format, so append, never insert.
+// 48 bytes, packed: fits a HID report and the slave pull (RPC_S2M_BUFFER_SIZE 72)
+// beside the flags byte. ⚠️ Wire order: PolyKybdHost decodes it with a struct
+// format, so append, never insert.
 typedef struct __attribute__((packed)) {
     uint32_t magic;         // CRASH_RECORD_MAGIC
     uint8_t  kind;          // enum crash_kind
     uint8_t  core;          // SIO CPUID of the core that recorded it
-    uint8_t  consecutive;   // 1 = first crash after a clean boot, 2 = the boot after that crashed too, ...
+    uint8_t  consecutive;   // crashes in a row since a clean boot (1 = first)
     uint8_t  reset_reason;  // CRASH_RESET_* of the boot that reported it (0 while still in RAM)
-    uint32_t pc;            // stacked return address (the faulting instruction, or its successor)
+    uint32_t pc;            // stacked return address (faulting instruction or the next)
     uint32_t lr;
     uint32_t sp;            // the stack pointer the frame was read from
     uint32_t xpsr;
@@ -87,7 +68,7 @@ typedef struct __attribute__((packed)) {
     uint32_t uptime_ms;     // timer_read32() at the crash (0 for a watchdog record)
     uint16_t phase;         // enum crash_phase -- what the loop was doing
     uint16_t phase_arg;     // per-phase detail (HID cmd id, split tid, ...)
-    char     fw[CRASH_FW_LEN];  // FW_VERSION, NUL-padded: names the ELF to addr2line against
+    char     fw[CRASH_FW_LEN];  // FW_VERSION, NUL-padded: the ELF for addr2line
     uint32_t crc;           // crc32 over everything above
 } poly_crash_record_t;
 
@@ -106,69 +87,53 @@ enum crash_phase {
     CRASH_PHASE_SUSPEND    = 7,   // USB suspend loop
     CRASH_PHASE_APPLY      = 8,   // firmware self-apply (watchdog is OFF here)
 };
-// PolyKybdHost's crash_report.py names these for the dialog -- keep the two in step.
+// ⚠️ PolyKybdHost's crash_report.py names these: keep both in step.
 
-// Tag what the loop is doing. Returns the previous tag so a nested site can
-// restore it: `uint32_t p = crash_phase_enter(...); ...; crash_phase_leave(p);`
-// Two stores into NOLOAD RAM, cheap enough for a per-HID-report site.
+// Returns the previous tag for crash_phase_leave(). Two RAM stores.
 uint32_t crash_phase_enter(uint16_t phase, uint16_t arg);
 void     crash_phase_leave(uint32_t prev);
 
 // --- boot-time capture and reporting --------------------------------------
 
-// Call ONCE at the very top of keyboard_pre_init_user() -- before any PolyKybd
-// init and before QMK's own (matrix, split link, status OLED all run between the
-// two hooks), so a fault anywhere in this boot is tagged phase BOOT and the
-// previous record is captured before it can recur. Reads the reset cause,
-// validates the NOLOAD block, captures a fresh record into RAM, clears the
-// NOLOAD copy and writes the record to the flash archive right there -- a copy
-// parked in RAM until post_init would be lost to a reset in the boot window,
-// and a fault that recurs there every boot would then never be archived.
-// The write runs WITHOUT the fw_staging core1 lockout, and that is only
-// correct because core1 has never been launched at this point (it is parked in
-// the bootrom, fetching nothing from XIP): the lockout's release does a bounded
-// RELAUNCH of core1, which would leave post_init's unbounded
-// multicore_launch_core1() handshake blocked forever. So this must stay BEFORE
-// that launch; never move it into post_init.
+// Call once at the top of keyboard_pre_init_user(), before QMK's own init, so the
+// previous record is archived before a fault can recur. Archives to flash at once:
+// a RAM copy kept until post_init is lost to a reset in the boot window.
+// ⚠️ The flash write runs without the core1 lockout, which is only correct because
+// core1 is not launched yet. The lockout's release relaunches core1, which would
+// block post_init's multicore_launch_core1() forever. Never move this into post_init.
 void crash_record_init(void);
 
-// Short name of the reset cause in a CRASH_RESET_* bit set ("power-on",
-// "run-pin", "wd-forced", "wd-timer", "debugger", "unknown").
+// "power-on", "run-pin", "wd-forced", "wd-timer", "debugger" or "unknown".
 const char *crash_reset_cause_name(uint8_t reason);
 
-// One banner line naming why THIS boot happened, with or without a crash record:
+// Banner line for why this boot happened:
 //   reset: cause=power-on reason=0x01 ram=lost record=no
-// ram=lost means the crash block's magic did not survive: usually a power loss,
-// but also the first boot of an image that moved the block, or a block something
-// overwrote. record=yes means THIS boot captured a crash record (a later cmd 39
-// clear does not change it).
+// ram=lost: the block's magic did not survive (power loss, a moved block, or an
+// overwrite). record=yes: this boot captured a record (cmd 39 clear keeps it).
 void crash_record_emit_reset_line(void);
 
-// True when THIS boot followed a crash (a record was captured by init).
+// True when this boot followed a crash.
 bool crash_record_fresh(void);
 
-// The last archived record (this boot's, or an older one read back from flash).
-// Returns false when the archive is empty.
+// False when the flash archive is empty.
 bool crash_record_archived(poly_crash_record_t *out);
 
-// Erase the flash archive and forget the fresh flag + the pulled slave copy.
+// Erases the archive and forgets the fresh flag and the pulled slave copy.
 void crash_record_clear(void);
 
-// One console line describing `rec` for `side` ("master" / "slave"), the exact
-// shape PolyKybdHost and the HIL rig parse:
+// ⚠️ PolyKybdHost and the HIL rig parse this exact shape:
 //   crash: side=master kind=hardfault core=0 pc=0x10012345 lr=... sp=... psr=... icsr=...
 //          phase=3:0x0015 up=123456ms n=1 reason=0x22 fw=0.18.0
-// Returns the number of characters written (snprintf semantics).
+// snprintf return semantics.
 int crash_record_format(const poly_crash_record_t *rec, const char *side, char *buf, size_t n);
 
-// Print this boot's fresh master record and the pulled slave record (each once
-// per call, only if present). Called from the boot banner and its re-emit tick.
+// Prints the fresh master record and the pulled slave record, if present.
 void crash_record_emit_lines(void);
 
-// Fill a HID cmd-39 reply body: [0] flags, [1..48] record (zeroed when absent).
-//   which: 0 = the master's archive, 1 = the last slave record pulled.
+// Cmd 39 reply body: [0] flags, [1..48] record (zeroed when absent).
+//   which: 0 = master's archive, 1 = last pulled slave record.
 //   flags: bit0 present, bit1 fresh (recorded by the boot before this one).
-// Returns the number of bytes written (49).
+// Returns the bytes written (49).
 #define CRASH_HID_FLAG_PRESENT (1u << 0)
 #define CRASH_HID_FLAG_FRESH   (1u << 1)
 #define CRASH_HID_BODY_LEN     (1u + sizeof(poly_crash_record_t))
@@ -176,56 +141,47 @@ uint8_t crash_record_hid_body(uint8_t which, uint8_t *out, uint8_t out_len);
 
 // --- the split link ---------------------------------------------------------
 
-// Slave side: answer the master's USER_SYNC_SLAVE_DATA pull (kind
-// SLAVE_DATA_CRASH). Same body as the HID reply for `which` 0.
+// Slave: reply for SLAVE_DATA_CRASH; same body as the HID reply for `which` 0.
 void crash_record_slave_reply(uint8_t *out, uint8_t out_len);
 
-// Master side: called by slave_data.c with the body the slave answered. Stores
-// it as the "slave" record and prints its console line once when it is fresh.
-// Returns false when the body did not decode (short / bad CRC).
+// Master: stores the slave's body and prints it once when fresh. False when the
+// body did not decode (short / bad CRC).
 bool crash_record_note_slave(const uint8_t *body, uint8_t len);
 
-// Re-print the slave's line (no-op unless a fresh slave record is held).
+// No-op unless a fresh slave record is held.
 void crash_record_emit_slave_line(void);
 
 // --- the slave-record acknowledgement (crash_ack.h) --------------------------
-// Without it, a master-only reboot re-reports an old slave crash as fresh: the
-// slave's FRESH bit is relative to the SLAVE's boot.
+// Without it, a master-only reboot re-reports an old slave crash as fresh (the
+// slave's FRESH bit is relative to the slave's boot).
 
-// Master side, from the cmd 39 handler AFTER the reply body is built: the host
-// read half `which`. A present, fresh slave record queues an ack for the slave.
+// Master, from cmd 39 after the reply body is built. A fresh slave record queues
+// an ack.
 void crash_record_note_host_read(uint8_t which);
-// Master side: the queued ack, if any (its record CRC in *crc).
+// Master: the queued ack's record CRC.
 bool crash_record_ack_pending(uint32_t *crc);
-// Master side: the ack reached the slave, or no longer applies.
+// Master: the ack reached the slave, or no longer applies.
 void crash_record_ack_done(void);
-// Slave side: the master acknowledges the record with this CRC. Returns whether
-// it named this half's record (an ack for any other record changes nothing).
+// Slave: true if `crc` names this half's record.
 bool crash_record_slave_ack(uint32_t crc);
 
 // --- the watchdog -----------------------------------------------------------
 
-// Arm the hardware watchdog. Call at the END of keyboard_post_init_user() -- the
-// one-time boot work (a dynamic-keymap discard can block for seconds) runs
-// before it. From then on the main loop must feed it every CRASH_WATCHDOG_MS.
+// Call at the end of keyboard_post_init_user(): boot work (a keymap discard) can
+// block for seconds.
 #define CRASH_WATCHDOG_MS 8000u   // the RP2040 maximum is ~8.3 s
 void crash_watchdog_start(void);
-// Arm the watchdog WITHOUT declaring the boot survived. For the FINAL BOOT RENDER
-// (boot_diag.c), which runs before crash_watchdog_start() and is the one unwatched
-// span long enough to hang in. crash_watchdog_start() zeroes `consecutive` and moves
-// the phase to LOOP because reaching it proves post_init finished; neither is true
-// yet here, so a reset from the render must keep the BOOT breadcrumb (archived as
-// `phase=1:0x08NN`, the key it died on) and keep counting toward the crash loop.
+// Arms without declaring the boot survived, for the final boot render (boot_diag.c).
+// Keeps the BOOT breadcrumb (`phase=1:0x08NN`) and `consecutive`, which
+// crash_watchdog_start() resets.
 void crash_watchdog_arm(void);
 void crash_watchdog_feed(void);
-// Disarm before anything that legitimately stops the loop for longer than the
-// timeout and never returns: the firmware self-apply, a bootloader jump, a
-// deliberate reset. Leaving it armed across a BOOTSEL entry would reboot the
-// bootrom out from under a UF2 copy. Also clears the watchdog_enable() marker
-// (scratch4), which is what keeps the reset that follows from being reported as
-// a hang: a WD_TIMER reason counts only while that marker is still in place,
-// because the bootrom's reboot after a UF2 copy is a watchdog reboot as well.
+// Disarm before a long stop that never returns: self-apply, bootloader jump,
+// deliberate reset. ⚠️ Armed across BOOTSEL it would reboot the bootrom during a UF2
+// copy. Also clears the watchdog_enable() marker (scratch4): WD_TIMER counts as a
+// hang only while it is set, because the bootrom's post-UF2 reboot is a watchdog
+// reboot too.
 void crash_watchdog_stop(void);
 
-// Record a deliberate "cannot continue" (kind HALT) and reboot. Never returns.
+// Records kind HALT and reboots.
 void crash_record_halt(uint16_t arg) __attribute__((noreturn));

@@ -40,7 +40,7 @@ cells:
   KC_0: [ZERO, ), ZERO, null]
   KC_EQUAL: [EQUALS, +, EQUALS, null]
   KC_LBRC: [CYRILLIC_SM_HA, CYRILLIC_HA, null, null]
-  KC_RBRC: ['''', null, null, null]
+  KC_RBRC: ['''', '''', null, null]
   KC_BACKSLASH: [BACKSLASH, /, null, null]
   KC_SEMICOLON: [CYRILLIC_SM_ZHE, CYRILLIC_ZHE, null, null]
   KC_QUOTE: [CYRILLIC_SM_E, CYRILLIC_E, null, null]

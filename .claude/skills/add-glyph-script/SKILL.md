@@ -210,8 +210,8 @@ open-ended acceptance; no new test needed per script.
 
 ## 8. Docs + build
 
-Update the glyph-script sections (qmk `CLAUDE.md`, host `CLAUDE.md`, ctnd
-`CLAUDE.md`) with the new base + font/license. Standalone-compile the mapping
+Update the glyph-script sections of the rules files in `polykybd-claude/docs/repos/`
+(`qmk_firmware.md`, `PolyKybdHost.md`, `polykybd-ctnd.md`) with the new base + font/license. Standalone-compile the mapping
 (`gcc` the `glyph_script_codepoint` snippet), run the host device tests, and let
 CI build the firmware + run HIL.
 

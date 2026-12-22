@@ -589,15 +589,9 @@ TEST(ReportDiff, TheKeyArrayIsAnUnorderedSet) {
 }
 
 TEST(ReportDiff, AnEmptySlotIsNotAKey) {
-    // Slot 0 is the sentinel for "nothing here", and the guard is only REACHABLE when
-    // one report is full: with a zero anywhere in the other array the set lookup finds
-    // the zero and stays quiet by accident. Six keys down, then all released, is the
-    // case that exercises it -- without the guard the press pass finds no zero in the
-    // full previous report and emits six presses of keycode 0, i.e. a macro that types
-    // six of whatever the host makes of NUL every time a full chord is let go.
-    //
-    // ⚠️ A {0,0} vs {0,0} check does NOT test this. It was the first version of this
-    // test and a mutation deleting the guard sailed straight through it.
+    // Slot 0 means "nothing here". The guard is reachable only when one report is full:
+    // six keys down, then all released; without it six presses of keycode 0 are emitted.
+    // A {0,0} vs {0,0} check does not exercise the guard.
     const std::vector<uint8_t> full{4, 5, 6, 7, 8, 9};
     auto up = diff6(0, full, 0, {});
     ASSERT_EQ(up.size(), 6u);

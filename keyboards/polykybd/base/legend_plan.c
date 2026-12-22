@@ -5,28 +5,21 @@
 
 #include <stddef.h>
 
-// The two bigger faces are the SAME latin repertoire rendered larger, so they
-// cannot be looked up by their natural codepoints: g_all_fonts is scanned
-// front-to-back and the resident 27 px `latin` font is always in front, so a
-// second 'a' at 0x61 could never be reached. fonts.yaml therefore emits each
-// tier at a fixed offset into supplementary private-use plane 15 (fontconvert
-// -o), and the render path adds the same offset before the lookup. Keep these
-// bases identical to the `offset:` values in the fonts.yaml `latinbig` entries.
-//
-// The spacing (0x3000) exceeds the highest source codepoint the latin category
-// covers (0x2116, the numero sign), so the tiers can never overlap.
+// The bigger faces are the same latin repertoire, so they cannot use the natural
+// codepoints (the resident 27 px font is found first in g_all_fonts). fonts.yaml emits
+// each tier at a fixed offset into private-use plane 15 (fontconvert -o), and the
+// render path adds the same offset. ⚠️ Keep these bases equal to the `offset:` values of
+// the fonts.yaml `latinbig` entries. The spacing (0x3000) is above the highest latin
+// source codepoint (0x2116), so the tiers do not overlap.
 static const uint32_t glyph_size_base[LEGEND_PLAN_SIZE_COUNT] = {
     [LEGEND_PLAN_SIZE_S] = 0u,          // the resident face, at its natural codepoints
     [LEGEND_PLAN_SIZE_M] = 0xF0000u,
     [LEGEND_PLAN_SIZE_L] = 0xF3000u,
 };
 
-// ⚠️ All-or-nothing on purpose. A partial hit would mix two faces in one legend,
-// which is the "keep every glyph of a multi-glyph legend in ONE font" rule broken
-// the worst possible way: kdisp_write_gfx_char baseline-aligns per font, so the
-// halves would also sit at different heights. Falling back whole means a keyboard
-// with no `latinbig` bundle, or a CJK/Arabic/Indic legend that this latin-only
-// feature does not cover, simply keeps drawing what it always drew.
+// ⚠️ All or nothing: a partial hit would mix two faces (and two baselines) in one
+// legend. Without the `latinbig` bundle, or for a non-latin legend, the small face is
+// drawn.
 bool legend_plan_remap(const legend_plan_env_t* env, uint8_t size, const uint32_t* text,
                        uint32_t* out, uint8_t out_cap) {
     if (size == LEGEND_PLAN_SIZE_S || size >= LEGEND_PLAN_SIZE_COUNT || text == NULL) return false;
@@ -34,29 +27,13 @@ bool legend_plan_remap(const legend_plan_env_t* env, uint8_t size, const uint32_
     uint8_t n = 0;
     for (uint8_t i = 0; text[i] != 0; ++i) {
         // A control code is a display-list op, not a glyph. The five zero-argument
-        // cursor nudges are DROPPED; every other op bails, because HINT_MOVE /
-        // HINT_FRAME (0x0E/0x12) consume the two codepoints after them — which we
-        // would then relocate as if they were glyphs — and HINT_HALF/HINT_THIN
-        // rescale the next glyph. Neither occurs in a language legend: measured
-        // across all 160 layouts every op present is one of these five, and every
-        // one of them LEADS the legend (0x0C x150, 0x0B x8, 0x06 x9, 0x08 x1,
-        // 0x05 x1; not one after a glyph).
-        //
-        // ⚠️ DROPPED, not carried — and the REASON has changed, so do not restore the
-        // op on the old rationale. It used to be that kdisp_gfx_text_bbox and the draw
-        // disagreed about `\f`: the draw clamps its cursor at buffer 0, while the
-        // relative walk starts at 0 where that clamp swallowed the lift and the op
-        // measured as a no-op. That is FIXED (font_lookup.c's `saturate` flag, false
-        // for the relative walk), so the measured box now matches the draw for these
-        // ops too. What remains is that the nudge was hand-tuned for the SMALL face's
-        // fixed baseline — 2px lifts chosen against a 27px glyph at baseline 23 — and
-        // the planner replaces exactly that baseline with a measured, clamped one.
-        // Carrying it was tried and clipped 6-8 px off the accents of `é è à` at M/L.
-        //
-        // ⚠️ This is what makes the French number row scale at all: `é è ç à` are
-        // spelled `\f\f <letter>`, so refusing every control code outright left half
-        // of AZERTY's number row on the small face while the other half grew (found
-        // by rendering the row, 2026-08-21).
+        // cursor nudges are dropped; every other op bails (HINT_MOVE / HINT_FRAME take
+        // two argument codepoints, HINT_HALF/HINT_THIN rescale the next glyph). In the
+        // language legends only the five nudges occur, always leading.
+        // ⚠️ Dropped, not carried: the nudges were tuned for the small face's fixed
+        // baseline, which the planner replaces; carrying them clipped the accents of
+        // `é è à` at M/L. Dropping them is what lets AZERTY's `\f\f <letter>` number row
+        // scale.
         if (text[i] < 0x20) {
             switch (text[i]) {
                 case 0x05: case 0x06: case 0x08:
@@ -98,12 +75,8 @@ void legend_plan_clamp_keep_top(const legend_plan_env_t* env, int8_t* x, int8_t*
     if (*y + ymin < 0)           *y = (int8_t)(-ymin);                // so the top wins
 }
 
-// Spend `need` px of shortfall on the two sides of one axis. The high side is
-// filled first — for y that is the ONLY side with any budget — but an axis with
-// room on both gets an even split, so a legend hangs a little off each edge
-// rather than a lot off one. Whatever a capped side cannot take falls back to the
-// other; both capped just leaves the axis short, which is correct (there is no
-// more buffer to borrow).
+// Spend `need` px of shortfall on the two sides of one axis: split evenly when both
+// sides have room, else the remaining side takes it. Both capped leaves the axis short.
 static void widen_travel(int16_t* lo, int16_t* hi, int16_t want, int16_t lo_budget, int16_t hi_budget) {
     int16_t need = (int16_t)(want - (int16_t)(*hi - *lo));
     if (need <= 0) return;
@@ -142,12 +115,8 @@ void legend_plan_idle_travel(const legend_plan_env_t* env,
     *dy_lo = (int8_t)ylo; *dy_hi = (int8_t)yhi;
 }
 
-// Nominal baseline for each size, chosen so the cap height sits where the small
-// face's does (top of a capital ~1 px below the top of the panel): cap 20 -> 21,
-// 24 -> 25, 27 -> 28. The caller then draws at the CLAMPED baseline this planner
-// returns, so a tall accent stack or a deep descender shifts to fit instead of
-// clipping — the nominal value is what keeps every ordinary letter on a shared
-// baseline.
+// Nominal baseline per size, so the cap top sits where the small face's does: cap
+// 20 -> 21, 24 -> 25, 27 -> 28. The caller draws at the clamped baseline returned here.
 static const int8_t glyph_size_baseline[LEGEND_PLAN_SIZE_COUNT] = {
     [LEGEND_PLAN_SIZE_S] = 21, [LEGEND_PLAN_SIZE_M] = 25, [LEGEND_PLAN_SIZE_L] = 28,
 };
@@ -159,12 +128,9 @@ void legend_plan_main(const legend_plan_env_t* env, uint8_t size, const uint32_t
     int8_t ymin = 0, ymax = 0;
     if (legend_plan_remap(env, size, text, scratch, scratch_cap)) {
         env->bbox(scratch, &xmin, &xmax, &ymin, &ymax, env->ctx);
-        // Keep the language's own horizontal origin — centring instead would eat the
-        // space the shift preview lives in — but clamp both edges into the window,
-        // since a big glyph runs up to 43 px wide.
-        // The tier's nominal baseline, clamped so the ink stays on the panel. The
-        // nominal is what keeps ordinary letters on a shared baseline; the clamp is
-        // what stops a tall accent stack or a deep descender from clipping.
+        // Keep the language's horizontal origin (centring would take the shift
+        // preview's space) and clamp both edges; a big glyph is up to 43 px wide.
+        // The tier's nominal baseline, clamped so the ink stays on the panel.
         int8_t x = small_x;
         int8_t y = glyph_size_baseline[size];
         legend_plan_clamp(env, &x, &y, xmin, xmax, ymin, ymax);
@@ -178,14 +144,8 @@ void legend_plan_main(const legend_plan_env_t* env, uint8_t size, const uint32_t
         return;
     }
     env->bbox(text, &xmin, &xmax, &ymin, &ymax, env->ctx);
-    // The small face keeps the language's own origin -- and is clamped onto the
-    // panel exactly as the bigger tiers are. It was NOT, for a long time, and the
-    // asymmetry cost real pixels: measured across all 160 layouts, 305 of the 420
-    // clipped elements were small base legends sliding off the north or west edge
-    // by up to 8 px, silently, because a per-language offset tuned for one script's
-    // glyph heights is applied to every key of the layout. Clamping is a no-op for
-    // anything already inside the window, so this changes only the keys that were
-    // losing ink.
+    // The small face keeps the language's origin and is clamped onto the panel like the
+    // bigger tiers (a per-language offset can push some keys off the north or west edge).
     legend_plan_clamp(env, &small_x, &small_y, xmin, xmax, ymin, ymax);
     out->text = text;
     out->x = small_x; out->y = small_y;

@@ -1,17 +1,9 @@
 // Copyright 2026 thpoll83
 // SPDX-License-Identifier: GPL-2.0-or-later
 //
-// QMK platform shim for the rp2040-doom engine — replaces upstream's
-// src/pico/{i_system,i_timer,i_picosound}.c backends (which sit on pico-sdk
-// stdio/audio/scanvideo) with implementations over the PolyKybd firmware.
-//
-// Deliberately NOT here yet:
-//  * the pd_* renderer interface (pd_render.cpp port — the video backend that
-//    will feed doom_blit);
-//  * the piconet_* lockstep transport (implemented over split-UART
-//    USER_SYNC_DOOM_TIC transactions per docs/archive/doom-feasibility.md) — a single-player
-//    stub lives below until then;
-//  * input pumping into D_PostEvent (wired from doom_process_record).
+// QMK platform shim for the rp2040-doom engine. Replaces upstream's
+// src/pico/{i_system,i_timer,i_picosound}.c backends with implementations
+// over the PolyKybd firmware.
 #include "doomtype.h"
 #include "i_system.h"
 #include "i_timer.h"
@@ -49,14 +41,10 @@
 
 // ---------------------------------------------------------------------------
 // core1-safe console relay. core1 must NEVER enter QMK's console path:
-// sendchar -> usb_endpoint_in_send does osalSysLock() + a blocking
-// obqWriteTimeout() that suspends the calling ChibiOS *thread* — core1 has no
-// ChibiOS context, so the first write that needs to block wedges the core
-// forever (field 2026-07-03: the engine froze inside its 4th boot printf,
-// after the banner/Z_Init lines slipped through the non-blocking fast path).
-// All printf output is routed here via `-Wl,--wrap=putchar_` (the lib/printf
-// -> sendchar funnel in quantum/logging/print.c): core0 passes through,
-// core1 pushes into a lock-free SPSC ring that doom_tick drains on core0.
+// sendchar blocks in obqWriteTimeout(), which suspends a ChibiOS thread, and
+// core1 has no ChibiOS context, so the first blocking write hangs the core.
+// All printf output goes through `-Wl,--wrap=putchar_`: core0 passes
+// through, core1 pushes into a lock-free SPSC ring that doom_tick drains.
 // ---------------------------------------------------------------------------
 
 extern void __real_putchar_(char c);
@@ -89,18 +77,14 @@ void doom_shim_drain_core1_log(void) {
     c1log_r = r;
 }
 
-// Boot progress breadcrumb, readable from core0 (doom_tick's no-frame
-// heartbeat): 1 = zone handed over, 2 = I_InitGraphics entered, 3 = pd_init
-// done, 4 = first tic input pump ran.
+// Boot progress, read by doom_tick's heartbeat: 1 = zone handed over,
+// 2 = I_InitGraphics entered, 3 = pd_init done, 4 = first tic input pump ran.
 volatile uint8_t doom_shim_progress;
 
-// I_Error lands here (i_system.h, POLYKYBD_QMK branch of the NO_IERROR
-// macro) instead of upstream's bare __breakpoint(): a bkpt with no debugger
-// halts the core with zero trace — the shortptr range trap failed exactly
-// this way in the field (2026-07-03, "progress=1 heartbeats, no output").
-// lib/printf's vprintf funnels through the wrapped putchar_, so from core1
-// the message lands in the relay ring and doom_tick surfaces it on the
-// console; then park the core (ESC-hold exit resets core1 regardless).
+// I_Error ends here (i_system.h NO_IERROR macro, POLYKYBD_QMK branch) instead
+// of upstream's __breakpoint(): a bkpt without a debugger halts the core with
+// no trace. From core1 the message goes through the relay ring to the console;
+// then the core parks (the ESC-hold exit resets core1).
 void doom_shim_error(const char *fmt, ...) {
     printf("doom: I_Error: ");
     va_list ap;
@@ -114,19 +98,12 @@ void doom_shim_error(const char *fmt, ...) {
 }
 
 // ---------------------------------------------------------------------------
-// core1 allocator redirection (LDFLAGS --wrap=malloc/calloc/free/realloc/
-// strdup). Upstream's device build wraps malloc/calloc/free into the zone
-// (USE_ZONE_FOR_MALLOC + pico_wrap_function); without it any engine
-// allocation that survives the tiny-build #ifdefs would go to newlib malloc,
-// whose lock/sbrk path is as core1-hostile as the console. Defense-in-depth:
-// nm shows no live malloc/strdup call site in the current image (the
-// suspected M_SetConfigDir->strdup path compiles out under
-// NO_USE_BOUND_CONFIG — the 2026-07-03 progress=1 stall was actually the
-// shortptr bkpt trap, see doom_tiny_defs.h PICO_RP2040), but one config flip
-// away it comes back, and the wrap keeps it on the zone where upstream has it.
-// Core-aware rather than mode-aware: the engine runs exclusively on core1,
-// QMK exclusively on core0, so core0 always gets the real newlib heap.
-// Z_MallocNoUser never returns NULL (it errors out), so no NULL handling.
+// core1 allocator redirection (--wrap=malloc/calloc/free/realloc/strdup).
+// Upstream's device build also routes malloc into the zone; newlib's
+// lock/sbrk path is unsafe on core1. No call site is live in the current
+// image, but a config flag could bring one back. Core-aware: the engine runs
+// only on core1, so core0 keeps the real newlib heap. Z_MallocNoUser never
+// returns NULL.
 // ---------------------------------------------------------------------------
 
 extern void *__real_malloc(size_t size);
@@ -168,8 +145,7 @@ void *__wrap_realloc(void *mem, size_t size) {
     if (mem == NULL) {
         return Z_MallocNoUser((int)size, PU_STATIC);
     }
-    // No Z_Realloc, and upstream's device build doesn't wrap realloc either —
-    // no engine device path should get here. Fail loud (relayed via the ring).
+    // No Z_Realloc; no engine device path should get here. Fail loudly.
     panic("doom: realloc on core1");
 }
 
@@ -183,24 +159,18 @@ char *__wrap_strdup(const char *s) {
     return p;
 }
 
-// Frame handoff between the renderer and the core0 blit loop — upstream
-// defines these in its scanvideo i_video.c, which we replace. Zero-initialised
-// (0 permits) until I_InitGraphics runs on core1, so the core0-side probe
-// below is safe from boot.
+// Frame handoff between the renderer and the core0 blit loop (upstream: its
+// scanvideo i_video.c). 0 permits until I_InitGraphics, so the core0 probe is
+// safe from boot.
 semaphore_t render_frame_ready, display_frame_freed;
 
-// The display side owns the screen-melt pacing: under DOOM_TINY the game
-// loop is `do { D_Display(); } while (wipestate)` (d_main.c D_RunFrame) with
-// TryRunTics OUTSIDE the loop, and pd_render's wipestate machine only exits
-// once `wipe_min` reaches 200 — which upstream's scanvideo i_video.c advances
-// once per DISPLAYED frame. Replace the scanout and nobody melts the columns:
-// gametic freezes at the first title->demo transition while the renderer
-// loops wipe frames forever (field round 4, 2026-07-03: frames climbing,
-// gametic parked at 172, vt=5). This is upstream's per-frame column advance
-// (i_video.c new_frame init, verbatim incl. the every-other-frame `regular`
-// toggle — upstream uses display_overlay_index, which flips per frame).
-// Runs on core0 only; the renderer writes wipe_yoffsets_raw strictly before
-// releasing the first WIPE frame and afterwards only polls wipe_min.
+// The display side owns the screen-melt pacing: under DOOM_TINY, D_RunFrame
+// loops D_Display() while wipestate, and the wipe ends only when `wipe_min`
+// reaches 200, which upstream's scanout advances once per displayed frame.
+// Without this the renderer loops wipe frames forever and gametic freezes.
+// Port of upstream's per-frame column advance (i_video.c new_frame init,
+// including the every-other-frame `regular` toggle). core0 only; the renderer
+// writes wipe_yoffsets_raw before releasing the first WIPE frame.
 static void advance_wipe_columns(void) {
     if (!wipe_yoffsets_raw || !wipe_yoffsets) {
         return;
@@ -254,31 +224,26 @@ void doom_shim_release_frame(void) {
 }
 
 // ---------------------------------------------------------------------------
-// vpatch overlay compose — menus, HUD text, the status bar. Upstream draws
-// these at scanout, per scanline, AFTER palette conversion (pico/i_video.c
-// draw_vpatch + the vpatch_starters/next/doff bookkeeping in
-// new_frame_init_overlays_palette_and_wipe). Our scanout is the keycap blit,
-// so the same machinery runs here at 8bpp: pixels stay PLAYPAL indices (the
-// blit's luma dither converts), the per-patch 4-bit palettes resolve to index
-// bytes instead of RGB565. The blit calls doom_shim_compose_begin() once per
-// consumed frame, then doom_shim_compose_line() for every canvas scanline in
-// ASCENDING order — the running data offsets (vpatch_doff) are sequential,
-// exactly like upstream's beam-ordered scanout.
+// vpatch overlay compose (menus, HUD text, status bar). Upstream draws these
+// per scanline at scanout after palette conversion (pico/i_video.c
+// draw_vpatch). Here it runs at 8bpp: pixels stay PLAYPAL indices and the
+// blit's dither converts. The blit calls doom_shim_compose_begin() once per
+// frame, then doom_shim_compose_line() for each scanline in ASCENDING order:
+// the data offsets (vpatch_doff) are sequential.
 // ---------------------------------------------------------------------------
 
 static bool    compose_overlays_active;
 static uint8_t shared_pal8[NUM_SHARED_PALETTES][16];
 
-// True while this half is a lockstep drone showing the automap (defined with
-// the mirror block below) — the compose blacks out the status-bar band then.
+// True while this half is a drone showing the automap; the compose then
+// blacks out the status-bar band.
 static bool doom_mirror_drone_map_active(void);
 
 extern uint8_t *frame_buffer_0;   // defined below (video-backend globals)
 
-// 8bpp port of upstream draw_vpatch (pico/i_video.c): identical decode, every
-// `palette[pal[v]]` (RGB565) becomes `pal[v]` (a PLAYPAL index). The stbar
-// XIP-DMA cache special-case is dropped — the generic vp4_solid path decodes
-// the same bytes. Returns the data offset after this row (the doff advance).
+// 8bpp port of upstream draw_vpatch: `palette[pal[v]]` (RGB565) becomes
+// `pal[v]` (PLAYPAL index). The stbar XIP-DMA cache case is dropped.
+// Returns the data offset after this row.
 static unsigned draw_vpatch8(uint8_t *dest, const patch_t *patch, const vpatchlist_t *vp, unsigned off) {
     int repeat = vp->entry.repeat;
     dest += vp->entry.x;
@@ -440,10 +405,9 @@ static unsigned draw_vpatch8(uint8_t *dest, const patch_t *patch, const vpatchli
     return (unsigned)(data - data0);
 }
 
-// Shared palettes as PLAYPAL indices. Also called lazily by the standalone
-// vpatch decoders (STCFN / tall numbers / menu items) — they can run before
-// the first compose (e.g. the slave's ESC key at session start), and a
-// shared-palette glyph decoded against a zeroed table renders blank.
+// Shared palettes as PLAYPAL indices. Also called by the standalone vpatch
+// decoders, which can run before the first compose; a zeroed table renders
+// shared-palette glyphs blank.
 static void shim_fill_shared_pal8(void) {
     for (int i = 0; i < NUM_SHARED_PALETTES; i++) {
         const patch_t *patch = resolve_vpatch_handle(vpatch_for_shared_palette[i]);
@@ -460,9 +424,8 @@ void doom_shim_compose_begin(void) {
     if (!compose_overlays_active) {
         return;
     }
-    // Per-frame init, ported from new_frame_init_overlays_palette_and_wipe:
-    // bucket the overlay entries by start row (starters), clear the active
-    // linked list (index 0 is the sentinel/head) and the running offsets.
+    // Per-frame init (new_frame_init_overlays_palette_and_wipe): bucket entries
+    // by start row, clear the active list (index 0 = head) and the offsets.
     memset(vpatchlists->vpatch_next, 0, sizeof(vpatchlists->vpatch_next));
     memset(vpatchlists->vpatch_starters, 0, sizeof(vpatchlists->vpatch_starters));
     memset(vpatchlists->vpatch_doff, 0, sizeof(vpatchlists->vpatch_doff));
@@ -476,17 +439,14 @@ void doom_shim_compose_begin(void) {
 }
 
 void doom_shim_compose_line(uint8_t *line, unsigned y) {
-    // Source select, mirroring the scanline_func_* source math: rows above
-    // MAIN_VIEWHEIGHT live in "the other" frame buffer at (y - 32) — with the
-    // single shared view buffer that alias holds exactly the full-screen
-    // page's bottom rows for SINGLE, and don't matter for DOUBLE (the status
-    // bar overdraws them, so feed black underneath).
+    // Source select as in scanline_func_*: rows below MAIN_VIEWHEIGHT come from
+    // the other frame buffer at (y - 32). With one shared buffer that holds the
+    // full-screen page's bottom rows for SINGLE; for DOUBLE the status bar
+    // overdraws them, so feed black.
     if (y >= MAIN_VIEWHEIGHT && shim_disp_video_type == VIDEO_TYPE_DOUBLE) {
         memset(line, 0, SCREENWIDTH);
-        // Drone automap: leave the band BLACK — the automap only covers the
-        // 168 view rows (f_h = SCREENHEIGHT - ST_HEIGHT), and composing the
-        // 1:1 tiny status bar under it read as "the bottom key row does not
-        // clear" (field round 11). The master keeps its status bar.
+        // Drone automap: leave the band BLACK. The automap covers only the 168
+        // view rows; the tiny status bar under it looked like an uncleared key row.
         if (doom_mirror_drone_map_active()) {
             return;
         }
@@ -497,9 +457,8 @@ void doom_shim_compose_line(uint8_t *line, unsigned y) {
     if (!compose_overlays_active || y >= 200) {
         return;
     }
-    // Activate entries starting on this row (sorted insert into the active
-    // list), then draw every active patch and retire finished ones — a
-    // verbatim port of the scanout loop in pico/i_video.c.
+    // Activate entries starting on this row (sorted insert), draw every active
+    // patch, retire finished ones. Port of pico/i_video.c's scanout loop.
     int prev = 0;
     for (int vp = vpatchlists->vpatch_starters[y]; vp;) {
         int next = vpatchlists->vpatch_next[vp];
@@ -527,16 +486,14 @@ void doom_shim_compose_line(uint8_t *line, unsigned y) {
 }
 
 // ---------------------------------------------------------------------------
-// status-bar artwork decode: the doomguy face for the status OLED and the
-// tall red numbers for the vitals keys, straight from the WHX vpatches. A
-// zeroed vpatchlist_t entry (x 0, no repeat) turns draw_vpatch8 into a plain
-// row-major decoder; the compose above stays untouched.
+// Status-bar artwork decode from the WHX vpatches: the doomguy face for the
+// status OLED and the tall red numbers for the vitals keys. A zeroed
+// vpatchlist_t entry turns draw_vpatch8 into a plain row-major decoder.
 // ---------------------------------------------------------------------------
 
 extern int ST_FaceIndex(void);   // st_stuff.c POLYKYBD_QMK getter
 
-// Same 4x4 Bayer thresholds as the keycap blit (doom_blit.c BAYER4) — the
-// face dither matches the game view's look.
+// Same 4x4 Bayer thresholds as doom_blit.c BAYER4.
 static const uint8_t shim_bayer4[4][4] = {
     {  8, 136,  40, 168},
     {200,  72, 232, 104},
@@ -547,8 +504,7 @@ static const uint8_t shim_bayer4[4][4] = {
 #define SHIM_FACE_MAX_W 48u
 
 // Live face index while a level runs on this half's engine, else -1. The
-// index changes with health/damage/rampage — the caller redraws only on a
-// change (a plain word read of core1 state).
+// caller redraws only on a change.
 int doom_shim_face_index(void) {
     if (gamestate != GS_LEVEL || !doom_shim_progress) {
         return -1;
@@ -556,9 +512,8 @@ int doom_shim_face_index(void) {
     return ST_FaceIndex();
 }
 
-// Render the current doomguy face, scaled 2x + centered, into a 128x64
-// SSD1306 page buffer (1024 B, byte=(y/8)*128+x). False when no face is
-// available (not in a level / patch unresolvable) — the caller shows the logo.
+// Render the doomguy face, 2x and centered, into a 128x64 SSD1306 page buffer
+// (1024 B, byte=(y/8)*128+x). False when no face is available.
 bool doom_shim_face_oled(uint8_t *oled_buf, const uint8_t *luma256) {
     int idx = doom_shim_face_index();
     if (idx < 0) {
@@ -578,11 +533,9 @@ bool doom_shim_face_oled(uint8_t *oled_buf, const uint8_t *luma256) {
     vpatchlist_t  vp;
     memset(&vp, 0, sizeof(vp));
 
-    // Pass 1 — per-face auto-levels (fontconvert's -N lesson: the sprite
-    // palette is brownish-dark, luma mostly 40..150, so an ungained dither
-    // reads dim — field round 15 "could be brighter / more contrast"). Take
-    // the ~90th-percentile luma of the drawn pixels as the white point (a
-    // plain max would let one bright highlight cap the gain).
+    // Pass 1: per-face auto-levels. Sprite luma is mostly 40..150, so an
+    // ungained dither looks dim. The ~90th-percentile luma is the white point
+    // (a plain max lets one highlight cap the gain).
     unsigned off = 0;
     uint16_t hist[16] = {0};
     uint32_t counted  = 0;
@@ -637,10 +590,9 @@ bool doom_shim_face_oled(uint8_t *oled_buf, const uint8_t *luma256) {
     return true;
 }
 
-// Decode one tall status-bar number glyph (0-9, DOOM_TALLNUM_MINUS) into
-// out8bpp (row-major w*h PLAYPAL indices; pass NULL to only fetch the size —
-// callers measure the whole value before deciding to draw). False when the
-// engine/patch is unavailable — the caller falls back to font digits.
+// Decode one tall status-bar glyph (0-9, DOOM_TALLNUM_MINUS) into out8bpp
+// (row-major w*h PLAYPAL indices; NULL = size only). False when unavailable;
+// the caller falls back to font digits.
 bool doom_shim_tallnum_glyph(uint8_t glyph, uint8_t *out8bpp, uint8_t *w, uint8_t *h) {
     if (!doom_shim_progress) {
         return false;
@@ -677,11 +629,9 @@ bool doom_shim_tallnum_glyph(uint8_t glyph, uint8_t *out8bpp, uint8_t *w, uint8_
     return true;
 }
 
-// Decode one small HUD-font glyph (STCFN — the game's menu/message font)
-// into out8bpp, same contract as the tall numbers above. `ch` is the ASCII
-// code; the font covers HU_FONTSTART 33 ('!') .. 95 ('_'), uppercase-only —
-// the caller folds case. Contiguity of the STCFN vpatch handles mirrors the
-// STFST face run (whddata.h lists them in ASCII order).
+// Decode one STCFN glyph (the game's menu/message font) into out8bpp, same
+// contract as above. Covers HU_FONTSTART 33 ('!') .. 95 ('_'), uppercase only;
+// the caller folds case. The STCFN handles are contiguous in ASCII order (whddata.h).
 bool doom_shim_hufont_glyph(uint8_t ch, uint8_t *out8bpp, uint8_t *w, uint8_t *h) {
     if (!doom_shim_progress || ch < 33 || ch > 95) {
         return false;
@@ -723,11 +673,10 @@ byte *I_ZoneBase(int *size) {
     return zone;
 }
 
-// Menu "Quit Game" -> doom_shim_request_quit (game core, M_QuitDOOM) -> this
-// flag; core0's doom_tick tears the session down like the ESC hold. The game
-// core keeps RUNNING normally until core0 resets it — v19 parked it in
-// I_Quit's WFE loop first and the subsequent PSM reset + RLE relaunch wedged
-// the whole keyboard (field round 19). Reset in doom_shim_set_role.
+// Menu "Quit Game" sets this flag (M_QuitDOOM); core0's doom_tick tears the
+// session down like the ESC hold. The game core keeps RUNNING until core0
+// resets it: parking it in a WFE loop first made the reset + RLE relaunch
+// hang the keyboard. Reset in doom_shim_set_role.
 static volatile uint8_t s_quit_req;
 
 void doom_shim_request_quit(void) {
@@ -739,9 +688,8 @@ bool doom_shim_quit_requested(void) {
 }
 
 void I_Quit(void) {
-    // No engine path reaches this anymore (M_QuitDOOM signals core0
-    // directly), but keep it total: flag the quit and spin — busy, NOT WFE
-    // (see the wedge note above) — until core0's teardown resets this core.
+    // Unreachable (M_QuitDOOM signals core0 directly). Flag the quit and busy-spin
+    // (NOT WFE, see above) until core0 resets this core.
     s_quit_req = 1;
     for (;;) {
         __asm volatile("nop");
@@ -795,9 +743,7 @@ void I_Sleep(int ms) {
 }
 
 // ---------------------------------------------------------------------------
-// video backend globals + stubs (the pd_render/doom_blit integration will
-// give these real behaviour; the engine's non-render paths only need them
-// to exist and be sane)
+// video backend globals + stubs
 // ---------------------------------------------------------------------------
 
 // (wipestate / pre_wipe_state are defined by pd_render.cpp)
@@ -805,13 +751,11 @@ boolean          screenvisible  = true;
 isb_int8_t       usegamma       = 0;
 pixel_t         *I_VideoBuffer  = NULL;
 
-// The engine's view buffer — a SINGLE arena-backed 320x168 frame (upstream
-// double-buffers for the beam-racing scanout; see pd_render's FRAME_BUFFER
-// macro for why one suffices here).
+// The engine's view buffer: ONE arena-backed 320x168 frame (upstream double-
+// buffers; see pd_render's FRAME_BUFFER macro).
 uint8_t *frame_buffer_0;
 
-// Video-backend state shared with pd_render (upstream: pico/i_video.c). The
-// scanout loop will consume these; until then they just need to exist.
+// Video-backend state shared with pd_render (upstream: pico/i_video.c).
 volatile uint8_t interp_in_use;
 uint8_t         *wipe_yoffsets;      // position of start of y in each column
 int16_t         *wipe_yoffsets_raw;
@@ -820,25 +764,21 @@ uint8_t          next_video_type;
 uint8_t          next_frame_index;
 uint8_t          next_overlay_index;
 volatile uint8_t wipe_min;
-// Music restart handshake (upstream: i_oplmusic.c — the emu8950 stack is not
-// compiled; pd_render pokes this at level transitions).
+// Music restart handshake (upstream i_oplmusic.c; poked by pd_render).
 uint8_t restart_song_state;
 
-// Palette index selected by the engine (0 = normal; >0 = damage/pickup/rad
-// flashes) — the keycap blitter folds it into the dither luma.
+// Palette index (0 = normal; >0 = damage/pickup/rad flash); the blitter folds it into luma.
 int doom_shim_palette = 0;
 
-// Core0-side peeks for doom_tick's periodic stats line (plain word reads of
-// core1-written state — the exact values don't matter, the *movement* does:
-// a frozen gametic vs a frozen frame count point at different subsystems).
+// Core0 peeks for doom_tick's stats line. Only movement matters: a frozen
+// gametic and a frozen frame count point at different subsystems.
 int doom_shim_gametic(void) {
     extern int gametic;   // d_loop.c
     return gametic;
 }
 
-// Player vitals for the outer-column keycap HUD (core0 render): plain reads
-// of core1-written ints — a torn read shows a stale number for one frame.
-// Returns false outside a level (demo screens, menus over the title).
+// Player vitals for the keycap HUD (core0): plain reads of core1 ints; a torn
+// read is stale for one frame. False outside a level.
 bool doom_shim_hud_stats(int *health, int *armor, int *ammo) {
     if (gamestate != GS_LEVEL || !doom_shim_progress) {
         return false;
@@ -851,15 +791,13 @@ bool doom_shim_hud_stats(int *health, int *armor, int *ammo) {
     return true;
 }
 
-// Weapon-slot state for the slave-half weapon pad, as DOOM's number-key
-// slots: owned_mask bit N-1 = slot N owned, ready_slot = the slot of the
-// weapon in hand. Slot 1 covers fist+chainsaw, slot 3 shotgun(+super).
+// Weapon slots for the slave weapon pad: owned_mask bit N-1 = slot N owned,
+// ready_slot = slot in hand. Slot 1 = fist+chainsaw, slot 3 = shotgun(+super).
 bool doom_shim_weapon_state(uint8_t *owned_mask, uint8_t *ready_slot) {
     if (gamestate != GS_LEVEL || !doom_shim_progress) {
         return false;
     }
-    // Indexed by weapontype_t; NUMWEAPONS is an enum constant (9 incl.
-    // wp_supershotgun even in the DOOM_ONLY build), so list all explicitly.
+    // Indexed by weapontype_t; NUMWEAPONS includes wp_supershotgun even in DOOM_ONLY.
     static const uint8_t weapon_slot[] = {
         1, // wp_fist
         2, // wp_pistol
@@ -889,11 +827,9 @@ unsigned doom_shim_video_type(void) {
 }
 
 void I_InitGraphics(void) {
-    // Mirrors the essentials of upstream I_InitGraphics (pico/i_video.c):
-    // frame handoff semaphores + pd_init(). Deliberately NOT here yet: the
-    // core1 launch running pd_core1_loop (the renderer will deadlock on its
-    // core1 semaphores if the game is started before that lands) and the
-    // scanout loop feeding doom_blit.
+    // Upstream I_InitGraphics essentials: frame semaphores + pd_init(). Not
+    // done here: the pd_core1_loop launch (the renderer deadlocks on its core1
+    // semaphores if the game starts before it) and the scanout to doom_blit.
     doom_shim_progress = 2;
     frame_buffer_0 = doom_arena_at(DOOM_ARENA_FB_OFF);
     I_VideoBuffer  = frame_buffer_0;
@@ -912,8 +848,7 @@ void I_StartFrame(void) {}
 static void doom_mirror_poll_start(void); // slave START apply (mirror block below)
 
 void I_StartTic(void) {
-    // Drain the key events doom_process_record collected on core0 (SPSC ring
-    // in doom_mode.c) into the engine — this runs on the game core.
+    // Drain the key events from doom_process_record (SPSC ring, doom_mode.c).
     doom_shim_progress = 4;
     doom_mirror_poll_start();
     uint8_t key;
@@ -940,8 +875,7 @@ void I_StartTextInput(void) {}
 void I_StopTextInput(void) {}
 
 // ---------------------------------------------------------------------------
-// sound + music: silent backend (the keyboard has no speaker; the RGB matrix
-// "sound" substitute hooks in at S_StartSound level later, not down here)
+// sound + music: silent backend (no speaker)
 // ---------------------------------------------------------------------------
 
 isb_int8_t snd_pitchshift = 0;
@@ -950,8 +884,7 @@ void I_InitSound(boolean use_sfx_prefix) { (void)use_sfx_prefix; }
 void I_ShutdownSound(void) {}
 
 int I_GetSfxLumpNum(should_be_const sfxinfo_t *sfxinfo) {
-    // Real lookup (mirrors upstream i_picosound): S_* caches lump numbers even
-    // when nothing ever plays them.
+    // Real lookup: S_* caches lump numbers even if nothing plays them.
     char namebuf[9];
     if (sfxinfo->link != NULL) {
         sfxinfo = sfxinfo->link;
@@ -960,15 +893,11 @@ int I_GetSfxLumpNum(should_be_const sfxinfo_t *sfxinfo) {
     return W_GetNumForName(namebuf);
 }
 
-// The promised RGB-matrix "sound" substitute (field round 23): S_StartSound
-// calls this for every AUDIBLE sound start (either core's engine instance —
-// only the master's counters are consumed). Two event classes, counted into
-// volatile counters that core0's doom_rgb_task edge-detects into the synced
-// poly_sync_t.doom_rgb byte (doom_mode.c):
-//  - the player's own weapon discharge -> yellow flash
-//  - everything not player-originated (monsters, doors, barrels) -> blue flash
-// Player-origin NON-weapon sounds (pickups, pain, oof) are deliberately
-// neither — a health-bonus run must not strobe the matrix.
+// RGB-matrix sound substitute: S_StartSound calls this for every audible
+// sound (only the master's counters are used). doom_rgb_task edge-detects the
+// counters into poly_sync_t.doom_rgb: the player's weapon -> yellow, anything
+// not player-originated -> blue. Player non-weapon sounds (pickups, pain) are
+// neither, so a health-bonus run does not strobe the matrix.
 #include "sounds.h"           // sfx_* ids
 volatile uint32_t doom_shim_snd_fire;
 volatile uint32_t doom_shim_snd_world;
@@ -1007,8 +936,7 @@ void I_StopSound(int channel) { (void)channel; }
 boolean I_SoundIsPlaying(int channel) { (void)channel; return false; }
 void I_PrecacheSounds(should_be_const sfxinfo_t *sounds, int num_sounds) { (void)sounds; (void)num_sounds; }
 
-// pd_render drives the music fade-out on level end through these (upstream
-// i_picosound.c); silent backend = nothing fades.
+// pd_render's music fade-out on level end (upstream i_picosound.c); silent here.
 void I_PicoSoundFade(bool in) { (void)in; }
 bool I_PicoSoundFading(void) { return false; }
 
@@ -1025,13 +953,11 @@ boolean I_MusicIsPlaying(void) { return false; }
 void I_SetOPLDriverVer(opl_driver_ver_t ver) { (void)ver; }
 
 // ---------------------------------------------------------------------------
-// piconet: the slave lockstep mirror (doom_mirror.h). Upstream's I2C piconet
-// is a 2-player lobby; here the seam carries a ONE-WAY mirror instead — the
-// master half stays a plain single-player game (net_client_connected false,
-// so d_loop's netgame gating never touches its timing) whose ticcmds stream
-// to the slave, and the slave becomes a chocolate-doom drone at the master's
-// G_DoNewGame (D_StartDoomMirror). The lobby entry points stay stubs — the
-// menus never offer multiplayer on a keyboard.
+// piconet: the slave lockstep mirror (doom_mirror.h). Instead of upstream's
+// 2-player lobby, a ONE-WAY mirror: the master is a plain single-player game
+// (net_client_connected false, so netgame gating never touches its timing)
+// whose ticcmds stream to the slave; the slave becomes a drone at the
+// master's G_DoNewGame (D_StartDoomMirror). Lobby entry points stay stubs.
 // ---------------------------------------------------------------------------
 
 #include "d_loop.h"           // ticdata/BACKUPTICS/gametic, D_StartDoomMirror
@@ -1051,9 +977,8 @@ _Static_assert(sizeof(ticcmd_t) == DOOM_MIRROR_CMD_BYTES, "mirror carries raw ti
 boolean net_client_connected = false;
 char    player_name[MAXPLAYERNAME];
 
-// Which side of the mirror this engine instance is. Set by doom_mode.c before
-// core1 launches (and the per-session state reset with it), so there is no
-// cross-core ordering to worry about.
+// Which side of the mirror this instance is. Set by doom_mode.c before core1
+// launches, so there is no cross-core ordering.
 static bool     s_mirror_master;
 static bool     s_mirror_started;    // slave: a START has been applied
 static bool     s_mirror_game_sent;  // master: a START went out (gates BREAK)
@@ -1066,39 +991,26 @@ void doom_shim_set_role(bool master) {
     s_mirror_started   = false;
     s_mirror_game_sent = false;
     s_start_applied    = 0;
-    // Re-entry reset (field round 17: "no viewport on the slave — always on
-    // the second or third start, the first run is good"): the engine's
-    // .data is NOT re-initialised on a core1 relaunch, and a first session
-    // that engaged the drone leaves `drone`/`net_client_connected` true —
-    // the slave's next boot then waits for net tics forever instead of
-    // running its attract (no frames -> no viewport). A normal engine boot
-    // never resets these (they belong to net negotiation), so do it here,
-    // on core0, before core1 launches. menuactive likewise (an ESC-hold
-    // exit tears the session down with the menu open), and automapactive
-    // (a session torn down on the automap left it "already up" — the next
-    // drone START then never re-toggled/AM_Start'ed the map, drawing with
-    // stale window state over the old buffer: "a viewport in the minimap
-    // on the second run", field round 18).
+    // Re-entry reset: engine .data is NOT re-initialised on a core1 relaunch.
+    // A session that engaged the drone leaves `drone`/`net_client_connected`
+    // true, and the next slave boot waits for net tics forever. Normal boot
+    // never resets them, so do it here on core0 before core1 launches. Same
+    // for menuactive (ESC-hold exit with the menu open) and automapactive
+    // (else the next START never re-runs AM_Start and draws stale state).
     drone                = false;
     net_client_connected = false;
     menuactive           = false;
     automapactive        = false;
-    // The automap's same-level memo + stopped latch are initialized .data
-    // (survive the relaunch) while its window/scale state is zero-init
-    // (wiped): a 2nd session on the same map skipped AM_LevelInit over an
-    // all-zero window — the map drew nothing and the last attract 3D frame
-    // stayed on the slave's viewport (field round 24, "viewport instead of
-    // minimap on the second run" — the layer below round 18's automapactive).
+    // The automap's same-level memo and stopped latch are .data (survive the
+    // relaunch) but its window state is zero-init: a 2nd session on the same
+    // map skipped AM_LevelInit over a zero window and drew nothing.
     AM_ResetSessionMemo();
     s_quit_req           = 0;
-    // Sound->RGB counters restart too, so a new session's edge detector
-    // (doom_rgb_task) doesn't fire on the previous session's totals.
+    // Restart the sound->RGB counters so doom_rgb_task ignores the last session's totals.
     doom_shim_snd_fire  = 0;
     doom_shim_snd_world = 0;
-    // Tic counters restart at 0 every session — the mirror rings index by
-    // absolute tic (doom_mirror.h); a stale maketic instantly overflowed
-    // the zeroed TX ring on re-entry, killing the mirror for the session
-    // (the slave then kept its own attract instead of the map, round 21).
+    // Tic counters restart at 0: the mirror rings index by absolute tic, and a
+    // stale maketic overflowed the zeroed TX ring on re-entry.
     D_ResetTics();
 }
 
@@ -1122,13 +1034,11 @@ int piconet_get_lobby_state(lobby_state_t *state) {
     return 0;
 }
 
-// Master, game core, once per locally built tic (d_loop.c BuildNewTic calls
-// this unconditionally in the PolyKybd build): publish the cmd to the TX
-// ring. maketic counts from 0 each session and only ever advances by one, so
-// the ring is indexed by absolute tic; any mismatch means the ring overflowed
-// (core0 / the bridge stalled for ~2 s) and the mirror is dead for the
-// session — cheaper and safer than resync machinery for a failure that only
-// a dead split link produces.
+// Master, game core, once per built tic (d_loop.c BuildNewTic): publish the
+// cmd to the TX ring. maketic starts at 0 and advances by one, so the ring is
+// indexed by absolute tic; a mismatch means the ring overflowed (bridge stalled
+// ~2 s) and the mirror is dead for the session. Only a dead split link causes
+// that, so there is no resync.
 void piconet_new_local_tic(int tic) {
     if (!s_mirror_master) {
         return;
@@ -1147,12 +1057,10 @@ void piconet_new_local_tic(int tic) {
     m->tx_w = (uint32_t)tic + 1;
 }
 
-// Slave, game core, from GetLowTic while connected: move cmds from the
-// rolling window into ticdata and advance recvtic. Bounded by the ticdata
-// ring (BACKUPTICS=5): only slots for tics < gametic + BACKUPTICS are free —
-// the rest stays queued in the window. If the producer's roll head has moved
-// past a tic we still need, the slave stalled beyond the window — freeze
-// (the drone shows its frozen frame; the next START re-arms).
+// Slave, game core, from GetLowTic while connected: move cmds from the window
+// into ticdata and advance recvtic. Only slots for tics < gametic + BACKUPTICS
+// (5) are free; the rest stays queued. If the producer has rolled past a tic
+// still needed, the slave freezes until the next START.
 int piconet_maybe_recv_tic(int fromtic) {
     if (s_mirror_master) {
         return fromtic;
@@ -1186,10 +1094,9 @@ int piconet_maybe_recv_tic(int fromtic) {
     return (int)t;
 }
 
-// Master, game core, from the G_DoNewGame hook: publish START(settings, tic)
-// on the latest-wins control channel. gametic is the tic G_Ticker is
-// currently running — the first tic the fresh level consumes, and its cmd is
-// already in the slave's rolling window (built, and mirrored, before it ran).
+// Master, game core, from the G_DoNewGame hook: publish START(settings, tic) on
+// the latest-wins control channel. gametic is the first tic the new level
+// consumes; its cmd is already in the slave's window.
 void doom_shim_mirror_new_game(int skill, int episode, int map) {
     if (!s_mirror_master) {
         return;
@@ -1200,9 +1107,7 @@ void doom_shim_mirror_new_game(int skill, int episode, int map) {
                m != NULL, m ? (int)m->tx_overflow : -1);
         return;
     }
-    // Master core1 — this line reaches the console via the core1 log relay,
-    // unlike the slave's START prints (round 24: the second-session mirror
-    // failure had zero visible breadcrumbs).
+    // Master core1: reaches the console through the relay (the slave's prints do not).
     printf("doom: mirror new-game -> START tic=%d e%dm%d skill %d\n",
            gametic, episode, map, skill);
     m->ctl_out_kind  = DOOM_MIRROR_MSG_START;
@@ -1215,12 +1120,10 @@ void doom_shim_mirror_new_game(int skill, int episode, int map) {
     s_mirror_game_sent = true;
 }
 
-// Master, game core, from the G_DoPlayDemo / G_DoLoadGame hooks: the sim is
-// about to leave the mirrorable path (demo tics come from the lump; a loaded
-// save restores state the slave doesn't have). Only meaningful while a
-// mirrored game is engaged — the attract loop restarts its demo every cycle
-// and must NOT keep breaking the slave's own attract view. Slave role: no-op
-// (its attract plays through the same G_DoPlayDemo).
+// Master, game core, from the G_DoPlayDemo / G_DoLoadGame hooks: the sim
+// leaves the mirrorable path (demo tics, loaded state). Only while a mirrored
+// game is engaged: the attract loop restarts its demo every cycle and must not
+// break the slave's attract. No-op on the slave.
 void doom_shim_mirror_break(void) {
     if (!s_mirror_master || !s_mirror_game_sent) {
         return;
@@ -1235,11 +1138,9 @@ void doom_shim_mirror_break(void) {
     m->ctl_out_seq++;
 }
 
-// Slave, game core, polled from I_StartTic (which runs every built tic, drone
-// or not): apply a freshly received START — replay the master's G_DoNewGame
-// with the mirrored settings and engage drone lockstep at the same gametic —
-// and unwind a BREAK / dead mirror back to this half's OWN attract loop (the
-// viewport then shows the title/demo again instead of a frozen frame).
+// Slave, game core, polled from I_StartTic (every built tic): apply a new
+// START (replay G_DoNewGame with the mirrored settings, engage the drone at
+// the same gametic), and unwind a BREAK / dead mirror to this half's attract.
 static void doom_mirror_poll_start(void) {
     if (s_mirror_master) {
         return;
@@ -1272,8 +1173,7 @@ static void doom_mirror_poll_start(void) {
     uint32_t tic = m->start_in_tic;
     s_start_applied = seq;
     if (m->rx_r > tic) {
-        // The window no longer holds the start tic's cmd — lockstep from that
-        // tic is impossible. Stay down until the next START.
+        // The window no longer holds the start tic's cmd; wait for the next START.
         m->rx_broken = 1;
         return;
     }
@@ -1289,16 +1189,13 @@ static void doom_mirror_poll_start(void) {
     s_mirror_started = true;
 }
 
-// Core0-side read of the drone engagement for the slave's mirror-message ACK
-// (split_sync.c): the master pump watches this to re-offer a missed START and
-// to log engagement transitions (round 24: the second-session mirror failure
-// had no visible breadcrumb — the slave's console is unreachable).
+// Core0 read of drone engagement for the slave's mirror ACK (split_sync.c);
+// the master re-offers a missed START and logs transitions from it.
 bool doom_shim_mirror_engaged(void) {
     return !s_mirror_master && s_mirror_started;
 }
 
-// Core0-side gates for the slave's blit/pad split (racy plain reads of
-// core1 state — worth at most one frame of lag).
+// Core0 gates for the slave's blit/pad split (racy reads, at most one frame late).
 bool doom_shim_slave_view_live(void) {
     if (s_mirror_master) {
         return false;
@@ -1308,27 +1205,23 @@ bool doom_shim_slave_view_live(void) {
         return false;
     }
     if (!s_mirror_started) {
-        // Attract mirror: the slave's OWN title/demo fills the viewport until
-        // a real game starts (field round 11 — "a good idea until game
-        // start"; both halves' attracts run near-parallel, unsynced).
+        // Attract: the slave's own title/demo fills the viewport until a game starts.
         return true;
     }
     if (!net_client_connected) {
         return false;
     }
     if (gamestate == GS_LEVEL) {
-        // Only the automap — never the drone's first-person view (it flashed
-        // for the few tics before the injected TAB landed, field round 11).
+        // Only the automap, never the drone's first-person view.
         return automapactive;
     }
     return gamestate == GS_INTERMISSION || gamestate == GS_FINALE;
 }
 
-// True while the live mirror sits in a level without its automap up — the
-// core0 side answers by injecting the map-toggle key (AM_Stop() runs on
-// every level exit, so each new level needs a fresh toggle). NOT view_live
-// gated: while the map is down the in-level view is deliberately not blitted,
-// which is exactly when the toggle is needed.
+// True while the live mirror is in a level without the automap; core0 then
+// injects the map toggle (AM_Stop() runs on every level exit). Not view_live
+// gated: the view is not blitted while the map is down, which is when the
+// toggle is needed.
 bool doom_shim_slave_wants_map_key(void) {
     if (s_mirror_master || !s_mirror_started || !net_client_connected) {
         return false;
@@ -1340,10 +1233,9 @@ static bool doom_mirror_drone_map_active(void) {
     return !s_mirror_master && s_mirror_started && automapactive;
 }
 
-// True while this half's engine is in its attract phase: the master on the
-// title/demo loop (menus over it included — gamestate stays GS_DEMOSCREEN),
-// the slave whenever no mirror is engaged (its own attract runs then). Drives
-// the status-OLED scroll and the slave's full-viewport attract blit.
+// True while this half's engine is in attract: the master on the title/demo
+// loop (menus included, GS_DEMOSCREEN), the slave when no mirror is engaged.
+// Drives the status-OLED scroll and the slave's attract blit.
 bool doom_shim_attract_active(void) {
     if (!s_mirror_master) {
         return !s_mirror_started;
@@ -1351,31 +1243,27 @@ bool doom_shim_attract_active(void) {
     return gamestate == GS_DEMOSCREEN;
 }
 
-// Core0 wrapper of the drone-map gate for the blit's map frame (round 17).
+// Core0 wrapper of the drone-map gate for the blit's map frame.
 bool doom_shim_drone_map_live(void) {
     return doom_mirror_drone_map_active();
 }
 
 // ---------------------------------------------------------------------------
-// Readable menu mirror (field round 17: the 1:1 tiny on-canvas menu was
-// unreadable — "I most of the time blindly select the start"). The master
-// samples its engine's active menu (M_MenuSnapshot), doom_mode.c ships it
-// over a MENU mirror message, and the slave redraws the items in the game's
-// big menu font at 2x — one item per key row, the blinking skull in the
-// first column — on otherwise dark keycaps. M_Drawer suppresses the tiny
-// master-side draw while this path is engaged (doom_shim_menu_mirrored).
+// Readable menu mirror: the 1:1 on-canvas menu is unreadable. The master
+// samples its menu (M_MenuSnapshot), doom_mode.c sends it as a MENU mirror
+// message, and the slave draws the items in the big menu font at 2x, one item
+// per key row, skull in the first column. M_Drawer suppresses the master's
+// tiny draw while this is engaged (doom_shim_menu_mirrored).
 // ---------------------------------------------------------------------------
 
 extern int M_MenuSnapshot(uint16_t *items, int max_items, int *item_on);
 
-// Game core (m_menu.c M_Drawer): suppress the on-canvas item draw whenever
-// the mirror exists — the pump ships every snapshot change to the slave.
+// Game core (M_Drawer): suppress the on-canvas item draw while the mirror exists.
 int doom_shim_menu_mirrored(void) {
     return s_mirror_master && doom_mirror_box() != NULL;
 }
 
-// Master core0: sample the engine's menu for the mirror pump (plain reads
-// of core1 state — a torn read self-corrects on the next sample).
+// Master core0: sample the menu for the mirror pump (a torn read corrects next sample).
 int doom_shim_menu_snapshot(uint16_t *items, int max_items, int *item_on) {
     if (!s_mirror_master || !doom_shim_progress) {
         return 0;
@@ -1383,15 +1271,11 @@ int doom_shim_menu_snapshot(uint16_t *items, int max_items, int *item_on) {
     return M_MenuSnapshot(items, max_items, item_on);
 }
 
-// Menu items can be wide — the episode/skill sentences exceeded both the
-// 160 cap (round 18: "only the skull, no text") AND the 240 cap (round 19:
-// "the first line is still empty ... the next misses the first 2 entries").
-// 320 = the whole canvas width; anything wider than the canvas at the 3:4
-// minimum scale genuinely can't be shown.
+// Episode/skill sentences overflowed 160 and 240. 320 = full canvas width;
+// wider items cannot be shown even at the 3:4 minimum scale.
 #define SHIM_MENU_PATCH_MAX_W 320u
 
-// The 4 visible menu rows window: keep the selection on-screen, pinned to
-// the last row once the menu is deeper than the window.
+// Window of 4 visible menu rows: keep the selection visible, pinned to the last row.
 static uint8_t shim_menu_win_start(uint8_t count, uint8_t item_on) {
     if (count <= 4 || item_on <= 3) {
         return 0;
@@ -1403,13 +1287,10 @@ static uint8_t shim_menu_win_start(uint8_t count, uint8_t item_on) {
     return start;
 }
 
-// Emit ONE source row (index k) of a menu patch into the tile, scaled
-// num/den. up/dn are the neighbouring rows' luma (NULL past the edges).
-// Text look (dither=false): keep the brightest local layer — bright pixels
-// always, mid pixels unless they are a one-sided fringe of a bright stroke
-// (see inline; rounds 19-21 hole-fill history).
-// Skull look (dither=true): quadratic-contrast Bayer in canvas coordinates —
-// bright bone, but the dark shading stays distinctly dark (round 20).
+// Emit ONE source row (index k) of a menu patch into the tile, scaled num/den.
+// up/dn = neighbouring rows' luma (NULL past the edges). Text (dither=false):
+// plain threshold. Skull (dither=true): quadratic-contrast Bayer in canvas
+// coordinates, so dark shading stays dark.
 static void shim_menu_emit_row(uint8_t *tile360, const uint8_t *up, const uint8_t *cur,
                                const uint8_t *dn, unsigned w, unsigned k,
                                int x0, int y0, unsigned num, unsigned den,
@@ -1424,26 +1305,17 @@ static void shim_menu_emit_row(uint8_t *tile360, const uint8_t *up, const uint8_
         for (unsigned sx = 0; sx < w; sx++) {
             const uint8_t v = cur[sx];
             if (!dither) {
-                // Plain threshold, NO neighbour logic (round 26, settled by
-                // the offline preview tools/menu_preview.py against the real
-                // WHX art): the menu font's luma histogram splits cleanly —
-                // stroke bodies (incl. the O/G/K curve segments the rounds
-                // 19-25 neighbour rules kept chasing) sit at >= 56, while a
-                // large population at EXACTLY 40 is the dark-red outline
-                // shading AROUND every glyph. Every neighbour-count clause
-                // ever tried lit part of that outline tier ("extra pixels
-                // outside the actual outline"); >= 56 alone renders every
-                // menu item clean at all four scales. Don't re-add a 40..55
-                // clause — that tier is the outline, not the stroke.
+                // Plain threshold, no neighbour logic (checked with
+                // tools/menu_preview.py on the real WHX art): stroke bodies are
+                // >= 56, and luma EXACTLY 40 is the dark-red outline around every
+                // glyph. ⚠️ Do not add a 40..55 clause: that tier is the outline.
                 if (v < 56) {
                     continue;
                 }
             } else if (!v) {
                 continue;
             }
-            // Skull: quadratic contrast curve (round 20 "a bit more contrast
-            // to make out the darker areas") — dark shades stay visibly
-            // darker than the 2x gain left them, bone saturates to white.
+            // Skull: quadratic contrast; dark shades stay dark, bone saturates to white.
             unsigned g = ((unsigned)v * (unsigned)v) / 72u;
             if (g > 255) g = 255;
             const unsigned ox0 = sx * num / den;
@@ -1464,12 +1336,10 @@ static void shim_menu_emit_row(uint8_t *tile360, const uint8_t *up, const uint8_
     }
 }
 
-// Decode `p` row-sequentially and stamp it into the 72x40 keycap tile of
-// viewport column `vc` (page-major 5x72 B), nearest-neighbour scaled by
-// num/den at canvas x0 / tile-local y0. Rows stream through a 3-row LUMA
-// window (for the hole fill's vertical neighbours) borrowed from the
-// compose scratch — idle whenever a menu is shown, since the frame blit is
-// paused then.
+// Decode `p` row by row into the 72x40 tile of viewport column `vc` (page-major
+// 5x72 B), nearest-neighbour scaled num/den at canvas x0 / tile y0. Rows pass
+// through a 3-row luma window in the compose scratch, which is idle while a
+// menu is shown (the frame blit is paused).
 static void shim_menu_stamp(uint8_t *tile360, const patch_t *p, int x0, int y0,
                             unsigned num, unsigned den, uint8_t vc,
                             const uint8_t *luma256, bool dither,
@@ -1507,11 +1377,9 @@ static void shim_menu_stamp(uint8_t *tile360, const patch_t *p, int x0, int y0,
                        w, k, x0, y0, num, den, win0, dither, canvas_row0);
 }
 
-// Render the menu view for keycap (view row 0-3, view col 0-4) into tile360
-// (zeroed here). Column 0 carries the skull on the selected row; columns 1+
-// carry the item at 2x from canvas x=52 (the windows don't overlap, so each
-// key decodes at most one patch). False when no menu is up / not decodable —
-// the caller drops back to the regular attract/map view.
+// Render the menu view for keycap (row 0-3, col 0-4) into tile360 (zeroed
+// here). Column 0 has the skull on the selected row; columns 1+ the item at
+// 2x from canvas x=52. False when no menu is up; the caller uses the normal view.
 bool doom_shim_menu_key_tile(uint8_t vr, uint8_t vc, uint8_t *tile360,
                              const uint8_t *luma256, bool skull_alt) {
     doom_mirror_t *m = doom_mirror_box();
@@ -1528,10 +1396,8 @@ bool doom_shim_menu_key_tile(uint8_t vr, uint8_t vc, uint8_t *tile360,
     memset(tile360, 0, 5u * 72u);
     if (vc == 0) {
         if (idx == item_on) {
-            // Skull at 5:4 (~38 px), 2x-gained dither — bright with the
-            // shading (teeth/jaw/sockets) kept; the round-19 solid look
-            // flattened it and dropped the darker jaw. Fits column 0's
-            // canvas window (0..51) ahead of the items at x=52.
+            // Skull at 5:4 (~38 px), 2x-gained dither; fits column 0's canvas
+            // window (0..51) ahead of the items at x=52.
             const patch_t *p = resolve_vpatch_handle(
                 skull_alt ? VPATCH_NAME(M_SKULL2) : VPATCH_NAME(M_SKULL1));
             if (p && vpatch_width(p) * 5u / 4u <= 49 && vpatch_height(p) * 5u / 4u <= 40) {
@@ -1558,10 +1424,8 @@ bool doom_shim_menu_key_tile(uint8_t vr, uint8_t vc, uint8_t *tile360,
     if (!w || !h || w > SHIM_MENU_PATCH_MAX_W) {
         return true;
     }
-    // Per-item scale: 3:2 preferred ("2x is too thick and a bit smaller
-    // would be good", round 18), stepping down — 5:4, 1:1, finally 3:4 —
-    // so even the widest episode/skill sentences fit the canvas right edge
-    // instead of vanishing (rounds 18+19).
+    // Per-item scale: 3:2 preferred, then 5:4, 1:1, 3:4, so the widest
+    // episode/skill sentences still fit the canvas.
     static const uint8_t scales[][2] = {{3, 2}, {5, 4}, {1, 1}, {3, 4}};
     unsigned num = 0, den = 0;
     for (unsigned i = 0; i < 4; i++) {
@@ -1581,9 +1445,8 @@ bool doom_shim_menu_key_tile(uint8_t vr, uint8_t vc, uint8_t *tile360,
 }
 
 // ---------------------------------------------------------------------------
-// picoflash: savegame sector writes — disabled in v1 (savegames skipped per
-// the study; a real implementation must route through the firmware's flash
-// helpers with the same IRQ/XIP discipline as fw_staging).
+// picoflash: savegame writes disabled. A real implementation must use the
+// firmware's flash helpers with fw_staging's IRQ/XIP discipline.
 // ---------------------------------------------------------------------------
 
 void picoflash_sector_program(uint32_t flash_offs, const uint8_t *data) {

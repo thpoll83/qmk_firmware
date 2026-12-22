@@ -256,7 +256,7 @@ reading before you change either one.
   lockstep.** ⚠️ The old note here said "the host connect gate is exact-match"; it is
   not, and has not been for a while — the host connects to any protocol `>=
   MIN_SUPPORTED_PROTOCOL` and gates each feature separately through
-  `FEATURE_MIN_PROTOCOL` (see `PolyKybdHost/CLAUDE.md`). So forgetting the bump no
+  `FEATURE_MIN_PROTOCOL` (see `polykybd-claude/docs/repos/PolyKybdHost.md`). So forgetting the bump no
   longer rejects the keyboard; it silently leaves the new feature disabled, which is
   quieter and worse.
   **v22** adds cmd `43` (**REBOOT**): reboot both halves, nothing persisted. It
@@ -761,6 +761,108 @@ reading before you change either one.
   - Compatibility: older firmware NACKs an OS value of 8 or more, so the host sends these
     only from v45 and plain Linux before.
 
+  **v46** adds cmd `53`, the language set. The built-in language list is numbered by
+  `lang/lang_sets.json`: append-only sets of 4-character codes, set N being sets 1..N
+  concatenated. Op 0 replies with `LANG_SET_VERSION`, a CRC32 of the built-in codes back
+  to back, `NUM_LANG` (u16) and the user slots' codes. A host whose copy of
+  `lang_sets.json` has that version with that CRC uses its own list, so a connect reads
+  one report instead of the 7 of cmd `27`. Op 1 pages the built-in codes, 14 per report,
+  for a host that does not know the set. Cog refuses to generate `hid_com.c` when
+  `key_lut` and the sets differ.
+  - Compatibility: older firmware NACKs cmd 53, so the host reads cmd `27` below v46.
+    cmd 27 is unchanged. The codes and the count in op 1 do not depend on the one-byte
+    ISO index table, so the list can grow past what cmd 27 can carry.
+
+  **v47** adds language tags to cmd `53` and moves the language keycodes. A tag is 9
+  bytes: language (ISO 639, 2 or 3 letters), script (ISO 15924, 4 letters, empty when
+  unused) and country (ISO 3166 alpha-2), each NUL-padded. It is a subset of BCP 47, so
+  the private 2-letter stand-ins of the 4-character codes (`hwUS`, `kbDZ`) get their real
+  ISO 639-3 code (`haw-US`, `kab-DZ`). `lang_sets.json` lists a tag for each code and
+  pins a `tag_crc32` per set. Op 2 pages the built-in tags, 6 per report. Op 3 is op 0
+  with the tag CRC32 and 9-byte slot tags. A slot tag is its built-in's tag when a
+  built-in has the same code, else `xx-YY` from the slot code. The language keycodes are
+  now `0xA000 + enum lang` (`KCL_ENUS` .. `KCL_END`), past the QK_USER range, so their
+  count no longer ends at `0x7FFF`. This is the upper part of QMK's Unicode Map range
+  (`UM(n)` = `0x8000 + n`): `unicode_map` is limited to `0x2000` entries, so `UM()` keycodes
+  end at `0x9FFF`, and `process_unicodemap_poly` skips `0xA000..0xBFFF`. Boot rewrites a stored keymap and the encoder map
+  once (`KEYMAP_MIG_LANG_A000`), each keycode with one 2-byte EEPROM write, and the
+  stored combos' triggers and results are rewritten too; `0x7E40..0x7EDF` and
+  `0x7FA9..0x7FFF` are free.
+  - Compatibility: older firmware NACKs ops 2 and 3, so the host uses op 0 and op 1
+    below v47. The host names a language keycode in the 0xA000 range from v47 on.
+
+  **v48** gives the user language slots (cmd `51`) a 9-byte tag and fixed language
+  numbers. Slot `s` is language `252 + s`, whatever `NUM_LANG` is, so the built-ins end
+  at 251 at most and the boot renumbering of a stored language (`lang_num`,
+  `ulang_rebase`) is gone; its EEPROM bytes 169..172 stay unused. The slot header is
+  version 2 (56 bytes): the tag replaces the 4-character code and the ISO indexes. Begin
+  takes the tag at `[5..13]`; info reports it at `[10..18]`, then the overridden
+  built-in, the legend CRC32, the language number and the largest chunk. A slot has no
+  4-character code of its own: on cmd `7`, `9` and `27` an override has its built-in's
+  code and a new language the fixed code of its slot, `qaZZ`, `qbZZ`, `qcZZ` (appended
+  to `lang/iso_lang_country.py`: `qa`, `qb`, `qc` and `ZZ`). cmd `53` op 0 lists those
+  codes and op 3 the slots' own tags, in the same order.
+  - Compatibility: a slot written by v41..v47 reads as empty. An older host's begin
+    (code and ISO indexes) is refused with `ULANG_ERR_CODE`, so the host sends the tag
+    form only from v48 and offers no slots below it.
+
+  **v49** makes language numbers 16 bits (`poly_lang_t`, `base/lang_num.h`). The
+  built-ins can grow to 8189 (`LANG_MAX_BUILTIN`), and the user slots are 8189, 8190
+  and 8191, the top of the language keycode range (`KCL_ENUS + n`, `0xA000..0xBFFF`).
+  cmd `27` starts with a 2-byte count, little-endian, instead of one byte. cmd `51`
+  info appends the overridden built-in at `[26..27]` (`0xFFFF` none) and the slot's
+  language number at `[28..29]`, both little-endian; `[19]` and `[24]` keep the byte
+  form (`252 + slot`, `0xFF` none). The slot header is version 3: the old reserved byte
+  is the high byte of the overridden built-in. The EEPROM keeps the active language's
+  byte form in `lang` and the 16-bit number in bytes 169 and 171, valid when byte 170
+  is `0xE7` and the byte form matches `lang`. The language recents stay one byte each
+  and skip a built-in at 252 or above.
+  - Compatibility: version 2 slots and the EEPROM of v48 still read; a stored 252..254
+    becomes 8189..8191. A host before v49 reads cmd `27`'s low count byte as the count
+    and the high byte as the first pair, so the host reads the 2-byte count from v49 on.
+
+  **v50** adds cmd `54`, the regional flag mask (`keys_com/regional_flags.c`,
+  [`docs/lang/regional-flags.md`](../lang/regional-flags.md)). `data[2]` is 0 to read
+  and 1 to set; a set carries the 64-bit mask in `data[3..10]`, little-endian, and every
+  ACK has the mask in use there. Bit n shows the regional flag with bit n in
+  `lang/regional_flags.yaml` on its languages' keys. Another op is NACKed. The master
+  stores the mask in EEPROM bytes 173..180, valid when byte 182 is `0xE9` (`tail5_fmt`),
+  and forwards the report to the slave on the keymap transaction; it sends it again
+  after a failure and every 30 s, so a restarted slave catches up. The regional glyphs
+  are in flags bundle 9; with an older bundle every key shows its whole national flag
+  (no regional flags, no badges).
+  - Compatibility: the mask is 0 on an upgraded board, which shows national flags until
+    a v50 host sets it. fr-NC and zg-MA show the flags of France and Morocco while their
+    bit is clear (before, the Kanak and Amazigh flags), and zh-TW shows the badge ㄅ.
+
+  **v51** has 16 user languages instead of 3 ([`docs/features/user-languages.md`](../features/user-languages.md)).
+  User language i is language number 8176 + i, so the built-in languages end at 8175.
+  cmd `51` info `[5]` is 16 and `[28..29]` is 8176 + i; `[24]` (byte form) is 252..254
+  for 8189..8191 and `0xFF` for the others. cmd `53` op 4 lists every user language:
+  request `[3..4]` first index; reply `[3]` first index, `[4]` count (16), `[5]` n,
+  then n entries of 14 bytes (flags: bit 0 filled, bit 1 override; the 4-character
+  code; the 9-byte tag), four per report. Op 0 and op 3 and cmd `27` list user languages
+  0..2 only: the frozen table has codes for "qa".."qc" only. The codes are "qaZZ".."qpZZ" on cmd `7` and `9`. The sectors take 64 KB at the
+  top of staging, so `FW_UP_MAX_SIZE` is 0x1E3000 (was 0x1F0000). The language recents
+  hold 16-bit numbers: the high bytes are in EEPROM bytes 185..196, valid when byte 184
+  is `0xEB` (`tail6_fmt`) and byte 183 is the CRC-8 of the low and high bytes
+  (`mru_lang_check`). A save writes `0xEC` (in progress) alone, the CRC, both arrays,
+  then `0xEB` alone; with `0xEC`, or `0xEB` and a wrong CRC, the language recents start
+  empty. A power loss inside the first marker write can leave `0x00`, which reads as
+  the byte form before v51. The split recents message is 12 bytes longer.
+  `poly_sync_t` has `user_lang_mask` after `lang` (the user languages the language
+  layer lists), the old `lang_reserved` byte is `user_lang_page`, and `ai_pad` shrinks
+  to 1 byte. split72's language layer has user
+  language keys `LUSER(3..5)` in the right outer column; with more than six listed,
+  `LUSER(5)` pages. On split42, `LUSER(1)` pages with more than two.
+  - Compatibility: the three user languages of v49 and v50 (8189..8191) are indices
+    13..15, so stored keymaps, the stored active language and the sectors stay valid.
+    Their header keeps the old index 0..2 (also when v51 writes it), so a downgrade
+    still reads them. A host before v51 lists
+    only indices 0..2, so it does not see them: publish the host first. An image larger than 1,932 KB
+    is refused (today's is about 750 KB). After a downgrade, user languages 0..12 are
+    lost and the recents read the low bytes as old byte forms.
+
 ## HID protocol (host → firmware)
 - 64-byte raw HID reports; byte 0 = Report ID, byte 1 = Command ID, byte 2+ = payload
 - All responses are prefixed `"P\xNN."` (ACK) or `"P\xNN!"` (NACK)
@@ -794,6 +896,8 @@ reading before you change either one.
   | 34 | `47` op 2 GUIDE | the ripple follows a path of layer keys to a target layer |
   | 37 | `50` HW_ID | flash unique IDs of both halves; always ACKs, flag bits say which are valid |
   | 38 | `20` SET_UNICODE_MODE | value `6` MacCompose: macOS mode with F20 held instead of Option; RAM only |
+  | 46 | `53` LANG_SET | language set version + CRC32 (op 0), built-in codes 14 per report (op 1); cmd `27` stays for older hosts |
+  | 47 | `53` ops 2, 3 | 9-byte language tags, 6 per report (op 2), tag CRC32 + slot tags (op 3); language keycodes at `0xA000` |
 
   ⚠️ **v13's CLOSED range is the deliberate OPPOSITE of v10's open one, one command
   over.** An unknown SCRIPT falls through to the normal legend, so accepting it costs

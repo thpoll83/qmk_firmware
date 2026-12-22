@@ -78,7 +78,39 @@ layout the host selects (`polyhost/input/xkb_variants.py`).
 | km-KH lo-LA my-MM bo-CN dz-BT dv-MV | Linux | xkb `kh` `la` `mm` `cn(tib)` `bt` `mv` differ from the Windows layouts on 41, 21, 6, 48, 2 and 7 keys; the generator writes those keys with all four legends |
 | bo-CN | Linux | M is the subjoin key (no character); its legend is the halanta on the dotted circle, ྅ on AltGr |
 | gd-GB | Linux | xkb `gb(gla)`: à è ì ò ù on AltGr (Windows: á é í ó ú), nothing on AltGr+Y, the UK grave key |
+| ar-SA and the 17 other ar-* | Linux | xkb `ara`: the Arabic-Indic digits on AltGr+1..0 and چ گ ژ ڤ پ ٱ on AltGr+[ ; . T F H. The column follows Windows Arabic (101), which has no AltGr characters |
+| uk-UA | Linux | xkb `ua`: ' and ʼ on the key left of 1 (Windows: ё Ё); the Shift legend is ’, as no font has U+02BC |
 | se-SE se-FI | Linux | xkb `se(smi)`, `fi(smi)`: ± on AltGr+-, \| § on the key left of 1, no AltGr legend on å and ŋ |
+| pl-PL | Linux | xkb `pl`: € on AltGr+5 (Windows Polish (Programmers): AltGr+U, where xkb types ↓) |
+| pl-PL | macOS | Apple Polish Pro: € on Option+3; Option+U is a dead ¨ |
+| pz-PL | Linux | xkb `pl(qwertz)`: € on AltGr+E and \| on AltGr+W (Windows Polish (214): € on AltGr+U, ¦ on AltGr+W); Shift+4 types $, not ¤ |
+| sk-SK | Linux | xkb `sk`: \\ \| on the ISO key left of Y (Windows Slovak: & *) |
+| sk-SK | Windows | Caps Lock leaves the number row lower case (ľ š č ť ž ý á í é); xkb `sk` and macOS Slovak type the capitals, which the table shows |
+| pt-BR | Linux | xkb `br`: © on AltGr+C (Windows Portuguese (Brazil ABNT): ₢, the table) |
+
+### AltGr hints that only Linux types (2026-12)
+
+Many `key_lut` columns show the AltGr legends of their xkb layout. Where the culture's
+default Windows layout does not type a hint on AltGr (nor on Shift+AltGr), the
+`windows` block clears it, or shows what Windows types on AltGr there. The `macos`
+block clears a hint only where macOS types nothing new on Option; where it types
+another character the hint stays, as for every other macOS Option key (see the audit
+below). Each block's comment names the xkb and Windows layouts. 205 keys in 54 layouts:
+
+- Cleared on Windows: ba-RU (digits), be-BY, da-DK, en-CA, en-NG, en-PH, en-ZA, the
+  Spanish layouts of Latin America and gn-PY (Windows Latin American), fo-FO, fr-BE,
+  fr-CA, the French layouts on the key left of Z, kk-KZ, kl-GL, lt-LT, mi-NZ (Windows
+  Maori types macrons with a dead key), mn-MN, mt-MT (Maltese 47-key), nb-NO, nl-BE,
+  nl-NL, nn-NO, se-NO, sl-SI, sq-AL, uk-UA (Ukrainian (Enhanced)).
+- Another character on Windows: lv-LV (Latvian (Standard): « » ’ on 2 3 6; the brackets
+  are on the keys right of P), ps-AF (ى إ ~), de-CH, fr-CH, lb-LU and en-GB (¦, not |).
+- Also cleared on macOS: lt-LT Q, lv-LV 1 5, mn-MN G H K.
+- sv-SE and fi-FI had @ on AltGr+Q, which no OS types (xkb ω or q, macOS •). The cell
+  is removed from `key_lut`.
+
+Not covered: en-IE, bm-ML, bn-BD and ka-GE, where CLDR has no file for the default
+Windows layout or the default is unclear. Which form a dead-key glyph takes
+(`~` not `˜`, `°` not `˚`) is the rule in [`dead-keys.md`](dead-keys.md).
 
 ## Audit of the other languages (2026-12)
 
@@ -95,8 +127,7 @@ entries are added:
   be-BY and ru-RU (Apple Russian; RussianWin matches), ar-* (Apple Arabic, 27–48 keys),
   fa-IR, hy-AM, ta-IN, bn-IN, ur-PK, am-ET, vi-VN.
 - macOS has no layout: tt-RU, ba-RU (the host falls back to Russian), wo-SN (French).
-- Linux differs: pl-PL (xkb `pl` is the programmers' layout; the column is Polish 214,
-  which only CLDR's Windows file has), ro-RO (xkb `ro` standard), uk-UA (ґ on `\`),
+- Linux differs: ro-RO (xkb `ro` standard), uk-UA (ґ on `\`),
   hr-HR (ž on `\`), sr-RS (ж on Z), lt-LT („ “ on 9 0).
 - macOS Option: the AltGr hints come from Windows and xkb. On macOS the Option layer
   types typographic symbols on almost every Latin layout (CLDR check, 2026-06: de 8 of 11 hint
@@ -105,11 +136,38 @@ entries are added:
 These are `key_lut` errors on every OS. They are not OS cases:
 
 - it-IT: the 5 key shows 4.
-- cs-CZ: the 2 key shows ĕ (U+0115); every OS types ě (U+011B).
 - da-DK and nn-NO: the base legends of ø and æ are capitals. (The swapped ø and æ of
   da-DK were fixed in firmware 1.19.0.)
 - de-DE, sv-SE, fi-FI (the key right of 0 or ß) and nl-NL (the key right of ;): base
   ` and Shift ´ are swapped.
 - hu-HU: the Shift legends of the number row are the US ones.
-- hr-HR, sk-SK, et-EE, sr-RS: the base cells of , . / are empty, so the keys show the US
+- hr-HR, et-EE, sr-RS: the base cells of , . / are empty, so the keys show the US
   legends instead of `, ;` `. :` `- _`.
+
+## Checking the tables
+
+`lang/scripts/check_legends_os.py` compares every table's base and Shift legends with
+what Windows (CLDR release-42) and xkb (the layout the host picks) type, after applying
+this file's overrides. Run it after a table change:
+
+```bash
+git clone --depth 1 --branch release-42 --filter=blob:none --sparse \
+    https://github.com/unicode-org/cldr.git /tmp/cldr42
+git -C /tmp/cldr42 sparse-checkout set keyboards/windows
+python3 lang/scripts/check_legends_os.py --cldr /tmp/cldr42/keyboards --host ../../../PolyKybdHost
+```
+
+- `lang/legend_os_accept.yaml` lists today's known differences (1,978 cells in 129
+  languages on 2026-12-22), each as what the OS types and what the keyboard draws: a
+  listed cell that changes to another wrong legend is reported too. Some are intended
+  (the OS cases above); many are legends still to fix (fixed so far: #560
+  Latin-American Spanish, #561 sk-SK, #562 French). Fix the table or this file, run the
+  script, and delete the entries it reports as no longer different.
+- ⚠️ "The reference is another layout" means the host or CLDR picks a layout in another
+  script or arrangement for that language (for example xkb `my`, Jawi, for ms-MY; xkb
+  `pk`, Urdu, for en-PK; CLDR `pl` Polish (214) for pl-PL, which follows Polish
+  (Programmers)). Those pairs are not compared. Check whether the host's pick is right.
+- The Windows file is chosen by locale, with the aliases in the script: the
+  Latin-American Spanish copies use `es-419`, pt-AO and pt-MZ use `pt-PT`.
+- Not in CI: it needs libxkbcommon, a PolyKybdHost checkout and the CLDR release-42 files.
+

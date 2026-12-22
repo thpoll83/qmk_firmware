@@ -2,9 +2,8 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 //
 // The Intl latin-variation picker: which variation a target key shows and emits on
-// the _ADDLANG1 layer, the picker row's slots and pages, and the remap mode that
-// points a key at another letter's variations. Split out of poly_keymap.c, which
-// calls it from the key handling, the renderer, the tutorial and post-init.
+// _ADDLANG1, the picker row's slots and pages, and the remap mode that points a key at
+// another letter's variations.
 #pragma once
 
 #include <stdbool.h>

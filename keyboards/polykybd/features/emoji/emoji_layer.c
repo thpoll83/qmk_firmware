@@ -22,7 +22,7 @@
 static uint8_t s_category = 0;
 static uint8_t s_page     = 0;
 
-// Hardwired tab icons from PR description; 0 = fall back to first codepoint of category.
+// Hardwired tab icons; 0 = fall back to the category's first codepoint.
 static const uint32_t emj_tab_icons[] = {
     0x1F973,  // cat  0: 🥳 Smileys & Faces
     0x1F64F,  // cat  1: 🙏 Gestures, Body & Love
@@ -58,12 +58,9 @@ static uint32_t codepoint_for_slot(uint8_t slot) {
 }
 
 // ── Display buffer ───────────────────────────────────────────────────────────
-// Single static buffer — safe because to_static_text() is called single-threadedly
-// in QMK's matrix scan loop. The caller uses the pointer before the next call.
-//
-// The display string now carries real 32-bit Unicode codepoints: every glyph font
-// (SMP included) is keyed on its real codepoint, so the emoji codepoint goes into
-// the string verbatim — no Private-Use-Area shift.
+// Single static buffer: to_static_text() runs only in the matrix scan loop, and the
+// caller uses the pointer before the next call. The string holds real 32-bit
+// codepoints (every font, SMP included, is keyed on its real codepoint).
 
 static uint32_t s_disp_buf[24];  // space x 2 + vertical nudges + up to 6 glyph codepoints + NUL
 
@@ -87,13 +84,11 @@ static int16_t slot_lift(uint32_t cp) {
     return 0;
 }
 
-// Drawn in place of a glyph no loaded font covers: a pack glyph (every emoji, the
-// Symbols tab's math and arrows) on a board with no font pack flashed. The draw's
-// own fallback is a lone '!', which reads as a fault, and a blank key looks like an
-// empty slot. Half-scale base font, which is always resident. Placed from the
-// rendered ink: rows 5..34, "Glyph" x 17..54, "missing!" x 9..63 of the 72x40 panel.
-// The nudges are separate literals because \x06 followed by a hex digit would be
-// read as one escape.
+// Drawn instead of a glyph no loaded font covers (a pack glyph on a board without a
+// font pack). The draw's own fallback '!' looks like a fault, and a blank key like an
+// empty slot. Half-scale base font (always resident), placed from the rendered ink:
+// rows 5..34, "Glyph" x 17..54, "missing!" x 9..63 of the 72x40 panel. The nudges
+// are separate literals because \x06 followed by a hex digit would be one escape.
 static const uint32_t s_missing_glyph[] =
     HINT_SMALL UP_2PX UP_4PX U"\x06\x06\x06\x06\x06\x06\x06\x06" U"Glyph"
     U"\r\v" U"\x06\x06\x06\x06" U"missing!";
@@ -110,17 +105,15 @@ static int16_t box_overshoot(int16_t top, int16_t bottom) {
     return (int16_t)((top < 0 ? -top : 0) + (bottom > SCREEN_HEIGHT - 1 ? bottom - (SCREEN_HEIGHT - 1) : 0));
 }
 
-// The legend for an emoji slot or a recent: the glyph moved up or down so it stays
-// on the 40-row panel. The draw puts the baseline at row 23, which suits a
-// full-height emoji but puts a superscript (⁴) above the top edge and pushes a tall
-// operator (∑) past the bottom one. A clamp and not a centre, so ⁴ still sits high
-// and ₄ low, and „ low and “ high.
+// The legend for an emoji slot or a recent: the glyph moved up or down to stay on the
+// 40-row panel. The draw puts the baseline at row 23, which puts a superscript (⁴)
+// above the top and a tall operator (∑) past the bottom. A clamp, not a centre, so
+// ⁴ still sits high and ₄ low.
 //
-// ⚠️ The clamp measures the glyph's BOX (kdisp_gfx_text_bbox), not its ink, and a
-// dithered emoji often has empty rows at its edges: 👍's box ends on row 40 while
-// its ink ends on 39. It moves in whole 2 px steps (\x05 down, \f up), so pushing
-// that box up 2 rows cut 👍's top ink row. Hence two rules, checked over all 1,768
-// picker glyphs against the unmoved draw (none loses ink, 23 lose less):
+// ⚠️ The clamp measures the glyph's BOX (kdisp_gfx_text_bbox), not its ink, and moves
+// in whole 2 px steps (\x05 down, \f up); a dithered emoji's box can have empty edge
+// rows (👍), so a naive clamp cut ink. Two rules, checked over all 1,768 picker glyphs
+// (none loses ink):
 // - a box taller than the panel (√ ∛ ∫, many emoji) keeps the default baseline;
 // - of the two 2 px positions around the exact clamp, take the one with fewer box
 //   rows off the panel, and do not move at all unless that is fewer than unmoved.
@@ -145,14 +138,11 @@ static const uint32_t *make_slot_str(uint32_t cp) {
     glyph[g]   = 0;
     int8_t xmin, xmax, ymin, ymax;
     kdisp_gfx_text_bbox(g_all_fonts, g_all_font_count, glyph, &xmin, &xmax, &ymin, &ymax);
-    // Latin-1 (¹ ½ £ ®) is drawn from _SupAndExtA_, whose line height is 44. Greek
-    // and U+2000-218F (punctuation, super/subscripts, currency, letterlike,
-    // fractions: ⁴ ⅓ € ™) come from _Greek_ and _CurrencySigns_ at 37. The draw
-    // shifts each glyph by its font's line height, so the second set came out 7
-    // rows higher, and ¹ sat below ⁴ and £ below €. Moving the 37 set down 8 rows
-    // (whole 2 px steps) puts the tab on one line, within 1 row. Done here and not
-    // in the fonts: a line height of 44 there would also move the € ₽ — … and Greek
-    // legends that the language layouts have tuned. slot_lift() lists the set.
+    // Latin-1 (¹ ½ £ ®) comes from _SupAndExtA_ (line height 44); Greek and
+    // U+2000-218F (⁴ ⅓ € ™) from _Greek_ and _CurrencySigns_ (37), so they drew 7 rows
+    // higher. Moving the 37 set down 8 rows puts the tab on one line, within 1 row.
+    // Not done in the fonts: that would move legends the language layouts have tuned.
+    // slot_lift() lists the set.
     const int16_t top    = 23 + ymin;           // box rows at the default baseline
     const int16_t bottom = 23 + ymax;
     int16_t       move   = lift;                // rows to move down, always even
@@ -199,21 +189,16 @@ static const uint32_t *make_slot_str(uint32_t cp) {
 }
 
 // ── MRU packing ───────────────────────────────────────────────────────────────
-// The MRU stores a 16-bit code: 4 bits category | 10 bits glyph offset
-// (MRU_EMOJI_BITS = 14), instead of the full 32-bit codepoint. Decode resolves
-// it back through the static
-// category table (always valid within a firmware build; EEPROM is reset on
-// update). MRU_EMOJI_EMPTY (0xFFFF) decodes to 0 (blank slot).
+// The MRU stores a 14-bit code (MRU_EMOJI_BITS): 4 bits category | 10 bits glyph
+// offset, decoded through the static category table (valid within a firmware build;
+// EEPROM is reset on update). MRU_EMOJI_EMPTY decodes to 0 (blank slot).
 
 static uint16_t emj_pack(uint8_t cat, uint16_t off) {
     return (uint16_t)(((uint16_t)cat << 10) | (off & 0x03FF));
 }
 
-// emj_pack encodes the category in bits [13:10] (4 bits) and the offset in
-// [9:0]. MRU_EMOJI_EMPTY (0x3FFF) is reserved as the "no recent" sentinel — it
-// equals (category 15 | offset 0x3FF). With at most 15 categories (indices
-// 0..14) the largest real code is 0x3BFF, so no real code can collide with the
-// sentinel. Adding a 16th category would break that, so fail the build instead.
+// MRU_EMOJI_EMPTY (0x3FFF) = category 15 | offset 0x3FF. With at most 15 categories
+// (0..14) the largest real code is 0x3BFF, so a 16th category fails the build.
 _Static_assert(EMJ_NUM_CATEGORIES <= 15,
                "emoji category 15 would encode as MRU_EMOJI_EMPTY (0x3FFF) — the reserved empty sentinel");
 
@@ -226,9 +211,8 @@ static uint32_t emj_decode(uint16_t code) {
     return EMJ_CATEGORIES[cat].codepoints[off];
 }
 
-// Built-in default recents loaded by the "Preset" key — common, widely-supported
-// emoji. Resolved to packed codes by scanning the category table (so the preset
-// stays a plain codepoint list, independent of table offsets).
+// Built-in default recents for the "Preset" key, resolved to packed codes by scanning
+// the category table (so the preset stays a plain codepoint list).
 static const uint32_t emj_preset_cps[MRU_CAP] = {
     0x1F600, 0x1F602, 0x1F60D, 0x1F44D, 0x2764,  0x1F389,
     0x1F64F, 0x1F525, 0x2705,  0x1F622, 0x1F914, 0x1F44B,
@@ -291,7 +275,7 @@ static void search_changed(void) {
 }
 
 // The letter the base layout's key at `pos` types in the active language, or 0.
-static uint32_t base_letter(uint8_t base, uint8_t lang, keypos_t pos) {
+static uint32_t base_letter(uint8_t base, poly_lang_t lang, keypos_t pos) {
     uint16_t        bkc = poly_mt_tap(keymap_key_to_keycode(base, pos));
     const uint32_t *t   = translate_keycode(lang, bkc, false, false);
     if (!t) return 0;
@@ -323,7 +307,7 @@ static void build_slot_letters(void) {
     s_letters_dirty = false;
     memset(s_slot_letter, 0, sizeof(s_slot_letter));
     const uint8_t base = (uint8_t)get_local_layer()->def_layer;
-    const uint8_t lang = get_local_state()->lang;
+    const poly_lang_t lang = get_local_state()->lang;
 
     // Pass 1: letters on their own key. A letter whose key has a search function
     // (a page key, a result, a recent) is collected as lost.
@@ -760,12 +744,10 @@ void emj_apply_sync(uint8_t category, uint8_t page) {
 uint8_t emj_active_category(void) { return s_category; }
 uint8_t emj_active_page(void)     { return s_page; }
 
-// The mode key's on/off toggle: the switch icon turned upright, without its words.
-// A 15x34 pill (2 px ring, radius 6) at panel x 56..70, y 3..36, with a round
-// 9x9 knob up (search mode on) or down (off). The emoji is drawn one space-width
-// left (one leading space, not two): its ink ends at x 51 and its 3 px courtyard
-// at x 54, so neither touches the pill. Measured with the keycap-layout-preview
-// model for 🔍 and 🥳: 0 px collision, 0 px erased, nothing off the panel.
+// The mode key's on/off toggle: a 15x34 pill (2 px ring, radius 6) at panel x 56..70,
+// y 3..36, with a 9x9 knob up (search on) or down (off). The emoji gets one leading
+// space, not two, so its ink (to x 51) and 3 px courtyard (to x 54) do not touch the
+// pill. Checked with the keycap-layout-preview model for 🔍 and 🥳.
 #define EMJ_TOGGLE_X 56
 #define EMJ_TOGGLE_Y 3
 #define EMJ_TOGGLE_W 15

@@ -29,7 +29,7 @@ a replug, and the only evidence was "it stopped". Now every one of those is
 phase=3:0x0015 up=123456ms n=1 reason=0x22 fw=0.18.0`, one line, in the boot
 banner and its re-emits), over HID (**cmd 39**, protocol **v16**), and for the
 slave over the split link (the master pulls it and prints `side=slave`). The host
-turns the console line into a dialog (`PolyKybdHost/CLAUDE.md`), the rig fails the
+turns the console line into a dialog (`polykybd-claude/docs/repos/PolyKybdHost.md`), the rig fails the
 run on it (`test_no_crash_record`). What is worth knowing:
 
 - **The record lives in a NOLOAD RAM block** (`s_ram`, section `.ram0.crash_record`
@@ -39,7 +39,7 @@ run on it (`test_no_crash_record`). What is worth knowing:
   one 4 KB sector at `FW_CRASH_LOG_OFFSET` (`FW_APPLY_LOG_OFFSET - 4096`), page-
   appended, erased only when full or on cmd 39 sub-op 2. `FW_UP_MAX_SIZE` shrank
   by that sector (`0x1F7000 → 0x1F6000`; the host mirror in `hid_fw_up.py` moved
-  with it).
+  with it). It is 0x1E3000 since v51 (16 user language sectors).
   - ⚠️ **The archive is written INSIDE `crash_record_init()`, at the top of
     `keyboard_pre_init_user()`, WITHOUT the `fw_staging` core1 lockout — and
     both halves of that sentence are load-bearing.** It went through three

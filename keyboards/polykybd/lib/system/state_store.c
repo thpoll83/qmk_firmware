@@ -1,79 +1,84 @@
 // Copyright 2025 thpoll83
 // SPDX-License-Identifier: GPL-2.0-or-later
 //
-// The PERSISTENCE half of the state module: every function that knows the
-// poly_eeconf_t EEPROM layout and calls eeconfig_* lives here, split out of
-// state.c so the flash I/O and the RAM-state policy stop sharing one file.
-// The policy half (state.c) owns the values and the dirty flags and reads
-// nothing back from this file; this file reads the values to persist through
-// state.h's public getters, so the two halves meet only at that seam.
-//
-// Behaviour-identical to the pre-split state.c: same write contents, same
-// order, same offsets. The declarations stay in state.h, so consumers are
-// unchanged.
+// Persistence half of the state module: every function that knows the poly_eeconf_t
+// layout and calls eeconfig_*. It reads the values through state.h's getters; state.c
+// owns the values and dirty flags.
 
 #include "state.h"
 
 #include <stddef.h>
 #include "eeconfig.h"
+#include "keys_com/mru.h"           // mru_lang_pack()
 
-// Writes only lang+brightness+idle_style+unused (4 bytes) to EEPROM.
+// Writes the settings block (lang, brightness, idle_style, auto_brightness) and the
+// settings tail bytes.
 void save_user_settings(void) {
-    const poly_eeconf_t ee = { .lang = poly_persisted_lang(), .brightness = (uint8_t)(~get_user_brightness()),
+    const poly_lang_t lang = poly_persisted_lang();
+    const poly_eeconf_t ee = { .lang = lang_to_byte(lang), .brightness = (uint8_t)(~get_user_brightness()),
                                .idle_style = get_idle_style(), .auto_brightness = pack_auto_brightness() };
     eeconfig_update_user_datablock(&ee, 0, offsetof(poly_eeconf_t, latin_ex));
-    // Stamp the idle-style format marker AFTER the block it describes, same rule as
-    // the latin sentinels below: an interrupted write must never leave the byte
-    // claiming a choice that was not stored. From here on load_user_eeconf() takes
-    // idle_style verbatim, so a future default change cannot overwrite a real one.
+    // The 16-bit language (v49) in the spare tail bytes. The marker is cleared before
+    // either byte changes and set after both: an interrupted write leaves no marker, so
+    // the byte form above is read instead of a mix of two languages.
+    const uint8_t lo = (uint8_t)(lang & 0xFFu), hi = (uint8_t)(lang >> 8), lang_marker = TAIL4_FMT_LANG16;
+    uint8_t cur_lo = 0, cur_hi = 0;
+    eeconfig_read_user_datablock(&cur_lo, offsetof(poly_eeconf_t, lang16_lo), sizeof(cur_lo));
+    eeconfig_read_user_datablock(&cur_hi, offsetof(poly_eeconf_t, lang16_hi), sizeof(cur_hi));
+    if (cur_lo != lo || cur_hi != hi) {
+        const uint8_t no_marker = 0;
+        eeconfig_update_user_datablock(&no_marker, offsetof(poly_eeconf_t, tail4_fmt), sizeof(no_marker));
+    }
+    eeconfig_update_user_datablock(&lo, offsetof(poly_eeconf_t, lang16_lo), sizeof(lo));
+    eeconfig_update_user_datablock(&hi, offsetof(poly_eeconf_t, lang16_hi), sizeof(hi));
+    eeconfig_update_user_datablock(&lang_marker, offsetof(poly_eeconf_t, tail4_fmt), sizeof(lang_marker));
+    // Marker after the block it describes: an interrupted write must not claim a
+    // choice that was not stored.
     const uint8_t idle_marker = IDLE_STYLE_FMT_OK;
     eeconfig_update_user_datablock(&idle_marker, offsetof(poly_eeconf_t, idle_style_fmt),
                                    sizeof(idle_marker));
-    // The idle TIMEOUT is a tail byte, so it needs its own write — the block above
-    // stops at latin_ex. It carries no separate marker: the stored form is the enum
-    // biased by one, so the byte is its own "was this ever written" evidence (see
-    // poly_eeconf_t.idle_timeout in state.h).
+    // Tail byte, biased by one so 0 means "never written" (state.h).
     const uint8_t idle_timeout_stored = idle_timeout_pack(get_idle_timeout());
     eeconfig_update_user_datablock(&idle_timeout_stored, offsetof(poly_eeconf_t, idle_timeout),
                                    sizeof(idle_timeout_stored));
-    // The tap-hold terms (cmd 44) are adjacent tail bytes, biased like the idle
-    // timeout (base/tap_terms.h). eeconfig_update_* skips bytes that did not change.
+    // Tap-hold terms (cmd 44): adjacent tail bytes, biased (base/tap_terms.h).
     const uint8_t tap_terms_stored[2] = { tap_term_pack(get_poly_tapping_term()),
                                           tap_term_pack(get_poly_flow_tap_term()) };
     _Static_assert(offsetof(poly_eeconf_t, flow_tap_term) == offsetof(poly_eeconf_t, tapping_term) + 1,
                    "tapping_term and flow_tap_term must be adjacent");
     eeconfig_update_user_datablock(tap_terms_stored, offsetof(poly_eeconf_t, tapping_term),
                                    sizeof(tap_terms_stored));
-    // Auto Shift (cmd 44 v30) is one tail byte; tail2_fmt was stamped at load.
+    // Auto Shift (cmd 44): tail2_fmt was stamped at load.
     const uint8_t auto_shift_stored = auto_shift_pack(get_poly_auto_shift(), get_poly_auto_shift_ms());
     eeconfig_update_user_datablock(&auto_shift_stored, offsetof(poly_eeconf_t, auto_shift),
                                    sizeof(auto_shift_stored));
-    // The display turn-off (cmd 40 v44) is one tail byte; tail3_fmt was stamped at load.
+    // Display turn-off (cmd 40): tail3_fmt was stamped at load.
     const uint8_t turn_off_stored = turn_off_pack(get_turn_off());
     eeconfig_update_user_datablock(&turn_off_stored, offsetof(poly_eeconf_t, turn_off),
                                    sizeof(turn_off_stored));
+    // Regional flags (cmd 54): tail5_fmt was stamped at load.
+    const uint64_t mask = get_regional_mask();
+    uint8_t mask_stored[8];
+    for (uint8_t i = 0; i < sizeof(mask_stored); i++) {
+        mask_stored[i] = (uint8_t)(mask >> (8u * i));
+    }
+    eeconfig_update_user_datablock(mask_stored, offsetof(poly_eeconf_t, regional_mask),
+                                   sizeof(mask_stored));
 }
 
-// Writes only the packed latin variation picks to EEPROM.
-// ⚠️ These go to latin_ex_wide, NOT the legacy latin_ex: the pick table is 6-bit
-// fields, so writing it at the old 26-byte offset would run straight into
-// mru_emoji. The sentinel is stamped in the same breath, so a half-written
-// migration cannot leave the wide block claiming to be converted.
-//
-// ⚠️ The RAM table is one flat array over all LATIN_TARGETS, but EEPROM keeps the
-// letters and the punctuation in SEPARATE blocks — the letter block must keep the
-// size and offset it shipped with, or the format byte behind it moves and can no
-// longer be found (see state.h). So each write is explicitly bounded rather than
-// sizeof(->ex): the letters go to the original block, the rest to the tail.
+// Writes the packed latin picks and assignments.
+// ⚠️ To latin_ex_wide, not the legacy latin_ex: at the old 26-byte offset the 6-bit
+// table would overrun mru_emoji.
+// ⚠️ EEPROM keeps letters and punctuation in separate blocks; the letter block must
+// keep its shipped size and offset (state.h). So each write is explicitly bounded.
 void save_user_latin(void) {
     const latin_sync_t* latin = get_global_latin_table();
     eeconfig_update_user_datablock(latin->ex, offsetof(poly_eeconf_t, latin_ex_wide),
                                    LATIN_PICK_BASE_BYTES);
     eeconfig_update_user_datablock(latin->assign, offsetof(poly_eeconf_t, latin_assign),
                                    LATIN_ASSIGN_BASE_BYTES);
-    // Picks split on a byte boundary (39 = 52 fields x 6 bits), so the tail is a
-    // plain slice of the same array. Assignments do NOT (26 x 6 = 156 bits), so the
-    // punctuation ones are re-packed into their own array indexed from zero.
+    // Picks split on a byte boundary (52 x 6 bits = 39 bytes), so the tail is a slice.
+    // Assignments do not (26 x 6 = 156 bits), so they are re-packed from index 0.
     eeconfig_update_user_datablock(latin->ex + LATIN_PICK_BASE_BYTES,
                                    offsetof(poly_eeconf_t, latin_ex_ext),
                                    LATIN_PICK_EXT_BYTES);
@@ -85,8 +90,7 @@ void save_user_latin(void) {
     }
     eeconfig_update_user_datablock(assign_ext, offsetof(poly_eeconf_t, latin_assign_ext),
                                    sizeof(assign_ext));
-    // Stamp the format versions LAST, so an interrupted write can never leave a
-    // block claiming a layout it does not have.
+    // Format markers last, so an interrupted write cannot claim a layout.
     const uint8_t marker = LATIN_PICK_ASSIGN_OK;
     eeconfig_update_user_datablock(&marker, offsetof(poly_eeconf_t, latin_pick_migrated),
                                    sizeof(marker));
@@ -95,19 +99,16 @@ void save_user_latin(void) {
                                    sizeof(ext_marker));
 }
 
-// Record that the stored dynamic keymap now matches this build's layer enum. Written
-// straight through rather than via the dirty-flag/suspend path: the keymap has already
-// been reset by the time this is called, so losing the stamp to a power cut would cost
-// the user a SECOND reset on the next boot.
+// Records that the stored keymap matches this build's layer enum. Written at once, not
+// on suspend: the keymap is already reset, and a lost stamp would reset it again.
 void stamp_keymap_layers_fmt(void) {
     const uint8_t marker = KEYMAP_STORAGE_CURRENT;
     eeconfig_update_user_datablock(&marker, offsetof(poly_eeconf_t, keymap_layers_fmt),
                                    sizeof(marker));
 }
 
-// Written straight through at boot, like stamp_keymap_layers_fmt(): the bytes it
-// zeroes may hold leftover keymap data (state.h, tail_fmt), so the marker and the
-// zeros go in one write.
+// Written at boot. The zeroed bytes may hold leftover keymap data (state.h,
+// tail_fmt), so marker and zeros go in one write.
 void stamp_tail_fmt(void) {
     const uint8_t tail[4] = {0, 0, 0, TAIL_FMT_OK};
     eeconfig_update_user_datablock(tail, offsetof(poly_eeconf_t, tapping_term), sizeof(tail));
@@ -125,22 +126,25 @@ void stamp_tail3_fmt(void) {
     eeconfig_update_user_datablock(tail, offsetof(poly_eeconf_t, turn_off), sizeof(tail));
 }
 
-// Written straight through at boot, after the keymap migration it records
-// (poly_keymap.c, KEYMAP_MIG_*). The pad byte is zeroed in the same write.
+// Same as stamp_tail_fmt(), for regional_mask (state.h, tail5_fmt).
+void stamp_tail5_fmt(void) {
+    uint8_t tail[10] = {0};
+    tail[9] = TAIL5_FMT_OK;
+    eeconfig_update_user_datablock(tail, offsetof(poly_eeconf_t, regional_mask), sizeof(tail));
+}
+
+// Written at boot after the keymap migration it records (KEYMAP_MIG_*).
 void stamp_keymap_mig(uint8_t marker) {
     const uint8_t tail[2] = {0, marker};
     eeconfig_update_user_datablock(tail, offsetof(poly_eeconf_t, keymap_mig_pad), sizeof(tail));
 }
 
-// Saves both settings and latin table. Use save_user_settings() or save_user_latin() when only one part changed.
 void save_user_eeconf(void) {
     save_user_settings();
     save_user_latin();
 }
 
-// Writes the MRU blob (emoji + lang recents) to EEPROM, but only when it changed
-// since the last load/save. Keeps the write off the hot path so flash wear and
-// the ~50 ms consolidation erase only ever happen on a real suspend.
+// Only when changed: limits flash wear and the ~50 ms consolidation erase.
 void save_user_mru_if_dirty(void) {
     if (!mru_dirty()) {
         return;
@@ -148,21 +152,45 @@ void save_user_mru_if_dirty(void) {
     uint8_t packed[MRU_EMOJI_PACKED];
     mru_emoji_pack(packed);
     eeconfig_update_user_datablock(packed, offsetof(poly_eeconf_t, mru_emoji), MRU_EMOJI_PACKED);
-    uint8_t lang_packed[MRU_CAP];
-    mru_lang_pack(lang_packed);
-    eeconfig_update_user_datablock(lang_packed, offsetof(poly_eeconf_t, mru_lang),
-                                   MRU_CAP * sizeof(uint8_t));
+    uint8_t lang_lo[MRU_CAP];
+    uint8_t lang_hi[MRU_CAP];
+    mru_lang_pack(lang_lo, lang_hi);
+    // The in-progress marker alone, the CRC, both arrays, then the finished marker alone.
+    // A save that stops after the first write leaves TAIL6_FMT_WRITING and the recents
+    // start empty (eeconf_mru_lang()). ⚠️ The EEPROM emulation writes even one byte above
+    // address 64 as several flash words: a power loss inside the FIRST marker write can
+    // leave 0x00, which reads as the byte form before v51 (wrong recents, no lost data).
+    const uint8_t writing = TAIL6_FMT_WRITING;
+    const uint8_t check   = mru_lang_check(lang_lo, lang_hi);
+    const uint8_t done    = TAIL6_FMT_OK;
+    eeconfig_update_user_datablock(&writing, offsetof(poly_eeconf_t, tail6_fmt), 1);
+    eeconfig_update_user_datablock(&check, offsetof(poly_eeconf_t, mru_lang_check), 1);
+    eeconfig_update_user_datablock(lang_lo, offsetof(poly_eeconf_t, mru_lang), MRU_CAP);
+    eeconfig_update_user_datablock(lang_hi, offsetof(poly_eeconf_t, mru_lang_hi), MRU_CAP);
+    eeconfig_update_user_datablock(&done, offsetof(poly_eeconf_t, tail6_fmt), 1);
     mru_clear_dirty();
 }
 
-// Loads the persisted MRU lists from EEPROM into the RAM lists.
 void load_user_mru(void) {
     poly_eeconf_t ee;
     eeconfig_read_user_datablock(&ee, 0, sizeof(ee));
-    mru_load(ee.mru_emoji, ee.mru_lang);
+    const uint8_t *mru_lo, *mru_hi;
+    eeconf_mru_lang(&ee, &mru_lo, &mru_hi);
+    mru_load(ee.mru_emoji, mru_lo, mru_hi);
 }
 
-// Loads user keyboard configuration from EEPROM with brightness validation against maximum.
+// The active language stored in `ee`: the 16-bit number since v49 (TAIL4_FMT_LANG16),
+// else the byte form a board written before v49 has (252..254: the user slots). The
+// 16-bit number counts only while its byte form matches `lang`: a v48 build after a
+// downgrade writes `lang` and leaves the marker and the old 16-bit number behind.
+poly_lang_t eeconf_lang(const poly_eeconf_t* ee) {
+    if (ee->tail4_fmt == TAIL4_FMT_LANG16) {
+        const poly_lang_t wide = (poly_lang_t)(ee->lang16_lo | ((uint16_t)ee->lang16_hi << 8));
+        if (lang_to_byte(wide) == ee->lang) return wide;
+    }
+    return lang_from_byte(ee->lang);
+}
+
 poly_eeconf_t load_user_eeconf(void) {
     poly_eeconf_t ee;
     eeconfig_read_user_datablock(&ee, 0, sizeof(ee));
@@ -170,76 +198,57 @@ poly_eeconf_t load_user_eeconf(void) {
     if(ee.brightness>FULL_BRIGHT) {
         ee.brightness = FULL_BRIGHT;
     }
-    // ⚠️ Gate the idle style on its format byte, NOT on the value. PULSE is 0 and an
-    // unwritten byte reads back as 0 (wear levelling), so on a pre-sentinel EEPROM
-    // "the user chose pulse" and "nobody ever chose" are indistinguishable — see the
-    // idle_style_fmt comment in state.h. Substituting the board default for the whole
-    // pre-sentinel population is therefore the only honest reading, and it is what
-    // moves an existing board onto the new default exactly once.
-    // Two ways to reach the board default, one remedy: the byte predates the
-    // sentinel, or it is out of range.
+    // ⚠️ Gate on the format byte, not the value: PULSE is 0 and so is an unwritten
+    // byte (state.h, idle_style_fmt).
     if(ee.idle_style_fmt != IDLE_STYLE_FMT_OK || ee.idle_style >= IDLE_STYLE_COUNT) {
         ee.idle_style = POLY_DEFAULT_IDLE_STYLE;
     }
     if(ee.glyph_script == 0xFF) {
-        ee.glyph_script = GLYPH_STD;        // erased/uninitialised EEPROM byte -> normal legends
+        ee.glyph_script = GLYPH_STD;        // erased byte
     }
-    // Any other value is kept verbatim (a glyph-script INDEX). An index this
-    // firmware doesn't know renders the normal legend; keeping it means the choice
-    // survives a firmware/font-pack update that later adds that script.
+    // An unknown script index is kept: a later font pack may add that script.
     if(ee.glyph_size >= GLYPH_SIZE_COUNT) {
-        ee.glyph_size = GLYPH_SIZE_S;       // unwritten/garbage EEPROM -> the original face
+        ee.glyph_size = GLYPH_SIZE_S;
     }
-    // Decode the biased idle timeout in place, so every caller sees a plain enum
-    // value and the +1 encoding never escapes this file's boundary. Unset (0, the
-    // wear-levelled read of a byte no build ever wrote) and any out-of-range byte
-    // both resolve to POLY_DEFAULT_IDLE_TIMEOUT, which is the 2 minutes the
-    // compile-time FADE_OUT_TIME always gave — so an existing board is unchanged.
+    // Unset (0) or out of range -> POLY_DEFAULT_IDLE_TIMEOUT (2 min).
     ee.idle_timeout = idle_timeout_unpack(ee.idle_timeout);
     return ee;
 }
 
-// Writes the single os_state byte to EEPROM. Separate from save_user_settings()
-// because os_state sits at the end of poly_eeconf_t (the former alignment byte),
-// not in the contiguous lang/brightness/idle/auto settings block.
+// Tail byte, not in the settings block.
 void save_user_os(void) {
     uint8_t packed = pack_os_state();
     eeconfig_update_user_datablock(&packed, offsetof(poly_eeconf_t, os_state), sizeof(packed));
 }
 
-// Writes the single glyph_script byte to EEPROM. Separate from save_user_settings()
-// because glyph_script sits at the tail of poly_eeconf_t, not in the contiguous
-// lang/brightness/idle/auto settings block.
+// Tail byte, not in the settings block.
 void save_user_glyph_script(void) {
     const uint8_t script = get_glyph_script();
     eeconfig_update_user_datablock(&script, offsetof(poly_eeconf_t, glyph_script),
                                    sizeof(script));
 }
 
-// Writes the single glyph_size byte to EEPROM — same reasoning as
-// save_user_glyph_script(): it is a tail byte, not part of the settings block.
+// Tail byte, not in the settings block.
 void save_user_glyph_size(void) {
     const uint8_t size = get_glyph_size();
     eeconfig_update_user_datablock(&size, offsetof(poly_eeconf_t, glyph_size),
                                    sizeof(size));
 }
 
-// Writes the glyph-script placement tail byte (HID cmd 30 v26).
+// Tail byte (HID cmd 30).
 void save_user_glyph_place(void) {
     const uint8_t place = get_glyph_place();
     eeconfig_update_user_datablock(&place, offsetof(poly_eeconf_t, glyph_place),
                                    sizeof(place));
 }
 
-// Writes the emoji layer search-mode tail byte.
 void save_user_emj_search_mode(void) {
     const uint8_t mode = get_emj_search_mode() ? EMJ_SEARCH_MODE_ON : 0;
     eeconfig_update_user_datablock(&mode, offsetof(poly_eeconf_t, emj_search_mode),
                                    sizeof(mode));
 }
 
-// Writes just the boot-intro marker tail byte (like glyph_script, it sits at the
-// tail of poly_eeconf_t, not in the contiguous settings block).
+// Tail byte, not in the settings block.
 void save_user_boot_flags(void) {
     const uint8_t flags = get_boot_flags();
     eeconfig_update_user_datablock(&flags, offsetof(poly_eeconf_t, boot_flags),

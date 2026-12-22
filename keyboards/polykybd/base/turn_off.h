@@ -8,17 +8,11 @@
 // tests (base/tests/turn_off_tests.cpp), as base/idle_timeout.h is.
 #include <assert.h>
 
-// The display TURN-OFF presets (HID cmd 40, protocol v44): how long after the last
-// key event the keycaps go dark (poly_suspend(), "Turning off"). This replaces the
-// compile-time TURN_OFF_TIME, which was 20 minutes on every board.
-//
-// Header-only and pure, like base/idle_timeout.h, so the presets, the EEPROM
-// encoding, the cmd 40 wire range and the deadline rule are tested on the host
-// (make test:polykybd_turn_off).
-//
-// A CLOSED preset set, for the reason idle_timeout.h gives: an unknown value would be
-// stored and persisted and then resolved to some other duration. Values are
-// append-only: persisted in poly_eeconf_t.turn_off and sent on the wire.
+// The display turn-off presets (HID cmd 40, protocol v44): how long after the last key
+// event the keycaps go dark (poly_suspend(), "Turning off").
+// Header-only and pure (make test:polykybd_turn_off). A closed preset set, as in
+// idle_timeout.h. Values are append-only: persisted in poly_eeconf_t.turn_off and on
+// the wire.
 enum poly_turn_off {
     TURN_OFF_5MIN  = 0,
     TURN_OFF_10MIN = 1,
@@ -57,13 +51,11 @@ static inline uint32_t turn_off_ms_of(uint8_t value) {
     return POLY_DEFAULT_TURN_OFF_MS;
 }
 
-// The deadline the housekeeping chain uses. The idle delay (cmd 40, up to 5 min) and
-// the turn-off (from 5 min) are separate settings, so a pair can put the turn-off
-// before the idle style has faded in. The chain tests the fade branch first, so the
-// board would then go dark without ever showing the idle style, and the DOOM
-// screensaver, which subtracts its elapsed time from this deadline, would get no
-// window. So the turn-off waits until 1 s after the fade has ended: with idle at
-// 5 min and turn-off at 5 min the keycaps go dark at 5 min 11 s.
+// The deadline the housekeeping chain uses. The idle delay and the turn-off are
+// separate settings, so the turn-off could come before the fade has ended (the board
+// would go dark without the idle style, and the DOOM screensaver would get no window).
+// So the turn-off waits until 1 s after the fade ends: idle 5 min and turn-off 5 min
+// go dark at 5 min 11 s.
 #define POLY_TURN_OFF_AFTER_FADE_MS 1000u
 
 static inline uint32_t turn_off_deadline_ms(uint32_t turn_off_ms, uint32_t idle_after_ms, uint32_t fade_ms) {

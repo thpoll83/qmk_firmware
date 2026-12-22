@@ -3,15 +3,9 @@
 //
 // Bulk pipe frame parser and the measurement commands. See poly_pipe.h.
 //
-// QMK's virtser_task() (tmk_core/protocol/chibios/usb_main.c) drains the CDC
-// OUT endpoint queue once per main-loop iteration and hands every byte to
-// virtser_recv(), on the main thread, so this parser may call anything a raw
-// HID handler may call. Replies go through virtser_send(), which QMK queues
-// and flushes at the end of the same virtser_task() pass.
-//
-// The parser never buffers a SINK payload: its bytes are counted and CRC-chained
-// as they arrive, so a SINK frame may be any length up to 65535 and the only
-// RAM is the ECHO buffer below.
+// virtser_recv() runs on the main thread (from virtser_task()), so the parser may
+// call anything a raw HID handler may. A SINK payload is never buffered: it is
+// counted and CRC-chained as it arrives.
 #ifdef POLYKYBD_BULK_PIPE
 
 #    include "poly_pipe.h"
@@ -56,8 +50,7 @@ static bool              s_oversize; // buffered command over MAX_PAYLOAD: drain
 static uint8_t           s_buf[POLY_PIPE_MAX_PAYLOAD];
 static uint32_t          s_rx_bytes;  // bytes seen, for the abandoned-frame check in poly_pipe_task()
 
-// Bytes of the frame being parsed that have arrived so far (for the resync count
-// when an abandoned frame is dropped).
+// Bytes of the current frame so far (for the resync count of an abandoned frame).
 static uint32_t partial_frame_bytes(void) {
     switch (s_state) {
         case ST_MAGIC1:  return 1;
@@ -75,14 +68,10 @@ const poly_pipe_stats_t *poly_pipe_stats(void) {
 }
 
 void poly_pipe_task(void) {
-    // A frame the sender never finished (the host process died or closed the
-    // port between the length header and the payload) would swallow the next
-    // s_len bytes, so the PINGs of a host that reopens the port would be read as
-    // that payload. A frame's bytes arrive back to back (one USB write), so no
-    // byte for POLY_PIPE_FRAME_IDLE_MS inside a frame means it was abandoned:
-    // it is dropped and the next byte starts a new one. The dropped bytes count
-    // as resync. Timed from housekeeping, by the byte counter, so the parser
-    // itself reads no clock.
+    // An unfinished frame would swallow the next s_len bytes (the PINGs of a host
+    // that reopens the port). No byte for POLY_PIPE_FRAME_IDLE_MS inside a frame
+    // means it was abandoned: drop it and count it as resync. Timed here by the
+    // byte counter, so the parser reads no clock.
     static uint32_t s_seen_bytes;
     static uint32_t s_seen_ms;
     if (s_state == ST_MAGIC0 || s_rx_bytes != s_seen_bytes) {
@@ -167,11 +156,9 @@ static void frame_done(void) {
             send_frame(POLY_PIPE_ECHO | POLY_PIPE_REPLY, s_buf, s_len);
             break;
         case POLY_PIPE_FW_CHUNK: {
-            // Payload: offset (u32 LE) + 1..FW_UP_RELAY_CHUNK_MAX data bytes. The
-            // relay and the master's write happen here, synchronously, like the
-            // HID CMD_FW_UP_CHUNK handler does inside raw_hid_receive(): the host
-            // waits for this reply before it sends past its window, so the OUT
-            // queue never holds more than a few frames.
+            // Payload: offset (u32 LE) + 1..FW_UP_RELAY_CHUNK_MAX bytes. Relay and
+            // write are synchronous, like CMD_FW_UP_CHUNK; the host's window keeps
+            // the OUT queue to a few frames.
             uint8_t  reply[POLY_PIPE_FW_CHUNK_REPLY_LEN];
             bool     ok     = false;
             uint32_t resume = fw_staging_next_offset();
@@ -192,11 +179,8 @@ static void frame_done(void) {
 }
 
 void virtser_recv(const uint8_t c) {
-    // One increment per byte and nothing else that is not parsing: a 2 MB SINK
-    // stream runs inside one virtser_task() drain (the main loop stays in it
-    // until the host pauses), so per-byte work here delays the watchdog feed.
-    // Two timer reads per byte took the drain past the 8 s watchdog on the rig
-    // (2026-10-19). The abandoned-frame check runs from housekeeping instead.
+    // ⚠️ Only parsing work per byte: a 2 MB SINK runs inside one virtser_task()
+    // drain, and two timer reads per byte took it past the 8 s watchdog.
     s_rx_bytes++;
     switch (s_state) {
         case ST_MAGIC0:
@@ -210,8 +194,7 @@ void virtser_recv(const uint8_t c) {
             if (c == 'B') {
                 s_state = ST_CMD;
             } else if (c == 'P') {
-                // "PPB": the first 'P' was a stray byte, this one may start the
-                // frame. Stay here, so the magic after it is not lost.
+                // "PPB": the first 'P' was stray; this one may start the frame.
                 s_stats.resync_bytes++;
             } else {
                 s_stats.resync_bytes += 2;

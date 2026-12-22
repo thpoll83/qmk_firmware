@@ -1,18 +1,11 @@
 // Copyright 2026 thpoll83
 // SPDX-License-Identifier: GPL-2.0-or-later
 //
-// Host-side tests for base/font_lookup.c — the glyph resolver and the
-// display-list-aware bounding-box interpreter (kdisp_gfx_text_bbox_in).
-//
-// The interpreter's whole bug history is measurement arithmetic that nothing
-// could reach through the SPI driver: the '!' substitution measuring op
-// ARGUMENTS as glyphs, MOVE (\x0E) skipping no arguments so a coordinate byte
-// that is also an op byte latched a font for the rest of the run
-// (HINT_SZ_STOPSQ is (15,15) = HALF HALF), the SMALL halving rounding a
-// negative offset toward zero instead of flooring, and the MID fallback using
-// one baseline reference for the whole run instead of per glyph. Every one of
-// those is pinned here against synthetic fonts whose metrics are written out
-// by hand.
+// Host-side tests for base/font_lookup.c: the glyph resolver and the display-list
+// bounding-box interpreter (kdisp_gfx_text_bbox_in), against synthetic fonts with
+// hand-written metrics. Pinned: the '!' substitution, skipping op arguments (a MOVE
+// coordinate can be an op byte, e.g. HINT_SZ_STOPSQ = HALF HALF), floor rounding when
+// halving negative offsets, and the per-glyph MID baseline.
 
 #include "gtest/gtest.h"
 
@@ -347,6 +340,30 @@ TEST_F(FontBboxTest, SmallLatchesForTheRestOfTheRun) {
 }
 
 // ---------------------------------------------------------------------------
+// HINT_3Q (\x1B): 3/4 extents and offsets with FLOOR rounding, 3/4 (round-up)
+// advance, as kdisp_write_gfx_char_3q draws them. SMALL takes priority.
+
+TEST_F(FontBboxTest, ThreeQuarterScalesExtentsOffsetsAndAdvance) {
+    // 'a' (6x10 at xo 1, yo -10): gx = floor(3/4) = 0, gw = 5*3/4 + 1 = 4,
+    // gy = floor(-30/4) = -8, gh = 9*3/4 + 1 = 7.
+    EXPECT_EQ(measure({0x1B, 'a'}), (Box{0, 3, -8, -2}));
+    // advance (8*3 + 3)/4 = 6: the second 'a' spans x 6..9.
+    EXPECT_EQ(measure({0x1B, 'a', 'a'}), (Box{0, 9, -8, -2}));
+}
+
+TEST_F(FontBboxTest, SmallTakesPriorityOverThreeQuarter) {
+    // the preview keeps its half size; only the held view (no \x10) is 3/4
+    EXPECT_EQ(measure({0x10, 0x1B, 'a'}), measure({0x10, 'a'}));
+    EXPECT_EQ(measure({0x1B, 0x10, 'a'}), measure({0x10, 'a'}));
+}
+
+TEST_F(FontBboxTest, ThreeQuarterSkipsAMissingGlyphAndBaseEndsIt) {
+    EXPECT_EQ(measure({0x1B, 0x4000}), (Box{0, 0, 0, 0}));
+    // \x17 BASE returns to full size for the rest of the run
+    EXPECT_EQ(measure({0x1B, 0x17, 'a'}), measure({'a'}));
+}
+
+// ---------------------------------------------------------------------------
 // HINT_MID (\x16): per-glyph face switch with per-glyph baseline reference.
 
 TEST_F(FontBboxTest, MidMeasuresFromTheMidFaceWithItsOwnBaseline) {
@@ -528,13 +545,8 @@ TEST(FontLookupTest, HalfFloorFloorsNegativeValues) {
 
 
 // ---------------------------------------------------------------------------
-// The ABSOLUTE-frame measurement (kdisp_gfx_text_bbox_abs_in).
-//
-// This is what the idle anti-burn-in jitter clamps against, and the reason it
-// exists is a real field bug: the jitter offset moves the WHOLE display list, but
-// the relative box only covers what the cursor laid out — so composited art was
-// left out of the slack calculation entirely. The relative form's own behaviour is
-// unchanged and still pinned by the tests above; these pin the difference.
+// The absolute-frame measurement (kdisp_gfx_text_bbox_abs_in), which the idle jitter
+// clamps against: it includes composited art that the relative box leaves out.
 
 TEST_F(FontBboxTest, AbsoluteBoxIsTheRelativeBoxTranslatedToTheOrigin) {
     const Box rel = measure({'a', 'a'});

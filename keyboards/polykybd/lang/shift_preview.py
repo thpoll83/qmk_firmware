@@ -134,7 +134,33 @@ def redundant_from_codepoints(base_cps, shift_cps):
     return B.upper() == S or B.lower() == S
 
 
+# The larger dead-key accents (dev/tools/accent_glyphs.py, IconsFont) and the accent
+# each one draws. A DK_* base legend and the same accent on Shift are the same legend,
+# so the Shift preview beside it is redundant, as it was before the cell became DK_*.
+# Keyed by NAME: the codepoints are generated and can move. lang/tests checks this table
+# against accent_glyphs.py's ACCENTS.
+DK_SPACING = {"DK_ACUTE": "\u00B4", "DK_GRAVE": "\u0060", "DK_DIAERESIS": "\u00A8",
+              "DK_CIRCUMFLEX": "\u005E", "DK_TILDE": "\u007E", "DK_RING": "\u00B0",
+              "DK_CARON": "\u02C7", "DK_BREVE": "\u02D8", "DK_DOUBLE_ACUTE": "\u02DD",
+              "DK_OGONEK": "\u02DB", "DK_CEDILLA": "\u00B8", "DK_DOT_ABOVE": "\u02D9",
+              "DK_MACRON": "\u00AF"}
+
+
+def _fold_dead_keys(cps, name_to_cp):
+    """`cps` with every DK_* glyph replaced by the accent it draws."""
+    if not cps:
+        return cps
+    fold = {}
+    for name, ch in DK_SPACING.items():
+        cp = name_to_cp.get(name)
+        if isinstance(cp, int):
+            fold[cp] = ord(ch)
+        elif cp:                       # a macro body: a sequence of codepoints
+            fold[cp[-1]] = ord(ch)
+    return [fold.get(c, c) for c in cps]
+
+
 def preview_is_redundant(base_cell, shift_cell, name_to_cp):
     """`redundant_from_codepoints` over two RAW key_lut cells (the cog entry point)."""
-    return redundant_from_codepoints(resolve_cell(base_cell, name_to_cp),
-                                     resolve_cell(shift_cell, name_to_cp))
+    return redundant_from_codepoints(_fold_dead_keys(resolve_cell(base_cell, name_to_cp), name_to_cp),
+                                     _fold_dead_keys(resolve_cell(shift_cell, name_to_cp), name_to_cp))

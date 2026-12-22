@@ -473,7 +473,12 @@ a half-scale `Preset:` over a mid-face `Solid` / `Breath` / `Cycle` / `Rainbw`.
 - ⚠️ **The host mirror is a THIRD edit** (`oled_preview.py`, and `SUPPORTED_OPS`
   beside it), and skipping it is silent — a refused op makes the layout editor fall
   back to the keycode *text*, which looks exactly like the op not working rather than
-  like a missing renderer. See `PolyKybdHost/CLAUDE.md`'s ops ledger.
+  like a missing renderer. See the three-walkers rule in `polykybd-claude/docs/repos/qmk_firmware.md` → *Display rendering*.
+
+**`HINT_3Q` (`\x1B`) draws the following text glyphs at 3/4 size** (composite ops keep their own size). It is for AltGr legends
+too tall for the panel even after nudges (bo-CN, dz-BT, he-IL, yi-IL). Like `HINT_SMALL`
+it latches; `HINT_SMALL` takes priority over it and `HINT_BASE` ends it. Put it after the
+nudges, right before the glyph.
 
 ⚠️ **Two constraints decide where a legend element can go, and neither is visible from
 the macro:**
@@ -757,6 +762,36 @@ like the glyph script:
   legend by its VERTICAL offset at S — is pushed clear HORIZONTALLY instead, because a big
   legend fills that height.
 - The shift/AltGr previews stay small **by design**: a keycap has room for one big thing.
+
+---
+
+## Dead-key accents (`dev/tools/accent_glyphs.py`, `DK_*`)
+
+A key whose base legend is only an accent (`´ ` ¨ ^ ~ ° ˇ ˘ ˝ ˛ ¸ ˙ ¯`, the dead keys)
+draws one of 13 resident `IconsFont` glyphs, U+10004E..U+10005A, named `DK_ACUTE` and so
+on. The names are rows of `lang/lut/named_glyphs.yaml`, which the generator keeps in step;
+`dev/scripts/run_cog.sh` writes the macros into `lang/named_glyphs.h`. In the 27 px latin
+face these accents are 3 to 5 px tall.
+
+- `dev/tools/accent_glyphs.py` rasterizes them from Noto Sans
+  (`fonts/noto-sans/NotoSans-Regular.ttf`, downloaded by `fonts/dl-fonts.sh`) at weight
+  300. Each accent gets the smallest em at which the longer side of its ink is 14 px.
+  The dot above is capped at a 60 px em. Each glyph is centred in rows 0 to 23 above the
+  baseline, ink from x offset 0, xAdvance = width + 2.
+- ⚠️ A `key_lut` cell can only name a glyph that is a row of `named_glyphs.yaml`. Any other
+  bare name would be emitted as the string `U"DK_ACUTE"` and draw its letters (it did, in the
+  first commit of PR #555). The `lang_lut.c` generator now stops on such a cell.
+- The block is appended after the last hand-drawn `IconsFont` glyph, so only the font's
+  `last` moves and no font-pack index shifts. `--check` reports a stale header.
+- ⚠️ The bitmaps depend on the FreeType version Pillow links. Another version can move a
+  pixel, so `--check` is not run in CI. Regenerate with the same environment, and look at
+  `--sheet` output before committing a change.
+- The rule for which accent form a dead key shows: [`../lang/dead-keys.md`](../lang/dead-keys.md).
+- Which cells use them: `lang/scripts/dead_key_cells.py` (base and Caps cells of keys
+  that are dead keys in xkb). Shift and AltGr cells keep the 27 px accents, because they
+  are also small previews.
+- The glyph-size setting (cmd 34) does not change them: `glyph_size_remap()` only
+  relocates latin codepoints.
 
 ---
 

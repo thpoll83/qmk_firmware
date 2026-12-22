@@ -6,12 +6,9 @@
 #include <string.h>
 
 // The tap collapse below matches the last three bytes as "PREFIX, OP_DOWN, code". A
-// DELAY step is PREFIX, OP_DELAY, then ASCII digits -- so at TWO digits or more the
-// third byte from the end is a digit rather than PREFIX and the match cannot land on
-// one. At a single digit it could, and rewriting that byte would turn a delay into a
-// tap of whichever keycode the digit happens to be (0x30..0x39 are all real keycodes).
-// Mutation testing found the OP_DOWN clause unobservable, which is exactly right and
-// is a property of this constant, not of the clause -- so pin the constant.
+// DELAY step is PREFIX, OP_DELAY, digits: with two or more digits the third byte from
+// the end is never PREFIX. With one digit it could be, and a delay would become a tap
+// of the digit's keycode. So the minimum digit count is pinned.
 _Static_assert(POLY_MACRO_REC_GAP_MS >= 10,
                "a delay shorter than two digits could be mistaken for a DOWN step");
 
@@ -58,18 +55,10 @@ static uint16_t gap_ms(const poly_macro_rec_t *r, uint32_t now_ms) {
 bool poly_macro_rec_key(poly_macro_rec_t *r, uint8_t code, bool pressed, uint32_t now_ms) {
     if (r->full || r->buf == NULL) return false;
 
-    // A press and release with nothing between them is one TAP. Checked BEFORE the gap
-    // is encoded, because the hold time of a tap is not something to replay -- and
-    // because the collapse rewrites a step that is already in the buffer, so a delay
-    // emitted first would sit between the tap and whatever preceded it.
-    //
-    // "Nothing between them" is asked of the BYTES -- is the last step a DOWN of this
-    // key -- rather than of a remembered offset. A first cut carried tap_at/tap_code
-    // and additionally checked that len still equalled tap_at + 3; mutation testing
-    // showed that clause could never fire, because every event either moves tap_at or
-    // clears it, so the offset was always the most recent step. A guard whose
-    // precondition nothing can violate is not a guard, and the state it needed is
-    // exactly what the buffer already says.
+    // A press and release with nothing between is one TAP, checked before the gap is
+    // encoded (the hold time of a tap is not replayed, and the collapse rewrites the
+    // last step). "Nothing between" is read from the bytes: is the last step a DOWN of
+    // this key.
     if (!pressed && r->len >= 3u
         && r->buf[r->len - 3u] == POLY_MACRO_PREFIX
         && r->buf[r->len - 2u] == POLY_MACRO_OP_DOWN
@@ -172,15 +161,9 @@ uint16_t poly_macro_rec_finish(poly_macro_rec_t *r) {
 
 #define POLY_MACRO_REC_MOD_FIRST 0xE0u
 
-// Is `code` one of the six slots? A 6KRO key array is a SET, not a positional record:
-// QMK compacts it when a key is released, so a key that never moved can change slots.
-// Comparing slot i to slot i therefore reports a release and a press for every key
-// after the one that went up -- which replays as those keys being re-typed.
-//
-// ⚠️ No `code == 0` guard here, deliberately: both call sites screen the sentinel with
-// their own `code != 0` before asking, so a guard in here is unreachable. It WAS here,
-// and a mutation deleting it changed nothing at all -- which is the tell that it was
-// decoration rather than a check. The live guard is at the call sites; keep it there.
+// Is `code` one of the six slots? A 6KRO key array is a set (QMK compacts it on
+// release), so compare membership, not slot i to slot i.
+// No `code == 0` guard here: both call sites check `code != 0` first.
 static bool kro_has(const uint8_t *keys, uint8_t code) {
     for (uint8_t i = 0; i < POLY_MACRO_REC_KRO_KEYS; i++) {
         if (keys[i] == code) return true;

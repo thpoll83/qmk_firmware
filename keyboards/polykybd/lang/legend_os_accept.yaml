@@ -1,0 +1,3817 @@
+# Known differences between the keycap legends and what the OS layout types,
+# base and Shift levels: lang -> os -> key_lut row -> {level: [what the OS types,
+# what the keyboard draws]}; null is an empty legend.
+# Written by lang/scripts/check_legends_os.py --update-baseline. Each entry is
+# either intended (say why in docs/lang/os-legends.md) or a legend still to fix.
+# Fixing one: correct the table or os_legends.yaml, then delete the entry.
+differences:
+  am-ET:
+    linux:
+      KC_0:
+        base: [፻, '0']
+        shift: [፼, )]
+      KC_1:
+        base: [፩, '1']
+        shift: [፲, '!']
+      KC_2:
+        base: [፪, '2']
+        shift: [፳, '@']
+      KC_3:
+        base: [፫, '3']
+        shift: [፴, '#']
+      KC_4:
+        base: [፬, '4']
+        shift: [፵, $]
+      KC_5:
+        base: [፭, '5']
+        shift: [፶, '%']
+      KC_6:
+        base: [፮, '6']
+        shift: [፷, ^]
+      KC_7:
+        base: [፯, '7']
+        shift: [፸, '&']
+      KC_8:
+        base: [፰, '8']
+        shift: [፹, '*']
+      KC_9:
+        base: [፱, '9']
+        shift: [፺, (]
+      KC_BACKSLASH:
+        shift: [‐, '|']
+      KC_LBRC:
+        base: [ፀ, '[']
+        shift: [ጸ, '{']
+      KC_RBRC:
+        base: [ጨ, ']']
+        shift: [ኀ, '}']
+  ar-AE:
+    linux:
+      KC_0:
+        shift: [(, )]
+      KC_9:
+        shift: [), (]
+      KC_C:
+        shift: ['}', '{']
+      KC_D:
+        shift: [']', '[']
+      KC_F:
+        shift: ['[', ']']
+      KC_LBRC:
+        shift: [<, '>']
+      KC_M:
+        shift: ['''', ’]
+      KC_NONUS_BACKSLASH:
+        base: ['|', \]
+        shift: […, '|']
+      KC_RBRC:
+        shift: ['>', <]
+      KC_U:
+        shift: ['`', ‘]
+      KC_V:
+        shift: ['{', '}']
+    windows:
+      KC_0:
+        shift: [(, )]
+      KC_9:
+        shift: [), (]
+      KC_B:
+        base: [لا, ﻻ]
+        shift: [لآ, ﻵ]
+      KC_C:
+        shift: ['}', '{']
+      KC_D:
+        shift: [']', '[']
+      KC_F:
+        shift: ['[', ']']
+      KC_G:
+        shift: [لأ, ﻷ]
+      KC_LBRC:
+        shift: [<, '>']
+      KC_RBRC:
+        shift: ['>', <]
+      KC_T:
+        shift: [لإ, ﻹ]
+      KC_V:
+        shift: ['{', '}']
+  ar-BH:
+    linux:
+      KC_0:
+        shift: [(, )]
+      KC_9:
+        shift: [), (]
+      KC_C:
+        shift: ['}', '{']
+      KC_D:
+        shift: [']', '[']
+      KC_F:
+        shift: ['[', ']']
+      KC_LBRC:
+        shift: [<, '>']
+      KC_M:
+        shift: ['''', ’]
+      KC_NONUS_BACKSLASH:
+        base: ['|', \]
+        shift: […, '|']
+      KC_RBRC:
+        shift: ['>', <]
+      KC_U:
+        shift: ['`', ‘]
+      KC_V:
+        shift: ['{', '}']
+    windows:
+      KC_0:
+        shift: [(, )]
+      KC_9:
+        shift: [), (]
+      KC_B:
+        base: [لا, ﻻ]
+        shift: [لآ, ﻵ]
+      KC_C:
+        shift: ['}', '{']
+      KC_D:
+        shift: [']', '[']
+      KC_F:
+        shift: ['[', ']']
+      KC_G:
+        shift: [لأ, ﻷ]
+      KC_LBRC:
+        shift: [<, '>']
+      KC_RBRC:
+        shift: ['>', <]
+      KC_T:
+        shift: [لإ, ﻹ]
+      KC_V:
+        shift: ['{', '}']
+  ar-DZ:
+    windows:
+      KC_0:
+        shift: [(, )]
+      KC_9:
+        shift: [), (]
+      KC_B:
+        base: [لا, ﻻ]
+        shift: [لآ, ﻵ]
+      KC_C:
+        shift: ['}', '{']
+      KC_D:
+        shift: [']', '[']
+      KC_F:
+        shift: ['[', ']']
+      KC_G:
+        shift: [لأ, ﻷ]
+      KC_LBRC:
+        shift: [<, '>']
+      KC_RBRC:
+        shift: ['>', <]
+      KC_T:
+        shift: [لإ, ﻹ]
+      KC_V:
+        shift: ['{', '}']
+  ar-EG:
+    linux:
+      KC_0:
+        shift: [(, )]
+      KC_9:
+        shift: [), (]
+      KC_C:
+        shift: ['}', '{']
+      KC_D:
+        shift: [']', '[']
+      KC_F:
+        shift: ['[', ']']
+      KC_LBRC:
+        shift: [<, '>']
+      KC_M:
+        shift: ['''', ’]
+      KC_NONUS_BACKSLASH:
+        base: ['|', \]
+        shift: […, '|']
+      KC_RBRC:
+        shift: ['>', <]
+      KC_U:
+        shift: ['`', ‘]
+      KC_V:
+        shift: ['{', '}']
+    windows:
+      KC_0:
+        shift: [(, )]
+      KC_9:
+        shift: [), (]
+      KC_B:
+        base: [لا, ﻻ]
+        shift: [لآ, ﻵ]
+      KC_C:
+        shift: ['}', '{']
+      KC_D:
+        shift: [']', '[']
+      KC_F:
+        shift: ['[', ']']
+      KC_G:
+        shift: [لأ, ﻷ]
+      KC_LBRC:
+        shift: [<, '>']
+      KC_RBRC:
+        shift: ['>', <]
+      KC_T:
+        shift: [لإ, ﻹ]
+      KC_V:
+        shift: ['{', '}']
+  ar-IQ:
+    linux:
+      KC_0:
+        shift: [(, )]
+      KC_9:
+        shift: [), (]
+      KC_C:
+        shift: ['}', '{']
+      KC_D:
+        shift: [']', '[']
+      KC_F:
+        shift: ['[', ']']
+      KC_LBRC:
+        shift: [<, '>']
+      KC_M:
+        shift: ['''', ’]
+      KC_NONUS_BACKSLASH:
+        base: ['|', \]
+        shift: […, '|']
+      KC_RBRC:
+        shift: ['>', <]
+      KC_U:
+        shift: ['`', ‘]
+      KC_V:
+        shift: ['{', '}']
+    windows:
+      KC_0:
+        shift: [(, )]
+      KC_9:
+        shift: [), (]
+      KC_B:
+        base: [لا, ﻻ]
+        shift: [لآ, ﻵ]
+      KC_C:
+        shift: ['}', '{']
+      KC_D:
+        shift: [']', '[']
+      KC_F:
+        shift: ['[', ']']
+      KC_G:
+        shift: [لأ, ﻷ]
+      KC_LBRC:
+        shift: [<, '>']
+      KC_RBRC:
+        shift: ['>', <]
+      KC_T:
+        shift: [لإ, ﻹ]
+      KC_V:
+        shift: ['{', '}']
+  ar-JO:
+    linux:
+      KC_0:
+        shift: [(, )]
+      KC_9:
+        shift: [), (]
+      KC_C:
+        shift: ['}', '{']
+      KC_D:
+        shift: [']', '[']
+      KC_F:
+        shift: ['[', ']']
+      KC_LBRC:
+        shift: [<, '>']
+      KC_M:
+        shift: ['''', ’]
+      KC_NONUS_BACKSLASH:
+        base: ['|', \]
+        shift: […, '|']
+      KC_RBRC:
+        shift: ['>', <]
+      KC_U:
+        shift: ['`', ‘]
+      KC_V:
+        shift: ['{', '}']
+    windows:
+      KC_0:
+        shift: [(, )]
+      KC_9:
+        shift: [), (]
+      KC_B:
+        base: [لا, ﻻ]
+        shift: [لآ, ﻵ]
+      KC_C:
+        shift: ['}', '{']
+      KC_D:
+        shift: [']', '[']
+      KC_F:
+        shift: ['[', ']']
+      KC_G:
+        shift: [لأ, ﻷ]
+      KC_LBRC:
+        shift: [<, '>']
+      KC_RBRC:
+        shift: ['>', <]
+      KC_T:
+        shift: [لإ, ﻹ]
+      KC_V:
+        shift: ['{', '}']
+  ar-KW:
+    linux:
+      KC_0:
+        shift: [(, )]
+      KC_9:
+        shift: [), (]
+      KC_C:
+        shift: ['}', '{']
+      KC_D:
+        shift: [']', '[']
+      KC_F:
+        shift: ['[', ']']
+      KC_LBRC:
+        shift: [<, '>']
+      KC_M:
+        shift: ['''', ’]
+      KC_NONUS_BACKSLASH:
+        base: ['|', \]
+        shift: […, '|']
+      KC_RBRC:
+        shift: ['>', <]
+      KC_U:
+        shift: ['`', ‘]
+      KC_V:
+        shift: ['{', '}']
+    windows:
+      KC_0:
+        shift: [(, )]
+      KC_9:
+        shift: [), (]
+      KC_B:
+        base: [لا, ﻻ]
+        shift: [لآ, ﻵ]
+      KC_C:
+        shift: ['}', '{']
+      KC_D:
+        shift: [']', '[']
+      KC_F:
+        shift: ['[', ']']
+      KC_G:
+        shift: [لأ, ﻷ]
+      KC_LBRC:
+        shift: [<, '>']
+      KC_RBRC:
+        shift: ['>', <]
+      KC_T:
+        shift: [لإ, ﻹ]
+      KC_V:
+        shift: ['{', '}']
+  ar-LB:
+    linux:
+      KC_0:
+        shift: [(, )]
+      KC_9:
+        shift: [), (]
+      KC_C:
+        shift: ['}', '{']
+      KC_D:
+        shift: [']', '[']
+      KC_F:
+        shift: ['[', ']']
+      KC_LBRC:
+        shift: [<, '>']
+      KC_M:
+        shift: ['''', ’]
+      KC_NONUS_BACKSLASH:
+        base: ['|', \]
+        shift: […, '|']
+      KC_RBRC:
+        shift: ['>', <]
+      KC_U:
+        shift: ['`', ‘]
+      KC_V:
+        shift: ['{', '}']
+    windows:
+      KC_0:
+        shift: [(, )]
+      KC_9:
+        shift: [), (]
+      KC_B:
+        base: [لا, ﻻ]
+        shift: [لآ, ﻵ]
+      KC_C:
+        shift: ['}', '{']
+      KC_D:
+        shift: [']', '[']
+      KC_F:
+        shift: ['[', ']']
+      KC_G:
+        shift: [لأ, ﻷ]
+      KC_LBRC:
+        shift: [<, '>']
+      KC_RBRC:
+        shift: ['>', <]
+      KC_T:
+        shift: [لإ, ﻹ]
+      KC_V:
+        shift: ['{', '}']
+  ar-LY:
+    linux:
+      KC_0:
+        shift: [(, )]
+      KC_9:
+        shift: [), (]
+      KC_C:
+        shift: ['}', '{']
+      KC_D:
+        shift: [']', '[']
+      KC_F:
+        shift: ['[', ']']
+      KC_LBRC:
+        shift: [<, '>']
+      KC_M:
+        shift: ['''', ’]
+      KC_NONUS_BACKSLASH:
+        base: ['|', \]
+        shift: […, '|']
+      KC_RBRC:
+        shift: ['>', <]
+      KC_U:
+        shift: ['`', ‘]
+      KC_V:
+        shift: ['{', '}']
+    windows:
+      KC_0:
+        shift: [(, )]
+      KC_9:
+        shift: [), (]
+      KC_B:
+        base: [لا, ﻻ]
+        shift: [لآ, ﻵ]
+      KC_C:
+        shift: ['}', '{']
+      KC_D:
+        shift: [']', '[']
+      KC_F:
+        shift: ['[', ']']
+      KC_G:
+        shift: [لأ, ﻷ]
+      KC_LBRC:
+        shift: [<, '>']
+      KC_RBRC:
+        shift: ['>', <]
+      KC_T:
+        shift: [لإ, ﻹ]
+      KC_V:
+        shift: ['{', '}']
+  ar-MA:
+    linux:
+      KC_0:
+        base: [à, '0']
+        shift: ['0', )]
+      KC_1:
+        base: ['&', '1']
+        shift: ['1', '!']
+      KC_2:
+        base: [é, '2']
+        shift: ['2', '@']
+      KC_3:
+        base: ['"', '3']
+        shift: ['3', '#']
+      KC_4:
+        base: ['''', '4']
+        shift: ['4', $]
+      KC_5:
+        base: [(, '5']
+        shift: ['5', '%']
+      KC_6:
+        base: ['-', '6']
+        shift: ['6', ^]
+      KC_7:
+        base: [è, '7']
+        shift: ['7', '&']
+      KC_8:
+        base: [_, '8']
+        shift: ['8', '*']
+      KC_9:
+        base: [ç, '9']
+        shift: ['9', (]
+      KC_C:
+        shift: ['}', '{']
+      KC_D:
+        shift: [']', '[']
+      KC_F:
+        shift: ['[', ']']
+      KC_LBRC:
+        shift: [<, '>']
+      KC_M:
+        shift: ['''', ’]
+      KC_MINUS:
+        base: [), '-']
+        shift: [°, _]
+      KC_NONUS_BACKSLASH:
+        base: ['|', \]
+        shift: […, '|']
+      KC_RBRC:
+        shift: ['>', <]
+      KC_U:
+        shift: ['`', ‘]
+      KC_V:
+        shift: ['{', '}']
+    windows:
+      KC_0:
+        shift: [(, )]
+      KC_9:
+        shift: [), (]
+      KC_B:
+        base: [لا, ﻻ]
+        shift: [لآ, ﻵ]
+      KC_C:
+        shift: ['}', '{']
+      KC_D:
+        shift: [']', '[']
+      KC_F:
+        shift: ['[', ']']
+      KC_G:
+        shift: [لأ, ﻷ]
+      KC_LBRC:
+        shift: [<, '>']
+      KC_RBRC:
+        shift: ['>', <]
+      KC_T:
+        shift: [لإ, ﻹ]
+      KC_V:
+        shift: ['{', '}']
+  ar-OM:
+    linux:
+      KC_0:
+        shift: [(, )]
+      KC_9:
+        shift: [), (]
+      KC_C:
+        shift: ['}', '{']
+      KC_D:
+        shift: [']', '[']
+      KC_F:
+        shift: ['[', ']']
+      KC_LBRC:
+        shift: [<, '>']
+      KC_M:
+        shift: ['''', ’]
+      KC_NONUS_BACKSLASH:
+        base: ['|', \]
+        shift: […, '|']
+      KC_RBRC:
+        shift: ['>', <]
+      KC_U:
+        shift: ['`', ‘]
+      KC_V:
+        shift: ['{', '}']
+    windows:
+      KC_0:
+        shift: [(, )]
+      KC_9:
+        shift: [), (]
+      KC_B:
+        base: [لا, ﻻ]
+        shift: [لآ, ﻵ]
+      KC_C:
+        shift: ['}', '{']
+      KC_D:
+        shift: [']', '[']
+      KC_F:
+        shift: ['[', ']']
+      KC_G:
+        shift: [لأ, ﻷ]
+      KC_LBRC:
+        shift: [<, '>']
+      KC_RBRC:
+        shift: ['>', <]
+      KC_T:
+        shift: [لإ, ﻹ]
+      KC_V:
+        shift: ['{', '}']
+  ar-PS:
+    linux:
+      KC_0:
+        shift: [(, )]
+      KC_9:
+        shift: [), (]
+      KC_C:
+        shift: ['}', '{']
+      KC_D:
+        shift: [']', '[']
+      KC_F:
+        shift: ['[', ']']
+      KC_LBRC:
+        shift: [<, '>']
+      KC_M:
+        shift: ['''', ’]
+      KC_NONUS_BACKSLASH:
+        base: ['|', \]
+        shift: […, '|']
+      KC_RBRC:
+        shift: ['>', <]
+      KC_U:
+        shift: ['`', ‘]
+      KC_V:
+        shift: ['{', '}']
+    windows:
+      KC_0:
+        shift: [(, )]
+      KC_9:
+        shift: [), (]
+      KC_B:
+        base: [لا, ﻻ]
+        shift: [لآ, ﻵ]
+      KC_C:
+        shift: ['}', '{']
+      KC_D:
+        shift: [']', '[']
+      KC_F:
+        shift: ['[', ']']
+      KC_G:
+        shift: [لأ, ﻷ]
+      KC_LBRC:
+        shift: [<, '>']
+      KC_RBRC:
+        shift: ['>', <]
+      KC_T:
+        shift: [لإ, ﻹ]
+      KC_V:
+        shift: ['{', '}']
+  ar-QA:
+    linux:
+      KC_0:
+        shift: [(, )]
+      KC_9:
+        shift: [), (]
+      KC_C:
+        shift: ['}', '{']
+      KC_D:
+        shift: [']', '[']
+      KC_F:
+        shift: ['[', ']']
+      KC_LBRC:
+        shift: [<, '>']
+      KC_M:
+        shift: ['''', ’]
+      KC_NONUS_BACKSLASH:
+        base: ['|', \]
+        shift: […, '|']
+      KC_RBRC:
+        shift: ['>', <]
+      KC_U:
+        shift: ['`', ‘]
+      KC_V:
+        shift: ['{', '}']
+    windows:
+      KC_0:
+        shift: [(, )]
+      KC_9:
+        shift: [), (]
+      KC_B:
+        base: [لا, ﻻ]
+        shift: [لآ, ﻵ]
+      KC_C:
+        shift: ['}', '{']
+      KC_D:
+        shift: [']', '[']
+      KC_F:
+        shift: ['[', ']']
+      KC_G:
+        shift: [لأ, ﻷ]
+      KC_LBRC:
+        shift: [<, '>']
+      KC_RBRC:
+        shift: ['>', <]
+      KC_T:
+        shift: [لإ, ﻹ]
+      KC_V:
+        shift: ['{', '}']
+  ar-SA:
+    linux:
+      KC_0:
+        shift: [(, )]
+      KC_9:
+        shift: [), (]
+      KC_C:
+        shift: ['}', '{']
+      KC_D:
+        shift: [']', '[']
+      KC_F:
+        shift: ['[', ']']
+      KC_LBRC:
+        shift: [<, '>']
+      KC_M:
+        shift: ['''', ’]
+      KC_NONUS_BACKSLASH:
+        base: ['|', \]
+        shift: […, '|']
+      KC_RBRC:
+        shift: ['>', <]
+      KC_U:
+        shift: ['`', ‘]
+      KC_V:
+        shift: ['{', '}']
+    windows:
+      KC_0:
+        shift: [(, )]
+      KC_9:
+        shift: [), (]
+      KC_B:
+        base: [لا, ﻻ]
+        shift: [لآ, ﻵ]
+      KC_C:
+        shift: ['}', '{']
+      KC_D:
+        shift: [']', '[']
+      KC_F:
+        shift: ['[', ']']
+      KC_G:
+        shift: [لأ, ﻷ]
+      KC_LBRC:
+        shift: [<, '>']
+      KC_RBRC:
+        shift: ['>', <]
+      KC_T:
+        shift: [لإ, ﻹ]
+      KC_V:
+        shift: ['{', '}']
+  ar-SD:
+    linux:
+      KC_0:
+        shift: [(, )]
+      KC_9:
+        shift: [), (]
+      KC_C:
+        shift: ['}', '{']
+      KC_D:
+        shift: [']', '[']
+      KC_F:
+        shift: ['[', ']']
+      KC_LBRC:
+        shift: [<, '>']
+      KC_M:
+        shift: ['''', ’]
+      KC_NONUS_BACKSLASH:
+        base: ['|', \]
+        shift: […, '|']
+      KC_RBRC:
+        shift: ['>', <]
+      KC_U:
+        shift: ['`', ‘]
+      KC_V:
+        shift: ['{', '}']
+    windows:
+      KC_0:
+        shift: [(, )]
+      KC_9:
+        shift: [), (]
+      KC_B:
+        base: [لا, ﻻ]
+        shift: [لآ, ﻵ]
+      KC_C:
+        shift: ['}', '{']
+      KC_D:
+        shift: [']', '[']
+      KC_F:
+        shift: ['[', ']']
+      KC_G:
+        shift: [لأ, ﻷ]
+      KC_LBRC:
+        shift: [<, '>']
+      KC_RBRC:
+        shift: ['>', <]
+      KC_T:
+        shift: [لإ, ﻹ]
+      KC_V:
+        shift: ['{', '}']
+  ar-SY:
+    linux:
+      KC_0:
+        shift: [(, )]
+      KC_9:
+        shift: [), (]
+      KC_C:
+        shift: ['}', '{']
+      KC_D:
+        shift: [']', '[']
+      KC_F:
+        shift: ['[', ']']
+      KC_LBRC:
+        shift: [<, '>']
+      KC_M:
+        shift: ['''', ’]
+      KC_NONUS_BACKSLASH:
+        base: ['|', \]
+        shift: […, '|']
+      KC_RBRC:
+        shift: ['>', <]
+      KC_U:
+        shift: ['`', ‘]
+      KC_V:
+        shift: ['{', '}']
+    windows:
+      KC_0:
+        shift: [(, )]
+      KC_9:
+        shift: [), (]
+      KC_B:
+        base: [لا, ﻻ]
+        shift: [لآ, ﻵ]
+      KC_C:
+        shift: ['}', '{']
+      KC_D:
+        shift: [']', '[']
+      KC_F:
+        shift: ['[', ']']
+      KC_G:
+        shift: [لأ, ﻷ]
+      KC_LBRC:
+        shift: [<, '>']
+      KC_RBRC:
+        shift: ['>', <]
+      KC_T:
+        shift: [لإ, ﻹ]
+      KC_V:
+        shift: ['{', '}']
+  ar-TN:
+    linux:
+      KC_0:
+        shift: [(, )]
+      KC_9:
+        shift: [), (]
+      KC_C:
+        shift: ['}', '{']
+      KC_D:
+        shift: [']', '[']
+      KC_F:
+        shift: ['[', ']']
+      KC_LBRC:
+        shift: [<, '>']
+      KC_M:
+        shift: ['''', ’]
+      KC_NONUS_BACKSLASH:
+        base: ['|', \]
+        shift: […, '|']
+      KC_RBRC:
+        shift: ['>', <]
+      KC_U:
+        shift: ['`', ‘]
+      KC_V:
+        shift: ['{', '}']
+    windows:
+      KC_0:
+        shift: [(, )]
+      KC_9:
+        shift: [), (]
+      KC_B:
+        base: [لا, ﻻ]
+        shift: [لآ, ﻵ]
+      KC_C:
+        shift: ['}', '{']
+      KC_D:
+        shift: [']', '[']
+      KC_F:
+        shift: ['[', ']']
+      KC_G:
+        shift: [لأ, ﻷ]
+      KC_LBRC:
+        shift: [<, '>']
+      KC_RBRC:
+        shift: ['>', <]
+      KC_T:
+        shift: [لإ, ﻹ]
+      KC_V:
+        shift: ['{', '}']
+  ar-YE:
+    linux:
+      KC_0:
+        shift: [(, )]
+      KC_9:
+        shift: [), (]
+      KC_C:
+        shift: ['}', '{']
+      KC_D:
+        shift: [']', '[']
+      KC_F:
+        shift: ['[', ']']
+      KC_LBRC:
+        shift: [<, '>']
+      KC_M:
+        shift: ['''', ’]
+      KC_NONUS_BACKSLASH:
+        base: ['|', \]
+        shift: […, '|']
+      KC_RBRC:
+        shift: ['>', <]
+      KC_U:
+        shift: ['`', ‘]
+      KC_V:
+        shift: ['{', '}']
+    windows:
+      KC_0:
+        shift: [(, )]
+      KC_9:
+        shift: [), (]
+      KC_B:
+        base: [لا, ﻻ]
+        shift: [لآ, ﻵ]
+      KC_C:
+        shift: ['}', '{']
+      KC_D:
+        shift: [']', '[']
+      KC_F:
+        shift: ['[', ']']
+      KC_G:
+        shift: [لأ, ﻷ]
+      KC_LBRC:
+        shift: [<, '>']
+      KC_RBRC:
+        shift: ['>', <]
+      KC_T:
+        shift: [لإ, ﻹ]
+      KC_V:
+        shift: ['{', '}']
+  ay-BO:
+    linux:
+      KC_0:
+        shift: ['=', )]
+      KC_2:
+        shift: ['"', '@']
+      KC_7:
+        shift: [/, '&']
+      KC_8:
+        shift: [(, '*']
+      KC_9:
+        shift: [), (]
+      KC_COMMA:
+        shift: [;, <]
+      KC_DOT:
+        shift: [':', '>']
+      KC_SLASH:
+        base: ['-', /]
+        shift: [_, '?']
+  az-AZ:
+    windows:
+      KC_NONUS_BACKSLASH:
+        base: [\, <]
+        shift: [/, '>']
+  ba-RU:
+    linux:
+      KC_NONUS_BACKSLASH:
+        base: [/, \]
+        shift: ['|', /]
+  be-BY:
+    linux:
+      KC_NONUS_BACKSLASH:
+        base: [/, \]
+        shift: ['|', /]
+  bg-BG:
+    linux:
+      KC_9:
+        shift: [–, --]
+      KC_BACKSLASH:
+        base: [„, ',,']
+        shift: [“, \xb4\xb4]
+    windows:
+      KC_9:
+        shift: [–, --]
+      KC_BACKSLASH:
+        base: [„, ',,']
+        shift: [“, \xb4\xb4]
+  bm-ML:
+    linux:
+      KC_GRAVE:
+        shift: ['~', null]
+  bo-CN:
+    linux:
+      KC_A:
+        shift: [ཱ, ]
+      KC_B:
+        shift: [྆, ]
+      KC_E:
+        base: [ེ, ]
+      KC_F:
+        shift: [༾, ]
+      KC_G:
+        shift: [༿, ]
+      KC_I:
+        base: [ི, ]
+        shift: [༙, ]
+      KC_O:
+        base: [ོ, ]
+      KC_R:
+        shift: [ྼ, ]
+      KC_U:
+        base: [ུ, ]
+        shift: [༘, ]
+      KC_V:
+        shift: [྇, ]
+      KC_Y:
+        shift: [ྻ, ]
+    windows:
+      KC_A:
+        shift: [ཱ, ]
+      KC_B:
+        shift: [྆, ]
+      KC_E:
+        base: [ེ, ]
+      KC_F:
+        shift: [༾, ]
+      KC_G:
+        shift: [༿, ]
+      KC_I:
+        base: [ི, ]
+        shift: [༙, ]
+      KC_O:
+        base: [ོ, ]
+      KC_R:
+        shift: [ྼ, ]
+      KC_U:
+        base: [ུ, ]
+        shift: [༘, ]
+      KC_V:
+        shift: [྇, ]
+      KC_Y:
+        shift: [ྻ, ]
+  br-FR:
+    linux:
+      KC_GRAVE:
+        shift: ['~', null]
+  bs-BA:
+    linux:
+      KC_BACKSLASH:
+        base: [ž, \]
+        shift: [Ž, '|']
+      KC_COMMA:
+        shift: [;, <]
+      KC_DOT:
+        shift: [':', '>']
+      KC_GRAVE:
+        base: ['`', ¸]
+        shift: ['~', ¨]
+      KC_SLASH:
+        base: ['-', /]
+        shift: [_, '?']
+  cg-ME:
+    linux:
+      KC_BACKSLASH:
+        base: [ž, \]
+        shift: [Ž, '|']
+      KC_COMMA:
+        shift: [;, <]
+      KC_DOT:
+        shift: [':', '>']
+      KC_GRAVE:
+        base: ['`', ¸]
+        shift: ['~', ¨]
+      KC_SLASH:
+        base: ['-', /]
+        shift: [_, '?']
+  co-FR:
+    linux:
+      KC_GRAVE:
+        shift: ['~', null]
+  cr-CA:
+    linux:
+      KC_2:
+        shift: ['"', '@']
+      KC_3:
+        shift: [/, '#']
+      KC_6:
+        shift: ['?', ^]
+      KC_BACKSLASH:
+        base: [<, \]
+        shift: ['>', '|']
+      KC_COMMA:
+        shift: ['''', <]
+      KC_DOT:
+        shift: [., '>']
+      KC_GRAVE:
+        base: ['#', '`']
+        shift: ['|', '~']
+      KC_LBRC:
+        base: [^, '[']
+        shift: [^, '{']
+      KC_NONUS_BACKSLASH:
+        base: [«, <]
+        shift: [», '>']
+      KC_QUOTE:
+        base: ['`', '''']
+        shift: ['`', '"']
+      KC_RBRC:
+        base: [¸, ']']
+        shift: [¨, '}']
+      KC_SLASH:
+        base: [é, /]
+        shift: [É, '?']
+  cv-RU:
+    linux:
+      KC_NONUS_BACKSLASH:
+        base: [/, \]
+        shift: ['|', /]
+  dv-MV:
+    linux:
+      KC_0:
+        shift: [), (]
+      KC_9:
+        shift: [(, )]
+      KC_A:
+        base: [ަ, ]
+        shift: [ާ, ]
+      KC_COMMA:
+        shift: [<, '>']
+      KC_DOT:
+        shift: ['>', <]
+      KC_E:
+        base: [ެ, ]
+        shift: [ޭ, ]
+      KC_F:
+        shift: [ﷲ, null]
+      KC_I:
+        base: [ި, ]
+        shift: [ީ, ]
+      KC_LBRC:
+        base: ['[', ']']
+        shift: ['{', '}']
+      KC_O:
+        base: [ޮ, ]
+        shift: [ޯ, ]
+      KC_Q:
+        base: [ް, ]
+      KC_RBRC:
+        base: [']', '[']
+        shift: ['}', '{']
+      KC_U:
+        base: [ު, ]
+        shift: [ޫ, ]
+    windows:
+      KC_0:
+        shift: [(, )]
+      KC_9:
+        shift: [), (]
+      KC_A:
+        base: [ަ, ]
+        shift: [ާ, ]
+      KC_COMMA:
+        shift: ['>', <]
+      KC_DOT:
+        shift: [<, '>']
+      KC_E:
+        base: [ެ, ]
+        shift: [ޭ, ]
+      KC_F:
+        shift: [ﷲ, null]
+      KC_I:
+        base: [ި, ]
+        shift: [ީ, ]
+      KC_LBRC:
+        base: [']', '[']
+        shift: ['}', '{']
+      KC_O:
+        base: [ޮ, ]
+        shift: [ޯ, ]
+      KC_Q:
+        base: [ް, ]
+      KC_RBRC:
+        base: ['[', ']']
+        shift: ['{', '}']
+      KC_U:
+        base: [ު, ]
+        shift: [ޫ, ]
+  dz-BT:
+    linux:
+      KC_4:
+        shift: [཈, null]
+      KC_A:
+        shift: [ྟ, ]
+      KC_B:
+        shift: [ྲ, ]
+      KC_BACKSLASH:
+        shift: [ྭ, ]
+      KC_C:
+        shift: [ཱ, ]
+      KC_COMMA:
+        shift: [ྶ, ]
+      KC_D:
+        shift: [ྡ, ]
+      KC_DOT:
+        shift: [ྷ, ]
+      KC_E:
+        shift: [ྒ, ]
+      KC_F:
+        shift: [ྣ, ]
+      KC_G:
+        shift: [ྤ, ]
+      KC_H:
+        shift: [ྥ, ]
+      KC_I:
+        base: [ོ, ]
+        shift: [ཽ, ]
+      KC_J:
+        shift: [ྦ, ]
+      KC_K:
+        shift: [ྨ, ]
+      KC_L:
+        shift: [ྩ, ]
+      KC_LBRC:
+        shift: [ྗ, ]
+      KC_M:
+        shift: [ྴ, ]
+      KC_MINUS:
+        shift: [ཿ, ]
+      KC_N:
+        shift: [ླ, ]
+      KC_O:
+        shift: [ྕ, ]
+      KC_P:
+        shift: [ྖ, ]
+      KC_Q:
+        shift: [ྐ, ]
+      KC_QUOTE:
+        shift: [ྫ, ]
+      KC_R:
+        shift: [ྔ, ]
+      KC_RBRC:
+        shift: [ྙ, ]
+      KC_S:
+        shift: [ྠ, ]
+      KC_SEMICOLON:
+        shift: [ྪ, ]
+      KC_SLASH:
+        shift: [ྸ, ]
+      KC_T:
+        base: [ི, ]
+        shift: [ྀ, ]
+      KC_U:
+        base: [ེ, ]
+        shift: [ཻ, ]
+      KC_V:
+        shift: [ྱ, ]
+      KC_W:
+        shift: [ྑ, ]
+      KC_X:
+        shift: [ྯ, ]
+      KC_Y:
+        base: [ུ, ]
+        shift: [྄, ]
+      KC_Z:
+        shift: [ྮ, ]
+    windows:
+      KC_A:
+        shift: [ྟ, ]
+      KC_B:
+        shift: [ྲ, ]
+      KC_BACKSLASH:
+        shift: [ྭ, ]
+      KC_C:
+        shift: [ཱ, ]
+      KC_COMMA:
+        shift: [ྶ, ]
+      KC_D:
+        shift: [ྡ, ]
+      KC_DOT:
+        shift: [ྷ, ]
+      KC_E:
+        shift: [ྒ, ]
+      KC_F:
+        shift: [ྣ, ]
+      KC_G:
+        shift: [ྤ, ]
+      KC_H:
+        shift: [ྥ, ]
+      KC_I:
+        base: [ོ, ]
+        shift: [ཽ, ]
+      KC_J:
+        shift: [ྦ, ]
+      KC_K:
+        shift: [ྨ, ]
+      KC_L:
+        shift: [ྩ, ]
+      KC_LBRC:
+        shift: [ྗ, ]
+      KC_M:
+        shift: [ྴ, ]
+      KC_MINUS:
+        shift: [ཿ, ]
+      KC_N:
+        shift: [ླ, ]
+      KC_O:
+        shift: [ྕ, ]
+      KC_P:
+        shift: [ྖ, ]
+      KC_Q:
+        shift: [ྐ, ]
+      KC_QUOTE:
+        shift: [ྫ, ]
+      KC_R:
+        shift: [ྔ, ]
+      KC_RBRC:
+        shift: [ྙ, ]
+      KC_S:
+        shift: [ྠ, ]
+      KC_SEMICOLON:
+        shift: [ྪ, ]
+      KC_SLASH:
+        shift: [ྸ, ]
+      KC_T:
+        base: [ི, ]
+        shift: [ྀ, ]
+      KC_U:
+        base: [ེ, ]
+        shift: [ཻ, ]
+      KC_V:
+        shift: [ྱ, ]
+      KC_W:
+        shift: [ྑ, ]
+      KC_X:
+        shift: [ྯ, ]
+      KC_Y:
+        base: [ུ, ]
+        shift: [྄, ]
+      KC_Z:
+        shift: [ྮ, ]
+  el-GR:
+    linux:
+      KC_NONUS_BACKSLASH:
+        base: [«, <]
+        shift: [», '>']
+      KC_SEMICOLON:
+        base: [´, ΄]
+      KC_W:
+        shift: [Σ, ΅]
+      KC_Z:
+        shift: [Ζ, null]
+    windows:
+      KC_Z:
+        shift: [Ζ, null]
+  en-AU:
+    windows:
+      KC_NONUS_BACKSLASH:
+        base: [\, <]
+        shift: ['|', '>']
+  en-CA:
+    linux:
+      KC_2:
+        shift: ['"', '@']
+      KC_3:
+        shift: [/, '#']
+      KC_6:
+        shift: ['?', ^]
+      KC_BACKSLASH:
+        base: [<, \]
+        shift: ['>', '|']
+      KC_COMMA:
+        shift: ['''', <]
+      KC_DOT:
+        shift: [., '>']
+      KC_GRAVE:
+        base: ['#', '`']
+        shift: ['|', '~']
+      KC_LBRC:
+        base: [^, '[']
+        shift: [^, '{']
+      KC_NONUS_BACKSLASH:
+        base: [«, <]
+        shift: [», '>']
+      KC_QUOTE:
+        base: ['`', '''']
+        shift: ['`', '"']
+      KC_RBRC:
+        base: [¸, ']']
+        shift: [¨, '}']
+      KC_SLASH:
+        base: [é, /]
+        shift: [É, '?']
+    windows:
+      KC_NONUS_BACKSLASH:
+        base: [\, <]
+        shift: ['|', '>']
+  en-FM:
+    windows:
+      KC_NONUS_BACKSLASH:
+        base: [\, <]
+        shift: ['|', '>']
+  en-GH:
+    linux:
+      KC_4:
+        shift: [₵, $]
+    windows:
+      KC_NONUS_BACKSLASH:
+        base: [\, <]
+        shift: ['|', '>']
+  en-GU:
+    windows:
+      KC_NONUS_BACKSLASH:
+        base: [\, <]
+        shift: ['|', '>']
+  en-IE:
+    windows:
+      KC_2:
+        shift: ['@', '"']
+      KC_3:
+        shift: ['#', £]
+      KC_BACKSLASH:
+        base: [\, '#']
+        shift: ['|', '~']
+      KC_GRAVE:
+        shift: ['~', ¬]
+      KC_QUOTE:
+        shift: ['"', '@']
+  en-IN:
+    windows:
+      KC_NONUS_BACKSLASH:
+        base: [\, <]
+        shift: ['|', '>']
+  en-LK:
+    windows:
+      KC_NONUS_BACKSLASH:
+        base: [\, <]
+        shift: ['|', '>']
+  en-NG:
+    windows:
+      KC_4:
+        shift: [$, ₦]
+      KC_NONUS_BACKSLASH:
+        base: [\, <]
+        shift: ['|', '>']
+  en-NZ:
+    windows:
+      KC_NONUS_BACKSLASH:
+        base: [\, <]
+        shift: ['|', '>']
+  en-PG:
+    windows:
+      KC_NONUS_BACKSLASH:
+        base: [\, <]
+        shift: ['|', '>']
+  en-PH:
+    windows:
+      KC_NONUS_BACKSLASH:
+        base: [\, <]
+        shift: ['|', '>']
+  en-PK:
+    windows:
+      KC_NONUS_BACKSLASH:
+        base: [\, <]
+        shift: ['|', '>']
+  en-SB:
+    windows:
+      KC_NONUS_BACKSLASH:
+        base: [\, <]
+        shift: ['|', '>']
+  en-SG:
+    windows:
+      KC_NONUS_BACKSLASH:
+        base: [\, <]
+        shift: ['|', '>']
+  en-UG:
+    windows:
+      KC_NONUS_BACKSLASH:
+        base: [\, <]
+        shift: ['|', '>']
+  en-US:
+    windows:
+      KC_NONUS_BACKSLASH:
+        base: [\, <]
+        shift: ['|', '>']
+  en-VU:
+    windows:
+      KC_NONUS_BACKSLASH:
+        base: [\, <]
+        shift: ['|', '>']
+  en-ZA:
+    windows:
+      KC_NONUS_BACKSLASH:
+        base: [\, <]
+        shift: ['|', '>']
+  en-ZM:
+    windows:
+      KC_NONUS_BACKSLASH:
+        base: [\, <]
+        shift: ['|', '>']
+  et-EE:
+    linux:
+      KC_BACKSLASH:
+        base: ['''', \]
+        shift: ['*', '|']
+      KC_COMMA:
+        shift: [;, <]
+      KC_DOT:
+        shift: [':', '>']
+      KC_GRAVE:
+        base: [ˇ, '`']
+      KC_SLASH:
+        base: ['-', /]
+        shift: [_, '?']
+    windows:
+      KC_BACKSLASH:
+        base: ['''', \]
+        shift: ['*', '|']
+      KC_COMMA:
+        shift: [;, <]
+      KC_DOT:
+        shift: [':', '>']
+      KC_GRAVE:
+        base: [ˇ, '`']
+      KC_SLASH:
+        base: ['-', /]
+        shift: [_, '?']
+  fa-IR:
+    linux:
+      KC_0:
+        base: [۰, '0']
+        shift: [(, )]
+      KC_1:
+        base: [۱, '1']
+      KC_2:
+        base: [۲, '2']
+        shift: [٬, '@']
+      KC_3:
+        base: [۳, '3']
+        shift: [٫, '#']
+      KC_4:
+        base: [۴, '4']
+        shift: [﷼, $]
+      KC_5:
+        base: [۵, '5']
+        shift: [٪, '%']
+      KC_6:
+        base: [۶, '6']
+        shift: [×, ^]
+      KC_7:
+        base: [۷, '7']
+        shift: [،, '&']
+      KC_8:
+        base: [۸, '8']
+      KC_9:
+        base: [۹, '9']
+        shift: [), (]
+      KC_A:
+        shift: [ؤ, null]
+      KC_B:
+        shift: [‌, null]
+      KC_D:
+        shift: [ي, null]
+      KC_DOT:
+        shift: [<, '>']
+      KC_E:
+        shift: [ٍ, null]
+      KC_F:
+        shift: [إ, null]
+      KC_G:
+        shift: [أ, null]
+      KC_GRAVE:
+        base: [‍, '`']
+        shift: [÷, '~']
+      KC_H:
+        shift: [آ, null]
+      KC_I:
+        shift: [ّ, '[']
+      KC_J:
+        shift: [ة, null]
+      KC_LBRC:
+        shift: ['}', '{']
+      KC_M:
+        shift: [ء, null]
+      KC_MINUS:
+        shift: [ـ, _]
+      KC_N:
+        shift: [ٔ, null]
+      KC_NONUS_BACKSLASH:
+        base: [<, پ]
+        shift: ['>', '|']
+      KC_P:
+        shift: ['[', null]
+      KC_Q:
+        shift: [ْ, null]
+      KC_QUOTE:
+        shift: [؛, null]
+      KC_R:
+        shift: [ً, null]
+      KC_RBRC:
+        shift: ['{', '}']
+      KC_S:
+        shift: [ئ, null]
+      KC_SEMICOLON:
+        shift: [':', null]
+      KC_SLASH:
+        shift: [؟, '?']
+      KC_T:
+        shift: [ُ, null]
+      KC_U:
+        shift: [َ, null]
+      KC_V:
+        shift: [ٰ, null]
+      KC_W:
+        shift: [ٌ, null]
+      KC_X:
+        shift: [ٓ, null]
+      KC_Y:
+        shift: [ِ, null]
+      KC_Z:
+        shift: [ك, null]
+    windows:
+      KC_0:
+        shift: [(, )]
+      KC_9:
+        shift: [), (]
+      KC_A:
+        shift: [َ, null]
+      KC_B:
+        shift: [إ, null]
+      KC_BACKSLASH:
+        base: [پ, \]
+      KC_COMMA:
+        shift: [<, '>']
+      KC_D:
+        shift: [ِ, null]
+      KC_E:
+        shift: [ٍ, null]
+      KC_F:
+        shift: [ّ, null]
+      KC_G:
+        shift: [ۀ, null]
+      KC_GRAVE:
+        base: [÷, '`']
+        shift: [×, '~']
+      KC_H:
+        shift: [آ, null]
+      KC_I:
+        shift: [']', '[']
+      KC_J:
+        shift: [ـ, null]
+      KC_K:
+        shift: [«, »]
+      KC_L:
+        shift: [», «]
+      KC_LBRC:
+        shift: ['}', '{']
+      KC_M:
+        base: [ئ, پ]
+        shift: [ء, null]
+      KC_N:
+        shift: [أ, null]
+      KC_O:
+        shift: ['[', ']']
+      KC_P:
+        shift: [\, null]
+      KC_Q:
+        shift: [ً, null]
+      KC_QUOTE:
+        shift: ['"', null]
+      KC_R:
+        shift: [ريال, null]
+      KC_RBRC:
+        shift: ['{', '}']
+      KC_S:
+        shift: [ُ, null]
+      KC_SEMICOLON:
+        shift: [':', null]
+      KC_SLASH:
+        shift: [؟, '?']
+      KC_T:
+        shift: [،, null]
+      KC_U:
+        shift: [',', null]
+      KC_V:
+        shift: [ؤ, null]
+      KC_W:
+        shift: [ٌ, null]
+      KC_X:
+        shift: [ي, null]
+      KC_Y:
+        shift: [؛, null]
+      KC_Z:
+        shift: [ة, null]
+  fo-FO:
+    linux:
+      KC_QUOTE:
+        base: [ø, Æ]
+        shift: [Ø, æ]
+      KC_RBRC:
+        base: [ð, ¨]
+        shift: [Ð, ^]
+      KC_SEMICOLON:
+        base: [æ, Ø]
+        shift: [Æ, ø]
+    windows:
+      KC_QUOTE:
+        base: [ø, Æ]
+        shift: [Ø, æ]
+      KC_RBRC:
+        base: [ð, ¨]
+        shift: [Ð, ^]
+      KC_SEMICOLON:
+        base: [æ, Ø]
+        shift: [Æ, ø]
+  fr-CA:
+    linux:
+      KC_COMMA:
+        shift: ['''', <]
+      KC_DOT:
+        shift: [., '>']
+      KC_SLASH:
+        base: [é, /]
+        shift: [É, '?']
+    windows:
+      KC_2:
+        shift: ['@', '"']
+      KC_3:
+        shift: ['#', /]
+      KC_BACKSLASH:
+        base: [à, <]
+        shift: [À, '>']
+      KC_COMMA:
+        shift: ['''', <]
+      KC_DOT:
+        shift: ['"', '>']
+      KC_GRAVE:
+        base: [/, '#']
+        shift: [\, '|']
+      KC_LBRC:
+        shift: [¨, ^]
+      KC_NONUS_BACKSLASH:
+        base: [ù, «]
+        shift: [Ù, »]
+      KC_QUOTE:
+        base: [è, '`']
+        shift: [È, '`']
+      KC_RBRC:
+        base: [ç, ¸]
+        shift: [Ç, ¨]
+      KC_SLASH:
+        base: [é, /]
+        shift: [É, '?']
+  fr-CD:
+    linux:
+      KC_0:
+        base: [̈, à]
+      KC_2:
+        base: [́, é]
+      KC_3:
+        base: [̀, '"']
+      KC_4:
+        base: [(, '''']
+      KC_5:
+        base: ['{', (]
+      KC_6:
+        base: ['}', '-']
+      KC_7:
+        base: [), è]
+      KC_8:
+        base: [̂, _]
+      KC_9:
+        base: [̌, ç]
+      KC_BACKSLASH:
+        base: ['"', '*']
+        shift: [\, µ]
+      KC_GRAVE:
+        base: ['`', ²]
+        shift: ['~', null]
+      KC_LBRC:
+        base: [ɛ, ^]
+        shift: [Ɛ, ¨]
+      KC_MINUS:
+        base: ['-', )]
+        shift: [_, °]
+      KC_NONUS_BACKSLASH:
+        base: [\, <]
+        shift: ['|', '>']
+      KC_QUOTE:
+        base: [ɔ, ù]
+        shift: [Ɔ, '%']
+      KC_RBRC:
+        base: ['*', $]
+        shift: [^, £]
+      KC_SLASH:
+        shift: ['''', §]
+  fr-CI:
+    linux:
+      KC_GRAVE:
+        shift: ['~', null]
+  fr-CM:
+    linux:
+      KC_0:
+        base: ['0', à]
+        shift: [), '0']
+      KC_1:
+        base: ['1', '&']
+        shift: ['!', '1']
+      KC_2:
+        base: ['2', é]
+        shift: ['@', '2']
+      KC_3:
+        base: ['3', '"']
+        shift: ['#', '3']
+      KC_4:
+        base: ['4', '''']
+        shift: [$, '4']
+      KC_5:
+        base: ['5', (]
+        shift: ['%', '5']
+      KC_6:
+        base: ['6', '-']
+        shift: [^, '6']
+      KC_7:
+        base: ['7', è]
+        shift: ['&', '7']
+      KC_8:
+        base: ['8', _]
+        shift: ['*', '8']
+      KC_9:
+        base: ['9', ç]
+        shift: [(, '9']
+      KC_A:
+        base: [a, q]
+        shift: [A, Q]
+      KC_BACKSLASH:
+        base: [\, '*']
+        shift: ['|', µ]
+      KC_COMMA:
+        base: [',', ;]
+        shift: [<, .]
+      KC_DOT:
+        base: [., ':']
+        shift: ['>', /]
+      KC_GRAVE:
+        base: ['`', ²]
+        shift: ['~', null]
+      KC_LBRC:
+        base: ['[', ^]
+        shift: ['{', ¨]
+      KC_M:
+        base: [m, ',']
+        shift: [M, '?']
+      KC_MINUS:
+        base: ['-', )]
+        shift: [_, °]
+      KC_Q:
+        base: [q, a]
+        shift: [Q, A]
+      KC_QUOTE:
+        base: ['''', ù]
+        shift: ['"', '%']
+      KC_RBRC:
+        base: [']', $]
+        shift: ['}', £]
+      KC_SEMICOLON:
+        base: [;, m]
+        shift: [':', M]
+      KC_SLASH:
+        base: [/, '!']
+        shift: ['?', §]
+      KC_W:
+        base: [w, z]
+        shift: [W, Z]
+      KC_Z:
+        base: [z, w]
+        shift: [Z, W]
+  fr-FR:
+    linux:
+      KC_GRAVE:
+        shift: ['~', null]
+  fr-MG:
+    linux:
+      KC_GRAVE:
+        shift: ['~', null]
+  fr-NC:
+    linux:
+      KC_GRAVE:
+        shift: ['~', null]
+  fr-SN:
+    linux:
+      KC_BACKSLASH:
+        base: [µ, '*']
+        shift: [£, µ]
+      KC_GRAVE:
+        shift: ['%', null]
+      KC_LBRC:
+        base: [ŋ, ^]
+        shift: [Ŋ, ¨]
+      KC_QUOTE:
+        base: [ñ, ù]
+        shift: [Ñ, '%']
+  gn-PY:
+    linux:
+      KC_0:
+        shift: ['=', )]
+      KC_2:
+        shift: ['"', '@']
+      KC_7:
+        shift: [/, '&']
+      KC_8:
+        shift: [(, '*']
+      KC_9:
+        shift: [), (]
+      KC_COMMA:
+        shift: [;, <]
+      KC_DOT:
+        shift: [':', '>']
+      KC_SLASH:
+        base: ['-', /]
+        shift: [_, '?']
+    windows:
+      KC_0:
+        shift: ['=', )]
+      KC_2:
+        shift: ['"', '@']
+      KC_7:
+        shift: [/, '&']
+      KC_8:
+        shift: [(, '*']
+      KC_9:
+        shift: [), (]
+      KC_COMMA:
+        shift: [;, <]
+      KC_DOT:
+        shift: [':', '>']
+      KC_SLASH:
+        base: ['-', /]
+        shift: [_, '?']
+  ha-NG:
+    linux:
+      KC_NONUS_BACKSLASH:
+        base: [<, \]
+        shift: ['>', '|']
+  he-IL:
+    linux:
+      KC_0:
+        shift: [(, )]
+      KC_9:
+        shift: [), (]
+      KC_A:
+        shift: [A, null]
+      KC_B:
+        shift: [B, null]
+      KC_C:
+        shift: [C, null]
+      KC_COMMA:
+        shift: ['>', null]
+      KC_D:
+        shift: [D, null]
+      KC_DOT:
+        shift: [<, '>']
+      KC_E:
+        shift: [E, null]
+      KC_F:
+        shift: [F, null]
+      KC_G:
+        shift: [G, ׳]
+      KC_H:
+        shift: [H, null]
+      KC_I:
+        shift: [I, null]
+      KC_J:
+        shift: [J, null]
+      KC_K:
+        shift: [K, null]
+      KC_L:
+        shift: [L, null]
+      KC_LBRC:
+        base: [']', '[']
+        shift: ['}', '{']
+      KC_M:
+        shift: [M, null]
+      KC_N:
+        shift: [N, null]
+      KC_NONUS_BACKSLASH:
+        base: [<, \]
+        shift: ['>', '|']
+      KC_O:
+        shift: [O, ּ]
+      KC_P:
+        shift: [P, null]
+      KC_Q:
+        shift: [Q, null]
+      KC_R:
+        shift: [R, null]
+      KC_RBRC:
+        base: ['[', ']']
+        shift: ['{', '}']
+      KC_S:
+        shift: [S, null]
+      KC_T:
+        shift: [T, null]
+      KC_U:
+        shift: [U, null]
+      KC_V:
+        shift: [V, null]
+      KC_W:
+        shift: [W, null]
+      KC_X:
+        shift: [X, null]
+      KC_Y:
+        shift: [Y, null]
+      KC_Z:
+        shift: [Z, null]
+    windows:
+      KC_0:
+        shift: [(, )]
+      KC_9:
+        shift: [), (]
+      KC_A:
+        shift: [A, null]
+      KC_B:
+        shift: [B, null]
+      KC_C:
+        shift: [C, null]
+      KC_COMMA:
+        shift: ['>', null]
+      KC_D:
+        shift: [D, null]
+      KC_DOT:
+        shift: [<, '>']
+      KC_E:
+        shift: [E, null]
+      KC_F:
+        shift: [F, null]
+      KC_G:
+        shift: [G, ׳]
+      KC_H:
+        shift: [H, null]
+      KC_I:
+        shift: [I, null]
+      KC_J:
+        shift: [J, null]
+      KC_K:
+        shift: [K, null]
+      KC_L:
+        shift: [L, null]
+      KC_LBRC:
+        base: [']', '[']
+        shift: ['}', '{']
+      KC_M:
+        shift: [M, null]
+      KC_N:
+        shift: [N, null]
+      KC_O:
+        shift: [O, ּ]
+      KC_P:
+        shift: [P, null]
+      KC_Q:
+        shift: [Q, null]
+      KC_R:
+        shift: [R, null]
+      KC_RBRC:
+        base: ['[', ']']
+        shift: ['{', '}']
+      KC_S:
+        shift: [S, null]
+      KC_T:
+        shift: [T, null]
+      KC_U:
+        shift: [U, null]
+      KC_V:
+        shift: [V, null]
+      KC_W:
+        shift: [W, null]
+      KC_X:
+        shift: [X, null]
+      KC_Y:
+        shift: [Y, null]
+      KC_Z:
+        shift: [Z, null]
+  hr-HR:
+    linux:
+      KC_BACKSLASH:
+        base: [ž, \]
+        shift: [Ž, '|']
+      KC_COMMA:
+        shift: [;, <]
+      KC_DOT:
+        shift: [':', '>']
+      KC_GRAVE:
+        base: ['`', ¸]
+        shift: ['~', ¨]
+      KC_SLASH:
+        base: ['-', /]
+        shift: [_, '?']
+  hu-HU:
+    linux:
+      KC_1:
+        shift: ['''', '!']
+      KC_2:
+        shift: ['"', '@']
+      KC_3:
+        shift: [+, '#']
+      KC_4:
+        shift: ['!', $]
+      KC_6:
+        shift: [/, ^]
+      KC_7:
+        shift: ['=', '&']
+      KC_8:
+        shift: [(, '*']
+      KC_9:
+        shift: [), (]
+      KC_BACKSLASH:
+        base: [ű, â]
+        shift: [Ű, Â]
+      KC_GRAVE:
+        shift: [§, \xb4\xb4]
+      KC_LBRC:
+        base: [ő, ă]
+        shift: [Ő, Ă]
+      KC_MINUS:
+        shift: [Ü, ü]
+      KC_SLASH:
+        base: ['-', /]
+        shift: [_, '?']
+    windows:
+      KC_1:
+        shift: ['''', '!']
+      KC_2:
+        shift: ['"', '@']
+      KC_3:
+        shift: [+, '#']
+      KC_4:
+        shift: ['!', $]
+      KC_6:
+        shift: [/, ^]
+      KC_7:
+        shift: ['=', '&']
+      KC_8:
+        shift: [(, '*']
+      KC_9:
+        shift: [), (]
+      KC_BACKSLASH:
+        base: [ű, â]
+        shift: [Ű, Â]
+      KC_GRAVE:
+        shift: [§, \xb4\xb4]
+      KC_LBRC:
+        base: [ő, ă]
+        shift: [Ő, Ă]
+      KC_MINUS:
+        shift: [Ü, ü]
+      KC_SLASH:
+        base: ['-', /]
+        shift: [_, '?']
+  hw-US:
+    linux:
+      KC_QUOTE:
+        base: ['''', ʻ]
+  hy-AM:
+    linux:
+      KC_7:
+        base: [․, .]
+    windows:
+      KC_3:
+        base: ['-', ֊]
+      KC_4:
+        shift: [֏, $]
+      KC_5:
+        shift: [֊, …]
+      KC_6:
+        shift: [—, '%']
+      KC_7:
+        base: [․, .]
+  ig-NG:
+    linux:
+      KC_NONUS_BACKSLASH:
+        base: [<, \]
+        shift: ['>', '|']
+  is-IS:
+    linux:
+      KC_0:
+        shift: ['=', )]
+      KC_6:
+        shift: ['&', ^]
+      KC_7:
+        shift: [/, '&']
+      KC_8:
+        shift: [(, '*']
+      KC_9:
+        shift: [), (]
+      KC_COMMA:
+        shift: [;, <]
+      KC_DOT:
+        shift: [':', '>']
+    windows:
+      KC_0:
+        shift: ['=', )]
+      KC_6:
+        shift: ['&', ^]
+      KC_7:
+        shift: [/, '&']
+      KC_8:
+        shift: [(, '*']
+      KC_9:
+        shift: [), (]
+      KC_COMMA:
+        shift: [;, <]
+      KC_DOT:
+        shift: [':', '>']
+      KC_QUOTE:
+        shift: ['''', ´]
+  iu-CA:
+    linux:
+      KC_RBRC:
+        base: [˙, ']']
+        shift: [ᐞ, '}']
+  ja-JP:
+    linux:
+      KC_0:
+        shift: ['~', null]
+    windows:
+      KC_0:
+        shift: [), null]
+      KC_2:
+        shift: ['@', '"']
+      KC_6:
+        shift: [^, '&']
+      KC_7:
+        shift: ['&', '''']
+      KC_8:
+        shift: ['*', (]
+      KC_9:
+        shift: [(, )]
+      KC_BACKSLASH:
+        base: [\, ']']
+        shift: ['|', '}']
+      KC_EQUAL:
+        base: ['=', ^]
+        shift: [+, '~']
+      KC_GRAVE:
+        base: ['`', 􀀧]
+        shift: ['~', null]
+      KC_LBRC:
+        base: ['[', '@']
+        shift: ['{', '`']
+      KC_MINUS:
+        shift: [_, '=']
+      KC_NONUS_BACKSLASH:
+        base: [\, <]
+        shift: ['|', '>']
+      KC_QUOTE:
+        base: ['''', ':']
+        shift: ['"', '*']
+      KC_RBRC:
+        base: [']', '[']
+        shift: ['}', '{']
+      KC_SEMICOLON:
+        shift: [':', +]
+  ja-US:
+    windows:
+      KC_NONUS_BACKSLASH:
+        base: [\, <]
+        shift: ['|', '>']
+  ka-GE:
+    linux:
+      KC_A:
+        shift: [A, null]
+      KC_B:
+        shift: [B, null]
+      KC_D:
+        shift: [D, null]
+      KC_E:
+        shift: [E, null]
+      KC_F:
+        shift: [F, null]
+      KC_G:
+        shift: [G, null]
+      KC_GRAVE:
+        base: [„, '`']
+        shift: [“, '~']
+      KC_H:
+        shift: [H, null]
+      KC_I:
+        shift: [I, null]
+      KC_K:
+        shift: [K, null]
+      KC_L:
+        shift: [L, null]
+      KC_M:
+        shift: [M, null]
+      KC_N:
+        shift: [N, null]
+      KC_NONUS_BACKSLASH:
+        base: [«, <]
+        shift: [», '>']
+      KC_O:
+        shift: [O, null]
+      KC_P:
+        shift: [P, null]
+      KC_Q:
+        shift: [Q, null]
+      KC_U:
+        shift: [U, null]
+      KC_V:
+        shift: [V, null]
+      KC_X:
+        shift: [X, null]
+      KC_Y:
+        shift: [Y, null]
+    windows:
+      KC_3:
+        shift: [№, '#']
+      KC_A:
+        shift: [A, null]
+      KC_B:
+        shift: [B, null]
+      KC_BACKSLASH:
+        base: ['=', \]
+        shift: [/, '|']
+      KC_C:
+        shift: [C, ჩ]
+      KC_COMMA:
+        shift: [;, <]
+      KC_D:
+        shift: [D, null]
+      KC_DOT:
+        shift: [':', '>']
+      KC_E:
+        shift: [E, null]
+      KC_EQUAL:
+        base: [ჟ, '=']
+      KC_F:
+        shift: [F, null]
+      KC_G:
+        shift: [G, null]
+      KC_GRAVE:
+        base: [ჭ, '`']
+        shift: [\, '~']
+      KC_H:
+        shift: [H, null]
+      KC_I:
+        shift: [I, null]
+      KC_J:
+        shift: [J, ჟ]
+      KC_K:
+        shift: [K, null]
+      KC_L:
+        shift: [L, null]
+      KC_LBRC:
+        base: [შ, '[']
+        shift: ['[', '{']
+      KC_M:
+        shift: [M, null]
+      KC_N:
+        shift: [N, null]
+      KC_NONUS_BACKSLASH:
+        base: [/, <]
+        shift: ['?', '>']
+      KC_O:
+        shift: [O, null]
+      KC_P:
+        shift: [P, null]
+      KC_Q:
+        shift: [Q, null]
+      KC_QUOTE:
+        base: [ჩ, '''']
+      KC_R:
+        shift: [R, ღ]
+      KC_RBRC:
+        base: [ღ, ']']
+        shift: [']', '}']
+      KC_S:
+        shift: [S, შ]
+      KC_SEMICOLON:
+        base: [თ, ;]
+      KC_SLASH:
+        base: [ძ, /]
+      KC_T:
+        shift: [T, თ]
+      KC_U:
+        shift: [U, null]
+      KC_V:
+        shift: [V, null]
+      KC_W:
+        shift: [W, ჭ]
+      KC_X:
+        shift: [X, null]
+      KC_Y:
+        shift: [Y, null]
+      KC_Z:
+        shift: [Z, ძ]
+  kb-DZ:
+    linux:
+      KC_GRAVE:
+        shift: [³, null]
+  kk-KZ:
+    linux:
+      KC_NONUS_BACKSLASH:
+        base: [<, \]
+        shift: ['>', '|']
+  km-KH:
+    linux:
+      KC_6:
+        shift: [៍, ]
+      KC_7:
+        shift: [័, ]
+      KC_8:
+        shift: [៏, ]
+      KC_A:
+        base: [ា, ]
+        shift: [៿, null]
+      KC_COMMA:
+        base: [៼, ',']
+        shift: [៻, <]
+      KC_E:
+        base: [េ, ]
+        shift: [ែ, ]
+      KC_GRAVE:
+        base: [«, '`']
+        shift: [», '~']
+      KC_H:
+        shift: [ះ, ]
+      KC_I:
+        base: [ិ, ]
+        shift: [ី, ]
+      KC_J:
+        base: [្, ]
+      KC_LBRC:
+        base: [ៀ, ]
+        shift: [ឿ, ]
+      KC_M:
+        shift: [ំ, ]
+      KC_MINUS:
+        shift: [៌, ]
+      KC_O:
+        base: [ោ, ]
+        shift: [ៅ, ]
+      KC_QUOTE:
+        base: [់, ]
+        shift: [៉, ]
+      KC_S:
+        shift: [ៃ, ]
+      KC_SEMICOLON:
+        base: [ើ, ]
+        shift: [៾, null]
+      KC_SLASH:
+        base: [៊, ]
+      KC_U:
+        base: [ុ, ]
+        shift: [ូ, ]
+      KC_V:
+        shift: [៽, null]
+      KC_W:
+        base: [ឹ, ]
+        shift: [ឺ, ]
+      KC_Y:
+        shift: [ួ, ]
+    windows:
+      KC_0:
+        shift: [៑, ]
+      KC_3:
+        shift: [៊, ]
+      KC_5:
+        shift: [័, ]
+      KC_6:
+        shift: [៌, ]
+      KC_7:
+        shift: [៍, ]
+      KC_8:
+        shift: [៏, ]
+      KC_9:
+        shift: [៎, ]
+      KC_A:
+        base: [ា, ]
+        shift: [ៃ, ]
+      KC_E:
+        base: [េ, ]
+        shift: [ែ, ]
+      KC_G:
+        shift: [ុះ, null]
+      KC_GRAVE:
+        base: [‌, ZWNJ]
+        shift: [‍, ZWJ]
+      KC_H:
+        shift: [ះ, ]
+      KC_I:
+        base: [ិ, ]
+        shift: [ី, ]
+      KC_J:
+        shift: [ុំ, null]
+      KC_LBRC:
+        base: [ើ, ]
+        shift: [ោះ, null]
+      KC_M:
+        shift: [ំ, ]
+      KC_O:
+        base: [ោ, ]
+        shift: [ៅ, ]
+      KC_QUOTE:
+        base: [់, ]
+        shift: [៉, ]
+      KC_RBRC:
+        base: [ឿ, ]
+        shift: [ៀ, ]
+      KC_S:
+        shift: [ាំ, null]
+      KC_SEMICOLON:
+        base: [ៈ, ]
+      KC_SLASH:
+        base: [​, ZWSP]
+      KC_U:
+        base: [ុ, ]
+        shift: [ូ, ]
+      KC_V:
+        shift: [េះ, null]
+      KC_W:
+        base: [ឹ, ]
+        shift: [ឺ, ]
+      KC_Y:
+        shift: [ួ, ]
+  ks-IN:
+    linux:
+      KC_0:
+        shift: [(, )]
+      KC_5:
+        shift: [٪, null]
+      KC_7:
+        shift: [ۖ, null]
+      KC_8:
+        shift: [٭, null]
+      KC_9:
+        shift: [), (]
+      KC_COMMA:
+        shift: ['>', <]
+      KC_DOT:
+        shift: [<, '>']
+      KC_LBRC:
+        base: [']', '[']
+        shift: ['}', '{']
+      KC_M:
+        shift: [‏, null]
+      KC_NONUS_BACKSLASH:
+        base: ['|', \]
+        shift: [¦, '|']
+      KC_RBRC:
+        base: ['[', ']']
+        shift: ['{', '}']
+      KC_V:
+        shift: [‎, null]
+      KC_X:
+        shift: [‌, null]
+      KC_Z:
+        shift: [‍, null]
+  ku-IQ:
+    linux:
+      KC_0:
+        base: [٠, '0']
+        shift: [(, )]
+      KC_1:
+        base: [١, '1']
+      KC_2:
+        base: [٢, '2']
+      KC_3:
+        base: [٣, '3']
+      KC_4:
+        base: [٤, '4']
+      KC_5:
+        base: [٥, '5']
+      KC_6:
+        base: [٦, '6']
+      KC_7:
+        base: [٧, '7']
+      KC_8:
+        base: [٨, '8']
+      KC_9:
+        base: [٩, '9']
+        shift: [), (]
+      KC_COMMA:
+        shift: ['>', <]
+      KC_DOT:
+        shift: [<, '>']
+      KC_GRAVE:
+        base: [‍, '`']
+      KC_H:
+        shift: [‌, null]
+      KC_LBRC:
+        base: [']', '[']
+        shift: ['}', '{']
+      KC_NONUS_BACKSLASH:
+        base: [<, \]
+        shift: ['>', '|']
+      KC_Q:
+        shift: [X, null]
+      KC_RBRC:
+        base: ['[', ']']
+        shift: ['{', '}']
+      KC_W:
+        shift: [X, null]
+  ky-KG:
+    linux:
+      KC_BACKSLASH:
+        base: [ү, \]
+        shift: [Ү, /]
+      KC_EQUAL:
+        base: [ң, '=']
+        shift: [Ң, +]
+      KC_MINUS:
+        base: [ө, '-']
+        shift: [Ө, _]
+      KC_NONUS_BACKSLASH:
+        base: [/, \]
+        shift: ['|', /]
+  lb-LU:
+    windows:
+      KC_LBRC:
+        base: [è, ü]
+        shift: [ü, è]
+      KC_QUOTE:
+        base: [à, ä]
+        shift: [ä, à]
+      KC_SEMICOLON:
+        base: [é, ö]
+        shift: [ö, é]
+  ln-CD:
+    linux:
+      KC_0:
+        base: [̈, à]
+      KC_2:
+        base: [́, é]
+      KC_3:
+        base: [̀, '"']
+      KC_4:
+        base: [(, '''']
+      KC_5:
+        base: ['{', (]
+      KC_6:
+        base: ['}', '-']
+      KC_7:
+        base: [), è]
+      KC_8:
+        base: [̂, _]
+      KC_9:
+        base: [̌, ç]
+      KC_BACKSLASH:
+        base: ['"', '*']
+        shift: [\, µ]
+      KC_GRAVE:
+        base: ['`', ²]
+        shift: ['~', null]
+      KC_LBRC:
+        base: [ɛ, ^]
+        shift: [Ɛ, ¨]
+      KC_MINUS:
+        base: ['-', )]
+        shift: [_, °]
+      KC_NONUS_BACKSLASH:
+        base: [\, <]
+        shift: ['|', '>']
+      KC_QUOTE:
+        base: [ɔ, ù]
+        shift: [Ɔ, '%']
+      KC_RBRC:
+        base: ['*', $]
+        shift: [^, £]
+      KC_SLASH:
+        shift: ['''', §]
+  lo-LA:
+    linux:
+      KC_5:
+        base: [ຸ, ]
+        shift: [໌, ]
+      KC_6:
+        base: [ູ, ]
+        shift: [ຼ, ]
+      KC_A:
+        base: [ັ, ]
+        shift: [ັ, null]
+      KC_B:
+        base: [ຶ, ]
+        shift: [ຶ, null]
+      KC_E:
+        shift: [ຳ, null]
+      KC_EQUAL:
+        base: [ໍ, ]
+        shift: [ໍ, null]
+      KC_GRAVE:
+        base: [‍, '`']
+        shift: [‍, '~']
+      KC_H:
+        base: [້, ]
+        shift: [໊, ]
+      KC_J:
+        base: [່, ]
+        shift: [໋, ]
+      KC_N:
+        base: [ື, ]
+        shift: [ື, null]
+      KC_O:
+        shift: [ນ, null]
+      KC_Q:
+        base: [ົ, ]
+        shift: [ົ, null]
+      KC_U:
+        base: [ີ, ]
+        shift: [ີ, null]
+      KC_V:
+        shift: [ອ, null]
+      KC_Y:
+        base: [ິ, ]
+        shift: [ິ, null]
+    windows:
+      KC_5:
+        base: [ຸ, ]
+        shift: [໌, ]
+      KC_6:
+        base: [ູ, ]
+        shift: [ຼ, ]
+      KC_A:
+        base: [ັ, ]
+        shift: [ັ້, null]
+      KC_B:
+        base: [ຶ, ]
+        shift: [ຶ້, null]
+      KC_EQUAL:
+        base: [ໍ, ]
+        shift: [ໍ່, null]
+      KC_H:
+        base: [້, ]
+        shift: [໊, ]
+      KC_J:
+        base: [່, ]
+        shift: [໋, ]
+      KC_N:
+        base: [ື, ]
+        shift: [ື້, null]
+      KC_Q:
+        base: [ົ, ]
+        shift: [ົ້, null]
+      KC_RBRC:
+        shift: [ຫຼ, null]
+      KC_U:
+        base: [ີ, ]
+        shift: [ີ້, null]
+      KC_Y:
+        base: [ິ, ]
+        shift: [ິ້, null]
+  lt-LT:
+    linux:
+      KC_0:
+        base: [“, '0']
+      KC_9:
+        base: [„, '9']
+      KC_NONUS_BACKSLASH:
+        base: [–, <]
+        shift: [€, '>']
+    windows:
+      KC_NONUS_BACKSLASH:
+        base: [\, <]
+        shift: ['|', '>']
+  mg-MG:
+    linux:
+      KC_GRAVE:
+        shift: ['~', null]
+  mi-NZ:
+    windows:
+      KC_NONUS_BACKSLASH:
+        base: [\, <]
+        shift: ['|', '>']
+  mk-MK:
+    linux:
+      KC_0:
+        shift: [), '=']
+      KC_2:
+        shift: [„, '"']
+      KC_3:
+        shift: [“, '#']
+      KC_6:
+        shift: [^, '&']
+      KC_7:
+        shift: ['&', /]
+      KC_8:
+        shift: ['*', (]
+      KC_9:
+        shift: [(, )]
+      KC_BACKSLASH:
+        base: [ж, \]
+        shift: [Ж, '|']
+      KC_COMMA:
+        shift: [;, <]
+      KC_DOT:
+        shift: [':', '>']
+      KC_EQUAL:
+        base: ['=', +]
+        shift: [+, '*']
+      KC_MINUS:
+        base: ['-', '''']
+        shift: [_, '?']
+    windows:
+      KC_0:
+        shift: [), '=']
+      KC_2:
+        shift: [„, '"']
+      KC_3:
+        shift: [“, '#']
+      KC_4:
+        shift: ['''', $]
+      KC_6:
+        shift: [‚, '&']
+      KC_7:
+        shift: [‘, /]
+      KC_8:
+        shift: ['*', (]
+      KC_9:
+        shift: [(, )]
+      KC_BACKSLASH:
+        base: [ж, \]
+        shift: [Ж, '|']
+      KC_COMMA:
+        shift: [;, <]
+      KC_DOT:
+        shift: [':', '>']
+      KC_EQUAL:
+        base: ['=', +]
+        shift: [+, '*']
+      KC_GRAVE:
+        base: [ѝ, '`']
+        shift: [Ѝ, '~']
+      KC_MINUS:
+        base: ['-', '''']
+        shift: ['-', '?']
+      KC_NONUS_BACKSLASH:
+        base: [ѐ, <]
+        shift: [Ѐ, '>']
+  mn-MN:
+    linux:
+      KC_4:
+        shift: [₮, null]
+    windows:
+      KC_0:
+        base: ['?', '0']
+        shift: ['0', '?']
+      KC_1:
+        base: [№, '1']
+        shift: ['1', №]
+      KC_2:
+        base: ['-', '2']
+        shift: ['2', '-']
+      KC_3:
+        base: ['"', '3']
+        shift: ['3', '"']
+      KC_4:
+        base: [₮, '4']
+        shift: ['4', null]
+      KC_5:
+        base: [':', '5']
+        shift: ['5', ':']
+      KC_6:
+        base: [., '6']
+        shift: ['6', .]
+      KC_7:
+        base: [_, '7']
+        shift: ['7', _]
+      KC_8:
+        base: [',', '8']
+        shift: ['8', ',']
+      KC_9:
+        base: ['%', '9']
+        shift: ['9', '%']
+      KC_BACKSLASH:
+        base: [\, '!']
+      KC_NONUS_BACKSLASH:
+        base: [\, (]
+        shift: ['|', )]
+  nh-MX:
+    linux:
+      KC_0:
+        shift: ['=', )]
+      KC_2:
+        shift: ['"', '@']
+      KC_7:
+        shift: [/, '&']
+      KC_8:
+        shift: [(, '*']
+      KC_9:
+        shift: [), (]
+      KC_COMMA:
+        shift: [;, <]
+      KC_DOT:
+        shift: [':', '>']
+      KC_SLASH:
+        base: ['-', /]
+        shift: [_, '?']
+  nn-NO:
+    linux:
+      KC_NONUS_BACKSLASH:
+        base: [<, '''']
+        shift: ['>', '*']
+    windows:
+      KC_NONUS_BACKSLASH:
+        base: [<, '''']
+        shift: ['>', '*']
+  nq-GN:
+    linux:
+      KC_0:
+        base: [߮, ]
+      KC_1:
+        base: [߱, ]
+      KC_2:
+        base: [߫, ]
+      KC_5:
+        base: [(, )]
+      KC_7:
+        base: [߬, ]
+      KC_9:
+        base: [߭, ]
+      KC_A:
+        base: [߫, ]
+        shift: [߫, null]
+      KC_B:
+        shift: [ߓ, null]
+      KC_COMMA:
+        shift: [؛, null]
+      KC_D:
+        shift: [ߘ, null]
+      KC_F:
+        shift: [ߝ, null]
+      KC_GRAVE:
+        base: [߬, ]
+      KC_H:
+        shift: [ߤ, null]
+      KC_I:
+        shift: [ߌ, null]
+      KC_K:
+        shift: [ߞ, null]
+      KC_LBRC:
+        base: [߳, ]
+        shift: [߳, null]
+      KC_MINUS:
+        base: [), (]
+        shift: [), null]
+      KC_P:
+        shift: [ߔ, null]
+      KC_Q:
+        shift: [ߊ, null]
+      KC_QUOTE:
+        base: [߯, ]
+      KC_S:
+        shift: [ߛ, null]
+      KC_SEMICOLON:
+        shift: [ߡ, null]
+      KC_SLASH:
+        shift: [߹, null]
+      KC_T:
+        shift: [ߕ, null]
+      KC_V:
+        shift: [ߢ, null]
+      KC_W:
+        shift: [<, '>']
+      KC_X:
+        shift: [،, null]
+      KC_Z:
+        shift: [ߥ, null]
+  oc-FR:
+    linux:
+      KC_GRAVE:
+        shift: [³, null]
+  os-RU:
+    linux:
+      KC_NONUS_BACKSLASH:
+        base: [/, \]
+        shift: ['|', /]
+  pl-PL:
+    windows:
+      KC_0:
+        shift: ['=', )]
+      KC_2:
+        shift: ['"', '@']
+      KC_4:
+        shift: [¤, $]
+      KC_6:
+        shift: ['&', ^]
+      KC_7:
+        shift: [/, '&']
+      KC_8:
+        shift: [(, '*']
+      KC_9:
+        shift: [), (]
+      KC_BACKSLASH:
+        base: [ó, \]
+        shift: [ź, '|']
+      KC_COMMA:
+        shift: [;, <]
+      KC_DOT:
+        shift: [':', '>']
+      KC_EQUAL:
+        base: ['''', '=']
+        shift: ['*', +]
+      KC_GRAVE:
+        base: [˛, '`']
+        shift: [·, '~']
+      KC_LBRC:
+        base: [ż, '[']
+        shift: [ń, '{']
+      KC_MINUS:
+        base: [+, '-']
+        shift: ['?', _]
+      KC_QUOTE:
+        base: [ą, '''']
+        shift: [ę, '"']
+      KC_RBRC:
+        base: [ś, ']']
+        shift: [ć, '}']
+      KC_SEMICOLON:
+        base: [ł, ;]
+        shift: [Ł, ':']
+      KC_SLASH:
+        base: ['-', /]
+        shift: [_, '?']
+      KC_Y:
+        base: [z, y]
+        shift: [Z, Y]
+      KC_Z:
+        base: [y, z]
+        shift: [Y, Z]
+  ps-AF:
+    linux:
+      KC_0:
+        shift: [(, )]
+      KC_4:
+        shift: [, null]
+      KC_6:
+        shift: [×, null]
+      KC_7:
+        shift: [», «]
+      KC_8:
+        shift: [«, »]
+      KC_9:
+        shift: [), (]
+      KC_B:
+        shift: [‌, null]
+      KC_E:
+        shift: [ٍ, null]
+      KC_GRAVE:
+        base: [‍, '`']
+        shift: [÷, '~']
+      KC_I:
+        shift: [ّ, null]
+      KC_LBRC:
+        shift: [']', '[']
+      KC_Q:
+        shift: [ْ, null]
+      KC_R:
+        shift: [ً, null]
+      KC_RBRC:
+        shift: ['[', ']']
+      KC_T:
+        shift: [ُ, null]
+      KC_U:
+        shift: [َ, null]
+      KC_W:
+        shift: [ٌ, null]
+      KC_Y:
+        shift: [ِ, null]
+    windows:
+      KC_0:
+        shift: [(, )]
+      KC_4:
+        shift: [؋, null]
+      KC_6:
+        shift: [×, null]
+      KC_7:
+        shift: [», «]
+      KC_8:
+        shift: [«, »]
+      KC_9:
+        shift: [), (]
+      KC_B:
+        shift: [‌, null]
+      KC_E:
+        shift: [ٍ, null]
+      KC_GRAVE:
+        base: [‍, '`']
+        shift: [ٔ, '~']
+      KC_I:
+        shift: [ّ, null]
+      KC_LBRC:
+        shift: [']', '[']
+      KC_Q:
+        shift: [ْ, null]
+      KC_R:
+        shift: [ً, null]
+      KC_RBRC:
+        shift: ['[', ']']
+      KC_S:
+        shift: [ۍ, ئ]
+      KC_T:
+        shift: [ُ, null]
+      KC_U:
+        shift: [َ, null]
+      KC_W:
+        shift: [ٌ, null]
+      KC_X:
+        base: [ط, ې]
+        shift: [ې, ط]
+      KC_Y:
+        shift: [ِ, null]
+      KC_Z:
+        base: [ظ, ۍ]
+        shift: [ئ, ظ]
+  pz-PL:
+    linux:
+      KC_GRAVE:
+        base: [˙, ˛]
+        shift: [˛, ˙]
+  qu-PE:
+    linux:
+      KC_0:
+        shift: ['=', )]
+      KC_2:
+        shift: ['"', '@']
+      KC_7:
+        shift: [/, '&']
+      KC_8:
+        shift: [(, '*']
+      KC_9:
+        shift: [), (]
+      KC_COMMA:
+        shift: [;, <]
+      KC_DOT:
+        shift: [':', '>']
+      KC_SLASH:
+        base: ['-', /]
+        shift: [_, '?']
+  ro-MD:
+    linux:
+      KC_BACKSLASH:
+        base: [\, â]
+        shift: ['|', Â]
+      KC_COMMA:
+        shift: [<, ;]
+      KC_DOT:
+        shift: ['>', ':']
+      KC_GRAVE:
+        base: ['`', „]
+        shift: ['~', ”]
+      KC_LBRC:
+        base: ['[', ă]
+        shift: ['{', Ă]
+      KC_QUOTE:
+        base: ['''', ț]
+        shift: ['"', Ț]
+      KC_RBRC:
+        base: [']', î]
+        shift: ['}', Î]
+      KC_SEMICOLON:
+        base: [;, ș]
+        shift: [':', Ș]
+  ro-RO:
+    linux:
+      KC_BACKSLASH:
+        base: [\, â]
+        shift: ['|', Â]
+      KC_COMMA:
+        shift: [<, ;]
+      KC_DOT:
+        shift: ['>', ':']
+      KC_GRAVE:
+        base: ['`', „]
+        shift: ['~', ”]
+      KC_LBRC:
+        base: ['[', ă]
+        shift: ['{', Ă]
+      KC_QUOTE:
+        base: ['''', ț]
+        shift: ['"', Ț]
+      KC_RBRC:
+        base: [']', î]
+        shift: ['}', Î]
+      KC_SEMICOLON:
+        base: [;, ș]
+        shift: [':', Ș]
+  ru-RU:
+    linux:
+      KC_NONUS_BACKSLASH:
+        base: [/, \]
+        shift: ['|', /]
+  sd-PK:
+    linux:
+      KC_0:
+        shift: [(, )]
+      KC_9:
+        shift: [), (]
+      KC_G:
+        shift: [گ, null]
+      KC_J:
+        shift: [ج, null]
+  se-FI:
+    linux:
+      KC_EQUAL:
+        base: [\, ´]
+  se-NO:
+    linux:
+      KC_0:
+        shift: ['=', )]
+      KC_2:
+        shift: ['"', '@']
+      KC_4:
+        shift: [¤, $]
+      KC_6:
+        shift: ['&', ^]
+      KC_7:
+        shift: [/, '&']
+      KC_8:
+        shift: [(, '*']
+      KC_9:
+        shift: [), (]
+      KC_COMMA:
+        shift: [;, <]
+      KC_DOT:
+        shift: [':', '>']
+      KC_EQUAL:
+        base: [\, '=']
+        shift: ['`', +]
+      KC_GRAVE:
+        base: ['|', '`']
+        shift: [§, '~']
+      KC_MINUS:
+        base: [+, '-']
+        shift: ['?', _]
+      KC_SLASH:
+        base: ['-', /]
+        shift: [_, '?']
+    windows:
+      KC_0:
+        shift: ['=', )]
+      KC_2:
+        shift: ['"', '@']
+      KC_4:
+        shift: [¤, $]
+      KC_6:
+        shift: ['&', ^]
+      KC_7:
+        shift: [/, '&']
+      KC_8:
+        shift: [(, '*']
+      KC_9:
+        shift: [), (]
+      KC_COMMA:
+        shift: [;, <]
+      KC_DOT:
+        shift: [':', '>']
+      KC_EQUAL:
+        base: [\, '=']
+        shift: ['`', +]
+      KC_GRAVE:
+        base: ['|', '`']
+        shift: [§, '~']
+      KC_MINUS:
+        base: [+, '-']
+        shift: ['?', _]
+      KC_SLASH:
+        base: ['-', /]
+        shift: [_, '?']
+  se-SE:
+    linux:
+      KC_EQUAL:
+        base: [\, ´]
+  si-LK:
+    linux:
+      KC_H:
+        shift: [ඃ, ]
+      KC_R:
+        shift: [්, ]
+      KC_Y:
+        shift: [්, ]
+    windows:
+      KC_A:
+        base: [්, ]
+        shift: [ෟ, ]
+      KC_BACKSLASH:
+        base: [්‍, \]
+      KC_D:
+        base: [ා, ]
+        shift: [ෘ, ]
+      KC_E:
+        base: [ැ, ]
+        shift: [ෑ, ]
+      KC_F:
+        base: [ෙ, ]
+      KC_GRAVE:
+        base: [්‍ර, '`']
+        shift: [ර්‍, '~']
+      KC_H:
+        shift: [්‍ය, null]
+      KC_J:
+        shift: [ළු, null]
+      KC_Q:
+        base: [ු, ]
+        shift: [ූ, ]
+      KC_S:
+        base: [ි, ]
+        shift: [ී, ]
+      KC_X:
+        base: [ං, ]
+        shift: [ඃ, ]
+  sl-SI:
+    linux:
+      KC_BACKSLASH:
+        base: [ž, \]
+        shift: [Ž, '|']
+      KC_COMMA:
+        shift: [;, <]
+      KC_DOT:
+        shift: [':', '>']
+      KC_SLASH:
+        base: ['-', /]
+        shift: [_, '?']
+    windows:
+      KC_BACKSLASH:
+        base: [ž, \]
+        shift: [Ž, '|']
+      KC_COMMA:
+        shift: [;, <]
+      KC_DOT:
+        shift: [':', '>']
+      KC_SLASH:
+        base: ['-', /]
+        shift: [_, '?']
+  sr-RS:
+    linux:
+      KC_BACKSLASH:
+        base: [ж, \]
+        shift: [Ж, '|']
+      KC_COMMA:
+        shift: [;, <]
+      KC_DOT:
+        shift: [':', '>']
+      KC_SLASH:
+        base: ['-', /]
+        shift: [_, '?']
+      KC_Z:
+        base: [ж, ѕ]
+        shift: [Ж, Ѕ]
+    windows:
+      KC_BACKSLASH:
+        base: [ж, \]
+        shift: [Ж, '|']
+      KC_COMMA:
+        shift: [;, <]
+      KC_DOT:
+        shift: [':', '>']
+      KC_SLASH:
+        base: ['-', /]
+        shift: [_, '?']
+  tg-TJ:
+    linux:
+      KC_EQUAL:
+        base: [ӯ, '=']
+        shift: [Ӯ, +]
+      KC_M:
+        base: [ӣ, ь]
+        shift: [Ӣ, Ь]
+      KC_MINUS:
+        base: [ғ, '-']
+        shift: [Ғ, _]
+      KC_NONUS_BACKSLASH:
+        base: [/, \]
+        shift: ['|', /]
+      KC_O:
+        base: [ҳ, щ]
+        shift: [Ҳ, Щ]
+      KC_S:
+        base: [ҷ, ы]
+        shift: [Ҷ, Ы]
+      KC_W:
+        base: [қ, ц]
+        shift: [Қ, Ц]
+    windows:
+      KC_EQUAL:
+        base: [ӯ, '=']
+        shift: [Ӯ, +]
+      KC_M:
+        base: [ӣ, ь]
+        shift: [Ӣ, Ь]
+      KC_MINUS:
+        base: [ғ, '-']
+        shift: [Ғ, _]
+      KC_O:
+        base: [ҳ, щ]
+        shift: [Ҳ, Щ]
+      KC_S:
+        base: [ҷ, ы]
+        shift: [Ҷ, Ы]
+      KC_W:
+        base: [қ, ц]
+        shift: [Қ, Ц]
+  th-TH:
+    linux:
+      KC_6:
+        base: [ุ, ]
+        shift: [ู, ]
+      KC_7:
+        base: [ึ, ]
+      KC_B:
+        base: [ิ, ]
+        shift: [ฺ, ]
+      KC_H:
+        base: [้, ]
+        shift: [็, ]
+      KC_J:
+        base: [่, ]
+        shift: [๋, ]
+      KC_N:
+        base: [ื, ]
+        shift: [์, ]
+      KC_U:
+        base: [ี, ]
+        shift: [๊, ]
+      KC_Y:
+        base: [ั, ]
+        shift: [ํ, ]
+    windows:
+      KC_6:
+        base: [ุ, ]
+        shift: [ู, ]
+      KC_7:
+        base: [ึ, ]
+      KC_B:
+        base: [ิ, ]
+        shift: [ฺ, ]
+      KC_H:
+        base: [้, ]
+        shift: [็, ]
+      KC_J:
+        base: [่, ]
+        shift: [๋, ]
+      KC_N:
+        base: [ื, ]
+        shift: [์, ]
+      KC_NONUS_BACKSLASH:
+        base: [ฃ, <]
+        shift: [ฅ, '>']
+      KC_U:
+        base: [ี, ]
+        shift: [๊, ]
+      KC_Y:
+        base: [ั, ]
+        shift: [ํ, ]
+  ti-ER:
+    linux:
+      KC_0:
+        base: [፻, '0']
+        shift: [፼, )]
+      KC_1:
+        base: [፩, '1']
+        shift: [፲, '!']
+      KC_2:
+        base: [፪, '2']
+        shift: [፳, '@']
+      KC_3:
+        base: [፫, '3']
+        shift: [፴, '#']
+      KC_4:
+        base: [፬, '4']
+        shift: [፵, $]
+      KC_5:
+        base: [፭, '5']
+        shift: [፶, '%']
+      KC_6:
+        base: [፮, '6']
+        shift: [፷, ^]
+      KC_7:
+        base: [፯, '7']
+        shift: [፸, '&']
+      KC_8:
+        base: [፰, '8']
+        shift: [፹, '*']
+      KC_9:
+        base: [፱, '9']
+        shift: [፺, (]
+      KC_BACKSLASH:
+        shift: [‐, '|']
+      KC_LBRC:
+        base: [ፀ, '[']
+        shift: [ጸ, '{']
+      KC_RBRC:
+        base: [ጨ, ']']
+        shift: [ኀ, '}']
+  ti-ET:
+    linux:
+      KC_0:
+        base: [፻, '0']
+        shift: [፼, )]
+      KC_1:
+        base: [፩, '1']
+        shift: [፲, '!']
+      KC_2:
+        base: [፪, '2']
+        shift: [፳, '@']
+      KC_3:
+        base: [፫, '3']
+        shift: [፴, '#']
+      KC_4:
+        base: [፬, '4']
+        shift: [፵, $]
+      KC_5:
+        base: [፭, '5']
+        shift: [፶, '%']
+      KC_6:
+        base: [፮, '6']
+        shift: [፷, ^]
+      KC_7:
+        base: [፯, '7']
+        shift: [፸, '&']
+      KC_8:
+        base: [፰, '8']
+        shift: [፹, '*']
+      KC_9:
+        base: [፱, '9']
+        shift: [፺, (]
+      KC_BACKSLASH:
+        shift: [‐, '|']
+      KC_LBRC:
+        base: [ፀ, '[']
+        shift: [ጸ, '{']
+      KC_RBRC:
+        base: [ጨ, ']']
+        shift: [ኀ, '}']
+  tk-TM:
+    linux:
+      KC_6:
+        shift: [^, №]
+      KC_NONUS_BACKSLASH:
+        base: [<, \]
+        shift: ['>', '|']
+  tn-BW:
+    linux:
+      KC_NONUS_BACKSLASH:
+        base: [<, \]
+        shift: ['>', '|']
+  tt-RU:
+    linux:
+      KC_NONUS_BACKSLASH:
+        base: [/, \]
+        shift: ['|', /]
+  ty-PF:
+    linux:
+      KC_GRAVE:
+        shift: ['~', null]
+      KC_QUOTE:
+        base: [ù, Ù]
+  ug-CN:
+    linux:
+      KC_0:
+        shift: [(, )]
+      KC_9:
+        shift: [), (]
+      KC_COMMA:
+        shift: [›, ‹]
+      KC_DOT:
+        shift: [‹, ›]
+      KC_LBRC:
+        base: [']', '[']
+        shift: [», null]
+      KC_RBRC:
+        base: ['[', ']']
+        shift: [«, null]
+    windows:
+      KC_0:
+        shift: [(, )]
+      KC_9:
+        shift: [), (]
+      KC_COMMA:
+        shift: ['>', <]
+      KC_DOT:
+        shift: [<, '>']
+      KC_L:
+        shift: [لا, ﻻ]
+      KC_LBRC:
+        base: [']', '[']
+        shift: [», «]
+      KC_RBRC:
+        base: ['[', ']']
+        shift: [«, »]
+  uk-UA:
+    linux:
+      KC_BACKSLASH:
+        base: [ґ, \]
+        shift: [Ґ, /]
+      KC_GRAVE:
+        shift: [ʼ, ’]
+      KC_NONUS_BACKSLASH:
+        base: [/, ґ]
+        shift: ['|', Ґ]
+  ur-PK:
+    windows:
+      KC_0:
+        shift: [(, )]
+      KC_5:
+        shift: [٪, null]
+      KC_7:
+        shift: [ۖ, null]
+      KC_8:
+        shift: [٭, null]
+      KC_9:
+        shift: [), (]
+      KC_COMMA:
+        shift: ['>', <]
+      KC_DOT:
+        shift: [<, '>']
+      KC_LBRC:
+        base: [']', '[']
+        shift: ['}', '{']
+      KC_M:
+        shift: [‏, null]
+      KC_RBRC:
+        base: ['[', ']']
+        shift: ['{', '}']
+      KC_V:
+        shift: [‎, null]
+      KC_X:
+        shift: [‌, null]
+      KC_Z:
+        shift: [‍, null]
+  vi-VN:
+    linux:
+      KC_5:
+        base: [̀, ]
+      KC_6:
+        base: [̉, ]
+      KC_7:
+        base: [̃, ]
+      KC_8:
+        base: [́, ]
+      KC_9:
+        base: [̣, ]
+    windows:
+      KC_5:
+        base: [̀, ]
+        shift: [̀, '%']
+      KC_6:
+        base: [̉, ]
+        shift: [̉, ^]
+      KC_7:
+        base: [̃, ]
+        shift: [̃, '&']
+      KC_8:
+        base: [́, ]
+        shift: [́, '*']
+      KC_9:
+        base: [̣, ]
+        shift: [̣, (]
+      KC_NONUS_BACKSLASH:
+        base: [\, <]
+        shift: ['|', '>']
+  wo-SN:
+    linux:
+      KC_7:
+        base: [è, ñ]
+      KC_9:
+        base: [ç, ŋ]
+      KC_BACKSLASH:
+        base: [µ, '*']
+        shift: [£, Ñ]
+      KC_GRAVE:
+        base: [², ã]
+        shift: ['%', Ã]
+      KC_LBRC:
+        base: [ŋ, ^]
+        shift: [Ŋ, ¨]
+      KC_MINUS:
+        shift: [°, É]
+      KC_QUOTE:
+        base: [ñ, ù]
+        shift: [Ñ, À]
+      KC_RBRC:
+        base: [$, ó]
+        shift: [£, Ó]
+      KC_SLASH:
+        shift: [§, Ŋ]
+  yi-IL:
+    linux:
+      KC_0:
+        shift: [(, )]
+      KC_9:
+        shift: [), (]
+      KC_A:
+        shift: [A, null]
+      KC_B:
+        shift: [B, null]
+      KC_C:
+        shift: [C, null]
+      KC_COMMA:
+        shift: ['>', null]
+      KC_D:
+        shift: [D, null]
+      KC_DOT:
+        shift: [<, '>']
+      KC_E:
+        shift: [E, null]
+      KC_F:
+        shift: [F, null]
+      KC_G:
+        shift: [G, ׳]
+      KC_H:
+        shift: [H, null]
+      KC_I:
+        shift: [I, null]
+      KC_J:
+        shift: [J, null]
+      KC_K:
+        shift: [K, null]
+      KC_L:
+        shift: [L, null]
+      KC_LBRC:
+        base: [']', '[']
+        shift: ['}', '{']
+      KC_M:
+        shift: [M, null]
+      KC_N:
+        shift: [N, null]
+      KC_NONUS_BACKSLASH:
+        base: [<, \]
+        shift: ['>', '|']
+      KC_O:
+        shift: [O, ּ]
+      KC_P:
+        shift: [P, null]
+      KC_Q:
+        shift: [Q, null]
+      KC_R:
+        shift: [R, null]
+      KC_RBRC:
+        base: ['[', ']']
+        shift: ['{', '}']
+      KC_S:
+        shift: [S, null]
+      KC_T:
+        shift: [T, null]
+      KC_U:
+        shift: [U, null]
+      KC_V:
+        shift: [V, null]
+      KC_W:
+        shift: [W, null]
+      KC_X:
+        shift: [X, null]
+      KC_Y:
+        shift: [Y, null]
+      KC_Z:
+        shift: [Z, null]
+  yo-NG:
+    windows:
+      KC_NONUS_BACKSLASH:
+        base: [\, <]
+        shift: ['|', '>']
+  zg-MA:
+    linux:
+      KC_0:
+        shift: ['0', )]
+      KC_2:
+        shift: ['2', '@']
+      KC_7:
+        shift: ['7', '&']
+      KC_9:
+        shift: ['9', (]
+      KC_A:
+        shift: [ⵇ, null]
+      KC_B:
+        shift: [ⴱ, null]
+      KC_C:
+        shift: [ⵛ, null]
+      KC_F:
+        shift: [ⴼ, null]
+      KC_G:
+        shift: [ⴳ, null]
+      KC_H:
+        shift: [ⵀ, null]
+      KC_I:
+        shift: [ⵉ, null]
+      KC_J:
+        shift: [ⵊ, null]
+      KC_K:
+        shift: [ⴽ, null]
+      KC_L:
+        shift: [ⵍ, null]
+      KC_LBRC:
+        shift: [ⵯ, null]
+      KC_N:
+        shift: [ⵏ, null]
+      KC_O:
+        shift: [ⵄ, null]
+      KC_P:
+        shift: [ⵃ, null]
+      KC_Q:
+        shift: [ⴰ, null]
+      KC_QUOTE:
+        shift: ['%', '"']
+      KC_SEMICOLON:
+        shift: [ⵎ, null]
+      KC_U:
+        shift: [ⵓ, null]
+      KC_V:
+        shift: [ⵖ, null]
+      KC_X:
+        shift: [ⵅ, null]
+      KC_Y:
+        shift: [ⵢ, null]
+      KC_Z:
+        shift: [ⵡ, null]
+  zh-CN:
+    windows:
+      KC_NONUS_BACKSLASH:
+        base: [\, <]
+        shift: ['|', '>']
+other_layout:
+  linux: [ar-DZ, as-IN, bn-BD, bn-IN, ck-US, en-LK, en-PK, gu-IN, hi-IN, kn-IN, ko-KR, ml-IN, mr-IN, ms-MY, my-MM, ne-NP,
+    om-ET, or-IN, pa-IN, sw-TZ, ta-IN, te-IN, ur-PK, uz-UZ, zh-TW]
+  windows: [as-IN, bm-ML, bn-BD, bn-IN, gu-IN, hi-IN, iu-CA, jv-ID, kn-IN, ko-KR, lv-LV, ml-IN, mr-IN, my-MM, ne-NP, or-IN,
+    pa-IN, ta-IN, te-IN, uz-UZ, zh-HK, zh-TW]

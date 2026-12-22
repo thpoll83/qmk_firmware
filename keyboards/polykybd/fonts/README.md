@@ -107,7 +107,7 @@ python3 fontpack.py build --out /tmp/fontpack.bin --content-version 3
 
 # Offline validator (magic / ABI / CRC / bounds, + manifest cross-check):
 python3 fontpack.py validate /tmp/fontpack.bin \
-    --manifest ../base/fonts/generated/fontpack.manifest.json
+    --manifest generated/fontpack.manifest.json
 python3 fontpack.py dump /tmp/fontpack.bin      # list fonts + ranges
 python3 fontpack.py selftest                    # round-trip self test (no inputs)
 ```
@@ -245,7 +245,7 @@ Fonts for the per-keycap OLEDs are generated using the `fontconvert` tool from t
   touches nothing else, but writes no manifest, so a pack font's new range still needs
   the full run. After restoring the unrelated headers, rebuild the manifest from the
   headers you will commit: `python3 fontpack.py build --out /tmp/fontpack.bin
-  --manifest ../base/fonts/generated/fontpack.manifest.json`. It prunes shadowed
+  --manifest generated/fontpack.manifest.json`. It prunes shadowed
   glyphs like the generator (before 2026-11-04 it did not, and wrote a `total_size`
   about 14 KB too large). Its `total_size` covers the whole pack, so a value taken
   from the full run would include the unrelated drift.
@@ -333,7 +333,7 @@ See [`Adafruit-GFX-Library/CLAUDE.md`](../../../../Adafruit-GFX-Library/CLAUDE.m
     as the last chunk lands — COMMIT is not what makes it so.** A complete stream
     whose COMMIT ack was lost reads back at the shipped `content_version`, so the
     version comparison alone must never decide a re-flash. The host consequences are
-    in `PolyKybdHost/CLAUDE.md`.
+    in `polykybd-claude/docs/repos/PolyKybdHost.md`.
   - **Reshipping needs no `fontconvert`** — bundles derive deterministically from the
     committed category headers. The `reship-fontpack-bundle` skill wraps it; its
     `--check` reports which bundles actually moved.

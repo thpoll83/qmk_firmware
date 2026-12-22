@@ -138,15 +138,17 @@ index:
 # pack_extra symbol for the standalone flags); generate_fonts.py fails the build
 # if a bundle overflows its slot. Slot sizes are KB, multiples of 4 (sector).
 bundles:
-  layout_version: 5
+  layout_version: 6
   region_kb: 2048          # 2 MB fontpack window (FW_RESOURCE_OFFSET .. +2 MB)
   dir_sectors: 1           # 4 KB directory sector at the region base
   # NB: the `latin` category is resident: true (compiled into the firmware, the
   # functional minimum so the keyboard renders ASCII/Cyrillic/Greek with NO pack),
   # so it is NOT a bundle here — only non-resident pack fonts get bundles.
   list:
-    - {id: symbol,   slot_kb: 96,   categories: [symbols], pack_extra: [PolyHintIcons]}
-    - {id: mideast,  slot_kb: 96,   categories: [arabic, hebrew, ethiopic, tifinagh, nko]}
+    # Layout v6 (pack ABI 4, 12-byte glyph records): symbol 96 -> 112 KB, mideast
+    # 96 -> 80 KB. mideast ends where it did, so no later slot moves.
+    - {id: symbol,   slot_kb: 112,  categories: [symbols], pack_extra: [PolyHintIcons]}
+    - {id: mideast,  slot_kb: 80,   categories: [arabic, hebrew, ethiopic, tifinagh, nko]}
     - {id: syllabic, slot_kb: 96,   categories: [canadian, cherokee]}
     # Layout v5: asia 128 -> 256 KB for the tier 3 Indic and Southeast Asian
     # scripts (about 99 KB). flags, emoji, emojidict, fantasy and latinbig each
@@ -417,7 +419,7 @@ fonts:
   - {category: emoji, variant: _Zodiac_, ranges: [[0x2648, 0x2653]], note: 'Cat 6 addition: zodiac signs ♈-♓ (BMP 0x2648-0x2653, NotoEmoji). Stays separate (NotoEmoji); the Symbols2 ranges _SymBmp1_/_SymBmp2_ are split around this island.'}
   - {category: emoji, variant: _EmjLayer_, bits: 32, ranges: [[0x1f600, 0x1f600]], note: 'Grinning face 😀 (U+1F600) — the emoji-layer indicator on the default layer (TO(_EMJ) in keycode_helper.c). Kept resident (index.resident_fonts) so it renders with no pack; also present in _Emojis0_ but resident wins.'}
   - {category: latin, variant: _LatinExtB_, render_height: 44, ranges: [[0x180, 0x24f]], note: 'Latin Extended-B (0x0180-0x024F) — emoji-layer "Latin" tab (cat 11). Latin Extended-A (0x0100-0x017E) is already covered by _SupAndExtA_ above.'}
-  - {category: latin, variant: _Schwa_, render_height: 44, ranges: [[0x253, 0x253], [0x257, 0x257], [0x259, 0x259], [0x260, 0x260], [0x272, 0x272], [0x288, 0x288], [0x28b, 0x28b], [0x292, 0x292]], note: 'IPA Extensions pick-ups. Latin small letter schwa (U+0259) for Azerbaijani az-AZ (capital schwa Ə U+018F is already in _LatinExtB_), plus the six LOWERCASE African-reference hook letters ɓ ɗ ɠ ɲ ʈ ʋ. Those six are the only hooks not already resident: their capitals and the rest of the pairs sit in _LatinExtB_ (0x180-0x24F), but Unicode put these lowercase forms in IPA Extensions instead, so without them the picker could offer a hook in one case only. Discrete ranges rather than the whole 0x250-0x2AF block: the rest of IPA is not a variation of any ASCII letter, so it would be pure weight. The span 0x253..0x28B still costs its 57 contiguous records. ʒ (U+0292, ezh) is the AltGr+Z legend of the Sami Extended layouts (se-SE, se-FI); it costs 7 more records and is not mirrored into _SchwaM_/_SchwaL_, so latinbig is not reshipped (as for the currency signs).'}
+  - {category: latin, variant: _Schwa_, render_height: 44, ranges: [[0x253, 0x254], [0x256, 0x257], [0x259, 0x259], [0x25b, 0x25b], [0x260, 0x260], [0x263, 0x263], [0x272, 0x272], [0x288, 0x288], [0x28b, 0x28b], [0x292, 0x292]], note: 'IPA Extensions pick-ups. Latin small letter schwa (U+0259) for Azerbaijani az-AZ (capital schwa Ə U+018F is already in _LatinExtB_), plus the six LOWERCASE African-reference hook letters ɓ ɗ ɠ ɲ ʈ ʋ. Those six are the only hooks not already resident: their capitals and the rest of the pairs sit in _LatinExtB_ (0x180-0x24F), but Unicode put these lowercase forms in IPA Extensions instead, so without them the picker could offer a hook in one case only. Discrete ranges rather than the whole 0x250-0x2AF block: the rest of IPA is not a variation of any ASCII letter, so it would be pure weight. The span 0x253..0x28B still costs its 57 contiguous records. ʒ (U+0292, ezh) is the AltGr+Z legend of the Sami Extended layouts (se-SE, se-FI); it costs 7 more records and is not mirrored into _SchwaM_/_SchwaL_, so latinbig is not reshipped (as for the currency signs). ɔ ɖ ɛ ɣ (U+0254 U+0256 U+025B U+0263) are the base and AltGr letters of Akan, Ewe, Bambara and Kabyle (ak-GH, ee-GH, bm-ML, kb-DZ); they are inside the span, so they add no records, and are not mirrored either.'}
   - {category: latin, variant: _SupAndExtA_, render_height: 44, ranges: [[0xa1, 0x17e]]}
   - {category: emoji, variant: _EmjTravelBMP_, ranges: [[0x2708, 0x2708]], note: 'Cat 8: travel — BMP 0x2708 + SMP 0x1F680-0x1F6C5 (extended to include shower/bath/transit)'}
   - {category: latin, variant: _CurrencySigns_, ranges: [[0x2013, 0x2014], [0x2018, 0x201a], [0x201c, 0x201e], [0x2020, 0x2022], [0x2024, 0x2024], [0x2026, 0x2026], [0x2030, 0x2030], [0x2032, 0x2033], [0x2039, 0x203a], [0x2044, 0x2044], [0x2070, 0x2071], [0x2074, 0x208e], [0x20a0, 0x20a5], [0x20a7, 0x20c0], [0x2103, 0x2103], [0x2109, 0x2109], [0x2113, 0x2113], [0x2116, 0x2117], [0x2120, 0x2120], [0x2122, 0x2122], [0x212e, 0x212e], [0x2150, 0x215f], [0x2189, 0x2189]], note: 'Emoji picker Symbols tab (cat 10, 2026-10-30): – ‘ ‚ “ ” „ † ‡ • ‰ ′ ″ ‹ › superscripts ⁰ⁱ⁴-⁹⁺⁻⁼⁽⁾ⁿ, subscripts ₀-₉₊₋₌₍₎, every currency sign in U+20A0-20C0 but ₦ (in _Naira_), ℃ ℉ ℓ ℗ ℠ ™ ℮, the fraction slash ⁄ and every vulgar fraction ⅐-⅟ ↉. No pack font covers any of them, so they change no bundle. The span grew from 0x2116 to 0x2189 (115 more records). Earlier: Added ₱ peso (20B1, en-PH/tl-PH), ₼ manat (20BC, az-AZ), ₽ ruble (20BD, ru-RU). Also carries four General Punctuation legends no other font had: — em dash (2014, hy-AM Shift), ’ right quote (2019, ro-RO AltGr), ․ one-dot leader (2024, hy-AM Caps), … ellipsis (2026, hy-AM Shift). A missing legend glyph HardFaulted the board before the fallback fix (2026-10-01); dev/tools/check_glyph_coverage.py now fails on any such gap. They live here, not in a new variant, because a new resident font shifts the font-pack indices. Cost: the span now starts at 0x2014, about 150 more gap records. Deliberately NOT mirrored into the latinbig _CurrencySignsM_/_CurrencySignsL_ entries: glyph_size_remap() is all-or-nothing, so a legend holding one of them draws at the 27 px face, and mirroring would reship latinbig.plyf for four punctuation marks.'}
@@ -502,7 +504,7 @@ fonts:
   - {category: emoji, variant: _EmjWeatherSMP2_, bits: 32, ranges: [[0x1f324, 0x1f32c]]}
   - {category: emoji, variant: _EmjTravelBMP2_, ranges: [[0x26f0, 0x26f5]], note: 'Cat 8 addition: BMP travel places/sports ⛰⛱⛲⛳⛴ (0x26F0-0x26F5 selective) Indices 9962-9981: clean gap between EmjWeatherBMP2 end (0x26C8=9928) and DiamondCut start (0x2702=9986)'}
   - {category: emoji, variant: _Emojis1_, bits: 32, ranges: [[0x1f440, 0x1f453], [0x1f47b, 0x1f496], [0x1f4a1, 0x1f4b1]]}
-  - {category: arabic, variant: _FormsB_, ranges: [[0xfef5, 0xfef5], [0xfefb, 0xfefb]]}
+  - {category: arabic, variant: _FormsB_, ranges: [[0xfef5, 0xfef5], [0xfef7, 0xfef7], [0xfef9, 0xfef9], [0xfefb, 0xfefb]]}
   - {category: arabic, variant: _Isolated_, ranges: [[0x60c, 0x60c], [0x61b, 0x61b], [0x61f, 0x669]]}
   - {category: arabic, variant: _PerArab_, ranges: [[0x679, 0x679], [0x67e, 0x67e], [0x686, 0x686], [0x688, 0x688], [0x691, 0x691], [0x698, 0x698], [0x6a9, 0x6a9], [0x6af, 0x6af], [0x6ba, 0x6ba], [0x6be, 0x6be], [0x6c1, 0x6c3], [0x6cc, 0x6cc], [0x6d2, 0x6d4], [0x6f0, 0x6f9]], note: 'Perso-Arabic letters for Persian/Urdu + Extended Arabic-Indic digits (06F0-06F9).'}
   - {category: devanagari, variant: _Deva_, ranges: [[0x900, 0x97f]], note: 'Devanagari block for Hindi/Marathi/Nepali InScript (consonants, vowel signs/matras, independent vowels, virama, anusvara, digits).'}
@@ -532,7 +534,7 @@ fonts:
   - {category: jp, variant: _Punct_, ranges: [[0x3001, 0x3002], [0x3008, 0x3011]]}
   - {category: hebrew, variant: _HebrewDots_, ranges: [[0x5b0, 0x5c7]]}
   - {category: hebrew, variant: _Hebrew_, size: 16, ranges: [[0x5d0, 0x5ea], [0x5f0, 0x5f4]]}
-  - {category: latin, variant: _Cyrillic_, size: 16, ranges: [[0x401, 0x46b], [0x490, 0x4bb], [0x4d8, 0x4e9]]}
+  - {category: latin, variant: _Cyrillic_, size: 16, ranges: [[0x401, 0x46b], [0x490, 0x4bb], [0x4d0, 0x4f3]]}
   - {category: latin, variant: _Greek_, ranges: [[0x384, 0x385], [0x391, 0x3a1], [0x3a3, 0x3c9]]}
   - {category: latin, variant: _LetterMod_, ranges: [[0x2c6, 0x2dd]]}
   - {category: latin, variant: _SZ_, render_height: 44, ranges: [[0x1e9e, 0x1e9e]]}
@@ -612,7 +614,7 @@ fonts:
   - {category: latinbig, variant: _OkinaM_, pixel_size: 33, offset: 0xF0000, ranges: [[0x2bb, 0x2bb]]}
   - {category: latinbig, variant: _LatinExtAddM_, pixel_size: 31, offset: 0xF0000, ranges: [[0x1e00, 0x1eff]]}
   - {category: latinbig, variant: _NairaM_, pixel_size: 33, offset: 0xF0000, ranges: [[0x20a6, 0x20a6]]}
-  - {category: latinbig, variant: _CyrillicM_, pixel_size: 35, offset: 0xF0000, ranges: [[0x401, 0x46b], [0x490, 0x4bb], [0x4d8, 0x4e9]]}
+  - {category: latinbig, variant: _CyrillicM_, pixel_size: 35, offset: 0xF0000, ranges: [[0x401, 0x46b], [0x490, 0x4bb], [0x4d0, 0x4f3]]}
   - {category: latinbig, variant: _GreekM_, pixel_size: 33, offset: 0xF0000, ranges: [[0x384, 0x385], [0x391, 0x3a1], [0x3a3, 0x3c9]]}
   - {category: latinbig, variant: _LetterModM_, pixel_size: 33, offset: 0xF0000, ranges: [[0x2c6, 0x2dd]]}
   - {category: latinbig, variant: _SZM_, pixel_size: 33, offset: 0xF0000, ranges: [[0x1e9e, 0x1e9e]]}
@@ -627,7 +629,7 @@ fonts:
   - {category: latinbig, variant: _OkinaL_, pixel_size: 39, offset: 0xF3000, ranges: [[0x2bb, 0x2bb]]}
   - {category: latinbig, variant: _LatinExtAddL_, pixel_size: 33, offset: 0xF3000, ranges: [[0x1e00, 0x1eff]]}
   - {category: latinbig, variant: _NairaL_, pixel_size: 39, offset: 0xF3000, ranges: [[0x20a6, 0x20a6]]}
-  - {category: latinbig, variant: _CyrillicL_, pixel_size: 39, offset: 0xF3000, ranges: [[0x401, 0x46b], [0x490, 0x4bb], [0x4d8, 0x4e9]]}
+  - {category: latinbig, variant: _CyrillicL_, pixel_size: 39, offset: 0xF3000, ranges: [[0x401, 0x46b], [0x490, 0x4bb], [0x4d0, 0x4f3]]}
   - {category: latinbig, variant: _GreekL_, pixel_size: 39, offset: 0xF3000, ranges: [[0x384, 0x385], [0x391, 0x3a1], [0x3a3, 0x3c9]]}
   - {category: latinbig, variant: _LetterModL_, pixel_size: 39, offset: 0xF3000, ranges: [[0x2c6, 0x2dd]]}
   - {category: latinbig, variant: _SZL_, pixel_size: 39, offset: 0xF3000, ranges: [[0x1e9e, 0x1e9e]]}

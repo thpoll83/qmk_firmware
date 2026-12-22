@@ -83,36 +83,34 @@ ri() { printf '%X' "$(( 0x1F1E6 + $(printf '%d' "'$1") - 65 ))"; }
 
 # One glyph per COUNTRY, not per language: 160 languages share 130 flags (six
 # Indian, four US, ...), and each glyph is ~400 B of the flags font-pack bundle.
-# UNIQUE keeps the first-seen order, so the language that first names a country
-# owns its glyph; GLYPH_OF maps every language (enum order) to its glyph index.
-# A "*<id>" entry is a drawn flag (CUSTOM_FLAG above): those glyphs follow all the
-# emoji flags, in first-seen order.
-declare -A FIRST=()
-declare -A CUSTOM_AT=()
-UNIQUE=()
-CUSTOM=()
-GLYPH_OF=()
-for cc in "${COUNTRIES[@]}"; do
-    if [[ "$cc" == \** ]]; then
-        if [[ -z "${CUSTOM_AT[$cc]+set}" ]]; then
-            CUSTOM_AT[$cc]=${#CUSTOM[@]}
-            CUSTOM+=("${cc:1}")
-        fi
-    elif [[ -z "${FIRST[$cc]+set}" ]]; then
-        FIRST[$cc]=${#UNIQUE[@]}
-        UNIQUE+=("$cc")
-    fi
-done
-for cc in "${COUNTRIES[@]}"; do
-    if [[ "$cc" == \** ]]; then
-        GLYPH_OF+=("$(( ${#UNIQUE[@]} + ${CUSTOM_AT[$cc]} ))")
-    else
-        GLYPH_OF+=("${FIRST[$cc]}")
-    fi
-done
-
+# GLYPH_OF maps every language (enum order) to its glyph index.
+#
+# ⚠️ The glyph order is APPEND-ONLY, per language set (lang/lang_sets.json): the
+# glyphs of set N come after every glyph of sets 1..N-1, so a newer flags bundle
+# keeps every glyph an older firmware's LANG_FLAG_GLYPH table points at. Within a
+# set: the new countries in first-seen order, then its new drawn flags ("*<id>").
+# A drawn flag is rendered as its base country's emoji flag (FLAGS in
+# fonts/custom_flags.py) and then overwritten in place by custom_flags.py replace.
+# Before set 2 the drawn flags followed ALL emoji flags; for set 1 that is the
+# same order, which is why sets 1's glyphs are unchanged.
+# The regional flags of lang/regional_flags.yaml come after the drawn flags of the
+# set they name. fonts/gen_regional.py does the ordering and applies the "defaults"
+# there to GLYPH_OF.
+order="$("${PYTHON:-python3}" fonts/gen_regional.py order lang "${COUNTRIES[@]}")" || { echo "ERROR: could not order the flag glyphs" >&2; exit 1; }
+read -r -a ENTRIES <<<"$(sed -n 1p <<<"$order")"
+read -r -a GLYPH_OF <<<"$(sed -n 2p <<<"$order")"
+UNIQUE=()          # every glyph, emoji or drawn, in glyph order
+CUSTOM=()          # "<glyph index>:<id>" for each drawn flag
 seq=""
-for cc in "${UNIQUE[@]}"; do
+for i in "${!ENTRIES[@]}"; do
+    e="${ENTRIES[$i]}"
+    cc="$e"
+    if [[ "$e" == \** ]]; then
+        id="${e%%=*}"
+        CUSTOM+=("$i:${id#\*}")
+        cc="${e##*=}"
+    fi
+    UNIQUE+=("$cc")
     pair="$(ri "${cc:0:1}") $(ri "${cc:1:1}")"
     seq="${seq:+$seq, }$pair"
 done
@@ -132,7 +130,7 @@ done
                    -F"$FLAG_BASE" -v_LangFlags_ -S "$seq"
 } > "$FLAG_OUT"
 if (( ${#CUSTOM[@]} )); then
-    "${PYTHON:-python3}" fonts/custom_flags.py append "$FLAG_OUT" "${CUSTOM[@]}"
+    "${PYTHON:-python3}" fonts/custom_flags.py replace "$FLAG_OUT" "${CUSTOM[@]}"
 fi
 echo "wrote $FLAG_OUT ($(grep -c '// seq\[' "$FLAG_OUT") emoji flags, ${#CUSTOM[@]} drawn)"
 
@@ -149,7 +147,7 @@ INDEX_OUT="fonts/generated/lang_flag_glyph.h"
     echo "// for ${#COUNTRIES[@]} languages, ${#CUSTOM[@]} of them drawn by fonts/custom_flags.py)."
     echo "// Codepoint = ${FLAG_BASE} + this value."
     echo "#include <stdint.h>"
-    echo "static const uint8_t LANG_FLAG_GLYPH[${#COUNTRIES[@]}] = {"
+    echo "static const uint16_t LANG_FLAG_GLYPH[${#COUNTRIES[@]}] = {"
     line="   "
     for i in "${!GLYPH_OF[@]}"; do
         line="$line $(printf '%3d' "${GLYPH_OF[$i]}"),"
@@ -179,15 +177,18 @@ rec = {
   "outline": 1, "dither": "fs", "exposure": -0.1, "composite": False,
   "sequence": seq,
 }
-custom = os.environ["CUSTOM"].split()
+custom = [c.split(":", 1) for c in os.environ["CUSTOM"].split()]
 if custom:
-    # Drawn flags follow the emoji flags: cp = seq_first + count + position.
-    # The host editor cannot rebuild them from the emoji font.
-    rec["custom"] = {"source": "fonts/custom_flags.py", "ids": custom}
+    # Drawn flags sit INSIDE the sequence, at the glyphs listed here: the sequence
+    # holds their base country's flag, which custom_flags.py replaces. The host
+    # editor cannot rebuild them from the emoji font.
+    rec["custom"] = {"source": "fonts/custom_flags.py", "ids": [i for _g, i in custom],
+                     "glyphs": [int(g) for g, _i in custom]}
 with open(sys.argv[1], "w") as f:
     f.write(json.dumps(rec, indent=2, ensure_ascii=False) + "\n")
 PY
-echo "wrote $FLAGS_JSON"
+"${PYTHON:-python3}" fonts/gen_regional.py emit "$FLAG_OUT" fonts/generated/lang_regional.h "$FLAGS_JSON"
+echo "wrote $FLAGS_JSON and fonts/generated/lang_regional.h"
 
 # ── the ASCII label fonts moved out ──────────────────────────────────────────
 # lang_label_font.h (_Tiny_) and util_font.h (_Mid_) used to be generated here.

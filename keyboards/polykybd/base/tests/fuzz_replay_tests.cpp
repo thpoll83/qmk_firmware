@@ -171,7 +171,8 @@ TEST(FuzzReplay, EmptyAndTinyInputs) {
 // backwards, so fontpack_assemble() has to reverse them.
 std::vector<uint8_t> reversed_pack(uint32_t n, uint32_t load_addr = 0) {
     const uint32_t       table = 32 + 20 * n;
-    const uint32_t       total = table + 8 * n + 4 * n;
+    const uint32_t       gsz   = (uint32_t)sizeof(GFXglyph);   // 12 since pack ABI 4
+    const uint32_t       total = table + gsz * n + 4 * n;
     std::vector<uint8_t> b(total, 0);
     fontpack_header_t    h = {};
     memcpy(h.magic, "PlyF", 4);
@@ -182,8 +183,8 @@ std::vector<uint8_t> reversed_pack(uint32_t n, uint32_t load_addr = 0) {
     h.load_addr      = load_addr;
     for (uint32_t i = 0; i < n; ++i) {
         fontpack_font_t f = {};
-        f.glyph_addr      = load_addr + table + 8 * i;
-        f.bitmap_addr     = load_addr + table + 8 * n + 4 * i;
+        f.glyph_addr      = load_addr + table + gsz * i;
+        f.bitmap_addr     = load_addr + table + gsz * n + 4 * i;
         f.first = f.last = 0x10000u + i;
         f.yAdvance        = 8;
         f.reserved        = (uint16_t)(n - 1 - i);
@@ -221,6 +222,59 @@ TEST(FuzzReplay, PackAddressesAreRelativeToLoadAddr) {
     }
     (void)fontpack_load_at(nullptr);
     fontpack_assemble(nullptr, 0);
+}
+
+// Recompute the CRC after a test edits a pack built by reversed_pack().
+void reseal_pack(std::vector<uint8_t>& b) {
+    fontpack_header_t h;
+    memcpy(&h, &b[0], sizeof h);
+    h.crc32 = crc32_large(&b[32], h.total_size - 32, 0);
+    memcpy(&b[0], &h, sizeof h);
+}
+
+// Pack ABI 4: GFXglyph starts with a uint32_t, so a glyph array that is only
+// 2-byte aligned would make every lookup an unaligned 32-bit read (HardFault on
+// the M0+). The loader refuses it.
+TEST(FuzzReplay, PackGlyphArrayMustBeFourByteAligned) {
+    auto            b = reversed_pack(3);
+    fontpack_font_t f;
+    memcpy(&f, &b[32], sizeof f);
+    f.glyph_addr += 2;
+    memcpy(&b[32], &f, sizeof f);
+    reseal_pack(b);
+    EXPECT_FALSE(fontpack_load_at(b.data()));
+    EXPECT_EQ(fontpack_font_count(), 0u);
+    (void)fontpack_load_at(nullptr);
+    fontpack_assemble(nullptr, 0);
+}
+
+// Pack ABI 4: bitmapOffset is a uint32_t, so the loader checks that every
+// non-empty glyph's bitmap (width * ((height + 7) / 8) bytes) lies in the pack.
+TEST(FuzzReplay, PackGlyphBitmapMustLieInsideThePack) {
+    const uint32_t n     = 3;
+    const uint32_t table = 32 + 20 * n;
+    const uint32_t gsz   = (uint32_t)sizeof(GFXglyph);
+    // Each font's bitmap blob is 4 bytes: a 4x8 glyph at offset 0 fits exactly
+    // in the last font's blob. Offsets that run past the pack are refused.
+    struct Case {
+        uint32_t bo;
+        int8_t   w, h;
+        bool     ok;
+    };
+    for (const Case& c : {Case{0, 4, 8, true}, Case{0, 1, 1, true}, Case{0, 5, 8, false},
+                          Case{0, 4, 9, false}, Case{1, 4, 8, false}, Case{0x80000000u, 1, 1, false},
+                          Case{0xFFFFFFFFu, 1, 1, false}, Case{0x80000000u, 0, 8, true}}) {
+        auto     b = reversed_pack(n);
+        GFXglyph g = {};
+        g.bitmapOffset = c.bo;
+        g.width        = c.w;
+        g.height       = c.h;
+        memcpy(&b[table + gsz * (n - 1)], &g, sizeof g);   // the last font's glyph
+        reseal_pack(b);
+        EXPECT_EQ(fontpack_load_at(b.data()), c.ok) << std::hex << c.bo << std::dec << " " << (int)c.w << "x" << (int)c.h;
+        (void)fontpack_load_at(nullptr);
+        fontpack_assemble(nullptr, 0);
+    }
 }
 
 // Regression: fontpack_assemble() sorted with an int8_t index. From the 130th

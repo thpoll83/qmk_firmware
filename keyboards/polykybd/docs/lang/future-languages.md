@@ -16,6 +16,65 @@ Adding a language therefore = three things:
 
 ---
 
+## 2026-12 European batch — IMPLEMENTED
+
+`NUM_LANG` 223 → 240, language set 3 (`lang/lang_sets.json`). Generator:
+`lang/scripts/_gen_europe_cols.py`. The xkb layouts are compiled with `xkbcomp`, so a
+variant's includes are resolved; AltGr legends are the letters (and €) the variant
+types with AltGr.
+
+| Locale | Kind | Source |
+|---|---|---|
+| cg-ME (`cnr`) | hr-HR + AltGr | xkb `me(basic)`: ś on S, ź on Z |
+| oc-FR | br-FR + AltGr | xkb `fr(oci)`: á æ ê ë û ú í ó ò œ ø ä â ü î ï ô ö ñ |
+| ds-DE (`dsb`) | de-DE + AltGr | xkb `de(dsb_qwertz)`: ě ŕ ž ź ó ś š ć č ń |
+| cb-PL (`csb`) | en-US + AltGr | xkb `pl(csb)`: ą é ë ù ò ó ô ã ł ż ń, € on Y |
+| sz-PL (`szl`) | en-US + AltGr | xkb `pl(szl)`: ŏ ã ō ô õ ś ż ź ć ń |
+| at-ES (`ast`) | es-ES + AltGr | xkb `es(ast)`: ḥ ḷ |
+| fu-IT (`fur`) | it-IT + AltGr | xkb `it(fur)`: â ê î ô û, € on 5 |
+| sx-IT (`scn`) | it-IT + AltGr | xkb `it(scn)`: ə ë û î ô â š ḍ χ ç |
+| ct-UA (`crh`) | tr-TR + diff | xkb `ua(crh)`: x on the `*` key, ñ on X, AltGr í ĭ |
+| cv-RU | ru-RU + AltGr | xkb `ru(cv)`: ӳ ӗ ӑ ҫ |
+| os-RU | ru-RU + diff | xkb `ru(os_winkeys)`: э on `, ӕ on ', AltGr ё |
+| fy-NL, co-FR, sc-IT, wa-BE, kw-GB, gv-IM | fold | nl-NL, br-FR, it-IT, fr-BE, en-GB, en-GB |
+
+- The pseudo-codes `cg ds cb sz at fu sx ct` are appended to `PRIVATE_LANGS` in
+  `lang/iso_lang_country.py` (host and rig copies too) and to `PRIVATE_TAG_LANGS` in
+  `lang/lang_sets.py`. The tags in `lang_sets.json` carry the ISO 639-3 codes.
+- Sorbian is Lower Sorbian (`dsb`): xkb has only a Lower Sorbian layout (ŕ ś, no ř ł),
+  and the Windows Sorbian layout types the letters with dead keys, so there is no
+  AltGr letter to show for Upper Sorbian.
+- The resident Cyrillic fonts (`_Cyrillic_`, `_CyrillicM_`, `_CyrillicL_`) now cover
+  0x4D0..0x4F3 for ӑ ӗ ӕ ӳ; the `latinbig` bundle is reshipped.
+- New flags: ME and IM.
+- Fixed in passing: it-IT showed 4 on the 5 key.
+
+## 2026-12 tier 4 batch: Africa and the Pacific — IMPLEMENTED
+
+`NUM_LANG` 203 → 223, language set 2 (`lang/lang_sets.json`). Generator:
+`lang/scripts/_gen_tier4_cols.py`.
+
+| Locale | Kind | Source |
+|---|---|---|
+| ak-GH | US + diff | xkb `gh(akan)`: ɛ on Q, ɔ on X; Shift+4 is ₵ |
+| ee-GH | US + diff | xkb `gh(ewe)`: ɛ ɔ ʋ ɖ ƒ ŋ on base keys, AltGr+G is ɣ |
+| ff-GH | US + diff | xkb `gh(fula)`: ƴ ǧ ɗ ı ǝ ɲ ñ ç ş ü on base keys |
+| ki-KE | US + diff | xkb `ke(kik)`: ĩ on Q, ũ on X |
+| tn-BW | US + diff | Windows Setswana (`lang/layouts/tn-windows.xml`): US-International AltGr |
+| bm-ML | br-FR + AltGr | xkb `ml`: French AZERTY + ž ɛ š ɔ ŋ “ ” ɲ on AltGr. Windows ships only N'Ko for Bambara |
+| kb-DZ | br-FR + AltGr, pseudo-code `kb` | xkb `dz(la)`: French AZERTY + ẓ ṛ ṭ ɛ ṣ ḍ ǧ ḥ č ɣ on AltGr |
+| om-ET ny-MW sn-ZW rn-BI st-LS lg-UG mh-MH | fold | sw-KE (plain US) |
+| mg-MG ln-CD | fold | br-FR (French AZERTY) |
+| tp-PG, bi-VU, ch-GU | fold, `tp` is a pseudo-code | en-PG, en-VU, en-GU |
+| rr-CK | fold, pseudo-code `rr` | mi-NZ (AltGr macron vowels) |
+
+- Kabyle (kab), Tok Pisin (tpi) and Cook Islands Māori (rar) have no ISO 639-1 code:
+  `kb`, `tp` and `rr` are appended to `PRIVATE_LANGS` in `lang/iso_lang_country.py`
+  (host and rig copies too).
+- Fonts: ɔ ɖ ɛ ɣ (U+0254 U+0256 U+025B U+0263) are added to the resident `_Schwa_`
+  Latin font. Every other new letter was already in a font.
+- Flags: 8 new countries (ML BW MW ZW BI LS MH CK); the `flags` bundle is v8.
+
 ## 2026-12 tier 3b batch and four Latin layouts — IMPLEMENTED
 
 `NUM_LANG` 191 → 203. Generator: `lang/scripts/_gen_tier3b_cols.py`.
@@ -174,24 +233,31 @@ new flags: AL MD TM SO RW).
   - nn-NO: base and Shift swapped on Ø and Æ, the `'` `*` legends on `KC_NONUS_BACKSLASH`
     instead of `<` `>`, nothing on `KC_NONUS_HASH`, and lowercase å in `VAR_CAPS`.
   - fr-FR: `U_WITH_GRAVE` (Ù) on the base of the ù key.
+  - Fixed later: ro-RO ș ț (firmware 1.23.1), nn-NO Ø Æ base and Shift (firmware 1.23.2).
+- ⚠️ The CLDR Windows file for Polish (`pl-t-k0-windows`) is Polish (214), KLID 00010415.
+  The default Polish layout of Windows is Polish (Programmers), KLID 00000415, which is
+  also xkb `pl` and Apple Polish Pro. pl-PL follows Programmers since language set 4;
+  the 214 table is pz-PL (tag `pol-PL`), which the host switches to Windows 00010415,
+  xkb `pl(qwertz)` and the macOS Polish layout.
 
-### Room left for languages (measured 2026-12-16, after the tier 3b batch)
+### Room left for languages (measured 2026-12-20, after the European batch; language numbers updated for pz-PL)
 
 | Limit | Used | Max | Left |
 |---|---|---|---|
-| Language keycodes: the tail after `KC_IME` (0x7FA8) must end at or below 0x7FFF | 43 (KCL_JAUS..KCL_SEFI) | 87 | 44 languages (247 in total) |
-| Language numbers: `NUM_LANG + ULANG_SLOTS <= 255` | 203 + 3 | 255 | 49 |
+| Language keycodes: `0xA000 + enum lang` (protocol v47) | 241 | 8192 (0xA000..0xBFFF, above `UM(0x1FFF)`) | more than the language numbers allow |
+| Language numbers: 16 bits, `NUM_LANG <= 8176`, 16 user languages fixed at 8176..8191 (protocol v51) | 241 | 8176 | 7935; the language recents hold 16-bit numbers since v51 |
 | Fonts: resident + pack, `FONTPACK_MAX_FONTS` | 24 + 195 | 255 | 36 (`dev/tools/tests/fontpack_capacity_test.py`) |
-| Firmware image (split72, text + data) | 646 KB | 2 MB partition | about 1.4 MB; one Latin column costs about 1 KB, one Indic column about 1.5 KB |
-| Flags font: the glyph bitmap offset is 16 bits | last flag starts at 57,456 B | 65,535 B | 20 new flags (399 B each) |
-| `flags` bundle slot | 59,068 B | 131,072 B | about 180 new flags, but only with a second flags font or a wider offset |
-| `asia` bundle slot (Indic and Southeast Asian fonts, layout v5) | 166,196 B | 262,144 B | 94 KB |
-| `mideast` bundle slot | 48,008 B | 98,304 B | 49 KB |
+| Firmware image (split72, text + data) | 702 KB | 2 MB partition | about 1.3 MB; one Latin column costs about 1 KB, one Indic column about 1.5 KB |
+| Flags font: the glyph bitmap offset is 32 bits (pack ABI 4) | last flag starts at 61,446 B | 4 GB | no limit of its own |
+| `flags` bundle slot | 63,760 B | 131,072 B | about 163 new flags (399 B bitmap + 12 B record each) |
+| `asia` bundle slot (Indic and Southeast Asian fonts, layout v6) | 178,368 B | 262,144 B | 81 KB |
+| `mideast` bundle slot (layout v6) | 52,552 B | 81,920 B | 28 KB |
+| `symbol` bundle slot (layout v6) | 98,892 B | 114,688 B | 15 KB |
 
-The flags font runs out first if more than 20 new languages need a new country flag.
-The font limit runs out next if the new layouts need more than 36 new pack fonts
-(a new script usually needs one or two). Otherwise the keycode tail does. Any keycode appended after the tail later shares the
-same 0x7FA9..0x7FFF range.
+The font limit runs out first if the new layouts need more than 36 new pack fonts (a
+new script usually needs one or two). The `flags` slot holds about 163 more flags. The
+language number (16 bits since v49) leaves room for 7935 more languages (16 user
+languages since v51); the recents row holds every language number since v51.
 
 ## 2026-10 Japanese: romaji first, and ja-US for the 101-key OS layout — IMPLEMENTED
 

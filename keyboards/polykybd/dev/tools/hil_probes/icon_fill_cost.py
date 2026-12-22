@@ -67,7 +67,7 @@ def _library(n_icons: int, version: int) -> bytes:
     """A PlyI bundle (base/icon_lib.c): header, one record, GFXglyph[], bitmaps."""
     header_size, record_size = 32, 20
     if n_icons == 0:
-        return struct.pack("<4sHHIIIIII", b"PlyI", 2, 0, version, 0, header_size,
+        return struct.pack("<4sHHIIIIII", b"PlyI", 4, 0, version, 0, header_size,
                            header_size, zlib.crc32(b"") & 0xFFFFFFFF, 0)
     rng = random.Random(42)
     glyphs = bytearray()
@@ -77,15 +77,15 @@ def _library(n_icons: int, version: int) -> bytes:
         bits = [1 if rng.random() < INK else 0 for _ in range(w * h)]
         bits += [0] * (-len(bits) % 8)
         data = bytes(int("".join(map(str, bits[k:k + 8])), 2) for k in range(0, len(bits), 8))
-        # GFXglyph: bitmapOffset u16, width, height, xAdvance u8, xOffset, yOffset i8, pad
-        glyphs += struct.pack("<HBBBbbx", len(bitmaps), w, h, w, xo, yo)
+        # GFXglyph (pack ABI 4): bitmapOffset u32, width, height, xAdvance u8, xOffset, yOffset i8, 3 pad
+        glyphs += struct.pack("<IBBBbbxxx", len(bitmaps), w, h, w, xo, yo)
         bitmaps += data
     glyph_off = header_size + record_size
     bitmap_off = glyph_off + len(glyphs)
     record = struct.pack("<IIIIhH", bitmap_off, glyph_off, 0, n_icons - 1, 0, 0)
     body = record + bytes(glyphs) + bytes(bitmaps)
     total = header_size + len(body)
-    header = struct.pack("<4sHHIIIIII", b"PlyI", 2, 0, version, 1, header_size, total,
+    header = struct.pack("<4sHHIIIIII", b"PlyI", 4, 0, version, 1, header_size, total,
                          zlib.crc32(body) & 0xFFFFFFFF, 0)
     return header + body
 

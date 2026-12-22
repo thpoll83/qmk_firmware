@@ -1,8 +1,22 @@
-# User language slots
+# User languages
 
-Three keycap languages that the host defines at run time (HID cmd 51, protocol v41).
-The format is in `base/user_lang_store.h`, the code in `keys_com/user_lang.c`, the
-language-number rules in `keys_com/user_lang.h`. The DOOM monolith leaves them out.
+16 keycap languages that the host defines at run time (HID cmd 51, protocol v41;
+language tags and fixed numbers since v48; 16 instead of 3 since v51). The format is in `base/user_lang_store.h`,
+the code in `keys_com/user_lang.c`, the language-number rules in `keys_com/user_lang.h`.
+The DOOM monolith leaves them out.
+
+User language i (0..15, the index of cmd 51) has the fixed language number 8176 + i
+(protocol v51, `user_lang_number()` in `base/lang_num.h`). Adding built-in languages
+never moves them, so the built-in languages end at 8175 at most (a static assert in
+`keys_com/user_lang.h`).
+
+The three user languages of v49 and v50 had the numbers 8189..8191, which are indices
+13..15 since v51: their keycodes, the active language in the EEPROM and their sectors
+stay valid. A header in those sectors names the old index 0..2, also when v51 writes
+it, so firmware before v51 still reads them after a downgrade; `ulang_header_fields_ok()`
+accepts that at 13..15. The byte form 252..254 (EEPROM
+`lang` and the language recents before v51) means 8189..8191. A slot written by
+firmware v41..v47 (header version 1) reads as empty; a version 2 slot (v48) still reads.
 
 ## What a slot holds
 
@@ -18,44 +32,64 @@ language-number rules in `keys_com/user_lang.h`. The DOOM monolith leaves them o
   legend shows the normal legend with Shift held. An empty Caps legend means "Caps
   acts as Shift", except on a key with an empty normal legend where en-US has a Caps
   legend: that key shows the en-US one. An empty AltGr legend shows no AltGr preview.
-- A language code "xxYY" and its ISO 639 and ISO 3166 indexes
-  (`lang/iso_lang_country.py`), which the host uses to switch the OS layout.
+- A 9-byte language tag, as in cmd 53: language (2 or 3 letters), an optional script,
+  the country ("haw-US", "sr-Latn-RS"). The key and the status OLED show it as
+  "haw-US", without the script.
+- No 4-character code of its own. On cmd 7 and 9 an override has its built-in's code,
+  and a user language with a new language the fixed code of its index: "qaZZ" ..
+  "qpZZ" (`ulang_slot_code`; ISO 639 keeps "qaa".."qtz" for local use, ISO 3166 keeps
+  "ZZ"). The frozen table `lang/iso_lang_country.py` has only "qa".."qc", so cmd 27
+  and cmd 53 op 0 and op 3 list user languages 0..2 only. A v51 host reads all of them
+  with cmd 53 op 4 (code, tag and flags, four per report).
 
-## New code or override
+## New language or override
 
-- **New code**: no built-in language may have the code. The slot is appended to the
-  cmd 27 list. It shows the flag of a built-in from the same country. With none, the
-  key shows an outline flag with the wave of the flag glyphs and the slot number 1..3
-  in bold italic, and the code beside it, also without a font pack. Both are generated
+- **New language**: no built-in language may have the tag. The slot is appended to the
+  cmd 27 list with its fixed code. It shows the flag of a built-in from the same country. With none, the
+  key shows an outline flag with the wave of the flag glyphs and the number 1..16
+  (index + 1, one or two digits) in bold italic, and the tag beside it, also without a
+  font pack. Both are generated
   by `dev/tools/gen_slot_flag.py` into `keys_com/slot_flag_art.h` (`--check` reports a
   stale header). It has no IME family and uses en-US legend offsets.
-  It is on no region tab. The language layer shows it on a user language key
-  (`LUSER(n)`, `keys_com/lang_layer.c`): key n shows slot n when it holds a
-  language that is not an override, and is blank and inert otherwise. The key is fixed
-  to its slot on purpose: while a slot uploads, the halves disagree on it, and a count
-  of filled slots would make a key show one language and select another. For the same
-  reason the master treats the key as empty until the other half's copy of the slot
-  matched a CHECK (`user_lang_halves_agree()`): after a commit that replaces a slot,
-  and for the first 4 s after boot, the key does nothing. split72 has
-  three, in the left outer column below the page arrow; split42 has two (slots 0 and
-  1), in the left thumb row beside `KC_BASE`, so slot 2 is reached there by its code
-  or the cycle key.
-  The keycodes are the last three of the slot range (`LANG_USER_KEY_OFFSET`), so no
-  other keycode moved.
-- **Override** (begin flag bit 0): a built-in language must have the code. While the
-  slot is filled it replaces that language: cmd 9 with the code selects the slot, the
+  It is on no region tab. The language layer lists it on the user language keys
+  (`LUSER(n)`, `keys_com/lang_layer.c`). split72 has six: `LUSER(0..2)` in the left
+  outer column below the page arrow, `LUSER(3..5)` in the right outer column below the
+  page arrow. split42 has `LUSER(0)` and `LUSER(1)` in the left thumb row beside
+  `KC_BASE` (`LANG_USER_KEYS_SHOWN` 2). Key n shows the n-th listed user language, in
+  index order. With more listed than the keymap has user keys, the last user key pages
+  (it shows the page arrow, like the region page keys) and the others show one page
+  each: five on split72, one on split42. The page is synced as
+  `poly_sync_t.user_lang_page`. A user language that is not listed (an override) is
+  reached by cmd 9 or the cycle key.
+  The master lists a user language when it holds a new language (not an override)
+  and the other half's copy matched a CHECK (`user_lang_halves_agree()`), and sends the
+  list as `poly_sync_t.user_lang_mask`; the slave lists exactly those. The master's
+  keys use the list the slave acknowledged (the global state), not the new one, so a
+  key never shows one language on one half and selects another before the list
+  arrives. While the master's new list or user page is not acknowledged, and after any
+  failed state sync until a send succeeds (the slave may have applied it and only the
+  answer was lost), the user keys do nothing and the master sends the state again. A press also checks again that the listed language is still filled and
+  matched; if not, the key does nothing. After a commit that replaces a user language, and for
+  the first 4 s after boot, it is not listed.
+  The keycodes of `LUSER(0..2)` are the last three of the slot range
+  (`LANG_USER_KEY_OFFSET`, unchanged since v48); `LUSER(3..5)` are the three below
+  them (`LANG_USER_KEY_OFFSET2`). The region pages use the first 38.
+- **Override** (begin flag bit 0): a built-in language must have the tag. While the
+  slot is filled it replaces that language: cmd 9 with the built-in's code selects the slot, the
   language layer's key for the built-in selects the slot, and the cycle key skips the
   built-in. It uses the built-in's flag, offsets and IME family. Clearing the slot
   brings the built-in back.
-- Two slots never have the same code.
+- Two slots never have the same tag.
 
 ## Storage and the other half
 
-- One 4 KB sector per slot at `FW_USER_LANG_OFFSET` (top of staging, below the combo
-  store): page 0 the header (with the "xx-YY" text and the flag), pages 1..14 the
+- One 4 KB sector per user language, index i at `FW_USER_LANG_OFFSET` + i * 4 KB
+  (top of staging, below the combo store; 64 KB). Indices 13..15 are the three sectors
+  of v49 and v50. The staged image ends below them: `FW_UP_MAX_SIZE` is 0x1E3000
+  (1,932 KB) since v51, 0x1F0000 before. In a sector, page 0 is the header (with the tag, the "haw-US" text and the flag), pages 1..14 the
   legends. Everything is read in place from the memory-mapped flash, as for a built-in
   language. RAM holds one valid bit per slot.
-- Begin checks the code rules, erases the sector and programs the header without its
+- Begin checks the tag rules, erases the sector and programs the header without its
   magic and CRCs. Each chunk is programmed as it arrives, through a 256 B page on the
   stack that is 0xFF around the new bytes (NOR flash only clears bits). Commit checks
   the legends and programs the magic and the CRCs last. A write that stops early
@@ -67,16 +101,14 @@ language-number rules in `keys_com/user_lang.h`. The DOOM monolith leaves them o
   its housekeeping, refusing messages while that is pending. The master checks every
   slot 4 s after boot and then every 60 s, and copies a slot again when the other
   half differs.
-- RAM: 56 B per half on split72 (valid bits, counters, and the other half's 32-byte
+- RAM: 80 B per half on split72 (valid bits, counters, and the other half's 32-byte
   copy chunk). A write also uses a 256 B page on the main-loop stack while it runs.
 
 ## The host's upload
 
-1. `begin` with the slot, flags, code and ISO indexes. A code that breaks the rules
-   above is refused here, and the slot keeps what it had. The ISO indexes must name
-   the code: an override has its built-in's pair, and a new code the pair that spells
-   it in the frozen ISO lists (`lang/iso_lang_country.py`), which no other slot has
-   (else `ULANG_ERR_CODE`).
+1. `begin` with the slot, the flags and the 9-byte tag. A tag that breaks the rules
+   above is refused here (`ULANG_ERR_CODE`, `ULANG_ERR_NO_BASE`, `ULANG_ERR_TAKEN`),
+   and the slot keeps what it had.
 2. `data` chunks of up to 56 bytes, in order, covering all 3456 legend bytes.
 3. `commit` with the CRC32 of the legend bytes. The keyboard checks the CRC and every
    legend, and answers with a `ULANG_ERR_*` reason when one fails. A refused commit

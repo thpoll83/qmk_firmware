@@ -379,15 +379,10 @@ TEST(TutorialLayer, SkipStillEndsItFromChapterThree) {
     EXPECT_TRUE(st.skipped);
 }
 
-// ⚠️ The phase predicates, pinned as exact SETS. They decide whether the tutorial OWNS
-// the displays or merely annotates a normally-rendering board, so a new phase nobody
-// classified would either render nothing or let two writers fight over every keycap.
-//
-// The contract NOW: nothing is exclusive — the ripple became a general focus service
-// that composites over the board's own legends, which was the last thing the normal
-// renderer could not express. EXCLUSIVE is kept as a seam for a future chapter that
-// genuinely needs the panels; this test is what makes reintroducing one a deliberate,
-// visible act rather than a side effect.
+// ⚠️ The phase predicates, pinned as exact sets: they decide whether the tutorial owns
+// the displays or annotates the normal render, so an unclassified new phase must fail
+// here. Nothing is exclusive now; reintroducing an exclusive phase must be a visible
+// change to this test.
 TEST(TutorialLayer, ThePhasePredicatesCoverExactlyTheRightPhases) {
     for (uint8_t p = 0; p <= TUT_DONE; ++p) {
         EXPECT_FALSE(tut_phase_is_exclusive(p))
@@ -604,14 +599,11 @@ TEST(TutorialCurves, RippleFadesOutInsteadOfLeavingTheBoard) {
     EXPECT_LT(TUT_RIPPLE_MAX_R, 10 * KEY_W) << "this is a local splash, not a board sweep";
 }
 
-// ⚠️ A 4x4 ordered dither needs a band several pixels across before losing half its
-// pixels reads as THINNING. On the original 5-unit ring it read as a dotted line, which
-// is part of why three rounds of curve tuning never produced a visible dissolve.
+// A 4x4 ordered dither needs a band several pixels wide for thinning to show; a 5-unit
+// ring read as a dotted line.
 // ---- the ring is ROUND ----------------------------------------------------
-// The octagonal minimax distance this replaced was off by up to 3.95 %, which at a
-// 235-unit reach is ~9 units — "not round, more like 8 or 10 corners" on hardware. A
-// distance test cannot catch that on the axes, where the approximation is exact; it has
-// to be swept over ANGLE, which is what these do.
+// An octagonal distance approximation is exact on the axes, so roundness must be swept
+// over angle.
 
 // Walk outward along one ray and return the last offset the band still covers.
 static uint32_t OuterEdgeAlong(const tut_ring_t &b, double theta) {

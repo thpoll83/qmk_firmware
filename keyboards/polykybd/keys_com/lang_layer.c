@@ -9,50 +9,56 @@
 #include "base/update.h"
 #include "lib/drivers/disp_array.h"
 #include "user_lang.h"
+#include "quantum.h"   // is_keyboard_master
+#include "split_util.h"   // is_transport_connected
+#include "lib/system/state.h"   // get_global_state
 
-// ── Region grouping ───────────────────────────────────────────────────────────
-//
-// Languages are grouped into continent regions, mirroring the PolyHost "Select
-// language" menu (services/lang_regions.py: LANG_REGION + LANG_REGION_ORDER).
-// REGION_LANGS lists the LANG_* enum indices region by region in display order;
-// REGION_OFFSET[r]..REGION_OFFSET[r+1] is region r's slice. Keep both in sync
-// with the host whenever the language list or the region mapping changes.
-//
+// ── Region grouping ─────────────────────────────────────────�
+// Languages are grouped by continent like the PolyHost "Select language" menu
+// (services/lang_regions.py: LANG_REGION + LANG_REGION_ORDER). REGION_LANGS lists LANG_*
+// indices region by region; REGION_OFFSET[r]..REGION_OFFSET[r+1] is region r. ⚠️ Keep
+// both in sync with the host.
 // Region order: 0 Americas · 1 Europe · 2 Middle East & Caucasus · 3 Africa ·
 //               4 Asia · 5 Oceania
-// Within a region: alphabetical by country code; same-country entries keep
-// enum (= GET_LANG_LIST) order — matching the host's stable sort.
+// Within a region: by country code; same-country entries keep enum order (the host's
+// stable sort).
 
-static const uint8_t REGION_OFFSET[NUM_LANG_REGIONS + 1] = {
-    0, 30, 85, 106, 140, 189, 203,
+static const uint16_t REGION_OFFSET[NUM_LANG_REGIONS + 1] = {
+    0, 30, 103, 124, 173, 222, 241,
 };
 
-static const uint8_t REGION_LANGS[NUM_LANG] = {
+static const uint16_t REGION_LANGS[NUM_LANG] = {
     // Americas (30): es-AR es-BO ay-BO pt-BR fr-CA en-CA iu-CA cr-CA es-CL es-CO es-CR es-DO
     //                es-EC kl-GL es-GT es-HN es-MX nh-MX es-NI es-PA es-PE qu-PE es-PY gn-PY
     //                es-SV en-US nv-US ck-US es-UY es-VE
      78,  88, 153,  32,  45,  77, 157, 158,  84,  81,  90,  87,  85, 199,  86,  92,
      42, 155,  95,  93,  82, 152,  89, 151,  91,   0, 154, 159,  94,  83,
-    // Europe (55): sq-AL de-AT bs-BA fr-BE nl-BE bg-BG be-BY de-CH fr-CH rm-CH cs-CZ de-DE
-    //              da-DK et-EE es-ES ca-ES eu-ES gl-ES fi-FI se-FI fo-FO fr-FR br-FR en-GB
-    //              cy-GB gd-GB el-GR hr-HR hu-HU en-IE ga-IE is-IS it-IT lt-LT lb-LU lv-LV
-    //              ro-MD mk-MK mt-MT nl-NL nn-NO se-NO nb-NO pl-PL pt-PT ro-RO sr-RS ru-RU
-    //              tt-RU ba-RU sv-SE se-SE sl-SI sk-SK uk-UA
-    161,  96, 100,  44,  97,  15,  13,  43, 101, 145,  26,   1,  24,  31,   3,  98,
-    143, 144,  22, 202, 103,   2, 162,  41, 146, 200,  10,  27,  25,  99, 147,  55,
-      5,  29, 149,  30, 163,  34, 148,  19,  23, 150, 164,  16,   4,  17,  33,  12,
-    166, 167,  21, 201, 102,  28,  11,
+    // Europe (73): sq-AL de-AT bs-BA fr-BE nl-BE wa-BE bg-BG be-BY de-CH fr-CH rm-CH cs-CZ
+    //              de-DE ds-DE da-DK et-EE es-ES ca-ES eu-ES gl-ES at-ES fi-FI se-FI fo-FO
+    //              fr-FR br-FR oc-FR co-FR en-GB cy-GB gd-GB kw-GB el-GR hr-HR hu-HU en-IE
+    //              ga-IE gv-IM is-IS it-IT fu-IT sx-IT sc-IT lt-LT lb-LU lv-LV ro-MD cg-ME
+    //              mk-MK mt-MT nl-NL fy-NL nn-NO se-NO nb-NO pl-PL cb-PL sz-PL pz-PL pt-PT
+    //              ro-RO sr-RS ru-RU tt-RU ba-RU cv-RU os-RU sv-SE se-SE sl-SI sk-SK uk-UA
+    //              ct-UA
+    161,  96, 100,  44,  97, 237,  15,  13,  43, 101, 145,  26,   1, 225,  24,  31,
+      3,  98, 143, 144, 228,  22, 202, 103,   2, 162, 224, 235,  41, 146, 200, 238,
+     10,  27,  25,  99, 147, 239,  55,   5, 229, 230, 236,  29, 149,  30, 163, 223,
+     34, 148,  19, 234,  23, 150, 164,  16, 226, 227, 240,   4,  17,  33,  12, 166,
+    167, 232, 233,  21, 201, 102,  28,  11, 231,
     // Middle East & Caucasus (21): ar-AE hy-AM az-AZ ar-BH ka-GE he-IL yi-IL ar-IQ ku-IQ fa-IR
     //                              ar-JO ar-KW ar-LB ar-OM ar-PS ar-QA ar-SA ar-SY tr-TR ku-TR
     //                              ar-YE
     104,  52,  54, 113,  51,  20, 186,  73,  74,  35, 106, 109, 107, 110, 111, 112,
       9, 105,   6, 168, 108,
-    // Africa (34): pt-AO fr-CD fr-CI fr-CM ar-DZ ar-EG ti-ER am-ET ti-ET en-GH nq-GN sw-KE
-    //              ar-LY ar-MA zg-MA fr-MG pt-MZ yo-NG en-NG ha-NG ig-NG rw-RW ar-SD fr-SN
-    //              wo-SN so-SO ar-TN sw-TZ en-UG en-ZA af-ZA zu-ZA xh-ZA en-ZM
-    127, 118, 119, 120, 114,  67, 181,  69, 182, 123, 198,  68, 117,  72, 197, 122,
-    128,  70,  71, 169, 170, 175, 115, 121, 174, 173, 116, 126, 124,  65,  66, 171,
-    172, 125,
+    // Africa (49): pt-AO rn-BI tn-BW fr-CD ln-CD fr-CI fr-CM ar-DZ kb-DZ ar-EG ti-ER am-ET
+    //              ti-ET om-ET en-GH ak-GH ee-GH ff-GH nq-GN sw-KE ki-KE st-LS ar-LY ar-MA
+    //              zg-MA fr-MG mg-MG bm-ML ny-MW pt-MZ yo-NG en-NG ha-NG ig-NG rw-RW ar-SD
+    //              fr-SN wo-SN so-SO ar-TN sw-TZ en-UG lg-UG en-ZA af-ZA zu-ZA xh-ZA en-ZM
+    //              sn-ZW
+    127, 214, 207, 118, 217, 119, 120, 114, 209,  67, 181,  69, 182, 210, 123, 203,
+    204, 205, 198,  68, 206, 215, 117,  72, 197, 122, 211, 208, 212, 128,  70,  71,
+    169, 170, 175, 115, 121, 174, 173, 116, 126, 124, 216,  65,  66, 171, 172, 125,
+    213,
     // Asia (49): ps-AF bn-BD dz-BT zh-CN ug-CN bo-CN zh-HK id-ID jv-ID su-ID hi-IN mr-IN bn-IN
     //            te-IN ta-IN en-IN gu-IN pa-IN as-IN ks-IN kn-IN ml-IN or-IN ja-JP ja-US ky-KG
     //            km-KH ko-KR kk-KZ lo-LA en-LK si-LK my-MM mn-MN dv-MV ms-MY ne-NP tl-PH en-PH
@@ -61,9 +67,10 @@ static const uint8_t REGION_LANGS[NUM_LANG] = {
     178, 179, 180, 185, 187, 188, 189,   8, 160, 135, 191,   7,  14, 192, 134, 190,
     193,  39, 196,  75,  38,  63, 132,  40, 131, 183, 133,  46, 136, 165,  50,  76,
      56,
-    // Oceania (14): en-AU fj-FJ en-FM en-GU fr-NC en-NZ mi-NZ ty-PF en-PG en-SB to-TO hw-US
-    //               en-VU sm-WS
-     58,  62, 140, 137, 141,  59,  60,  80,  79, 138, 142,  64, 139,  61,
+    // Oceania (19): en-AU rr-CK fj-FJ en-FM en-GU ch-GU mh-MH fr-NC en-NZ mi-NZ ty-PF en-PG
+    //               tp-PG en-SB to-TO hw-US en-VU bi-VU sm-WS
+     58, 222,  62, 140, 137, 220, 221, 141,  59,  60,  80,  79, 218, 138, 142,  64,
+    139, 219,  61,
 };
 
 static const uint32_t *const REGION_LABELS[NUM_LANG_REGIONS] = {
@@ -75,28 +82,121 @@ static const uint32_t *const REGION_LABELS[NUM_LANG_REGIONS] = {
     U"Oceania",
 };
 
-_Static_assert(LANG_SLOTS_PER_PAGE <= LANG_USER_KEY_OFFSET,
+_Static_assert(LANG_SLOTS_PER_PAGE <= LANG_USER_KEY_OFFSET2,
                "the region pages must not reach the user language keys");
-_Static_assert(LANG_USER_KEYS >= ULANG_SLOTS, "one user language key per slot");
+_Static_assert(NUM_LANG_REGIONS <= 16, "the region fits the high nibble of lang_pack_state()");
+#ifndef LANG_USER_KEYS_SHOWN
+#  define LANG_USER_KEYS_SHOWN LANG_USER_KEYS   // the user keys this keymap has (LUSER(0..n-1))
+#endif
+_Static_assert(LANG_USER_KEYS_SHOWN >= 2 && LANG_USER_KEYS_SHOWN <= LANG_USER_KEYS,
+               "the last user key pages, so a keymap needs at least two");
 
-static uint8_t s_region = 0;
-static uint8_t s_page   = 0;
+static uint8_t s_region    = 0;
+static uint8_t s_page      = 0;
+static uint8_t s_user_page = 0;   // with more user languages than user keys
+
+static uint16_t s_synced_user_mask = 0;   // the slave's copy of the master's mask
+
+uint16_t lang_user_mask_candidate(void) {
+    uint16_t mask = 0;
+    for (uint8_t s = 0; s < ULANG_SLOTS; s++) {
+        const poly_lang_t lang = user_lang_number(s);
+        if (user_lang_filled(lang) && user_lang_base(lang) == LANG_NONE && user_lang_halves_agree(lang)) {
+            mask |= (uint16_t)(1u << s);
+        }
+    }
+    return mask;
+}
+
+// The mask the user keys use. The slave: the last one received. The master: the last
+// one the slave acknowledged (global state), so a key keeps its language until the
+// other half shows the new list; with no other half, the candidate.
+uint16_t lang_user_mask(void) {
+    if (!is_keyboard_master()) return s_synced_user_mask;
+    if (!is_transport_connected()) return lang_user_mask_candidate();
+    return get_global_state()->user_lang_mask;
+}
+
+void lang_apply_user_mask(uint16_t mask) {
+    if (mask != s_synced_user_mask) {
+        s_synced_user_mask = mask;
+        request_disp_refresh();
+    }
+}
+
+// The master's user keys act only while the slave is known to show the same list and
+// page: the candidate mask and the user page equal what the slave last acknowledged.
+// Otherwise a sync is pending, or its acknowledgement was lost after the slave already
+// applied it, and the slave may show another assignment. The keys act again after the
+// next successful sync.
+// After a failed state sync the slave may have applied it (only the answer was lost),
+// so the acknowledged copy can be wrong even when the values return to it: the keys
+// stay inert and the state is sent again until a send succeeds.
+static bool s_user_sync_uncertain = false;
+
+void lang_user_sync_failed(void)    { s_user_sync_uncertain = true; }
+void lang_user_sync_delivered(void) { s_user_sync_uncertain = false; }
+bool lang_user_sync_uncertain(void) { return s_user_sync_uncertain; }
+
+static bool user_keys_settled(void) {
+    if (!is_keyboard_master() || !is_transport_connected()) return true;
+    if (s_user_sync_uncertain) return false;
+    const poly_sync_t* g = get_global_state();
+    return lang_user_mask_candidate() == g->user_lang_mask && s_user_page == g->user_lang_page;
+}
+
+// The user languages the user keys show, in index order. Both halves list the same
+// ones (lang_user_mask), so a key shows the language it selects: the slave draws a
+// listed language from its own copy, which matched the master's at the last CHECK.
+static uint8_t user_langs(poly_lang_t out[ULANG_SLOTS]) {
+    const uint16_t mask = lang_user_mask();
+    uint8_t n = 0;
+    for (uint8_t s = 0; s < ULANG_SLOTS; s++) {
+        if (mask & (1u << s)) out[n++] = user_lang_number(s);
+    }
+    return n;
+}
+
+#define USER_KEYS_PER_PAGE (LANG_USER_KEYS_SHOWN - 1)   // the last key pages
+
+static uint8_t user_page_count(uint8_t n) {
+    return n <= LANG_USER_KEYS_SHOWN ? 1u : (uint8_t)((n + USER_KEYS_PER_PAGE - 1) / USER_KEYS_PER_PAGE);
+}
+
+int8_t lang_user_key(uint16_t keycode) {
+    for (uint8_t k = 0; k < LANG_USER_KEYS_SHOWN; k++) {
+        if (keycode == LUSER(k)) return (int8_t)k;
+    }
+    return -1;
+}
+
+bool lang_user_key_is_more(uint16_t keycode) {
+    poly_lang_t langs[ULANG_SLOTS];
+    return lang_user_key(keycode) == LANG_USER_KEYS_SHOWN - 1 && user_langs(langs) > LANG_USER_KEYS_SHOWN;
+}
+
+void lang_user_page_next(void) {
+    poly_lang_t langs[ULANG_SLOTS];
+    s_user_page = (uint8_t)((s_user_page + 1u) % user_page_count(user_langs(langs)));
+    request_disp_refresh();
+}
 
 void lang_init(void) {
-    s_region = 0;
-    s_page   = 0;
+    s_region    = 0;
+    s_page      = 0;
+    s_user_page = 0;
 }
 
 uint8_t lang_active_region(void) { return s_region; }
 uint8_t lang_active_page(void)   { return s_page; }
 
-uint8_t lang_region_count(uint8_t region) {
+uint16_t lang_region_count(uint8_t region) {
     if (region >= NUM_LANG_REGIONS) return 0;
-    return (uint8_t)(REGION_OFFSET[region + 1] - REGION_OFFSET[region]);
+    return (uint16_t)(REGION_OFFSET[region + 1] - REGION_OFFSET[region]);
 }
 
 uint8_t lang_region_page_count(uint8_t region) {
-    uint8_t count = lang_region_count(region);
+    const uint16_t count = lang_region_count(region);
     if (count == 0) return 1;
     return (uint8_t)((count + LANG_SLOTS_PER_PAGE - 1) / LANG_SLOTS_PER_PAGE);
 }
@@ -134,6 +234,15 @@ void lang_apply_sync(uint8_t packed) {
     }
 }
 
+uint8_t lang_user_page(void) { return s_user_page; }
+
+void lang_apply_user_page(uint8_t page) {
+    if (page != s_user_page) {
+        s_user_page = page;
+        request_disp_refresh();
+    }
+}
+
 const uint32_t* lang_region_label(uint8_t region) {
     if (region >= NUM_LANG_REGIONS) return (const uint32_t *)U"";
     return REGION_LABELS[region];
@@ -141,21 +250,29 @@ const uint32_t* lang_region_label(uint8_t region) {
 
 int16_t lang_index_for_keycode(uint16_t keycode) {
     if (keycode >= KC_LANG_MRU_BASE && keycode < KC_LANG_MRU_BASE + MRU_CAP) {
-        uint8_t lang = mru_lang_get((uint8_t)(keycode - KC_LANG_MRU_BASE));
+        const poly_lang_t lang = mru_lang_get((uint8_t)(keycode - KC_LANG_MRU_BASE));
         // A recent user slot that has since been cleared shows as an empty recent.
         if (lang == MRU_LANG_EMPTY || (user_lang_is_slot(lang) && !user_lang_filled(lang))) return -1;
         return (int16_t)lang;
     }
-    if (keycode >= LUSER(0) && keycode < LUSER(LANG_USER_KEYS)) {
-        // Key n is slot n, when it holds a language that is not an override; blank and
-        // inert otherwise. A fixed slot, not "the n-th filled one", and on the master
-        // only once the other half has the same copy: while a slot uploads or its copy
-        // is pending, the half that draws the key can show another language than the one
-        // the master would select.
-        const uint8_t lang = (uint8_t)(USER_LANG_FIRST + (keycode - LUSER(0)));
-        return (lang < USER_LANG_END && user_lang_filled(lang) && user_lang_base(lang) == 0xFF &&
-                user_lang_halves_agree(lang))
-                   ? (int16_t)lang : -1;
+    const int8_t user_key = lang_user_key(keycode);
+    if (user_key >= 0) {
+        // Key n is the n-th slot with a new language (user_langs), else blank and inert.
+        // With more of them than keys, keys 0..4 show a page of five and the last key
+        // pages (lang_display_text).
+        poly_lang_t langs[ULANG_SLOTS];
+        const uint8_t n = user_langs(langs);
+        uint8_t idx = (uint8_t)user_key;
+        if (n > LANG_USER_KEYS_SHOWN) {
+            if (user_key == LANG_USER_KEYS_SHOWN - 1) return -1;
+            idx = (uint8_t)((s_user_page % user_page_count(n)) * USER_KEYS_PER_PAGE + (uint8_t)user_key);
+        }
+        if (idx >= n || !user_keys_settled()) return -1;
+        // The listed language must still be ready when the key acts (a clear or an
+        // upload since the last sync): else the key is inert until the next list.
+        const poly_lang_t lang = langs[idx];
+        if (!user_lang_filled(lang) || user_lang_base(lang) != LANG_NONE || !user_lang_halves_agree(lang)) return -1;
+        return (int16_t)lang;
     }
     if (keycode >= KC_LANG_SLOT_BASE && keycode < KC_LANG_SLOT_BASE + LANG_SLOTS_PER_PAGE) {
         uint8_t  slot  = (uint8_t)(keycode - KC_LANG_SLOT_BASE);
@@ -173,6 +290,11 @@ const uint32_t* lang_display_text(uint16_t keycode) {
     }
     if (keycode == KC_LANG_PAGE_NEXT) {
         return kdisp_page_key_legend(ICON_RIGHT[0], s_page, lang_region_page_count(s_region));
+    }
+    if (lang_user_key_is_more(keycode)) {
+        poly_lang_t langs[ULANG_SLOTS];
+        const uint8_t pages = user_page_count(user_langs(langs));
+        return kdisp_page_key_legend(ICON_RIGHT[0], (uint8_t)(s_user_page % pages), pages);
     }
     return NULL;
 }

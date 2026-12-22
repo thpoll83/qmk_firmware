@@ -128,10 +128,22 @@ TEST(EmojiDict, PagingSkipsResults) {
     emjdict_unload();
 }
 
-TEST(EmojiDict, WipeSentinelLoadsEmpty) {
+TEST(EmojiDict, AFontPackAbiHeaderIsRefused) {
+    // The dictionary keeps EMOJI_DICT_ABI_VERSION (3): pack ABI 4 changed only the
+    // glyph records, which the dictionary does not have.
     fontpack_header_t h{};
     memcpy(h.magic, "PlyF", 4);
     h.abi_version     = FONTPACK_ABI_VERSION;
+    h.font_table_off  = sizeof(h);
+    h.total_size      = sizeof(h);
+    ASSERT_NE(FONTPACK_ABI_VERSION, EMOJI_DICT_ABI_VERSION);
+    EXPECT_FALSE(emjdict_load_at((const uint8_t *)&h, 0x20000, nullptr));
+}
+
+TEST(EmojiDict, WipeSentinelLoadsEmpty) {
+    fontpack_header_t h{};
+    memcpy(h.magic, "PlyF", 4);
+    h.abi_version     = EMOJI_DICT_ABI_VERSION;
     h.content_version = 5;
     h.font_table_off  = sizeof(h);
     h.total_size      = sizeof(h);

@@ -214,11 +214,9 @@ static void tut_enter_dark(tut_state_t *st, uint8_t next, uint32_t now) {
     tut_enter(st, TUT_LANG_DARK, now);
 }
 
-// Re-fire the pointing ring if this phase is pointing and the period has elapsed.
-// Returns true when it fired (the caller then syncs, and the ring starts on both
-// halves). Split out of tut_tick because it runs on the phases tut_tick returns early
-// from: a pointing wait has NO duration, which is exactly why the ring has to keep
-// saying where to look.
+// Re-fire the pointing ring if this phase points and the period has elapsed. Returns
+// true when it fired (the caller syncs). Separate from tut_tick because a pointing wait
+// has no duration, and tut_tick returns early on those phases.
 static bool tut_point_tick(tut_state_t *st, uint32_t now) {
     const uint8_t slot = tut_point_slot(st);
     if (slot == TUT_SLOT_NONE) return false;
@@ -261,21 +259,16 @@ bool tut_tick(tut_state_t *st, uint32_t now) {
         // which is also why the one being asked for is already familiar.
         case TUT_SHIFT_HELD:
             st->hold_on = false;
-            // ⚠️ THE CHAPTER RUNS ONCE PER HAND. Shift is the one modifier that exists
-            // twice, and a user who only ever meets the left one has been taught that
-            // the LEFT key does this — not that the key does. The second pass costs a
-            // few seconds, reuses every phase, and is the only place the lesson can say
-            // "either hand" without saying it in words.
+            // ⚠️ The shift chapter runs once per hand, so the lesson teaches "either
+            // Shift", not "the left one".
             if (st->shift_stage == 0 && st->shift_slots[1] != TUT_SLOT_NONE) {
                 st->shift_stage = 1;
                 tut_enter(st, TUT_SHIFT_AGAIN, now);   // which points at the other one at once
                 return true;
             }
-            // ⚠️ THE LAYER CHAPTER IS POSTPONED, not deleted. Its phases, its lit set,
-            // its prose and its tests are all still here and still covered — only this
-            // one transition is redirected. Chapter 3 is now the board reveal and the
-            // languages; restoring the layer chapter means routing here to
-            // TUT_LAYER_WAIT and sending TUT_NOTATION on to the reveal.
+            // ⚠️ The layer chapter is postponed, not deleted: phases, lit set, prose and
+            // tests remain. To restore it, route here to TUT_LAYER_WAIT and send
+            // TUT_NOTATION on to the reveal.
             tut_enter_reveal(st, now);
             return true;
         case TUT_LAYER_SWEEP: tut_enter(st, TUT_LAYER_HELD, now); return true;
@@ -355,12 +348,9 @@ bool tut_press(tut_state_t *st, uint8_t slot, uint32_t now) {
 
 bool tut_hold(tut_state_t *st, tut_hold_kind_t kind, bool pressed, uint8_t slot,
               uint32_t now) {
-    // Which three phases this kind of key drives. Anything else it is pressed in — a
-    // Shift during the layer chapter, an Fn during the shift chapter — falls straight
-    // through to the default below and does nothing, deliberately: silence is the
-    // correction here exactly as it is for a wrong letter in chapter 1.
-    // ⚠️ TWO wait phases for shift, one for the layer chapter: chapter 2 asks for the
-    // left hand and then the right, and TUT_SHIFT_AGAIN is simply the second wait.
+    // The three phases this kind of key drives. In any other phase the key does nothing
+    // (silence is the correction). Shift has two wait phases (left hand, then right:
+    // TUT_SHIFT_AGAIN); the layer chapter has one.
     const bool    is_shift = (kind == TUT_HOLD_SHIFT);
     const bool    waiting   = is_shift
                                   ? (st->phase == TUT_SHIFT_WAIT || st->phase == TUT_SHIFT_AGAIN)
@@ -370,24 +360,14 @@ bool tut_hold(tut_state_t *st, tut_hold_kind_t kind, bool pressed, uint8_t slot,
 
     if (waiting) {
         if (!pressed) return false;              // a release with nothing held: ignore
-        // ⚠️ The OTHER shift does not satisfy this stage. The ring is pointing at one
-        // key; accepting its twin would make the pointer a decoration and let both
-        // stages be cleared with the same hand, which is the one thing the second stage
-        // exists to prevent. A wrong shift does nothing at all — the same silence a
-        // wrong letter gets in chapter 1.
+        // ⚠️ The other Shift does not satisfy this stage: the ring points at one key, and
+        // the second stage exists to make the user use the other hand.
         if (is_shift) {
             const uint8_t want = tut_point_slot(st);
             if (want != TUT_SLOT_NONE && slot != want) return false;
         }
-        // ⚠️ NO RING ON THE EDGE. The ring's job in this chapter is to POINT at the key
-        // you have not found yet; once you are holding it, you have found it, and a
-        // ripple bursting out of the key under your own finger is answering a question
-        // nobody asked. Chapter 1 is the opposite — there the ring IS the confirmation.
-        //
-        // Nothing is lost by leaving ripple_seq alone: the repaint that follows a Shift
-        // is the board's own (intro mode, the stock renderer, the stock mods sync), and
-        // the slave hears about the phase move through the ordinary tut[] push that
-        // this `true` return arms.
+        // ⚠️ No ring on the edge: here the ring points at a key not yet found. The repaint
+        // is the board's own (intro mode), and the `true` return arms the tut[] push.
         st->hold_on = true;
         tut_enter(st, sweep, now);
         return true;

@@ -25,27 +25,20 @@
 #include "hardware/sync.h"            // save_and_disable_interrupts / restore_interrupts
 #include "wait.h"                     // wait_ms: a recovering hand-over sleeps, never spins
 
-// The word core0 sends with interrupts off before an EEPROM write. core1 answers it from
-// core1_fifo_pop_ram() and stays there; it never reaches core1_entry()'s switch.
+// Sent by core0 with IRQs off before an EEPROM write; core1 answers it from
+// core1_fifo_pop_ram() and never reaches core1_entry()'s switch.
 #define CORE1_CMD_PARK 0xcafe0005u
 
 // Incremented by core1, in RAM, each time it takes CORE1_CMD_PARK off the FIFO.
 static volatile uint32_t s_c1_park_acks = 0;
 
-// core1's wait for its next command, in RAM. Idle core1 spends nearly all its time here,
-// and an EEPROM write (a flash program or erase on core0) flushes the XIP cache while
-// the QSPI is out of XIP mode: a wait loop in flash then faults or stalls on its next
-// fetch (fw_staging.c, "Dual-core flash safety"). From RAM, an idle core1 cannot touch
-// flash however long the write takes.
-//
-// It also answers CORE1_CMD_PARK without leaving RAM. FIFO order means core1 has
-// finished every earlier command, returned from its flash code and come back here
-// before it reads PARK. So an acknowledged PARK proves core1 is waiting in RAM with
-// nothing queued, which "the job counters match" does not (a job publishes its
-// completion before it returns through core1_entry(), in flash).
+// ⚠️ core1's command wait, in RAM: an EEPROM write takes the QSPI out of XIP, and a
+// wait loop in flash would fault or stall (fw_staging.c, "Dual-core flash safety").
+// It answers CORE1_CMD_PARK here. By FIFO order, an acknowledged PARK proves core1
+// finished every earlier command and is back in RAM; matching job counters do not
+// (a job publishes completion before returning through flash code).
 static uint32_t __no_inline_not_in_flash_func(core1_fifo_pop_ram)(void) {
-    // `while (true)`, not `for (;;)`: cppcheck, which cannot expand the RAM-placement
-    // macro, reports the latter as a broken AST (internalAstError) and fails the gate.
+    // `while (true)`: cppcheck reports `for (;;)` here as internalAstError.
     while (true) {
         while (!(sio_hw->fifo_st & SIO_FIFO_ST_VLD_BITS)) {
             __asm volatile("wfe");
@@ -58,10 +51,9 @@ static uint32_t __no_inline_not_in_flash_func(core1_fifo_pop_ram)(void) {
     }
 }
 
-// Set from a forced core1 reset during an EEPROM write until the relaunch after it.
-// Every hand-over of work to core1 waits on it (core1_wait_recovered): on the slave a
-// split-thread hand-over could otherwise spin on a core1 in reset while the thread
-// that relaunches it never runs.
+// Set from a forced core1 reset during an EEPROM write until the relaunch. Every
+// hand-over waits on it (core1_wait_recovered), or the slave's split thread could spin
+// on a core1 in reset.
 static volatile bool s_c1_recovering = false;
 
 static void core1_wait_recovered(void) {
@@ -73,36 +65,24 @@ static void core1_wait_recovered(void) {
 static volatile uint16_t core1_bit_index = 0;
 static volatile uint32_t core1_decomp_count = 0;
 static volatile uint32_t core0_decomp_count = 0;
-// When core0 last handed core1 a fragment (DECOMPRESS / ROI_UPDATE). Written by
-// core0 only; read by the stall check in raw_hid_pre_receive_kb().
+// When core0 last handed core1 a fragment. Written by core0 only.
 static uint32_t core1_pushed_at = 0;
 
-// The FIFO command core1 last STARTED, and its argument (the Eden job's word; 0 for the
-// others). Written by core1 only. When core1 stops answering, this names what it was
-// doing: a decode, an Eden keycap, or nothing at all (0 = never got a command).
+// The command core1 last started and its argument (0 = none). Written by core1 only;
+// names what a stopped core1 was doing.
 static volatile uint32_t core1_last_cmd = 0;
 static volatile uint32_t core1_last_arg = 0;
 
 static volatile uint8_t core1_buffer[HID_DATA_MAX];
-// Despite the "bitlen" name this holds a BYTE count, not a bit count: the number
-// of writable bytes from the current dest (get_overlay(idx)+core1_bit_index/8) to
-// the end of the 360-byte overlay, i.e. 360 - core1_bit_index/8 (set below). It is
-// passed straight as rle_decompress's `max` (bytes). Reused across the DECOMPRESS
-// continuation chunks rather than declaring a fresh local each time.
+// ⚠️ A byte count despite the name: 360 - core1_bit_index/8, rle_decompress's `max`.
 static volatile int16_t core1_max_bitlen;
 static volatile uint16_t core1_idx;
 static volatile roi_update_data_t core1_roi;
-// Set by the dispatcher (core0) before pushing each fragment: whether the overlay being
-// staged is the modifier variant currently on screen. core1 only requests a display
-// refresh on completion when it is — an off-screen variant (e.g. a Shift image while
-// Shift is up) is written to memory but needn't re-render (the modifier-press path picks
-// it up). Same publish-before-FIFO-push ordering as core1_idx, so core1 reads the value
-// that belongs to the fragment it is completing. See fill_overlay.c overlay_variant_visible.
+// Set by core0 before each push: the variant is on screen, so core1 requests a refresh
+// on completion. Published before the FIFO push, like core1_idx.
 static volatile bool core1_visible = true;
 
-// Set by core1 once it is inside core1_entry() with IRQs masked; cleared by core0
-// before each launch. Read into the boot sub-step paint breadcrumbs (boot_diag.c), so a
-// watchdog record from the late-boot window says whether core1 had got that far.
+// Read into the boot paint breadcrumbs (boot_diag.c).
 volatile uint32_t g_core1_entered = 0;
 
 typedef enum {
@@ -118,24 +98,17 @@ typedef enum {
 // Overlay buffers for core1 processing
 extern uint8_t overlays [NUM_OVERLAY_SLOTS][72*40/8]; // ResX*ResY/PixelPerByte
 
-// Main function for core1, do not use any prtintf or similar, stack is limited!
-// Processes decompression and ROI update commands from core0 via FIFO, handles overlay buffer updates.
-// Global variables: core1_bit_index, core1_decomp_count, core1_idx, core1_max_bitlen, core1_buffer, core1_roi
+// ⚠️ No printf on core1: the stack is small.
 void core1_entry(void) {
-    // PRIMASK=1 on core1 — without this core1 hangs whenever overlay/ROI data is processed
-    // after the upstream-QMK-master merge (May 2026). The trap is the strongly-overridden
-    // ChibiOS Vector80 (SIO_IRQ_PROC1) handler whose CH_IRQ_EPILOGUE triggers an NMI via
-    // ICSR.NMIPENDSET, which then runs the ChibiOS context-switch NMI handler on a core
-    // with no thread state, hanging it. The FIFO IRQ on RP2040 has known quirks
-    // (see pico-sdk issue #284) where it appears to fire despite NVIC->ISER bit being clear.
-    // core1 in this codebase has no IRQ-driven work — multicore_fifo_pop_blocking polls
-    // FIFO_ST and doesn't need an IRQ to wake — so masking all IRQs here is safe.
-    // See keyboards/polykybd/CLAUDE.md for the full investigation.
+    // ⚠️ PRIMASK=1, or core1 hangs on overlay/ROI data: ChibiOS's Vector80 (SIO_IRQ_PROC1)
+    // epilogue pends an NMI, whose context switch hangs a core with no thread state.
+    // core1 has no IRQ-driven work, so this is safe. See
+    // docs/debugging/investigation-history.md, "core1 hangs whenever overlay/ROI data
+    // is processed".
     __asm volatile("cpsid i" ::: "memory");
     multicore_fifo_drain();
-    // Set only after the drain: an EEPROM write waits for an acknowledged PARK only once
-    // this reads 1 (wear_leveling_rp2040_flash_quiesce), and a drain after it could
-    // swallow that PARK and turn a healthy launch into a forced reset.
+    // Only after the drain: once this reads 1 an EEPROM write waits for a PARK, which
+    // a later drain could swallow.
     dmb();
     g_core1_entered = 1u;
     dmb();
@@ -150,11 +123,7 @@ void core1_entry(void) {
 
                     if (core1_bit_index >= 360*8 -1) {
                         mark_display_has_overlay_post_upload(core1_idx);
-                        // No update_performed() — a host overlay push is not user
-                        // activity and must not restart the idle countdown (see
-                        // base/update.h). Also keeps core1 out of the idle-timer
-                        // state entirely; only core0 writes it now.
-                        // Only refresh a variant that is actually on screen (core1_visible).
+                        // No update_performed(): not user activity (base/update.h).
                         if (core1_visible) {
                             request_disp_refresh();
                         }
@@ -175,8 +144,7 @@ void core1_entry(void) {
                     core1_bit_index = copy_rectangle_to_overlay(core1_bit_index, get_overlay(core1_idx), core1_buffer, &core1_roi, data_len);
                     if(core1_bit_index >= 2880) {
                         mark_display_has_overlay_post_upload(core1_idx);
-                        // No update_performed() — see base/update.h.
-                        // Only refresh a variant that is actually on screen (core1_visible).
+                        // No update_performed() (base/update.h).
                         if (core1_visible) {
                             request_disp_refresh();
                         }
@@ -193,12 +161,10 @@ void core1_entry(void) {
                 dmb();
                 break;
             case CORE1_CMD_EDEN_KEY:
-                // One Eden idle keycap (features/anim/startup_anim.c). The argument follows the
-                // command in the FIFO; the job publishes its own completion. Its stack
-                // path is measured: docs/display/idle-styles.md, "The idle loop on core1".
+                // One Eden keycap (startup_anim.c); the argument follows in the FIFO.
+                // Stack measured: docs/display/idle-styles.md, "The idle loop on core1".
                 {
-                    // The argument is pushed in the same interrupts-off section as
-                    // the command (core1_eden_key), so no PARK can sit between them.
+                    // Pushed with the command with IRQs off: no PARK in between.
                     const uint32_t arg = multicore_fifo_pop_blocking();
                     core1_last_arg = arg;
                     startup_anim_core1_job(arg);
@@ -206,23 +172,14 @@ void core1_entry(void) {
                 break;
 #ifdef POLYKYBD_CRASH_TEST
             case CORE1_CMD_CRASH_TEST: {
-                    // An unaligned word store: ARMv6-M has no unaligned access, so
-                    // this HardFaults right here. The vector table is shared with
-                    // core0 and PRIMASK does not mask a HardFault, so the naked
-                    // HardFault_Handler runs ON CORE1 and the record's `core` field
-                    // reads 1. No uprintf -- core1 has no console and a tiny stack.
-                    // ⚠️ The address MUST be laundered through a volatile. Written as a
-                    // compile-time constant, GCC sees the misalignment and LEGALISES the
-                    // store into four strb -- which never fault on ARMv6-M, so core1 wrote
-                    // the bytes and carried on and this trigger silently did nothing
-                    // (measured 2026-09-04). The volatile hides the alignment, forcing a
-                    // real str. Same rule as crash_test.c, different reason from the one
-                    // documented there: not deletion, legalisation.
+                    // An unaligned word store HardFaults on ARMv6-M; the handler runs on
+                    // core1 (`core` reads 1).
+                    // ⚠️ The address must go through a volatile: a constant lets GCC
+                    // split the store into four strb, which do not fault.
                     static volatile uintptr_t bad_addr;
                     bad_addr = ((uintptr_t)&core1_decomp_count) + 1u;
                     volatile uint32_t *bad = (volatile uint32_t *)bad_addr;
-                    // Tag the breadcrumb so the resulting record self-identifies as this
-                    // trigger rather than leaving `core=1` as the only evidence.
+                    // Tags the record as this trigger.
                     (void)crash_phase_enter(CRASH_PHASE_CORE1_WAIT, 0x00C1);
                     *bad = 0xDEADBEEFu;
                 } break;
@@ -239,8 +196,7 @@ bool core1_eden_available(void) {
 
 void core1_eden_key(uint32_t arg) {
     core1_wait_recovered();
-    // Both words in one interrupts-off section: an EEPROM write (on the slave's split
-    // thread, say) can then never put its PARK between a command and its argument.
+    // IRQs off: an EEPROM write cannot put its PARK between command and argument.
     const uint32_t irq = save_and_disable_interrupts();
     multicore_fifo_push_blocking(CORE1_CMD_EDEN_KEY);
     multicore_fifo_push_blocking(arg);
@@ -252,20 +208,14 @@ bool core1_is_busy(void) {
     return core0_decomp_count != core1_decomp_count;
 }
 
-// ---- core1 stall recovery ----------------------------------------------------
-// A fragment takes core1 well under a millisecond, and at most two Eden keycap jobs
-// (~4.3 ms each) can sit in front of it. Half a second means core1 has stopped.
+// ---- core1 stall recovery ----
+// A fragment takes under 1 ms, behind at most two Eden jobs (~4.3 ms each).
 #define CORE1_STALL_MS 500u
 
-// What the last recovery found. Printed from the HID path (core1_stall_report()), not
-// at recovery time: QMK drops console output nobody drains, and core1 can stop while
-// no host is attached (field 2026-10-09: it was already down before the host
-// connected). A host report almost always means somebody is reading the console. The
-// exception is a host whose console interface was not up yet when it opened the
-// device, which it repairs within a second, so the line is printed CORE1_STALL_REPORTS
-// times, CORE1_STALL_REPORT_GAP_MS apart. Every copy carries the same recovery ID,
-// "recovery <n> since boot at <uptime> ms", which is how the host's problem scan counts
-// one recovery once. The uptime is part of the ID because <n> restarts after a reboot.
+// The last recovery, printed from the HID path (core1_stall_report()): QMK drops
+// console output nobody reads. Printed CORE1_STALL_REPORTS times in case the host's
+// console was not up yet. ⚠️ Every copy has the same ID, "recovery <n> since boot at
+// <uptime> ms": the host's problem scan counts one recovery once by it.
 #define CORE1_STALL_REPORTS      3u
 #define CORE1_STALL_REPORT_GAP_MS 10000u
 static struct {
@@ -297,12 +247,8 @@ static void core1_note_stall(uint32_t stalled_ms, const char *where) {
     s_c1_stall.relaunched = false;
 }
 
-// Hold core1 in reset and drop the work it held. The caller's core1_release() brings
-// the service back.
-// core1 is in reset: core0 owns every word it shares. Drop the work it held. A fragment
-// is lost only when core1 still owed one (`fragment_lost`, read before the reset).
-// Otherwise the decode cursor must survive: an image upload spans several reports, and
-// a hold between two of them (a suspend, a HID flush) would restart the next at pixel 0.
+// core1 is in reset, so core0 owns the shared words. A fragment is lost only when one
+// was owed; otherwise the decode cursor must survive a hold between two reports.
 static void core1_drop_work(bool fragment_lost) {
     // A fragment in flight is lost: its overlay keeps whatever was decoded so far.
     if (fragment_lost) {
@@ -312,40 +258,33 @@ static void core1_drop_work(bool fragment_lost) {
     core1_last_cmd     = 0;
     core1_last_arg     = 0;
     g_core1_entered    = 0u;
-    // The Eden keycap jobs died with it; without this the idle loop would wait for
-    // them and stay on core0 until the next boot.
+    // Or the idle loop waits for the lost Eden jobs forever.
     startup_anim_core1_lost();
     dmb();
 }
 
 static void core1_hold_and_drop(void) {
     const bool fragment_lost = core1_is_busy();
-    // Through core1_owner, not a raw PSM write: the hold forces core1 off and waits
-    // for the PSM, and its release relaunches the service (bounded, 100 ms) once no
-    // other holder remains. A second driver of the PSM here would bypass the count.
+    // Through core1_owner, not a raw PSM write, so the hold count stays right.
     core1_hold();
     core1_drop_work(fragment_lost);
 }
 
-// core1 owes a fragment and has not answered for CORE1_STALL_MS: reset it, drop the
-// work it lost, and launch the service again.
+// After CORE1_STALL_MS without an answer: reset, drop the work, relaunch.
 static void core1_recover(uint32_t stalled_ms) {
     core1_note_stall(stalled_ms, "");
     core1_hold_and_drop();
-    // The relaunch is bounded: a core1 that does not come back must not take core0's
-    // main loop with it.
+    // Bounded, so a dead core1 does not hang core0.
     s_c1_stall.relaunched = core1_release();
 }
 
-// ---- core1 across a USB suspend (base/core1_suspend.h) -----------------------
-// Master only, like the raw-HID gate: on the slave the split thread hands core1 its
-// fragments, and a fragment pushed into a held core1 would spin
-// core1_decompress_fragment() until the watchdog fires.
+// ---- core1 across a USB suspend (base/core1_suspend.h) ----
+// Master only: on the slave a fragment pushed into a held core1 spins until the
+// watchdog fires.
 static core1_suspend_t s_c1_suspend;
 static bool            s_c1_suspend_stalled;   // this suspend's hold recorded a stall
 
-// core1 runs the overlay service on this half, and core0 may reset it from the main
-// loop: the master (the slave's split thread pushes its fragments), no DOOM.
+// The main loop may reset core1: master, no DOOM.
 static bool core1_service_ours(void) {
     return is_keyboard_master() && !doom_mode_active() && core1_tenant() == CORE1_TENANT_SERVICE;
 }
@@ -360,8 +299,7 @@ void core1_suspend_tick(void) {
             core1_hold_and_drop();
             break;
         case CORE1_SUSPEND_HOLD_STALLED: {
-            // A fragment's age is known; an Eden job's is not, so it is at least the
-            // time this suspend waited for it.
+            // An Eden job's age is unknown: at least this wait.
             uint32_t stalled_ms = s_c1_suspend.waited;
             if (core1_is_busy()) {
                 const uint32_t fragment_ms = timer_elapsed32(core1_pushed_at);
@@ -385,26 +323,17 @@ void core1_resume(void) {
         s_c1_stall.relaunched = relaunched;
         s_c1_suspend_stalled  = false;
     }
-    // A clean hold whose relaunch did not answer is reported by core1_owner, and the
-    // raw-HID gate resets that core1 again once a fragment waits on it.
+    // A failed relaunch is reported by core1_owner; the raw-HID gate retries.
 }
 
-// ---- core1 during an EEPROM write ---------------------------------------------
-// Strong overrides of the weak hooks in platforms/chibios/drivers/wear_leveling/
-// wear_leveling_rp2040_flash.c (docs/build/upstream-patches.md), so EVERY EEPROM write is
-// covered, on both halves and from any thread: the suspend flush, HID keymap and
-// macro edits, the slave's keymap writes on its split thread, KC_STORE_EE, RGB keys.
-//
-// The quiesce hook runs with core0's interrupts disabled, so no thread can hand core1
-// new work until the write ends. It sends CORE1_CMD_PARK and waits for core1 to
-// acknowledge it from its RAM wait (core1_fifo_pop_ram): then core1 has finished every
-// earlier command and is off the flash bus. No acknowledgement within
-// CORE1_FLASH_WAIT_US means core1 stopped inside flash code: it is forced into reset
-// for the write, and its lost work is dropped in the same interrupts-off window, so no
-// thread can wait on it once interrupts return. Hand-overs then sleep
-// (s_c1_recovering) until the resume hook has recorded the stall and relaunched core1
-// through core1_owner. DOOM's engine keeps the old behaviour, and a core1 that has not
-// yet entered core1_entry() (a launch in progress) is not waited for.
+// ---- core1 during an EEPROM write ----
+// Overrides the weak hooks in wear_leveling_rp2040_flash.c
+// (docs/build/upstream-patches.md), so every EEPROM write is covered, on both halves
+// and from any thread. The quiesce hook (IRQs off) sends CORE1_CMD_PARK and waits for
+// the ack from RAM. No ack within CORE1_FLASH_WAIT_US: core1 is stuck in flash code,
+// so it is forced into reset and its work dropped in the same IRQs-off window;
+// hand-overs sleep (s_c1_recovering) until the resume hook relaunches it. Not under
+// DOOM, and not for a core1 still launching.
 static volatile bool s_c1_forced_off_for_flash;
 
 void wear_leveling_rp2040_flash_quiesce(void) {
@@ -431,8 +360,7 @@ void wear_leveling_rp2040_flash_quiesce(void) {
                 break;
             case CORE1_FLASH_FORCE_OFF: {
                 const bool fragment_lost = core1_is_busy();
-                // A raw PSM write, reconciled with core1_owner's count in the resume
-                // hook: core1_hold() there forces it off again and counts the hold.
+                // A raw PSM write; the resume hook's core1_hold() fixes the count.
                 core1_hw_force_off();
                 core1_note_stall(waited / 1000u, " at EEPROM write");
                 core1_drop_work(fragment_lost);
@@ -464,10 +392,8 @@ bool core1_suspend_flush_ready(void) {
     if (doom_mode_active() || core1_tenant() != CORE1_TENANT_SERVICE) {
         return true;    // DOOM's engine: unchanged behaviour
     }
-    // Slave: its split thread hands core1 fragments, so the main loop must not reset
-    // it. Flush once core1 owes nothing: the Eden jobs poly_suspend() left in flight
-    // take a few ms, and an idle core1 waits in RAM (core1_fifo_pop_ram). A core1 that never finishes skips this suspend's flush; the dirty
-    // flags stay set for the next one.
+    // Slave: the main loop must not reset core1, so flush once it owes nothing. If it
+    // never finishes, the dirty flags wait for the next suspend.
     return !core1_is_busy() && !startup_anim_core1_owes();
 }
 
@@ -476,8 +402,7 @@ void core1_off_during(void (*write)(void)) {
         write();   // core1 is off already, or not ours to reset (unchanged behaviour)
         return;
     }
-    // The HID path takes a command only when core1 owes no fragment (the raw-HID gate),
-    // so what the reset can drop here is Eden keycap jobs, which the hold marks done.
+    // The raw-HID gate ensures no fragment is owed; only Eden jobs can be dropped.
     core1_hold_and_drop();
     write();
     (void)core1_release();   // a relaunch that does not answer is reported by core1_owner
@@ -496,9 +421,8 @@ void core1_stall_report(void) {
     }
     s_c1_stall.printed++;
     s_c1_stall.printed_at = timer_read32();
-    // `where` (" at suspend" / " at EEPROM write") sits before the outcome on purpose: the host's problem scan
-    // (PolyKybdHost problem_scan.py) reads "core1 relaunched (recovery N since boot at
-    // M ms" as one unbroken run.
+    // ⚠️ `where` goes before the outcome: PolyKybdHost problem_scan.py reads
+    // "core1 relaunched (recovery N since boot at M ms" as one unbroken run.
     uprintf("WARNING core1 stalled: no answer for %lu ms%s (last cmd 0x%08lx arg 0x%08lx, "
             "counts %lu/%lu, entered %lu) - %s (recovery %lu since boot at %lu ms, report %u/%u)\n",
             (unsigned long)s_c1_stall.stalled_ms, s_c1_stall.where ? s_c1_stall.where : "",
@@ -510,26 +434,13 @@ void core1_stall_report(void) {
             (unsigned)s_c1_stall.printed, (unsigned)CORE1_STALL_REPORTS);
 }
 
-// Strong override of the weak hook in tmk_core/protocol/chibios/usb_main.c:
-// when core1 is still chewing on the previous fragment, refuse to pull the
-// next packet off the Raw HID OUT queue this main-loop pass. The packet stays
-// queued by the USB driver (RAW_OUT_CAPACITY=4) and matrix_task gets to run.
-//
-// ⚠️ The refusal must END. A core1 that has stopped never catches up, and a gate
-// that waits for it closes the raw HID OUT queue for good: the four slots fill and
-// the endpoint NAKs every later write, while typing, the console and the idle
-// animations go on, and no watchdog fires because nothing spins. Field 2026-10-09:
-// the host's writes timed out with 0x3E5 for a minute until a replug. So after
-// CORE1_STALL_MS the gate relaunches core1 instead of waiting for it.
-//
-// Master only: there the gate is the one place a fragment waits, and every core1
-// user runs on the main thread. On the slave the split thread hands core1 its
-// fragments, and a relaunch from the main thread could interleave with that push.
+// Overrides the weak hook in usb_main.c: while core1 is busy, leave the next raw HID
+// packet queued (RAW_OUT_CAPACITY=4) so matrix_task runs.
+// ⚠️ The refusal must end: a stopped core1 would close the OUT queue for good (the
+// endpoint NAKs, no watchdog fires). After CORE1_STALL_MS the gate relaunches core1.
+// Master only: on the slave a relaunch could interleave with the split thread's push.
 bool raw_hid_pre_receive_kb(void) {
-    // A host that sends reports is awake. The wake normally released the suspend hold
-    // already (suspend_wakeup_init_kb()); this covers a wake event QMK's USB event
-    // queue dropped, which would otherwise leave core1 held and this gate refusing
-    // every report once a fragment waits. A no-op when no suspend hold is taken.
+    // Covers a wake event QMK's USB queue dropped, which would leave core1 held.
     core1_resume();
     if (!core1_is_busy()) {
         return true;
@@ -546,24 +457,17 @@ bool raw_hid_pre_receive_kb(void) {
 }
 
 void core1_decompress_fragment(uint8_t keycode, uint8_t mod, uint16_t overlay_idx, const uint8_t* compressed, bool visible, bool first) {
-    // Defense in depth: callers that respect the raw_hid_pre_receive_kb() gate
-    // will never enter the wait. For any caller that didn't gate (e.g. the
-    // split-sync bridge path), spin without the uprintf — the previous wait
-    // body was burning core0 cycles in a format-and-sink path that starved
-    // matrix scan during back-pressure.
+    // Callers behind the raw-HID gate never wait here; others (the split bridge) spin.
     core1_wait_recovered();
     dmb();
-    // Tagged so a watchdog timeout in this spin reads as "core0 waiting on core1"
-    // (the core1-hang class, see CLAUDE.md) rather than as an anonymous hang.
+    // A watchdog timeout here then reads as "core0 waiting on core1".
     uint32_t crash_tag = crash_phase_enter(CRASH_PHASE_CORE1_WAIT, 0);
     while(core0_decomp_count!=core1_decomp_count) {
         dmb();
     }
     crash_phase_leave(crash_tag);
-    // A new image starts at pixel 0. core1 only rewinds its cursor when it has decoded
-    // a whole image, so an image left incomplete (the fragment a stall recovery
-    // dropped) would otherwise start the NEXT key's image part-way through its buffer.
-    // core1 is idle on decode work here (the counts match), so core0 may write it.
+    // A new image starts at pixel 0: core1 rewinds only after a whole image, so an
+    // image a recovery dropped would shift the next one. core1 is idle here.
     if (first) {
         core1_bit_index = 0;
     }
@@ -597,10 +501,8 @@ void core1_decompress_fragment(uint8_t keycode, uint8_t mod, uint16_t overlay_id
 }
 
 void core1_roi_start(void) {
-    // No wait or dmb needed: RESET touches only core1_bit_index (not the shared buffers),
-    // FIFO ordering guarantees any in-flight DECOMPRESS/ROI_UPDATE completes atomically
-    // before this RESET runs, and the immediately-following core1_update_roi() performs
-    // its own decomp-count wait before writing buffers.
+    // No wait or dmb: RESET touches only core1_bit_index, FIFO order finishes earlier
+    // work first, and core1_update_roi() waits before writing buffers.
     core1_wait_recovered();
     multicore_fifo_push_blocking(CORE1_CMD_RESET_BIT_IDX);
 }
@@ -609,15 +511,12 @@ void core1_update_roi(uint8_t keycode, uint8_t mod, uint16_t overlay_idx, const 
     // See core1_decompress_fragment for the backpressure rationale.
     core1_wait_recovered();
     dmb();
-    // Tagged so a watchdog timeout in this spin reads as "core0 waiting on core1"
-    // (the core1-hang class, see CLAUDE.md) rather than as an anonymous hang.
+    // A watchdog timeout here then reads as "core0 waiting on core1".
     uint32_t crash_tag = crash_phase_enter(CRASH_PHASE_CORE1_WAIT, 0);
     while(core0_decomp_count!=core1_decomp_count) {
         dmb();
     }
     crash_phase_leave(crash_tag);
-    //copy data to dedicated buffers
-    //core1_max_bitlen = 360 - core1_bit_index/8;
     core1_roi = *roi;
     core1_idx = overlay_idx;
     core1_visible = visible;

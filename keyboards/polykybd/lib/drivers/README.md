@@ -32,8 +32,8 @@ initialises and uses all of them. `lib/display/`, `features/anim/` and both
   the default layer through QMK's `eeconfig`.
 - `fw_staging.c` / `fw_staging.h`: streams an image into flash in chunks and applies it.
   The header holds the authoritative flash map (`FW_STAGING_OFFSET`,
-  `FW_RESOURCE_OFFSET`, the apply log, crash log, handedness stamp and combo store
-  carved from the top of staging, `FW_UP_MAX_SIZE`). Targets are `fw_target_t`:
+  `FW_RESOURCE_OFFSET`, the apply log, crash log, handedness stamp, combo store and
+  the 16 user language sectors carved from the top of staging, `FW_UP_MAX_SIZE`). Targets are `fw_target_t`:
   `FW_TARGET_FIRMWARE`, `FONTPACK`, `DOOMWAD` and `DOOMPACK`. The main calls are
   `fw_staging_begin*()`, `fw_staging_write_chunk()`, `fw_staging_finalize()` and
   `fw_staging_apply_and_reboot()`. It also verifies the Ed25519 signature

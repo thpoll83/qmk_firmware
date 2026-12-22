@@ -1,20 +1,14 @@
 // Copyright 2026 Thomas Pollak
 // SPDX-License-Identifier: GPL-2.0-or-later
 //
-// The tap-hold timing settings (HID cmd 44): the tapping term and the Flow Tap
-// term (protocol v29), Auto Shift (protocol v30), their allowed ranges, and their
-// EEPROM encoding.
-//
-// Header-only and pure (no config.h, no quantum.h), so the ranges and the encoding
-// are unit-tested on the host (make test:polykybd_tap_terms). The live values and
-// the QMK hooks that return them are in state.c and keys_com/tap_hold.c.
-//
-// Both ranges are CLOSED: the HID command NACKs a value outside them, because an
-// accepted value is persisted and then used for every tap-hold key.
+// The tap-hold timing settings (HID cmd 44): tapping term and Flow Tap term (v29),
+// Auto Shift (v30), their ranges and EEPROM encoding. Header-only and pure
+// (make test:polykybd_tap_terms); live values and QMK hooks: state.c and
+// keys_com/tap_hold.c.
+// The ranges are closed (a value outside NACKs, since it would be persisted):
 //   tapping term   100..500 ms, in 10 ms steps
 //   Flow Tap term    0..300 ms, in 10 ms steps (0 turns Flow Tap off)
 //   Auto Shift      100..500 ms, in 10 ms steps, plus an on/off switch (off by default)
-// QMK clamps a Flow Tap term to 500 ms itself, so 300 is well inside it.
 
 #pragma once
 

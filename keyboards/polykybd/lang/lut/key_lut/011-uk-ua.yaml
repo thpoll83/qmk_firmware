@@ -44,7 +44,7 @@ cells:
   KC_BACKSLASH: [BACKSLASH, /, null, null]
   KC_SEMICOLON: [U"\f\f" CYRILLIC_SM_ZHE, CYRILLIC_ZHE, null, null]
   KC_QUOTE: [U"\f\f" CYRILLIC_SM_UA_IE, CYRILLIC_UA_IE, null, CYRILLIC_SM_E]
-  KC_GRAVE: [GRAVE_ACCENT, HRYVNIA_SIGN, null, null]
+  KC_GRAVE: [CYRILLIC_SM_IO, CYRILLIC_IO, null, null]
   KC_COMMA: [U"\f" CYRILLIC_SM_BE, CYRILLIC_BE, null, null]
   KC_DOT: [U"\f\f" CYRILLIC_SM_YU, CYRILLIC_YU, null, null]
   KC_SLASH: [., COMMA, ., null]

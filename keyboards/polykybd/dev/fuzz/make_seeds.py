@@ -80,18 +80,21 @@ def prc_seeds():
 
 
 # ── bundles ─────────────────────────────────────────────────────────────────
-ABI = 3  # FONTPACK_ABI_VERSION
+ABI = 4  # FONTPACK_ABI_VERSION (PlyF and PlyI; the emoji dictionary seeds keep 3)
 LOAD_ADDR = 0x10401000  # a PlyF seed's load_addr: the symbol slot's XIP address
 
 
-def header(magic, flags, version, count, total, body, load_addr=0):
+EMOJI_DICT_ABI = 3  # EMOJI_DICT_ABI_VERSION: the dictionary has no glyph records
+
+
+def header(magic, flags, version, count, total, body, load_addr=0, abi=ABI):
     crc = binascii.crc32(body) & 0xFFFFFFFF
-    return struct.pack("<4sHHIIIIII", magic, ABI, flags, version, count, 32, total, crc, load_addr)
+    return struct.pack("<4sHHIIIIII", magic, abi, flags, version, count, 32, total, crc, load_addr)
 
 
 def bundle(magic, records, glyphs, bitmaps, flags=0, version=1):
     """records: (first, last, yAdvance, reserved); glyphs/bitmaps: one entry each.
-    A PlyF holds absolute addresses at LOAD_ADDR (base/fontpack.h, ABI 3); a PlyI
+    A PlyF holds absolute addresses at LOAD_ADDR (base/fontpack.h, ABI 3+); a PlyI
     holds offsets (load_addr 0). The fuzz harness runs on a 64-bit host, where the
     loader translates the addresses back to the buffer."""
     load_addr = LOAD_ADDR if magic == b"PlyF" else 0
@@ -112,7 +115,7 @@ def bundle(magic, records, glyphs, bitmaps, flags=0, version=1):
 
 
 def glyph(offset, w, h, xadv, xoff, yoff):
-    return struct.pack("<Hbbbbbx", offset, w, h, xadv, xoff, yoff)
+    return struct.pack("<Ibbbbbxxx", offset, w, h, xadv, xoff, yoff)   # ABI 4: 12-byte glyph
 
 
 def fontpack_seeds():
@@ -162,7 +165,7 @@ def emjdict_seeds(scratch):
         # The harness reads a byte >= 0x80 as U+00C0 + its low 6 bits.
         q = bytes(ord(ch) if ord(ch) < 0x80 else 0x80 | (ord(ch) - 0xC0) for ch in query)
         write("emjdict", f"dict_{lang}", bytes([len(q), 0]) + q + out.read_bytes())
-    write("emjdict", "wipe_sentinel", bytes([3, 0]) + b"cat" + header(b"PlyF", 1, 1, 0, 32, b""))
+    write("emjdict", "wipe_sentinel", bytes([3, 0]) + b"cat" + header(b"PlyF", 1, 1, 0, 32, b"", abi=EMOJI_DICT_ABI))
 
 
 # ── HID command parsers ─────────────────────────────────────────────────────

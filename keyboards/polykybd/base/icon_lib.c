@@ -1,13 +1,11 @@
 // Copyright 2026 thpoll83
 // SPDX-License-Identifier: GPL-2.0-or-later
 //
-// PlyI overlay icon library: validation, blit and the cmd 42 pair list. The
-// format and contract are in icon_lib.h.
 //
-// Every header, record and glyph is copied out with memcpy rather than cast in
-// place. The bundle is file-controlled data on the UNSIGNED resource transport,
-// so an offset it names must never decide the alignment of a load: an unaligned
-// wide access is a HardFault on the M0+ (see the glyph_off note in fontpack.c).
+// PlyI overlay icon library: validation, blit and the cmd 42 pair list (icon_lib.h).
+// ⚠️ Every header, record and glyph is copied out with memcpy, never cast in place: the
+// bundle is unsigned, file-controlled data, and an unaligned wide access faults on
+// the M0+.
 
 #include "icon_lib.h"
 #include "fontpack.h"
@@ -87,13 +85,10 @@ bool iconlib_load_at(const uint8_t *base, uint32_t cap, uint16_t *out_ver) {
     return true;
 }
 
-// OR `n` bits from bit offset `s` of `src` into bit offset `d` of `dst`, both
-// MSB-first. Up to 8 bits per step: each step fills the rest of one destination
-// byte, from a 16-bit window of the source. A step reads the second source byte
-// only when its bits reach into it, so the copy never reads past the last byte
-// that holds one of the `n` bits (the bitmap may end at the end of the bundle).
-// The caller cleared `dst`; this only sets bits. One step per destination byte
-// touched, instead of one per pixel: a 27-pixel row is 4 or 5 steps.
+// OR `n` bits from bit offset `s` of `src` into bit offset `d` of `dst`, both MSB-first,
+// up to 8 bits per step (one step per destination byte). A step reads the second source
+// byte only when its bits reach into it, so the copy never reads past the last byte
+// holding one of the `n` bits. The caller cleared `dst`.
 static void or_bits(uint8_t *dst, uint32_t d, const uint8_t *src, uint32_t s, uint32_t n) {
     while (n) {
         const uint32_t dbit = d & 7u;
@@ -130,8 +125,11 @@ bool iconlib_blit(uint16_t id, uint8_t *frame) {
     const uint32_t x0 = (uint32_t)g.xOffset, y0 = (uint32_t)g.yOffset;
     if (x0 + w > ICONLIB_FRAME_W || y0 + hgt > ICONLIB_FRAME_H) return false;
     const uint32_t nbytes = (w * hgt + 7u) / 8u;
-    const uint32_t start  = r->bitmap_addr + (uint32_t)g.bitmapOffset;
-    if (start > s_total || nbytes > s_total - start) return false;
+    // bitmapOffset is a uint32 since ABI 4: check it before the addition, which
+    // could otherwise wrap. bitmap_addr < s_total is checked at load.
+    if (g.bitmapOffset > s_total - r->bitmap_addr) return false;
+    const uint32_t start = r->bitmap_addr + g.bitmapOffset;
+    if (nbytes > s_total - start) return false;
 
     const uint8_t *bits = s_base + start;
     memset(frame, 0, ICONLIB_FRAME_BYTES);

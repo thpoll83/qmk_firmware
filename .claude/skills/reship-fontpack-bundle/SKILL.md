@@ -31,7 +31,7 @@ Repos (auto-discovered; override with `--qmk` / `--host`):
 |---|---|
 | A `fonts.yaml` render tweak changed a bundle's glyphs; headers already regenerated + committed | ✅ yes |
 | The dedupe (or any `fontpack.py` change) altered shipped bytes | ✅ yes |
-| Host `.plyf` drifted stale vs firmware (see the "silent lag" note in qmk CLAUDE.md) | ✅ yes |
+| Host `.plyf` drifted stale vs firmware (see the "silent lag" note in `keyboards/polykybd/docs/display/font-pack.md`) | ✅ yes |
 | Adding a brand-new bundle, or changing which TTF/size a font uses | ❌ needs `fontconvert` + `generate_fonts.py --emit-bundles` |
 | Making a font render with no pack | ❌ use `make-font-resident` |
 
@@ -119,7 +119,7 @@ pass, cross-repo `cmp` clean, `--check` now all-identical).
   regenerate the headers first (`generate_fonts.py`, pinned `fontconvert`) and commit
   them — otherwise you reship the *old* glyphs.
 - **Host `.venv`** is required for the verify step (system python lacks numpy/PIL);
-  create it per PolyKybdHost/CLAUDE.md if absent.
+  create it per `PolyKybdHost/docs/dev-environment.md` if absent.
 - **`flags` uses a pinned high gidx band** (`PACK_EXTRA_GIDX_BASE`), so appending a
   tail font no longer perturbs it — expect `flags` to stay `identical` unless you
   actually regenerated it.

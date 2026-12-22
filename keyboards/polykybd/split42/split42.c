@@ -15,39 +15,21 @@
 #include <string.h>
 
 /*
- * key_display[] maps matrix slot LAYOUT_TO_INDEX(r,c) = r*MATRIX_COLS + c = r*6 + c
- * to the shift-register bitmask that selects that key's OLED. split42 is CRKBD:
- * 4 matrix rows x 6 cols per side.
- *
- * ⚠️ The table MUST be laid out 6-WIDE (one matrix row per line). split72's table
- * is 8-wide because split72 has MATRIX_COLS == 8; copying that 8-wide layout here
- * would drift every row past row 0 by 2 and invert the wrong keycap display.
- * Each matrix row maps to its own shift register's low 6 bits:
- *   row 0 -> BITMASK1(0..5)
- *   row 1 -> BITMASK2(0..5)
- *   row 2 -> BITMASK3(0..5)
- * The thumb row (row 3): only cols 3,4,5 are physically wired (idx 21,22,23);
- * cols 0,1,2 (idx 18,19,20) have no key. The 6 free SR bits after rows 0-2 are
- * BITMASK1(6),(7) / BITMASK2(6),(7) / BITMASK3(6),(7).
- *
- * ⚠️ HARDWARE-VERIFY (bench): the thumb entries (idx 18-23) are a best guess and the
- * whole map needs confirming against the physical shift-register wiring (press each
- * key, note which OLED inverts). This affects keycap-OLED selection only, not the
- * matrix scan / typing / the split link.
+ * key_display[] maps LAYOUT_TO_INDEX(r,c) = r*6 + c to the shift-register bitmask of
+ * that key's OLED (CRKBD: 4 rows x 6 cols per side). Row n uses register n+1, bits
+ * 0..5.
+ * ⚠️ Keep the table 6 wide (one matrix row per line); split72's 8-wide layout would
+ * shift every row after row 0 by 2.
  */
 static const struct display_info key_display[] = {
         /* row 0 (idx  0.. 5) */ {BITMASK1(0)}, {BITMASK1(1)}, {BITMASK1(2)}, {BITMASK1(3)}, {BITMASK1(4)}, {BITMASK1(5)},
         /* row 1 (idx  6..11) */ {BITMASK2(0)}, {BITMASK2(1)}, {BITMASK2(2)}, {BITMASK2(3)}, {BITMASK2(4)}, {BITMASK2(5)},
         /* row 2 (idx 12..17) */ {BITMASK3(0)}, {BITMASK3(1)}, {BITMASK3(2)}, {BITMASK3(3)}, {BITMASK3(4)}, {BITMASK3(5)},
         /*
-         * row 3 thumbs — bench-verified 2026-07-17 on the master (left) half:
-         * each physical thumb OLED is bit 6 of successive shift registers, in
-         * physical left→right order (bit 7 of every register is an unused phantom):
-         *   thumb pos 1/2/3 (left→right) = BITMASK1(6) / BITMASK2(6) / BITMASK3(6).
-         * The LEFT half's thumbs are matrix cols 3,4,5 (idx 21,22,23 = Ctrl/Space/Del);
-         * cols 0-2 (idx 18-20) are KC_NO on the left, so those entries only matter for
-         * the RIGHT half (matrix cols 0,1,2). Right col→position order is the symmetric
-         * guess — ⚠️ VERIFY on a real right half (none available yet).
+         * Thumbs (bench-verified on the left half): bit 6 of successive registers,
+         * left to right. Left thumbs are cols 3..5; cols 0..2 are KC_NO on the left
+         * and matter only for the right half, whose order is a guess.
+         * ⚠️ Verify on a real right half.
          */
         /* idx 18-20 (RIGHT thumbs, cols 0-2) */ {BITMASK1(6)}, {BITMASK2(6)}, {BITMASK3(6)},
         /* idx 21-23 (LEFT  thumbs, cols 3-5) */ {BITMASK1(6)}, {BITMASK2(6)}, {BITMASK3(6)}
@@ -84,10 +66,8 @@ bool display_index_to_matrix(bool right, uint8_t idx, uint8_t *row, uint8_t *col
 
 void invert_display(uint8_t r, uint8_t c, bool state) {
     /*
-     * split42 is a symmetric CRKBD: the right-half matrix rows (4-7) carry all 6
-     * columns, so there is NO absent col-0 and NO c-- shift like split72 needs on
-     * its upper-right rows. Fold the matrix row into this half's 0..3 range and
-     * index the table directly, bounding to the table size for safety.
+     * Symmetric CRKBD: no right-half column fold (unlike split72). Fold the row into
+     * this half's 0..3 range and bound to the table size.
      */
     const uint8_t disp_idx = key_display_index(r, c);
     if (disp_idx == 255) return;

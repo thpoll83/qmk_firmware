@@ -25,17 +25,14 @@
 #include <transactions.h>
 #include "keys_com/poly_keymap.h"
 
-// The overlay decode runs on core1. The old core0 fallback was removed: it had not
-// been built since USE_CORE1 became unconditional in config.h.
+// The overlay decode runs on core1 (USE_CORE1 is set in config.h).
 #ifndef USE_CORE1
 #    error "fill_overlay.c requires USE_CORE1"
 #endif
 
 
-// Resolve which half(s) should receive an upload. With MIRROR_OVERLAYS set we
-// force POS_ON_BOTH so MRU mappings that cross the split find the bitmap on
-// the rendering side. Otherwise fall back to the keycode's matrix side, with
-// POS_ON_BOTH as a fail-safe when the keycode isn't on any active layer.
+// Which half gets an upload. MIRROR_OVERLAYS: both, so MRU mappings across the split
+// find the bitmap. Else the keycode's side, or both when it is on no active layer.
 static enum key_split_pos resolve_upload_side(uint8_t keycode) {
     if (test_flag(get_local_state()->overlay_flags, MIRROR_OVERLAYS)) {
         return POS_ON_BOTH;
@@ -55,15 +52,9 @@ static enum key_split_pos resolve_upload_side(uint8_t keycode) {
 }
 
 
-// Modifier-variant (0..NUM_VARIATIONS_WITH_MAP-1) of a QMK modifier byte: fold the
-// right-hand mods onto the left-hand ones and keep the low nibble, so the variant IS
-// the modifier bitmask (bit0 Ctrl, bit1 Shift, bit2 Alt, bit3 GUI).
-//
-// ⚠️ Protocol v12 removed a GUI special case here: GUI used to short-circuit to
-// variant 8, i.e. Cmd+Shift / Cmd+Alt / Cmd+Shift+Alt all rendered the *bare Cmd*
-// overlay. Mac apps lean on those chords (Sublime Text's Cmd+Shift+P command
-// palette was the report), so all 16 combinations are addressable now. The upload
-// paths pass an already-4-bit value from the host, which this leaves untouched.
+// Modifier variant (0..NUM_VARIATIONS_WITH_MAP-1): right mods folded onto left, low
+// nibble, so the variant is the bitmask (bit0 Ctrl, bit1 Shift, bit2 Alt, bit3 GUI).
+// All 16 combinations are addressable (Mac apps use Cmd+Shift+P and the like).
 static uint8_t overlay_mod_variant(uint8_t mods) {
     mods |= mods >> 4;
     return mods & 0x0f;
@@ -74,31 +65,18 @@ uint16_t adjust_overlay_idx_to_mod(uint16_t idx, uint8_t mods) {
     return idx + NUM_OVERLAYS * overlay_mod_variant(mods);
 }
 
-// True if an overlay staged for keycode-slot `base_slot` (0..89) and modifier-variant
-// `ctx_mod` is what would be on screen right now — i.e. its key is currently displayed
-// AND the held modifier variant matches. Two independent invisibility axes:
-//   - LAYER: `overlay_slot_displayed()` is false when no displayed key resolves to this
-//     keycode (e.g. an F-key overlay while the Fn layer is inactive).
-//   - MODIFIER: update_displays() indexes the pool by the *held* variant directly
-//     (adjust_overlay_idx_to_mod does no fall-down), so a Shift image while Shift is up
-//     is staged into memory but not shown.
-// Either way the overlay lands in overlay memory and is picked up by the eventual
-// layer/modifier-change refresh (both ungated), so completing it need not re-render now.
-// At rest a program switch pushes every modifier variant of every key incl. off-layer keys, and
-// only the displayed variant-0 slots are visible — skipping the rest is the coalescing
-// win. Uses the same local_layer->mods + displayed-slot set the display resolves against,
-// so it never suppresses a render that is actually on screen.
+// True if slot `base_slot` (0..89) with variant `ctx_mod` is on screen now: its key is
+// displayed (overlay_slot_displayed()) and the held variant matches (no fall-down in
+// adjust_overlay_idx_to_mod). Otherwise the layer/modifier-change refresh shows it
+// later, so no render is needed now. Uses the same state as the display.
 static bool overlay_visible(uint16_t base_slot, uint8_t ctx_mod) {
     return overlay_slot_displayed(base_slot) &&
            overlay_mod_variant(ctx_mod) == overlay_mod_variant(get_local_layer()->mods);
 }
 
-// Same visibility test for an overlay-map "from" index, which already encodes the
-// variant (from = base_slot + NUM_OVERLAYS*variant). Used to gate the mapping-chunk
-// render — an all-off-screen chunk (e.g. only non-held modifier variants, or F-key
-// slots while Fn is inactive) need not re-render; the visible state is guaranteed by
-// the enable-overlays refresh (case 11 / the synced DISPLAY_OVERLAYS state change).
-// Works on both halves (the slave also has local_layer->mods + the displayed set).
+// The same test for a map "from" index (base_slot + NUM_OVERLAYS*variant), to skip
+// rendering an all-off-screen mapping chunk; the enable-overlays refresh (hid_cmd_11,
+// DISPLAY_OVERLAYS) shows it. Works on both halves.
 static bool overlay_from_index_visible(uint16_t from) {
     if (from >= OVERLAY_MAP_TABLE_CNT) {
         return false;   // out of range
@@ -112,15 +90,10 @@ static bool overlay_from_index_visible(uint16_t from) {
            variant == overlay_mod_variant(get_local_layer()->mods);
 }
 
-// The keycode an upload is stored under. Outside MRU mode the host addresses an
-// image by the LETTER it belongs to, and translate_a_to_z() moves it to the key
-// that types that letter in the active language. Under MIRROR_OVERLAYS (the host's
-// MRU mode) the keycode + modifier pair is a POOL SLOT address instead, and the
-// display reads the pool through the host's mapping by physical keycode
-// (copy_overlay_to_buffer() does not translate). Translating there swapped the
-// slots whose addresses are letters the layout moves: under de-DE the images in
-// the Y- and Z-address slots traded places, so whichever keys the mapping pointed
-// at them showed each other's image.
+// The keycode an upload is stored under. Outside MRU mode the host addresses the
+// letter, and translate_a_to_z() moves it to the key that types it. ⚠️ Under
+// MIRROR_OVERLAYS the keycode is a pool slot address: translating it swaps slots
+// (de-DE swapped Y and Z).
 static uint8_t upload_keycode(uint8_t keycode) {
     if (test_flag(get_local_state()->overlay_flags, MIRROR_OVERLAYS)) {
         return keycode;
@@ -128,8 +101,7 @@ static uint8_t upload_keycode(uint8_t keycode) {
     return translate_a_to_z(keycode);
 }
 
-// Computes the 0..89 overlay slot index for an upload_keycode()'d overlay keycode.
-// Returns false and logs when the index is out of range.
+// 0..89 slot index; false and a log line when out of range.
 static bool overlay_slot_index(uint8_t keycode, uint16_t* out_idx) {
     uint16_t idx = (keycode > KC_APP) ? (keycode - KC_LEFT_CTRL + 82) : (keycode > KC_NUM_LOCK ? keycode - KC_NUBS + 80 : keycode - KC_A);
     if (idx >= 90) {
@@ -168,12 +140,9 @@ void fill_overlay_buffer(uint8_t segment_index, uint8_t* buffer) {
         transfer.segment = segment_index;
         transfer.adj_idx = idx;
         memcpy(&transfer.overlay, buffer, BYTES_PER_SEGMENT);
-        // ⚠️ NOT recoverable by the master: for a key on the other half
-        // is_on_current_side() is false above, so these bytes are never stored
-        // here — only the slave gets them. The host's MRU cache meanwhile records
-        // the image as resident, so it will NOT re-send it on the next app switch
-        // (a cache hit). A loss therefore sticks until the cache is reset. All we
-        // can do is say so; classify the ack, never bool-test it (split_sync.h).
+        // ⚠️ Not recoverable: the master does not store an other-side image, and the
+        // host's MRU cache will not re-send it. Log it. Classify the ack, never
+        // bool-test it (split_sync.h).
         if (!sync_succeeded(send_to_bridge(USER_SYNC_OVERLAY_DATA, (void*)&transfer, sizeof(transfer), 10))) {
             uprintf("Warning: overlay segment %u for keycode 0x%x (idx %u) did not reach the slave.\n",
                     segment_index, keycode, idx);
@@ -218,9 +187,7 @@ void decompress_overlay_buffer(uint8_t* compressed, bool first) {
         transfer.len = compressed_len;
         transfer.adj_idx = idx;
         memcpy(&transfer.compressed, compressed, compressed_len);
-        // Same one-way street as the plain path above — the master keeps no copy
-        // of an other-side image, so a give-up here is unrecoverable until the
-        // host's MRU cache drops the entry. Report it rather than lose it silently.
+        // Not recoverable, as above. Log it.
         if (!sync_succeeded(send_to_bridge(USER_SYNC_COMPRESSED_DATA, (void*)&transfer, sizeof(transfer), 10))) {
             uprintf("Warning: compressed overlay fragment for keycode 0x%x (idx %u) did not reach the slave.\n",
                     keycode, idx);
@@ -271,28 +238,21 @@ void fill_roi_overlay_buffer(uint8_t* data, bool first) {
     }
 }
 
-// A bridged PRC record (see receive_prc_overlay_report) is the 4 box bytes
-// plus the payload; it has to fit the compressed transaction it rides in.
+// A bridged PRC record (4 box bytes + payload) must fit the compressed transaction.
 _Static_assert(4 + HID_DATA_MAX - PRC_RECORD_HDR <= COMPRESSED_MAX,
                "a cmd 41 record does not fit compressed_overlay_sync_t");
 
-// Decodes one PRC-coded image into pool slot `slot`: the step both halves run.
-// False, with the slot untouched, if the box does not fit the frame.
+// Runs on both halves. False, slot untouched, if the box does not fit the frame.
 bool prc_overlay_apply(uint16_t slot, uint8_t top, uint8_t left, uint8_t height, uint8_t width,
                        const uint8_t* payload, uint8_t len) {
     return prc_decode_roi(get_overlay(slot), top, left, height, width, payload, len, prc_table_v1);
 }
 
-// PRC-coded images (cmd 41, protocol v19). One report carries one or more
-// records back to back (base/prc_record.h); each is a whole image, so there is no
-// fragment context to keep between reports. Addressing, side resolution and the
-// visibility gate are the same as the RLE path above.
-//
-// ⚠️ Decoded on core0, in the HID handler. On USE_CORE1 builds the receive is
-// gated on core1 being idle (raw_hid_pre_receive_kb), so no RLE fragment can be
-// writing into the pool at the same time. Estimated, not yet measured on the
-// rig: ~150 cycles per ROI pixel, so ~0.7 ms for a 30x30 icon at 200 MHz and
-// ~2 ms for a full 72x40 frame. The perf harness's overlay burst would show it.
+// PRC images (cmd 41): whole-image records back to back (base/prc_record.h).
+// Addressing, side and visibility as in the RLE path.
+// ⚠️ Decoded on core0 in the HID handler; the receive waits for an idle core1
+// (raw_hid_pre_receive_kb), so no RLE fragment writes the pool meanwhile. Estimated
+// (not measured): ~0.7 ms for a 30x30 icon, ~2 ms for a 72x40 frame.
 uint8_t receive_prc_overlay_report(const uint8_t* data, uint8_t avail) {
     uint8_t     pos     = 0;
     uint8_t     images  = 0;
@@ -323,10 +283,8 @@ uint8_t receive_prc_overlay_report(const uint8_t* data, uint8_t avail) {
             }
         }
         if (is_on_other_side(side)) {
-            // Rides the compressed transaction, flagged in `len` (split_sync.h):
-            // a new transaction id would cost the split42 transaction budget.
-            // Zeroed: a record fills only 4 + len of the 62 bytes, and the whole
-            // struct is CRC'd and sent, so the rest must not carry stack contents.
+            // On the compressed transaction, flagged in `len` (split_sync.h).
+            // Zeroed: the whole struct is CRC'd and sent.
             compressed_overlay_sync_t transfer;
             memset(&transfer, 0, sizeof(transfer));
             transfer.adj_idx       = idx;
@@ -336,8 +294,7 @@ uint8_t receive_prc_overlay_report(const uint8_t* data, uint8_t avail) {
             transfer.compressed[2] = r.height;
             transfer.compressed[3] = r.width;
             memcpy(&transfer.compressed[4], r.payload, r.len);
-            // Same one-way street as the RLE path: the master keeps no copy of an
-            // other-side image. Classify the ack, never bool-test it.
+            // Not recoverable, as in the RLE path.
             if (!sync_succeeded(send_to_bridge(USER_SYNC_COMPRESSED_DATA, (void*)&transfer, sizeof(transfer), 10))) {
                 uprintf("Warning: PRC overlay for keycode 0x%x (idx %u) did not reach the slave.\n",
                         keycode, idx);
@@ -351,16 +308,10 @@ uint8_t receive_prc_overlay_report(const uint8_t* data, uint8_t avail) {
     return images;
 }
 
-// Unpacks `width`-bit overlay mapping pairs from `bytes` bytes of buffer and
-// updates the display_to_pool array. Both values of a pair share the width; the
-// caller supplies it (cmd 21 is always OVERLAY_MAP_IDX_BITS, cmd 33 carries it).
-// `from` indexes display_to_pool[] (0..OVERLAY_MAP_IDX_CNT-1, currently 1440).
-// `to` indexes overlay_pool[] (0..NUM_OVERLAY_SLOTS-1, currently 600) — the
-// physical pool. A `to` >= NUM_OVERLAY_SLOTS is an out-of-pool value
-// and would cause an OOB read in copy_overlay_to_buffer / fill_overlay_buffer.
-// Returns true if any mapping in this chunk lands on a currently-displayed position
-// (see overlay_from_index_visible) — the caller renders only then; an all-off-screen
-// chunk is staged silently and shown by the eventual layer/modifier/enable refresh.
+// `width`-bit pairs (cmd 21: OVERLAY_MAP_IDX_BITS; cmd 33 sends it). `from` indexes
+// display_to_pool[] (0..OVERLAY_MAP_IDX_CNT-1), `to` overlay_pool[]
+// (0..NUM_OVERLAY_SLOTS-1). ⚠️ A `to` past the pool would read out of bounds in
+// copy_overlay_to_buffer. True if any pair is on a displayed position.
 bool set_packed_overlay_mapping(const uint8_t* mapping, uint8_t bytes, uint8_t width, bool dim) {
     bool any_visible = false;
     uint16_t from = UNSET_OVERLAY_MAPPING;
@@ -368,8 +319,7 @@ bool set_packed_overlay_mapping(const uint8_t* mapping, uint8_t bytes, uint8_t w
         uprintf("REJECTED overlay mapping report: bad width %u\n", (unsigned)width);
         return false;
     }
-    // Accumulate this report's mappings into ONE log line instead of one uprintf
-    // per pair (20-30 pairs/report flooded the console). "from>to" pairs, space-sep.
+    // One log line per report of "from>to" pairs.
     char    map_log[220];
     int     map_log_n  = 0;
     uint8_t map_count  = 0;   // pairs accepted (established) this report
@@ -377,46 +327,35 @@ bool set_packed_overlay_mapping(const uint8_t* mapping, uint8_t bytes, uint8_t w
     map_log[0] = '\0';
     const uint16_t values = OVERLAY_MAP_VALUES(bytes, width);
     for(uint16_t idx=0;idx<values;++idx) {
-        // The bit arithmetic lives in base/map_codec.h (shared with the repair
-        // packer below and unit-tested there) — the conditional byte reads are
-        // what keep a value's load inside the last data byte it occupies.
+        // base/map_codec.h (unit-tested): reads stay inside the last data byte.
         uint16_t to = map_codec_read(mapping, idx, width);
         if(from==UNSET_OVERLAY_MAPPING) {
             from = to;
         } else {
-            // v40: a physical-key `from` becomes its table index past the keycode
-            // positions; the host's padding and anything else becomes NO_INDEX.
+            // A physical-key `from` becomes its index past the keycode positions;
+            // padding and anything else becomes NO_INDEX.
             const uint16_t wire_from = from;
             from = map_codec_from_index(wire_from, OVERLAY_MAP_IDX_CNT, OVERLAY_MAP_KEY_BASE,
                                         OVERLAY_MAP_KEY_CNT);
             if(from != MAP_CODEC_NO_INDEX) {
-                // v25: a `to` of NUM_OVERLAY_SLOTS..2*NUM_OVERLAY_SLOTS-1 is pool slot
-                // `to - NUM_OVERLAY_SLOTS`, drawn without the key legend
-                // (OVERLAY_MAP_NO_LEGEND_OFFSET in config.h).
+                // `to` in NUM_OVERLAY_SLOTS..2*NUM_OVERLAY_SLOTS-1: slot
+                // `to - NUM_OVERLAY_SLOTS` without the key legend (config.h).
                 bool no_legend;
                 to = map_codec_split_to(to, OVERLAY_MAP_NO_LEGEND_OFFSET, &no_legend);
                 if(to < NUM_OVERLAY_SLOTS) {
                     set_display_pool_slot(from, to);
                     // After set_display_pool_slot, which clears the bit (overlay.h).
                     set_display_no_legend(from, no_legend);
-                    // display_has_overlay_bits[] is from-indexed: a display position is
-                    // "in use" iff it has an overlay assigned. Establishing
-                    // the mapping is exactly that act, so set the bit here.
+                    // A mapped display position is "in use".
                     mark_display_has_overlay(from);
-                    // Every pair sets the dim bit either way, so a position that
-                    // moves from a dimmed report to a plain one is drawn full again.
+                    // Set either way, so a plain report undims a position.
                     set_display_dim(from, dim);
                     if (overlay_from_index_visible(from)) {
                         any_visible = true;
                     }
-                    // Build the log line only when console debugging is on — the
-                    // accumulation is purely for the uprintf below (itself gated on
-                    // debug_enable), so skip the snprintf work entirely otherwise.
                     if (debug_enable) {
                         ++map_count;
-                        // Append " from>to" only if it fits whole (snprintf returns the
-                        // length it WOULD write; a value >= rem means truncation → skip it
-                        // and let the "(N, M shown)" line below flag the omission).
+                        // Only whole pairs; the "(N, M shown)" line flags omissions.
                         int rem = (int)sizeof(map_log) - map_log_n;
                         int w   = snprintf(map_log + map_log_n, rem, " %u>%u", wire_from, to);
                         if (w > 0 && w < rem) {
@@ -437,8 +376,6 @@ bool set_packed_overlay_mapping(const uint8_t* mapping, uint8_t bytes, uint8_t w
         if (map_shown == map_count) {
             uprintf("Overlay mapping (%u):%s\n", map_count, map_log);
         } else {
-            // Buffer filled before all pairs fit — say how many are shown so the
-            // count never overstates the listed pairs.
             uprintf("Overlay mapping (%u, %u shown):%s\n", map_count, map_shown, map_log);
         }
     }
@@ -449,35 +386,25 @@ bool set_packed_overlay_mapping(const uint8_t* mapping, uint8_t bytes, uint8_t w
 _Static_assert(OVERLAY_MAP_NO_LEGEND_OFFSET + NUM_OVERLAY_SLOTS - 1 < (1u << OVERLAY_MAP_REPAIR_WIDTH),
                "a no-legend mapping value must fit the repair width");
 
-// --- Slave overlay-mapping repair ---------------------------------------
-// See the contract in fill_overlay.h. Latched by the cmd-21 bridge check in
-// hid_com.c, drained at enable_overlays.
+// --- Slave overlay-mapping repair (fill_overlay.h) ---
 static bool s_map_sync_lost = false;
 
 void note_overlay_map_sync_lost(void) {
     s_map_sync_lost = true;
 }
 
-// Inverse of the unpacking in set_packed_overlay_mapping — now literally the
-// same pair, base/map_codec.h, where the round-trip is unit-tested instead of
-// verified by eye.
+// Inverse of set_packed_overlay_mapping's read (base/map_codec.h, unit-tested).
 static void pack_map_value(uint8_t *buf, uint16_t idx, uint16_t v, uint8_t width) {
     map_codec_write(buf, idx, v, width);
 }
 
-// Repair cursor. The walk is SPLIT ACROSS HOUSEKEEPING TICKS rather than run in
-// one go: a full mapping is up to 34 reports, and each send_to_bridge can burn
-// 10 retries x the bridge timeout before giving up — precisely on the bad link
-// that triggers a repair in the first place. Done inline in raw_hid_receive that
-// is seconds of dead main loop inside one HID command; two reports per tick keeps
-// each pass in the same cost class as the periodic syncs while still finishing
-// the whole mapping within a few milliseconds of wall clock.
+// Repair cursor, two reports per housekeeping tick (see fill_overlay.h for why not
+// inline).
 #define MAP_REPAIR_REPORTS_PER_TICK 2
 static bool     s_repair_active = false;
 static bool     s_repair_reset_pending = false;
 static uint16_t s_repair_from   = 0;
-// The replay walks the index space twice: plain pairs, then dimmed ones (v23),
-// because the dim flag belongs to a whole report, not to a pair.
+// Two passes, plain then dimmed: the dim flag belongs to a whole report.
 static bool     s_repair_dim_pass = false;
 static uint16_t s_repair_pairs  = 0;
 static uint8_t  s_repair_reports = 0;
@@ -502,18 +429,14 @@ void overlay_map_repair_tick(void) {
     overlay_map_sync_t msg;
     uint8_t sent_this_tick = 0;
 
-    // The repair packs at the WIDEST width so any display position fits — it walks
-    // the whole index space, unlike the host which partitions by required width.
+    // The widest width, so any display position fits.
     const uint8_t  width  = OVERLAY_MAP_REPAIR_WIDTH;
     const uint16_t values = OVERLAY_MAP_VALUES(sizeof(msg.mapping), width);
 
-    // Reset the slave's mapping before replaying ours. The replay below sends only
-    // the positions the master uses, so without this a slave that missed the app
-    // switch's reset keeps the PREVIOUS app's entries wherever the new app has
-    // none, and shows old icons there. The slave applies action bits from a state
-    // sync whose bits it has not seen set (split_sync.c, newly_set), on the same
-    // thread as the mapping handler, so this lands before the first replayed pair.
-    // A copy, because the master's own state must not carry the action bits.
+    // Reset the slave's mapping first: the replay has only the positions the master
+    // uses. The slave applies newly set action bits (split_sync.c) on the mapping
+    // handler's thread, so this lands first. A copy: the master's state must not
+    // carry the action bits.
     if (s_repair_reset_pending) {
         poly_sync_t reset = *access_local_state();
         reset.overlay_flags |= USAGE_RESET | MAPPING_RESET;
@@ -561,21 +484,15 @@ void overlay_map_repair_tick(void) {
                     (unsigned)s_repair_pairs, (unsigned)s_repair_reports);
             return;
         }
-        // Pad by REPEATING THE LAST PAIR. Re-applying a mapping is idempotent
-        // (set_display_pool_slot + mark_display_has_overlay), so a duplicate is a
-        // semantic no-op and needs no reserved sentinel — which matters because a
-        // sentinel would have to exceed OVERLAY_MAP_IDX_CNT (1440) and so could not
-        // be expressed at the narrower widths at all. Every value must be written:
-        // there is no count field, so anything left zero would decode as the real
-        // pair 0>0 and wrongly light up display position 0.
+        // Pad by repeating the last pair (idempotent; a sentinel would not fit the
+        // narrow widths). ⚠️ No count field: a zero left here decodes as pair 0>0.
         while (slot + 1 < values) {
             pack_map_value(msg.mapping, slot++, last_from, width);
             pack_map_value(msg.mapping, slot++, last_to,   width);
         }
         if (!sync_succeeded(send_to_bridge(USER_SYNC_OVERLAY_MAP_DATA, (void *)&msg,
                                            sizeof(overlay_map_sync_t), 10))) {
-            // Give up on this pass rather than grinding through the rest of the
-            // pool against a dead link; re-latch so the next enable re-arms.
+            // Dead link: stop and re-latch, so the next enable re-arms.
             s_repair_active = false;
             note_overlay_map_sync_lost();
             uprint("Overlay mapping repair: bridge still failing, aborting this pass.\n");

@@ -52,6 +52,12 @@ that metric hid a real digit collision for a round.
   - **`bn-BD KC_H` is the key the pull alone could NOT fix** — a 22 px base plus a
     27 px Shift plus a 37 px AltGr will not fit 72 px at full size, so the pull could
     only shrink it 29 → 22 px. Halving the AltGr hint (below) is what closes it.
+- **A letter key whose Shift legend is not the capital keeps its preview, even where
+  the layout hides the letter Shift preview.** Most layouts set the `letter` Shift
+  offsets to `HIDE`, which also hid AZERTY M (`,` `?`), Greek Q (`;` `:`) and W,
+  Bulgarian Q, seven Georgian keys and five Tamazight keys (21 layouts). Such a key
+  now uses the `sym` Shift offsets (`render_key.c`, mirrored by `oled_preview.py`
+  and the keycap tuner). The capitals are still dropped by `shift_preview_redundant`.
 - ⚠️ **A Shift CELL has TWO jobs, and emptying it to hide the PREVIEW destroys the
   uppercase — the suppression is a build-time BITMAP instead
   (`shift_preview_redundant`, `lang/lang_lut.c`).** The cell is the preview drawn in
@@ -123,6 +129,10 @@ that metric hid a real digit collision for a round.
     free unchanged at 2772.** The bboxes were already computed for all three elements,
     so the clamp is a handful of compares per element on data the render path had
     anyway.
+- **The held AltGr view puts a stacked pair side by side.** A cell that stacks the
+  AltGr and Shift+AltGr characters (`\x18` back to the origin, then nudges) does not
+  fit two rows at full size, so `unstack_held()` in `keys_com/render_key.c` drops the
+  `\x18` and its nudges. A cell too long for its 24-code-point buffer is drawn as stored.
 - **The AltGr hint is drawn at HALF size on the layouts that ask for it, and WHICH
   layouts is DATA — `{letter|num|sym.altgrhalf}`, rows in `lang/lut/key_lut/`.** It is a hint —
   what the key would type under a modifier nobody is holding — so on a script whose

@@ -1,13 +1,15 @@
 // Copyright 2026 Thomas Pollak
 // SPDX-License-Identifier: GPL-2.0-or-later
 //
-// Tests for base/user_lang_store.h: the legend cells, the language code, the header
+// Tests for base/user_lang_store.h: the legend cells, the language tag, the header
 // fields and the order of the copy to the other half (HID cmd 51).
 
 #include "gtest/gtest.h"
 
+#include <array>
 #include <cstring>
 #include <set>
+#include <string>
 #include <vector>
 
 extern "C" {
@@ -55,20 +57,101 @@ TEST(UserLangCell, ErasedFlashIsNotAValidImage) {
     EXPECT_FALSE(ulang_cells_ok(cells.data()));
 }
 
-TEST(UserLangCode, TextIsTheCodeWithADash) {
-    uint32_t t[6];
-    ulang_code_text(t, "kwGB");
-    const uint32_t want[6] = {'k', 'w', '-', 'G', 'B', 0};
-    for (int i = 0; i < 6; i++) EXPECT_EQ(t[i], want[i]);
+// A 9-byte tag from its parts, NUL-padded like the host's tag_record().
+std::array<uint8_t, ULANG_TAG_BYTES> tag(const char *lang, const char *script, const char *country) {
+    std::array<uint8_t, ULANG_TAG_BYTES> t{};
+    std::memcpy(&t[0], lang, std::strlen(lang));
+    std::memcpy(&t[3], script, std::strlen(script));
+    std::memcpy(&t[7], country, 2);
+    return t;
 }
 
-TEST(UserLangCode, LowerLowerUpperUpper) {
-    EXPECT_TRUE(ulang_code_ok("deDE"));
-    EXPECT_TRUE(ulang_code_ok("euES"));
-    EXPECT_FALSE(ulang_code_ok("DEde"));
-    EXPECT_FALSE(ulang_code_ok("de-D"));
-    EXPECT_FALSE(ulang_code_ok("de\0E"));
+TEST(UserLangTag, LanguageScriptCountry) {
+    EXPECT_TRUE(ulang_tag_ok(tag("de", "", "DE").data()));
+    EXPECT_TRUE(ulang_tag_ok(tag("haw", "", "US").data()));
+    EXPECT_TRUE(ulang_tag_ok(tag("sr", "Latn", "RS").data()));
+    EXPECT_FALSE(ulang_tag_ok(tag("d", "", "DE").data()));       // one letter
+    EXPECT_FALSE(ulang_tag_ok(tag("DE", "", "DE").data()));      // capitals
+    EXPECT_FALSE(ulang_tag_ok(tag("de", "latn", "RS").data()));  // script starts with a capital
+    EXPECT_FALSE(ulang_tag_ok(tag("de", "LATN", "RS").data()));
+    EXPECT_FALSE(ulang_tag_ok(tag("de", "", "de").data()));      // country in capitals
+    auto t = tag("de", "", "DE");
+    t[4] = 'a';                                                  // script bytes without a script
+    EXPECT_FALSE(ulang_tag_ok(t.data()));
+    t = tag("de", "", "DE");
+    t[2] = 0;
+    t[1] = 0;                                                    // language too short
+    EXPECT_FALSE(ulang_tag_ok(t.data()));
+    std::array<uint8_t, ULANG_TAG_BYTES> erased;
+    erased.fill(0xFF);
+    EXPECT_FALSE(ulang_tag_ok(erased.data()));
+}
+
+TEST(UserLangTag, TextIsLanguageDashCountry) {
+    uint32_t t[ULANG_TEXT_WORDS];
+    ulang_tag_text(t, tag("haw", "", "US").data());
+    const uint32_t want[ULANG_TEXT_WORDS] = {'h', 'a', 'w', '-', 'U', 'S', 0};
+    for (uint32_t i = 0; i < ULANG_TEXT_WORDS; i++) EXPECT_EQ(t[i], want[i]);
+    ulang_tag_text(t, tag("sr", "Latn", "RS").data());          // the script is not drawn
+    const uint32_t want2[ULANG_TEXT_WORDS] = {'s', 'r', '-', 'R', 'S', 0, 0};
+    for (uint32_t i = 0; i < ULANG_TEXT_WORDS; i++) EXPECT_EQ(t[i], want2[i]);
+}
+
+TEST(UserLangTag, CodePartsSplitAtTheDash) {
+    uint32_t text[ULANG_TEXT_WORDS], part[4];
+    ulang_tag_text(text, tag("haw", "", "US").data());
+    ulang_code_part(text, 0, part);
+    EXPECT_EQ(std::u32string(reinterpret_cast<char32_t *>(part)), U"haw");
+    ulang_code_part(text, 1, part);
+    EXPECT_EQ(std::u32string(reinterpret_cast<char32_t *>(part)), U"US");
+    const uint32_t de[] = {'d', 'e', '-', 'D', 'E', 0};   // a built-in's "xx-YY"
+    ulang_code_part(de, 0, part);
+    EXPECT_EQ(std::u32string(reinterpret_cast<char32_t *>(part)), U"de");
+    ulang_code_part(de, 1, part);
+    EXPECT_EQ(std::u32string(reinterpret_cast<char32_t *>(part)), U"DE");
+    const uint32_t empty[] = {0};                          // an empty slot
+    ulang_code_part(empty, 1, part);
+    EXPECT_EQ(part[0], 0u);
+}
+
+TEST(UserLangCode, FixedCodePerSlot) {
+    for (uint8_t s = 0; s < ULANG_SLOTS; s++) {
+        char c[4];
+        ulang_slot_code(s, c);
+        const std::string want = {'q', (char)('a' + s), 'Z', 'Z'};
+        EXPECT_EQ(std::string(c, 4), want);
+    }
     EXPECT_EQ(ulang_code_u32("enUS"), 0x656E5553u);   // the form decode_lang() returns
+}
+
+TEST(UserLangNumbers, FixedAboveEveryBuiltIn) {
+    // v51: 16 user languages, 8176 + index, at the top of the language keycode range.
+    EXPECT_EQ(ULANG_SLOTS, 16u);
+    EXPECT_EQ(ULANG_FIRST_LANG, 8176u);
+    EXPECT_EQ(ULANG_FIRST_LANG + ULANG_SLOTS, LANG_KEYCODE_SPAN);
+    for (uint8_t i = 0; i < ULANG_SLOTS; i++) {
+        EXPECT_EQ(user_lang_number(i), 8176u + i);
+        EXPECT_EQ(user_lang_index(user_lang_number(i)), i);
+        EXPECT_TRUE(lang_is_user_lang(user_lang_number(i)));
+    }
+    EXPECT_FALSE(lang_is_user_lang(8175));
+    EXPECT_LT(ULANG_FIRST_LANG + ULANG_SLOTS - 1u, (unsigned)LANG_NONE);
+}
+
+TEST(UserLangNumbers, ByteFormKeepsTheOldSlotNumbers) {
+    // EEPROM and MRU bytes written before v49 still mean the same language: 252..254
+    // are 8189..8191, user languages 13..15 since v51.
+    for (unsigned b = 0; b < 252u; b++) EXPECT_EQ(lang_from_byte((uint8_t)b), b);
+    for (unsigned s = 0; s < 3u; s++) {
+        EXPECT_EQ(lang_from_byte((uint8_t)(252u + s)), user_lang_number((uint8_t)(13u + s)));
+        EXPECT_EQ(lang_to_byte(user_lang_number((uint8_t)(13u + s))), 252u + s);
+    }
+    for (uint8_t i = 0; i < 13u; i++) EXPECT_FALSE(lang_has_byte(user_lang_number(i)));
+    EXPECT_EQ(lang_from_byte(0xFF), LANG_NONE);
+    EXPECT_EQ(lang_to_byte(LANG_NONE), 0xFFu);
+    EXPECT_EQ(lang_to_byte(252), 0xFFu);     // a built-in from 252 up has no byte form
+    EXPECT_FALSE(lang_has_byte(300));
+    EXPECT_TRUE(lang_has_byte(251));
 }
 
 ulang_header_t valid_header(uint8_t slot) {
@@ -77,11 +160,25 @@ ulang_header_t valid_header(uint8_t slot) {
     h.magic     = ULANG_MAGIC;
     h.version   = ULANG_VERSION;
     h.slot      = slot;
-    std::memcpy(h.code, "kwGB", 4);
-    h.base_lang = ULANG_NO_BASE;
-    h.flag_lang = ULANG_NO_BASE;
-    ulang_code_text(h.code_text, h.code);
+    const auto t = tag("haw", "", "US");
+    std::memcpy(h.tag, t.data(), ULANG_TAG_BYTES);
+    h.base_lang = ULANG_NO_BASE_BYTE;   // v3 "no base": 0xFFFF
+    h.base_hi   = ULANG_NO_BASE_BYTE;
+    h.flag_lang = ULANG_NO_BASE_BYTE;
+    ulang_tag_text(h.code_text, h.tag);
     return h;
+}
+
+TEST(UserLangHeader, HeaderFromBeforeV51CountsAtIndices13To15) {
+    // Before v51 the sectors of indices 13..15 held user languages 0..2.
+    for (uint8_t old = 0; old < 3u; old++) {
+        ulang_header_t h = valid_header(old);
+        EXPECT_TRUE(ulang_header_fields_ok(&h, (uint8_t)(13u + old)));
+        EXPECT_FALSE(ulang_header_fields_ok(&h, (uint8_t)(12u + old)));
+    }
+    ulang_header_t h = valid_header(3);
+    EXPECT_FALSE(ulang_header_fields_ok(&h, 0));
+    EXPECT_FALSE(ulang_header_fields_ok(&h, 3 + 13));     // no index 16
 }
 
 TEST(UserLangHeader, FieldsMustMatchTheSlotAndTheOverrideFlag) {
@@ -91,9 +188,11 @@ TEST(UserLangHeader, FieldsMustMatchTheSlotAndTheOverrideFlag) {
     h.flags = ULANG_FLAG_OVERRIDE;                         // override needs a base
     EXPECT_FALSE(ulang_header_fields_ok(&h, 2));
     h.base_lang = 1;
+    h.base_hi   = 0;
     EXPECT_FALSE(ulang_header_fields_ok(&h, 2));          // an override shows its base's flag
     h.flag_lang = 1;
     EXPECT_TRUE(ulang_header_fields_ok(&h, 2));
+    EXPECT_EQ(ulang_base(&h), 1u);
     h.flags = 0;                                           // a base without override
     EXPECT_FALSE(ulang_header_fields_ok(&h, 2));
     h = valid_header(0);
@@ -103,12 +202,52 @@ TEST(UserLangHeader, FieldsMustMatchTheSlotAndTheOverrideFlag) {
     h.version = ULANG_VERSION + 1;
     EXPECT_FALSE(ulang_header_fields_ok(&h, 0));
     h = valid_header(0);
-    h.code_text[3] = 'X';                                  // text that is not the code
+    h.code_text[3] = 'X';                                  // text that is not the tag's
+    EXPECT_FALSE(ulang_header_fields_ok(&h, 0));
+    h = valid_header(0);
+    h.tag[0] = 'H';                                        // not a tag
+    ulang_tag_text(h.code_text, h.tag);
+    EXPECT_FALSE(ulang_header_fields_ok(&h, 0));
+    h = valid_header(0);
+    h.base_lang = 0xFF;                                    // 0x00FF: a base without override
+    h.base_hi   = 0;
+    EXPECT_FALSE(ulang_header_fields_ok(&h, 0));
+    h = valid_header(0);
+    h.version = 1;                                         // a v41..v47 slot reads as empty
     EXPECT_FALSE(ulang_header_fields_ok(&h, 0));
     h = valid_header(0);
     h.magic = 0xFFFFFFFFu;                                 // begun, never committed
     EXPECT_FALSE(ulang_header_fields_ok(&h, 0));
     std::memset(&h, 0xFF, sizeof(h));                      // erased sector
+    EXPECT_FALSE(ulang_header_fields_ok(&h, 0));
+}
+
+TEST(UserLangHeader, A16BitBaseUsesTheHighByte) {
+    ulang_header_t h = valid_header(1);
+    h.flags     = ULANG_FLAG_OVERRIDE;
+    h.base_lang = 0x2C;                                    // 300 = 0x012C
+    h.base_hi   = 0x01;
+    h.flag_lang = 0x2C;
+    EXPECT_TRUE(ulang_header_fields_ok(&h, 1));
+    EXPECT_EQ(ulang_base(&h), 300u);
+    h.base_hi = 0x20;                                      // 0x202C: past the built-ins
+    EXPECT_FALSE(ulang_header_fields_ok(&h, 1));
+}
+
+TEST(UserLangHeader, AVersion2SlotStillReads) {
+    // Written by firmware v48 (1.23.x): 8-bit base, 0xFF for none, flag stored.
+    ulang_header_t h = valid_header(0);
+    h.version   = ULANG_VERSION_V2;
+    h.base_lang = 0xFF;
+    h.base_hi   = 0;                                       // was `reserved`
+    h.flag_lang = 16;                                      // the flag of a same-country built-in
+    EXPECT_TRUE(ulang_header_fields_ok(&h, 0));
+    EXPECT_EQ(ulang_base(&h), ULANG_NO_BASE);
+    h.flags     = ULANG_FLAG_OVERRIDE;
+    h.base_lang = 16;
+    EXPECT_TRUE(ulang_header_fields_ok(&h, 0));
+    EXPECT_EQ(ulang_base(&h), 16u);
+    h.base_hi = 1;                                         // a v2 header has no high byte
     EXPECT_FALSE(ulang_header_fields_ok(&h, 0));
 }
 

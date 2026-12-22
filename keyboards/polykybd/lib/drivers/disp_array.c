@@ -14,22 +14,11 @@
 #include "fonts/base_font.h"
 #include "base/com.h"
 
-// HINT_MID (\x16) draws the REST of the string from this standalone UI face
-// instead of the caller's array. It exists because the three standalone faces
-// (_Small_ 15px, _Mid_ 19px, _Nano_ 10px) are NOT in g_all_fonts, so no codepoint
-// can reach them — the resident keycap face has exactly one size and `latinbig`
-// only goes bigger. HINT_SMALL synthesises a SMALLER face by halving; this
-// reaches the real 19px one, which is the only size between the two.
-//
-// ⚠️ A SINGLE-font array on purpose: kdisp_write_gfx_char baseline-aligns by
-// `font->yAdvance - fonts[0]->yAdvance`, so making the face its own fonts[0]
-// makes that adjustment 0 — the same reason the language flags are drawn through
-// `{ &flag_font }`. Passing it inside a multi-font array would shift every glyph
-// by the difference instead.
-// It covers 0x20..0x7E only, so anything outside it — an icon — falls back to the
-// caller's pool PER GLYPH and draws at its normal size (see the default: case).
-// That is what lets a name-over-switch legend put the word in the mid face and
-// still render the switch.
+// HINT_MID (\x16) draws the rest of the string in this 19px UI face, which is not
+// in g_all_fonts (no codepoint reaches it).
+// ⚠️ A single-font array: kdisp_write_gfx_char aligns by
+// `font->yAdvance - fonts[0]->yAdvance`, which is then 0. ASCII only; other glyphs
+// fall back to the caller's pool per glyph (the default: case).
 extern const GFXfont NotoSans_Regular_Mid_19px7b;
 static const GFXfont *const s_mid_font[] = { &NotoSans_Regular_Mid_19px7b };
 
@@ -66,10 +55,6 @@ static const GFXfont *const s_mid_font[] = { &NotoSans_Regular_Mid_19px7b };
 #define SSD1306_ACTIVATE_SCROLL 0x2F                      ///< Start scroll
 #define SSD1306_SET_VERTICAL_SCROLL_AREA 0xA3             ///< Set scroll range
 
-// The scratch-buffer geometry (BUFFER_BYTE_* / BUFFER_PIXEL_* / BUFFER_SLACK_*)
-// moved to disp_array.h: the off-window slack is load-bearing outside this file
-// now that the idle styles slide a legend into it.
-
 #define SPI_MODE 3
 
 
@@ -84,9 +69,7 @@ static const GFXfont *const s_mid_font[] = { &NotoSans_Regular_Mid_19px7b };
 
 uint8_t scratch_buffer[BUFFER_BYTE_WIDTH * BUFFER_BYTE_HEIGHT];
 
-// Global pixel offset added to every gfx-char/text draw. Normally 0; the idle
-// "jitter" anti-burn-in path sets it for the duration of a relocation redraw and
-// restores it to 0 afterwards (see update_displays in poly_keymap.c).
+// Offset for every gfx draw; non-zero only during an idle jitter redraw.
 static int8_t s_draw_ox = 0;
 static int8_t s_draw_oy = 0;
 
@@ -95,39 +78,21 @@ void kdisp_set_draw_offset(int8_t ox, int8_t oy) {
     s_draw_oy = oy;
 }
 
-// Erase mode for gfx-char/text draws: when set, glyph pixels CLEAR the buffer
-// instead of setting it — used by the Eden idle screensaver to cut a key's legend
-// out of the comet field as a dark silhouette. Restore to false after the draw.
+// Erase mode: glyph pixels clear the buffer. Restore to false after the draw.
 static bool s_gfx_erase = false;
 
 void kdisp_set_gfx_erase(bool erase) {
     s_gfx_erase = erase;
 }
 
-// Scanline dimming mode for the glyph plotter — a half-brightness "present but
-// dim" look. 0 = off, 1 = fine (1-on/1-off), 2 = coarse (2-on/2-off bands).
-// Gated on ABSOLUTE buffer y (not glyph-local) so the bands stay aligned as a
-// legend drifts and across the glyphs of one legend. The Eden idle screensaver
-// uses the fine mode; the boot splash uses the coarse mode, which on the big
-// 24pt letters reads as an intentional dim rather than a fine shimmer. Restore
-// to 0 after the draw.
+// Scanline dimming: 0 off, 1 fine (1-on/1-off), 2 coarse (2-on/2-off). Gated on
+// absolute buffer y. Restore to 0 after the draw.
 static uint8_t s_gfx_scanline = 0;
 
-// Which absolute rows the bands sit on: 0..1 selects the two alignments of the
-// fine mode, 0..3 the four of the coarse one.
-//
-// ⚠️ This exists because the gate is on ABSOLUTE y and the mode's whole purpose
-// is ANTI-BURN-IN. Without it the fine mode lights the even panel rows and only
-// ever the even panel rows — for this idle session and every session after it —
-// so the odd rows carry no wear at all and the even ones carry the legend's
-// entire share. The drift offset does NOT spread that: kdisp_set_draw_offset
-// moves the CURSOR (gfx_text_run), i.e. it slides the glyph past a stationary
-// stripe pattern, changing which rows OF THE GLYPH are dropped while the lit
-// PANEL rows stay put. Rolling the phase is what moves the stripes themselves.
+// Band alignment: 0..1 fine, 0..3 coarse. ⚠️ Anti-burn-in: rolling the phase is the
+// only thing that moves the lit panel rows (the draw offset moves only the glyph).
 static uint8_t s_gfx_scanline_phase = 0;
 
-// Returns true if absolute buffer row `abs_y` must stay dark in the active
-// scanline mode.
 static inline bool scanline_skip_row(int abs_y) {
     const int y = abs_y + (int)s_gfx_scanline_phase;
     switch (s_gfx_scanline) {
@@ -137,39 +102,20 @@ static inline bool scanline_skip_row(int abs_y) {
     }
 }
 
-// `phase` shifts the bands along the panel and is ignored when turning the mode
-// off. It is a parameter rather than a separate setter deliberately: enabling and
-// choosing the alignment are one decision, so a caller cannot enable the mode
-// without answering the burn-in question above, and a phase cannot leak into the
-// next keycap of the same pass (the mask restores with (false, 0) like any other
-// plotter mode). Pass 0 for the historical fixed-stripe behaviour.
+// `phase` is a parameter so no caller enables the mode without choosing it.
 void kdisp_set_gfx_scanline(bool scanline, uint8_t phase) {
     s_gfx_scanline       = scanline ? 1 : 0;
     s_gfx_scanline_phase = scanline ? (uint8_t)(phase & 1u) : 0;
 }
 
-// Coarse 2-on/2-off variant — a better fit than the fine scanline for large
-// glyphs (the boot-splash logo), where 1-on/1-off stripes read as flicker.
 void kdisp_set_gfx_scanline2(bool scanline, uint8_t phase) {
     s_gfx_scanline       = scanline ? 2 : 0;
     s_gfx_scanline_phase = scanline ? (uint8_t)(phase & 3u) : 0;
 }
 
-// Plot one INK pixel, honouring the two static plotter modes.
-//
-// ⚠️ The modes used to live inside the two char writers only — exactly the shape
-// that left the jitter offset covering the text and nothing else (see gfx_text_run).
-// Every composite display-list op (\x0F HALF, \x11 THIN, \x15 ROT, \x13 BADGE,
-// \x12 FRAME) plots through a primitive of its own, so under EDEN's scanline the
-// letters came out half-density while the composited art stayed fully lit: the
-// context-menu pointer, and the scroll-lock / media-stop badges, which are composite
-// art ONLY and so ignored the dimming entirely. Routing every ink primitive through
-// one plot point means a sixth op inherits both modes by construction.
-//
-// ⚠️ Deliberately NOT pushed down into SET_PIXEL_CLIPPED itself: ground fills and
-// bitmap blits (kdisp_fill_rect, kdisp_draw_bitmap, the tab/MRU chrome, clear_line)
-// must stay unconditional. The split is what the primitive IS — glyph and badge ink
-// follows the modes, a background does not — not a list of call sites to keep in sync.
+// Plots one ink pixel with the erase and scanline modes. ⚠️ Every glyph and composite
+// op (\x0F, \x11, \x15, \x13, \x12) must plot through here. Not in SET_PIXEL_CLIPPED:
+// fills and bitmap blits ignore the modes.
 static inline void kdisp_plot_ink(int x, int y) {
     if (s_gfx_erase) {
         CLEAR_PIXEL_CLIPPED(x, y);
@@ -178,17 +124,8 @@ static inline void kdisp_plot_ink(int x, int y) {
     }
 }
 
-// ---------------------------------------------------------------------------
-// Glyph accessors. The glyph array + bitmap live in the font struct (flash), and
-// every glyph bitmap is stored COLUMN-NATIVE (OLED page-format — see gfxfont.h),
-// so kdisp_write_gfx_char blits whole vertical bytes straight from flash. The old
-// runtime column-transpose cache (kdisp_set_base_colcache_font / s_colcache) is
-// gone — the data is already in the buffer's layout on disk.
-// pgm_read_glyph_ptr / pgm_read_bitmap_ptr, the glyph lookup
-// (kdisp_gfx_glyph_font / kdisp_gfx_glyph) and the display-list-aware bounding
-// box moved to base/font_lookup.h/.c (unit-tested on the host, see
-// base/tests/font_bbox_tests.cpp); this file keeps the draw paths and the
-// kdisp_gfx_text_bbox wrapper binding s_mid_font.
+// Glyph bitmaps are column-native (OLED page format, gfxfont.h), so whole bytes are
+// blitted from flash. Lookup and bounding box: base/font_lookup.c (unit-tested).
 
 uint8_t* get_scratch_buffer(void) {
     return scratch_buffer;
@@ -198,25 +135,18 @@ int16_t get_scratch_buffer_size(void) {
     return BUFFER_BYTE_WIDTH * BUFFER_BYTE_HEIGHT;
 }
 
-// Shared body of kdisp_draw_glyph_half_at (any_of_block = true) and
-// kdisp_draw_glyph_thin_at (any_of_block = false): the glyph lookup, the halved
-// size and the destination loop are the same, only the rule that turns one 2x2
-// source block into one destination pixel differs. always_inline and a constant
-// argument at both call sites, so each public function gets its own copy with the
-// branch on any_of_block removed at compile time; the inner loop stays the same
-// as when the two were written out separately.
+// Body of _half_at (any_of_block = true) and _thin_at (false). always_inline with a
+// constant argument, so the branch is removed at compile time.
 static inline void __attribute__((always_inline))
 draw_glyph_halved_at(const GFXfont *const *fonts, uint8_t num_fonts, int8_t x, int8_t y, uint32_t ch, bool any_of_block) {
     const GFXfont *font = NULL;
     const GFXglyph *glyph = kdisp_gfx_glyph_font(fonts, num_fonts, ch, &font);
     if (glyph == NULL || font == NULL) return;
     const uint8_t *bitmap = pgm_read_bitmap_ptr(font);
-    uint16_t bo = glyph_bitmap_offset(glyph);
+    uint32_t bo = glyph_bitmap_offset(glyph);
     int16_t w = glyph_width(glyph);
     int16_t h = glyph_height(glyph);
-    // Round up so an odd source width/height keeps its trailing column/row (the
-    // 2x2 block at the edge is just partially populated); in the OR mode the sx/sy
-    // bounds check below guards the out-of-range half of that block.
+    // Round up to keep an odd trailing column/row; the bounds check below guards it.
     int16_t hw = (w + 1) / 2, hh = (h + 1) / 2;
     const uint8_t cb = glyph_col_bytes((uint8_t)h);   // column-major page-bytes per column
     for (int16_t dy = 0; dy < hh; ++dy) {
@@ -233,8 +163,7 @@ draw_glyph_halved_at(const GFXfont *const *fonts, uint8_t num_fonts, int8_t x, i
                     }
                 }
             } else {
-                // Top-left pixel of the block only; no bounds check is needed on the
-                // source index because (hw-1)*2 <= w-1 by construction.
+                // Top-left pixel; (hw-1)*2 <= w-1, so no bounds check.
                 const int16_t sx = dx * 2, sy = dy * 2;
                 uint8_t byte = pgm_read_byte(&bitmap[bo + (uint16_t)sx * cb + (sy >> 3)]);
                 if (byte & (1u << (sy & 7))) { lit = true; }
@@ -244,51 +173,29 @@ draw_glyph_halved_at(const GFXfont *const *fonts, uint8_t num_fonts, int8_t x, i
     }
 }
 
-// Blit a glyph at half resolution (2x2-OR downsample) with its top-left at buffer
-// coords (x,y). Each destination pixel is lit if ANY of the four source pixels in
-// its 2x2 block is set — this keeps thin strokes (e.g. the reload arrows) visible
-// where plain decimation would drop them. No baseline align: (x,y) is the literal
-// top-left, so the caller places it precisely (used for the Win+Ctrl+Shift+B
-// reload glyph composited into the monitor's screen).
 void kdisp_draw_glyph_half_at(const GFXfont *const *fonts, uint8_t num_fonts, int8_t x, int8_t y, uint32_t ch) {
     draw_glyph_halved_at(fonts, num_fonts, x, y, ch, true);
 }
 
-// Decimating sibling of kdisp_draw_glyph_half_at — see the header for when each
-// is the right one. Samples the top-left pixel of every 2x2 block.
 void kdisp_draw_glyph_thin_at(const GFXfont *const *fonts, uint8_t num_fonts, int8_t x, int8_t y, uint32_t ch) {
     draw_glyph_halved_at(fonts, num_fonts, x, y, ch, false);
 }
 
-// Rotate a glyph COUNTER-CLOCKWISE by step*15 degrees, then halve it, and plot the
-// result at the literal (x, y) — same "composite one icon into a hint" contract as
-// kdisp_draw_glyph_half_at (no baseline align, no xOffset, no cursor advance).
-//
-// ⚠️ It rotates at FULL resolution and halves afterwards, which is why there is a
-// 2x2 loop inside the pixel loop rather than a rotate of the already-halved glyph.
-// Halving first throws away the very pixels the rotation needs to reconstruct an
-// edge, and the arrowhead this exists for came out visibly broken that way.
-// Nothing is buffered: each destination half-pixel inverse-maps its own four
-// full-resolution positions straight back into the source, so the cost is bounded
-// by the OUTPUT size and the stack is untouched.
-//
-// The rotated frame itself (angle, centre, origin, plotted size) is computed by
-// kdisp_gfx_rot_half_extent() in font_lookup.c — see there for why it lives beside
-// the bounding-box interpreter rather than here.
+// ⚠️ Rotates at full resolution, then halves: halving first breaks the edges. Each
+// output pixel inverse-maps its four source positions, so nothing is buffered. The
+// frame comes from kdisp_gfx_rot_half_extent() (font_lookup.c).
 void kdisp_draw_glyph_rot_half_at(const GFXfont *const *fonts, uint8_t num_fonts, int8_t x, int8_t y, uint32_t ch, uint8_t step) {
     const GFXfont  *font  = NULL;
     const GFXglyph *glyph = kdisp_gfx_glyph_font(fonts, num_fonts, ch, &font);
     if (glyph == NULL || font == NULL) return;
     const uint8_t *bitmap = pgm_read_bitmap_ptr(font);
-    const uint16_t bo = glyph_bitmap_offset(glyph);
+    const uint32_t bo = glyph_bitmap_offset(glyph);
     const int16_t  w  = glyph_width(glyph);
     const int16_t  h  = glyph_height(glyph);
     if (w <= 0 || h <= 0) return;
     const uint8_t cb = glyph_col_bytes((uint8_t)h);
 
-    // Geometry (angle, source centre, rotated-frame origin, plotted size) comes from
-    // font_lookup.c so the bounding-box interpreter measures EXACTLY what is plotted
-    // here — see kdisp_gfx_rot_half_extent().
+    // From font_lookup.c, so the bounding box measures exactly what is plotted.
     kdisp_rot_half_t rot;
     kdisp_gfx_rot_half_extent(w, h, step, &rot);
     const int32_t ct = rot.ct, st = rot.st;
@@ -301,14 +208,12 @@ void kdisp_draw_glyph_rot_half_at(const GFXfont *const *fonts, uint8_t num_fonts
         for (int16_t dx = 0; dx < hw; ++dx) {
             bool lit = false;
             for (uint8_t o = 0; o < n * n && !lit; ++o) {
-                // The full-resolution destination pixel this sub-cell stands for,
-                // expressed centre-relative so the inverse rotation is a pure rotate.
+                // Centre-relative, so the inverse is a pure rotation.
                 const int32_t fx = (((int32_t)(dx * n + (o % n))) << 8) + x0;
                 const int32_t fy = (((int32_t)(dy * n + (o / n))) << 8) + y0;
                 const int32_t sx = ((fx * ct + fy * st) >> 8) + cx;
                 const int32_t sy = ((-fx * st + fy * ct) >> 8) + cy;
-                // Round to the nearest source pixel; both are non-negative here only
-                // after the +cx/+cy shift, so round before narrowing.
+                // Round before narrowing.
                 const int32_t ix = (sx + 128) >> 8;
                 const int32_t iy = (sy + 128) >> 8;
                 if (ix < 0 || ix >= w || iy < 0 || iy >= h) continue;
@@ -325,7 +230,7 @@ void kdisp_draw_glyph_double_at(const GFXfont *const *fonts, uint8_t num_fonts, 
     const GFXglyph *glyph = kdisp_gfx_glyph_font(fonts, num_fonts, ch, &font);
     if (glyph == NULL || font == NULL) return;
     const uint8_t *bitmap = pgm_read_bitmap_ptr(font);
-    uint16_t bo = glyph_bitmap_offset(glyph);
+    uint32_t bo = glyph_bitmap_offset(glyph);
     int16_t  w  = glyph_width(glyph);
     int16_t  h  = glyph_height(glyph);
     const uint8_t cb = glyph_col_bytes((uint8_t)h);   // column-major page-bytes per column
@@ -350,16 +255,8 @@ void kdisp_fill_rect(int8_t x_start, int8_t y_start, int8_t width, int8_t height
     }
 }
 
-// Selected-tab chrome: a 3px border on north/east/west (open at the bottom) with
-// the two top corners chamfered 45°. The SSD1306 page layout (1 byte = 8 vertical
-// px) makes this cheap — every stroke is a plain memset, no per-pixel writes:
-//   * north band  = one memset of page 0 across the width (rows 0..2 → 0x07),
-//   * east/west rails = one memset per 8-row page over the 3 rail columns (0xFF).
-// The north memset runs FIRST so the rails' 0xFF overwrites page 0 at the rail
-// columns (full-height corners). Callers draw this frame onto a freshly-cleared
-// buffer and then draw the tab glyph on top (which ORs in), so the assign is safe
-// — it can't clobber a glyph, and the glyph fills the interior rows the north band
-// cleared.
+// Plain memsets in page format: the north band first (page 0, 0x07), then the rails
+// (0xFF), which overwrite it at the corners. Draw onto a cleared buffer, glyph after.
 void kdisp_draw_tab_frame(void) {
     const uint8_t xw = BUFFER_X;                     // west rail columns: xw .. xw+2
     const uint8_t xe = BUFFER_X + SCREEN_WIDTH - 3;  // east rail columns: xe .. xe+2
@@ -373,8 +270,6 @@ void kdisp_draw_tab_frame(void) {
     CLEAR_PIXEL(BUFFER_X + SCREEN_WIDTH - 1, 1);
 }
 
-// Non-selected-tab marker: a 3px underline along the bottom of the visible window
-// — an OR of the bottom-three-rows mask across the width (all in one page).
 void kdisp_draw_tab_underline(void) {
     const uint8_t p = (SCREEN_HEIGHT - 3) >> 3;   // page holding rows 37..39
     for (uint8_t x = BUFFER_X; x < BUFFER_X + SCREEN_WIDTH; ++x) {
@@ -382,8 +277,7 @@ void kdisp_draw_tab_underline(void) {
     }
 }
 
-// Display-list ops (named in lang/named_glyphs.h, which this file does not include):
-// \x06 nudges the cursor 2 px right, \x16 is HINT_MID.
+// \x06 moves the cursor 2 px right, \x16 is HINT_MID (lang/named_glyphs.h).
 const uint32_t *kdisp_page_key_legend(uint32_t arrow, uint8_t page, uint8_t pages) {
     // nudge, arrow, MID, 3 nudges, up to "255/255", NUL
     static uint32_t buf[1 + 1 + 1 + 3 + 7 + 1];
@@ -410,9 +304,7 @@ const uint32_t *kdisp_page_key_legend(uint32_t arrow, uint8_t page, uint8_t page
     return buf;
 }
 
-// Shrink what is in the keycap window to half size about its centre: each output
-// pixel is the OR of a 2x2 block, so a 1px stroke survives. Used by the menu cascade's
-// zoom-in (features/anim/menu_cascade.c): draw the real legend, shrink it, send.
+// For the menu cascade's zoom-in (features/anim/menu_cascade.c).
 void kdisp_zoom_half_window(void) {
     enum { HW = SCREEN_WIDTH / 2, HH = SCREEN_HEIGHT / 2, HP = (HH + 7) / 8 };
     uint8_t half[HP][HW];
@@ -452,10 +344,7 @@ void kdisp_clear_rect(int8_t x_start, int8_t y_start, int8_t width, int8_t heigh
     }
 }
 
-// Draw a 1px rounded-rectangle outline: four straight edges + four quarter-circle
-// corners (the Adafruit-GFX midpoint-circle helper). Coordinates are buffer
-// coordinates; pixels are clipped. Used for the Win+R run-dialog hint frame
-// (drawn twice, nested, for a 2px border — see keycode_to_disp_overlay()).
+// 1px outline (midpoint-circle corners), clipped.
 void kdisp_draw_round_rect(int8_t x, int8_t y, int8_t width, int8_t height, int8_t r) {
     if (width < 2 || height < 2) return;
     int x0 = x, y0 = y, x1 = x + width - 1, y1 = y + height - 1;
@@ -488,16 +377,9 @@ static int rr_row_inset(int j, int top, int bot, int r) {
     return r - k;
 }
 
-// The lock-badge shape, solid (`border` 0) or as a ring of that thickness. Scanline
-// filled from rr_row_inset() so BOTH states share one silhouette by construction —
-// the engaged badge is exactly the released one with its middle removed.
-//
-// ⚠️ This exists because kdisp_draw_round_rect() CANNOT draw the released state, and
-// the reason is worth keeping: its Bresenham arc plots a radius-2 corner as insets
-// 1,0 where the scanline formula gives 2,1,0, so the two disagree about what "r = 2"
-// looks like. Stroking a 2px border as two nested Bresenham rects is worse still — it
-// leaves a 1px HOLE in each corner, because the outer arc's pixel and the inner rect's
-// first pixel are two apart. Both were shipped and both were wrong.
+// Scanline-filled from rr_row_inset(), so both states share one silhouette.
+// ⚠️ Not kdisp_draw_round_rect(): its arc gives insets 1,0 for r = 2 (not 2,1,0),
+// and two nested rects leave a hole in each corner.
 void kdisp_draw_badge_rect(int8_t x, int8_t y, int8_t width, int8_t height, int8_t r, int8_t border) {
     if (width < 2 || height < 2) return;
     if (r < 0) r = 0;
@@ -505,12 +387,8 @@ void kdisp_draw_badge_rect(int8_t x, int8_t y, int8_t width, int8_t height, int8
     if (r > (height - 1) / 2) r = (height - 1) / 2;
     if (border < 0) border = 0;
     const int x0 = x, y0 = y, x1 = x + width - 1, y1 = y + height - 1;
-    // The hole is the same shape inset by `border`. A true concentric offset would give
-    // it radius r - border, which at r == border is a perfectly SQUARE inner corner --
-    // and that is one pixel short of the baked ICON_CAPSLOCK_OFF, whose hole still
-    // insets 1 on its first row. Measured, not chosen: keep a 1px nick whenever the
-    // outer corner is rounded at all, so the ring reads as a ring and not as a square
-    // hole punched in a rounded plate.
+    // The hole is the shape inset by `border`, with a 1px corner nick whenever the
+    // outer corner is rounded, to match ICON_CAPSLOCK_OFF.
     const int hx0 = x0 + border, hy0 = y0 + border, hx1 = x1 - border, hy1 = y1 - border;
     int hr = r - border;
     if (hr < 1) hr = (r > 0) ? 1 : 0;
@@ -529,24 +407,15 @@ void kdisp_draw_badge_rect(int8_t x, int8_t y, int8_t width, int8_t height, int8
     }
 }
 
-// Draw a single character at bottom-left (x,y); ch is a 32-bit Unicode codepoint
-// (SMP codepoints > 0xFFFF allowed).
+// One codepoint (SMP allowed) at baseline-left (x,y).
 int8_t kdisp_write_gfx_char(const GFXfont *const *fonts, uint8_t num_fonts, int8_t x, int8_t y, uint32_t ch, int8_t cy_radius) {
     const GFXfont * currentFont = 0;
     uint32_t first = 0;
     uint32_t last = 0;
 
-    // Font selection: pick the first font in `fonts` whose [first,last] contains
-    // `ch`. Array order is precedence — ranges may overlap deliberately (a narrow
-    // gap-filler font placed ahead of a wide sparse font). A small MRU cache of
-    // recently-hit font indices skips the O(N) scan on the common case (runs of
-    // same-font glyphs: a 49-key emoji page, a Latin label).
-    //
-    // Correctness: only *disjoint* fonts (range overlaps no other font) are ever
-    // cached. A hit on such a font is unambiguous — it is the unique container of
-    // `ch`, hence necessarily the scan winner. Fonts that participate in an overlap
-    // are never cached and always fall through to the priority-ordered scan, so
-    // overlap precedence is preserved. Disjointness is computed once per font set.
+    // The first font whose [first,last] contains `ch`; order is precedence. A small
+    // MRU cache skips the scan, but only for fonts that overlap no other font, so
+    // precedence is kept.
     enum { FONT_MRU_N = 4 };
     static const GFXfont *const *s_set = 0;     // font set the cache was built for
     static uint8_t s_set_n   = 0;
@@ -594,11 +463,8 @@ int8_t kdisp_write_gfx_char(const GFXfont *const *fonts, uint8_t num_fonts, int8
             first = pgm_read_dword(&currentFont->first);
             last  = pgm_read_dword(&currentFont->last);
             if (ch >= first && ch <= last) {
-                // A font with non-contiguous ranges is padded with empty 0x0 gap
-                // glyphs from first..last; skip such a gap so a later font that
-                // actually has this codepoint wins (e.g. Pashto letters shadowed by
-                // _PerArab_'s wider span).  A real space is (w,h)=(1,1), advance>0,
-                // so it is never skipped.
+                // Skip empty 0x0 gap glyphs, so a later font with the codepoint wins.
+                // A real space is (1,1) with an advance, so it is never skipped.
                 const GFXglyph *gg = pgm_read_glyph_ptr(currentFont, ch - first);
                 if (pgm_read_byte(&gg->width) == 0 && pgm_read_byte(&gg->height) == 0
                     && pgm_read_byte(&gg->xAdvance) == 0) continue;
@@ -606,11 +472,9 @@ int8_t kdisp_write_gfx_char(const GFXfont *const *fonts, uint8_t num_fonts, int8
             }
         }
         if (found == 0xFF) {
-            // No match — fall back to '!' from the font that CARRIES it. ⚠️ Not
-            // fonts[0]: in g_all_fonts that is IconsFont at U+100000, so '!' - first
-            // underflowed into a wild glyph pointer and HardFaulted on the next read
-            // (hy-AM's U+2014 Shift legend, ro-RO's U+2019). bbox_walk() in
-            // font_lookup.c follows the same rule. Nothing has '!': draw nothing.
+            // No match: '!' from a font that has it. ⚠️ Not fonts[0] (IconsFont at
+            // U+100000: '!' - first underflows to a wild pointer). Same rule in
+            // bbox_walk(). No '!' anywhere: draw nothing.
             const GFXfont *bang = NULL;
             if (kdisp_gfx_glyph_font(fonts, num_fonts, U'!', &bang) == NULL) return 0;
             currentFont = bang;
@@ -631,13 +495,11 @@ int8_t kdisp_write_gfx_char(const GFXfont *const *fonts, uint8_t num_fonts, int8
     //adjust to the first font y-offset if the two fonts have different heights
     y += pgm_read_byte(&currentFont->yAdvance) - pgm_read_byte(&fonts[0]->yAdvance);
 
-    uint16_t bo = pgm_read_word(&glyph->bitmapOffset);
+    uint32_t bo = pgm_read_dword(&glyph->bitmapOffset);
     int8_t  w = pgm_read_byte(&glyph->width), h = pgm_read_byte(&glyph->height);
     int8_t   xo = pgm_read_byte(&glyph->xOffset), yo = pgm_read_byte(&glyph->yOffset);
     int8_t  xx, yy;
-    // Column-native (OLED page) glyph: `cb` page-bytes per pixel column, byte holds
-    // 8 vertical px, bit (yy & 7) with the LSB at the top of each page. `bitmap[bo]`
-    // is column-major (see gfxfont.h) — the same layout as the scratch buffer.
+    // `cb` page bytes per column, LSB at the top (gfxfont.h), like the scratch buffer.
     const uint8_t cb = (h > 0) ? (uint8_t)((h + 7) >> 3) : 0;
 
     if(cy_radius > 0) {
@@ -649,23 +511,15 @@ int8_t kdisp_write_gfx_char(const GFXfont *const *fonts, uint8_t num_fonts, int8
                                  (gx0 + w <= BUFFER_BYTE_WIDTH) &&
                                  (gy0 + h <= BUFFER_BYTE_HEIGHT * 8);
 
-    // Column-native fast path (the common awake-legend case): the glyph bytes are
-    // already OLED page-format, so blit whole vertical bytes straight from flash —
-    // shift each column's bytes into page alignment and OR them into the buffer —
-    // instead of plotting pixel-by-pixel. Applies to EVERY font now that all glyph
-    // bitmaps are column-native (the old per-font colcache/runtime-transpose is
-    // gone). Gated to a fully-in-buffer glyph with neither erase nor scanline mode
-    // (those go through the raster path below, which handles them).
+    // Fast path: shift whole column bytes into page alignment and OR them in. Only
+    // for a fully in-buffer glyph without erase or scanline mode.
     if (glyph_in_buffer && !s_gfx_erase && s_gfx_scanline == 0 && w > 0 && h > 0) {
         const uint8_t *col   = &bitmap[bo];
         const uint8_t  shift = (uint8_t)(gy0 & 7);
         const int      page0 = gy0 >> 3;
         const uint8_t  nb    = (uint8_t)((h + shift + 7) >> 3);  // buffer pages spanned
-        // Per column, walk its pages carrying the shift overflow into the next
-        // page — all 8/16-bit, no wide accumulator. dst page p gets the low byte
-        // of (col[p] << shift) OR the high byte carried from (col[p-1] << shift).
-        // Byte-identical to a per-column uint64 assemble+shift, but drops the
-        // costly M0+ 64-bit variable shifts. Reads the glyph bytes sequentially.
+        // Carry the shift overflow into the next page in 16 bits: M0+ 64-bit
+        // variable shifts are slow.
         for (uint8_t cx = 0; cx < (uint8_t)w; cx++) {
             const uint8_t *cp  = &col[(uint16_t)cx * cb];
             uint8_t       *dst = &scratch_buffer[page0 * BUFFER_BYTE_WIDTH + gx0 + cx];
@@ -680,14 +534,13 @@ int8_t kdisp_write_gfx_char(const GFXfont *const *fonts, uint8_t num_fonts, int8
     }
 
     if (glyph_in_buffer && !s_gfx_erase) {
-        // In-buffer, but scanline mode is on: plot per pixel (column source read)
-        // so the per-row scanline gate applies.
+        // Scanline mode: per pixel, so the row gate applies.
         for (yy = 0; yy < h; yy++) {
             const int     py   = gy0 + yy;
             const bool    skip = scanline_skip_row(py);
             uint8_t      *row  = &scratch_buffer[(py >> 3) * BUFFER_BYTE_WIDTH + gx0];
             const uint8_t mask = (uint8_t)(1u << (py & 7));
-            const uint16_t base = bo + (uint16_t)(yy >> 3);
+            const uint32_t base = bo + (uint16_t)(yy >> 3);
             const uint8_t  vmsk = (uint8_t)(1u << (yy & 7));
             for (xx = 0; xx < w; xx++) {
                 if ((pgm_read_byte(&bitmap[base + (uint16_t)xx * cb]) & vmsk) && !skip) {
@@ -698,7 +551,7 @@ int8_t kdisp_write_gfx_char(const GFXfont *const *fonts, uint8_t num_fonts, int8
     } else {
         // Erase mode, or the glyph runs off the buffer: fully clipped per-pixel plot.
         for (yy = 0; yy < h; yy++) {
-            const uint16_t base = bo + (uint16_t)(yy >> 3);
+            const uint32_t base = bo + (uint16_t)(yy >> 3);
             const uint8_t  vmsk = (uint8_t)(1u << (yy & 7));
             for (xx = 0; xx < w; xx++) {
                 if (pgm_read_byte(&bitmap[base + (uint16_t)xx * cb]) & vmsk) {
@@ -711,23 +564,15 @@ int8_t kdisp_write_gfx_char(const GFXfont *const *fonts, uint8_t num_fonts, int8
     return pgm_read_byte(&glyph->xAdvance);
 }
 
-// Half-scale sibling of kdisp_write_gfx_char, with the SAME baseline and advance
-// semantics — so a run of them lays out as text. This is what HINT_SMALL (\x10)
-// switches the text writer into, and it is the only way to get a smaller face onto
-// a keycap: the three standalone UI faces (_Small_ / _Mid_ / _Nano_) are not in
-// g_all_fonts, so no codepoint reaches them, and the resident latin face has
-// exactly one size.
-//
-// ⚠️ Not the same thing as kdisp_draw_glyph_half_at(), which takes the literal
-// top-left of the ink and does NOT advance — that one is for compositing a single
-// icon into a hint, this one is for text. The BASELINE is not halved here, only
-// the glyph's own offsets relative to it.
+// HINT_SMALL (\x10): half scale with baseline and advance semantics, for text.
+// Unlike kdisp_draw_glyph_half_at() (literal top-left, no advance). The baseline is
+// not halved, only the glyph offsets.
 static int8_t kdisp_write_gfx_char_half(const GFXfont *const *fonts, uint8_t num_fonts, int8_t x, int8_t y, uint32_t ch) {
     const GFXfont  *font  = NULL;
     const GFXglyph *glyph = kdisp_gfx_glyph_font(fonts, num_fonts, ch, &font);
     if (glyph == NULL || font == NULL) return 0;
     const uint8_t *bitmap = pgm_read_bitmap_ptr(font);
-    const uint16_t bo = glyph_bitmap_offset(glyph);
+    const uint32_t bo = glyph_bitmap_offset(glyph);
     const int16_t  w  = glyph_width(glyph);
     const int16_t  h  = glyph_height(glyph);
     const int16_t  xo = (int16_t)(int8_t)pgm_read_byte(&glyph->xOffset);
@@ -754,42 +599,52 @@ static int8_t kdisp_write_gfx_char_half(const GFXfont *const *fonts, uint8_t num
     return (int8_t)((pgm_read_byte(&glyph->xAdvance) + 1) / 2);
 }
 
+// HINT_3Q (\x1B): 3/4 scale; pixel (sx, sy) goes to (3*sx/4, 3*sy/4), ORed, so no
+// stroke is lost. For legends taller than 40 px. kdisp_gfx_text_bbox mirrors it.
+static int8_t kdisp_write_gfx_char_3q(const GFXfont *const *fonts, uint8_t num_fonts, int8_t x, int8_t y, uint32_t ch) {
+    const GFXfont  *font  = NULL;
+    const GFXglyph *glyph = kdisp_gfx_glyph_font(fonts, num_fonts, ch, &font);
+    if (glyph == NULL || font == NULL) return 0;
+    const uint8_t *bitmap = pgm_read_bitmap_ptr(font);
+    const uint32_t bo = glyph_bitmap_offset(glyph);
+    const int16_t  w  = glyph_width(glyph);
+    const int16_t  h  = glyph_height(glyph);
+    const int16_t  xo = (int16_t)(int8_t)pgm_read_byte(&glyph->xOffset);
+    const int16_t  yo = (int16_t)(int8_t)pgm_read_byte(&glyph->yOffset);
+    const int16_t  yadj = (int16_t)pgm_read_byte(&font->yAdvance) - (int16_t)pgm_read_byte(&fonts[0]->yAdvance);
+    const int16_t  gx0 = (int16_t)(x + glyph_3q_floor(xo));
+    const int16_t  gy0 = (int16_t)(y + glyph_3q_floor((int16_t)(yadj + yo)));
+    const uint8_t  cb = glyph_col_bytes((uint8_t)h);
+    for (int16_t sx = 0; sx < w; ++sx) {
+        for (int16_t sy = 0; sy < h; ++sy) {
+            if (pgm_read_byte(&bitmap[bo + (uint16_t)sx * cb + (sy >> 3)]) & (1u << (sy & 7))) {
+                kdisp_plot_ink(gx0 + (sx * 3) / 4, gy0 + (sy * 3) / 4);
+            }
+        }
+    }
+    return (int8_t)((pgm_read_byte(&glyph->xAdvance) * 3 + 3) / 4);
+}
+
 void kdisp_write_gfx_text(const GFXfont *const *fonts, uint8_t num_fonts, int8_t x, int8_t y, const uint32_t *text) {
     kdisp_write_gfx_text_cy(fonts, num_fonts, x, y, text, 0);
 }
 
-// One walk of the display list. Called twice by kdisp_write_gfx_text_cy when a
-// courtyard is requested — see there for why.
+// One walk of the display list (twice with a courtyard, see kdisp_write_gfx_text_cy).
 static void gfx_text_run(const GFXfont *const *fonts, uint8_t num_fonts, int8_t x, int8_t y, const uint32_t *text, int8_t cy_radius) {
-    // ⚠️ The anti-burn-in jitter offset is applied ONCE, HERE, so that everything the
-    // display list draws moves as one unit. It used to be applied inside the two char
-    // writers instead — which covered the text and NOTHING ELSE, because every
-    // composite op (\x0F HALF, \x11 THIN, \x15 ROT, \x13 BADGE, \x12 FRAME) plots
-    // through a primitive of its own. So an idle relocation slid the letters and left
-    // the composited art pinned to the buffer: the context-menu keycap's ☰ moved while
-    // its pointer stayed put, and the scroll-lock / media-stop badges never moved at
-    // all (field, 2026-08-31 — "the cursor is not moving but the hamburger does").
-    //
-    // Putting it on the CURSOR rather than in each primitive is what keeps that fixed:
-    // a sixth composite op inherits the offset by construction instead of having to
-    // remember to add it, which is the enumerating-guard shape this repo keeps getting
-    // caught by. It is 0 outside an idle relocation redraw, so every other draw is
-    // unaffected.
+    // ⚠️ The jitter offset is applied once, to the cursor, so the composite ops move
+    // with the text.
     x = kdisp_sat8((int16_t)x + s_draw_ox);
     y = kdisp_sat8((int16_t)y + s_draw_oy);
     int8_t x_cursor = x;
     int8_t y_cursor = y;
-    // HINT_SMALL (\x10) latches this for the REST of the string — there is no
-    // "back to full size" op, because the one use is a legend that is entirely
-    // small text and a toggle would just be a second thing to get wrong.
+    // HINT_SMALL (\x10) latches for the rest of the string (\x17 undoes it).
     bool   small    = false;
-    // HINT_MID (\x16) latches the same way, and the two compose: \x10 after \x16
-    // half-scales the 19px face (~7px caps), which is smaller than either alone.
+    // HINT_MID (\x16) latches too; after it \x10 half-scales the 19px face.
     bool   mid      = false;
-    // HINT_ERASE (\x14) latches likewise. ⚠️ s_gfx_erase is a STATIC plotter mode —
-    // leaving it on blanks every keycap drawn after this one in the same pass — so
-    // the previous value is restored at the single exit below, not hardcoded false:
-    // a caller may already be mid-erase (the inverted-keycap pattern).
+    // HINT_3Q (\x1B) latches too; SMALL takes priority.
+    bool   three_q  = false;
+    // HINT_ERASE (\x14) latches too. ⚠️ s_gfx_erase is static: the previous value is
+    // restored at the exit (a caller may already be erasing).
     bool       erase_latched = false;
     const bool erase_prev    = s_gfx_erase;
     while (*text != 0) {
@@ -827,14 +682,9 @@ static void gfx_text_run(const GFXfont *const *fonts, uint8_t num_fonts, int8_t 
             case U'\r':
                 x_cursor = x;
                 break;
-            // ---- hint display-list ops: let a hint string composite extra art at a
-            //      chosen buffer position, so update_displays() needs no per-keycode
-            //      special-case. \x0E/\x12 take the next two codepoints as arguments. ----
+            // ---- display-list ops: composite art at a chosen position ----
             case U'\x0E':   // MOVE cursor to buffer coords (next two codepoints = x, y)
-                             //   ⚠️ An ABSOLUTE position, so it has to re-apply the jitter
-                             //   offset the cursor was seeded with — assigning the raw
-                             //   coordinate is what pinned MOVE'd art in place while the
-                             //   rest of the legend moved.
+                             //   ⚠️ Absolute, so it re-applies the jitter offset.
                 if (text[1] && text[2]) {
                     x_cursor = kdisp_sat8((int16_t)(int8_t)text[1] + s_draw_ox);
                     y_cursor = kdisp_sat8((int16_t)(int8_t)text[2] + s_draw_oy);
@@ -843,6 +693,9 @@ static void gfx_text_run(const GFXfont *const *fonts, uint8_t num_fonts, int8_t 
                 break;
             case U'\x10':   // SMALL: draw every FOLLOWING glyph half-scale, advancing half
                 small = true;
+                break;
+            case U'\x1B':   // 3Q: draw every FOLLOWING glyph at 3/4 scale (unless SMALL)
+                three_q = true;
                 break;
             case U'\x0F':   // HALF: draw the next codepoint half-scale (2x2-OR) at the cursor, no advance
                 if (text[1]) { kdisp_draw_glyph_half_at(fonts, num_fonts, x_cursor, y_cursor, text[1]); text++; }
@@ -853,10 +706,8 @@ static void gfx_text_run(const GFXfont *const *fonts, uint8_t num_fonts, int8_t 
             case U'\x15':   // ROT: rotate the next codepoint counter-clockwise and halve it,
                             //   plotting at the cursor with no advance (as HALF does). Next TWO
                             //   codepoints are the angle in 15-degree steps (1..24) and the glyph.
-                            //   25..48 is the same angle drawn at one THIRD instead of half
-                            //   (KDISP_ROT_THIRD_STEP, font_lookup.h).
-                            //   ⚠️ The angle can never be 0 — a 0 codepoint terminates the string —
-                            //   which costs nothing, since a 0-degree turn is what \x0F already is.
+                            //   25..48 is the same angle at one third (KDISP_ROT_THIRD_STEP).
+                            //   The angle cannot be 0 (terminator); \x0F is the 0-degree case.
                 if (text[1] && text[2]) {
                     kdisp_draw_glyph_rot_half_at(fonts, num_fonts, x_cursor, y_cursor, text[2], (uint8_t)text[1]);
                     text += 2;
@@ -865,19 +716,12 @@ static void gfx_text_run(const GFXfont *const *fonts, uint8_t num_fonts, int8_t 
             case U'\x13':   // BADGE: a lock-indicator box at the cursor. Next THREE codepoints
                             //   are w, h and style — 1 = 2px outline (released), 2 = solid
                             //   (engaged), 3 = 1px outline (the context-menu frame), 4 = square
-                            //   solid (the context-menu bars); pair the
-                            //   solid with \x14 to punch the glyph back out of it, the way
-                            //   ICON_CAPSLOCK_ON is drawn.
-                            //
-                            //   ⚠️ The radius is FIXED at KDISP_BADGE_RADIUS rather than taken
-                            //   as an argument, because the whole point is to match the baked
-                            //   ICON_CAPSLOCK_* / ICON_NUMLOCK_* glyphs, whose corners inset
-                            //   2,1,0 — exactly a radius-2 arc. \x12 (FRAME) keeps its own
-                            //   rounder radius for the run-dialog hint; do not merge them.
-                            //   ⚠️ style cannot be 0: a 0 codepoint terminates the string.
+                            //   solid (the context-menu bars). Solid + \x14 punches the glyph
+                            //   out, like ICON_CAPSLOCK_ON.
+                            //   ⚠️ Fixed KDISP_BADGE_RADIUS to match the baked lock glyphs;
+                            //   \x12 keeps its own radius. Style cannot be 0 (terminator).
                 if (text[1] && text[2] && text[3]) {
-                    // style 3 = a 1px outline (the context-menu frame), 4 = a SQUARE
-                    // solid (its bars: a 4px-tall badge would lose its corner pixels).
+                    // Style 4 is square: a 4px-tall rounded badge loses its corners.
                     kdisp_draw_badge_rect(x_cursor, y_cursor, (int8_t)text[1], (int8_t)text[2],
                                           (text[3] == 4) ? 0 : KDISP_BADGE_RADIUS,
                                           (text[3] == 2 || text[3] == 4) ? 0
@@ -886,11 +730,8 @@ static void gfx_text_run(const GFXfont *const *fonts, uint8_t num_fonts, int8_t 
                     text += 3;
                 }
                 break;
-            case U'\x14':   // ERASE: draw everything FOLLOWING as a hole, not as ink —
-                            //   the composite ops (\x0F/\x11/\x15/\x13/\x12) included, since
-                            //   they now plot through kdisp_plot_ink() like the text does.
-                            //   (It used to cover the text paths ONLY, so a HINT_ERASE before
-                            //   a HALF/BADGE silently drew it lit.)
+            case U'\x14':   // ERASE: everything following is a hole, composite ops included
+                            //   (kdisp_plot_ink()).
                 erase_latched = true;
                 s_gfx_erase   = true;
                 break;
@@ -906,28 +747,20 @@ static void gfx_text_run(const GFXfont *const *fonts, uint8_t num_fonts, int8_t 
                             //   face. See s_mid_font above for why it is a single-font array.
                 mid = true;
                 break;
-            case U'\x17':   // BASE: back to the full-size caller pool for the REST of the
-                            //   string, i.e. the one op that UNDOES \x10 and \x16.
-                            //
-                            //   ⚠️ Both of those latch, and until this existed there was no
-                            //   way out of them: \x10 after \x16 half-scales the mid face
-                            //   rather than returning to the base one, so a small LABEL over
-                            //   a bigger VALUE could not be written at all -- the second line
-                            //   always came out smaller than the first.
-                small = false;
-                mid   = false;
+            case U'\x17':   // BASE: back to the full-size caller pool; undoes \x10, \x16
+                            //   and \x1B.
+                small   = false;
+                mid     = false;
+                three_q = false;
                 break;
             default: {
-                // In a MID run, fall back to the caller's pool for anything the mid
-                // face does not carry. It is ASCII-only, so without this an icon in a
-                // MID legend renders '!' — which is what a name-over-switch legend is
-                // made of. Costs one extra range scan per glyph on a cold draw path.
+                // In a MID run, non-ASCII falls back to the caller's pool.
                 const bool            use_mid = mid && kdisp_gfx_glyph(s_mid_font, 1, *text) != NULL;
                 const GFXfont *const *f = use_mid ? s_mid_font : fonts;
                 const uint8_t         n = use_mid ? 1u : num_fonts;
-                x_cursor += small
-                    ? kdisp_write_gfx_char_half(f, n, x_cursor, y_cursor, *text)
-                    : kdisp_write_gfx_char(f, n, x_cursor, y_cursor, *text, cy_radius);
+                x_cursor += small   ? kdisp_write_gfx_char_half(f, n, x_cursor, y_cursor, *text)
+                          : three_q ? kdisp_write_gfx_char_3q(f, n, x_cursor, y_cursor, *text)
+                          :           kdisp_write_gfx_char(f, n, x_cursor, y_cursor, *text, cy_radius);
                 break;
             }
         }
@@ -937,24 +770,9 @@ static void gfx_text_run(const GFXfont *const *fonts, uint8_t num_fonts, int8_t 
 }
 
 void kdisp_write_gfx_text_cy(const GFXfont *const *fonts, uint8_t num_fonts, int8_t x, int8_t y, const uint32_t *text, int8_t cy_radius) {
-    // ⚠️ TWO passes when a courtyard is asked for, and the second one is what makes
-    // the first correct. The courtyard is cleared per GLYPH, immediately before that
-    // glyph is plotted (kdisp_write_gfx_char), so glyph N+1's 3px margin ate glyph
-    // N's ink wherever the two sat closer than the radius — the legend came out with
-    // slices cut out of the letter before each one. Measured on the shipped legends:
-    // "SCRIPT:/Rune" lost 6.2% of its lit pixels, "Qwerty" 4.1%, and even the 27px
-    // "Qwty" lost 10px, so this was never mid-face-specific — the tighter 19px
-    // spacing just made a long-standing defect impossible to miss (field, 2026-08-26).
-    //
-    // Pass 1 clears and draws exactly as before; pass 2 redraws the same list with NO
-    // clearing, restoring any ink a later glyph's margin removed. Underlying art stays
-    // cleared, because nothing redraws it — so the courtyard keeps doing the one job
-    // it exists for (punching the legend through a tab frame / row bar / overlay
-    // image) and stops doing the one it never should have.
-    //
-    // Every drawing op is idempotent (glyphs OR in, the badge/frame fills are stable,
-    // an erase-mode glyph clears the same pixels twice), so a second pass cannot
-    // change the result other than by putting ink back.
+    // ⚠️ Two passes with a courtyard: it is cleared per glyph, so glyph N+1's margin
+    // cuts into glyph N. Pass 2 redraws without clearing and restores that ink; the
+    // art underneath stays cleared. Every op is idempotent.
     if (cy_radius > 0) {
         gfx_text_run(fonts, num_fonts, x, y, text, cy_radius);
     }
@@ -963,18 +781,14 @@ void kdisp_write_gfx_text_cy(const GFXfont *const *fonts, uint8_t num_fonts, int
 
 void kdisp_gfx_text_bbox(const GFXfont *const *fonts, uint8_t num_fonts, const uint32_t *text,
                          int8_t *out_xmin, int8_t *out_xmax, int8_t *out_ymin, int8_t *out_ymax) {
-    // The interpreter itself is pure and lives in base/font_lookup.c
-    // (kdisp_gfx_text_bbox_in, unit-tested on the host); this wrapper binds the
-    // firmware's resident HINT_MID face — the same s_mid_font the draw uses — so
-    // the measurement and the draw cannot disagree about which face \x16 reaches.
+    // Binds s_mid_font, so measurement and draw use the same \x16 face.
     kdisp_gfx_text_bbox_in(fonts, num_fonts, s_mid_font, 1, text, out_xmin, out_xmax, out_ymin, out_ymax);
 }
 
 void kdisp_gfx_text_bbox_abs(const GFXfont *const *fonts, uint8_t num_fonts, int8_t origin_x, int8_t origin_y,
                              const uint32_t *text,
                              int8_t *out_xmin, int8_t *out_xmax, int8_t *out_ymin, int8_t *out_ymax) {
-    // Same wrapper duty as kdisp_gfx_text_bbox — bind the resident HINT_MID face —
-    // for the absolute-frame measurement. See font_lookup.h for what it adds.
+    // Binds s_mid_font, like kdisp_gfx_text_bbox.
     kdisp_gfx_text_bbox_abs_in(fonts, num_fonts, s_mid_font, 1, text, origin_x, origin_y,
                                out_xmin, out_xmax, out_ymin, out_ymax);
 }
@@ -984,11 +798,7 @@ void kdisp_gfx_text_bounds(const GFXfont *const *fonts, uint8_t num_fonts, const
     kdisp_gfx_text_bbox(fonts, num_fonts, text, out_min, out_max, &ymin, &ymax);
 }
 
-// Draw `text` as a vertical column, each glyph rotated -90° (counter-clockwise),
-// reading bottom-to-top, with the glyph baseline along x = col_x and the column
-// vertically centred in the visible height.  When `selected`, a solid bar is
-// filled behind the text and the glyphs are punched out of it (dark on white);
-// otherwise the glyphs are drawn lit (white on dark).  Single font, no fallback.
+// Single font, no fallback.
 void kdisp_write_gfx_vtext(const GFXfont *font, int8_t col_x, const uint32_t *text, bool selected) {
     const uint32_t first  = pgm_read_dword(&font->first);
     const uint32_t last   = pgm_read_dword(&font->last);
@@ -1007,8 +817,7 @@ void kdisp_write_gfx_vtext(const GFXfont *font, int8_t col_x, const uint32_t *te
     if (total <= 0) return;
 
     int8_t top_y = (int8_t)((SCREEN_HEIGHT - total) / 2);
-    // A column longer than the screen (e.g. the "mn-MN" label) centres to a
-    // bottom row below the panel — pull it up so the first glyph stays visible.
+    // A column longer than the screen: keep the first glyph visible.
     if (top_y + total > SCREEN_HEIGHT - 1) top_y = (int8_t)(SCREEN_HEIGHT - 1 - total);
     if (selected) {
         // Full-height bar: from 3 px left of the text to the last visible column
@@ -1023,12 +832,12 @@ void kdisp_write_gfx_vtext(const GFXfont *font, int8_t col_x, const uint32_t *te
     for (const uint32_t *p = text; *p; ++p) {
         if (*p < first || *p > last) continue;
         const GFXglyph *g = pgm_read_glyph_ptr(font, *p - first);
-        uint16_t bo = pgm_read_word(&g->bitmapOffset);
+        uint32_t bo = pgm_read_dword(&g->bitmapOffset);
         int8_t   w  = pgm_read_byte(&g->width),  h  = pgm_read_byte(&g->height);
         int8_t   xo = pgm_read_byte(&g->xOffset), yo = pgm_read_byte(&g->yOffset);
         const uint8_t cb = (h > 0) ? (uint8_t)((h + 7) >> 3) : 0;   // column-major page-bytes/col
         for (int8_t gy = 0; gy < h; ++gy) {
-            const uint16_t base = bo + (uint16_t)(gy >> 3);
+            const uint32_t base = bo + (uint16_t)(gy >> 3);
             const uint8_t  vmsk = (uint8_t)(1u << (gy & 7));
             for (int8_t gx = 0; gx < w; ++gx) {
                 if (pgm_read_byte(&bitmap[base + (uint16_t)gx * cb]) & vmsk) {
@@ -1088,35 +897,15 @@ void clear_line(int8_t from_x, int8_t to_x, int8_t y) {
     }
 }
 
-// Clear a "courtyard" behind the artwork: every buffer pixel within Chebyshev
-// distance `radius` of any on-pixel — i.e. a square-kernel morphological dilation
-// of the source mask. This traces the contour with an even margin: unlike a
-// per-row [first,last] span it never bridges horizontally-separated strokes (e.g.
-// the two marks of " or the legs of M), and unlike per-column extents it does not
-// fill interior vertical gaps (= , ü , " keep their holes).
-//
-// Implemented per horizontal run of on-pixels (so a solid row is a few clears, not
-// one-per-pixel): each run is cleared, widened by `radius` on each side, across the
-// rows [bmp_y-radius, bmp_y+radius]. clear_line / CLEAR_PIXEL_CLIPPED clip to the
-// buffer, so the margin spilling past the artwork edges (the intended courtyard) is
-// fine. The artwork itself is drawn right after this call, so clearing its own
-// pixels here is harmless. `radius` is the courtyard width (KDISP_CY_DEFAULT for
-// overlays; the lang-layer flags pass a smaller value so their borders stay tight).
-//
-// ⚠️ THE SOURCE BIT LAYOUT IS NOT UNIFORM ACROSS CALLERS — pick the variant that
-// matches the DRAW function you pair this with, or you dilate a scrambled mask:
+// Courtyard: clears every pixel within Chebyshev distance `radius` of an on-pixel
+// (square-kernel dilation), so gaps between strokes stay open. Per horizontal run,
+// widened by `radius`, across rows [bmp_y-radius, bmp_y+radius]; clipped.
+// ⚠️ Match the variant to the draw call:
 //   column-native (page-format), pairs with kdisp_write_gfx_char  -> _courtyard()
 //   row-major MSB-first,         pairs with kdisp_draw_bitmap     -> _rowmajor_courtyard()
-// A 72x40 image is exactly 360 bytes in BOTH layouts, so a mismatch neither
-// crashes nor misreads a size — it silently clears a big garbage rectangle. That
-// is precisely what happened when the PolyColGfx refactor (b69eddcf) moved this
-// reader to column-native and left the row-major overlay call site behind.
+// A 72x40 image is 360 bytes in both layouts, so a mismatch fails silently.
 
-// Emit the dilated clears for one detected run [run_start, run_end] on source row bmp_y.
-// `dy` is int16_t, not int8_t: at radius == INT8_MAX the int8_t counter would
-// wrap at 127 instead of exceeding `radius`, and the loop would never terminate.
-// Unreachable today (callers pass KDISP_CY_DEFAULT 3, or 1 for the lang flags),
-// but the counter costs nothing and the function takes any positive int8_t.
+// `dy` is int16_t: at radius == INT8_MAX an int8_t counter never ends the loop.
 static void courtyard_clear_run(int8_t x, int8_t y, int8_t bmp_y,
                                 int8_t run_start, int8_t run_end, int8_t radius) {
     for (int16_t dy = -(int16_t)radius; dy <= (int16_t)radius; ++dy) {
@@ -1124,9 +913,7 @@ static void courtyard_clear_run(int8_t x, int8_t y, int8_t bmp_y,
     }
 }
 
-// Column-native (OLED page-format) source: cb page-bytes per column, each byte holds
-// 8 vertical px, bit (bmp_y & 7) with the LSB at the top of the page. Run detection
-// still scans each row left to right — only the per-pixel source read is column-indexed.
+// Column-native source; runs are still scanned row by row.
 void kdisp_clear_bitmap_courtyard(int8_t x, int8_t y, const uint8_t pgm_bmp[], int8_t bmp_width, int8_t bmp_height, int8_t radius) {
     if (radius <= 0) return;
     const uint8_t cb = (bmp_height > 0) ? (uint8_t)((bmp_height + 7) >> 3) : 0;
@@ -1149,8 +936,7 @@ void kdisp_clear_bitmap_courtyard(int8_t x, int8_t y, const uint8_t pgm_bmp[], i
     }
 }
 
-// Row-major MSB-first source (the overlay images: `(bmp_width+7)/8` bytes per row,
-// bit 0x80 leftmost) — the layout kdisp_draw_bitmap reads.
+// Row-major MSB-first source (overlay images, `(bmp_width+7)/8` bytes per row).
 void kdisp_clear_rowmajor_courtyard(int8_t x, int8_t y, const uint8_t pgm_bmp[], int8_t bmp_width, int8_t bmp_height, int8_t radius) {
     if (radius <= 0) return;
     const uint8_t bw = (bmp_width > 0) ? (uint8_t)((bmp_width + 7) >> 3) : 0;
@@ -1195,20 +981,10 @@ void kdisp_send_buffer(void) {
     //spi_stop();
 }
 
-// --- Dirty-window keycap send (transfer only the changed sub-rectangle) -------
-// The visible 72x40 window is 5 pages x 72 cols = 360 bytes, but a legend usually
-// touches far less. During the AWAKE per-keycap render loop we track, PER PANEL,
-// the bounding box of what we last SENT, and address+stream only union(prev, new):
-// the new frame's zeros land on the old pixels (erasing them) and the new content
-// is drawn, while everything outside the union is left untouched (0 in both
-// frames). The SSD1315 rectangular address window (0x21/0x22) makes this a single
-// gathered DMA. Legends shrink a lot; full-bleed content (overlays) has a near-full
-// bbox and streams the whole window (no regression).
-//
-// Opt-in per keycap: the awake loop calls kdisp_track_panel(idx) before each send.
-// Idle / Eden / DOOM sends stay UNTRACKED (full window); the mode->awake transition
-// calls kdisp_invalidate_all_windows() so the first awake render erases whatever the
-// mode left. Per-panel state is 4 bytes x KDISP_NUM_PANELS (~160 B on split72).
+// --- Dirty-window keycap send ---
+// Per panel, the box last sent; only union(prev, new) is sent (new zeros erase old
+// pixels), through the SSD1315 address window (0x21/0x22) in one DMA. Opt-in via
+// kdisp_track_panel(); untracked sends (idle, Eden, DOOM) send the whole window.
 #define WIN_BYTES (BUFFER_BYTE_VIS_HEIGHT * BUFFER_BYTE_VIS_WIDTH)   // 5*72 = 360
 static uint8_t s_win_buf[WIN_BYTES];
 
@@ -1220,24 +996,16 @@ static uint8_t s_win_buf[WIN_BYTES];
 
 // Window-relative bbox: cols 0..BUFFER_BYTE_VIS_WIDTH-1, pages 0..BUFFER_BYTE_VIS_HEIGHT-1.
 typedef struct { uint8_t c0, c1, p0, p1; } win_bbox_t;
-// Primed to the empty sentinel so the very first tracked send is well-defined even
-// if kdisp_invalidate_all_windows() has not run yet (c0 == 0 would otherwise read as
-// a real (0,0)-anchored box and bloat the first union). Zero-init alone can't express
-// this since 0 is a valid column.
+// The empty sentinel, not zero (0 is a valid column).
 static win_bbox_t s_prev_win[KDISP_NUM_PANELS] = {
     [0 ... KDISP_NUM_PANELS - 1] = { WIN_BBOX_EMPTY, 0, 0, 0 },
 };
 static int16_t    s_track_panel = -1;   // >=0 only during the awake keycap render
 
-// Mark the panel the next kdisp_send_window() draws (the awake render loop calls
-// this right after selecting the keycap). Consumed by that one send.
 void kdisp_track_panel(uint8_t idx) {
     s_track_panel = (idx < KDISP_NUM_PANELS) ? (int16_t)idx : -1;
 }
 
-// Force every panel's remembered window to "full", so the next tracked send to
-// each erases the whole visible window. Called on boot and on any mode->awake
-// transition (idle / Eden / DOOM exit), where an untracked path drew the panels.
 void kdisp_invalidate_all_windows(void) {
     for (uint16_t i = 0; i < KDISP_NUM_PANELS; ++i) {
         s_prev_win[i].c0 = 0;
@@ -1247,8 +1015,7 @@ void kdisp_invalidate_all_windows(void) {
     }
 }
 
-// Stream a rectangular sub-window [c0..c1] x [p0..p1] (window-relative) from
-// scratch_buffer, gathered contiguous, in one DMA. c/p already validated.
+// [c0..c1] x [p0..p1] (window-relative, validated) in one DMA.
 static void send_window_rect(uint8_t c0, uint8_t c1, uint8_t p0, uint8_t p1) {
     const uint8_t ncols = (uint8_t)(c1 - c0 + 1);
     spi_prepare_commands();
@@ -1267,9 +1034,7 @@ static void send_window_rect(uint8_t c0, uint8_t c1, uint8_t p0, uint8_t p1) {
     spi_transmit(s_win_buf, n);
 }
 
-// Push the visible 72x40 window. When a panel is being tracked (awake render), only
-// union(prev, new) is streamed; otherwise the whole window. The caller must have
-// written the visible pixels into scratch_buffer at column BUFFER_X.
+// The visible window starts at column BUFFER_X of scratch_buffer.
 void kdisp_send_window(void) {
     const int16_t panel = s_track_panel;
     s_track_panel = -1;                       // one-shot: this send consumes the tracking

@@ -4,11 +4,9 @@
 // Emoji search dictionary: validation and keyword search. Format and contract
 // in emoji_dict.h and features/emoji/emoji_dict.py.
 //
-// The bundle is file-controlled data on the unsigned resource transport, so
-// every field is read with memcpy (an unaligned wide load is a HardFault on the
-// M0+) and every offset and count is bounds-checked at load. After a successful
-// load the search can trust the tables' extents, not their contents: a word or
-// posting value is still range-checked where it is used.
+// ⚠️ The bundle is unsigned, file-controlled data: every field is read with memcpy (an
+// unaligned wide load faults on the M0+) and every offset and count is bounds-checked
+// at load. After that, word and posting values are still range-checked where used.
 
 #include "emoji_dict.h"
 #include "fontpack.h"
@@ -67,7 +65,7 @@ bool emjdict_load_at(const uint8_t *base, uint32_t cap, uint16_t *out_ver) {
     fontpack_header_t h;
     memcpy(&h, base, sizeof(h));
     if (memcmp(h.magic, "PlyF", 4) != 0) return false;   // erased / not a bundle
-    if (h.abi_version != FONTPACK_ABI_VERSION) return false;
+    if (h.abi_version != EMOJI_DICT_ABI_VERSION) return false;
     if (cap && h.total_size > cap) return false;
     if (h.font_count != 0) return false;
 

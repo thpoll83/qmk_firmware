@@ -65,11 +65,11 @@
 #define SECTION                     	U"\xA7"
 #define DIAERESIS                   	U"\xa8"
 #define GREEK_DIALYTIKA             	U"\xa8"
-#define REGISTERED_SIGN             	U"\xa9"
+#define COPYRIGHT_SIGN              	U"\xa9"
 #define FEM_ORDINAL_IND             	U"\xaa"
 #define DBL_ANGLE_QMARK_L           	U"\xab"
 #define NOT_SIGN                    	U"\xac"
-#define COPYRIGHT_SIGN              	U"\xae"
+#define REGISTERED_SIGN             	U"\xae"
 #define DEGREE                      	U"\xB0"
 #define PLUS_MINUS                  	U"\xb1"
 #define SUPER_SCRIPT_2              	U"\xb2"
@@ -3008,6 +3008,52 @@
 #define TIBETAN_0F52                	U"\xF52"
 #define TIBETAN_0F8B                	U"\xF8B"
 #define TIBETAN_0F8A                	U"\xF8A"
+#define LATIN_025B                  	U"\x25B"
+#define LATIN_0190                  	U"\x190"
+#define LATIN_0254                  	U"\x254"
+#define LATIN_0186                  	U"\x186"
+#define LATIN_20B5                  	U"\x20B5"
+#define LATIN_028B                  	U"\x28B"
+#define LATIN_01B2                  	U"\x1B2"
+#define LATIN_0256                  	U"\x256"
+#define LATIN_0189                  	U"\x189"
+#define LATIN_0263                  	U"\x263"
+#define LATIN_0192                  	U"\x192"
+#define LATIN_0191                  	U"\x191"
+#define LATIN_01B3                  	U"\x1B3"
+#define LATIN_01E6                  	U"\x1E6"
+#define LATIN_018A                  	U"\x18A"
+#define LATIN_01DD                  	U"\x1DD"
+#define LATIN_018E                  	U"\x18E"
+#define LATIN_0272                  	U"\x272"
+#define LATIN_019D                  	U"\x19D"
+#define LATIN_1E93                  	U"\x1E93"
+#define LATIN_1E5B                  	U"\x1E5B"
+#define LATIN_1E6D                  	U"\x1E6D"
+#define LATIN_1E0D                  	U"\x1E0D"
+#define LATIN_1E25                  	U"\x1E25"
+#define LATIN_1E37                  	U"\x1E37"
+#define CYRILLIC_04F3               	U"\x4F3"
+#define CYRILLIC_04D7               	U"\x4D7"
+#define CYRILLIC_04D1               	U"\x4D1"
+#define CYRILLIC_04D5               	U"\x4D5"
+#define CYRILLIC_04D4               	U"\x4D4"
+#define LATIN_20BA                  	U"\x20BA"
+#define ARABIC_LAM_ALEF_HAMZA_ABOVE 	U"\xFEF7"
+#define ARABIC_LAM_ALEF_HAMZA_BELOW 	U"\xFEF9"
+#define DK_ACUTE                    	U"\x10004E"
+#define DK_GRAVE                    	U"\x10004F"
+#define DK_DIAERESIS                	U"\x100050"
+#define DK_CIRCUMFLEX               	U"\x100051"
+#define DK_TILDE                    	U"\x100052"
+#define DK_RING                     	U"\x100053"
+#define DK_CARON                    	U"\x100054"
+#define DK_BREVE                    	U"\x100055"
+#define DK_DOUBLE_ACUTE             	U"\x100056"
+#define DK_OGONEK                   	U"\x100057"
+#define DK_CEDILLA                  	U"\x100058"
+#define DK_DOT_ABOVE                	U"\x100059"
+#define DK_MACRON                   	U"\x10005A"
 //[[[end]]]
 
 // The two layer-key marks, resident in IconsFont beside ICON_LAYER. Defined here
@@ -3065,6 +3111,10 @@
 #define HINT_SMALL       U"\x10"      // draw the REST of the string half-scale (text, advances)
 #define HINT_HELD        U"\x19"      // first in a Shift/AltGr LUT cell: no preview at rest, the
                                     //   legend only while the modifier is held (render_key.c)
+#define HINT_3Q          U"\x1B"      // draw the REST of the string at 3/4 scale (text, advances).
+                                    //   SMALL takes priority: put it right before the glyph,
+                                    //   after any \x10 and its nudges, so the held view (which
+                                    //   drops the \x10) draws 3/4 and the preview stays half.
 #define HINT_TOP         U"\x1A"      // first in a LUT cell, or right after HINT_HELD: a legend too
                                     //   tall for the keycap keeps its top and clips at the bottom
                                     //   (legend_plan_clamp_keep_top); without it the top clips

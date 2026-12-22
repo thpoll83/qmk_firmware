@@ -231,7 +231,8 @@ static inline poly_lang_t ulang_base(const ulang_header_t *h) {
 // firmware's CRC routine and are checked in user_lang.c).
 static inline bool ulang_header_fields_ok(const ulang_header_t *h, uint8_t slot) {
     // Before v51 the three user languages were indices 0..2 in the sectors that are
-    // 13..15 now: their header keeps the old index until the next write.
+    // 13..15 now. Their header keeps the old index 0..2 (user_lang.c writes it so too),
+    // so firmware before v51 still reads them after a downgrade.
     if (h->magic != ULANG_MAGIC) return false;
     if (slot >= ULANG_SLOTS) return false;
     if (h->slot != slot && !(slot >= ULANG_V49_INDEX && h->slot == slot - ULANG_V49_INDEX)) return false;

@@ -10,6 +10,8 @@
 #include "lib/drivers/disp_array.h"
 #include "user_lang.h"
 #include "quantum.h"   // is_keyboard_master
+#include "split_util.h"   // is_transport_connected
+#include "lib/system/state.h"   // get_global_state
 
 // ── Region grouping ─────────────────────────────────────────�
 // Languages are grouped by continent like the PolyHost "Select language" menu
@@ -82,7 +84,12 @@ static const uint32_t *const REGION_LABELS[NUM_LANG_REGIONS] = {
 
 _Static_assert(LANG_SLOTS_PER_PAGE <= LANG_USER_KEY_OFFSET2,
                "the region pages must not reach the user language keys");
-_Static_assert(NUM_LANG_REGIONS <= 8, "the region fits 3 bits of lang_pack_state()");
+_Static_assert(NUM_LANG_REGIONS <= 16, "the region fits the high nibble of lang_pack_state()");
+#ifndef LANG_USER_KEYS_SHOWN
+#  define LANG_USER_KEYS_SHOWN LANG_USER_KEYS   // the user keys this keymap has (LUSER(0..n-1))
+#endif
+_Static_assert(LANG_USER_KEYS_SHOWN >= 2 && LANG_USER_KEYS_SHOWN <= LANG_USER_KEYS,
+               "the last user key pages, so a keymap needs at least two");
 
 static uint8_t s_region    = 0;
 static uint8_t s_page      = 0;
@@ -90,8 +97,7 @@ static uint8_t s_user_page = 0;   // with more user languages than user keys
 
 static uint16_t s_synced_user_mask = 0;   // the slave's copy of the master's mask
 
-uint16_t lang_user_mask(void) {
-    if (!is_keyboard_master()) return s_synced_user_mask;
+uint16_t lang_user_mask_candidate(void) {
     uint16_t mask = 0;
     for (uint8_t s = 0; s < ULANG_SLOTS; s++) {
         const poly_lang_t lang = user_lang_number(s);
@@ -100,6 +106,15 @@ uint16_t lang_user_mask(void) {
         }
     }
     return mask;
+}
+
+// The mask the user keys use. The slave: the last one received. The master: the last
+// one the slave acknowledged (global state), so a key keeps its language until the
+// other half shows the new list; with no other half, the candidate.
+uint16_t lang_user_mask(void) {
+    if (!is_keyboard_master()) return s_synced_user_mask;
+    if (!is_transport_connected()) return lang_user_mask_candidate();
+    return get_global_state()->user_lang_mask;
 }
 
 void lang_apply_user_mask(uint16_t mask) {
@@ -121,15 +136,14 @@ static uint8_t user_langs(poly_lang_t out[ULANG_SLOTS]) {
     return n;
 }
 
-#define USER_KEYS_PER_PAGE (LANG_USER_KEYS - 1)   // the last key pages
-_Static_assert((ULANG_SLOTS + USER_KEYS_PER_PAGE - 1) / USER_KEYS_PER_PAGE <= 4, "the user page fits 2 bits");
+#define USER_KEYS_PER_PAGE (LANG_USER_KEYS_SHOWN - 1)   // the last key pages
 
 static uint8_t user_page_count(uint8_t n) {
-    return n <= LANG_USER_KEYS ? 1u : (uint8_t)((n + USER_KEYS_PER_PAGE - 1) / USER_KEYS_PER_PAGE);
+    return n <= LANG_USER_KEYS_SHOWN ? 1u : (uint8_t)((n + USER_KEYS_PER_PAGE - 1) / USER_KEYS_PER_PAGE);
 }
 
 int8_t lang_user_key(uint16_t keycode) {
-    for (uint8_t k = 0; k < LANG_USER_KEYS; k++) {
+    for (uint8_t k = 0; k < LANG_USER_KEYS_SHOWN; k++) {
         if (keycode == LUSER(k)) return (int8_t)k;
     }
     return -1;
@@ -137,7 +151,7 @@ int8_t lang_user_key(uint16_t keycode) {
 
 bool lang_user_key_is_more(uint16_t keycode) {
     poly_lang_t langs[ULANG_SLOTS];
-    return lang_user_key(keycode) == LANG_USER_KEYS - 1 && user_langs(langs) > LANG_USER_KEYS;
+    return lang_user_key(keycode) == LANG_USER_KEYS_SHOWN - 1 && user_langs(langs) > LANG_USER_KEYS_SHOWN;
 }
 
 void lang_user_page_next(void) {
@@ -185,18 +199,25 @@ void lang_page_prev(void) {
 }
 
 uint8_t lang_pack_state(void) {
-    return (uint8_t)(((s_region & 0x07u) << 5) | ((s_page & 0x07u) << 2) | (s_user_page & 0x03u));
+    return (uint8_t)(((s_region & 0x0F) << 4) | (s_page & 0x0F));
 }
 
 void lang_apply_sync(uint8_t packed) {
-    uint8_t region    = (uint8_t)(packed >> 5);
-    uint8_t page      = (uint8_t)((packed >> 2) & 0x07u);
-    uint8_t user_page = (uint8_t)(packed & 0x03u);
+    uint8_t region = (uint8_t)(packed >> 4);
+    uint8_t page   = (uint8_t)(packed & 0x0F);
     if (region >= NUM_LANG_REGIONS) region = 0;
-    if (region != s_region || page != s_page || user_page != s_user_page) {
-        s_region    = region;
-        s_page      = page;
-        s_user_page = user_page;
+    if (region != s_region || page != s_page) {
+        s_region = region;
+        s_page   = page;
+        request_disp_refresh();
+    }
+}
+
+uint8_t lang_user_page(void) { return s_user_page; }
+
+void lang_apply_user_page(uint8_t page) {
+    if (page != s_user_page) {
+        s_user_page = page;
         request_disp_refresh();
     }
 }
@@ -221,11 +242,16 @@ int16_t lang_index_for_keycode(uint16_t keycode) {
         poly_lang_t langs[ULANG_SLOTS];
         const uint8_t n = user_langs(langs);
         uint8_t idx = (uint8_t)user_key;
-        if (n > LANG_USER_KEYS) {
-            if (user_key == LANG_USER_KEYS - 1) return -1;
+        if (n > LANG_USER_KEYS_SHOWN) {
+            if (user_key == LANG_USER_KEYS_SHOWN - 1) return -1;
             idx = (uint8_t)((s_user_page % user_page_count(n)) * USER_KEYS_PER_PAGE + (uint8_t)user_key);
         }
-        return idx < n ? (int16_t)langs[idx] : -1;
+        if (idx >= n) return -1;
+        // The listed language must still be ready when the key acts (a clear or an
+        // upload since the last sync): else the key is inert until the next list.
+        const poly_lang_t lang = langs[idx];
+        if (!user_lang_filled(lang) || user_lang_base(lang) != LANG_NONE || !user_lang_halves_agree(lang)) return -1;
+        return (int16_t)lang;
     }
     if (keycode >= KC_LANG_SLOT_BASE && keycode < KC_LANG_SLOT_BASE + LANG_SLOTS_PER_PAGE) {
         uint8_t  slot  = (uint8_t)(keycode - KC_LANG_SLOT_BASE);

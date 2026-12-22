@@ -36,8 +36,8 @@ void lang_select_region(uint8_t region);
 void lang_page_next(void);
 void lang_page_prev(void);
 
-// Region, page and user-key page packed into one byte for split sync
-// (poly_sync_t.lang_page): bits 5..7 region, bits 2..4 page, bits 0..1 user-key page.
+// Region + page packed into one byte for split sync (poly_sync_t.lang_page):
+// high nibble = region, low nibble = page.
 uint8_t lang_pack_state(void);
 void    lang_apply_sync(uint8_t packed);
 
@@ -57,11 +57,16 @@ const uint32_t* lang_display_text(uint16_t keycode);
 // or the inactive tab's bottom bar. Call after the label but before send_buffer.
 void lang_draw_tab_indicator(uint16_t keycode);
 
-// The user languages the user keys list (bit i = index i): on the master the filled
-// ones with a new language whose copy on the other half matches; on the slave the
-// mask the master sent (lang_apply_user_mask), so both halves list the same ones.
+// The user languages the user keys list (bit i = index i). The candidate (master): the
+// filled ones with a new language whose copy on the other half matches; the master
+// sends it as poly_sync_t.user_lang_mask. lang_user_mask(): what the keys use, the
+// mask both halves have (the slave's received copy, the master's acknowledged one).
+uint16_t lang_user_mask_candidate(void);
 uint16_t lang_user_mask(void);
 void     lang_apply_user_mask(uint16_t mask);
+// The user-key page (poly_sync_t.user_lang_page).
+uint8_t  lang_user_page(void);
+void     lang_apply_user_page(uint8_t page);
 
 // The user language key index of a keycode (0 .. LANG_USER_KEYS-1), or -1.
 int8_t lang_user_key(uint16_t keycode);

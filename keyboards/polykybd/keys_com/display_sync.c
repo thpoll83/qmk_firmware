@@ -110,7 +110,8 @@ static uint8_t master_fill_local_state(uint8_t global_flags) {
         emj_search_export(&ls->emj_search[0], &ls->emj_search[1], &ls->emj_search[2], ls->emj_query);
     }
     access_local_state()->lang_page    = lang_pack_state();
-    access_local_state()->user_lang_mask = lang_user_mask();
+    access_local_state()->user_lang_mask = lang_user_mask_candidate();
+    access_local_state()->user_lang_page = lang_user_page();
 #ifdef MIDI_ENABLE
     access_local_state()->midi_cfg     = midi_cfg_pack(midi_config.octave, midi_config.transpose,
                                                        midi_config.velocity, midi_config.channel);

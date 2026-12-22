@@ -149,6 +149,7 @@ void user_sync_poly_data_handler(uint8_t in_len, const void* in_data, uint8_t ou
                      incoming->emj_query);
     lang_apply_sync(incoming->lang_page);
     lang_apply_user_mask(incoming->user_lang_mask);
+    lang_apply_user_page(incoming->user_lang_page);
     if(newly_set & OVERLAY_ACTION_FLAGS) {
         apply_overlay_action_flags(newly_set);
         // Clear the bits locally so housekeeping has nothing to do.

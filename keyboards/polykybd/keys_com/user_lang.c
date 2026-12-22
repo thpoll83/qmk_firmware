@@ -560,7 +560,9 @@ uint8_t user_lang_begin(uint8_t slot, uint8_t flags, const uint8_t tag[ULANG_TAG
     ulang_header_t h;
     memset(&h, 0xFF, sizeof(h));
     h.version     = ULANG_VERSION;
-    h.slot        = slot;
+    // Indices 13..15 are the sectors of the three user languages before v51: their header
+    // keeps the old index 0..2, so a downgraded firmware still reads them.
+    h.slot        = (uint8_t)(slot >= ULANG_V49_INDEX ? slot - ULANG_V49_INDEX : slot);
     h.flags       = flags;
     memcpy(h.tag, tag, ULANG_TAG_BYTES);
     const poly_lang_t base = (flags & ULANG_FLAG_OVERRIDE) ? builtin : ULANG_NO_BASE;

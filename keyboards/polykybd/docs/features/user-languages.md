@@ -12,8 +12,9 @@ never moves them, so the built-in languages end at 8175 at most (a static assert
 
 The three user languages of v49 and v50 had the numbers 8189..8191, which are indices
 13..15 since v51: their keycodes, the active language in the EEPROM and their sectors
-stay valid. Their sector header still names the old index 0..2 until the next write,
-and `ulang_header_fields_ok()` accepts that at 13..15. The byte form 252..254 (EEPROM
+stay valid. A header in those sectors names the old index 0..2, also when v51 writes
+it, so firmware before v51 still reads them after a downgrade; `ulang_header_fields_ok()`
+accepts that at 13..15. The byte form 252..254 (EEPROM
 `lang` and the language recents before v51) means 8189..8191. A slot written by
 firmware v41..v47 (header version 1) reads as empty; a version 2 slot (v48) still reads.
 
@@ -54,17 +55,20 @@ firmware v41..v47 (header version 1) reads as empty; a version 2 slot (v48) stil
   (`LUSER(n)`, `keys_com/lang_layer.c`). split72 has six: `LUSER(0..2)` in the left
   outer column below the page arrow, `LUSER(3..5)` in the right outer column below the
   page arrow. split42 has `LUSER(0)` and `LUSER(1)` in the left thumb row beside
-  `KC_BASE`. Key n shows the n-th listed user language, in index order. With more
-  than six listed, keys 0..4 show five per page and `LUSER(5)` pages (it shows the
-  page arrow, like the region page keys); the user page is synced with the region and
-  page in `lang_pack_state()`. A user language that is not listed is reached by cmd 9
-  or the cycle key.
+  `KC_BASE` (`LANG_USER_KEYS_SHOWN` 2). Key n shows the n-th listed user language, in
+  index order. With more listed than the keymap has user keys, the last user key pages
+  (it shows the page arrow, like the region page keys) and the others show one page
+  each: five on split72, one on split42. The page is synced as
+  `poly_sync_t.user_lang_page`. A user language that is not listed (an override) is
+  reached by cmd 9 or the cycle key.
   The master lists a user language when it holds a new language (not an override)
   and the other half's copy matched a CHECK (`user_lang_halves_agree()`), and sends the
-  list as `poly_sync_t.user_lang_mask`; the slave lists exactly those. So both halves
-  list the same languages while one is copied to the other half, and a key never shows
-  one language and selects another. After a commit that replaces a user language, and
-  for the first 4 s after boot, it is not listed.
+  list as `poly_sync_t.user_lang_mask`; the slave lists exactly those. The master's
+  keys use the list the slave acknowledged (the global state), not the new one, so a
+  key never shows one language on one half and selects another before the list
+  arrives. A press checks again that the listed language is still filled and matched;
+  if not, the key does nothing. After a commit that replaces a user language, and for
+  the first 4 s after boot, it is not listed.
   The keycodes of `LUSER(0..2)` are the last three of the slot range
   (`LANG_USER_KEY_OFFSET`, unchanged since v48); `LUSER(3..5)` are the three below
   them (`LANG_USER_KEY_OFFSET2`). The region pages use the first 38.

@@ -119,14 +119,16 @@ typedef struct _poly_sync_t {
     uint16_t emj_query[16];
     // The active language (poly_lang_t, base/lang_num.h): 16 bits since protocol v49.
     // A 2-byte member, so it sits with emj_query; the byte the 8-bit lang had below
-    // stays as lang_reserved, so the later uint16_t ai_slot stays 2-byte aligned.
+    // is user_lang_page since v51, so the later uint16_t ai_slot stays 2-byte aligned.
     poly_lang_t lang;
     // The user languages the language layer's user keys list (bit i = index i), set by
     // the master (lang_user_mask()): both halves list the same ones while a user language
     // is copied to the other half. Two bytes, so the alignment below does not change.
     uint16_t user_lang_mask;
     uint8_t  emj_search[4];
-    uint8_t  lang_reserved;
+    // The page of the language layer's user keys (lang_layer.c), with more user
+    // languages than keys. Was lang_reserved (unused) before v51.
+    uint8_t  user_lang_page;
     uint8_t  contrast;
     uint8_t  flags;
     uint8_t  overlay_flags;
@@ -338,7 +340,10 @@ typedef struct _poly_eeconf_t {
     // The language recents as 16-bit numbers (v51): mru_lang[] holds the low bytes of
     // lang+1, mru_lang_hi[] the high bytes (keys_com/mru.c). Valid when tail6_fmt is
     // TAIL6_FMT_OK; otherwise mru_lang[] is the byte form of a board before v51.
-    uint8_t  tail6_pad;          // unused, zeroed with mru_lang_hi
+    // CRC-8 of mru_lang[] at the time mru_lang_hi was written (mru_lang_check()): the
+    // high bytes count only while the low bytes are the ones saved with them. Firmware
+    // before v51 writes mru_lang[] alone, and a save can stop between the two blocks.
+    uint8_t  mru_lang_check;
     uint8_t  tail6_fmt;
     uint8_t  mru_lang_hi[MRU_CAP];
 } poly_eeconf_t;
@@ -370,8 +375,26 @@ _Static_assert(offsetof(poly_eeconf_t, tail3_fmt) == 168, "tail3_fmt must stay a
 _Static_assert(offsetof(poly_eeconf_t, tail3_fmt) == offsetof(poly_eeconf_t, turn_off) + 1,
                "stamp_tail3_fmt() writes turn_off..tail3_fmt as one 2-byte block");
 _Static_assert(offsetof(poly_eeconf_t, tail6_fmt) == 184, "tail6_fmt must stay at user offset 184 (an even, high-byte offset of the old keymap)");
-_Static_assert(offsetof(poly_eeconf_t, mru_lang_hi) == offsetof(poly_eeconf_t, tail6_fmt) + 1,
-               "save_user_mru_if_dirty() writes tail6_fmt..mru_lang_hi as one block");
+_Static_assert(offsetof(poly_eeconf_t, mru_lang_hi) == offsetof(poly_eeconf_t, tail6_fmt) + 1 &&
+               offsetof(poly_eeconf_t, tail6_fmt) == offsetof(poly_eeconf_t, mru_lang_check) + 1,
+               "save_user_mru_if_dirty() writes mru_lang_check..mru_lang_hi as one block");
+
+// CRC-8 (polynomial 0x07) of the low bytes of the language recents.
+static inline uint8_t mru_lang_check(const uint8_t lo[MRU_CAP]) {
+    uint8_t crc = 0;
+    for (uint8_t i = 0; i < MRU_CAP; i++) {
+        crc ^= lo[i];
+        for (uint8_t b = 0; b < 8; b++) crc = (uint8_t)((crc & 0x80u) ? (uint8_t)((crc << 1) ^ 0x07u) : (uint8_t)(crc << 1));
+    }
+    return crc;
+}
+
+// The high bytes of the language recents, or NULL when mru_lang[] is the byte form
+// (before v51, or the low bytes changed since the high bytes were written).
+static inline const uint8_t* eeconf_mru_lang_hi(const poly_eeconf_t* ee) {
+    return (ee->tail6_fmt == TAIL6_FMT_OK && ee->mru_lang_check == mru_lang_check(ee->mru_lang))
+               ? ee->mru_lang_hi : NULL;
+}
 _Static_assert(offsetof(poly_eeconf_t, tail5_fmt) == 182, "tail5_fmt must stay at user offset 182 (an even, high-byte offset of the old keymap)");
 _Static_assert(offsetof(poly_eeconf_t, tail5_fmt) == offsetof(poly_eeconf_t, regional_mask) + 9,
                "stamp_tail5_fmt() writes regional_mask..tail5_fmt as one 10-byte block");

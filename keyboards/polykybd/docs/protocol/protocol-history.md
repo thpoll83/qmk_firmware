@@ -845,14 +845,17 @@ reading before you change either one.
   0..2 only: the frozen table has codes for "qa".."qc" only. The codes are "qaZZ".."qpZZ" on cmd `7` and `9`. The sectors take 64 KB at the
   top of staging, so `FW_UP_MAX_SIZE` is 0x1E3000 (was 0x1F0000). The language recents
   hold 16-bit numbers: the high bytes are in EEPROM bytes 185..196, valid when byte 184
-  is `0xEB` (`tail6_fmt`), and the split recents message is 12 bytes longer.
+  is `0xEB` (`tail6_fmt`) and byte 183 is the CRC-8 of the low bytes (`mru_lang_check`),
+  and the split recents message is 12 bytes longer.
   `poly_sync_t` has `user_lang_mask` after `lang` (the user languages the language
-  layer lists), and `ai_pad` shrinks to 1 byte. split72's language layer has user
+  layer lists), the old `lang_reserved` byte is `user_lang_page`, and `ai_pad` shrinks
+  to 1 byte. split72's language layer has user
   language keys `LUSER(3..5)` in the right outer column; with more than six listed,
-  `LUSER(5)` pages.
+  `LUSER(5)` pages. On split42, `LUSER(1)` pages with more than two.
   - Compatibility: the three user languages of v49 and v50 (8189..8191) are indices
     13..15, so stored keymaps, the stored active language and the sectors stay valid.
-    Their header names the old index until the next write. A host before v51 lists
+    Their header keeps the old index 0..2 (also when v51 writes it), so a downgrade
+    still reads them. A host before v51 lists
     only indices 0..2, so it does not see them: publish the host first. An image larger than 1,932 KB
     is refused (today's is about 750 KB). After a downgrade, user languages 0..12 are
     lost and the recents read the low bytes as old byte forms.

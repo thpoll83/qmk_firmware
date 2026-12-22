@@ -18,3 +18,4 @@
 // split42 language picker: 18 slots/page (right half = 3 rows x 6), paged; left
 // half = region tabs + unicode-mode keys + MRU. Mirrors the emoji slot layout.
 #define LANG_SLOTS_PER_PAGE 18
+#define LANG_USER_KEYS_SHOWN 2     // LUSER(0), LUSER(1): with more user languages, LUSER(1) pages

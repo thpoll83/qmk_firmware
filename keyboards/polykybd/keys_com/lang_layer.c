@@ -124,6 +124,17 @@ void lang_apply_user_mask(uint16_t mask) {
     }
 }
 
+// The master's user keys act only while the slave is known to show the same list and
+// page: the candidate mask and the user page equal what the slave last acknowledged.
+// Otherwise a sync is pending, or its acknowledgement was lost after the slave already
+// applied it, and the slave may show another assignment. The keys act again after the
+// next successful sync.
+static bool user_keys_settled(void) {
+    if (!is_keyboard_master() || !is_transport_connected()) return true;
+    const poly_sync_t* g = get_global_state();
+    return lang_user_mask_candidate() == g->user_lang_mask && s_user_page == g->user_lang_page;
+}
+
 // The user languages the user keys show, in index order. Both halves list the same
 // ones (lang_user_mask), so a key shows the language it selects: the slave draws a
 // listed language from its own copy, which matched the master's at the last CHECK.
@@ -246,7 +257,7 @@ int16_t lang_index_for_keycode(uint16_t keycode) {
             if (user_key == LANG_USER_KEYS_SHOWN - 1) return -1;
             idx = (uint8_t)((s_user_page % user_page_count(n)) * USER_KEYS_PER_PAGE + (uint8_t)user_key);
         }
-        if (idx >= n) return -1;
+        if (idx >= n || !user_keys_settled()) return -1;
         // The listed language must still be ready when the key acts (a clear or an
         // upload since the last sync): else the key is inert until the next list.
         const poly_lang_t lang = langs[idx];

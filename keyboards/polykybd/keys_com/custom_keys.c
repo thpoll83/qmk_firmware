@@ -331,6 +331,8 @@ static bool lang_key(uint16_t keycode, bool act) {
                 lang_user_page_next();
                 break;
             }
+            // lang_index_for_keycode() returns -1 for a user key while the other half
+            // may show another list (user_keys_settled() in lang_layer.c).
             int16_t li = lang_index_for_keycode(keycode);
             if (li >= 0) {
                 poly_select_lang(local_state, (poly_lang_t)li, true);

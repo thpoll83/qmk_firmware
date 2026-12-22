@@ -104,9 +104,12 @@ table **or** has multiple space-separated tokens → emitted verbatim (`u"`→`U
 else wrapped `U"<cell>"`; empty → `NULL`.
 
 ### Two traps that cost real iterations
-- **NULL-base fallback**: a key with a NULL `VAR_SMALL` falls back to **en-US
-  entirely** for that key — its `VAR_SHIFT`/`VAR_ALTGR` is never shown. Any key
-  that carries a shift/AltGr preview **must** also set a base.
+- **NULL-base fallback**: a key with a NULL `VAR_SMALL` draws en-US's base, Shift
+  and Caps legends (`translate_keycode()` switches the whole lookup to en-US). Any
+  key with its own Shift or Caps legend **must** also set a base. The AltGr cell is
+  the exception: `translate_keycode_only_altgr()` shows the language's AltGr cell
+  whatever the base, so an AltGr-only row (`KC_1: [null, null, null,
+  SUPER_SCRIPT_1]`) is fine and common.
 - **AltGr letter voffset / descenders**: the `_SupAndExtA_`/`_LatinExtB_`/
   `_LatinExtAdd_` fonts have `yAdvance` 44 vs the base 40, so AltGr previews draw
   ~4 px low (oled_preview models this as `gy += yAdvance - base_yAdvance`). On the

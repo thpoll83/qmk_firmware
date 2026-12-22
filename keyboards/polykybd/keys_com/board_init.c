@@ -517,7 +517,9 @@ void keyboard_post_init_user(void) {
     post_init_latin_table(&ee);
     poly_sync_t* local_state = access_local_state();
     // Restore the MRU recents and schedule a one-time push to the slave half.
-    mru_load(ee.mru_emoji, ee.mru_lang, eeconf_mru_lang_hi(&ee));
+    const uint8_t *mru_lo, *mru_hi;
+    eeconf_mru_lang(&ee, &mru_lo, &mru_hi);
+    mru_load(ee.mru_emoji, mru_lo, mru_hi);
     splash_progress(7);                 // EEPROM config (brightness/lang/OS/MRU) loaded
 
     set_displays(local_state->contrast, false);   // active brightness (auto value if restored, else manual)

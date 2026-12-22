@@ -389,11 +389,24 @@ static inline uint8_t mru_lang_check(const uint8_t lo[MRU_CAP]) {
     return crc;
 }
 
-// The high bytes of the language recents, or NULL when mru_lang[] is the byte form
-// (before v51, or the low bytes changed since the high bytes were written).
-static inline const uint8_t* eeconf_mru_lang_hi(const poly_eeconf_t* ee) {
-    return (ee->tail6_fmt == TAIL6_FMT_OK && ee->mru_lang_check == mru_lang_check(ee->mru_lang))
-               ? ee->mru_lang_hi : NULL;
+// The language recents to load (mru_load()): *lo and *hi.
+// - No v51 marker: mru_lang[] is the byte form of a board before v51; *hi is NULL.
+// - Marker and check byte match: the 16-bit list.
+// - Marker but the check byte differs: a save that stopped between its two blocks, or
+//   firmware before v51 rewrote mru_lang[] after an upgrade. Neither half can be trusted
+//   with the other, so the language recents start empty (all zero = empty).
+static inline void eeconf_mru_lang(const poly_eeconf_t* ee, const uint8_t** lo, const uint8_t** hi) {
+    static const uint8_t k_empty[MRU_CAP] = {0};
+    if (ee->tail6_fmt != TAIL6_FMT_OK) {
+        *lo = ee->mru_lang;
+        *hi = NULL;
+    } else if (ee->mru_lang_check == mru_lang_check(ee->mru_lang)) {
+        *lo = ee->mru_lang;
+        *hi = ee->mru_lang_hi;
+    } else {
+        *lo = k_empty;
+        *hi = k_empty;
+    }
 }
 _Static_assert(offsetof(poly_eeconf_t, tail5_fmt) == 182, "tail5_fmt must stay at user offset 182 (an even, high-byte offset of the old keymap)");
 _Static_assert(offsetof(poly_eeconf_t, tail5_fmt) == offsetof(poly_eeconf_t, regional_mask) + 9,

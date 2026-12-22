@@ -165,7 +165,9 @@ void save_user_mru_if_dirty(void) {
 void load_user_mru(void) {
     poly_eeconf_t ee;
     eeconfig_read_user_datablock(&ee, 0, sizeof(ee));
-    mru_load(ee.mru_emoji, ee.mru_lang, eeconf_mru_lang_hi(&ee));
+    const uint8_t *mru_lo, *mru_hi;
+    eeconf_mru_lang(&ee, &mru_lo, &mru_hi);
+    mru_load(ee.mru_emoji, mru_lo, mru_hi);
 }
 
 // The active language stored in `ee`: the 16-bit number since v49 (TAIL4_FMT_LANG16),

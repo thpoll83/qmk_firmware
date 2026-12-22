@@ -28,7 +28,7 @@ CFLAGS  := -g -O1 -std=gnu11 -Wall -Wno-unused-function $(SAN) \
            -I$(ROOT)/modules/polykybd/polymod_crc32 \
            -I$(ROOT)/platforms
 
-TARGETS := overlay_roi prc_report fontpack iconlib emjdict \
+TARGETS := overlay_roi prc_report fontpack iconlib emjdict compose \
            host_tut macro_decode attn_guide ai_events combo_store map_codec \
            fw_staging
 FUZZ_SECONDS ?= 60
@@ -43,6 +43,7 @@ SRC := poly_fuzz.c \
        $(POLY)/base/fontpack.c \
        $(POLY)/base/icon_lib.c \
        $(POLY)/base/emoji_dict.c \
+       $(POLY)/base/compose_table.c \
        $(POLY)/base/host_tutorial_plan.c \
        $(POLY)/base/macro_decode.c \
        $(POLY)/base/attn_guide.c \

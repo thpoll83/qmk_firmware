@@ -64,6 +64,10 @@ Emoji, icons and font packs:
 - `emoji_dict.c` / `emoji_dict.h`: loader and keyword search of the `emojidict` bundle
   (`emjdict_load_at`, `emjdict_search`, `emjdict_letter_code`). The reference
   implementation is `features/emoji/emoji_dict.py`.
+- `compose_table.c` / `compose_table.h`: loader of the `compose` bundle and the lookup of
+  accent + letter (`compose_load_at`, `compose_pair`). Built by
+  `features/compose/compose_table.py`.
+- `compose.h`: the dead keys that wait for a letter (pure).
 
 Tutorial, demo and idle plans:
 

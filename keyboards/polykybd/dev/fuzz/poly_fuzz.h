@@ -45,6 +45,10 @@ int poly_fuzz_iconlib(const uint8_t *data, size_t size);
 // search (emjdict_search). CRC as above.
 int poly_fuzz_emjdict(const uint8_t *data, size_t size);
 
+// The dead-key composition table loader (compose_load_at) and lookup, and the dead keys
+// that wait for a letter (base/compose.h). CRC as above.
+int poly_fuzz_compose(const uint8_t *data, size_t size);
+
 // cmd 49: the host tutorial's TEXT, SPOTLIGHT and ARM parsers
 // (host_tut_parse_text, host_tut_parse_spotlight, host_tut_parse_arm) and the
 // matching of the conditions ARM sets. Input: one report.

@@ -23,6 +23,8 @@
 #include "base/fontpack.h"
 #include "base/icon_lib.h"
 #include "base/emoji_dict.h"
+#include "base/compose.h"
+#include "base/compose_table.h"
 #include "base/host_tutorial_plan.h"
 #include "base/macro_decode.h"
 #include "base/attn_guide.h"
@@ -335,6 +337,41 @@ int poly_fuzz_emjdict(const uint8_t *data, size_t size) {
         if (rc == POLY_FUZZ_OK && total > emjdict_cp_count()) rc = 2;
     }
     emjdict_unload();
+    free(b);
+    return rc;
+}
+
+// ── the dead-key composition table ──────────────────────────────────────────
+//
+// Input: [n <= 15] [n key bytes] [table image]. A key byte >= 0x80 is a dead key with the
+// mark U+0300 + its low 6 bits; another one is the letter with that code.
+int poly_fuzz_compose(const uint8_t *data, size_t size) {
+    if (size < 1) return POLY_FUZZ_OK;
+    const uint8_t n = (uint8_t)(data[0] & 0x0Fu);
+    if (size < 1u + n + sizeof(fontpack_header_t)) return POLY_FUZZ_OK;
+    size_t   bsize = size - 1u - n;
+    uint8_t *b     = dup_exact(data + 1 + n, bsize);
+    (void)fix_bundle_crc(b, bsize);
+    int       rc  = POLY_FUZZ_OK;
+    uint16_t  ver = 0;
+    compose_t c   = {0};
+
+    (void)compose_load_at(b, (uint32_t)bsize, &ver);
+    for (uint8_t i = 0; i < n && rc == POLY_FUZZ_OK; ++i) {
+        const uint8_t key = data[1 + i];
+        uint32_t      out[COMPOSE_MAX_OUT];
+        if (key >= 0x80u) {
+            // 1: more accents than the buffer holds, or more marks than may wait.
+            if (compose_dead(&c, 0x300u + (key & 0x3Fu), out) > COMPOSE_MAX_OUT || c.n > COMPOSE_MARKS) rc = 1;
+        } else if (compose_letter(&c, key, compose_pair)) {
+            if (c.n) rc = 2;    // 2: a composed letter leaves nothing waiting.
+        } else if (compose_flush(&c, out) > COMPOSE_MAX_OUT) {
+            rc = 1;
+        }
+    }
+    compose_unload();
+    // 3: no table, no pairs.
+    if (rc == POLY_FUZZ_OK && compose_pair(0x301u, 'e')) rc = 3;
     free(b);
     return rc;
 }

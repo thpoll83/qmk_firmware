@@ -874,6 +874,10 @@ reading before you change either one.
   slot must be filled before op 6; op 1 and op 4 remove the outputs. On the split link
   the ULANG messages take sector numbers 16..31 for the outputs. The sectors take 64 KB
   below the user languages, so `FW_UP_MAX_SIZE` is 0x1D3000 (was 0x1E3000).
+  In modes 2 to 4 a dead key waits for the next letter. The pairs are in the new font-pack
+  bundle `compose` (id 10, 8 KB at 0x147000), so the bundle layout is version 7 and the
+  GET_ID version block has 11 entries. No other bundle moved or changed; the slot of
+  `fantasy` shrank from 128 to 120 KB. A host before v52 ignores the bundle.
   - Compatibility: the typing mode is 0 after a boot, so with a host before v52 nothing
     changes. An image larger than 1,868 KB is refused. A firmware before v52 ignores
     the output sectors, and staging an image above 1,868 KB with it overwrites stored

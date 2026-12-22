@@ -120,7 +120,7 @@ Each of the 216 cells (54 keys, 4 legends) has one of four kinds:
 | none | sends the physical key |
 | Unicode | types the characters of the legend, or up to three others |
 | remap | sends another key, with Shift and/or AltGr |
-| dead key | sends the physical key for now; composing is not implemented yet |
+| dead key | waits and adds its accent to the next letter: *Dead keys* |
 
 - **Format and rule**: `base/user_lang_output.h` (pure, tested by
   `make test:polykybd_user_lang_output`). The host writes the section
@@ -170,10 +170,39 @@ Chinese, which need an input method, and for a user language without outputs. Th
   and types them. Shift + AltGr on every other key sends the physical key.
 - **Marks on a dotted circle** (Hindi, Thai, Tibetan and others) type the combining mark.
   `lang_mark_text()` has the table, generated from the glyph names (`DEVA_DC_093E`).
-- **A dead key** sends the physical key: composing is not implemented yet.
+- **A dead key** waits for the next letter: *Dead keys*. Which keys are dead keys comes from
+  the `DK_*` legends and, for Shift and AltGr, from `lang/dead_levels.yaml`
+  (`lang_dead_level()`).
 - Some legends are drawn with other characters than the key types: `ZWNJ`, `ZWJ`, `ZWSP`,
   `,,` („), `´´` (“), `--` (—) and `. . .` (…). The list is in `ltype_text()`.
 - An empty legend sends the physical key.
+
+### Dead keys
+
+In typing modes 2 to 4 the keyboard composes the accents itself, for a user language and for
+a built-in one. The rule is `base/compose.h` (pure, `make test:polykybd_compose`).
+
+| press | types |
+|---|---|
+| `´` `e` | `é` |
+| `´` `¨` `u`, or `¨` `´` `u` | `ǘ` |
+| `´` Space | `´` |
+| `´` `´` | `´´`, as Windows does |
+| `´` `b` (no such character) | `´b` |
+| `´` Backspace, or `´` Esc | nothing: the accent is dropped |
+
+- One or two accents can wait. A third one types the first two.
+- Shift, AltGr, layer and mouse keys leave the accent waiting. A shortcut, another language
+  and another typing mode drop it. Every other key types the accent and then acts.
+- The letter is the character that the key types. A key that sends a keycode (a remap, or a
+  plain key) is looked up by its legend.
+- An accent without a character of its own is typed as a no-break space with the combining
+  mark.
+- **The table** is the font-pack bundle `compose` (id 10): 781 pairs of accent and letter for
+  29 accents, from the Unicode character database (`features/compose/compose_table.py`,
+  loader `base/compose_table.c`). PolyKybdHost flashes it like a font bundle. Without it the
+  keyboard types the accent and then the letter.
+- In typing mode 1, and in mode 0, a dead key sends the physical key.
 
 ## The host's upload
 

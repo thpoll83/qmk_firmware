@@ -295,6 +295,10 @@ const uint32_t* translate_keycode(poly_lang_t used_lang, uint16_t keycode, bool 
 // The combining mark a glyph of the PUA mark fonts stands for (DEVA_DC_093E -> U+093E), or 0.
 uint32_t lang_mark_text(uint32_t glyph);
 
+// The Shift (or AltGr) legend of a key is a dead key (lang/dead_levels.yaml). `key` is the
+// row: KC_A..KC_SLASH from 0, then KC_NONUS_BACKSLASH. False for a user language.
+bool lang_dead_level(poly_lang_t lang, uint8_t key, bool altgr);
+
 enum settings_keys {
     /*[[[cog
     #skip all letters

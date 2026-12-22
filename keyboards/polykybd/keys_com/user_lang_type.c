@@ -8,6 +8,7 @@
 #include "user_lang.h"
 #include "base/user_lang_output.h"
 #include "base/legend_typing.h"
+#include "base/compose_table.h"
 #include "lang/lang_lut.h"
 #include "base/ime_held_slots.h"
 #include "base/update.h"            // request_disp_refresh(), update_performed()
@@ -30,8 +31,14 @@ static ime_slots_t s_held;
 // Keys whose press was typed here: their release is not for QMK, which would let go of
 // the physical keycode while a remapped key still holds it.
 static matrix_row_t s_typed[MATRIX_ROWS];
+// The same for the last press of a combo or an encoder: its position is outside the matrix.
+static keypos_t s_typed_outside;
+static bool     s_outside_typed;
 
-// A combo or an encoder has a position outside the matrix.
+// The dead keys that wait for a letter, and the language they were pressed in.
+static compose_t   s_dead;
+static poly_lang_t s_dead_lang;
+
 static bool in_matrix(uint8_t row, uint8_t col) {
     return row < MATRIX_ROWS && col < MATRIX_COLS;
 }
@@ -67,7 +74,10 @@ static void send_waiting_altgr(void) {
 
 bool user_lang_set_typing(uint8_t typing) {
     if (typing > UOUT_TYPE_LEGENDS) return false;
-    if (typing < UOUT_TYPE_ALL) send_waiting_altgr();   // only the modes with Unicode keep it back
+    if (typing < UOUT_TYPE_ALL) {   // only the modes with Unicode keep these back
+        send_waiting_altgr();
+        s_dead.n = 0;
+    }
     s_typing = typing;
     return true;
 }
@@ -84,12 +94,17 @@ void user_lang_type_early(uint16_t keycode, const keyrecord_t* record) {
     }
 }
 
-// The legend row of a keycode, or ULANG_KEYS. A tap-hold key counts as its tap key.
-static uint8_t key_row(uint16_t keycode, const keyrecord_t* record) {
+// A tap-hold key that was tapped counts as its tap key.
+static uint16_t tapped_keycode(uint16_t keycode, const keyrecord_t* record) {
     if (record->tap.count > 0) {
-        if (IS_QK_MOD_TAP(keycode)) keycode = QK_MOD_TAP_GET_TAP_KEYCODE(keycode);
-        if (IS_QK_LAYER_TAP(keycode)) keycode = QK_LAYER_TAP_GET_TAP_KEYCODE(keycode);
+        if (IS_QK_MOD_TAP(keycode)) return QK_MOD_TAP_GET_TAP_KEYCODE(keycode);
+        if (IS_QK_LAYER_TAP(keycode)) return QK_LAYER_TAP_GET_TAP_KEYCODE(keycode);
     }
+    return keycode;
+}
+
+// The legend row of a keycode, or ULANG_KEYS.
+static uint8_t key_row(uint16_t keycode) {
     if (keycode >= KC_A && keycode <= KC_SLASH) return (uint8_t)(keycode - KC_A);
     return keycode == KC_NONUS_BACKSLASH ? ULANG_KEYS - 1u : ULANG_KEYS;
 }
@@ -109,7 +124,7 @@ static bool needs_input_method(poly_lang_t lang) {
     }
 }
 
-static void type_text(const uout_action_t* a) {
+static void type_text(const uint32_t* text, uint8_t n) {
     const uint8_t held = get_mods();
     // The computer sees the modifiers released before the Unicode sequence starts:
     // clear_mods() alone sends nothing.
@@ -117,7 +132,7 @@ static void type_text(const uout_action_t* a) {
     clear_weak_mods();
     clear_oneshot_mods();
     send_keyboard_report();
-    for (uint8_t i = 0; i < a->n; i++) register_unicode(a->text[i]);
+    for (uint8_t i = 0; i < n; i++) register_unicode(text[i]);
     // The modifiers are down again for the mouse and the next key. With WinCompose a right
     // Alt that was sent before (a tap-hold key) goes out with the next key only: it would
     // start a sequence.
@@ -147,10 +162,50 @@ static void type_remap(const uout_action_t* a, uint8_t mods, keypos_t pos) {
     send_keyboard_report();
 }
 
+static void type_waiting_accents(void) {
+    uint32_t      text[COMPOSE_MAX_OUT];
+    const uint8_t n = compose_flush(&s_dead, text);
+    if (n) type_text(text, n);
+}
+
+// A key without a legend while dead keys wait. True: the key does nothing else.
+static bool end_dead(uint16_t keycode, bool command) {
+    if (command) {                                  // a shortcut may act on the selection: type nothing
+        s_dead.n = 0;
+        return false;
+    }
+    if (keycode == KC_BACKSPACE || keycode == KC_ESCAPE) {
+        s_dead.n = 0;
+        return true;
+    }
+    if (keycode == KC_SPACE) {
+        type_waiting_accents();
+        return true;
+    }
+    if ((keycode >= KC_A && keycode <= KC_EXSEL) || IS_QK_MODS(keycode)) type_waiting_accents();
+    return false;                                   // a layer key, a mouse key: they still wait
+}
+
+static bool typed_here(const keyrecord_t* record) {
+    if (in_matrix(record->event.key.row, record->event.key.col)) {
+        s_typed[record->event.key.row] |= (matrix_row_t)1 << record->event.key.col;
+    } else {
+        s_typed_outside = record->event.key;
+        s_outside_typed = true;
+    }
+    update_performed();
+    return true;
+}
+
 bool user_lang_type_record(uint16_t keycode, keyrecord_t* record) {
     if (!record->event.pressed) {
         const uint8_t row = record->event.key.row, col = record->event.key.col;
-        if (!in_matrix(row, col) || !(s_typed[row] & ((matrix_row_t)1 << col))) return false;
+        if (!in_matrix(row, col)) {
+            const bool mine = s_outside_typed && s_typed_outside.row == row && s_typed_outside.col == col;
+            if (mine) s_outside_typed = false;
+            return mine;
+        }
+        if (!(s_typed[row] & ((matrix_row_t)1 << col))) return false;
         s_typed[row] &= (matrix_row_t) ~((matrix_row_t)1 << col);
         ime_slots_release(&s_held, row, col, &s_held_io);
         return true;
@@ -167,7 +222,14 @@ bool user_lang_type_record(uint16_t keycode, keyrecord_t* record) {
         return true;
     }
     if (IS_MODIFIER_KEYCODE(keycode)) return false;
-    const uint8_t row = key_row(keycode, record);
+    if (!active || s_dead_lang != lang) s_dead.n = 0;
+    s_dead_lang           = lang;
+    const uint16_t tapped = tapped_keycode(keycode, record);
+    const uint8_t  row    = key_row(tapped);
+    if (s_dead.n && (row == ULANG_KEYS || (tapped >= KC_ENTER && tapped <= KC_SPACE))) {
+        const uint8_t mods = get_mods() | get_oneshot_mods();
+        if (end_dead(tapped, (mods & (MOD_MASK_CTRL | MOD_MASK_GUI | MOD_BIT_LALT)) != 0)) return typed_here(record);
+    }
     if (active && row < ULANG_KEYS) {
 #ifdef CAPS_WORD_ENABLE
         // QMK asks Caps Word after this handler. It sets or clears its weak Shift here, so
@@ -182,13 +244,32 @@ bool user_lang_type_record(uint16_t keycode, keyrecord_t* record) {
             .command   = (mods & (MOD_MASK_CTRL | MOD_MASK_GUI | MOD_BIT_LALT)) != 0,
             .caps_lock = host_keyboard_led_state().caps_lock,
         };
-        uout_action_t a;
+        const uint8_t   kc     = row == ULANG_KEYS - 1u ? KC_NONUS_BACKSLASH : (uint8_t)(KC_A + row);
+        const uint32_t* legend = m.altgr ? translate_keycode_only_altgr(lang, kc) : translate_keycode(lang, kc, m.shift, m.caps_lock);
+        uout_action_t   a;
         if (outputs) {
             a = uout_resolve(section, legends, row, m, s_typing);
         } else {
-            const uint8_t   kc     = row == ULANG_KEYS - 1u ? KC_NONUS_BACKSLASH : (uint8_t)(KC_A + row);
-            const uint32_t* legend = m.altgr ? translate_keycode_only_altgr(lang, kc) : translate_keycode(lang, kc, m.shift, m.caps_lock);
-            a = ltype_resolve(legend, translate_keycode(lang, kc, false, false), kc, m, s_typing, lang_mark_text);
+            const bool dead = (m.altgr || m.shift) && lang_dead_level(lang, row, m.altgr);
+            a = ltype_resolve(legend, translate_keycode(lang, kc, false, false), kc, m, s_typing, dead, lang_mark_text);
+        }
+        if (s_dead.n && a.what != UOUT_DO_DEAD) {
+            // The letter is what the key types as Unicode, else what the keycap shows: the
+            // computer's layout chooses the character of a remapped or plain key.
+            uint32_t letter = a.text[0], shown[UOUT_MAX_TEXT] = {0};
+            uint8_t  n      = a.what == UOUT_DO_TEXT ? a.n : 0u;
+            if (a.what != UOUT_DO_TEXT) {
+                n      = ltype_text(legend, m.altgr, m.shift, lang_mark_text, shown);
+                letter = shown[0];
+            }
+            const uint32_t cp = n == 1u && !m.command ? compose_letter(&s_dead, letter, compose_pair) : 0u;
+            if (cp) {
+                a.what    = UOUT_DO_TEXT;
+                a.n       = 1;
+                a.text[0] = cp;
+            } else {
+                end_dead(kc, m.command);
+            }
         }
         if (a.what != UOUT_DO_KEY) {
 #ifdef AUTO_SHIFT_ENABLE
@@ -197,15 +278,16 @@ bool user_lang_type_record(uint16_t keycode, keyrecord_t* record) {
             process_auto_shift(KC_NO, record);
 #endif
             if (a.what == UOUT_DO_TEXT) {
-                type_text(&a);
+                type_text(a.text, a.n);
+            } else if (a.what == UOUT_DO_DEAD) {
+                uint32_t      text[COMPOSE_MAX_OUT];
+                const uint8_t n = compose_dead(&s_dead, a.text[0], text);
+                if (n) type_text(text, n);
+                clear_oneshot_mods();
             } else {
                 type_remap(&a, mods, record->event.key);
             }
-            if (in_matrix(record->event.key.row, record->event.key.col)) {
-                s_typed[record->event.key.row] |= (matrix_row_t)1 << record->event.key.col;
-            }
-            update_performed();
-            return true;
+            return typed_here(record);
         }
     }
     send_waiting_altgr();

@@ -63,6 +63,7 @@ std::string does(const std::vector<uint8_t>& section, const Slot& slot, int key,
                  uint8_t typing = UOUT_TYPE_ALL) {
     const uout_action_t a = uout_resolve(section.data(), slot.cells.data(), key, mods(m), typing);
     if (a.what == UOUT_DO_KEY) return "key";
+    if (a.what == UOUT_DO_DEAD) return "dead " + std::to_string(a.text[0]);
     if (a.what == UOUT_DO_REMAP) return "remap " + std::to_string(a.keycode) + " " + std::to_string(a.mods);
     std::string out;
     for (int i = 0; i < a.n; i++) out += (i ? " " : "") + std::to_string(a.text[i]);
@@ -144,13 +145,25 @@ TEST(UserLangOutput, RemapGivesTheKeyAndItsModifiers) {
     EXPECT_EQ(does(kHost, kSlot, KEY_ISO, "G"), "remap 36 64");
 }
 
-TEST(UserLangOutput, ShiftAltGrAndDeadKeysAndOtherKeysAreThePhysicalKey) {
+TEST(UserLangOutput, ShiftAltGrAndOtherKeysAreThePhysicalKey) {
     EXPECT_EQ(does(kHost, kSlot, KEY_E, "GS"), "key");
     EXPECT_EQ(does(kHost, kSlot, KEY_ISO, "GS"), "key");
-    EXPECT_EQ(does(kHost, kSlot, KEY_QUOTE, ""), "key");
-    EXPECT_EQ(does(kHost, kSlot, KEY_QUOTE, "S"), "key");
     EXPECT_EQ(does(kHost, kSlot, 1, ""), "key");
     EXPECT_EQ(does(kHost, kSlot, 54, ""), "key");
+}
+
+TEST(UserLangOutput, ADeadKeyArmsItsMark) {
+    Slot slot = kSlot;
+    slot.legend(KEY_QUOTE, 0, U"\U0010004E");
+    EXPECT_EQ(does(kHost, slot, KEY_QUOTE, ""), "dead 769");
+    EXPECT_EQ(does(kHost, slot, KEY_QUOTE, "S"), "dead 777");       // the override
+    EXPECT_EQ(does(kHost, slot, KEY_QUOTE, "", UOUT_TYPE_LEGENDS_US), "dead 769");
+    EXPECT_EQ(does(kHost, slot, KEY_QUOTE, "", UOUT_TYPE_REMAP), "key");
+    EXPECT_EQ(does(kHost, slot, KEY_QUOTE, "C"), "key");
+    slot.legend(KEY_QUOTE, 0, U"^");
+    EXPECT_EQ(does(kHost, slot, KEY_QUOTE, ""), "dead 770");
+    slot.legend(KEY_QUOTE, 0, U"q");                                // no accent, no mark
+    EXPECT_EQ(does(kHost, slot, KEY_QUOTE, ""), "key");
 }
 
 TEST(UserLangOutput, ShortcutsFollowARemapAndNotUnicode) {

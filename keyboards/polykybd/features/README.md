@@ -15,6 +15,8 @@ This folder has no code files of its own.
   showroom demo mode, the focus ring and the other keycap animations.
 - [`modes/`](modes/): AI mode (cmd 45 / 46), the MIDI key legends and the Mines
   game.
+- [`compose/`](compose/): builds the `compose` font-pack bundle, the accent + letter pairs
+  for dead keys the keyboard types itself.
 - [`emoji/`](emoji/): the emoji layer, its search mode and the tools that build
   the emoji search dictionary.
 - [`hints/`](hints/): the OS shortcut-hint table that is shown while a modifier is

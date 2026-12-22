@@ -97,10 +97,13 @@ Suites (run with `make test:<suite>` from the repo root):
 - `polykybd_emoji_dict`: the emoji dictionary loader and search (`emoji_dict.c`)
   against the reference search of `features/emoji/emoji_dict.py`, plus refusals of bad
   bundles.
+- `polykybd_compose`: the dead-key table loader (`compose_table.c`) against every pair of
+  `features/compose/compose_table.py`, refusals of bad tables, and the waiting dead keys
+  (`compose.h`).
 - `polykybd_host_unicode_mode`: the cmd 20 mode values and the MacCompose flag
   (`host_unicode_mode.h`).
 - `polykybd_fuzz_replay`: the fuzz entry points of `dev/fuzz/poly_fuzz.c` (ROI overlay,
-  PRC records, font pack, icon library, emoji dictionary, host tutorial, macro buffer,
+  PRC records, font pack, icon library, emoji dictionary, dead-key table, host tutorial, macro buffer,
   key attention guide, AI mode, combo records, overlay-mapping codec, update stager) on the fuzz
   corpus, 2000 mutated and 2000 random inputs per target from a fixed seed, and the
   font-pack sort regression. No sanitizers here: run the fuzzers for memory errors

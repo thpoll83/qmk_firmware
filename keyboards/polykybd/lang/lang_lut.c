@@ -19537,6 +19537,64 @@ uint32_t lang_mark_text(uint32_t glyph) {
     return 0;
 }
 
+// The Shift and AltGr legends that are dead keys: (language * keys + key) * 2 + AltGr, sorted.
+static const uint16_t dead_levels[] = {
+/*[[[cog
+    import yaml as _yaml
+    with open(os.path.join(os.path.abspath(os.path.dirname(cog.inFile)), "dead_levels.yaml"), encoding="utf-8") as _f:
+        _dead = _yaml.safe_load(_f)
+    # The keys in the order of lang_plane: KC_A..KC_SLASH, then KC_NONUS_BACKSLASH.
+    _rows, _n = {}, 0
+    while not str(sheet.cell(row=2 + _n, column=1).value or "").startswith("{"):
+        _rows[str(sheet.cell(row=2 + _n, column=1).value).strip()] = _n
+        _n += 1
+    assert (_n, _rows["KC_A"], _rows["KC_1"], _rows["KC_SLASH"], _rows["KC_NONUS_BACKSLASH"]) == (54, 0, 26, 52, 53)
+    _langs = {str(v): k for k, v in lang_dict.items()}
+    _cells = sorted((_langs[t] * _n + _rows[k]) * 2 + (lv == "altgr") for t, rows in _dead.items() for k, lvs in rows.items() for lv in lvs)
+    assert _cells and _cells[-1] <= 0xFFFF and len(set(_cells)) == len(_cells)
+    for i in range(0, len(_cells), 12):
+        cog.outl("    " + ", ".join(str(c) for c in _cells[i:i + 12]) + ",")
+]]]*/
+192, 302, 410, 420, 519, 520, 522, 735, 1174, 1889, 1891, 1893,
+1895, 1897, 1899, 1901, 1903, 1905, 1907, 1919, 2136, 2137, 2138, 2148,
+2352, 2356, 2357, 2460, 2464, 2465, 2568, 2569, 2572, 2573, 2676, 2680,
+2681, 2755, 2759, 2761, 2763, 2767, 2769, 2771, 2783, 2785, 2892, 2906,
+2971, 2975, 2979, 2983, 2985, 2987, 2999, 3001, 3108, 3122, 3432, 3518,
+3542, 3552, 4622, 4627, 4629, 4633, 4727, 4728, 4729, 4838, 4843, 4845,
+4849, 4946, 4948, 4956, 6036, 6038, 7115, 7117, 7123, 7223, 7225, 7231,
+8510, 8515, 8517, 8521, 8726, 8834, 8839, 8841, 8845, 8942, 8947, 8949,
+8953, 9050, 9055, 9057, 9061, 9158, 9163, 9165, 9169, 9266, 9271, 9273,
+9277, 9374, 9379, 9381, 9385, 9482, 9487, 9489, 9493, 9590, 9595, 9597,
+9601, 9698, 9703, 9705, 9709, 9806, 9811, 9813, 9817, 9914, 9919, 9921,
+9925, 10022, 10027, 10029, 10033, 10130, 10135, 10137, 10141, 10238, 10243, 10245,
+10249, 10346, 10351, 10353, 10357, 10452, 10562, 10567, 10569, 10573, 10670, 10680,
+10853, 10855, 10857, 10859, 10861, 10863, 10865, 10867, 10869, 10871, 10883, 10885,
+10991, 10992, 10993, 11069, 11071, 11073, 11075, 11077, 11079, 11081, 11083, 11085,
+11087, 11099, 11101, 11208, 11213, 12938, 13133, 13262, 13803, 13804, 13806, 13911,
+13912, 13914, 15314, 15530, 15540, 15638, 15648, 15743, 15744, 15745, 16081, 16175,
+16176, 16177, 16394, 16399, 16401, 16405, 16502, 16507, 16509, 16513, 16610, 16615,
+16617, 16621, 16826, 16831, 16833, 16837, 17443, 17445, 17447, 17449, 17451, 17455,
+17457, 17459, 17471, 17473, 17582, 17657, 17659, 17661, 17663, 17665, 17667, 17669,
+17671, 17673, 17675, 17687, 17796, 17797, 17800, 17801, 18857, 21576, 21580, 21581,
+21792, 21795, 21797, 21900, 21903, 21905, 22550, 22658, 22874, 24137, 24139, 24141,
+24143, 24145, 24147, 24149, 24151, 24153, 24155, 24167, 24169, 24278, 24384, 24710,
+24720, 25035, 25356, 25357, 25358, 25368, 25466, 25682, 25687, 25689, 25693, 25975,
+25977, 25979, 25983, 25985, 25987, 25989, 25991, 26003, 26005,
+//[[[end]]]
+};
+
+bool lang_dead_level(poly_lang_t lang, uint8_t key, bool altgr) {
+    if (lang >= NUM_LANG || key >= ALPHA + NUM + ADDITIONAL) return false;
+    const uint32_t cell = ((uint32_t)lang * (ALPHA + NUM + ADDITIONAL) + key) * 2u + (altgr ? 1u : 0u);
+    uint16_t lo = 0, hi = sizeof(dead_levels) / sizeof(dead_levels[0]);
+    while (lo < hi) {
+        const uint16_t mid = (uint16_t)((lo + hi) / 2u);
+        if (dead_levels[mid] == cell) return true;
+        if (dead_levels[mid] < cell) lo = (uint16_t)(mid + 1u); else hi = mid;
+    }
+    return false;
+}
+
 uint32_t decode_lang(poly_lang_t index) {
     return lang_uint32[index];
 }

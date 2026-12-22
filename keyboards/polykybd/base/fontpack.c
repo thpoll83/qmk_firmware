@@ -14,6 +14,7 @@
 #include "fontpack.h"
 #include "icon_lib.h"
 #include "emoji_dict.h"
+#include "compose_table.h"
 #include "polymod_crc32.h"
 #include <stddef.h>
 #include <string.h>
@@ -392,6 +393,15 @@ bool fontpack_load(void) {
         // The emoji search dictionary: data, no fonts (base/emoji_dict.h).
         if (s_slots[i].id == FONTPACK_EMOJIDICT_BUNDLE_ID) {
             bool ok           = emjdict_load_at(base, s_slots[i].size, &ver);
+            s_slot_present[i] = ok;
+            s_slot_ver[i]     = ver;
+            continue;
+        }
+#    endif
+#    ifdef FONTPACK_COMPOSE_BUNDLE_ID
+        // The dead-key composition table: data, no fonts (base/compose_table.h).
+        if (s_slots[i].id == FONTPACK_COMPOSE_BUNDLE_ID) {
+            bool ok           = compose_load_at(base, s_slots[i].size, &ver);
             s_slot_present[i] = ok;
             s_slot_ver[i]     = ver;
             continue;

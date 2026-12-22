@@ -576,7 +576,7 @@ def compute_bundle_layout(cfg: dict) -> dict:
       reserve_kb  the space this entry advances the running offset by, when it is
                   larger than its slot_kb (emoji: a 384 KB slot in 512 KB).
       offset_kb   an explicit slot start; the entry does not advance the running
-                  offset (emojidict inside emoji's reserve).
+                  offset (emojidict inside emoji's reserve, compose inside fantasy's).
     Every slot is checked against every other one and the directory for overlap."""
     b = cfg["bundles"]
     region = int(b["region_kb"]) * 1024
@@ -648,10 +648,11 @@ def build_bundles(order: list[str], resident: set[str], parsed: dict[str, Parsed
 
     # A `kind: icons` entry reserves a slot for the host-built PlyI icon bundle
     # (docs/design/overlay-icon-library.md), and `kind: emojidict` one for the emoji
-    # search dictionary (features/emoji/emoji_dict.py): neither has fonts or a .plyf here.
+    # search dictionary (features/emoji/emoji_dict.py), `kind: compose` one for the
+    # dead-key table (features/compose/compose_table.py): none has fonts or a .plyf here.
     font_idx = [i for i, e in enumerate(lst) if e.get("kind", "fonts") == "fonts"]
     for i, e in enumerate(lst):
-        if e.get("kind", "fonts") not in ("fonts", "icons", "emojidict"):
+        if e.get("kind", "fonts") not in ("fonts", "icons", "emojidict", "compose"):
             raise ValueError(f"bundle {e['id']!r}: unknown kind {e['kind']!r}")
     members: list[list[tuple[int, ParsedFont]]] = [[] for _ in lst]
     extra_n = 0
@@ -735,12 +736,15 @@ def bundle_layout_header(bundles: list[dict], layout: dict) -> str:
     # table the firmware flashes into and reports versions for.
     icons = [s for s in layout["slots"] if s["kind"] == "icons"]
     dicts = [s for s in layout["slots"] if s["kind"] == "emojidict"]
-    if len(icons) > 1 or len(dicts) > 1:
-        raise ValueError("more than one icon or emojidict bundle slot")
+    compose = [s for s in layout["slots"] if s["kind"] == "compose"]
+    if len(icons) > 1 or len(dicts) > 1 or len(compose) > 1:
+        raise ValueError("more than one icon, emojidict or compose bundle slot")
     if icons:
         lines += ["// The PlyI overlay icon library (HID cmd 42): validated by its own loader,", "// never by the font loader.", f"#define FONTPACK_ICONS_BUNDLE_ID {icons[0]['index']}u", ""]
     if dicts:
         lines += ["// The emoji search dictionary (features/emoji/emoji_dict.py): validated by its own", "// loader, never by the font loader.", f"#define FONTPACK_EMOJIDICT_BUNDLE_ID {dicts[0]['index']}u", ""]
+    if compose:
+        lines += ["// The dead-key composition table (features/compose/compose_table.py): validated by", "// its own loader, never by the font loader.", f"#define FONTPACK_COMPOSE_BUNDLE_ID {compose[0]['index']}u", ""]
     lines += ["// X(id, index, slot_offset, slot_size)", "#define FONTPACK_BUNDLE_LIST \\"]
     for s in layout["slots"]:
         lines.append(f"    X({s['id']}, {s['index']}, 0x{s['offset']:X}UL, "

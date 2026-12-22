@@ -138,7 +138,7 @@ index:
 # pack_extra symbol for the standalone flags); generate_fonts.py fails the build
 # if a bundle overflows its slot. Slot sizes are KB, multiples of 4 (sector).
 bundles:
-  layout_version: 6
+  layout_version: 7
   region_kb: 2048          # 2 MB fontpack window (FW_RESOURCE_OFFSET .. +2 MB)
   dir_sectors: 1           # 4 KB directory sector at the region base
   # NB: the `latin` category is resident: true (compiled into the firmware, the
@@ -177,7 +177,9 @@ bundles:
     # slot_OFFSET is unchanged — offsets are assigned in list order and fantasy
     # is still 7th — so a deployed fantasy.plyf stays valid, keeps its
     # content_version and is NOT reshipped.
-    - {id: fantasy,  slot_kb: 128,  categories: [tengwar, gscript]}
+    # Layout v7: the slot is 120 KB (the bundle is 34 KB) but still advances 128 KB, so
+    # nothing moves; compose (id 10) uses the 8 KB after it.
+    - {id: fantasy,  slot_kb: 120,  reserve_kb: 128, categories: [tengwar, gscript]}
     # Bigger keycap legend faces (glyph size, HID cmd 34). Two extra sizes of the
     # WHOLE latin repertoire, relocated into supplementary private-use blocks so
     # they can sit in the same front-to-back table as the resident 27 px
@@ -195,6 +197,10 @@ bundles:
     # Emoji search dictionary (docs/features/emoji-search.md): a data-only PlyF the host
     # builds with features/emoji/emoji_dict.py. Placed inside emoji's 512 KB reserve.
     - {id: emojidict, slot_kb: 128, offset_kb: 1060, kind: emojidict}
+    # Which character an accent forms with a letter, for dead keys the keyboard types
+    # itself (features/compose/compose_table.py): a data-only PlyF of 3 KB. Placed inside
+    # fantasy's 128 KB reserve.
+    - {id: compose,  slot_kb: 8, offset_kb: 1308, kind: compose}
 
 # Each category -> one generated header, with defaults inherited by its fonts.
 categories:

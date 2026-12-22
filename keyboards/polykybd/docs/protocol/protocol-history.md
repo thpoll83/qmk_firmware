@@ -846,8 +846,8 @@ reading before you change either one.
   top of staging, so `FW_UP_MAX_SIZE` is 0x1E3000 (was 0x1F0000). The language recents
   hold 16-bit numbers: the high bytes are in EEPROM bytes 185..196, valid when byte 184
   is `0xEB` (`tail6_fmt`) and byte 183 is the CRC-8 of the low and high bytes
-  (`mru_lang_check`), written before both arrays; with the marker and a wrong CRC (an
-  interrupted save) the language recents start empty. The split recents message is 12 bytes longer.
+  (`mru_lang_check`). A save writes `0xEC` (in progress) with the CRC, both arrays, then
+  `0xEB`; with `0xEC`, or `0xEB` and a wrong CRC, the language recents start empty. The split recents message is 12 bytes longer.
   `poly_sync_t` has `user_lang_mask` after `lang` (the user languages the language
   layer lists), the old `lang_reserved` byte is `user_lang_page`, and `ai_pad` shrinks
   to 1 byte. split72's language layer has user

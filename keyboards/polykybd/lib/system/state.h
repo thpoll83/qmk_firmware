@@ -340,11 +340,11 @@ typedef struct _poly_eeconf_t {
     // The language recents as 16-bit numbers (v51): mru_lang[] holds the low bytes of
     // lang+1, mru_lang_hi[] the high bytes (keys_com/mru.c). Valid when tail6_fmt is
     // TAIL6_FMT_OK; otherwise mru_lang[] is the byte form of a board before v51.
-    // CRC-8 of mru_lang[] and mru_lang_hi[] (mru_lang_check()), written with tail6_fmt
-    // BEFORE both arrays (save_user_mru_if_dirty()): a save that stops anywhere after
-    // that, or firmware before v51 rewriting mru_lang[], leaves a CRC that does not match.
-    // The EEPROM driver splits a block into entries of up to 5 bytes, so no block of
-    // 12 bytes is written at once.
+    // CRC-8 of mru_lang[] and mru_lang_hi[] (mru_lang_check()). save_user_mru_if_dirty()
+    // writes the CRC with tail6_fmt = TAIL6_FMT_WRITING, then both arrays, then
+    // tail6_fmt = TAIL6_FMT_OK alone: the EEPROM driver splits a block into entries of up
+    // to 5 bytes, so only that last 1-byte write marks a finished save. The CRC catches
+    // firmware before v51 rewriting mru_lang[] after a finished v51 save.
     uint8_t  mru_lang_check;
     uint8_t  tail6_fmt;
     uint8_t  mru_lang_hi[MRU_CAP];
@@ -359,6 +359,7 @@ typedef struct _poly_eeconf_t {
 #define TAIL4_FMT_LANG16    0xE7
 #define TAIL5_FMT_OK        0xE9   // poly_eeconf_t.tail5_fmt: regional_mask is real
 #define TAIL6_FMT_OK        0xEB   // poly_eeconf_t.tail6_fmt: mru_lang_hi is real
+#define TAIL6_FMT_WRITING   0xEC   // ...a save of both arrays started and did not finish
 // poly_eeconf_t.keymap_mig, ordered: every migration <= the marker has run; below the
 // first value means none. A new migration takes the next value.
 // KEYMAP_MIG_AI_KEY: the stored layouts have the AI key where the split72 defaults
@@ -393,15 +394,15 @@ static inline uint8_t mru_lang_check(const uint8_t lo[MRU_CAP], const uint8_t hi
 // The language recents to load (mru_load()): *lo and *hi.
 // - No v51 marker: mru_lang[] is the byte form of a board before v51; *hi is NULL.
 // - Marker and check byte match: the 16-bit list.
-// - Marker but the check byte differs: a save that stopped between its two blocks, or
-//   firmware before v51 rewrote mru_lang[] after an upgrade. Neither half can be trusted
-//   with the other, so the language recents start empty (all zero = empty).
+// - TAIL6_FMT_WRITING (a save that did not finish), or the marker with a CRC that
+//   differs (firmware before v51 rewrote mru_lang[] after an upgrade): neither array can
+//   be trusted with the other, so the language recents start empty (all zero = empty).
 static inline void eeconf_mru_lang(const poly_eeconf_t* ee, const uint8_t** lo, const uint8_t** hi) {
     static const uint8_t k_empty[MRU_CAP] = {0};
-    if (ee->tail6_fmt != TAIL6_FMT_OK) {
+    if (ee->tail6_fmt != TAIL6_FMT_OK && ee->tail6_fmt != TAIL6_FMT_WRITING) {
         *lo = ee->mru_lang;
         *hi = NULL;
-    } else if (ee->mru_lang_check == mru_lang_check(ee->mru_lang, ee->mru_lang_hi)) {
+    } else if (ee->tail6_fmt == TAIL6_FMT_OK && ee->mru_lang_check == mru_lang_check(ee->mru_lang, ee->mru_lang_hi)) {
         *lo = ee->mru_lang;
         *hi = ee->mru_lang_hi;
     } else {

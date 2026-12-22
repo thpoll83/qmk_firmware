@@ -155,13 +155,15 @@ void save_user_mru_if_dirty(void) {
     uint8_t lang_lo[MRU_CAP];
     uint8_t lang_hi[MRU_CAP];
     mru_lang_pack(lang_lo, lang_hi);
-    // The CRC of the new list and the v51 marker first, then both arrays: a save that
-    // stops after the first write leaves a CRC that matches neither the old nor a mixed
-    // list, and the recents start empty (eeconf_mru_lang()).
-    const uint8_t head[2] = {mru_lang_check(lang_lo, lang_hi), TAIL6_FMT_OK};
+    // The CRC with the in-progress marker, both arrays, then the finished marker alone:
+    // a save that stops before that last byte leaves TAIL6_FMT_WRITING and the recents
+    // start empty (eeconf_mru_lang()).
+    const uint8_t head[2] = {mru_lang_check(lang_lo, lang_hi), TAIL6_FMT_WRITING};
+    const uint8_t done    = TAIL6_FMT_OK;
     eeconfig_update_user_datablock(head, offsetof(poly_eeconf_t, mru_lang_check), sizeof(head));
     eeconfig_update_user_datablock(lang_lo, offsetof(poly_eeconf_t, mru_lang), MRU_CAP);
     eeconfig_update_user_datablock(lang_hi, offsetof(poly_eeconf_t, mru_lang_hi), MRU_CAP);
+    eeconfig_update_user_datablock(&done, offsetof(poly_eeconf_t, tail6_fmt), 1);
     mru_clear_dirty();
 }
 

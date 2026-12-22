@@ -74,7 +74,8 @@ layout the host selects (`polyhost/input/xkb_variants.py`).
 | ml-IN | Linux | xkb `in(mal)`: no chillu letters on Shift+V X . 6 8, ASCII Shift legends on 1 2 6 8 /, nothing on AltGr+Q |
 | or-IN | Linux | xkb `in(ori)`: ଵ on B, nothing on Z, ଯ @ on /, visarga ଃ on the base of -, no AltGr legends |
 | si-LK | Linux | xkb has no Wijesekara layout; the host selects `lk(sin_phonetic)`, phonetic: 44 keys get their own Linux legends (letters on their Latin sound keys, US digits and punctuation). The generator writes the block |
-| yi-IL | Linux | xkb `il` adds the Yiddish digraphs װ on AltGr+Y and ױ on AltGr+G. Windows Hebrew has only ײ on AltGr+H |
+| he-IL | macOS | Apple Hebrew: Shift types a pointed letter on a few keys and no Latin capital; Option has the points on the digit row |
+| ck-US | Windows | Cherokee Nation (`kbdcher.dll`) types a whole word on 1 2 3 (ᏣᎳᎩ, ᎣᏏᏲ, ᏩᏙ); AltGr types the digit |
 | km-KH lo-LA my-MM bo-CN dz-BT dv-MV | Linux | xkb `kh` `la` `mm` `cn(tib)` `bt` `mv` differ from the Windows layouts on 41, 21, 6, 48, 2 and 7 keys; the generator writes those keys with all four legends |
 | bo-CN | Linux | M is the subjoin key (no character); its legend is the halanta on the dotted circle, ྅ on AltGr |
 | gd-GB | Linux | xkb `gb(gla)`: à è ì ò ù on AltGr (Windows: á é í ó ú), nothing on AltGr+Y, the UK grave key |
@@ -188,6 +189,10 @@ Before you change a legend because an OS types something else:
   the reason is an assumption. `check_legends_os.py --review` lists them, unconfirmed ones
   first, then the longest unreviewed. When an exception still makes sense, write the date
   in `reviewed`; when it does not, correct the cells and delete the group.
+- The he-IL and yi-IL columns follow Microsoft Hebrew (Standard) (`kbdhebl3.dll`), which is
+  also xkb `il`. Shift types the Latin capital, and the keycap shows it only while Shift is
+  held (`\x19`, `HINT_HELD`). AltGr+6 types the accent U+05AB; the fonts do not have it, so
+  the hint is empty.
 - ck-US shows the Latin letters on AltGr as orientation on every OS, also on Linux, where
   xkb `us(chr)` does not type them (maintainer, 2026-12-22).
 - ⚠️ ar-MA, ar-DZ and ar-TN were changed twice in two days, 21 cells back to their old

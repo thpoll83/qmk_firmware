@@ -10,6 +10,10 @@ dead-key-accent:
   why: A dead key shows its accent (docs/lang/dead-keys.md). CLDR has the character it types with Space.
   confirmed: '2026-12-22'
   cells:
+    el-GR:
+      windows:
+        KC_SEMICOLON:
+          base: [΄, ́]
     gp-GR:
       linux:
         KC_LBRC:
@@ -40,17 +44,6 @@ dead-key-accent:
         KC_SLASH:
           base: [/, ῎]
           shift: ['?', ῞]
-cherokee-words:
-  why: 'OPEN: the key types a whole Cherokee word, and the keycap shows the digit.'
-  cells:
-    ck-US:
-      windows:
-        KC_1:
-          base: [ᏣᎳᎩ, '1']
-        KC_2:
-          base: [ᎣᏏᏲ, '2']
-        KC_3:
-          base: [ᏩᏙ, '3']
 kana-hint:
   why: The hint shows the kana of the key for kana input in the IME; AltGr does not type it.
   confirmed: '2026-12-22'
@@ -429,158 +422,6 @@ kana-hint:
           altgr: [null, ん]
         KC_Z:
           altgr: [null, つ]
-hebrew-capitals:
-  why: 'OPEN: with Shift, Linux and Windows type the Latin capital, and the keycap keeps the Hebrew letter.'
-  cells:
-    he-IL:
-      linux:
-        KC_A:
-          shift: [A, null]
-        KC_B:
-          shift: [B, null]
-        KC_C:
-          shift: [C, null]
-        KC_D:
-          shift: [D, null]
-        KC_E:
-          shift: [E, null]
-        KC_F:
-          shift: [F, null]
-        KC_H:
-          shift: [H, null]
-        KC_I:
-          shift: [I, null]
-        KC_J:
-          shift: [J, null]
-        KC_K:
-          shift: [K, null]
-        KC_L:
-          shift: [L, null]
-        KC_M:
-          shift: [M, null]
-        KC_N:
-          shift: [N, null]
-        KC_P:
-          shift: [P, null]
-        KC_Q:
-          shift: [Q, null]
-        KC_R:
-          shift: [R, null]
-        KC_S:
-          shift: [S, null]
-        KC_T:
-          shift: [T, null]
-        KC_U:
-          shift: [U, null]
-        KC_V:
-          shift: [V, null]
-        KC_W:
-          shift: [W, null]
-        KC_X:
-          shift: [X, null]
-        KC_Y:
-          shift: [Y, null]
-        KC_Z:
-          shift: [Z, null]
-      windows:
-        KC_A:
-          shift: [A, null]
-        KC_B:
-          shift: [B, null]
-        KC_C:
-          shift: [C, null]
-        KC_D:
-          shift: [D, null]
-        KC_E:
-          shift: [E, null]
-        KC_F:
-          shift: [F, null]
-        KC_H:
-          shift: [H, null]
-        KC_I:
-          shift: [I, null]
-        KC_J:
-          shift: [J, null]
-        KC_K:
-          shift: [K, null]
-        KC_L:
-          shift: [L, null]
-        KC_M:
-          shift: [M, null]
-        KC_N:
-          shift: [N, null]
-        KC_P:
-          shift: [P, null]
-        KC_Q:
-          shift: [Q, null]
-        KC_R:
-          shift: [R, null]
-        KC_S:
-          shift: [S, null]
-        KC_T:
-          shift: [T, null]
-        KC_U:
-          shift: [U, null]
-        KC_V:
-          shift: [V, null]
-        KC_W:
-          shift: [W, null]
-        KC_X:
-          shift: [X, null]
-        KC_Y:
-          shift: [Y, null]
-        KC_Z:
-          shift: [Z, null]
-    yi-IL:
-      linux:
-        KC_A:
-          shift: [A, null]
-        KC_B:
-          shift: [B, null]
-        KC_C:
-          shift: [C, null]
-        KC_D:
-          shift: [D, null]
-        KC_E:
-          shift: [E, null]
-        KC_F:
-          shift: [F, null]
-        KC_H:
-          shift: [H, null]
-        KC_I:
-          shift: [I, null]
-        KC_J:
-          shift: [J, null]
-        KC_K:
-          shift: [K, null]
-        KC_L:
-          shift: [L, null]
-        KC_M:
-          shift: [M, null]
-        KC_N:
-          shift: [N, null]
-        KC_P:
-          shift: [P, null]
-        KC_Q:
-          shift: [Q, null]
-        KC_R:
-          shift: [R, null]
-        KC_S:
-          shift: [S, null]
-        KC_T:
-          shift: [T, null]
-        KC_U:
-          shift: [U, null]
-        KC_V:
-          shift: [V, null]
-        KC_W:
-          shift: [W, null]
-        KC_X:
-          shift: [X, null]
-        KC_Y:
-          shift: [Y, null]
-        KC_Z:
-          shift: [Z, null]
 latin-orientation:
   why: The Latin letters are orientation for the typist, on every OS.
   confirmed: '2026-12-22'
@@ -1526,7 +1367,6 @@ unreviewed:
           altgr: [null, »]
         KC_SEMICOLON:
           altgr: [́, ΅]
-          base: [́, ΄]
         KC_W:
           shift: [Σ, ΅]
         KC_Y:
@@ -2331,120 +2171,9 @@ unreviewed:
           shift: ['>', '|']
     he-IL:
       linux:
-        KC_0:
-          altgr: [null, ֻ]
-        KC_1:
-          altgr: [null, ֳ]
-        KC_2:
-          altgr: [null, ֲ]
-        KC_3:
-          altgr: [€, ֶ]
-        KC_5:
-          altgr: [°, ֵ]
-        KC_6:
-          altgr: [֫, ֶ]
-        KC_7:
-          altgr: [ֽ, ְ]
-        KC_8:
-          altgr: [×, ׇ]
-        KC_9:
-          altgr: [null, ַ]
-        KC_BACKSLASH:
-          altgr: [ֻ, ׀]
-        KC_COMMA:
-          shift: [<, null]
-        KC_E:
-          altgr: [ָ, €]
-        KC_EQUAL:
-          altgr: [–, ־]
-        KC_G:
-          shift: [G, ׳]
-        KC_GRAVE:
-          altgr: [׳, ֱ]
-        KC_I:
-          altgr: [null, ֹ]
-        KC_J:
-          altgr: [ִ, ױ]
-        KC_LBRC:
-          altgr: [ֲ, ׇ]
-        KC_MINUS:
-          altgr: [־, ֿ]
         KC_NONUS_BACKSLASH:
           base: ['>', \]
           shift: [<, '|']
-        KC_O:
-          altgr: [null, ֺ]
-          shift: [O, ּ]
-        KC_P:
-          altgr: [ַ, ֽ]
-        KC_Q:
-          altgr: [ׂ, ָ]
-        KC_R:
-          altgr: [ֳ, ׂ]
-        KC_SEMICOLON:
-          altgr: [„, ׃]
-        KC_T:
-          altgr: [null, ׄ]
-        KC_U:
-          altgr: [ֹ, װ]
-        KC_Y:
-          altgr: [װ, ׅ]
-      windows:
-        KC_0:
-          altgr: [null, ֻ]
-        KC_1:
-          altgr: [null, ֳ]
-        KC_2:
-          altgr: [null, ֲ]
-        KC_3:
-          altgr: [€, ֶ]
-        KC_5:
-          altgr: [°, ֵ]
-        KC_6:
-          altgr: [֫, ֶ]
-        KC_7:
-          altgr: [ֽ, ְ]
-        KC_8:
-          altgr: [×, ׇ]
-        KC_9:
-          altgr: [null, ַ]
-        KC_BACKSLASH:
-          altgr: [ֻ, ׀]
-        KC_COMMA:
-          shift: [<, null]
-        KC_E:
-          altgr: [ָ, €]
-        KC_EQUAL:
-          altgr: [–, ־]
-        KC_G:
-          shift: [G, ׳]
-        KC_GRAVE:
-          altgr: [׳, ֱ]
-        KC_I:
-          altgr: [null, ֹ]
-        KC_J:
-          altgr: [ִ, ױ]
-        KC_LBRC:
-          altgr: [ֲ, ׇ]
-        KC_MINUS:
-          altgr: [־, ֿ]
-        KC_O:
-          altgr: [null, ֺ]
-          shift: [O, ּ]
-        KC_P:
-          altgr: [ַ, ֽ]
-        KC_Q:
-          altgr: [ׂ, ָ]
-        KC_R:
-          altgr: [ֳ, ׂ]
-        KC_SEMICOLON:
-          altgr: [„, ׃]
-        KC_T:
-          altgr: [null, ׄ]
-        KC_U:
-          altgr: [ֹ, װ]
-        KC_Y:
-          altgr: [װ, ׅ]
     hi-IN:
       linux:
         KC_H:
@@ -5476,62 +5205,9 @@ unreviewed:
           shift: ['|', '>']
     yi-IL:
       linux:
-        KC_0:
-          altgr: [null, ֻ]
-        KC_1:
-          altgr: [null, ֳ]
-        KC_2:
-          altgr: [null, ֲ]
-        KC_3:
-          altgr: [€, ֶ]
-        KC_5:
-          altgr: [°, ֵ]
-        KC_6:
-          altgr: [֫, ֶ]
-        KC_7:
-          altgr: [ֽ, ְ]
-        KC_8:
-          altgr: [×, ׇ]
-        KC_9:
-          altgr: [null, ַ]
-        KC_BACKSLASH:
-          altgr: [ֻ, ׀]
-        KC_COMMA:
-          shift: [<, null]
-        KC_E:
-          altgr: [ָ, €]
-        KC_EQUAL:
-          altgr: [–, ־]
-        KC_G:
-          shift: [G, ׳]
-        KC_GRAVE:
-          altgr: [׳, ֱ]
-        KC_I:
-          altgr: [null, ֹ]
-        KC_J:
-          altgr: [ִ, ױ]
-        KC_LBRC:
-          altgr: [ֲ, ׇ]
-        KC_MINUS:
-          altgr: [־, ֿ]
         KC_NONUS_BACKSLASH:
           base: ['>', \]
           shift: [<, '|']
-        KC_O:
-          altgr: [null, ֺ]
-          shift: [O, ּ]
-        KC_P:
-          altgr: [ַ, ֽ]
-        KC_Q:
-          altgr: [ׂ, ָ]
-        KC_R:
-          altgr: [ֳ, ׂ]
-        KC_SEMICOLON:
-          altgr: [„, ׃]
-        KC_T:
-          altgr: [null, ׄ]
-        KC_U:
-          altgr: [ֹ, װ]
     yo-NG:
       windows:
         KC_NONUS_BACKSLASH:

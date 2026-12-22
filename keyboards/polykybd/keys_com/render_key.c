@@ -365,7 +365,7 @@ bool render_key(uint16_t keycode, led_t state, uint8_t mods) {
         const uint32_t* raw_altgr = translate_keycode_only_altgr(local_state->lang, keycode);
         const bool held_keep_top = cell_keeps_top(raw_altgr);
         // 24 code points with the terminator (maintainer's limit, 2026-12-19); the
-        // longest cell in lang_lut.c is 17. A longer stacked cell is drawn as stored.
+        // longest cell in lang_lut.c is 22. A longer stacked cell is drawn as stored.
         uint32_t unstacked[24];
         const uint32_t* letter = unstack_held(skip_preview_prefix(raw_altgr), unstacked,
                                               sizeof unstacked / sizeof unstacked[0]);

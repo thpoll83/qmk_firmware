@@ -89,13 +89,6 @@ as-IN:
     KC_J: {base: "BENGALI_09B0", shift: "\u09DD", caps: "BENGALI_09B0"}
     KC_B: {base: "BENGALI_09AC", caps: "BENGALI_09AC"}
 
-yi-IL:
-  linux:
-    # xkb il adds the Yiddish digraphs װ on AltGr+Y and ױ on AltGr+G. Windows Hebrew
-    # has only ײ on AltGr+H, which the workbook column (a he-IL clone) already shows.
-    KC_Y: {altgr: "װ"}
-    KC_G: {altgr: "ױ"}
-
 ug-CN:
   linux:
     # The host selects xkb cn(ug). Its letters match the Windows Uyghur layout, but
@@ -1528,3 +1521,65 @@ gp-GR:
     KC_SEMICOLON: {altgr: ";"}
     KC_QUOTE: {altgr: "'"}
     KC_SLASH: {altgr: "/"}
+
+he-IL:
+  macos:
+    # Apple Hebrew: Shift types a pointed letter or a quotation mark on a few keys, no Latin
+    # capital, and Option has the points on the digit row. Not shown: the direction marks
+    # (Option+S D) and the accents U+059E and U+059C (Option+G K), which the fonts lack.
+    KC_A: {shift: 'HEBREW_SHIN U"\b\b\b\f\f\f\f" HEBREW_SHIN_DOT', caps: "HEBREW_SHIN", altgr: 'HEBREW_SHIN U"\b\b\b\b\b\b\b\b\b\b\b\f\f\f\f" HEBREW_SIN_DOT'}
+    KC_B: {shift: "", altgr: 'U"‘"'}
+    KC_C: {shift: 'HEBREW_LAMED U"\b\b\b\b\b\f\f\f\f" HEBREW_HOLAM', caps: "HEBREW_BET", altgr: "PUNCT_201C"}
+    KC_D: {shift: "DBL_LOW_9_QUOTE", caps: "HEBREW_GIMEL"}
+    KC_E: {shift: "", altgr: ""}
+    KC_F: {shift: "", altgr: "EURO_SIGN"}
+    KC_G: {shift: "", altgr: ""}
+    KC_H: {shift: "", altgr: 'YIDDISH_YOD_DBL U"\b\b\b\b\b\b\b\f\f\f\f\f\f\f\f\f\f\f\f\f" HEBREW_PATAH'}
+    KC_I: {shift: ""}
+    KC_J: {shift: "", altgr: "PUNCT_201D"}
+    KC_K: {shift: 'HEBREW_LAMED U"\b\b\b\b\b\f\f\f\f" HEBREW_HOLAM', caps: "HEBREW_LAMED"}
+    KC_L: {shift: "", altgr: 'U"’"'}
+    KC_M: {shift: "", altgr: 'HEBREW_SHIN U"\b\b\b\f\f\f\f" HEBREW_SHIN_DOT'}
+    KC_N: {shift: "", altgr: 'U"’"'}
+    KC_O: {shift: ""}
+    KC_P: {shift: "", altgr: ""}
+    KC_Q: {shift: "", altgr: 'U"…"'}
+    KC_R: {shift: "", altgr: ""}
+    KC_S: {shift: "", altgr: ""}
+    KC_T: {shift: ""}
+    KC_U: {shift: 'HEBREW_VAV U"\b\b\b\b\f\f\f\f\f" HEBREW_HOLAM', caps: "HEBREW_VAV", altgr: 'HEBREW_VAV U"\b\b\b\b\b\b\f\f\f\f\f\f" HEBREW_DAGESH'}
+    KC_V: {shift: "", altgr: "PUNCT_201D"}
+    KC_W: {shift: "", altgr: "HEBREW_QAMATS"}
+    KC_X: {shift: "", altgr: 'U"—"'}
+    KC_Y: {shift: "", altgr: ""}
+    KC_Z: {shift: "", altgr: 'U"–"'}
+    KC_1: {altgr: "HEBREW_HATAF_PATAH"}
+    KC_2: {altgr: "HEBREW_HATAF_QAMATS"}
+    KC_3: {altgr: "HEBREW_HATAF_SEGOL"}
+    KC_4: {altgr: "HEBREW_HIRIQ"}
+    KC_5: {altgr: "HEBREW_TSERE"}
+    KC_6: {altgr: "HEBREW_PATAH"}
+    KC_7: {shift: "NEW_SHEQEL_SIGN", caps: "7", altgr: "HEBREW_QAMATS"}
+    KC_8: {altgr: "HEBREW_QUBUTS"}
+    KC_9: {altgr: "HEBREW_SEGOL"}
+    KC_0: {altgr: "HEBREW_SHEVA"}
+    KC_MINUS: {altgr: ""}
+    KC_EQUAL: {altgr: "HEBREW_HOLAM"}
+    KC_LBRC: {altgr: ""}
+    KC_RBRC: {altgr: ""}
+    KC_BACKSLASH: {altgr: "HEBREW_MAQAF"}
+    KC_SEMICOLON: {altgr: 'U";"'}
+    KC_QUOTE: {shift: "HEBREW_GERESHAYIM", caps: "COMMA", altgr: "HEBREW_HATAF_PATAH"}
+    KC_GRAVE: {altgr: ""}
+    KC_COMMA: {altgr: "HEBREW_DAGESH"}
+    KC_DOT: {altgr: ""}
+    KC_SLASH: {altgr: ""}
+
+ck-US:
+  windows:
+    # Cherokee Nation (kbdcher.dll) types a whole word on 1 2 3 (Tsalagi, Osiyo, Wado).
+    # The word is at 3/4 size with the Shift letter below it; AltGr types the digit, which
+    # shows only while AltGr is held.
+    KC_1: {base: 'U"\f\f\f\x1b" U"ᏣᎳᎩ"', shift: 'U"\x05\x05\x05\x05\x05\x05\x05\x05" CHEROKEE_13B1', caps: 'U"\f\f\f\x1b" U"ᏣᎳᎩ"', altgr: 'U"\x19" U"1"'}
+    KC_2: {base: 'U"\f\f\f\x1b" U"ᎣᏏᏲ"', shift: 'U"\x05\x05\x05\x05\x05\x05\x05\x05" CHEROKEE_13C7', caps: 'U"\f\f\f\x1b" U"ᎣᏏᏲ"', altgr: 'U"\x19" U"2"'}
+    KC_3: {base: 'U"\f\f\f\x1b" U"ᏩᏙ"', shift: 'U"\x05\x05\x05\x05\x05\x05\x05\x05" CHEROKEE_13E7', caps: 'U"\f\f\f\x1b" U"ᏩᏙ"', altgr: 'U"\x19" U"3"'}

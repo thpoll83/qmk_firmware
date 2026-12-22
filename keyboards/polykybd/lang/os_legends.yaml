@@ -1509,7 +1509,7 @@ gp-GR:
     KC_LBRC: {shift: "DIAERESIS", altgr: "MOD_MACRON"}
     KC_RBRC: {base: "DK_YPOGEGRAMMENI", shift: "", caps: "DK_YPOGEGRAMMENI", altgr: "MOD_BREVE"}
     KC_BACKSLASH: {base: "BACKSLASH", shift: "|", caps: "BACKSLASH"}
-    KC_SEMICOLON: {base: "DK_ACUTE", shift: "DK_PSILI", caps: "DK_ACUTE", altgr: ""}
+    KC_SEMICOLON: {shift: "DK_PSILI", altgr: ""}
     KC_QUOTE: {base: "DK_GRAVE", shift: "DK_DASIA", caps: "DK_GRAVE", altgr: "'"}
     KC_COMMA: {altgr: "DBL_ANGLE_QMARK_L"}
     KC_DOT: {altgr: "DBL_ANGLE_QMARK_R"}

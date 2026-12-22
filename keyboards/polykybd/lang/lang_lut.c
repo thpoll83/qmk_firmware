@@ -11950,7 +11950,7 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  rl-RS    */  U"\f\f" LATIN_010D,           LATIN_010C,                   NULL,                         NULL,
     /*  tf-TR    */  U"y",                         U"Y",                         NULL,                         ACUTE_ACCENT,
     /*  bp-BG    */  U";",                         U":",                         U";",                         NULL,
-    /*  gp-GR    */  GREEK_TONOS,                  GREEK_DIALYTIKA,              GREEK_TONOS,                  GREEK_DIALYTIKA_TONOS
+    /*  gp-GR    */  DK_ACUTE,                     GREEK_DIALYTIKA,              DK_ACUTE,                     GREEK_DIALYTIKA_TONOS
     },
     {/* KC_QUOTE: */
     /*  en-US    */  U"'",                         QUOTE,                        U"'",                         NULL,
@@ -19348,9 +19348,7 @@ static const os_legend_t os_legends[] = {
     {LANG_GPGR, OS_LEGEND_MACOS, 45, VAR_SHIFT, U"|"},  /* KC_BACKSLASH */
     {LANG_GPGR, OS_LEGEND_LINUX, 45, VAR_CAPS, BACKSLASH},  /* KC_BACKSLASH */
     {LANG_GPGR, OS_LEGEND_MACOS, 45, VAR_CAPS, BACKSLASH},  /* KC_BACKSLASH */
-    {LANG_GPGR, OS_LEGEND_LINUX, 47, VAR_SMALL, DK_ACUTE},  /* KC_SEMICOLON */
     {LANG_GPGR, OS_LEGEND_LINUX, 47, VAR_SHIFT, DK_PSILI},  /* KC_SEMICOLON */
-    {LANG_GPGR, OS_LEGEND_LINUX, 47, VAR_CAPS, DK_ACUTE},  /* KC_SEMICOLON */
     {LANG_GPGR, OS_LEGEND_LINUX, 47, VAR_ALTGR, NULL},  /* KC_SEMICOLON */
     {LANG_GPGR, OS_LEGEND_MACOS, 47, VAR_ALTGR, U";"},  /* KC_SEMICOLON */
     {LANG_GPGR, OS_LEGEND_LINUX, 48, VAR_SMALL, DK_GRAVE},  /* KC_QUOTE */
@@ -19390,7 +19388,7 @@ static const uint16_t os_legend_start[NUM_LANG + 1] = {
     1087, 1175, 1307, 1503, 1515, 1547, 1547, 1547, 1548, 1556, 1563, 1570, 1570, 1570, 1570, 1570,
     1570, 1570, 1570, 1570, 1570, 1570, 1570, 1570, 1570, 1570, 1570, 1570, 1570, 1570, 1570, 1570,
     1570, 1570, 1570, 1570, 1570, 1570, 1570, 1570, 1570, 1570, 1570, 1570, 1570, 1570, 1570, 1570,
-    1570, 1574, 1593, 1610, 1636, 1704,
+    1570, 1574, 1593, 1610, 1636, 1702,
 };
 //[[[end]]]
 

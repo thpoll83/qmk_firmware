@@ -7,7 +7,8 @@
 # `confirmed` is the date the maintainer agreed, `reviewed` the last time it was
 # looked at again (--review lists them). lang/scripts/check_legends_os.py checks this file.
 dead-key-accent:
-  why: The key is a dead key and shows its accent. CLDR has the character it types with Space.
+  why: A dead key shows its accent (docs/lang/dead-keys.md). CLDR has the character it types with Space.
+  confirmed: '2026-12-22'
   cells:
     gp-GR:
       linux:
@@ -34,11 +35,13 @@ dead-key-accent:
           shift: ['"', ῾]
         KC_RBRC:
           base: [']', '`']
+        KC_SEMICOLON:
+          base: [΄, ́]
         KC_SLASH:
           base: [/, ῎]
           shift: ['?', ῞]
 cherokee-words:
-  why: The key types a whole Cherokee word, which does not fit on a keycap.
+  why: 'OPEN: the key types a whole Cherokee word, and the keycap shows the digit.'
   cells:
     ck-US:
       windows:
@@ -50,6 +53,7 @@ cherokee-words:
           base: [ᏩᏙ, '3']
 kana-hint:
   why: The hint shows the kana of the key for kana input in the IME; AltGr does not type it.
+  confirmed: '2026-12-22'
   cells:
     ja-JP:
       linux:
@@ -426,7 +430,7 @@ kana-hint:
         KC_Z:
           altgr: [null, つ]
 hebrew-capitals:
-  why: Linux and Windows type the Latin capital with Shift; a Hebrew keycap leaves it out.
+  why: 'OPEN: with Shift, Linux and Windows type the Latin capital, and the keycap keeps the Hebrew letter.'
   cells:
     he-IL:
       linux:

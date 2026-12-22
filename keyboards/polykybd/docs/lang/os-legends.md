@@ -184,6 +184,10 @@ Before you change a legend because an OS types something else:
   native digits as AltGr hints, and such a pattern is probably a decision. Ask the
   maintainer before you change it, then record the answer as a reason. The script refuses
   to add to the group.
+- The other groups are exceptions. `confirmed` is the date the maintainer agreed; without it
+  the reason is an assumption. `check_legends_os.py --review` lists them, unconfirmed ones
+  first, then the longest unreviewed. When an exception still makes sense, write the date
+  in `reviewed`; when it does not, correct the cells and delete the group.
 - ck-US shows the Latin letters on AltGr as orientation on every OS, also on Linux, where
   xkb `us(chr)` does not type them (maintainer, 2026-12-22).
 - ⚠️ ar-MA, ar-DZ and ar-TN were changed twice in two days, 21 cells back to their old

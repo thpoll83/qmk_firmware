@@ -3,6 +3,7 @@
 
     python3 lang/scripts/check_legends_os.py                       # every language
     python3 lang/scripts/check_legends_os.py --only cs-CZ,pt-BR
+    python3 lang/scripts/check_legends_os.py --review              # the exceptions, oldest first
     python3 lang/scripts/check_legends_os.py --history             # cells that changed back
     python3 lang/scripts/check_legends_os.py --accept rtl-iso-key --only ar-SA
 
@@ -167,7 +168,9 @@ def write_accept(doc):
             "# types, what the keyboard draws]; null is no legend.\n"
             "# Every reason but `unreviewed` is a decision: such a cell is right as it is.\n"
             "# `unreviewed` is NOT a list of errors. A pattern over many keys of a language is\n"
-            "# probably a decision: ask the maintainer before you change it. lang/scripts/check_legends_os.py checks this file.\n")
+            "# probably a decision: ask the maintainer before you change it.\n"
+            "# `confirmed` is the date the maintainer agreed, `reviewed` the last time it was\n"
+            "# looked at again (--review lists them). lang/scripts/check_legends_os.py checks this file.\n")
     with open(ACCEPT, "w", encoding="utf-8") as f:
         f.write(head + yaml.safe_dump(doc, allow_unicode=True, sort_keys=False, width=110,
                                       default_flow_style=None))
@@ -227,6 +230,28 @@ def problems(found, compared, doc, only=None):
     return out
 
 
+def review(doc):
+    """Print every exception with its reason, for a look at whether it still makes sense:
+    the unconfirmed ones first, then the one whose last review is the longest ago."""
+    def last(reason):
+        return str(reason.get("reviewed") or reason.get("confirmed") or "")
+    for rid, reason in sorted(doc.items(), key=lambda x: last(x[1])):
+        if rid == "unreviewed":
+            continue
+        cells = flat(reason.get("cells") or {})
+        state = (f"confirmed {reason['confirmed']}" if reason.get("confirmed")
+                 else "NOT CONFIRMED by the maintainer")
+        if reason.get("reviewed"):
+            state += f", reviewed {reason['reviewed']}"
+        print(f"{rid}: {state}\n  {reason['why']}")
+        for tag, os_name in sorted({c[:2] for c in cells}):
+            mine = [(c, p) for c, p in sorted(cells.items()) if c[:2] == (tag, os_name)]
+            sample = ", ".join(f"{c[2][3:]} {c[3]} {p[1] or 'nothing'} (types {p[0] or 'nothing'})"
+                               for c, p in mine[:3])
+            print(f"  {tag} {os_name}, {len(mine)} cells: {sample}")
+    return 0
+
+
 def history():
     """Print each key_lut cell that went back to an earlier value on the main history."""
     def git(*args):
@@ -260,6 +285,7 @@ def main():
     ap.add_argument("--accept", metavar="REASON", help="list the new differences under this reason")
     ap.add_argument("--why", help="with --accept: the text of a new reason")
     ap.add_argument("--history", action="store_true", help="list the cells that changed back")
+    ap.add_argument("--review", action="store_true", help="list the exceptions, oldest review first")
     a = ap.parse_args()
     if a.history:
         return history()
@@ -267,6 +293,8 @@ def main():
     only = set(a.only.split(",")) if a.only else None
     found, compared, skipped, errors = compare(only)
     doc = load("legend_os_accept.yaml")
+    if a.review:
+        return review(doc)
     if a.accept:
         if a.accept == "unreviewed":
             sys.exit("unreviewed never grows: correct the cell, or accept it under a reason with --why")

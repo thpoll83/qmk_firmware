@@ -3,7 +3,9 @@
 # types, what the keyboard draws]; null is no legend.
 # Every reason but `unreviewed` is a decision: such a cell is right as it is.
 # `unreviewed` is NOT a list of errors. A pattern over many keys of a language is
-# probably a decision: ask the maintainer before you change it. lang/scripts/check_legends_os.py checks this file.
+# probably a decision: ask the maintainer before you change it.
+# `confirmed` is the date the maintainer agreed, `reviewed` the last time it was
+# looked at again (--review lists them). lang/scripts/check_legends_os.py checks this file.
 dead-key-accent:
   why: The key is a dead key and shows its accent. CLDR has the character it types with Space.
   cells:
@@ -576,7 +578,8 @@ hebrew-capitals:
         KC_Z:
           shift: [Z, null]
 latin-orientation:
-  why: The Latin letters are orientation for the typist, on every OS (maintainer, 2026-12-22).
+  why: The Latin letters are orientation for the typist, on every OS.
+  confirmed: '2026-12-22'
   cells:
     ck-US:
       linux:

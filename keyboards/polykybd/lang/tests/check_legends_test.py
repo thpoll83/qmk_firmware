@@ -75,6 +75,14 @@ class LegendCheckTest(unittest.TestCase):
         for a, b in (("º", "o"), ("²", "2"), ("ş", "ș"), ("ě", "ĕ"), ("ő", "ŏ"), ("|", "¦"), ("…", ".")):
             self.assertNotEqual(check.norm(a), check.norm(b))
 
+    def test_the_review_lists_every_exception_and_the_unconfirmed_ones_first(self):
+        out = subprocess.run([sys.executable, os.path.join(LANG, "scripts", "check_legends_os.py"),
+                              "--review"], capture_output=True, text=True, check=True).stdout
+        heads = [line for line in out.split("\n") if line and not line.startswith(" ")]
+        self.assertEqual({h.split(":")[0] for h in heads}, set(self.doc) - {"unreviewed"})
+        states = ["NOT CONFIRMED" in h for h in heads]
+        self.assertEqual(states, sorted(states, reverse=True))
+
     def test_unreviewed_cannot_be_added_to(self):
         r = subprocess.run([sys.executable, os.path.join(LANG, "scripts", "check_legends_os.py"),
                             "--accept", "unreviewed"], capture_output=True, text=True)

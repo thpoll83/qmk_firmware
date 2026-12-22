@@ -495,6 +495,7 @@ bool process_record_user(uint16_t keycode, keyrecord_t* record) {
     // Before anything below can swallow this event: drop KC_IME holds that a
     // clear_keyboard() has already released (see ime_slots_forget_cleared).
     ime_slots_forget_cleared(&s_ime_held, &s_ime_io);
+    user_lang_type_early(keycode, record);
 
     bool ret;
     if (record_board_modes(keycode, record, &ret)) {

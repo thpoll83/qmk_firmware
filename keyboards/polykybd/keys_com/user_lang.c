@@ -336,6 +336,7 @@ uint8_t user_lang_list_codes(char* out, uint8_t slots) {
 #define CHECK_FIRST_MS     4000u
 #define CHECK_PERIOD_MS    60000u
 #define CHECK_RETRY_MS     2000u
+#define OUT_BEGIN_MS       2000u   // how long the other half may refuse an output sector
 #define CHECK_AFTER_TRIES  50u     // refused DATA or CHECK messages before the copy starts over
 
 _Static_assert(ULANG_PAGE_BYTES % COPY_CHUNK == 0, "a page is whole copy chunks");
@@ -349,6 +350,7 @@ static uint8_t  s_copy_state  = COPY_IDLE;
 static uint8_t  s_copy_slot   = 0;
 static uint8_t  s_copy_step   = 0;
 static uint8_t  s_copy_tries  = 0;
+static uint32_t s_copy_since  = 0;             // when the BEGIN was first sent
 static uint8_t  s_check_from  = 0;             // the periodic check: the next sector
 static uint32_t s_need_copy   = 0;             // bit per sector
 static uint32_t s_other_ok    = 0;             // bit per sector: the last CHECK matched
@@ -406,6 +408,7 @@ static void copy_start(uint8_t slot) {
     s_copy_slot  = slot;
     s_copy_step  = 0;
     s_copy_tries = 0;
+    s_copy_since = timer_read32();
     s_need_copy &= ~SECTOR_BIT(slot);
     s_other_ok  &= ~SECTOR_BIT(slot);
 }
@@ -438,7 +441,15 @@ static void master_copy_pass(void) {
     }
     if (s_copy_state == COPY_BEGIN) {
         const uint8_t op = sector_valid(slot) ? POLY_KEYMAP_OP_ULANG_BEGIN : POLY_KEYMAP_OP_ULANG_CLEAR;
-        if (!sync_succeeded(send_msg(op, slot, NULL, 0))) return;
+        if (!sync_succeeded(send_msg(op, slot, NULL, 0))) {
+            // A half with firmware before v52 refuses every output sector. Give all of
+            // them up until the next periodic check, so legends are still copied.
+            if (slot >= ULANG_SLOTS && timer_elapsed32(s_copy_since) > OUT_BEGIN_MS) {
+                s_copy_state = COPY_IDLE;
+                s_need_copy &= SECTOR_BIT(ULANG_SLOTS) - 1u;
+            }
+            return;
+        }
         s_copy_state = sector_valid(slot) ? COPY_DATA : COPY_CHECK;
         s_copy_step  = 0;
         return;

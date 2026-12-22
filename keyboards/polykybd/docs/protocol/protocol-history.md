@@ -875,8 +875,8 @@ reading before you change either one.
   below the user languages, so `FW_UP_MAX_SIZE` is 0x1D3000 (was 0x1E3000).
   - Compatibility: the typing mode is 0 after a boot, so with a host before v52 nothing
     changes. An image larger than 1,868 KB is refused. A firmware before v52 ignores
-    the output sectors, and an update staged by it can overwrite only unused ones of
-    them (an image above 1,868 KB would be needed). A keyboard that returns to v52 after
+    the output sectors, and staging an image above 1,868 KB with it overwrites stored
+    outputs from the lowest slot up (store them again after the return to v52). A keyboard that returns to v52 after
     the legends were replaced drops the old outputs: their legend CRC does not match.
 
 ## HID protocol (host → firmware)

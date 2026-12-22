@@ -85,6 +85,9 @@ layout the host selects (`polyhost/input/xkb_variants.py`).
 | pl-PL | macOS | Apple Polish Pro: € on Option+3; Option+U is a dead ¨ |
 | pz-PL | Linux | xkb `pl(qwertz)`: € on AltGr+E and \| on AltGr+W (Windows Polish (214): € on AltGr+U, ¦ on AltGr+W); Shift+4 types $, not ¤ |
 | sk-SK | Linux | xkb `sk`: \\ \| on the ISO key left of Y (Windows Slovak: & *) |
+| sk-SK | Windows | Caps Lock leaves the number row lower case (ľ š č ť ž ý á í é); xkb `sk` and macOS Slovak type the capitals, which the table shows |
+| pt-BR | Linux | xkb `br`: © on AltGr+C (Windows Portuguese (Brazil ABNT): ₢, the table) |
+| pt-BR | macOS | Brazilian: ç on Option+C (only Brazilian – Pro types ₢) |
 
 ### AltGr hints that only Linux types (2026-12)
 
@@ -139,7 +142,7 @@ These are `key_lut` errors on every OS. They are not OS cases:
 - de-DE, sv-SE, fi-FI (the key right of 0 or ß) and nl-NL (the key right of ;): base
   ` and Shift ´ are swapped.
 - hu-HU: the Shift legends of the number row are the US ones.
-- hr-HR, sk-SK, et-EE, sr-RS: the base cells of , . / are empty, so the keys show the US
+- hr-HR, et-EE, sr-RS: the base cells of , . / are empty, so the keys show the US
   legends instead of `, ;` `. :` `- _`.
 
 ## Checking the tables

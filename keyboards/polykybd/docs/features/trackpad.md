@@ -49,6 +49,25 @@ and the release workflow both build the *default*, so every hardware round ran a
 no automated build produced and no release would have shipped. A flavour that only a
 hand-typed `-e` reaches is not covered by anything.
 
+## A Pimoroni trackball instead of the pad
+
+The same image also drives a Pimoroni trackball breakout (I2C 0x0A, same bus) fitted
+in place of the pad. `lib/peripherals/trackball_fallback.c` does this from
+`pointing_device_init_kb()`, which runs after the Cirque init and after the gesture
+module has installed its driver:
+
+- On the half that owns the pointing device (`POINTING_DEVICE_RIGHT`), if the Cirque
+  init failed, it writes the trackball's four LED registers once (LEDs off). If the
+  trackball acknowledges, its driver replaces the active one and the status is set to
+  success.
+- A board with a pad never writes to 0x0A, and nothing runs per scan, so the pad path
+  is the same code as before.
+- The trackball runs at the Pimoroni default speed. The cpi of 650 that
+  `keys_com/board_init.c` sets for the pad is stored and not applied, because the
+  Pimoroni driver would turn it into 5/128 of the default speed.
+- The gesture layer and the status OLED's pad view do not apply to the trackball. The
+  ball's click is the left button.
+
 ## Where a dial can START, and the accidental-scroll knob
 
 Two zones arm a dial, and they are not equally easy to hit by mistake:

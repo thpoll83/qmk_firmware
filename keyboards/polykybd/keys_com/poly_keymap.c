@@ -194,6 +194,8 @@ uint32_t poly_menu_signature(void) {
         return 0x01000000u | ((uint32_t)lang_active_region() << 8) | lang_active_page();
     }
     if (top == _EMJ) {
+        // Search mode: the content rows are letters to type on, so they appear at once.
+        if (emj_search_active()) return 0u;
         return 0x02000000u | ((uint32_t)emj_active_category() << 8) | emj_active_page();
     }
     return 0u;

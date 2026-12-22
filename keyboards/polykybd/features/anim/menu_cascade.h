@@ -5,6 +5,7 @@
 // is entered, or a tab / the page key is pressed), the three content rows appear key
 // by key — left to right across the whole board, row by row — each fading up. The tab
 // row and the bottom row stay put. In the first-run tutorial and outside it alike.
+// Not in emoji search mode: its letters appear at once (poly_menu_signature() is 0).
 // The tutorial borrows it for the Shift chapter's reveal (the letters and both shifts,
 // rows 1..3) and for each preview item's name (rows 1..2). Rows are PHYSICAL rows
 // (menu_cascade_rows.h, generated from keyboard.json), not display rows.

@@ -16928,12 +16928,25 @@ static const int8_t poly_settings [SETTINGS_NUM][NUM_LANG * 4] = {
 //[[[end]]]
 };
 
+_Static_assert(SETTING_LETTER_HOFFSET == 0 && SETTING_LETTER_VOFFSET == 1 &&
+               SETTING_NUM_HOFFSET == 2 && SETTING_NUM_VOFFSET == 3 &&
+               SETTING_SYM_HOFFSET == 4 && SETTING_SYM_VOFFSET == 5,
+               "get_setting() reads the offsets as hoffset, voffset pairs");
+
 int8_t get_setting(uint8_t setting, poly_lang_t lang, uint8_t variation) {
     // A user slot uses the offsets of the built-in it overrides, or en-US's. Where
     // that language hides the Shift preview of a letter (it would only repeat the
     // letter), a slot places it like a number key's: its Shift legend can be any
     // character, and translate_keycode_only_shift drops the plain capitals.
-    const poly_lang_t t = lang_table_lang(lang);
+    poly_lang_t t = lang_table_lang(lang);
+    if (lang >= NUM_LANG && variation == VAR_ALTGR && setting <= SETTING_SYM_VOFFSET) {
+        // A language without AltGr legends (en-US) has 0,0 here, which draws the AltGr
+        // hint on top of the legend. Such a slot uses de-DE's position.
+        const uint8_t h = setting & ~1u;   // the hoffset; its voffset is the next one
+        if (poly_settings[h][t*4+VAR_ALTGR] == 0 && poly_settings[h+1][t*4+VAR_ALTGR] == 0) {
+            t = LANG_DEDE;
+        }
+    }
     if (lang >= NUM_LANG && variation == VAR_SHIFT &&
         (setting == SETTING_LETTER_HOFFSET || setting == SETTING_LETTER_VOFFSET) &&
         poly_settings[setting][t*4+VAR_SHIFT] == HIDE_KEY) {

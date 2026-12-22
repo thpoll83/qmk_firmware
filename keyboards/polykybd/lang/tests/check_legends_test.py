@@ -1,0 +1,86 @@
+"""The legend check itself: today's tables pass, and each kind of mistake is reported."""
+import copy
+import os
+import subprocess
+import sys
+import unittest
+
+LANG = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path[:0] = [LANG, os.path.join(LANG, "scripts")]
+try:
+    import yaml  # noqa: F401
+except ImportError as ex:
+    raise unittest.SkipTest("needs PyYAML") from ex
+import check_legends_os as check  # noqa: E402
+
+
+class LegendCheckTest(unittest.TestCase):
+
+    @classmethod
+    def setUpClass(cls):
+        cls.found, cls.compared, cls.skipped, cls.errors = check.compare()
+        cls.doc = check.load("legend_os_accept.yaml")
+        cls.names = check.names_to_cp()
+        cls.typed = check.load("os_typed.yaml")
+
+    def _lines(self, found):
+        return check.problems(found, self.compared, self.doc)
+
+    def _diff(self, tag, os_name, layout, row, column, cell):
+        """The differences of one table after one cell is changed."""
+        tabs = check.tables()
+        cells = copy.deepcopy(tabs[tag])
+        cells[row] = (list(cells.get(row) or []) + [None] * 4)[:4]
+        cells[row][column] = cell
+        mine = check.drawn(tag, os_name, cells, tabs["en-US"], check.load("os_legends.yaml"), self.names)
+        return check.differences(tag, mine, self.typed[os_name][layout]["keys"])
+
+    def test_the_tables_match_their_layouts(self):
+        self.assertEqual(self.errors + self._lines(self.found), [])
+
+    def test_every_language_has_a_status_on_windows_and_linux(self):
+        pairs = self.compared | {s[:2] for s in self.skipped}
+        self.assertEqual(pairs, {(t, o) for t in check.tables() for o in check.SYSTEMS})
+        self.assertFalse(self.compared & {s[:2] for s in self.skipped})
+
+    def test_a_wrong_cell_is_reported(self):
+        for tag, os_name, layout, row, column, cell, level in (
+                ("de-DE", "windows", "00000407", "KC_Z", 0, "z", "base"),
+                ("de-DE", "linux", "de", "KC_2", 1, "@", "shift"),
+                ("pl-PL", "windows", "00000415", "KC_A", 3, "UMLAUT_A_SMALL", "altgr"),
+                ("ar-MA", "windows", "00020401", "KC_1", 0, "1", "base")):
+            before = self._diff(tag, os_name, layout, "KC_ESCAPE", 0, None).get(row, {})
+            after = self._diff(tag, os_name, layout, row, column, cell).get(row, {})
+            self.assertNotIn(level, before, (tag, row))
+            self.assertIn(level, after, (tag, row))
+
+    def test_a_layout_of_another_arrangement_is_not_skipped(self):
+        """ar-MA was a copy of ar-SA: nearly every number key and many letters differ."""
+        tabs = check.tables()
+        mine = check.drawn("ar-MA", "windows", tabs["ar-SA"], tabs["en-US"], {}, self.names)
+        out = check.differences("ar-MA", mine, self.typed["windows"]["00020401"]["keys"])
+        self.assertGreater(sum(len(v) for v in out.values()), 25)
+
+    def test_a_listed_difference_that_changes_or_goes_is_reported(self):
+        cell, pair = next(iter(self.found.items()))
+        self.assertTrue(self._lines({**self.found, cell: [pair[0], "?"]}))
+        self.assertTrue(self._lines({c: p for c, p in self.found.items() if c != cell}))
+
+    def test_right_to_left_brackets_are_mirrored(self):
+        names = {"base": None, "altgr": None}
+        self.assertEqual(check.differences("ar-SA", {"KC_9": {**names, "shift": "("}}, {"KC_9": [None, ")"]}), {})
+        self.assertTrue(check.differences("en-US", {"KC_9": {**names, "shift": "("}}, {"KC_9": [None, ")"]}))
+
+    def test_similar_characters_stay_different(self):
+        for a, b in (("º", "o"), ("²", "2"), ("ş", "ș"), ("ě", "ĕ"), ("ő", "ŏ"), ("|", "¦"), ("…", ".")):
+            self.assertNotEqual(check.norm(a), check.norm(b))
+
+    def test_to_fix_cannot_be_added_to(self):
+        r = subprocess.run([sys.executable, os.path.join(LANG, "scripts", "check_legends_os.py"),
+                            "--accept", "to-fix"], capture_output=True, text=True)
+        self.assertNotEqual(r.returncode, 0)
+        self.assertIn("never grows", r.stderr)
+
+
+if __name__ == "__main__":
+    unittest.main()

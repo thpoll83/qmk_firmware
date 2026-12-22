@@ -215,6 +215,12 @@ in `keycode_helper.h`; `poly_keymap.c` asserts the order and the length. A new l
 needs no keycode work. Bump the language count in
 `dev/tools/tests/check_glyph_coverage_test.py`.
 
+⚠️ **Name the reference layouts in `lang/os_layouts.yaml`** (Windows KLID, xkb layout, Apple
+source), run `lang/scripts/snapshot_os_layouts.py`, then `lang/scripts/check_legends_os.py`.
+CI fails while a language has no entry or a legend differs without a reason. Never start
+from a copy of a neighbour's column without this check: ar-MA, ar-DZ and ar-TN were copies
+of ar-SA and wrong for months. Copy the file to `PolyKybdHost/tests/input/data/`.
+
 If only cell *values* changed (not the language list/order), `keycode_helper.h`,
 `hid_com.c`, the keymaps and `lang_layer.c` won't change — a good scope check.
 

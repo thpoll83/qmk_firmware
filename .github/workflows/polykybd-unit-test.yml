@@ -82,6 +82,15 @@ jobs:
           python3 dev/tools/check_icon_slots.py
           python3 dev/tools/check_glyph_coverage.py
 
+      # Every legend against the reference layout of its language (lang/os_layouts.yaml).
+      # All inputs are in the repository. A cell that moves away from its layout fails.
+      - name: Keycap legends match the OS layouts
+        working-directory: keyboards/polykybd
+        run: |
+          set -eu
+          python3 lang/scripts/check_legends_os.py
+          python3 -m unittest discover -s lang/tests -p '*_test.py'
+
   test:
     name: PolyKybd unit tests
     runs-on: ubuntu-latest

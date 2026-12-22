@@ -151,31 +151,39 @@ These are `key_lut` errors on every OS. They are not OS cases:
 
 ## Checking the tables
 
-`lang/scripts/check_legends_os.py` compares every table's base and Shift legends with
-what Windows (CLDR release-42) and xkb (the layout the host picks) type, after applying
-this file's overrides. Run it after a table change:
+Every language has one reference layout per OS, named in `lang/os_layouts.yaml`. The
+keycaps must match it. `lang/scripts/check_legends_os.py` compares them, and CI runs it.
+
+| File in `lang/` | What it is | Written by |
+|---|---|---|
+| `os_layouts.yaml` | the reference layout per language and OS | hand |
+| `os_typed.yaml` | the characters those layouts type | `scripts/snapshot_os_layouts.py` |
+| `legend_os_accept.yaml` | the known differences, each under a reason | `check_legends_os.py --accept` |
 
 ```bash
-git clone --depth 1 --branch release-42 --filter=blob:none --sparse \
-    https://github.com/unicode-org/cldr.git /tmp/cldr42
-git -C /tmp/cldr42 sparse-checkout set keyboards/windows
-python3 lang/scripts/check_legends_os.py --cldr /tmp/cldr42/keyboards --host ../../../PolyKybdHost
+python3 lang/scripts/check_legends_os.py             # exit 0, or one line per wrong cell
+python3 lang/scripts/check_legends_os.py --history   # cells that went back to an older value
 ```
 
-- `lang/legend_os_accept.yaml` lists today's known differences (1,890 cells in 129
-  languages on 2026-12-22), each as what the OS types and what the keyboard draws: a
-  listed cell that changes to another wrong legend is reported too. Some are intended
-  (the OS cases above); many are legends still to fix (fixed so far: #560
-  Latin-American Spanish, #561 sk-SK, #562 French). Fix the table or this file, run the
-  script, and delete the entries it reports as no longer different.
-- ⚠️ "The reference is another layout" means the host or CLDR picks a layout in another
-  script or arrangement for that language (for example CLDR `pl` Polish (214) for pl-PL, which follows Polish
-  (Programmers)). Those pairs are not compared. Check whether the host's pick is right.
-- The Windows file is chosen by locale, with the aliases in the script: the
-  Latin-American Spanish copies use `es-419`, pt-AO and pt-MZ use `pt-PT`. `CLDR_FILE`
-  names a variant file (ar-DZ, ar-MA and ar-TN: Arabic (102) AZERTY; the second layouts of a language).
-- The accent keys of gp-GR are listed: CLDR has the character a dead key types with Space.
-- Arabic keycaps draw brackets mirrored, as right-to-left text shows them, so every
-  bracket of an ar-* layout is a listed difference.
-- Not in CI: it needs libxkbcommon, a PolyKybdHost checkout and the CLDR release-42 files.
+The check needs no network and no OS library. Its input is only files in this repository.
+
+Before you change a legend because an OS types something else:
+
+1. Look up the language in `os_layouts.yaml`. The Windows entry is the layout Microsoft
+   installs for the language ("Default input locales for Windows language packs"); another
+   one needs a `why`. The Linux entry is the layout the host app selects.
+2. If the layout there is right, correct the cell in `key_lut` or `os_legends.yaml`.
+3. If the layout is wrong, correct `os_layouts.yaml`, run `snapshot_os_layouts.py`, and copy
+   the file to PolyKybdHost `tests/input/data/`, where a test compares it with what the host
+   selects.
+4. A cell that must differ goes under a reason: `--accept <reason> --only <language>`, with
+   `--why` for a new reason.
+
+- `to-fix` is the state of 2026-12-22 (2,620 cells) that nobody has reviewed. Delete an
+  entry when you correct its cell. The script refuses to add one.
+- ⚠️ ar-MA, ar-DZ and ar-TN were changed twice in two days, 21 cells back to their old
+  value, because no file said that their layout is Arabic (102) AZERTY.
+- ⚠️ Not compared: macOS (no snapshot; `os_layouts.yaml` names the source), the Caps Lock
+  legends, and the entries with `none` or `not_compared`.
+- Right-to-left languages show brackets mirrored; the check mirrors the reference.
 

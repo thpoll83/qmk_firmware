@@ -1,32 +1,36 @@
 #!/usr/bin/env python3
-"""Check the base and Shift keycap legends against what the OS layouts type.
+"""Check the keycap legends against what the reference OS layout types. Runs in CI.
 
-    python3 scripts/check_legends_os.py --cldr <cldr-release-42>/keyboards --host <PolyKybdHost>
-    python3 scripts/check_legends_os.py ... --only cs-CZ,pt-BR      # some languages
-    python3 scripts/check_legends_os.py ... --update-baseline       # accept today's state
+    python3 lang/scripts/check_legends_os.py                       # every language
+    python3 lang/scripts/check_legends_os.py --only cs-CZ,pt-BR
+    python3 lang/scripts/check_legends_os.py --history             # cells that changed back
+    python3 lang/scripts/check_legends_os.py --accept rtl-iso-key --only ar-SA
 
-For every key_lut table and every ISO key, at the base and Shift levels, the legend the
-keyboard draws on an OS is compared with the character that OS layout types:
+Inputs, all in the repository, so the result depends on nothing else:
 
-  windows  the table with lang/os_legends.yaml's windows entries, against CLDR release-42
-           keyboards/windows/<locale>-t-k0-windows.xml (the source docs/lang/os-legends.md
-           and gen_altgr_levels.py use);
-  linux    the table with the linux entries, against xkb through libxkbcommon with the
-           layout the host picks (gen_altgr_levels.linux_picker).
+  lang/lut/key_lut, lang/os_legends.yaml   what the keyboard draws
+  lang/os_layouts.yaml                     the reference layout per language and OS
+  lang/os_typed.yaml                       what those layouts type (snapshot_os_layouts.py)
+  lang/legend_os_accept.yaml               the known differences, each under a reason
 
-An empty base cell takes base and Shift from en-US, as translate_keycode() does. Cursor
-codes (< U+0020) are dropped, a DK_* glyph counts as its accent, and ~/˜, ^/ˆ, °/˚ are
-the same legend (docs/lang/dead-keys.md). A language with no layout for an OS is skipped
-for that OS, and so is one where more than a third of the letters differ: then the
-reference is another layout (another script or arrangement), listed as "not compared".
+Compared on Windows and Linux: the base and Shift legends, and the AltGr hint when the key
+has one (against AltGr or Shift+AltGr; a character without a hint is no difference). An
+empty base cell takes base and Shift from en-US, as translate_keycode() does. Every
+language is compared unless os_layouts.yaml says `none` or `not_compared` with a reason.
+macOS is named in os_layouts.yaml and not compared: there is no snapshot of its layouts.
 
-lang/legend_os_accept.yaml lists the differences that are known: intended ones with a
-reason, and ones still to fix. The script exits 1 on a difference that is not listed, and
-reports listed entries that no longer differ, so the list only shrinks. Needs Linux with
-libxkbcommon; macOS is not checked (no layout data in the container).
+The same legend: cursor codes and the dotted circle are dropped, a combined vowel-sign
+glyph counts as its sign, a DK_* glyph as its accent, a spacing accent as the combining
+one, ~/˜ ^/ˆ °/˚ are equal (docs/lang/dead-keys.md), and right-to-left languages show
+brackets mirrored (skill add-polykybd-language).
+
+Exit 1 on a difference that is not listed, on a listed one that is gone or has changed,
+and on a language without an entry. `to-fix` never grows: --accept refuses it.
 """
 import argparse
 import os
+import re
+import subprocess
 import sys
 import unicodedata
 
@@ -34,32 +38,39 @@ import yaml
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 LANG = os.path.dirname(HERE)
-sys.path[:0] = [HERE, LANG]
-import gen_altgr_levels as gal  # noqa: E402
+sys.path[:0] = [LANG]
 from shift_preview import _fold_dead_keys, resolve_cell  # noqa: E402
 
-LEVELS = ("base", "shift")
-# Locales whose Windows layout is not the CLDR file of their language code: every
-# Latin-American Spanish table follows Windows Latin American, and Portuguese outside
-# Brazil follows Windows Portuguese (Portugal), not pt-t-k0-windows (Brazil ABNT2).
-gal.CLDR_ALIAS.update({t: "es-419" for t in "es-EC es-GT es-DO es-BO es-PY es-CR es-SV "
-                       "es-HN es-PA es-UY es-NI".split()})
-gal.CLDR_ALIAS.update({"pt-AO": "pt-PT", "pt-MZ": "pt-PT"})
+Loader = getattr(yaml, "CSafeLoader", yaml.SafeLoader)
+LEVELS = ("base", "shift", "altgr")
+CELL = {"base": 0, "shift": 1, "altgr": 3}      # level -> column of a key_lut row
+SYSTEMS = ("windows", "linux")
 ACCEPT = os.path.join(LANG, "legend_os_accept.yaml")
-SAME = str.maketrans({"˜": "~", "ˆ": "^", "˚": "°"})
-# ISO name -> key_lut row. The key beside Enter is KC_BACKSLASH: the Split72 keymap
-# has no KC_NONUS_HASH, so that row is never drawn and not compared.
-ISO_ROW = dict(gal.ISO_KC)
-LETTERS = [iso for iso, row in ISO_ROW.items() if len(row) == 4 and row[3].isalpha()]   # KC_A .. KC_Z
+SAME = str.maketrans({"˜": "~", "ˆ": "^", "˚": "°", "ˉ": "¯", "μ": "µ"})
+MIRROR = str.maketrans("()[]{}<>«»‹›", ")(][}{><»«›‹")
+RTL = {"ar", "he", "fa", "ur", "ks", "ps", "ug", "dv", "sd", "nq", "yi"}
+RTL_TAGS = {"ku-IQ"}
+# Presentation forms, radicals and compatibility jamo are the plain letter drawn another
+# way. The rest of NFKC is not used: it would make ² equal 2 and º equal o.
+FORMS = re.compile("[\uFB50-\uFDFF\uFE70-\uFEFF\u2F00-\u2FDF\u3130-\u318F]")
+ACCENTS = "´`¨¸¯˘˙˝˛ˇ"
+
+
+def load(name):
+    with open(os.path.join(LANG, name), encoding="utf-8") as f:
+        return yaml.load(f, Loader) or {}
 
 
 def names_to_cp():
+    """{glyph name: code point}; a combined sign (DEVA_DC_094C) is the sign itself."""
     out = {}
-    for n, h in yaml.safe_load(open(os.path.join(LANG, "lut", "named_glyphs.yaml"), encoding="utf-8"))["glyphs"]:
+    for n, h in load("lut/named_glyphs.yaml")["glyphs"]:
         try:
-            out[n] = int(str(h), 16)
+            cp = int(str(h), 16)
         except (TypeError, ValueError):
-            pass
+            continue
+        sign = re.search(r"_DC_([0-9A-F]{4})$", n)
+        out[n] = int(sign[1], 16) if sign and 0xE000 <= cp < 0xF900 else cp
     return out
 
 
@@ -70,155 +81,213 @@ def text(cell, names):
         return ""
     cps = _fold_dead_keys(resolve_cell(cell, names), names)
     if cps is None:
-        return str(cell)                    # unresolvable: compare the raw text
+        # Not made of glyph names: the raw text, with the C escapes of a cell (\xb8).
+        return re.sub(r"\\x([0-9a-f]{2})", lambda m: chr(int(m[1], 16)), str(cell))
     return "".join(chr(c) for c in cps if c >= 0x20)
 
 
 def norm(s):
     if not s:
         return None
-    return unicodedata.normalize("NFC", s).strip().translate(SAME) or None
+    s = FORMS.sub(lambda m: unicodedata.normalize("NFKC", m[0]), s)
+    s = re.sub("[\u25CC\u200B-\u200F]", "", s).translate(SAME)
+    if s in ACCENTS:
+        s = unicodedata.normalize("NFKD", s).strip()
+    return unicodedata.normalize("NFC", s).strip() or None
 
 
 def tables():
     out = {}
-    for f in sorted(os.listdir(os.path.join(LANG, "lut", "key_lut"))):
+    d = os.path.join(LANG, "lut", "key_lut")
+    for f in sorted(os.listdir(d)):
         if f[:3].isdigit():
-            cells = yaml.safe_load(open(os.path.join(LANG, "lut", "key_lut", f), encoding="utf-8"))["cells"]
+            cells = load(os.path.join("lut", "key_lut", f))["cells"]
             out[cells["header"][0]] = cells
     return out
 
 
 def drawn(tag, os_name, cells, en, overrides, names):
-    """{iso: {level: legend}} the keyboard draws for `tag` on `os_name`."""
+    """{row: {level: legend}} the keyboard draws for `tag` on `os_name`."""
     out = {}
     ov = (overrides.get(tag) or {}).get(os_name) or {}
-    for iso, row in ISO_ROW.items():
-        # The OS entry replaces a cell first; an empty base then takes the whole key,
-        # Shift included, from en-US (lang_cell() and translate_keycode()).
-        own = list(cells.get(row) or [None] * 4)
-        for i, lv in enumerate(LEVELS):
+    for row in en:
+        if not row.startswith("KC_"):
+            continue
+        # The OS entry replaces a cell first; an empty base then takes base and Shift
+        # from en-US (lang_cell() and translate_keycode()). AltGr stays the language's.
+        own = list(cells.get(row) or []) + [None] * 4
+        for lv, i in CELL.items():
             if lv in (ov.get(row) or {}):
                 own[i] = ov[row][lv] or None
-        quad = own if own[0] not in (None, "") else (en.get(row) or [None] * 4)
-        out[iso] = {"base": text(quad[0], names), "shift": text(quad[1], names)}
+        quad = own if own[0] not in (None, "") else list(en.get(row) or []) + [None] * 4
+        out[row] = {"base": text(quad[0], names), "shift": text(quad[1], names),
+                    "altgr": text(own[3], names)}
     return out
 
 
-def reference(layout):
-    if not layout:
-        return None
-    return {("BKSL" if iso == "C12" else iso): v for iso, v in layout.items()}
+def differences(tag, mine, keys):
+    """{row: {level: [what the OS types, what the keyboard draws]}}"""
+    rtl = tag[:2] in RTL or tag in RTL_TAGS
+    out = {}
+    for row, quad in keys.items():
+        quad = [c.translate(MIRROR) if c and rtl else c for c in quad] + [None] * 4
+        have = {lv: norm(mine[row][lv]) for lv in LEVELS}
+        for lv, want in (("base", norm(quad[0])), ("shift", norm(quad[1]))):
+            if want is not None and have[lv] != want:
+                out.setdefault(row, {})[lv] = [want, have[lv]]
+        # A hint may show both levels ("< «"): each part must be one of them.
+        types = {norm(quad[2]), norm(quad[3])}
+        if have["altgr"] and not {norm(p) for p in have["altgr"].split()} <= types:
+            out.setdefault(row, {})["altgr"] = [norm(quad[2]), have["altgr"]]
+    return out
+
+
+def flat(found):
+    return {(t, o, r, lv): pair for t, oss in found.items() for o, rows in oss.items()
+            for r, lvs in rows.items() for lv, pair in lvs.items()}
+
+
+def accepted(doc):
+    """({cell: pair}, {cell: reason id}); stops on a cell listed twice."""
+    pairs, why = {}, {}
+    for rid, reason in doc.items():
+        if not str(reason.get("why") or "").strip():
+            sys.exit(f"legend_os_accept.yaml: {rid} has no `why`")
+        for cell, pair in flat(reason.get("cells") or {}).items():
+            if cell in pairs:
+                sys.exit(f"legend_os_accept.yaml: {' '.join(cell)} is in {why[cell]} and {rid}")
+            pairs[cell], why[cell] = pair, rid
+    return pairs, why
+
+
+def write_accept(doc):
+    head = ("# Known differences between the keycap legends and the reference OS layout\n"
+            "# (os_layouts.yaml): reason -> lang -> os -> key_lut row -> level -> [what the OS\n"
+            "# types, what the keyboard draws]; null is no legend.\n"
+            "# Every reason but `to-fix` is a decision: such a cell is right as it is.\n"
+            "# `to-fix` is not reviewed yet: correct the table or os_legends.yaml, then delete the\n"
+            "# entry; or move it to a reason. lang/scripts/check_legends_os.py checks this file.\n")
+    with open(ACCEPT, "w", encoding="utf-8") as f:
+        f.write(head + yaml.safe_dump(doc, allow_unicode=True, sort_keys=False, width=110,
+                                      default_flow_style=None))
+
+
+def nest(cells):
+    out = {}
+    for (t, o, r, lv), pair in sorted(cells.items()):
+        out.setdefault(t, {}).setdefault(o, {}).setdefault(r, {})[lv] = pair
+    return out
+
+
+def compare(only=None):
+    """(found cells, compared (tag, os) pairs, [not compared], [contract errors])"""
+    contract, typed = load("os_layouts.yaml")["languages"], load("os_typed.yaml")
+    names, tabs, overrides = names_to_cp(), tables(), load("os_legends.yaml")
+    found, compared, skipped, errors = {}, set(), [], []
+    errors += [f"os_layouts.yaml: {t} is no built-in language" for t in contract if t not in tabs]
+    for tag, cells in tabs.items():
+        if only and tag not in only:
+            continue
+        entry = contract.get(tag) or {}
+        for os_name in SYSTEMS + ("macos",):
+            if not entry.get(os_name):
+                errors.append(f"os_layouts.yaml: {tag} has no {os_name} entry")
+        for os_name in SYSTEMS:
+            ref = entry.get(os_name) or {}
+            reason = ref.get("none") or ref.get("not_compared")
+            if reason:
+                skipped.append((tag, os_name, reason))
+                continue
+            layout = ref.get("klid") or ref.get("xkb")
+            data = typed[os_name].get(layout)
+            if not data:
+                errors.append(f"os_typed.yaml: no {os_name} layout {layout} ({tag}); run snapshot_os_layouts.py")
+                continue
+            compared.add((tag, os_name))
+            mine = drawn(tag, os_name, cells, tabs["en-US"], overrides, names)
+            for row, lvs in differences(tag, mine, data["keys"]).items():
+                for lv, pair in lvs.items():
+                    found[(tag, os_name, row, lv)] = pair
+    return found, compared, skipped, errors
+
+
+def problems(found, compared, doc, only=None):
+    """Lines for every difference that the accept list does not describe exactly."""
+    pairs, why = accepted(doc)
+    out = []
+    for cell, (want, have) in sorted(found.items()):
+        if pairs.get(cell) != [want, have]:
+            out.append(f"DIFFERS  {' '.join(cell)}: the OS types {want!r}, the keyboard draws {have!r}"
+                       + (f" (listed under {why[cell]} as {pairs[cell]})" if cell in pairs else ""))
+    for cell in sorted(pairs):
+        if (not only or cell[0] in only) and cell not in found:
+            out.append(f"GONE     {' '.join(cell)}: delete it from {why[cell]} in legend_os_accept.yaml"
+                       + ("" if cell[:2] in compared else " (no longer compared)"))
+    return out
+
+
+def history():
+    """Print each key_lut cell that went back to an earlier value on the main history."""
+    def git(*args):
+        return subprocess.run(["git", "-C", LANG, *args], capture_output=True, text=True, check=True).stdout
+    seen, cells = {}, {}
+    log = git("log", "--reverse", "--first-parent", "-m", "--format=%h %ad", "--date=short", "--", "lut/key_lut")
+    for commit in dict.fromkeys(log.strip().split("\n")):
+        for line in git("ls-tree", "-r", commit.split()[0], "lut/key_lut").strip().split("\n"):
+            blob, path = line.split("\t")[0].split()[2], line.split("\t")[1].lower()
+            if not path.endswith(".yaml") or seen.get(path) == blob:
+                continue
+            seen[path] = blob
+            table = (yaml.load(git("cat-file", "blob", blob), Loader) or {}).get("cells") or {}
+            for row, quad in table.items():
+                for lv, i in CELL.items():
+                    if row.startswith("KC_"):
+                        v = (list(quad or []) + [None] * 4)[i]
+                        h = cells.setdefault((table["header"][0], row, lv), [])
+                        if not h or h[-1][0] != v:
+                            h.append((v, commit))
+    back = {c: h for c, h in cells.items() if len({repr(v) for v, _ in h}) < len(h)}
+    for c, h in sorted(back.items()):
+        print(" ".join(c) + ": " + " -> ".join(f"{v!r} ({commit})" for v, commit in h))
+    print(f"{len(back)} cells went back to an earlier value")
+    return 0
 
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--cldr", required=True, help="CLDR release-42 checkout's keyboards/ directory")
-    ap.add_argument("--host", required=True, help="PolyKybdHost checkout (the xkb layout the host picks)")
-    ap.add_argument("--only", help="comma-separated language tags")
-    ap.add_argument("--update-baseline", action="store_true")
+    ap.add_argument("--only", help="comma-separated languages (table headers, e.g. cs-CZ)")
+    ap.add_argument("--accept", metavar="REASON", help="list the new differences under this reason")
+    ap.add_argument("--why", help="with --accept: the text of a new reason")
+    ap.add_argument("--history", action="store_true", help="list the cells that changed back")
     a = ap.parse_args()
+    if a.history:
+        return history()
 
-    names = names_to_cp()
-    tabs = tables()
-    en = tabs["en-US"]
-    overrides = yaml.safe_load(open(os.path.join(LANG, "os_legends.yaml"), encoding="utf-8")) or {}
-    pick, xkb = gal.linux_picker(a.host), gal.Xkb()
     only = set(a.only.split(",")) if a.only else None
-    if only and only - set(tabs):
-        sys.exit("unknown language tag(s): " + ", ".join(sorted(only - set(tabs))))
-
-    found = {}                                # tag -> os -> row -> {level: [OS types, drawn]}
-    checked = {"windows": 0, "linux": 0}
-    compared = set()                          # (tag, os) pairs that were compared
-    other = {"windows": [], "linux": []}
-    for tag, cells in tabs.items():
-        if only and tag not in only:
-            continue
-        refs = {"windows": reference(gal.cldr_layout(a.cldr, tag)[1])}
-        lay = pick(tag)
-        refs["linux"] = reference(xkb.layout(*lay)) if lay else None
-        for os_name, ref in refs.items():
-            if not ref:
-                continue
-            mine = drawn(tag, os_name, cells, en, overrides, names)
-            off = sum(1 for iso in LETTERS
-                      if norm((ref.get(iso) or {}).get("base")) not in (None, norm(mine[iso]["base"])))
-            if off * 3 > len(LETTERS):
-                # More than a third of the letters differ: the reference is another layout
-                # (a different script or arrangement), not a few wrong legends.
-                other[os_name].append(f"{tag} ({off} of {len(LETTERS)} letters)")
-                continue
-            checked[os_name] += 1
-            compared.add((tag, os_name))
-            for iso, row in ISO_ROW.items():
-                key = "BKSL" if iso == "C12" else iso
-                for lv in LEVELS:
-                    want = norm((ref.get(key) or {}).get(lv))
-                    have = norm(mine.get(iso, {}).get(lv))
-                    if want is not None and have != want:
-                        found.setdefault(tag, {}).setdefault(os_name, {}).setdefault(row, {})[lv] = [want, have]
-
-    doc = {}
-    if os.path.exists(ACCEPT):
-        doc = yaml.safe_load(open(ACCEPT, encoding="utf-8")) or {}
-    accept = doc.get("differences") or {}
-
-    if a.update_baseline:
-        # With --only, only the selected languages' entries are replaced.
-        keep = (lambda t: only is not None and t not in only)
-        diffs = {t: v for t, v in accept.items() if keep(t)}
-        diffs.update(found)
-        old_other = doc.get("other_layout") or {}
-        doc = {"differences": diffs, "other_layout": {
-            k: sorted({t for t in (old_other.get(k) or []) if keep(t)} | {t.split(" (")[0] for t in v})
-            for k, v in other.items()}}
-        found = diffs
-        head = ("# Known differences between the keycap legends and what the OS layout types,\n"
-                "# base and Shift levels: lang -> os -> key_lut row -> {level: [what the OS types,\n"
-                "# what the keyboard draws]}; null is an empty legend.\n"
-                "# Written by lang/scripts/check_legends_os.py --update-baseline. Each entry is\n"
-                "# either intended (say why in docs/lang/os-legends.md) or a legend still to fix.\n"
-                "# Fixing one: correct the table or os_legends.yaml, then delete the entry.\n")
-        open(ACCEPT, "w", encoding="utf-8").write(head + yaml.safe_dump(doc, allow_unicode=True, sort_keys=True, width=120, default_flow_style=None))
-        n = sum(len(lv) for t in found.values() for o in t.values() for lv in o.values())
-        print(f"baseline written: {n} cells in {len(found)} languages")
+    found, compared, skipped, errors = compare(only)
+    doc = load("legend_os_accept.yaml")
+    if a.accept:
+        if a.accept == "to-fix":
+            sys.exit("to-fix never grows: correct the cell, or accept it under a reason with --why")
+        if a.accept not in doc and not a.why:
+            sys.exit(f"{a.accept} is a new reason: give its text with --why")
+        reason = doc.setdefault(a.accept, {"why": a.why, "cells": {}})
+        pairs, _ = accepted(doc)
+        new = {c: p for c, p in found.items() if c not in pairs}
+        reason["cells"] = nest({**flat(reason.get("cells") or {}), **new})
+        write_accept(doc)
+        print(f"{len(new)} cells listed under {a.accept}")
         return 0
 
-    new, stale = [], []
-    for tag, oss in found.items():
-        for os_name, rows in oss.items():
-            for row, lvs in rows.items():
-                for lv, pair in lvs.items():
-                    if ((((accept.get(tag) or {}).get(os_name) or {}).get(row) or {}).get(lv)) != pair:
-                        new.append(f"{tag} {os_name} {row} {lv}: the OS types {pair[0]!r}, "
-                                   f"the keyboard draws {pair[1]!r}")
-    for tag, oss in accept.items():
-        if only and tag not in only:
-            continue
-        for os_name, rows in (oss or {}).items():
-            if (tag, os_name) not in compared:
-                continue                      # no reference, or another layout: not checked
-            for row, lvs in (rows or {}).items():
-                for lv in lvs or {}:
-                    if lv not in ((((found.get(tag) or {}).get(os_name) or {}).get(row)) or {}):
-                        stale.append(f"{tag} {os_name} {row} {lv}")
-    print(f"checked: {checked['windows']} languages against Windows (CLDR 42), "
-          f"{checked['linux']} against xkb")
-    unchecked = sorted({f"{t} {o}" for t, oss in accept.items() for o in (oss or {})
-                        if (not only or t in only) and (t, o) not in compared})
-    if unchecked:
-        print("listed but not compared (no reference or another layout): " + ", ".join(unchecked))
-    for os_name, tags in other.items():
-        if tags:
-            print(f"not compared on {os_name}, the reference is another layout: " + ", ".join(tags))
-    for line in new:
-        print("NEW DIFFERENCE  " + line)
-    for line in stale:
-        print("NO LONGER DIFFERS (delete from legend_os_accept.yaml)  " + line)
-    if not new and not stale:
-        print("OK: every difference is listed in legend_os_accept.yaml")
-    return 1 if new or stale else 0
+    lines = errors + problems(found, compared, doc, only)
+    _, why = accepted(doc)
+    for os_name in SYSTEMS:
+        print(f"{os_name}: {sum(1 for _, o in compared if o == os_name)} languages compared, "
+              f"{sum(1 for s in skipped if s[1] == os_name)} not (os_layouts.yaml says why)")
+    for rid in doc:
+        print(f"accepted, {rid}: {sum(1 for r in why.values() if r == rid)} cells")
+    print("\n".join(lines) if lines else "OK: every other legend matches its layout")
+    return 1 if lines else 0
 
 
 if __name__ == "__main__":

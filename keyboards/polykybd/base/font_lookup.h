@@ -1,3 +1,5 @@
+// Copyright 2025 thpoll83
+// SPDX-License-Identifier: GPL-2.0-or-later
 // Pure font lookup + legend measurement — no display, no SPI, no quantum.h, so the
 // glyph resolver and the display-list bounding-box interpreter are unit-tested on the
 // host. disp_array.h re-exports this header.

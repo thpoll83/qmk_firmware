@@ -6,8 +6,9 @@
 // validation. Pure, header-only, unit-tested (make test:polykybd_user_lang_store).
 // Flash, lookup and copy to the other half: keys_com/user_lang.c.
 //
-// A slot is one 4 KB flash sector at FW_USER_LANG_OFFSET + slot * 4096 (top of the
-// staging region, below the combo store), read in place (XIP): no RAM copy.
+// A slot is one 4 KB flash sector at the top of the staging region (fw_staging.h:
+// slots 0..2 below the combo store, slots 3..15 below those), read in place (XIP): no
+// RAM copy.
 //   page 0 (256 B)   ulang_header_t, then 0xFF
 //   pages 1..14      the legends: ULANG_KEYS x ULANG_VARIANTS cells, each
 //                    ULANG_CELL_WORDS little-endian uint32 codepoints, 0-terminated
@@ -31,7 +32,9 @@
 #    define ULANG_STATIC_ASSERT _Static_assert
 #endif
 
-#define ULANG_SLOTS        3u
+#define ULANG_SLOTS        16u   // v51; 3 before
+#define ULANG_V49_INDEX    13u   // a header written before v51 has index - 13 in `slot`
+#define ULANG_LIST_V49     3u    // LANG_SET op 0 and op 3 (cmd 53) and cmd 27 list indices 0..2
 #define ULANG_KEYS         54u    // ALPHA + NUM + ADDITIONAL (lang/lang_lut.h)
 #define ULANG_VARIANTS     4u     // VAR_SMALL, VAR_SHIFT, VAR_CAPS, VAR_ALTGR
 #define ULANG_CELL_WORDS   4u     // three codepoints and the 0 terminator
@@ -200,9 +203,10 @@ static inline void ulang_code_part(const uint32_t *code, uint8_t part, uint32_t 
     out[n] = 0;
 }
 
-// The 4-character code of a slot with a new language on cmd 7, 9 and 27: "qaZZ",
-// "qbZZ", "qcZZ". ISO 639 keeps "qaa".."qtz" for local use, and ISO 3166 keeps "ZZ"
-// (iso_lang_country.py has "qa", "qb", "qc" and "ZZ"). The host shows the slot's tag.
+// The 4-character code of a user language with a new language on cmd 7 and 9: "qaZZ" ..
+// "qpZZ" (index 0..15). ISO 639 keeps "qaa".."qtz" for local use, and ISO 3166 keeps
+// "ZZ". iso_lang_country.py has only "qa", "qb", "qc": cmd 27 lists only those. The host
+// shows the tag.
 static inline void ulang_slot_code(uint8_t slot, char out[4]) {
     out[0] = 'q';
     out[1] = (char)('a' + slot);
@@ -226,7 +230,12 @@ static inline poly_lang_t ulang_base(const ulang_header_t *h) {
 // The header fields a valid slot must have, apart from the CRCs (those need the
 // firmware's CRC routine and are checked in user_lang.c).
 static inline bool ulang_header_fields_ok(const ulang_header_t *h, uint8_t slot) {
-    if (h->magic != ULANG_MAGIC || h->slot != slot) return false;
+    // Before v51 the three user languages were indices 0..2 in the sectors that are
+    // 13..15 now. Their header keeps the old index 0..2 (user_lang.c writes it so too),
+    // so firmware before v51 still reads them after a downgrade.
+    if (h->magic != ULANG_MAGIC) return false;
+    if (slot >= ULANG_SLOTS) return false;
+    if (h->slot != slot && !(slot >= ULANG_V49_INDEX && h->slot == slot - ULANG_V49_INDEX)) return false;
     if (h->version != ULANG_VERSION && h->version != ULANG_VERSION_V2) return false;
     if (h->version == ULANG_VERSION_V2 && h->base_hi != 0u) return false;
     if ((h->flags & ~ULANG_FLAG_OVERRIDE) != 0u || !ulang_tag_ok(h->tag)) return false;

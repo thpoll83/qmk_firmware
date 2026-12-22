@@ -84,6 +84,7 @@ layout the host selects (`polyhost/input/xkb_variants.py`).
 | pl-PL | Linux | xkb `pl`: € on AltGr+5 (Windows Polish (Programmers): AltGr+U, where xkb types ↓) |
 | pl-PL | macOS | Apple Polish Pro: € on Option+3; Option+U is a dead ¨ |
 | pz-PL | Linux | xkb `pl(qwertz)`: € on AltGr+E and \| on AltGr+W (Windows Polish (214): € on AltGr+U, ¦ on AltGr+W); Shift+4 types $, not ¤ |
+| sk-SK | Linux | xkb `sk`: \\ \| on the ISO key left of Y (Windows Slovak: & *) |
 
 ### AltGr hints that only Linux types (2026-12)
 

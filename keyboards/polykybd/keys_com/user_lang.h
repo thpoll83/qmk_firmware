@@ -1,9 +1,9 @@
 // Copyright 2026 Thomas Pollak
 // SPDX-License-Identifier: GPL-2.0-or-later
 //
-// User language slots (HID cmd 51, protocol v41): three keycap languages the host
-// defines at run time. Slot s is language number ULANG_FIRST_LANG + s (8189..8191 since v49),
-// selected like a built-in. A slot either adds a new language code or overrides the
+// User language slots (HID cmd 51, protocol v41): keycap languages the host defines at
+// run time, 16 since v51. User language i is language number 8176 + i (user_lang_number(),
+// base/lang_num.h), selected like a built-in. A slot either adds a new language code or overrides the
 // built-in with the same code while it is filled. Format: base/user_lang_store.h;
 // flash, lookup and copy to the other half: user_lang.c.
 // Not in the DOOM monolith (rules.mk): without POLY_USER_LANG the inline stubs below
@@ -16,13 +16,15 @@
 #include "lang/lang_lut.h"   // NUM_LANG
 #include "base/user_lang_store.h"
 
-// Fixed numbers (protocol v48; 8189..8191 since v49): adding built-in languages never
-// moves a slot.
+// Fixed numbers (protocol v48; 16 bits since v49; 16 slots since v51): adding built-in
+// languages never moves a slot. The slot numbers are one range, USER_LANG_FIRST ..
+// USER_LANG_END - 1; user_lang_index() / user_lang_number() map them to slot indices.
 #define USER_LANG_FIRST ((poly_lang_t)ULANG_FIRST_LANG)
 #define USER_LANG_END   ((poly_lang_t)(ULANG_FIRST_LANG + ULANG_SLOTS))
 
-_Static_assert(NUM_LANG <= ULANG_FIRST_LANG, "the built-in languages end below the user slots (8189)");
+_Static_assert(NUM_LANG <= ULANG_FIRST_LANG, "the built-in languages end below the user slots (8176)");
 _Static_assert(ULANG_FIRST_LANG + ULANG_SLOTS < LANG_NONE, "LANG_NONE (0xFFFF) stays no language");
+_Static_assert(USER_LANG_END == LANG_KEYCODE_SPAN, "the slots are the top of the language keycode range");
 
 static inline bool user_lang_is_slot(poly_lang_t lang) {
     return lang >= USER_LANG_FIRST && lang < USER_LANG_END;
@@ -45,9 +47,10 @@ bool user_lang_code(poly_lang_t lang, char out[4]);
 poly_lang_t user_lang_find_code(uint32_t code);         // the filled slot language with this code, else LANG_NONE
 const uint8_t* user_lang_tag(poly_lang_t lang);         // the 9-byte tag of a filled slot, else NULL
 poly_lang_t user_lang_find_tag(const uint8_t tag[ULANG_TAG_BYTES]);   // the filled slot with this tag, else LANG_NONE
-// The fixed codes of the filled slots with a new language (not overrides), back to
-// back, for cmd 27 and cmd 53. Returns how many.
-uint8_t user_lang_list_codes(char out[ULANG_SLOTS * 4]);
+// The fixed codes of the filled user languages below index `slots` with a new language
+// (not overrides), back to back. cmd 27 and cmd 53 op 0/3 pass ULANG_LIST_V49: the frozen
+// table has codes for "qa".."qc" only, so they list indices 0..2. Returns how many.
+uint8_t user_lang_list_codes(char* out, uint8_t slots);
 
 // HID cmd 51 (master only); hid_com.c parses the report. Each returns ULANG_OK or a
 // ULANG_ERR_* reason (base/user_lang_store.h).
@@ -90,7 +93,7 @@ static inline bool user_lang_code(poly_lang_t lang, char out[4]) { (void)lang; (
 static inline poly_lang_t user_lang_find_code(uint32_t code) { (void)code; return LANG_NONE; }
 static inline const uint8_t* user_lang_tag(poly_lang_t lang) { (void)lang; return (const uint8_t*)0; }
 static inline poly_lang_t user_lang_find_tag(const uint8_t tag[ULANG_TAG_BYTES]) { (void)tag; return LANG_NONE; }
-static inline uint8_t user_lang_list_codes(char out[ULANG_SLOTS * 4]) { (void)out; return 0; }
+static inline uint8_t user_lang_list_codes(char* out, uint8_t slots) { (void)out; (void)slots; return 0; }
 static inline bool user_lang_slave_msg(uint8_t op, const uint8_t* payload, uint8_t len) {
     (void)op; (void)payload; (void)len; return false;   // no slots: refused
 }

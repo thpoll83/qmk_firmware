@@ -835,6 +835,34 @@ reading before you change either one.
     a v50 host sets it. fr-NC and zg-MA show the flags of France and Morocco while their
     bit is clear (before, the Kanak and Amazigh flags), and zh-TW shows the badge ㄅ.
 
+  **v51** has 16 user languages instead of 3 ([`docs/features/user-languages.md`](../features/user-languages.md)).
+  User language i is language number 8176 + i, so the built-in languages end at 8175.
+  cmd `51` info `[5]` is 16 and `[28..29]` is 8176 + i; `[24]` (byte form) is 252..254
+  for 8189..8191 and `0xFF` for the others. cmd `53` op 4 lists every user language:
+  request `[3..4]` first index; reply `[3]` first index, `[4]` count (16), `[5]` n,
+  then n entries of 14 bytes (flags: bit 0 filled, bit 1 override; the 4-character
+  code; the 9-byte tag), four per report. Op 0 and op 3 and cmd `27` list user languages
+  0..2 only: the frozen table has codes for "qa".."qc" only. The codes are "qaZZ".."qpZZ" on cmd `7` and `9`. The sectors take 64 KB at the
+  top of staging, so `FW_UP_MAX_SIZE` is 0x1E3000 (was 0x1F0000). The language recents
+  hold 16-bit numbers: the high bytes are in EEPROM bytes 185..196, valid when byte 184
+  is `0xEB` (`tail6_fmt`) and byte 183 is the CRC-8 of the low and high bytes
+  (`mru_lang_check`). A save writes `0xEC` (in progress) alone, the CRC, both arrays,
+  then `0xEB` alone; with `0xEC`, or `0xEB` and a wrong CRC, the language recents start
+  empty. A power loss inside the first marker write can leave `0x00`, which reads as
+  the byte form before v51. The split recents message is 12 bytes longer.
+  `poly_sync_t` has `user_lang_mask` after `lang` (the user languages the language
+  layer lists), the old `lang_reserved` byte is `user_lang_page`, and `ai_pad` shrinks
+  to 1 byte. split72's language layer has user
+  language keys `LUSER(3..5)` in the right outer column; with more than six listed,
+  `LUSER(5)` pages. On split42, `LUSER(1)` pages with more than two.
+  - Compatibility: the three user languages of v49 and v50 (8189..8191) are indices
+    13..15, so stored keymaps, the stored active language and the sectors stay valid.
+    Their header keeps the old index 0..2 (also when v51 writes it), so a downgrade
+    still reads them. A host before v51 lists
+    only indices 0..2, so it does not see them: publish the host first. An image larger than 1,932 KB
+    is refused (today's is about 750 KB). After a downgrade, user languages 0..12 are
+    lost and the recents read the low bytes as old byte forms.
+
 ## HID protocol (host → firmware)
 - 64-byte raw HID reports; byte 0 = Report ID, byte 1 = Command ID, byte 2+ = payload
 - All responses are prefixed `"P\xNN."` (ACK) or `"P\xNN!"` (NACK)

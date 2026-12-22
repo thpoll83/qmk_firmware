@@ -115,29 +115,38 @@ TEST(UserLangTag, CodePartsSplitAtTheDash) {
 }
 
 TEST(UserLangCode, FixedCodePerSlot) {
-    const char *want[ULANG_SLOTS] = {"qaZZ", "qbZZ", "qcZZ"};
     for (uint8_t s = 0; s < ULANG_SLOTS; s++) {
         char c[4];
         ulang_slot_code(s, c);
-        EXPECT_EQ(std::string(c, 4), want[s]);
+        const std::string want = {'q', (char)('a' + s), 'Z', 'Z'};
+        EXPECT_EQ(std::string(c, 4), want);
     }
     EXPECT_EQ(ulang_code_u32("enUS"), 0x656E5553u);   // the form decode_lang() returns
 }
 
 TEST(UserLangNumbers, FixedAboveEveryBuiltIn) {
-    // v49: the top of the language keycode range (0xA000 .. 0xBFFF), not 252.
-    EXPECT_EQ(ULANG_FIRST_LANG, 8189u);
+    // v51: 16 user languages, 8176 + index, at the top of the language keycode range.
+    EXPECT_EQ(ULANG_SLOTS, 16u);
+    EXPECT_EQ(ULANG_FIRST_LANG, 8176u);
     EXPECT_EQ(ULANG_FIRST_LANG + ULANG_SLOTS, LANG_KEYCODE_SPAN);
+    for (uint8_t i = 0; i < ULANG_SLOTS; i++) {
+        EXPECT_EQ(user_lang_number(i), 8176u + i);
+        EXPECT_EQ(user_lang_index(user_lang_number(i)), i);
+        EXPECT_TRUE(lang_is_user_lang(user_lang_number(i)));
+    }
+    EXPECT_FALSE(lang_is_user_lang(8175));
     EXPECT_LT(ULANG_FIRST_LANG + ULANG_SLOTS - 1u, (unsigned)LANG_NONE);
 }
 
 TEST(UserLangNumbers, ByteFormKeepsTheOldSlotNumbers) {
-    // EEPROM and MRU bytes written before v49 still mean the same language.
+    // EEPROM and MRU bytes written before v49 still mean the same language: 252..254
+    // are 8189..8191, user languages 13..15 since v51.
     for (unsigned b = 0; b < 252u; b++) EXPECT_EQ(lang_from_byte((uint8_t)b), b);
-    for (unsigned s = 0; s < ULANG_SLOTS; s++) {
-        EXPECT_EQ(lang_from_byte((uint8_t)(252u + s)), ULANG_FIRST_LANG + s);
-        EXPECT_EQ(lang_to_byte((poly_lang_t)(ULANG_FIRST_LANG + s)), 252u + s);
+    for (unsigned s = 0; s < 3u; s++) {
+        EXPECT_EQ(lang_from_byte((uint8_t)(252u + s)), user_lang_number((uint8_t)(13u + s)));
+        EXPECT_EQ(lang_to_byte(user_lang_number((uint8_t)(13u + s))), 252u + s);
     }
+    for (uint8_t i = 0; i < 13u; i++) EXPECT_FALSE(lang_has_byte(user_lang_number(i)));
     EXPECT_EQ(lang_from_byte(0xFF), LANG_NONE);
     EXPECT_EQ(lang_to_byte(LANG_NONE), 0xFFu);
     EXPECT_EQ(lang_to_byte(252), 0xFFu);     // a built-in from 252 up has no byte form
@@ -158,6 +167,18 @@ ulang_header_t valid_header(uint8_t slot) {
     h.flag_lang = ULANG_NO_BASE_BYTE;
     ulang_tag_text(h.code_text, h.tag);
     return h;
+}
+
+TEST(UserLangHeader, HeaderFromBeforeV51CountsAtIndices13To15) {
+    // Before v51 the sectors of indices 13..15 held user languages 0..2.
+    for (uint8_t old = 0; old < 3u; old++) {
+        ulang_header_t h = valid_header(old);
+        EXPECT_TRUE(ulang_header_fields_ok(&h, (uint8_t)(13u + old)));
+        EXPECT_FALSE(ulang_header_fields_ok(&h, (uint8_t)(12u + old)));
+    }
+    ulang_header_t h = valid_header(3);
+    EXPECT_FALSE(ulang_header_fields_ok(&h, 0));
+    EXPECT_FALSE(ulang_header_fields_ok(&h, 3 + 13));     // no index 16
 }
 
 TEST(UserLangHeader, FieldsMustMatchTheSlotAndTheOverrideFlag) {

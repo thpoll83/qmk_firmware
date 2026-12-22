@@ -372,6 +372,8 @@ static void slot_flag_span(int8_t x, uint8_t a, uint8_t b) {
     kdisp_fill_rect(x, (int8_t)lo, 1, (int8_t)(hi - lo + 1));
 }
 
+#define SLOT_DIGIT_GAP 1u   // pixels between the two digits of 10..16
+
 static void render_slot_flag(uint8_t slot) {
     const int8_t x0 = (int8_t)(BUFFER_X + SLOT_FLAG_X0);
     for (uint8_t i = 0; i < SLOT_FLAG_W; i++) {
@@ -381,20 +383,31 @@ static void render_slot_flag(uint8_t slot) {
     }
     slot_flag_span(x0, slot_flag_top[0], slot_flag_bottom[0]);
     slot_flag_span((int8_t)(x0 + SLOT_FLAG_W - 1), slot_flag_top[SLOT_FLAG_W - 1], slot_flag_bottom[SLOT_FLAG_W - 1]);
-    const slot_digit_t* d = &slot_digits[slot < 3 ? slot : 2];
-    const int8_t dx = (int8_t)(x0 + (SLOT_FLAG_W - d->w) / 2);
-    const int8_t dy = (int8_t)((SCREEN_HEIGHT - d->h) / 2);
-    const uint8_t stride = (uint8_t)((d->w + 7u) / 8u);
-    for (uint8_t y = 0; y < d->h; y++) {
-        for (uint8_t x = 0; x < d->w; x++) {
-            if (d->rows[y * stride + (x >> 3)] & (0x80u >> (x & 7u))) kdisp_fill_rect((int8_t)(dx + x), (int8_t)(dy + y), 1, 1);
+    // The number 1..16 (index + 1), one or two digits, centred as one block.
+    const uint8_t number = (uint8_t)(slot + 1u);
+    const slot_digit_t* ds[2];
+    uint8_t n = 0;
+    if (number >= 10u) ds[n++] = &slot_digits[(number / 10u) % 10u];
+    ds[n++] = &slot_digits[number % 10u];
+    uint8_t total = (uint8_t)(n - 1u) * SLOT_DIGIT_GAP;
+    for (uint8_t i = 0; i < n; i++) total = (uint8_t)(total + ds[i]->w);
+    int8_t dx = (int8_t)(x0 + (SLOT_FLAG_W - total) / 2);
+    for (uint8_t i = 0; i < n; i++) {
+        const slot_digit_t* d = ds[i];
+        const int8_t dy = (int8_t)((SCREEN_HEIGHT - d->h) / 2);
+        const uint8_t stride = (uint8_t)((d->w + 7u) / 8u);
+        for (uint8_t y = 0; y < d->h; y++) {
+            for (uint8_t x = 0; x < d->w; x++) {
+                if (d->rows[y * stride + (x >> 3)] & (0x80u >> (x & 7u))) kdisp_fill_rect((int8_t)(dx + x), (int8_t)(dy + y), 1, 1);
+            }
         }
+        dx = (int8_t)(dx + d->w + SLOT_DIGIT_GAP);
     }
 }
 
 void render_lang_flag_key(poly_lang_t idx, const uint32_t* label, poly_lang_t current_lang) {
     if (user_lang_is_slot(idx) && lang_flag_glyph(idx) == LANG_FLAG_NONE) {
-        render_slot_flag((uint8_t)(idx - USER_LANG_FIRST));
+        render_slot_flag(user_lang_index(idx));
         kdisp_write_gfx_vtext(&NotoSans_Regular_Nano_10px7b, LABEL_COL_X, label,
                               lang_resolve(idx) == current_lang);
         return;

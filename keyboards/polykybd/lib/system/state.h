@@ -119,10 +119,16 @@ typedef struct _poly_sync_t {
     uint16_t emj_query[16];
     // The active language (poly_lang_t, base/lang_num.h): 16 bits since protocol v49.
     // A 2-byte member, so it sits with emj_query; the byte the 8-bit lang had below
-    // stays as lang_reserved, so the later uint16_t ai_slot stays 2-byte aligned.
+    // is user_lang_page since v51, so the later uint16_t ai_slot stays 2-byte aligned.
     poly_lang_t lang;
+    // The user languages the language layer's user keys list (bit i = index i), set by
+    // the master (lang_user_mask()): both halves list the same ones while a user language
+    // is copied to the other half. Two bytes, so the alignment below does not change.
+    uint16_t user_lang_mask;
     uint8_t  emj_search[4];
-    uint8_t  lang_reserved;
+    // The page of the language layer's user keys (lang_layer.c), with more user
+    // languages than keys. Was lang_reserved (unused) before v51.
+    uint8_t  user_lang_page;
     uint8_t  contrast;
     uint8_t  flags;
     uint8_t  overlay_flags;
@@ -196,13 +202,14 @@ typedef struct _poly_sync_t {
     uint8_t  ai_page;
     uint8_t  ai_pages;
     uint8_t  ai_done_seq;
-    uint8_t  ai_pad[3];      // keeps the struct a multiple of 4, padding-free (3 since v49)
+    uint8_t  ai_pad[1];      // keeps the struct a multiple of 4, padding-free (1 since v51)
 } poly_sync_t;
 // The split CRC runs over every byte from offset 4: no padding inside or at the end.
-_Static_assert(sizeof(poly_sync_t) == offsetof(poly_sync_t, ai_pad) + 3u,
+_Static_assert(sizeof(poly_sync_t) == offsetof(poly_sync_t, ai_pad) + 1u,
                "poly_sync_t has tail padding: resize ai_pad");
 _Static_assert(offsetof(poly_sync_t, ai_slot) == offsetof(poly_sync_t, ai_mode) + 1u &&
-               offsetof(poly_sync_t, emj_search) == offsetof(poly_sync_t, lang) + 2u,
+               offsetof(poly_sync_t, user_lang_mask) == offsetof(poly_sync_t, lang) + 2u &&
+               offsetof(poly_sync_t, emj_search) == offsetof(poly_sync_t, user_lang_mask) + 2u,
                "poly_sync_t: no padding around the 2-byte members");
 
 // ⚠️ An oversized payload is dropped without a log line (see latin_sync_t).
@@ -330,6 +337,17 @@ typedef struct _poly_eeconf_t {
     // ⚠️ TAIL5_FMT_OK when regional_mask was written by a build that knows it. Offset
     // 182 held a keycode high byte, so it cannot read 0xE9 by accident.
     uint8_t  tail5_fmt;
+    // The language recents as 16-bit numbers (v51): mru_lang[] holds the low bytes of
+    // lang+1, mru_lang_hi[] the high bytes (keys_com/mru.c). Valid when tail6_fmt is
+    // TAIL6_FMT_OK; otherwise mru_lang[] is the byte form of a board before v51.
+    // CRC-8 of mru_lang[] and mru_lang_hi[] (mru_lang_check()). save_user_mru_if_dirty()
+    // writes tail6_fmt = TAIL6_FMT_WRITING alone, the CRC, both arrays, then
+    // tail6_fmt = TAIL6_FMT_OK alone. A power loss inside the first marker write can
+    // still leave 0x00 (the EEPROM emulation writes one byte as several flash words). The CRC catches
+    // firmware before v51 rewriting mru_lang[] after a finished v51 save.
+    uint8_t  mru_lang_check;
+    uint8_t  tail6_fmt;
+    uint8_t  mru_lang_hi[MRU_CAP];
 } poly_eeconf_t;
 
 #define EMJ_SEARCH_MODE_ON  0x01   // poly_eeconf_t.emj_search_mode: search mode chosen
@@ -340,6 +358,8 @@ typedef struct _poly_eeconf_t {
 // poly_eeconf_t.tail4_fmt since v49: lang16_lo | lang16_hi << 8 is the active language.
 #define TAIL4_FMT_LANG16    0xE7
 #define TAIL5_FMT_OK        0xE9   // poly_eeconf_t.tail5_fmt: regional_mask is real
+#define TAIL6_FMT_OK        0xEB   // poly_eeconf_t.tail6_fmt: mru_lang_hi is real
+#define TAIL6_FMT_WRITING   0xEC   // ...a save of both arrays started and did not finish
 // poly_eeconf_t.keymap_mig, ordered: every migration <= the marker has run; below the
 // first value means none. A new migration takes the next value.
 // KEYMAP_MIG_AI_KEY: the stored layouts have the AI key where the split72 defaults
@@ -357,6 +377,39 @@ _Static_assert(offsetof(poly_eeconf_t, keymap_mig) == offsetof(poly_eeconf_t, ke
 _Static_assert(offsetof(poly_eeconf_t, tail3_fmt) == 168, "tail3_fmt must stay at user offset 168 (an even, high-byte offset of the old keymap)");
 _Static_assert(offsetof(poly_eeconf_t, tail3_fmt) == offsetof(poly_eeconf_t, turn_off) + 1,
                "stamp_tail3_fmt() writes turn_off..tail3_fmt as one 2-byte block");
+_Static_assert(offsetof(poly_eeconf_t, tail6_fmt) == 184, "tail6_fmt must stay at user offset 184 (an even, high-byte offset of the old keymap)");
+_Static_assert(offsetof(poly_eeconf_t, tail6_fmt) == offsetof(poly_eeconf_t, mru_lang_check) + 1,
+               "tail6_fmt follows mru_lang_check");
+
+// CRC-8 (polynomial 0x07) of the language recents: the low bytes, then the high bytes.
+static inline uint8_t mru_lang_check(const uint8_t lo[MRU_CAP], const uint8_t hi[MRU_CAP]) {
+    uint8_t crc = 0;
+    for (uint8_t i = 0; i < 2u * MRU_CAP; i++) {
+        crc ^= (i < MRU_CAP) ? lo[i] : hi[i - MRU_CAP];
+        for (uint8_t b = 0; b < 8; b++) crc = (uint8_t)((crc & 0x80u) ? (uint8_t)((crc << 1) ^ 0x07u) : (uint8_t)(crc << 1));
+    }
+    return crc;
+}
+
+// The language recents to load (mru_load()): *lo and *hi.
+// - No v51 marker: mru_lang[] is the byte form of a board before v51; *hi is NULL.
+// - Marker and check byte match: the 16-bit list.
+// - TAIL6_FMT_WRITING (a save that did not finish), or the marker with a CRC that
+//   differs (firmware before v51 rewrote mru_lang[] after an upgrade): neither array can
+//   be trusted with the other, so the language recents start empty (all zero = empty).
+static inline void eeconf_mru_lang(const poly_eeconf_t* ee, const uint8_t** lo, const uint8_t** hi) {
+    static const uint8_t k_empty[MRU_CAP] = {0};
+    if (ee->tail6_fmt != TAIL6_FMT_OK && ee->tail6_fmt != TAIL6_FMT_WRITING) {
+        *lo = ee->mru_lang;
+        *hi = NULL;
+    } else if (ee->tail6_fmt == TAIL6_FMT_OK && ee->mru_lang_check == mru_lang_check(ee->mru_lang, ee->mru_lang_hi)) {
+        *lo = ee->mru_lang;
+        *hi = ee->mru_lang_hi;
+    } else {
+        *lo = k_empty;
+        *hi = k_empty;
+    }
+}
 _Static_assert(offsetof(poly_eeconf_t, tail5_fmt) == 182, "tail5_fmt must stay at user offset 182 (an even, high-byte offset of the old keymap)");
 _Static_assert(offsetof(poly_eeconf_t, tail5_fmt) == offsetof(poly_eeconf_t, regional_mask) + 9,
                "stamp_tail5_fmt() writes regional_mask..tail5_fmt as one 10-byte block");

@@ -55,6 +55,27 @@ PRIVATE_TAG_LANGS = {
     "sx": "scn", "ct": "crh", "pz": "pol",
 }
 
+# A second layout of a language that is already built in, whose tag keeps the language's
+# own 2-letter code: private code -> (language, middle part). Serbian has a real script
+# code. The other middle parts are private: no ISO 15924 script has these names.
+PRIVATE_TAG_VARIANTS = {
+    "rl": ("sr", "Latn"),   # Serbian in Latin script
+    "tf": ("tr", "Fkey"),   # Turkish F
+    "bp": ("bg", "Phon"),   # Bulgarian phonetic
+    "gp": ("el", "Poly"),   # Greek polytonic
+}
+
+# What the language key of such a layout shows instead of the tag without its middle
+# part, which would be the label of the language's first layout ("sr-RS").
+KEY_LABELS = {"rlRS": "srl-RS", "tfTR": "trf-TR", "bpBG": "bgp-BG", "gpGR": "elp-GR"}
+
+
+def key_label(code, tag):
+    """The language key's text: "de-DE", "haw-US", or the entry in KEY_LABELS."""
+    m = TAG_RE.fullmatch(tag)
+    return KEY_LABELS.get(code) or f"{m.group(1)}-{m.group(3)}"
+
+
 TAG_RE = re.compile(r"([a-z]{2,3})(?:-([A-Z][a-z]{3}))?-([A-Z]{2})")   # used with fullmatch()
 TAG_BYTES = 9
 
@@ -149,7 +170,10 @@ def check(languages, path=PATH):
             m = TAG_RE.fullmatch(tag)
             if m.group(3) != code[2:]:
                 raise ValueError(f"lang_sets.json: tag {tag} of {code} names another country")
-            if m.group(1) != PRIVATE_TAG_LANGS.get(code[:2], code[:2]):
+            variant = PRIVATE_TAG_VARIANTS.get(code[:2])
+            if variant and m.group(1, 2) != variant:
+                raise ValueError(f"lang_sets.json: tag {tag} of {code} is not {'-'.join(variant)}-{code[2:]}")
+            if not variant and m.group(1) != PRIVATE_TAG_LANGS.get(code[:2], code[:2]):
                 raise ValueError(f"lang_sets.json: tag {tag} of {code} names another language")
         all_tags = tags_of(path, v)
         if not isinstance(pinned, str) or int(pinned, 16) != tag_crc32(all_tags):

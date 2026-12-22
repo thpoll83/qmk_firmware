@@ -180,6 +180,8 @@ CLDR_ALIAS = {"nn": "nb", "es-MX": "es-419", "es-AR": "es-419", "es-CO": "es-419
 # ".xml"). Windows installs Arabic (102) AZERTY for the three Maghreb cultures
 # (learn.microsoft.com, "Default input locales for Windows language packs").
 CLDR_FILE = {t: "ar-t-k0-windows-azerty" for t in ("ar-DZ", "ar-MA", "ar-TN")}
+CLDR_FILE.update({"rl-RS": "sr-Latn-t-k0-windows", "tf-TR": "tr-t-k0-windows-legacy",
+                  "bp-BG": "bg-t-k0-windows-qwerty-legacy", "gp-GR": "el-POLYTON-t-k0-windows"})
 
 
 def cldr_level(mods):
@@ -245,6 +247,8 @@ for t in "ar-AE ar-SY ar-JO ar-LB ar-YE ar-KW ar-OM ar-PS ar-QA ar-BH ar-SD ar-L
     MAC.setdefault(t, "Arabic")
 for t in "ar-DZ ar-TN".split():
     MAC.setdefault(t, "Arabic-AZERTY")
+MAC.update({"rl-RS": "Serbian-Latin", "tf-TR": "Turkish-Standard", "bp-BG": "Bulgarian-Phonetic",
+            "gp-GR": "GreekPolytonic"})
 for t in "fr-CD fr-CI fr-CM fr-SN fr-MG fr-NC ty-PF".split():
     MAC.setdefault(t, "French")
 for t in ("id-ID fj-FJ tl-PH en-ZA af-ZA sw-KE en-NG ms-MY en-PG en-GH en-UG en-ZM sw-TZ en-PK en-PH en-SG en-LK "

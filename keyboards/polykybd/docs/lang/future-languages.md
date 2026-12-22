@@ -16,6 +16,29 @@ Adding a language therefore = three things:
 
 ---
 
+## 2026-12 second layouts: rl-RS tf-TR bp-BG gp-GR — IMPLEMENTED
+
+Language set 5 (241 → 245). Each is another layout of a language that is already built in
+and exists on Windows, Linux and macOS. `lang/scripts/_gen_second_layouts.py` writes the
+columns from CLDR release-42; `lang/os_legends.yaml` has the Linux and macOS cells.
+
+| Code | Tag | Key label | Windows KLID | xkb | Apple input source |
+|---|---|---|---|---|---|
+| rl-RS Serbian Latin | `sr-Latn-RS` | srl-RS | 0000081a | `rs(latin)` | Serbian-Latin |
+| tf-TR Turkish F | `tr-Fkey-TR` | trf-TR | 0001041f | `tr(f)` | Turkish-Standard |
+| bp-BG Bulgarian phonetic | `bg-Phon-BG` | bgp-BG | 00040402 (Phonetic Traditional) | `bg(phonetic)` | Bulgarian-Phonetic |
+| gp-GR Greek polytonic | `el-Poly-GR` | elp-GR | 00060408 | `gr(polytonic)` | GreekPolytonic |
+
+- `Latn` is a script code. `Fkey`, `Phon` and `Poly` are private: the tag field for the
+  script tells the layouts apart (`lang_sets.py` `PRIVATE_TAG_VARIANTS`).
+- The key label normally is the tag without its middle part, which would be the label of
+  the first layout, so these four have their own (`lang_sets.py` `KEY_LABELS`).
+- gp-GR shows the accent a dead key adds, not the ASCII character Windows types with
+  Space: 12 more `DK_*` glyphs. The archaic letters ϙ Ϛ ϛ ϝ Ϟ Ϡ ϡ are in the `_Greek_` font.
+- No new flag and no font-pack change.
+- ⚠️ The macOS cells come from CLDR release-42 and a third-party layout list, not yet from
+  `dump_macos_layout.py`. Nothing was tested on a keyboard.
+
 ## 2026-12 European batch — IMPLEMENTED
 
 `NUM_LANG` 223 → 240, language set 3 (`lang/lang_sets.json`). Generator:
@@ -244,8 +267,8 @@ new flags: AL MD TM SO RW).
 
 | Limit | Used | Max | Left |
 |---|---|---|---|
-| Language keycodes: `0xA000 + enum lang` (protocol v47) | 241 | 8192 (0xA000..0xBFFF, above `UM(0x1FFF)`) | more than the language numbers allow |
-| Language numbers: 16 bits, `NUM_LANG <= 8176`, 16 user languages fixed at 8176..8191 (protocol v51) | 241 | 8176 | 7935; the language recents hold 16-bit numbers since v51 |
+| Language keycodes: `0xA000 + enum lang` (protocol v47) | 245 | 8192 (0xA000..0xBFFF, above `UM(0x1FFF)`) | more than the language numbers allow |
+| Language numbers: 16 bits, `NUM_LANG <= 8176`, 16 user languages fixed at 8176..8191 (protocol v51) | 245 | 8176 | 7931; the language recents hold 16-bit numbers since v51 |
 | Fonts: resident + pack, `FONTPACK_MAX_FONTS` | 24 + 195 | 255 | 36 (`dev/tools/tests/fontpack_capacity_test.py`) |
 | Firmware image (split72, text + data) | 702 KB | 2 MB partition | about 1.3 MB; one Latin column costs about 1 KB, one Indic column about 1.5 KB |
 | Flags font: the glyph bitmap offset is 32 bits (pack ABI 4) | last flag starts at 61,446 B | 4 GB | no limit of its own |

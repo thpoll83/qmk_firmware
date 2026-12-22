@@ -768,7 +768,7 @@ like the glyph script:
 ## Dead-key accents (`dev/tools/accent_glyphs.py`, `DK_*`)
 
 A key whose base legend is only an accent (`´ ` ¨ ^ ~ ° ˇ ˘ ˝ ˛ ¸ ˙ ¯`, the dead keys)
-draws one of 13 resident `IconsFont` glyphs, U+10004E..U+10005A, named `DK_ACUTE` and so
+draws one of 25 resident `IconsFont` glyphs, U+10004E..U+100066, named `DK_ACUTE` and so
 on. The names are rows of `lang/lut/named_glyphs.yaml`, which the generator keeps in step;
 `dev/scripts/run_cog.sh` writes the macros into `lang/named_glyphs.h`. In the 27 px latin
 face these accents are 3 to 5 px tall.

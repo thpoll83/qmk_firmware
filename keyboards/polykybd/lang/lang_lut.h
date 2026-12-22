@@ -283,6 +283,10 @@ enum lang_layer {
     LANG_KWGB,
     LANG_GVIM,
     LANG_PZPL,
+    LANG_RLRS,
+    LANG_TFTR,
+    LANG_BPBG,
+    LANG_GPGR,
     //[[[end]]]
     NUM_LANG };
 

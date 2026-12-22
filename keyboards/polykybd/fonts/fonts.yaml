@@ -540,8 +540,8 @@ fonts:
   - {category: jp, variant: _Punct_, ranges: [[0x3001, 0x3002], [0x3008, 0x3011]]}
   - {category: hebrew, variant: _HebrewDots_, ranges: [[0x5b0, 0x5c7]]}
   - {category: hebrew, variant: _Hebrew_, size: 16, ranges: [[0x5d0, 0x5ea], [0x5f0, 0x5f4]]}
-  - {category: latin, variant: _Cyrillic_, size: 16, ranges: [[0x401, 0x46b], [0x490, 0x4bb], [0x4d0, 0x4f3]]}
-  - {category: latin, variant: _Greek_, ranges: [[0x384, 0x385], [0x391, 0x3a1], [0x3a3, 0x3c9]]}
+  - {category: latin, variant: _Cyrillic_, size: 16, ranges: [[0x401, 0x46b], [0x46d, 0x46d], [0x490, 0x4bb], [0x4d0, 0x4f3]]}
+  - {category: latin, variant: _Greek_, ranges: [[0x384, 0x385], [0x391, 0x3a1], [0x3a3, 0x3c9], [0x3d9, 0x3db], [0x3dd, 0x3de], [0x3e0, 0x3e1]], note: 'The archaic letters ϙ Ϛ ϛ ϝ Ϟ Ϡ ϡ are for gp-GR (Greek polytonic).'}
   - {category: latin, variant: _LetterMod_, ranges: [[0x2c6, 0x2dd]]}
   - {category: latin, variant: _SZ_, render_height: 44, ranges: [[0x1e9e, 0x1e9e]]}
   - {category: kr, variant: _Consonants_, ranges: [[0x1100, 0x1112]]}

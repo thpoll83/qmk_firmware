@@ -143,7 +143,13 @@ DK_SPACING = {"DK_ACUTE": "\u00B4", "DK_GRAVE": "\u0060", "DK_DIAERESIS": "\u00A
               "DK_CIRCUMFLEX": "\u005E", "DK_TILDE": "\u007E", "DK_RING": "\u00B0",
               "DK_CARON": "\u02C7", "DK_BREVE": "\u02D8", "DK_DOUBLE_ACUTE": "\u02DD",
               "DK_OGONEK": "\u02DB", "DK_CEDILLA": "\u00B8", "DK_DOT_ABOVE": "\u02D9",
-              "DK_MACRON": "\u00AF"}
+              "DK_MACRON": "\u00AF",
+              "DK_PERISPOMENI": "\u1FC0", "DK_YPOGEGRAMMENI": "\u037A",
+              "DK_PSILI": "\u1FBF", "DK_DASIA": "\u1FFE",
+              "DK_PSILI_VARIA": "\u1FCD", "DK_PSILI_OXIA": "\u1FCE",
+              "DK_PSILI_PERISPOMENI": "\u1FCF", "DK_DASIA_VARIA": "\u1FDD",
+              "DK_DASIA_OXIA": "\u1FDE", "DK_DASIA_PERISPOMENI": "\u1FDF",
+              "DK_DIALYTIKA_TONOS": "\u0385", "DK_DIALYTIKA_VARIA": "\u1FED"}
 
 
 def _fold_dead_keys(cps, name_to_cp):

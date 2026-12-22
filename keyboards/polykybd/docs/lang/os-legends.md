@@ -88,6 +88,7 @@ layout the host selects (`polyhost/input/xkb_variants.py`).
 | pl-PL | Linux | xkb `pl`: € on AltGr+5 (Windows Polish (Programmers): AltGr+U, where xkb types ↓) |
 | pl-PL | macOS | Apple Polish Pro: € on Option+3; Option+U is a dead ¨ |
 | pz-PL | Linux | xkb `pl(qwertz)`: € on AltGr+E and \| on AltGr+W (Windows Polish (214): € on AltGr+U, ¦ on AltGr+W); Shift+4 types $, not ¤ |
+| rl-RS tf-TR bp-BG gp-GR | Linux, macOS | the second layouts of Serbian, Turkish, Bulgarian and Greek; the comment above each block in `os_legends.yaml` lists the keys. Greek polytonic has its accents on other keys on each OS |
 | sk-SK | Linux | xkb `sk`: \\ \| on the ISO key left of Y (Windows Slovak: & *) |
 | sk-SK | Windows | Caps Lock leaves the number row lower case (ľ š č ť ž ý á í é); xkb `sk` and macOS Slovak type the capitals, which the table shows |
 | pt-BR | Linux | xkb `br`: © on AltGr+C (Windows Portuguese (Brazil ABNT): ₢, the table) |
@@ -161,7 +162,7 @@ git -C /tmp/cldr42 sparse-checkout set keyboards/windows
 python3 lang/scripts/check_legends_os.py --cldr /tmp/cldr42/keyboards --host ../../../PolyKybdHost
 ```
 
-- `lang/legend_os_accept.yaml` lists today's known differences (1,874 cells in 128
+- `lang/legend_os_accept.yaml` lists today's known differences (1,890 cells in 129
   languages on 2026-12-22), each as what the OS types and what the keyboard draws: a
   listed cell that changes to another wrong legend is reported too. Some are intended
   (the OS cases above); many are legends still to fix (fixed so far: #560
@@ -172,7 +173,8 @@ python3 lang/scripts/check_legends_os.py --cldr /tmp/cldr42/keyboards --host ../
   (Programmers)). Those pairs are not compared. Check whether the host's pick is right.
 - The Windows file is chosen by locale, with the aliases in the script: the
   Latin-American Spanish copies use `es-419`, pt-AO and pt-MZ use `pt-PT`. `CLDR_FILE`
-  names a variant file (ar-DZ, ar-MA and ar-TN: Arabic (102) AZERTY).
+  names a variant file (ar-DZ, ar-MA and ar-TN: Arabic (102) AZERTY; the second layouts of a language).
+- The accent keys of gp-GR are listed: CLDR has the character a dead key types with Space.
 - Arabic keycaps draw brackets mirrored, as right-to-left text shows them, so every
   bracket of an ar-* layout is a listed difference.
 - Not in CI: it needs libxkbcommon, a PolyKybdHost checkout and the CLDR release-42 files.

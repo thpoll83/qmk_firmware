@@ -1414,3 +1414,117 @@ to-TO:
     # Apple Tongan has ʻ on the key left of 1, and a plain ' key.
     KC_GRAVE: {base: "OKINA", shift: "~", caps: "OKINA"}
     KC_QUOTE: {altgr: ""}
+
+rl-RS:
+  linux:
+    # xkb rs(latin): ` left of 1; „ “ ’ ‘ and — on AltGr, which Windows Serbian (Latin)
+    # does not have; ł on both AltGr+K and AltGr+L.
+    KC_GRAVE: {base: "`", caps: "`", altgr: "NOT_SIGN"}
+    KC_L: {altgr: "LATIN_0142"}
+    KC_S: {altgr: "DBL_LOW_9_QUOTE"}
+    KC_D: {altgr: "PUNCT_201C"}
+    KC_SLASH: {altgr: "ARMENIAN_2014"}
+    KC_NONUS_BACKSLASH: {altgr: "|"}
+  macos:
+    # Apple Serbian (Latin): Y and Z are not swapped, ' on Shift+7, < > left of 1, / ? on
+    # the key right of 0.
+    KC_Y: {base: "y", shift: "Y"}
+    KC_Z: {base: "z", shift: "Z"}
+    KC_7: {shift: "'"}
+    KC_GRAVE: {base: "<", shift: ">", caps: "<"}
+    KC_MINUS: {base: "/", shift: "?", caps: "/"}
+
+tf-TR:
+  linux:
+    # xkb tr(f): the circumflex vowels â î ô û and ® ° “ ” ¢ § · on AltGr, where Windows
+    # Turkish F has æ ß ø ¢ µ.
+    KC_T: {altgr: "LATIN_00F4"}
+    KC_U: {altgr: "REGISTERED_SIGN"}
+    KC_O: {altgr: "DEGREE"}
+    KC_A: {altgr: "LATIN_00FB"}
+    KC_S: {altgr: "LATIN_00EE"}
+    KC_F: {altgr: "LATIN_00E2"}
+    KC_G: {altgr: "LATIN_00FB"}
+    KC_K: {altgr: "U\"\\f\\f\\f\" MICRO_SIGN"}
+    KC_C: {altgr: "PUNCT_201C"}
+    KC_V: {altgr: "CENT_SIGN"}
+    KC_B: {altgr: "PUNCT_201D"}
+    KC_M: {altgr: "U\"\\f\\f\\f\" SECTION"}
+    KC_QUOTE: {altgr: "#"}
+    KC_SLASH: {altgr: "MIDDLE_DOT"}
+  macos:
+    # Apple Turkish F: < > left of 1.
+    KC_GRAVE: {base: "<", shift: ">", caps: "<"}
+
+bp-BG:
+  linux:
+    # xkb bg(phonetic): the old and Russian letters and typographic signs on AltGr; “ „ –
+    # on Shift; ѝ Ѝ on the ISO key. Windows Bulgarian (Phonetic Traditional) has no AltGr.
+    KC_Q: {altgr: "CYRILLIC_SM_YAT"}
+    KC_E: {altgr: "CYRILLIC_SM_E"}
+    KC_R: {altgr: "REGISTERED_SIGN"}
+    KC_T: {altgr: "U\"\\x2122\""}
+    KC_Y: {altgr: "CYRILLIC_SM_BIG_YUS"}
+    KC_I: {altgr: "CYRILLIC_SM_I_W_GRAVE"}
+    KC_S: {altgr: "COPYRIGHT_SIGN"}
+    KC_J: {altgr: "CYRILLIC_SM_IOTIFIED_BIG_YUS"}
+    KC_X: {altgr: "CYRILLIC_SM_YERU"}
+    KC_C: {altgr: "COPYRIGHT_SIGN"}
+    KC_4: {altgr: "EURO_SIGN"}
+    KC_9: {altgr: "["}
+    KC_0: {altgr: "]"}
+    KC_MINUS: {shift: "PUNCT_2013"}
+    KC_EQUAL: {altgr: "ARMENIAN_2014"}
+    KC_SEMICOLON: {altgr: "U\"\\x2026\""}
+    KC_QUOTE: {altgr: "PUNCT_2019"}
+    KC_COMMA: {shift: "DBL_LOW_9_QUOTE", altgr: "DBL_ANGLE_QMARK_L"}
+    KC_DOT: {shift: "PUNCT_201C", altgr: "DBL_ANGLE_QMARK_R"}
+    KC_NONUS_BACKSLASH: {base: "CYRILLIC_SM_I_W_GRAVE", shift: "CYRILLIC_I_W_GRAVE", altgr: "|"}
+  macos:
+    # Apple Bulgarian - QWERTY: ^ and & on Shift+6 7, as on a US keyboard.
+    KC_6: {shift: "^"}
+    KC_7: {shift: "&"}
+
+gp-GR:
+  linux:
+    # xkb gr(polytonic) has its accents on [ ] ; ' only: perispomeni and dialytika,
+    # iota subscript, oxia and psili, varia and dasia. The other keys type their ASCII
+    # characters, and AltGr the archaic letters.
+    KC_W: {shift: "GREEK_SIGMA", altgr: "GREEK_SM_ARCHAIC_KOPPA"}
+    KC_Y: {altgr: ""}
+    KC_S: {altgr: "GREEK_SM_STIGMA"}
+    KC_F: {altgr: "GREEK_SM_DIGAMMA"}
+    KC_B: {altgr: "GREEK_SM_SAMPI"}
+    KC_1: {altgr: "PUNCT_2022"}
+    KC_2: {altgr: "HALF_SIGN"}
+    KC_3: {altgr: "U\"\\f\\f\\f\" POUND_SIGN"}
+    KC_4: {altgr: "QUATER_SIGN"}
+    KC_5: {altgr: ""}
+    KC_6: {altgr: ""}
+    KC_8: {altgr: ""}
+    KC_9: {altgr: ""}
+    KC_GRAVE: {base: "`", shift: "~", caps: "`"}
+    KC_MINUS: {base: "-", shift: "_", caps: "-"}
+    KC_EQUAL: {base: "EQUALS", shift: "+", caps: "EQUALS"}
+    KC_LBRC: {shift: "DIAERESIS", altgr: "MOD_MACRON"}
+    KC_RBRC: {base: "DK_YPOGEGRAMMENI", shift: "", caps: "DK_YPOGEGRAMMENI", altgr: "MOD_BREVE"}
+    KC_BACKSLASH: {base: "BACKSLASH", shift: "|", caps: "BACKSLASH"}
+    KC_SEMICOLON: {base: "DK_ACUTE", shift: "DK_PSILI", caps: "DK_ACUTE", altgr: ""}
+    KC_QUOTE: {base: "DK_GRAVE", shift: "DK_DASIA", caps: "DK_GRAVE", altgr: "'"}
+    KC_COMMA: {altgr: "DBL_ANGLE_QMARK_L"}
+    KC_DOT: {altgr: "DBL_ANGLE_QMARK_R"}
+    KC_SLASH: {base: "/", shift: "?", caps: "/"}
+    KC_NONUS_BACKSLASH: {base: "DBL_ANGLE_QMARK_L", shift: "DBL_ANGLE_QMARK_R", caps: "DBL_ANGLE_QMARK_L"}
+  macos:
+    # Apple Greek Polytonic: the accents of Windows, with psili-varia on = (Windows: \),
+    # psili-perispomeni on - (Windows: =) and dasia with each on Shift. Option types the
+    # ASCII character of an accent key.
+    KC_GRAVE: {base: "`", shift: "~", caps: "`"}
+    KC_MINUS: {base: "DK_PSILI_PERISPOMENI", shift: "DK_DASIA_PERISPOMENI", caps: "DK_PSILI_PERISPOMENI", altgr: "-"}
+    KC_EQUAL: {base: "DK_PSILI_VARIA", shift: "DK_DASIA_VARIA", caps: "DK_PSILI_VARIA", altgr: "="}
+    KC_LBRC: {altgr: "["}
+    KC_RBRC: {shift: "GRAVE_ACCENT", altgr: "]"}
+    KC_BACKSLASH: {base: "BACKSLASH", shift: "|", caps: "BACKSLASH"}
+    KC_SEMICOLON: {altgr: ";"}
+    KC_QUOTE: {altgr: "'"}
+    KC_SLASH: {altgr: "/"}

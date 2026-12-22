@@ -529,6 +529,24 @@
     "pol-PL"
    ],
    "tag_crc32": "0x726d3c61"
+  },
+  {
+   "version": 5,
+   "count": 245,
+   "crc32": "0xd604143a",
+   "add": [
+    "rlRS",
+    "tfTR",
+    "bpBG",
+    "gpGR"
+   ],
+   "tags": [
+    "sr-Latn-RS",
+    "tr-Fkey-TR",
+    "bg-Phon-BG",
+    "el-Poly-GR"
+   ],
+   "tag_crc32": "0x1a669e25"
   }
  ]
 }

@@ -775,7 +775,7 @@ languages:
     linux: {xkb: "in(ori)"}
     macos: {none: "not decided"}
   si-LK:
-    windows: {klid: "0000045b"}  # Sinhala
+    windows: {klid: "0001045b", why: "the keycaps show Sinhala - Wij 9, and the host selects it when it is installed"}  # Sinhala - Wij 9
     linux: {xkb: "lk"}
     macos: {none: "not decided"}
   km-KH:

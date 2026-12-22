@@ -45,7 +45,7 @@ cells:
   KC_QUOTE: [BENGALI_099F, BENGALI_09A0, BENGALI_099F, null]
   KC_COMMA: [',', BENGALI_09B7, ',', null]
   KC_DOT: [., null, ., null]
-  KC_SLASH: [BENGALI_09AF, BENGALI_09DF, BENGALI_09AF, null]
+  KC_SLASH: [য়, য, য়, null]
   '{letter.hoffset}': [null, 40, null, 52]
   '{letter.voffset}': [null, 0, null, 12]
   '{num.hoffset}': [null, 28, null, 52]

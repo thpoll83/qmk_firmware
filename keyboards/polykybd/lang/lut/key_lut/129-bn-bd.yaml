@@ -3,6 +3,7 @@
 cells:
   header: [bn-BD, null, null, null]
   KC_A: [BENG_DC_09CB, U"\x06\x06" BENGALI_0993, BENG_DC_09CB, null]
+  KC_B: [ব, null, ব, null]
   KC_C: [BENGALI_09AE, BENGALI_09A3, BENGALI_09AE, BENGALI_098F]
   KC_D: [BENG_DC_09CD, U"\b\b\b\b" BENGALI_0985, BENG_DC_09CD, BENGALI_0987]
   KC_E: [BENG_DC_09BE, BENGALI_0986, BENG_DC_09BE, null]

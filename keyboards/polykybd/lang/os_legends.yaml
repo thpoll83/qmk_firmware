@@ -466,6 +466,10 @@ uk-UA:
     # Windows Ukrainian types ё Ё on the key left of 1 (the column follows it); xkb ua types
     # ' and ʼ (U+02BC). No font has U+02BC, so the Shift legend is the same-looking ’.
     KC_GRAVE: {base: "'", shift: "PUNCT_2019", caps: "'"}
+    # What this OS types on the key; the column has the other OS.
+    KC_BACKSLASH: {base: "ґ", shift: "Ґ", caps: ""}
+    KC_NONUS_BACKSLASH: {base: "/", shift: "|", caps: "/"}
+    KC_NONUS_HASH: {base: "ґ", shift: "Ґ", caps: ""}
   windows:
     # The column has the AltGr legends of xkb ua. Windows Ukrainian (Enhanced) types
     # nothing on AltGr there: ў љ ђ ј ы ё џ ћ њ ъ э
@@ -480,6 +484,8 @@ uk-UA:
     KC_Y: {altgr: ""}
     KC_RBRC: {altgr: ""}
     KC_QUOTE: {altgr: ""}
+    # What this OS types on the key; the column has the other OS.
+    KC_GRAVE: {base: "'", shift: "₴", caps: "'"}
 
 ar-EG:
   linux:
@@ -904,6 +910,8 @@ pz-PL:
     KC_LBRC: {caps: "Ż"}
     KC_BACKSLASH: {caps: "Ó"}
     KC_QUOTE: {caps: "Ą"}
+    # What this OS types on the key; the column has the other OS.
+    KC_RBRC: {caps: "Ś"}
   windows:
     # Caps Lock legends for this OS only.
     KC_4: {caps: "4"}
@@ -927,6 +935,9 @@ be-BY:
     # The column has the AltGr legends of xkb by. Windows Belarusian types nothing on
     # AltGr there: ґ
     KC_U: {altgr: ""}
+  linux:
+    # What this OS types on the key; the column has the other OS.
+    KC_NONUS_BACKSLASH: {base: "/", shift: "|", caps: "/"}
 
 da-DK:
   windows:
@@ -1159,6 +1170,9 @@ fo-FO:
     # The column has the AltGr legends of xkb fo. Windows Faeroese types nothing on
     # AltGr there: @
     KC_Q: {altgr: ""}
+  linux:
+    # What this OS types on the key; the column has the other OS.
+    KC_RBRC: {base: "ð", shift: "Ð", caps: ""}
 
 fr-BE:
   windows:
@@ -1205,7 +1219,7 @@ fr-CI:
   windows:
     # The column has the AltGr legends of xkb fr. Windows French types nothing on
     # AltGr there: |
-    KC_NONUS_BACKSLASH: {altgr: ""}
+    KC_NONUS_BACKSLASH: {altgr: "", caps: "<"}
   linux:
     # Caps Lock legends for this OS only.
     KC_M: {caps: ","}
@@ -1234,7 +1248,7 @@ fr-CM:
   windows:
     # The column has the AltGr legends of xkb cm. Windows French types nothing on
     # AltGr there: |
-    KC_NONUS_BACKSLASH: {altgr: ""}
+    KC_NONUS_BACKSLASH: {altgr: "", caps: "<"}
   linux:
     # Caps Lock legends for this OS only.
     KC_M: {caps: ","}
@@ -1263,7 +1277,7 @@ fr-FR:
   windows:
     # The column has the AltGr legends of xkb fr. Windows French types nothing on
     # AltGr there: |
-    KC_NONUS_BACKSLASH: {altgr: ""}
+    KC_NONUS_BACKSLASH: {altgr: "", caps: "<"}
   linux:
     # Caps Lock legends for this OS only.
     KC_M: {caps: ","}
@@ -1292,7 +1306,7 @@ fr-MG:
   windows:
     # The column has the AltGr legends of xkb fr. Windows French types nothing on
     # AltGr there: |
-    KC_NONUS_BACKSLASH: {altgr: ""}
+    KC_NONUS_BACKSLASH: {altgr: "", caps: "<"}
   linux:
     # Caps Lock legends for this OS only.
     KC_M: {caps: ","}
@@ -1321,7 +1335,7 @@ fr-NC:
   windows:
     # The column has the AltGr legends of xkb fr. Windows French types nothing on
     # AltGr there: |
-    KC_NONUS_BACKSLASH: {altgr: ""}
+    KC_NONUS_BACKSLASH: {altgr: "", caps: "<"}
   linux:
     # Caps Lock legends for this OS only.
     KC_M: {caps: ","}
@@ -1350,7 +1364,7 @@ fr-SN:
   windows:
     # The column has the AltGr legends of xkb sn. Windows French types nothing on
     # AltGr there: |
-    KC_NONUS_BACKSLASH: {altgr: ""}
+    KC_NONUS_BACKSLASH: {altgr: "", caps: "<"}
   linux:
     # Caps Lock legends for this OS only.
     KC_M: {caps: ","}
@@ -1371,6 +1385,10 @@ fr-SN:
     KC_DOT: {caps: ":"}
     KC_SLASH: {caps: "!"}
     KC_NONUS_BACKSLASH: {caps: "<"}
+    # What this OS types on the key; the column has the other OS.
+    KC_BACKSLASH: {base: "µ", shift: "£"}
+    KC_LBRC: {base: "ŋ", shift: "Ŋ"}
+    KC_QUOTE: {base: "ñ", shift: "Ñ"}
 
 gn-PY:
   windows:
@@ -1387,6 +1405,9 @@ kk-KZ:
     # The column has the AltGr legends of xkb kz. Windows Kazakh types nothing on
     # AltGr there: ё
     KC_GRAVE: {altgr: ""}
+  linux:
+    # What this OS types on the key; the column has the other OS.
+    KC_NONUS_BACKSLASH: {base: "<", shift: ">", caps: "<"}
 
 kl-GL:
   windows:
@@ -1450,9 +1471,12 @@ mt-MT:
   windows:
     # The column has the AltGr legends of xkb mt. Windows Maltese 47-key types nothing
     # on AltGr there: ² € ^
-    KC_2: {altgr: ""}
+    KC_2: {altgr: "", shift: "@"}
     KC_4: {altgr: ""}
-    KC_QUOTE: {altgr: ""}
+    KC_QUOTE: {altgr: "", shift: "QUOTE"}
+    # What this OS types on the key; the column has the other OS.
+    KC_BACKSLASH: {base: "ż", shift: "Ż", caps: ""}
+    KC_NONUS_HASH: {base: "ż", shift: "Ż", caps: ""}
 
 nb-NO:
   windows:
@@ -1567,6 +1591,10 @@ lb-LU:
   windows:
     # xkb ch has | on AltGr+1; Windows Luxembourgish types ¦ there.
     KC_1: {altgr: "BROKEN_BAR"}
+    # What this OS types on the key; the column has the other OS.
+    KC_LBRC: {base: "è", shift: "ü", caps: "è"}
+    KC_QUOTE: {base: "à", shift: "ä", caps: "à"}
+    KC_SEMICOLON: {base: "é", shift: "ö", caps: "é"}
   linux:
     # Caps Lock legends for this OS only.
     KC_LBRC: {caps: "Ü"}
@@ -1671,7 +1699,7 @@ bp-BG:
     KC_I: {altgr: "CYRILLIC_SM_I_W_GRAVE"}
     KC_S: {altgr: "COPYRIGHT_SIGN"}
     KC_J: {altgr: "CYRILLIC_SM_IOTIFIED_BIG_YUS"}
-    KC_X: {altgr: "CYRILLIC_SM_YERU"}
+    KC_X: {altgr: "CYRILLIC_SM_YERU", caps: "Ь"}
     KC_C: {altgr: "COPYRIGHT_SIGN"}
     KC_4: {altgr: "EURO_SIGN"}
     KC_9: {altgr: "["}
@@ -1687,6 +1715,9 @@ bp-BG:
     # Apple Bulgarian - QWERTY: ^ and & on Shift+6 7, as on a US keyboard.
     KC_6: {shift: "^"}
     KC_7: {shift: "&"}
+  windows:
+    # What this OS types on the key; the column has the other OS.
+    KC_X: {caps: "Ь"}
 
 gp-GR:
   linux:
@@ -1864,6 +1895,9 @@ it-IT:
     KC_BACKSLASH: {caps: 'U"\f\f" U_WITH_GRAVE_SMALL'}
     KC_SEMICOLON: {caps: "O_WITH_GRAVE_SMALL"}
     KC_QUOTE: {caps: 'U"\f\f" A_WITH_GRAVE_SMALL'}
+  linux:
+    # What this OS types on the key; the column has the other OS.
+    KC_EQUAL: {caps: "Ì"}
 
 ro-RO:
   windows:
@@ -1895,6 +1929,10 @@ de-DE:
     KC_COMMA: {caps: "COMMA"}
     KC_DOT: {caps: "."}
     KC_NONUS_BACKSLASH: {caps: "<"}
+  windows:
+    # What this OS types on the key; the column has the other OS.
+    KC_MINUS: {caps: ""}
+    KC_NONUS_BACKSLASH: {caps: "<"}
 
 ty-PF:
   linux:
@@ -1915,11 +1953,15 @@ ty-PF:
     KC_LBRC: {caps: "DK_CIRCUMFLEX"}
     KC_RBRC: {caps: "$"}
     KC_BACKSLASH: {caps: "*"}
-    KC_QUOTE: {caps: "U_WITH_GRAVE"}
+    KC_QUOTE: {caps: "U_WITH_GRAVE", base: "ù"}
     KC_COMMA: {caps: ";"}
     KC_DOT: {caps: ":"}
     KC_SLASH: {caps: "!"}
     KC_NONUS_BACKSLASH: {caps: "<"}
+  windows:
+    # What this OS types on the key; the column has the other OS.
+    KC_NONUS_BACKSLASH: {caps: "<"}
+    KC_QUOTE: {base: "ù"}
 
 de-AT:
   linux:
@@ -1940,6 +1982,10 @@ de-AT:
     KC_NONUS_HASH: {caps: "#"}
     KC_COMMA: {caps: "COMMA"}
     KC_DOT: {caps: "."}
+    KC_NONUS_BACKSLASH: {caps: "<"}
+  windows:
+    # What this OS types on the key; the column has the other OS.
+    KC_MINUS: {caps: ""}
     KC_NONUS_BACKSLASH: {caps: "<"}
 
 fr-CD:
@@ -1966,6 +2012,9 @@ fr-CD:
     KC_DOT: {caps: ":"}
     KC_SLASH: {caps: "!"}
     KC_NONUS_BACKSLASH: {caps: "<"}
+  windows:
+    # What this OS types on the key; the column has the other OS.
+    KC_NONUS_BACKSLASH: {caps: "<"}
 
 br-FR:
   linux:
@@ -1990,6 +2039,9 @@ br-FR:
     KC_COMMA: {caps: ";"}
     KC_DOT: {caps: ":"}
     KC_SLASH: {caps: "!"}
+    KC_NONUS_BACKSLASH: {caps: "<"}
+  windows:
+    # What this OS types on the key; the column has the other OS.
     KC_NONUS_BACKSLASH: {caps: "<"}
 
 wo-SN:
@@ -2090,6 +2142,9 @@ mg-MG:
     KC_DOT: {caps: ":"}
     KC_SLASH: {caps: "!"}
     KC_NONUS_BACKSLASH: {caps: "<"}
+  windows:
+    # What this OS types on the key; the column has the other OS.
+    KC_NONUS_BACKSLASH: {caps: "<"}
 
 ln-CD:
   linux:
@@ -2114,6 +2169,9 @@ ln-CD:
     KC_COMMA: {caps: ";"}
     KC_DOT: {caps: ":"}
     KC_SLASH: {caps: "!"}
+    KC_NONUS_BACKSLASH: {caps: "<"}
+  windows:
+    # What this OS types on the key; the column has the other OS.
     KC_NONUS_BACKSLASH: {caps: "<"}
 
 oc-FR:
@@ -2140,6 +2198,9 @@ oc-FR:
     KC_DOT: {caps: ":"}
     KC_SLASH: {caps: "!"}
     KC_NONUS_BACKSLASH: {caps: "<"}
+  windows:
+    # What this OS types on the key; the column has the other OS.
+    KC_NONUS_BACKSLASH: {caps: "<"}
 
 ds-DE:
   linux:
@@ -2160,6 +2221,10 @@ ds-DE:
     KC_NONUS_HASH: {caps: "#"}
     KC_COMMA: {caps: "COMMA"}
     KC_DOT: {caps: "."}
+    KC_NONUS_BACKSLASH: {caps: "<"}
+  windows:
+    # What this OS types on the key; the column has the other OS.
+    KC_MINUS: {caps: ""}
     KC_NONUS_BACKSLASH: {caps: "<"}
 
 co-FR:
@@ -2185,6 +2250,9 @@ co-FR:
     KC_COMMA: {caps: ";"}
     KC_DOT: {caps: ":"}
     KC_SLASH: {caps: "!"}
+    KC_NONUS_BACKSLASH: {caps: "<"}
+  windows:
+    # What this OS types on the key; the column has the other OS.
     KC_NONUS_BACKSLASH: {caps: "<"}
 
 th-TH:
@@ -2239,3 +2307,73 @@ th-TH:
     KC_DOT: {caps: ""}
     KC_SLASH: {caps: ""}
     KC_NONUS_BACKSLASH: {base: "ฃ", shift: "ฅ", caps: "ฅ"}
+
+bn-IN:
+  linux:
+    # What this OS types on the key; the column has the other OS.
+    KC_B: {shift: "ব"}
+  macos:
+    # What this OS types on the key; the column has the other OS.
+    KC_SLASH: {base: "BENGALI_09AF", shift: "BENGALI_09DF", caps: "BENGALI_09AF"}
+
+en-GH:
+  linux:
+    # What this OS types on the key; the column has the other OS.
+    KC_4: {shift: "₵"}
+
+is-IS:
+  windows:
+    # What this OS types on the key; the column has the other OS.
+    KC_QUOTE: {shift: "'"}
+
+ky-KG:
+  linux:
+    # What this OS types on the key; the column has the other OS.
+    KC_BACKSLASH: {base: "ү", shift: "Ү", caps: ""}
+    KC_EQUAL: {base: "ң", shift: "Ң", caps: ""}
+    KC_MINUS: {base: "ө", shift: "Ө", caps: ""}
+    KC_NONUS_BACKSLASH: {base: "/", shift: "|", caps: "/"}
+    KC_NONUS_HASH: {base: "ү", shift: "Ү", caps: ""}
+
+ru-RU:
+  linux:
+    # What this OS types on the key; the column has the other OS.
+    KC_NONUS_BACKSLASH: {base: "/", shift: "|", caps: "/"}
+
+sr-RS:
+  linux:
+    # What this OS types on the key; the column has the other OS.
+    KC_Z: {base: "ж", shift: "Ж"}
+
+tg-TJ:
+  linux:
+    # What this OS types on the key; the column has the other OS.
+    KC_BACKSLASH: {caps: "BACKSLASH"}
+
+tk-TM:
+  linux:
+    # What this OS types on the key; the column has the other OS.
+    KC_6: {shift: "^"}
+    KC_NONUS_BACKSLASH: {base: "<", shift: ">", caps: "<"}
+
+mk-MK:
+  macos:
+    # What this OS types on the key; the column has the other OS.
+    KC_2: {base: "2", shift: "QUOTE", caps: "2"}
+    KC_3: {base: "3", shift: "#", caps: "3"}
+    KC_6: {base: "6", shift: "&", caps: "6"}
+    KC_8: {base: "8", shift: "(", caps: "8"}
+    KC_9: {base: "9", shift: ")", caps: "9"}
+    KC_0: {base: "ZERO", shift: "=", caps: "ZERO"}
+    KC_MINUS: {base: "'", shift: "?", caps: "'"}
+    KC_EQUAL: {base: "+", shift: "*", caps: "+"}
+
+hr-HR:
+  linux:
+    # What this OS types on the key; the column has the other OS.
+    KC_GRAVE: {base: "`", shift: "~", caps: "`"}
+
+bs-BA:
+  linux:
+    # What this OS types on the key; the column has the other OS.
+    KC_GRAVE: {base: "`", shift: "~", caps: "`"}

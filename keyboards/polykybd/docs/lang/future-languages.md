@@ -144,7 +144,7 @@ types with AltGr.
 | kn-IN | InScript, hi-IN moved +0x380 | Windows Kannada (`lang/layouts/kn-windows.xml`): 3 AltGr marks |
 | ml-IN | InScript, hi-IN moved +0x400 | Windows Malayalam: the chillu letters ർ ൻ ൺ ൽ ൿ ൾ, ൗ on AltGr+Q |
 | or-IN | InScript, hi-IN moved +0x200 | Windows Odia: ୱ on B, ୟ on Z and /, 5 AltGr legends |
-| si-LK | new column | Windows Sinhala (Wijesekara, `lang/layouts/si-windows.xml`) with its AltGr layer |
+| si-LK | new column | Windows Sinhala - Wij 9 (Wijesekara, `lang/layouts/si-windows.xml`) with its AltGr layer |
 
 - Fonts: Noto Sans Kannada, Malayalam, Oriya and Sinhala, each with a `Matra` font that
   draws every combining mark of the block on a dotted circle, at PUA 0xE200, 0xE220,

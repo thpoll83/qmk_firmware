@@ -28,6 +28,7 @@ cells:
   KC_X: [GEORGIAN_10EE, null, GEORGIAN_10EE, U"\f\f" GEORGIAN_10F4]
   KC_Y: [GEORGIAN_10E7, null, GEORGIAN_10E7, null]
   KC_Z: [GEORGIAN_10D6, GEORGIAN_10EB, GEORGIAN_10D6, null]
+  KC_GRAVE: [„, “, „, null]
   '{letter.hoffset}': [null, HIDE, null, 50]
   '{letter.voffset}': [3, HIDE, null, 12]
   '{num.hoffset}': [null, 27, null, 50]

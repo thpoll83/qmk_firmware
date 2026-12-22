@@ -74,6 +74,11 @@ layout the host selects (`polyhost/input/xkb_variants.py`).
 | ml-IN | Linux | xkb `in(mal)`: no chillu letters on Shift+V X . 6 8, ASCII Shift legends on 1 2 6 8 /, nothing on AltGr+Q |
 | or-IN | Linux | xkb `in(ori)`: ଵ on B, nothing on Z, ଯ @ on /, visarga ଃ on the base of -, no AltGr legends |
 | si-LK | Linux | xkb has no Wijesekara layout; the host selects `lk(sin_phonetic)`, phonetic: 44 keys get their own Linux legends (letters on their Latin sound keys, US digits and punctuation). The generator writes the block |
+| si-LK | Windows | the column is Sinhala - Wij 9 (`0001045b`), not the default Sinhala layout (`0000045b`). The host selects Wij 9 when it is installed |
+| hr-HR bs-BA | Linux | xkb `hr` `ba`: ` ~ on the key left of 1 (Windows Croatian: the dead keys ¸ ¨) |
+| mk-MK | macOS | Apple Macedonian has other Shift characters on 2 3 6 8 9 0 - = (" # & ( ) = ? *); the column follows Windows Macedonian - Standard and xkb `mk` |
+| ky-KG | Linux | xkb `kg`: ө ң ү on - = \, which are plain signs on Windows |
+| lb-LU | Windows | Luxembourgish types è é à on the base and ü ö ä on Shift; the host selects xkb `ch`, the reverse |
 | he-IL | macOS | Apple Hebrew: Shift types a pointed letter on a few keys and no Latin capital; Option has the points on the digit row |
 | ck-US | Windows | Cherokee Nation (`kbdcher.dll`) types a whole word on 1 2 3 (ᏣᎳᎩ, ᎣᏏᏲ, ᏩᏙ); AltGr types the digit |
 | ck-US | Linux | xkb `us(chr)`: Caps Lock types the Shift syllable |
@@ -87,7 +92,7 @@ layout the host selects (`polyhost/input/xkb_variants.py`).
 | ar-DZ ar-MA ar-TN | macOS | Apple Arabic - AZERTY: the brackets on 5 and - are the other way round than on Windows; Shift+A S C V [ ] as on Linux. ⚠️ From a third-party layout list, not yet checked with `dump_macos_layout.py` |
 | sm-WS to-TO | Linux | xkb has no layout for them; the host selects `us(haw)`: ʻ on the ' key, ' on AltGr+' |
 | sm-WS to-TO | macOS | Apple Samoan has ʻ on the ' key, Apple Tongan on the key left of 1. ⚠️ Same source as the Arabic row above |
-| uk-UA | Linux | xkb `ua`: ' and ʼ on the key left of 1 (Windows: ё Ё); the Shift legend is ’, as no font has U+02BC |
+| uk-UA | Linux | xkb `ua`: ' and ʼ on the key left of 1 (Windows Ukrainian (Enhanced): ' ₴); the Shift legend is ’, as no font has U+02BC; ґ on \, / \| on the ISO key |
 | se-SE se-FI | Linux | xkb `se(smi)`, `fi(smi)`: ± on AltGr+-, \| § on the key left of 1, no AltGr legend on å and ŋ |
 | pl-PL | Linux | xkb `pl`: € on AltGr+5 (Windows Polish (Programmers): AltGr+U, where xkb types ↓) |
 | pl-PL | macOS | Apple Polish Pro: € on Option+3; Option+U is a dead ¨ |
@@ -183,7 +188,7 @@ Before you change a legend because an OS types something else:
 4. A cell that must differ goes under a reason: `--accept <reason> --only <language>`, with
    `--why` for a new reason.
 
-- `unreviewed` is the state of 2026-12-22 (2,620 cells). ⚠️ It is not a list of errors.
+- `unreviewed` is the state of 2026-12-22 (2,205 cells). ⚠️ It is not a list of errors.
   Many entries are one pattern over all keys of a language, for example Latin letters or
   native digits as AltGr hints, and such a pattern is probably a decision. Ask the
   maintainer before you change it, then record the answer as a reason. The script refuses
@@ -192,7 +197,8 @@ Before you change a legend because an OS types something else:
   is read from Microsoft's layout DLLs through kbdlayout.info, because CLDR 42 has the Shift
   character where Caps Lock acts on AltGr only.
 - `caps-unreviewed` is the same for the legends with Caps Lock on, which the check has
-  compared since 2026-12-22.
+  compared since 2026-12-22. The 38 cells left are in languages whose keycaps show another
+  layout than the reference (hy-AM, iu-CA, se-*, ro-*, en-CA, cr-CA, bn-BD).
 - The other groups are exceptions. `confirmed` is the date the maintainer agreed; without it
   the reason is an assumption. `check_legends_os.py --review` lists them, unconfirmed ones
   first, then the longest unreviewed. When an exception still makes sense, write the date
@@ -205,7 +211,9 @@ Before you change a legend because an OS types something else:
   xkb `us(chr)` does not type them (maintainer, 2026-12-22).
 - ⚠️ ar-MA, ar-DZ and ar-TN were changed twice in two days, 21 cells back to their old
   value, because no file said that their layout is Arabic (102) AZERTY.
-- ⚠️ Not compared: macOS (no snapshot; `os_layouts.yaml` names the source), the Caps Lock
-  legends, and the entries with `none` or `not_compared`.
+- ⚠️ Not compared: macOS (no snapshot; `os_layouts.yaml` names the source), and the entries
+  with `none` or `not_compared`. Before you change a column, look up these layouts too
+  (CLDR 42 `keyboards/osx`, `kbdlayout.info/<KLID>/download/klc`): the check passed for
+  hr-HR, mk-MK and bn-IN while the new cell was wrong on Windows or macOS.
 - Right-to-left languages show brackets mirrored; the check mirrors the reference.
 

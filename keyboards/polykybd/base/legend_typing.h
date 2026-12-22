@@ -16,7 +16,7 @@
 #define LTYPE_KEY_SPECIAL_LAST  40u
 #define LTYPE_KC_MINUS          0x2Du
 #define LTYPE_KC_NONUS_BSLS     0x64u
-#define LTYPE_DEAD_FIRST        0x10004Eu   // the DK_* accents of a dead key
+#define LTYPE_DEAD_FIRST        COMPOSE_DK_FIRST   // the DK_* accents of a dead key
 #define LTYPE_DEAD_LAST         0x10005Fu
 
 // The character a glyph of the keyboard's own font stands for (a combining mark drawn on
@@ -94,13 +94,22 @@ static inline uint8_t ltype_text(const uint32_t *legend, bool altgr, bool shift,
     return n;
 }
 
+// The combining mark a legend's accent arms, or 0. The accent is the first glyph.
+static inline uint32_t ltype_dead_mark(const uint32_t *legend) {
+    if (!legend) return 0;
+    while (*legend && *legend <= 0x20u) legend++;
+    return compose_mark(*legend);
+}
+
 // What one press does. `legend` is the one the keycap shows with these modifiers, `plain`
 // the one without any. `keycode` is the physical key (KC_A..KC_SLASH, KC_NONUS_BACKSLASH).
 //   UOUT_TYPE_LEGENDS_US   the computer's layout is US English: ASCII as its US key, which
 //                          repeats and works in every program, the rest as Unicode
 //   UOUT_TYPE_LEGENDS      any other layout: everything as Unicode
+// `dead`: this Shift or AltGr legend is a dead key (lang_dead_level()). A DK_* legend
+// always is one.
 static inline uout_action_t ltype_resolve(const uint32_t *legend, const uint32_t *plain, uint8_t keycode, uout_mods_t m,
-                                          uint8_t typing, ltype_mark_fn mark) {
+                                          uint8_t typing, bool dead, ltype_mark_fn mark) {
     uout_action_t a = {UOUT_DO_KEY, 0, 0, 0, {0, 0, 0}};
     if (typing < UOUT_TYPE_LEGENDS_US || (keycode - 4u >= LTYPE_KEY_SPECIAL_FIRST && keycode - 4u <= LTYPE_KEY_SPECIAL_LAST)) return a;
     uint8_t kc;
@@ -115,6 +124,13 @@ static inline uout_action_t ltype_resolve(const uint32_t *legend, const uint32_t
         a.what    = UOUT_DO_REMAP;
         a.keycode = kc;
         a.mods    = m.shift ? UOUT_MOD_SHIFT : 0u;
+        return a;
+    }
+    if (legend && !(m.altgr && m.shift) && (dead || (legend[0] >= LTYPE_DEAD_FIRST && legend[0] <= LTYPE_DEAD_LAST))) {
+        a.text[0] = ltype_dead_mark(legend);
+        if (a.text[0] == 0u) return a;
+        a.n    = 1;
+        a.what = UOUT_DO_DEAD;
         return a;
     }
     a.n = ltype_text(legend, m.altgr, m.shift, mark, a.text);

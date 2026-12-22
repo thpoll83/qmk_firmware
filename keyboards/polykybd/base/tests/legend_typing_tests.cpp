@@ -26,11 +26,12 @@ uout_mods_t mods(const std::string& s) {
 
 // "key", "remap <keycode> <mods>" or "text <code points>".
 std::string press(const std::u32string& legend, uint8_t kc, const std::string& m = "", uint8_t typing = UOUT_TYPE_LEGENDS_US,
-                  const std::u32string& plain = U"") {
+                  const std::u32string& plain = U"", bool dead = false) {
     const auto cells = [](const std::u32string& s) { return reinterpret_cast<const uint32_t*>(s.c_str()); };
-    const uout_action_t a = ltype_resolve(cells(legend), cells(plain.empty() ? legend : plain), kc, mods(m), typing, mark);
+    const uout_action_t a = ltype_resolve(cells(legend), cells(plain.empty() ? legend : plain), kc, mods(m), typing, dead, mark);
     char b[80];
     if (a.what == UOUT_DO_KEY) return "key";
+    if (a.what == UOUT_DO_DEAD) { snprintf(b, sizeof b, "dead %04X", (unsigned)a.text[0]); return b; }
     if (a.what == UOUT_DO_REMAP) { snprintf(b, sizeof b, "remap %02X %u", a.keycode, a.mods); return b; }
     std::string out = "text";
     for (int i = 0; i < a.n; i++) { snprintf(b, sizeof b, " %04X", (unsigned)a.text[i]); out += b; }
@@ -97,10 +98,25 @@ TEST(LegendTyping, ShortcutsFollowTheKeycap) {
     EXPECT_EQ(press(U"z", Y, "CG"), "key");
 }
 
+TEST(LegendTyping, DeadKeys) {
+    const auto dead = [](const std::u32string& legend, const std::string& m, bool is_dead = true) {
+        return press(legend, EQUAL, m, UOUT_TYPE_LEGENDS_US, U"\U0010004E", is_dead);
+    };
+    EXPECT_EQ(press(U"\U0010004E", EQUAL), "dead 0301");
+    EXPECT_EQ(press(U"\U0010004E", EQUAL, "", UOUT_TYPE_LEGENDS), "dead 0301");
+    EXPECT_EQ(press(U"\U0010004E", EQUAL, "C"), "key");
+    EXPECT_EQ(dead(U"`", "S"), "dead 0300");                // the Shift level of de-DE
+    EXPECT_EQ(dead(U"`", "S", false), "remap 35 0");        // a key that types `
+    EXPECT_EQ(dead(U"\f~", "G"), "dead 0303");
+    EXPECT_EQ(dead(U"~", "GS"), "key");
+    EXPECT_EQ(dead(U"x", "S"), "key");                      // no accent
+    EXPECT_EQ(dead(U"", "S"), "key");
+    EXPECT_EQ(press(U"\U0010005B", EQUAL), "key");          // not a dead-key glyph yet
+}
+
 TEST(LegendTyping, GlyphsThatStandForCharacters) {
     EXPECT_EQ(press(U"\uE104", E), "text 093E");
     EXPECT_EQ(press(U"\uE200", E), "key");
-    EXPECT_EQ(press(U"\U0010004E", EQUAL), "key");   // a dead key
     EXPECT_EQ(press(U"\x10ZWNJ", E), "text 200C");
     EXPECT_EQ(press(U"\x19ZWJ", E), "text 200D");
     EXPECT_EQ(press(U"ZWSP", E), "text 200B");

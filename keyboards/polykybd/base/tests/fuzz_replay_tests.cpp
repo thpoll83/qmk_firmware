@@ -43,6 +43,7 @@ const Target kTargets[] = {
     {"fontpack", poly_fuzz_fontpack, 4},
     {"iconlib", poly_fuzz_iconlib, 3},
     {"emjdict", poly_fuzz_emjdict, 3},
+    {"compose", poly_fuzz_compose, 3},
     {"host_tut", poly_fuzz_host_tut, 8},
     {"macro_decode", poly_fuzz_macro_decode, 6},
     {"attn_guide", poly_fuzz_attn_guide, 3},

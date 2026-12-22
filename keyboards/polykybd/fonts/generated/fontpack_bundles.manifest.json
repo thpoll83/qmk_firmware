@@ -1,10 +1,10 @@
 {
   "abi_version": 4,
-  "layout_version": 6,
+  "layout_version": 7,
   "region_size": 2097152,
   "dir_offset": 0,
   "dir_size": 4096,
-  "bundle_count": 10,
+  "bundle_count": 11,
   "bundles": [
     {
       "id": "symbol",
@@ -1018,7 +1018,7 @@
       "id": "fantasy",
       "index": 6,
       "slot_offset": 1216512,
-      "slot_size": 131072,
+      "slot_size": 122880,
       "total_size": 34340,
       "font_count": 13,
       "fonts": [
@@ -1271,6 +1271,13 @@
       "kind": "emojidict",
       "slot_offset": 1085440,
       "slot_size": 131072
+    },
+    {
+      "id": "compose",
+      "index": 10,
+      "kind": "compose",
+      "slot_offset": 1339392,
+      "slot_size": 8192
     }
   ]
 }

@@ -40,6 +40,9 @@ on:
       - 'keyboards/polykybd/base/icon_lib.h'
       - 'keyboards/polykybd/base/emoji_dict.c'
       - 'keyboards/polykybd/base/emoji_dict.h'
+      - 'keyboards/polykybd/base/compose.h'
+      - 'keyboards/polykybd/base/compose_table.c'
+      - 'keyboards/polykybd/base/compose_table.h'
       - 'keyboards/polykybd/base/host_tutorial_plan.c'
       - 'keyboards/polykybd/base/host_tutorial_plan.h'
       - 'keyboards/polykybd/base/macro_decode.c'
@@ -73,7 +76,7 @@ on:
         description: 'Fuzz target'
         type: choice
         default: all
-        options: [all, overlay_roi, prc_report, fontpack, iconlib, emjdict, host_tut, macro_decode, attn_guide,
+        options: [all, overlay_roi, prc_report, fontpack, iconlib, emjdict, compose, host_tut, macro_decode, attn_guide,
                   ai_events, combo_store, map_codec, fw_staging]
       seconds:
         description: 'Run time per target, in seconds'
@@ -90,7 +93,7 @@ jobs:
       fail-fast: false
       matrix:
         # One target when the manual run names one, else all of them.
-        target: ${{ fromJSON((inputs.target && inputs.target != 'all') && format('["{0}"]', inputs.target) || '["overlay_roi","prc_report","fontpack","iconlib","emjdict","host_tut","macro_decode","attn_guide","ai_events","combo_store","map_codec","fw_staging"]') }}
+        target: ${{ fromJSON((inputs.target && inputs.target != 'all') && format('["{0}"]', inputs.target) || '["overlay_roi","prc_report","fontpack","iconlib","emjdict","compose","host_tut","macro_decode","attn_guide","ai_events","combo_store","map_codec","fw_staging"]') }}
 
     steps:
       - uses: actions/checkout@v7

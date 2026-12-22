@@ -1,8 +1,8 @@
 # Dead-key legends
 
 A dead key types nothing when it is pressed. It adds its accent to the next key (`´`
-then `e` types `é`). PolyKybd only draws the keycap: the OS layout decides what the key
-types. This page is the rule for what a dead key's keycap shows.
+then `e` types `é`). PolyKybd normally only draws the keycap: the OS layout decides what the
+key types. This page is the rule for what a dead key's keycap shows.
 
 ## The rule
 
@@ -49,6 +49,13 @@ cells. Run `dev/scripts/run_cog.sh` after it.
   check such a key by hand.
 - A key that types the plain character (`^` and `~` on en-US) keeps the 27 px legend.
 - Not every spacing accent is a dead key: zh-TW `ˋ` is a Bopomofo tone mark.
+
+The keyboard also types the characters itself in some cases, and then it composes the
+accents ([`user-languages.md`](../features/user-languages.md) → *Dead keys*). For that it
+must know every dead key, not only the ones on the base level. `lang/dead_levels.yaml` lists
+the Shift and AltGr legends that are dead keys, from xkb
+(`lang/scripts/gen_dead_levels.py --host <PolyKybdHost>`). Run it again after a change to an
+accent legend, then `dev/scripts/run_cog.sh`.
 
 ## Importing a layout from CLDR
 

@@ -23,6 +23,7 @@
 #include <stdbool.h>
 #include <stdint.h>
 #include "base/user_lang_store.h"
+#include "base/compose.h"
 
 #define UOUT_CELLS          (ULANG_KEYS * ULANG_VARIANTS)         // 216
 #define UOUT_KINDS_OFFSET   8u
@@ -149,13 +150,13 @@ typedef struct {
     bool caps_lock;
 } uout_mods_t;
 
-typedef enum { UOUT_DO_KEY = 0, UOUT_DO_REMAP, UOUT_DO_TEXT } uout_do_t;
+typedef enum { UOUT_DO_KEY = 0, UOUT_DO_REMAP, UOUT_DO_TEXT, UOUT_DO_DEAD } uout_do_t;
 
 typedef struct {
     uout_do_t what;             // UOUT_DO_KEY: send the physical key, change nothing
     uint8_t   keycode;          // REMAP
     uint8_t   mods;             // REMAP: UOUT_MOD_*, the only Shift / AltGr to hold
-    uint8_t   n;                // TEXT: 1..UOUT_MAX_TEXT
+    uint8_t   n;                // TEXT: 1..UOUT_MAX_TEXT; DEAD: 1, the combining mark
     uint32_t  text[UOUT_MAX_TEXT];
 } uout_action_t;
 
@@ -187,7 +188,7 @@ static inline int32_t uout_cell(const uint8_t *s, const uint32_t *legends, uint3
 }
 
 // What one press does. `s` passed uout_section_ok(), `key` is below ULANG_KEYS.
-// A dead key sends the physical key until the keyboard can compose.
+// A dead key takes its mark from its override, or from the accent it shows.
 static inline uout_action_t uout_resolve(const uint8_t *s, const uint32_t *legends, uint32_t key,
                                          uout_mods_t m, uint8_t typing) {
     uout_action_t a = {UOUT_DO_KEY, 0, 0, 0, {0, 0, 0}};
@@ -205,9 +206,16 @@ static inline uout_action_t uout_resolve(const uint8_t *s, const uint32_t *legen
         return a;
     }
     // Shortcuts keep the physical key, as an installed non-Latin layout does.
-    if (kind != UOUT_UNICODE || typing < UOUT_TYPE_ALL || m.command) return a;
+    if (kind == UOUT_INHERIT || typing < UOUT_TYPE_ALL || m.command) return a;
     const uint8_t *o = uout_override(s, (uint32_t)cell);
     const uint32_t *w = legends + (uint32_t)cell * ULANG_CELL_WORDS;
+    if (kind == UOUT_DEAD) {
+        a.text[0] = o ? uout_cp(&o[2]) : compose_mark(w[0]);
+        if (a.text[0] == 0u) return a;
+        a.n    = 1;
+        a.what = UOUT_DO_DEAD;
+        return a;
+    }
     for (uint32_t i = 0; i < UOUT_MAX_TEXT; i++) {
         const uint32_t cp = o ? (i < o[1] ? uout_cp(&o[2u + 3u * i]) : 0u) : w[i];
         if (cp == 0u) break;

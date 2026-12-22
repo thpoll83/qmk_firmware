@@ -168,6 +168,17 @@ def emjdict_seeds(scratch):
     write("emjdict", "wipe_sentinel", bytes([3, 0]) + b"cat" + header(b"PlyF", 1, 1, 0, 32, b"", abi=EMOJI_DICT_ABI))
 
 
+def compose_seeds(scratch):
+    tool = POLY / "features/compose/compose_table.py"
+    out = Path(scratch) / "compose.plyc"
+    subprocess.run([sys.executable, str(tool), "build", "-o", str(out)], check=True, stdout=subprocess.DEVNULL)
+    # ´ e, ´ ¨ u, ^ ^ b: a byte >= 0x80 is a dead key with the mark U+0300 + its low 6 bits.
+    keys = bytes([0x81]) + b"e" + bytes([0x81, 0x88]) + b"u" + bytes([0x82, 0x82]) + b"b"
+    write("compose", "table", bytes([len(keys)]) + keys + out.read_bytes())
+    write("compose", "wipe_sentinel", bytes([len(keys)]) + keys + header(b"PlyF", 1, 1, 0, 32, b"", abi=EMOJI_DICT_ABI))
+    write("compose", "erased", bytes([len(keys)]) + keys + b"\xff" * 64)
+
+
 # ── HID command parsers ─────────────────────────────────────────────────────
 # The fixtures of the googletests in base/tests/, in the harnesses' layouts.
 def report(cmd, op, args=b""):
@@ -331,6 +342,7 @@ def main():
     iconlib_seeds()
     with tempfile.TemporaryDirectory() as scratch:
         emjdict_seeds(scratch)
+        compose_seeds(scratch)
     host_tut_seeds()
     macro_seeds()
     attn_guide_seeds()

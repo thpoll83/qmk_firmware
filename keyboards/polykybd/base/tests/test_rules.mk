@@ -474,6 +474,19 @@ polykybd_idle_style_INC := \
 	$(POLY_BASE_PATH) \
 	keyboards/polykybd
 
+# compose.h (pure) and the composition table's loader. The suite builds the bundle with
+# python3 and features/compose/compose_table.py.
+polykybd_compose_SRC := \
+	$(POLY_BASE_PATH)/compose_table.c \
+	$(POLY_CRC32_PATH)/polymod_crc32.c \
+	$(POLY_BASE_PATH)/tests/compose_tests.cpp
+
+polykybd_compose_INC := \
+	$(POLY_BASE_PATH) \
+	$(POLY_BASE_PATH)/tests \
+	$(POLY_CRC32_PATH) \
+	keyboards/polykybd
+
 # emoji_dict.c is the emoji search dictionary's loader and search (docs/features/emoji-search.md).
 # Dependency-free apart from crc32. The suite builds its bundles with python3 and
 # features/emoji/emoji_dict.py and compares the C search with that reference.
@@ -508,6 +521,7 @@ polykybd_fuzz_replay_SRC := \
 	$(POLY_BASE_PATH)/fontpack.c \
 	$(POLY_BASE_PATH)/icon_lib.c \
 	$(POLY_BASE_PATH)/emoji_dict.c \
+	$(POLY_BASE_PATH)/compose_table.c \
 	$(POLY_BASE_PATH)/host_tutorial_plan.c \
 	$(POLY_BASE_PATH)/macro_decode.c \
 	$(POLY_BASE_PATH)/attn_guide.c \

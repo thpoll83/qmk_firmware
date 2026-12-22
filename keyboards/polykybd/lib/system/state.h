@@ -341,9 +341,9 @@ typedef struct _poly_eeconf_t {
     // lang+1, mru_lang_hi[] the high bytes (keys_com/mru.c). Valid when tail6_fmt is
     // TAIL6_FMT_OK; otherwise mru_lang[] is the byte form of a board before v51.
     // CRC-8 of mru_lang[] and mru_lang_hi[] (mru_lang_check()). save_user_mru_if_dirty()
-    // writes the CRC with tail6_fmt = TAIL6_FMT_WRITING, then both arrays, then
-    // tail6_fmt = TAIL6_FMT_OK alone: the EEPROM driver splits a block into entries of up
-    // to 5 bytes, so only that last 1-byte write marks a finished save. The CRC catches
+    // writes tail6_fmt = TAIL6_FMT_WRITING alone, the CRC, both arrays, then
+    // tail6_fmt = TAIL6_FMT_OK alone. A power loss inside the first marker write can
+    // still leave 0x00 (the EEPROM emulation writes one byte as several flash words). The CRC catches
     // firmware before v51 rewriting mru_lang[] after a finished v51 save.
     uint8_t  mru_lang_check;
     uint8_t  tail6_fmt;
@@ -379,7 +379,7 @@ _Static_assert(offsetof(poly_eeconf_t, tail3_fmt) == offsetof(poly_eeconf_t, tur
                "stamp_tail3_fmt() writes turn_off..tail3_fmt as one 2-byte block");
 _Static_assert(offsetof(poly_eeconf_t, tail6_fmt) == 184, "tail6_fmt must stay at user offset 184 (an even, high-byte offset of the old keymap)");
 _Static_assert(offsetof(poly_eeconf_t, tail6_fmt) == offsetof(poly_eeconf_t, mru_lang_check) + 1,
-               "save_user_mru_if_dirty() writes mru_lang_check..tail6_fmt as one 2-byte block");
+               "tail6_fmt follows mru_lang_check");
 
 // CRC-8 (polynomial 0x07) of the language recents: the low bytes, then the high bytes.
 static inline uint8_t mru_lang_check(const uint8_t lo[MRU_CAP], const uint8_t hi[MRU_CAP]) {

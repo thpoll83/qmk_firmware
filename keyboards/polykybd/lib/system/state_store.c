@@ -155,12 +155,16 @@ void save_user_mru_if_dirty(void) {
     uint8_t lang_lo[MRU_CAP];
     uint8_t lang_hi[MRU_CAP];
     mru_lang_pack(lang_lo, lang_hi);
-    // The CRC with the in-progress marker, both arrays, then the finished marker alone:
-    // a save that stops before that last byte leaves TAIL6_FMT_WRITING and the recents
-    // start empty (eeconf_mru_lang()).
-    const uint8_t head[2] = {mru_lang_check(lang_lo, lang_hi), TAIL6_FMT_WRITING};
+    // The in-progress marker alone, the CRC, both arrays, then the finished marker alone.
+    // A save that stops after the first write leaves TAIL6_FMT_WRITING and the recents
+    // start empty (eeconf_mru_lang()). ⚠️ The EEPROM emulation writes even one byte above
+    // address 64 as several flash words: a power loss inside the FIRST marker write can
+    // leave 0x00, which reads as the byte form before v51 (wrong recents, no lost data).
+    const uint8_t writing = TAIL6_FMT_WRITING;
+    const uint8_t check   = mru_lang_check(lang_lo, lang_hi);
     const uint8_t done    = TAIL6_FMT_OK;
-    eeconfig_update_user_datablock(head, offsetof(poly_eeconf_t, mru_lang_check), sizeof(head));
+    eeconfig_update_user_datablock(&writing, offsetof(poly_eeconf_t, tail6_fmt), 1);
+    eeconfig_update_user_datablock(&check, offsetof(poly_eeconf_t, mru_lang_check), 1);
     eeconfig_update_user_datablock(lang_lo, offsetof(poly_eeconf_t, mru_lang), MRU_CAP);
     eeconfig_update_user_datablock(lang_hi, offsetof(poly_eeconf_t, mru_lang_hi), MRU_CAP);
     eeconfig_update_user_datablock(&done, offsetof(poly_eeconf_t, tail6_fmt), 1);

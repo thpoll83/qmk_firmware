@@ -179,8 +179,13 @@ Before you change a legend because an OS types something else:
 4. A cell that must differ goes under a reason: `--accept <reason> --only <language>`, with
    `--why` for a new reason.
 
-- `to-fix` is the state of 2026-12-22 (2,620 cells) that nobody has reviewed. Delete an
-  entry when you correct its cell. The script refuses to add one.
+- `unreviewed` is the state of 2026-12-22 (2,620 cells). ⚠️ It is not a list of errors.
+  Many entries are one pattern over all keys of a language, for example Latin letters or
+  native digits as AltGr hints, and such a pattern is probably a decision. Ask the
+  maintainer before you change it, then record the answer as a reason. The script refuses
+  to add to the group.
+- ck-US shows the Latin letters on AltGr as orientation on every OS, also on Linux, where
+  xkb `us(chr)` does not type them (maintainer, 2026-12-22).
 - ⚠️ ar-MA, ar-DZ and ar-TN were changed twice in two days, 21 cells back to their old
   value, because no file said that their layout is Arabic (102) AZERTY.
 - ⚠️ Not compared: macOS (no snapshot; `os_layouts.yaml` names the source), the Caps Lock

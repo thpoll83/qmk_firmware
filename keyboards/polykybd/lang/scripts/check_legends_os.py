@@ -25,7 +25,8 @@ one, ~/˜ ^/ˆ °/˚ are equal (docs/lang/dead-keys.md), and right-to-left langu
 brackets mirrored (skill add-polykybd-language).
 
 Exit 1 on a difference that is not listed, on a listed one that is gone or has changed,
-and on a language without an entry. `to-fix` never grows: --accept refuses it.
+and on a language without an entry. `unreviewed` never
+grows: --accept refuses it.
 """
 import argparse
 import os
@@ -164,9 +165,9 @@ def write_accept(doc):
     head = ("# Known differences between the keycap legends and the reference OS layout\n"
             "# (os_layouts.yaml): reason -> lang -> os -> key_lut row -> level -> [what the OS\n"
             "# types, what the keyboard draws]; null is no legend.\n"
-            "# Every reason but `to-fix` is a decision: such a cell is right as it is.\n"
-            "# `to-fix` is not reviewed yet: correct the table or os_legends.yaml, then delete the\n"
-            "# entry; or move it to a reason. lang/scripts/check_legends_os.py checks this file.\n")
+            "# Every reason but `unreviewed` is a decision: such a cell is right as it is.\n"
+            "# `unreviewed` is NOT a list of errors. A pattern over many keys of a language is\n"
+            "# probably a decision: ask the maintainer before you change it. lang/scripts/check_legends_os.py checks this file.\n")
     with open(ACCEPT, "w", encoding="utf-8") as f:
         f.write(head + yaml.safe_dump(doc, allow_unicode=True, sort_keys=False, width=110,
                                       default_flow_style=None))
@@ -267,8 +268,8 @@ def main():
     found, compared, skipped, errors = compare(only)
     doc = load("legend_os_accept.yaml")
     if a.accept:
-        if a.accept == "to-fix":
-            sys.exit("to-fix never grows: correct the cell, or accept it under a reason with --why")
+        if a.accept == "unreviewed":
+            sys.exit("unreviewed never grows: correct the cell, or accept it under a reason with --why")
         if a.accept not in doc and not a.why:
             sys.exit(f"{a.accept} is a new reason: give its text with --why")
         reason = doc.setdefault(a.accept, {"why": a.why, "cells": {}})

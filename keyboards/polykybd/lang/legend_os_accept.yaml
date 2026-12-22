@@ -1,9 +1,9 @@
 # Known differences between the keycap legends and the reference OS layout
 # (os_layouts.yaml): reason -> lang -> os -> key_lut row -> level -> [what the OS
 # types, what the keyboard draws]; null is no legend.
-# Every reason but `to-fix` is a decision: such a cell is right as it is.
-# `to-fix` is not reviewed yet: correct the table or os_legends.yaml, then delete the
-# entry; or move it to a reason. lang/scripts/check_legends_os.py checks this file.
+# Every reason but `unreviewed` is a decision: such a cell is right as it is.
+# `unreviewed` is NOT a list of errors. A pattern over many keys of a language is
+# probably a decision: ask the maintainer before you change it. lang/scripts/check_legends_os.py checks this file.
 dead-key-accent:
   why: The key is a dead key and shows its accent. CLDR has the character it types with Space.
   cells:
@@ -575,8 +575,99 @@ hebrew-capitals:
           shift: [Y, null]
         KC_Z:
           shift: [Z, null]
-to-fix:
-  why: Not reviewed yet. This group only shrinks.
+latin-orientation:
+  why: The Latin letters are orientation for the typist, on every OS (maintainer, 2026-12-22).
+  cells:
+    ck-US:
+      linux:
+        KC_0:
+          altgr: [Ꮔ, '0']
+        KC_4:
+          altgr: [Ꮩ, '4']
+        KC_5:
+          altgr: [Ꮶ, '5']
+        KC_6:
+          altgr: [Ꮬ, '6']
+        KC_7:
+          altgr: [Ꮛ, '7']
+        KC_8:
+          altgr: [Ꮦ, '8']
+        KC_9:
+          altgr: [Ꮢ, '9']
+        KC_A:
+          altgr: [Ꭰ, a]
+        KC_B:
+          altgr: [Ꭸ, b]
+        KC_BACKSLASH:
+          altgr: [Ꮹ, \]
+        KC_C:
+          altgr: [Ꮣ, c]
+        KC_COMMA:
+          altgr: [',', <]
+        KC_D:
+          altgr: [Ꮧ, d]
+        KC_DOT:
+          altgr: [., '>']
+        KC_E:
+          altgr: [Ꭱ, e]
+        KC_EQUAL:
+          altgr: [Ᏻ, '=']
+        KC_F:
+          altgr: [Ꭹ, f]
+        KC_G:
+          altgr: [Ꭶ, g]
+        KC_GRAVE:
+          altgr: ['`', Ꮐ]
+        KC_H:
+          altgr: [Ꭿ, h]
+        KC_I:
+          altgr: [Ꭲ, i]
+        KC_J:
+          altgr: [Ꮪ, j]
+        KC_K:
+          altgr: [Ꮈ, k]
+        KC_L:
+          altgr: [Ꮅ, l]
+        KC_LBRC:
+          altgr: [Ꮥ, '[']
+        KC_M:
+          altgr: [Ꮕ, m]
+        KC_MINUS:
+          altgr: [Ꮏ, '-']
+        KC_N:
+          altgr: [Ꮎ, n]
+        KC_O:
+          altgr: [Ꭳ, o]
+        KC_P:
+          altgr: [Ꮑ, p]
+        KC_Q:
+          altgr: [Ꭺ, q]
+        KC_R:
+          altgr: [Ꮫ, r]
+        KC_RBRC:
+          altgr: [Ꮆ, ']']
+        KC_S:
+          altgr: [Ꮝ, s]
+        KC_SEMICOLON:
+          altgr: [Ꮸ, ;]
+        KC_SLASH:
+          altgr: [Ꮒ, /]
+        KC_T:
+          altgr: [Ꮤ, t]
+        KC_U:
+          altgr: [Ꭴ, u]
+        KC_V:
+          altgr: [Ꭵ, v]
+        KC_W:
+          altgr: [Ꮃ, w]
+        KC_X:
+          altgr: [Ᏼ, x]
+        KC_Y:
+          altgr: [Ꮿ, y]
+        KC_Z:
+          altgr: [Ꭼ, z]
+unreviewed:
+  why: 'Not decided yet. Not a list of errors: ask the maintainer about a pattern over many keys. Only shrinks.'
   cells:
     af-ZA:
       windows:

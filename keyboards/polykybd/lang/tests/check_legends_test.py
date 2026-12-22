@@ -75,9 +75,9 @@ class LegendCheckTest(unittest.TestCase):
         for a, b in (("º", "o"), ("²", "2"), ("ş", "ș"), ("ě", "ĕ"), ("ő", "ŏ"), ("|", "¦"), ("…", ".")):
             self.assertNotEqual(check.norm(a), check.norm(b))
 
-    def test_to_fix_cannot_be_added_to(self):
+    def test_unreviewed_cannot_be_added_to(self):
         r = subprocess.run([sys.executable, os.path.join(LANG, "scripts", "check_legends_os.py"),
-                            "--accept", "to-fix"], capture_output=True, text=True)
+                            "--accept", "unreviewed"], capture_output=True, text=True)
         self.assertNotEqual(r.returncode, 0)
         self.assertIn("never grows", r.stderr)
 

@@ -88,8 +88,9 @@ firmware v41..v47 (header version 1) reads as empty; a version 2 slot (v48) stil
 
 - One 4 KB sector per user language, index i at `FW_USER_LANG_OFFSET` + i * 4 KB
   (top of staging, below the combo store; 64 KB). Indices 13..15 are the three sectors
-  of v49 and v50. The staged image ends below them: `FW_UP_MAX_SIZE` is 0x1E3000
-  (1,932 KB) since v51, 0x1F0000 before. In a sector, page 0 is the header (with the tag, the "haw-US" text and the flag), pages 1..14 the
+  of v49 and v50. The staged image ends below the
+  output sectors (see *What the keys type*): `FW_UP_MAX_SIZE` is 0x1D3000 (1,868 KB)
+  since v52, 0x1E3000 in v51, 0x1F0000 before. In a sector, page 0 is the header (with the tag, the "haw-US" text and the flag), pages 1..14 the
   legends. Everything is read in place from the memory-mapped flash, as for a built-in
   language. RAM holds one valid bit per slot.
 - Begin checks the tag rules, erases the sector and programs the header without its
@@ -106,6 +107,48 @@ firmware v41..v47 (header version 1) reads as empty; a version 2 slot (v48) stil
   half differs.
 - RAM: 80 B per half on split72 (valid bits, counters, and the other half's 32-byte
   copy chunk). A write also uses a 256 B page on the main-loop stack while it runs.
+
+## What the keys type
+
+Since protocol v52 a user language can also define what its keys type. Without outputs a
+key sends its physical key and the computer's layout decides, as before v52.
+
+Each of the 216 cells (54 keys, 4 legends) has one of four kinds:
+
+| kind | the key press |
+|---|---|
+| none | sends the physical key |
+| Unicode | types the characters of the legend, or up to three others |
+| remap | sends another key, with Shift and/or AltGr |
+| dead key | sends the physical key for now; composing is not implemented yet |
+
+- **Format and rule**: `base/user_lang_output.h` (pure, tested by
+  `make test:polykybd_user_lang_output`). The host writes the section
+  (PolyKybdHost `polyhost/services/user_lang_outputs.py`). Sending is in
+  `keys_com/user_lang_type.c`, the last handler of `process_record_user()`, so every
+  PolyKybd key keeps its meaning.
+- **Storage**: one 4 KB sector per user language at `FW_USER_OUT_OFFSET` + i * 4 KB,
+  directly below the user languages. Page 0 is the header, programmed last; the section
+  starts in page 1. The header has the CRC of the legends, so outputs never apply to
+  other legends. A begin or a clear of the legends erases the outputs. The other half
+  gets a copy in the same way as the legends.
+- **Typing mode** (cmd 51 op 10): 0 sends physical keys, 1 follows remaps only, 2
+  follows remaps and Unicode. It is in RAM and 0 after a boot. The host sets it for the
+  computer it runs on: 0 when the language is installed as a layout there (a remap would
+  apply twice), 1 when the computer takes no Unicode input.
+- **Unicode input** uses the mode the host set with cmd 20 (IBus, WinCompose, macOS).
+- **Shortcuts**: with Ctrl, GUI or left Alt a remap cell sends its remapped key and
+  every other cell the physical key.
+- **Shift + AltGr** has no cell and sends the physical key.
+- **Caps Lock**: a cell with a Caps output uses it. An empty Caps legend makes Caps Lock
+  act as Shift. A Caps legend equal to the normal or the Shift legend uses that cell. The
+  installed layouts follow the same rule (PolyKybdHost `services/xkb_layout.py`).
+- ⚠️ **AltGr with WinCompose**: right Alt is WinCompose's compose key. In typing mode 2
+  the keyboard keeps a held AltGr back and sends it with the first key that needs it.
+  AltGr with the mouse is therefore not sent in this mode.
+- A remap that needs the modifiers already held stays down with the key, so the computer
+  repeats it. A remap that needs other modifiers is one tap. Unicode does not repeat.
+- Auto Shift does not apply to a key with an output: it types on the press.
 
 ## The host's upload
 

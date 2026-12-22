@@ -863,6 +863,22 @@ reading before you change either one.
     is refused (today's is about 750 KB). After a downgrade, user languages 0..12 are
     lost and the recents read the low bytes as old byte forms.
 
+  **v52** adds what the keys of a user language type
+  ([`docs/features/user-languages.md`](../features/user-languages.md) → *What the keys type*).
+  cmd `51` ops 6 begin (`[4..5]` section length, 0 removes the outputs), 7 data, 8 commit
+  (`[4..7]` CRC32), 9 read, 10 typing mode (`[4]` 0 keys, 1 remaps, 2 remaps and
+  Unicode, `0xFF` asks; reply `[5]`). Op 0 info also has `[30..31]` the output length (0
+  without outputs), `[32..35]` their CRC32 and `[36]` the typing mode, and its bit 3
+  covers the outputs. New status 11: the outputs are damaged or not of the format. The
+  slot must be filled before op 6; op 1 and op 4 remove the outputs. On the split link
+  the ULANG messages take sector numbers 16..31 for the outputs. The sectors take 64 KB
+  below the user languages, so `FW_UP_MAX_SIZE` is 0x1D3000 (was 0x1E3000).
+  - Compatibility: the typing mode is 0 after a boot, so with a host before v52 nothing
+    changes. An image larger than 1,868 KB is refused. A firmware before v52 ignores
+    the output sectors, and an update staged by it can overwrite only unused ones of
+    them (an image above 1,868 KB would be needed). A keyboard that returns to v52 after
+    the legends were replaced drops the old outputs: their legend CRC does not match.
+
 ## HID protocol (host → firmware)
 - 64-byte raw HID reports; byte 0 = Report ID, byte 1 = Command ID, byte 2+ = payload
 - All responses are prefixed `"P\xNN."` (ACK) or `"P\xNN!"` (NACK)

@@ -106,6 +106,7 @@ ULANG_STATIC_ASSERT(sizeof(ulang_header_t) == 56u, "ulang_header_t is 56 bytes")
 #define ULANG_ERR_TAKEN     8u    // a built-in language or another slot already has this tag
 #define ULANG_ERR_FLASH     9u    // the flash did not read back
 #define ULANG_ERR_BUSY      10u   // a firmware update or another flash write is running
+#define ULANG_ERR_OUTPUT    11u   // the outputs are damaged or not of the format (v52, user_lang_output.h)
 
 // A codepoint a legend may hold: printable, not a surrogate, at most U+10FFFF.
 static inline bool ulang_cp_ok(uint32_t cp) {
@@ -253,12 +254,13 @@ static inline bool ulang_header_fields_ok(const ulang_header_t *h, uint8_t slot)
 
 // The offset (in the slot image) and length of message `i` of the copy to the other
 // half: the legend pages first, the header page last, each page in `chunk` bytes.
+// `pages`: ULANG_IMAGE_PAGES, or uout_image_pages() for an output sector.
 // Returns false past the last message. Shared by the master's sender and the tests.
-static inline bool ulang_copy_step(uint32_t i, uint32_t chunk, uint32_t *offset, uint32_t *len) {
+static inline bool ulang_copy_step(uint32_t i, uint32_t chunk, uint32_t pages, uint32_t *offset, uint32_t *len) {
     const uint32_t per_page = ULANG_PAGE_BYTES / chunk;
     const uint32_t page     = i / per_page;
-    if (page >= ULANG_IMAGE_PAGES) return false;
-    const uint32_t img_page = (page + 1u) % ULANG_IMAGE_PAGES;   // pages 1..N-1, then 0
+    if (page >= pages) return false;
+    const uint32_t img_page = (page + 1u) % pages;               // pages 1..N-1, then 0
     *offset = img_page * ULANG_PAGE_BYTES + (i % per_page) * chunk;
     *len    = chunk;
     return true;

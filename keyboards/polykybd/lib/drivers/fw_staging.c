@@ -30,8 +30,10 @@ _Static_assert(FW_STAGING_DATA_OFFSET + FW_UP_MAX_SIZE <= FW_APPLY_LOG_OFFSET,
                "a staged image can reach the apply progress log");
 // ⚠️ This must name the lowest sector carved off the top of staging: update it when
 // another one is added.
-_Static_assert(FW_STAGING_DATA_OFFSET + FW_UP_MAX_SIZE <= FW_USER_LANG_OFFSET,
+_Static_assert(FW_STAGING_DATA_OFFSET + FW_UP_MAX_SIZE <= FW_USER_OUT_OFFSET,
                "a staged image can reach the user languages / combo store / handedness stamp / crash archive");
+_Static_assert(FW_USER_OUT_OFFSET + FW_USER_LANG_BYTES <= FW_USER_LANG_OFFSET && FW_USER_OUT_OFFSET % 4096UL == 0,
+               "the user language outputs overlap the user languages, or are not sector-aligned");
 _Static_assert(FW_USER_LANG_OFFSET + FW_USER_LANG_BYTES <= FW_COMBO_STORE_OFFSET,
                "the user language slots overlap the combo store");
 _Static_assert(FW_USER_LANG_OFFSET % 4096UL == 0,

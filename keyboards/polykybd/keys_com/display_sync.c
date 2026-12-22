@@ -34,6 +34,7 @@
 #endif
 #include "features/anim/startup_anim.h"
 #include "features/anim/tutorial.h"
+#include "keys_com/user_lang_type.h"         // user_lang_type_display_mods()
 #include "features/anim/demo_mode.h"         // demo_display_mods()
 #include "features/anim/menu_cascade.h"      // menu_cascade_tick()
 #include "features/anim/lang_sparkle.h"      // lang_sparkle_tick()
@@ -191,7 +192,7 @@ static void master_fill_local_layer(void) {
     }
     // The demo's Shift is display-only: OR'd into the snapshot the renderer and the
     // slave read, never registered, so nothing reaches the host.
-    access_local_layer()->mods = get_mods() | demo_display_mods();
+    access_local_layer()->mods = get_mods() | demo_display_mods() | user_lang_type_display_mods();
 }
 
 // Master: push the layer state on a diff, or for the bounded boot resync. Returns

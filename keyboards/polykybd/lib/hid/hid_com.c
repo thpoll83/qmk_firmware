@@ -55,6 +55,7 @@
 #include "lib/display/multicore_exec.h"   // core1_stall_report
 #include "keys_com/poly_combos.h"      // cmd 48 runtime combos / tap dance (v33)
 #include "keys_com/user_lang.h"        // cmd 51 user language slots (v41)
+#include "keys_com/user_lang_type.h"   // cmd 51 op 10: how they type (v52)
 #include "lib/system/boot_diag.h"        // boot_banner_on_host_probe
 #include "lib/peripherals/ltr559_policy.h"    // poly_ltr559_drives_brightness
 #include "features/modes/ai_mode.h"          // cmd 45 / 46 (protocol v31)
@@ -2537,6 +2538,17 @@ static void hid_cmd_51(uint8_t *data, uint8_t length, const poly_layer_t *local_
         //   4 clear   empties the slot
         //   5 read    [4..5] offset LE, [6] length (1..56); reply [5..6] offset, [7]
         //             length, [8..] the bytes of a filled slot
+        // What the keys of a slot type (v52, base/user_lang_output.h):
+        //   0 info    also [30..31] the output length LE (0: none), [32..35] the CRC32
+        //             LE at the end of the outputs, [36] the typing mode of op 10. Bit 3
+        //             of [9] covers the outputs too.
+        //   6 begin   [4..5] length LE of the outputs; 0 removes them. The slot must be
+        //             filled. A begin of the legends (op 1) and a clear remove them too.
+        //   7 data    as op 2
+        //   8 commit  [4..7] the last 4 bytes of the outputs (their CRC32)
+        //   9 read    as op 5
+        //  10 typing  [4] 0 physical keys, 1 remaps only, 2 remaps and Unicode, 0xFF asks.
+        //             Reply [5] the mode. RAM only, 0 after a boot; for every slot.
         // Reply: data[3] status (ULANG_OK or ULANG_ERR_*, base/user_lang_store.h),
         // data[4] the slot. Format: base/user_lang_store.h. The DOOM monolith has no
         // slots: info reports flags 0 and every other op is NACKed.
@@ -2577,34 +2589,54 @@ static void hid_cmd_51(uint8_t *data, uint8_t length, const poly_layer_t *local_
                 reply[22] = (uint8_t)(base >> 8);
                 reply[23] = (uint8_t)(num & 0xFFu);
                 reply[24] = (uint8_t)(num >> 8);
-                reply_len = 25;
+                uint32_t       out_crc = 0;
+                const uint16_t out_len = user_lang_out_info(slot, &out_crc);
+                reply[25] = (uint8_t)out_len;
+                reply[26] = (uint8_t)(out_len >> 8);
+                reply[27] = (uint8_t)out_crc;
+                reply[28] = (uint8_t)(out_crc >> 8);
+                reply[29] = (uint8_t)(out_crc >> 16);
+                reply[30] = (uint8_t)(out_crc >> 24);
+                reply[31] = user_lang_typing();
+                reply_len = 32;
             }
         } else if (op == 1) {
             if (hid_payload_avail(length, 4) >= 1u + ULANG_TAG_BYTES) {
                 status = user_lang_begin(slot, data[4], &data[5], builtin_with_tag(&data[5]));
             }
-        } else if (op == 2) {
+        } else if (op == 2 || op == 7) {
             const uint16_t off = (uint16_t)(data[4] | (data[5] << 8));
             const uint8_t  n   = hid_payload_avail(length, 6) > 0 ? data[6] : 0;
             status = ULANG_ERR_OFFSET;
             if (n >= 1 && n <= 56 && hid_payload_avail(length, 7) >= n) {
-                status = user_lang_chunk(slot, off, &data[7], n);
+                status = op == 2 ? user_lang_chunk(slot, off, &data[7], n) : user_lang_out_chunk(slot, off, &data[7], n);
             }
-        } else if (op == 3) {
+        } else if (op == 3 || op == 8) {
             if (hid_payload_avail(length, 4) >= 4) {
                 const uint32_t crc = (uint32_t)data[4] | ((uint32_t)data[5] << 8) |
                                      ((uint32_t)data[6] << 16) | ((uint32_t)data[7] << 24);
-                status = user_lang_commit(slot, crc);
-                uprintf("User language slot %u: commit %s (status %u).\n", (unsigned)slot,
+                status = op == 3 ? user_lang_commit(slot, crc) : user_lang_out_commit(slot, crc);
+                uprintf("User language slot %u: %s %s (status %u).\n", (unsigned)slot, op == 3 ? "commit" : "outputs",
                         status == ULANG_OK ? "stored" : "REFUSED", (unsigned)status);
             }
         } else if (op == 4) {
             status = user_lang_clear(slot);
-        } else if (op == 5) {
+        } else if (op == 6) {
+            if (hid_payload_avail(length, 4) >= 2) {
+                status = user_lang_out_begin(slot, (uint16_t)(data[4] | (data[5] << 8)));
+            }
+        } else if (op == 10) {
+            const uint8_t typing = hid_payload_avail(length, 4) > 0 ? data[4] : 0xFEu;
+            if (typing == 0xFFu || user_lang_set_typing(typing)) {
+                status    = ULANG_OK;
+                reply[0]  = user_lang_typing();
+                reply_len = 1;
+            }
+        } else if (op == 5 || op == 9) {
             const uint16_t off = (uint16_t)(data[4] | (data[5] << 8));
             const uint8_t  n   = data[6];
             status = ULANG_ERR_OFFSET;
-            if (n >= 1 && n <= 56 && user_lang_read(slot, off, &reply[3], n)) {
+            if (n >= 1 && n <= 56 && (op == 5 ? user_lang_read(slot, off, &reply[3], n) : user_lang_out_read(slot, off, &reply[3], n))) {
                 status    = ULANG_OK;
                 reply[0]  = (uint8_t)off;
                 reply[1]  = (uint8_t)(off >> 8);

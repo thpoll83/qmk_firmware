@@ -183,6 +183,14 @@ polykybd_combo_store_INC := \
 	$(POLY_BASE_PATH) \
 	keyboards/polykybd
 
+# user_lang_output.h is header-only and pure: what a user language types (cmd 51 op 6).
+polykybd_user_lang_output_SRC := \
+	$(POLY_BASE_PATH)/tests/user_lang_output_tests.cpp
+
+polykybd_user_lang_output_INC := \
+	$(POLY_BASE_PATH) \
+	keyboards/polykybd
+
 # user_lang_store.h is header-only and pure: the cmd 51 slot format.
 polykybd_user_lang_store_SRC := \
 	$(POLY_BASE_PATH)/tests/user_lang_store_tests.cpp

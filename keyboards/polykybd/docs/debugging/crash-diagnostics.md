@@ -39,7 +39,7 @@ run on it (`test_no_crash_record`). What is worth knowing:
   one 4 KB sector at `FW_CRASH_LOG_OFFSET` (`FW_APPLY_LOG_OFFSET - 4096`), page-
   appended, erased only when full or on cmd 39 sub-op 2. `FW_UP_MAX_SIZE` shrank
   by that sector (`0x1F7000 → 0x1F6000`; the host mirror in `hid_fw_up.py` moved
-  with it). It is 0x1E3000 since v51 (16 user language sectors).
+  with it). It is 0x1D3000 since v52 (16 user language sectors and 16 for what they type).
   - ⚠️ **The archive is written INSIDE `crash_record_init()`, at the top of
     `keyboard_pre_init_user()`, WITHOUT the `fw_staging` core1 lockout — and
     both halves of that sentence are load-bearing.** It went through three

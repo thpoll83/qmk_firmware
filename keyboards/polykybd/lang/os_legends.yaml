@@ -1559,7 +1559,7 @@ he-IL:
     KC_4: {altgr: "HEBREW_HIRIQ"}
     KC_5: {altgr: "HEBREW_TSERE"}
     KC_6: {altgr: "HEBREW_PATAH"}
-    KC_7: {shift: "NEW_SHEQEL_SIGN", caps: "7", altgr: "HEBREW_QAMATS"}
+    KC_7: {shift: "NEW_SHEQEL_SIGN", altgr: "HEBREW_QAMATS"}
     KC_8: {altgr: "HEBREW_QUBUTS"}
     KC_9: {altgr: "HEBREW_SEGOL"}
     KC_0: {altgr: "HEBREW_SHEVA"}

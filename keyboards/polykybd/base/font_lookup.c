@@ -28,6 +28,21 @@ const GFXglyph *kdisp_gfx_glyph_font(const GFXfont *const *fonts, uint8_t num_fo
     return NULL;
 }
 
+const GFXglyph *kdisp_gfx_small_glyph(const GFXfont *const *fonts, uint8_t num_fonts, uint32_t ch,
+                                      const GFXfont **out_font, bool *out_native) {
+    // Only scripts from Arabic (U+0600) up have a hint face; the other characters skip
+    // the extra table scan.
+    if (ch >= 0x600u && ch <= 0xFFFFu) {
+        const GFXglyph *g = kdisp_gfx_glyph_font(fonts, num_fonts, KDISP_HINT_FACE_BASE + ch, out_font);
+        if (g != NULL) {
+            *out_native = true;
+            return g;
+        }
+    }
+    *out_native = false;
+    return kdisp_gfx_glyph_font(fonts, num_fonts, ch, out_font);
+}
+
 // sin(k * 15 deg) in 8.8 fixed point, k = 0..23. cos(k) is sin(k + 6), so one
 // table covers both. 24 steps is the whole resolution the ROT op offers: at these
 // glyph sizes a finer angle changes no pixels, and the table stays 48 bytes.
@@ -222,7 +237,9 @@ static void bbox_walk(const GFXfont *const *fonts, uint8_t num_fonts,
                 // skips 0x0 gap records, so the box measures the glyph the draw produces
                 // (plan_main_legend() positions from this box).
                 const GFXfont  *f = NULL;
-                const GFXglyph *g = kdisp_gfx_glyph_font(pool, cnt, *text, &f);
+                bool            native = false;   // a hint-face glyph: drawn as it is, not halved
+                const GFXglyph *g = small ? kdisp_gfx_small_glyph(pool, cnt, *text, &f, &native)
+                                          : kdisp_gfx_glyph_font(pool, cnt, *text, &f);
                 if (g == NULL) {
                     // Nothing covers it. kdisp_write_gfx_char_half draws nothing and does
                     // not advance, so in a small run skip the codepoint too.
@@ -233,6 +250,7 @@ static void bbox_walk(const GFXfont *const *fonts, uint8_t num_fonts,
                     g = kdisp_gfx_glyph_font(fonts, num_fonts, U'!', &f);
                     if (g == NULL) break;
                 }
+                const bool half = small && !native;
                 int8_t w  = pgm_read_byte(&g->width);
                 int8_t h  = pgm_read_byte(&g->height);
                 int8_t xo = pgm_read_byte(&g->xOffset);
@@ -243,9 +261,9 @@ static void bbox_walk(const GFXfont *const *fonts, uint8_t num_fonts,
                     // floor rounding — so the measured box still matches the pixels.
                     // A 3Q run mirrors kdisp_write_gfx_char_3q the same way.
                     const bool q = tq && !small;
-                    int16_t gx = small ? glyph_half_floor((int16_t)xo) : q ? glyph_3q_floor((int16_t)xo) : (int16_t)xo;
-                    int16_t gw = small ? (int16_t)((w + 1) / 2) : q ? glyph_3q_extent((int16_t)w) : (int16_t)w;
-                    int16_t gh = small ? (int16_t)((h + 1) / 2) : q ? glyph_3q_extent((int16_t)h) : (int16_t)h;
+                    int16_t gx = half ? glyph_half_floor((int16_t)xo) : q ? glyph_3q_floor((int16_t)xo) : (int16_t)xo;
+                    int16_t gw = half ? (int16_t)((w + 1) / 2) : q ? glyph_3q_extent((int16_t)w) : (int16_t)w;
+                    int16_t gh = half ? (int16_t)((h + 1) / 2) : q ? glyph_3q_extent((int16_t)h) : (int16_t)h;
                     int16_t l = x + gx, r = x + gx + gw - 1;
                     if (l < xmn) xmn = l;
                     if (r > xmx) xmx = r;
@@ -254,7 +272,7 @@ static void bbox_walk(const GFXfont *const *fonts, uint8_t num_fonts,
                     // matches the rasterised pixels.
                     int16_t yadj = (int16_t)pgm_read_byte(&f->yAdvance) -
                                    (use_mid ? (int16_t)pgm_read_byte(&mid_font[0]->yAdvance) : base_yadv);
-                    int16_t gy = small ? glyph_half_floor((int16_t)(yadj + yo))
+                    int16_t gy = half ? glyph_half_floor((int16_t)(yadj + yo))
                                : q     ? glyph_3q_floor((int16_t)(yadj + yo)) : (int16_t)(yadj + yo);
                     int16_t t = y + gy, b = t + gh - 1;
                     if (t < ymn) ymn = t;
@@ -262,8 +280,8 @@ static void bbox_walk(const GFXfont *const *fonts, uint8_t num_fonts,
                 }
                 {
                     int16_t adv = (int16_t)pgm_read_byte(&g->xAdvance);
-                    x += small ? (int16_t)((adv + 1) / 2)
-                       : tq    ? (int16_t)((adv * 3 + 3) / 4) : adv;
+                    x += half ? (int16_t)((adv + 1) / 2)
+                       : (tq && !small) ? (int16_t)((adv * 3 + 3) / 4) : adv;
                 }
                 break;
             }

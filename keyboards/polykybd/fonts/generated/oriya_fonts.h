@@ -747,3 +747,152 @@ const GFXfont NotoSansOriya_Regular_OriyaMatra_16pt7b PROGMEM = {
  };
 
 // Approx. 1842 bytes
+
+// /tmp/fontconvert_pinned -f /home/user/qmk_firmware/keyboards/polykybd/fonts/noto-sans-oriya/NotoSansOriya-Regular.ttf -p 17 -H auto -v _OriyaHint_ -r 40 -Y 40 -o 851968 -b 32 2836 2836 2869 2869 2928 2928 
+// Visualize your font via https://tchapi.github.io/Adafruit-GFX-Font-Customiser
+
+/* num ranges: 3 */
+const uint8_t NotoSansOriya_Regular_OriyaHint_17px16bBitmaps[] PROGMEM = {
+  /* range 0 (0xb14 - 0xb14): */  0xC0, 0x0F, 0x70, 0x18, 0x18, 0x20, 0x08, 0x60, 0xE0, 0x40, 0x33, 0x42,
+  0x12, 0x42, 0x12, 0x43, 0x12, 0x27, 0xE2, 0x1C, 0x03, 0x04, 0x01, 0x04,
+  0xF9, 0x7F, 0xF9, 0x7F, 0x06, 0x00
+  /* range 1 (0xb35 - 0xb35): */  , 0x3C, 0x00, 0xC6, 0x00, 0xE2, 0x01,
+  0x31, 0x03, 0x91, 0x02, 0x11, 0x02, 0x31, 0x03, 0xE1, 0x07, 0x02, 0x00,
+  0x46, 0x00, 0x78, 0x00
+  /* range 2 (0xb70 - 0xb70): */  , 0x38, 0x60, 0x80, 0x84, 0x84, 0xC0, 0x60, 0x1C,
+  0x07
+ };
+
+const GFXglyph NotoSansOriya_Regular_OriyaHint_17px16bGlyphs[] PROGMEM = {
+// bmpOff,   w,   h,xAdv, xOff, yOff      range 0 (0xb14 - 0xb14)
+  {     0,  15,  15,  15,    1,  -14 },   // 0xB14 uni0B14  (#0)
+  {     0,   0,   0,   0,    0,    0 },   // 0xB15 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0xB16 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0xB17 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0xB18 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0xB19 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0xB1A (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0xB1B (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0xB1C (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0xB1D (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0xB1E (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0xB1F (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0xB20 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0xB21 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0xB22 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0xB23 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0xB24 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0xB25 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0xB26 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0xB27 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0xB28 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0xB29 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0xB2A (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0xB2B (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0xB2C (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0xB2D (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0xB2E (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0xB2F (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0xB30 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0xB31 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0xB32 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0xB33 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0xB34 (skip)
+// bmpOff,   w,   h,xAdv, xOff, yOff      range 1 (0xb35 - 0xb35)
+  {    30,  11,  11,  12,    1,  -10 },   // 0xB35 uni0B35  (#1)
+  {     0,   0,   0,   0,    0,    0 },   // 0xB36 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0xB37 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0xB38 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0xB39 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0xB3A (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0xB3B (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0xB3C (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0xB3D (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0xB3E (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0xB3F (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0xB40 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0xB41 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0xB42 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0xB43 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0xB44 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0xB45 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0xB46 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0xB47 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0xB48 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0xB49 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0xB4A (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0xB4B (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0xB4C (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0xB4D (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0xB4E (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0xB4F (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0xB50 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0xB51 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0xB52 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0xB53 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0xB54 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0xB55 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0xB56 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0xB57 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0xB58 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0xB59 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0xB5A (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0xB5B (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0xB5C (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0xB5D (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0xB5E (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0xB5F (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0xB60 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0xB61 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0xB62 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0xB63 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0xB64 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0xB65 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0xB66 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0xB67 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0xB68 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0xB69 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0xB6A (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0xB6B (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0xB6C (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0xB6D (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0xB6E (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0xB6F (skip)
+// bmpOff,   w,   h,xAdv, xOff, yOff      range 2 (0xb70 - 0xb70)
+  {    52,   9,   8,  11,    1,  -10 } }; // 0xB70 uni0B70  (#2)
+
+const GFXfont NotoSansOriya_Regular_OriyaHint_17px16b PROGMEM = {
+  (uint8_t  *)NotoSansOriya_Regular_OriyaHint_17px16bBitmaps,
+  (GFXglyph *)NotoSansOriya_Regular_OriyaHint_17px16bGlyphs,
+  0xD0B14, // first
+  0xD0B70, // last
+  40   //height
+ };
+
+// Approx. 719 bytes
+
+// /tmp/fontconvert_pinned -f /home/user/qmk_firmware/keyboards/polykybd/fonts/noto-sans-oriya/NotoSansOriya-Regular.ttf -p 17 -H auto -v _OriyaHintMatra_ -r 40 -Y 40 -b 32 -F0xDE253 -C -S 25CC 0B62, 25CC 0B63 
+// Visualize your font via https://tchapi.github.io/Adafruit-GFX-Font-Customiser
+
+/* sequence (composite): 25CC 0B62, 25CC 0B63 */
+const uint8_t NotoSansOriya_Regular_OriyaHintMatra_17px7bBitmaps[] PROGMEM = {
+  /* shaped sequence */  0x08, 0x00, 0x22, 0x00, 0x00, 0x00, 0x41, 0x00, 0x00, 0x04, 0x22, 0x0C,
+  0x08, 0x0B, 0x00, 0x0F, 0x00, 0x0F, 0x00, 0x0C, 0x08, 0x00, 0x22, 0x00,
+  0x00, 0x00, 0x41, 0x00, 0x00, 0x00, 0x22, 0x0C, 0x08, 0x0D, 0x00, 0x0B,
+  0x00, 0x0F, 0x00, 0x1C
+ };
+
+const GFXglyph NotoSansOriya_Regular_OriyaHintMatra_17px7bGlyphs[] PROGMEM = {
+// bmpOff,   w,   h,xAdv, xOff, yOff      sequence
+  {     0,  10,  12,  14,    3,   -8 },   // seq[0] g0_compose2
+  {    20,  10,  13,  14,    3,   -8 } }; // seq[1] g1_compose2
+
+const GFXfont NotoSansOriya_Regular_OriyaHintMatra_17px7b PROGMEM = {
+  (uint8_t  *)NotoSansOriya_Regular_OriyaHintMatra_17px7bBitmaps,
+  (GFXglyph *)NotoSansOriya_Regular_OriyaHintMatra_17px7bGlyphs,
+  0xDE253, // first
+  0xDE254, // last
+  40   //height
+ };
+
+// Approx. 61 bytes

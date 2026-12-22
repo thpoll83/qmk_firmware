@@ -58,6 +58,14 @@ static inline const GFXglyph *kdisp_gfx_glyph(const GFXfont *const *fonts, uint8
     return kdisp_gfx_glyph_font(fonts, num_fonts, ch, NULL);
 }
 
+// The hint face: a glyph drawn at the size of a HINT_SMALL run, stored at
+// KDISP_HINT_FACE_BASE + ch (fonts/fonts.yaml, the _*Hint_ fonts). Returns the glyph a
+// SMALL run draws for `ch`. *out_native is true for a hint-face glyph, which is drawn
+// pixel for pixel, and false for the full-size glyph, which is cut to half. A font pack
+// without the hint face gives the full-size glyph.
+#define KDISP_HINT_FACE_BASE 0xD0000u
+const GFXglyph *kdisp_gfx_small_glyph(const GFXfont *const *fonts, uint8_t num_fonts, uint32_t ch, const GFXfont **out_font, bool *out_native);
+
 // The display-list bounding box with the HINT_MID face pool passed explicitly:
 // mid_font/mid_count is the single-font array \x16 switches to, per glyph, with
 // fallback to the caller's pool; NULL/0 = no mid face. disp_array.c's

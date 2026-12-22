@@ -416,6 +416,19 @@ has to be synthesised at draw time.
   wrong") held only while nothing needed two sizes in one legend. `\x18` (reset) still
   does **not** clear it; it resets the cursor only. See the `HINT_BASE` note below.
 
+**The hint face: a `HINT_SMALL` run draws a glyph made for that size where one exists.**
+Cutting a full glyph to half fills the gaps of Indic and Tibetan letters. The `_*Hint_`
+fonts in `fonts/fonts.yaml` hold the same characters rendered at 17 px (Tibetan and
+Dzongkha: 20 px), at `KDISP_HINT_FACE_BASE + cp` (`0xD0000`).
+- `kdisp_gfx_small_glyph()` (`base/font_lookup.c`) returns the hint-face glyph, which is
+  drawn pixel for pixel, or the full-size glyph, which is cut to half. The draw and the
+  bounding box both use it. `HINT_3Q` has no effect in a small run.
+- A character with no hint-face glyph is still cut to half: Latin letters and signs, and
+  the one Burmese hint (`]` of my-MM), which is too wide at 17 px.
+- An older font pack has no hint face. Its hints look as before.
+- ⚠️ A new or changed AltGr legend on a layout with `altgrhalf` needs its character added
+  to the `_*Hint_` font of the script. No check reports a missing one.
+
 **`HINT_MID` (`\x16`) is the other direction, and the only size BETWEEN the two.**
 `HINT_SMALL` synthesises a smaller face by halving; `HINT_MID` reaches the real
 standalone **`_Mid_` 19px** one (~14px caps against the keycap face's ~20px), for

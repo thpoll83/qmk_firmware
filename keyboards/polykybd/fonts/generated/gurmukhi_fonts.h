@@ -643,3 +643,60 @@ const GFXfont NotoSansGurmukhi_Regular_GurmukhiMatra_16pt7b PROGMEM = {
  };
 
 // Approx. 1263 bytes
+
+// /tmp/fontconvert_pinned -f /home/user/qmk_firmware/keyboards/polykybd/fonts/noto-sans-gurmukhi/NotoSansGurmukhi-Regular.ttf -p 17 -H auto -v _GurmukhiHint_ -r 40 -Y 40 -o 851968 -b 32 2649 2649 2654 2654 2675 2675 
+// Visualize your font via https://tchapi.github.io/Adafruit-GFX-Font-Customiser
+
+/* num ranges: 3 */
+const uint8_t NotoSansGurmukhi_Regular_GurmukhiHint_17px16bBitmaps[] PROGMEM = {
+  /* range 0 (0xa59 - 0xa59): */  0x01, 0x00, 0x71, 0x00, 0xDF, 0x06, 0x88, 0x07, 0x08, 0x01, 0x08, 0x01,
+  0x08, 0x01, 0x88, 0x00, 0xFF, 0x07, 0x01, 0x00, 0x01, 0x00
+  /* range 1 (0xa5e - 0xa5e): */  , 0x01, 0x00,
+  0xE1, 0x09, 0x11, 0x0B, 0x11, 0x07, 0x11, 0x05, 0x91, 0x04, 0x91, 0x04,
+  0x9F, 0x04, 0x01, 0x03, 0x01, 0x00
+  /* range 2 (0xa73 - 0xa73): */  , 0x10, 0x00, 0xF8, 0x0F, 0x16, 0x3A,
+  0x12, 0x22, 0x11, 0x42, 0x11, 0x42, 0x11, 0x42, 0x11, 0x66, 0x16, 0x3D,
+  0xFC, 0x00, 0x10, 0x00
+ };
+
+const GFXglyph NotoSansGurmukhi_Regular_GurmukhiHint_17px16bGlyphs[] PROGMEM = {
+// bmpOff,   w,   h,xAdv, xOff, yOff      range 0 (0xa59 - 0xa59)
+  {     0,  11,  11,  11,    0,  -10 },   // 0xA59 khanuktaguru  (#0)
+  {     0,   0,   0,   0,    0,    0 },   // 0xA5A (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0xA5B (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0xA5C (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0xA5D (skip)
+// bmpOff,   w,   h,xAdv, xOff, yOff      range 1 (0xa5e - 0xa5e)
+  {    22,  10,  13,  10,    0,  -10 },   // 0xA5E phanuktaguru  (#1)
+  {     0,   0,   0,   0,    0,    0 },   // 0xA5F (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0xA60 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0xA61 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0xA62 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0xA63 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0xA64 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0xA65 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0xA66 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0xA67 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0xA68 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0xA69 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0xA6A (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0xA6B (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0xA6C (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0xA6D (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0xA6E (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0xA6F (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0xA70 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0xA71 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0xA72 (skip)
+// bmpOff,   w,   h,xAdv, xOff, yOff      range 2 (0xa73 - 0xa73)
+  {    42,  11,  15,  11,    0,  -14 } }; // 0xA73 uraguru  (#2)
+
+const GFXfont NotoSansGurmukhi_Regular_GurmukhiHint_17px16b PROGMEM = {
+  (uint8_t  *)NotoSansGurmukhi_Regular_GurmukhiHint_17px16bBitmaps,
+  (GFXglyph *)NotoSansGurmukhi_Regular_GurmukhiHint_17px16bGlyphs,
+  0xD0A59, // first
+  0xD0A73, // last
+  40   //height
+ };
+
+// Approx. 260 bytes

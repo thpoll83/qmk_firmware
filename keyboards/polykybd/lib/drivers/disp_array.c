@@ -566,10 +566,12 @@ int8_t kdisp_write_gfx_char(const GFXfont *const *fonts, uint8_t num_fonts, int8
 
 // HINT_SMALL (\x10): half scale with baseline and advance semantics, for text.
 // Unlike kdisp_draw_glyph_half_at() (literal top-left, no advance). The baseline is
-// not halved, only the glyph offsets.
+// not halved, only the glyph offsets. A character with a hint-face glyph
+// (kdisp_gfx_small_glyph) is drawn from that glyph instead.
 static int8_t kdisp_write_gfx_char_half(const GFXfont *const *fonts, uint8_t num_fonts, int8_t x, int8_t y, uint32_t ch) {
     const GFXfont  *font  = NULL;
-    const GFXglyph *glyph = kdisp_gfx_glyph_font(fonts, num_fonts, ch, &font);
+    bool            native = false;   // a hint-face glyph: plot it as it is
+    const GFXglyph *glyph = kdisp_gfx_small_glyph(fonts, num_fonts, ch, &font, &native);
     if (glyph == NULL || font == NULL) return 0;
     const uint8_t *bitmap = pgm_read_bitmap_ptr(font);
     const uint32_t bo = glyph_bitmap_offset(glyph);
@@ -578,10 +580,21 @@ static int8_t kdisp_write_gfx_char_half(const GFXfont *const *fonts, uint8_t num
     const int16_t  xo = (int16_t)(int8_t)pgm_read_byte(&glyph->xOffset);
     const int16_t  yo = (int16_t)(int8_t)pgm_read_byte(&glyph->yOffset);
     const int16_t  yadj = (int16_t)pgm_read_byte(&font->yAdvance) - (int16_t)pgm_read_byte(&fonts[0]->yAdvance);
+    const uint8_t  cb = glyph_col_bytes((uint8_t)h);
+    if (native) {
+        const int16_t nx = (int16_t)(x + xo), ny = (int16_t)(y + yadj + yo);
+        for (int16_t sx = 0; sx < w; ++sx) {
+            for (int16_t sy = 0; sy < h; ++sy) {
+                if (pgm_read_byte(&bitmap[bo + (uint16_t)sx * cb + (sy >> 3)]) & (1u << (sy & 7))) {
+                    kdisp_plot_ink(nx + sx, ny + sy);
+                }
+            }
+        }
+        return (int8_t)pgm_read_byte(&glyph->xAdvance);
+    }
     const int16_t  gx0 = (int16_t)(x + glyph_half_floor(xo));
     const int16_t  gy0 = (int16_t)(y + glyph_half_floor((int16_t)(yadj + yo)));
     const int16_t  hw = (int16_t)((w + 1) / 2), hh = (int16_t)((h + 1) / 2);
-    const uint8_t  cb = glyph_col_bytes((uint8_t)h);
     for (int16_t dy = 0; dy < hh; ++dy) {
         for (int16_t dx = 0; dx < hw; ++dx) {
             bool lit = false;

@@ -135,8 +135,8 @@
       "index": 1,
       "slot_offset": 118784,
       "slot_size": 81920,
-      "total_size": 52680,
-      "font_count": 13,
+      "total_size": 55072,
+      "font_count": 14,
       "fonts": [
         {
           "all_fonts_index": 106,
@@ -215,6 +215,12 @@
           "symbol": "NotoSansNKo_Regular_NKoMatra_16pt7b",
           "first": 58176,
           "last": 58182
+        },
+        {
+          "all_fonts_index": 218,
+          "symbol": "NotoSansArabic_Regular_ArabicHint_17px16b",
+          "first": 853540,
+          "last": 853714
         }
       ]
     },
@@ -251,8 +257,8 @@
       "index": 3,
       "slot_offset": 299008,
       "slot_size": 262144,
-      "total_size": 178368,
-      "font_count": 46,
+      "total_size": 191344,
+      "font_count": 56,
       "fonts": [
         {
           "all_fonts_index": 52,
@@ -529,6 +535,66 @@
           "symbol": "NotoSansThaana_Regular_ThaanaMatra_16pt7b",
           "first": 58144,
           "last": 58154
+        },
+        {
+          "all_fonts_index": 219,
+          "symbol": "NotoSansBengali_Regular_BengaliHint_17px16b",
+          "first": 854406,
+          "last": 854478
+        },
+        {
+          "all_fonts_index": 220,
+          "symbol": "NotoSansSinhala_Regular_SinhalaHint_17px16b",
+          "first": 855430,
+          "last": 855540
+        },
+        {
+          "all_fonts_index": 221,
+          "symbol": "NotoSansSinhala_Regular_SinhalaHintMatra_17px7b",
+          "first": 909921,
+          "last": 909940
+        },
+        {
+          "all_fonts_index": 222,
+          "symbol": "NotoSansOriya_Regular_OriyaHint_17px16b",
+          "first": 854804,
+          "last": 854896
+        },
+        {
+          "all_fonts_index": 223,
+          "symbol": "NotoSansOriya_Regular_OriyaHintMatra_17px7b",
+          "first": 909907,
+          "last": 909908
+        },
+        {
+          "all_fonts_index": 224,
+          "symbol": "NotoSansKannada_Regular_KannadaHintMatra_17px7b",
+          "first": 909834,
+          "last": 909843
+        },
+        {
+          "all_fonts_index": 225,
+          "symbol": "NotoSansGurmukhi_Regular_GurmukhiHint_17px16b",
+          "first": 854617,
+          "last": 854643
+        },
+        {
+          "all_fonts_index": 226,
+          "symbol": "NotoSansKhmer_Regular_KhmerHintMatra_17px7b",
+          "first": 909962,
+          "last": 909967
+        },
+        {
+          "all_fonts_index": 227,
+          "symbol": "NotoSerifTibetan_Regular_TibetanHint_20px16b",
+          "first": 855808,
+          "last": 856012
+        },
+        {
+          "all_fonts_index": 228,
+          "symbol": "NotoSerifTibetan_Regular_TibetanHintMatra_20px7b",
+          "first": 910050,
+          "last": 910099
         }
       ]
     },

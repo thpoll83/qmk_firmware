@@ -339,6 +339,28 @@ TEST_F(FontBboxTest, SmallLatchesForTheRestOfTheRun) {
     EXPECT_EQ(measure({0x10, 'a', 0x18, 'a'}), (Box{0, 2, -5, -1}));
 }
 
+// The hint face: a SMALL run takes the glyph at KDISP_HINT_FACE_BASE + ch as it is,
+// and halves the full-size glyph when no font has one.
+TEST_F(FontBboxTest, SmallDrawsTheHintFaceGlyphAsItIs) {
+    TestFont full(0xF00, 0xF01, 40), hint(KDISP_HINT_FACE_BASE + 0xF00, KDISP_HINT_FACE_BASE + 0xF00, 40);
+    full.set(0xF00, 20, 30, 22, 2, -28);
+    full.set(0xF01, 20, 30, 22, 2, -28);
+    hint.set(KDISP_HINT_FACE_BASE + 0xF00, 9, 15, 11, 1, -13);
+    const GFXfont *pool[] = {&base_.font, &full.font, &hint.font};
+    auto box = [&](uint8_t n, std::vector<uint32_t> t) {
+        t.push_back(0);
+        Box b{};
+        kdisp_gfx_text_bbox_in(pool, n, NULL, 0, t.data(), &b.xmin, &b.xmax, &b.ymin, &b.ymax);
+        return b;
+    };
+    EXPECT_EQ(box(3, {0x10, 0xF00}), (Box{1, 9, -13, 1}));
+    EXPECT_EQ(box(3, {0x10, 0xF00, 0xF00}), (Box{1, 20, -13, 1}));          // advance 11, not halved
+    EXPECT_EQ(box(3, {0x10, 0x1B, 0xF00, 0xF00}), (Box{1, 20, -13, 1}));    // SMALL before 3Q: no 3/4 advance
+    EXPECT_EQ(box(3, {0xF00}), (Box{2, 21, -28, 1}));                       // full size is not affected
+    EXPECT_EQ(box(3, {0x10, 0xF01}), (Box{1, 10, -14, 0}));                 // no hint glyph: halved
+    EXPECT_EQ(box(2, {0x10, 0xF00}), (Box{1, 10, -14, 0}));                 // a pack without the hint face
+}
+
 // ---------------------------------------------------------------------------
 // HINT_3Q (\x1B): 3/4 extents and offsets with FLOOR rounding, 3/4 (round-up)
 // advance, as kdisp_write_gfx_char_3q draws them. SMALL takes priority.

@@ -51,8 +51,9 @@ firmware v41..v47 (header version 1) reads as empty; a version 2 slot (v48) stil
   font pack. Both are generated
   by `dev/tools/gen_slot_flag.py` into `keys_com/slot_flag_art.h` (`--check` reports a
   stale header). It has no IME family and uses en-US legend offsets, except for the
-  AltGr legend: en-US has no position for it, so the slot uses de-DE's. The same holds for
-  a slot that overrides a built-in without AltGr legends.
+  AltGr legend: en-US has no position for it, so the slot uses de-DE's. A slot that
+  overrides a built-in does the same for each key group (letters, numbers, symbols) where
+  the built-in has the AltGr offsets 0,0. For cr-CA that is numbers and symbols.
   It is on no region tab. The language layer lists it on the user language keys
   (`LUSER(n)`, `keys_com/lang_layer.c`). split72 has six: `LUSER(0..2)` in the left
   outer column below the page arrow, `LUSER(3..5)` in the right outer column below the

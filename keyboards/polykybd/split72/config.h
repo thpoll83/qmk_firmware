@@ -115,8 +115,6 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 // No POINTING_DEVICE_ROTATION_90: the gesture layer already emits deltas in the
 // physical frame (the affine fit in polymod_cirque_gesture_fsm.h), so a rotation
 // here would turn the cursor twice.
-// Pimoroni trackball fallback (lib/peripherals/trackball_fallback.c): speed tunable.
-//#define PIMORONI_TRACKBALL_SCALE 5
 
 #define RAW_USAGE_PAGE 0xFF61
 #define RAW_USAGE_ID 0x62

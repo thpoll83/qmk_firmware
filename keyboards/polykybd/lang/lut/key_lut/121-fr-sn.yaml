@@ -24,7 +24,7 @@ cells:
   KC_RBRC: [$, U"\f\f\f" POUND_SIGN, null, CURRENCY_SIGN]
   KC_BACKSLASH: ['*', U"\f\f\f" MICRO_SIGN, null, null]
   KC_SEMICOLON: [m, M, null, null]
-  KC_QUOTE: [U_WITH_GRAVE, '%', null, null]
+  KC_QUOTE: [U_WITH_GRAVE_SMALL, '%', null, null]
   KC_GRAVE: [U"\v" SUPER_SCRIPT_2, SPACE, U"\v" SUPER_SCRIPT_2, null]
   KC_COMMA: [;, ., null, null]
   KC_DOT: [':', /, null, null]

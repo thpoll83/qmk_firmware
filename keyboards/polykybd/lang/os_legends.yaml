@@ -1801,11 +1801,11 @@ he-IL:
 ck-US:
   windows:
     # Cherokee Nation (kbdcher.dll) types a whole word on 1 2 3 (Tsalagi, Osiyo, Wado).
-    # The word is at 3/4 size with the Shift letter below it; AltGr types the digit, which
+    # The word uses the 20 px letters, with the Shift letter below it; AltGr types the digit, which
     # shows only while AltGr is held.
-    KC_1: {base: 'U"\f\f\f\x1b" U"ᏣᎳᎩ"', shift: 'U"\x05\x05\x05\x05\x05\x05\x05\x05" CHEROKEE_13B1', caps: 'U"\f\f\f\x1b" U"ᏣᎳᎩ"', altgr: 'U"\x19" U"1"'}
-    KC_2: {base: 'U"\f\f\f\x1b" U"ᎣᏏᏲ"', shift: 'U"\x05\x05\x05\x05\x05\x05\x05\x05" CHEROKEE_13C7', caps: 'U"\f\f\f\x1b" U"ᎣᏏᏲ"', altgr: 'U"\x19" U"2"'}
-    KC_3: {base: 'U"\f\f\f\x1b" U"ᏩᏙ"', shift: 'U"\x05\x05\x05\x05\x05\x05\x05\x05" CHEROKEE_13E7', caps: 'U"\f\f\f\x1b" U"ᏩᏙ"', altgr: 'U"\x19" U"3"'}
+    KC_1: {base: 'U"\f\f\f" CHEROKEE_SMALL_13E3 CHEROKEE_SMALL_13B3 CHEROKEE_SMALL_13A9', shift: 'U"\x05\x05\x05\x05\x05\x05\x05\x05" CHEROKEE_13B1', caps: 'U"\f\f\f" CHEROKEE_SMALL_13E3 CHEROKEE_SMALL_13B3 CHEROKEE_SMALL_13A9', altgr: 'U"\x19" U"1"'}
+    KC_2: {base: 'U"\f\f\f" CHEROKEE_SMALL_13A3 CHEROKEE_SMALL_13CF CHEROKEE_SMALL_13F2', shift: 'U"\x05\x05\x05\x05\x05\x05\x05\x05" CHEROKEE_13C7', caps: 'U"\f\f\f" CHEROKEE_SMALL_13A3 CHEROKEE_SMALL_13CF CHEROKEE_SMALL_13F2', altgr: 'U"\x19" U"2"'}
+    KC_3: {base: 'U"\f\f\f" CHEROKEE_SMALL_13E9 CHEROKEE_SMALL_13D9', shift: 'U"\x05\x05\x05\x05\x05\x05\x05\x05" CHEROKEE_13E7', caps: 'U"\f\f\f" CHEROKEE_SMALL_13E9 CHEROKEE_SMALL_13D9', altgr: 'U"\x19" U"3"'}
   linux:
     # Caps Lock on this OS; the column has the other OS.
     KC_Q: {caps: ""}

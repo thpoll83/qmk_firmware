@@ -67,14 +67,15 @@ def load(name):
 
 
 def names_to_cp():
-    """{glyph name: code point}; a combined sign (DEVA_DC_094C) is the sign itself."""
+    """{glyph name: code point}; a combined sign (DEVA_DC_094C) or a small
+    letter (CHEROKEE_SMALL_13A3) is the character itself."""
     out = {}
     for n, h in load("lut/named_glyphs.yaml")["glyphs"]:
         try:
             cp = int(str(h), 16)
         except (TypeError, ValueError):
             continue
-        sign = re.search(r"_DC_([0-9A-F]{4})$", n)
+        sign = re.search(r"_(?:DC|SMALL)_([0-9A-F]{4})$", n)
         out[n] = int(sign[1], 16) if sign and 0xE000 <= cp < 0xF900 else cp
     return out
 

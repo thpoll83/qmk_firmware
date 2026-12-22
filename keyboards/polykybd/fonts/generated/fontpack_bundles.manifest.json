@@ -223,8 +223,8 @@
       "index": 2,
       "slot_offset": 200704,
       "slot_size": 98304,
-      "total_size": 53320,
-      "font_count": 2,
+      "total_size": 53680,
+      "font_count": 3,
       "fonts": [
         {
           "all_fonts_index": 128,
@@ -237,6 +237,12 @@
           "symbol": "NotoSansCherokee_Regular_Cherokee_13pt16b",
           "first": 5024,
           "last": 5108
+        },
+        {
+          "all_fonts_index": 217,
+          "symbol": "NotoSansCherokee_Regular_CherokeeSmall_20px7b",
+          "first": 58208,
+          "last": 58215
         }
       ]
     },

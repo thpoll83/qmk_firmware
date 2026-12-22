@@ -1976,6 +1976,16 @@
       "composite": true,
       "seq_first": 58176,
       "source_file": "NotoSansNKo-Regular.ttf"
+    },
+    "217": {
+      "pixel_size": 20,
+      "hinting": "auto",
+      "variant": "_CherokeeSmall_",
+      "render_height": 40,
+      "source": "noto-sans-cherokee",
+      "sequence": "13A3, 13A9, 13B3, 13CF, 13D9, 13E3, 13E9, 13F2",
+      "seq_first": 58208,
+      "source_file": "NotoSansCherokee-Regular.ttf"
     }
   }
 }

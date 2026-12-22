@@ -90,6 +90,7 @@ def resolve(entry: dict, categories: dict) -> dict:
         sys.exit(f"font entry references unknown category {cat!r}: {entry}")
     merged = dict(categories[cat].get("defaults", {}))
     merged.update({k: v for k, v in entry.items() if k != "category"})
+    merged = {k: v for k, v in merged.items() if v is not None}   # null drops a default
     # -s and -p both set is a config mistake, not a combination: fontconvert lets
     # pixel_size win, so the -s here would be silently ignored and the font would
     # render at a size nobody asked for. Fail loudly instead.

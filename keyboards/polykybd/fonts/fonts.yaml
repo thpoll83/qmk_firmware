@@ -737,3 +737,5 @@ fonts:
   - {category: nko, variant: _NKo_, ranges: [[0x7c0, 0x7ff]], note: 'N’Ko block for nq-GN (xkb gn).'}
   - {category: nko, variant: _NKoQuote_, ranges: [[0x2e1c, 0x2e1d]], note: 'The N’Ko quotation marks ⸜ ⸝ on AltGr+4 and AltGr+5 of nq-GN.'}
   - {category: nko, variant: _NKoMatra_, extra_args: ['-F0xE340', '-C'], sequence: '25CC 07EB, 25CC 07EC, 25CC 07ED, 25CC 07EE, 25CC 07EF, 25CC 07F1, 25CC 07F3'}
+  # The letters of the whole words on ck-US 1 2 3 (Windows), drawn at 20 px: about 3/4 of _Cherokee_.
+  - {category: cherokee, variant: _CherokeeSmall_, size: null, pixel_size: 20, extra_args: ['-F0xE360'], sequence: '13A3, 13A9, 13B3, 13CF, 13D9, 13E3, 13E9, 13F2'}

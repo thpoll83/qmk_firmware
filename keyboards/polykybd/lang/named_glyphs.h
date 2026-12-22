@@ -3077,6 +3077,14 @@
 #define DK_DASIA_PERISPOMENI        	U"\x100064"
 #define DK_DIALYTIKA_TONOS          	U"\x100065"
 #define DK_DIALYTIKA_VARIA          	U"\x100066"
+#define CHEROKEE_SMALL_13A3         	U"\xE360"
+#define CHEROKEE_SMALL_13A9         	U"\xE361"
+#define CHEROKEE_SMALL_13B3         	U"\xE362"
+#define CHEROKEE_SMALL_13CF         	U"\xE363"
+#define CHEROKEE_SMALL_13D9         	U"\xE364"
+#define CHEROKEE_SMALL_13E3         	U"\xE365"
+#define CHEROKEE_SMALL_13E9         	U"\xE366"
+#define CHEROKEE_SMALL_13F2         	U"\xE367"
 //[[[end]]]
 
 // The two layer-key marks, resident in IconsFont beside ICON_LAYER. Defined here

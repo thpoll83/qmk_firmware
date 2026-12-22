@@ -900,12 +900,12 @@ pz-PL:
     KC_E: {altgr: "EURO_SIGN"}
     KC_W: {altgr: "|"}
     KC_4: {shift: "$", caps: "4"}
-    # Caps Lock on this OS; the column has the other OS.
+    # Caps Lock legends for this OS only.
     KC_LBRC: {caps: "Ż"}
     KC_BACKSLASH: {caps: "Ó"}
     KC_QUOTE: {caps: "Ą"}
   windows:
-    # Caps Lock on this OS; the column has the other OS.
+    # Caps Lock legends for this OS only.
     KC_4: {caps: "4"}
 
 ba-RU:
@@ -1169,7 +1169,7 @@ fr-BE:
     KC_MINUS: {altgr: ""}
     KC_GRAVE: {altgr: ""}
   linux:
-    # Caps Lock on this OS; the column has the other OS.
+    # Caps Lock legends for this OS only.
     KC_2: {caps: "É"}
     KC_7: {caps: "È"}
     KC_9: {caps: "Ç"}
@@ -1187,36 +1187,171 @@ fr-CI:
     # The column has the AltGr legends of xkb fr. Windows French types nothing on
     # AltGr there: |
     KC_NONUS_BACKSLASH: {altgr: ""}
+  linux:
+    # Caps Lock legends for this OS only.
+    KC_M: {caps: ","}
+    KC_1: {caps: "&"}
+    KC_2: {caps: "É"}
+    KC_3: {caps: "QUOTE"}
+    KC_4: {caps: "'"}
+    KC_5: {caps: "("}
+    KC_6: {caps: "-"}
+    KC_7: {caps: "È"}
+    KC_8: {caps: "_"}
+    KC_9: {caps: "Ç"}
+    KC_0: {caps: "À"}
+    KC_MINUS: {caps: ")"}
+    KC_EQUAL: {caps: "EQUALS"}
+    KC_LBRC: {caps: "DK_CIRCUMFLEX"}
+    KC_RBRC: {caps: "$"}
+    KC_BACKSLASH: {caps: "*"}
+    KC_QUOTE: {caps: "Ù"}
+    KC_COMMA: {caps: ";"}
+    KC_DOT: {caps: ":"}
+    KC_SLASH: {caps: "!"}
+    KC_NONUS_BACKSLASH: {caps: "<"}
 
 fr-CM:
   windows:
     # The column has the AltGr legends of xkb cm. Windows French types nothing on
     # AltGr there: |
     KC_NONUS_BACKSLASH: {altgr: ""}
+  linux:
+    # Caps Lock legends for this OS only.
+    KC_M: {caps: ","}
+    KC_1: {caps: "&"}
+    KC_2: {caps: "É"}
+    KC_3: {caps: "QUOTE"}
+    KC_4: {caps: "'"}
+    KC_5: {caps: "("}
+    KC_6: {caps: "-"}
+    KC_7: {caps: "È"}
+    KC_8: {caps: "_"}
+    KC_9: {caps: "Ç"}
+    KC_0: {caps: "À"}
+    KC_MINUS: {caps: ")"}
+    KC_EQUAL: {caps: "EQUALS"}
+    KC_LBRC: {caps: "^"}
+    KC_RBRC: {caps: "$"}
+    KC_BACKSLASH: {caps: "*"}
+    KC_QUOTE: {caps: "Ù"}
+    KC_COMMA: {caps: ";"}
+    KC_DOT: {caps: ":"}
+    KC_SLASH: {caps: "!"}
+    KC_NONUS_BACKSLASH: {caps: "<"}
 
 fr-FR:
   windows:
     # The column has the AltGr legends of xkb fr. Windows French types nothing on
     # AltGr there: |
     KC_NONUS_BACKSLASH: {altgr: ""}
+  linux:
+    # Caps Lock legends for this OS only.
+    KC_M: {caps: ","}
+    KC_1: {caps: "&"}
+    KC_2: {caps: "É"}
+    KC_3: {caps: "QUOTE"}
+    KC_4: {caps: "'"}
+    KC_5: {caps: "("}
+    KC_6: {caps: "-"}
+    KC_7: {caps: "È"}
+    KC_8: {caps: "_"}
+    KC_9: {caps: "Ç"}
+    KC_0: {caps: "À"}
+    KC_MINUS: {caps: ")"}
+    KC_EQUAL: {caps: "EQUALS"}
+    KC_LBRC: {caps: "DK_CIRCUMFLEX"}
+    KC_RBRC: {caps: "$"}
+    KC_BACKSLASH: {caps: "*"}
+    KC_QUOTE: {caps: "Ù"}
+    KC_COMMA: {caps: ";"}
+    KC_DOT: {caps: ":"}
+    KC_SLASH: {caps: "!"}
+    KC_NONUS_BACKSLASH: {caps: "<"}
 
 fr-MG:
   windows:
     # The column has the AltGr legends of xkb fr. Windows French types nothing on
     # AltGr there: |
     KC_NONUS_BACKSLASH: {altgr: ""}
+  linux:
+    # Caps Lock legends for this OS only.
+    KC_M: {caps: ","}
+    KC_1: {caps: "&"}
+    KC_2: {caps: "É"}
+    KC_3: {caps: "QUOTE"}
+    KC_4: {caps: "'"}
+    KC_5: {caps: "("}
+    KC_6: {caps: "-"}
+    KC_7: {caps: "È"}
+    KC_8: {caps: "_"}
+    KC_9: {caps: "Ç"}
+    KC_0: {caps: "À"}
+    KC_MINUS: {caps: ")"}
+    KC_EQUAL: {caps: "EQUALS"}
+    KC_LBRC: {caps: "DK_CIRCUMFLEX"}
+    KC_RBRC: {caps: "$"}
+    KC_BACKSLASH: {caps: "*"}
+    KC_QUOTE: {caps: "Ù"}
+    KC_COMMA: {caps: ";"}
+    KC_DOT: {caps: ":"}
+    KC_SLASH: {caps: "!"}
+    KC_NONUS_BACKSLASH: {caps: "<"}
 
 fr-NC:
   windows:
     # The column has the AltGr legends of xkb fr. Windows French types nothing on
     # AltGr there: |
     KC_NONUS_BACKSLASH: {altgr: ""}
+  linux:
+    # Caps Lock legends for this OS only.
+    KC_M: {caps: ","}
+    KC_1: {caps: "&"}
+    KC_2: {caps: "É"}
+    KC_3: {caps: "QUOTE"}
+    KC_4: {caps: "'"}
+    KC_5: {caps: "("}
+    KC_6: {caps: "-"}
+    KC_7: {caps: "È"}
+    KC_8: {caps: "_"}
+    KC_9: {caps: "Ç"}
+    KC_0: {caps: "À"}
+    KC_MINUS: {caps: ")"}
+    KC_EQUAL: {caps: "EQUALS"}
+    KC_LBRC: {caps: "DK_CIRCUMFLEX"}
+    KC_RBRC: {caps: "$"}
+    KC_BACKSLASH: {caps: "*"}
+    KC_QUOTE: {caps: "Ù"}
+    KC_COMMA: {caps: ";"}
+    KC_DOT: {caps: ":"}
+    KC_SLASH: {caps: "!"}
+    KC_NONUS_BACKSLASH: {caps: "<"}
 
 fr-SN:
   windows:
     # The column has the AltGr legends of xkb sn. Windows French types nothing on
     # AltGr there: |
     KC_NONUS_BACKSLASH: {altgr: ""}
+  linux:
+    # Caps Lock legends for this OS only.
+    KC_M: {caps: ","}
+    KC_1: {caps: "&"}
+    KC_2: {caps: "É"}
+    KC_3: {caps: "QUOTE"}
+    KC_4: {caps: "'"}
+    KC_5: {caps: "("}
+    KC_6: {caps: "-"}
+    KC_7: {caps: "È"}
+    KC_8: {caps: "_"}
+    KC_9: {caps: "Ç"}
+    KC_0: {caps: "À"}
+    KC_MINUS: {caps: ")"}
+    KC_EQUAL: {caps: "EQUALS"}
+    KC_RBRC: {caps: "$"}
+    KC_COMMA: {caps: ";"}
+    KC_DOT: {caps: ":"}
+    KC_SLASH: {caps: "!"}
+    KC_NONUS_BACKSLASH: {caps: "<"}
 
 gn-PY:
   windows:
@@ -1315,7 +1450,7 @@ nl-BE:
     KC_MINUS: {altgr: ""}
     KC_GRAVE: {altgr: ""}
   linux:
-    # Caps Lock on this OS; the column has the other OS.
+    # Caps Lock legends for this OS only.
     KC_2: {caps: "É"}
     KC_7: {caps: "È"}
     KC_9: {caps: "Ç"}
@@ -1385,7 +1520,7 @@ fr-CH:
     # xkb ch(fr) has | on AltGr+1; Windows Swiss French types ¦ there.
     KC_1: {altgr: "BROKEN_BAR"}
   linux:
-    # Caps Lock on this OS; the column has the other OS.
+    # Caps Lock legends for this OS only.
     KC_LBRC: {caps: "È"}
     KC_SEMICOLON: {caps: "É"}
     KC_QUOTE: {caps: "À"}
@@ -1395,7 +1530,7 @@ lb-LU:
     # xkb ch has | on AltGr+1; Windows Luxembourgish types ¦ there.
     KC_1: {altgr: "BROKEN_BAR"}
   linux:
-    # Caps Lock on this OS; the column has the other OS.
+    # Caps Lock legends for this OS only.
     KC_LBRC: {caps: "Ü"}
     KC_SEMICOLON: {caps: "Ö"}
     KC_QUOTE: {caps: "Ä"}
@@ -1404,10 +1539,11 @@ sk-SK:
   linux:
     # xkb sk types \ and | on the ISO key left of Y; Windows Slovak types & and * there.
     KC_NONUS_BACKSLASH: {base: "BACKSLASH", shift: "|", caps: "BACKSLASH"}
-    # Caps Lock on this OS; the column has the other OS.
+    # Caps Lock legends for this OS only.
     KC_LBRC: {caps: "Ú"}
     KC_RBRC: {caps: "Ä"}
     KC_BACKSLASH: {caps: "Ň"}
+    KC_NONUS_HASH: {caps: "Ň"}
     KC_SEMICOLON: {caps: "Ô"}
   windows:
     # Windows Slovak leaves the number row lower case with Caps Lock (CLDR release-42
@@ -1611,7 +1747,7 @@ he-IL:
     KC_DOT: {altgr: ""}
     KC_SLASH: {altgr: ""}
   windows:
-    # Caps Lock on this OS; the column has the other OS.
+    # Caps Lock legends for this OS only.
     KC_SEMICOLON: {caps: ";"}
     KC_QUOTE: {caps: "'"}
     KC_COMMA: {caps: ","}
@@ -1619,7 +1755,7 @@ he-IL:
     KC_SLASH: {caps: "/"}
     KC_NONUS_BACKSLASH: {caps: "BACKSLASH"}
   linux:
-    # Caps Lock on this OS; the column has the other OS.
+    # Caps Lock legends for this OS only.
     KC_QUOTE: {caps: "COMMA"}
     KC_SLASH: {caps: "."}
     KC_NONUS_BACKSLASH: {base: ">", shift: "<", caps: ">"}
@@ -1635,7 +1771,7 @@ ck-US:
 
 it-IT:
   windows:
-    # Caps Lock on this OS; the column has the other OS.
+    # Caps Lock legends for this OS only.
     KC_LBRC: {caps: 'U"\f\f" E_WITH_GRAVE_SMALL'}
     KC_BACKSLASH: {caps: 'U"\f\f" U_WITH_GRAVE_SMALL'}
     KC_SEMICOLON: {caps: "O_WITH_GRAVE_SMALL"}
@@ -1643,10 +1779,322 @@ it-IT:
 
 ro-RO:
   windows:
-    # Caps Lock on this OS; the column has the other OS.
+    # Caps Lock legends for this OS only.
     KC_LBRC: {caps: ""}
 
 yi-IL:
   linux:
-    # Caps Lock on this OS; the column has the other OS.
+    # Caps Lock legends for this OS only.
     KC_NONUS_BACKSLASH: {base: ">", shift: "<", caps: ">"}
+
+de-DE:
+  linux:
+    # Caps Lock legends for this OS only.
+    KC_1: {caps: "1"}
+    KC_2: {caps: "2"}
+    KC_3: {caps: "3"}
+    KC_4: {caps: "4"}
+    KC_5: {caps: "5"}
+    KC_6: {caps: "6"}
+    KC_7: {caps: "7"}
+    KC_8: {caps: "8"}
+    KC_9: {caps: "9"}
+    KC_0: {caps: "ZERO"}
+    KC_MINUS: {caps: "ẞ"}
+    KC_RBRC: {caps: "+"}
+    KC_BACKSLASH: {caps: "#"}
+    KC_NONUS_HASH: {caps: "#"}
+    KC_COMMA: {caps: "COMMA"}
+    KC_DOT: {caps: "."}
+    KC_NONUS_BACKSLASH: {caps: "<"}
+
+ty-PF:
+  linux:
+    # Caps Lock legends for this OS only.
+    KC_M: {caps: ","}
+    KC_1: {caps: "&"}
+    KC_2: {caps: "É"}
+    KC_3: {caps: "QUOTE"}
+    KC_4: {caps: "'"}
+    KC_5: {caps: "("}
+    KC_6: {caps: "-"}
+    KC_7: {caps: "È"}
+    KC_8: {caps: "_"}
+    KC_9: {caps: "Ç"}
+    KC_0: {caps: "À"}
+    KC_MINUS: {caps: ")"}
+    KC_EQUAL: {caps: "EQUALS"}
+    KC_LBRC: {caps: "DK_CIRCUMFLEX"}
+    KC_RBRC: {caps: "$"}
+    KC_BACKSLASH: {caps: "*"}
+    KC_QUOTE: {caps: "U_WITH_GRAVE"}
+    KC_COMMA: {caps: ";"}
+    KC_DOT: {caps: ":"}
+    KC_SLASH: {caps: "!"}
+    KC_NONUS_BACKSLASH: {caps: "<"}
+
+de-AT:
+  linux:
+    # Caps Lock legends for this OS only.
+    KC_1: {caps: "1"}
+    KC_2: {caps: "2"}
+    KC_3: {caps: "3"}
+    KC_4: {caps: "4"}
+    KC_5: {caps: "5"}
+    KC_6: {caps: "6"}
+    KC_7: {caps: "7"}
+    KC_8: {caps: "8"}
+    KC_9: {caps: "9"}
+    KC_0: {caps: "ZERO"}
+    KC_MINUS: {caps: "ẞ"}
+    KC_RBRC: {caps: "+"}
+    KC_BACKSLASH: {caps: "#"}
+    KC_NONUS_HASH: {caps: "#"}
+    KC_COMMA: {caps: "COMMA"}
+    KC_DOT: {caps: "."}
+    KC_NONUS_BACKSLASH: {caps: "<"}
+
+fr-CD:
+  linux:
+    # Caps Lock legends for this OS only.
+    KC_M: {caps: ","}
+    KC_1: {caps: "&"}
+    KC_2: {caps: "É"}
+    KC_3: {caps: "QUOTE"}
+    KC_4: {caps: "'"}
+    KC_5: {caps: "("}
+    KC_6: {caps: "-"}
+    KC_7: {caps: "È"}
+    KC_8: {caps: "_"}
+    KC_9: {caps: "Ç"}
+    KC_0: {caps: "À"}
+    KC_MINUS: {caps: ")"}
+    KC_EQUAL: {caps: "EQUALS"}
+    KC_LBRC: {caps: "^"}
+    KC_RBRC: {caps: "$"}
+    KC_BACKSLASH: {caps: "*"}
+    KC_QUOTE: {caps: "Ù"}
+    KC_COMMA: {caps: ";"}
+    KC_DOT: {caps: ":"}
+    KC_SLASH: {caps: "!"}
+    KC_NONUS_BACKSLASH: {caps: "<"}
+
+br-FR:
+  linux:
+    # Caps Lock legends for this OS only.
+    KC_M: {caps: ","}
+    KC_1: {caps: "&"}
+    KC_2: {caps: "É"}
+    KC_3: {caps: "QUOTE"}
+    KC_4: {caps: "'"}
+    KC_5: {caps: "("}
+    KC_6: {caps: "-"}
+    KC_7: {caps: "È"}
+    KC_8: {caps: "_"}
+    KC_9: {caps: "Ç"}
+    KC_0: {caps: "À"}
+    KC_MINUS: {caps: ")"}
+    KC_EQUAL: {caps: "EQUALS"}
+    KC_LBRC: {caps: "DK_CIRCUMFLEX"}
+    KC_RBRC: {caps: "$"}
+    KC_BACKSLASH: {caps: "*"}
+    KC_QUOTE: {caps: "Ù"}
+    KC_COMMA: {caps: ";"}
+    KC_DOT: {caps: ":"}
+    KC_SLASH: {caps: "!"}
+    KC_NONUS_BACKSLASH: {caps: "<"}
+
+wo-SN:
+  linux:
+    # Caps Lock legends for this OS only.
+    KC_M: {caps: ","}
+    KC_1: {caps: "&"}
+    KC_2: {caps: "É"}
+    KC_3: {caps: "QUOTE"}
+    KC_4: {caps: "'"}
+    KC_5: {caps: "("}
+    KC_6: {caps: "-"}
+    KC_7: {caps: "È"}
+    KC_8: {caps: "_"}
+    KC_9: {caps: "Ç"}
+    KC_0: {caps: "À"}
+    KC_GRAVE: {caps: "²"}
+    KC_MINUS: {caps: ")"}
+    KC_EQUAL: {caps: "EQUALS"}
+    KC_LBRC: {caps: "Ŋ"}
+    KC_RBRC: {caps: "$"}
+    KC_QUOTE: {caps: "Ñ"}
+    KC_COMMA: {caps: ";"}
+    KC_DOT: {caps: ":"}
+    KC_SLASH: {caps: "!"}
+
+bm-ML:
+  linux:
+    # Caps Lock legends for this OS only.
+    KC_M: {caps: ","}
+    KC_1: {caps: "&"}
+    KC_2: {caps: "É"}
+    KC_3: {caps: "QUOTE"}
+    KC_4: {caps: "'"}
+    KC_5: {caps: "("}
+    KC_6: {caps: "-"}
+    KC_7: {caps: "È"}
+    KC_8: {caps: "_"}
+    KC_9: {caps: "Ç"}
+    KC_0: {caps: "À"}
+    KC_MINUS: {caps: ")"}
+    KC_EQUAL: {caps: "EQUALS"}
+    KC_LBRC: {caps: "DK_CIRCUMFLEX"}
+    KC_RBRC: {caps: "$"}
+    KC_BACKSLASH: {caps: "*"}
+    KC_QUOTE: {caps: "Ù"}
+    KC_COMMA: {caps: ";"}
+    KC_DOT: {caps: ":"}
+    KC_SLASH: {caps: "!"}
+    KC_NONUS_BACKSLASH: {caps: "<"}
+
+kb-DZ:
+  linux:
+    # Caps Lock legends for this OS only.
+    KC_M: {caps: ","}
+    KC_1: {caps: "&"}
+    KC_2: {caps: "É"}
+    KC_3: {caps: "QUOTE"}
+    KC_4: {caps: "'"}
+    KC_5: {caps: "("}
+    KC_6: {caps: "-"}
+    KC_7: {caps: "È"}
+    KC_8: {caps: "_"}
+    KC_9: {caps: "Ç"}
+    KC_0: {caps: "À"}
+    KC_MINUS: {caps: ")"}
+    KC_EQUAL: {caps: "EQUALS"}
+    KC_LBRC: {caps: "DK_CIRCUMFLEX"}
+    KC_RBRC: {caps: "$"}
+    KC_BACKSLASH: {caps: "*"}
+    KC_QUOTE: {caps: "Ù"}
+    KC_COMMA: {caps: ";"}
+    KC_DOT: {caps: ":"}
+    KC_SLASH: {caps: "!"}
+    KC_NONUS_BACKSLASH: {caps: "<"}
+
+mg-MG:
+  linux:
+    # Caps Lock legends for this OS only.
+    KC_M: {caps: ","}
+    KC_1: {caps: "&"}
+    KC_2: {caps: "É"}
+    KC_3: {caps: "QUOTE"}
+    KC_4: {caps: "'"}
+    KC_5: {caps: "("}
+    KC_6: {caps: "-"}
+    KC_7: {caps: "È"}
+    KC_8: {caps: "_"}
+    KC_9: {caps: "Ç"}
+    KC_0: {caps: "À"}
+    KC_MINUS: {caps: ")"}
+    KC_EQUAL: {caps: "EQUALS"}
+    KC_LBRC: {caps: "DK_CIRCUMFLEX"}
+    KC_RBRC: {caps: "$"}
+    KC_BACKSLASH: {caps: "*"}
+    KC_QUOTE: {caps: "Ù"}
+    KC_COMMA: {caps: ";"}
+    KC_DOT: {caps: ":"}
+    KC_SLASH: {caps: "!"}
+    KC_NONUS_BACKSLASH: {caps: "<"}
+
+ln-CD:
+  linux:
+    # Caps Lock legends for this OS only.
+    KC_M: {caps: ","}
+    KC_1: {caps: "&"}
+    KC_2: {caps: "É"}
+    KC_3: {caps: "QUOTE"}
+    KC_4: {caps: "'"}
+    KC_5: {caps: "("}
+    KC_6: {caps: "-"}
+    KC_7: {caps: "È"}
+    KC_8: {caps: "_"}
+    KC_9: {caps: "Ç"}
+    KC_0: {caps: "À"}
+    KC_MINUS: {caps: ")"}
+    KC_EQUAL: {caps: "EQUALS"}
+    KC_LBRC: {caps: "^"}
+    KC_RBRC: {caps: "$"}
+    KC_BACKSLASH: {caps: "*"}
+    KC_QUOTE: {caps: "Ù"}
+    KC_COMMA: {caps: ";"}
+    KC_DOT: {caps: ":"}
+    KC_SLASH: {caps: "!"}
+    KC_NONUS_BACKSLASH: {caps: "<"}
+
+oc-FR:
+  linux:
+    # Caps Lock legends for this OS only.
+    KC_M: {caps: ","}
+    KC_1: {caps: "&"}
+    KC_2: {caps: "É"}
+    KC_3: {caps: "QUOTE"}
+    KC_4: {caps: "'"}
+    KC_5: {caps: "("}
+    KC_6: {caps: "-"}
+    KC_7: {caps: "È"}
+    KC_8: {caps: "_"}
+    KC_9: {caps: "Ç"}
+    KC_0: {caps: "À"}
+    KC_MINUS: {caps: ")"}
+    KC_EQUAL: {caps: "EQUALS"}
+    KC_LBRC: {caps: "DK_CIRCUMFLEX"}
+    KC_RBRC: {caps: "$"}
+    KC_BACKSLASH: {caps: "*"}
+    KC_QUOTE: {caps: "Ù"}
+    KC_COMMA: {caps: ";"}
+    KC_DOT: {caps: ":"}
+    KC_SLASH: {caps: "!"}
+    KC_NONUS_BACKSLASH: {caps: "<"}
+
+ds-DE:
+  linux:
+    # Caps Lock legends for this OS only.
+    KC_1: {caps: "1"}
+    KC_2: {caps: "2"}
+    KC_3: {caps: "3"}
+    KC_4: {caps: "4"}
+    KC_5: {caps: "5"}
+    KC_6: {caps: "6"}
+    KC_7: {caps: "7"}
+    KC_8: {caps: "8"}
+    KC_9: {caps: "9"}
+    KC_0: {caps: "ZERO"}
+    KC_MINUS: {caps: "ẞ"}
+    KC_RBRC: {caps: "+"}
+    KC_BACKSLASH: {caps: "#"}
+    KC_NONUS_HASH: {caps: "#"}
+    KC_COMMA: {caps: "COMMA"}
+    KC_DOT: {caps: "."}
+    KC_NONUS_BACKSLASH: {caps: "<"}
+
+co-FR:
+  linux:
+    # Caps Lock legends for this OS only.
+    KC_M: {caps: ","}
+    KC_1: {caps: "&"}
+    KC_2: {caps: "É"}
+    KC_3: {caps: "QUOTE"}
+    KC_4: {caps: "'"}
+    KC_5: {caps: "("}
+    KC_6: {caps: "-"}
+    KC_7: {caps: "È"}
+    KC_8: {caps: "_"}
+    KC_9: {caps: "Ç"}
+    KC_0: {caps: "À"}
+    KC_MINUS: {caps: ")"}
+    KC_EQUAL: {caps: "EQUALS"}
+    KC_LBRC: {caps: "DK_CIRCUMFLEX"}
+    KC_RBRC: {caps: "$"}
+    KC_BACKSLASH: {caps: "*"}
+    KC_QUOTE: {caps: "Ù"}
+    KC_COMMA: {caps: ";"}
+    KC_DOT: {caps: ":"}
+    KC_SLASH: {caps: "!"}
+    KC_NONUS_BACKSLASH: {caps: "<"}

@@ -75,6 +75,16 @@ class LegendCheckTest(unittest.TestCase):
         self.assertEqual(check.differences("az-AZ", mine, {"KC_I": ["i", "İ"]}, {"KC_I": ["I", "İ"]}), {})
         self.assertIn("caps", check.differences("az-AZ", mine, {"KC_I": ["i", "İ"]}, {"KC_I": "I"})["KC_I"])
 
+    def test_the_iso_key_beside_enter_has_the_same_caps_lock_legend(self):
+        # KC_NONUS_HASH is that key on ISO. The check compares only KC_BACKSLASH.
+        tabs = check.tables()
+        for tag, per_os in check.load("os_legends.yaml").items():
+            ansi, iso = ((tabs[tag].get(k) or [None] * 4)[:2] for k in ("KC_BACKSLASH", "KC_NONUS_HASH"))
+            for os_name, keys in per_os.items():
+                want = keys.get("KC_BACKSLASH", {}).get("caps")
+                if want is not None and ansi == iso:
+                    self.assertEqual(keys.get("KC_NONUS_HASH", {}).get("caps"), want, (tag, os_name))
+
     def test_right_to_left_brackets_are_mirrored(self):
         names = {"base": None, "altgr": None, "caps": None}
         self.assertEqual(check.differences("ar-SA", {"KC_9": {**names, "shift": "("}}, {"KC_9": [None, ")"]}), {})

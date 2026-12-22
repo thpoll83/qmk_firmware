@@ -2,7 +2,7 @@
 # Rows are named in _rows.yaml. lang/lang_table.py documents the format.
 cells:
   header: [bn-BD, null, null, null]
-  KC_A: [BENG_DC_09CB, BENGALI_0993, BENG_DC_09CB, null]
+  KC_A: [BENG_DC_09CB, U"\x06\x06" BENGALI_0993, BENG_DC_09CB, null]
   KC_C: [BENGALI_09AE, BENGALI_09A3, BENGALI_09AE, BENGALI_098F]
   KC_D: [BENG_DC_09CD, U"\b\b\b\b" BENGALI_0985, BENG_DC_09CD, BENGALI_0987]
   KC_E: [BENG_DC_09BE, BENGALI_0986, BENG_DC_09BE, null]
@@ -17,7 +17,7 @@ cells:
   KC_N: [BENGALI_09B2, null, BENGALI_09B2, null]
   KC_O: [BENGALI_09A6, BENGALI_09A7, BENGALI_09A6, null]
   KC_P: [BENGALI_099C, BENGALI_099D, BENGALI_099C, null]
-  KC_Q: [BENG_DC_09CC, BENGALI_0994, BENG_DC_09CC, null]
+  KC_Q: [BENG_DC_09CC, U"\x06\x06" BENGALI_0994, BENG_DC_09CC, null]
   KC_R: [BENG_DC_09C0, BENGALI_0988, BENG_DC_09C0, null]
   KC_S: [BENG_DC_09C7, BENGALI_098F, BENG_DC_09C7, BENGALI_0989]
   KC_T: [BENG_DC_09C2, BENGALI_098A, BENG_DC_09C2, null]
@@ -45,7 +45,7 @@ cells:
   KC_COMMA: [',', BENGALI_09B7, ',', null]
   KC_DOT: [., null, ., null]
   KC_SLASH: [BENGALI_09AF, BENGALI_09DF, BENGALI_09AF, null]
-  '{letter.hoffset}': [null, 38, null, 63]
+  '{letter.hoffset}': [null, 36, null, 63]
   '{letter.voffset}': [null, 0, null, 17]
   '{num.hoffset}': [null, 28, null, 56]
   '{num.voffset}': [null, 0, null, 17]

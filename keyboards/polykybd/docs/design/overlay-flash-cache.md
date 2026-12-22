@@ -155,7 +155,7 @@ cache needs a flash home; finding it is the gating design question, not the tran
 | Range | Size | Contents | `#define` |
 |-------|------|----------|-----------|
 | `0x000000–0x200000` | 2 MB | Running firmware (linker `flash1` XIP) | — |
-| `0x200000–0x400000` | 2 MB | Firmware-update **staging** (4 KB header + staged image) | `FW_STAGING_OFFSET`, `FW_UP_MAX_SIZE 0x1E3000` (the logs, stamps, combo store and user languages take the top) |
+| `0x200000–0x400000` | 2 MB | Firmware-update **staging** (4 KB header + staged image) | `FW_STAGING_OFFSET`, `FW_UP_MAX_SIZE 0x1D3000` (the logs, stamps, combo store, user languages and their outputs take the top) |
 | `0x400000–0x600000` | 2 MB | **Font pack** — per-bundle slots | `FW_RESOURCE_OFFSET`, `fontpack_layout.h` |
 | `0x600000–0x7C0000` | 1.75 MB | **DOOM WAD** (opt-in, XIP-pinned) | `FW_DOOMWAD_SLOT_OFF/SIZE` |
 | `0x7C0000–0x7FE000` | 248 KB | **DOOM engine pack** (opt-in) | `FW_DOOMPACK_SLOT_OFF/SIZE` |

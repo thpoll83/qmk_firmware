@@ -35,6 +35,7 @@
 #include "keys_com/layers.h"
 #include "keycode_helper.h"
 #include "latin_picker.h"
+#include "user_lang_type.h"           // what a user language's keys type (cmd 51 v52)
 #include "poly_keymap_internal.h"
 
 // The press the open picker is waiting to see released, so an answer is only ever
@@ -494,6 +495,7 @@ bool process_record_user(uint16_t keycode, keyrecord_t* record) {
     // Before anything below can swallow this event: drop KC_IME holds that a
     // clear_keyboard() has already released (see ime_slots_forget_cleared).
     ime_slots_forget_cleared(&s_ime_held, &s_ime_io);
+    user_lang_type_early(keycode, record);
 
     bool ret;
     if (record_board_modes(keycode, record, &ret)) {
@@ -577,6 +579,11 @@ bool process_record_user(uint16_t keycode, keyrecord_t* record) {
     // KC_LANG is the one press-edge case here.
     const bool wake_accepted = display_wakeup(record);
     if (wake_accepted && poly_custom_key_action(keycode, record)) {
+        return false;
+    }
+    // A user language's own output. Last: every key above keeps its meaning. A press
+    // that only woke the board types nothing.
+    if (wake_accepted && user_lang_type_record(keycode, record)) {
         return false;
     }
 

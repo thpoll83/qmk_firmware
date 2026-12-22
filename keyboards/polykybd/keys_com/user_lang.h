@@ -70,6 +70,16 @@ bool user_lang_halves_agree(poly_lang_t lang);
 // `n` legend bytes from `offset` (0 .. ULANG_CELLS_BYTES) of a filled slot.
 bool user_lang_read(uint8_t slot, uint16_t offset, uint8_t* out, uint8_t n);
 
+// What a user language types (cmd 51 ops 6..9, v52; base/user_lang_output.h). Each returns
+// ULANG_OK or a ULANG_ERR_* reason. Begin with length 0 removes the outputs.
+uint8_t user_lang_out_begin(uint8_t slot, uint16_t length);
+uint8_t user_lang_out_chunk(uint8_t slot, uint16_t offset, const uint8_t* bytes, uint8_t n);
+uint8_t user_lang_out_commit(uint8_t slot, uint32_t crc);
+uint16_t user_lang_out_info(uint8_t slot, uint32_t* crc);   // the length, 0 without outputs
+bool user_lang_out_read(uint8_t slot, uint16_t offset, uint8_t* out, uint8_t n);
+// The outputs of a filled slot and its legend cells; false when it has none.
+bool user_lang_outputs(poly_lang_t lang, const uint8_t** section, const uint32_t** legends);
+
 // Split handler (other half): the copy messages. false refuses the message.
 bool user_lang_slave_msg(uint8_t op, const uint8_t* payload, uint8_t len);
 // The user or the host chose a language: an upload in progress does not switch back

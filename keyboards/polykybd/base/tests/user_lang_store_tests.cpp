@@ -283,7 +283,7 @@ TEST(UserLangCopy, EveryByteOnceHeaderPageLast) {
     const uint32_t chunk = 32;
     std::set<uint32_t> seen;
     uint32_t i = 0, off = 0, len = 0, last_off = 0;
-    while (ulang_copy_step(i, chunk, &off, &len)) {
+    while (ulang_copy_step(i, chunk, ULANG_IMAGE_PAGES, &off, &len)) {
         EXPECT_EQ(len, chunk);
         for (uint32_t b = off; b < off + len; b++) EXPECT_TRUE(seen.insert(b).second) << b;
         last_off = off;
@@ -292,13 +292,13 @@ TEST(UserLangCopy, EveryByteOnceHeaderPageLast) {
     EXPECT_EQ(i, ULANG_IMAGE_PAGES * (ULANG_PAGE_BYTES / chunk));
     EXPECT_EQ(seen.size(), ULANG_IMAGE_PAGES * ULANG_PAGE_BYTES);
     // The first message is the first legend page; the last ones are page 0.
-    ASSERT_TRUE(ulang_copy_step(0, chunk, &off, &len));
+    ASSERT_TRUE(ulang_copy_step(0, chunk, ULANG_IMAGE_PAGES, &off, &len));
     EXPECT_EQ(off, ULANG_PAGE_BYTES);
     EXPECT_LT(last_off, ULANG_PAGE_BYTES);
     // Within a page the offsets rise in order: the receiver accepts no other order.
     uint32_t prev = 0;
     for (uint32_t k = 0; k < ULANG_PAGE_BYTES / chunk; k++) {
-        ASSERT_TRUE(ulang_copy_step(k, chunk, &off, &len));
+        ASSERT_TRUE(ulang_copy_step(k, chunk, ULANG_IMAGE_PAGES, &off, &len));
         if (k) EXPECT_EQ(off, prev + chunk);
         prev = off;
     }

@@ -56,9 +56,12 @@
 #define FW_USER_LANG_SLOTS     16UL
 #define FW_USER_LANG_BYTES     (FW_USER_LANG_SLOTS * 4096UL)
 #define FW_USER_LANG_OFFSET    (FW_COMBO_STORE_OFFSET - FW_USER_LANG_BYTES)
-// Staging minus the header and the sectors above (1,932 KB since v51; 1,984 KB before);
-// mirrored by PolyKybdHost hid_fw_up.py.
-#define FW_UP_MAX_SIZE         0x1E3000UL
+// Below the user languages: what each one types (cmd 51 op 6, v52,
+// base/user_lang_output.h), one sector per user language, in the same order.
+#define FW_USER_OUT_OFFSET     (FW_USER_LANG_OFFSET - FW_USER_LANG_BYTES)
+// Staging minus the header and the sectors above (1,868 KB since v52; 1,932 KB in v51;
+// 1,984 KB before); mirrored by PolyKybdHost hid_fw_up.py.
+#define FW_UP_MAX_SIZE         0x1D3000UL
 #define FW_STAGING_MAGIC       0xD1F1A51BUL
 
 // Per HID chunk: 2 framing + 4 offset + 56 data + 2 spare = 64 bytes.

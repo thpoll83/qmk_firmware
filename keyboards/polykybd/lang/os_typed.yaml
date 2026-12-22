@@ -1,5 +1,7 @@
 # What the OS layouts named in os_layouts.yaml type: key_lut row ->
-# [base, shift, altgr, shift+altgr], trailing empty levels left out.
+# [base, shift, altgr, shift+altgr], trailing empty levels left out;
+# caps: the character while Caps Lock is on, only for the keys it changes
+# (a list: the programs differ, each one is right).
 # Written by lang/scripts/snapshot_os_layouts.py; do not edit by hand.
 windows:
   "00000401":
@@ -106,6 +108,7 @@ windows:
       KC_DOT: [".", ":", ">"]
       KC_SLASH: ["-", "_", "*"]
       KC_NONUS_BACKSLASH: ["\\", "|"]
+    caps: {KC_3: "Š", KC_4: "Č", KC_5: "Ř", KC_7: "Ý", KC_8: "Á", KC_9: "Í", KC_0: "É", KC_Q: "Q", KC_W: "W", KC_E: "E", KC_S: "S", KC_D: "D", KC_F: "F", KC_G: "G", KC_K: "K", KC_L: "L", KC_SEMICOLON: "Ů", KC_X: "X", KC_C: "C", KC_V: "V", KC_B: "B", KC_N: "N", KC_LBRC: "Ú", KC_2: "Ě", KC_6: "Ž", KC_R: "R", KC_T: "T", KC_Y: "Z", KC_U: "U", KC_I: "I", KC_O: "O", KC_P: "P", KC_A: "A", KC_H: "H", KC_J: "J", KC_Z: "Y", KC_M: "M"}
   "00000406":
     name: "Danish"
     source: "CLDR 42 da-t-k0-windows"
@@ -158,6 +161,7 @@ windows:
       KC_DOT: [".", ":"]
       KC_SLASH: ["-", "_"]
       KC_NONUS_BACKSLASH: ["<", ">", "\\"]
+    caps: {KC_E: "E", KC_M: "M", KC_LBRC: "Å", KC_Q: "Q", KC_W: "W", KC_R: "R", KC_T: "T", KC_Y: "Y", KC_U: "U", KC_I: "I", KC_O: "O", KC_P: "P", KC_A: "A", KC_S: "S", KC_D: "D", KC_F: "F", KC_G: "G", KC_H: "H", KC_J: "J", KC_K: "K", KC_L: "L", KC_SEMICOLON: "Æ", KC_QUOTE: "Ø", KC_Z: "Z", KC_X: "X", KC_C: "C", KC_V: "V", KC_B: "B", KC_N: "N"}
   "00000407":
     name: "German"
     source: "CLDR 42 de-t-k0-windows"
@@ -210,6 +214,7 @@ windows:
       KC_DOT: [".", ":"]
       KC_SLASH: ["-", "_"]
       KC_NONUS_BACKSLASH: ["<", ">", "|"]
+    caps: {KC_3: "§", KC_7: "/", KC_8: "(", KC_9: ")", KC_0: "=", KC_Q: "Q", KC_E: "E", KC_M: "M", KC_LBRC: "Ü", KC_RBRC: "*", KC_BACKSLASH: "'", KC_2: "\"", KC_6: "&", KC_MINUS: "?", KC_1: "!", KC_4: "$", KC_5: "%", KC_W: "W", KC_R: "R", KC_T: "T", KC_Y: "Z", KC_U: "U", KC_I: "I", KC_O: "O", KC_P: "P", KC_A: "A", KC_S: "S", KC_D: "D", KC_F: "F", KC_G: "G", KC_H: "H", KC_J: "J", KC_K: "K", KC_L: "L", KC_SEMICOLON: "Ö", KC_QUOTE: "Ä", KC_Z: "Y", KC_X: "X", KC_C: "C", KC_V: "V", KC_B: "B", KC_N: "N", KC_COMMA: ";", KC_DOT: ":"}
   "00000408":
     name: "Greek"
     source: "CLDR 42 el-t-k0-windows"
@@ -262,6 +267,7 @@ windows:
       KC_DOT: [".", ">"]
       KC_SLASH: ["/", "?"]
       KC_NONUS_BACKSLASH: ["<", ">"]
+    caps: {KC_E: "Ε", KC_R: "Ρ", KC_Y: "Υ", KC_C: "Ψ", KC_T: "Τ", KC_U: "Θ", KC_I: "Ι", KC_O: "Ο", KC_P: "Π", KC_A: "Α", KC_S: "Σ", KC_D: "Δ", KC_F: "Φ", KC_G: "Γ", KC_H: "Η", KC_J: "Ξ", KC_K: "Κ", KC_L: "Λ", KC_Z: "Ζ", KC_X: "Χ", KC_V: "Ω", KC_B: "Β", KC_N: "Ν", KC_M: "Μ"}
   "00000409":
     name: "US"
     source: "CLDR 42 en-t-k0-windows"
@@ -314,6 +320,7 @@ windows:
       KC_DOT: [".", ">"]
       KC_SLASH: ["/", "?"]
       KC_NONUS_BACKSLASH: ["\\", "|"]
+    caps: {KC_Q: "Q", KC_W: "W", KC_E: "E", KC_R: "R", KC_T: "T", KC_Y: "Y", KC_U: "U", KC_I: "I", KC_O: "O", KC_P: "P", KC_A: "A", KC_S: "S", KC_D: "D", KC_F: "F", KC_G: "G", KC_H: "H", KC_J: "J", KC_K: "K", KC_L: "L", KC_Z: "Z", KC_X: "X", KC_C: "C", KC_V: "V", KC_B: "B", KC_N: "N", KC_M: "M"}
   "0000040a":
     name: "Spanish"
     source: "CLDR 42 es-t-k0-windows"
@@ -366,6 +373,7 @@ windows:
       KC_DOT: [".", ":"]
       KC_SLASH: ["-", "_"]
       KC_NONUS_BACKSLASH: ["<", ">"]
+    caps: {KC_E: "E", KC_BACKSLASH: "Ç", KC_Q: "Q", KC_W: "W", KC_R: "R", KC_T: "T", KC_Y: "Y", KC_U: "U", KC_I: "I", KC_O: "O", KC_P: "P", KC_A: "A", KC_S: "S", KC_D: "D", KC_F: "F", KC_G: "G", KC_H: "H", KC_J: "J", KC_K: "K", KC_L: "L", KC_SEMICOLON: "Ñ", KC_Z: "Z", KC_X: "X", KC_C: "C", KC_V: "V", KC_B: "B", KC_N: "N", KC_M: "M"}
   "0000040b":
     name: "Finnish"
     source: "CLDR 42 fi-t-k0-windows"
@@ -418,6 +426,7 @@ windows:
       KC_DOT: [".", ":"]
       KC_SLASH: ["-", "_"]
       KC_NONUS_BACKSLASH: ["<", ">", "|"]
+    caps: {KC_LBRC: "Å", KC_E: "E", KC_M: "M", KC_Q: "Q", KC_W: "W", KC_R: "R", KC_T: "T", KC_Y: "Y", KC_U: "U", KC_I: "I", KC_O: "O", KC_P: "P", KC_A: "A", KC_S: "S", KC_D: "D", KC_F: "F", KC_G: "G", KC_H: "H", KC_J: "J", KC_K: "K", KC_L: "L", KC_SEMICOLON: "Ö", KC_QUOTE: "Ä", KC_Z: "Z", KC_X: "X", KC_C: "C", KC_V: "V", KC_B: "B", KC_N: "N"}
   "0000040c":
     name: "French"
     source: "CLDR 42 fr-t-k0-windows"
@@ -470,6 +479,7 @@ windows:
       KC_DOT: [":", "/"]
       KC_SLASH: ["!", "§"]
       KC_NONUS_BACKSLASH: ["<", ">"]
+    caps: {KC_LBRC: "¨", KC_BACKSLASH: "µ", KC_2: "2", KC_3: "3", KC_4: "4", KC_7: "7", KC_0: "0", KC_MINUS: "°", KC_EQUAL: "+", KC_E: "E", KC_RBRC: "£", KC_5: "5", KC_6: "6", KC_8: "8", KC_9: "9", KC_1: "1", KC_Q: "A", KC_W: "Z", KC_R: "R", KC_T: "T", KC_Y: "Y", KC_U: "U", KC_I: "I", KC_O: "O", KC_P: "P", KC_A: "Q", KC_S: "S", KC_D: "D", KC_F: "F", KC_G: "G", KC_H: "H", KC_J: "J", KC_K: "K", KC_L: "L", KC_SEMICOLON: "M", KC_QUOTE: "%", KC_Z: "W", KC_X: "X", KC_C: "C", KC_V: "V", KC_B: "B", KC_N: "N", KC_M: "?", KC_COMMA: ".", KC_DOT: "/", KC_SLASH: "§"}
   "0000040e":
     name: "Hungarian"
     source: "CLDR 42 hu-t-k0-windows"
@@ -522,6 +532,7 @@ windows:
       KC_DOT: [".", ":", ">"]
       KC_SLASH: ["-", "_", "*"]
       KC_NONUS_BACKSLASH: ["í", "Í", "<"]
+    caps: {KC_0: "Ö", KC_MINUS: "Ü", KC_EQUAL: "Ó", KC_Q: "Q", KC_W: "W", KC_E: "E", KC_U: "U", KC_I: "I", KC_A: "A", KC_S: "S", KC_D: "D", KC_F: "F", KC_G: "G", KC_J: "J", KC_K: "K", KC_L: "L", KC_SEMICOLON: "É", KC_QUOTE: "Á", KC_Z: "Y", KC_X: "X", KC_C: "C", KC_V: "V", KC_B: "B", KC_N: "N", KC_M: "M", KC_LBRC: "Ő", KC_RBRC: "Ú", KC_BACKSLASH: "Ű", KC_NONUS_BACKSLASH: "Í", KC_R: "R", KC_T: "T", KC_Y: "Z", KC_O: "O", KC_P: "P", KC_H: "H"}
   "0000040f":
     name: "Icelandic"
     source: "CLDR 42 is-t-k0-windows"
@@ -574,6 +585,7 @@ windows:
       KC_DOT: [".", ":"]
       KC_SLASH: ["þ", "Þ"]
       KC_NONUS_BACKSLASH: ["<", ">", "|"]
+    caps: {KC_MINUS: "Ö", KC_Q: "Q", KC_E: "E", KC_M: "M", KC_LBRC: "Ð", KC_SLASH: "Þ", KC_W: "W", KC_R: "R", KC_T: "T", KC_Y: "Y", KC_U: "U", KC_I: "I", KC_O: "O", KC_P: "P", KC_A: "A", KC_S: "S", KC_D: "D", KC_F: "F", KC_G: "G", KC_H: "H", KC_J: "J", KC_K: "K", KC_L: "L", KC_SEMICOLON: "Æ", KC_Z: "Z", KC_X: "X", KC_C: "C", KC_V: "V", KC_B: "B", KC_N: "N"}
   "00000410":
     name: "Italian"
     source: "CLDR 42 it-t-k0-windows"
@@ -626,6 +638,7 @@ windows:
       KC_DOT: [".", ":"]
       KC_SLASH: ["-", "_"]
       KC_NONUS_BACKSLASH: ["<", ">"]
+    caps: {KC_Q: "Q", KC_E: "E", KC_W: "W", KC_R: "R", KC_T: "T", KC_Y: "Y", KC_U: "U", KC_I: "I", KC_O: "O", KC_P: "P", KC_A: "A", KC_S: "S", KC_D: "D", KC_F: "F", KC_G: "G", KC_H: "H", KC_J: "J", KC_K: "K", KC_L: "L", KC_Z: "Z", KC_X: "X", KC_C: "C", KC_V: "V", KC_B: "B", KC_N: "N", KC_M: "M"}
   "00000411":
     name: "Japanese"
     source: "CLDR 42 ja-t-k0-windows"
@@ -678,6 +691,7 @@ windows:
       KC_DOT: [".", ">"]
       KC_SLASH: ["/", "?"]
       KC_NONUS_BACKSLASH: ["\\", "|"]
+    caps: {KC_A: "A", KC_B: "B", KC_C: "C", KC_D: "D", KC_E: "E", KC_F: "F", KC_G: "G", KC_H: "H", KC_I: "I", KC_J: "J", KC_K: "K", KC_L: "L", KC_M: "M", KC_N: "N", KC_O: "O", KC_P: "P", KC_Q: "Q", KC_R: "R", KC_S: "S", KC_T: "T", KC_U: "U", KC_V: "V", KC_W: "W", KC_X: "X", KC_Y: "Y", KC_Z: "Z"}
   "00000414":
     name: "Norwegian"
     source: "CLDR 42 nb-t-k0-windows"
@@ -730,6 +744,7 @@ windows:
       KC_DOT: [".", ":"]
       KC_SLASH: ["-", "_"]
       KC_NONUS_BACKSLASH: ["<", ">"]
+    caps: {KC_E: "E", KC_M: "M", KC_LBRC: "Å", KC_Q: "Q", KC_W: "W", KC_R: "R", KC_T: "T", KC_Y: "Y", KC_U: "U", KC_I: "I", KC_O: "O", KC_P: "P", KC_A: "A", KC_S: "S", KC_D: "D", KC_F: "F", KC_G: "G", KC_H: "H", KC_J: "J", KC_K: "K", KC_L: "L", KC_SEMICOLON: "Ø", KC_QUOTE: "Æ", KC_Z: "Z", KC_X: "X", KC_C: "C", KC_V: "V", KC_B: "B", KC_N: "N"}
   "00000415":
     name: "Polish (Programmers)"
     source: "CLDR 42 pl-t-k0-windows-extended"
@@ -782,6 +797,7 @@ windows:
       KC_DOT: [".", ">"]
       KC_SLASH: ["/", "?"]
       KC_NONUS_BACKSLASH: ["\\", "|"]
+    caps: {KC_U: "U", KC_E: "E", KC_O: "O", KC_A: "A", KC_S: "S", KC_L: "L", KC_Z: "Z", KC_X: "X", KC_C: "C", KC_N: "N", KC_Q: "Q", KC_W: "W", KC_R: "R", KC_T: "T", KC_Y: "Y", KC_I: "I", KC_P: "P", KC_D: "D", KC_F: "F", KC_G: "G", KC_H: "H", KC_J: "J", KC_K: "K", KC_V: "V", KC_B: "B", KC_M: "M"}
   "00000416":
     name: "Portuguese (Brazil ABNT)"
     source: "CLDR 42 pt-t-k0-windows"
@@ -834,6 +850,7 @@ windows:
       KC_DOT: [".", ">"]
       KC_SLASH: [";", ":"]
       KC_NONUS_BACKSLASH: ["\\", "|"]
+    caps: {KC_Q: "Q", KC_W: "W", KC_E: "E", KC_C: "C", KC_SEMICOLON: "Ç", KC_R: "R", KC_T: "T", KC_Y: "Y", KC_U: "U", KC_I: "I", KC_O: "O", KC_P: "P", KC_A: "A", KC_S: "S", KC_D: "D", KC_F: "F", KC_G: "G", KC_H: "H", KC_J: "J", KC_K: "K", KC_L: "L", KC_Z: "Z", KC_X: "X", KC_V: "V", KC_B: "B", KC_N: "N", KC_M: "M"}
   "00000419":
     name: "Russian"
     source: "CLDR 42 ru-t-k0-windows"
@@ -886,6 +903,7 @@ windows:
       KC_DOT: ["ю", "Ю"]
       KC_SLASH: [".", ","]
       KC_NONUS_BACKSLASH: ["\\", "/"]
+    caps: {KC_Q: "Й", KC_W: "Ц", KC_E: "У", KC_R: "К", KC_T: "Е", KC_Y: "Н", KC_U: "Г", KC_I: "Ш", KC_O: "Щ", KC_P: "З", KC_LBRC: "Х", KC_RBRC: "Ъ", KC_A: "Ф", KC_S: "Ы", KC_D: "В", KC_F: "А", KC_G: "П", KC_H: "Р", KC_J: "О", KC_K: "Л", KC_L: "Д", KC_SEMICOLON: "Ж", KC_QUOTE: "Э", KC_GRAVE: "Ё", KC_Z: "Я", KC_X: "Ч", KC_C: "С", KC_V: "М", KC_B: "И", KC_N: "Т", KC_M: "Ь", KC_COMMA: "Б", KC_DOT: "Ю"}
   "0000041b":
     name: "Slovak"
     source: "CLDR 42 sk-t-k0-windows"
@@ -938,6 +956,7 @@ windows:
       KC_DOT: [".", ":", ">"]
       KC_SLASH: ["-", "_", "*"]
       KC_NONUS_BACKSLASH: ["&", "*", "<"]
+    caps: {KC_Q: "Q", KC_W: "W", KC_E: "E", KC_P: "P", KC_S: "S", KC_D: "D", KC_F: "F", KC_K: "K", KC_L: "L", KC_Z: "Y", KC_X: "X", KC_C: "C", KC_B: "B", KC_N: "N", KC_G: "G", KC_V: "V", KC_R: "R", KC_T: "T", KC_Y: "Z", KC_U: "U", KC_I: "I", KC_O: "O", KC_A: "A", KC_H: "H", KC_J: "J", KC_M: "M"}
   "0000041c":
     name: "Albanian"
     source: "CLDR 42 sq-t-k0-windows"
@@ -990,6 +1009,7 @@ windows:
       KC_DOT: [".", ":", ">"]
       KC_SLASH: ["/", "?"]
       KC_NONUS_BACKSLASH: ["<", ">"]
+    caps: {KC_Q: "Q", KC_W: "W", KC_LBRC: "Ç", KC_S: "S", KC_D: "D", KC_F: "F", KC_G: "G", KC_K: "K", KC_L: "L", KC_V: "V", KC_B: "B", KC_N: "N", KC_M: "M", KC_SEMICOLON: "Ë", KC_E: "E", KC_R: "R", KC_T: "T", KC_Y: "Z", KC_U: "U", KC_I: "I", KC_O: "O", KC_P: "P", KC_A: "A", KC_H: "H", KC_J: "J", KC_Z: "Y", KC_X: "X", KC_C: "C"}
   "0000041d":
     name: "Swedish"
     source: "CLDR 42 sv-t-k0-windows"
@@ -1042,6 +1062,7 @@ windows:
       KC_DOT: [".", ":"]
       KC_SLASH: ["-", "_"]
       KC_NONUS_BACKSLASH: ["<", ">", "|"]
+    caps: {KC_LBRC: "Å", KC_E: "E", KC_M: "M", KC_Q: "Q", KC_W: "W", KC_R: "R", KC_T: "T", KC_Y: "Y", KC_U: "U", KC_I: "I", KC_O: "O", KC_P: "P", KC_A: "A", KC_S: "S", KC_D: "D", KC_F: "F", KC_G: "G", KC_H: "H", KC_J: "J", KC_K: "K", KC_L: "L", KC_SEMICOLON: "Ö", KC_QUOTE: "Ä", KC_Z: "Z", KC_X: "X", KC_C: "C", KC_V: "V", KC_B: "B", KC_N: "N"}
   "0000041e":
     name: "Thai Kedmanee"
     source: "CLDR 42 th-t-k0-windows"
@@ -1094,6 +1115,7 @@ windows:
       KC_DOT: ["ใ", "ฬ"]
       KC_SLASH: ["ฝ", "ฦ"]
       KC_NONUS_BACKSLASH: ["ฃ", "ฅ"]
+    caps: {KC_LBRC: "ฐ", KC_RBRC: ",", KC_BACKSLASH: "ฅ", KC_NONUS_BACKSLASH: "ฅ", KC_6: "ู", KC_MINUS: "๘", KC_GRAVE: "%", KC_1: "+", KC_2: "๑", KC_3: "๒", KC_4: "๓", KC_5: "๔", KC_7: "฿", KC_8: "๕", KC_9: "๖", KC_0: "๗", KC_EQUAL: "๙", KC_Q: "๐", KC_W: "\"", KC_E: "ฎ", KC_R: "ฑ", KC_T: "ธ", KC_Y: "ํ", KC_U: "๊", KC_I: "ณ", KC_O: "ฯ", KC_P: "ญ", KC_A: "ฤ", KC_S: "ฆ", KC_D: "ฏ", KC_F: "โ", KC_G: "ฌ", KC_H: "็", KC_J: "๋", KC_K: "ษ", KC_L: "ศ", KC_SEMICOLON: "ซ", KC_QUOTE: ".", KC_Z: "(", KC_X: ")", KC_C: "ฉ", KC_V: "ฮ", KC_B: "ฺ", KC_N: "์", KC_M: "?", KC_COMMA: "ฒ", KC_DOT: "ฬ", KC_SLASH: "ฦ"}
   "0000041f":
     name: "Turkish Q"
     source: "CLDR 42 tr-t-k0-windows"
@@ -1146,6 +1168,7 @@ windows:
       KC_DOT: ["ç", "Ç"]
       KC_SLASH: [".", ":"]
       KC_NONUS_BACKSLASH: ["<", ">", "|"]
+    caps: {KC_Q: "Q", KC_E: "E", KC_T: "T", KC_S: "S", KC_SEMICOLON: "Ş", KC_LBRC: "Ğ", KC_RBRC: "Ü", KC_I: "I", KC_A: "A", KC_W: "W", KC_R: "R", KC_Y: "Y", KC_U: "U", KC_O: "O", KC_P: "P", KC_D: "D", KC_F: "F", KC_G: "G", KC_H: "H", KC_J: "J", KC_K: "K", KC_L: "L", KC_QUOTE: "İ", KC_Z: "Z", KC_X: "X", KC_C: "C", KC_V: "V", KC_B: "B", KC_N: "N", KC_M: "M", KC_COMMA: "Ö", KC_DOT: "Ç"}
   "00000420":
     name: "Urdu"
     source: "CLDR 42 ur-t-k0-windows"
@@ -1250,6 +1273,7 @@ windows:
       KC_DOT: ["ю", "Ю"]
       KC_SLASH: [".", ","]
       KC_NONUS_BACKSLASH: ["\\", "/"]
+    caps: {KC_GRAVE: "Ё", KC_Q: "Й", KC_W: "Ц", KC_E: "У", KC_R: "К", KC_T: "Е", KC_Y: "Н", KC_U: "Г", KC_I: "Ш", KC_O: "Ў", KC_P: "З", KC_LBRC: "Х", KC_A: "Ф", KC_S: "Ы", KC_D: "В", KC_F: "А", KC_G: "П", KC_H: "Р", KC_J: "О", KC_K: "Л", KC_L: "Д", KC_SEMICOLON: "Ж", KC_QUOTE: "Э", KC_Z: "Я", KC_X: "Ч", KC_C: "С", KC_V: "М", KC_B: "І", KC_N: "Т", KC_M: "Ь", KC_COMMA: "Б", KC_DOT: "Ю"}
   "00000424":
     name: "Slovenian"
     source: "CLDR 42 sl-t-k0-windows"
@@ -1302,6 +1326,7 @@ windows:
       KC_DOT: [".", ":", ">"]
       KC_SLASH: ["-", "_"]
       KC_NONUS_BACKSLASH: ["<", ">"]
+    caps: {KC_Q: "Q", KC_W: "W", KC_E: "E", KC_LBRC: "Š", KC_F: "F", KC_G: "G", KC_K: "K", KC_L: "L", KC_QUOTE: "Ć", KC_V: "V", KC_B: "B", KC_N: "N", KC_M: "M", KC_RBRC: "Đ", KC_BACKSLASH: "Ž", KC_SEMICOLON: "Č", KC_R: "R", KC_T: "T", KC_Y: "Z", KC_U: "U", KC_I: "I", KC_O: "O", KC_P: "P", KC_A: "A", KC_S: "S", KC_D: "D", KC_H: "H", KC_J: "J", KC_Z: "Y", KC_X: "X", KC_C: "C"}
   "00000425":
     name: "Estonian"
     source: "CLDR 42 et-t-k0-windows"
@@ -1354,6 +1379,7 @@ windows:
       KC_DOT: [".", ":"]
       KC_SLASH: ["-", "_"]
       KC_NONUS_BACKSLASH: ["<", ">", "|", "|"]
+    caps: {KC_E: "E", KC_RBRC: "Õ", KC_S: "S", KC_Z: "Z", KC_SEMICOLON: "Ö", KC_QUOTE: "Ä", KC_Q: "Q", KC_W: "W", KC_R: "R", KC_T: "T", KC_Y: "Y", KC_U: "U", KC_I: "I", KC_O: "O", KC_P: "P", KC_LBRC: "Ü", KC_A: "A", KC_D: "D", KC_F: "F", KC_G: "G", KC_H: "H", KC_J: "J", KC_K: "K", KC_L: "L", KC_X: "X", KC_C: "C", KC_V: "V", KC_B: "B", KC_N: "N", KC_M: "M"}
   "00000428":
     name: "Tajik"
     source: "CLDR 42 tg-t-k0-windows"
@@ -1406,6 +1432,7 @@ windows:
       KC_DOT: ["ю", "Ю"]
       KC_SLASH: [".", ","]
       KC_NONUS_BACKSLASH: ["\\", "/"]
+    caps: {KC_MINUS: "Ғ", KC_EQUAL: "Ӯ", KC_Q: "Й", KC_W: "Қ", KC_E: "У", KC_R: "К", KC_T: "Е", KC_Y: "Н", KC_U: "Г", KC_I: "Ш", KC_O: "Ҳ", KC_P: "З", KC_LBRC: "Х", KC_RBRC: "Ъ", KC_A: "Ф", KC_S: "Ҷ", KC_D: "В", KC_F: "А", KC_G: "П", KC_H: "Р", KC_J: "О", KC_K: "Л", KC_L: "Д", KC_SEMICOLON: "Ж", KC_QUOTE: "Э", KC_GRAVE: "Ё", KC_BACKSLASH: "/", KC_Z: "Я", KC_X: "Ч", KC_C: "С", KC_V: "М", KC_B: "И", KC_N: "Т", KC_M: "Ӣ", KC_COMMA: "Б", KC_DOT: "Ю", KC_NONUS_BACKSLASH: "/"}
   "00000429":
     name: "Persian"
     source: "CLDR 42 fa-t-k0-windows"
@@ -1510,6 +1537,7 @@ windows:
       KC_DOT: [".", ">", ".", ">"]
       KC_SLASH: ["/", "?", "/", "?"]
       KC_NONUS_BACKSLASH: ["\\", "|", "\\", "|"]
+    caps: {KC_1: "Ă", KC_2: "Â", KC_3: "Ê", KC_4: "Ô", KC_0: "Đ", KC_Q: "Q", KC_W: "W", KC_E: "E", KC_R: "R", KC_T: "T", KC_Y: "Y", KC_U: "U", KC_I: "I", KC_O: "O", KC_P: "P", KC_A: "A", KC_S: "S", KC_D: "D", KC_F: "F", KC_G: "G", KC_H: "H", KC_J: "J", KC_K: "K", KC_L: "L", KC_Z: "Z", KC_X: "X", KC_C: "C", KC_V: "V", KC_B: "B", KC_N: "N", KC_M: "M", KC_LBRC: "Ư", KC_RBRC: "Ơ"}
   "0000042c":
     name: "Azerbaijani Latin"
     source: "CLDR 42 az-t-k0-windows"
@@ -1562,6 +1590,7 @@ windows:
       KC_DOT: ["ş", "Ş"]
       KC_SLASH: [".", ","]
       KC_NONUS_BACKSLASH: ["\\", "/"]
+    caps: {KC_Q: "Q", KC_W: "Ü", KC_E: "E", KC_R: "R", KC_T: "T", KC_Y: "Y", KC_U: "U", KC_I: "İ", KC_O: "O", KC_P: "P", KC_LBRC: "Ö", KC_RBRC: "Ğ", KC_A: "A", KC_S: "S", KC_D: "D", KC_F: "F", KC_G: "G", KC_H: "H", KC_J: "J", KC_K: "K", KC_L: "L", KC_SEMICOLON: "I", KC_QUOTE: "Ə", KC_Z: "Z", KC_X: "X", KC_C: "C", KC_V: "V", KC_B: "B", KC_N: "N", KC_M: "M", KC_COMMA: "Ç", KC_DOT: "Ş"}
   "00000432":
     name: "Setswana"
     source: "CLDR 42 tn-t-k0-windows"
@@ -1614,6 +1643,7 @@ windows:
       KC_DOT: [".", ">", "š", "Š"]
       KC_SLASH: ["/", "?", "¿"]
       KC_NONUS_BACKSLASH: ["\\", "|"]
+    caps: {KC_Q: "Q", KC_W: "W", KC_E: "E", KC_R: "R", KC_T: "T", KC_Y: "Y", KC_U: "U", KC_I: "I", KC_O: "O", KC_P: "P", KC_A: "A", KC_S: "S", KC_D: "D", KC_F: "F", KC_G: "G", KC_H: "H", KC_J: "J", KC_K: "K", KC_L: "L", KC_Z: "Z", KC_X: "X", KC_C: "C", KC_V: "V", KC_B: "B", KC_N: "N", KC_M: "M"}
   "00000439":
     name: "Devanagari - INSCRIPT"
     source: "CLDR 42 hi-t-k0-windows"
@@ -1717,6 +1747,7 @@ windows:
       KC_COMMA: [",", "<"]
       KC_DOT: [".", ">"]
       KC_SLASH: ["/", "?"]
+    caps: {KC_Q: "Q", KC_W: "W", KC_E: "E", KC_R: "R", KC_T: "T", KC_Y: "Y", KC_U: "U", KC_I: "I", KC_O: "O", KC_P: "P", KC_LBRC: "Ġ", KC_RBRC: "Ħ", KC_A: "A", KC_S: "S", KC_D: "D", KC_F: "F", KC_G: "G", KC_H: "H", KC_J: "J", KC_K: "K", KC_L: "L", KC_GRAVE: "Ċ", KC_BACKSLASH: "Ż", KC_Z: "Z", KC_X: "X", KC_C: "C", KC_V: "V", KC_B: "B", KC_N: "N", KC_M: "M"}
   "0000043b":
     name: "Norwegian with Sami"
     source: "CLDR 42 nb-t-k0-windows-extended"
@@ -1769,6 +1800,7 @@ windows:
       KC_DOT: [".", ":"]
       KC_SLASH: ["-", "_"]
       KC_NONUS_BACKSLASH: ["<", ">"]
+    caps: {KC_Q: "Q", KC_W: "W", KC_E: "E", KC_R: "R", KC_T: "T", KC_Y: "Y", KC_U: "U", KC_I: "I", KC_O: "O", KC_P: "P", KC_LBRC: "Å", KC_A: "A", KC_S: "S", KC_D: "D", KC_F: "F", KC_G: "G", KC_H: "H", KC_J: "J", KC_K: "K", KC_L: "L", KC_SEMICOLON: "Ø", KC_QUOTE: "Æ", KC_Z: "Z", KC_X: "X", KC_C: "C", KC_V: "V", KC_B: "B", KC_N: "N", KC_M: "M"}
   "0000043f":
     name: "Kazakh"
     source: "CLDR 42 kk-t-k0-windows"
@@ -1821,6 +1853,7 @@ windows:
       KC_DOT: ["ю", "Ю"]
       KC_SLASH: ["№", "?"]
       KC_NONUS_BACKSLASH: ["\\", "|"]
+    caps: {KC_MINUS: "Ө", KC_RBRC: "Ъ", KC_SEMICOLON: "Ж", KC_NONUS_BACKSLASH: "|", KC_2: "Ә", KC_3: "І", KC_4: "Ң", KC_5: "Ғ", KC_8: "Ү", KC_9: "Ұ", KC_0: "Қ", KC_EQUAL: "Һ", KC_Q: "Й", KC_W: "Ц", KC_E: "У", KC_R: "К", KC_T: "Е", KC_Y: "Н", KC_U: "Г", KC_I: "Ш", KC_O: "Щ", KC_P: "З", KC_LBRC: "Х", KC_A: "Ф", KC_S: "Ы", KC_D: "В", KC_F: "А", KC_G: "П", KC_H: "Р", KC_J: "О", KC_K: "Л", KC_L: "Д", KC_QUOTE: "Э", KC_Z: "Я", KC_X: "Ч", KC_C: "С", KC_V: "М", KC_B: "И", KC_N: "Т", KC_M: "Ь", KC_COMMA: "Б", KC_DOT: "Ю"}
   "00000440":
     name: "Kyrgyz Cyrillic"
     source: "CLDR 42 ky-t-k0-windows"
@@ -1873,6 +1906,7 @@ windows:
       KC_DOT: ["ю", "Ю"]
       KC_SLASH: [".", ","]
       KC_NONUS_BACKSLASH: ["\\", "/"]
+    caps: {KC_E: "У", KC_Y: "Н", KC_J: "О", KC_GRAVE: "Ё", KC_Q: "Й", KC_W: "Ц", KC_R: "К", KC_T: "Е", KC_U: "Г", KC_I: "Ш", KC_O: "Щ", KC_P: "З", KC_LBRC: "Х", KC_RBRC: "Ъ", KC_A: "Ф", KC_S: "Ы", KC_D: "В", KC_F: "А", KC_G: "П", KC_H: "Р", KC_K: "Л", KC_L: "Д", KC_SEMICOLON: "Ж", KC_QUOTE: "Э", KC_Z: "Я", KC_X: "Ч", KC_C: "С", KC_V: "М", KC_B: "И", KC_N: "Т", KC_M: "Ь", KC_COMMA: "Б", KC_DOT: "Ю"}
   "00000442":
     name: "Turkmen"
     source: "CLDR 42 tk-t-k0-windows"
@@ -1925,6 +1959,7 @@ windows:
       KC_DOT: [".", ">"]
       KC_SLASH: ["/", "?", "\\"]
       KC_NONUS_BACKSLASH: ["\\", "|"]
+    caps: {KC_Q: "Ä", KC_W: "W", KC_E: "E", KC_R: "R", KC_T: "T", KC_Y: "Y", KC_U: "U", KC_I: "I", KC_O: "O", KC_P: "P", KC_LBRC: "Ň", KC_RBRC: "Ö", KC_A: "A", KC_S: "S", KC_D: "D", KC_F: "F", KC_G: "G", KC_H: "H", KC_J: "J", KC_K: "K", KC_L: "L", KC_GRAVE: "Ž", KC_BACKSLASH: "Ş", KC_Z: "Z", KC_X: "Ü", KC_C: "Ç", KC_V: "Ý", KC_B: "B", KC_N: "N", KC_M: "M"}
   "00000445":
     name: "Bangla"
     source: "CLDR 42 bn-t-k0-windows-qwerty"
@@ -2422,6 +2457,7 @@ windows:
       KC_DOT: ["в", "В"]
       KC_SLASH: ["ю", "Ю"]
       KC_NONUS_BACKSLASH: ["\\", "|"]
+    caps: {KC_MINUS: "Е", KC_EQUAL: "Щ", KC_Q: "Ф", KC_W: "Ц", KC_E: "У", KC_R: "Ж", KC_T: "Э", KC_Y: "Н", KC_U: "Г", KC_I: "Ш", KC_O: "Ү", KC_P: "З", KC_LBRC: "К", KC_RBRC: "Ъ", KC_A: "Й", KC_S: "Ы", KC_D: "Б", KC_F: "Ө", KC_G: "А", KC_H: "Х", KC_J: "Р", KC_K: "О", KC_L: "Л", KC_SEMICOLON: "Д", KC_QUOTE: "П", KC_Z: "Я", KC_X: "Ч", KC_C: "Ё", KC_V: "С", KC_B: "М", KC_N: "И", KC_M: "Т", KC_COMMA: "Ь", KC_DOT: "В", KC_SLASH: "Ю"}
   "00000452":
     name: "United Kingdom Extended"
     source: "CLDR 42 en-GB-t-k0-windows-extended"
@@ -2474,6 +2510,7 @@ windows:
       KC_DOT: [".", ">"]
       KC_SLASH: ["/", "?"]
       KC_NONUS_BACKSLASH: ["\\", "|"]
+    caps: {KC_Q: "Q", KC_W: "W", KC_E: "E", KC_R: "R", KC_T: "T", KC_Y: "Y", KC_U: "U", KC_I: "I", KC_O: "O", KC_P: "P", KC_A: "A", KC_S: "S", KC_D: "D", KC_F: "F", KC_G: "G", KC_H: "H", KC_J: "J", KC_K: "K", KC_L: "L", KC_Z: "Z", KC_X: "X", KC_C: "C", KC_V: "V", KC_B: "B", KC_N: "N", KC_M: "M"}
   "00000453":
     name: "Khmer"
     source: "CLDR 42 km-t-k0-windows"
@@ -2882,6 +2919,7 @@ windows:
       KC_DOT: [".", ">"]
       KC_SLASH: ["/", "?"]
       KC_NONUS_BACKSLASH: ["\\", "|"]
+    caps: {KC_Q: "Q", KC_W: "W", KC_E: "E", KC_R: "R", KC_T: "T", KC_Y: "Y", KC_U: "U", KC_I: "I", KC_O: "O", KC_P: "P", KC_A: "A", KC_S: "S", KC_D: "D", KC_F: "F", KC_G: "G", KC_H: "H", KC_J: "J", KC_K: "K", KC_L: "L", KC_Z: "Z", KC_X: "X", KC_C: "C", KC_V: "V", KC_B: "B", KC_N: "N", KC_M: "M"}
   "0000046a":
     name: "Yoruba"
     source: "CLDR 42 yo-t-k0-windows"
@@ -2934,6 +2972,7 @@ windows:
       KC_DOT: [".", ">"]
       KC_SLASH: ["/", "?"]
       KC_NONUS_BACKSLASH: ["\\", "|"]
+    caps: {KC_Q: "Q", KC_W: "W", KC_E: "E", KC_R: "R", KC_T: "T", KC_Y: "Y", KC_U: "U", KC_I: "I", KC_O: "O", KC_P: "P", KC_A: "A", KC_S: "S", KC_D: "D", KC_F: "F", KC_G: "G", KC_H: "H", KC_J: "J", KC_K: "K", KC_L: "L", KC_Z: "Z", KC_X: "X", KC_C: "C", KC_V: "V", KC_B: "B", KC_N: "N", KC_M: "M"}
   "0000046d":
     name: "Bashkir"
     source: "CLDR 42 ba-t-k0-windows"
@@ -2985,6 +3024,7 @@ windows:
       KC_COMMA: ["б", "Б"]
       KC_DOT: ["ю", "Ю"]
       KC_SLASH: [".", ","]
+    caps: {KC_2: "Ө", KC_3: "Ҡ", KC_4: "Ғ", KC_5: "Ҫ", KC_7: "Ҙ", KC_8: "Һ", KC_EQUAL: "Ү", KC_Q: "Й", KC_W: "Ц", KC_E: "У", KC_R: "К", KC_T: "Е", KC_Y: "Н", KC_U: "Г", KC_I: "Ш", KC_O: "Щ", KC_P: "З", KC_LBRC: "Х", KC_RBRC: "Ъ", KC_A: "Ф", KC_S: "Ы", KC_D: "В", KC_F: "А", KC_G: "П", KC_H: "Р", KC_J: "О", KC_K: "Л", KC_L: "Д", KC_SEMICOLON: "Ж", KC_QUOTE: "Э", KC_GRAVE: "Ә", KC_BACKSLASH: "Ң", KC_Z: "Я", KC_X: "Ч", KC_C: "С", KC_V: "М", KC_B: "И", KC_N: "Т", KC_M: "Ь", KC_COMMA: "Б", KC_DOT: "Ю"}
   "0000046e":
     name: "Luxembourgish"
     source: "CLDR 42 lb-t-k0-windows"
@@ -3037,6 +3077,7 @@ windows:
       KC_DOT: [".", ":"]
       KC_SLASH: ["-", "_"]
       KC_NONUS_BACKSLASH: ["<", ">", "\\"]
+    caps: {KC_E: "E", KC_Q: "Q", KC_W: "W", KC_R: "R", KC_T: "T", KC_Y: "Z", KC_U: "U", KC_I: "I", KC_O: "O", KC_P: "P", KC_A: "A", KC_S: "S", KC_D: "D", KC_F: "F", KC_G: "G", KC_H: "H", KC_J: "J", KC_K: "K", KC_L: "L", KC_Z: "Y", KC_X: "X", KC_C: "C", KC_V: "V", KC_B: "B", KC_N: "N", KC_M: "M"}
   "00000470":
     name: "Igbo"
     source: "CLDR 42 ig-t-k0-windows"
@@ -3089,6 +3130,7 @@ windows:
       KC_DOT: [".", ">", "n̄", "N̄"]
       KC_SLASH: ["/", "?"]
       KC_NONUS_BACKSLASH: ["\\", "|"]
+    caps: {KC_Q: "Q", KC_W: "W", KC_E: "E", KC_R: "R", KC_T: "T", KC_Y: "Y", KC_U: "U", KC_I: "I", KC_O: "O", KC_P: "P", KC_A: "A", KC_S: "S", KC_D: "D", KC_F: "F", KC_G: "G", KC_H: "H", KC_J: "J", KC_K: "K", KC_L: "L", KC_Z: "Z", KC_X: "X", KC_C: "C", KC_V: "V", KC_B: "B", KC_N: "N", KC_M: "M"}
   "00000474":
     name: "Guarani"
     source: "CLDR 42 gn-t-k0-windows"
@@ -3141,6 +3183,7 @@ windows:
       KC_DOT: [".", ":"]
       KC_SLASH: ["-", "_"]
       KC_NONUS_BACKSLASH: ["<", ">"]
+    caps: {KC_Q: "Q", KC_W: "W", KC_E: "E", KC_R: "R", KC_T: "T", KC_Y: "Y", KC_U: "U", KC_I: "I", KC_O: "O", KC_P: "P", KC_A: "A", KC_S: "S", KC_D: "D", KC_F: "F", KC_G: "G", KC_H: "H", KC_J: "J", KC_K: "K", KC_L: "L", KC_SEMICOLON: "Ñ", KC_Z: "Z", KC_X: "X", KC_C: "C", KC_V: "V", KC_B: "B", KC_N: "N", KC_M: "M"}
   "00000475":
     name: "Hawaiian"
     source: "CLDR 42 haw-t-k0-windows"
@@ -3193,6 +3236,7 @@ windows:
       KC_DOT: [".", ">"]
       KC_SLASH: ["/", "?"]
       KC_NONUS_BACKSLASH: ["\\", "|"]
+    caps: {KC_Q: "Q", KC_W: "W", KC_E: "E", KC_R: "R", KC_T: "T", KC_Y: "Y", KC_U: "U", KC_I: "I", KC_O: "O", KC_P: "P", KC_A: "A", KC_S: "S", KC_D: "D", KC_F: "F", KC_G: "G", KC_H: "H", KC_J: "J", KC_K: "K", KC_L: "L", KC_Z: "Z", KC_X: "X", KC_C: "C", KC_V: "V", KC_B: "B", KC_N: "N", KC_M: "M"}
   "00000481":
     name: "Maori"
     source: "CLDR 42 mi-t-k0-windows"
@@ -3245,6 +3289,7 @@ windows:
       KC_DOT: [".", ">"]
       KC_SLASH: ["/", "?"]
       KC_NONUS_BACKSLASH: ["\\", "|"]
+    caps: {KC_Q: "Q", KC_W: "W", KC_E: "E", KC_R: "R", KC_T: "T", KC_Y: "Y", KC_U: "U", KC_I: "I", KC_O: "O", KC_P: "P", KC_A: "A", KC_S: "S", KC_D: "D", KC_F: "F", KC_G: "G", KC_H: "H", KC_J: "J", KC_K: "K", KC_L: "L", KC_Z: "Z", KC_X: "X", KC_C: "C", KC_V: "V", KC_B: "B", KC_N: "N", KC_M: "M"}
   "00000488":
     name: "Wolof"
     source: "CLDR 42 wo-t-k0-windows"
@@ -3297,6 +3342,7 @@ windows:
       KC_DOT: [":", "/"]
       KC_SLASH: ["!", "Ŋ"]
       KC_NONUS_BACKSLASH: ["<", ">"]
+    caps: {KC_1: "1", KC_2: "2", KC_3: "3", KC_4: "4", KC_5: "5", KC_6: "6", KC_7: "7", KC_8: "8", KC_9: "9", KC_0: "0", KC_MINUS: "É", KC_EQUAL: "+", KC_Q: "A", KC_W: "Z", KC_E: "E", KC_R: "R", KC_T: "T", KC_Y: "Y", KC_U: "U", KC_I: "I", KC_O: "O", KC_P: "P", KC_RBRC: "Ó", KC_A: "Q", KC_S: "S", KC_D: "D", KC_F: "F", KC_G: "G", KC_H: "H", KC_J: "J", KC_K: "K", KC_L: "L", KC_SEMICOLON: "M", KC_GRAVE: "Ã", KC_BACKSLASH: "Ñ", KC_Z: "W", KC_X: "X", KC_C: "C", KC_V: "V", KC_B: "B", KC_N: "N", KC_M: "?", KC_COMMA: ".", KC_DOT: "/", KC_SLASH: "Ŋ"}
   "00000492":
     name: "Central Kurdish"
     source: "CLDR 42 ckb-t-k0-windows"
@@ -3401,6 +3447,7 @@ windows:
       KC_DOT: [".", ":"]
       KC_SLASH: ["-", "_"]
       KC_NONUS_BACKSLASH: ["<", ">", "\\"]
+    caps: {KC_E: "E", KC_QUOTE: "Ä", KC_LBRC: "Ü", KC_Q: "Q", KC_W: "W", KC_R: "R", KC_T: "T", KC_Y: "Z", KC_U: "U", KC_I: "I", KC_O: "O", KC_P: "P", KC_A: "A", KC_S: "S", KC_D: "D", KC_F: "F", KC_G: "G", KC_H: "H", KC_J: "J", KC_K: "K", KC_L: "L", KC_SEMICOLON: "Ö", KC_Z: "Y", KC_X: "X", KC_C: "C", KC_V: "V", KC_B: "B", KC_N: "N", KC_M: "M"}
   "00000809":
     name: "United Kingdom"
     source: "CLDR 42 en-GB-t-k0-windows"
@@ -3453,6 +3500,7 @@ windows:
       KC_DOT: [".", ">"]
       KC_SLASH: ["/", "?"]
       KC_NONUS_BACKSLASH: ["\\", "|"]
+    caps: {KC_E: "E", KC_U: "U", KC_I: "I", KC_O: "O", KC_A: "A", KC_Q: "Q", KC_W: "W", KC_R: "R", KC_T: "T", KC_Y: "Y", KC_P: "P", KC_S: "S", KC_D: "D", KC_F: "F", KC_G: "G", KC_H: "H", KC_J: "J", KC_K: "K", KC_L: "L", KC_Z: "Z", KC_X: "X", KC_C: "C", KC_V: "V", KC_B: "B", KC_N: "N", KC_M: "M"}
   "0000080a":
     name: "Latin American"
     source: "CLDR 42 es-419-t-k0-windows"
@@ -3505,6 +3553,7 @@ windows:
       KC_DOT: [".", ":"]
       KC_SLASH: ["-", "_"]
       KC_NONUS_BACKSLASH: ["<", ">"]
+    caps: {KC_Q: "Q", KC_W: "W", KC_E: "E", KC_R: "R", KC_T: "T", KC_Y: "Y", KC_U: "U", KC_I: "I", KC_O: "O", KC_P: "P", KC_A: "A", KC_S: "S", KC_D: "D", KC_F: "F", KC_G: "G", KC_H: "H", KC_J: "J", KC_K: "K", KC_L: "L", KC_SEMICOLON: "Ñ", KC_Z: "Z", KC_X: "X", KC_C: "C", KC_V: "V", KC_B: "B", KC_N: "N", KC_M: "M"}
   "0000080c":
     name: "Belgian French"
     source: "CLDR 42 fr-BE-t-k0-windows"
@@ -3557,6 +3606,7 @@ windows:
       KC_DOT: [":", "/"]
       KC_SLASH: ["=", "+", "~", "~"]
       KC_NONUS_BACKSLASH: ["<", ">", "\\"]
+    caps: {KC_1: "1", KC_2: "2", KC_3: "3", KC_4: "4", KC_5: "5", KC_9: "9", KC_0: "0", KC_E: "E", KC_EQUAL: "_", KC_LBRC: "¨", KC_RBRC: "*", KC_6: "6", KC_BACKSLASH: "£", KC_QUOTE: "%", KC_SLASH: "+", KC_7: "7", KC_8: "8", KC_MINUS: "°", KC_Q: "A", KC_W: "Z", KC_R: "R", KC_T: "T", KC_Y: "Y", KC_U: "U", KC_I: "I", KC_O: "O", KC_P: "P", KC_A: "Q", KC_S: "S", KC_D: "D", KC_F: "F", KC_G: "G", KC_H: "H", KC_J: "J", KC_K: "K", KC_L: "L", KC_SEMICOLON: "M", KC_Z: "W", KC_X: "X", KC_C: "C", KC_V: "V", KC_B: "B", KC_N: "N", KC_M: "?", KC_COMMA: ".", KC_DOT: "/"}
   "00000813":
     name: "Belgian (Period)"
     source: "CLDR 42 nl-BE-t-k0-windows-var"
@@ -3609,6 +3659,7 @@ windows:
       KC_DOT: [":", "/"]
       KC_SLASH: ["=", "+", "~", "~"]
       KC_NONUS_BACKSLASH: ["<", ">", "\\"]
+    caps: {KC_1: "1", KC_2: "2", KC_3: "3", KC_4: "4", KC_5: "5", KC_9: "9", KC_0: "0", KC_E: "E", KC_EQUAL: "_", KC_LBRC: "¨", KC_RBRC: "*", KC_6: "6", KC_BACKSLASH: "£", KC_QUOTE: "%", KC_SLASH: "+", KC_7: "7", KC_8: "8", KC_MINUS: "°", KC_Q: "A", KC_W: "Z", KC_R: "R", KC_T: "T", KC_Y: "Y", KC_U: "U", KC_I: "I", KC_O: "O", KC_P: "P", KC_A: "Q", KC_S: "S", KC_D: "D", KC_F: "F", KC_G: "G", KC_H: "H", KC_J: "J", KC_K: "K", KC_L: "L", KC_SEMICOLON: "M", KC_Z: "W", KC_X: "X", KC_C: "C", KC_V: "V", KC_B: "B", KC_N: "N", KC_M: "?", KC_COMMA: ".", KC_DOT: "/"}
   "00000816":
     name: "Portuguese"
     source: "CLDR 42 pt-PT-t-k0-windows"
@@ -3661,6 +3712,7 @@ windows:
       KC_DOT: [".", ":"]
       KC_SLASH: ["-", "_"]
       KC_NONUS_BACKSLASH: ["<", ">"]
+    caps: {KC_E: "E", KC_Q: "Q", KC_W: "W", KC_R: "R", KC_T: "T", KC_Y: "Y", KC_U: "U", KC_I: "I", KC_O: "O", KC_P: "P", KC_A: "A", KC_S: "S", KC_D: "D", KC_F: "F", KC_G: "G", KC_H: "H", KC_J: "J", KC_K: "K", KC_L: "L", KC_SEMICOLON: "Ç", KC_Z: "Z", KC_X: "X", KC_C: "C", KC_V: "V", KC_B: "B", KC_N: "N", KC_M: "M"}
   "0000081a":
     name: "Serbian (Latin)"
     source: "CLDR 42 sr-Latn-t-k0-windows"
@@ -3713,6 +3765,7 @@ windows:
       KC_DOT: [".", ":", ">"]
       KC_SLASH: ["-", "_"]
       KC_NONUS_BACKSLASH: ["<", ">"]
+    caps: {KC_Q: "Q", KC_W: "W", KC_E: "E", KC_R: "R", KC_T: "T", KC_Y: "Z", KC_U: "U", KC_I: "I", KC_O: "O", KC_P: "P", KC_LBRC: "Š", KC_RBRC: "Đ", KC_A: "A", KC_S: "S", KC_D: "D", KC_F: "F", KC_G: "G", KC_H: "H", KC_J: "J", KC_K: "K", KC_L: "L", KC_SEMICOLON: "Č", KC_QUOTE: "Ć", KC_BACKSLASH: "Ž", KC_Z: "Y", KC_X: "X", KC_C: "C", KC_V: "V", KC_B: "B", KC_N: "N", KC_M: "M"}
   "0000083b":
     name: "Swedish with Sami"
     source: "CLDR 42 sv-t-k0-windows-extended"
@@ -3765,6 +3818,7 @@ windows:
       KC_DOT: [".", ":"]
       KC_SLASH: ["-", "_"]
       KC_NONUS_BACKSLASH: ["<", ">", "|"]
+    caps: {KC_Q: "Q", KC_W: "W", KC_E: "E", KC_R: "R", KC_T: "T", KC_Y: "Y", KC_U: "U", KC_I: "I", KC_O: "O", KC_P: "P", KC_LBRC: "Å", KC_A: "A", KC_S: "S", KC_D: "D", KC_F: "F", KC_G: "G", KC_H: "H", KC_J: "J", KC_K: "K", KC_L: "L", KC_SEMICOLON: "Ö", KC_QUOTE: "Ä", KC_Z: "Z", KC_X: "X", KC_C: "C", KC_V: "V", KC_B: "B", KC_N: "N", KC_M: "M"}
   "00000c1a":
     name: "Serbian (Cyrillic)"
     source: "CLDR 42 sr-t-k0-windows"
@@ -3817,6 +3871,7 @@ windows:
       KC_DOT: [".", ":", ">"]
       KC_SLASH: ["-", "_"]
       KC_NONUS_BACKSLASH: ["<", ">"]
+    caps: {KC_Q: "Љ", KC_W: "Њ", KC_E: "Е", KC_R: "Р", KC_T: "Т", KC_Y: "З", KC_U: "У", KC_I: "И", KC_O: "О", KC_P: "П", KC_LBRC: "Ш", KC_RBRC: "Ђ", KC_A: "А", KC_S: "С", KC_D: "Д", KC_F: "Ф", KC_G: "Г", KC_H: "Х", KC_J: "Ј", KC_K: "К", KC_L: "Л", KC_SEMICOLON: "Ч", KC_QUOTE: "Ћ", KC_BACKSLASH: "Ж", KC_Z: "Ѕ", KC_X: "Џ", KC_C: "Ц", KC_V: "В", KC_B: "Б", KC_N: "Н", KC_M: "М"}
   "00000c51":
     name: "Dzongkha"
     source: "CLDR 42 dz-t-k0-windows"
@@ -3920,6 +3975,7 @@ windows:
       KC_DOT: [".", "."]
       KC_SLASH: ["é", "É", "´"]
       KC_NONUS_BACKSLASH: ["«", "»", "°"]
+    caps: {KC_E: "E", KC_O: "O", KC_P: "P", KC_M: "M", KC_SLASH: "É", KC_Q: "Q", KC_W: "W", KC_R: "R", KC_T: "T", KC_Y: "Y", KC_U: "U", KC_I: "I", KC_A: "A", KC_S: "S", KC_D: "D", KC_F: "F", KC_G: "G", KC_H: "H", KC_J: "J", KC_K: "K", KC_L: "L", KC_Z: "Z", KC_X: "X", KC_C: "C", KC_V: "V", KC_B: "B", KC_N: "N"}
   "0000100c":
     name: "Swiss French"
     source: "CLDR 42 fr-CH-t-k0-windows"
@@ -3972,6 +4028,7 @@ windows:
       KC_DOT: [".", ":"]
       KC_SLASH: ["-", "_"]
       KC_NONUS_BACKSLASH: ["<", ">", "\\"]
+    caps: {KC_E: "E", KC_Q: "Q", KC_W: "W", KC_R: "R", KC_T: "T", KC_Y: "Z", KC_U: "U", KC_I: "I", KC_O: "O", KC_P: "P", KC_A: "A", KC_S: "S", KC_D: "D", KC_F: "F", KC_G: "G", KC_H: "H", KC_J: "J", KC_K: "K", KC_L: "L", KC_Z: "Y", KC_X: "X", KC_C: "C", KC_V: "V", KC_B: "B", KC_N: "N", KC_M: "M"}
   "00001809":
     name: "Irish"
     source: "CLDR 42 ga-t-k0-windows"
@@ -4024,6 +4081,7 @@ windows:
       KC_DOT: [".", ">"]
       KC_SLASH: ["/", "?"]
       KC_NONUS_BACKSLASH: ["\\", "|"]
+    caps: {KC_E: "E", KC_U: "U", KC_I: "I", KC_O: "O", KC_A: "A", KC_Q: "Q", KC_W: "W", KC_R: "R", KC_T: "T", KC_Y: "Y", KC_P: "P", KC_S: "S", KC_D: "D", KC_F: "F", KC_G: "G", KC_H: "H", KC_J: "J", KC_K: "K", KC_L: "L", KC_Z: "Z", KC_X: "X", KC_C: "C", KC_V: "V", KC_B: "B", KC_N: "N", KC_M: "M"}
   "00004009":
     name: "English (India)"
     source: "CLDR 42 en-IN-t-k0-windows"
@@ -4076,6 +4134,7 @@ windows:
       KC_DOT: [".", ">", "."]
       KC_SLASH: ["/", "?"]
       KC_NONUS_BACKSLASH: ["\\", "|"]
+    caps: {KC_Q: "Q", KC_W: "W", KC_E: "E", KC_R: "R", KC_T: "T", KC_Y: "Y", KC_U: "U", KC_I: "I", KC_O: "O", KC_P: "P", KC_A: "A", KC_S: "S", KC_D: "D", KC_F: "F", KC_G: "G", KC_H: "H", KC_J: "J", KC_K: "K", KC_L: "L", KC_Z: "Z", KC_X: "X", KC_C: "C", KC_V: "V", KC_B: "B", KC_N: "N", KC_M: "M"}
   "00010415":
     name: "Polish (214)"
     source: "CLDR 42 pl-t-k0-windows"
@@ -4128,6 +4187,7 @@ windows:
       KC_DOT: [".", ":", ">"]
       KC_SLASH: ["-", "_"]
       KC_NONUS_BACKSLASH: ["<", ">"]
+    caps: {KC_Q: "Q", KC_W: "W", KC_U: "U", KC_S: "S", KC_D: "D", KC_SEMICOLON: "Ł", KC_V: "V", KC_B: "B", KC_N: "N", KC_M: "M", KC_E: "E", KC_R: "R", KC_T: "T", KC_Y: "Z", KC_I: "I", KC_O: "O", KC_P: "P", KC_A: "A", KC_F: "F", KC_G: "G", KC_H: "H", KC_J: "J", KC_K: "K", KC_L: "L", KC_Z: "Y", KC_X: "X", KC_C: "C"}
   "00010418":
     name: "Romanian (Standard)"
     source: "CLDR 42 ro-t-k0-windows"
@@ -4180,6 +4240,7 @@ windows:
       KC_DOT: [".", ":", ">", "»"]
       KC_SLASH: ["/", "?"]
       KC_NONUS_BACKSLASH: ["\\", "|"]
+    caps: {KC_Q: "Q", KC_W: "W", KC_E: "E", KC_R: "R", KC_T: "T", KC_Y: "Y", KC_U: "U", KC_I: "I", KC_O: "O", KC_P: "P", KC_LBRC: "Ă", KC_RBRC: "Î", KC_A: "A", KC_S: "S", KC_D: "D", KC_F: "F", KC_G: "G", KC_H: "H", KC_J: "J", KC_K: "K", KC_L: "L", KC_SEMICOLON: "Ș", KC_QUOTE: "Ț", KC_BACKSLASH: "Â", KC_Z: "Z", KC_X: "X", KC_C: "C", KC_V: "V", KC_B: "B", KC_N: "N", KC_M: "M"}
   "0001041f":
     name: "Turkish F"
     source: "CLDR 42 tr-t-k0-windows-legacy"
@@ -4232,6 +4293,7 @@ windows:
       KC_DOT: [".", ":", "÷"]
       KC_SLASH: [",", ";"]
       KC_NONUS_BACKSLASH: ["<", ">", "|", "¦"]
+    caps: {KC_Q: "F", KC_Y: "D", KC_P: "P", KC_LBRC: "Q", KC_RBRC: "W", KC_BACKSLASH: "X", KC_D: "E", KC_H: "T", KC_SEMICOLON: "Y", KC_COMMA: "B", KC_G: "Ü", KC_R: "I", KC_O: "H", KC_A: "U", KC_S: "İ", KC_F: "A", KC_Z: "J", KC_X: "Ö", KC_C: "V", KC_M: "S", KC_W: "G", KC_E: "Ğ", KC_T: "O", KC_U: "R", KC_I: "N", KC_J: "K", KC_K: "M", KC_L: "L", KC_QUOTE: "Ş", KC_V: "C", KC_B: "Ç", KC_N: "Z"}
   "00010427":
     name: "Lithuanian"
     source: "CLDR 42 lt-t-k0-windows"
@@ -4284,6 +4346,7 @@ windows:
       KC_DOT: [".", ">"]
       KC_SLASH: ["/", "?"]
       KC_NONUS_BACKSLASH: ["\\", "|"]
+    caps: {KC_E: "E", KC_1: "Ą", KC_3: "Ę", KC_4: "Ė", KC_5: "Į", KC_7: "Ų", KC_8: "Ū", KC_EQUAL: "Ž", KC_2: "Č", KC_6: "Š", KC_Q: "Q", KC_W: "W", KC_R: "R", KC_T: "T", KC_Y: "Y", KC_U: "U", KC_I: "I", KC_O: "O", KC_P: "P", KC_A: "A", KC_S: "S", KC_D: "D", KC_F: "F", KC_G: "G", KC_H: "H", KC_J: "J", KC_K: "K", KC_L: "L", KC_Z: "Z", KC_X: "X", KC_C: "C", KC_V: "V", KC_B: "B", KC_N: "N", KC_M: "M"}
   "00010437":
     name: "Georgian (QWERTY)"
     source: "CLDR 42 ka-t-k0-windows-qwerty"
@@ -4388,6 +4451,7 @@ windows:
       KC_DOT: ["ю", "Ю", ">"]
       KC_SLASH: [".", ","]
       KC_NONUS_BACKSLASH: ["\\", "/"]
+    caps: {KC_Q: "Й", KC_W: "Ө", KC_E: "У", KC_R: "К", KC_T: "Е", KC_Y: "Н", KC_U: "Г", KC_I: "Ш", KC_O: "Ә", KC_P: "З", KC_LBRC: "Х", KC_RBRC: "Ү", KC_A: "Ф", KC_S: "Ы", KC_D: "В", KC_F: "А", KC_G: "П", KC_H: "Р", KC_J: "О", KC_K: "Л", KC_L: "Д", KC_SEMICOLON: "Ң", KC_QUOTE: "Э", KC_GRAVE: "Һ", KC_Z: "Я", KC_X: "Ч", KC_C: "С", KC_V: "М", KC_B: "И", KC_N: "Т", KC_M: "Җ", KC_COMMA: "Б", KC_DOT: "Ю", KC_NONUS_BACKSLASH: "/"}
   "00010451":
     name: "Tibetan (PRC) - Updated"
     source: "CLDR 42 bo-t-k0-windows-extended"
@@ -4439,6 +4503,7 @@ windows:
       KC_COMMA: ["ཐ", "ཋ", null, "ྛ"]
       KC_DOT: ["ཇ", "༺", null, "ྋ"]
       KC_SLASH: ["ཉ", "༻", null, "ྊ"]
+    caps: {KC_1: "༪", KC_2: "༫", KC_3: "༬", KC_4: "༭", KC_5: "༮", KC_6: "༯", KC_7: "༰", KC_8: "༱", KC_9: "༲", KC_0: "༳", KC_MINUS: "༼", KC_EQUAL: "༽", KC_Q: "༕", KC_W: "༖", KC_E: "༗", KC_R: "ྼ", KC_T: "ཊ", KC_Y: "ྻ", KC_U: "༘", KC_I: "༙", KC_O: "༚", KC_P: "༛", KC_LBRC: "༜", KC_RBRC: "༝", KC_A: "ཱ", KC_S: "༟", KC_D: "ཌ", KC_F: "༾", KC_G: "༿", KC_H: "࿏", KC_J: "༂", KC_K: "༃", KC_L: "༆", KC_SEMICOLON: "༇", KC_QUOTE: "༸", KC_GRAVE: "༁", KC_BACKSLASH: "༞", KC_Z: "༴", KC_X: "ཥ", KC_C: "ཀྵ", KC_V: "྇", KC_B: "྆", KC_N: "ཎ", KC_M: "M", KC_COMMA: "ཋ", KC_DOT: "༺", KC_SLASH: "༻"}
   "0001045d":
     name: "Inuktitut - Naqittaut"
     source: "CLDR 42 iu-t-k0-windows"
@@ -4491,6 +4556,7 @@ windows:
       KC_DOT: [".", ">"]
       KC_SLASH: ["/", "?", "ᔮ", "ᕚ"]
       KC_NONUS_BACKSLASH: ["\\", "|", null, "|"]
+    caps: {KC_1: "ᖕ", KC_2: "ᑉ", KC_3: "ᕐ", KC_4: "ᒃ", KC_5: "ᑦ", KC_6: "ᖅ", KC_7: "ᒻ", KC_8: "ᓐ", KC_9: "ᓪ", KC_0: "ᔾ", KC_MINUS: "−", KC_EQUAL: "ᕝ", KC_Q: "ᖏ", KC_W: "ᐃ", KC_E: "ᕿ", KC_R: "ᑭ", KC_T: "ᑎ", KC_Y: "ᓯ", KC_U: "ᒥ", KC_I: "ᓂ", KC_O: "ᓕ", KC_P: "ᔨ", KC_LBRC: "ᒡ", KC_A: "ᖑ", KC_S: "ᐅ", KC_D: "ᖁ", KC_F: "ᑯ", KC_G: "ᑐ", KC_H: "ᓱ", KC_J: "ᒧ", KC_K: "ᓄ", KC_L: "ᓗ", KC_BACKSLASH: "/", KC_Z: "ᖓ", KC_X: "ᐊ", KC_C: "ᖃ", KC_V: "ᑲ", KC_B: "ᑕ", KC_N: "ᓴ", KC_M: "ᒪ", KC_SLASH: "ᔭ", KC_NONUS_BACKSLASH: "/"}
   "00010480":
     name: "Uyghur"
     source: "CLDR 42 ug-t-k0-windows"
@@ -4594,6 +4660,7 @@ windows:
       KC_DOT: [".", ":"]
       KC_SLASH: ["-", "_"]
       KC_NONUS_BACKSLASH: ["<", ">", "|"]
+    caps: {KC_Q: "Q", KC_W: "W", KC_E: "E", KC_R: "R", KC_T: "T", KC_Y: "Y", KC_U: "U", KC_I: "I", KC_O: "O", KC_P: "P", KC_LBRC: "Å", KC_A: "A", KC_S: "S", KC_D: "D", KC_F: "F", KC_G: "G", KC_H: "H", KC_J: "J", KC_K: "K", KC_L: "L", KC_SEMICOLON: "Ö", KC_QUOTE: "Ä", KC_Z: "Z", KC_X: "X", KC_C: "C", KC_V: "V", KC_B: "B", KC_N: "N", KC_M: "M"}
   "00011809":
     name: "Scottish Gaelic"
     source: "CLDR 42 gd-t-k0-windows"
@@ -4646,6 +4713,7 @@ windows:
       KC_DOT: [".", ">"]
       KC_SLASH: ["/", "?"]
       KC_NONUS_BACKSLASH: ["\\", "|"]
+    caps: {KC_E: "E", KC_Y: "Y", KC_U: "U", KC_I: "I", KC_O: "O", KC_A: "A", KC_Q: "Q", KC_W: "W", KC_R: "R", KC_T: "T", KC_P: "P", KC_S: "S", KC_D: "D", KC_F: "F", KC_G: "G", KC_H: "H", KC_J: "J", KC_K: "K", KC_L: "L", KC_Z: "Z", KC_X: "X", KC_C: "C", KC_V: "V", KC_B: "B", KC_N: "N", KC_M: "M"}
   "00020401":
     name: "Arabic (102) AZERTY"
     source: "CLDR 42 ar-t-k0-windows-azerty"
@@ -4750,6 +4818,7 @@ windows:
       KC_DOT: [".", ">"]
       KC_SLASH: ["/", "?", "¿"]
       KC_NONUS_BACKSLASH: ["\\", "|"]
+    caps: {KC_R: "R", KC_M: "M", KC_Q: "Q", KC_W: "W", KC_E: "E", KC_T: "T", KC_Y: "Y", KC_U: "U", KC_I: "I", KC_O: "O", KC_P: "P", KC_A: "A", KC_S: "S", KC_D: "D", KC_L: "L", KC_Z: "Z", KC_C: "C", KC_N: "N", KC_F: "F", KC_G: "G", KC_H: "H", KC_J: "J", KC_K: "K", KC_X: "X", KC_V: "V", KC_B: "B"}
   "0002040d":
     name: "Hebrew (Standard)"
     source: "CLDR 42 he-t-k0-windows-extended"
@@ -4802,6 +4871,7 @@ windows:
       KC_DOT: ["ץ", "<", "‚", "’"]
       KC_SLASH: [".", "?", "÷"]
       KC_NONUS_BACKSLASH: ["\\", "|"]
+    caps: {KC_Q: "Q", KC_W: "W", KC_E: "E", KC_R: "R", KC_T: "T", KC_Y: "Y", KC_U: "U", KC_I: "I", KC_O: "O", KC_P: "P", KC_A: "A", KC_S: "S", KC_D: "D", KC_F: "F", KC_G: "G", KC_H: "H", KC_J: "J", KC_K: "K", KC_L: "L", KC_SEMICOLON: ";", KC_QUOTE: "'", KC_Z: "Z", KC_X: "X", KC_C: "C", KC_V: "V", KC_B: "B", KC_N: "N", KC_M: "M", KC_COMMA: ",", KC_DOT: ".", KC_SLASH: "/"}
   "00020422":
     name: "Ukrainian (Enhanced)"
     source: "CLDR 42 uk-t-k0-windows-extended"
@@ -4854,6 +4924,7 @@ windows:
       KC_DOT: ["ю", "Ю"]
       KC_SLASH: [".", ","]
       KC_NONUS_BACKSLASH: ["ґ", "Ґ"]
+    caps: {KC_Q: "Й", KC_W: "Ц", KC_E: "У", KC_R: "К", KC_T: "Е", KC_Y: "Н", KC_U: "Г", KC_I: "Ш", KC_O: "Щ", KC_P: "З", KC_LBRC: "Х", KC_RBRC: "Ї", KC_A: "Ф", KC_S: "І", KC_D: "В", KC_F: "А", KC_G: "П", KC_H: "Р", KC_J: "О", KC_K: "Л", KC_L: "Д", KC_SEMICOLON: "Ж", KC_QUOTE: "Є", KC_Z: "Я", KC_X: "Ч", KC_C: "С", KC_V: "М", KC_B: "И", KC_N: "Т", KC_M: "Ь", KC_COMMA: "Б", KC_DOT: "Ю", KC_NONUS_BACKSLASH: "Ґ"}
   "00020426":
     name: "Latvian (Standard)"
     source: "CLDR 42 lv-t-k0-windows-extended"
@@ -4906,6 +4977,7 @@ windows:
       KC_DOT: [".", ">"]
       KC_SLASH: ["/", "?"]
       KC_NONUS_BACKSLASH: ["\\", "|"]
+    caps: {KC_Q: "Q", KC_W: "W", KC_E: "E", KC_R: "R", KC_T: "T", KC_Y: "Y", KC_U: "U", KC_I: "I", KC_O: "O", KC_P: "P", KC_A: "A", KC_S: "S", KC_D: "D", KC_F: "F", KC_G: "G", KC_H: "H", KC_J: "J", KC_K: "K", KC_L: "L", KC_Z: "Z", KC_X: "X", KC_C: "C", KC_V: "V", KC_B: "B", KC_N: "N", KC_M: "M"}
   "0002042b":
     name: "Armenian Phonetic"
     source: "CLDR 42 hy-t-k0-windows-phonetic"
@@ -4958,6 +5030,7 @@ windows:
       KC_DOT: ["․", ">", ".", ">"]
       KC_SLASH: ["/", "՞", "/", "?"]
       KC_NONUS_BACKSLASH: ["»", "«"]
+    caps: {KC_1: "Է", KC_2: "Թ", KC_3: "Փ", KC_4: "Ձ", KC_5: "Ջ", KC_6: "Ւ", KC_8: "Ր", KC_9: "Չ", KC_0: "Ճ", KC_EQUAL: "Ժ", KC_Q: "Ք", KC_W: "Ո", KC_E: "Ե", KC_R: "Ռ", KC_T: "Տ", KC_Y: "Ը", KC_U: "Ւ", KC_I: "Ի", KC_O: "Օ", KC_P: "Պ", KC_LBRC: "Խ", KC_RBRC: "Ծ", KC_A: "Ա", KC_S: "Ս", KC_D: "Դ", KC_F: "Ֆ", KC_G: "Գ", KC_H: "Հ", KC_J: "Յ", KC_K: "Կ", KC_L: "Լ", KC_BACKSLASH: "Շ", KC_Z: "Զ", KC_X: "Ղ", KC_C: "Ց", KC_V: "Վ", KC_B: "Բ", KC_N: "Ն", KC_M: "Մ"}
   "0002042e":
     name: "Sorbian Standard"
     source: "CLDR 42 dsb-t-k0-windows"
@@ -5010,6 +5083,7 @@ windows:
       KC_DOT: [".", ":"]
       KC_SLASH: ["-", "_"]
       KC_NONUS_BACKSLASH: ["<", ">", "|"]
+    caps: {KC_1: "!", KC_2: "\"", KC_3: "§", KC_4: "$", KC_5: "%", KC_6: "&", KC_7: "/", KC_8: "(", KC_9: ")", KC_0: "=", KC_MINUS: "?", KC_Q: "Q", KC_W: "W", KC_E: "E", KC_R: "R", KC_T: "T", KC_Y: "Z", KC_U: "U", KC_I: "I", KC_O: "O", KC_P: "P", KC_LBRC: "Ü", KC_RBRC: "*", KC_A: "A", KC_S: "S", KC_D: "D", KC_F: "F", KC_G: "G", KC_H: "H", KC_J: "J", KC_K: "K", KC_L: "L", KC_SEMICOLON: "Ö", KC_QUOTE: "Ä", KC_BACKSLASH: "'", KC_Z: "Y", KC_X: "X", KC_C: "C", KC_V: "V", KC_B: "B", KC_N: "N", KC_M: "M", KC_COMMA: ";", KC_DOT: ":"}
   "00020445":
     name: "Bangla - INSCRIPT"
     source: "CLDR 42 bn-t-k0-windows"
@@ -5111,6 +5185,7 @@ windows:
       KC_DOT: ["л", "Л"]
       KC_SLASH: ["б", "Б"]
       KC_NONUS_BACKSLASH: ["ѝ", "Ѝ"]
+    caps: {KC_W: "У", KC_E: "Е", KC_R: "И", KC_T: "Ш", KC_Y: "Щ", KC_U: "К", KC_I: "С", KC_O: "Д", KC_P: "З", KC_LBRC: "Ц", KC_A: "Ь", KC_S: "Я", KC_D: "А", KC_F: "О", KC_G: "Ж", KC_H: "Г", KC_J: "Т", KC_K: "Н", KC_L: "В", KC_SEMICOLON: "М", KC_QUOTE: "Ч", KC_Z: "Ю", KC_X: "Й", KC_C: "Ъ", KC_V: "Э", KC_B: "Ф", KC_N: "Х", KC_M: "П", KC_COMMA: "Р", KC_DOT: "Л", KC_SLASH: "Б", KC_NONUS_BACKSLASH: "Ѝ"}
   "00040402":
     name: "Bulgarian (Phonetic Traditional)"
     source: "CLDR 42 bg-t-k0-windows-qwerty-legacy"
@@ -5163,6 +5238,7 @@ windows:
       KC_DOT: [".", ">"]
       KC_SLASH: ["/", "?"]
       KC_NONUS_BACKSLASH: ["ю", "Ю"]
+    caps: {KC_Q: "Я", KC_W: "В", KC_E: "Е", KC_R: "Р", KC_T: "Т", KC_Y: "Ъ", KC_U: "У", KC_I: "И", KC_O: "О", KC_P: "П", KC_LBRC: "Ш", KC_RBRC: "Щ", KC_A: "А", KC_S: "С", KC_D: "Д", KC_F: "Ф", KC_G: "Г", KC_H: "Х", KC_J: "Й", KC_K: "К", KC_L: "Л", KC_GRAVE: "Ч", KC_BACKSLASH: "Ю", KC_Z: "З", KC_X: "Ь", KC_C: "Ц", KC_V: "Ж", KC_B: "Б", KC_N: "Н", KC_M: "М", KC_NONUS_BACKSLASH: "Ю"}
   "00060408":
     name: "Greek Polytonic"
     source: "CLDR 42 el-POLYTON-t-k0-windows"
@@ -5215,6 +5291,7 @@ windows:
       KC_DOT: [".", ">"]
       KC_SLASH: ["/", "?", "ι", "῞"]
       KC_NONUS_BACKSLASH: ["<", ">"]
+    caps: {KC_E: "Ε", KC_R: "Ρ", KC_Y: "Υ", KC_C: "Ψ", KC_T: "Τ", KC_U: "Θ", KC_I: "Ι", KC_O: "Ο", KC_P: "Π", KC_A: "Α", KC_S: "Σ", KC_D: "Δ", KC_F: "Φ", KC_G: "Γ", KC_H: "Η", KC_J: "Ξ", KC_K: "Κ", KC_L: "Λ", KC_Z: "Ζ", KC_X: "Χ", KC_V: "Ω", KC_B: "Β", KC_N: "Ν", KC_M: "Μ"}
 linux:
   "af(ps)":
     keys:
@@ -5316,6 +5393,7 @@ linux:
       KC_DOT: [".", ":", ">", "÷"]
       KC_SLASH: ["/", "?", null, "˙"]
       KC_NONUS_BACKSLASH: ["<", ">", "|", "¦"]
+    caps: {KC_Q: "Q", KC_W: "W", KC_E: "E", KC_R: "R", KC_T: "T", KC_Y: "Z", KC_U: "U", KC_I: "I", KC_O: "O", KC_P: "P", KC_A: "A", KC_S: "S", KC_D: "D", KC_F: "F", KC_G: "G", KC_H: "H", KC_J: "J", KC_K: "K", KC_L: "L", KC_Z: "Y", KC_X: "X", KC_C: "C", KC_V: "V", KC_B: "B", KC_N: "N", KC_M: "M", KC_LBRC: "Ç", KC_SEMICOLON: "Ë"}
   "am":
     keys:
       KC_Q: ["ճ", "Ճ", "ճ", "Ճ"]
@@ -5366,6 +5444,7 @@ linux:
       KC_DOT: ["շ", "Շ", "շ", "Շ"]
       KC_SLASH: ["ռ", "Ռ", "ռ", "Ռ"]
       KC_NONUS_BACKSLASH: ["?", "֊", "|", "¦"]
+    caps: {KC_Q: "Ճ", KC_W: "Փ", KC_E: "Բ", KC_R: "Ս", KC_T: "Մ", KC_Y: "Ո", KC_U: "Ւ", KC_I: "Կ", KC_O: "Ը", KC_P: "Թ", KC_A: "Ջ", KC_S: "Վ", KC_D: "Գ", KC_F: "Ե", KC_G: "Ա", KC_H: "Ն", KC_J: "Ի", KC_K: "Տ", KC_L: "Հ", KC_Z: "Ժ", KC_X: "Դ", KC_C: "Չ", KC_V: "Յ", KC_B: "Զ", KC_N: "Լ", KC_M: "Ք", KC_1: "Ֆ", KC_2: "Ձ", KC_0: "Օ", KC_MINUS: "Է", KC_EQUAL: "Ղ", KC_LBRC: "Ծ", KC_RBRC: "Ց", KC_SEMICOLON: "Պ", KC_QUOTE: "Ր", KC_COMMA: "Խ", KC_DOT: "Շ", KC_SLASH: "Ռ"}
   "ara":
     keys:
       KC_Q: ["ض", "َ"]
@@ -5466,6 +5545,7 @@ linux:
       KC_DOT: ["ز", ".", "ژ"]
       KC_SLASH: ["ظ", "؟", "٭"]
       KC_NONUS_BACKSLASH: ["|", "…", "¦", "¦"]
+    caps: {KC_2: "É", KC_7: "È", KC_9: "Ç", KC_0: "À"}
   "at":
     keys:
       KC_Q: ["q", "Q", "@", "Ω"]
@@ -5516,6 +5596,7 @@ linux:
       KC_DOT: [".", ":", "…", "÷"]
       KC_SLASH: ["-", "_", "–", "—"]
       KC_NONUS_BACKSLASH: ["<", ">", "|"]
+    caps: {KC_Q: "Q", KC_W: "W", KC_E: "E", KC_R: "R", KC_T: "T", KC_Y: "Z", KC_U: "U", KC_I: "I", KC_O: "O", KC_P: "P", KC_A: "A", KC_S: "S", KC_D: "D", KC_F: "F", KC_G: "G", KC_H: "H", KC_J: "J", KC_K: "K", KC_L: "L", KC_Z: "Y", KC_X: "X", KC_C: "C", KC_V: "V", KC_B: "B", KC_N: "N", KC_M: "M", KC_MINUS: "ẞ", KC_LBRC: "Ü", KC_SEMICOLON: "Ö", KC_QUOTE: "Ä"}
   "au":
     keys:
       KC_Q: ["q", "Q", "q", "Q"]
@@ -5566,6 +5647,7 @@ linux:
       KC_DOT: [".", ">", ".", ">"]
       KC_SLASH: ["/", "?", "/", "?"]
       KC_NONUS_BACKSLASH: ["<", ">", "|", "¦"]
+    caps: {KC_Q: "Q", KC_W: "W", KC_E: "E", KC_R: "R", KC_T: "T", KC_Y: "Y", KC_U: "U", KC_I: "I", KC_O: "O", KC_P: "P", KC_A: "A", KC_S: "S", KC_D: "D", KC_F: "F", KC_G: "G", KC_H: "H", KC_J: "J", KC_K: "K", KC_L: "L", KC_Z: "Z", KC_X: "X", KC_C: "C", KC_V: "V", KC_B: "B", KC_N: "N", KC_M: "M"}
   "az":
     keys:
       KC_Q: ["q", "Q", "q", "Q"]
@@ -5616,6 +5698,7 @@ linux:
       KC_DOT: ["ş", "Ş", "ş", "Ş"]
       KC_SLASH: [".", ",", ".", ","]
       KC_NONUS_BACKSLASH: ["<", ">", "|", "¦"]
+    caps: {KC_Q: "Q", KC_W: "Ü", KC_E: "E", KC_R: "R", KC_T: "T", KC_Y: "Y", KC_U: "U", KC_I: ["I", "İ"], KC_O: "O", KC_P: "P", KC_A: "A", KC_S: "S", KC_D: "D", KC_F: "F", KC_G: "G", KC_H: "H", KC_J: "J", KC_K: "K", KC_L: "L", KC_Z: "Z", KC_X: "X", KC_C: "C", KC_V: "V", KC_B: "B", KC_N: "N", KC_M: "M", KC_LBRC: "Ö", KC_RBRC: "Ğ", KC_QUOTE: "Ə", KC_COMMA: "Ç", KC_DOT: "Ş", KC_SEMICOLON: ["ı", "I"]}
   "ba":
     keys:
       KC_Q: ["q", "Q", "\\", "Ω"]
@@ -5666,6 +5749,7 @@ linux:
       KC_DOT: [".", ":", ">", "÷"]
       KC_SLASH: ["-", "_", "—", "–"]
       KC_NONUS_BACKSLASH: ["<", ">", "|", "¦"]
+    caps: {KC_Q: "Q", KC_W: "W", KC_E: "E", KC_R: "R", KC_T: "T", KC_Y: "Z", KC_U: "U", KC_I: "I", KC_O: "O", KC_P: "P", KC_A: "A", KC_S: "S", KC_D: "D", KC_F: "F", KC_G: "G", KC_H: "H", KC_J: "J", KC_K: "K", KC_L: "L", KC_Z: "Y", KC_X: "X", KC_C: "C", KC_V: "V", KC_B: "B", KC_N: "N", KC_M: "M", KC_LBRC: "Š", KC_RBRC: "Đ", KC_BACKSLASH: "Ž", KC_SEMICOLON: "Č", KC_QUOTE: "Ć"}
   "bd":
     keys:
       KC_Q: ["ঙ", "ং", "ৢ", "ৣ"]
@@ -5766,6 +5850,7 @@ linux:
       KC_DOT: [":", "/", "·", "÷"]
       KC_SLASH: ["=", "+", "~", "˙"]
       KC_NONUS_BACKSLASH: ["<", ">", "\\", "\\"]
+    caps: {KC_Q: "A", KC_W: "Z", KC_E: "E", KC_R: "R", KC_T: "T", KC_Y: "Y", KC_U: "U", KC_I: "I", KC_O: "O", KC_P: "P", KC_A: "Q", KC_S: "S", KC_D: "D", KC_F: "F", KC_G: "G", KC_H: "H", KC_J: "J", KC_K: "K", KC_L: "L", KC_Z: "W", KC_X: "X", KC_C: "C", KC_V: "V", KC_B: "B", KC_N: "N", KC_2: "É", KC_7: "È", KC_9: "Ç", KC_0: "À", KC_BACKSLASH: null, KC_SEMICOLON: "M", KC_QUOTE: "Ù"}
   "bg":
     keys:
       KC_Q: [",", "ы", "’", "‘"]
@@ -5816,6 +5901,7 @@ linux:
       KC_DOT: ["л", "Л", "л", "Л"]
       KC_SLASH: ["б", "Б", "б", "Б"]
       KC_NONUS_BACKSLASH: ["ѝ", "Ѝ", "|", "¦"]
+    caps: {KC_W: "У", KC_E: "Е", KC_R: "И", KC_T: "Ш", KC_Y: "Щ", KC_U: "К", KC_I: "С", KC_O: "Д", KC_P: "З", KC_A: "Ь", KC_S: "Я", KC_D: "А", KC_F: "О", KC_G: "Ж", KC_H: "Г", KC_J: "Т", KC_K: "Н", KC_L: "В", KC_Z: "Ю", KC_X: "Й", KC_C: "Ъ", KC_V: "Э", KC_B: "Ф", KC_N: "Х", KC_M: "П", KC_LBRC: "Ц", KC_SEMICOLON: "М", KC_QUOTE: "Ч", KC_COMMA: "Р", KC_DOT: "Л", KC_SLASH: "Б", KC_NONUS_BACKSLASH: "Ѝ"}
   "bg(phonetic)":
     keys:
       KC_Q: ["я", "Я", "ѣ", "Ѣ"]
@@ -5866,6 +5952,7 @@ linux:
       KC_DOT: [".", "“", "»", "»"]
       KC_SLASH: ["/", "?", "̀", "́"]
       KC_NONUS_BACKSLASH: ["ѝ", "Ѝ", "|", "¦"]
+    caps: {KC_Q: "Я", KC_W: "В", KC_E: "Е", KC_R: "Р", KC_T: "Т", KC_Y: "Ъ", KC_U: "У", KC_I: "И", KC_O: "О", KC_P: "П", KC_A: "А", KC_S: "С", KC_D: "Д", KC_F: "Ф", KC_G: "Г", KC_H: "Х", KC_J: "Й", KC_K: "К", KC_L: "Л", KC_Z: "З", KC_X: "Ь", KC_C: "Ц", KC_V: "Ж", KC_B: "Б", KC_N: "Н", KC_M: "М", KC_GRAVE: "Ч", KC_LBRC: "Ш", KC_RBRC: "Щ", KC_BACKSLASH: "Ю", KC_NONUS_BACKSLASH: "Ѝ"}
   "br":
     keys:
       KC_Q: ["q", "Q", "/", "/"]
@@ -5916,6 +6003,7 @@ linux:
       KC_DOT: [".", ">", "·", "÷"]
       KC_SLASH: [";", ":", null, "˙"]
       KC_NONUS_BACKSLASH: ["\\", "|", "ˇ", "˘"]
+    caps: {KC_Q: "Q", KC_W: "W", KC_E: "E", KC_R: "R", KC_T: "T", KC_Y: "Y", KC_U: "U", KC_I: "I", KC_O: "O", KC_P: "P", KC_A: "A", KC_S: "S", KC_D: "D", KC_F: "F", KC_G: "G", KC_H: "H", KC_J: "J", KC_K: "K", KC_L: "L", KC_Z: "Z", KC_X: "X", KC_C: "C", KC_V: "V", KC_B: "B", KC_N: "N", KC_M: "M", KC_SEMICOLON: "Ç"}
   "bt":
     keys:
       KC_Q: ["ཀ", "ྐ", "ྈ", "ྍ"]
@@ -6016,6 +6104,7 @@ linux:
       KC_DOT: [".", ">", ".", ">"]
       KC_SLASH: ["/", "?", "/", "?"]
       KC_NONUS_BACKSLASH: ["<", ">", "|", "¦"]
+    caps: {KC_Q: "Q", KC_W: "W", KC_E: "E", KC_R: "R", KC_T: "T", KC_Y: "Y", KC_U: "U", KC_I: "I", KC_O: "O", KC_P: "P", KC_A: "A", KC_S: "S", KC_D: "D", KC_F: "F", KC_G: "G", KC_H: "H", KC_J: "J", KC_K: "K", KC_L: "L", KC_Z: "Z", KC_X: "X", KC_C: "C", KC_V: "V", KC_B: "B", KC_N: "N", KC_M: "M"}
   "by":
     keys:
       KC_Q: ["й", "Й", "й", "Й"]
@@ -6066,6 +6155,7 @@ linux:
       KC_DOT: ["ю", "Ю", "ю", "Ю"]
       KC_SLASH: [".", ",", ".", ","]
       KC_NONUS_BACKSLASH: ["/", "|", "|", "¦"]
+    caps: {KC_Q: "Й", KC_W: "Ц", KC_E: "У", KC_R: "К", KC_T: "Е", KC_Y: "Н", KC_U: "Г", KC_I: "Ш", KC_O: "Ў", KC_P: "З", KC_A: "Ф", KC_S: "Ы", KC_D: "В", KC_F: "А", KC_G: "П", KC_H: "Р", KC_J: "О", KC_K: "Л", KC_L: "Д", KC_Z: "Я", KC_X: "Ч", KC_C: "С", KC_V: "М", KC_B: "І", KC_N: "Т", KC_M: "Ь", KC_GRAVE: "Ё", KC_LBRC: "Х", KC_SEMICOLON: "Ж", KC_QUOTE: "Э", KC_COMMA: "Б", KC_DOT: "Ю"}
   "ca":
     keys:
       KC_Q: ["q", "Q", "q", "Q"]
@@ -6116,6 +6206,7 @@ linux:
       KC_DOT: [".", "."]
       KC_SLASH: ["é", "É", "´"]
       KC_NONUS_BACKSLASH: ["«", "»", "°", "¦"]
+    caps: {KC_Q: "Q", KC_W: "W", KC_E: "E", KC_R: "R", KC_T: "T", KC_Y: "Y", KC_U: "U", KC_I: "I", KC_O: "O", KC_P: "P", KC_A: "A", KC_S: "S", KC_D: "D", KC_F: "F", KC_G: "G", KC_H: "H", KC_J: "J", KC_K: "K", KC_L: "L", KC_Z: "Z", KC_X: "X", KC_C: "C", KC_V: "V", KC_B: "B", KC_N: "N", KC_M: "M", KC_SLASH: "É"}
   "ca(ike)":
     keys:
       KC_Q: ["ᖏ", "ᒋ", "ᖏ", "ᒋ"]
@@ -6216,6 +6307,7 @@ linux:
       KC_DOT: [".", ":", "·", "÷"]
       KC_SLASH: ["-", "_", null, "˙"]
       KC_NONUS_BACKSLASH: ["<", ">", "\\", "¦"]
+    caps: {KC_Q: "Q", KC_W: "W", KC_E: "E", KC_R: "R", KC_T: "T", KC_Y: "Z", KC_U: "U", KC_I: "I", KC_O: "O", KC_P: "P", KC_A: "A", KC_S: "S", KC_D: "D", KC_F: "F", KC_G: "G", KC_H: "H", KC_J: "J", KC_K: "K", KC_L: "L", KC_Z: "Y", KC_X: "X", KC_C: "C", KC_V: "V", KC_B: "B", KC_N: "N", KC_M: "M", KC_LBRC: "Ü", KC_SEMICOLON: "Ö", KC_QUOTE: "Ä"}
   "ch(fr)":
     keys:
       KC_Q: ["q", "Q", "@", "Ω"]
@@ -6266,6 +6358,7 @@ linux:
       KC_DOT: [".", ":", "·", "÷"]
       KC_SLASH: ["-", "_", null, "˙"]
       KC_NONUS_BACKSLASH: ["<", ">", "\\", "¦"]
+    caps: {KC_Q: "Q", KC_W: "W", KC_E: "E", KC_R: "R", KC_T: "T", KC_Y: "Z", KC_U: "U", KC_I: "I", KC_O: "O", KC_P: "P", KC_A: "A", KC_S: "S", KC_D: "D", KC_F: "F", KC_G: "G", KC_H: "H", KC_J: "J", KC_K: "K", KC_L: "L", KC_Z: "Y", KC_X: "X", KC_C: "C", KC_V: "V", KC_B: "B", KC_N: "N", KC_M: "M", KC_LBRC: "È", KC_SEMICOLON: "É", KC_QUOTE: "À"}
   "cm(french)":
     keys:
       KC_Q: ["a", "A", "æ", "Æ"]
@@ -6316,6 +6409,7 @@ linux:
       KC_DOT: [":", "/", "·", "÷"]
       KC_SLASH: ["!", "§", null, "˙"]
       KC_NONUS_BACKSLASH: ["<", ">", "|", "¦"]
+    caps: {KC_Q: "A", KC_W: "Z", KC_E: "E", KC_R: "R", KC_T: "T", KC_Y: "Y", KC_U: "U", KC_I: "I", KC_O: "O", KC_P: "P", KC_A: "Q", KC_S: "S", KC_D: "D", KC_F: "F", KC_G: "G", KC_H: "H", KC_J: "J", KC_K: "K", KC_L: "L", KC_Z: "W", KC_X: "X", KC_C: "C", KC_V: "V", KC_B: "B", KC_N: "N", KC_2: "É", KC_7: "È", KC_9: "Ç", KC_0: "À", KC_SEMICOLON: "M", KC_QUOTE: "Ù"}
   "cn":
     keys:
       KC_Q: ["q", "Q", "q", "Q"]
@@ -6366,6 +6460,7 @@ linux:
       KC_DOT: [".", ">", ".", ">"]
       KC_SLASH: ["/", "?", "/", "?"]
       KC_NONUS_BACKSLASH: ["<", ">", "|", "¦"]
+    caps: {KC_Q: "Q", KC_W: "W", KC_E: "E", KC_R: "R", KC_T: "T", KC_Y: "Y", KC_U: "U", KC_I: "I", KC_O: "O", KC_P: "P", KC_A: "A", KC_S: "S", KC_D: "D", KC_F: "F", KC_G: "G", KC_H: "H", KC_J: "J", KC_K: "K", KC_L: "L", KC_Z: "Z", KC_X: "X", KC_C: "C", KC_V: "V", KC_B: "B", KC_N: "N", KC_M: "M"}
   "cn(tib)":
     keys:
       KC_Q: ["ཅ", "༕", "ྕ", "ྉ"]
@@ -6516,6 +6611,7 @@ linux:
       KC_DOT: [".", ":", ">", "÷"]
       KC_SLASH: ["-", "_", "*", "˙"]
       KC_NONUS_BACKSLASH: ["\\", "|", "/", "¦"]
+    caps: {KC_Q: "Q", KC_W: "W", KC_E: "E", KC_R: "R", KC_T: "T", KC_Y: "Z", KC_U: "U", KC_I: "I", KC_O: "O", KC_P: "P", KC_A: "A", KC_S: "S", KC_D: "D", KC_F: "F", KC_G: "G", KC_H: "H", KC_J: "J", KC_K: "K", KC_L: "L", KC_Z: "Y", KC_X: "X", KC_C: "C", KC_V: "V", KC_B: "B", KC_N: "N", KC_M: "M", KC_2: "Ě", KC_3: "Š", KC_4: "Č", KC_5: "Ř", KC_6: "Ž", KC_7: "Ý", KC_8: "Á", KC_9: "Í", KC_0: "É", KC_LBRC: "Ú", KC_SEMICOLON: "Ů"}
   "de":
     keys:
       KC_Q: ["q", "Q", "@", "Ω"]
@@ -6566,6 +6662,7 @@ linux:
       KC_DOT: [".", ":", "…", "÷"]
       KC_SLASH: ["-", "_", "–", "—"]
       KC_NONUS_BACKSLASH: ["<", ">", "|"]
+    caps: {KC_Q: "Q", KC_W: "W", KC_E: "E", KC_R: "R", KC_T: "T", KC_Y: "Z", KC_U: "U", KC_I: "I", KC_O: "O", KC_P: "P", KC_A: "A", KC_S: "S", KC_D: "D", KC_F: "F", KC_G: "G", KC_H: "H", KC_J: "J", KC_K: "K", KC_L: "L", KC_Z: "Y", KC_X: "X", KC_C: "C", KC_V: "V", KC_B: "B", KC_N: "N", KC_M: "M", KC_MINUS: "ẞ", KC_LBRC: "Ü", KC_SEMICOLON: "Ö", KC_QUOTE: "Ä"}
   "de(dsb_qwertz)":
     keys:
       KC_Q: ["q", "Q", "@", "Ω"]
@@ -6616,6 +6713,7 @@ linux:
       KC_DOT: [".", ":", "…", "÷"]
       KC_SLASH: ["-", "_", "–", "—"]
       KC_NONUS_BACKSLASH: ["<", ">", "|"]
+    caps: {KC_Q: "Q", KC_W: "W", KC_E: "E", KC_R: "R", KC_T: "T", KC_Y: "Z", KC_U: "U", KC_I: "I", KC_O: "O", KC_P: "P", KC_A: "A", KC_S: "S", KC_D: "D", KC_F: "F", KC_G: "G", KC_H: "H", KC_J: "J", KC_K: "K", KC_L: "L", KC_Z: "Y", KC_X: "X", KC_C: "C", KC_V: "V", KC_B: "B", KC_N: "N", KC_M: "M", KC_MINUS: "ẞ", KC_LBRC: "Ü", KC_SEMICOLON: "Ö", KC_QUOTE: "Ä"}
   "dk":
     keys:
       KC_Q: ["q", "Q", "@", "Ω"]
@@ -6666,6 +6764,7 @@ linux:
       KC_DOT: [".", ":", "·", "˙"]
       KC_SLASH: ["-", "_", null, "˙"]
       KC_NONUS_BACKSLASH: ["<", ">", "\\", "¬"]
+    caps: {KC_Q: "Q", KC_W: "W", KC_E: "E", KC_R: "R", KC_T: "T", KC_Y: "Y", KC_U: "U", KC_I: "I", KC_O: "O", KC_P: "P", KC_A: "A", KC_S: "S", KC_D: "D", KC_F: "F", KC_G: "G", KC_H: "H", KC_J: "J", KC_K: "K", KC_L: "L", KC_Z: "Z", KC_X: "X", KC_C: "C", KC_V: "V", KC_B: "B", KC_N: "N", KC_M: "M", KC_LBRC: "Å", KC_SEMICOLON: "Æ", KC_QUOTE: "Ø"}
   "dz":
     keys:
       KC_Q: ["a", "A", "æ", "Æ"]
@@ -6716,6 +6815,7 @@ linux:
       KC_DOT: [":", "/", "÷", "∕"]
       KC_SLASH: ["!", "§", "¡", "−"]
       KC_NONUS_BACKSLASH: ["<", ">", "≤", "≥"]
+    caps: {KC_Q: "A", KC_W: "Z", KC_E: "E", KC_R: "R", KC_T: "T", KC_Y: "Y", KC_U: "U", KC_I: "I", KC_O: "O", KC_P: "P", KC_A: "Q", KC_S: "S", KC_D: "D", KC_F: "F", KC_G: "G", KC_H: "H", KC_J: "J", KC_K: "K", KC_L: "L", KC_Z: "W", KC_X: "X", KC_C: "C", KC_V: "V", KC_B: "B", KC_N: "N", KC_2: "É", KC_7: "È", KC_9: "Ç", KC_0: "À", KC_SEMICOLON: "M", KC_QUOTE: "Ù"}
   "dz(ar)":
     keys:
       KC_Q: ["ض", "َ"]
@@ -6766,6 +6866,7 @@ linux:
       KC_DOT: ["ز", ".", "ژ"]
       KC_SLASH: ["ظ", "؟", "٭"]
       KC_NONUS_BACKSLASH: ["|", "…", "¦", "¦"]
+    caps: {KC_2: "É", KC_7: "È", KC_9: "Ç", KC_0: "À"}
   "ee":
     keys:
       KC_Q: ["q", "Q", "@", "Ω"]
@@ -6816,6 +6917,7 @@ linux:
       KC_DOT: [".", ":", ">", "÷"]
       KC_SLASH: ["-", "_", "|", "˙"]
       KC_NONUS_BACKSLASH: ["<", ">", "|", "¦"]
+    caps: {KC_Q: "Q", KC_W: "W", KC_E: "E", KC_R: "R", KC_T: "T", KC_Y: "Y", KC_U: "U", KC_I: "I", KC_O: "O", KC_P: "P", KC_A: "A", KC_S: "S", KC_D: "D", KC_F: "F", KC_G: "G", KC_H: "H", KC_J: "J", KC_K: "K", KC_L: "L", KC_Z: "Z", KC_X: "X", KC_C: "C", KC_V: "V", KC_B: "B", KC_N: "N", KC_M: "M", KC_LBRC: "Ü", KC_RBRC: "Õ", KC_SEMICOLON: "Ö", KC_QUOTE: "Ä"}
   "eg":
     keys:
       KC_Q: ["ض", "َ"]
@@ -6916,6 +7018,7 @@ linux:
       KC_DOT: [".", ":", "·", "÷"]
       KC_SLASH: ["-", "_", null, "˙"]
       KC_NONUS_BACKSLASH: ["<", ">", "|", "¦"]
+    caps: {KC_Q: "Q", KC_W: "W", KC_E: "E", KC_R: "R", KC_T: "T", KC_Y: "Y", KC_U: "U", KC_I: "I", KC_O: "O", KC_P: "P", KC_A: "A", KC_S: "S", KC_D: "D", KC_F: "F", KC_G: "G", KC_H: "H", KC_J: "J", KC_K: "K", KC_L: "L", KC_Z: "Z", KC_X: "X", KC_C: "C", KC_V: "V", KC_B: "B", KC_N: "N", KC_M: "M", KC_BACKSLASH: "Ç", KC_SEMICOLON: "Ñ"}
   "es(ast)":
     keys:
       KC_Q: ["q", "Q", "@", "Ω"]
@@ -6966,6 +7069,7 @@ linux:
       KC_DOT: [".", ":", "·", "÷"]
       KC_SLASH: ["-", "_", null, "˙"]
       KC_NONUS_BACKSLASH: ["<", ">", "|", "¦"]
+    caps: {KC_Q: "Q", KC_W: "W", KC_E: "E", KC_R: "R", KC_T: "T", KC_Y: "Y", KC_U: "U", KC_I: "I", KC_O: "O", KC_P: "P", KC_A: "A", KC_S: "S", KC_D: "D", KC_F: "F", KC_G: "G", KC_H: "H", KC_J: "J", KC_K: "K", KC_L: "L", KC_Z: "Z", KC_X: "X", KC_C: "C", KC_V: "V", KC_B: "B", KC_N: "N", KC_M: "M", KC_BACKSLASH: "Ç", KC_SEMICOLON: "Ñ"}
   "et":
     keys:
       KC_Q: ["ቀ", "ቐ", "ቀ", "ቐ"]
@@ -7060,6 +7164,7 @@ linux:
       KC_DOT: [".", ":", null, "˙"]
       KC_SLASH: ["-", "_", "–"]
       KC_NONUS_BACKSLASH: ["<", ">", "|", "¦"]
+    caps: {KC_Q: "Q", KC_W: "W", KC_E: "E", KC_R: "R", KC_T: "T", KC_Y: "Y", KC_U: "U", KC_I: "I", KC_O: "O", KC_P: "P", KC_A: "A", KC_S: "S", KC_D: "D", KC_F: "F", KC_G: "G", KC_H: "H", KC_J: "J", KC_K: "K", KC_L: "L", KC_Z: "Z", KC_X: "X", KC_C: "C", KC_V: "V", KC_B: "B", KC_N: "N", KC_M: "M", KC_LBRC: "Å", KC_SEMICOLON: "Ö", KC_QUOTE: "Ä"}
   "fi(smi)":
     keys:
       KC_Q: ["á", "Á", "q", "Q"]
@@ -7110,6 +7215,7 @@ linux:
       KC_DOT: [".", ":", ">", "…"]
       KC_SLASH: ["-", "_", "–", "—"]
       KC_NONUS_BACKSLASH: ["ž", "Ž", "ǯ", "Ǯ"]
+    caps: {KC_Q: "Á", KC_W: "Š", KC_E: "E", KC_R: "R", KC_T: "T", KC_Y: "Ŧ", KC_U: "U", KC_I: "I", KC_O: "O", KC_P: "P", KC_A: "A", KC_S: "S", KC_D: "D", KC_F: "F", KC_G: "G", KC_H: "H", KC_J: "J", KC_K: "K", KC_L: "L", KC_Z: "Z", KC_X: "Č", KC_C: "C", KC_V: "V", KC_B: "B", KC_N: "N", KC_M: "M", KC_LBRC: "Å", KC_RBRC: "Ŋ", KC_BACKSLASH: "Đ", KC_SEMICOLON: "Ö", KC_QUOTE: "Ä", KC_NONUS_BACKSLASH: "Ž"}
   "fo":
     keys:
       KC_Q: ["q", "Q", "@", "Ω"]
@@ -7160,6 +7266,7 @@ linux:
       KC_DOT: [".", ":", "·", "˙"]
       KC_SLASH: ["-", "_", null, "¯"]
       KC_NONUS_BACKSLASH: ["<", ">", "\\", "¬"]
+    caps: {KC_Q: "Q", KC_W: "W", KC_E: "E", KC_R: "R", KC_T: "T", KC_Y: "Y", KC_U: "U", KC_I: "I", KC_O: "O", KC_P: "P", KC_A: "A", KC_S: "S", KC_D: "D", KC_F: "F", KC_G: "G", KC_H: "H", KC_J: "J", KC_K: "K", KC_L: "L", KC_Z: "Z", KC_X: "X", KC_C: "C", KC_V: "V", KC_B: "B", KC_N: "N", KC_M: "M", KC_LBRC: "Å", KC_RBRC: "Ð", KC_SEMICOLON: "Æ", KC_QUOTE: "Ø"}
   "fr":
     keys:
       KC_Q: ["a", "A", "æ", "Æ"]
@@ -7210,6 +7317,7 @@ linux:
       KC_DOT: [":", "/", "·", "÷"]
       KC_SLASH: ["!", "§", null, "˙"]
       KC_NONUS_BACKSLASH: ["<", ">", "|", "¦"]
+    caps: {KC_Q: "A", KC_W: "Z", KC_E: "E", KC_R: "R", KC_T: "T", KC_Y: "Y", KC_U: "U", KC_I: "I", KC_O: "O", KC_P: "P", KC_A: "Q", KC_S: "S", KC_D: "D", KC_F: "F", KC_G: "G", KC_H: "H", KC_J: "J", KC_K: "K", KC_L: "L", KC_Z: "W", KC_X: "X", KC_C: "C", KC_V: "V", KC_B: "B", KC_N: "N", KC_2: "É", KC_7: "È", KC_9: "Ç", KC_0: "À", KC_SEMICOLON: "M", KC_QUOTE: "Ù"}
   "fr(oci)":
     keys:
       KC_Q: ["a", "A", "á", "Á"]
@@ -7260,6 +7368,7 @@ linux:
       KC_DOT: [":", "/", "÷", "∕"]
       KC_SLASH: ["!", "§", "¡", "−"]
       KC_NONUS_BACKSLASH: ["<", ">", "≤", "≥"]
+    caps: {KC_Q: "A", KC_W: "Z", KC_E: "E", KC_R: "R", KC_T: "T", KC_Y: "Y", KC_U: "U", KC_I: "I", KC_O: "O", KC_P: "P", KC_A: "Q", KC_S: "S", KC_D: "D", KC_F: "F", KC_G: "G", KC_H: "H", KC_J: "J", KC_K: "K", KC_L: "L", KC_Z: "W", KC_X: "X", KC_C: "C", KC_V: "V", KC_B: "B", KC_N: "N", KC_2: "É", KC_7: "È", KC_9: "Ç", KC_0: "À", KC_SEMICOLON: "M", KC_QUOTE: "Ù"}
   "gb":
     keys:
       KC_Q: ["q", "Q", "@", "Ω"]
@@ -7310,6 +7419,7 @@ linux:
       KC_DOT: [".", ">", "·", "÷"]
       KC_SLASH: ["/", "?", null, "˙"]
       KC_NONUS_BACKSLASH: ["\\", "|", "|", "¦"]
+    caps: {KC_Q: "Q", KC_W: "W", KC_E: "E", KC_R: "R", KC_T: "T", KC_Y: "Y", KC_U: "U", KC_I: "I", KC_O: "O", KC_P: "P", KC_A: "A", KC_S: "S", KC_D: "D", KC_F: "F", KC_G: "G", KC_H: "H", KC_J: "J", KC_K: "K", KC_L: "L", KC_Z: "Z", KC_X: "X", KC_C: "C", KC_V: "V", KC_B: "B", KC_N: "N", KC_M: "M"}
   "gb(gla)":
     keys:
       KC_Q: ["q", "Q", "@", "Ω"]
@@ -7360,6 +7470,7 @@ linux:
       KC_DOT: [".", ">", "·", "÷"]
       KC_SLASH: ["/", "?", null, "˙"]
       KC_NONUS_BACKSLASH: ["\\", "|", "|", "¦"]
+    caps: {KC_Q: "Q", KC_W: "W", KC_E: "E", KC_R: "R", KC_T: "T", KC_Y: "Y", KC_U: "U", KC_I: "I", KC_O: "O", KC_P: "P", KC_A: "A", KC_S: "S", KC_D: "D", KC_F: "F", KC_G: "G", KC_H: "H", KC_J: "J", KC_K: "K", KC_L: "L", KC_Z: "Z", KC_X: "X", KC_C: "C", KC_V: "V", KC_B: "B", KC_N: "N", KC_M: "M"}
   "ge":
     keys:
       KC_Q: ["ქ", "Q", "ქ", "Q"]
@@ -7460,6 +7571,7 @@ linux:
       KC_DOT: [".", ">", ".", ">"]
       KC_SLASH: ["/", "?", "/", "?"]
       KC_NONUS_BACKSLASH: ["<", ">", "|", "¦"]
+    caps: {KC_Q: "Q", KC_W: "W", KC_E: "E", KC_R: "R", KC_T: "T", KC_Y: "Y", KC_U: "U", KC_I: "I", KC_O: "O", KC_P: "P", KC_A: "A", KC_S: "S", KC_D: "D", KC_F: "F", KC_G: "G", KC_H: "H", KC_J: "J", KC_K: "K", KC_L: "L", KC_Z: "Z", KC_X: "X", KC_C: "C", KC_V: "V", KC_B: "B", KC_N: "N", KC_M: "M"}
   "gh(akan)":
     keys:
       KC_Q: ["ɛ", "Ɛ", "q", "Q"]
@@ -7510,6 +7622,7 @@ linux:
       KC_DOT: [".", ">", ".", ">"]
       KC_SLASH: ["/", "?", "/", "?"]
       KC_NONUS_BACKSLASH: ["<", ">", "|", "¦"]
+    caps: {KC_Q: "Ɛ", KC_W: "W", KC_E: "E", KC_R: "R", KC_T: "T", KC_Y: "Y", KC_U: "U", KC_I: "I", KC_O: "O", KC_P: "P", KC_A: "A", KC_S: "S", KC_D: "D", KC_F: "F", KC_G: "G", KC_H: "H", KC_J: "J", KC_K: "K", KC_L: "L", KC_Z: "Z", KC_X: "Ɔ", KC_C: "C", KC_V: "V", KC_B: "B", KC_N: "N", KC_M: "M"}
   "gh(ewe)":
     keys:
       KC_Q: ["ɛ", "Ɛ", "q", "Q"]
@@ -7560,6 +7673,7 @@ linux:
       KC_DOT: [".", ">", ".", ">"]
       KC_SLASH: ["/", "?", "/", "?"]
       KC_NONUS_BACKSLASH: ["<", ">", "|", "¦"]
+    caps: {KC_Q: "Ɛ", KC_W: "W", KC_E: "E", KC_R: "R", KC_T: "T", KC_Y: "Y", KC_U: "U", KC_I: "I", KC_O: "O", KC_P: "P", KC_A: "A", KC_S: "S", KC_D: "D", KC_F: "F", KC_G: "G", KC_H: "H", KC_J: "Ƒ", KC_K: "K", KC_L: "L", KC_Z: "Z", KC_X: "X", KC_C: "Ŋ", KC_V: "V", KC_B: "B", KC_N: "N", KC_M: "M", KC_LBRC: "Ɔ", KC_RBRC: "Ʋ", KC_BACKSLASH: "Ɖ"}
   "gh(fula)":
     keys:
       KC_Q: ["q", "Q", "q", "Q"]
@@ -7610,6 +7724,7 @@ linux:
       KC_DOT: ["ç", "Ç", ".", ">"]
       KC_SLASH: ["ş", "Ş", "/", "?"]
       KC_NONUS_BACKSLASH: ["<", ">", "|", "¦"]
+    caps: {KC_Q: "Q", KC_W: "Ü", KC_E: "E", KC_R: "R", KC_T: "T", KC_Y: "Y", KC_U: "U", KC_I: "I", KC_O: "O", KC_P: "P", KC_A: "A", KC_S: "S", KC_D: "Ɗ", KC_F: "F", KC_G: "G", KC_H: "H", KC_J: "J", KC_K: "K", KC_L: "L", KC_Z: "Ɲ", KC_X: "X", KC_C: "C", KC_V: "V", KC_B: "B", KC_N: "N", KC_M: "Ñ", KC_LBRC: "Ƴ", KC_RBRC: "Ǧ", KC_SEMICOLON: "İ", KC_QUOTE: "Ǝ", KC_DOT: "Ç", KC_SLASH: "Ş"}
   "gn":
     keys:
       KC_Q: ["ߊ", "ߊ", "ߊ", "ߊ"]
@@ -7710,6 +7825,7 @@ linux:
       KC_DOT: [".", ">", "»", "·"]
       KC_SLASH: ["/", "?", "/", "?"]
       KC_NONUS_BACKSLASH: ["«", "»", "|", "¦"]
+    caps: {KC_E: "Ε", KC_R: "Ρ", KC_T: "Τ", KC_Y: "Υ", KC_U: "Θ", KC_I: "Ι", KC_O: "Ο", KC_P: "Π", KC_A: "Α", KC_S: "Σ", KC_D: "Δ", KC_F: "Φ", KC_G: "Γ", KC_H: "Η", KC_J: "Ξ", KC_K: "Κ", KC_L: "Λ", KC_Z: "Ζ", KC_X: "Χ", KC_C: "Ψ", KC_V: "Ω", KC_B: "Β", KC_N: "Ν", KC_M: "Μ", KC_W: ["ς", "Σ"]}
   "gr(polytonic)":
     keys:
       KC_Q: [";", ":", "·"]
@@ -7760,6 +7876,7 @@ linux:
       KC_DOT: [".", ">", "»", "·"]
       KC_SLASH: ["/", "?", "/", "?"]
       KC_NONUS_BACKSLASH: ["«", "»", "|", "¦"]
+    caps: {KC_E: "Ε", KC_R: "Ρ", KC_T: "Τ", KC_Y: "Υ", KC_U: "Θ", KC_I: "Ι", KC_O: "Ο", KC_P: "Π", KC_A: "Α", KC_S: "Σ", KC_D: "Δ", KC_F: "Φ", KC_G: "Γ", KC_H: "Η", KC_J: "Ξ", KC_K: "Κ", KC_L: "Λ", KC_Z: "Ζ", KC_X: "Χ", KC_C: "Ψ", KC_V: "Ω", KC_B: "Β", KC_N: "Ν", KC_M: "Μ", KC_W: ["ς", "Σ"]}
   "hr":
     keys:
       KC_Q: ["q", "Q", "\\", "Ω"]
@@ -7810,6 +7927,7 @@ linux:
       KC_DOT: [".", ":", ">", "÷"]
       KC_SLASH: ["-", "_", null, "˙"]
       KC_NONUS_BACKSLASH: ["<", ">", "|", "¦"]
+    caps: {KC_Q: "Q", KC_W: "W", KC_E: "E", KC_R: "R", KC_T: "T", KC_Y: "Z", KC_U: "U", KC_I: "I", KC_O: "O", KC_P: "P", KC_A: "A", KC_S: "S", KC_D: "D", KC_F: "F", KC_G: "G", KC_H: "H", KC_J: "J", KC_K: "K", KC_L: "L", KC_Z: "Y", KC_X: "X", KC_C: "C", KC_V: "V", KC_B: "B", KC_N: "N", KC_M: "M", KC_LBRC: "Š", KC_RBRC: "Đ", KC_BACKSLASH: "Ž", KC_SEMICOLON: "Č", KC_QUOTE: "Ć"}
   "hu":
     keys:
       KC_Q: ["q", "Q", "\\", "Ω"]
@@ -7860,6 +7978,7 @@ linux:
       KC_DOT: [".", ":", ">", "÷"]
       KC_SLASH: ["-", "_", "*", "˙"]
       KC_NONUS_BACKSLASH: ["í", "Í", "<", ">"]
+    caps: {KC_Q: "Q", KC_W: "W", KC_E: "E", KC_R: "R", KC_T: "T", KC_Y: "Z", KC_U: "U", KC_I: "I", KC_O: "O", KC_P: "P", KC_A: "A", KC_S: "S", KC_D: "D", KC_F: "F", KC_G: "G", KC_H: "H", KC_J: "J", KC_K: "K", KC_L: "L", KC_Z: "Y", KC_X: "X", KC_C: "C", KC_V: "V", KC_B: "B", KC_N: "N", KC_M: "M", KC_0: "Ö", KC_MINUS: "Ü", KC_EQUAL: "Ó", KC_LBRC: "Ő", KC_RBRC: "Ú", KC_BACKSLASH: "Ű", KC_SEMICOLON: "É", KC_QUOTE: "Á", KC_NONUS_BACKSLASH: "Í"}
   "id":
     keys:
       KC_Q: ["q", "Q", "q", "Q"]
@@ -7910,6 +8029,7 @@ linux:
       KC_DOT: [".", ">", ".", ">"]
       KC_SLASH: ["/", "?", "/", "?"]
       KC_NONUS_BACKSLASH: ["<", ">", "|", "¦"]
+    caps: {KC_Q: "Q", KC_W: "W", KC_E: "E", KC_R: "R", KC_T: "T", KC_Y: "Y", KC_U: "U", KC_I: "I", KC_O: "O", KC_P: "P", KC_A: "A", KC_S: "S", KC_D: "D", KC_F: "F", KC_G: "G", KC_H: "H", KC_J: "J", KC_K: "K", KC_L: "L", KC_Z: "Z", KC_X: "X", KC_C: "C", KC_V: "V", KC_B: "B", KC_N: "N", KC_M: "M"}
   "ie":
     keys:
       KC_Q: ["q", "Q", "œ", "Œ"]
@@ -7960,6 +8080,7 @@ linux:
       KC_DOT: [".", ">", "≥", "‚"]
       KC_SLASH: ["/", "?", "÷", "¿"]
       KC_NONUS_BACKSLASH: ["\\", "|", "`", "´"]
+    caps: {KC_Q: "Q", KC_W: "W", KC_E: "E", KC_R: "R", KC_T: "T", KC_Y: "Y", KC_U: "U", KC_I: "I", KC_O: "O", KC_P: "P", KC_A: "A", KC_S: "S", KC_D: "D", KC_F: "F", KC_G: "G", KC_H: "H", KC_J: "J", KC_K: "K", KC_L: "L", KC_Z: "Z", KC_X: "X", KC_C: "C", KC_V: "V", KC_B: "B", KC_N: "N", KC_M: "M"}
   "il":
     keys:
       KC_Q: ["/", "Q", "ׂ"]
@@ -8010,6 +8131,7 @@ linux:
       KC_DOT: ["ץ", "<", "‚"]
       KC_SLASH: [".", "?", "÷"]
       KC_NONUS_BACKSLASH: ["<", ">", "|", "¦"]
+    caps: {KC_Q: "Q", KC_W: "W", KC_E: "E", KC_R: "R", KC_T: "T", KC_Y: "Y", KC_U: "U", KC_I: "I", KC_O: "O", KC_P: "P", KC_A: "A", KC_S: "S", KC_D: "D", KC_F: "F", KC_G: "G", KC_H: "H", KC_J: "J", KC_K: "K", KC_L: "L", KC_Z: "Z", KC_X: "X", KC_C: "C", KC_V: "V", KC_B: "B", KC_N: "N", KC_M: "M", KC_SEMICOLON: ":", KC_COMMA: ">", KC_DOT: "<"}
   "in":
     keys:
       KC_Q: ["ौ", "औ"]
@@ -8109,6 +8231,7 @@ linux:
       KC_DOT: [".", "।", ".", "।"]
       KC_SLASH: ["য়", "য", "য়", "য"]
       KC_NONUS_BACKSLASH: ["<", ">", "|", "¦"]
+    caps: {KC_Z: "Z"}
   "in(eng)":
     keys:
       KC_Q: ["q", "Q", "q", "Q"]
@@ -8159,6 +8282,7 @@ linux:
       KC_DOT: [".", ">", ".", ">"]
       KC_SLASH: ["/", "?", "/", "?"]
       KC_NONUS_BACKSLASH: ["<", ">", "|", "¦"]
+    caps: {KC_Q: "Q", KC_W: "W", KC_E: "E", KC_R: "R", KC_T: "T", KC_Y: "Y", KC_U: "U", KC_I: "I", KC_O: "O", KC_P: "P", KC_A: "A", KC_S: "S", KC_D: "D", KC_F: "F", KC_G: "G", KC_H: "H", KC_J: "J", KC_K: "K", KC_L: "L", KC_Z: "Z", KC_X: "X", KC_C: "C", KC_V: "V", KC_B: "B", KC_N: "N", KC_M: "M"}
   "in(guj)":
     keys:
       KC_Q: ["ૌ", "ઔ", "ૌ", "ઔ"]
@@ -8208,6 +8332,7 @@ linux:
       KC_DOT: [".", "।", ".", "।"]
       KC_SLASH: ["ય", "?", "ય", "?"]
       KC_NONUS_BACKSLASH: ["<", ">", "|", "¦"]
+    caps: {KC_Z: "Z"}
   "in(guru)":
     keys:
       KC_Q: ["ੌ", "ਔ", "ੌ", "ਔ"]
@@ -8257,6 +8382,7 @@ linux:
       KC_DOT: [".", "।", ".", "।"]
       KC_SLASH: ["ਯ", "?", "ਯ", "?"]
       KC_NONUS_BACKSLASH: ["<", ">", "|", "¦"]
+    caps: {KC_Z: "Z"}
   "in(kan)":
     keys:
       KC_Q: ["ೌ", "ಔ", "ೌ", "ಔ"]
@@ -8801,6 +8927,7 @@ linux:
       KC_DOT: [".", ":", "·", "÷"]
       KC_SLASH: ["þ", "Þ", null, "˙"]
       KC_NONUS_BACKSLASH: ["<", ">", "|", "¦"]
+    caps: {KC_Q: "Q", KC_W: "W", KC_E: "E", KC_R: "R", KC_T: "T", KC_Y: "Y", KC_U: "U", KC_I: "I", KC_O: "O", KC_P: "P", KC_A: "A", KC_S: "S", KC_D: "D", KC_F: "F", KC_G: "G", KC_H: "H", KC_J: "J", KC_K: "K", KC_L: "L", KC_Z: "Z", KC_X: "X", KC_C: "C", KC_V: "V", KC_B: "B", KC_N: "N", KC_M: "M", KC_MINUS: "Ö", KC_LBRC: "Ð", KC_SEMICOLON: "Æ", KC_SLASH: "Þ"}
   "it":
     keys:
       KC_Q: ["q", "Q", "@", "Ω"]
@@ -8851,6 +8978,7 @@ linux:
       KC_DOT: [".", ":", "·", "¨"]
       KC_SLASH: ["-", "_", "¯", "÷"]
       KC_NONUS_BACKSLASH: ["<", ">", "«", "»"]
+    caps: {KC_Q: "Q", KC_W: "W", KC_E: "E", KC_R: "R", KC_T: "T", KC_Y: "Y", KC_U: "U", KC_I: "I", KC_O: "O", KC_P: "P", KC_A: "A", KC_S: "S", KC_D: "D", KC_F: "F", KC_G: "G", KC_H: "H", KC_J: "J", KC_K: "K", KC_L: "L", KC_Z: "Z", KC_X: "X", KC_C: "C", KC_V: "V", KC_B: "B", KC_N: "N", KC_M: "M", KC_EQUAL: "Ì", KC_LBRC: "È", KC_BACKSLASH: "Ù", KC_SEMICOLON: "Ò", KC_QUOTE: "À"}
   "it(fur)":
     keys:
       KC_Q: ["q", "Q", "@", "Ω"]
@@ -8901,6 +9029,7 @@ linux:
       KC_DOT: [".", ":", "·", "¨"]
       KC_SLASH: ["-", "_", "¯", "÷"]
       KC_NONUS_BACKSLASH: ["<", ">", "«", "»"]
+    caps: {KC_Q: "Q", KC_W: "W", KC_E: "E", KC_R: "R", KC_T: "T", KC_Y: "Y", KC_U: "U", KC_I: "I", KC_O: "O", KC_P: "P", KC_A: "A", KC_S: "S", KC_D: "D", KC_F: "F", KC_G: "G", KC_H: "H", KC_J: "J", KC_K: "K", KC_L: "L", KC_Z: "Z", KC_X: "X", KC_C: "C", KC_V: "V", KC_B: "B", KC_N: "N", KC_M: "M", KC_EQUAL: "Ì", KC_LBRC: "È", KC_BACKSLASH: "Ù", KC_SEMICOLON: "Ò", KC_QUOTE: "À"}
   "it(scn)":
     keys:
       KC_Q: ["q", "Q", "@", "Ω"]
@@ -8951,6 +9080,7 @@ linux:
       KC_DOT: [".", ":", "·", "¨"]
       KC_SLASH: ["-", "_", "¯", "÷"]
       KC_NONUS_BACKSLASH: ["<", ">", "«", "»"]
+    caps: {KC_Q: "Q", KC_W: "W", KC_E: "E", KC_R: "R", KC_T: "T", KC_Y: "Y", KC_U: "U", KC_I: "I", KC_O: "O", KC_P: "P", KC_A: "A", KC_S: "S", KC_D: "D", KC_F: "F", KC_G: "G", KC_H: "H", KC_J: "J", KC_K: "K", KC_L: "L", KC_Z: "Z", KC_X: "X", KC_C: "C", KC_V: "V", KC_B: "B", KC_N: "N", KC_M: "M", KC_EQUAL: "Ì", KC_LBRC: "È", KC_BACKSLASH: "Ù", KC_SEMICOLON: "Ò", KC_QUOTE: "À"}
   "jp":
     keys:
       KC_Q: ["q", "Q", "q", "Q"]
@@ -9000,6 +9130,7 @@ linux:
       KC_DOT: [".", ">", ".", ">"]
       KC_SLASH: ["/", "?", "/", "?"]
       KC_NONUS_BACKSLASH: ["<", ">", "|", "¦"]
+    caps: {KC_Q: "Q", KC_W: "W", KC_E: "E", KC_R: "R", KC_T: "T", KC_Y: "Y", KC_U: "U", KC_I: "I", KC_O: "O", KC_P: "P", KC_A: "A", KC_S: "S", KC_D: "D", KC_F: "F", KC_G: "G", KC_H: "H", KC_J: "J", KC_K: "K", KC_L: "L", KC_Z: "Z", KC_X: "X", KC_C: "C", KC_V: "V", KC_B: "B", KC_N: "N", KC_M: "M"}
   "ke":
     keys:
       KC_Q: ["q", "Q", "q", "Q"]
@@ -9050,6 +9181,7 @@ linux:
       KC_DOT: [".", ">", ".", ">"]
       KC_SLASH: ["/", "?", "/", "?"]
       KC_NONUS_BACKSLASH: ["<", ">", "|", "¦"]
+    caps: {KC_Q: "Q", KC_W: "W", KC_E: "E", KC_R: "R", KC_T: "T", KC_Y: "Y", KC_U: "U", KC_I: "I", KC_O: "O", KC_P: "P", KC_A: "A", KC_S: "S", KC_D: "D", KC_F: "F", KC_G: "G", KC_H: "H", KC_J: "J", KC_K: "K", KC_L: "L", KC_Z: "Z", KC_X: "X", KC_C: "C", KC_V: "V", KC_B: "B", KC_N: "N", KC_M: "M"}
   "ke(kik)":
     keys:
       KC_Q: ["ĩ", "Ĩ", "q", "Q"]
@@ -9100,6 +9232,7 @@ linux:
       KC_DOT: [".", ">", "·", "÷"]
       KC_SLASH: ["/", "?", null, "˙"]
       KC_NONUS_BACKSLASH: ["<", ">", "|", "¦"]
+    caps: {KC_Q: "Ĩ", KC_W: "W", KC_E: "E", KC_R: "R", KC_T: "T", KC_Y: "Y", KC_U: "U", KC_I: "I", KC_O: "O", KC_P: "P", KC_A: "A", KC_S: "S", KC_D: "D", KC_F: "F", KC_G: "G", KC_H: "H", KC_J: "J", KC_K: "K", KC_L: "L", KC_Z: "Z", KC_X: "Ũ", KC_C: "C", KC_V: "V", KC_B: "B", KC_N: "N", KC_M: "M"}
   "kg":
     keys:
       KC_Q: ["й", "Й", "й", "Й"]
@@ -9150,6 +9283,7 @@ linux:
       KC_DOT: ["ю", "Ю", "ю", "Ю"]
       KC_SLASH: [".", ",", ".", ","]
       KC_NONUS_BACKSLASH: ["/", "|", "|", "¦"]
+    caps: {KC_Q: "Й", KC_W: "Ц", KC_E: "У", KC_R: "К", KC_T: "Е", KC_Y: "Н", KC_U: "Г", KC_I: "Ш", KC_O: "Щ", KC_P: "З", KC_A: "Ф", KC_S: "Ы", KC_D: "В", KC_F: "А", KC_G: "П", KC_H: "Р", KC_J: "О", KC_K: "Л", KC_L: "Д", KC_Z: "Я", KC_X: "Ч", KC_C: "С", KC_V: "М", KC_B: "И", KC_N: "Т", KC_M: "Ь", KC_GRAVE: "Ё", KC_MINUS: "Ө", KC_EQUAL: "Ң", KC_LBRC: "Х", KC_RBRC: "Ъ", KC_BACKSLASH: "Ү", KC_SEMICOLON: "Ж", KC_QUOTE: "Э", KC_COMMA: "Б", KC_DOT: "Ю"}
   "kh":
     keys:
       KC_Q: ["ឆ", "ឈ", "ៜ", "᧠"]
@@ -9250,6 +9384,7 @@ linux:
       KC_DOT: [".", ">", ".", ">"]
       KC_SLASH: ["/", "?", "/", "?"]
       KC_NONUS_BACKSLASH: ["<", ">", "|", "¦"]
+    caps: {KC_Q: "Q", KC_W: "W", KC_E: "E", KC_R: "R", KC_T: "T", KC_Y: "Y", KC_U: "U", KC_I: "I", KC_O: "O", KC_P: "P", KC_A: "A", KC_S: "S", KC_D: "D", KC_F: "F", KC_G: "G", KC_H: "H", KC_J: "J", KC_K: "K", KC_L: "L", KC_Z: "Z", KC_X: "X", KC_C: "C", KC_V: "V", KC_B: "B", KC_N: "N", KC_M: "M"}
   "kz":
     keys:
       KC_Q: ["й", "Й", "й", "Й"]
@@ -9300,6 +9435,7 @@ linux:
       KC_DOT: ["ю", "Ю", "ю", "Ю"]
       KC_SLASH: ["№", "?"]
       KC_NONUS_BACKSLASH: ["<", ">", "|", "¦"]
+    caps: {KC_Q: "Й", KC_W: "Ц", KC_E: "У", KC_R: "К", KC_T: "Е", KC_Y: "Н", KC_U: "Г", KC_I: "Ш", KC_O: "Щ", KC_P: "З", KC_A: "Ф", KC_S: "Ы", KC_D: "В", KC_F: "А", KC_G: "П", KC_H: "Р", KC_J: "О", KC_K: "Л", KC_L: "Д", KC_Z: "Я", KC_X: "Ч", KC_C: "С", KC_V: "М", KC_B: "И", KC_N: "Т", KC_M: "Ь", KC_2: "Ә", KC_3: "І", KC_4: "Ң", KC_5: "Ғ", KC_8: "Ү", KC_9: "Ұ", KC_0: "Қ", KC_MINUS: "Ө", KC_EQUAL: "Һ", KC_LBRC: "Х", KC_RBRC: "Ъ", KC_SEMICOLON: "Ж", KC_QUOTE: "Э", KC_COMMA: "Б", KC_DOT: "Ю"}
   "la":
     keys:
       KC_Q: ["ົ", "ົ", "ົ", "ົ"]
@@ -9399,6 +9535,7 @@ linux:
       KC_DOT: [".", ":", "·", "÷"]
       KC_SLASH: ["-", "_", null, "˙"]
       KC_NONUS_BACKSLASH: ["<", ">", "\\", "|"]
+    caps: {KC_Q: "Q", KC_W: "W", KC_E: "E", KC_R: "R", KC_T: "T", KC_Y: "Y", KC_U: "U", KC_I: "I", KC_O: "O", KC_P: "P", KC_A: "A", KC_S: "S", KC_D: "D", KC_F: "F", KC_G: "G", KC_H: "H", KC_J: "J", KC_K: "K", KC_L: "L", KC_Z: "Z", KC_X: "X", KC_C: "C", KC_V: "V", KC_B: "B", KC_N: "N", KC_M: "M", KC_SEMICOLON: "Ñ"}
   "lk":
     keys:
       KC_Q: ["ඍ", "ඎ", "ෘ", "ෲ"]
@@ -9499,6 +9636,7 @@ linux:
       KC_DOT: [".", ">", "·", "÷"]
       KC_SLASH: ["/", "?", null, "˙"]
       KC_NONUS_BACKSLASH: ["–", "€", "|", "¦"]
+    caps: {KC_Q: "Q", KC_W: "W", KC_E: "E", KC_R: "R", KC_T: "T", KC_Y: "Y", KC_U: "U", KC_I: "I", KC_O: "O", KC_P: "P", KC_A: "A", KC_S: "S", KC_D: "D", KC_F: "F", KC_G: "G", KC_H: "H", KC_J: "J", KC_K: "K", KC_L: "L", KC_Z: "Z", KC_X: "X", KC_C: "C", KC_V: "V", KC_B: "B", KC_N: "N", KC_M: "M", KC_1: "Ą", KC_2: "Č", KC_3: "Ę", KC_4: "Ė", KC_5: "Į", KC_6: "Š", KC_7: "Ų", KC_8: "Ū", KC_EQUAL: "Ž"}
   "lv":
     keys:
       KC_Q: ["q", "Q", "q", "Q"]
@@ -9549,6 +9687,7 @@ linux:
       KC_DOT: [".", ">", "·", "÷"]
       KC_SLASH: ["/", "?", "/", "˙"]
       KC_NONUS_BACKSLASH: ["<", ">", "|", "¦"]
+    caps: {KC_Q: "Q", KC_W: "W", KC_E: "E", KC_R: "R", KC_T: "T", KC_Y: "Y", KC_U: "U", KC_I: "I", KC_O: "O", KC_P: "P", KC_A: "A", KC_S: "S", KC_D: "D", KC_F: "F", KC_G: "G", KC_H: "H", KC_J: "J", KC_K: "K", KC_L: "L", KC_Z: "Z", KC_X: "X", KC_C: "C", KC_V: "V", KC_B: "B", KC_N: "N", KC_M: "M"}
   "ma":
     keys:
       KC_Q: ["ض", "َ"]
@@ -9599,6 +9738,7 @@ linux:
       KC_DOT: ["ز", ".", "ژ"]
       KC_SLASH: ["ظ", "؟", "٭"]
       KC_NONUS_BACKSLASH: ["|", "…", "¦", "¦"]
+    caps: {KC_2: "É", KC_7: "È", KC_9: "Ç", KC_0: "À"}
   "ma(tifinagh)":
     keys:
       KC_Q: ["ⴰ", "ⴰ", "ⴰ", "ⴰ"]
@@ -9699,6 +9839,7 @@ linux:
       KC_DOT: [".", ">", "»"]
       KC_SLASH: ["/", "?", "/", "?"]
       KC_NONUS_BACKSLASH: ["\\", "|", "|", "¦"]
+    caps: {KC_Q: "Q", KC_W: "W", KC_E: "E", KC_R: "R", KC_T: "T", KC_Y: "Y", KC_U: "U", KC_I: "I", KC_O: "O", KC_P: "P", KC_A: "A", KC_S: "S", KC_D: "D", KC_F: "F", KC_G: "G", KC_H: "H", KC_J: "J", KC_K: "K", KC_L: "L", KC_Z: "Z", KC_X: "X", KC_C: "C", KC_V: "V", KC_B: "B", KC_N: "N", KC_M: "M"}
   "me":
     keys:
       KC_Q: ["q", "Q", "\\", "Ω"]
@@ -9749,6 +9890,7 @@ linux:
       KC_DOT: [".", ":", ">", "÷"]
       KC_SLASH: ["-", "_", "—", "–"]
       KC_NONUS_BACKSLASH: ["<", ">", "|", "¦"]
+    caps: {KC_Q: "Q", KC_W: "W", KC_E: "E", KC_R: "R", KC_T: "T", KC_Y: "Z", KC_U: "U", KC_I: "I", KC_O: "O", KC_P: "P", KC_A: "A", KC_S: "S", KC_D: "D", KC_F: "F", KC_G: "G", KC_H: "H", KC_J: "J", KC_K: "K", KC_L: "L", KC_Z: "Y", KC_X: "X", KC_C: "C", KC_V: "V", KC_B: "B", KC_N: "N", KC_M: "M", KC_LBRC: "Š", KC_RBRC: "Đ", KC_BACKSLASH: "Ž", KC_SEMICOLON: "Č", KC_QUOTE: "Ć"}
   "mk":
     keys:
       KC_Q: ["љ", "Љ", "љ", "Љ"]
@@ -9799,6 +9941,7 @@ linux:
       KC_DOT: [".", ":", ".", ":"]
       KC_SLASH: ["/", "?", "/", "?"]
       KC_NONUS_BACKSLASH: ["<", ">", "|", "¦"]
+    caps: {KC_Q: "Љ", KC_W: "Њ", KC_E: "Е", KC_R: "Р", KC_T: "Т", KC_Y: "Ѕ", KC_U: "У", KC_I: "И", KC_O: "О", KC_P: "П", KC_A: "А", KC_S: "С", KC_D: "Д", KC_F: "Ф", KC_G: "Г", KC_H: "Х", KC_J: "Ј", KC_K: "К", KC_L: "Л", KC_Z: "З", KC_X: "Џ", KC_C: "Ц", KC_V: "В", KC_B: "Б", KC_N: "Н", KC_M: "М", KC_LBRC: "Ш", KC_RBRC: "Ѓ", KC_BACKSLASH: "Ж", KC_SEMICOLON: "Ч", KC_QUOTE: "Ќ"}
   "ml":
     keys:
       KC_Q: ["a", "A", "æ", "Æ"]
@@ -9849,6 +9992,7 @@ linux:
       KC_DOT: [":", "/", "·", "÷"]
       KC_SLASH: ["!", "§", null, "˙"]
       KC_NONUS_BACKSLASH: ["<", ">", "|", "¦"]
+    caps: {KC_Q: "A", KC_W: "Z", KC_E: "E", KC_R: "R", KC_T: "T", KC_Y: "Y", KC_U: "U", KC_I: "I", KC_O: "O", KC_P: "P", KC_A: "Q", KC_S: "S", KC_D: "D", KC_F: "F", KC_G: "G", KC_H: "H", KC_J: "J", KC_K: "K", KC_L: "L", KC_Z: "W", KC_X: "X", KC_C: "C", KC_V: "V", KC_B: "B", KC_N: "N", KC_2: "É", KC_7: "È", KC_9: "Ç", KC_0: "À", KC_SEMICOLON: "M", KC_QUOTE: "Ù"}
   "mm":
     keys:
       KC_Q: ["ဆ", "ဈ", "q", "Q"]
@@ -9949,6 +10093,7 @@ linux:
       KC_DOT: ["в", "В", "»"]
       KC_SLASH: ["ю", "Ю", "\\"]
       KC_NONUS_BACKSLASH: ["(", ")", "|", "¦"]
+    caps: {KC_Q: "Ф", KC_W: "Ц", KC_E: "У", KC_R: "Ж", KC_T: "Э", KC_Y: "Н", KC_U: "Г", KC_I: "Ш", KC_O: "Ү", KC_P: "З", KC_A: "Й", KC_S: "Ы", KC_D: "Б", KC_F: "Ө", KC_G: "А", KC_H: "Х", KC_J: "Р", KC_K: "О", KC_L: "Л", KC_Z: "Я", KC_X: "Ч", KC_C: "Ё", KC_V: "С", KC_B: "М", KC_N: "И", KC_M: "Т", KC_MINUS: "Е", KC_EQUAL: "Щ", KC_LBRC: "К", KC_RBRC: "Ъ", KC_SEMICOLON: "Д", KC_QUOTE: "П", KC_COMMA: "Ь", KC_DOT: "В", KC_SLASH: "Ю"}
   "mt":
     keys:
       KC_Q: ["q", "Q", "@", "Ω"]
@@ -9999,6 +10144,7 @@ linux:
       KC_DOT: [".", ">", "·", "÷"]
       KC_SLASH: ["/", "?", null, "˙"]
       KC_NONUS_BACKSLASH: ["ż", "Ż", "\\", "|"]
+    caps: {KC_Q: "Q", KC_W: "W", KC_E: "E", KC_R: "R", KC_T: "T", KC_Y: "Y", KC_U: "U", KC_I: "I", KC_O: "O", KC_P: "P", KC_A: "A", KC_S: "S", KC_D: "D", KC_F: "F", KC_G: "G", KC_H: "H", KC_J: "J", KC_K: "K", KC_L: "L", KC_Z: "Z", KC_X: "X", KC_C: "C", KC_V: "V", KC_B: "B", KC_N: "N", KC_M: "M", KC_GRAVE: "Ċ", KC_LBRC: "Ġ", KC_RBRC: "Ħ", KC_NONUS_BACKSLASH: "Ż"}
   "mv":
     keys:
       KC_Q: ["ް", "ޤ", "ް", "ޤ"]
@@ -10099,6 +10245,7 @@ linux:
       KC_DOT: [".", ">", ".", ">"]
       KC_SLASH: ["/", "?", "/", "?"]
       KC_NONUS_BACKSLASH: ["<", ">", "|", "¦"]
+    caps: {KC_Q: "Q", KC_W: "W", KC_E: "E", KC_R: "R", KC_T: "T", KC_Y: "Y", KC_U: "U", KC_I: "I", KC_O: "O", KC_P: "P", KC_A: "A", KC_S: "S", KC_D: "D", KC_F: "F", KC_G: "G", KC_H: "H", KC_J: "J", KC_K: "K", KC_L: "L", KC_Z: "Z", KC_X: "X", KC_C: "C", KC_V: "V", KC_B: "B", KC_N: "N", KC_M: "M"}
   "ng(igbo)":
     keys:
       KC_Q: ["ị", "Ị", "q", "Q"]
@@ -10149,6 +10296,7 @@ linux:
       KC_DOT: [".", ">", ".", ">"]
       KC_SLASH: ["/", "?", "/", "?"]
       KC_NONUS_BACKSLASH: ["<", ">", "|", "¦"]
+    caps: {KC_Q: "Ị", KC_W: "W", KC_E: "E", KC_R: "R", KC_T: "T", KC_Y: "Y", KC_U: "U", KC_I: "I", KC_O: "O", KC_P: "P", KC_A: "A", KC_S: "S", KC_D: "D", KC_F: "F", KC_G: "G", KC_H: "H", KC_J: "J", KC_K: "K", KC_L: "L", KC_Z: "Z", KC_X: "Ṅ", KC_C: "C", KC_V: "V", KC_B: "B", KC_N: "N", KC_M: "M", KC_LBRC: "Ọ", KC_SEMICOLON: "Ụ"}
   "ng(yoruba)":
     keys:
       KC_Q: ["ẹ", "Ẹ", "q", "Q"]
@@ -10199,6 +10347,7 @@ linux:
       KC_DOT: [".", ">", ".", ">"]
       KC_SLASH: ["/", "?", "/", "?"]
       KC_NONUS_BACKSLASH: ["<", ">", "|", "¦"]
+    caps: {KC_Q: "Ẹ", KC_W: "W", KC_E: "E", KC_R: "R", KC_T: "T", KC_Y: "Y", KC_U: "U", KC_I: "I", KC_O: "O", KC_P: "P", KC_A: "A", KC_S: "S", KC_D: "D", KC_F: "F", KC_G: "G", KC_H: "H", KC_J: "J", KC_K: "K", KC_L: "L", KC_Z: "Z", KC_X: "Ọ", KC_C: "C", KC_V: "Ṣ", KC_B: "B", KC_N: "N", KC_M: "M"}
   "nl":
     keys:
       KC_Q: ["q", "Q", "@", "Ω"]
@@ -10249,6 +10398,7 @@ linux:
       KC_DOT: [".", ":", "·", "»"]
       KC_SLASH: ["-", "=", null, "˙"]
       KC_NONUS_BACKSLASH: ["]", "[", "|", "¦"]
+    caps: {KC_Q: "Q", KC_W: "W", KC_E: "E", KC_R: "R", KC_T: "T", KC_Y: "Y", KC_U: "U", KC_I: "I", KC_O: "O", KC_P: "P", KC_A: "A", KC_S: "S", KC_D: "D", KC_F: "F", KC_G: "G", KC_H: "H", KC_J: "J", KC_K: "K", KC_L: "L", KC_Z: "Z", KC_X: "X", KC_C: "C", KC_V: "V", KC_B: "B", KC_N: "N", KC_M: "M"}
   "no":
     keys:
       KC_Q: ["q", "Q", "@", "Ω"]
@@ -10299,6 +10449,7 @@ linux:
       KC_DOT: [".", ":", "…", "·"]
       KC_SLASH: ["-", "_", "–", "—"]
       KC_NONUS_BACKSLASH: ["<", ">", "½", "¾"]
+    caps: {KC_Q: "Q", KC_W: "W", KC_E: "E", KC_R: "R", KC_T: "T", KC_Y: "Y", KC_U: "U", KC_I: "I", KC_O: "O", KC_P: "P", KC_A: "A", KC_S: "S", KC_D: "D", KC_F: "F", KC_G: "G", KC_H: "H", KC_J: "J", KC_K: "K", KC_L: "L", KC_Z: "Z", KC_X: "X", KC_C: "C", KC_V: "V", KC_B: "B", KC_N: "N", KC_M: "M", KC_LBRC: "Å", KC_SEMICOLON: "Ø", KC_QUOTE: "Æ"}
   "no(smi)":
     keys:
       KC_Q: ["á", "Á", "q", "Q"]
@@ -10349,6 +10500,7 @@ linux:
       KC_DOT: [".", ":", ">", "…"]
       KC_SLASH: ["-", "_", "–", "—"]
       KC_NONUS_BACKSLASH: ["ž", "Ž", "ǯ", "Ǯ"]
+    caps: {KC_Q: "Á", KC_W: "Š", KC_E: "E", KC_R: "R", KC_T: "T", KC_Y: "Ŧ", KC_U: "U", KC_I: "I", KC_O: "O", KC_P: "P", KC_A: "A", KC_S: "S", KC_D: "D", KC_F: "F", KC_G: "G", KC_H: "H", KC_J: "J", KC_K: "K", KC_L: "L", KC_Z: "Z", KC_X: "Č", KC_C: "C", KC_V: "V", KC_B: "B", KC_N: "N", KC_M: "M", KC_LBRC: "Å", KC_RBRC: "Ŋ", KC_BACKSLASH: "Đ", KC_SEMICOLON: "Ø", KC_QUOTE: "Æ", KC_NONUS_BACKSLASH: "Ž"}
   "np":
     keys:
       KC_Q: ["ट", "ठ", "ट", "ठ"]
@@ -10448,6 +10600,7 @@ linux:
       KC_DOT: [".", ">", ".", ">"]
       KC_SLASH: ["/", "?", "/", "?"]
       KC_NONUS_BACKSLASH: ["<", ">", "|", "¦"]
+    caps: {KC_Q: "Q", KC_W: "W", KC_E: "E", KC_R: "R", KC_T: "T", KC_Y: "Y", KC_U: "U", KC_I: "I", KC_O: "O", KC_P: "P", KC_A: "A", KC_S: "S", KC_D: "D", KC_F: "F", KC_G: "G", KC_H: "H", KC_J: "J", KC_K: "K", KC_L: "L", KC_Z: "Z", KC_X: "X", KC_C: "C", KC_V: "V", KC_B: "B", KC_N: "N", KC_M: "M"}
   "nz(mao)":
     keys:
       KC_Q: ["q", "Q", "@", "Ω"]
@@ -10498,6 +10651,7 @@ linux:
       KC_DOT: [".", ">", "·", "÷"]
       KC_SLASH: ["/", "?", null, "˙"]
       KC_NONUS_BACKSLASH: ["<", ">", "|", "¦"]
+    caps: {KC_Q: "Q", KC_W: "W", KC_E: "E", KC_R: "R", KC_T: "T", KC_Y: "Y", KC_U: "U", KC_I: "I", KC_O: "O", KC_P: "P", KC_A: "A", KC_S: "S", KC_D: "D", KC_F: "F", KC_G: "G", KC_H: "H", KC_J: "J", KC_K: "K", KC_L: "L", KC_Z: "Z", KC_X: "X", KC_C: "C", KC_V: "V", KC_B: "B", KC_N: "N", KC_M: "M"}
   "ph":
     keys:
       KC_Q: ["q", "Q"]
@@ -10548,6 +10702,7 @@ linux:
       KC_DOT: [".", ">", "…", "␣"]
       KC_SLASH: ["/", "?", "÷", "¿"]
       KC_NONUS_BACKSLASH: ["<", ">", "|", "¦"]
+    caps: {KC_Q: "Q", KC_W: "W", KC_E: "E", KC_R: "R", KC_T: "T", KC_Y: "Y", KC_U: "U", KC_I: "I", KC_O: "O", KC_P: "P", KC_A: "A", KC_S: "S", KC_D: "D", KC_F: "F", KC_G: "G", KC_H: "H", KC_J: "J", KC_K: "K", KC_L: "L", KC_Z: "Z", KC_X: "X", KC_C: "C", KC_V: "V", KC_B: "B", KC_N: "N", KC_M: "M"}
   "pk":
     keys:
       KC_Q: ["ق", "ْ"]
@@ -10698,6 +10853,7 @@ linux:
       KC_DOT: [".", ">", "≥", "÷"]
       KC_SLASH: ["/", "?", null, "˙"]
       KC_NONUS_BACKSLASH: ["<", ">", "|", "¦"]
+    caps: {KC_Q: "Q", KC_W: "W", KC_E: "E", KC_R: "R", KC_T: "T", KC_Y: "Y", KC_U: "U", KC_I: "I", KC_O: "O", KC_P: "P", KC_A: "A", KC_S: "S", KC_D: "D", KC_F: "F", KC_G: "G", KC_H: "H", KC_J: "J", KC_K: "K", KC_L: "L", KC_Z: "Z", KC_X: "X", KC_C: "C", KC_V: "V", KC_B: "B", KC_N: "N", KC_M: "M"}
   "pl(csb)":
     keys:
       KC_Q: ["q", "Q", "@", "Ω"]
@@ -10748,6 +10904,7 @@ linux:
       KC_DOT: [".", ">", "·", "÷"]
       KC_SLASH: ["/", "?", null, "˙"]
       KC_NONUS_BACKSLASH: ["<", ">", "|", "¦"]
+    caps: {KC_Q: "Q", KC_W: "W", KC_E: "E", KC_R: "R", KC_T: "T", KC_Y: "Y", KC_U: "U", KC_I: "I", KC_O: "O", KC_P: "P", KC_A: "A", KC_S: "S", KC_D: "D", KC_F: "F", KC_G: "G", KC_H: "H", KC_J: "J", KC_K: "K", KC_L: "L", KC_Z: "Z", KC_X: "X", KC_C: "C", KC_V: "V", KC_B: "B", KC_N: "N", KC_M: "M"}
   "pl(qwertz)":
     keys:
       KC_Q: ["q", "Q", "\\", "Ω"]
@@ -10798,6 +10955,7 @@ linux:
       KC_DOT: [".", ":", ">", "÷"]
       KC_SLASH: ["-", "_", null, "˙"]
       KC_NONUS_BACKSLASH: ["<", ">", "|", "¦"]
+    caps: {KC_Q: "Q", KC_W: "W", KC_E: "E", KC_R: "R", KC_T: "T", KC_Y: "Z", KC_U: "U", KC_I: "I", KC_O: "O", KC_P: "P", KC_A: "A", KC_S: "S", KC_D: "D", KC_F: "F", KC_G: "G", KC_H: "H", KC_J: "J", KC_K: "K", KC_L: "L", KC_Z: "Y", KC_X: "X", KC_C: "C", KC_V: "V", KC_B: "B", KC_N: "N", KC_M: "M", KC_LBRC: "Ż", KC_RBRC: "Ś", KC_BACKSLASH: "Ó", KC_SEMICOLON: "Ł", KC_QUOTE: "Ą"}
   "pl(szl)":
     keys:
       KC_Q: ["q", "Q", "@", "Ω"]
@@ -10848,6 +11006,7 @@ linux:
       KC_DOT: [".", ">", "·", "÷"]
       KC_SLASH: ["/", "?", null, "˙"]
       KC_NONUS_BACKSLASH: ["<", ">", "|", "¦"]
+    caps: {KC_Q: "Q", KC_W: "W", KC_E: "E", KC_R: "R", KC_T: "T", KC_Y: "Y", KC_U: "U", KC_I: "I", KC_O: "O", KC_P: "P", KC_A: "A", KC_S: "S", KC_D: "D", KC_F: "F", KC_G: "G", KC_H: "H", KC_J: "J", KC_K: "K", KC_L: "L", KC_Z: "Z", KC_X: "X", KC_C: "C", KC_V: "V", KC_B: "B", KC_N: "N", KC_M: "M"}
   "pt":
     keys:
       KC_Q: ["q", "Q", "@", "Ω"]
@@ -10898,6 +11057,7 @@ linux:
       KC_DOT: [".", ":", "·", "÷"]
       KC_SLASH: ["-", "_", null, "˙"]
       KC_NONUS_BACKSLASH: ["<", ">", "\\", "\\"]
+    caps: {KC_Q: "Q", KC_W: "W", KC_E: "E", KC_R: "R", KC_T: "T", KC_Y: "Y", KC_U: "U", KC_I: "I", KC_O: "O", KC_P: "P", KC_A: "A", KC_S: "S", KC_D: "D", KC_F: "F", KC_G: "G", KC_H: "H", KC_J: "J", KC_K: "K", KC_L: "L", KC_Z: "Z", KC_X: "X", KC_C: "C", KC_V: "V", KC_B: "B", KC_N: "N", KC_M: "M", KC_SEMICOLON: "Ç"}
   "ro":
     keys:
       KC_Q: ["q", "Q", "â", "Â"]
@@ -10948,6 +11108,7 @@ linux:
       KC_DOT: [".", ">", "»"]
       KC_SLASH: ["/", "?", "/", "?"]
       KC_NONUS_BACKSLASH: ["\\", "|", "|", "¦"]
+    caps: {KC_Q: "Q", KC_W: "W", KC_E: "E", KC_R: "R", KC_T: "T", KC_Y: "Y", KC_U: "U", KC_I: "I", KC_O: "O", KC_P: "P", KC_A: "A", KC_S: "S", KC_D: "D", KC_F: "F", KC_G: "G", KC_H: "H", KC_J: "J", KC_K: "K", KC_L: "L", KC_Z: "Z", KC_X: "X", KC_C: "C", KC_V: "V", KC_B: "B", KC_N: "N", KC_M: "M"}
   "rs":
     keys:
       KC_Q: ["љ", "Љ", "\\"]
@@ -10998,6 +11159,7 @@ linux:
       KC_DOT: [".", ":", ">"]
       KC_SLASH: ["-", "_", "—", "–"]
       KC_NONUS_BACKSLASH: ["<", ">", "|", "¦"]
+    caps: {KC_Q: "Љ", KC_W: "Њ", KC_E: "Е", KC_R: "Р", KC_T: "Т", KC_Y: "З", KC_U: "У", KC_I: "И", KC_O: "О", KC_P: "П", KC_A: "А", KC_S: "С", KC_D: "Д", KC_F: "Ф", KC_G: "Г", KC_H: "Х", KC_J: "Ј", KC_K: "К", KC_L: "Л", KC_Z: "Ж", KC_X: "Џ", KC_C: "Ц", KC_V: "В", KC_B: "Б", KC_N: "Н", KC_M: "М", KC_LBRC: "Ш", KC_RBRC: "Ђ", KC_BACKSLASH: "Ж", KC_SEMICOLON: "Ч", KC_QUOTE: "Ћ"}
   "rs(latin)":
     keys:
       KC_Q: ["q", "Q", "\\", "Ω"]
@@ -11048,6 +11210,7 @@ linux:
       KC_DOT: [".", ":", ">", "÷"]
       KC_SLASH: ["-", "_", "—", "–"]
       KC_NONUS_BACKSLASH: ["<", ">", "|", "¦"]
+    caps: {KC_Q: "Q", KC_W: "W", KC_E: "E", KC_R: "R", KC_T: "T", KC_Y: "Z", KC_U: "U", KC_I: "I", KC_O: "O", KC_P: "P", KC_A: "A", KC_S: "S", KC_D: "D", KC_F: "F", KC_G: "G", KC_H: "H", KC_J: "J", KC_K: "K", KC_L: "L", KC_Z: "Y", KC_X: "X", KC_C: "C", KC_V: "V", KC_B: "B", KC_N: "N", KC_M: "M", KC_LBRC: "Š", KC_RBRC: "Đ", KC_BACKSLASH: "Ž", KC_SEMICOLON: "Č", KC_QUOTE: "Ć"}
   "ru":
     keys:
       KC_Q: ["й", "Й", "й", "Й"]
@@ -11098,6 +11261,7 @@ linux:
       KC_DOT: ["ю", "Ю", "ю", "Ю"]
       KC_SLASH: [".", ",", ".", ","]
       KC_NONUS_BACKSLASH: ["/", "|", "|", "¦"]
+    caps: {KC_Q: "Й", KC_W: "Ц", KC_E: "У", KC_R: "К", KC_T: "Е", KC_Y: "Н", KC_U: "Г", KC_I: "Ш", KC_O: "Щ", KC_P: "З", KC_A: "Ф", KC_S: "Ы", KC_D: "В", KC_F: "А", KC_G: "П", KC_H: "Р", KC_J: "О", KC_K: "Л", KC_L: "Д", KC_Z: "Я", KC_X: "Ч", KC_C: "С", KC_V: "М", KC_B: "И", KC_N: "Т", KC_M: "Ь", KC_GRAVE: "Ё", KC_LBRC: "Х", KC_RBRC: "Ъ", KC_SEMICOLON: "Ж", KC_QUOTE: "Э", KC_COMMA: "Б", KC_DOT: "Ю"}
   "ru(bak)":
     keys:
       KC_Q: ["й", "Й", "й", "Й"]
@@ -11148,6 +11312,7 @@ linux:
       KC_DOT: ["ю", "Ю", "ю", "Ю"]
       KC_SLASH: [".", ",", ".", ","]
       KC_NONUS_BACKSLASH: ["/", "|", "|", "¦"]
+    caps: {KC_Q: "Й", KC_W: "Ц", KC_E: "У", KC_R: "К", KC_T: "Е", KC_Y: "Н", KC_U: "Г", KC_I: "Ш", KC_O: "Щ", KC_P: "З", KC_A: "Ф", KC_S: "Ы", KC_D: "В", KC_F: "А", KC_G: "П", KC_H: "Р", KC_J: "О", KC_K: "Л", KC_L: "Д", KC_Z: "Я", KC_X: "Ч", KC_C: "С", KC_V: "М", KC_B: "И", KC_N: "Т", KC_M: "Ь", KC_2: "Ө", KC_3: "Ҡ", KC_4: "Ғ", KC_5: "Ҫ", KC_7: "Ҙ", KC_8: "Һ", KC_GRAVE: "Ә", KC_EQUAL: "Ү", KC_LBRC: "Х", KC_RBRC: "Ъ", KC_BACKSLASH: "Ң", KC_SEMICOLON: "Ж", KC_QUOTE: "Э", KC_COMMA: "Б", KC_DOT: "Ю"}
   "ru(cv)":
     keys:
       KC_Q: ["й", "Й", "й", "Й"]
@@ -11198,6 +11363,7 @@ linux:
       KC_DOT: ["ю", "Ю", "ю", "Ю"]
       KC_SLASH: [".", ",", ".", ","]
       KC_NONUS_BACKSLASH: ["/", "|", "|", "¦"]
+    caps: {KC_Q: "Й", KC_W: "Ц", KC_E: "У", KC_R: "К", KC_T: "Е", KC_Y: "Н", KC_U: "Г", KC_I: "Ш", KC_O: "Щ", KC_P: "З", KC_A: "Ф", KC_S: "Ы", KC_D: "В", KC_F: "А", KC_G: "П", KC_H: "Р", KC_J: "О", KC_K: "Л", KC_L: "Д", KC_Z: "Я", KC_X: "Ч", KC_C: "С", KC_V: "М", KC_B: "И", KC_N: "Т", KC_M: "Ь", KC_GRAVE: "Ё", KC_LBRC: "Х", KC_RBRC: "Ъ", KC_SEMICOLON: "Ж", KC_QUOTE: "Э", KC_COMMA: "Б", KC_DOT: "Ю"}
   "ru(os_winkeys)":
     keys:
       KC_Q: ["й", "Й", "й", "Й"]
@@ -11248,6 +11414,7 @@ linux:
       KC_DOT: ["ю", "Ю", "ю", "Ю"]
       KC_SLASH: [".", ",", ".", ","]
       KC_NONUS_BACKSLASH: ["/", "|", "|", "¦"]
+    caps: {KC_Q: "Й", KC_W: "Ц", KC_E: "У", KC_R: "К", KC_T: "Е", KC_Y: "Н", KC_U: "Г", KC_I: "Ш", KC_O: "Щ", KC_P: "З", KC_A: "Ф", KC_S: "Ы", KC_D: "В", KC_F: "А", KC_G: "П", KC_H: "Р", KC_J: "О", KC_K: "Л", KC_L: "Д", KC_Z: "Я", KC_X: "Ч", KC_C: "С", KC_V: "М", KC_B: "И", KC_N: "Т", KC_M: "Ь", KC_GRAVE: "Э", KC_LBRC: "Х", KC_RBRC: "Ъ", KC_SEMICOLON: "Ж", KC_QUOTE: "Ӕ", KC_COMMA: "Б", KC_DOT: "Ю"}
   "ru(tt)":
     keys:
       KC_Q: ["й", "Й", "й", "Й"]
@@ -11298,6 +11465,7 @@ linux:
       KC_DOT: ["ю", "Ю", "ю", "Ю"]
       KC_SLASH: [".", ",", ".", ","]
       KC_NONUS_BACKSLASH: ["/", "|", "|", "¦"]
+    caps: {KC_Q: "Й", KC_W: "Ө", KC_E: "У", KC_R: "К", KC_T: "Е", KC_Y: "Н", KC_U: "Г", KC_I: "Ш", KC_O: "Ә", KC_P: "З", KC_A: "Ф", KC_S: "Ы", KC_D: "В", KC_F: "А", KC_G: "П", KC_H: "Р", KC_J: "О", KC_K: "Л", KC_L: "Д", KC_Z: "Я", KC_X: "Ч", KC_C: "С", KC_V: "М", KC_B: "И", KC_N: "Т", KC_M: "Җ", KC_GRAVE: "Һ", KC_LBRC: "Х", KC_RBRC: "Ү", KC_SEMICOLON: "Ң", KC_QUOTE: "Э", KC_COMMA: "Б", KC_DOT: "Ю"}
   "se":
     keys:
       KC_Q: ["q", "Q", "ω", "Ω"]
@@ -11348,6 +11516,7 @@ linux:
       KC_DOT: [".", ":", "·", "…"]
       KC_SLASH: ["-", "_", null, "˙"]
       KC_NONUS_BACKSLASH: ["<", ">", "|", "¦"]
+    caps: {KC_Q: "Q", KC_W: "W", KC_E: "E", KC_R: "R", KC_T: "T", KC_Y: "Y", KC_U: "U", KC_I: "I", KC_O: "O", KC_P: "P", KC_A: "A", KC_S: "S", KC_D: "D", KC_F: "F", KC_G: "G", KC_H: "H", KC_J: "J", KC_K: "K", KC_L: "L", KC_Z: "Z", KC_X: "X", KC_C: "C", KC_V: "V", KC_B: "B", KC_N: "N", KC_M: "M", KC_LBRC: "Å", KC_SEMICOLON: "Ö", KC_QUOTE: "Ä"}
   "se(smi)":
     keys:
       KC_Q: ["á", "Á", "q", "Q"]
@@ -11398,6 +11567,7 @@ linux:
       KC_DOT: [".", ":", ">", "…"]
       KC_SLASH: ["-", "_", "–", "—"]
       KC_NONUS_BACKSLASH: ["ž", "Ž", "ǯ", "Ǯ"]
+    caps: {KC_Q: "Á", KC_W: "Š", KC_E: "E", KC_R: "R", KC_T: "T", KC_Y: "Ŧ", KC_U: "U", KC_I: "I", KC_O: "O", KC_P: "P", KC_A: "A", KC_S: "S", KC_D: "D", KC_F: "F", KC_G: "G", KC_H: "H", KC_J: "J", KC_K: "K", KC_L: "L", KC_Z: "Z", KC_X: "Č", KC_C: "C", KC_V: "V", KC_B: "B", KC_N: "N", KC_M: "M", KC_LBRC: "Å", KC_RBRC: "Ŋ", KC_BACKSLASH: "Đ", KC_SEMICOLON: "Ö", KC_QUOTE: "Ä", KC_NONUS_BACKSLASH: "Ž"}
   "si":
     keys:
       KC_Q: ["q", "Q", "\\", "Ω"]
@@ -11448,6 +11618,7 @@ linux:
       KC_DOT: [".", ":", ">", "÷"]
       KC_SLASH: ["-", "_", "—", "–"]
       KC_NONUS_BACKSLASH: ["<", ">", "|", "¦"]
+    caps: {KC_Q: "Q", KC_W: "W", KC_E: "E", KC_R: "R", KC_T: "T", KC_Y: "Z", KC_U: "U", KC_I: "I", KC_O: "O", KC_P: "P", KC_A: "A", KC_S: "S", KC_D: "D", KC_F: "F", KC_G: "G", KC_H: "H", KC_J: "J", KC_K: "K", KC_L: "L", KC_Z: "Y", KC_X: "X", KC_C: "C", KC_V: "V", KC_B: "B", KC_N: "N", KC_M: "M", KC_LBRC: "Š", KC_RBRC: "Đ", KC_BACKSLASH: "Ž", KC_SEMICOLON: "Č", KC_QUOTE: "Ć"}
   "sk":
     keys:
       KC_Q: ["q", "Q", "\\", "Ω"]
@@ -11498,6 +11669,7 @@ linux:
       KC_DOT: [".", ":", ">", "÷"]
       KC_SLASH: ["-", "_", "*", "˙"]
       KC_NONUS_BACKSLASH: ["\\", "|", "/", "¦"]
+    caps: {KC_Q: "Q", KC_W: "W", KC_E: "E", KC_R: "R", KC_T: "T", KC_Y: "Z", KC_U: "U", KC_I: "I", KC_O: "O", KC_P: "P", KC_A: "A", KC_S: "S", KC_D: "D", KC_F: "F", KC_G: "G", KC_H: "H", KC_J: "J", KC_K: "K", KC_L: "L", KC_Z: "Y", KC_X: "X", KC_C: "C", KC_V: "V", KC_B: "B", KC_N: "N", KC_M: "M", KC_2: "Ľ", KC_3: "Š", KC_4: "Č", KC_5: "Ť", KC_6: "Ž", KC_7: "Ý", KC_8: "Á", KC_9: "Í", KC_0: "É", KC_LBRC: "Ú", KC_RBRC: "Ä", KC_BACKSLASH: "Ň", KC_SEMICOLON: "Ô"}
   "sn":
     keys:
       KC_Q: ["a", "A", "æ", "Æ"]
@@ -11548,6 +11720,7 @@ linux:
       KC_DOT: [":", "/", "·", "÷"]
       KC_SLASH: ["!", "§", "¡", "˙"]
       KC_NONUS_BACKSLASH: ["<", ">", "|", "¦"]
+    caps: {KC_Q: "A", KC_W: "Z", KC_E: "E", KC_R: "R", KC_T: "T", KC_Y: "Y", KC_U: "U", KC_I: "I", KC_O: "O", KC_P: "P", KC_A: "Q", KC_S: "S", KC_D: "D", KC_F: "F", KC_G: "G", KC_H: "H", KC_J: "J", KC_K: "K", KC_L: "L", KC_Z: "W", KC_X: "X", KC_C: "C", KC_V: "V", KC_B: "B", KC_N: "N", KC_2: "É", KC_7: "È", KC_9: "Ç", KC_0: "À", KC_LBRC: "Ŋ", KC_BACKSLASH: null, KC_SEMICOLON: "M", KC_QUOTE: "Ñ"}
   "sy":
     keys:
       KC_Q: ["ض", "َ"]
@@ -11698,6 +11871,7 @@ linux:
       KC_DOT: ["ю", "Ю", "ю", "Ю"]
       KC_SLASH: [".", ",", ".", ","]
       KC_NONUS_BACKSLASH: ["/", "|", "|", "¦"]
+    caps: {KC_Q: "Й", KC_W: "Қ", KC_E: "У", KC_R: "К", KC_T: "Е", KC_Y: "Н", KC_U: "Г", KC_I: "Ш", KC_O: "Ҳ", KC_P: "З", KC_A: "Ф", KC_S: "Ҷ", KC_D: "В", KC_F: "А", KC_G: "П", KC_H: "Р", KC_J: "О", KC_K: "Л", KC_L: "Д", KC_Z: "Я", KC_X: "Ч", KC_C: "С", KC_V: "М", KC_B: "И", KC_N: "Т", KC_M: "Ӣ", KC_GRAVE: "Ё", KC_MINUS: "Ғ", KC_EQUAL: "Ӯ", KC_LBRC: "Х", KC_RBRC: "Ъ", KC_SEMICOLON: "Ж", KC_QUOTE: "Э", KC_COMMA: "Б", KC_DOT: "Ю"}
   "tm":
     keys:
       KC_Q: ["ä", "Ä", "q", "Q"]
@@ -11748,6 +11922,7 @@ linux:
       KC_DOT: [".", ">", ".", ">"]
       KC_SLASH: ["/", "?", "/", "?"]
       KC_NONUS_BACKSLASH: ["<", ">", "|", "¦"]
+    caps: {KC_Q: "Ä", KC_W: "W", KC_E: "E", KC_R: "R", KC_T: "T", KC_Y: "Y", KC_U: "U", KC_I: "I", KC_O: "O", KC_P: "P", KC_A: "A", KC_S: "S", KC_D: "D", KC_F: "F", KC_G: "G", KC_H: "H", KC_J: "J", KC_K: "K", KC_L: "L", KC_Z: "Z", KC_X: "Ü", KC_C: "Ç", KC_V: "Ý", KC_B: "B", KC_N: "N", KC_M: "M", KC_GRAVE: "Ž", KC_LBRC: "Ň", KC_RBRC: "Ö", KC_BACKSLASH: "Ş"}
   "tr":
     keys:
       KC_Q: ["q", "Q", "@", "Ω"]
@@ -11798,6 +11973,7 @@ linux:
       KC_DOT: ["ç", "Ç", "·", "÷"]
       KC_SLASH: [".", ":", "˙", "˙"]
       KC_NONUS_BACKSLASH: ["<", ">", "|", "¦"]
+    caps: {KC_Q: "Q", KC_W: "W", KC_E: "E", KC_R: "R", KC_T: "T", KC_Y: "Y", KC_U: "U", KC_I: "I", KC_O: "O", KC_P: "P", KC_A: "A", KC_S: "S", KC_D: "D", KC_F: "F", KC_G: "G", KC_H: "H", KC_J: "J", KC_K: "K", KC_L: "L", KC_Z: "Z", KC_X: "X", KC_C: "C", KC_V: "V", KC_B: "B", KC_N: "N", KC_M: "M", KC_LBRC: "Ğ", KC_RBRC: "Ü", KC_SEMICOLON: "Ş", KC_QUOTE: "İ", KC_COMMA: "Ö", KC_DOT: "Ç"}
   "tr(f)":
     keys:
       KC_Q: ["f", "F", "@"]
@@ -11848,6 +12024,7 @@ linux:
       KC_DOT: [".", ":", "÷", "˙"]
       KC_SLASH: [",", ";", "·"]
       KC_NONUS_BACKSLASH: ["<", ">", "|", "¦"]
+    caps: {KC_Q: "F", KC_W: "G", KC_E: "Ğ", KC_R: "I", KC_T: "O", KC_Y: "D", KC_U: "R", KC_I: "N", KC_O: "H", KC_P: "P", KC_A: "U", KC_S: "İ", KC_D: "E", KC_F: "A", KC_G: "Ü", KC_H: "T", KC_J: "K", KC_K: "M", KC_L: "L", KC_Z: "J", KC_X: "Ö", KC_C: "V", KC_V: "C", KC_B: "Ç", KC_N: "Z", KC_M: "S", KC_LBRC: "Q", KC_RBRC: "W", KC_BACKSLASH: "X", KC_SEMICOLON: "Y", KC_QUOTE: "Ş", KC_COMMA: "B"}
   "tr(ku)":
     keys:
       KC_Q: ["q", "Q", "@", "Ω"]
@@ -11898,6 +12075,7 @@ linux:
       KC_DOT: ["ç", "Ç", "·", "÷"]
       KC_SLASH: [".", ":", "˙", "˙"]
       KC_NONUS_BACKSLASH: ["<", ">", "|", "¦"]
+    caps: {KC_Q: "Q", KC_W: "W", KC_E: "E", KC_R: "R", KC_T: "T", KC_Y: "Y", KC_U: "U", KC_I: "I", KC_O: "O", KC_P: "P", KC_A: "A", KC_S: "S", KC_D: "D", KC_F: "F", KC_G: "G", KC_H: "H", KC_J: "J", KC_K: "K", KC_L: "L", KC_Z: "Z", KC_X: "X", KC_C: "C", KC_V: "V", KC_B: "B", KC_N: "N", KC_M: "M", KC_LBRC: "X", KC_RBRC: "Û", KC_SEMICOLON: "Ş", KC_QUOTE: "Î", KC_COMMA: "Ê", KC_DOT: "Ç"}
   "tw":
     keys:
       KC_Q: ["q", "Q", "¶", "°"]
@@ -11948,6 +12126,7 @@ linux:
       KC_DOT: [".", ">", null, "»"]
       KC_SLASH: ["/", "?", "¿"]
       KC_NONUS_BACKSLASH: ["<", ">", "|", "¦"]
+    caps: {KC_Q: "Q", KC_W: "W", KC_E: "E", KC_R: "R", KC_T: "T", KC_Y: "Y", KC_U: "U", KC_I: "I", KC_O: "O", KC_P: "P", KC_A: "A", KC_S: "S", KC_D: "D", KC_F: "F", KC_G: "G", KC_H: "H", KC_J: "J", KC_K: "K", KC_L: "L", KC_Z: "Z", KC_X: "X", KC_C: "C", KC_V: "V", KC_B: "B", KC_N: "N", KC_M: "M"}
   "ua":
     keys:
       KC_Q: ["й", "Й", "ј", "Ј"]
@@ -11998,6 +12177,7 @@ linux:
       KC_DOT: ["ю", "Ю", "»", "“"]
       KC_SLASH: [".", ",", "/", "…"]
       KC_NONUS_BACKSLASH: ["/", "|", "|", "¦"]
+    caps: {KC_Q: "Й", KC_W: "Ц", KC_E: "У", KC_R: "К", KC_T: "Е", KC_Y: "Н", KC_U: "Г", KC_I: "Ш", KC_O: "Щ", KC_P: "З", KC_A: "Ф", KC_S: "І", KC_D: "В", KC_F: "А", KC_G: "П", KC_H: "Р", KC_J: "О", KC_K: "Л", KC_L: "Д", KC_Z: "Я", KC_X: "Ч", KC_C: "С", KC_V: "М", KC_B: "И", KC_N: "Т", KC_M: "Ь", KC_LBRC: "Х", KC_RBRC: "Ї", KC_BACKSLASH: "Ґ", KC_SEMICOLON: "Ж", KC_QUOTE: "Є", KC_COMMA: "Б", KC_DOT: "Ю"}
   "ua(crh)":
     keys:
       KC_Q: ["q", "Q", "@", "Ω"]
@@ -12048,6 +12228,7 @@ linux:
       KC_DOT: ["ç", "Ç", "·", "÷"]
       KC_SLASH: [".", ":", "˙", "˙"]
       KC_NONUS_BACKSLASH: ["<", ">", "|", "¦"]
+    caps: {KC_Q: "Q", KC_W: "W", KC_E: "E", KC_R: "R", KC_T: "T", KC_Y: "Y", KC_U: "U", KC_I: "I", KC_O: "O", KC_P: "P", KC_A: "A", KC_S: "S", KC_D: "D", KC_F: "F", KC_G: "G", KC_H: "H", KC_J: "J", KC_K: "K", KC_L: "L", KC_Z: "Z", KC_X: "Ñ", KC_C: "C", KC_V: "V", KC_B: "B", KC_N: "N", KC_M: "M", KC_MINUS: "X", KC_LBRC: "Ğ", KC_RBRC: "Ü", KC_SEMICOLON: "Ş", KC_QUOTE: "İ", KC_COMMA: "Ö", KC_DOT: "Ç"}
   "us":
     keys:
       KC_Q: ["q", "Q", "q", "Q"]
@@ -12098,6 +12279,7 @@ linux:
       KC_DOT: [".", ">", ".", ">"]
       KC_SLASH: ["/", "?", "/", "?"]
       KC_NONUS_BACKSLASH: ["<", ">", "|", "¦"]
+    caps: {KC_Q: "Q", KC_W: "W", KC_E: "E", KC_R: "R", KC_T: "T", KC_Y: "Y", KC_U: "U", KC_I: "I", KC_O: "O", KC_P: "P", KC_A: "A", KC_S: "S", KC_D: "D", KC_F: "F", KC_G: "G", KC_H: "H", KC_J: "J", KC_K: "K", KC_L: "L", KC_Z: "Z", KC_X: "X", KC_C: "C", KC_V: "V", KC_B: "B", KC_N: "N", KC_M: "M"}
   "us(chr)":
     keys:
       KC_Q: ["Ꭺ", "Ꮖ", "Ꭺ", "Ꮖ"]
@@ -12148,6 +12330,7 @@ linux:
       KC_DOT: [".", "Ꮄ", ".", "Ꮄ"]
       KC_SLASH: ["Ꮒ", "Ꮙ", "Ꮒ", "Ꮙ"]
       KC_NONUS_BACKSLASH: ["<", ">", "|", "¦"]
+    caps: {KC_Q: "Ꮖ", KC_W: "Ꮻ", KC_E: "Ꮳ", KC_R: "Ꮟ", KC_T: "Ꮨ", KC_Y: "Ᏺ", KC_U: "Ꭽ", KC_I: "Ᏹ", KC_O: "Ꮼ", KC_P: "Ꮺ", KC_A: "Ꮜ", KC_S: "Ꮞ", KC_D: "Ꮠ", KC_F: "Ꮘ", KC_G: "Ꮵ", KC_H: "Ꮂ", KC_J: "Ꭻ", KC_K: "Ꭷ", KC_L: "Ꭾ", KC_Z: "Ꮓ", KC_X: "Ꮽ", KC_C: "Ꮯ", KC_V: "Ꮮ", KC_B: "Ᏸ", KC_N: "Ꮋ", KC_M: "Ꮇ", KC_1: "Ꮁ", KC_2: "Ꮗ", KC_3: "Ꮷ", KC_4: "Ꮀ", KC_5: "Ꮉ", KC_6: "Ꮭ", KC_7: "Ꮱ", KC_8: "Ꮊ", KC_9: "(", KC_0: ")", KC_GRAVE: "Ꮚ", KC_MINUS: "Ꮌ", KC_EQUAL: "Ꮍ", KC_LBRC: "Ꮡ", KC_RBRC: "Ꮴ", KC_BACKSLASH: "Ꮾ", KC_SEMICOLON: "Ꮰ", KC_QUOTE: "\"", KC_COMMA: "Ꮲ", KC_DOT: "Ꮄ", KC_SLASH: "Ꮙ"}
   "us(haw)":
     keys:
       KC_Q: ["q", "Q", "q", "Q"]
@@ -12198,6 +12381,7 @@ linux:
       KC_DOT: [".", ">", ".", ">"]
       KC_SLASH: ["/", "?", "/", "?"]
       KC_NONUS_BACKSLASH: ["<", ">", "|", "¦"]
+    caps: {KC_Q: "Q", KC_W: "W", KC_E: "E", KC_R: "R", KC_T: "T", KC_Y: "Y", KC_U: "U", KC_I: "I", KC_O: "O", KC_P: "P", KC_A: "A", KC_S: "S", KC_D: "D", KC_F: "F", KC_G: "G", KC_H: "H", KC_J: "J", KC_K: "K", KC_L: "L", KC_Z: "Z", KC_X: "X", KC_C: "C", KC_V: "V", KC_B: "B", KC_N: "N", KC_M: "M"}
   "uz(latin)":
     keys:
       KC_Q: ["q", "Q", "q", "Q"]
@@ -12248,6 +12432,7 @@ linux:
       KC_DOT: [".", ">", ".", ">"]
       KC_SLASH: ["/", "?", "/", "?"]
       KC_NONUS_BACKSLASH: ["<", ">", "|", "¦"]
+    caps: {KC_Q: "Q", KC_W: "W", KC_E: "E", KC_R: "R", KC_T: "T", KC_Y: "Y", KC_U: "U", KC_I: "I", KC_O: "O", KC_P: "P", KC_A: "A", KC_S: "S", KC_D: "D", KC_F: "F", KC_G: "G", KC_H: "H", KC_J: "J", KC_K: "K", KC_L: "L", KC_Z: "Z", KC_X: "X", KC_C: "C", KC_V: "V", KC_B: "B", KC_N: "N", KC_M: "M"}
   "vn":
     keys:
       KC_Q: ["q", "Q", "q", "Q"]
@@ -12298,6 +12483,7 @@ linux:
       KC_DOT: [".", ">", ".", ">"]
       KC_SLASH: ["/", "?", "/", "?"]
       KC_NONUS_BACKSLASH: ["<", ">", "|", "¦"]
+    caps: {KC_Q: "Q", KC_W: "W", KC_E: "E", KC_R: "R", KC_T: "T", KC_Y: "Y", KC_U: "U", KC_I: "I", KC_O: "O", KC_P: "P", KC_A: "A", KC_S: "S", KC_D: "D", KC_F: "F", KC_G: "G", KC_H: "H", KC_J: "J", KC_K: "K", KC_L: "L", KC_Z: "Z", KC_X: "X", KC_C: "C", KC_V: "V", KC_B: "B", KC_N: "N", KC_M: "M", KC_1: "Ă", KC_2: "Â", KC_3: "Ê", KC_4: "Ô", KC_0: "Đ", KC_LBRC: "Ư", KC_RBRC: "Ơ"}
   "za":
     keys:
       KC_Q: ["q", "Q", "@", "Ω"]
@@ -12348,3 +12534,4 @@ linux:
       KC_DOT: [".", ">", "˙", "÷"]
       KC_SLASH: ["/", "?", null, "˙"]
       KC_NONUS_BACKSLASH: ["<", ">", "|", "¦"]
+    caps: {KC_Q: "Q", KC_W: "W", KC_E: "E", KC_R: "R", KC_T: "T", KC_Y: "Y", KC_U: "U", KC_I: "I", KC_O: "O", KC_P: "P", KC_A: "A", KC_S: "S", KC_D: "D", KC_F: "F", KC_G: "G", KC_H: "H", KC_J: "J", KC_K: "K", KC_L: "L", KC_Z: "Z", KC_X: "X", KC_C: "C", KC_V: "V", KC_B: "B", KC_N: "N", KC_M: "M"}

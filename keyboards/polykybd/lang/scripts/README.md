@@ -63,6 +63,9 @@ Developers run these by hand, mostly while adding languages (the
   Runs in CI. Known differences are in `legend_os_accept.yaml`. Steps: `docs/lang/os-legends.md`.
 - `snapshot_os_layouts.py`: writes `os_typed.yaml` from CLDR release-42 and xkb, and checks
   `os_layouts.yaml` against Microsoft's list of default layouts and the host app.
+- `type_linux_layouts.py`: types every key of the 143 xkb layouts in `os_typed.yaml` on a real
+  X server (Xvfb, xterm), without and with Caps Lock, and compares. Run it after
+  `snapshot_os_layouts.py`; it takes about 1 minute and needs python-xlib.
 - `dead_key_cells.py`: lists, or with `--apply` rewrites, the `key_lut` cells of dead
   keys that show only their accent: the base and Caps cells of a key whose base level is
   a dead key in the xkb layout the host picks (`--host`, through `gen_altgr_levels.py`).

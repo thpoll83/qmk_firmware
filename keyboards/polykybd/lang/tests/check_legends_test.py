@@ -33,7 +33,8 @@ class LegendCheckTest(unittest.TestCase):
         cells[row] = (list(cells.get(row) or []) + [None] * 4)[:4]
         cells[row][column] = cell
         mine = check.drawn(tag, os_name, cells, tabs["en-US"], check.load("os_legends.yaml"), self.names)
-        return check.differences(tag, mine, self.typed[os_name][layout]["keys"])
+        data = self.typed[os_name][layout]
+        return check.differences(tag, mine, data["keys"], data.get("caps") or {})
 
     def test_the_tables_match_their_layouts(self):
         self.assertEqual(self.errors + self._lines(self.found), [])
@@ -48,7 +49,10 @@ class LegendCheckTest(unittest.TestCase):
                 ("de-DE", "windows", "00000407", "KC_Z", 0, "z", "base"),
                 ("de-DE", "linux", "de", "KC_2", 1, "@", "shift"),
                 ("pl-PL", "windows", "00000415", "KC_A", 3, "UMLAUT_A_SMALL", "altgr"),
-                ("ar-MA", "windows", "00020401", "KC_1", 0, "1", "base")):
+                ("ar-MA", "windows", "00020401", "KC_1", 0, "1", "base"),
+                ("he-IL", "windows", "0002040d", "KC_1", 2, None, "caps"),
+                ("en-US", "linux", "us", "KC_COMMA", 2, None, "caps"),
+                ("de-DE", "windows", "00000407", "KC_1", 2, 1, "caps")):
             before = self._diff(tag, os_name, layout, "KC_ESCAPE", 0, None).get(row, {})
             after = self._diff(tag, os_name, layout, row, column, cell).get(row, {})
             self.assertNotIn(level, before, (tag, row))
@@ -66,8 +70,13 @@ class LegendCheckTest(unittest.TestCase):
         self.assertTrue(self._lines({**self.found, cell: [pair[0], "?"]}))
         self.assertTrue(self._lines({c: p for c, p in self.found.items() if c != cell}))
 
+    def test_caps_lock_accepts_both_characters_when_the_programs_differ(self):
+        mine = {"KC_I": {"base": "i", "shift": "İ", "altgr": None, "caps": "İ"}}
+        self.assertEqual(check.differences("az-AZ", mine, {"KC_I": ["i", "İ"]}, {"KC_I": ["I", "İ"]}), {})
+        self.assertIn("caps", check.differences("az-AZ", mine, {"KC_I": ["i", "İ"]}, {"KC_I": "I"})["KC_I"])
+
     def test_right_to_left_brackets_are_mirrored(self):
-        names = {"base": None, "altgr": None}
+        names = {"base": None, "altgr": None, "caps": None}
         self.assertEqual(check.differences("ar-SA", {"KC_9": {**names, "shift": "("}}, {"KC_9": [None, ")"]}), {})
         self.assertTrue(check.differences("en-US", {"KC_9": {**names, "shift": "("}}, {"KC_9": [None, ")"]}))
 
@@ -79,7 +88,7 @@ class LegendCheckTest(unittest.TestCase):
         out = subprocess.run([sys.executable, os.path.join(LANG, "scripts", "check_legends_os.py"),
                               "--review"], capture_output=True, text=True, check=True).stdout
         heads = [line for line in out.split("\n") if line and not line.startswith(" ")]
-        self.assertEqual({h.split(":")[0] for h in heads}, set(self.doc) - {"unreviewed"})
+        self.assertEqual({h.split(":")[0] for h in heads}, set(self.doc) - set(check.OPEN))
         states = ["NOT CONFIRMED" in h for h in heads]
         self.assertEqual(states, sorted(states, reverse=True))
 

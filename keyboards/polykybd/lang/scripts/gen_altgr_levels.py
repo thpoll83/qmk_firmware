@@ -117,6 +117,19 @@ class Xkb:
         name = buf.value.decode()
         return DEAD.get(name[5:]) if name.startswith("dead_") else None
 
+    def caps(self, lay, variant):
+        """{iso: text} of the keys while Caps Lock is on, or None without the layout."""
+        X = self.X
+        names = self.Names(b"evdev", b"pc105", lay.encode(), (variant or "").encode(), b"")
+        km = X.xkb_keymap_new_from_names(self.ctx, ctypes.byref(names), 0)
+        if not km:
+            return None
+        st = X.xkb_state_new(km)
+        X.xkb_state_update_mask(st, 0, 0, 1 << X.xkb_keymap_mod_get_index(km, b"Lock"), 0, 0, 0)
+        out = {iso: self.text(X.xkb_state_key_get_one_sym(st, code)) for iso, code in EVDEV.items()}
+        X.xkb_state_unref(st)
+        return out
+
     def layout(self, lay, variant):
         X = self.X
         names = self.Names(b"evdev", b"pc105", lay.encode(), (variant or "").encode(), b"")

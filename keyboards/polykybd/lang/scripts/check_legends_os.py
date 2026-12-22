@@ -14,9 +14,11 @@ Inputs, all in the repository, so the result depends on nothing else:
   lang/os_typed.yaml                       what those layouts type (snapshot_os_layouts.py)
   lang/legend_os_accept.yaml               the known differences, each under a reason
 
-Compared on Windows and Linux: the base and Shift legends, and the AltGr hint when the key
-has one (against AltGr or Shift+AltGr; a character without a hint is no difference). An
-empty base cell takes base and Shift from en-US, as translate_keycode() does. Every
+Compared on Windows and Linux: the base and Shift legends, the legend while Caps Lock is on
+(the Caps cell, or the Shift cell when that is empty), and the AltGr hint when the key has
+one (against AltGr or Shift+AltGr; a character without a hint is no difference). A Caps
+Lock difference that only repeats a base or Shift difference is not listed. An empty base
+cell takes base, Shift and Caps from en-US, as translate_keycode() does. Every
 language is compared unless os_layouts.yaml says `none` or `not_compared` with a reason.
 macOS is named in os_layouts.yaml and not compared: there is no snapshot of its layouts.
 
@@ -26,8 +28,8 @@ one, ~/˜ ^/ˆ °/˚ are equal (docs/lang/dead-keys.md), and right-to-left langu
 brackets mirrored (skill add-polykybd-language).
 
 Exit 1 on a difference that is not listed, on a listed one that is gone or has changed,
-and on a language without an entry. `unreviewed` never
-grows: --accept refuses it.
+and on a language without an entry. `unreviewed`
+and `caps-unreviewed` never grow: --accept refuses them.
 """
 import argparse
 import os
@@ -44,8 +46,9 @@ sys.path[:0] = [LANG]
 from shift_preview import _fold_dead_keys, resolve_cell  # noqa: E402
 
 Loader = getattr(yaml, "CSafeLoader", yaml.SafeLoader)
-LEVELS = ("base", "shift", "altgr")
-CELL = {"base": 0, "shift": 1, "altgr": 3}      # level -> column of a key_lut row
+LEVELS = ("base", "shift", "altgr", "caps")
+OPEN = ("unreviewed", "caps-unreviewed")         # not decided yet, and no exceptions
+CELL = {"base": 0, "shift": 1, "caps": 2, "altgr": 3}      # level -> column of a key_lut row
 SYSTEMS = ("windows", "linux")
 ACCEPT = os.path.join(LANG, "legend_os_accept.yaml")
 SAME = str.maketrans({"˜": "~", "ˆ": "^", "˚": "°", "ˉ": "¯", "μ": "µ"})
@@ -123,11 +126,13 @@ def drawn(tag, os_name, cells, en, overrides, names):
                 own[i] = ov[row][lv] or None
         quad = own if own[0] not in (None, "") else list(en.get(row) or []) + [None] * 4
         out[row] = {"base": text(quad[0], names), "shift": text(quad[1], names),
-                    "altgr": text(own[3], names)}
+                    "altgr": text(own[3], names),
+                    "caps": text(next((c for c in (quad[2], quad[1], quad[0]) if c not in (None, "")), None),
+                                 names)}
     return out
 
 
-def differences(tag, mine, keys):
+def differences(tag, mine, keys, caps=None):
     """{row: {level: [what the OS types, what the keyboard draws]}}"""
     rtl = tag[:2] in RTL or tag in RTL_TAGS
     out = {}
@@ -141,6 +146,12 @@ def differences(tag, mine, keys):
         types = {norm(quad[2]), norm(quad[3])}
         if have["altgr"] and not {norm(p) for p in have["altgr"].split()} <= types:
             out.setdefault(row, {})["altgr"] = [norm(quad[2]), have["altgr"]]
+        if caps is not None and quad[0]:
+            on = (caps or {}).get(row, keys[row][0])
+            on = [norm(c.translate(MIRROR) if c and rtl else c) for c in (on if isinstance(on, list) else [on])]
+            pair = [on[0], have["caps"]]
+            if on[0] is not None and have["caps"] not in on and pair not in (out.get(row) or {}).values():
+                out.setdefault(row, {})["caps"] = pair
     return out
 
 
@@ -166,8 +177,8 @@ def write_accept(doc):
     head = ("# Known differences between the keycap legends and the reference OS layout\n"
             "# (os_layouts.yaml): reason -> lang -> os -> key_lut row -> level -> [what the OS\n"
             "# types, what the keyboard draws]; null is no legend.\n"
-            "# Every reason but `unreviewed` is a decision: such a cell is right as it is.\n"
-            "# `unreviewed` is NOT a list of errors. A pattern over many keys of a language is\n"
+            "# Every reason but `unreviewed` and `caps-unreviewed` is a decision: such a cell is right as it is.\n"
+            "# These two are NOT a list of errors. A pattern over many keys of a language is\n"
             "# probably a decision: ask the maintainer before you change it.\n"
             "# `confirmed` is the date the maintainer agreed, `reviewed` the last time it was\n"
             "# looked at again (--review lists them). lang/scripts/check_legends_os.py checks this file.\n")
@@ -209,7 +220,7 @@ def compare(only=None):
                 continue
             compared.add((tag, os_name))
             mine = drawn(tag, os_name, cells, tabs["en-US"], overrides, names)
-            for row, lvs in differences(tag, mine, data["keys"]).items():
+            for row, lvs in differences(tag, mine, data["keys"], data.get("caps") or {}).items():
                 for lv, pair in lvs.items():
                     found[(tag, os_name, row, lv)] = pair
     return found, compared, skipped, errors
@@ -236,7 +247,7 @@ def review(doc):
     def last(reason):
         return str(reason.get("reviewed") or reason.get("confirmed") or "")
     for rid, reason in sorted(doc.items(), key=lambda x: last(x[1])):
-        if rid == "unreviewed":
+        if rid in OPEN:
             continue
         cells = flat(reason.get("cells") or {})
         state = (f"confirmed {reason['confirmed']}" if reason.get("confirmed")
@@ -296,7 +307,7 @@ def main():
     if a.review:
         return review(doc)
     if a.accept:
-        if a.accept == "unreviewed":
+        if a.accept in OPEN:
             sys.exit("unreviewed never grows: correct the cell, or accept it under a reason with --why")
         if a.accept not in doc and not a.why:
             sys.exit(f"{a.accept} is a new reason: give its text with --why")

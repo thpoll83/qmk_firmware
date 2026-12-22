@@ -185,6 +185,11 @@ Before you change a legend because an OS types something else:
   native digits as AltGr hints, and such a pattern is probably a decision. Ask the
   maintainer before you change it, then record the answer as a reason. The script refuses
   to add to the group.
+- Caps Lock on Linux is confirmed by typing (`scripts/type_linux_layouts.py`). On Windows it
+  is read from Microsoft's layout DLLs through kbdlayout.info, because CLDR 42 has the Shift
+  character where Caps Lock acts on AltGr only.
+- `caps-unreviewed` is the same for the legends with Caps Lock on, which the check has
+  compared since 2026-12-22.
 - The other groups are exceptions. `confirmed` is the date the maintainer agreed; without it
   the reason is an assumption. `check_legends_os.py --review` lists them, unconfirmed ones
   first, then the longest unreviewed. When an exception still makes sense, write the date

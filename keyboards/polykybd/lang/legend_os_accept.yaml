@@ -1,8 +1,8 @@
 # Known differences between the keycap legends and the reference OS layout
 # (os_layouts.yaml): reason -> lang -> os -> key_lut row -> level -> [what the OS
 # types, what the keyboard draws]; null is no legend.
-# Every reason but `unreviewed` is a decision: such a cell is right as it is.
-# `unreviewed` is NOT a list of errors. A pattern over many keys of a language is
+# Every reason but `unreviewed` and `caps-unreviewed` is a decision: such a cell is right as it is.
+# These two are NOT a list of errors. A pattern over many keys of a language is
 # probably a decision: ask the maintainer before you change it.
 # `confirmed` is the date the maintainer agreed, `reviewed` the last time it was
 # looked at again (--review lists them). lang/scripts/check_legends_os.py checks this file.
@@ -5282,3 +5282,2419 @@ unreviewed:
         KC_NONUS_BACKSLASH:
           base: [\, <]
           shift: ['|', '>']
+caps-unreviewed:
+  why: Caps Lock was added to the check on 2026-12-22; not decided yet. Not a list of errors. Only shrinks.
+  cells:
+    ar-AE:
+      linux:
+        KC_B:
+          caps: [لا, لآ]
+        KC_G:
+          caps: [ل, لأ]
+        KC_S:
+          caps: [س, ٍ]
+        KC_T:
+          caps: [ف, لإ]
+      windows:
+        KC_B:
+          caps: [لا, لآ]
+        KC_G:
+          caps: [ل, لأ]
+        KC_S:
+          caps: [س, ٍ]
+        KC_T:
+          caps: [ف, لإ]
+    ar-BH:
+      linux:
+        KC_B:
+          caps: [لا, لآ]
+        KC_G:
+          caps: [ل, لأ]
+        KC_S:
+          caps: [س, ٍ]
+        KC_T:
+          caps: [ف, لإ]
+      windows:
+        KC_B:
+          caps: [لا, لآ]
+        KC_G:
+          caps: [ل, لأ]
+        KC_S:
+          caps: [س, ٍ]
+        KC_T:
+          caps: [ف, لإ]
+    ar-DZ:
+      linux:
+        KC_0:
+          caps: [À, à]
+        KC_2:
+          caps: [É, é]
+        KC_7:
+          caps: [È, è]
+        KC_9:
+          caps: [Ç, ç]
+        KC_B:
+          caps: [لا, لآ]
+        KC_G:
+          caps: [ل, لأ]
+        KC_S:
+          caps: [س, ٍ]
+        KC_T:
+          caps: [ف, لإ]
+      windows:
+        KC_B:
+          caps: [لا, لآ]
+        KC_G:
+          caps: [ل, لأ]
+        KC_T:
+          caps: [ف, لإ]
+    ar-EG:
+      linux:
+        KC_B:
+          caps: [لا, لآ]
+        KC_G:
+          caps: [ل, لأ]
+        KC_S:
+          caps: [س, ٍ]
+        KC_T:
+          caps: [ف, لإ]
+      windows:
+        KC_B:
+          caps: [لا, لآ]
+        KC_G:
+          caps: [ل, لأ]
+        KC_S:
+          caps: [س, ٍ]
+        KC_T:
+          caps: [ف, لإ]
+    ar-IQ:
+      linux:
+        KC_B:
+          caps: [لا, لآ]
+        KC_G:
+          caps: [ل, لأ]
+        KC_S:
+          caps: [س, ٍ]
+        KC_T:
+          caps: [ف, لإ]
+      windows:
+        KC_B:
+          caps: [لا, لآ]
+        KC_G:
+          caps: [ل, لأ]
+        KC_S:
+          caps: [س, ٍ]
+        KC_T:
+          caps: [ف, لإ]
+    ar-JO:
+      linux:
+        KC_B:
+          caps: [لا, لآ]
+        KC_G:
+          caps: [ل, لأ]
+        KC_S:
+          caps: [س, ٍ]
+        KC_T:
+          caps: [ف, لإ]
+      windows:
+        KC_B:
+          caps: [لا, لآ]
+        KC_G:
+          caps: [ل, لأ]
+        KC_S:
+          caps: [س, ٍ]
+        KC_T:
+          caps: [ف, لإ]
+    ar-KW:
+      linux:
+        KC_B:
+          caps: [لا, لآ]
+        KC_G:
+          caps: [ل, لأ]
+        KC_S:
+          caps: [س, ٍ]
+        KC_T:
+          caps: [ف, لإ]
+      windows:
+        KC_B:
+          caps: [لا, لآ]
+        KC_G:
+          caps: [ل, لأ]
+        KC_S:
+          caps: [س, ٍ]
+        KC_T:
+          caps: [ف, لإ]
+    ar-LB:
+      linux:
+        KC_B:
+          caps: [لا, لآ]
+        KC_G:
+          caps: [ل, لأ]
+        KC_S:
+          caps: [س, ٍ]
+        KC_T:
+          caps: [ف, لإ]
+      windows:
+        KC_B:
+          caps: [لا, لآ]
+        KC_G:
+          caps: [ل, لأ]
+        KC_S:
+          caps: [س, ٍ]
+        KC_T:
+          caps: [ف, لإ]
+    ar-LY:
+      linux:
+        KC_B:
+          caps: [لا, لآ]
+        KC_G:
+          caps: [ل, لأ]
+        KC_S:
+          caps: [س, ٍ]
+        KC_T:
+          caps: [ف, لإ]
+      windows:
+        KC_B:
+          caps: [لا, لآ]
+        KC_G:
+          caps: [ل, لأ]
+        KC_S:
+          caps: [س, ٍ]
+        KC_T:
+          caps: [ف, لإ]
+    ar-MA:
+      linux:
+        KC_0:
+          caps: [À, à]
+        KC_2:
+          caps: [É, é]
+        KC_7:
+          caps: [È, è]
+        KC_9:
+          caps: [Ç, ç]
+        KC_B:
+          caps: [لا, لآ]
+        KC_G:
+          caps: [ل, لأ]
+        KC_S:
+          caps: [س, ٍ]
+        KC_T:
+          caps: [ف, لإ]
+      windows:
+        KC_B:
+          caps: [لا, لآ]
+        KC_G:
+          caps: [ل, لأ]
+        KC_T:
+          caps: [ف, لإ]
+    ar-OM:
+      linux:
+        KC_B:
+          caps: [لا, لآ]
+        KC_G:
+          caps: [ل, لأ]
+        KC_S:
+          caps: [س, ٍ]
+        KC_T:
+          caps: [ف, لإ]
+      windows:
+        KC_B:
+          caps: [لا, لآ]
+        KC_G:
+          caps: [ل, لأ]
+        KC_S:
+          caps: [س, ٍ]
+        KC_T:
+          caps: [ف, لإ]
+    ar-PS:
+      linux:
+        KC_B:
+          caps: [لا, لآ]
+        KC_G:
+          caps: [ل, لأ]
+        KC_S:
+          caps: [س, ٍ]
+        KC_T:
+          caps: [ف, لإ]
+      windows:
+        KC_B:
+          caps: [لا, لآ]
+        KC_G:
+          caps: [ل, لأ]
+        KC_S:
+          caps: [س, ٍ]
+        KC_T:
+          caps: [ف, لإ]
+    ar-QA:
+      linux:
+        KC_B:
+          caps: [لا, لآ]
+        KC_G:
+          caps: [ل, لأ]
+        KC_S:
+          caps: [س, ٍ]
+        KC_T:
+          caps: [ف, لإ]
+      windows:
+        KC_B:
+          caps: [لا, لآ]
+        KC_G:
+          caps: [ل, لأ]
+        KC_S:
+          caps: [س, ٍ]
+        KC_T:
+          caps: [ف, لإ]
+    ar-SA:
+      linux:
+        KC_B:
+          caps: [لا, لآ]
+        KC_G:
+          caps: [ل, لأ]
+        KC_S:
+          caps: [س, ٍ]
+        KC_T:
+          caps: [ف, لإ]
+      windows:
+        KC_B:
+          caps: [لا, لآ]
+        KC_G:
+          caps: [ل, لأ]
+        KC_S:
+          caps: [س, ٍ]
+        KC_T:
+          caps: [ف, لإ]
+    ar-SD:
+      linux:
+        KC_B:
+          caps: [لا, لآ]
+        KC_G:
+          caps: [ل, لأ]
+        KC_S:
+          caps: [س, ٍ]
+        KC_T:
+          caps: [ف, لإ]
+      windows:
+        KC_B:
+          caps: [لا, لآ]
+        KC_G:
+          caps: [ل, لأ]
+        KC_S:
+          caps: [س, ٍ]
+        KC_T:
+          caps: [ف, لإ]
+    ar-SY:
+      linux:
+        KC_B:
+          caps: [لا, لآ]
+        KC_G:
+          caps: [ل, لأ]
+        KC_S:
+          caps: [س, ٍ]
+        KC_T:
+          caps: [ف, لإ]
+      windows:
+        KC_B:
+          caps: [لا, لآ]
+        KC_G:
+          caps: [ل, لأ]
+        KC_S:
+          caps: [س, ٍ]
+        KC_T:
+          caps: [ف, لإ]
+    ar-TN:
+      linux:
+        KC_0:
+          caps: [À, à]
+        KC_2:
+          caps: [É, é]
+        KC_7:
+          caps: [È, è]
+        KC_9:
+          caps: [Ç, ç]
+        KC_B:
+          caps: [لا, لآ]
+        KC_G:
+          caps: [ل, لأ]
+        KC_S:
+          caps: [س, ٍ]
+        KC_T:
+          caps: [ف, لإ]
+      windows:
+        KC_B:
+          caps: [لا, لآ]
+        KC_G:
+          caps: [ل, لأ]
+        KC_T:
+          caps: [ف, لإ]
+    ar-YE:
+      linux:
+        KC_B:
+          caps: [لا, لآ]
+        KC_G:
+          caps: [ل, لأ]
+        KC_S:
+          caps: [س, ٍ]
+        KC_T:
+          caps: [ف, لإ]
+      windows:
+        KC_B:
+          caps: [لا, لآ]
+        KC_G:
+          caps: [ل, لأ]
+        KC_S:
+          caps: [س, ٍ]
+        KC_T:
+          caps: [ف, لإ]
+    ay-BO:
+      linux:
+        KC_SEMICOLON:
+          caps: [Ñ, ñ]
+      windows:
+        KC_SEMICOLON:
+          caps: [Ñ, ñ]
+    be-BY:
+      linux:
+        KC_BACKSLASH:
+          caps: [\, /]
+      windows:
+        KC_BACKSLASH:
+          caps: [\, /]
+        KC_NONUS_BACKSLASH:
+          caps: [\, /]
+    bg-BG:
+      linux:
+        KC_A:
+          caps: [Ь, ѝ]
+        KC_Q:
+          caps: [',', ы]
+        KC_RBRC:
+          caps: [;, §]
+      windows:
+        KC_A:
+          caps: [Ь, ѝ]
+        KC_Q:
+          caps: [',', ы]
+        KC_RBRC:
+          caps: [;, §]
+    bm-ML:
+      linux:
+        KC_0:
+          caps: [À, '0']
+        KC_1:
+          caps: ['&', '1']
+        KC_2:
+          caps: [É, '2']
+        KC_3:
+          caps: ['"', '3']
+        KC_4:
+          caps: ['''', '4']
+        KC_5:
+          caps: [(, '5']
+        KC_6:
+          caps: ['-', '6']
+        KC_7:
+          caps: [È, '7']
+        KC_8:
+          caps: [_, '8']
+        KC_9:
+          caps: [Ç, '9']
+        KC_BACKSLASH:
+          caps: ['*', µ]
+        KC_COMMA:
+          caps: [;, .]
+        KC_DOT:
+          caps: [':', /]
+        KC_EQUAL:
+          caps: ['=', +]
+        KC_LBRC:
+          caps: [^, ̈]
+        KC_M:
+          caps: [',', '?']
+        KC_MINUS:
+          caps: [), °]
+        KC_NONUS_BACKSLASH:
+          caps: [<, '>']
+        KC_QUOTE:
+          caps: [Ù, '%']
+        KC_RBRC:
+          caps: [$, £]
+        KC_SLASH:
+          caps: ['!', §]
+    bn-BD:
+      linux:
+        KC_B:
+          caps: [ন, B]
+        KC_Z:
+          caps: [ঁ, Z]
+      windows:
+        KC_B:
+          caps: [ব, B]
+    bn-IN:
+      windows:
+        KC_B:
+          caps: [ব, B]
+    bp-BG:
+      linux:
+        KC_X:
+          caps: [Ь, ѝ]
+      windows:
+        KC_X:
+          caps: [Ь, ѝ]
+    br-FR:
+      linux:
+        KC_0:
+          caps: [À, '0']
+        KC_1:
+          caps: ['&', '1']
+        KC_2:
+          caps: [É, '2']
+        KC_3:
+          caps: ['"', '3']
+        KC_4:
+          caps: ['''', '4']
+        KC_5:
+          caps: [(, '5']
+        KC_6:
+          caps: ['-', '6']
+        KC_7:
+          caps: [È, '7']
+        KC_8:
+          caps: [_, '8']
+        KC_9:
+          caps: [Ç, '9']
+        KC_BACKSLASH:
+          caps: ['*', µ]
+        KC_COMMA:
+          caps: [;, .]
+        KC_DOT:
+          caps: [':', /]
+        KC_EQUAL:
+          caps: ['=', +]
+        KC_LBRC:
+          caps: [^, ̈]
+        KC_M:
+          caps: [',', '?']
+        KC_MINUS:
+          caps: [), °]
+        KC_NONUS_BACKSLASH:
+          caps: [<, '>']
+        KC_QUOTE:
+          caps: [Ù, '%']
+        KC_RBRC:
+          caps: [$, £]
+        KC_SLASH:
+          caps: ['!', §]
+      windows:
+        KC_NONUS_BACKSLASH:
+          caps: [<, '>']
+    bs-BA:
+      linux:
+        KC_BACKSLASH:
+          caps: [Ž, \]
+    cg-ME:
+      linux:
+        KC_BACKSLASH:
+          caps: [Ž, \]
+    ck-US:
+      linux:
+        KC_0:
+          caps: [), Ꮔ]
+        KC_1:
+          caps: [Ꮁ, '1']
+        KC_2:
+          caps: [Ꮗ, '2']
+        KC_3:
+          caps: [Ꮷ, '3']
+        KC_4:
+          caps: [Ꮀ, Ꮩ]
+        KC_5:
+          caps: [Ꮉ, Ꮶ]
+        KC_6:
+          caps: [Ꮭ, Ꮬ]
+        KC_7:
+          caps: [Ꮱ, Ꮛ]
+        KC_8:
+          caps: [Ꮊ, Ꮦ]
+        KC_9:
+          caps: [(, Ꮢ]
+        KC_A:
+          caps: [Ꮜ, Ꭰ]
+        KC_B:
+          caps: [Ᏸ, Ꭸ]
+        KC_BACKSLASH:
+          caps: [Ꮾ, Ꮹ]
+        KC_C:
+          caps: [Ꮯ, Ꮣ]
+        KC_COMMA:
+          caps: [Ꮲ, ',']
+        KC_D:
+          caps: [Ꮠ, Ꮧ]
+        KC_DOT:
+          caps: [Ꮄ, .]
+        KC_E:
+          caps: [Ꮳ, Ꭱ]
+        KC_EQUAL:
+          caps: [Ꮍ, Ᏻ]
+        KC_F:
+          caps: [Ꮘ, Ꭹ]
+        KC_G:
+          caps: [Ꮵ, Ꭶ]
+        KC_GRAVE:
+          caps: [Ꮚ, '`']
+        KC_H:
+          caps: [Ꮂ, Ꭿ]
+        KC_I:
+          caps: [Ᏹ, Ꭲ]
+        KC_J:
+          caps: [Ꭻ, Ꮪ]
+        KC_K:
+          caps: [Ꭷ, Ꮈ]
+        KC_L:
+          caps: [Ꭾ, Ꮅ]
+        KC_LBRC:
+          caps: [Ꮡ, Ꮥ]
+        KC_M:
+          caps: [Ꮇ, Ꮕ]
+        KC_MINUS:
+          caps: [Ꮌ, Ꮏ]
+        KC_N:
+          caps: [Ꮋ, Ꮎ]
+        KC_O:
+          caps: [Ꮼ, Ꭳ]
+        KC_P:
+          caps: [Ꮺ, Ꮑ]
+        KC_Q:
+          caps: [Ꮖ, Ꭺ]
+        KC_QUOTE:
+          caps: ['"', '''']
+        KC_R:
+          caps: [Ꮟ, Ꮫ]
+        KC_RBRC:
+          caps: [Ꮴ, Ꮆ]
+        KC_S:
+          caps: [Ꮞ, Ꮝ]
+        KC_SEMICOLON:
+          caps: [Ꮰ, Ꮸ]
+        KC_SLASH:
+          caps: [Ꮙ, Ꮒ]
+        KC_T:
+          caps: [Ꮨ, Ꮤ]
+        KC_U:
+          caps: [Ꭽ, Ꭴ]
+        KC_V:
+          caps: [Ꮮ, Ꭵ]
+        KC_W:
+          caps: [Ꮻ, Ꮃ]
+        KC_X:
+          caps: [Ꮽ, Ᏼ]
+        KC_Y:
+          caps: [Ᏺ, Ꮿ]
+        KC_Z:
+          caps: [Ꮓ, Ꭼ]
+    co-FR:
+      linux:
+        KC_0:
+          caps: [À, '0']
+        KC_1:
+          caps: ['&', '1']
+        KC_2:
+          caps: [É, '2']
+        KC_3:
+          caps: ['"', '3']
+        KC_4:
+          caps: ['''', '4']
+        KC_5:
+          caps: [(, '5']
+        KC_6:
+          caps: ['-', '6']
+        KC_7:
+          caps: [È, '7']
+        KC_8:
+          caps: [_, '8']
+        KC_9:
+          caps: [Ç, '9']
+        KC_BACKSLASH:
+          caps: ['*', µ]
+        KC_COMMA:
+          caps: [;, .]
+        KC_DOT:
+          caps: [':', /]
+        KC_EQUAL:
+          caps: ['=', +]
+        KC_LBRC:
+          caps: [^, ̈]
+        KC_M:
+          caps: [',', '?']
+        KC_MINUS:
+          caps: [), °]
+        KC_NONUS_BACKSLASH:
+          caps: [<, '>']
+        KC_QUOTE:
+          caps: [Ù, '%']
+        KC_RBRC:
+          caps: [$, £]
+        KC_SLASH:
+          caps: ['!', §]
+      windows:
+        KC_NONUS_BACKSLASH:
+          caps: [<, '>']
+    cr-CA:
+      linux:
+        KC_SLASH:
+          caps: [É, /]
+    cs-CZ:
+      linux:
+        KC_LBRC:
+          caps: [Ú, ú]
+        KC_SEMICOLON:
+          caps: [Ů, ů]
+      windows:
+        KC_LBRC:
+          caps: [Ú, ú]
+        KC_SEMICOLON:
+          caps: [Ů, ů]
+    ct-UA:
+      linux:
+        KC_BACKSLASH:
+          caps: [',', ;]
+    cv-RU:
+      linux:
+        KC_BACKSLASH:
+          caps: [\, /]
+    da-DK:
+      linux:
+        KC_LBRC:
+          caps: [Å, å]
+      windows:
+        KC_LBRC:
+          caps: [Å, å]
+    de-AT:
+      linux:
+        KC_0:
+          caps: ['0', '=']
+        KC_1:
+          caps: ['1', '!']
+        KC_2:
+          caps: ['2', '"']
+        KC_3:
+          caps: ['3', §]
+        KC_4:
+          caps: ['4', $]
+        KC_5:
+          caps: ['5', '%']
+        KC_6:
+          caps: ['6', '&']
+        KC_7:
+          caps: ['7', /]
+        KC_8:
+          caps: ['8', (]
+        KC_9:
+          caps: ['9', )]
+        KC_BACKSLASH:
+          caps: ['#', '''']
+        KC_COMMA:
+          caps: [',', ;]
+        KC_DOT:
+          caps: [., ':']
+        KC_MINUS:
+          caps: [ẞ, ß]
+        KC_NONUS_BACKSLASH:
+          caps: [<, '>']
+        KC_RBRC:
+          caps: [+, '*']
+      windows:
+        KC_MINUS:
+          caps: ['?', ß]
+        KC_NONUS_BACKSLASH:
+          caps: [<, '>']
+    de-CH:
+      linux:
+        KC_LBRC:
+          caps: [Ü, ü]
+        KC_QUOTE:
+          caps: [Ä, ä]
+        KC_SEMICOLON:
+          caps: [Ö, ö]
+      windows:
+        KC_LBRC:
+          caps: [Ü, ü]
+        KC_QUOTE:
+          caps: [Ä, ä]
+        KC_SEMICOLON:
+          caps: [Ö, ö]
+    de-DE:
+      linux:
+        KC_0:
+          caps: ['0', '=']
+        KC_1:
+          caps: ['1', '!']
+        KC_2:
+          caps: ['2', '"']
+        KC_3:
+          caps: ['3', §]
+        KC_4:
+          caps: ['4', $]
+        KC_5:
+          caps: ['5', '%']
+        KC_6:
+          caps: ['6', '&']
+        KC_7:
+          caps: ['7', /]
+        KC_8:
+          caps: ['8', (]
+        KC_9:
+          caps: ['9', )]
+        KC_BACKSLASH:
+          caps: ['#', '''']
+        KC_COMMA:
+          caps: [',', ;]
+        KC_DOT:
+          caps: [., ':']
+        KC_MINUS:
+          caps: [ẞ, ß]
+        KC_NONUS_BACKSLASH:
+          caps: [<, '>']
+        KC_RBRC:
+          caps: [+, '*']
+      windows:
+        KC_MINUS:
+          caps: ['?', ß]
+        KC_NONUS_BACKSLASH:
+          caps: [<, '>']
+    ds-DE:
+      linux:
+        KC_0:
+          caps: ['0', '=']
+        KC_1:
+          caps: ['1', '!']
+        KC_2:
+          caps: ['2', '"']
+        KC_3:
+          caps: ['3', §]
+        KC_4:
+          caps: ['4', $]
+        KC_5:
+          caps: ['5', '%']
+        KC_6:
+          caps: ['6', '&']
+        KC_7:
+          caps: ['7', /]
+        KC_8:
+          caps: ['8', (]
+        KC_9:
+          caps: ['9', )]
+        KC_BACKSLASH:
+          caps: ['#', '''']
+        KC_COMMA:
+          caps: [',', ;]
+        KC_DOT:
+          caps: [., ':']
+        KC_MINUS:
+          caps: [ẞ, ß]
+        KC_NONUS_BACKSLASH:
+          caps: [<, '>']
+        KC_RBRC:
+          caps: [+, '*']
+      windows:
+        KC_MINUS:
+          caps: ['?', ß]
+        KC_NONUS_BACKSLASH:
+          caps: [<, '>']
+    el-GR:
+      linux:
+        KC_Z:
+          caps: [Ζ, ζ]
+      windows:
+        KC_Z:
+          caps: [Ζ, ζ]
+    en-CA:
+      linux:
+        KC_SLASH:
+          caps: [É, /]
+    es-AR:
+      linux:
+        KC_SEMICOLON:
+          caps: [Ñ, ñ]
+      windows:
+        KC_SEMICOLON:
+          caps: [Ñ, ñ]
+    es-BO:
+      linux:
+        KC_SEMICOLON:
+          caps: [Ñ, ñ]
+      windows:
+        KC_SEMICOLON:
+          caps: [Ñ, ñ]
+    es-CL:
+      linux:
+        KC_SEMICOLON:
+          caps: [Ñ, ñ]
+      windows:
+        KC_SEMICOLON:
+          caps: [Ñ, ñ]
+    es-CO:
+      linux:
+        KC_SEMICOLON:
+          caps: [Ñ, ñ]
+      windows:
+        KC_SEMICOLON:
+          caps: [Ñ, ñ]
+    es-CR:
+      linux:
+        KC_SEMICOLON:
+          caps: [Ñ, ñ]
+      windows:
+        KC_SEMICOLON:
+          caps: [Ñ, ñ]
+    es-DO:
+      linux:
+        KC_SEMICOLON:
+          caps: [Ñ, ñ]
+      windows:
+        KC_SEMICOLON:
+          caps: [Ñ, ñ]
+    es-EC:
+      linux:
+        KC_SEMICOLON:
+          caps: [Ñ, ñ]
+      windows:
+        KC_SEMICOLON:
+          caps: [Ñ, ñ]
+    es-GT:
+      linux:
+        KC_SEMICOLON:
+          caps: [Ñ, ñ]
+      windows:
+        KC_SEMICOLON:
+          caps: [Ñ, ñ]
+    es-HN:
+      linux:
+        KC_SEMICOLON:
+          caps: [Ñ, ñ]
+      windows:
+        KC_SEMICOLON:
+          caps: [Ñ, ñ]
+    es-MX:
+      linux:
+        KC_SEMICOLON:
+          caps: [Ñ, ñ]
+      windows:
+        KC_SEMICOLON:
+          caps: [Ñ, ñ]
+    es-NI:
+      linux:
+        KC_SEMICOLON:
+          caps: [Ñ, ñ]
+      windows:
+        KC_SEMICOLON:
+          caps: [Ñ, ñ]
+    es-PA:
+      linux:
+        KC_SEMICOLON:
+          caps: [Ñ, ñ]
+      windows:
+        KC_SEMICOLON:
+          caps: [Ñ, ñ]
+    es-PE:
+      linux:
+        KC_SEMICOLON:
+          caps: [Ñ, ñ]
+      windows:
+        KC_SEMICOLON:
+          caps: [Ñ, ñ]
+    es-PY:
+      linux:
+        KC_SEMICOLON:
+          caps: [Ñ, ñ]
+      windows:
+        KC_SEMICOLON:
+          caps: [Ñ, ñ]
+    es-SV:
+      linux:
+        KC_SEMICOLON:
+          caps: [Ñ, ñ]
+      windows:
+        KC_SEMICOLON:
+          caps: [Ñ, ñ]
+    es-UY:
+      linux:
+        KC_SEMICOLON:
+          caps: [Ñ, ñ]
+      windows:
+        KC_SEMICOLON:
+          caps: [Ñ, ñ]
+    es-VE:
+      linux:
+        KC_SEMICOLON:
+          caps: [Ñ, ñ]
+      windows:
+        KC_SEMICOLON:
+          caps: [Ñ, ñ]
+    fi-FI:
+      linux:
+        KC_LBRC:
+          caps: [Å, å]
+        KC_MINUS:
+          caps: [+, \]
+        KC_QUOTE:
+          caps: [Ä, ä]
+        KC_SEMICOLON:
+          caps: [Ö, ö]
+      windows:
+        KC_LBRC:
+          caps: [Å, å]
+        KC_MINUS:
+          caps: [+, \]
+        KC_QUOTE:
+          caps: [Ä, ä]
+        KC_SEMICOLON:
+          caps: [Ö, ö]
+    fo-FO:
+      linux:
+        KC_LBRC:
+          caps: [Å, å]
+        KC_QUOTE:
+          caps: [Ø, Æ]
+        KC_RBRC:
+          caps: [Ð, ̈]
+        KC_SEMICOLON:
+          caps: [Æ, Ø]
+      windows:
+        KC_LBRC:
+          caps: [Å, å]
+        KC_QUOTE:
+          caps: [Ø, Æ]
+        KC_SEMICOLON:
+          caps: [Æ, Ø]
+    fr-BE:
+      linux:
+        KC_0:
+          caps: [À, à]
+        KC_2:
+          caps: [É, é]
+        KC_7:
+          caps: [È, è]
+        KC_9:
+          caps: [Ç, ç]
+        KC_QUOTE:
+          caps: [Ù, ù]
+      windows:
+        KC_0:
+          caps: ['0', à]
+        KC_1:
+          caps: ['1', '&']
+        KC_2:
+          caps: ['2', é]
+        KC_3:
+          caps: ['3', '"']
+        KC_4:
+          caps: ['4', '''']
+        KC_5:
+          caps: ['5', (]
+        KC_6:
+          caps: ['6', §]
+        KC_7:
+          caps: ['7', è]
+        KC_8:
+          caps: ['8', '!']
+        KC_9:
+          caps: ['9', ç]
+        KC_BACKSLASH:
+          caps: [£, µ]
+        KC_COMMA:
+          caps: [., ;]
+        KC_DOT:
+          caps: [/, ':']
+        KC_EQUAL:
+          caps: [_, '-']
+        KC_LBRC:
+          caps: [̈, ^]
+        KC_M:
+          caps: ['?', ',']
+        KC_MINUS:
+          caps: [°, )]
+        KC_QUOTE:
+          caps: ['%', ù]
+        KC_RBRC:
+          caps: ['*', $]
+        KC_SLASH:
+          caps: [+, '=']
+    fr-CA:
+      linux:
+        KC_SLASH:
+          caps: [É, /]
+      windows:
+        KC_SLASH:
+          caps: [É, /]
+    fr-CD:
+      linux:
+        KC_0:
+          caps: [À, '0']
+        KC_1:
+          caps: ['&', '1']
+        KC_2:
+          caps: [É, '2']
+        KC_3:
+          caps: ['"', '3']
+        KC_4:
+          caps: ['''', '4']
+        KC_5:
+          caps: [(, '5']
+        KC_6:
+          caps: ['-', '6']
+        KC_7:
+          caps: [È, '7']
+        KC_8:
+          caps: [_, '8']
+        KC_9:
+          caps: [Ç, '9']
+        KC_BACKSLASH:
+          caps: ['*', µ]
+        KC_COMMA:
+          caps: [;, .]
+        KC_DOT:
+          caps: [':', /]
+        KC_EQUAL:
+          caps: ['=', +]
+        KC_LBRC:
+          caps: [^, ̈]
+        KC_M:
+          caps: [',', '?']
+        KC_MINUS:
+          caps: [), °]
+        KC_NONUS_BACKSLASH:
+          caps: [<, '>']
+        KC_QUOTE:
+          caps: [Ù, '%']
+        KC_RBRC:
+          caps: [$, £]
+        KC_SLASH:
+          caps: ['!', §]
+      windows:
+        KC_NONUS_BACKSLASH:
+          caps: [<, '>']
+    fr-CH:
+      linux:
+        KC_LBRC:
+          caps: [È, è]
+        KC_QUOTE:
+          caps: [À, à]
+        KC_SEMICOLON:
+          caps: [É, é]
+    fr-CI:
+      linux:
+        KC_0:
+          caps: [À, '0']
+        KC_1:
+          caps: ['&', '1']
+        KC_2:
+          caps: [É, '2']
+        KC_3:
+          caps: ['"', '3']
+        KC_4:
+          caps: ['''', '4']
+        KC_5:
+          caps: [(, '5']
+        KC_6:
+          caps: ['-', '6']
+        KC_7:
+          caps: [È, '7']
+        KC_8:
+          caps: [_, '8']
+        KC_9:
+          caps: [Ç, '9']
+        KC_BACKSLASH:
+          caps: ['*', µ]
+        KC_COMMA:
+          caps: [;, .]
+        KC_DOT:
+          caps: [':', /]
+        KC_EQUAL:
+          caps: ['=', +]
+        KC_LBRC:
+          caps: [^, ̈]
+        KC_M:
+          caps: [',', '?']
+        KC_MINUS:
+          caps: [), °]
+        KC_NONUS_BACKSLASH:
+          caps: [<, '>']
+        KC_QUOTE:
+          caps: [Ù, '%']
+        KC_RBRC:
+          caps: [$, £]
+        KC_SLASH:
+          caps: ['!', §]
+      windows:
+        KC_NONUS_BACKSLASH:
+          caps: [<, '>']
+    fr-CM:
+      linux:
+        KC_0:
+          caps: [À, '0']
+        KC_1:
+          caps: ['&', '1']
+        KC_2:
+          caps: [É, '2']
+        KC_3:
+          caps: ['"', '3']
+        KC_4:
+          caps: ['''', '4']
+        KC_5:
+          caps: [(, '5']
+        KC_6:
+          caps: ['-', '6']
+        KC_7:
+          caps: [È, '7']
+        KC_8:
+          caps: [_, '8']
+        KC_9:
+          caps: [Ç, '9']
+        KC_BACKSLASH:
+          caps: ['*', µ]
+        KC_COMMA:
+          caps: [;, .]
+        KC_DOT:
+          caps: [':', /]
+        KC_EQUAL:
+          caps: ['=', +]
+        KC_LBRC:
+          caps: [^, ̈]
+        KC_M:
+          caps: [',', '?']
+        KC_MINUS:
+          caps: [), °]
+        KC_NONUS_BACKSLASH:
+          caps: [<, '>']
+        KC_QUOTE:
+          caps: [Ù, '%']
+        KC_RBRC:
+          caps: [$, £]
+        KC_SLASH:
+          caps: ['!', §]
+      windows:
+        KC_NONUS_BACKSLASH:
+          caps: [<, '>']
+    fr-FR:
+      linux:
+        KC_0:
+          caps: [À, '0']
+        KC_1:
+          caps: ['&', '1']
+        KC_2:
+          caps: [É, '2']
+        KC_3:
+          caps: ['"', '3']
+        KC_4:
+          caps: ['''', '4']
+        KC_5:
+          caps: [(, '5']
+        KC_6:
+          caps: ['-', '6']
+        KC_7:
+          caps: [È, '7']
+        KC_8:
+          caps: [_, '8']
+        KC_9:
+          caps: [Ç, '9']
+        KC_BACKSLASH:
+          caps: ['*', µ]
+        KC_COMMA:
+          caps: [;, .]
+        KC_DOT:
+          caps: [':', /]
+        KC_EQUAL:
+          caps: ['=', +]
+        KC_LBRC:
+          caps: [^, ̈]
+        KC_M:
+          caps: [',', '?']
+        KC_MINUS:
+          caps: [), °]
+        KC_NONUS_BACKSLASH:
+          caps: [<, '>']
+        KC_QUOTE:
+          caps: [Ù, '%']
+        KC_RBRC:
+          caps: [$, £]
+        KC_SLASH:
+          caps: ['!', §]
+      windows:
+        KC_NONUS_BACKSLASH:
+          caps: [<, '>']
+    fr-MG:
+      linux:
+        KC_0:
+          caps: [À, '0']
+        KC_1:
+          caps: ['&', '1']
+        KC_2:
+          caps: [É, '2']
+        KC_3:
+          caps: ['"', '3']
+        KC_4:
+          caps: ['''', '4']
+        KC_5:
+          caps: [(, '5']
+        KC_6:
+          caps: ['-', '6']
+        KC_7:
+          caps: [È, '7']
+        KC_8:
+          caps: [_, '8']
+        KC_9:
+          caps: [Ç, '9']
+        KC_BACKSLASH:
+          caps: ['*', µ]
+        KC_COMMA:
+          caps: [;, .]
+        KC_DOT:
+          caps: [':', /]
+        KC_EQUAL:
+          caps: ['=', +]
+        KC_LBRC:
+          caps: [^, ̈]
+        KC_M:
+          caps: [',', '?']
+        KC_MINUS:
+          caps: [), °]
+        KC_NONUS_BACKSLASH:
+          caps: [<, '>']
+        KC_QUOTE:
+          caps: [Ù, '%']
+        KC_RBRC:
+          caps: [$, £]
+        KC_SLASH:
+          caps: ['!', §]
+      windows:
+        KC_NONUS_BACKSLASH:
+          caps: [<, '>']
+    fr-NC:
+      linux:
+        KC_0:
+          caps: [À, '0']
+        KC_1:
+          caps: ['&', '1']
+        KC_2:
+          caps: [É, '2']
+        KC_3:
+          caps: ['"', '3']
+        KC_4:
+          caps: ['''', '4']
+        KC_5:
+          caps: [(, '5']
+        KC_6:
+          caps: ['-', '6']
+        KC_7:
+          caps: [È, '7']
+        KC_8:
+          caps: [_, '8']
+        KC_9:
+          caps: [Ç, '9']
+        KC_BACKSLASH:
+          caps: ['*', µ]
+        KC_COMMA:
+          caps: [;, .]
+        KC_DOT:
+          caps: [':', /]
+        KC_EQUAL:
+          caps: ['=', +]
+        KC_LBRC:
+          caps: [^, ̈]
+        KC_M:
+          caps: [',', '?']
+        KC_MINUS:
+          caps: [), °]
+        KC_NONUS_BACKSLASH:
+          caps: [<, '>']
+        KC_QUOTE:
+          caps: [Ù, '%']
+        KC_RBRC:
+          caps: [$, £]
+        KC_SLASH:
+          caps: ['!', §]
+      windows:
+        KC_NONUS_BACKSLASH:
+          caps: [<, '>']
+    fr-SN:
+      linux:
+        KC_0:
+          caps: [À, '0']
+        KC_1:
+          caps: ['&', '1']
+        KC_2:
+          caps: [É, '2']
+        KC_3:
+          caps: ['"', '3']
+        KC_4:
+          caps: ['''', '4']
+        KC_5:
+          caps: [(, '5']
+        KC_6:
+          caps: ['-', '6']
+        KC_7:
+          caps: [È, '7']
+        KC_8:
+          caps: [_, '8']
+        KC_9:
+          caps: [Ç, '9']
+        KC_COMMA:
+          caps: [;, .]
+        KC_DOT:
+          caps: [':', /]
+        KC_EQUAL:
+          caps: ['=', +]
+        KC_M:
+          caps: [',', '?']
+        KC_MINUS:
+          caps: [), °]
+        KC_NONUS_BACKSLASH:
+          caps: [<, '>']
+        KC_RBRC:
+          caps: [$, £]
+        KC_SLASH:
+          caps: ['!', §]
+      windows:
+        KC_NONUS_BACKSLASH:
+          caps: [<, '>']
+    fu-IT:
+      linux:
+        KC_EQUAL:
+          caps: [Ì, Í]
+    fy-NL:
+      linux:
+        KC_COMMA:
+          caps: [',', ;]
+        KC_SEMICOLON:
+          caps: [+, ±]
+      windows:
+        KC_COMMA:
+          caps: [',', ;]
+        KC_SEMICOLON:
+          caps: [;, ±]
+    gn-PY:
+      linux:
+        KC_SEMICOLON:
+          caps: [Ñ, ñ]
+      windows:
+        KC_SEMICOLON:
+          caps: [Ñ, ñ]
+    he-IL:
+      linux:
+        KC_GRAVE:
+          caps: [;, '~']
+        KC_NONUS_BACKSLASH:
+          caps: ['>', '|']
+        KC_QUOTE:
+          caps: [',', '"']
+        KC_SLASH:
+          caps: [., '?']
+      windows:
+        KC_COMMA:
+          caps: [',', <]
+        KC_DOT:
+          caps: [., '>']
+        KC_GRAVE:
+          caps: [;, '~']
+        KC_NONUS_BACKSLASH:
+          caps: [\, '|']
+        KC_QUOTE:
+          caps: ['''', '"']
+        KC_SEMICOLON:
+          caps: [;, ':']
+        KC_SLASH:
+          caps: [/, '?']
+    hr-HR:
+      linux:
+        KC_BACKSLASH:
+          caps: [Ž, \]
+    hu-HU:
+      linux:
+        KC_0:
+          caps: [Ö, ö]
+        KC_EQUAL:
+          caps: [Ó, ó]
+        KC_LBRC:
+          caps: [Ő, ă]
+        KC_NONUS_BACKSLASH:
+          caps: [Í, í]
+        KC_QUOTE:
+          caps: [Á, á]
+        KC_RBRC:
+          caps: [Ú, ú]
+        KC_SEMICOLON:
+          caps: [É, é]
+      windows:
+        KC_0:
+          caps: [Ö, ö]
+        KC_EQUAL:
+          caps: [Ó, ó]
+        KC_LBRC:
+          caps: [Ő, ă]
+        KC_NONUS_BACKSLASH:
+          caps: [Í, í]
+        KC_QUOTE:
+          caps: [Á, á]
+        KC_RBRC:
+          caps: [Ú, ú]
+        KC_SEMICOLON:
+          caps: [É, é]
+    hy-AM:
+      windows:
+        KC_3:
+          caps: [Փ, ֊]
+        KC_4:
+          caps: [Ձ, ',']
+        KC_5:
+          caps: [Ջ, ։]
+        KC_6:
+          caps: [Ւ, ՞]
+        KC_7:
+          caps: [և, ․]
+        KC_8:
+          caps: [Ր, ՛]
+        KC_9:
+          caps: [Չ, )]
+        KC_BACKSLASH:
+          caps: [Շ, »]
+        KC_COMMA:
+          caps: [',', Խ]
+        KC_DOT:
+          caps: [․, Շ]
+        KC_MINUS:
+          caps: ['-', Է]
+        KC_QUOTE:
+          caps: [՛, Ր]
+        KC_SEMICOLON:
+          caps: [;, Պ]
+        KC_SLASH:
+          caps: [/, Ռ]
+    ig-NG:
+      linux:
+        KC_COMMA:
+          caps: [',', <]
+      windows:
+        KC_COMMA:
+          caps: [',', <]
+    it-IT:
+      linux:
+        KC_EQUAL:
+          caps: [Ì, Í]
+      windows:
+        KC_BACKSLASH:
+          caps: [ù, Ù]
+        KC_EQUAL:
+          caps: [ì, Í]
+        KC_LBRC:
+          caps: [è, È]
+        KC_QUOTE:
+          caps: [à, À]
+        KC_SEMICOLON:
+          caps: [ò, Ò]
+    iu-CA:
+      windows:
+        KC_BACKSLASH:
+          caps: [/, \]
+        KC_MINUS:
+          caps: [−, '-']
+        KC_NONUS_BACKSLASH:
+          caps: [/, ᕹ]
+    kb-DZ:
+      linux:
+        KC_0:
+          caps: [À, '0']
+        KC_1:
+          caps: ['&', '1']
+        KC_2:
+          caps: [É, '2']
+        KC_3:
+          caps: ['"', '3']
+        KC_4:
+          caps: ['''', '4']
+        KC_5:
+          caps: [(, '5']
+        KC_6:
+          caps: ['-', '6']
+        KC_7:
+          caps: [È, '7']
+        KC_8:
+          caps: [_, '8']
+        KC_9:
+          caps: [Ç, '9']
+        KC_BACKSLASH:
+          caps: ['*', µ]
+        KC_COMMA:
+          caps: [;, .]
+        KC_DOT:
+          caps: [':', /]
+        KC_EQUAL:
+          caps: ['=', +]
+        KC_LBRC:
+          caps: [^, ̈]
+        KC_M:
+          caps: [',', '?']
+        KC_MINUS:
+          caps: [), °]
+        KC_NONUS_BACKSLASH:
+          caps: [<, '>']
+        KC_QUOTE:
+          caps: [Ù, '%']
+        KC_RBRC:
+          caps: [$, £]
+        KC_SLASH:
+          caps: ['!', §]
+    kk-KZ:
+      linux:
+        KC_5:
+          caps: [Ғ, '5']
+        KC_BACKSLASH:
+          caps: [\, /]
+        KC_NONUS_BACKSLASH:
+          caps: [<, '|']
+      windows:
+        KC_5:
+          caps: [Ғ, '5']
+        KC_BACKSLASH:
+          caps: [\, /]
+    ku-TR:
+      linux:
+        KC_BACKSLASH:
+          caps: [',', ;]
+        KC_GRAVE:
+          caps: ['"', é]
+    ky-KG:
+      linux:
+        KC_EQUAL:
+          caps: [Ң, '=']
+        KC_MINUS:
+          caps: [Ө, '-']
+      windows:
+        KC_BACKSLASH:
+          caps: [\, /]
+        KC_NONUS_BACKSLASH:
+          caps: [\, /]
+    lb-LU:
+      linux:
+        KC_LBRC:
+          caps: [Ü, ü]
+        KC_QUOTE:
+          caps: [Ä, ä]
+        KC_SEMICOLON:
+          caps: [Ö, ö]
+    ln-CD:
+      linux:
+        KC_0:
+          caps: [À, '0']
+        KC_1:
+          caps: ['&', '1']
+        KC_2:
+          caps: [É, '2']
+        KC_3:
+          caps: ['"', '3']
+        KC_4:
+          caps: ['''', '4']
+        KC_5:
+          caps: [(, '5']
+        KC_6:
+          caps: ['-', '6']
+        KC_7:
+          caps: [È, '7']
+        KC_8:
+          caps: [_, '8']
+        KC_9:
+          caps: [Ç, '9']
+        KC_BACKSLASH:
+          caps: ['*', µ]
+        KC_COMMA:
+          caps: [;, .]
+        KC_DOT:
+          caps: [':', /]
+        KC_EQUAL:
+          caps: ['=', +]
+        KC_LBRC:
+          caps: [^, ̈]
+        KC_M:
+          caps: [',', '?']
+        KC_MINUS:
+          caps: [), °]
+        KC_NONUS_BACKSLASH:
+          caps: [<, '>']
+        KC_QUOTE:
+          caps: [Ù, '%']
+        KC_RBRC:
+          caps: [$, £]
+        KC_SLASH:
+          caps: ['!', §]
+      windows:
+        KC_NONUS_BACKSLASH:
+          caps: [<, '>']
+    mg-MG:
+      linux:
+        KC_0:
+          caps: [À, '0']
+        KC_1:
+          caps: ['&', '1']
+        KC_2:
+          caps: [É, '2']
+        KC_3:
+          caps: ['"', '3']
+        KC_4:
+          caps: ['''', '4']
+        KC_5:
+          caps: [(, '5']
+        KC_6:
+          caps: ['-', '6']
+        KC_7:
+          caps: [È, '7']
+        KC_8:
+          caps: [_, '8']
+        KC_9:
+          caps: [Ç, '9']
+        KC_BACKSLASH:
+          caps: ['*', µ]
+        KC_COMMA:
+          caps: [;, .]
+        KC_DOT:
+          caps: [':', /]
+        KC_EQUAL:
+          caps: ['=', +]
+        KC_LBRC:
+          caps: [^, ̈]
+        KC_M:
+          caps: [',', '?']
+        KC_MINUS:
+          caps: [), °]
+        KC_NONUS_BACKSLASH:
+          caps: [<, '>']
+        KC_QUOTE:
+          caps: [Ù, '%']
+        KC_RBRC:
+          caps: [$, £]
+        KC_SLASH:
+          caps: ['!', §]
+      windows:
+        KC_NONUS_BACKSLASH:
+          caps: [<, '>']
+    mk-MK:
+      linux:
+        KC_BACKSLASH:
+          caps: [Ж, \]
+    mt-MT:
+      windows:
+        KC_BACKSLASH:
+          caps: [Ż, '#']
+    nh-MX:
+      linux:
+        KC_SEMICOLON:
+          caps: [Ñ, ñ]
+      windows:
+        KC_SEMICOLON:
+          caps: [Ñ, ñ]
+    nl-BE:
+      linux:
+        KC_0:
+          caps: [À, à]
+        KC_2:
+          caps: [É, é]
+        KC_7:
+          caps: [È, è]
+        KC_9:
+          caps: [Ç, ç]
+        KC_QUOTE:
+          caps: [Ù, ù]
+      windows:
+        KC_0:
+          caps: ['0', à]
+        KC_1:
+          caps: ['1', '&']
+        KC_2:
+          caps: ['2', é]
+        KC_3:
+          caps: ['3', '"']
+        KC_4:
+          caps: ['4', '''']
+        KC_5:
+          caps: ['5', (]
+        KC_6:
+          caps: ['6', §]
+        KC_7:
+          caps: ['7', è]
+        KC_8:
+          caps: ['8', '!']
+        KC_9:
+          caps: ['9', ç]
+        KC_BACKSLASH:
+          caps: [£, µ]
+        KC_COMMA:
+          caps: [., ;]
+        KC_DOT:
+          caps: [/, ':']
+        KC_EQUAL:
+          caps: [_, '-']
+        KC_LBRC:
+          caps: [̈, ^]
+        KC_M:
+          caps: ['?', ',']
+        KC_MINUS:
+          caps: [°, )]
+        KC_QUOTE:
+          caps: ['%', ù]
+        KC_RBRC:
+          caps: ['*', $]
+        KC_SLASH:
+          caps: [+, '=']
+    nl-NL:
+      linux:
+        KC_COMMA:
+          caps: [',', ;]
+        KC_SEMICOLON:
+          caps: [+, ±]
+      windows:
+        KC_COMMA:
+          caps: [',', ;]
+        KC_SEMICOLON:
+          caps: [;, ±]
+    nn-NO:
+      linux:
+        KC_LBRC:
+          caps: [Å, å]
+      windows:
+        KC_LBRC:
+          caps: [Å, å]
+    oc-FR:
+      linux:
+        KC_0:
+          caps: [À, '0']
+        KC_1:
+          caps: ['&', '1']
+        KC_2:
+          caps: [É, '2']
+        KC_3:
+          caps: ['"', '3']
+        KC_4:
+          caps: ['''', '4']
+        KC_5:
+          caps: [(, '5']
+        KC_6:
+          caps: ['-', '6']
+        KC_7:
+          caps: [È, '7']
+        KC_8:
+          caps: [_, '8']
+        KC_9:
+          caps: [Ç, '9']
+        KC_BACKSLASH:
+          caps: ['*', µ]
+        KC_COMMA:
+          caps: [;, .]
+        KC_DOT:
+          caps: [':', /]
+        KC_EQUAL:
+          caps: ['=', +]
+        KC_LBRC:
+          caps: [^, ̈]
+        KC_M:
+          caps: [',', '?']
+        KC_MINUS:
+          caps: [), °]
+        KC_NONUS_BACKSLASH:
+          caps: [<, '>']
+        KC_QUOTE:
+          caps: [Ù, '%']
+        KC_RBRC:
+          caps: [$, £]
+        KC_SLASH:
+          caps: ['!', §]
+      windows:
+        KC_NONUS_BACKSLASH:
+          caps: [<, '>']
+    os-RU:
+      linux:
+        KC_BACKSLASH:
+          caps: [\, /]
+    pz-PL:
+      linux:
+        KC_0:
+          caps: ['0', '=']
+        KC_1:
+          caps: ['1', '!']
+        KC_2:
+          caps: ['2', '"']
+        KC_3:
+          caps: ['3', '#']
+        KC_4:
+          caps: ['4', $]
+        KC_5:
+          caps: ['5', '%']
+        KC_6:
+          caps: ['6', '&']
+        KC_7:
+          caps: ['7', /]
+        KC_8:
+          caps: ['8', (]
+        KC_9:
+          caps: ['9', )]
+        KC_BACKSLASH:
+          caps: [Ó, ó]
+        KC_LBRC:
+          caps: [Ż, ż]
+        KC_QUOTE:
+          caps: [Ą, ą]
+        KC_RBRC:
+          caps: [Ś, ć]
+      windows:
+        KC_0:
+          caps: ['0', '=']
+        KC_1:
+          caps: ['1', '!']
+        KC_2:
+          caps: ['2', '"']
+        KC_3:
+          caps: ['3', '#']
+        KC_4:
+          caps: ['4', ¤]
+        KC_5:
+          caps: ['5', '%']
+        KC_6:
+          caps: ['6', '&']
+        KC_7:
+          caps: ['7', /]
+        KC_8:
+          caps: ['8', (]
+        KC_9:
+          caps: ['9', )]
+        KC_RBRC:
+          caps: [ś, ć]
+    qu-PE:
+      linux:
+        KC_SEMICOLON:
+          caps: [Ñ, ñ]
+      windows:
+        KC_SEMICOLON:
+          caps: [Ñ, ñ]
+    rm-CH:
+      linux:
+        KC_LBRC:
+          caps: [Ü, ü]
+        KC_QUOTE:
+          caps: [Ä, ä]
+        KC_SEMICOLON:
+          caps: [Ö, ö]
+      windows:
+        KC_LBRC:
+          caps: [Ü, ü]
+        KC_QUOTE:
+          caps: [Ä, ä]
+        KC_SEMICOLON:
+          caps: [Ö, ö]
+    ro-MD:
+      linux:
+        KC_0:
+          caps: ['0', )]
+        KC_1:
+          caps: ['1', '!']
+        KC_2:
+          caps: ['2', '@']
+        KC_3:
+          caps: ['3', '#']
+        KC_4:
+          caps: ['4', null]
+        KC_5:
+          caps: ['5', '%']
+        KC_6:
+          caps: ['6', ^]
+        KC_7:
+          caps: ['7', '&']
+        KC_8:
+          caps: ['8', '*']
+        KC_9:
+          caps: ['9', (]
+        KC_BACKSLASH:
+          caps: [\, Â]
+        KC_LBRC:
+          caps: ['[', Ă]
+        KC_QUOTE:
+          caps: ['''', Ț]
+        KC_RBRC:
+          caps: [']', Î]
+        KC_SEMICOLON:
+          caps: [;, Ș]
+      windows:
+        KC_0:
+          caps: ['0', )]
+        KC_1:
+          caps: ['1', '!']
+        KC_2:
+          caps: ['2', '@']
+        KC_3:
+          caps: ['3', '#']
+        KC_4:
+          caps: ['4', null]
+        KC_5:
+          caps: ['5', '%']
+        KC_6:
+          caps: ['6', ^]
+        KC_7:
+          caps: ['7', '&']
+        KC_8:
+          caps: ['8', '*']
+        KC_9:
+          caps: ['9', (]
+    ro-RO:
+      linux:
+        KC_0:
+          caps: ['0', )]
+        KC_1:
+          caps: ['1', '!']
+        KC_2:
+          caps: ['2', '@']
+        KC_3:
+          caps: ['3', '#']
+        KC_4:
+          caps: ['4', null]
+        KC_5:
+          caps: ['5', '%']
+        KC_6:
+          caps: ['6', ^]
+        KC_7:
+          caps: ['7', '&']
+        KC_8:
+          caps: ['8', '*']
+        KC_9:
+          caps: ['9', (]
+        KC_BACKSLASH:
+          caps: [\, Â]
+        KC_QUOTE:
+          caps: ['''', Ţ]
+        KC_RBRC:
+          caps: [']', Î]
+        KC_SEMICOLON:
+          caps: [;, Ş]
+      windows:
+        KC_0:
+          caps: ['0', )]
+        KC_1:
+          caps: ['1', '!']
+        KC_2:
+          caps: ['2', '@']
+        KC_3:
+          caps: ['3', '#']
+        KC_4:
+          caps: ['4', null]
+        KC_5:
+          caps: ['5', '%']
+        KC_6:
+          caps: ['6', ^]
+        KC_7:
+          caps: ['7', '&']
+        KC_8:
+          caps: ['8', '*']
+        KC_9:
+          caps: ['9', (]
+        KC_LBRC:
+          caps: [Ă, ă]
+        KC_QUOTE:
+          caps: [Ț, Ţ]
+        KC_SEMICOLON:
+          caps: [Ș, Ş]
+    ru-RU:
+      linux:
+        KC_BACKSLASH:
+          caps: [\, /]
+      windows:
+        KC_BACKSLASH:
+          caps: [\, /]
+        KC_NONUS_BACKSLASH:
+          caps: [\, /]
+    sc-IT:
+      linux:
+        KC_EQUAL:
+          caps: [Ì, Í]
+    se-FI:
+      windows:
+        KC_BACKSLASH:
+          caps: ['''', Đ]
+        KC_NONUS_BACKSLASH:
+          caps: [<, Ž]
+        KC_RBRC:
+          caps: [̈, Ŋ]
+    se-NO:
+      windows:
+        KC_BACKSLASH:
+          caps: ['''', Đ]
+        KC_NONUS_BACKSLASH:
+          caps: [<, Ž]
+        KC_RBRC:
+          caps: [̈, Ŋ]
+    se-SE:
+      windows:
+        KC_BACKSLASH:
+          caps: ['''', Đ]
+        KC_NONUS_BACKSLASH:
+          caps: [<, Ž]
+        KC_RBRC:
+          caps: [̈, Ŋ]
+    si-LK:
+      windows:
+        KC_A:
+          caps: [්, a]
+        KC_B:
+          caps: [ඉ, b]
+        KC_C:
+          caps: [ජ, c]
+        KC_COMMA:
+          caps: [ල, ',']
+        KC_D:
+          caps: [ා, d]
+        KC_DOT:
+          caps: [ග, .]
+        KC_E:
+          caps: [ැ, e]
+        KC_F:
+          caps: [ෙ, f]
+        KC_G:
+          caps: [ට, g]
+        KC_H:
+          caps: [ය, h]
+        KC_I:
+          caps: [ස, i]
+        KC_J:
+          caps: [ව, j]
+        KC_K:
+          caps: [න, k]
+        KC_L:
+          caps: [ක, l]
+        KC_LBRC:
+          caps: [ඤ, '[']
+        KC_M:
+          caps: [ප, m]
+        KC_N:
+          caps: [බ, n]
+        KC_O:
+          caps: [ද, o]
+        KC_P:
+          caps: [ච, p]
+        KC_Q:
+          caps: [ු, q]
+        KC_R:
+          caps: [ර, r]
+        KC_RBRC:
+          caps: [;, ']']
+        KC_S:
+          caps: [ි, s]
+        KC_SEMICOLON:
+          caps: [ත, ;]
+        KC_T:
+          caps: [ඒ, t]
+        KC_U:
+          caps: [ම, u]
+        KC_V:
+          caps: [ඩ, v]
+        KC_W:
+          caps: [අ, w]
+        KC_X:
+          caps: [ං, x]
+        KC_Y:
+          caps: [හ, y]
+        KC_Z:
+          caps: ['''', z]
+    sk-SK:
+      linux:
+        KC_BACKSLASH:
+          caps: [Ň, ň]
+        KC_LBRC:
+          caps: [Ú, ú]
+        KC_RBRC:
+          caps: [Ä, ä]
+        KC_SEMICOLON:
+          caps: [Ô, ô]
+    sl-SI:
+      linux:
+        KC_BACKSLASH:
+          caps: [Ž, \]
+      windows:
+        KC_BACKSLASH:
+          caps: [Ž, \]
+    sr-RS:
+      linux:
+        KC_BACKSLASH:
+          caps: [Ж, \]
+      windows:
+        KC_BACKSLASH:
+          caps: [Ж, \]
+    sv-SE:
+      linux:
+        KC_LBRC:
+          caps: [Å, å]
+        KC_MINUS:
+          caps: [+, \]
+        KC_QUOTE:
+          caps: [Ä, ä]
+        KC_SEMICOLON:
+          caps: [Ö, ö]
+      windows:
+        KC_LBRC:
+          caps: [Å, å]
+        KC_MINUS:
+          caps: [+, \]
+        KC_QUOTE:
+          caps: [Ä, ä]
+        KC_SEMICOLON:
+          caps: [Ö, ö]
+    sx-IT:
+      linux:
+        KC_EQUAL:
+          caps: [Ì, Í]
+    tg-TJ:
+      linux:
+        KC_BACKSLASH:
+          caps: [\, /]
+        KC_EQUAL:
+          caps: [Ӯ, '=']
+        KC_MINUS:
+          caps: [Ғ, '-']
+      windows:
+        KC_EQUAL:
+          caps: [Ӯ, '=']
+        KC_MINUS:
+          caps: [Ғ, '-']
+    th-TH:
+      windows:
+        KC_0:
+          caps: [๗, จ]
+        KC_1:
+          caps: [+, ๅ]
+        KC_2:
+          caps: [๑, /]
+        KC_3:
+          caps: [๒, '-']
+        KC_4:
+          caps: [๓, ภ]
+        KC_5:
+          caps: [๔, ถ]
+        KC_6:
+          caps: [ู, ุ]
+        KC_7:
+          caps: [฿, ึ]
+        KC_8:
+          caps: [๕, ค]
+        KC_9:
+          caps: [๖, ต]
+        KC_A:
+          caps: [ฤ, ฟ]
+        KC_B:
+          caps: [ฺ, ิ]
+        KC_BACKSLASH:
+          caps: [ฅ, ฃ]
+        KC_C:
+          caps: [ฉ, แ]
+        KC_COMMA:
+          caps: [ฒ, ม]
+        KC_D:
+          caps: [ฏ, ก]
+        KC_DOT:
+          caps: [ฬ, ใ]
+        KC_E:
+          caps: [ฎ, ำ]
+        KC_EQUAL:
+          caps: [๙, ช]
+        KC_F:
+          caps: [โ, ด]
+        KC_G:
+          caps: [ฌ, เ]
+        KC_GRAVE:
+          caps: ['%', _]
+        KC_H:
+          caps: [็, ้]
+        KC_I:
+          caps: [ณ, ร]
+        KC_J:
+          caps: [๋, ่]
+        KC_K:
+          caps: [ษ, า]
+        KC_L:
+          caps: [ศ, ส]
+        KC_LBRC:
+          caps: [ฐ, บ]
+        KC_M:
+          caps: ['?', ท]
+        KC_MINUS:
+          caps: [๘, ข]
+        KC_N:
+          caps: [์, ื]
+        KC_NONUS_BACKSLASH:
+          caps: [ฅ, <]
+        KC_O:
+          caps: [ฯ, น]
+        KC_P:
+          caps: [ญ, ย]
+        KC_Q:
+          caps: [๐, ๆ]
+        KC_QUOTE:
+          caps: [., ง]
+        KC_R:
+          caps: [ฑ, พ]
+        KC_RBRC:
+          caps: [',', ล]
+        KC_S:
+          caps: [ฆ, ห]
+        KC_SEMICOLON:
+          caps: [ซ, ว]
+        KC_SLASH:
+          caps: [ฦ, ฝ]
+        KC_T:
+          caps: [ธ, ะ]
+        KC_U:
+          caps: [๊, ี]
+        KC_V:
+          caps: [ฮ, อ]
+        KC_W:
+          caps: ['"', ไ]
+        KC_X:
+          caps: [), ป]
+        KC_Y:
+          caps: [ํ, ั]
+        KC_Z:
+          caps: [(, ผ]
+    tn-BW:
+      linux:
+        KC_COMMA:
+          caps: [',', <]
+        KC_DOT:
+          caps: [., '>']
+      windows:
+        KC_COMMA:
+          caps: [',', <]
+        KC_DOT:
+          caps: [., '>']
+    tr-TR:
+      linux:
+        KC_BACKSLASH:
+          caps: [',', ;]
+        KC_GRAVE:
+          caps: ['"', é]
+      windows:
+        KC_BACKSLASH:
+          caps: [',', ;]
+        KC_GRAVE:
+          caps: ['"', é]
+    ty-PF:
+      linux:
+        KC_0:
+          caps: [À, '0']
+        KC_1:
+          caps: ['&', '1']
+        KC_2:
+          caps: [É, '2']
+        KC_3:
+          caps: ['"', '3']
+        KC_4:
+          caps: ['''', '4']
+        KC_5:
+          caps: [(, '5']
+        KC_6:
+          caps: ['-', '6']
+        KC_7:
+          caps: [È, '7']
+        KC_8:
+          caps: [_, '8']
+        KC_9:
+          caps: [Ç, '9']
+        KC_BACKSLASH:
+          caps: ['*', µ]
+        KC_COMMA:
+          caps: [;, .]
+        KC_DOT:
+          caps: [':', /]
+        KC_EQUAL:
+          caps: ['=', +]
+        KC_LBRC:
+          caps: [^, ̈]
+        KC_M:
+          caps: [',', '?']
+        KC_MINUS:
+          caps: [), °]
+        KC_NONUS_BACKSLASH:
+          caps: [<, '>']
+        KC_QUOTE:
+          caps: [Ù, '%']
+        KC_RBRC:
+          caps: [$, £]
+        KC_SLASH:
+          caps: ['!', §]
+      windows:
+        KC_NONUS_BACKSLASH:
+          caps: [<, '>']
+    uk-UA:
+      linux:
+        KC_NONUS_BACKSLASH:
+          caps: [/, Ґ]
+      windows:
+        KC_BACKSLASH:
+          caps: [\, /]
+        KC_GRAVE:
+          caps: ['''', Ё]
+    wa-BE:
+      linux:
+        KC_0:
+          caps: [À, à]
+        KC_2:
+          caps: [É, é]
+        KC_7:
+          caps: [È, è]
+        KC_9:
+          caps: [Ç, ç]
+        KC_QUOTE:
+          caps: [Ù, ù]
+    wo-SN:
+      linux:
+        KC_0:
+          caps: [À, '0']
+        KC_1:
+          caps: ['&', '1']
+        KC_2:
+          caps: [É, '2']
+        KC_3:
+          caps: ['"', '3']
+        KC_4:
+          caps: ['''', '4']
+        KC_5:
+          caps: [(, '5']
+        KC_6:
+          caps: ['-', '6']
+        KC_7:
+          caps: [È, '7']
+        KC_8:
+          caps: [_, '8']
+        KC_9:
+          caps: [Ç, '9']
+        KC_COMMA:
+          caps: [;, .]
+        KC_DOT:
+          caps: [':', /]
+        KC_EQUAL:
+          caps: ['=', +]
+        KC_GRAVE:
+          caps: [², Ã]
+        KC_LBRC:
+          caps: [Ŋ, ^]
+        KC_M:
+          caps: [',', '?']
+        KC_MINUS:
+          caps: [), É]
+        KC_QUOTE:
+          caps: [Ñ, ù]
+        KC_RBRC:
+          caps: [$, Ó]
+        KC_SLASH:
+          caps: ['!', Ŋ]
+    yi-IL:
+      linux:
+        KC_GRAVE:
+          caps: [;, '~']
+        KC_NONUS_BACKSLASH:
+          caps: ['>', '|']
+        KC_QUOTE:
+          caps: [',', '"']
+        KC_SLASH:
+          caps: [., '?']

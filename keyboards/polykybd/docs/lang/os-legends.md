@@ -76,6 +76,9 @@ layout the host selects (`polyhost/input/xkb_variants.py`).
 | si-LK | Linux | xkb has no Wijesekara layout; the host selects `lk(sin_phonetic)`, phonetic: 44 keys get their own Linux legends (letters on their Latin sound keys, US digits and punctuation). The generator writes the block |
 | he-IL | macOS | Apple Hebrew: Shift types a pointed letter on a few keys and no Latin capital; Option has the points on the digit row |
 | ck-US | Windows | Cherokee Nation (`kbdcher.dll`) types a whole word on 1 2 3 (ᏣᎳᎩ, ᎣᏏᏲ, ᏩᏙ); AltGr types the digit |
+| ck-US | Linux | xkb `us(chr)`: Caps Lock types the Shift syllable |
+| th-TH | Windows | Thai Kedmanee: Caps Lock types the Shift character; ฃ ฅ on the key beside the left Shift |
+| fr-BE nl-BE | Windows | Caps Lock types the Shift character on the digits and the punctuation |
 | km-KH lo-LA my-MM bo-CN dz-BT dv-MV | Linux | xkb `kh` `la` `mm` `cn(tib)` `bt` `mv` differ from the Windows layouts on 41, 21, 6, 48, 2 and 7 keys; the generator writes those keys with all four legends |
 | bo-CN | Linux | M is the subjoin key (no character); its legend is the halanta on the dotted circle, ྅ on AltGr |
 | gd-GB | Linux | xkb `gb(gla)`: à è ì ò ù on AltGr (Windows: á é í ó ú), nothing on AltGr+Y, the UK grave key |

@@ -694,7 +694,7 @@ void eeconfig_init_user(void) {
     memset(ee.mru_lang, 0, sizeof(ee.mru_lang));
     memset(ee.mru_lang_hi, 0, sizeof(ee.mru_lang_hi));
     ee.tail6_fmt = TAIL6_FMT_OK;
-    ee.mru_lang_check = mru_lang_check(ee.mru_lang);
+    ee.mru_lang_check = mru_lang_check(ee.mru_lang, ee.mru_lang_hi);
     eeconfig_update_user_datablock(&ee, 0, sizeof(ee));
 }
 

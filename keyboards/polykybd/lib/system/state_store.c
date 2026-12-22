@@ -153,12 +153,15 @@ void save_user_mru_if_dirty(void) {
     mru_emoji_pack(packed);
     eeconfig_update_user_datablock(packed, offsetof(poly_eeconf_t, mru_emoji), MRU_EMOJI_PACKED);
     uint8_t lang_lo[MRU_CAP];
-    uint8_t lang_hi[2u + MRU_CAP];          // mru_lang_check, tail6_fmt, then mru_lang_hi
-    mru_lang_pack(lang_lo, &lang_hi[2]);
-    lang_hi[0] = mru_lang_check(lang_lo);
-    lang_hi[1] = TAIL6_FMT_OK;
+    uint8_t lang_hi[MRU_CAP];
+    mru_lang_pack(lang_lo, lang_hi);
+    // The CRC of the new list and the v51 marker first, then both arrays: a save that
+    // stops after the first write leaves a CRC that matches neither the old nor a mixed
+    // list, and the recents start empty (eeconf_mru_lang()).
+    const uint8_t head[2] = {mru_lang_check(lang_lo, lang_hi), TAIL6_FMT_OK};
+    eeconfig_update_user_datablock(head, offsetof(poly_eeconf_t, mru_lang_check), sizeof(head));
     eeconfig_update_user_datablock(lang_lo, offsetof(poly_eeconf_t, mru_lang), MRU_CAP);
-    eeconfig_update_user_datablock(lang_hi, offsetof(poly_eeconf_t, mru_lang_check), sizeof(lang_hi));
+    eeconfig_update_user_datablock(lang_hi, offsetof(poly_eeconf_t, mru_lang_hi), MRU_CAP);
     mru_clear_dirty();
 }
 

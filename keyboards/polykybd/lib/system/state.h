@@ -340,9 +340,11 @@ typedef struct _poly_eeconf_t {
     // The language recents as 16-bit numbers (v51): mru_lang[] holds the low bytes of
     // lang+1, mru_lang_hi[] the high bytes (keys_com/mru.c). Valid when tail6_fmt is
     // TAIL6_FMT_OK; otherwise mru_lang[] is the byte form of a board before v51.
-    // CRC-8 of mru_lang[] at the time mru_lang_hi was written (mru_lang_check()): the
-    // high bytes count only while the low bytes are the ones saved with them. Firmware
-    // before v51 writes mru_lang[] alone, and a save can stop between the two blocks.
+    // CRC-8 of mru_lang[] and mru_lang_hi[] (mru_lang_check()), written with tail6_fmt
+    // BEFORE both arrays (save_user_mru_if_dirty()): a save that stops anywhere after
+    // that, or firmware before v51 rewriting mru_lang[], leaves a CRC that does not match.
+    // The EEPROM driver splits a block into entries of up to 5 bytes, so no block of
+    // 12 bytes is written at once.
     uint8_t  mru_lang_check;
     uint8_t  tail6_fmt;
     uint8_t  mru_lang_hi[MRU_CAP];
@@ -375,15 +377,14 @@ _Static_assert(offsetof(poly_eeconf_t, tail3_fmt) == 168, "tail3_fmt must stay a
 _Static_assert(offsetof(poly_eeconf_t, tail3_fmt) == offsetof(poly_eeconf_t, turn_off) + 1,
                "stamp_tail3_fmt() writes turn_off..tail3_fmt as one 2-byte block");
 _Static_assert(offsetof(poly_eeconf_t, tail6_fmt) == 184, "tail6_fmt must stay at user offset 184 (an even, high-byte offset of the old keymap)");
-_Static_assert(offsetof(poly_eeconf_t, mru_lang_hi) == offsetof(poly_eeconf_t, tail6_fmt) + 1 &&
-               offsetof(poly_eeconf_t, tail6_fmt) == offsetof(poly_eeconf_t, mru_lang_check) + 1,
-               "save_user_mru_if_dirty() writes mru_lang_check..mru_lang_hi as one block");
+_Static_assert(offsetof(poly_eeconf_t, tail6_fmt) == offsetof(poly_eeconf_t, mru_lang_check) + 1,
+               "save_user_mru_if_dirty() writes mru_lang_check..tail6_fmt as one 2-byte block");
 
-// CRC-8 (polynomial 0x07) of the low bytes of the language recents.
-static inline uint8_t mru_lang_check(const uint8_t lo[MRU_CAP]) {
+// CRC-8 (polynomial 0x07) of the language recents: the low bytes, then the high bytes.
+static inline uint8_t mru_lang_check(const uint8_t lo[MRU_CAP], const uint8_t hi[MRU_CAP]) {
     uint8_t crc = 0;
-    for (uint8_t i = 0; i < MRU_CAP; i++) {
-        crc ^= lo[i];
+    for (uint8_t i = 0; i < 2u * MRU_CAP; i++) {
+        crc ^= (i < MRU_CAP) ? lo[i] : hi[i - MRU_CAP];
         for (uint8_t b = 0; b < 8; b++) crc = (uint8_t)((crc & 0x80u) ? (uint8_t)((crc << 1) ^ 0x07u) : (uint8_t)(crc << 1));
     }
     return crc;
@@ -400,7 +401,7 @@ static inline void eeconf_mru_lang(const poly_eeconf_t* ee, const uint8_t** lo, 
     if (ee->tail6_fmt != TAIL6_FMT_OK) {
         *lo = ee->mru_lang;
         *hi = NULL;
-    } else if (ee->mru_lang_check == mru_lang_check(ee->mru_lang)) {
+    } else if (ee->mru_lang_check == mru_lang_check(ee->mru_lang, ee->mru_lang_hi)) {
         *lo = ee->mru_lang;
         *hi = ee->mru_lang_hi;
     } else {

@@ -845,9 +845,9 @@ reading before you change either one.
   0..2 only: the frozen table has codes for "qa".."qc" only. The codes are "qaZZ".."qpZZ" on cmd `7` and `9`. The sectors take 64 KB at the
   top of staging, so `FW_UP_MAX_SIZE` is 0x1E3000 (was 0x1F0000). The language recents
   hold 16-bit numbers: the high bytes are in EEPROM bytes 185..196, valid when byte 184
-  is `0xEB` (`tail6_fmt`) and byte 183 is the CRC-8 of the low bytes (`mru_lang_check`);
-  with the marker and a wrong CRC (an interrupted save) the language recents start
-  empty. The split recents message is 12 bytes longer.
+  is `0xEB` (`tail6_fmt`) and byte 183 is the CRC-8 of the low and high bytes
+  (`mru_lang_check`), written before both arrays; with the marker and a wrong CRC (an
+  interrupted save) the language recents start empty. The split recents message is 12 bytes longer.
   `poly_sync_t` has `user_lang_mask` after `lang` (the user languages the language
   layer lists), the old `lang_reserved` byte is `user_lang_page`, and `ai_pad` shrinks
   to 1 byte. split72's language layer has user

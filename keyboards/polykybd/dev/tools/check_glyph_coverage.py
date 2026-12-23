@@ -7,7 +7,7 @@
     python3 dev/tools/check_glyph_coverage.py -v     # also list every language checked
 
 Walks every cell of the language table (lang/lang_lut.c: base, Shift, Caps and AltGr
-for each of the 160 layouts), expands the named glyphs, skips the display-list op
+for each layout, the OS overrides and the Shift+AltGr hints), expands the named glyphs, skips the display-list op
 bytes and their arguments the way bbox_walk() does, and resolves each remaining
 codepoint against the runtime font table (g_all_fonts, in the order
 fonts/generated/all_fonts_order.json records) with the same rule as
@@ -261,6 +261,22 @@ def os_legend_cells(path):
             yield m.group(4), lang, col, m.group(3)
 
 
+def shift_altgr_cells(path):
+    """Yield (keycode name, language, column, cell source) for every Shift+AltGr hint
+    (the shift_altgr table cog writes from lang/shift_altgr.py)."""
+    with open(path, encoding="utf-8") as f:
+        src = f.read()
+    start = src.rindex("static const shift_altgr_t shift_altgr[]")  # the generated table
+    count = 0
+    for line in src[start:src.index("\n};", start)].splitlines():
+        m = re.match(r"\s*\{LANG_(\w{4}), [\w |]+, \d+, (.*)\},\s*/\*\s*(\w+)\s*\*/", line)
+        if m:
+            count += 1
+            yield m.group(3), f"{m.group(1)[:2].lower()}-{m.group(1)[2:]}", "Shift+AltGr", m.group(2)
+    if count == 0:
+        raise CoverageError(f"no Shift+AltGr hints parsed from {path}")
+
+
 def find_gaps(kb=KB):
     """[(codepoint, language, keycode, column)] for every legend codepoint no font has."""
     table = load_font_table(kb)
@@ -276,6 +292,10 @@ def find_gaps(kb=KB):
         for cp in drawn_codepoints(expand_cell(cell, defs)):
             if font_for(table, cp) is None:
                 gaps.append((cp, lang, key, f"{col}, OS override"))
+    for key, lang, col, cell in shift_altgr_cells(lut):
+        for cp in drawn_codepoints(expand_cell(cell, defs)):
+            if font_for(table, cp) is None:
+                gaps.append((cp, lang, key, col))
     return gaps, langs
 
 

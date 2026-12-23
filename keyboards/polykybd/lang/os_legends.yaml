@@ -431,14 +431,48 @@ se-FI:
     KC_GRAVE: {base: "|", shift: "§", caps: "|", altgr: "`"}
 
 en-IN:
-  # AltGr ā on A and ˍ on - (Shift+AltGr) are the Windows layout's. xkb in(eng) has no
-  # AltGr characters there; Apple ABC-India types ¯ (dead key) and –.
+  # The AltGr letters and ˍ on - (Shift+AltGr) are the Windows layout's. xkb in(eng) has no
+  # AltGr characters there; on macOS it is what Apple ABC-India types, empty where no font
+  # has the character.
   linux:
     KC_A: {altgr: ""}
+    KC_D: {altgr: ""}
+    KC_E: {altgr: ""}
+    KC_G: {altgr: ""}
+    KC_H: {altgr: ""}
+    KC_I: {altgr: ""}
+    KC_M: {altgr: ""}
+    KC_N: {altgr: ""}
+    KC_O: {altgr: ""}
+    KC_Q: {altgr: ""}
+    KC_S: {altgr: ""}
+    KC_T: {altgr: ""}
+    KC_U: {altgr: ""}
+    KC_X: {altgr: ""}
+    KC_Y: {altgr: ""}
     KC_MINUS: {altgr: ""}
   macos:
     KC_A: {altgr: 'U"\xaf"'}
+    KC_D: {altgr: 'U"\xf0"'}
+    KC_E: {altgr: 'U"\xb4"'}
+    KC_G: {altgr: 'U"\xa9"'}
+    KC_H: {altgr: 'U"\x2cd"'}
+    KC_I: {altgr: ""}
+    KC_M: {altgr: 'U"\x2db"'}
+    KC_N: {altgr: 'U"\x2dc"'}
+    KC_O: {altgr: 'U"\xf8"'}
+    KC_Q: {altgr: 'U"\x153"'}
+    KC_S: {altgr: 'U"\xdf"'}
+    KC_T: {altgr: 'U"\xfe"'}
+    KC_U: {altgr: 'U"\xa8"'}
+    KC_X: {altgr: 'U"\x2e"'}
+    KC_Y: {altgr: 'U"\xa5"'}
     KC_MINUS: {altgr: 'U"\x2013"'}
+
+fa-IR:
+  linux:
+    # xkb ir types < with Shift, Windows Persian >; the screen mirrors both.
+    KC_DOT: {shift: ">"}
 
 ar-SA:
   linux:

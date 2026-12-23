@@ -52,6 +52,14 @@ characters on Windows, macOS and Linux, so one set cannot be right everywhere.
   (`lang/scripts/gen_altgr_levels.py`). The keycap tuner offers them as a choice per
   key and OS: one of them, or both side by side. For Linux and macOS its export sets
   the key's `altgr` entry here.
+- **While Shift is held the hint shows the Shift+AltGr character**, and no hint where
+  Shift+AltGr types nothing (maintainer's rule, 2026-12-23). Shift+AltGr held draws the
+  same character at full size, or the Shift legend. cog writes the table `shift_altgr[]`
+  from `lang/shift_altgr.py`, which compares the AltGr cell with the reference layouts
+  (`os_typed.yaml`; `altgr_levels.yaml` for macOS). Nothing is entered by hand. The cell
+  stays unchanged with Shift when it is no answer to "what does AltGr type": the kana, the
+  Latin letters of Cherokee, an undecided difference, a cell that has the Shift+AltGr
+  character already, and a macOS key without data.
 
 ## Current entries
 

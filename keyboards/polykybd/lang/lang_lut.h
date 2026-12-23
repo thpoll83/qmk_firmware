@@ -294,6 +294,10 @@ const uint32_t* translate_keycode_only_shift(poly_lang_t used_lang, uint16_t key
 
 const uint32_t* translate_keycode_only_altgr(poly_lang_t used_lang, uint16_t keycode);
 
+// The AltGr legend for the modifiers held now: the AltGr cell, or while Shift is held what
+// Shift+AltGr types on the active OS. NULL when that is nothing.
+const uint32_t* translate_keycode_altgr_hint(poly_lang_t used_lang, uint16_t keycode, bool shift);
+
 const uint32_t* translate_keycode(poly_lang_t used_lang, uint16_t keycode, bool shift, bool caps_lock);
 
 // The combining mark a glyph of the PUA mark fonts stands for (DEVA_DC_093E -> U+093E), or 0.

@@ -1711,8 +1711,6 @@ unreviewed:
           base: [پ, \]
         KC_D:
           shift: [ِ, null]
-        KC_DOT:
-          shift: [<, '>']
         KC_E:
           shift: [ٍ, null]
         KC_F:

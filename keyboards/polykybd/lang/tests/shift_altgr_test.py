@@ -1,0 +1,75 @@
+"""Unit tests for the AltGr hint while Shift is held (lang/shift_altgr.py).
+
+Run: python3 -m unittest discover -s keyboards/polykybd/lang/tests -p "*_test.py"
+"""
+import os
+import re
+import sys
+import unittest
+
+LANG = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, LANG)
+import shift_altgr as sa  # noqa: E402
+
+
+class HintTest(unittest.TestCase):
+    """hint(what the cell shows, what AltGr types, what Shift+AltGr types)"""
+
+    def test_shows_the_shift_altgr_character(self):
+        self.assertEqual(sa.hint("ā", "ā", "Ā"), "Ā")
+
+    def test_nothing_typed_hides_the_hint(self):
+        self.assertEqual(sa.hint("€", "€", None), "")
+
+    def test_the_same_character_keeps_the_cell(self):
+        self.assertIsNone(sa.hint("€", "€", "€"))
+
+    def test_an_orientation_hint_is_kept(self):
+        # Cherokee's Latin letter: AltGr types something else, so the cell is no answer
+        self.assertIsNone(sa.hint("e", "ꭱ", "Ꭱ"))
+
+    def test_a_cell_with_the_shift_altgr_character_is_kept(self):
+        self.assertIsNone(sa.hint("Ā", "ā", "Ā"))
+
+    def test_both_characters_become_the_shift_altgr_one(self):
+        self.assertEqual(sa.hint("< «", "<", "«"), "«")
+        self.assertEqual(sa.hint("<«", "<", "«"), "«")
+
+    def test_no_legend_gets_no_hint(self):
+        self.assertIsNone(sa.hint(None, "ā", "Ā"))
+
+
+class EntriesTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.table = {(t, o, r): c for t, o, r, c in sa.entries()}
+
+    def test_english_india(self):
+        self.assertEqual(self.table["en-IN", "windows", "KC_A"], [0x100])
+        self.assertEqual(self.table["en-IN", "windows", "KC_4"], [])
+        self.assertNotIn(("en-IN", "linux", "KC_A"), self.table)      # no AltGr there
+
+    def test_one_entry_per_key(self):
+        self.assertEqual(len(self.table), len(sa.entries()))
+
+    def test_exceptions_keep_their_hint(self):
+        accept = sa.legends.flat(sa.legends.load("legend_os_accept.yaml")["kana-hint"]["cells"])
+        self.assertTrue(accept)
+        self.assertFalse([c for c in accept if c[:3] in self.table])
+
+    def test_macos_never_hides_a_hint_without_a_source(self):
+        levels = sa.legends.load("altgr_levels.yaml")
+        for (tag, os_name, row), cps in self.table.items():
+            if os_name == "macos":
+                self.assertIn(row, levels[tag]["macos"])
+
+    def test_the_c_table_is_this_table(self):
+        with open(os.path.join(LANG, "lang_lut.c"), encoding="utf-8") as f:
+            src = f.read()
+        start = src.rindex("static const shift_altgr_t shift_altgr[]")
+        rows = src[start:src.index("\n};", start)].split("\n")[1:]
+        self.assertEqual(sum(len(re.findall("OS_LEGEND_", r)) for r in rows), len(self.table))
+
+
+if __name__ == "__main__":
+    unittest.main()

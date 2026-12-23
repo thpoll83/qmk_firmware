@@ -364,7 +364,7 @@ bool render_key(uint16_t keycode, led_t state, uint8_t mods) {
     }
 
     if (mods & MOD_RALT) {
-        const uint32_t* raw_altgr = translate_keycode_only_altgr(local_state->lang, keycode);
+        const uint32_t* raw_altgr = translate_keycode_altgr_hint(local_state->lang, keycode, shift);
         const bool held_keep_top = cell_keeps_top(raw_altgr);
         // 24 code points with the terminator (maintainer's limit, 2026-12-19); the
         // longest cell in lang_lut.c is 22. A longer stacked cell is drawn as stored.
@@ -525,8 +525,10 @@ bool render_key(uint16_t keycode, led_t state, uint8_t mods) {
         const uint32_t* alt_letter = NULL;
         int8_t alt_x = 0, alt_y = 0, aymin = 0, aymax = 0;
         uint32_t alt_scratch[ALTGR_HALF_MAX_LEN + 3];   // HINT_SMALL, HINT_CUT, the cell, NUL
+        // While Shift is held the hint shows the Shift+AltGr character. A held-only cell
+        // (HINT_HELD) has no hint with Shift either.
         letter = translate_keycode_only_altgr(local_state->lang, keycode);
-        if (cell_is_held_only(letter)) letter = NULL;   // no hint at rest, see HINT_HELD
+        letter = cell_is_held_only(letter) ? NULL : translate_keycode_altgr_hint(local_state->lang, keycode, shift);
         const bool alt_keep_top = cell_keeps_top(letter);  // before ½ prepends \x10
         if (letter != NULL) {
             int8_t v_off = get_setting(v_set, local_state->lang, VAR_ALTGR);

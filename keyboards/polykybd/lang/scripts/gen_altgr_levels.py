@@ -21,6 +21,15 @@ Sources, the same layouts the host selects and the OS audit used
         --host ../../../../../PolyKybdHost
 
 Runs on Linux (libxkbcommon). An OS whose source is missing is left out.
+
+The dump gives no line for a macOS key whose Option and Shift+Option characters are the
+same, or that types nothing with Shift+Option. CLDR has these keys:
+
+    python3 gen_altgr_levels.py --fill-macos --cldr <cldr>/keyboards
+
+adds them to the file as it is. A CLDR layout is used when its name is the Apple name and
+it agrees with 85 % of the keys the file has; for an Apple layout nobody dumped it gives
+all keys.
 """
 import argparse, ctypes, html, json, os, re, sys, unicodedata
 
@@ -197,6 +206,11 @@ CLDR_FILE.update({"rl-RS": "sr-Latn-t-k0-windows", "tf-TR": "tr-t-k0-windows-leg
                   "bp-BG": "bg-t-k0-windows-qwerty-legacy", "gp-GR": "el-POLYTON-t-k0-windows"})
 
 
+# The key maps of the CLDR macOS files: the modifiers that must be held
+CLDR_MAC_LEVEL = {"base": [set()], "shift": [{"shift"}], "altgr": [{"opt"}, {"optL"}],
+                  "shift+altgr": [{"opt", "shift"}, {"optL", "shiftL"}]}
+
+
 def cldr_level(mods):
     if mods is None:
         return "base"
@@ -290,6 +304,92 @@ def mac_layout(dump_dir, tag):
             lv[lvl] = nfc(v) if v else None
         out[iso] = lv
     return name, out
+
+
+def cldr_mac(root, source):
+    """{iso: {level: text}} of every CLDR macOS layout with the Apple name `source`."""
+    plain = lambda n: re.sub(r"[^a-z0-9]", "", n.lower())
+    want = {"Arabic-AZERTY": "arabicnorthafrica"}.get(source, plain(source))
+    out = []
+    for name in sorted(os.listdir(os.path.join(root, "osx"))):
+        if not name.endswith(".xml") or name.startswith("_"):
+            continue
+        src = open(os.path.join(root, "osx", name), encoding="utf-8").read()
+        if want not in {plain(n) for n in re.findall(r'<name value="([^"]+)"', src)[:1]}:
+            continue
+        lay = Layout()
+        for lvl, held in CLDR_MAC_LEVEL.items():
+            for m in re.finditer(r'<keyMap(?:\s+modifiers="([^"]*)")?\s*>(.*?)</keyMap>', src, re.S):
+                keys = [{t for t in alt.split("+") if t and not t.endswith("?")}
+                        for alt in (m.group(1) or "").split()] or [set()]
+                if any(k in held for k in keys):
+                    for iso, to in re.findall(r'<map iso="(\w+)" to="([^"]*)"', m.group(2)):
+                        to = re.sub(r"\\u\{([0-9A-Fa-f]+)\}", lambda x: chr(int(x.group(1), 16)), html.unescape(to))
+                        lay.setdefault("BKSL" if iso == "C12" else iso, {})[lvl] = nfc(to)
+                    break
+        out.append((name, lay))
+    return out
+
+
+def fill_macos(cldr, path, table, cache):
+    """Add the macOS keys that the dump has no line for (see the module text)."""
+    import yaml
+    text = open(path, encoding="utf-8").read()
+    have = yaml.safe_load(text)
+    contract = yaml.safe_load(open(os.path.join(LANG_DIR, "os_layouts.yaml"), encoding="utf-8"))["languages"]
+    lines, n = text.rstrip("\n").split("\n"), 0
+    for tag, entry in contract.items():
+        source = (entry.get("macos") or {}).get("source")
+        old = {k: v for k, v in ((have.get(tag) or {}).get("macos") or {}).items() if k.startswith("KC_")}
+        best = None
+        for name, lay in cldr_mac(cldr, source) if source else ():
+            keys = {}
+            for iso, kc in ISO_KC.items():
+                a, s = printable(lay.get(iso, {}).get("altgr")), printable(lay.get(iso, {}).get("shift+altgr"))
+                typed = [printable(lay.get(iso, {}).get(lv)) for lv in ("base", "shift")]
+                a, s = None if a in typed else a, None if s in typed else s
+                if a or s:
+                    for k in (kc, TWIN.get(kc)):
+                        if k:
+                            keys[k] = {"altgr": a or "", "shift_altgr": s or ""}
+            same = sum(keys.get(k, {}).get("altgr") == v["altgr"] for k, v in old.items())
+            if same >= 0.85 * len(old) and (best is None or same > best[0]):
+                best = (same, name, keys, lay)
+        if not best:
+            continue
+        _, name, keys, lay = best
+        new = [f"    {k}: {{altgr: {q(v['altgr'])}, shift_altgr: {q(v['shift_altgr'])}}}"
+               for k, v in keys.items() if k not in old]
+        if not new:
+            continue
+        n += len(new)
+        # the lines of this language, up to the next one
+        at = next((i for i, ln in enumerate(lines) if ln == f"{tag}:"), None)
+        if at is None:
+            lines += ["", f"{tag}:"]
+            at = len(lines) - 1
+        end = next((i for i in range(at + 1, len(lines)) if lines[i] and not lines[i].startswith(" ")), len(lines))
+        while not lines[end - 1].strip():
+            end -= 1
+        if old:                      # macOS is the last block of a language
+            new.insert(0, f"    # the same with Shift, or nothing with Shift: CLDR 42 {name[:-4]}")
+        else:
+            alphabet = exemplars(cache, tag)
+            text, need, caps = note(tag, "macos", lay, {k: v for k, v in keys.items() if v["shift_altgr"]}, alphabet)
+            use = usage(table, tag, "macos", need, caps, unrated=alphabet is None)
+            if use is None:
+                sys.exit(f"altgr_usage.yaml has no answer for {tag} macos (nothing was written)")
+            new[:0] = [f"  macos:  # Apple {source}, CLDR 42 {name[:-4]}", f"    usage: {q(use[0])}",
+                       f"    note: {q('Everyday use: ' + use[0] + '. ' + use[1] + ' ' + text)}"]
+        lines[end:end] = new
+    write_text(path, "\n".join(lines) + "\n")
+    print(f"{path}: {n} macOS keys added")
+
+
+def write_text(path, text):
+    with open(path + ".tmp", "w", encoding="utf-8") as f:
+        f.write(text)
+    os.replace(path + ".tmp", path)   # an interrupted run leaves the old file
 
 
 def printable(s):
@@ -504,6 +604,8 @@ def main():
     ap.add_argument("--exemplars", default=os.path.join(os.path.expanduser("~"), ".cache", "cldr-exemplars"),
                     help="download cache for the CLDR alphabets (cldr-json characters.json)")
     ap.add_argument("--out", default=os.path.join(LANG_DIR, "altgr_levels.yaml"))
+    ap.add_argument("--fill-macos", action="store_true",
+                    help="only add the macOS keys the dump has no line for, from --cldr")
     a = ap.parse_args()
 
     # A source given on the command line must exist: a mistyped path would otherwise
@@ -513,6 +615,10 @@ def main():
     if a.mac_dump is not None and (not a.mac_dump or not os.path.isdir(a.mac_dump)):
         sys.exit(f"--mac-dump: {a.mac_dump!r} is not a directory")
     os.makedirs(a.exemplars, exist_ok=True)
+    if a.fill_macos:
+        if not a.cldr or not os.path.isdir(os.path.join(a.cldr, "osx")):
+            sys.exit("--fill-macos needs --cldr with an osx/ directory")
+        return fill_macos(a.cldr, a.out, load_usage(os.path.join(LANG_DIR, "altgr_usage.yaml")), a.exemplars)
     xkb = pick = None
     host = os.path.abspath(a.host)
     if not os.path.isfile(os.path.join(host, "polyhost", "input", "xkb_variants.py")):
@@ -530,9 +636,10 @@ def main():
     lines = [
         "# What AltGr and Shift+AltGr type on each key, per OS: the choices the keycap",
         "# tuner offers for a key's AltGr legend. Only keys with a Shift+AltGr character",
-        "# are listed. Each OS has `usage`, how often everyday writing needs them, and a",
-        "# note with the reason (lang/altgr_usage.yaml) and the characters sorted by the",
-        "# language's CLDR alphabet. The firmware does not read this file. Generated by",
+        "# are listed; on macOS also the other keys, from CLDR (--fill-macos). Each OS has",
+        "# `usage`, how often everyday writing needs Shift+AltGr, and a note with the reason",
+        "# (lang/altgr_usage.yaml) and the characters sorted by the language's CLDR alphabet.",
+        "# The firmware does not read this file. Generated by",
         "# lang/scripts/gen_altgr_levels.py; do not edit by hand.",
     ]
     n = 0
@@ -579,10 +686,7 @@ def main():
     if missing:
         sys.exit("altgr_usage.yaml has no answer for these layouts, whose Shift+AltGr "
                  "types letters of the language: " + ", ".join(missing))
-    tmp = a.out + ".tmp"
-    with open(tmp, "w", encoding="utf-8") as f:
-        f.write("\n".join(lines) + "\n")
-    os.replace(tmp, a.out)       # an interrupted run leaves the old file
+    write_text(a.out, "\n".join(lines) + "\n")
     print(f"wrote {a.out}: {n} keys")
 
 

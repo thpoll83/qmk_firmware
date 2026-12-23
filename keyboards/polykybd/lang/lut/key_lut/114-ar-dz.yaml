@@ -31,7 +31,7 @@ cells:
   KC_1: ['&', 1, '&', null]
   KC_2: [E_WITH_ACUTE_SMALL, 2, E_WITH_ACUTE_SMALL, null]
   KC_3: [QUOTE, 3, QUOTE, null]
-  KC_4: ['''', 4, '''', null]
+  KC_4: ['''', 4, '''', CURRENCY_SIGN]
   KC_5: [), 5, ), null]
   KC_6: ['-', 6, '-', null]
   KC_7: [E_WITH_GRAVE_SMALL, 7, E_WITH_GRAVE_SMALL, null]

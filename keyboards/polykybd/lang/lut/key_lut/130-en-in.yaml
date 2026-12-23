@@ -18,7 +18,6 @@ cells:
   KC_X: [null, null, null, LATIN_1E63]
   KC_Y: [null, null, null, N_WITH_TILDE_SMALL]
   KC_4: [null, null, null, U"\x20b9"]
-  KC_MINUS: [null, null, null, U"\x2cd"]
   '{letter.hoffset}': [null, HIDE, null, 50]
   '{letter.voffset}': [null, HIDE, null, 9]
   '{num.hoffset}': [null, 35, null, 50]

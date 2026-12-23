@@ -34,6 +34,7 @@ tt-RU: {all: [rarely, "Capitals of the Russian loanword letters Ц Щ Ь Ё Ъ �
 ky-KG: {all: [sometimes, "Capital Ү Ң Ө start sentences and names (Өзбекстан, Үй)."]}
 
 pl-PL: {all: [sometimes, "Capital Ę Ó Ą Ł Ć start names and sentences (Łódź, Ćwiczenia)."]}
+pz-PL: {macos: [sometimes, "Capital Ś and Ć start names and sentences (Śląsk, Ćwiczenia)."]}
 ro-RO: {all: [sometimes, "Capital Ș and Ț start names and words (Ștefan, Țara)."]}
 ro-MD: {all: [sometimes, "Capital Ș and Ț start names and words (Ștefan, Țara)."]}
 lv-LV: {all: [sometimes, "Capitals with macron or caron start names and sentences (Ēriks, Šis, Čehija)."]}
@@ -86,3 +87,7 @@ iu-CA:
   windows: [sometimes, "Long-vowel syllables with a dot (ᐲ ᒌ) and Nunavik syllables; some words need one."]
   macos: [sometimes, "Long-vowel syllables with a dot (ᐲ ᒌ) and Nunavik syllables; some words need one."]
   all: ["no", "Only symbols."]
+rl-RS: {macos: ["no", "Only symbols and capitals of other languages; č ć š ž đ are on the base layer."]}
+bp-BG: {macos: ["no", "Latin capitals and symbols; no Cyrillic letter."]}
+gp-GR: {macos: [rarely, "Archaic letters (Ϙ Ϝ Ϡ), used in editions of ancient texts."]}
+ck-US: {macos: ["no", "Marks and symbols; no Cherokee letter."]}

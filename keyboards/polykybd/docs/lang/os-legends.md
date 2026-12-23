@@ -60,6 +60,21 @@ characters on Windows, macOS and Linux, so one set cannot be right everywhere.
   stays unchanged with Shift when it is no answer to "what does AltGr type": the kana, the
   Latin letters of Cherokee, an undecided difference, a cell that has the Shift+AltGr
   character already, and a macOS key without data.
+- **Which AltGr characters a layout shows** depends on how much the language uses AltGr
+  on that OS (maintainer's rule, 2026-12-23). `lang/altgr_use.py` finds the class:
+  - `common`: AltGr types at least 3 letters of the language that no other key types
+    (Polish, Latvian, Irish). Every AltGr character is shown.
+  - `signs`: AltGr is the only way to type an ASCII sign or the currency sign (German @ €
+    { }, most of Europe). Shown are the characters of the national Windows layout, ASCII signs,
+    quotation marks, letters and currency of the language, and € ° § – …
+  - `rare`: everything else (US English on macOS). Only the digit and symbol keys have a hint.
+
+  `python3 lang/altgr_use.py` prints the class and the reason per layout and OS.
+  `lang/altgr_use.yaml` decides a class by hand, with the reason. The letters, quotation marks
+  and currency are in `lang/cldr_writing.yaml` (CLDR 49).
+  `lang/scripts/gen_altgr_hints.py` prints the cells for `apply_tuner.py`.
+- No hint repeats a legend of its key: the Hindi 1 key shows १ and has no १ hint, although
+  Windows types it with AltGr (`lang/tests/altgr_use_test.py`).
 
 ## Current entries
 

@@ -1,0 +1,28 @@
+# How much a language uses AltGr (Option on macOS): which AltGr characters its keycaps show.
+# lang/altgr_use.py finds the class of a layout from the characters it types; an entry here
+# decides it by hand, with the reason. Keys: windows, linux, macos, or all.
+#
+#   common  every AltGr character is shown
+#   rare    only on the digit and symbol keys
+#   signs   only the characters people use: see altgr_use.py
+#   keep    the hints are a decision of their own; the rule does not touch them
+en-IN: {all: [common, "The layout exists for its AltGr letters: ā ī ū ṭ ḍ ṇ ś write Indian names and words in Latin letters."]}
+he-IL: {all: [common, "AltGr types the vowel points, the Yiddish letters, ₪ and the Hebrew quotation marks; no other layer has them."]}
+yi-IL: {all: [common, "Yiddish spelling needs the points and ligatures (אַ אָ ײַ) that only AltGr types."]}
+hi-IN: {windows: [common, "Hindi writes ड़ ढ़ ज़ फ़ in everyday words, and AltGr types each of them with one key."]}
+mr-IN: {windows: [common, "Marathi has the Hindi layout with ड़ ढ़ ज़ फ़ on AltGr."]}
+ne-NP: {windows: [common, "AltGr types आ ऊ औ with one key, and the Latin digits."]}
+iu-CA: {all: [common, "The syllables with a long vowel (ᐋ ᑖ ᓈ) are on AltGr only. CLDR has no Inuktitut alphabet to find that."]}
+my-MM: {all: [common, "AltGr types the whole Latin layer; the hints show which letter is where."]}
+dz-BT: {all: [common, "Decided with the Tibetan signs: AltGr has the signs of religious text and the Latin digits."]}
+bo-CN: {all: [common, "Decided with the Tibetan signs: AltGr has the stacked letters."]}
+se-NO: {all: [common, "AltGr types the letters of the other Sámi languages (Lule, Skolt, Inari)."]}
+se-SE: {all: [common, "AltGr types the letters of the other Sámi languages (Lule, Skolt, Inari)."]}
+se-FI: {all: [common, "AltGr types the letters of the other Sámi languages (Lule, Skolt, Inari)."]}
+ps-AF: {all: [common, "AltGr types ے ګ ی with the Arabic ى ك and all ASCII signs; Windows has the same layer."]}
+cb-PL: {linux: [common, "AltGr types ą é ò ó ô ù ł ń ż ã ë. CLDR has no Kashubian alphabet to find that."]}
+sm-WS: {all: [common, "AltGr types the long vowels ā ē ī ō ū. CLDR has no Samoan alphabet to find that."]}
+rr-CK: {linux: [common, "AltGr types the long vowels ā ē ī ō ū. CLDR has no alphabet of Cook Islands Māori."]}
+ja-JP: {all: [keep, "The hint is the kana of the key, as on Japanese keyboards."]}
+ja-US: {all: [keep, "The hint is the kana of the key, as on Japanese keyboards."]}
+ck-US: {all: [keep, "The hint is the Latin letter of the key, for orientation."]}

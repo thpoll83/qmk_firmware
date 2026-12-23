@@ -20,7 +20,7 @@ cells:
   KC_5: [5, '%', 5, DEGREE]
   KC_6: [6, '&', 6, MOD_OGONEK]
   KC_7: [7, /, 7, '`']
-  KC_8: [8, (, 8, MOD_DOT_ACCENT]
+  KC_8: [8, (, 8, MIDDLE_DOT]
   KC_9: [9, ), 9, ACUTE_ACCENT]
   KC_0: [ZERO, EQUALS, ZERO, MOD_HUNGARUMLAUT]
   KC_MINUS: [+, '?', +, DIAERESIS]

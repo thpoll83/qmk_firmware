@@ -2,13 +2,12 @@
 # Rows are named in _rows.yaml. lang/lang_table.py documents the format.
 cells:
   header: [kl-GL, null, null, null]
-  KC_D: [d, D, null, LATIN_00F0]
+  KC_D: [d, D, null, null]
   KC_E: [e, E, null, EURO_SIGN]
-  KC_K: [k, K, null, LATIN_0138]
+  KC_K: [k, K, null, null]
   KC_M: [m, M, null, MICRO_SIGN]
-  KC_P: [p, P, null, LATIN_00FE]
-  KC_Q: [null, null, null, U"\b\b@"]
-  KC_S: [s, S, null, ESZETT]
+  KC_P: [p, P, null, null]
+  KC_S: [s, S, null, null]
   KC_1: [1, '!', 1, null]
   KC_2: [2, QUOTE, 2, U"\b\b@"]
   KC_3: [3, '#', 3, U"\f\f\f" POUND_SIGN]

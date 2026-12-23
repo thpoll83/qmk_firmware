@@ -30,6 +30,7 @@ cells:
   KC_COMMA: [UMLAUT_O_SMALL, UMLAUT_O, null, null]
   KC_DOT: [C_WITH_CEDILLA_SMALL, C_WITH_CEDILLA, null, null]
   KC_SLASH: [., ':', ., null]
+  KC_NONUS_BACKSLASH: [null, null, null, '|']
   '{letter.hoffset}': [null, HIDE, null, 50]
   '{letter.voffset}': [null, HIDE, null, 12]
   '{num.hoffset}': [null, 28, null, 52]

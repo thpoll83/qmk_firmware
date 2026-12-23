@@ -428,6 +428,16 @@ polykybd_mines_plan_INC := \
 	$(POLY_BASE_PATH) \
 	keyboards/polykybd
 
+# fire_plan.c is the model of the FIREPLACE RGB effect (rgb_matrix_kb.inc). Pure: the
+# grid is a plain struct and the seed is passed in.
+polykybd_fire_plan_SRC := \
+	$(POLY_BASE_PATH)/fire_plan.c \
+	$(POLY_BASE_PATH)/tests/fire_plan_tests.cpp
+
+polykybd_fire_plan_INC := \
+	$(POLY_BASE_PATH) \
+	keyboards/polykybd
+
 # ai_events.c is the pure part of AI mode (ai_mode.h): the event ring of cmd 45 op 2,
 # the key-index mapping and the checks on op 1 and cmd 46. The firmware binding is
 # ai_mode.c.

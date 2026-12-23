@@ -36,6 +36,7 @@ TEST_LIST += polykybd_ime_held_slots
 TEST_LIST += polykybd_core1_suspend
 TEST_LIST += polykybd_fw_stage
 TEST_LIST += polykybd_mines_plan
+TEST_LIST += polykybd_fire_plan
 TEST_LIST += polykybd_ai_events
 TEST_LIST += polykybd_attn_guide
 TEST_LIST += polykybd_screen_fx_plan

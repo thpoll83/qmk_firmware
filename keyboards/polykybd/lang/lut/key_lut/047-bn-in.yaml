@@ -3,6 +3,7 @@
 cells:
   header: [bn-IN, null, null, 1093]
   KC_A: [BENG_DC_09CB, BENGALI_0993, BENG_DC_09CB, null]
+  KC_B: [ব, null, ব, null]
   KC_C: [BENGALI_09AE, BENGALI_09A3, BENGALI_09AE, null]
   KC_D: [BENG_DC_09CD, BENGALI_0985, BENG_DC_09CD, null]
   KC_E: [BENG_DC_09BE, BENGALI_0986, BENG_DC_09BE, null]
@@ -44,7 +45,7 @@ cells:
   KC_QUOTE: [BENGALI_099F, BENGALI_09A0, BENGALI_099F, null]
   KC_COMMA: [',', BENGALI_09B7, ',', null]
   KC_DOT: [., null, ., null]
-  KC_SLASH: [BENGALI_09AF, BENGALI_09DF, BENGALI_09AF, null]
+  KC_SLASH: [য়, য, য়, null]
   '{letter.hoffset}': [null, 40, null, 52]
   '{letter.voffset}': [null, 0, null, 12]
   '{num.hoffset}': [null, 28, null, 52]

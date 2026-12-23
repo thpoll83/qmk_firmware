@@ -3054,6 +3054,37 @@
 #define DK_CEDILLA                  	U"\x100058"
 #define DK_DOT_ABOVE                	U"\x100059"
 #define DK_MACRON                   	U"\x10005A"
+#define LOW_9_QUOTE                 	U"\x201A"
+#define DBL_LOW_9_QUOTE             	U"\x201E"
+#define GREEK_SM_ARCHAIC_KOPPA      	U"\x3D9"
+#define GREEK_STIGMA                	U"\x3DA"
+#define GREEK_SM_STIGMA             	U"\x3DB"
+#define GREEK_SM_DIGAMMA            	U"\x3DD"
+#define GREEK_KOPPA                 	U"\x3DE"
+#define GREEK_SAMPI                 	U"\x3E0"
+#define GREEK_SM_SAMPI              	U"\x3E1"
+#define PUNCT_2013                  	U"\x2013"
+#define CYRILLIC_SM_IOTIFIED_BIG_YUS	U"\x46D"
+#define DK_PERISPOMENI              	U"\x10005B"
+#define DK_YPOGEGRAMMENI            	U"\x10005C"
+#define DK_PSILI                    	U"\x10005D"
+#define DK_DASIA                    	U"\x10005E"
+#define DK_PSILI_VARIA              	U"\x10005F"
+#define DK_PSILI_OXIA               	U"\x100060"
+#define DK_PSILI_PERISPOMENI        	U"\x100061"
+#define DK_DASIA_VARIA              	U"\x100062"
+#define DK_DASIA_OXIA               	U"\x100063"
+#define DK_DASIA_PERISPOMENI        	U"\x100064"
+#define DK_DIALYTIKA_TONOS          	U"\x100065"
+#define DK_DIALYTIKA_VARIA          	U"\x100066"
+#define CHEROKEE_SMALL_13A3         	U"\xE360"
+#define CHEROKEE_SMALL_13A9         	U"\xE361"
+#define CHEROKEE_SMALL_13B3         	U"\xE362"
+#define CHEROKEE_SMALL_13CF         	U"\xE363"
+#define CHEROKEE_SMALL_13D9         	U"\xE364"
+#define CHEROKEE_SMALL_13E3         	U"\xE365"
+#define CHEROKEE_SMALL_13E9         	U"\xE366"
+#define CHEROKEE_SMALL_13F2         	U"\xE367"
 //[[[end]]]
 
 // The two layer-key marks, resident in IconsFont beside ICON_LAYER. Defined here
@@ -3115,6 +3146,10 @@
                                     //   SMALL takes priority: put it right before the glyph,
                                     //   after any \x10 and its nudges, so the held view (which
                                     //   drops the \x10) draws 3/4 and the preview stays half.
+#define HINT_CUT         U"\x1C"      // a SMALL run halves the full-size glyph also where the fonts
+                                    //   have a hint-face glyph for it (the tuner's size "½"; without it
+                                    //   \x10 is its "small"). Put it right after the \x10; no
+                                    //   effect without one.
 #define HINT_TOP         U"\x1A"      // first in a LUT cell, or right after HINT_HELD: a legend too
                                     //   tall for the keycap keeps its top and clips at the bottom
                                     //   (legend_plan_clamp_keep_top); without it the top clips

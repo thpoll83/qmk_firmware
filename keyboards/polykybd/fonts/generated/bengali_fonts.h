@@ -727,3 +727,120 @@ const GFXfont NotoSansBengali_Regular_BengaliMatra_16pt7b PROGMEM = {
  };
 
 // Approx. 1233 bytes
+
+// /tmp/fontconvert_pinned -f /home/user/qmk_firmware/keyboards/polykybd/fonts/noto-sans-bengali/NotoSansBengali-Regular.ttf -p 17 -H auto -v _BengaliHint_ -r 40 -Y 40 -o 851968 -b 32 2438 2439 2441 2441 2447 2447 2451 2451 2493 2493 2510 2510 
+// Visualize your font via https://tchapi.github.io/Adafruit-GFX-Font-Customiser
+
+/* num ranges: 6 */
+const uint8_t NotoSansBengali_Regular_BengaliHint_17px16bBitmaps[] PROGMEM = {
+  /* range 0 (0x986 - 0x987): */  0x02, 0x00, 0x32, 0x00, 0xC2, 0x00, 0x82, 0x01, 0x02, 0x03, 0x3E, 0x02,
+  0x3E, 0x02, 0x0A, 0x02, 0x1A, 0x01, 0xF2, 0x01, 0x02, 0x03, 0x02, 0x06,
+  0xFE, 0x0F, 0x02, 0x00, 0x02, 0x00, 0x02, 0x00, 0x04, 0x00, 0xFF, 0x0F,
+  0x02, 0x00, 0x02, 0x00, 0x23, 0x00, 0x00, 0x24, 0x30, 0x00, 0xE4, 0x23,
+  0x00, 0xE4, 0x23, 0x00, 0xA4, 0x60, 0x00, 0xA4, 0x60, 0x00, 0x38, 0x91,
+  0x00, 0x20, 0x8E, 0x00, 0x20, 0x00, 0x01
+  /* range 1 (0x989 - 0x989): */  , 0x20, 0x01, 0x23, 0x0F, 0x24,
+  0x38, 0x24, 0x60, 0x24, 0x40, 0xE4, 0x87, 0x24, 0x88, 0x24, 0x88, 0x24,
+  0x86, 0x38, 0x43, 0x20, 0x3E, 0x20, 0x00
+  /* range 2 (0x98f - 0x98f): */  , 0xE0, 0x01, 0x00, 0x01, 0x00,
+  0x02, 0x00, 0x02, 0x3C, 0x02, 0x32, 0x01, 0x31, 0x01, 0x01, 0x01, 0x01,
+  0x02, 0xFE, 0x07
+  /* range 3 (0x993 - 0x993): */  , 0x04, 0x00, 0x3C, 0x00, 0xE0, 0x00, 0x80, 0x01, 0x1C,
+  0x02, 0x1A, 0x06, 0x03, 0x04, 0x31, 0x04, 0x31, 0x04, 0x31, 0x06, 0xFE,
+  0x01
+  /* range 4 (0x9bd - 0x9bd): */  , 0x01, 0x00, 0x81, 0x00, 0x99, 0x01, 0x9F, 0x01, 0x84, 0x01, 0x84,
+  0x03, 0x48, 0x06, 0x78, 0x04, 0x00, 0x0C
+  /* range 5 (0x9ce - 0x9ce): */  , 0x3C, 0x00, 0x62, 0x00, 0xCF,
+  0x00, 0x91, 0x00, 0x91, 0x01, 0x0E, 0x03, 0x00, 0x0F, 0x00, 0x0E
+ };
+
+const GFXglyph NotoSansBengali_Regular_BengaliHint_17px16bGlyphs[] PROGMEM = {
+// bmpOff,   w,   h,xAdv, xOff, yOff      range 0 (0x986 - 0x987)
+  {     0,  20,  12,  20,    0,  -11 },   // 0x986 uni0986  (#0)
+  {    40,   9,  17,   9,    0,  -15 },   // 0x987 uni0987  (#1)
+  {     0,   0,   0,   0,    0,    0 },   // 0x988 (skip)
+// bmpOff,   w,   h,xAdv, xOff, yOff      range 1 (0x989 - 0x989)
+  {    67,  12,  16,  12,    0,  -15 },   // 0x989 uni0989  (#2)
+  {     0,   0,   0,   0,    0,    0 },   // 0x98A (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x98B (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x98C (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x98D (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x98E (skip)
+// bmpOff,   w,   h,xAdv, xOff, yOff      range 2 (0x98f - 0x98f)
+  {    91,  10,  11,  13,    1,  -10 },   // 0x98F uni098F  (#3)
+  {     0,   0,   0,   0,    0,    0 },   // 0x990 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x991 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x992 (skip)
+// bmpOff,   w,   h,xAdv, xOff, yOff      range 3 (0x993 - 0x993)
+  {   111,  11,  11,  12,    0,  -10 },   // 0x993 uni0993  (#4)
+  {     0,   0,   0,   0,    0,    0 },   // 0x994 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x995 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x996 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x997 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x998 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x999 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x99A (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x99B (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x99C (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x99D (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x99E (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x99F (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x9A0 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x9A1 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x9A2 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x9A3 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x9A4 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x9A5 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x9A6 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x9A7 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x9A8 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x9A9 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x9AA (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x9AB (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x9AC (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x9AD (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x9AE (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x9AF (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x9B0 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x9B1 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x9B2 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x9B3 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x9B4 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x9B5 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x9B6 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x9B7 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x9B8 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x9B9 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x9BA (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x9BB (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x9BC (skip)
+// bmpOff,   w,   h,xAdv, xOff, yOff      range 4 (0x9bd - 0x9bd)
+  {   133,   9,  12,   9,    0,  -10 },   // 0x9BD uni09BD  (#5)
+  {     0,   0,   0,   0,    0,    0 },   // 0x9BE (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x9BF (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x9C0 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x9C1 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x9C2 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x9C3 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x9C4 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x9C5 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x9C6 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x9C7 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x9C8 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x9C9 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x9CA (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x9CB (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x9CC (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x9CD (skip)
+// bmpOff,   w,   h,xAdv, xOff, yOff      range 5 (0x9ce - 0x9ce)
+  {   151,   8,  12,  10,    1,  -10 } }; // 0x9CE uni09CE  (#6)
+
+const GFXfont NotoSansBengali_Regular_BengaliHint_17px16b PROGMEM = {
+  (uint8_t  *)NotoSansBengali_Regular_BengaliHint_17px16bBitmaps,
+  (GFXglyph *)NotoSansBengali_Regular_BengaliHint_17px16bGlyphs,
+  0xD0986, // first
+  0xD09CE, // last
+  40   //height
+ };
+
+// Approx. 685 bytes

@@ -1,0 +1,996 @@
+# The reference OS layout of every language: the layout its keycaps must match.
+#
+# Written by hand. To change a legend because "the OS types something else", first check
+# that the layout here is the one people have; then lang/scripts/check_legends_os.py says
+# which cells differ. CI runs that check, so a cell cannot move away from its layout.
+#
+# windows  klid          the KLID Microsoft installs for the language
+#          why           required when Microsoft installs another one, or lists none
+#          not_compared  why the cells are not compared (no data, or an IME)
+#          none          Microsoft lists no layout for the language
+# linux    xkb           the layout the host app selects; none / not_compared as above
+# macos    source        the Apple input source (com.apple.keylayout.<source>)
+#
+# After an edit run lang/scripts/snapshot_os_layouts.py: it checks this file against
+# Microsoft's list and the host app, and rewrites os_typed.yaml.
+languages:
+  en-US:
+    windows: {klid: "00000409"}  # US
+    linux: {xkb: "us"}
+    macos: {source: US}
+  de-DE:
+    windows: {klid: "00000407"}  # German
+    linux: {xkb: "de"}
+    macos: {source: German}
+  fr-FR:
+    windows: {klid: "0000040c"}  # French
+    linux: {xkb: "fr"}
+    macos: {source: French}
+  es-ES:
+    windows: {klid: "0000040a"}  # Spanish
+    linux: {xkb: "es"}
+    macos: {source: Spanish-ISO}
+  pt-PT:
+    windows: {klid: "00000816"}  # Portuguese
+    linux: {xkb: "pt"}
+    macos: {source: Portuguese}
+  it-IT:
+    windows: {klid: "00000410"}  # Italian
+    linux: {xkb: "it"}
+    macos: {source: Italian}
+  tr-TR:
+    windows: {klid: "0000041f"}  # Turkish Q
+    linux: {xkb: "tr"}
+    macos: {source: Turkish-QWERTY-PC}
+  ko-KR:
+    windows: {none: "an IME composes Hangul; the keycaps show the jamo"}
+    linux: {xkb: "kr", not_compared: "an IME composes Hangul; the keycaps show the jamo"}
+    macos: {source: 2SetHangul}
+  ja-JP:
+    windows: {klid: "00000411", why: "not on Microsoft's list (Japanese IME on the Japanese layout)"}  # Japanese
+    linux: {xkb: "jp"}
+    macos: {source: US}
+  ar-SA:
+    windows: {klid: "00000401"}  # Arabic (101)
+    linux: {xkb: "ara"}
+    macos: {source: Arabic}
+  el-GR:
+    windows: {klid: "00000408"}  # Greek
+    linux: {xkb: "gr"}
+    macos: {source: Greek}
+  uk-UA:
+    windows: {klid: "00020422"}  # Ukrainian (Enhanced)
+    linux: {xkb: "ua"}
+    macos: {source: Ukrainian-PC}
+  ru-RU:
+    windows: {klid: "00000419"}  # Russian
+    linux: {xkb: "ru"}
+    macos: {source: RussianWin}
+  be-BY:
+    windows: {klid: "00000423"}  # Belarusian
+    linux: {xkb: "by"}
+    macos: {source: Byelorussian}
+  kk-KZ:
+    windows: {klid: "0000043f"}  # Kazakh
+    linux: {xkb: "kz"}
+    macos: {source: Kazakh}
+  bg-BG:
+    windows: {klid: "00030402"}  # Bulgarian
+    linux: {xkb: "bg"}
+    macos: {source: Bulgarian}
+  pl-PL:
+    windows: {klid: "00000415"}  # Polish (Programmers)
+    linux: {xkb: "pl"}
+    macos: {source: PolishPro}
+  ro-RO:
+    windows: {klid: "00010418"}  # Romanian (Standard)
+    linux: {xkb: "ro"}
+    macos: {source: Romanian-Standard}
+  zh-CN:
+    windows: {klid: "00000409", why: "an IME on the US layout"}  # US
+    linux: {xkb: "cn"}
+    macos: {source: US}
+  nl-NL:
+    windows: {klid: "00020409"}  # United States-International
+    linux: {xkb: "nl"}
+    macos: {source: Dutch}
+  he-IL:
+    windows: {klid: "0002040d"}  # Hebrew (Standard)
+    linux: {xkb: "il"}
+    macos: {source: Hebrew}
+  sv-SE:
+    windows: {klid: "0000041d"}  # Swedish
+    linux: {xkb: "se"}
+    macos: {source: Swedish}
+  fi-FI:
+    windows: {klid: "0000040b"}  # Finnish
+    linux: {xkb: "fi"}
+    macos: {source: Finnish}
+  nn-NO:
+    windows: {klid: "00000414"}  # Norwegian
+    linux: {xkb: "no"}
+    macos: {source: Norwegian}
+  da-DK:
+    windows: {klid: "00000406"}  # Danish
+    linux: {xkb: "dk"}
+    macos: {source: Danish}
+  hu-HU:
+    windows: {klid: "0000040e"}  # Hungarian
+    linux: {xkb: "hu"}
+    macos: {source: Hungarian}
+  cs-CZ:
+    windows: {klid: "00000405"}  # Czech
+    linux: {xkb: "cz"}
+    macos: {source: Czech}
+  hr-HR:
+    windows: {klid: "0000041a", not_compared: "CLDR 42 has no file for Standard"}  # Standard
+    linux: {xkb: "hr"}
+    macos: {source: Croatian-PC}
+  sk-SK:
+    windows: {klid: "0000041b"}  # Slovak
+    linux: {xkb: "sk"}
+    macos: {source: Slovak}
+  lt-LT:
+    windows: {klid: "00010427"}  # Lithuanian
+    linux: {xkb: "lt"}
+    macos: {source: Lithuanian}
+  lv-LV:
+    windows: {klid: "00020426"}  # Latvian (Standard)
+    linux: {xkb: "lv"}
+    macos: {source: Latvian}
+  et-EE:
+    windows: {klid: "00000425"}  # Estonian
+    linux: {xkb: "ee"}
+    macos: {source: Estonian}
+  pt-BR:
+    windows: {klid: "00000416"}  # Portuguese (Brazil ABNT)
+    linux: {xkb: "br"}
+    macos: {source: Brazilian-ABNT2}
+  sr-RS:
+    windows: {klid: "00000c1a"}  # Serbian (Cyrillic)
+    linux: {xkb: "rs"}
+    macos: {source: Serbian}
+  mk-MK:
+    windows: {klid: "0001042f", not_compared: "CLDR 42 has no file for Macedonian - Standard"}  # Macedonian - Standard
+    linux: {xkb: "mk"}
+    macos: {source: Macedonian}
+  fa-IR:
+    windows: {klid: "00000429"}  # Persian
+    linux: {xkb: "ir"}
+    macos: {source: Persian}
+  hi-IN:
+    windows: {klid: "00000439"}  # Devanagari - INSCRIPT
+    linux: {xkb: "in"}
+    macos: {source: Devanagari}
+  mr-IN:
+    windows: {klid: "0000044e"}  # Marathi
+    linux: {xkb: "in(marathi)"}
+    macos: {source: Marathi}
+  ne-NP:
+    windows: {klid: "00000461"}  # Nepali
+    linux: {xkb: "np"}
+    macos: {source: Nepali}
+  mn-MN:
+    windows: {klid: "00000450"}  # Mongolian Cyrillic
+    linux: {xkb: "mn"}
+    macos: {source: Mongolian-Cyrillic}
+  ur-PK:
+    windows: {klid: "00000420"}  # Urdu
+    linux: {xkb: "pk"}
+    macos: {source: Urdu}
+  en-GB:
+    windows: {klid: "00000809"}  # United Kingdom
+    linux: {xkb: "gb"}
+    macos: {source: British-PC}
+  es-MX:
+    windows: {klid: "0000080a"}  # Latin American
+    linux: {xkb: "latam"}
+    macos: {source: LatinAmerican}
+  de-CH:
+    windows: {klid: "00000807"}  # Swiss German
+    linux: {xkb: "ch"}
+    macos: {source: SwissGerman}
+  fr-BE:
+    windows: {klid: "0000080c"}  # Belgian French
+    linux: {xkb: "be"}
+    macos: {source: Belgian}
+  fr-CA:
+    windows: {klid: "00001009"}  # Canadian French
+    linux: {xkb: "ca"}
+    macos: {source: CanadianFrench-PC}
+  th-TH:
+    windows: {klid: "0000041e"}  # Thai Kedmanee
+    linux: {xkb: "th"}
+    macos: {source: Thai}
+  bn-IN:
+    windows: {klid: "00020445"}  # Bangla - INSCRIPT
+    linux: {xkb: "in(ben)"}
+    macos: {source: Bangla}
+  te-IN:
+    windows: {klid: "0000044a"}  # Telugu
+    linux: {xkb: "in(tel)"}
+    macos: {source: Telugu}
+  ta-IN:
+    windows: {klid: "00020449", not_compared: "CLDR 42 has no file for Tamil 99"}  # Tamil 99
+    linux: {xkb: "in(tam)"}
+    macos: {source: Tamil99}
+  zh-TW:
+    windows: {none: "an IME composes; the keycaps show Bopomofo"}
+    linux: {xkb: "tw", not_compared: "an IME composes; the keycaps show Bopomofo"}
+    macos: {source: US}
+  ka-GE:
+    windows: {klid: "00010437"}  # Georgian (QWERTY)
+    linux: {xkb: "ge"}
+    macos: {source: Georgian-QWERTY}
+  hy-AM:
+    windows: {klid: "0002042b"}  # Armenian Phonetic
+    linux: {xkb: "am"}
+    macos: {source: Armenian-HMQWERTY}
+  id-ID:
+    windows: {klid: "00000409"}  # US
+    linux: {xkb: "id"}
+    macos: {source: US}
+  az-AZ:
+    windows: {klid: "0000042c"}  # Azerbaijani Latin
+    linux: {xkb: "az"}
+    macos: {source: Azeri}
+  is-IS:
+    windows: {klid: "0000040f"}  # Icelandic
+    linux: {xkb: "is"}
+    macos: {source: Icelandic}
+  vi-VN:
+    windows: {klid: "0000042a", why: "not on Microsoft's list"}  # Vietnamese
+    linux: {xkb: "vn"}
+    macos: {source: Vietnamese}
+  zh-HK:
+    windows: {none: "an IME composes; the keycaps show Cangjie"}
+    linux: {none: "xkb has no layout for it"}
+    macos: {source: US}
+  en-AU:
+    windows: {klid: "00000409"}  # US
+    linux: {xkb: "au"}
+    macos: {source: Australian}
+  en-NZ:
+    windows: {klid: "00001409", not_compared: "CLDR 42 has no file for NZ Aotearoa"}  # NZ Aotearoa
+    linux: {xkb: "nz"}
+    macos: {source: NewZealand}
+  mi-NZ:
+    windows: {klid: "00000481"}  # Maori
+    linux: {xkb: "nz(mao)"}
+    macos: {source: Maori}
+  sm-WS:
+    windows: {none: "Microsoft lists no layout for it"}
+    linux: {xkb: "us(haw)"}
+    macos: {source: Samoan}
+  fj-FJ:
+    windows: {klid: "00000409", why: "not on Microsoft's list; US like the other languages of the region"}  # US
+    linux: {xkb: "us"}
+    macos: {source: US}
+  tl-PH:
+    windows: {klid: "00000409", why: "not on Microsoft's list; US like the other languages of the region"}  # US
+    linux: {xkb: "ph"}
+    macos: {source: US}
+  hw-US:
+    windows: {klid: "00000475"}  # Hawaiian
+    linux: {xkb: "us(haw)"}
+    macos: {source: Hawaiian}
+  en-ZA:
+    windows: {klid: "00000409"}  # US
+    linux: {xkb: "za"}
+    macos: {source: US}
+  af-ZA:
+    windows: {klid: "00000409"}  # US
+    linux: {xkb: "za"}
+    macos: {source: US}
+  ar-EG:
+    windows: {klid: "00000401"}  # Arabic (101)
+    linux: {xkb: "eg"}
+    macos: {source: Arabic}
+  sw-KE:
+    windows: {klid: "00000409"}  # US
+    linux: {xkb: "ke"}
+    macos: {source: US}
+  am-ET:
+    windows: {none: "Microsoft lists no layout for it"}
+    linux: {xkb: "et"}
+    macos: {source: Geez-QWERTY}
+  yo-NG:
+    windows: {klid: "0000046a"}  # Yoruba
+    linux: {xkb: "ng(yoruba)"}
+    macos: {source: Yoruba}
+  en-NG:
+    windows: {klid: "00000409", why: "not on Microsoft's list; US like the other languages of the region"}  # US
+    linux: {xkb: "ng"}
+    macos: {source: US}
+  ar-MA:
+    windows: {klid: "00020401"}  # Arabic (102) AZERTY
+    linux: {xkb: "ma"}
+    macos: {source: Arabic-AZERTY}
+  ar-IQ:
+    windows: {klid: "00000401"}  # Arabic (101)
+    linux: {xkb: "iq"}
+    macos: {source: Arabic}
+  ku-IQ:
+    windows: {klid: "00000492"}  # Central Kurdish
+    linux: {xkb: "iq(ku_ara)"}
+    macos: {source: Kurdish-Sorani}
+  ms-MY:
+    windows: {klid: "00000409"}  # US
+    linux: {xkb: "us"}
+    macos: {source: US}
+  uz-UZ:
+    windows: {klid: "00000409"}  # US
+    linux: {xkb: "uz(latin)"}
+    macos: {source: US}
+  en-CA:
+    windows: {klid: "00000409"}  # US
+    linux: {xkb: "ca"}
+    macos: {source: Canadian}
+  es-AR:
+    windows: {klid: "0000080a"}  # Latin American
+    linux: {xkb: "latam"}
+    macos: {source: LatinAmerican}
+  en-PG:
+    windows: {klid: "00000409", why: "not on Microsoft's list; US like the other languages of the region"}  # US
+    linux: {xkb: "us"}
+    macos: {source: US}
+  ty-PF:
+    windows: {klid: "0000040c", why: "not on Microsoft's list; French like the French-speaking countries"}  # French
+    linux: {xkb: "fr"}
+    macos: {source: French}
+  es-CO:
+    windows: {klid: "0000080a"}  # Latin American
+    linux: {xkb: "latam"}
+    macos: {source: LatinAmerican}
+  es-PE:
+    windows: {klid: "0000080a"}  # Latin American
+    linux: {xkb: "latam"}
+    macos: {source: LatinAmerican}
+  es-VE:
+    windows: {klid: "0000080a"}  # Latin American
+    linux: {xkb: "latam"}
+    macos: {source: LatinAmerican}
+  es-CL:
+    windows: {klid: "0000080a"}  # Latin American
+    linux: {xkb: "latam"}
+    macos: {source: LatinAmerican}
+  es-EC:
+    windows: {klid: "0000080a"}  # Latin American
+    linux: {xkb: "latam"}
+    macos: {source: LatinAmerican}
+  es-GT:
+    windows: {klid: "0000080a"}  # Latin American
+    linux: {xkb: "latam"}
+    macos: {source: LatinAmerican}
+  es-DO:
+    windows: {klid: "0000080a"}  # Latin American
+    linux: {xkb: "latam"}
+    macos: {source: LatinAmerican}
+  es-BO:
+    windows: {klid: "0000080a"}  # Latin American
+    linux: {xkb: "latam"}
+    macos: {source: LatinAmerican}
+  es-PY:
+    windows: {klid: "0000080a"}  # Latin American
+    linux: {xkb: "latam"}
+    macos: {source: LatinAmerican}
+  es-CR:
+    windows: {klid: "0000080a"}  # Latin American
+    linux: {xkb: "latam"}
+    macos: {source: LatinAmerican}
+  es-SV:
+    windows: {klid: "0000080a"}  # Latin American
+    linux: {xkb: "latam"}
+    macos: {source: LatinAmerican}
+  es-HN:
+    windows: {klid: "0000080a"}  # Latin American
+    linux: {xkb: "latam"}
+    macos: {source: LatinAmerican}
+  es-PA:
+    windows: {klid: "0000080a"}  # Latin American
+    linux: {xkb: "latam"}
+    macos: {source: LatinAmerican}
+  es-UY:
+    windows: {klid: "0000080a"}  # Latin American
+    linux: {xkb: "latam"}
+    macos: {source: LatinAmerican}
+  es-NI:
+    windows: {klid: "0000080a"}  # Latin American
+    linux: {xkb: "latam"}
+    macos: {source: LatinAmerican}
+  de-AT:
+    windows: {klid: "00000407"}  # German
+    linux: {xkb: "at"}
+    macos: {source: Austrian}
+  nl-BE:
+    windows: {klid: "00000813"}  # Belgian (Period)
+    linux: {xkb: "be"}
+    macos: {source: Belgian}
+  ca-ES:
+    windows: {klid: "0000040a"}  # Spanish
+    linux: {xkb: "es"}
+    macos: {source: Spanish-ISO}
+  en-IE:
+    windows: {klid: "00001809"}  # Irish
+    linux: {xkb: "ie"}
+    macos: {source: Irish}
+  bs-BA:
+    windows: {klid: "0000041a", not_compared: "CLDR 42 has no file for Standard"}  # Standard
+    linux: {xkb: "ba"}
+    macos: {source: Croatian-PC}
+  fr-CH:
+    windows: {klid: "0000100c"}  # Swiss French
+    linux: {xkb: "ch(fr)"}
+    macos: {source: SwissFrench}
+  sl-SI:
+    windows: {klid: "00000424"}  # Slovenian
+    linux: {xkb: "si"}
+    macos: {source: Slovenian}
+  fo-FO:
+    windows: {klid: "00000406"}  # Danish
+    linux: {xkb: "fo"}
+    macos: {source: Faroese}
+  ar-AE:
+    windows: {klid: "00000401"}  # Arabic (101)
+    linux: {xkb: "ara"}
+    macos: {source: Arabic}
+  ar-SY:
+    windows: {klid: "00000401"}  # Arabic (101)
+    linux: {xkb: "sy"}
+    macos: {source: Arabic}
+  ar-JO:
+    windows: {klid: "00000401"}  # Arabic (101)
+    linux: {xkb: "ara"}
+    macos: {source: Arabic}
+  ar-LB:
+    windows: {klid: "00000401"}  # Arabic (101)
+    linux: {xkb: "ara"}
+    macos: {source: Arabic}
+  ar-YE:
+    windows: {klid: "00000401"}  # Arabic (101)
+    linux: {xkb: "ara"}
+    macos: {source: Arabic}
+  ar-KW:
+    windows: {klid: "00000401"}  # Arabic (101)
+    linux: {xkb: "ara"}
+    macos: {source: Arabic}
+  ar-OM:
+    windows: {klid: "00000401"}  # Arabic (101)
+    linux: {xkb: "ara"}
+    macos: {source: Arabic}
+  ar-PS:
+    windows: {klid: "00000401", why: "not on Microsoft's list; Arabic (101) as in ar-SA"}  # Arabic (101)
+    linux: {xkb: "ara"}
+    macos: {source: Arabic}
+  ar-QA:
+    windows: {klid: "00000401"}  # Arabic (101)
+    linux: {xkb: "ara"}
+    macos: {source: Arabic}
+  ar-BH:
+    windows: {klid: "00000401"}  # Arabic (101)
+    linux: {xkb: "ara"}
+    macos: {source: Arabic}
+  ar-DZ:
+    windows: {klid: "00020401"}  # Arabic (102) AZERTY
+    linux: {xkb: "dz(ar)"}
+    macos: {source: Arabic-AZERTY}
+  ar-SD:
+    windows: {klid: "00000401", why: "not on Microsoft's list; Arabic (101) as in ar-SA"}  # Arabic (101)
+    linux: {xkb: "ara"}
+    macos: {source: Arabic}
+  ar-TN:
+    windows: {klid: "00020401"}  # Arabic (102) AZERTY
+    linux: {xkb: "ara(azerty)"}
+    macos: {source: Arabic-AZERTY}
+  ar-LY:
+    windows: {klid: "00000401"}  # Arabic (101)
+    linux: {xkb: "ara"}
+    macos: {source: Arabic}
+  fr-CD:
+    windows: {klid: "0000040c"}  # French
+    linux: {xkb: "fr"}
+    macos: {source: French}
+  fr-CI:
+    windows: {klid: "0000040c"}  # French
+    linux: {xkb: "fr"}
+    macos: {source: French}
+  fr-CM:
+    windows: {klid: "0000040c"}  # French
+    linux: {xkb: "cm(french)"}
+    macos: {source: French}
+  fr-SN:
+    windows: {klid: "0000040c"}  # French
+    linux: {xkb: "sn"}
+    macos: {source: French}
+  fr-MG:
+    windows: {klid: "0000040c", why: "not on Microsoft's list; French like the French-speaking countries"}  # French
+    linux: {xkb: "fr"}
+    macos: {source: French}
+  en-GH:
+    windows: {klid: "00000409", why: "not on Microsoft's list; US like the other languages of the region"}  # US
+    linux: {xkb: "gh"}
+    macos: {source: US}
+  en-UG:
+    windows: {klid: "00000409", why: "not on Microsoft's list; US like the other languages of the region"}  # US
+    linux: {xkb: "us"}
+    macos: {source: US}
+  en-ZM:
+    windows: {klid: "00000409", why: "not on Microsoft's list; US like the other languages of the region"}  # US
+    linux: {xkb: "us"}
+    macos: {source: US}
+  sw-TZ:
+    windows: {klid: "00000409", why: "not on Microsoft's list; US like the other languages of the region"}  # US
+    linux: {xkb: "us"}
+    macos: {source: US}
+  pt-AO:
+    windows: {klid: "00000816", why: "not on Microsoft's list; Portuguese as in Portugal"}  # Portuguese
+    linux: {xkb: "pt"}
+    macos: {source: Portuguese}
+  pt-MZ:
+    windows: {klid: "00000816", why: "not on Microsoft's list; Portuguese as in Portugal"}  # Portuguese
+    linux: {xkb: "pt"}
+    macos: {source: Portuguese}
+  bn-BD:
+    windows: {klid: "00000445"}  # Bangla
+    linux: {xkb: "bd"}
+    macos: {source: Bangla}
+  en-IN:
+    windows: {klid: "00004009"}  # English (India)
+    linux: {xkb: "in(eng)"}
+    macos: {source: ABC-India}
+  en-PK:
+    windows: {klid: "00000409", why: "not on Microsoft's list; US like the other languages of the region"}  # US
+    linux: {xkb: "us"}
+    macos: {source: US}
+  en-PH:
+    windows: {klid: "00000409"}  # US
+    linux: {xkb: "ph"}
+    macos: {source: US}
+  en-SG:
+    windows: {klid: "00000409"}  # US
+    linux: {xkb: "us"}
+    macos: {source: US}
+  en-LK:
+    windows: {klid: "00000409", why: "not on Microsoft's list; US like the other languages of the region"}  # US
+    linux: {xkb: "us"}
+    macos: {source: US}
+  ky-KG:
+    windows: {klid: "00000440"}  # Kyrgyz Cyrillic
+    linux: {xkb: "kg"}
+    macos: {source: Kyrgyz-Cyrillic}
+  tg-TJ:
+    windows: {klid: "00000428"}  # Tajik
+    linux: {xkb: "tj"}
+    macos: {source: Tajik-Cyrillic}
+  en-GU:
+    windows: {klid: "00000409", why: "not on Microsoft's list; US like the other languages of the region"}  # US
+    linux: {xkb: "us"}
+    macos: {source: US}
+  en-SB:
+    windows: {klid: "00000409", why: "not on Microsoft's list; US like the other languages of the region"}  # US
+    linux: {xkb: "us"}
+    macos: {source: US}
+  en-VU:
+    windows: {klid: "00000409", why: "not on Microsoft's list; US like the other languages of the region"}  # US
+    linux: {xkb: "us"}
+    macos: {source: US}
+  en-FM:
+    windows: {klid: "00000409", why: "not on Microsoft's list; US like the other languages of the region"}  # US
+    linux: {xkb: "us"}
+    macos: {source: US}
+  fr-NC:
+    windows: {klid: "0000040c", why: "not on Microsoft's list; French like the French-speaking countries"}  # French
+    linux: {xkb: "fr"}
+    macos: {source: French}
+  to-TO:
+    windows: {none: "Microsoft lists no layout for it"}
+    linux: {xkb: "us(haw)"}
+    macos: {source: Tongan}
+  eu-ES:
+    windows: {klid: "0000040a"}  # Spanish
+    linux: {xkb: "es"}
+    macos: {source: Spanish-ISO}
+  gl-ES:
+    windows: {klid: "0000040a"}  # Spanish
+    linux: {xkb: "es"}
+    macos: {source: Spanish-ISO}
+  rm-CH:
+    windows: {klid: "00000807"}  # Swiss German
+    linux: {xkb: "ch"}
+    macos: {source: SwissGerman}
+  cy-GB:
+    windows: {klid: "00000452"}  # United Kingdom Extended
+    linux: {xkb: "gb"}
+    macos: {source: Welsh}
+  ga-IE:
+    windows: {klid: "00001809"}  # Irish
+    linux: {xkb: "ie"}
+    macos: {source: Irish}
+  mt-MT:
+    windows: {klid: "0000043a"}  # Maltese 47-Key
+    linux: {xkb: "mt"}
+    macos: {source: Maltese}
+  lb-LU:
+    windows: {klid: "0000046e"}  # Luxembourgish
+    linux: {xkb: "ch"}
+    macos: {source: SwissFrench}
+  se-NO:
+    windows: {klid: "0000043b"}  # Norwegian with Sami
+    linux: {xkb: "no(smi)"}
+    macos: {source: NorthernSami}
+  gn-PY:
+    windows: {klid: "00000474"}  # Guarani
+    linux: {xkb: "latam"}
+    macos: {source: LatinAmerican}
+  qu-PE:
+    windows: {klid: "0000080a", why: "not on Microsoft's list; Latin American as in the country's Spanish"}  # Latin American
+    linux: {xkb: "latam"}
+    macos: {source: LatinAmerican}
+  ay-BO:
+    windows: {klid: "0000080a", why: "not on Microsoft's list; Latin American as in the country's Spanish"}  # Latin American
+    linux: {xkb: "latam"}
+    macos: {source: LatinAmerican}
+  nv-US:
+    windows: {none: "Microsoft lists no layout for it"}
+    linux: {xkb: "us"}
+    macos: {source: Navajo}
+  nh-MX:
+    windows: {klid: "0000080a", why: "not on Microsoft's list; Latin American as in the country's Spanish"}  # Latin American
+    linux: {xkb: "latam"}
+    macos: {source: LatinAmerican}
+  ps-AF:
+    windows: {klid: "00000463"}  # Pashto (Afghanistan)
+    linux: {xkb: "af(ps)"}
+    macos: {source: AfghanPashto}
+  iu-CA:
+    windows: {klid: "0001045d"}  # Inuktitut - Naqittaut
+    linux: {xkb: "ca(ike)"}
+    macos: {source: Inuktitut-Nunavut}
+  cr-CA:
+    windows: {none: "Microsoft lists no layout for it"}
+    linux: {xkb: "ca"}
+    macos: {source: US}
+  ck-US:
+    windows: {klid: "0000045c"}  # Cherokee Nation
+    linux: {xkb: "us(chr)"}
+    macos: {source: Cherokee-Nation}
+  ja-US:
+    windows: {klid: "00000409", why: "an IME on the US layout"}  # US
+    linux: {xkb: "us"}
+    macos: {source: US}
+  sq-AL:
+    windows: {klid: "0000041c"}  # Albanian
+    linux: {xkb: "al"}
+    macos: {source: Albanian}
+  br-FR:
+    windows: {klid: "0000040c"}  # French
+    linux: {xkb: "fr"}
+    macos: {source: French}
+  ro-MD:
+    windows: {klid: "00010418"}  # Romanian (Standard)
+    linux: {xkb: "md"}
+    macos: {source: Romanian-Standard}
+  nb-NO:
+    windows: {klid: "00000414"}  # Norwegian
+    linux: {xkb: "no"}
+    macos: {source: Norwegian}
+  tk-TM:
+    windows: {klid: "00000442"}  # Turkmen
+    linux: {xkb: "tm"}
+    macos: {source: Turkmen}
+  tt-RU:
+    windows: {klid: "00010444"}  # Tatar
+    linux: {xkb: "ru(tt)"}
+    macos: {source: RussianWin}
+  ba-RU:
+    windows: {klid: "0000046d"}  # Bashkir
+    linux: {xkb: "ru(bak)"}
+    macos: {source: RussianWin}
+  ku-TR:
+    windows: {none: "Microsoft lists no layout for it"}
+    linux: {xkb: "tr(ku)"}
+    macos: {source: Kurdish-Kurmanji}
+  ha-NG:
+    windows: {klid: "00000468"}  # Hausa
+    linux: {xkb: "ng"}
+    macos: {source: Hausa}
+  ig-NG:
+    windows: {klid: "00000470"}  # Igbo
+    linux: {xkb: "ng(igbo)"}
+    macos: {source: Igbo}
+  zu-ZA:
+    windows: {klid: "00000409"}  # US
+    linux: {xkb: "za"}
+    macos: {source: US}
+  xh-ZA:
+    windows: {klid: "00000409"}  # US
+    linux: {xkb: "za"}
+    macos: {source: US}
+  so-SO:
+    windows: {klid: "00000409"}  # US
+    linux: {xkb: "us"}
+    macos: {source: US}
+  wo-SN:
+    windows: {klid: "00000488"}  # Wolof
+    linux: {xkb: "sn"}
+    macos: {source: French}
+  rw-RW:
+    windows: {klid: "00000409"}  # US
+    linux: {xkb: "us"}
+    macos: {source: US}
+  jv-ID:
+    windows: {klid: "00000409", why: "not on Microsoft's list; US like the other languages of the region"}  # US
+    linux: {xkb: "id"}
+    macos: {source: US}
+  su-ID:
+    windows: {klid: "00000409", why: "not on Microsoft's list; US like the other languages of the region"}  # US
+    linux: {xkb: "id"}
+    macos: {source: US}
+  gu-IN:
+    windows: {klid: "00000447"}  # Gujarati
+    linux: {xkb: "in(guj)"}
+    macos: {none: "not decided"}
+  pa-IN:
+    windows: {klid: "00000446"}  # Punjabi
+    linux: {xkb: "in(guru)"}
+    macos: {none: "not decided"}
+  as-IN:
+    windows: {klid: "0000044d"}  # Assamese - INSCRIPT
+    linux: {xkb: "in(ben)"}
+    macos: {none: "not decided"}
+  ti-ER:
+    windows: {none: "Microsoft lists no layout for it"}
+    linux: {xkb: "et"}
+    macos: {none: "not decided"}
+  ti-ET:
+    windows: {none: "Microsoft lists no layout for it"}
+    linux: {xkb: "et"}
+    macos: {none: "not decided"}
+  sd-PK:
+    windows: {klid: "00000420"}  # Urdu
+    linux: {xkb: "pk(snd)"}
+    macos: {none: "not decided"}
+  ug-CN:
+    windows: {klid: "00010480"}  # Uyghur
+    linux: {xkb: "cn(ug)"}
+    macos: {none: "not decided"}
+  ks-IN:
+    windows: {none: "Microsoft lists no layout for it"}
+    linux: {xkb: "in(urd-winkeys)"}
+    macos: {none: "not decided"}
+  yi-IL:
+    windows: {none: "Microsoft lists no layout for it"}
+    linux: {xkb: "il"}
+    macos: {none: "not decided"}
+  kn-IN:
+    windows: {klid: "0000044b"}  # Kannada
+    linux: {xkb: "in(kan)"}
+    macos: {none: "not decided"}
+  ml-IN:
+    windows: {klid: "0000044c"}  # Malayalam
+    linux: {xkb: "in(mal)"}
+    macos: {none: "not decided"}
+  or-IN:
+    windows: {klid: "00000448"}  # Odia
+    linux: {xkb: "in(ori)"}
+    macos: {none: "not decided"}
+  si-LK:
+    windows: {klid: "0001045b", why: "the keycaps show Sinhala - Wij 9, and the host selects it when it is installed"}  # Sinhala - Wij 9
+    linux: {xkb: "lk"}
+    macos: {none: "not decided"}
+  km-KH:
+    windows: {klid: "00000453"}  # Khmer
+    linux: {xkb: "kh"}
+    macos: {none: "not decided"}
+  lo-LA:
+    windows: {klid: "00000454"}  # Lao
+    linux: {xkb: "la"}
+    macos: {none: "not decided"}
+  my-MM:
+    windows: {klid: "00130c00", not_compared: "CLDR 42 has no file for Myanmar (Visual order)"}  # Myanmar (Visual order)
+    linux: {xkb: "mm"}
+    macos: {none: "not decided"}
+  bo-CN:
+    windows: {klid: "00010451"}  # Tibetan (PRC) - Updated
+    linux: {xkb: "cn(tib)"}
+    macos: {none: "not decided"}
+  dz-BT:
+    windows: {klid: "00000c51"}  # Dzongkha
+    linux: {xkb: "bt"}
+    macos: {none: "not decided"}
+  dv-MV:
+    windows: {klid: "00000465"}  # Divehi Phonetic
+    linux: {xkb: "mv"}
+    macos: {none: "not decided"}
+  zg-MA:
+    windows: {none: "Microsoft lists no layout for it"}
+    linux: {xkb: "ma(tifinagh)"}
+    macos: {none: "not decided"}
+  nq-GN:
+    windows: {none: "Microsoft lists no layout for it"}
+    linux: {xkb: "gn"}
+    macos: {none: "not decided"}
+  kl-GL:
+    windows: {klid: "00000406"}  # Danish
+    linux: {xkb: "dk"}
+    macos: {none: "not decided"}
+  gd-GB:
+    windows: {klid: "00011809"}  # Scottish Gaelic
+    linux: {xkb: "gb(gla)"}
+    macos: {none: "not decided"}
+  se-SE:
+    windows: {klid: "0000083b"}  # Swedish with Sami
+    linux: {xkb: "se(smi)"}
+    macos: {none: "not decided"}
+  se-FI:
+    windows: {klid: "0001083b"}  # Finnish with Sami
+    linux: {xkb: "fi(smi)"}
+    macos: {none: "not decided"}
+  ak-GH:
+    windows: {none: "Microsoft lists no layout for it"}
+    linux: {xkb: "gh(akan)"}
+    macos: {none: "not decided"}
+  ee-GH:
+    windows: {none: "Microsoft lists no layout for it"}
+    linux: {xkb: "gh(ewe)"}
+    macos: {none: "not decided"}
+  ff-GH:
+    windows: {none: "Microsoft lists no layout for it"}
+    linux: {xkb: "gh(fula)"}
+    macos: {none: "not decided"}
+  ki-KE:
+    windows: {none: "Microsoft lists no layout for it"}
+    linux: {xkb: "ke(kik)"}
+    macos: {none: "not decided"}
+  tn-BW:
+    windows: {klid: "00000432"}  # Setswana
+    linux: {xkb: "bw"}
+    macos: {none: "not decided"}
+  bm-ML:
+    windows: {none: "Microsoft lists no layout for it"}
+    linux: {xkb: "ml"}
+    macos: {none: "not decided"}
+  kb-DZ:
+    windows: {none: "Microsoft lists no layout for it"}
+    linux: {xkb: "dz"}
+    macos: {none: "not decided"}
+  om-ET:
+    windows: {klid: "00000409"}  # US
+    linux: {xkb: "us"}
+    macos: {none: "not decided"}
+  mg-MG:
+    windows: {klid: "0000040c", why: "not on Microsoft's list; French like the French-speaking countries"}  # French
+    linux: {xkb: "fr"}
+    macos: {none: "not decided"}
+  ny-MW:
+    windows: {none: "Microsoft lists no layout for it"}
+    linux: {xkb: "us"}
+    macos: {none: "not decided"}
+  sn-ZW:
+    windows: {none: "Microsoft lists no layout for it"}
+    linux: {xkb: "us"}
+    macos: {none: "not decided"}
+  rn-BI:
+    windows: {none: "Microsoft lists no layout for it"}
+    linux: {xkb: "us"}
+    macos: {none: "not decided"}
+  st-LS:
+    windows: {none: "Microsoft lists no layout for it"}
+    linux: {xkb: "us"}
+    macos: {none: "not decided"}
+  lg-UG:
+    windows: {none: "Microsoft lists no layout for it"}
+    linux: {xkb: "us"}
+    macos: {none: "not decided"}
+  ln-CD:
+    windows: {klid: "0000040c", why: "not on Microsoft's list; French like the French-speaking countries"}  # French
+    linux: {xkb: "fr"}
+    macos: {none: "not decided"}
+  tp-PG:
+    windows: {none: "Microsoft lists no layout for it"}
+    linux: {xkb: "us"}
+    macos: {none: "not decided"}
+  bi-VU:
+    windows: {none: "Microsoft lists no layout for it"}
+    linux: {xkb: "us"}
+    macos: {none: "not decided"}
+  ch-GU:
+    windows: {none: "Microsoft lists no layout for it"}
+    linux: {xkb: "us"}
+    macos: {none: "not decided"}
+  mh-MH:
+    windows: {none: "Microsoft lists no layout for it"}
+    linux: {xkb: "us"}
+    macos: {none: "not decided"}
+  rr-CK:
+    windows: {none: "Microsoft lists no layout for it"}
+    linux: {xkb: "nz(mao)"}
+    macos: {none: "not decided"}
+  cg-ME:
+    windows: {none: "Microsoft lists no layout for it"}
+    linux: {xkb: "me"}
+    macos: {none: "not decided"}
+  oc-FR:
+    windows: {klid: "0000040c"}  # French
+    linux: {xkb: "fr(oci)"}
+    macos: {none: "not decided"}
+  ds-DE:
+    windows: {klid: "0002042e"}  # Sorbian Standard
+    linux: {xkb: "de(dsb_qwertz)"}
+    macos: {none: "not decided"}
+  cb-PL:
+    windows: {none: "Microsoft lists no layout for it"}
+    linux: {xkb: "pl(csb)"}
+    macos: {none: "not decided"}
+  sz-PL:
+    windows: {none: "Microsoft lists no layout for it"}
+    linux: {xkb: "pl(szl)"}
+    macos: {none: "not decided"}
+  at-ES:
+    windows: {none: "Microsoft lists no layout for it"}
+    linux: {xkb: "es(ast)"}
+    macos: {none: "not decided"}
+  fu-IT:
+    windows: {none: "Microsoft lists no layout for it"}
+    linux: {xkb: "it(fur)"}
+    macos: {none: "not decided"}
+  sx-IT:
+    windows: {none: "Microsoft lists no layout for it"}
+    linux: {xkb: "it(scn)"}
+    macos: {none: "not decided"}
+  ct-UA:
+    windows: {none: "Microsoft lists no layout for it"}
+    linux: {xkb: "ua(crh)"}
+    macos: {none: "not decided"}
+  cv-RU:
+    windows: {none: "Microsoft lists no layout for it"}
+    linux: {xkb: "ru(cv)"}
+    macos: {none: "not decided"}
+  os-RU:
+    windows: {none: "Microsoft lists no layout for it"}
+    linux: {xkb: "ru(os_winkeys)"}
+    macos: {none: "not decided"}
+  fy-NL:
+    windows: {klid: "00020409"}  # United States-International
+    linux: {xkb: "nl"}
+    macos: {none: "not decided"}
+  co-FR:
+    windows: {klid: "0000040c"}  # French
+    linux: {xkb: "fr"}
+    macos: {none: "not decided"}
+  sc-IT:
+    windows: {none: "Microsoft lists no layout for it"}
+    linux: {xkb: "it"}
+    macos: {none: "not decided"}
+  wa-BE:
+    windows: {none: "Microsoft lists no layout for it"}
+    linux: {xkb: "be"}
+    macos: {none: "not decided"}
+  kw-GB:
+    windows: {none: "Microsoft lists no layout for it"}
+    linux: {xkb: "gb"}
+    macos: {none: "not decided"}
+  gv-IM:
+    windows: {none: "Microsoft lists no layout for it"}
+    linux: {xkb: "gb"}
+    macos: {none: "not decided"}
+  pz-PL:
+    windows: {klid: "00010415", why: "Polish (214), the second Polish layout"}  # Polish (214)
+    linux: {xkb: "pl(qwertz)"}
+    macos: {source: Polish}
+  rl-RS:
+    windows: {klid: "0000081a"}  # Serbian (Latin)
+    linux: {xkb: "rs(latin)"}
+    macos: {source: Serbian-Latin}
+  tf-TR:
+    windows: {klid: "0001041f", why: "Turkish F, the second Turkish layout"}  # Turkish F
+    linux: {xkb: "tr(f)"}
+    macos: {source: Turkish-Standard}
+  bp-BG:
+    windows: {klid: "00040402", why: "Bulgarian phonetic, the second Bulgarian layout"}  # Bulgarian (Phonetic Traditional)
+    linux: {xkb: "bg(phonetic)"}
+    macos: {source: Bulgarian-Phonetic}
+  gp-GR:
+    windows: {klid: "00060408", why: "Greek polytonic, the second Greek layout"}  # Greek Polytonic
+    linux: {xkb: "gr(polytonic)"}
+    macos: {source: GreekPolytonic}

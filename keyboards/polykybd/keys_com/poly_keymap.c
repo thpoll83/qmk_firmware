@@ -610,7 +610,8 @@ const uint32_t* to_static_text(uint16_t keycode, led_t state) {
                                                                 : MID_TWO_LINE("REC", "macro");
 
         // Language keycodes: the tag without its script ("de-DE", "haw-US"), as a user
-        // slot shows it (ulang_tag_text). render_lang_flag_key() draws flag and frame.
+        // slot shows it (ulang_tag_text). A second layout of a language has a label of
+        // its own ("trf-TR"; lang_sets.py KEY_LABELS). render_lang_flag_key() draws flag and frame.
         case KCL_ENUS ... KCL_END - 1: {
             static const uint32_t* const lang_code[NUM_LANG] = {
                 /*[[[cog
@@ -620,7 +621,7 @@ const uint32_t* to_static_text(uint16_t keycode, led_t state) {
                 for _code, _tag in zip(languages, _tags):
                     _m = lang_sets.TAG_RE.fullmatch(_tag)
                     assert _m and _m.group(3) == _code[2:], (_code, _tag)
-                    cog.outl(f'U"{_m.group(1)}-{_m.group(3)}",')
+                    cog.outl(f'U"{lang_sets.key_label(_code, _tag)}",')
                 ]]]*/
                 U"en-US",
                 U"de-DE",
@@ -863,6 +864,10 @@ const uint32_t* to_static_text(uint16_t keycode, led_t state) {
                 U"kw-GB",
                 U"gv-IM",
                 U"pol-PL",
+                U"srl-RS",
+                U"trf-TR",
+                U"bgp-BG",
+                U"elp-GR",
                 //[[[end]]]
             };
             return lang_code[keycode - KCL_ENUS];

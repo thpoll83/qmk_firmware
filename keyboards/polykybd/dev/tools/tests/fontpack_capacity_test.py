@@ -40,6 +40,19 @@ class FontpackCapacityTest(unittest.TestCase):
                               _read("base", "fontpack.h")).group(1))
         self.assertLessEqual(limit, 255)
 
+    def test_both_manifests_list_the_same_fonts(self):
+        """reship_bundles.py writes the bundle manifest only. The index is not compared:
+        the bundles give the fonts of the tail (flags, hint icons) fixed numbers."""
+        def fonts(entries):
+            return sorted((f["symbol"], f["first"], f["last"]) for f in entries)
+        full = json.loads(_read("fonts", "generated", "fontpack.manifest.json"))
+        bundles = json.loads(_read("fonts", "generated", "fontpack_bundles.manifest.json"))
+        self.assertEqual(
+            fonts(full["fonts"]), fonts(f for b in bundles["bundles"] for f in b["fonts"]),
+            "run: cd fonts && python3 fontpack.py build --out /tmp/fontpack.bin "
+            "--manifest generated/fontpack.manifest.json")
+        self.assertEqual(full["font_count"], len(full["fonts"]))
+
 
 if __name__ == "__main__":
     unittest.main()

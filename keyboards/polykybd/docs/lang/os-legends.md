@@ -74,16 +74,30 @@ layout the host selects (`polyhost/input/xkb_variants.py`).
 | ml-IN | Linux | xkb `in(mal)`: no chillu letters on Shift+V X . 6 8, ASCII Shift legends on 1 2 6 8 /, nothing on AltGr+Q |
 | or-IN | Linux | xkb `in(ori)`: ଵ on B, nothing on Z, ଯ @ on /, visarga ଃ on the base of -, no AltGr legends |
 | si-LK | Linux | xkb has no Wijesekara layout; the host selects `lk(sin_phonetic)`, phonetic: 44 keys get their own Linux legends (letters on their Latin sound keys, US digits and punctuation). The generator writes the block |
-| yi-IL | Linux | xkb `il` adds the Yiddish digraphs װ on AltGr+Y and ױ on AltGr+G. Windows Hebrew has only ײ on AltGr+H |
+| si-LK | Windows | the column is Sinhala - Wij 9 (`0001045b`), not the default Sinhala layout (`0000045b`). The host selects Wij 9 when it is installed |
+| hr-HR bs-BA | Linux | xkb `hr` `ba`: ` ~ on the key left of 1 (Windows Croatian: the dead keys ¸ ¨) |
+| mk-MK | macOS | Apple Macedonian has other Shift characters on 2 3 6 8 9 0 - = (" # & ( ) = ? *); the column follows Windows Macedonian - Standard and xkb `mk` |
+| ky-KG | Linux | xkb `kg`: ө ң ү on - = \, which are plain signs on Windows |
+| lb-LU | Windows | Luxembourgish types è é à on the base and ü ö ä on Shift; the host selects xkb `ch`, the reverse |
+| he-IL | macOS | Apple Hebrew: Shift types a pointed letter on a few keys and no Latin capital; Option has the points on the digit row |
+| ck-US | Windows | Cherokee Nation (`kbdcher.dll`) types a whole word on 1 2 3 (ᏣᎳᎩ, ᎣᏏᏲ, ᏩᏙ); AltGr types the digit |
+| ck-US | Linux | xkb `us(chr)`: Caps Lock types the Shift syllable |
+| th-TH | Windows | Thai Kedmanee: Caps Lock types the Shift character; ฃ ฅ on the key beside the left Shift |
+| fr-BE nl-BE | Windows | Caps Lock types the Shift character on the digits and the punctuation |
 | km-KH lo-LA my-MM bo-CN dz-BT dv-MV | Linux | xkb `kh` `la` `mm` `cn(tib)` `bt` `mv` differ from the Windows layouts on 41, 21, 6, 48, 2 and 7 keys; the generator writes those keys with all four legends |
 | bo-CN | Linux | M is the subjoin key (no character); its legend is the halanta on the dotted circle, ྅ on AltGr |
 | gd-GB | Linux | xkb `gb(gla)`: à è ì ò ù on AltGr (Windows: á é í ó ú), nothing on AltGr+Y, the UK grave key |
-| ar-SA and the 17 other ar-* | Linux | xkb `ara`: the Arabic-Indic digits on AltGr+1..0 and چ گ ژ ڤ پ ٱ on AltGr+[ ; . T F H. The column follows Windows Arabic (101), which has no AltGr characters |
-| uk-UA | Linux | xkb `ua`: ' and ʼ on the key left of 1 (Windows: ё Ё); the Shift legend is ’, as no font has U+02BC |
+| ar-SA and the other ar-* | Linux | xkb `ara`: the Arabic-Indic digits on AltGr+1..0 and چ گ ژ ڤ پ ٱ on AltGr+[ ; . T F H. The column follows Windows Arabic (101), which has no AltGr characters |
+| ar-DZ ar-MA ar-TN | Linux | The column follows Windows Arabic (102) AZERTY, the Windows default for the three countries. xkb `dz(ar)`, `ma` and `ara(azerty)` have the same number row, but the vowel signs and brackets of Arabic (101) on Shift+A S C V [ ], and ذ on the key left of 1 |
+| ar-DZ ar-MA ar-TN | macOS | Apple Arabic - AZERTY: the brackets on 5 and - are the other way round than on Windows; Shift+A S C V [ ] as on Linux. ⚠️ From a third-party layout list, not yet checked with `dump_macos_layout.py` |
+| sm-WS to-TO | Linux | xkb has no layout for them; the host selects `us(haw)`: ʻ on the ' key, ' on AltGr+' |
+| sm-WS to-TO | macOS | Apple Samoan has ʻ on the ' key, Apple Tongan on the key left of 1. ⚠️ Same source as the Arabic row above |
+| uk-UA | Linux | xkb `ua`: ' and ʼ on the key left of 1 (Windows Ukrainian (Enhanced): ' ₴); the Shift legend is ’, as no font has U+02BC; ґ on \, / \| on the ISO key |
 | se-SE se-FI | Linux | xkb `se(smi)`, `fi(smi)`: ± on AltGr+-, \| § on the key left of 1, no AltGr legend on å and ŋ |
 | pl-PL | Linux | xkb `pl`: € on AltGr+5 (Windows Polish (Programmers): AltGr+U, where xkb types ↓) |
 | pl-PL | macOS | Apple Polish Pro: € on Option+3; Option+U is a dead ¨ |
 | pz-PL | Linux | xkb `pl(qwertz)`: € on AltGr+E and \| on AltGr+W (Windows Polish (214): € on AltGr+U, ¦ on AltGr+W); Shift+4 types $, not ¤ |
+| rl-RS tf-TR bp-BG gp-GR | Linux, macOS | the second layouts of Serbian, Turkish, Bulgarian and Greek; the comment above each block in `os_legends.yaml` lists the keys. Greek polytonic has its accents on other keys on each OS |
 | sk-SK | Linux | xkb `sk`: \\ \| on the ISO key left of Y (Windows Slovak: & *) |
 | sk-SK | Windows | Caps Lock leaves the number row lower case (ľ š č ť ž ý á í é); xkb `sk` and macOS Slovak type the capitals, which the table shows |
 | pt-BR | Linux | xkb `br`: © on AltGr+C (Windows Portuguese (Brazil ABNT): ₢, the table) |
@@ -146,28 +160,60 @@ These are `key_lut` errors on every OS. They are not OS cases:
 
 ## Checking the tables
 
-`lang/scripts/check_legends_os.py` compares every table's base and Shift legends with
-what Windows (CLDR release-42) and xkb (the layout the host picks) type, after applying
-this file's overrides. Run it after a table change:
+Every language has one reference layout per OS, named in `lang/os_layouts.yaml`. The
+keycaps must match it. `lang/scripts/check_legends_os.py` compares them, and CI runs it.
+
+| File in `lang/` | What it is | Written by |
+|---|---|---|
+| `os_layouts.yaml` | the reference layout per language and OS | hand |
+| `os_typed.yaml` | the characters those layouts type | `scripts/snapshot_os_layouts.py` |
+| `legend_os_accept.yaml` | the known differences, each under a reason | `check_legends_os.py --accept` |
 
 ```bash
-git clone --depth 1 --branch release-42 --filter=blob:none --sparse \
-    https://github.com/unicode-org/cldr.git /tmp/cldr42
-git -C /tmp/cldr42 sparse-checkout set keyboards/windows
-python3 lang/scripts/check_legends_os.py --cldr /tmp/cldr42/keyboards --host ../../../PolyKybdHost
+python3 lang/scripts/check_legends_os.py             # exit 0, or one line per wrong cell
+python3 lang/scripts/check_legends_os.py --history   # cells that went back to an older value
 ```
 
-- `lang/legend_os_accept.yaml` lists today's known differences (1,978 cells in 129
-  languages on 2026-12-22), each as what the OS types and what the keyboard draws: a
-  listed cell that changes to another wrong legend is reported too. Some are intended
-  (the OS cases above); many are legends still to fix (fixed so far: #560
-  Latin-American Spanish, #561 sk-SK, #562 French). Fix the table or this file, run the
-  script, and delete the entries it reports as no longer different.
-- ⚠️ "The reference is another layout" means the host or CLDR picks a layout in another
-  script or arrangement for that language (for example xkb `my`, Jawi, for ms-MY; xkb
-  `pk`, Urdu, for en-PK; CLDR `pl` Polish (214) for pl-PL, which follows Polish
-  (Programmers)). Those pairs are not compared. Check whether the host's pick is right.
-- The Windows file is chosen by locale, with the aliases in the script: the
-  Latin-American Spanish copies use `es-419`, pt-AO and pt-MZ use `pt-PT`.
-- Not in CI: it needs libxkbcommon, a PolyKybdHost checkout and the CLDR release-42 files.
+The check needs no network and no OS library. Its input is only files in this repository.
+
+Before you change a legend because an OS types something else:
+
+1. Look up the language in `os_layouts.yaml`. The Windows entry is the layout Microsoft
+   installs for the language ("Default input locales for Windows language packs"); another
+   one needs a `why`. The Linux entry is the layout the host app selects.
+2. If the layout there is right, correct the cell in `key_lut` or `os_legends.yaml`.
+3. If the layout is wrong, correct `os_layouts.yaml`, run `snapshot_os_layouts.py`, and copy
+   the file to PolyKybdHost `tests/input/data/`, where a test compares it with what the host
+   selects.
+4. A cell that must differ goes under a reason: `--accept <reason> --only <language>`, with
+   `--why` for a new reason.
+
+- `unreviewed` is the state of 2026-12-22 (2,205 cells). ⚠️ It is not a list of errors.
+  Many entries are one pattern over all keys of a language, for example Latin letters or
+  native digits as AltGr hints, and such a pattern is probably a decision. Ask the
+  maintainer before you change it, then record the answer as a reason. The script refuses
+  to add to the group.
+- Caps Lock on Linux is confirmed by typing (`scripts/type_linux_layouts.py`). On Windows it
+  is read from Microsoft's layout DLLs through kbdlayout.info, because CLDR 42 has the Shift
+  character where Caps Lock acts on AltGr only.
+- `caps-unreviewed` is the same for the legends with Caps Lock on, which the check has
+  compared since 2026-12-22. The 38 cells left are in languages whose keycaps show another
+  layout than the reference (hy-AM, iu-CA, se-*, ro-*, en-CA, cr-CA, bn-BD).
+- The other groups are exceptions. `confirmed` is the date the maintainer agreed; without it
+  the reason is an assumption. `check_legends_os.py --review` lists them, unconfirmed ones
+  first, then the longest unreviewed. When an exception still makes sense, write the date
+  in `reviewed`; when it does not, correct the cells and delete the group.
+- The he-IL and yi-IL columns follow Microsoft Hebrew (Standard) (`kbdhebl3.dll`), which is
+  also xkb `il`. Shift types the Latin capital, and the keycap shows it only while Shift is
+  held (`\x19`, `HINT_HELD`). AltGr+6 types the accent U+05AB; the fonts do not have it, so
+  the hint is empty.
+- ck-US shows the Latin letters on AltGr as orientation on every OS, also on Linux, where
+  xkb `us(chr)` does not type them (maintainer, 2026-12-22).
+- ⚠️ ar-MA, ar-DZ and ar-TN were changed twice in two days, 21 cells back to their old
+  value, because no file said that their layout is Arabic (102) AZERTY.
+- ⚠️ Not compared: macOS (no snapshot; `os_layouts.yaml` names the source), and the entries
+  with `none` or `not_compared`. Before you change a column, look up these layouts too
+  (CLDR 42 `keyboards/osx`, `kbdlayout.info/<KLID>/download/klc`): the check passed for
+  hr-HR, mk-MK and bn-IN while the new cell was wrong on Windows or macOS.
+- Right-to-left languages show brackets mirrored; the check mirrors the reference.
 

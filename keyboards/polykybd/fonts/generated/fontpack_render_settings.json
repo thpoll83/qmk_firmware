@@ -1976,6 +1976,147 @@
       "composite": true,
       "seq_first": 58176,
       "source_file": "NotoSansNKo-Regular.ttf"
+    },
+    "217": {
+      "pixel_size": 20,
+      "hinting": "auto",
+      "variant": "_CherokeeSmall_",
+      "render_height": 40,
+      "source": "noto-sans-cherokee",
+      "sequence": "13A3, 13A9, 13B3, 13CF, 13D9, 13E3, 13E9, 13F2",
+      "seq_first": 58208,
+      "source_file": "NotoSansCherokee-Regular.ttf"
+    },
+    "218": {
+      "pixel_size": 17,
+      "hinting": "auto",
+      "variant": "_ArabicHint_",
+      "render_height": 40,
+      "yadvance": 40,
+      "offset": 851968,
+      "bits": 32,
+      "source": "noto-sans-arabic",
+      "source_file": "NotoSansArabic-Regular.ttf"
+    },
+    "219": {
+      "pixel_size": 17,
+      "hinting": "auto",
+      "variant": "_BengaliHint_",
+      "render_height": 40,
+      "yadvance": 40,
+      "offset": 851968,
+      "bits": 32,
+      "source": "noto-sans-bengali",
+      "source_file": "NotoSansBengali-Regular.ttf"
+    },
+    "220": {
+      "pixel_size": 17,
+      "hinting": "auto",
+      "variant": "_SinhalaHint_",
+      "render_height": 40,
+      "yadvance": 40,
+      "offset": 851968,
+      "bits": 32,
+      "source": "noto-sans-sinhala",
+      "source_file": "NotoSansSinhala-Regular.ttf"
+    },
+    "221": {
+      "pixel_size": 17,
+      "hinting": "auto",
+      "variant": "_SinhalaHintMatra_",
+      "render_height": 40,
+      "yadvance": 40,
+      "bits": 32,
+      "source": "noto-sans-sinhala",
+      "sequence": "25CC 0D82, 25CC 0D83, 25CC 0DCA, 25CC 0DCF, 25CC 0DD0, 25CC 0DD1, 25CC 0DD2, 25CC 0DD3, 25CC 0DD4, 25CC 0DD6, 25CC 0DD8, 25CC 0DD9, 25CC 0DDA, 25CC 0DDB, 25CC 0DDC, 25CC 0DDD, 25CC 0DDE, 25CC 0DDF, 25CC 0DF2, 25CC 0DF3",
+      "composite": true,
+      "seq_first": 909921,
+      "source_file": "NotoSansSinhala-Regular.ttf"
+    },
+    "222": {
+      "pixel_size": 17,
+      "hinting": "auto",
+      "variant": "_OriyaHint_",
+      "render_height": 40,
+      "yadvance": 40,
+      "offset": 851968,
+      "bits": 32,
+      "source": "noto-sans-oriya",
+      "source_file": "NotoSansOriya-Regular.ttf"
+    },
+    "223": {
+      "pixel_size": 17,
+      "hinting": "auto",
+      "variant": "_OriyaHintMatra_",
+      "render_height": 40,
+      "yadvance": 40,
+      "bits": 32,
+      "source": "noto-sans-oriya",
+      "sequence": "25CC 0B62, 25CC 0B63",
+      "composite": true,
+      "seq_first": 909907,
+      "source_file": "NotoSansOriya-Regular.ttf"
+    },
+    "224": {
+      "pixel_size": 17,
+      "hinting": "auto",
+      "variant": "_KannadaHintMatra_",
+      "render_height": 40,
+      "yadvance": 40,
+      "bits": 32,
+      "source": "noto-sans-kannada",
+      "sequence": "25CC 0CC4, 25CC 0CC6, 25CC 0CC7, 25CC 0CC8, 25CC 0CCA, 25CC 0CCB, 25CC 0CCC, 25CC 0CCD, 25CC 0CD5, 25CC 0CD6",
+      "composite": true,
+      "seq_first": 909834,
+      "source_file": "NotoSansKannada-Regular.ttf"
+    },
+    "225": {
+      "pixel_size": 17,
+      "hinting": "auto",
+      "variant": "_GurmukhiHint_",
+      "render_height": 40,
+      "yadvance": 40,
+      "offset": 851968,
+      "bits": 32,
+      "source": "noto-sans-gurmukhi",
+      "source_file": "NotoSansGurmukhi-Regular.ttf"
+    },
+    "226": {
+      "pixel_size": 17,
+      "hinting": "auto",
+      "variant": "_KhmerHintMatra_",
+      "render_height": 40,
+      "yadvance": 40,
+      "bits": 32,
+      "source": "noto-sans-khmer",
+      "sequence": "25CC 17C0, 25CC 17C1, 25CC 17C2, 25CC 17C3, 25CC 17C4, 25CC 17C5",
+      "composite": true,
+      "seq_first": 909962,
+      "source_file": "NotoSansKhmer-Regular.ttf"
+    },
+    "227": {
+      "pixel_size": 20,
+      "hinting": "auto",
+      "variant": "_TibetanHint_",
+      "render_height": 40,
+      "yadvance": 40,
+      "offset": 851968,
+      "bits": 32,
+      "source": "noto-serif-tibetan",
+      "source_file": "NotoSerifTibetan-Regular.ttf"
+    },
+    "228": {
+      "pixel_size": 20,
+      "hinting": "auto",
+      "variant": "_TibetanHintMatra_",
+      "render_height": 40,
+      "yadvance": 40,
+      "bits": 32,
+      "source": "noto-serif-tibetan",
+      "sequence": "25CC 0F35, 25CC 0F37, 25CC 0F39, 25CC 0F3E, 25CC 0F3F, 25CC 0F71, 25CC 0F72, 25CC 0F74, 25CC 0F7A, 25CC 0F7B, 25CC 0F7C, 25CC 0F7D, 25CC 0F7E, 25CC 0F7F, 25CC 0F80, 25CC 0F83, 25CC 0F84, 25CC 0F86, 25CC 0F87, 25CC 0F90, 25CC 0F91, 25CC 0F92, 25CC 0F94, 25CC 0F95, 25CC 0F96, 25CC 0F97, 25CC 0F99, 25CC 0F9F, 25CC 0FA0, 25CC 0FA1, 25CC 0FA3, 25CC 0FA4, 25CC 0FA5, 25CC 0FA6, 25CC 0FA8, 25CC 0FA9, 25CC 0FAA, 25CC 0FAB, 25CC 0FAD, 25CC 0FAE, 25CC 0FAF, 25CC 0FB0, 25CC 0FB1, 25CC 0FB2, 25CC 0FB3, 25CC 0FB4, 25CC 0FB6, 25CC 0FB7, 25CC 0FB8, 25CC 0FBA",
+      "composite": true,
+      "seq_first": 910050,
+      "source_file": "NotoSerifTibetan-Regular.ttf"
     }
   }
 }

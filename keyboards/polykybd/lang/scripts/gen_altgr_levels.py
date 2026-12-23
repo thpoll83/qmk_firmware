@@ -117,6 +117,19 @@ class Xkb:
         name = buf.value.decode()
         return DEAD.get(name[5:]) if name.startswith("dead_") else None
 
+    def caps(self, lay, variant):
+        """{iso: text} of the keys while Caps Lock is on, or None without the layout."""
+        X = self.X
+        names = self.Names(b"evdev", b"pc105", lay.encode(), (variant or "").encode(), b"")
+        km = X.xkb_keymap_new_from_names(self.ctx, ctypes.byref(names), 0)
+        if not km:
+            return None
+        st = X.xkb_state_new(km)
+        X.xkb_state_update_mask(st, 0, 0, 1 << X.xkb_keymap_mod_get_index(km, b"Lock"), 0, 0, 0)
+        out = {iso: self.text(X.xkb_state_key_get_one_sym(st, code)) for iso, code in EVDEV.items()}
+        X.xkb_state_unref(st)
+        return out
+
     def layout(self, lay, variant):
         X = self.X
         names = self.Names(b"evdev", b"pc105", lay.encode(), (variant or "").encode(), b"")
@@ -176,6 +189,12 @@ CLDR_LEVEL = {frozenset(): "base", frozenset({"shift"}): "shift",
               frozenset({"ctrl", "alt", "shift"}): "shift+altgr"}
 CLDR_ALIAS = {"nn": "nb", "es-MX": "es-419", "es-AR": "es-419", "es-CO": "es-419",
               "es-PE": "es-419", "es-VE": "es-419", "es-CL": "es-419", "pt-BR": "pt"}
+# Languages whose Windows layout is a variant file of their locale (the name without
+# ".xml"). Windows installs Arabic (102) AZERTY for the three Maghreb cultures
+# (learn.microsoft.com, "Default input locales for Windows language packs").
+CLDR_FILE = {t: "ar-t-k0-windows-azerty" for t in ("ar-DZ", "ar-MA", "ar-TN")}
+CLDR_FILE.update({"rl-RS": "sr-Latn-t-k0-windows", "tf-TR": "tr-t-k0-windows-legacy",
+                  "bp-BG": "bg-t-k0-windows-qwerty-legacy", "gp-GR": "el-POLYTON-t-k0-windows"})
 
 
 def cldr_level(mods):
@@ -190,9 +209,10 @@ def cldr_level(mods):
 
 def cldr_layout(root, tag):
     lang, country = tag.split("-")
-    for c in (CLDR_ALIAS.get(tag), tag, CLDR_ALIAS.get(lang), lang):
-        p = c and os.path.join(root, "windows", f"{c}-t-k0-windows.xml")
-        if p and os.path.exists(p):
+    names = [f"{c}-t-k0-windows" for c in (CLDR_ALIAS.get(tag), tag, CLDR_ALIAS.get(lang), lang) if c]
+    for name in [CLDR_FILE[tag]] if tag in CLDR_FILE else names:
+        p = os.path.join(root, "windows", f"{name}.xml")
+        if os.path.exists(p):
             break
     else:
         return None, None
@@ -208,7 +228,7 @@ def cldr_layout(root, tag):
             to = re.sub(r"\\u\{([0-9A-Fa-f]+)\}", lambda x: chr(int(x.group(1), 16)),
                         html.unescape(k.group(2)))
             out.setdefault(iso, {}).setdefault(lvl, nfc(to))
-    return f"{c}-t-k0-windows", out
+    return name, out
 
 
 # ── macOS: dump_macos_layout.py output ────────────────────────────────────────
@@ -224,7 +244,7 @@ MAC = {
  "fr-CA":"CanadianFrench-PC","th-TH":"Thai","bn-IN":"Bangla","te-IN":"Telugu","ta-IN":"Tamil99",
  "ka-GE":"Georgian-QWERTY","hy-AM":"Armenian-HMQWERTY","az-AZ":"Azeri","is-IS":"Icelandic","vi-VN":"Vietnamese",
  "en-AU":"Australian","en-NZ":"NewZealand","mi-NZ":"Maori","sm-WS":"Samoan","hw-US":"Hawaiian",
- "ar-EG":"Arabic","am-ET":"Geez-QWERTY","yo-NG":"Yoruba","ha-NG":"Hausa","ig-NG":"Igbo","ar-MA":"Arabic-NorthAfrica",
+ "ar-EG":"Arabic","am-ET":"Geez-QWERTY","yo-NG":"Yoruba","ha-NG":"Hausa","ig-NG":"Igbo","ar-MA":"Arabic-AZERTY",
  "ar-IQ":"Arabic","ku-IQ":"Kurdish-Sorani","ku-TR":"Kurdish-Kurmanji","uz-UZ":"US","en-CA":"Canadian",
  "de-AT":"Austrian","nl-BE":"Belgian","ca-ES":"Spanish-ISO","en-IE":"Irish","bs-BA":"Croatian-PC",
  "fr-CH":"SwissFrench","sl-SI":"Slovenian","fo-FO":"Faroese","ky-KG":"Kyrgyz-Cyrillic","tg-TJ":"Tajik-Cyrillic",
@@ -239,7 +259,9 @@ for t in ("es-AR es-CO es-PE es-VE es-CL es-EC es-GT es-DO es-BO es-PY es-CR es-
 for t in "ar-AE ar-SY ar-JO ar-LB ar-YE ar-KW ar-OM ar-PS ar-QA ar-BH ar-SD ar-LY".split():
     MAC.setdefault(t, "Arabic")
 for t in "ar-DZ ar-TN".split():
-    MAC.setdefault(t, "Arabic-NorthAfrica")
+    MAC.setdefault(t, "Arabic-AZERTY")
+MAC.update({"rl-RS": "Serbian-Latin", "tf-TR": "Turkish-Standard", "bp-BG": "Bulgarian-Phonetic",
+            "gp-GR": "GreekPolytonic"})
 for t in "fr-CD fr-CI fr-CM fr-SN fr-MG fr-NC ty-PF".split():
     MAC.setdefault(t, "French")
 for t in ("id-ID fj-FJ tl-PH en-ZA af-ZA sw-KE en-NG ms-MY en-PG en-GH en-UG en-ZM sw-TZ en-PK en-PH en-SG en-LK "

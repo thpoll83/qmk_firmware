@@ -14,7 +14,7 @@ cells:
   KC_9: [9, ), 9, null]
   KC_0: [ZERO, EQUALS, ZERO, null]
   KC_MINUS: ['''', '?', '''', null]
-  KC_EQUAL: [U"\f\f" I_WITH_GRAVE_SMALL, ^, I_WITH_GRAVE, null]
+  KC_EQUAL: [U"\f\f" I_WITH_GRAVE_SMALL, ^, Ì, null]
   KC_LBRC: [U"\f\f" E_WITH_GRAVE_SMALL, U"\f\f" E_WITH_ACUTE_SMALL, E_WITH_GRAVE, '[']
   KC_RBRC: [+, '*', +, ']']
   KC_BACKSLASH: [U"\f\f" U_WITH_GRAVE_SMALL, SECTION, U_WITH_GRAVE, null]

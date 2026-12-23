@@ -37,6 +37,11 @@ key types. This page is the rule for what a dead key's keycap shows.
 | `dead_abovedot` | `DK_DOT_ABOVE` | `˙` |
 | `dead_macron` | `DK_MACRON` | `¯` |
 
+Greek polytonic (gp-GR) has 12 more: `DK_PERISPOMENI`, `DK_YPOGEGRAMMENI`, `DK_PSILI`,
+`DK_DASIA`, their combinations with varia, oxia and perispomeni, and `DK_DIALYTIKA_TONOS`
+and `DK_DIALYTIKA_VARIA`. Its Shift cells use them too: at 27 px the two breathings are
+3 px wide and cannot be told apart.
+
 ## Which keys are dead keys
 
 A key counts as a dead key when its **base level** is a dead key in the xkb layout the

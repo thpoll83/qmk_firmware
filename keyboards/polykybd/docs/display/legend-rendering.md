@@ -416,6 +416,26 @@ has to be synthesised at draw time.
   wrong") held only while nothing needed two sizes in one legend. `\x18` (reset) still
   does **not** clear it; it resets the cursor only. See the `HINT_BASE` note below.
 
+**The hint face: a `HINT_SMALL` run draws a glyph made for that size where one exists.**
+Cutting a full glyph to half fills the gaps of Indic and Tibetan letters. The `_*Hint_`
+fonts in `fonts/fonts.yaml` hold the same characters rendered at 17 px (Tibetan and
+Dzongkha: 20 px), at `KDISP_HINT_FACE_BASE + cp` (`0xD0000`).
+- `kdisp_gfx_small_glyph()` (`base/font_lookup.c`) returns the hint-face glyph, which is
+  drawn pixel for pixel, or the full-size glyph, which is cut to half. The draw and the
+  bounding box both use it. `HINT_3Q` has no effect in a small run.
+- `HINT_CUT` (`\x1C`) in a small run cuts the full-size glyph to half also where a
+  hint-face glyph exists. `{<cat>.altgrhalf}` = 2 does the same for a whole category
+  (1 = the hint-face glyph where there is one). The host's keycap tuner writes both
+  (sizes ½ and small).
+- One AltGr hint keeps the original size in a category with `altgrhalf` when its cell
+  starts with `HINT_BASE` (`\x17`), e.g. `U"\x17" BENGALI_09BD`: it undoes the `\x10`
+  that `render_key()` puts first.
+- A character with no hint-face glyph is still cut to half: Latin letters and signs, and
+  the one Burmese hint (`]` of my-MM), which is too wide at 17 px.
+- An older font pack has no hint face. Its hints look as before.
+- ⚠️ A new or changed AltGr legend on a layout with `altgrhalf` needs its character added
+  to the `_*Hint_` font of the script. No check reports a missing one.
+
 **`HINT_MID` (`\x16`) is the other direction, and the only size BETWEEN the two.**
 `HINT_SMALL` synthesises a smaller face by halving; `HINT_MID` reaches the real
 standalone **`_Mid_` 19px** one (~14px caps against the keycap face's ~20px), for
@@ -768,7 +788,7 @@ like the glyph script:
 ## Dead-key accents (`dev/tools/accent_glyphs.py`, `DK_*`)
 
 A key whose base legend is only an accent (`´ ` ¨ ^ ~ ° ˇ ˘ ˝ ˛ ¸ ˙ ¯`, the dead keys)
-draws one of 13 resident `IconsFont` glyphs, U+10004E..U+10005A, named `DK_ACUTE` and so
+draws one of 25 resident `IconsFont` glyphs, U+10004E..U+100066, named `DK_ACUTE` and so
 on. The names are rows of `lang/lut/named_glyphs.yaml`, which the generator keeps in step;
 `dev/scripts/run_cog.sh` writes the macros into `lang/named_glyphs.h`. In the 27 px latin
 face these accents are 3 to 5 px tall.

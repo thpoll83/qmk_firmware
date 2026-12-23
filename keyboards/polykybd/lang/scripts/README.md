@@ -58,15 +58,14 @@ Developers run these by hand, mostly while adding languages (the
   Windows XML (`--cldr`), xkb through libxkbcommon with the layout the host picks
   (`--host`), and `dump_macos_layout.py` JSON files (`--mac-dump`). Runs on Linux; an
   OS whose source is not given is left out.
-- `check_legends_os.py`: compares the base and Shift legend of every key with what the OS
-  layout types: the table plus `os_legends.yaml`'s windows entries against the CLDR
-  release-42 Windows layouts (`--cldr <checkout>/keyboards`), and plus the linux entries
-  against xkb with the layout the host picks (`--host`). Known differences are in
-  `lang/legend_os_accept.yaml`; the script exits 1 on a new one and on a listed one that no
-  longer differs. A language where more than a third of the 26 letter keys differ is reported as
-  "the reference is another layout" and not compared. `--update-baseline` rewrites the
-  list (with `--only`, only those languages' entries). Linux only (libxkbcommon); macOS is not checked. See
-  [`docs/lang/os-legends.md`](../../docs/lang/os-legends.md#checking-the-tables).
+- `check_legends_os.py`: compares the base, Shift and AltGr legend of every key with the
+  reference layout of the language on Windows and Linux (`os_layouts.yaml`, `os_typed.yaml`).
+  Runs in CI. Known differences are in `legend_os_accept.yaml`. Steps: `docs/lang/os-legends.md`.
+- `snapshot_os_layouts.py`: writes `os_typed.yaml` from CLDR release-42 and xkb, and checks
+  `os_layouts.yaml` against Microsoft's list of default layouts and the host app.
+- `type_linux_layouts.py`: types every key of the 143 xkb layouts in `os_typed.yaml` on a real
+  X server (Xvfb, xterm), without and with Caps Lock, and compares. Run it after
+  `snapshot_os_layouts.py`; it takes about 1 minute and needs python-xlib.
 - `dead_key_cells.py`: lists, or with `--apply` rewrites, the `key_lut` cells of dead
   keys that show only their accent: the base and Caps cells of a key whose base level is
   a dead key in the xkb layout the host picks (`--host`, through `gen_altgr_levels.py`).

@@ -152,8 +152,18 @@ class RealTreeTest(unittest.TestCase):
         # a built-in language: a slot's tag comes from the slot.
         slots = {"qa", "qb", "qc"}
         self.assertTrue(slots <= set(iso_lang_country.PRIVATE_LANGS))
-        self.assertEqual(sorted(lang_sets.PRIVATE_TAG_LANGS),
+        # A second layout of a built-in language has its tag in PRIVATE_TAG_VARIANTS.
+        self.assertFalse(set(lang_sets.PRIVATE_TAG_LANGS) & set(lang_sets.PRIVATE_TAG_VARIANTS))
+        self.assertEqual(sorted([*lang_sets.PRIVATE_TAG_LANGS, *lang_sets.PRIVATE_TAG_VARIANTS]),
                          sorted(set(iso_lang_country.PRIVATE_LANGS) - slots))
+
+    def test_every_language_key_has_its_own_label(self):
+        """trTR and tfTR would both read "tr-TR" without KEY_LABELS."""
+        codes = lang_sets.codes_of(lang_sets.load(), lang_sets.load()[-1][0])
+        labels = [lang_sets.key_label(c, t) for c, t in zip(codes, lang_sets.tags_of())]
+        self.assertEqual(len(set(labels)), len(labels))
+        self.assertEqual(labels[codes.index("tfTR")], "trf-TR")
+        self.assertTrue(all(len(label) <= 6 for label in labels))
 
     def test_sets_match_the_generated_codes_in_hid_com(self):
         # k_lang_codes is cog output from key_lut; CI's "Generated files match their

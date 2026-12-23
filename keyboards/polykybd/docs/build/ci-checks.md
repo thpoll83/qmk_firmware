@@ -806,6 +806,10 @@ inherited-upstream noise:
   NOT a rectangle*, below).
   Scoped to `keyboards/polykybd` + `modules/polykybd`, excluding the vendored doom
   engine, generated font headers, vendored monocypher and the googletest sources.
+  - **The version is fixed**: the workflow builds cppcheck 2.23.1 from the commit in
+    `CPPCHECK_COMMIT` (about a minute, then cached). Use the same version for a run
+    before a push: 2.13, the Ubuntu 24.04 package, did not report an uninitialized
+    variable that failed the check on GitHub (2026-12-23).
   - **Analyse with `-DFW_REQUIRE_SIGNATURE`** — the configuration that ships.
     Without it cppcheck reports a false `identicalInnerCondition` in `fw_staging.c`
     that the `#ifdef` itself creates, and there is nothing wrong with the code.

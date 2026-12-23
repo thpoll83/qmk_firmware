@@ -427,6 +427,9 @@ Dzongkha: 20 px), at `KDISP_HINT_FACE_BASE + cp` (`0xD0000`).
   hint-face glyph exists. `{<cat>.altgrhalf}` = 2 does the same for a whole category
   (1 = the hint-face glyph where there is one). The host's keycap tuner writes both
   (sizes ½ and small).
+- One AltGr hint keeps the original size in a category with `altgrhalf` when its cell
+  starts with `HINT_BASE` (`\x17`), e.g. `U"\x17" BENGALI_09BD`: it undoes the `\x10`
+  that `render_key()` puts first.
 - A character with no hint-face glyph is still cut to half: Latin letters and signs, and
   the one Burmese hint (`]` of my-MM), which is too wide at 17 px.
 - An older font pack has no hint face. Its hints look as before.

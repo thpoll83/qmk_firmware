@@ -473,11 +473,15 @@ fa-IR:
   linux:
     # xkb ir types < with Shift, Windows Persian >; the screen mirrors both.
     KC_DOT: {shift: ">"}
+    # xkb has ﷼ on Shift+4, and ۀ on AltGr+G; Windows has ۀ on Shift+G.
+    KC_4: {base: "4", shift: "ARABIC_FDFC", caps: "4"}
+    KC_G: {shift: "ARABIC_ALEF_HAMZA_A", altgr: "ARABIC_06C0"}
 
 ar-SA:
   linux:
     # The base table follows Windows Arabic (101), which has no AltGr characters. xkb ara
-    # types the Arabic-Indic digits on AltGr+1..0 and the Persian letters چ گ ژ ڤ پ ٱ.
+    # types the Arabic-Indic digits on AltGr+1..0, the Persian letters چ گ ژ ڤ پ ٱ and
+    # ٪ ٭ ⟨ ⟩ (the brackets drawn mirrored).
     KC_1: {altgr: "ARABIC_INDIC_1"}
     KC_2: {altgr: "ARABIC_INDIC_2"}
     KC_3: {altgr: "ARABIC_INDIC_3"}
@@ -494,6 +498,10 @@ ar-SA:
     KC_T: {altgr: "ARABIC_VEH"}
     KC_F: {altgr: "ARABIC_PEH"}
     KC_H: {altgr: "ARABIC_0671"}
+    KC_GRAVE: {altgr: "ARABIC_066A"}
+    KC_SLASH: {altgr: "ARABIC_066D"}
+    KC_BACKSLASH: {altgr: "MATH_ANGLE_BRACKET_R"}
+    KC_QUOTE: {altgr: "MATH_ANGLE_BRACKET_L"}
 
 uk-UA:
   linux:
@@ -540,6 +548,10 @@ ar-EG:
     KC_T: {altgr: "ARABIC_VEH"}
     KC_F: {altgr: "ARABIC_PEH"}
     KC_H: {altgr: "ARABIC_0671"}
+    KC_GRAVE: {altgr: "ARABIC_066A"}
+    KC_SLASH: {altgr: "ARABIC_066D"}
+    KC_BACKSLASH: {altgr: "MATH_ANGLE_BRACKET_R"}
+    KC_QUOTE: {altgr: "MATH_ANGLE_BRACKET_L"}
 
 ar-MA:
   linux:
@@ -567,8 +579,10 @@ ar-MA:
     KC_V: {shift: "}"}
     KC_LBRC: {shift: ">", altgr: "ARABIC_TCHEH"}
     KC_RBRC: {shift: "<"}
-    KC_GRAVE: {base: "ARABIC_THAL", shift: "U\"\\v\" ARABIC_SHADDA", caps: "ARABIC_THAL"}
-    KC_BACKSLASH: {base: "BACKSLASH", shift: "|", caps: "BACKSLASH"}
+    KC_GRAVE: {base: "ARABIC_THAL", shift: "U\"\\v\" ARABIC_SHADDA", caps: "ARABIC_THAL", altgr: "ARABIC_066A"}
+    KC_BACKSLASH: {base: "BACKSLASH", shift: "|", caps: "BACKSLASH", altgr: "MATH_ANGLE_BRACKET_R"}
+    KC_SLASH: {altgr: "ARABIC_066D"}
+    KC_QUOTE: {altgr: "MATH_ANGLE_BRACKET_L"}
   macos:
     # Apple Arabic - AZERTY: ) on 5 and ( on - (drawn mirrored; Windows has them the other
     # way round), and the vowel signs and brackets of Arabic (101).
@@ -600,6 +614,10 @@ ar-IQ:
     KC_T: {altgr: "ARABIC_VEH"}
     KC_F: {altgr: "ARABIC_PEH"}
     KC_H: {altgr: "ARABIC_0671"}
+    KC_GRAVE: {altgr: "ARABIC_066A"}
+    KC_SLASH: {altgr: "ARABIC_066D"}
+    KC_BACKSLASH: {altgr: "MATH_ANGLE_BRACKET_R"}
+    KC_QUOTE: {altgr: "MATH_ANGLE_BRACKET_L"}
 
 ar-AE:
   linux:
@@ -620,6 +638,10 @@ ar-AE:
     KC_T: {altgr: "ARABIC_VEH"}
     KC_F: {altgr: "ARABIC_PEH"}
     KC_H: {altgr: "ARABIC_0671"}
+    KC_GRAVE: {altgr: "ARABIC_066A"}
+    KC_SLASH: {altgr: "ARABIC_066D"}
+    KC_BACKSLASH: {altgr: "MATH_ANGLE_BRACKET_R"}
+    KC_QUOTE: {altgr: "MATH_ANGLE_BRACKET_L"}
 
 ar-SY:
   linux:
@@ -640,6 +662,10 @@ ar-SY:
     KC_T: {altgr: "ARABIC_VEH"}
     KC_F: {altgr: "ARABIC_PEH"}
     KC_H: {altgr: "ARABIC_0671"}
+    KC_GRAVE: {altgr: "ARABIC_066A"}
+    KC_SLASH: {altgr: "ARABIC_066D"}
+    KC_BACKSLASH: {altgr: "MATH_ANGLE_BRACKET_R"}
+    KC_QUOTE: {altgr: "MATH_ANGLE_BRACKET_L"}
 
 ar-JO:
   linux:
@@ -660,6 +686,10 @@ ar-JO:
     KC_T: {altgr: "ARABIC_VEH"}
     KC_F: {altgr: "ARABIC_PEH"}
     KC_H: {altgr: "ARABIC_0671"}
+    KC_GRAVE: {altgr: "ARABIC_066A"}
+    KC_SLASH: {altgr: "ARABIC_066D"}
+    KC_BACKSLASH: {altgr: "MATH_ANGLE_BRACKET_R"}
+    KC_QUOTE: {altgr: "MATH_ANGLE_BRACKET_L"}
 
 ar-LB:
   linux:
@@ -680,6 +710,10 @@ ar-LB:
     KC_T: {altgr: "ARABIC_VEH"}
     KC_F: {altgr: "ARABIC_PEH"}
     KC_H: {altgr: "ARABIC_0671"}
+    KC_GRAVE: {altgr: "ARABIC_066A"}
+    KC_SLASH: {altgr: "ARABIC_066D"}
+    KC_BACKSLASH: {altgr: "MATH_ANGLE_BRACKET_R"}
+    KC_QUOTE: {altgr: "MATH_ANGLE_BRACKET_L"}
 
 ar-YE:
   linux:
@@ -700,6 +734,10 @@ ar-YE:
     KC_T: {altgr: "ARABIC_VEH"}
     KC_F: {altgr: "ARABIC_PEH"}
     KC_H: {altgr: "ARABIC_0671"}
+    KC_GRAVE: {altgr: "ARABIC_066A"}
+    KC_SLASH: {altgr: "ARABIC_066D"}
+    KC_BACKSLASH: {altgr: "MATH_ANGLE_BRACKET_R"}
+    KC_QUOTE: {altgr: "MATH_ANGLE_BRACKET_L"}
 
 ar-KW:
   linux:
@@ -720,6 +758,10 @@ ar-KW:
     KC_T: {altgr: "ARABIC_VEH"}
     KC_F: {altgr: "ARABIC_PEH"}
     KC_H: {altgr: "ARABIC_0671"}
+    KC_GRAVE: {altgr: "ARABIC_066A"}
+    KC_SLASH: {altgr: "ARABIC_066D"}
+    KC_BACKSLASH: {altgr: "MATH_ANGLE_BRACKET_R"}
+    KC_QUOTE: {altgr: "MATH_ANGLE_BRACKET_L"}
 
 ar-OM:
   linux:
@@ -740,6 +782,10 @@ ar-OM:
     KC_T: {altgr: "ARABIC_VEH"}
     KC_F: {altgr: "ARABIC_PEH"}
     KC_H: {altgr: "ARABIC_0671"}
+    KC_GRAVE: {altgr: "ARABIC_066A"}
+    KC_SLASH: {altgr: "ARABIC_066D"}
+    KC_BACKSLASH: {altgr: "MATH_ANGLE_BRACKET_R"}
+    KC_QUOTE: {altgr: "MATH_ANGLE_BRACKET_L"}
 
 ar-PS:
   linux:
@@ -760,6 +806,10 @@ ar-PS:
     KC_T: {altgr: "ARABIC_VEH"}
     KC_F: {altgr: "ARABIC_PEH"}
     KC_H: {altgr: "ARABIC_0671"}
+    KC_GRAVE: {altgr: "ARABIC_066A"}
+    KC_SLASH: {altgr: "ARABIC_066D"}
+    KC_BACKSLASH: {altgr: "MATH_ANGLE_BRACKET_R"}
+    KC_QUOTE: {altgr: "MATH_ANGLE_BRACKET_L"}
 
 ar-QA:
   linux:
@@ -780,6 +830,10 @@ ar-QA:
     KC_T: {altgr: "ARABIC_VEH"}
     KC_F: {altgr: "ARABIC_PEH"}
     KC_H: {altgr: "ARABIC_0671"}
+    KC_GRAVE: {altgr: "ARABIC_066A"}
+    KC_SLASH: {altgr: "ARABIC_066D"}
+    KC_BACKSLASH: {altgr: "MATH_ANGLE_BRACKET_R"}
+    KC_QUOTE: {altgr: "MATH_ANGLE_BRACKET_L"}
 
 ar-BH:
   linux:
@@ -800,6 +854,10 @@ ar-BH:
     KC_T: {altgr: "ARABIC_VEH"}
     KC_F: {altgr: "ARABIC_PEH"}
     KC_H: {altgr: "ARABIC_0671"}
+    KC_GRAVE: {altgr: "ARABIC_066A"}
+    KC_SLASH: {altgr: "ARABIC_066D"}
+    KC_BACKSLASH: {altgr: "MATH_ANGLE_BRACKET_R"}
+    KC_QUOTE: {altgr: "MATH_ANGLE_BRACKET_L"}
 
 ar-DZ:
   linux:
@@ -827,8 +885,10 @@ ar-DZ:
     KC_V: {shift: "}"}
     KC_LBRC: {shift: ">", altgr: "ARABIC_TCHEH"}
     KC_RBRC: {shift: "<"}
-    KC_GRAVE: {base: "ARABIC_THAL", shift: "U\"\\v\" ARABIC_SHADDA", caps: "ARABIC_THAL"}
-    KC_BACKSLASH: {base: "BACKSLASH", shift: "|", caps: "BACKSLASH"}
+    KC_GRAVE: {base: "ARABIC_THAL", shift: "U\"\\v\" ARABIC_SHADDA", caps: "ARABIC_THAL", altgr: "ARABIC_066A"}
+    KC_BACKSLASH: {base: "BACKSLASH", shift: "|", caps: "BACKSLASH", altgr: "MATH_ANGLE_BRACKET_R"}
+    KC_SLASH: {altgr: "ARABIC_066D"}
+    KC_QUOTE: {altgr: "MATH_ANGLE_BRACKET_L"}
   macos:
     # Apple Arabic - AZERTY: ) on 5 and ( on - (drawn mirrored; Windows has them the other
     # way round), and the vowel signs and brackets of Arabic (101).
@@ -860,6 +920,10 @@ ar-SD:
     KC_T: {altgr: "ARABIC_VEH"}
     KC_F: {altgr: "ARABIC_PEH"}
     KC_H: {altgr: "ARABIC_0671"}
+    KC_GRAVE: {altgr: "ARABIC_066A"}
+    KC_SLASH: {altgr: "ARABIC_066D"}
+    KC_BACKSLASH: {altgr: "MATH_ANGLE_BRACKET_R"}
+    KC_QUOTE: {altgr: "MATH_ANGLE_BRACKET_L"}
 
 ar-TN:
   linux:
@@ -887,8 +951,10 @@ ar-TN:
     KC_V: {shift: "}"}
     KC_LBRC: {shift: ">", altgr: "ARABIC_TCHEH"}
     KC_RBRC: {shift: "<"}
-    KC_GRAVE: {base: "ARABIC_THAL", shift: "U\"\\v\" ARABIC_SHADDA", caps: "ARABIC_THAL"}
-    KC_BACKSLASH: {base: "BACKSLASH", shift: "|", caps: "BACKSLASH"}
+    KC_GRAVE: {base: "ARABIC_THAL", shift: "U\"\\v\" ARABIC_SHADDA", caps: "ARABIC_THAL", altgr: "ARABIC_066A"}
+    KC_BACKSLASH: {base: "BACKSLASH", shift: "|", caps: "BACKSLASH", altgr: "MATH_ANGLE_BRACKET_R"}
+    KC_SLASH: {altgr: "ARABIC_066D"}
+    KC_QUOTE: {altgr: "MATH_ANGLE_BRACKET_L"}
   macos:
     # Apple Arabic - AZERTY: ) on 5 and ( on - (drawn mirrored; Windows has them the other
     # way round), and the vowel signs and brackets of Arabic (101).
@@ -920,6 +986,10 @@ ar-LY:
     KC_T: {altgr: "ARABIC_VEH"}
     KC_F: {altgr: "ARABIC_PEH"}
     KC_H: {altgr: "ARABIC_0671"}
+    KC_GRAVE: {altgr: "ARABIC_066A"}
+    KC_SLASH: {altgr: "ARABIC_066D"}
+    KC_BACKSLASH: {altgr: "MATH_ANGLE_BRACKET_R"}
+    KC_QUOTE: {altgr: "MATH_ANGLE_BRACKET_L"}
 
 pl-PL:
   linux:
@@ -1579,6 +1649,29 @@ ps-AF:
     KC_H: {altgr: "إ"}
     KC_S: {altgr: ""}
     KC_1: {altgr: "~"}
+    KC_8: {altgr: "ARABIC_066D"}
+
+sd-PK:
+  linux:
+    # Windows types ۖ and ٭ with Shift+7 and Shift+8, xkb pk(snd) ۽ and *.
+    KC_7: {shift: "ARABIC_06FD"}
+    KC_8: {shift: "*"}
+
+ur-PK:
+  linux:
+    # Windows types ۖ and ٭ with Shift+7 and Shift+8, xkb pk(urd-phonetic) & and *.
+    KC_7: {shift: "&"}
+    KC_8: {shift: "*"}
+
+pa-IN:
+  linux:
+    # xkb in(guru) has the khanda on Shift+5.
+    KC_5: {shift: "GURMUKHI_KHANDA"}
+
+mr-IN:
+  linux:
+    # xkb in(marathi) has the headstroke on Shift+B.
+    KC_B: {shift: "DEVANAGARI_A8FB"}
 
 se-NO:
   windows:

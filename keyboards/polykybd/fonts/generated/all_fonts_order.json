@@ -229,6 +229,13 @@
     "NotoSansKhmer_Regular_KhmerHintMatra_17px7b",
     "NotoSerifTibetan_Regular_TibetanHint_20px16b",
     "NotoSerifTibetan_Regular_TibetanHintMatra_20px7b",
+    "NotoSansArabic_Regular_ArabPres_16pt16b",
+    "NotoSansArabic_Regular_ArabRial_22px16b",
+    "NotoSansMath_Regular_ArabAngle_16pt16b",
+    "NotoSansMath_Regular_ArabAngleHint_17px16b",
+    "NotoSansGurmukhi_Regular_GurmukhiKhanda_16pt16b",
+    "NotoSansDevanagari_Regular_DevaHead_16pt16b",
+    "NotoSansKhmer_Regular_KhmerSym_24px16b",
     "NotoColorEmoji_Regular_LangFlags_20pt7b",
     "PolyHintIcons"
   ]

@@ -72,6 +72,10 @@ layout the host selects (`polyhost/input/xkb_variants.py`).
 | ig-NG | Linux | xkb `ng(igbo)`: ị ṅ ụ ọ on the base of Q X ; [, the replaced characters on AltGr; no AltGr letters on I U O N; Shift+4 ₦, AltGr+4 $ |
 | ig-NG | macOS | Shift+6 types &, Caps Lock+6 types I (Apple's table) |
 | ha-NG | Linux | the host selects plain `ng` (`ng(hausa)` has no ɓ or ƙ): no AltGr letters; Shift+4 ₦, AltGr+4 $ |
+| fa-IR | Linux | xkb `ir`: ﷼ on Shift+4, and ۀ on AltGr+G (Windows Persian: Shift+G) |
+| ur-PK sd-PK | Linux | xkb `pk` types & * (ur-PK) and ۽ * (sd-PK) on Shift+7 8; Windows types ۖ ٭ |
+| pa-IN | Linux | xkb `in(guru)`: ☬ on Shift+5 |
+| mr-IN | Linux | xkb `in(marathi)`: the headstroke ꣻ on Shift+B |
 | ha-NG | macOS | the ' key types ʼ (U+02BC), also with Caps Lock; no font has it, so the legend is ’ |
 | yo-NG | Windows | the column follows xkb `ng(yoruba)`. Windows Yoruba is US QWERTY: q x v on Q X V, $ on Shift+4; ẹ ọ ṣ come from the `\` dead key |
 | yo-NG | macOS | US QWERTY with ẹ ọ ṣ on Option+E O S; [ and ] are the acute and grave tone dead keys, and type [ ] with Caps Lock; Shift+6 types &, Caps Lock+6 types I |
@@ -95,7 +99,7 @@ layout the host selects (`polyhost/input/xkb_variants.py`).
 | km-KH lo-LA my-MM bo-CN dz-BT dv-MV | Linux | xkb `kh` `la` `mm` `cn(tib)` `bt` `mv` differ from the Windows layouts on 41, 21, 6, 48, 2 and 7 keys; the generator writes those keys with all four legends |
 | bo-CN | Linux | M is the subjoin key (no character); its legend is the halanta on the dotted circle, ྅ on AltGr |
 | gd-GB | Linux | xkb `gb(gla)`: à è ì ò ù on AltGr (Windows: á é í ó ú), nothing on AltGr+Y, the UK grave key |
-| ar-SA and the other ar-* | Linux | xkb `ara`: the Arabic-Indic digits on AltGr+1..0 and چ گ ژ ڤ پ ٱ on AltGr+[ ; . T F H. The column follows Windows Arabic (101), which has no AltGr characters |
+| ar-SA and the other ar-* | Linux | xkb `ara`: the Arabic-Indic digits on AltGr+1..0 چ گ ژ ڤ پ ٱ on AltGr+[ ; . T F H, and ٪ ٭ ⟨ ⟩ on AltGr+` / \ ' (the brackets drawn mirrored). The column follows Windows Arabic (101), which has no AltGr characters |
 | ar-DZ ar-MA ar-TN | Linux | The column follows Windows Arabic (102) AZERTY, the Windows default for the three countries. xkb `dz(ar)`, `ma` and `ara(azerty)` have the same number row, but the vowel signs and brackets of Arabic (101) on Shift+A S C V [ ], and ذ on the key left of 1 |
 | ar-DZ ar-MA ar-TN | macOS | Apple Arabic - AZERTY: the brackets on 5 and - are the other way round than on Windows; Shift+A S C V [ ] as on Linux. ⚠️ From a third-party layout list, not yet checked with `dump_macos_layout.py` |
 | sm-WS to-TO | Linux | xkb has no layout for them; the host selects `us(haw)`: ʻ on the ' key, ' on AltGr+' |

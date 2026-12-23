@@ -38,17 +38,22 @@ def _nfd(text):
     return unicodedata.normalize("NFD", text)
 
 
+def _quads(contract, typed, tag, os_name):
+    """{row: [base, shift, altgr, shift+altgr]} of the reference layout on Windows or Linux."""
+    ref = (contract.get(tag) or {}).get(os_name) or {}
+    if ref.get("none") or ref.get("not_compared"):
+        return {}
+    keys = (typed[os_name].get(ref.get("klid") or ref.get("xkb")) or {}).get("keys") or {}
+    return {row: (list(quad) + [None] * 4)[:4] for row, quad in keys.items()}
+
+
 def _typed(contract, typed, levels, tag, os_name):
     """{row: (altgr, shift+altgr)} of the reference layout; "" is "types nothing"."""
     if os_name == "macos":
         return {row: (v.get("altgr") or "", v.get("shift_altgr") or "")
                 for row, v in ((levels.get(tag) or {}).get("macos") or {}).items() if row.startswith("KC_")}
-    ref = (contract.get(tag) or {}).get(os_name) or {}
-    if ref.get("none") or ref.get("not_compared"):
-        return {}
     out = {}
-    for row, quad in ((typed[os_name].get(ref.get("klid") or ref.get("xkb")) or {}).get("keys") or {}).items():
-        base, shift, altgr, both = (list(quad) + [None] * 4)[:4]
+    for row, (base, shift, altgr, both) in _quads(contract, typed, tag, os_name).items():
         # A character the base or Shift legend already shows is none for the hint (xkb gives
         # it to a key without a fourth level).
         out[row] = (altgr or "", "" if both in (base, shift) and both != altgr else both or "")
@@ -109,8 +114,39 @@ def entries():
     return out
 
 
+def typed_levels():
+    """{tag: {OS: {row: [altgr, shift+altgr]}}}: the characters a keycap could show, for the
+    keycap tuner. "" where the level types nothing, or no character of its own.
+    Brackets of a right-to-left layout are mirrored, as on the keycaps. A layout without a
+    reference on Windows or Linux is left out."""
+    contract, typed = legends.load("os_layouts.yaml")["languages"], legends.load("os_typed.yaml")
+    levels, out = legends.load("altgr_levels.yaml"), {}
+    for tag in legends.tables():
+        rtl = tag[:2] in legends.RTL or tag in legends.RTL_TAGS
+        for os_name in SYSTEMS:
+            pairs = {}
+            if os_name == "macos":
+                pairs = _typed(contract, typed, levels, tag, os_name)
+            else:
+                for row, (base, shift, *two) in _quads(contract, typed, tag, os_name).items():
+                    pairs[row] = tuple("" if c in (base, shift) else c or "" for c in two)
+                    if pairs[row][0] == pairs[row][1]:
+                        pairs[row] = (pairs[row][0], "")
+                # Linux gives the ISO # key the key code of the backslash key
+                if os_name == "linux" and "KC_BACKSLASH" in pairs:
+                    pairs.setdefault("KC_NONUS_HASH", pairs["KC_BACKSLASH"])
+            keys = {row: [c.translate(legends.MIRROR) if rtl else c for c in pair]
+                    for row, pair in pairs.items() if any(pair)}
+            if keys:
+                out.setdefault(tag, {})[os_name] = keys
+    return out
+
+
 if __name__ == "__main__":
     import json
+    if sys.argv[1:] == ["--typed"]:
+        json.dump(typed_levels(), sys.stdout)
+        sys.exit()
     # {tag: {OS: {row: codepoints}}}, for PolyKybdHost/tools/oled_preview.py
     table = {}
     for tag, os_name, row, cps in entries():

@@ -52,7 +52,7 @@ CELL = {"base": 0, "shift": 1, "caps": 2, "altgr": 3}      # level -> column of 
 SYSTEMS = ("windows", "linux")
 ACCEPT = os.path.join(LANG, "legend_os_accept.yaml")
 SAME = str.maketrans({"˜": "~", "ˆ": "^", "˚": "°", "ˉ": "¯", "μ": "µ"})
-MIRROR = str.maketrans("()[]{}<>«»‹›", ")(][}{><»«›‹")
+MIRROR = str.maketrans("()[]{}<>«»‹›⟨⟩", ")(][}{><»«›‹⟩⟨")
 RTL = {"ar", "he", "fa", "ur", "ks", "ps", "ug", "dv", "sd", "nq", "yi"}
 RTL_TAGS = {"ku-IQ"}
 # Presentation forms, radicals and compatibility jamo are the plain letter drawn another

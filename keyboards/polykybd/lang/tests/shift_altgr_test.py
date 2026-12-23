@@ -70,6 +70,34 @@ class EntriesTest(unittest.TestCase):
         rows = src[start:src.index("\n};", start)].split("\n")[1:]
         self.assertEqual(sum(len(re.findall("OS_LEGEND_", r)) for r in rows), len(self.table))
 
+    def test_khmer_lunar_dates(self):
+        self.assertIn([0x19E0], self.table.values())
+
+
+class TypedLevelsTest(unittest.TestCase):
+    """--typed: the characters the keycap tuner offers."""
+    @classmethod
+    def setUpClass(cls):
+        cls.typed = sa.typed_levels()
+
+    def test_both_levels(self):
+        self.assertEqual(self.typed["en-IN"]["windows"]["KC_A"], ["ā", "Ā"])
+
+    def test_only_altgr(self):
+        self.assertEqual(self.typed["ar-AE"]["linux"]["KC_SLASH"], ["٭", ""])
+
+    def test_right_to_left_brackets_are_mirrored(self):
+        self.assertEqual(self.typed["ar-AE"]["linux"]["KC_BACKSLASH"][0], "⟩")
+        self.assertEqual(self.typed["en-IE"]["linux"]["KC_Z"], ["⟨", "⟩"])
+
+    def test_the_iso_key_is_the_backslash_key_on_linux(self):
+        keys = self.typed["ar-AE"]["linux"]
+        self.assertEqual(keys["KC_NONUS_HASH"], keys["KC_BACKSLASH"])
+
+    def test_no_empty_pair(self):
+        self.assertFalse([1 for o in self.typed.values() for k in o.values()
+                          for pair in k.values() if not any(pair)])
+
 
 if __name__ == "__main__":
     unittest.main()

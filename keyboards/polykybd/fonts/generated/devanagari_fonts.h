@@ -592,7 +592,7 @@ const uint8_t NotoSansDevanagari_Regular_Deva_16pt16bBitmaps[] PROGMEM = {
 
 const GFXglyph NotoSansDevanagari_Regular_Deva_16pt16bGlyphs[] PROGMEM = {
 // bmpOff,   w,   h,xAdv, xOff, yOff      range 0 (0x900 - 0x97f)
-  {     0,  11,   7,   0,  -10,  -28 },   // 0x900 invertedCandrabindudeva  (#0)
+  {     0,  11,   7,   0,  -10,  -28 },   // 0x900 uni0900  (#0)
   {    11,  11,   7,   0,  -10,  -28 },   // 0x901 uni0901  (#1)
   {    22,   3,   3,   0,   -6,  -25 },   // 0x902 uni0902  (#2)
   {    25,   7,  18,   7,    0,  -19 },   // 0x903 uni0903  (#3)
@@ -712,9 +712,9 @@ const GFXglyph NotoSansDevanagari_Regular_Deva_16pt16bGlyphs[] PROGMEM = {
   {  6232,  31,  29,  32,    1,  -28 },   // 0x975 uni0975  (#117)
   {  6356,  23,  27,  24,    1,  -19 },   // 0x976 uni0976  (#118)
   {  6448,  23,  29,  24,    1,  -19 },   // 0x977 uni0977  (#119)
-  {  6540,  18,  21,  18,    0,  -19 },   // 0x978 marwariddadeva  (#120)
+  {  6540,  18,  21,  18,    0,  -19 },   // 0x978 uni0978  (#120)
   {  6594,  24,  23,  24,    0,  -19 },   // 0x979 uni0979  (#121)
-  {  6666,  19,  20,  19,    0,  -19 },   // 0x97A yaheavydeva  (#122)
+  {  6666,  19,  20,  19,    0,  -19 },   // 0x97A uni097A  (#122)
   {  6723,  18,  20,  18,    0,  -19 },   // 0x97B uni097B  (#123)
   {  6777,  24,  20,  24,    0,  -19 },   // 0x97C uni097C  (#124)
   {  6849,  11,  20,  14,    2,  -19 },   // 0x97D uni097D  (#125)
@@ -886,3 +886,26 @@ const GFXfont NotoSansDevanagari_Regular_DevaMatra_16pt7b PROGMEM = {
  };
 
 // Approx. 1529 bytes
+
+// /tmp/fontconvert_pinned -f /home/user/qmk_firmware/keyboards/polykybd/fonts/noto-sans-devanagari/NotoSansDevanagari-Regular.ttf -s 16 -H auto -v _DevaHead_ -r 40 43259 43259 
+// Visualize your font via https://tchapi.github.io/Adafruit-GFX-Font-Customiser
+
+/* num ranges: 1 */
+const uint8_t NotoSansDevanagari_Regular_DevaHead_16pt16bBitmaps[] PROGMEM = {
+  /* range 0 (0xa8fb - 0xa8fb): */  0x03, 0x03, 0x03, 0x03, 0x03, 0x03, 0x03, 0x03, 0x03, 0x03, 0x03, 0x03,
+  0x03, 0x03, 0x03, 0x03, 0x03
+ };
+
+const GFXglyph NotoSansDevanagari_Regular_DevaHead_16pt16bGlyphs[] PROGMEM = {
+// bmpOff,   w,   h,xAdv, xOff, yOff      range 0 (0xa8fb - 0xa8fb)
+  {     0,  17,   2,  22,    3,  -19 } }; // 0xA8FB uniA8FB  (#0)
+
+const GFXfont NotoSansDevanagari_Regular_DevaHead_16pt16b PROGMEM = {
+  (uint8_t  *)NotoSansDevanagari_Regular_DevaHead_16pt16bBitmaps,
+  (GFXglyph *)NotoSansDevanagari_Regular_DevaHead_16pt16bGlyphs,
+  0xA8FB, // first
+  0xA8FB, // last
+  40   //height
+ };
+
+// Approx. 31 bytes

@@ -1229,13 +1229,6 @@ unreviewed:
           altgr: [null, č]
         KC_Y:
           altgr: [null, ž]
-    dv-MV:
-      linux:
-        KC_F:
-          shift: [الله, null]
-      windows:
-        KC_F:
-          shift: [الله, null]
     dz-BT:
       linux:
         KC_4:
@@ -1600,7 +1593,6 @@ unreviewed:
         KC_4:
           altgr: [$, ۴]
           base: [۴, '4']
-          shift: [ریال, $]
         KC_5:
           altgr: ['%', ۵]
           base: [۵, '5']
@@ -1629,8 +1621,6 @@ unreviewed:
           shift: [ٍ, null]
         KC_F:
           shift: [إ, null]
-        KC_G:
-          shift: [أ, null]
         KC_GRAVE:
           shift: [÷, '~']
         KC_H:
@@ -1715,8 +1705,6 @@ unreviewed:
           shift: [ٍ, null]
         KC_F:
           shift: [ّ, null]
-        KC_G:
-          shift: [ۀ, null]
         KC_GRAVE:
           base: [÷, '`']
           shift: [×, '~']
@@ -2558,10 +2546,8 @@ unreviewed:
           altgr: ['6', ۶]
         KC_7:
           altgr: ['7', ۷]
-          shift: [ۖ, null]
         KC_8:
           altgr: ['8', ۸]
-          shift: [٭, null]
         KC_9:
           altgr: ['9', ۹]
         KC_NONUS_BACKSLASH:
@@ -2814,8 +2800,6 @@ unreviewed:
           shift: [॰, '&']
         KC_8:
           shift: [ॐ, '*']
-        KC_B:
-          shift: [ꣻ, ऴ]
         KC_GRAVE:
           base: [ॢ, ॊ]
           shift: [ऌ, ऒ]
@@ -3384,8 +3368,6 @@ unreviewed:
           shift: [ੱ, '#']
         KC_4:
           shift: [ੴ, ੱ]
-        KC_5:
-          shift: [☬, '%']
         KC_6:
           shift: [੬, ^]
         KC_7:
@@ -3445,8 +3427,6 @@ unreviewed:
           shift: ['|', '>']
     ps-AF:
       linux:
-        KC_4:
-          shift: [, null]
         KC_6:
           shift: [×, null]
         KC_E:
@@ -3471,8 +3451,6 @@ unreviewed:
         KC_Y:
           shift: [ِ, null]
       windows:
-        KC_4:
-          shift: [؋, null]
         KC_6:
           shift: [×, null]
         KC_E:
@@ -3660,10 +3638,6 @@ unreviewed:
         KC_6:
           altgr: [null, •]
           shift: [^, ء]
-        KC_7:
-          shift: [ۖ, ۽]
-        KC_8:
-          shift: [٭, '*']
         KC_A:
           altgr: [null, ى]
           base: [م, ا]
@@ -4397,10 +4371,8 @@ unreviewed:
           altgr: ['6', ۶]
         KC_7:
           altgr: ['7', ۷]
-          shift: ['&', null]
         KC_8:
           altgr: ['8', ۸]
-          shift: ['*', null]
         KC_9:
           altgr: ['9', ۹]
         KC_A:
@@ -4507,10 +4479,8 @@ unreviewed:
           altgr: [null, ۶]
         KC_7:
           altgr: [null, ۷]
-          shift: [ۖ, null]
         KC_8:
           altgr: [null, ۸]
-          shift: [٭, null]
         KC_9:
           altgr: [null, ۹]
     uz-UZ:
@@ -4759,3 +4729,11 @@ caps-unreviewed:
           caps: [<, Ž]
         KC_RBRC:
           caps: [̈, Ŋ]
+private-code:
+  why: xkb af(ps) types the Afghani sign as U+E60B, a private code of old Pashto fonts; the keycap shows the sign
+    itself, U+060B
+  cells:
+    ps-AF:
+      linux:
+        KC_4:
+          shift: [, ؋]

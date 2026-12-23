@@ -8,7 +8,7 @@ cells:
   KC_D: [ARABIC_FARSI_YEH, null, ARABIC_FARSI_YEH, null]
   KC_E: [ARABIC_THEH, null, ARABIC_THEH, null]
   KC_F: [ARABIC_BEH, null, ARABIC_BEH, null]
-  KC_G: [ARABIC_LAM, null, ARABIC_LAM, null]
+  KC_G: [ARABIC_LAM, ARABIC_06C0, ARABIC_LAM, null]
   KC_H: [ARABIC_ALEF, null, ARABIC_ALEF, null]
   KC_I: [ARABIC_HEH, '[', ARABIC_HEH, null]
   KC_J: [ARABIC_TEH, null, ARABIC_TEH, null]

@@ -28,6 +28,23 @@ const std::vector<uint8_t> kHost = {
     0x00, 0x61, 0x1D, 0x02, 0xD7, 0x24, 0x40, 0x10, 0x02, 0x6B, 0x00, 0x00, 0x73, 0x00, 0x00, 0x13,
     0x01, 0x00, 0xF6, 0x01, 0xC1, 0x01, 0x09, 0x03, 0x00, 0xF7, 0x0E, 0x9C, 0x0E};
 
+// A section of version 2, written by the same host test: A types its legends, Shift + AltGr
+// too; Shift + AltGr on E types "ks", on Y it remaps to Shift+Z, on Quote it is a dead key,
+// and the key left of Z only shows a legend.
+struct Both {
+    alignas(4) uint8_t b[955] = {};
+    Both() {
+        const uint8_t head[] = {0x50, 0x4B, 0x4C, 0x4F, 2, 0, 0xBB, 0x03, 0x45};
+        const uint8_t tail[] = {240, 0x1D, 0x02, 220, 2, 0x6B, 0, 0, 0x73, 0, 0, 0xA3, 0x66, 0x0F, 0xB9};
+        memcpy(b, head, sizeof(head));
+        b[62] = 0x01; b[63] = 0x01; b[68] = 0x02; b[74] = 0x03;       // the kinds of cells 216..269
+        legend(0, 0x104); legend(4, 'x'); legend(48, 0x10004E); legend(53, 0xA6);
+        memcpy(b + 940, tail, sizeof(tail));
+    }
+    void legend(int key, uint32_t cp) { memcpy(b + 76 + key * 16, &cp, 4); }
+    bool ok() const { return uout_section_ok(b, sizeof(b)); }
+};
+
 enum { KEY_A = 0, KEY_E = 4, KEY_Y = 24, KEY_QUOTE = 48, KEY_ISO = 53 };
 constexpr uint8_t KC_Z_ = 0x1D, KC_1_ = 0x1E, KC_7_ = 0x24;
 
@@ -59,15 +76,20 @@ uout_mods_t mods(const std::string& s) {
 }
 
 // "key", "remap <keycode> <mods>" or the text as code points.
-std::string does(const std::vector<uint8_t>& section, const Slot& slot, int key, const std::string& m,
+std::string does(const uint8_t* section, const Slot& slot, int key, const std::string& m,
                  uint8_t typing = UOUT_TYPE_ALL) {
-    const uout_action_t a = uout_resolve(section.data(), slot.cells.data(), key, mods(m), typing);
+    const uout_action_t a = uout_resolve(section, slot.cells.data(), key, mods(m), typing);
     if (a.what == UOUT_DO_KEY) return "key";
     if (a.what == UOUT_DO_DEAD) return "dead " + std::to_string(a.text[0]);
     if (a.what == UOUT_DO_REMAP) return "remap " + std::to_string(a.keycode) + " " + std::to_string(a.mods);
     std::string out;
     for (int i = 0; i < a.n; i++) out += (i ? " " : "") + std::to_string(a.text[i]);
     return out;
+}
+
+std::string does(const std::vector<uint8_t>& section, const Slot& slot, int key, const std::string& m,
+                 uint8_t typing = UOUT_TYPE_ALL) {
+    return does(section.data(), slot, key, m, typing);
 }
 
 const Slot kSlot = Slot().legend(KEY_A, 0, U"\u0167").legend(KEY_A, 1, U"\u0166")
@@ -145,11 +167,86 @@ TEST(UserLangOutput, RemapGivesTheKeyAndItsModifiers) {
     EXPECT_EQ(does(kHost, kSlot, KEY_ISO, "G"), "remap 36 64");
 }
 
-TEST(UserLangOutput, ShiftAltGrAndOtherKeysAreThePhysicalKey) {
+TEST(UserLangOutput, ShiftAltGrOfVersion1AndOtherKeysAreThePhysicalKey) {
     EXPECT_EQ(does(kHost, kSlot, KEY_E, "GS"), "key");
     EXPECT_EQ(does(kHost, kSlot, KEY_ISO, "GS"), "key");
     EXPECT_EQ(does(kHost, kSlot, 1, ""), "key");
     EXPECT_EQ(does(kHost, kSlot, 54, ""), "key");
+}
+
+TEST(UserLangOutput, ShiftAltGrOfVersion2) {
+    const Both both;
+    ASSERT_TRUE(both.ok());
+    EXPECT_FALSE(uout_has_both(kHost.data()));
+    ASSERT_TRUE(uout_has_both(both.b));
+    EXPECT_EQ(uout_both_legend(both.b, KEY_A)[0], 0x104u);
+    EXPECT_EQ(uout_both_legend(both.b, KEY_ISO)[0], 0xA6u);
+    const Slot slot = Slot().legend(KEY_A, 0, U"a").legend(KEY_A, 3, U"\u0105");
+    EXPECT_EQ(does(both.b, slot, KEY_A, ""), "97");
+    EXPECT_EQ(does(both.b, slot, KEY_A, "G"), "261");
+    EXPECT_EQ(does(both.b, slot, KEY_A, "GS"), "260");
+    EXPECT_EQ(does(both.b, slot, KEY_E, "GS"), "107 115");          // the override, not its legend
+    EXPECT_EQ(does(both.b, slot, KEY_E, "G"), "key");
+    EXPECT_EQ(does(both.b, slot, KEY_Y, "GS"), "remap 29 2");
+    EXPECT_EQ(does(both.b, slot, KEY_QUOTE, "GS"), "dead 769");
+    EXPECT_EQ(does(both.b, slot, KEY_ISO, "GS"), "key");            // a legend without an output
+    EXPECT_EQ(does(both.b, slot, KEY_A, "GS", UOUT_TYPE_REMAP), "key");
+    EXPECT_EQ(does(both.b, slot, KEY_Y, "GS", UOUT_TYPE_REMAP), "remap 29 2");
+}
+
+TEST(UserLangOutput, CellsAbove255) {
+    // Left of Z is cell 269, whose number needs the ninth bit of a list entry.
+    alignas(4) uint8_t b[952] = {0x50, 0x4B, 0x4C, 0x4F, 2, 0, 0xB8, 0x03};
+    b[75] = UOUT_UNICODE << 2;
+    const uint8_t text[] = {269 - 256, 0x80 | 2, 'a', 0, 0, 'b', 0, 0};
+    memcpy(b + 940, text, sizeof(text));
+    ASSERT_TRUE(uout_section_ok(b, 952));
+    EXPECT_EQ(does(b, Slot(), KEY_ISO, "GS"), "97 98");
+    b[941] = 2;                                                       // cell 13
+    EXPECT_FALSE(uout_section_ok(b, 952));
+    b[941] = 0x80 | 2;
+    b[940] = 270 - 256;                                               // no such cell
+    EXPECT_FALSE(uout_section_ok(b, 952));
+
+    memset(b + 940, 0, 12);
+    b[6]  = 0xB3;                                                     // 947 bytes: one remap
+    b[75] = UOUT_REMAP << 2;
+    b[940] = 269 - 256; b[941] = KC_Z_; b[942] = 0x80 | UOUT_MOD_ALTGR;
+    ASSERT_TRUE(uout_section_ok(b, 947));
+    EXPECT_EQ(does(b, Slot(), KEY_ISO, "GS"), "remap 29 64");
+    b[942] = UOUT_MOD_ALTGR;
+    EXPECT_FALSE(uout_section_ok(b, 947));
+}
+
+TEST(UserLangOutput, DamagedVersion2IsRefused) {
+    for (uint32_t n = 0; n < sizeof(Both::b); n++) {
+        Both cut;
+        cut.b[6] = n; cut.b[7] = n >> 8;
+        // Without its override (947 bytes) the structure is right: the CRC refuses that one.
+        EXPECT_EQ(uout_section_ok(cut.b, n), n == 943 + 4) << n;
+    }
+    for (uint32_t cp : {0x07u, 0xD800u, 0x110000u}) {
+        Both bad;
+        bad.legend(7, cp);
+        EXPECT_FALSE(bad.ok()) << cp;
+    }
+    Both unended;
+    unended.b[76 + 15] = 1;                                           // no 0 after the legend
+    EXPECT_FALSE(unended.ok());
+    Both version;
+    version.b[4] = 3;
+    EXPECT_FALSE(version.ok());
+}
+
+TEST(UserLangOutput, LegendsAloneAreNoOutputs) {
+    EXPECT_TRUE(uout_types(kHost.data()));
+    EXPECT_TRUE(uout_types(Both().b));
+    alignas(4) uint8_t b[944] = {0x50, 0x4B, 0x4C, 0x4F, 2, 0, 0xB0, 0x03};
+    b[76] = 'x';
+    ASSERT_TRUE(uout_section_ok(b, 944));
+    EXPECT_FALSE(uout_types(b));
+    b[74] = UOUT_UNICODE;                                             // only a Shift + AltGr cell
+    EXPECT_TRUE(uout_types(b));
 }
 
 TEST(UserLangOutput, ADeadKeyArmsItsMark) {

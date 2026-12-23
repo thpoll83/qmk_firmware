@@ -77,8 +77,8 @@ Developers run these by hand, mostly while adding languages (the
   `dev/tools/accent_glyphs.py`. Shift and AltGr cells are left alone, because they are
   also drawn as small previews. A key that is a dead key only on Windows or macOS keeps
   its small legend. Run `dev/scripts/run_cog.sh` after `--apply`.
-- `gen_dead_levels.py`: writes `lang/dead_levels.yaml`, the Shift and AltGr legends that are
-  dead keys in the xkb layout the host picks (`--host`). `lang_lut.c` generates
+- `gen_dead_levels.py`: writes `lang/dead_levels.yaml`, the Shift, AltGr and Shift+AltGr
+  legends that are dead keys in the xkb layout the host picks (`--host`). `lang_lut.c` generates
   `lang_dead_level()` from it, which the keyboard uses when it types the characters itself.
   `--check` compares only.
 - `_gen_region_tables.py`: prints the `REGION_OFFSET` / `REGION_LANGS` C block for

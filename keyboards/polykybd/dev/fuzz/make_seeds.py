@@ -172,8 +172,9 @@ def compose_seeds(scratch):
     tool = POLY / "features/compose/compose_table.py"
     out = Path(scratch) / "compose.plyc"
     subprocess.run([sys.executable, str(tool), "build", "-o", str(out)], check=True, stdout=subprocess.DEVNULL)
-    # ´ e, ´ ¨ u, ^ ^ b: a byte >= 0x80 is a dead key with the mark U+0300 + its low 6 bits.
-    keys = bytes([0x81]) + b"e" + bytes([0x81, 0x88]) + b"u" + bytes([0x82, 0x82]) + b"b"
+    # ´ e, ´ ¨ u, ^ ^ b: a byte 0x80..0xBF is a dead key with the mark U+0300 + its low 6 bits.
+    # ῎ ´ a: one from 0xC0 is a dead key of a legend, here DK_PSILI_OXIA with two accents.
+    keys = bytes([0x81]) + b"e" + bytes([0x81, 0x88]) + b"u" + bytes([0x82, 0x82]) + b"b" + bytes([0xD2, 0x81]) + b"a"
     write("compose", "table", bytes([len(keys)]) + keys + out.read_bytes())
     write("compose", "wipe_sentinel", bytes([len(keys)]) + keys + header(b"PlyF", 1, 1, 0, 32, b"", abi=EMOJI_DICT_ABI))
     write("compose", "erased", bytes([len(keys)]) + keys + b"\xff" * 64)

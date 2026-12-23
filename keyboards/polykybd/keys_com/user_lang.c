@@ -263,9 +263,18 @@ static void flash_program_range(uint8_t slot, uint32_t off, const uint8_t* bytes
 bool user_lang_outputs(poly_lang_t lang, const uint8_t** section, const uint32_t** legends) {
     if (!user_lang_is_slot(lang)) return false;
     const uint8_t slot = user_lang_index(lang);
-    if (!out_active(slot)) return false;
+    if (!out_active(slot) || !uout_types(out_section(slot))) return false;
     *section = out_section(slot);
     *legends = cells_xip(slot);
+    return true;
+}
+
+bool user_lang_both_cell(poly_lang_t lang, uint16_t index, const uint32_t** legend) {
+    if (!user_lang_is_slot(lang) || index >= ULANG_KEYS) return false;
+    const uint8_t slot = user_lang_index(lang);
+    if (!out_active(slot) || !uout_has_both(out_section(slot))) return false;
+    const uint32_t* cell = uout_both_legend(out_section(slot), index);
+    *legend = cell[0] != 0u ? cell : NULL;
     return true;
 }
 

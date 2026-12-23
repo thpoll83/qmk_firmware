@@ -11,7 +11,7 @@ from a bundle the host flashes. They run on a Linux PC, not on the keyboard.
 | `prc_report` | cmd 41: `prc_parse_record()` (`base/prc_record.c`) and `prc_decode_roi()` (`polymod_prc`) | One report, at most 62 bytes. |
 | `fontpack` | `fontpack_load_at()` and `fontpack_assemble()` (`base/fontpack.c`) | A PlyF image. |
 | `iconlib` | cmd 42: `iconlib_load_at()`, `iconlib_blit()`, `iconlib_fill_pairs()` (`base/icon_lib.c`) | `[width] [n] [n pair bytes] [PlyI image]` |
-| `compose` | `compose_load_at()`, `compose_pair()` (`base/compose_table.c`), the waiting dead keys (`base/compose.h`) | `[n] [n key bytes] [table image]`. A key byte `>= 0x80` is a dead key with the mark U+0300 + its low 6 bits. |
+| `compose` | `compose_load_at()`, `compose_pair()` (`base/compose_table.c`), the waiting dead keys (`base/compose.h`) | `[n] [n key bytes] [table image]`. A key byte `0x80`..`0xBF` is a dead key with the mark U+0300 + its low 6 bits, one from `0xC0` the dead key of a legend (`compose_dead_keys[]`). |
 | `emjdict` | `emjdict_load_at()`, `emjdict_letter_code()`, `emjdict_search()` (`base/emoji_dict.c`) | `[n] [skip] [n query bytes] [dictionary image]`. A query byte `>= 0x80` is U+00C0 + its low 6 bits. |
 | `host_tut` | cmd 49: `host_tut_parse_text()`, `host_tut_parse_spotlight()`, `host_tut_parse_arm()` and the condition matching (`base/host_tutorial_plan.c`) | One report, at most 64 bytes (`'P'`, cmd, op, arguments). Every input goes through all three parsers, whatever the op byte is. |
 | `macro_decode` | `poly_macro_used()`, `poly_macro_buffer_intact()`, `poly_macro_find()`, `poly_macro_decode()` (`base/macro_decode.c`) | The macro body buffer, at most 1024 bytes. The read callback reads it from an exact-size copy. |

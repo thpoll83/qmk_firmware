@@ -1,7 +1,7 @@
 # lang/tests/
 
-Host-side tests for the Shift-preview rule in `lang/shift_preview.py`. The test is not
-in a `testlist.mk` or in CI. Run it by hand.
+Host-side tests for the legend tables in `lang/`. CI runs them
+(`.github/workflows/polykybd-unit-test.yml`).
 
 ```bash
 python3 -m unittest discover -s keyboards/polykybd/lang/tests -p "*_test.py"
@@ -21,6 +21,10 @@ The 6-bit Latin pick packing has its own unit test suite in CI:
   are redundant; a different character, a caseless script, a multi-glyph legend, a
   missing cell or an unresolvable cell are not. `CodepointRuleTest` checks that the
   codepoint form agrees with the cell form.
+
+- `typed_legends_test.py`: builds `ltype_text()` (`../../base/legend_typing.h`) with the C
+  compiler (`CC`, else `cc`) and checks that every legend of the `shift_altgr[]` table types
+  the character of the reference layout.
 
 ## Core concepts
 

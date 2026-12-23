@@ -50,7 +50,9 @@ bs-BA: {KC_MINUS: [altgr], KC_EQUAL: [altgr], KC_1: [altgr], KC_2: [altgr], KC_3
 fr-CH: {KC_EQUAL: [shift, altgr, shift_altgr], KC_MINUS: [altgr], KC_LBRC: [shift_altgr], KC_RBRC: [shift_altgr], KC_BACKSLASH: [shift_altgr], KC_QUOTE: [shift_altgr]}
 sl-SI: {KC_MINUS: [altgr], KC_EQUAL: [altgr], KC_1: [altgr], KC_2: [altgr], KC_3: [altgr], KC_4: [altgr], KC_5: [altgr], KC_6: [altgr], KC_7: [altgr], KC_8: [altgr], KC_9: [altgr], KC_0: [altgr], KC_LBRC: [shift_altgr], KC_RBRC: [shift_altgr], KC_BACKSLASH: [shift_altgr], KC_QUOTE: [shift_altgr]}
 fo-FO: {KC_EQUAL: [shift], KC_RBRC: [altgr, shift_altgr], KC_QUOTE: [altgr, shift_altgr]}
+fr-CD: {KC_LBRC: [shift], KC_NONUS_HASH: [altgr], KC_EQUAL: [shift_altgr], KC_RBRC: [shift_altgr]}
 fr-CI: {KC_LBRC: [shift], KC_NONUS_HASH: [altgr], KC_EQUAL: [shift_altgr], KC_RBRC: [shift_altgr]}
+fr-CM: {KC_LBRC: [shift], KC_NONUS_HASH: [altgr], KC_EQUAL: [shift_altgr], KC_RBRC: [shift_altgr]}
 fr-SN: {KC_7: [altgr], KC_NONUS_HASH: [shift_altgr]}
 fr-MG: {KC_LBRC: [shift], KC_NONUS_HASH: [altgr], KC_EQUAL: [shift_altgr], KC_RBRC: [shift_altgr]}
 pt-AO: {KC_RBRC: [shift], KC_BACKSLASH: [shift], KC_LBRC: [altgr, shift_altgr]}
@@ -79,6 +81,7 @@ se-FI: {KC_EQUAL: [shift], KC_LBRC: [altgr], KC_RBRC: [altgr, shift_altgr]}
 bm-ML: {KC_LBRC: [shift], KC_NONUS_HASH: [altgr], KC_EQUAL: [shift_altgr]}
 kb-DZ: {KC_LBRC: [shift], KC_NONUS_HASH: [altgr], KC_3: [shift_altgr]}
 mg-MG: {KC_LBRC: [shift], KC_NONUS_HASH: [altgr], KC_EQUAL: [shift_altgr], KC_RBRC: [shift_altgr]}
+ln-CD: {KC_LBRC: [shift], KC_NONUS_HASH: [altgr], KC_EQUAL: [shift_altgr], KC_RBRC: [shift_altgr]}
 cg-ME: {KC_MINUS: [altgr], KC_EQUAL: [altgr], KC_1: [altgr], KC_2: [altgr], KC_3: [altgr], KC_4: [altgr], KC_5: [altgr], KC_6: [altgr], KC_7: [altgr], KC_8: [altgr], KC_9: [altgr], KC_0: [altgr], KC_LBRC: [shift_altgr], KC_RBRC: [shift_altgr]}
 oc-FR: {KC_LBRC: [shift], KC_NONUS_HASH: [altgr], KC_3: [shift_altgr]}
 ds-DE: {KC_EQUAL: [shift]}
@@ -91,6 +94,6 @@ co-FR: {KC_LBRC: [shift], KC_NONUS_HASH: [altgr], KC_EQUAL: [shift_altgr], KC_RB
 sc-IT: {KC_NONUS_HASH: [altgr], KC_SEMICOLON: [shift_altgr], KC_QUOTE: [shift_altgr], KC_0: [shift_altgr]}
 wa-BE: {KC_LBRC: [shift], KC_BACKSLASH: [altgr, shift_altgr], KC_NONUS_HASH: [altgr], KC_QUOTE: [altgr], KC_SLASH: [altgr, shift_altgr], KC_RBRC: [shift_altgr]}
 pz-PL: {KC_MINUS: [altgr], KC_EQUAL: [altgr, shift_altgr], KC_NONUS_HASH: [altgr], KC_2: [altgr], KC_3: [altgr], KC_4: [altgr], KC_6: [altgr], KC_7: [altgr], KC_9: [altgr], KC_0: [altgr], KC_LBRC: [shift_altgr], KC_RBRC: [shift_altgr], KC_SEMICOLON: [shift_altgr], KC_QUOTE: [shift_altgr]}
-rl-RS: {KC_3: [altgr], KC_7: [altgr], KC_9: [altgr]}
-tf-TR: {KC_LBRC: [altgr, shift_altgr], KC_BACKSLASH: [shift_altgr], KC_NONUS_HASH: [shift_altgr], KC_SEMICOLON: [shift_altgr]}
-gp-GR: {KC_SEMICOLON: [shift]}
+rl-RS: {KC_MINUS: [altgr], KC_EQUAL: [altgr], KC_1: [altgr], KC_2: [altgr], KC_3: [altgr], KC_4: [altgr], KC_5: [altgr], KC_6: [altgr], KC_7: [altgr], KC_8: [altgr], KC_9: [altgr], KC_0: [altgr], KC_LBRC: [shift_altgr], KC_RBRC: [shift_altgr], KC_BACKSLASH: [shift_altgr], KC_QUOTE: [shift_altgr]}
+tf-TR: {KC_LBRC: [altgr, shift_altgr], KC_RBRC: [shift_altgr], KC_BACKSLASH: [shift_altgr], KC_NONUS_HASH: [shift_altgr], KC_SEMICOLON: [shift_altgr], KC_DOT: [shift_altgr]}
+gp-GR: {KC_LBRC: [shift]}

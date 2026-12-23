@@ -359,6 +359,11 @@ TEST_F(FontBboxTest, SmallDrawsTheHintFaceGlyphAsItIs) {
     EXPECT_EQ(box(3, {0xF00}), (Box{2, 21, -28, 1}));                       // full size is not affected
     EXPECT_EQ(box(3, {0x10, 0xF01}), (Box{1, 10, -14, 0}));                 // no hint glyph: halved
     EXPECT_EQ(box(2, {0x10, 0xF00}), (Box{1, 10, -14, 0}));                 // a pack without the hint face
+    // HINT_CUT (\x1C): halved although a hint glyph exists; alone it changes nothing
+    EXPECT_EQ(box(3, {0x10, 0x1C, 0xF00}), (Box{1, 10, -14, 0}));
+    EXPECT_EQ(box(3, {0x1C, 0x10, 0xF00}), (Box{1, 10, -14, 0}));
+    EXPECT_EQ(box(3, {0x1C, 0xF00}), box(3, {0xF00}));
+    EXPECT_EQ(box(3, {0x10, 0x1C, 0x17, 0x10, 0xF00}), box(3, {0x10, 0xF00}));   // BASE ends it
 }
 
 // ---------------------------------------------------------------------------

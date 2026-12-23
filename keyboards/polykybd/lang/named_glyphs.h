@@ -3146,6 +3146,10 @@
                                     //   SMALL takes priority: put it right before the glyph,
                                     //   after any \x10 and its nudges, so the held view (which
                                     //   drops the \x10) draws 3/4 and the preview stays half.
+#define HINT_CUT         U"\x1C"      // a SMALL run halves the full-size glyph also where the fonts
+                                    //   have a hint-face glyph for it (the tuner's size "½"; without it
+                                    //   \x10 is its "small"). Put it right after the \x10; no
+                                    //   effect without one.
 #define HINT_TOP         U"\x1A"      // first in a LUT cell, or right after HINT_HELD: a legend too
                                     //   tall for the keycap keeps its top and clips at the bottom
                                     //   (legend_plan_clamp_keep_top); without it the top clips

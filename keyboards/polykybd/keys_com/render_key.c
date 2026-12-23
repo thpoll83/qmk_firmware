@@ -105,7 +105,8 @@ static bool draw_macro_mark(const GFXfont* const* fonts, uint8_t count,
 // True if `s` is a single bare combining mark (ignoring positioning codes), e.g. a
 // nukta AltGr hint; the held view composes it onto the base glyph.
 // Held-view prefixes, removed here so the cell draws full size at the legend position:
-//   \x10 (HINT_SMALL) at the start, with the nudges after it: a shrunk preview.
+//   \x10 (HINT_SMALL) at the start, with a \x1C (HINT_CUT) and the nudges after it:
+//        a shrunk preview.
 //   \x19 (HINT_HELD): held-only, no resting preview (cell_is_held_only); may be
 //        followed by a \x10 prefix, so it is removed first.
 //   \x1A (HINT_TOP), alone or after \x19: an over-size legend keeps its top.
@@ -115,6 +116,7 @@ static const uint32_t* skip_preview_prefix(const uint32_t* s) {
     if (s != NULL && s[0] == U'\x1A') ++s;
     if (s == NULL || s[0] != U'\x10') return s;
     ++s;
+    if (*s == U'\x1C') ++s;
     while (*s == U'\f' || *s == U'\b' || *s == U'\x05' || *s == U'\x06') ++s;
     return s;
 }
@@ -522,7 +524,7 @@ bool render_key(uint16_t keycode, led_t state, uint8_t mods) {
         // Resolve the AltGr hint before drawing too; the two hints are laid out as a pair.
         const uint32_t* alt_letter = NULL;
         int8_t alt_x = 0, alt_y = 0, aymin = 0, aymax = 0;
-        uint32_t alt_scratch[ALTGR_HALF_MAX_LEN + 2];   // HINT_SMALL + the cell + NUL
+        uint32_t alt_scratch[ALTGR_HALF_MAX_LEN + 3];   // HINT_SMALL, HINT_CUT, the cell, NUL
         letter = translate_keycode_only_altgr(local_state->lang, keycode);
         if (cell_is_held_only(letter)) letter = NULL;   // no hint at rest, see HINT_HELD
         const bool alt_keep_top = cell_keeps_top(letter);  // before ½ prepends \x10
@@ -535,18 +537,23 @@ bool render_key(uint16_t keycode, led_t state, uint8_t mods) {
 
                 // The AltGr hint is drawn at half size where the layout says so:
                 // `{letter|num|sym.altgrhalf}` in lang/lut/key_lut/, one cell per language
-                // and category. ⚠️ This is data, not a size test: glyph height does not
-                // separate the crowded layouts. Change the cell, not a threshold here.
+                // and category: 1 = the small font where it has the character, else cut to
+                // half; 2 = always cut to half (HINT_CUT).
+                // ⚠️ This is data, not a size test: glyph height does not separate the crowded
+                // layouts. Change the cell, not a threshold here.
                 // ⚠️ Glyphs below 9 px ink (marks: nikud, diaeresis) stay full size;
                 // halving destroys them. The AltGr cells' height histogram is empty at 8 px.
-                if (get_setting(half_set, local_state->lang, VAR_ALTGR) != 0
+                const int8_t half = get_setting(half_set, local_state->lang, VAR_ALTGR);
+                if (half != 0
                     && aymax - aymin + 1 > ALTGR_HALF_MIN_INK_H && letter[0] != U'\x10') {
                     uint8_t n = 0;
                     while (n < ALTGR_HALF_MAX_LEN && letter[n] != 0) n++;
                     if (letter[n] == 0) {        // fits the scratch; else stay full size
-                        alt_scratch[0] = U'\x10';    // HINT_SMALL
-                        for (uint8_t i = 0; i < n; ++i) alt_scratch[i + 1] = letter[i];
-                        alt_scratch[n + 1] = 0;
+                        uint8_t o = 0;
+                        alt_scratch[o++] = U'\x10';                  // HINT_SMALL
+                        if (half == 2) alt_scratch[o++] = U'\x1C';   // HINT_CUT
+                        for (uint8_t i = 0; i < n; ++i) alt_scratch[o++] = letter[i];
+                        alt_scratch[o] = 0;
                         letter = alt_scratch;
                         kdisp_gfx_text_bbox(g_all_fonts, g_all_font_count, letter,
                                             &amin, &amax, &aymin, &aymax);

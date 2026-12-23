@@ -567,11 +567,11 @@ int8_t kdisp_write_gfx_char(const GFXfont *const *fonts, uint8_t num_fonts, int8
 // HINT_SMALL (\x10): half scale with baseline and advance semantics, for text.
 // Unlike kdisp_draw_glyph_half_at() (literal top-left, no advance). The baseline is
 // not halved, only the glyph offsets. A character with a hint-face glyph
-// (kdisp_gfx_small_glyph) is drawn from that glyph instead.
-static int8_t kdisp_write_gfx_char_half(const GFXfont *const *fonts, uint8_t num_fonts, int8_t x, int8_t y, uint32_t ch) {
+// (kdisp_gfx_small_glyph) is drawn from that glyph instead, unless `cut` (HINT_CUT).
+static int8_t kdisp_write_gfx_char_half(const GFXfont *const *fonts, uint8_t num_fonts, int8_t x, int8_t y, uint32_t ch, bool cut) {
     const GFXfont  *font  = NULL;
     bool            native = false;   // a hint-face glyph: plot it as it is
-    const GFXglyph *glyph = kdisp_gfx_small_glyph(fonts, num_fonts, ch, &font, &native);
+    const GFXglyph *glyph = kdisp_gfx_small_glyph(fonts, num_fonts, ch, cut, &font, &native);
     if (glyph == NULL || font == NULL) return 0;
     const uint8_t *bitmap = pgm_read_bitmap_ptr(font);
     const uint32_t bo = glyph_bitmap_offset(glyph);
@@ -651,6 +651,7 @@ static void gfx_text_run(const GFXfont *const *fonts, uint8_t num_fonts, int8_t 
     int8_t x_cursor = x;
     int8_t y_cursor = y;
     // HINT_SMALL (\x10) latches for the rest of the string (\x17 undoes it).
+    bool   cut      = false;
     bool   small    = false;
     // HINT_MID (\x16) latches too; after it \x10 half-scales the 19px face.
     bool   mid      = false;
@@ -710,6 +711,9 @@ static void gfx_text_run(const GFXfont *const *fonts, uint8_t num_fonts, int8_t 
             case U'\x1B':   // 3Q: draw every FOLLOWING glyph at 3/4 scale (unless SMALL)
                 three_q = true;
                 break;
+            case U'\x1C':   // CUT: a SMALL run halves the full-size glyph, hint face or not
+                cut = true;
+                break;
             case U'\x0F':   // HALF: draw the next codepoint half-scale (2x2-OR) at the cursor, no advance
                 if (text[1]) { kdisp_draw_glyph_half_at(fonts, num_fonts, x_cursor, y_cursor, text[1]); text++; }
                 break;
@@ -760,18 +764,19 @@ static void gfx_text_run(const GFXfont *const *fonts, uint8_t num_fonts, int8_t 
                             //   face. See s_mid_font above for why it is a single-font array.
                 mid = true;
                 break;
-            case U'\x17':   // BASE: back to the full-size caller pool; undoes \x10, \x16
-                            //   and \x1B.
+            case U'\x17':   // BASE: back to the full-size caller pool; undoes \x10, \x16,
+                            //   \x1B and \x1C.
                 small   = false;
                 mid     = false;
                 three_q = false;
+                cut     = false;
                 break;
             default: {
                 // In a MID run, non-ASCII falls back to the caller's pool.
                 const bool            use_mid = mid && kdisp_gfx_glyph(s_mid_font, 1, *text) != NULL;
                 const GFXfont *const *f = use_mid ? s_mid_font : fonts;
                 const uint8_t         n = use_mid ? 1u : num_fonts;
-                x_cursor += small   ? kdisp_write_gfx_char_half(f, n, x_cursor, y_cursor, *text)
+                x_cursor += small   ? kdisp_write_gfx_char_half(f, n, x_cursor, y_cursor, *text, cut)
                           : three_q ? kdisp_write_gfx_char_3q(f, n, x_cursor, y_cursor, *text)
                           :           kdisp_write_gfx_char(f, n, x_cursor, y_cursor, *text, cy_radius);
                 break;

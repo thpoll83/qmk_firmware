@@ -29,10 +29,10 @@ const GFXglyph *kdisp_gfx_glyph_font(const GFXfont *const *fonts, uint8_t num_fo
 }
 
 const GFXglyph *kdisp_gfx_small_glyph(const GFXfont *const *fonts, uint8_t num_fonts, uint32_t ch,
-                                      const GFXfont **out_font, bool *out_native) {
+                                      bool cut, const GFXfont **out_font, bool *out_native) {
     // Only scripts from Arabic (U+0600) up have a hint face; the other characters skip
     // the extra table scan.
-    if (ch >= 0x600u && ch <= 0xFFFFu) {
+    if (!cut && ch >= 0x600u && ch <= 0xFFFFu) {
         const GFXglyph *g = kdisp_gfx_glyph_font(fonts, num_fonts, KDISP_HINT_FACE_BASE + ch, out_font);
         if (g != NULL) {
             *out_native = true;
@@ -109,6 +109,7 @@ static void bbox_walk(const GFXfont *const *fonts, uint8_t num_fonts,
     // that per-glyph choice, as the draw aligns by `font->yAdvance - fonts[0]->yAdvance`.
     bool mid   = false;
     bool tq    = false;   // HINT_3Q, as in disp_array.c (SMALL takes priority)
+    bool cut   = false;   // HINT_CUT: a small run halves the glyph also where a hint glyph exists
     while (*text != 0) {
         switch (*text) {
             case U'\x05':                     y += 2; break; // down 2px
@@ -131,13 +132,15 @@ static void bbox_walk(const GFXfont *const *fonts, uint8_t num_fonts,
             //      so a legend carrying one MOVE measured three bogus glyphs.
             case U'\x10':                    small = true; break;   // SMALL: rest of the run is half-scale
             case U'\x1B':                    tq = true; break;      // 3Q: rest of the run is 3/4 scale
+            case U'\x1C':                    cut = true; break;     // CUT: SMALL ignores the hint face
             case U'\x16':                                            // MID: rest of the run is the 19px UI face
                 mid = true;                                          //   (per glyph — see the fallback below)
                 break;
-            case U'\x17':                                            // BASE: undo SMALL/MID/3Q for the
+            case U'\x17':                                            // BASE: undo SMALL/MID/3Q/CUT for the
                 small = false;                                       //   rest of the run (see disp_array.c)
                 mid   = false;
                 tq    = false;
+                cut   = false;
                 break;
             case U'\x0F':                                            // HALF / THIN composite a glyph at the
             case U'\x11':                                            //   cursor and do not advance
@@ -238,7 +241,7 @@ static void bbox_walk(const GFXfont *const *fonts, uint8_t num_fonts,
                 // (plan_main_legend() positions from this box).
                 const GFXfont  *f = NULL;
                 bool            native = false;   // a hint-face glyph: drawn as it is, not halved
-                const GFXglyph *g = small ? kdisp_gfx_small_glyph(pool, cnt, *text, &f, &native)
+                const GFXglyph *g = small ? kdisp_gfx_small_glyph(pool, cnt, *text, cut, &f, &native)
                                           : kdisp_gfx_glyph_font(pool, cnt, *text, &f);
                 if (g == NULL) {
                     // Nothing covers it. kdisp_write_gfx_char_half draws nothing and does

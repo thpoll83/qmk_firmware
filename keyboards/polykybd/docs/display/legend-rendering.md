@@ -423,6 +423,10 @@ Dzongkha: 20 px), at `KDISP_HINT_FACE_BASE + cp` (`0xD0000`).
 - `kdisp_gfx_small_glyph()` (`base/font_lookup.c`) returns the hint-face glyph, which is
   drawn pixel for pixel, or the full-size glyph, which is cut to half. The draw and the
   bounding box both use it. `HINT_3Q` has no effect in a small run.
+- `HINT_CUT` (`\x1C`) in a small run cuts the full-size glyph to half also where a
+  hint-face glyph exists. `{<cat>.altgrhalf}` = 2 does the same for a whole category
+  (1 = the hint-face glyph where there is one). The host's keycap tuner writes both
+  (sizes ½ and small).
 - A character with no hint-face glyph is still cut to half: Latin letters and signs, and
   the one Burmese hint (`]` of my-MM), which is too wide at 17 px.
 - An older font pack has no hint face. Its hints look as before.

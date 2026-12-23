@@ -60,6 +60,7 @@ static poly_lang_t s_flag[ULANG_SLOTS];
 _Static_assert(SECTORS <= 32u, "one bit per sector in a uint32_t");
 
 static uint16_t s_out_valid;   // bit per slot: its output sector is undamaged
+static uint16_t s_pic_valid;   // bit per slot: it has an own flag picture, undamaged
 
 static bool slot_valid(uint8_t slot) {
     return (s_valid >> slot) & 1u;
@@ -89,6 +90,15 @@ static const ulang_header_t* hdr(uint8_t slot) {
 
 static const ulang_flag_t* flag_xip(uint8_t slot) {
     return (const ulang_flag_t*)(XIP_BASE + sector_offset(slot) + ULANG_FLAG_OFFSET);
+}
+
+static const uint8_t* pic_xip(uint8_t slot) {
+    return (const uint8_t*)(XIP_BASE + sector_offset(slot) + ULANG_PIC_OFFSET);
+}
+
+// The CRC32 stored after the slot's picture; 0 without an undamaged picture.
+static uint32_t pic_crc(uint8_t slot) {
+    return (s_pic_valid >> slot) & 1u ? uout_u32(pic_xip(slot) + ULANG_PIC_BYTES) : 0u;
 }
 
 static const uout_header_t* out_hdr(uint8_t slot) {
@@ -133,6 +143,12 @@ static poly_lang_t flag_for(const uint8_t tag[ULANG_TAG_BYTES], poly_lang_t base
     return ULANG_NO_BASE;
 }
 
+// The slot's sector has an own picture, and its CRC32 is right.
+static bool pic_ok(uint8_t slot) {
+    return ulang_flag_is_picture(flag_xip(slot)) &&
+           crc32_1byte(pic_xip(slot), (uint16_t)ULANG_PIC_BYTES, 0) == uout_u32(pic_xip(slot) + ULANG_PIC_BYTES);
+}
+
 // The 4-character code of a filled slot: its built-in's for an override, else the
 // slot's fixed code (ulang_slot_code).
 static uint32_t slot_code_u32(uint8_t slot) {
@@ -150,6 +166,11 @@ static void load_slot(uint8_t slot) {
                     (ulang_base(h) == ULANG_NO_BASE || ulang_base(h) < NUM_LANG) &&
                     h->cells_crc == cells_crc(slot) && ulang_cells_ok(cells_xip(slot));
     s_flag[slot] = ok ? flag_for(h->tag, ulang_base(h), ulang_flag_choice(flag_xip(slot), NUM_LANG)) : LANG_NONE;
+    if (ok && pic_ok(slot)) {
+        s_pic_valid |= (uint16_t)(1u << slot);
+    } else {
+        s_pic_valid &= (uint16_t)~(1u << slot);
+    }
     set_valid(slot, ok);
 }
 
@@ -376,11 +397,11 @@ static bool uploading(uint8_t sector) {
 
 static uint32_t flashed_crc(uint8_t sector) {
     if (!sector_valid(sector)) return 0u;
-    return sector < ULANG_SLOTS ? ulang_slot_crc(hdr(sector), flag_xip(sector)) : out_hdr((uint8_t)(sector - ULANG_SLOTS))->header_crc;
+    return sector < ULANG_SLOTS ? ulang_slot_crc(hdr(sector), flag_xip(sector), pic_crc(sector)) : out_hdr((uint8_t)(sector - ULANG_SLOTS))->header_crc;
 }
 
 static uint32_t image_pages(uint8_t sector) {
-    return sector < ULANG_SLOTS ? ULANG_IMAGE_PAGES : uout_image_pages(out_hdr((uint8_t)(sector - ULANG_SLOTS))->length);
+    return sector < ULANG_SLOTS ? ulang_slot_pages(flag_xip(sector)) : uout_image_pages(out_hdr((uint8_t)(sector - ULANG_SLOTS))->length);
 }
 
 static uint8_t send_msg(uint8_t op, uint8_t slot, const uint8_t* extra, uint8_t extra_len) {
@@ -569,7 +590,7 @@ bool user_lang_slave_msg(uint8_t op, const uint8_t* p, uint8_t len) {
                 return true;
             }
             if (s_rx_state != RX_READY) return false;
-            if (off + n > (slot < ULANG_SLOTS ? ULANG_IMAGE_PAGES * ULANG_PAGE_BYTES : ULANG_SECTOR_BYTES) || off % ULANG_PAGE_BYTES + n > ULANG_PAGE_BYTES) {
+            if (off + n > ULANG_SECTOR_BYTES || off % ULANG_PAGE_BYTES + n > ULANG_PAGE_BYTES) {
                 return false;
             }
             memcpy(s_rx_buf, &p[4], n);
@@ -660,7 +681,7 @@ uint8_t user_lang_begin(uint8_t slot, uint8_t flags, const uint8_t tag[ULANG_TAG
     if (flash_busy()) return ULANG_ERR_BUSY;
     if ((flags & ~ULANG_FLAG_OVERRIDE) != 0u || !ulang_tag_ok(tag)) return ULANG_ERR_CODE;
     // The tag and flag rules, checked before anything is erased.
-    if (flag != LANG_NONE && flag >= NUM_LANG) return ULANG_ERR_FLAG;
+    if (flag != LANG_NONE && flag != ULANG_FLAG_PICTURE && flag >= NUM_LANG) return ULANG_ERR_FLAG;
     if (builtin != LANG_NONE && builtin >= NUM_LANG) return ULANG_ERR_CODE;
     if (flags & ULANG_FLAG_OVERRIDE) {
         if (builtin == LANG_NONE) return ULANG_ERR_NO_BASE;
@@ -722,7 +743,7 @@ uint8_t user_lang_chunk(uint8_t slot, uint16_t offset, const uint8_t* bytes, uin
     if (s_upload_slot != slot) return ULANG_ERR_STATE;
     // A host that lost the reply sends the same chunk again: it is already taken.
     if (n != 0u && offset == s_up_last && offset + n == s_up_next) return ULANG_OK;
-    if (offset != s_up_next || n == 0u || offset + n > ULANG_CELLS_BYTES) return ULANG_ERR_OFFSET;
+    if (offset != s_up_next || n == 0u || offset + n > ulang_upload_bytes(flag_xip(slot))) return ULANG_ERR_OFFSET;
     if (flash_busy()) return ULANG_ERR_BUSY;     // the host sends the same chunk again
     flash_program_range(slot, ULANG_CELLS_OFFSET + offset, bytes, n);
     s_up_last = offset;
@@ -738,9 +759,9 @@ uint8_t user_lang_commit(uint8_t slot, uint32_t crc) {
     if (flash_busy()) return ULANG_ERR_BUSY;
     s_upload_slot = 0xFF;
     uint8_t status = ULANG_OK;
-    if (s_up_next != ULANG_CELLS_BYTES) {
+    if (s_up_next != ulang_upload_bytes(flag_xip(slot))) {
         status = ULANG_ERR_OFFSET;
-    } else if (cells_crc(slot) != crc) {
+    } else if (cells_crc(slot) != crc || (ulang_flag_is_picture(flag_xip(slot)) && !pic_ok(slot))) {
         status = ULANG_ERR_CRC;
     } else if (!ulang_cells_ok(cells_xip(slot))) {
         status = ULANG_ERR_CELL;
@@ -823,13 +844,21 @@ bool user_lang_slot_info(uint8_t slot, ulang_header_t* out, bool* other_half) {
     return true;
 }
 
+const uint8_t* user_lang_picture(uint8_t slot, uint32_t* crc) {
+    if (slot >= ULANG_SLOTS || !slot_valid(slot) || !((s_pic_valid >> slot) & 1u)) return NULL;
+    if (crc != NULL) *crc = pic_crc(slot);
+    return pic_xip(slot);
+}
+
 poly_lang_t user_lang_chosen_flag(uint8_t slot) {
     if (slot >= ULANG_SLOTS || !slot_valid(slot)) return LANG_NONE;
     return ulang_flag_choice(flag_xip(slot), NUM_LANG);
 }
 
 bool user_lang_read(uint8_t slot, uint16_t offset, uint8_t* out, uint8_t n) {
-    if (slot >= ULANG_SLOTS || !slot_valid(slot) || offset + n > ULANG_CELLS_BYTES) return false;
+    if (slot >= ULANG_SLOTS || !slot_valid(slot)) return false;
+    // The picture follows the legends in the sector.
+    if (offset + n > ULANG_CELLS_BYTES + (user_lang_picture(slot, NULL) != NULL ? ULANG_PIC_BYTES : 0u)) return false;
     memcpy(out, (const uint8_t*)cells_xip(slot) + offset, n);
     return true;
 }

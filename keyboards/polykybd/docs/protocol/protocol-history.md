@@ -896,6 +896,17 @@ reading before you change either one.
   - A firmware before v53 refuses the bit (status 6), so a host never believes a flag was
     stored when it was not.
 
+  **v54** lets a user language show its own flag picture. cmd `51` op 1 takes the flag number
+  `0xFFFE` for it. The upload then has 284 more bytes after the 3456 legend bytes: a
+  56 x 40 picture (1 bit per pixel, rows from the top, bit 7 is the leftmost pixel, 280
+  bytes) and its CRC32 LE. Op 3 answers status 4 when that CRC is wrong. Op 0 info has
+  `0xFFFE` in `[37..38]` and the CRC32 of the picture in `[39..42]` LE, 0 without one. Op 5
+  reads the 280 bytes at offset 3456.
+  - 56 columns are the space left of the language code on a language key.
+  - A firmware v53 refuses the number (status 12). A slot that a v54 firmware stored shows
+    the flag of the country there. The CHECK between the halves includes the CRC of the
+    picture (`ulang_slot_crc`).
+
 ## HID protocol (host → firmware)
 - 64-byte raw HID reports; byte 0 = Report ID, byte 1 = Command ID, byte 2+ = payload
 - All responses are prefixed `"P\xNN."` (ACK) or `"P\xNN!"` (NACK)

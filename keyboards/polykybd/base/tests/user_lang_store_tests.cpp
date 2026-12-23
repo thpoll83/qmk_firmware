@@ -274,9 +274,40 @@ TEST(UserLangFlag, TheHalvesSeeADifferentFlag) {
     ulang_header_t h = valid_header(0);
     h.header_crc = 0x12345678u;
     const ulang_flag_t none = ulang_flag_make(LANG_NONE), de = ulang_flag_make(1), fr = ulang_flag_make(2);
-    EXPECT_EQ(ulang_slot_crc(&h, &none), h.header_crc);       // as firmware before v53 compares
-    EXPECT_NE(ulang_slot_crc(&h, &de), h.header_crc);
-    EXPECT_NE(ulang_slot_crc(&h, &de), ulang_slot_crc(&h, &fr));
+    EXPECT_EQ(ulang_slot_crc(&h, &none, 0), h.header_crc);    // as firmware before v53 compares
+    EXPECT_NE(ulang_slot_crc(&h, &de, 0), h.header_crc);
+    EXPECT_NE(ulang_slot_crc(&h, &de, 0), ulang_slot_crc(&h, &fr, 0));
+}
+
+TEST(UserLangPicture, IsNoLanguageAndIsAfterTheLegends) {
+    const ulang_flag_t own = ulang_flag_make((poly_lang_t)ULANG_FLAG_PICTURE), de = ulang_flag_make(1);
+    ulang_flag_t erased;
+    std::memset(&erased, 0xFF, sizeof(erased));
+    EXPECT_TRUE(ulang_flag_is_picture(&own));
+    EXPECT_FALSE(ulang_flag_is_picture(&de));
+    EXPECT_FALSE(ulang_flag_is_picture(&erased));
+    EXPECT_EQ(ulang_flag_choice(&own, LANG_MAX_BUILTIN), LANG_NONE);   // firmware v53: the country's flag
+    EXPECT_EQ(ULANG_PIC_BYTES, 280u);
+    EXPECT_EQ(ULANG_PIC_OFFSET, ULANG_CELLS_OFFSET + ULANG_CELLS_BYTES);
+    EXPECT_EQ(ulang_upload_bytes(&de), ULANG_CELLS_BYTES);
+    EXPECT_EQ(ulang_upload_bytes(&own), ULANG_CELLS_BYTES + 284u);
+    EXPECT_LE(ULANG_PIC_OFFSET + ULANG_PIC_STORED, ULANG_SECTOR_BYTES);
+}
+
+TEST(UserLangPicture, TheOtherHalfGetsAllOfIt) {
+    const ulang_flag_t own = ulang_flag_make((poly_lang_t)ULANG_FLAG_PICTURE), none = ulang_flag_make(LANG_NONE);
+    EXPECT_EQ(ulang_slot_pages(&none), ULANG_IMAGE_PAGES);
+    uint32_t i = 0, off = 0, len = 0, end = 0;
+    while (ulang_copy_step(i, 32, ulang_slot_pages(&own), &off, &len)) {
+        if (off + len > end) end = off + len;
+        i++;
+    }
+    EXPECT_GE(end, ULANG_PIC_OFFSET + ULANG_PIC_STORED);
+    EXPECT_LE(end, ULANG_SECTOR_BYTES);
+    EXPECT_EQ(off + len, ULANG_PAGE_BYTES);                   // page 0 is still the last
+    ulang_header_t h = valid_header(0);
+    h.header_crc = 0x12345678u;
+    EXPECT_NE(ulang_slot_crc(&h, &own, 1u), ulang_slot_crc(&h, &own, 2u));   // another picture
 }
 
 TEST(UserLangCase, CapitalOfSmallLetter) {

@@ -2534,6 +2534,9 @@ static void hid_cmd_51(uint8_t *data, uint8_t length, const poly_layer_t *local_
         //             [14..15] LE is the built-in language whose flag the slot shows;
         //             without it the keyboard chooses the flag (the override's, else one
         //             of the tag's country). Info [37..38] LE: that number, 0xFFFF none.
+        //             v54: the number 0xFFFE is an own flag picture: 280 bytes and their
+        //             CRC32 LE follow the legends in op 2 (offset 3456 on), and op 5 reads
+        //             the 280 bytes there. Info [39..42] LE: that CRC32, else 0.
         //   2 data    [4..5] offset LE, [6] length (1..56), [7..] legend bytes, in order
         //   3 commit  [4..7] CRC32 LE of all ULANG_CELLS_BYTES legend bytes. Checks the
         //             legends, writes the magic and the CRCs; the copy to the other
@@ -2603,10 +2606,16 @@ static void hid_cmd_51(uint8_t *data, uint8_t length, const poly_layer_t *local_
                 reply[29] = (uint8_t)(out_crc >> 16);
                 reply[30] = (uint8_t)(out_crc >> 24);
                 reply[31] = user_lang_typing();
-                const poly_lang_t chosen = user_lang_chosen_flag(slot);
+                uint32_t          pic_crc = 0;
+                const poly_lang_t chosen  = user_lang_picture(slot, &pic_crc) != NULL ? (poly_lang_t)ULANG_FLAG_PICTURE
+                                                                                      : user_lang_chosen_flag(slot);
                 reply[32] = (uint8_t)(chosen & 0xFFu);
                 reply[33] = (uint8_t)(chosen >> 8);
-                reply_len = 34;
+                reply[34] = (uint8_t)pic_crc;
+                reply[35] = (uint8_t)(pic_crc >> 8);
+                reply[36] = (uint8_t)(pic_crc >> 16);
+                reply[37] = (uint8_t)(pic_crc >> 24);
+                reply_len = 38;
             }
         } else if (op == 1) {
             if (hid_payload_avail(length, 4) >= 1u + ULANG_TAG_BYTES) {

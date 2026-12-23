@@ -83,6 +83,10 @@ firmware v41..v47 (header version 1) reads as empty; a version 2 slot (v48) stil
   script badge. It is stored after the header in page 0 (`ulang_flag_t`), outside the
   header CRC, so firmware before v53 still reads the slot. The number is compared between
   the halves (`ulang_slot_crc`).
+- **Own flag picture** (v54, flag number `0xFFFE`): a 56 x 40 picture, 1 bit per pixel, drawn
+  left of the language code in place of any flag. It needs no font pack. It is stored with its
+  CRC32 straight after the legends (offset 3712 of the sector, 284 bytes). A damaged picture is
+  not drawn: the slot then shows the flag of the country.
 - **Override** (begin flag bit 0): a built-in language must have the tag. While the
   slot is filled it replaces that language: cmd 9 with the built-in's code selects the slot, the
   language layer's key for the built-in selects the slot, and the cycle key skips the
@@ -215,7 +219,8 @@ a built-in one. The rule is `base/compose.h` (pure, `make test:polykybd_compose`
 1. `begin` with the slot, the flags, the 9-byte tag and, from v53, the chosen flag. A tag that breaks the rules
    above is refused here (`ULANG_ERR_CODE`, `ULANG_ERR_NO_BASE`, `ULANG_ERR_TAKEN`, `ULANG_ERR_FLAG`),
    and the slot keeps what it had.
-2. `data` chunks of up to 56 bytes, in order, covering all 3456 legend bytes.
+2. `data` chunks of up to 56 bytes, in order, covering all 3456 legend bytes, then with an own
+   flag the 280 picture bytes and their CRC32.
 3. `commit` with the CRC32 of the legend bytes. The keyboard checks the CRC and every
    legend, and answers with a `ULANG_ERR_*` reason when one fails. A refused commit
    leaves the slot empty.

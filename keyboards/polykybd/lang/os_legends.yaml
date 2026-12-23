@@ -431,7 +431,7 @@ se-FI:
     KC_GRAVE: {base: "|", shift: "§", caps: "|", altgr: "`"}
 
 en-IN:
-  # The column's AltGr Ā on A and ˍ on - are the Windows layout's. xkb in(eng) has no
+  # AltGr ā on A and ˍ on - (Shift+AltGr) are the Windows layout's. xkb in(eng) has no
   # AltGr characters there; Apple ABC-India types ¯ (dead key) and –.
   linux:
     KC_A: {altgr: ""}

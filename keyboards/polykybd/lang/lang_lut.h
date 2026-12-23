@@ -297,6 +297,8 @@ const uint32_t* translate_keycode_only_altgr(poly_lang_t used_lang, uint16_t key
 // The AltGr legend for the modifiers held now: the AltGr cell, or while Shift is held what
 // Shift+AltGr types on the active OS. NULL when that is nothing.
 const uint32_t* translate_keycode_altgr_hint(poly_lang_t used_lang, uint16_t keycode, bool shift);
+// The legend while AltGr is held: the hint, or what AltGr types on a key without one.
+const uint32_t* translate_keycode_altgr_held(poly_lang_t used_lang, uint16_t keycode, bool shift);
 
 const uint32_t* translate_keycode(poly_lang_t used_lang, uint16_t keycode, bool shift, bool caps_lock);
 

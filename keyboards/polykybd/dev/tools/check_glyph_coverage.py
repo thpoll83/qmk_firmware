@@ -262,19 +262,21 @@ def os_legend_cells(path):
 
 
 def shift_altgr_cells(path):
-    """Yield (keycode name, language, column, cell source) for every Shift+AltGr hint
-    (the shift_altgr table cog writes from lang/shift_altgr.py)."""
+    """Yield (keycode name, language, column, cell source) for every Shift+AltGr hint and
+    every AltGr character shown only while AltGr is held (the shift_altgr and altgr_held
+    tables cog writes from lang/shift_altgr.py)."""
     with open(path, encoding="utf-8") as f:
         src = f.read()
-    start = src.rindex("static const shift_altgr_t shift_altgr[]")  # the generated table
-    count = 0
-    for line in src[start:src.index("\n};", start)].splitlines():
-        m = re.match(r"\s*\{LANG_(\w{4}), [\w |]+, \d+, (.*)\},\s*/\*\s*(\w+)\s*\*/", line)
-        if m:
-            count += 1
-            yield m.group(3), f"{m.group(1)[:2].lower()}-{m.group(1)[2:]}", "Shift+AltGr", m.group(2)
-    if count == 0:
-        raise CoverageError(f"no Shift+AltGr hints parsed from {path}")
+    for name, column in (("shift_altgr", "Shift+AltGr"), ("altgr_held", "AltGr held")):
+        start = src.rfind(f"static const shift_altgr_t {name}[]")  # the generated table
+        count = 0
+        for line in src[start:src.index("\n};", start)].splitlines() if start >= 0 else ():
+            m = re.match(r"\s*\{LANG_(\w{4}), [\w |]+, \d+, (.*)\},\s*/\*\s*(\w+)\s*\*/", line)
+            if m:
+                count += 1
+                yield m.group(3), f"{m.group(1)[:2].lower()}-{m.group(1)[2:]}", column, m.group(2)
+        if count == 0:
+            raise CoverageError(f"no {name} entries parsed from {path}")
 
 
 def find_gaps(kb=KB):

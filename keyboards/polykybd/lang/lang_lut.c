@@ -663,7 +663,7 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  am-ET    */  ETHIOPIC_1278,                NULL,                         ETHIOPIC_1278,                NULL,
     /*  yo-NG    */  NULL,                         NULL,                         NULL,                         NULL,
     /*  en-NG    */  NULL,                         NULL,                         NULL,                         NULL,
-    /*  ar-MA    */  ARABIC_WAW_HAMZA_A,           ARABIC_KASRA,                 ARABIC_WAW_HAMZA_A,           U"ِّ",
+    /*  ar-MA    */  ARABIC_WAW_HAMZA_A,           ARABIC_KASRA,                 ARABIC_WAW_HAMZA_A,           NULL,
     /*  ar-IQ    */  ARABIC_WAW_HAMZA_A,           U"{",                         ARABIC_WAW_HAMZA_A,           NULL,
     /*  ku-IQ    */  ARABIC_JEEM,                  ARABIC_TCHEH,                 ARABIC_JEEM,                  NULL,
     /*  ms-MY    */  NULL,                         NULL,                         NULL,                         NULL,
@@ -707,7 +707,7 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  ar-BH    */  ARABIC_WAW_HAMZA_A,           U"{",                         ARABIC_WAW_HAMZA_A,           NULL,
     /*  ar-DZ    */  ARABIC_WAW_HAMZA_A,           ARABIC_KASRA,                 ARABIC_WAW_HAMZA_A,           NULL,
     /*  ar-SD    */  ARABIC_WAW_HAMZA_A,           U"{",                         ARABIC_WAW_HAMZA_A,           NULL,
-    /*  ar-TN    */  ARABIC_WAW_HAMZA_A,           ARABIC_KASRA,                 ARABIC_WAW_HAMZA_A,           U"ِّ",
+    /*  ar-TN    */  ARABIC_WAW_HAMZA_A,           ARABIC_KASRA,                 ARABIC_WAW_HAMZA_A,           NULL,
     /*  ar-LY    */  ARABIC_WAW_HAMZA_A,           U"{",                         ARABIC_WAW_HAMZA_A,           NULL,
     /*  fr-CD    */  NULL,                         NULL,                         NULL,                         NULL,
     /*  fr-CI    */  NULL,                         NULL,                         NULL,                         NULL,
@@ -1157,7 +1157,7 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  am-ET    */  ETHIOPIC_12A4,                NULL,                         ETHIOPIC_12A4,                NULL,
     /*  yo-NG    */  NULL,                         NULL,                         NULL,                         NULL,
     /*  en-NG    */  NULL,                         NULL,                         NULL,                         NULL,
-    /*  ar-MA    */  ARABIC_THEH,                  U"\v" ARABIC_DAMMA,           ARABIC_THEH,                  U"ُّ",
+    /*  ar-MA    */  ARABIC_THEH,                  U"\v" ARABIC_DAMMA,           ARABIC_THEH,                  NULL,
     /*  ar-IQ    */  ARABIC_THEH,                  U"\v" ARABIC_DAMMA,           ARABIC_THEH,                  NULL,
     /*  ku-IQ    */  ARABIC_AE,                    ARABIC_HEH,                   ARABIC_AE,                    NULL,
     /*  ms-MY    */  NULL,                         NULL,                         NULL,                         NULL,
@@ -1201,7 +1201,7 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  ar-BH    */  ARABIC_THEH,                  U"\v" ARABIC_DAMMA,           ARABIC_THEH,                  NULL,
     /*  ar-DZ    */  ARABIC_THEH,                  U"\v" ARABIC_DAMMA,           ARABIC_THEH,                  NULL,
     /*  ar-SD    */  ARABIC_THEH,                  U"\v" ARABIC_DAMMA,           ARABIC_THEH,                  NULL,
-    /*  ar-TN    */  ARABIC_THEH,                  U"\v" ARABIC_DAMMA,           ARABIC_THEH,                  U"ُّ",
+    /*  ar-TN    */  ARABIC_THEH,                  U"\v" ARABIC_DAMMA,           ARABIC_THEH,                  NULL,
     /*  ar-LY    */  ARABIC_THEH,                  U"\v" ARABIC_DAMMA,           ARABIC_THEH,                  NULL,
     /*  fr-CD    */  NULL,                         NULL,                         NULL,                         EURO_SIGN,
     /*  fr-CI    */  NULL,                         NULL,                         NULL,                         EURO_SIGN,
@@ -4121,7 +4121,7 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  am-ET    */  ETHIOPIC_1240,                ETHIOPIC_1250,                ETHIOPIC_1240,                NULL,
     /*  yo-NG    */  LATIN_1EB9,                   LATIN_1EB8,                   NULL,                         NULL,
     /*  en-NG    */  NULL,                         NULL,                         NULL,                         NULL,
-    /*  ar-MA    */  ARABIC_DAD,                   U"\v" ARABIC_FATHA,           ARABIC_DAD,                   U"َّ",
+    /*  ar-MA    */  ARABIC_DAD,                   U"\v" ARABIC_FATHA,           ARABIC_DAD,                   NULL,
     /*  ar-IQ    */  ARABIC_DAD,                   U"\v" ARABIC_FATHA,           ARABIC_DAD,                   NULL,
     /*  ku-IQ    */  ARABIC_QAF,                   NULL,                         ARABIC_QAF,                   NULL,
     /*  ms-MY    */  NULL,                         NULL,                         NULL,                         NULL,
@@ -4165,7 +4165,7 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  ar-BH    */  ARABIC_DAD,                   U"\v" ARABIC_FATHA,           ARABIC_DAD,                   NULL,
     /*  ar-DZ    */  ARABIC_DAD,                   U"\v" ARABIC_FATHA,           ARABIC_DAD,                   NULL,
     /*  ar-SD    */  ARABIC_DAD,                   U"\v" ARABIC_FATHA,           ARABIC_DAD,                   NULL,
-    /*  ar-TN    */  ARABIC_DAD,                   U"\v" ARABIC_FATHA,           ARABIC_DAD,                   U"َّ",
+    /*  ar-TN    */  ARABIC_DAD,                   U"\v" ARABIC_FATHA,           ARABIC_DAD,                   NULL,
     /*  ar-LY    */  ARABIC_DAD,                   U"\v" ARABIC_FATHA,           ARABIC_DAD,                   NULL,
     /*  fr-CD    */  U"a",                         U"A",                         NULL,                         NULL,
     /*  fr-CI    */  U"a",                         U"A",                         NULL,                         NULL,
@@ -4368,7 +4368,7 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  am-ET    */  ETHIOPIC_1228,                NULL,                         ETHIOPIC_1228,                NULL,
     /*  yo-NG    */  NULL,                         NULL,                         NULL,                         NULL,
     /*  en-NG    */  NULL,                         NULL,                         NULL,                         NULL,
-    /*  ar-MA    */  ARABIC_QAF,                   U"\v" ARABIC_DAMMATAN,        ARABIC_QAF,                   U"ٌّ",
+    /*  ar-MA    */  ARABIC_QAF,                   U"\v" ARABIC_DAMMATAN,        ARABIC_QAF,                   NULL,
     /*  ar-IQ    */  ARABIC_QAF,                   U"\v" ARABIC_DAMMATAN,        ARABIC_QAF,                   NULL,
     /*  ku-IQ    */  ARABIC_REH,                   ARABIC_REH_V,                 ARABIC_REH,                   NULL,
     /*  ms-MY    */  NULL,                         NULL,                         NULL,                         NULL,
@@ -4412,7 +4412,7 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  ar-BH    */  ARABIC_QAF,                   U"\v" ARABIC_DAMMATAN,        ARABIC_QAF,                   NULL,
     /*  ar-DZ    */  ARABIC_QAF,                   U"\v" ARABIC_DAMMATAN,        ARABIC_QAF,                   NULL,
     /*  ar-SD    */  ARABIC_QAF,                   U"\v" ARABIC_DAMMATAN,        ARABIC_QAF,                   NULL,
-    /*  ar-TN    */  ARABIC_QAF,                   U"\v" ARABIC_DAMMATAN,        ARABIC_QAF,                   U"ٌّ",
+    /*  ar-TN    */  ARABIC_QAF,                   U"\v" ARABIC_DAMMATAN,        ARABIC_QAF,                   NULL,
     /*  ar-LY    */  ARABIC_QAF,                   U"\v" ARABIC_DAMMATAN,        ARABIC_QAF,                   NULL,
     /*  fr-CD    */  NULL,                         NULL,                         NULL,                         NULL,
     /*  fr-CI    */  NULL,                         NULL,                         NULL,                         NULL,
@@ -5356,7 +5356,7 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  am-ET    */  ETHIOPIC_1238,                ETHIOPIC_1268,                ETHIOPIC_1238,                NULL,
     /*  yo-NG    */  LATIN_1E63,                   LATIN_1E62,                   NULL,                         NULL,
     /*  en-NG    */  NULL,                         NULL,                         NULL,                         NULL,
-    /*  ar-MA    */  ARABIC_REH,                   ARABIC_KASRATAN,              ARABIC_REH,                   U"ٍّ",
+    /*  ar-MA    */  ARABIC_REH,                   ARABIC_KASRATAN,              ARABIC_REH,                   NULL,
     /*  ar-IQ    */  ARABIC_REH,                   U"}",                         ARABIC_REH,                   NULL,
     /*  ku-IQ    */  ARABIC_VEH,                   ARABIC_ZAH,                   ARABIC_VEH,                   NULL,
     /*  ms-MY    */  NULL,                         NULL,                         NULL,                         NULL,
@@ -5400,7 +5400,7 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  ar-BH    */  ARABIC_REH,                   U"}",                         ARABIC_REH,                   NULL,
     /*  ar-DZ    */  ARABIC_REH,                   ARABIC_KASRATAN,              ARABIC_REH,                   NULL,
     /*  ar-SD    */  ARABIC_REH,                   U"}",                         ARABIC_REH,                   NULL,
-    /*  ar-TN    */  ARABIC_REH,                   ARABIC_KASRATAN,              ARABIC_REH,                   U"ٍّ",
+    /*  ar-TN    */  ARABIC_REH,                   ARABIC_KASRATAN,              ARABIC_REH,                   NULL,
     /*  ar-LY    */  ARABIC_REH,                   U"}",                         ARABIC_REH,                   NULL,
     /*  fr-CD    */  NULL,                         NULL,                         NULL,                         NULL,
     /*  fr-CI    */  NULL,                         NULL,                         NULL,                         NULL,
@@ -5603,7 +5603,7 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  am-ET    */  ETHIOPIC_12C8,                NULL,                         ETHIOPIC_12C8,                NULL,
     /*  yo-NG    */  NULL,                         NULL,                         NULL,                         NULL,
     /*  en-NG    */  NULL,                         NULL,                         NULL,                         NULL,
-    /*  ar-MA    */  ARABIC_SAD,                   U"\v" ARABIC_FATHATAN,        ARABIC_SAD,                   U"ًّ",
+    /*  ar-MA    */  ARABIC_SAD,                   U"\v" ARABIC_FATHATAN,        ARABIC_SAD,                   NULL,
     /*  ar-IQ    */  ARABIC_SAD,                   U"\v" ARABIC_FATHATAN,        ARABIC_SAD,                   NULL,
     /*  ku-IQ    */  ARABIC_WAW,                   NULL,                         ARABIC_WAW,                   NULL,
     /*  ms-MY    */  NULL,                         NULL,                         NULL,                         NULL,
@@ -5647,7 +5647,7 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  ar-BH    */  ARABIC_SAD,                   U"\v" ARABIC_FATHATAN,        ARABIC_SAD,                   NULL,
     /*  ar-DZ    */  ARABIC_SAD,                   U"\v" ARABIC_FATHATAN,        ARABIC_SAD,                   NULL,
     /*  ar-SD    */  ARABIC_SAD,                   U"\v" ARABIC_FATHATAN,        ARABIC_SAD,                   NULL,
-    /*  ar-TN    */  ARABIC_SAD,                   U"\v" ARABIC_FATHATAN,        ARABIC_SAD,                   U"ًّ",
+    /*  ar-TN    */  ARABIC_SAD,                   U"\v" ARABIC_FATHATAN,        ARABIC_SAD,                   NULL,
     /*  ar-LY    */  ARABIC_SAD,                   U"\v" ARABIC_FATHATAN,        ARABIC_SAD,                   NULL,
     /*  fr-CD    */  U"z",                         U"Z",                         NULL,                         NULL,
     /*  fr-CI    */  U"z",                         U"Z",                         NULL,                         NULL,
@@ -13555,7 +13555,7 @@ static const int8_t poly_settings [SETTINGS_NUM][NUM_LANG * 4] = {
 		/*  am-ET*/  0,42,0,52,
 		/*  yo-NG*/  0,-128,0,50,
 		/*  en-NG*/  0,-128,0,50,
-		/*  ar-MA*/  0,47,0,64,
+		/*  ar-MA*/  0,47,0,62,
 		/*  ar-IQ*/  0,47,0,64,
 		/*  ku-IQ*/  0,53,0,52,
 		/*  ms-MY*/  0,-128,0,0,
@@ -13599,7 +13599,7 @@ static const int8_t poly_settings [SETTINGS_NUM][NUM_LANG * 4] = {
 		/*  ar-BH*/  0,47,0,64,
 		/*  ar-DZ*/  0,47,0,62,
 		/*  ar-SD*/  0,47,0,64,
-		/*  ar-TN*/  0,47,0,64,
+		/*  ar-TN*/  0,47,0,62,
 		/*  ar-LY*/  0,47,0,64,
 		/*  fr-CD*/  0,-128,0,50,
 		/*  fr-CI*/  0,-128,0,50,
@@ -13803,7 +13803,7 @@ static const int8_t poly_settings [SETTINGS_NUM][NUM_LANG * 4] = {
 		/*  am-ET*/  0,0,0,12,
 		/*  yo-NG*/  0,-128,0,12,
 		/*  en-NG*/  0,-128,0,12,
-		/*  ar-MA*/  0,0,0,19,
+		/*  ar-MA*/  0,0,0,36,
 		/*  ar-IQ*/  0,0,0,19,
 		/*  ku-IQ*/  0,0,0,12,
 		/*  ms-MY*/  0,-128,0,0,
@@ -13847,7 +13847,7 @@ static const int8_t poly_settings [SETTINGS_NUM][NUM_LANG * 4] = {
 		/*  ar-BH*/  0,0,0,19,
 		/*  ar-DZ*/  0,0,0,36,
 		/*  ar-SD*/  0,0,0,19,
-		/*  ar-TN*/  0,0,0,19,
+		/*  ar-TN*/  0,0,0,36,
 		/*  ar-LY*/  0,0,0,19,
 		/*  fr-CD*/  0,-128,0,12,
 		/*  fr-CI*/  0,-128,0,12,
@@ -13988,7 +13988,7 @@ static const int8_t poly_settings [SETTINGS_NUM][NUM_LANG * 4] = {
 		/*  tr-TR*/  0,28,0,52,
 		/*  ko-KR*/  0,35,0,0,
 		/*  ja-JP*/  0,27,0,61,
-		/*  ar-SA*/  0,27,0,52,
+		/*  ar-SA*/  0,27,0,61,
 		/*  el-GR*/  0,27,0,55,
 		/*  uk-UA*/  0,30,0,54,
 		/*  ru-RU*/  0,30,0,55,
@@ -14046,13 +14046,13 @@ static const int8_t poly_settings [SETTINGS_NUM][NUM_LANG * 4] = {
 		/*  hw-US*/  0,28,0,50,
 		/*  en-ZA*/  0,28,0,50,
 		/*  af-ZA*/  0,28,0,56,
-		/*  ar-EG*/  0,27,0,52,
+		/*  ar-EG*/  0,27,0,61,
 		/*  sw-KE*/  0,35,0,50,
 		/*  am-ET*/  0,27,0,52,
 		/*  yo-NG*/  0,28,0,56,
 		/*  en-NG*/  0,28,0,50,
-		/*  ar-MA*/  0,27,0,52,
-		/*  ar-IQ*/  0,27,0,52,
+		/*  ar-MA*/  0,27,0,58,
+		/*  ar-IQ*/  0,27,0,61,
 		/*  ku-IQ*/  0,27,0,52,
 		/*  ms-MY*/  0,35,0,50,
 		/*  uz-UZ*/  0,28,0,50,
@@ -14084,19 +14084,19 @@ static const int8_t poly_settings [SETTINGS_NUM][NUM_LANG * 4] = {
 		/*  sl-SI*/  0,30,0,59,
 		/*  fo-FO*/  0,27,0,55,
 		/*  ar-AE*/  0,27,0,61,
-		/*  ar-SY*/  0,27,0,52,
-		/*  ar-JO*/  0,27,0,52,
-		/*  ar-LB*/  0,27,0,52,
-		/*  ar-YE*/  0,27,0,52,
-		/*  ar-KW*/  0,27,0,52,
-		/*  ar-OM*/  0,27,0,52,
-		/*  ar-PS*/  0,27,0,52,
-		/*  ar-QA*/  0,27,0,52,
-		/*  ar-BH*/  0,27,0,52,
+		/*  ar-SY*/  0,27,0,61,
+		/*  ar-JO*/  0,27,0,61,
+		/*  ar-LB*/  0,27,0,61,
+		/*  ar-YE*/  0,27,0,61,
+		/*  ar-KW*/  0,27,0,61,
+		/*  ar-OM*/  0,27,0,61,
+		/*  ar-PS*/  0,27,0,61,
+		/*  ar-QA*/  0,27,0,61,
+		/*  ar-BH*/  0,27,0,61,
 		/*  ar-DZ*/  0,27,0,58,
-		/*  ar-SD*/  0,27,0,52,
-		/*  ar-TN*/  0,27,0,52,
-		/*  ar-LY*/  0,27,0,52,
+		/*  ar-SD*/  0,27,0,61,
+		/*  ar-TN*/  0,27,0,58,
+		/*  ar-LY*/  0,27,0,61,
 		/*  fr-CD*/  0,28,0,54,
 		/*  fr-CI*/  0,28,0,54,
 		/*  fr-CM*/  0,28,0,54,
@@ -14236,7 +14236,7 @@ static const int8_t poly_settings [SETTINGS_NUM][NUM_LANG * 4] = {
 		/*  tr-TR*/  0,0,0,12,
 		/*  ko-KR*/  0,0,0,0,
 		/*  ja-JP*/  0,0,0,13,
-		/*  ar-SA*/  0,0,0,12,
+		/*  ar-SA*/  0,0,0,15,
 		/*  el-GR*/  0,0,0,12,
 		/*  uk-UA*/  0,0,0,12,
 		/*  ru-RU*/  0,0,0,15,
@@ -14294,13 +14294,13 @@ static const int8_t poly_settings [SETTINGS_NUM][NUM_LANG * 4] = {
 		/*  hw-US*/  0,0,0,12,
 		/*  en-ZA*/  0,0,0,12,
 		/*  af-ZA*/  0,0,0,17,
-		/*  ar-EG*/  0,0,0,12,
+		/*  ar-EG*/  0,0,0,15,
 		/*  sw-KE*/  0,0,0,12,
 		/*  am-ET*/  0,0,0,12,
 		/*  yo-NG*/  0,0,0,15,
 		/*  en-NG*/  0,0,0,12,
-		/*  ar-MA*/  0,0,0,12,
-		/*  ar-IQ*/  0,0,0,12,
+		/*  ar-MA*/  0,0,0,17,
+		/*  ar-IQ*/  0,0,0,15,
 		/*  ku-IQ*/  0,0,0,12,
 		/*  ms-MY*/  0,0,0,12,
 		/*  uz-UZ*/  0,0,0,12,
@@ -14332,19 +14332,19 @@ static const int8_t poly_settings [SETTINGS_NUM][NUM_LANG * 4] = {
 		/*  sl-SI*/  0,0,0,19,
 		/*  fo-FO*/  0,0,0,16,
 		/*  ar-AE*/  0,0,0,15,
-		/*  ar-SY*/  0,0,0,12,
-		/*  ar-JO*/  0,0,0,12,
-		/*  ar-LB*/  0,0,0,12,
-		/*  ar-YE*/  0,0,0,12,
-		/*  ar-KW*/  0,0,0,12,
-		/*  ar-OM*/  0,0,0,12,
-		/*  ar-PS*/  0,0,0,12,
-		/*  ar-QA*/  0,0,0,12,
-		/*  ar-BH*/  0,0,0,12,
+		/*  ar-SY*/  0,0,0,15,
+		/*  ar-JO*/  0,0,0,15,
+		/*  ar-LB*/  0,0,0,15,
+		/*  ar-YE*/  0,0,0,15,
+		/*  ar-KW*/  0,0,0,15,
+		/*  ar-OM*/  0,0,0,15,
+		/*  ar-PS*/  0,0,0,15,
+		/*  ar-QA*/  0,0,0,15,
+		/*  ar-BH*/  0,0,0,15,
 		/*  ar-DZ*/  0,0,0,17,
-		/*  ar-SD*/  0,0,0,12,
-		/*  ar-TN*/  0,0,0,12,
-		/*  ar-LY*/  0,0,0,12,
+		/*  ar-SD*/  0,0,0,15,
+		/*  ar-TN*/  0,0,0,17,
+		/*  ar-LY*/  0,0,0,15,
 		/*  fr-CD*/  0,0,0,12,
 		/*  fr-CI*/  0,0,0,12,
 		/*  fr-CM*/  0,0,0,12,
@@ -17860,10 +17860,15 @@ static const os_legend_t os_legends[] = {
     {LANG_ARSA, OS_LEGEND_MACOS, 17, VAR_ALTGR, PUNCT_201D},  /* KC_R */
     {LANG_ARSA, OS_LEGEND_LINUX, 19, VAR_ALTGR, ARABIC_VEH},  /* KC_T */
     {LANG_ARSA, OS_LEGEND_MACOS, 19, VAR_ALTGR, ARABIC_VEH},  /* KC_T */
+    {LANG_ARSA, OS_LEGEND_LINUX, 23, VAR_ALTGR, DBL_ANGLE_QMARK_R},  /* KC_X */
+    {LANG_ARSA, OS_LEGEND_LINUX, 25, VAR_ALTGR, DBL_ANGLE_QMARK_L},  /* KC_Z */
     {LANG_ARSA, OS_LEGEND_LINUX, 26, VAR_ALTGR, ARABIC_INDIC_1},  /* KC_1 */
     {LANG_ARSA, OS_LEGEND_LINUX, 27, VAR_ALTGR, ARABIC_INDIC_2},  /* KC_2 */
+    {LANG_ARSA, OS_LEGEND_MACOS, 27, VAR_ALTGR, U"\x10" ARABIC_TAH},  /* KC_2 */
     {LANG_ARSA, OS_LEGEND_LINUX, 28, VAR_ALTGR, ARABIC_INDIC_3},  /* KC_3 */
+    {LANG_ARSA, OS_LEGEND_MACOS, 28, VAR_ALTGR, ARABIC_THAL},  /* KC_3 */
     {LANG_ARSA, OS_LEGEND_LINUX, 29, VAR_ALTGR, ARABIC_INDIC_4},  /* KC_4 */
+    {LANG_ARSA, OS_LEGEND_MACOS, 29, VAR_ALTGR, ARABIC_DAL},  /* KC_4 */
     {LANG_ARSA, OS_LEGEND_LINUX, 30, VAR_ALTGR, ARABIC_INDIC_5},  /* KC_5 */
     {LANG_ARSA, OS_LEGEND_LINUX, 31, VAR_ALTGR, ARABIC_INDIC_6},  /* KC_6 */
     {LANG_ARSA, OS_LEGEND_LINUX, 32, VAR_ALTGR, ARABIC_INDIC_7},  /* KC_7 */
@@ -17872,6 +17877,7 @@ static const os_legend_t os_legends[] = {
     {LANG_ARSA, OS_LEGEND_LINUX, 35, VAR_ALTGR, ARABIC_INDIC_0},  /* KC_0 */
     {LANG_ARSA, OS_LEGEND_MACOS, 35, VAR_ALTGR, DEGREE},  /* KC_0 */
     {LANG_ARSA, OS_LEGEND_LINUX, 41, VAR_ALTGR, U"–"},  /* KC_MINUS */
+    {LANG_ARSA, OS_LEGEND_LINUX, 42, VAR_ALTGR, U"\x2260"},  /* KC_EQUAL */
     {LANG_ARSA, OS_LEGEND_LINUX, 43, VAR_ALTGR, ARABIC_TCHEH},  /* KC_LBRC */
     {LANG_ARSA, OS_LEGEND_MACOS, 43, VAR_ALTGR, ARABIC_TCHEH},  /* KC_LBRC */
     {LANG_ARSA, OS_LEGEND_LINUX, 45, VAR_ALTGR, NULL},  /* KC_BACKSLASH */
@@ -17879,7 +17885,7 @@ static const os_legend_t os_legends[] = {
     {LANG_ARSA, OS_LEGEND_MACOS, 47, VAR_ALTGR, ARABIC_06AF},  /* KC_SEMICOLON */
     {LANG_ARSA, OS_LEGEND_LINUX, 48, VAR_ALTGR, NULL},  /* KC_QUOTE */
     {LANG_ARSA, OS_LEGEND_MACOS, 48, VAR_ALTGR, ARMENIAN_2026},  /* KC_QUOTE */
-    {LANG_ARSA, OS_LEGEND_LINUX, 49, VAR_ALTGR, NULL},  /* KC_GRAVE */
+    {LANG_ARSA, OS_LEGEND_LINUX, 49, VAR_ALTGR, ARABIC_066A},  /* KC_GRAVE */
     {LANG_ARSA, OS_LEGEND_LINUX, 51, VAR_ALTGR, ARABIC_JEH},  /* KC_DOT */
     {LANG_ARSA, OS_LEGEND_LINUX, 52, VAR_ALTGR, NULL},  /* KC_SLASH */
     {LANG_ARSA, OS_LEGEND_MACOS, 52, VAR_ALTGR, DEVISION_SIGN},  /* KC_SLASH */
@@ -19146,10 +19152,15 @@ static const os_legend_t os_legends[] = {
     {LANG_AREG, OS_LEGEND_MACOS, 17, VAR_ALTGR, PUNCT_201D},  /* KC_R */
     {LANG_AREG, OS_LEGEND_LINUX, 19, VAR_ALTGR, ARABIC_VEH},  /* KC_T */
     {LANG_AREG, OS_LEGEND_MACOS, 19, VAR_ALTGR, ARABIC_VEH},  /* KC_T */
+    {LANG_AREG, OS_LEGEND_LINUX, 23, VAR_ALTGR, DBL_ANGLE_QMARK_R},  /* KC_X */
+    {LANG_AREG, OS_LEGEND_LINUX, 25, VAR_ALTGR, DBL_ANGLE_QMARK_L},  /* KC_Z */
     {LANG_AREG, OS_LEGEND_LINUX, 26, VAR_ALTGR, ARABIC_INDIC_1},  /* KC_1 */
     {LANG_AREG, OS_LEGEND_LINUX, 27, VAR_ALTGR, ARABIC_INDIC_2},  /* KC_2 */
+    {LANG_AREG, OS_LEGEND_MACOS, 27, VAR_ALTGR, U"\x10" ARABIC_TAH},  /* KC_2 */
     {LANG_AREG, OS_LEGEND_LINUX, 28, VAR_ALTGR, ARABIC_INDIC_3},  /* KC_3 */
+    {LANG_AREG, OS_LEGEND_MACOS, 28, VAR_ALTGR, ARABIC_THAL},  /* KC_3 */
     {LANG_AREG, OS_LEGEND_LINUX, 29, VAR_ALTGR, ARABIC_INDIC_4},  /* KC_4 */
+    {LANG_AREG, OS_LEGEND_MACOS, 29, VAR_ALTGR, ARABIC_DAL},  /* KC_4 */
     {LANG_AREG, OS_LEGEND_LINUX, 30, VAR_ALTGR, ARABIC_INDIC_5},  /* KC_5 */
     {LANG_AREG, OS_LEGEND_LINUX, 31, VAR_ALTGR, ARABIC_INDIC_6},  /* KC_6 */
     {LANG_AREG, OS_LEGEND_LINUX, 32, VAR_ALTGR, ARABIC_INDIC_7},  /* KC_7 */
@@ -19158,6 +19169,7 @@ static const os_legend_t os_legends[] = {
     {LANG_AREG, OS_LEGEND_LINUX, 35, VAR_ALTGR, ARABIC_INDIC_0},  /* KC_0 */
     {LANG_AREG, OS_LEGEND_MACOS, 35, VAR_ALTGR, DEGREE},  /* KC_0 */
     {LANG_AREG, OS_LEGEND_LINUX, 41, VAR_ALTGR, U"–"},  /* KC_MINUS */
+    {LANG_AREG, OS_LEGEND_LINUX, 42, VAR_ALTGR, U"\x2260"},  /* KC_EQUAL */
     {LANG_AREG, OS_LEGEND_LINUX, 43, VAR_ALTGR, ARABIC_TCHEH},  /* KC_LBRC */
     {LANG_AREG, OS_LEGEND_MACOS, 43, VAR_ALTGR, ARABIC_TCHEH},  /* KC_LBRC */
     {LANG_AREG, OS_LEGEND_LINUX, 45, VAR_ALTGR, NULL},  /* KC_BACKSLASH */
@@ -19165,7 +19177,7 @@ static const os_legend_t os_legends[] = {
     {LANG_AREG, OS_LEGEND_MACOS, 47, VAR_ALTGR, ARABIC_06AF},  /* KC_SEMICOLON */
     {LANG_AREG, OS_LEGEND_LINUX, 48, VAR_ALTGR, NULL},  /* KC_QUOTE */
     {LANG_AREG, OS_LEGEND_MACOS, 48, VAR_ALTGR, ARMENIAN_2026},  /* KC_QUOTE */
-    {LANG_AREG, OS_LEGEND_LINUX, 49, VAR_ALTGR, NULL},  /* KC_GRAVE */
+    {LANG_AREG, OS_LEGEND_LINUX, 49, VAR_ALTGR, ARABIC_066A},  /* KC_GRAVE */
     {LANG_AREG, OS_LEGEND_LINUX, 51, VAR_ALTGR, ARABIC_JEH},  /* KC_DOT */
     {LANG_AREG, OS_LEGEND_LINUX, 52, VAR_ALTGR, NULL},  /* KC_SLASH */
     {LANG_AREG, OS_LEGEND_MACOS, 52, VAR_ALTGR, DEVISION_SIGN},  /* KC_SLASH */
@@ -19250,49 +19262,66 @@ static const os_legend_t os_legends[] = {
     {LANG_ARMA, OS_LEGEND_LINUX, 2, VAR_SHIFT, U"{"},  /* KC_C */
     {LANG_ARMA, OS_LEGEND_MACOS, 2, VAR_SHIFT, U"{"},  /* KC_C */
     {LANG_ARMA, OS_LEGEND_LINUX, 2, VAR_ALTGR, NULL},  /* KC_C */
-    {LANG_ARMA, OS_LEGEND_MACOS, 2, VAR_ALTGR, NULL},  /* KC_C */
+    {LANG_ARMA, OS_LEGEND_MACOS, 2, VAR_ALTGR, ARABIC_DDAL},  /* KC_C */
+    {LANG_ARMA, OS_LEGEND_MACOS, 3, VAR_ALTGR, ARABIC_FARSI_YEH},  /* KC_D */
     {LANG_ARMA, OS_LEGEND_LINUX, 4, VAR_ALTGR, NULL},  /* KC_E */
     {LANG_ARMA, OS_LEGEND_MACOS, 4, VAR_ALTGR, PUNCT_201C},  /* KC_E */
     {LANG_ARMA, OS_LEGEND_LINUX, 5, VAR_ALTGR, ARABIC_PEH},  /* KC_F */
     {LANG_ARMA, OS_LEGEND_MACOS, 5, VAR_ALTGR, ARABIC_PEH},  /* KC_F */
+    {LANG_ARMA, OS_LEGEND_MACOS, 6, VAR_ALTGR, U"\x653"},  /* KC_G */
     {LANG_ARMA, OS_LEGEND_LINUX, 7, VAR_ALTGR, NULL},  /* KC_H */
     {LANG_ARMA, OS_LEGEND_MACOS, 7, VAR_ALTGR, ARABIC_0670},  /* KC_H */
+    {LANG_ARMA, OS_LEGEND_MACOS, 9, VAR_ALTGR, ARABIC_TTEH},  /* KC_J */
+    {LANG_ARMA, OS_LEGEND_MACOS, 10, VAR_ALTGR, ARABIC_NOON_GHUNNA},  /* KC_K */
     {LANG_ARMA, OS_LEGEND_LINUX, 13, VAR_ALTGR, ARABIC_0670},  /* KC_N */
     {LANG_ARMA, OS_LEGEND_LINUX, 16, VAR_ALTGR, NULL},  /* KC_Q */
-    {LANG_ARMA, OS_LEGEND_MACOS, 16, VAR_ALTGR, NULL},  /* KC_Q */
+    {LANG_ARMA, OS_LEGEND_MACOS, 16, VAR_ALTGR, PUNCT_2018},  /* KC_Q */
     {LANG_ARMA, OS_LEGEND_LINUX, 17, VAR_ALTGR, NULL},  /* KC_R */
     {LANG_ARMA, OS_LEGEND_MACOS, 17, VAR_ALTGR, PUNCT_201D},  /* KC_R */
     {LANG_ARMA, OS_LEGEND_LINUX, 18, VAR_SHIFT, ARABIC_KASRATAN},  /* KC_S */
     {LANG_ARMA, OS_LEGEND_MACOS, 18, VAR_SHIFT, ARABIC_KASRATAN},  /* KC_S */
     {LANG_ARMA, OS_LEGEND_LINUX, 18, VAR_CAPS, ARABIC_SEEN},  /* KC_S */
+    {LANG_ARMA, OS_LEGEND_MACOS, 18, VAR_ALTGR, ARABIC_YEH_BARREE},  /* KC_S */
     {LANG_ARMA, OS_LEGEND_LINUX, 19, VAR_ALTGR, ARABIC_VEH},  /* KC_T */
     {LANG_ARMA, OS_LEGEND_MACOS, 19, VAR_ALTGR, ARABIC_VEH},  /* KC_T */
+    {LANG_ARMA, OS_LEGEND_MACOS, 20, VAR_ALTGR, ARABIC_AE},  /* KC_U */
     {LANG_ARMA, OS_LEGEND_LINUX, 21, VAR_SHIFT, U"}"},  /* KC_V */
     {LANG_ARMA, OS_LEGEND_MACOS, 21, VAR_SHIFT, U"}"},  /* KC_V */
     {LANG_ARMA, OS_LEGEND_LINUX, 21, VAR_ALTGR, NULL},  /* KC_V */
-    {LANG_ARMA, OS_LEGEND_MACOS, 21, VAR_ALTGR, NULL},  /* KC_V */
+    {LANG_ARMA, OS_LEGEND_MACOS, 21, VAR_ALTGR, ARABIC_RREH},  /* KC_V */
     {LANG_ARMA, OS_LEGEND_LINUX, 22, VAR_ALTGR, NULL},  /* KC_W */
-    {LANG_ARMA, OS_LEGEND_MACOS, 22, VAR_ALTGR, NULL},  /* KC_W */
+    {LANG_ARMA, OS_LEGEND_MACOS, 22, VAR_ALTGR, PUNCT_2019},  /* KC_W */
     {LANG_ARMA, OS_LEGEND_LINUX, 26, VAR_ALTGR, ARABIC_INDIC_1},  /* KC_1 */
+    {LANG_ARMA, OS_LEGEND_MACOS, 26, VAR_ALTGR, ARABIC_INDIC_1},  /* KC_1 */
     {LANG_ARMA, OS_LEGEND_LINUX, 27, VAR_CAPS, U"\U000000C9"},  /* KC_2 */
     {LANG_ARMA, OS_LEGEND_LINUX, 27, VAR_ALTGR, ARABIC_INDIC_2},  /* KC_2 */
+    {LANG_ARMA, OS_LEGEND_MACOS, 27, VAR_ALTGR, ARABIC_INDIC_2},  /* KC_2 */
     {LANG_ARMA, OS_LEGEND_LINUX, 28, VAR_ALTGR, ARABIC_INDIC_3},  /* KC_3 */
+    {LANG_ARMA, OS_LEGEND_MACOS, 28, VAR_ALTGR, ARABIC_INDIC_3},  /* KC_3 */
     {LANG_ARMA, OS_LEGEND_LINUX, 29, VAR_ALTGR, ARABIC_INDIC_4},  /* KC_4 */
-    {LANG_ARMA, OS_LEGEND_MACOS, 29, VAR_ALTGR, NULL},  /* KC_4 */
+    {LANG_ARMA, OS_LEGEND_MACOS, 29, VAR_ALTGR, ARABIC_INDIC_4},  /* KC_4 */
     {LANG_ARMA, OS_LEGEND_MACOS, 30, VAR_SMALL, U"("},  /* KC_5 */
     {LANG_ARMA, OS_LEGEND_MACOS, 30, VAR_CAPS, U"("},  /* KC_5 */
     {LANG_ARMA, OS_LEGEND_LINUX, 30, VAR_ALTGR, ARABIC_INDIC_5},  /* KC_5 */
+    {LANG_ARMA, OS_LEGEND_MACOS, 30, VAR_ALTGR, ARABIC_INDIC_5},  /* KC_5 */
     {LANG_ARMA, OS_LEGEND_LINUX, 31, VAR_ALTGR, ARABIC_INDIC_6},  /* KC_6 */
+    {LANG_ARMA, OS_LEGEND_MACOS, 31, VAR_ALTGR, ARABIC_INDIC_6},  /* KC_6 */
     {LANG_ARMA, OS_LEGEND_LINUX, 32, VAR_CAPS, U"\U000000C8"},  /* KC_7 */
     {LANG_ARMA, OS_LEGEND_LINUX, 32, VAR_ALTGR, ARABIC_INDIC_7},  /* KC_7 */
+    {LANG_ARMA, OS_LEGEND_MACOS, 32, VAR_ALTGR, ARABIC_INDIC_7},  /* KC_7 */
     {LANG_ARMA, OS_LEGEND_LINUX, 33, VAR_ALTGR, ARABIC_INDIC_8},  /* KC_8 */
+    {LANG_ARMA, OS_LEGEND_MACOS, 33, VAR_ALTGR, ARABIC_INDIC_8},  /* KC_8 */
     {LANG_ARMA, OS_LEGEND_LINUX, 34, VAR_CAPS, U"\U000000C7"},  /* KC_9 */
     {LANG_ARMA, OS_LEGEND_LINUX, 34, VAR_ALTGR, ARABIC_INDIC_9},  /* KC_9 */
+    {LANG_ARMA, OS_LEGEND_MACOS, 34, VAR_ALTGR, ARABIC_INDIC_9},  /* KC_9 */
     {LANG_ARMA, OS_LEGEND_LINUX, 35, VAR_CAPS, U"\U000000C0"},  /* KC_0 */
     {LANG_ARMA, OS_LEGEND_LINUX, 35, VAR_ALTGR, ARABIC_INDIC_0},  /* KC_0 */
+    {LANG_ARMA, OS_LEGEND_MACOS, 35, VAR_ALTGR, ARABIC_INDIC_0},  /* KC_0 */
     {LANG_ARMA, OS_LEGEND_MACOS, 41, VAR_SMALL, U")"},  /* KC_MINUS */
     {LANG_ARMA, OS_LEGEND_MACOS, 41, VAR_CAPS, U")"},  /* KC_MINUS */
     {LANG_ARMA, OS_LEGEND_LINUX, 41, VAR_ALTGR, U"–"},  /* KC_MINUS */
+    {LANG_ARMA, OS_LEGEND_MACOS, 41, VAR_ALTGR, U"_"},  /* KC_MINUS */
+    {LANG_ARMA, OS_LEGEND_LINUX, 42, VAR_ALTGR, U"\x2260"},  /* KC_EQUAL */
     {LANG_ARMA, OS_LEGEND_LINUX, 43, VAR_SHIFT, U">"},  /* KC_LBRC */
     {LANG_ARMA, OS_LEGEND_MACOS, 43, VAR_SHIFT, U">"},  /* KC_LBRC */
     {LANG_ARMA, OS_LEGEND_LINUX, 43, VAR_ALTGR, ARABIC_TCHEH},  /* KC_LBRC */
@@ -19310,7 +19339,7 @@ static const os_legend_t os_legends[] = {
     {LANG_ARMA, OS_LEGEND_LINUX, 49, VAR_SMALL, ARABIC_THAL},  /* KC_GRAVE */
     {LANG_ARMA, OS_LEGEND_LINUX, 49, VAR_SHIFT, U"\v" ARABIC_SHADDA},  /* KC_GRAVE */
     {LANG_ARMA, OS_LEGEND_LINUX, 49, VAR_CAPS, ARABIC_THAL},  /* KC_GRAVE */
-    {LANG_ARMA, OS_LEGEND_LINUX, 49, VAR_ALTGR, NULL},  /* KC_GRAVE */
+    {LANG_ARMA, OS_LEGEND_LINUX, 49, VAR_ALTGR, ARABIC_066A},  /* KC_GRAVE */
     {LANG_ARMA, OS_LEGEND_LINUX, 51, VAR_ALTGR, ARABIC_JEH},  /* KC_DOT */
     {LANG_ARMA, OS_LEGEND_LINUX, 52, VAR_ALTGR, NULL},  /* KC_SLASH */
     {LANG_ARMA, OS_LEGEND_MACOS, 52, VAR_ALTGR, DEVISION_SIGN},  /* KC_SLASH */
@@ -19324,10 +19353,15 @@ static const os_legend_t os_legends[] = {
     {LANG_ARIQ, OS_LEGEND_MACOS, 17, VAR_ALTGR, PUNCT_201D},  /* KC_R */
     {LANG_ARIQ, OS_LEGEND_LINUX, 19, VAR_ALTGR, ARABIC_VEH},  /* KC_T */
     {LANG_ARIQ, OS_LEGEND_MACOS, 19, VAR_ALTGR, ARABIC_VEH},  /* KC_T */
+    {LANG_ARIQ, OS_LEGEND_LINUX, 23, VAR_ALTGR, DBL_ANGLE_QMARK_R},  /* KC_X */
+    {LANG_ARIQ, OS_LEGEND_LINUX, 25, VAR_ALTGR, DBL_ANGLE_QMARK_L},  /* KC_Z */
     {LANG_ARIQ, OS_LEGEND_LINUX, 26, VAR_ALTGR, ARABIC_INDIC_1},  /* KC_1 */
     {LANG_ARIQ, OS_LEGEND_LINUX, 27, VAR_ALTGR, ARABIC_INDIC_2},  /* KC_2 */
+    {LANG_ARIQ, OS_LEGEND_MACOS, 27, VAR_ALTGR, U"\x10" ARABIC_TAH},  /* KC_2 */
     {LANG_ARIQ, OS_LEGEND_LINUX, 28, VAR_ALTGR, ARABIC_INDIC_3},  /* KC_3 */
+    {LANG_ARIQ, OS_LEGEND_MACOS, 28, VAR_ALTGR, ARABIC_THAL},  /* KC_3 */
     {LANG_ARIQ, OS_LEGEND_LINUX, 29, VAR_ALTGR, ARABIC_INDIC_4},  /* KC_4 */
+    {LANG_ARIQ, OS_LEGEND_MACOS, 29, VAR_ALTGR, ARABIC_DAL},  /* KC_4 */
     {LANG_ARIQ, OS_LEGEND_LINUX, 30, VAR_ALTGR, ARABIC_INDIC_5},  /* KC_5 */
     {LANG_ARIQ, OS_LEGEND_LINUX, 31, VAR_ALTGR, ARABIC_INDIC_6},  /* KC_6 */
     {LANG_ARIQ, OS_LEGEND_LINUX, 32, VAR_ALTGR, ARABIC_INDIC_7},  /* KC_7 */
@@ -19336,6 +19370,7 @@ static const os_legend_t os_legends[] = {
     {LANG_ARIQ, OS_LEGEND_LINUX, 35, VAR_ALTGR, ARABIC_INDIC_0},  /* KC_0 */
     {LANG_ARIQ, OS_LEGEND_MACOS, 35, VAR_ALTGR, DEGREE},  /* KC_0 */
     {LANG_ARIQ, OS_LEGEND_LINUX, 41, VAR_ALTGR, U"–"},  /* KC_MINUS */
+    {LANG_ARIQ, OS_LEGEND_LINUX, 42, VAR_ALTGR, U"\x2260"},  /* KC_EQUAL */
     {LANG_ARIQ, OS_LEGEND_LINUX, 43, VAR_ALTGR, ARABIC_TCHEH},  /* KC_LBRC */
     {LANG_ARIQ, OS_LEGEND_MACOS, 43, VAR_ALTGR, ARABIC_TCHEH},  /* KC_LBRC */
     {LANG_ARIQ, OS_LEGEND_LINUX, 45, VAR_ALTGR, NULL},  /* KC_BACKSLASH */
@@ -19343,7 +19378,7 @@ static const os_legend_t os_legends[] = {
     {LANG_ARIQ, OS_LEGEND_MACOS, 47, VAR_ALTGR, ARABIC_06AF},  /* KC_SEMICOLON */
     {LANG_ARIQ, OS_LEGEND_LINUX, 48, VAR_ALTGR, NULL},  /* KC_QUOTE */
     {LANG_ARIQ, OS_LEGEND_MACOS, 48, VAR_ALTGR, ARMENIAN_2026},  /* KC_QUOTE */
-    {LANG_ARIQ, OS_LEGEND_LINUX, 49, VAR_ALTGR, NULL},  /* KC_GRAVE */
+    {LANG_ARIQ, OS_LEGEND_LINUX, 49, VAR_ALTGR, ARABIC_066A},  /* KC_GRAVE */
     {LANG_ARIQ, OS_LEGEND_LINUX, 51, VAR_ALTGR, ARABIC_JEH},  /* KC_DOT */
     {LANG_ARIQ, OS_LEGEND_LINUX, 52, VAR_ALTGR, NULL},  /* KC_SLASH */
     {LANG_ARIQ, OS_LEGEND_MACOS, 52, VAR_ALTGR, DEVISION_SIGN},  /* KC_SLASH */
@@ -19912,10 +19947,15 @@ static const os_legend_t os_legends[] = {
     {LANG_ARSY, OS_LEGEND_MACOS, 17, VAR_ALTGR, PUNCT_201D},  /* KC_R */
     {LANG_ARSY, OS_LEGEND_LINUX, 19, VAR_ALTGR, ARABIC_VEH},  /* KC_T */
     {LANG_ARSY, OS_LEGEND_MACOS, 19, VAR_ALTGR, ARABIC_VEH},  /* KC_T */
+    {LANG_ARSY, OS_LEGEND_LINUX, 23, VAR_ALTGR, DBL_ANGLE_QMARK_R},  /* KC_X */
+    {LANG_ARSY, OS_LEGEND_LINUX, 25, VAR_ALTGR, DBL_ANGLE_QMARK_L},  /* KC_Z */
     {LANG_ARSY, OS_LEGEND_LINUX, 26, VAR_ALTGR, ARABIC_INDIC_1},  /* KC_1 */
     {LANG_ARSY, OS_LEGEND_LINUX, 27, VAR_ALTGR, ARABIC_INDIC_2},  /* KC_2 */
+    {LANG_ARSY, OS_LEGEND_MACOS, 27, VAR_ALTGR, U"\x10" ARABIC_TAH},  /* KC_2 */
     {LANG_ARSY, OS_LEGEND_LINUX, 28, VAR_ALTGR, ARABIC_INDIC_3},  /* KC_3 */
+    {LANG_ARSY, OS_LEGEND_MACOS, 28, VAR_ALTGR, ARABIC_THAL},  /* KC_3 */
     {LANG_ARSY, OS_LEGEND_LINUX, 29, VAR_ALTGR, ARABIC_INDIC_4},  /* KC_4 */
+    {LANG_ARSY, OS_LEGEND_MACOS, 29, VAR_ALTGR, ARABIC_DAL},  /* KC_4 */
     {LANG_ARSY, OS_LEGEND_LINUX, 30, VAR_ALTGR, ARABIC_INDIC_5},  /* KC_5 */
     {LANG_ARSY, OS_LEGEND_LINUX, 31, VAR_ALTGR, ARABIC_INDIC_6},  /* KC_6 */
     {LANG_ARSY, OS_LEGEND_LINUX, 32, VAR_ALTGR, ARABIC_INDIC_7},  /* KC_7 */
@@ -19924,6 +19964,7 @@ static const os_legend_t os_legends[] = {
     {LANG_ARSY, OS_LEGEND_LINUX, 35, VAR_ALTGR, ARABIC_INDIC_0},  /* KC_0 */
     {LANG_ARSY, OS_LEGEND_MACOS, 35, VAR_ALTGR, DEGREE},  /* KC_0 */
     {LANG_ARSY, OS_LEGEND_LINUX, 41, VAR_ALTGR, U"–"},  /* KC_MINUS */
+    {LANG_ARSY, OS_LEGEND_LINUX, 42, VAR_ALTGR, U"\x2260"},  /* KC_EQUAL */
     {LANG_ARSY, OS_LEGEND_LINUX, 43, VAR_ALTGR, ARABIC_TCHEH},  /* KC_LBRC */
     {LANG_ARSY, OS_LEGEND_MACOS, 43, VAR_ALTGR, ARABIC_TCHEH},  /* KC_LBRC */
     {LANG_ARSY, OS_LEGEND_LINUX, 45, VAR_ALTGR, NULL},  /* KC_BACKSLASH */
@@ -19931,7 +19972,7 @@ static const os_legend_t os_legends[] = {
     {LANG_ARSY, OS_LEGEND_MACOS, 47, VAR_ALTGR, ARABIC_06AF},  /* KC_SEMICOLON */
     {LANG_ARSY, OS_LEGEND_LINUX, 48, VAR_ALTGR, NULL},  /* KC_QUOTE */
     {LANG_ARSY, OS_LEGEND_MACOS, 48, VAR_ALTGR, ARMENIAN_2026},  /* KC_QUOTE */
-    {LANG_ARSY, OS_LEGEND_LINUX, 49, VAR_ALTGR, NULL},  /* KC_GRAVE */
+    {LANG_ARSY, OS_LEGEND_LINUX, 49, VAR_ALTGR, ARABIC_066A},  /* KC_GRAVE */
     {LANG_ARSY, OS_LEGEND_LINUX, 51, VAR_ALTGR, ARABIC_JEH},  /* KC_DOT */
     {LANG_ARSY, OS_LEGEND_LINUX, 52, VAR_ALTGR, NULL},  /* KC_SLASH */
     {LANG_ARSY, OS_LEGEND_MACOS, 52, VAR_ALTGR, DEVISION_SIGN},  /* KC_SLASH */
@@ -19945,10 +19986,15 @@ static const os_legend_t os_legends[] = {
     {LANG_ARJO, OS_LEGEND_MACOS, 17, VAR_ALTGR, PUNCT_201D},  /* KC_R */
     {LANG_ARJO, OS_LEGEND_LINUX, 19, VAR_ALTGR, ARABIC_VEH},  /* KC_T */
     {LANG_ARJO, OS_LEGEND_MACOS, 19, VAR_ALTGR, ARABIC_VEH},  /* KC_T */
+    {LANG_ARJO, OS_LEGEND_LINUX, 23, VAR_ALTGR, DBL_ANGLE_QMARK_R},  /* KC_X */
+    {LANG_ARJO, OS_LEGEND_LINUX, 25, VAR_ALTGR, DBL_ANGLE_QMARK_L},  /* KC_Z */
     {LANG_ARJO, OS_LEGEND_LINUX, 26, VAR_ALTGR, ARABIC_INDIC_1},  /* KC_1 */
     {LANG_ARJO, OS_LEGEND_LINUX, 27, VAR_ALTGR, ARABIC_INDIC_2},  /* KC_2 */
+    {LANG_ARJO, OS_LEGEND_MACOS, 27, VAR_ALTGR, U"\x10" ARABIC_TAH},  /* KC_2 */
     {LANG_ARJO, OS_LEGEND_LINUX, 28, VAR_ALTGR, ARABIC_INDIC_3},  /* KC_3 */
+    {LANG_ARJO, OS_LEGEND_MACOS, 28, VAR_ALTGR, ARABIC_THAL},  /* KC_3 */
     {LANG_ARJO, OS_LEGEND_LINUX, 29, VAR_ALTGR, ARABIC_INDIC_4},  /* KC_4 */
+    {LANG_ARJO, OS_LEGEND_MACOS, 29, VAR_ALTGR, ARABIC_DAL},  /* KC_4 */
     {LANG_ARJO, OS_LEGEND_LINUX, 30, VAR_ALTGR, ARABIC_INDIC_5},  /* KC_5 */
     {LANG_ARJO, OS_LEGEND_LINUX, 31, VAR_ALTGR, ARABIC_INDIC_6},  /* KC_6 */
     {LANG_ARJO, OS_LEGEND_LINUX, 32, VAR_ALTGR, ARABIC_INDIC_7},  /* KC_7 */
@@ -19957,6 +20003,7 @@ static const os_legend_t os_legends[] = {
     {LANG_ARJO, OS_LEGEND_LINUX, 35, VAR_ALTGR, ARABIC_INDIC_0},  /* KC_0 */
     {LANG_ARJO, OS_LEGEND_MACOS, 35, VAR_ALTGR, DEGREE},  /* KC_0 */
     {LANG_ARJO, OS_LEGEND_LINUX, 41, VAR_ALTGR, U"–"},  /* KC_MINUS */
+    {LANG_ARJO, OS_LEGEND_LINUX, 42, VAR_ALTGR, U"\x2260"},  /* KC_EQUAL */
     {LANG_ARJO, OS_LEGEND_LINUX, 43, VAR_ALTGR, ARABIC_TCHEH},  /* KC_LBRC */
     {LANG_ARJO, OS_LEGEND_MACOS, 43, VAR_ALTGR, ARABIC_TCHEH},  /* KC_LBRC */
     {LANG_ARJO, OS_LEGEND_LINUX, 45, VAR_ALTGR, NULL},  /* KC_BACKSLASH */
@@ -19964,7 +20011,7 @@ static const os_legend_t os_legends[] = {
     {LANG_ARJO, OS_LEGEND_MACOS, 47, VAR_ALTGR, ARABIC_06AF},  /* KC_SEMICOLON */
     {LANG_ARJO, OS_LEGEND_LINUX, 48, VAR_ALTGR, NULL},  /* KC_QUOTE */
     {LANG_ARJO, OS_LEGEND_MACOS, 48, VAR_ALTGR, ARMENIAN_2026},  /* KC_QUOTE */
-    {LANG_ARJO, OS_LEGEND_LINUX, 49, VAR_ALTGR, NULL},  /* KC_GRAVE */
+    {LANG_ARJO, OS_LEGEND_LINUX, 49, VAR_ALTGR, ARABIC_066A},  /* KC_GRAVE */
     {LANG_ARJO, OS_LEGEND_LINUX, 51, VAR_ALTGR, ARABIC_JEH},  /* KC_DOT */
     {LANG_ARJO, OS_LEGEND_LINUX, 52, VAR_ALTGR, NULL},  /* KC_SLASH */
     {LANG_ARJO, OS_LEGEND_MACOS, 52, VAR_ALTGR, DEVISION_SIGN},  /* KC_SLASH */
@@ -19978,10 +20025,15 @@ static const os_legend_t os_legends[] = {
     {LANG_ARLB, OS_LEGEND_MACOS, 17, VAR_ALTGR, PUNCT_201D},  /* KC_R */
     {LANG_ARLB, OS_LEGEND_LINUX, 19, VAR_ALTGR, ARABIC_VEH},  /* KC_T */
     {LANG_ARLB, OS_LEGEND_MACOS, 19, VAR_ALTGR, ARABIC_VEH},  /* KC_T */
+    {LANG_ARLB, OS_LEGEND_LINUX, 23, VAR_ALTGR, DBL_ANGLE_QMARK_R},  /* KC_X */
+    {LANG_ARLB, OS_LEGEND_LINUX, 25, VAR_ALTGR, DBL_ANGLE_QMARK_L},  /* KC_Z */
     {LANG_ARLB, OS_LEGEND_LINUX, 26, VAR_ALTGR, ARABIC_INDIC_1},  /* KC_1 */
     {LANG_ARLB, OS_LEGEND_LINUX, 27, VAR_ALTGR, ARABIC_INDIC_2},  /* KC_2 */
+    {LANG_ARLB, OS_LEGEND_MACOS, 27, VAR_ALTGR, U"\x10" ARABIC_TAH},  /* KC_2 */
     {LANG_ARLB, OS_LEGEND_LINUX, 28, VAR_ALTGR, ARABIC_INDIC_3},  /* KC_3 */
+    {LANG_ARLB, OS_LEGEND_MACOS, 28, VAR_ALTGR, ARABIC_THAL},  /* KC_3 */
     {LANG_ARLB, OS_LEGEND_LINUX, 29, VAR_ALTGR, ARABIC_INDIC_4},  /* KC_4 */
+    {LANG_ARLB, OS_LEGEND_MACOS, 29, VAR_ALTGR, ARABIC_DAL},  /* KC_4 */
     {LANG_ARLB, OS_LEGEND_LINUX, 30, VAR_ALTGR, ARABIC_INDIC_5},  /* KC_5 */
     {LANG_ARLB, OS_LEGEND_LINUX, 31, VAR_ALTGR, ARABIC_INDIC_6},  /* KC_6 */
     {LANG_ARLB, OS_LEGEND_LINUX, 32, VAR_ALTGR, ARABIC_INDIC_7},  /* KC_7 */
@@ -19990,6 +20042,7 @@ static const os_legend_t os_legends[] = {
     {LANG_ARLB, OS_LEGEND_LINUX, 35, VAR_ALTGR, ARABIC_INDIC_0},  /* KC_0 */
     {LANG_ARLB, OS_LEGEND_MACOS, 35, VAR_ALTGR, DEGREE},  /* KC_0 */
     {LANG_ARLB, OS_LEGEND_LINUX, 41, VAR_ALTGR, U"–"},  /* KC_MINUS */
+    {LANG_ARLB, OS_LEGEND_LINUX, 42, VAR_ALTGR, U"\x2260"},  /* KC_EQUAL */
     {LANG_ARLB, OS_LEGEND_LINUX, 43, VAR_ALTGR, ARABIC_TCHEH},  /* KC_LBRC */
     {LANG_ARLB, OS_LEGEND_MACOS, 43, VAR_ALTGR, ARABIC_TCHEH},  /* KC_LBRC */
     {LANG_ARLB, OS_LEGEND_LINUX, 45, VAR_ALTGR, NULL},  /* KC_BACKSLASH */
@@ -19997,7 +20050,7 @@ static const os_legend_t os_legends[] = {
     {LANG_ARLB, OS_LEGEND_MACOS, 47, VAR_ALTGR, ARABIC_06AF},  /* KC_SEMICOLON */
     {LANG_ARLB, OS_LEGEND_LINUX, 48, VAR_ALTGR, NULL},  /* KC_QUOTE */
     {LANG_ARLB, OS_LEGEND_MACOS, 48, VAR_ALTGR, ARMENIAN_2026},  /* KC_QUOTE */
-    {LANG_ARLB, OS_LEGEND_LINUX, 49, VAR_ALTGR, NULL},  /* KC_GRAVE */
+    {LANG_ARLB, OS_LEGEND_LINUX, 49, VAR_ALTGR, ARABIC_066A},  /* KC_GRAVE */
     {LANG_ARLB, OS_LEGEND_LINUX, 51, VAR_ALTGR, ARABIC_JEH},  /* KC_DOT */
     {LANG_ARLB, OS_LEGEND_LINUX, 52, VAR_ALTGR, NULL},  /* KC_SLASH */
     {LANG_ARLB, OS_LEGEND_MACOS, 52, VAR_ALTGR, DEVISION_SIGN},  /* KC_SLASH */
@@ -20011,10 +20064,15 @@ static const os_legend_t os_legends[] = {
     {LANG_ARYE, OS_LEGEND_MACOS, 17, VAR_ALTGR, PUNCT_201D},  /* KC_R */
     {LANG_ARYE, OS_LEGEND_LINUX, 19, VAR_ALTGR, ARABIC_VEH},  /* KC_T */
     {LANG_ARYE, OS_LEGEND_MACOS, 19, VAR_ALTGR, ARABIC_VEH},  /* KC_T */
+    {LANG_ARYE, OS_LEGEND_LINUX, 23, VAR_ALTGR, DBL_ANGLE_QMARK_R},  /* KC_X */
+    {LANG_ARYE, OS_LEGEND_LINUX, 25, VAR_ALTGR, DBL_ANGLE_QMARK_L},  /* KC_Z */
     {LANG_ARYE, OS_LEGEND_LINUX, 26, VAR_ALTGR, ARABIC_INDIC_1},  /* KC_1 */
     {LANG_ARYE, OS_LEGEND_LINUX, 27, VAR_ALTGR, ARABIC_INDIC_2},  /* KC_2 */
+    {LANG_ARYE, OS_LEGEND_MACOS, 27, VAR_ALTGR, U"\x10" ARABIC_TAH},  /* KC_2 */
     {LANG_ARYE, OS_LEGEND_LINUX, 28, VAR_ALTGR, ARABIC_INDIC_3},  /* KC_3 */
+    {LANG_ARYE, OS_LEGEND_MACOS, 28, VAR_ALTGR, ARABIC_THAL},  /* KC_3 */
     {LANG_ARYE, OS_LEGEND_LINUX, 29, VAR_ALTGR, ARABIC_INDIC_4},  /* KC_4 */
+    {LANG_ARYE, OS_LEGEND_MACOS, 29, VAR_ALTGR, ARABIC_DAL},  /* KC_4 */
     {LANG_ARYE, OS_LEGEND_LINUX, 30, VAR_ALTGR, ARABIC_INDIC_5},  /* KC_5 */
     {LANG_ARYE, OS_LEGEND_LINUX, 31, VAR_ALTGR, ARABIC_INDIC_6},  /* KC_6 */
     {LANG_ARYE, OS_LEGEND_LINUX, 32, VAR_ALTGR, ARABIC_INDIC_7},  /* KC_7 */
@@ -20023,6 +20081,7 @@ static const os_legend_t os_legends[] = {
     {LANG_ARYE, OS_LEGEND_LINUX, 35, VAR_ALTGR, ARABIC_INDIC_0},  /* KC_0 */
     {LANG_ARYE, OS_LEGEND_MACOS, 35, VAR_ALTGR, DEGREE},  /* KC_0 */
     {LANG_ARYE, OS_LEGEND_LINUX, 41, VAR_ALTGR, U"–"},  /* KC_MINUS */
+    {LANG_ARYE, OS_LEGEND_LINUX, 42, VAR_ALTGR, U"\x2260"},  /* KC_EQUAL */
     {LANG_ARYE, OS_LEGEND_LINUX, 43, VAR_ALTGR, ARABIC_TCHEH},  /* KC_LBRC */
     {LANG_ARYE, OS_LEGEND_MACOS, 43, VAR_ALTGR, ARABIC_TCHEH},  /* KC_LBRC */
     {LANG_ARYE, OS_LEGEND_LINUX, 45, VAR_ALTGR, NULL},  /* KC_BACKSLASH */
@@ -20030,7 +20089,7 @@ static const os_legend_t os_legends[] = {
     {LANG_ARYE, OS_LEGEND_MACOS, 47, VAR_ALTGR, ARABIC_06AF},  /* KC_SEMICOLON */
     {LANG_ARYE, OS_LEGEND_LINUX, 48, VAR_ALTGR, NULL},  /* KC_QUOTE */
     {LANG_ARYE, OS_LEGEND_MACOS, 48, VAR_ALTGR, ARMENIAN_2026},  /* KC_QUOTE */
-    {LANG_ARYE, OS_LEGEND_LINUX, 49, VAR_ALTGR, NULL},  /* KC_GRAVE */
+    {LANG_ARYE, OS_LEGEND_LINUX, 49, VAR_ALTGR, ARABIC_066A},  /* KC_GRAVE */
     {LANG_ARYE, OS_LEGEND_LINUX, 51, VAR_ALTGR, ARABIC_JEH},  /* KC_DOT */
     {LANG_ARYE, OS_LEGEND_LINUX, 52, VAR_ALTGR, NULL},  /* KC_SLASH */
     {LANG_ARYE, OS_LEGEND_MACOS, 52, VAR_ALTGR, DEVISION_SIGN},  /* KC_SLASH */
@@ -20044,10 +20103,15 @@ static const os_legend_t os_legends[] = {
     {LANG_ARKW, OS_LEGEND_MACOS, 17, VAR_ALTGR, PUNCT_201D},  /* KC_R */
     {LANG_ARKW, OS_LEGEND_LINUX, 19, VAR_ALTGR, ARABIC_VEH},  /* KC_T */
     {LANG_ARKW, OS_LEGEND_MACOS, 19, VAR_ALTGR, ARABIC_VEH},  /* KC_T */
+    {LANG_ARKW, OS_LEGEND_LINUX, 23, VAR_ALTGR, DBL_ANGLE_QMARK_R},  /* KC_X */
+    {LANG_ARKW, OS_LEGEND_LINUX, 25, VAR_ALTGR, DBL_ANGLE_QMARK_L},  /* KC_Z */
     {LANG_ARKW, OS_LEGEND_LINUX, 26, VAR_ALTGR, ARABIC_INDIC_1},  /* KC_1 */
     {LANG_ARKW, OS_LEGEND_LINUX, 27, VAR_ALTGR, ARABIC_INDIC_2},  /* KC_2 */
+    {LANG_ARKW, OS_LEGEND_MACOS, 27, VAR_ALTGR, U"\x10" ARABIC_TAH},  /* KC_2 */
     {LANG_ARKW, OS_LEGEND_LINUX, 28, VAR_ALTGR, ARABIC_INDIC_3},  /* KC_3 */
+    {LANG_ARKW, OS_LEGEND_MACOS, 28, VAR_ALTGR, ARABIC_THAL},  /* KC_3 */
     {LANG_ARKW, OS_LEGEND_LINUX, 29, VAR_ALTGR, ARABIC_INDIC_4},  /* KC_4 */
+    {LANG_ARKW, OS_LEGEND_MACOS, 29, VAR_ALTGR, ARABIC_DAL},  /* KC_4 */
     {LANG_ARKW, OS_LEGEND_LINUX, 30, VAR_ALTGR, ARABIC_INDIC_5},  /* KC_5 */
     {LANG_ARKW, OS_LEGEND_LINUX, 31, VAR_ALTGR, ARABIC_INDIC_6},  /* KC_6 */
     {LANG_ARKW, OS_LEGEND_LINUX, 32, VAR_ALTGR, ARABIC_INDIC_7},  /* KC_7 */
@@ -20056,6 +20120,7 @@ static const os_legend_t os_legends[] = {
     {LANG_ARKW, OS_LEGEND_LINUX, 35, VAR_ALTGR, ARABIC_INDIC_0},  /* KC_0 */
     {LANG_ARKW, OS_LEGEND_MACOS, 35, VAR_ALTGR, DEGREE},  /* KC_0 */
     {LANG_ARKW, OS_LEGEND_LINUX, 41, VAR_ALTGR, U"–"},  /* KC_MINUS */
+    {LANG_ARKW, OS_LEGEND_LINUX, 42, VAR_ALTGR, U"\x2260"},  /* KC_EQUAL */
     {LANG_ARKW, OS_LEGEND_LINUX, 43, VAR_ALTGR, ARABIC_TCHEH},  /* KC_LBRC */
     {LANG_ARKW, OS_LEGEND_MACOS, 43, VAR_ALTGR, ARABIC_TCHEH},  /* KC_LBRC */
     {LANG_ARKW, OS_LEGEND_LINUX, 45, VAR_ALTGR, NULL},  /* KC_BACKSLASH */
@@ -20063,7 +20128,7 @@ static const os_legend_t os_legends[] = {
     {LANG_ARKW, OS_LEGEND_MACOS, 47, VAR_ALTGR, ARABIC_06AF},  /* KC_SEMICOLON */
     {LANG_ARKW, OS_LEGEND_LINUX, 48, VAR_ALTGR, NULL},  /* KC_QUOTE */
     {LANG_ARKW, OS_LEGEND_MACOS, 48, VAR_ALTGR, ARMENIAN_2026},  /* KC_QUOTE */
-    {LANG_ARKW, OS_LEGEND_LINUX, 49, VAR_ALTGR, NULL},  /* KC_GRAVE */
+    {LANG_ARKW, OS_LEGEND_LINUX, 49, VAR_ALTGR, ARABIC_066A},  /* KC_GRAVE */
     {LANG_ARKW, OS_LEGEND_LINUX, 51, VAR_ALTGR, ARABIC_JEH},  /* KC_DOT */
     {LANG_ARKW, OS_LEGEND_LINUX, 52, VAR_ALTGR, NULL},  /* KC_SLASH */
     {LANG_ARKW, OS_LEGEND_MACOS, 52, VAR_ALTGR, DEVISION_SIGN},  /* KC_SLASH */
@@ -20077,10 +20142,15 @@ static const os_legend_t os_legends[] = {
     {LANG_AROM, OS_LEGEND_MACOS, 17, VAR_ALTGR, PUNCT_201D},  /* KC_R */
     {LANG_AROM, OS_LEGEND_LINUX, 19, VAR_ALTGR, ARABIC_VEH},  /* KC_T */
     {LANG_AROM, OS_LEGEND_MACOS, 19, VAR_ALTGR, ARABIC_VEH},  /* KC_T */
+    {LANG_AROM, OS_LEGEND_LINUX, 23, VAR_ALTGR, DBL_ANGLE_QMARK_R},  /* KC_X */
+    {LANG_AROM, OS_LEGEND_LINUX, 25, VAR_ALTGR, DBL_ANGLE_QMARK_L},  /* KC_Z */
     {LANG_AROM, OS_LEGEND_LINUX, 26, VAR_ALTGR, ARABIC_INDIC_1},  /* KC_1 */
     {LANG_AROM, OS_LEGEND_LINUX, 27, VAR_ALTGR, ARABIC_INDIC_2},  /* KC_2 */
+    {LANG_AROM, OS_LEGEND_MACOS, 27, VAR_ALTGR, U"\x10" ARABIC_TAH},  /* KC_2 */
     {LANG_AROM, OS_LEGEND_LINUX, 28, VAR_ALTGR, ARABIC_INDIC_3},  /* KC_3 */
+    {LANG_AROM, OS_LEGEND_MACOS, 28, VAR_ALTGR, ARABIC_THAL},  /* KC_3 */
     {LANG_AROM, OS_LEGEND_LINUX, 29, VAR_ALTGR, ARABIC_INDIC_4},  /* KC_4 */
+    {LANG_AROM, OS_LEGEND_MACOS, 29, VAR_ALTGR, ARABIC_DAL},  /* KC_4 */
     {LANG_AROM, OS_LEGEND_LINUX, 30, VAR_ALTGR, ARABIC_INDIC_5},  /* KC_5 */
     {LANG_AROM, OS_LEGEND_LINUX, 31, VAR_ALTGR, ARABIC_INDIC_6},  /* KC_6 */
     {LANG_AROM, OS_LEGEND_LINUX, 32, VAR_ALTGR, ARABIC_INDIC_7},  /* KC_7 */
@@ -20089,6 +20159,7 @@ static const os_legend_t os_legends[] = {
     {LANG_AROM, OS_LEGEND_LINUX, 35, VAR_ALTGR, ARABIC_INDIC_0},  /* KC_0 */
     {LANG_AROM, OS_LEGEND_MACOS, 35, VAR_ALTGR, DEGREE},  /* KC_0 */
     {LANG_AROM, OS_LEGEND_LINUX, 41, VAR_ALTGR, U"–"},  /* KC_MINUS */
+    {LANG_AROM, OS_LEGEND_LINUX, 42, VAR_ALTGR, U"\x2260"},  /* KC_EQUAL */
     {LANG_AROM, OS_LEGEND_LINUX, 43, VAR_ALTGR, ARABIC_TCHEH},  /* KC_LBRC */
     {LANG_AROM, OS_LEGEND_MACOS, 43, VAR_ALTGR, ARABIC_TCHEH},  /* KC_LBRC */
     {LANG_AROM, OS_LEGEND_LINUX, 45, VAR_ALTGR, NULL},  /* KC_BACKSLASH */
@@ -20096,7 +20167,7 @@ static const os_legend_t os_legends[] = {
     {LANG_AROM, OS_LEGEND_MACOS, 47, VAR_ALTGR, ARABIC_06AF},  /* KC_SEMICOLON */
     {LANG_AROM, OS_LEGEND_LINUX, 48, VAR_ALTGR, NULL},  /* KC_QUOTE */
     {LANG_AROM, OS_LEGEND_MACOS, 48, VAR_ALTGR, ARMENIAN_2026},  /* KC_QUOTE */
-    {LANG_AROM, OS_LEGEND_LINUX, 49, VAR_ALTGR, NULL},  /* KC_GRAVE */
+    {LANG_AROM, OS_LEGEND_LINUX, 49, VAR_ALTGR, ARABIC_066A},  /* KC_GRAVE */
     {LANG_AROM, OS_LEGEND_LINUX, 51, VAR_ALTGR, ARABIC_JEH},  /* KC_DOT */
     {LANG_AROM, OS_LEGEND_LINUX, 52, VAR_ALTGR, NULL},  /* KC_SLASH */
     {LANG_AROM, OS_LEGEND_MACOS, 52, VAR_ALTGR, DEVISION_SIGN},  /* KC_SLASH */
@@ -20110,10 +20181,15 @@ static const os_legend_t os_legends[] = {
     {LANG_ARPS, OS_LEGEND_MACOS, 17, VAR_ALTGR, PUNCT_201D},  /* KC_R */
     {LANG_ARPS, OS_LEGEND_LINUX, 19, VAR_ALTGR, ARABIC_VEH},  /* KC_T */
     {LANG_ARPS, OS_LEGEND_MACOS, 19, VAR_ALTGR, ARABIC_VEH},  /* KC_T */
+    {LANG_ARPS, OS_LEGEND_LINUX, 23, VAR_ALTGR, DBL_ANGLE_QMARK_R},  /* KC_X */
+    {LANG_ARPS, OS_LEGEND_LINUX, 25, VAR_ALTGR, DBL_ANGLE_QMARK_L},  /* KC_Z */
     {LANG_ARPS, OS_LEGEND_LINUX, 26, VAR_ALTGR, ARABIC_INDIC_1},  /* KC_1 */
     {LANG_ARPS, OS_LEGEND_LINUX, 27, VAR_ALTGR, ARABIC_INDIC_2},  /* KC_2 */
+    {LANG_ARPS, OS_LEGEND_MACOS, 27, VAR_ALTGR, U"\x10" ARABIC_TAH},  /* KC_2 */
     {LANG_ARPS, OS_LEGEND_LINUX, 28, VAR_ALTGR, ARABIC_INDIC_3},  /* KC_3 */
+    {LANG_ARPS, OS_LEGEND_MACOS, 28, VAR_ALTGR, ARABIC_THAL},  /* KC_3 */
     {LANG_ARPS, OS_LEGEND_LINUX, 29, VAR_ALTGR, ARABIC_INDIC_4},  /* KC_4 */
+    {LANG_ARPS, OS_LEGEND_MACOS, 29, VAR_ALTGR, ARABIC_DAL},  /* KC_4 */
     {LANG_ARPS, OS_LEGEND_LINUX, 30, VAR_ALTGR, ARABIC_INDIC_5},  /* KC_5 */
     {LANG_ARPS, OS_LEGEND_LINUX, 31, VAR_ALTGR, ARABIC_INDIC_6},  /* KC_6 */
     {LANG_ARPS, OS_LEGEND_LINUX, 32, VAR_ALTGR, ARABIC_INDIC_7},  /* KC_7 */
@@ -20122,6 +20198,7 @@ static const os_legend_t os_legends[] = {
     {LANG_ARPS, OS_LEGEND_LINUX, 35, VAR_ALTGR, ARABIC_INDIC_0},  /* KC_0 */
     {LANG_ARPS, OS_LEGEND_MACOS, 35, VAR_ALTGR, DEGREE},  /* KC_0 */
     {LANG_ARPS, OS_LEGEND_LINUX, 41, VAR_ALTGR, U"–"},  /* KC_MINUS */
+    {LANG_ARPS, OS_LEGEND_LINUX, 42, VAR_ALTGR, U"\x2260"},  /* KC_EQUAL */
     {LANG_ARPS, OS_LEGEND_LINUX, 43, VAR_ALTGR, ARABIC_TCHEH},  /* KC_LBRC */
     {LANG_ARPS, OS_LEGEND_MACOS, 43, VAR_ALTGR, ARABIC_TCHEH},  /* KC_LBRC */
     {LANG_ARPS, OS_LEGEND_LINUX, 45, VAR_ALTGR, NULL},  /* KC_BACKSLASH */
@@ -20129,7 +20206,7 @@ static const os_legend_t os_legends[] = {
     {LANG_ARPS, OS_LEGEND_MACOS, 47, VAR_ALTGR, ARABIC_06AF},  /* KC_SEMICOLON */
     {LANG_ARPS, OS_LEGEND_LINUX, 48, VAR_ALTGR, NULL},  /* KC_QUOTE */
     {LANG_ARPS, OS_LEGEND_MACOS, 48, VAR_ALTGR, ARMENIAN_2026},  /* KC_QUOTE */
-    {LANG_ARPS, OS_LEGEND_LINUX, 49, VAR_ALTGR, NULL},  /* KC_GRAVE */
+    {LANG_ARPS, OS_LEGEND_LINUX, 49, VAR_ALTGR, ARABIC_066A},  /* KC_GRAVE */
     {LANG_ARPS, OS_LEGEND_LINUX, 51, VAR_ALTGR, ARABIC_JEH},  /* KC_DOT */
     {LANG_ARPS, OS_LEGEND_LINUX, 52, VAR_ALTGR, NULL},  /* KC_SLASH */
     {LANG_ARPS, OS_LEGEND_MACOS, 52, VAR_ALTGR, DEVISION_SIGN},  /* KC_SLASH */
@@ -20143,10 +20220,15 @@ static const os_legend_t os_legends[] = {
     {LANG_ARQA, OS_LEGEND_MACOS, 17, VAR_ALTGR, PUNCT_201D},  /* KC_R */
     {LANG_ARQA, OS_LEGEND_LINUX, 19, VAR_ALTGR, ARABIC_VEH},  /* KC_T */
     {LANG_ARQA, OS_LEGEND_MACOS, 19, VAR_ALTGR, ARABIC_VEH},  /* KC_T */
+    {LANG_ARQA, OS_LEGEND_LINUX, 23, VAR_ALTGR, DBL_ANGLE_QMARK_R},  /* KC_X */
+    {LANG_ARQA, OS_LEGEND_LINUX, 25, VAR_ALTGR, DBL_ANGLE_QMARK_L},  /* KC_Z */
     {LANG_ARQA, OS_LEGEND_LINUX, 26, VAR_ALTGR, ARABIC_INDIC_1},  /* KC_1 */
     {LANG_ARQA, OS_LEGEND_LINUX, 27, VAR_ALTGR, ARABIC_INDIC_2},  /* KC_2 */
+    {LANG_ARQA, OS_LEGEND_MACOS, 27, VAR_ALTGR, U"\x10" ARABIC_TAH},  /* KC_2 */
     {LANG_ARQA, OS_LEGEND_LINUX, 28, VAR_ALTGR, ARABIC_INDIC_3},  /* KC_3 */
+    {LANG_ARQA, OS_LEGEND_MACOS, 28, VAR_ALTGR, ARABIC_THAL},  /* KC_3 */
     {LANG_ARQA, OS_LEGEND_LINUX, 29, VAR_ALTGR, ARABIC_INDIC_4},  /* KC_4 */
+    {LANG_ARQA, OS_LEGEND_MACOS, 29, VAR_ALTGR, ARABIC_DAL},  /* KC_4 */
     {LANG_ARQA, OS_LEGEND_LINUX, 30, VAR_ALTGR, ARABIC_INDIC_5},  /* KC_5 */
     {LANG_ARQA, OS_LEGEND_LINUX, 31, VAR_ALTGR, ARABIC_INDIC_6},  /* KC_6 */
     {LANG_ARQA, OS_LEGEND_LINUX, 32, VAR_ALTGR, ARABIC_INDIC_7},  /* KC_7 */
@@ -20155,6 +20237,7 @@ static const os_legend_t os_legends[] = {
     {LANG_ARQA, OS_LEGEND_LINUX, 35, VAR_ALTGR, ARABIC_INDIC_0},  /* KC_0 */
     {LANG_ARQA, OS_LEGEND_MACOS, 35, VAR_ALTGR, DEGREE},  /* KC_0 */
     {LANG_ARQA, OS_LEGEND_LINUX, 41, VAR_ALTGR, U"–"},  /* KC_MINUS */
+    {LANG_ARQA, OS_LEGEND_LINUX, 42, VAR_ALTGR, U"\x2260"},  /* KC_EQUAL */
     {LANG_ARQA, OS_LEGEND_LINUX, 43, VAR_ALTGR, ARABIC_TCHEH},  /* KC_LBRC */
     {LANG_ARQA, OS_LEGEND_MACOS, 43, VAR_ALTGR, ARABIC_TCHEH},  /* KC_LBRC */
     {LANG_ARQA, OS_LEGEND_LINUX, 45, VAR_ALTGR, NULL},  /* KC_BACKSLASH */
@@ -20162,7 +20245,7 @@ static const os_legend_t os_legends[] = {
     {LANG_ARQA, OS_LEGEND_MACOS, 47, VAR_ALTGR, ARABIC_06AF},  /* KC_SEMICOLON */
     {LANG_ARQA, OS_LEGEND_LINUX, 48, VAR_ALTGR, NULL},  /* KC_QUOTE */
     {LANG_ARQA, OS_LEGEND_MACOS, 48, VAR_ALTGR, ARMENIAN_2026},  /* KC_QUOTE */
-    {LANG_ARQA, OS_LEGEND_LINUX, 49, VAR_ALTGR, NULL},  /* KC_GRAVE */
+    {LANG_ARQA, OS_LEGEND_LINUX, 49, VAR_ALTGR, ARABIC_066A},  /* KC_GRAVE */
     {LANG_ARQA, OS_LEGEND_LINUX, 51, VAR_ALTGR, ARABIC_JEH},  /* KC_DOT */
     {LANG_ARQA, OS_LEGEND_LINUX, 52, VAR_ALTGR, NULL},  /* KC_SLASH */
     {LANG_ARQA, OS_LEGEND_MACOS, 52, VAR_ALTGR, DEVISION_SIGN},  /* KC_SLASH */
@@ -20176,10 +20259,15 @@ static const os_legend_t os_legends[] = {
     {LANG_ARBH, OS_LEGEND_MACOS, 17, VAR_ALTGR, PUNCT_201D},  /* KC_R */
     {LANG_ARBH, OS_LEGEND_LINUX, 19, VAR_ALTGR, ARABIC_VEH},  /* KC_T */
     {LANG_ARBH, OS_LEGEND_MACOS, 19, VAR_ALTGR, ARABIC_VEH},  /* KC_T */
+    {LANG_ARBH, OS_LEGEND_LINUX, 23, VAR_ALTGR, DBL_ANGLE_QMARK_R},  /* KC_X */
+    {LANG_ARBH, OS_LEGEND_LINUX, 25, VAR_ALTGR, DBL_ANGLE_QMARK_L},  /* KC_Z */
     {LANG_ARBH, OS_LEGEND_LINUX, 26, VAR_ALTGR, ARABIC_INDIC_1},  /* KC_1 */
     {LANG_ARBH, OS_LEGEND_LINUX, 27, VAR_ALTGR, ARABIC_INDIC_2},  /* KC_2 */
+    {LANG_ARBH, OS_LEGEND_MACOS, 27, VAR_ALTGR, U"\x10" ARABIC_TAH},  /* KC_2 */
     {LANG_ARBH, OS_LEGEND_LINUX, 28, VAR_ALTGR, ARABIC_INDIC_3},  /* KC_3 */
+    {LANG_ARBH, OS_LEGEND_MACOS, 28, VAR_ALTGR, ARABIC_THAL},  /* KC_3 */
     {LANG_ARBH, OS_LEGEND_LINUX, 29, VAR_ALTGR, ARABIC_INDIC_4},  /* KC_4 */
+    {LANG_ARBH, OS_LEGEND_MACOS, 29, VAR_ALTGR, ARABIC_DAL},  /* KC_4 */
     {LANG_ARBH, OS_LEGEND_LINUX, 30, VAR_ALTGR, ARABIC_INDIC_5},  /* KC_5 */
     {LANG_ARBH, OS_LEGEND_LINUX, 31, VAR_ALTGR, ARABIC_INDIC_6},  /* KC_6 */
     {LANG_ARBH, OS_LEGEND_LINUX, 32, VAR_ALTGR, ARABIC_INDIC_7},  /* KC_7 */
@@ -20188,6 +20276,7 @@ static const os_legend_t os_legends[] = {
     {LANG_ARBH, OS_LEGEND_LINUX, 35, VAR_ALTGR, ARABIC_INDIC_0},  /* KC_0 */
     {LANG_ARBH, OS_LEGEND_MACOS, 35, VAR_ALTGR, DEGREE},  /* KC_0 */
     {LANG_ARBH, OS_LEGEND_LINUX, 41, VAR_ALTGR, U"–"},  /* KC_MINUS */
+    {LANG_ARBH, OS_LEGEND_LINUX, 42, VAR_ALTGR, U"\x2260"},  /* KC_EQUAL */
     {LANG_ARBH, OS_LEGEND_LINUX, 43, VAR_ALTGR, ARABIC_TCHEH},  /* KC_LBRC */
     {LANG_ARBH, OS_LEGEND_MACOS, 43, VAR_ALTGR, ARABIC_TCHEH},  /* KC_LBRC */
     {LANG_ARBH, OS_LEGEND_LINUX, 45, VAR_ALTGR, NULL},  /* KC_BACKSLASH */
@@ -20195,7 +20284,7 @@ static const os_legend_t os_legends[] = {
     {LANG_ARBH, OS_LEGEND_MACOS, 47, VAR_ALTGR, ARABIC_06AF},  /* KC_SEMICOLON */
     {LANG_ARBH, OS_LEGEND_LINUX, 48, VAR_ALTGR, NULL},  /* KC_QUOTE */
     {LANG_ARBH, OS_LEGEND_MACOS, 48, VAR_ALTGR, ARMENIAN_2026},  /* KC_QUOTE */
-    {LANG_ARBH, OS_LEGEND_LINUX, 49, VAR_ALTGR, NULL},  /* KC_GRAVE */
+    {LANG_ARBH, OS_LEGEND_LINUX, 49, VAR_ALTGR, ARABIC_066A},  /* KC_GRAVE */
     {LANG_ARBH, OS_LEGEND_LINUX, 51, VAR_ALTGR, ARABIC_JEH},  /* KC_DOT */
     {LANG_ARBH, OS_LEGEND_LINUX, 52, VAR_ALTGR, NULL},  /* KC_SLASH */
     {LANG_ARBH, OS_LEGEND_MACOS, 52, VAR_ALTGR, DEVISION_SIGN},  /* KC_SLASH */
@@ -20296,10 +20385,15 @@ static const os_legend_t os_legends[] = {
     {LANG_ARSD, OS_LEGEND_MACOS, 17, VAR_ALTGR, PUNCT_201D},  /* KC_R */
     {LANG_ARSD, OS_LEGEND_LINUX, 19, VAR_ALTGR, ARABIC_VEH},  /* KC_T */
     {LANG_ARSD, OS_LEGEND_MACOS, 19, VAR_ALTGR, ARABIC_VEH},  /* KC_T */
+    {LANG_ARSD, OS_LEGEND_LINUX, 23, VAR_ALTGR, DBL_ANGLE_QMARK_R},  /* KC_X */
+    {LANG_ARSD, OS_LEGEND_LINUX, 25, VAR_ALTGR, DBL_ANGLE_QMARK_L},  /* KC_Z */
     {LANG_ARSD, OS_LEGEND_LINUX, 26, VAR_ALTGR, ARABIC_INDIC_1},  /* KC_1 */
     {LANG_ARSD, OS_LEGEND_LINUX, 27, VAR_ALTGR, ARABIC_INDIC_2},  /* KC_2 */
+    {LANG_ARSD, OS_LEGEND_MACOS, 27, VAR_ALTGR, U"\x10" ARABIC_TAH},  /* KC_2 */
     {LANG_ARSD, OS_LEGEND_LINUX, 28, VAR_ALTGR, ARABIC_INDIC_3},  /* KC_3 */
+    {LANG_ARSD, OS_LEGEND_MACOS, 28, VAR_ALTGR, ARABIC_THAL},  /* KC_3 */
     {LANG_ARSD, OS_LEGEND_LINUX, 29, VAR_ALTGR, ARABIC_INDIC_4},  /* KC_4 */
+    {LANG_ARSD, OS_LEGEND_MACOS, 29, VAR_ALTGR, ARABIC_DAL},  /* KC_4 */
     {LANG_ARSD, OS_LEGEND_LINUX, 30, VAR_ALTGR, ARABIC_INDIC_5},  /* KC_5 */
     {LANG_ARSD, OS_LEGEND_LINUX, 31, VAR_ALTGR, ARABIC_INDIC_6},  /* KC_6 */
     {LANG_ARSD, OS_LEGEND_LINUX, 32, VAR_ALTGR, ARABIC_INDIC_7},  /* KC_7 */
@@ -20308,6 +20402,7 @@ static const os_legend_t os_legends[] = {
     {LANG_ARSD, OS_LEGEND_LINUX, 35, VAR_ALTGR, ARABIC_INDIC_0},  /* KC_0 */
     {LANG_ARSD, OS_LEGEND_MACOS, 35, VAR_ALTGR, DEGREE},  /* KC_0 */
     {LANG_ARSD, OS_LEGEND_LINUX, 41, VAR_ALTGR, U"–"},  /* KC_MINUS */
+    {LANG_ARSD, OS_LEGEND_LINUX, 42, VAR_ALTGR, U"\x2260"},  /* KC_EQUAL */
     {LANG_ARSD, OS_LEGEND_LINUX, 43, VAR_ALTGR, ARABIC_TCHEH},  /* KC_LBRC */
     {LANG_ARSD, OS_LEGEND_MACOS, 43, VAR_ALTGR, ARABIC_TCHEH},  /* KC_LBRC */
     {LANG_ARSD, OS_LEGEND_LINUX, 45, VAR_ALTGR, NULL},  /* KC_BACKSLASH */
@@ -20315,7 +20410,7 @@ static const os_legend_t os_legends[] = {
     {LANG_ARSD, OS_LEGEND_MACOS, 47, VAR_ALTGR, ARABIC_06AF},  /* KC_SEMICOLON */
     {LANG_ARSD, OS_LEGEND_LINUX, 48, VAR_ALTGR, NULL},  /* KC_QUOTE */
     {LANG_ARSD, OS_LEGEND_MACOS, 48, VAR_ALTGR, ARMENIAN_2026},  /* KC_QUOTE */
-    {LANG_ARSD, OS_LEGEND_LINUX, 49, VAR_ALTGR, NULL},  /* KC_GRAVE */
+    {LANG_ARSD, OS_LEGEND_LINUX, 49, VAR_ALTGR, ARABIC_066A},  /* KC_GRAVE */
     {LANG_ARSD, OS_LEGEND_LINUX, 51, VAR_ALTGR, ARABIC_JEH},  /* KC_DOT */
     {LANG_ARSD, OS_LEGEND_LINUX, 52, VAR_ALTGR, NULL},  /* KC_SLASH */
     {LANG_ARSD, OS_LEGEND_MACOS, 52, VAR_ALTGR, DEVISION_SIGN},  /* KC_SLASH */
@@ -20325,49 +20420,66 @@ static const os_legend_t os_legends[] = {
     {LANG_ARTN, OS_LEGEND_LINUX, 2, VAR_SHIFT, U"{"},  /* KC_C */
     {LANG_ARTN, OS_LEGEND_MACOS, 2, VAR_SHIFT, U"{"},  /* KC_C */
     {LANG_ARTN, OS_LEGEND_LINUX, 2, VAR_ALTGR, NULL},  /* KC_C */
-    {LANG_ARTN, OS_LEGEND_MACOS, 2, VAR_ALTGR, NULL},  /* KC_C */
+    {LANG_ARTN, OS_LEGEND_MACOS, 2, VAR_ALTGR, ARABIC_DDAL},  /* KC_C */
+    {LANG_ARTN, OS_LEGEND_MACOS, 3, VAR_ALTGR, ARABIC_FARSI_YEH},  /* KC_D */
     {LANG_ARTN, OS_LEGEND_LINUX, 4, VAR_ALTGR, NULL},  /* KC_E */
     {LANG_ARTN, OS_LEGEND_MACOS, 4, VAR_ALTGR, PUNCT_201C},  /* KC_E */
     {LANG_ARTN, OS_LEGEND_LINUX, 5, VAR_ALTGR, ARABIC_PEH},  /* KC_F */
     {LANG_ARTN, OS_LEGEND_MACOS, 5, VAR_ALTGR, ARABIC_PEH},  /* KC_F */
+    {LANG_ARTN, OS_LEGEND_MACOS, 6, VAR_ALTGR, U"\x653"},  /* KC_G */
     {LANG_ARTN, OS_LEGEND_LINUX, 7, VAR_ALTGR, NULL},  /* KC_H */
     {LANG_ARTN, OS_LEGEND_MACOS, 7, VAR_ALTGR, ARABIC_0670},  /* KC_H */
+    {LANG_ARTN, OS_LEGEND_MACOS, 9, VAR_ALTGR, ARABIC_TTEH},  /* KC_J */
+    {LANG_ARTN, OS_LEGEND_MACOS, 10, VAR_ALTGR, ARABIC_NOON_GHUNNA},  /* KC_K */
     {LANG_ARTN, OS_LEGEND_LINUX, 13, VAR_ALTGR, ARABIC_0670},  /* KC_N */
     {LANG_ARTN, OS_LEGEND_LINUX, 16, VAR_ALTGR, NULL},  /* KC_Q */
-    {LANG_ARTN, OS_LEGEND_MACOS, 16, VAR_ALTGR, NULL},  /* KC_Q */
+    {LANG_ARTN, OS_LEGEND_MACOS, 16, VAR_ALTGR, PUNCT_2018},  /* KC_Q */
     {LANG_ARTN, OS_LEGEND_LINUX, 17, VAR_ALTGR, NULL},  /* KC_R */
     {LANG_ARTN, OS_LEGEND_MACOS, 17, VAR_ALTGR, PUNCT_201D},  /* KC_R */
     {LANG_ARTN, OS_LEGEND_LINUX, 18, VAR_SHIFT, ARABIC_KASRATAN},  /* KC_S */
     {LANG_ARTN, OS_LEGEND_MACOS, 18, VAR_SHIFT, ARABIC_KASRATAN},  /* KC_S */
     {LANG_ARTN, OS_LEGEND_LINUX, 18, VAR_CAPS, ARABIC_SEEN},  /* KC_S */
+    {LANG_ARTN, OS_LEGEND_MACOS, 18, VAR_ALTGR, ARABIC_YEH_BARREE},  /* KC_S */
     {LANG_ARTN, OS_LEGEND_LINUX, 19, VAR_ALTGR, ARABIC_VEH},  /* KC_T */
     {LANG_ARTN, OS_LEGEND_MACOS, 19, VAR_ALTGR, ARABIC_VEH},  /* KC_T */
+    {LANG_ARTN, OS_LEGEND_MACOS, 20, VAR_ALTGR, ARABIC_AE},  /* KC_U */
     {LANG_ARTN, OS_LEGEND_LINUX, 21, VAR_SHIFT, U"}"},  /* KC_V */
     {LANG_ARTN, OS_LEGEND_MACOS, 21, VAR_SHIFT, U"}"},  /* KC_V */
     {LANG_ARTN, OS_LEGEND_LINUX, 21, VAR_ALTGR, NULL},  /* KC_V */
-    {LANG_ARTN, OS_LEGEND_MACOS, 21, VAR_ALTGR, NULL},  /* KC_V */
+    {LANG_ARTN, OS_LEGEND_MACOS, 21, VAR_ALTGR, ARABIC_RREH},  /* KC_V */
     {LANG_ARTN, OS_LEGEND_LINUX, 22, VAR_ALTGR, NULL},  /* KC_W */
-    {LANG_ARTN, OS_LEGEND_MACOS, 22, VAR_ALTGR, NULL},  /* KC_W */
+    {LANG_ARTN, OS_LEGEND_MACOS, 22, VAR_ALTGR, PUNCT_2019},  /* KC_W */
     {LANG_ARTN, OS_LEGEND_LINUX, 26, VAR_ALTGR, ARABIC_INDIC_1},  /* KC_1 */
+    {LANG_ARTN, OS_LEGEND_MACOS, 26, VAR_ALTGR, ARABIC_INDIC_1},  /* KC_1 */
     {LANG_ARTN, OS_LEGEND_LINUX, 27, VAR_CAPS, U"\U000000C9"},  /* KC_2 */
     {LANG_ARTN, OS_LEGEND_LINUX, 27, VAR_ALTGR, ARABIC_INDIC_2},  /* KC_2 */
+    {LANG_ARTN, OS_LEGEND_MACOS, 27, VAR_ALTGR, ARABIC_INDIC_2},  /* KC_2 */
     {LANG_ARTN, OS_LEGEND_LINUX, 28, VAR_ALTGR, ARABIC_INDIC_3},  /* KC_3 */
+    {LANG_ARTN, OS_LEGEND_MACOS, 28, VAR_ALTGR, ARABIC_INDIC_3},  /* KC_3 */
     {LANG_ARTN, OS_LEGEND_LINUX, 29, VAR_ALTGR, ARABIC_INDIC_4},  /* KC_4 */
-    {LANG_ARTN, OS_LEGEND_MACOS, 29, VAR_ALTGR, NULL},  /* KC_4 */
+    {LANG_ARTN, OS_LEGEND_MACOS, 29, VAR_ALTGR, ARABIC_INDIC_4},  /* KC_4 */
     {LANG_ARTN, OS_LEGEND_MACOS, 30, VAR_SMALL, U"("},  /* KC_5 */
     {LANG_ARTN, OS_LEGEND_MACOS, 30, VAR_CAPS, U"("},  /* KC_5 */
     {LANG_ARTN, OS_LEGEND_LINUX, 30, VAR_ALTGR, ARABIC_INDIC_5},  /* KC_5 */
+    {LANG_ARTN, OS_LEGEND_MACOS, 30, VAR_ALTGR, ARABIC_INDIC_5},  /* KC_5 */
     {LANG_ARTN, OS_LEGEND_LINUX, 31, VAR_ALTGR, ARABIC_INDIC_6},  /* KC_6 */
+    {LANG_ARTN, OS_LEGEND_MACOS, 31, VAR_ALTGR, ARABIC_INDIC_6},  /* KC_6 */
     {LANG_ARTN, OS_LEGEND_LINUX, 32, VAR_CAPS, U"\U000000C8"},  /* KC_7 */
     {LANG_ARTN, OS_LEGEND_LINUX, 32, VAR_ALTGR, ARABIC_INDIC_7},  /* KC_7 */
+    {LANG_ARTN, OS_LEGEND_MACOS, 32, VAR_ALTGR, ARABIC_INDIC_7},  /* KC_7 */
     {LANG_ARTN, OS_LEGEND_LINUX, 33, VAR_ALTGR, ARABIC_INDIC_8},  /* KC_8 */
+    {LANG_ARTN, OS_LEGEND_MACOS, 33, VAR_ALTGR, ARABIC_INDIC_8},  /* KC_8 */
     {LANG_ARTN, OS_LEGEND_LINUX, 34, VAR_CAPS, U"\U000000C7"},  /* KC_9 */
     {LANG_ARTN, OS_LEGEND_LINUX, 34, VAR_ALTGR, ARABIC_INDIC_9},  /* KC_9 */
+    {LANG_ARTN, OS_LEGEND_MACOS, 34, VAR_ALTGR, ARABIC_INDIC_9},  /* KC_9 */
     {LANG_ARTN, OS_LEGEND_LINUX, 35, VAR_CAPS, U"\U000000C0"},  /* KC_0 */
     {LANG_ARTN, OS_LEGEND_LINUX, 35, VAR_ALTGR, ARABIC_INDIC_0},  /* KC_0 */
+    {LANG_ARTN, OS_LEGEND_MACOS, 35, VAR_ALTGR, ARABIC_INDIC_0},  /* KC_0 */
     {LANG_ARTN, OS_LEGEND_MACOS, 41, VAR_SMALL, U")"},  /* KC_MINUS */
     {LANG_ARTN, OS_LEGEND_MACOS, 41, VAR_CAPS, U")"},  /* KC_MINUS */
     {LANG_ARTN, OS_LEGEND_LINUX, 41, VAR_ALTGR, U"–"},  /* KC_MINUS */
+    {LANG_ARTN, OS_LEGEND_MACOS, 41, VAR_ALTGR, U"_"},  /* KC_MINUS */
+    {LANG_ARTN, OS_LEGEND_LINUX, 42, VAR_ALTGR, U"\x2260"},  /* KC_EQUAL */
     {LANG_ARTN, OS_LEGEND_LINUX, 43, VAR_SHIFT, U">"},  /* KC_LBRC */
     {LANG_ARTN, OS_LEGEND_MACOS, 43, VAR_SHIFT, U">"},  /* KC_LBRC */
     {LANG_ARTN, OS_LEGEND_LINUX, 43, VAR_ALTGR, ARABIC_TCHEH},  /* KC_LBRC */
@@ -20385,7 +20497,7 @@ static const os_legend_t os_legends[] = {
     {LANG_ARTN, OS_LEGEND_LINUX, 49, VAR_SMALL, ARABIC_THAL},  /* KC_GRAVE */
     {LANG_ARTN, OS_LEGEND_LINUX, 49, VAR_SHIFT, U"\v" ARABIC_SHADDA},  /* KC_GRAVE */
     {LANG_ARTN, OS_LEGEND_LINUX, 49, VAR_CAPS, ARABIC_THAL},  /* KC_GRAVE */
-    {LANG_ARTN, OS_LEGEND_LINUX, 49, VAR_ALTGR, NULL},  /* KC_GRAVE */
+    {LANG_ARTN, OS_LEGEND_LINUX, 49, VAR_ALTGR, ARABIC_066A},  /* KC_GRAVE */
     {LANG_ARTN, OS_LEGEND_LINUX, 51, VAR_ALTGR, ARABIC_JEH},  /* KC_DOT */
     {LANG_ARTN, OS_LEGEND_LINUX, 52, VAR_ALTGR, NULL},  /* KC_SLASH */
     {LANG_ARTN, OS_LEGEND_MACOS, 52, VAR_ALTGR, DEVISION_SIGN},  /* KC_SLASH */
@@ -20399,10 +20511,15 @@ static const os_legend_t os_legends[] = {
     {LANG_ARLY, OS_LEGEND_MACOS, 17, VAR_ALTGR, PUNCT_201D},  /* KC_R */
     {LANG_ARLY, OS_LEGEND_LINUX, 19, VAR_ALTGR, ARABIC_VEH},  /* KC_T */
     {LANG_ARLY, OS_LEGEND_MACOS, 19, VAR_ALTGR, ARABIC_VEH},  /* KC_T */
+    {LANG_ARLY, OS_LEGEND_LINUX, 23, VAR_ALTGR, DBL_ANGLE_QMARK_R},  /* KC_X */
+    {LANG_ARLY, OS_LEGEND_LINUX, 25, VAR_ALTGR, DBL_ANGLE_QMARK_L},  /* KC_Z */
     {LANG_ARLY, OS_LEGEND_LINUX, 26, VAR_ALTGR, ARABIC_INDIC_1},  /* KC_1 */
     {LANG_ARLY, OS_LEGEND_LINUX, 27, VAR_ALTGR, ARABIC_INDIC_2},  /* KC_2 */
+    {LANG_ARLY, OS_LEGEND_MACOS, 27, VAR_ALTGR, U"\x10" ARABIC_TAH},  /* KC_2 */
     {LANG_ARLY, OS_LEGEND_LINUX, 28, VAR_ALTGR, ARABIC_INDIC_3},  /* KC_3 */
+    {LANG_ARLY, OS_LEGEND_MACOS, 28, VAR_ALTGR, ARABIC_THAL},  /* KC_3 */
     {LANG_ARLY, OS_LEGEND_LINUX, 29, VAR_ALTGR, ARABIC_INDIC_4},  /* KC_4 */
+    {LANG_ARLY, OS_LEGEND_MACOS, 29, VAR_ALTGR, ARABIC_DAL},  /* KC_4 */
     {LANG_ARLY, OS_LEGEND_LINUX, 30, VAR_ALTGR, ARABIC_INDIC_5},  /* KC_5 */
     {LANG_ARLY, OS_LEGEND_LINUX, 31, VAR_ALTGR, ARABIC_INDIC_6},  /* KC_6 */
     {LANG_ARLY, OS_LEGEND_LINUX, 32, VAR_ALTGR, ARABIC_INDIC_7},  /* KC_7 */
@@ -20411,6 +20528,7 @@ static const os_legend_t os_legends[] = {
     {LANG_ARLY, OS_LEGEND_LINUX, 35, VAR_ALTGR, ARABIC_INDIC_0},  /* KC_0 */
     {LANG_ARLY, OS_LEGEND_MACOS, 35, VAR_ALTGR, DEGREE},  /* KC_0 */
     {LANG_ARLY, OS_LEGEND_LINUX, 41, VAR_ALTGR, U"–"},  /* KC_MINUS */
+    {LANG_ARLY, OS_LEGEND_LINUX, 42, VAR_ALTGR, U"\x2260"},  /* KC_EQUAL */
     {LANG_ARLY, OS_LEGEND_LINUX, 43, VAR_ALTGR, ARABIC_TCHEH},  /* KC_LBRC */
     {LANG_ARLY, OS_LEGEND_MACOS, 43, VAR_ALTGR, ARABIC_TCHEH},  /* KC_LBRC */
     {LANG_ARLY, OS_LEGEND_LINUX, 45, VAR_ALTGR, NULL},  /* KC_BACKSLASH */
@@ -20418,7 +20536,7 @@ static const os_legend_t os_legends[] = {
     {LANG_ARLY, OS_LEGEND_MACOS, 47, VAR_ALTGR, ARABIC_06AF},  /* KC_SEMICOLON */
     {LANG_ARLY, OS_LEGEND_LINUX, 48, VAR_ALTGR, NULL},  /* KC_QUOTE */
     {LANG_ARLY, OS_LEGEND_MACOS, 48, VAR_ALTGR, ARMENIAN_2026},  /* KC_QUOTE */
-    {LANG_ARLY, OS_LEGEND_LINUX, 49, VAR_ALTGR, NULL},  /* KC_GRAVE */
+    {LANG_ARLY, OS_LEGEND_LINUX, 49, VAR_ALTGR, ARABIC_066A},  /* KC_GRAVE */
     {LANG_ARLY, OS_LEGEND_LINUX, 51, VAR_ALTGR, ARABIC_JEH},  /* KC_DOT */
     {LANG_ARLY, OS_LEGEND_LINUX, 52, VAR_ALTGR, NULL},  /* KC_SLASH */
     {LANG_ARLY, OS_LEGEND_MACOS, 52, VAR_ALTGR, DEVISION_SIGN},  /* KC_SLASH */
@@ -21663,15 +21781,24 @@ static const os_legend_t os_legends[] = {
     {LANG_BARU, OS_LEGEND_MACOS, 14, VAR_ALTGR, U"'"},  /* KC_O */
     {LANG_BARU, OS_LEGEND_MACOS, 15, VAR_ALTGR, PUNCT_2018},  /* KC_P */
     {LANG_BARU, OS_LEGEND_LINUX, 26, VAR_ALTGR, U"1"},  /* KC_1 */
+    {LANG_BARU, OS_LEGEND_MACOS, 26, VAR_ALTGR, U"1"},  /* KC_1 */
     {LANG_BARU, OS_LEGEND_LINUX, 27, VAR_ALTGR, U"2"},  /* KC_2 */
+    {LANG_BARU, OS_LEGEND_MACOS, 27, VAR_ALTGR, U"2"},  /* KC_2 */
     {LANG_BARU, OS_LEGEND_LINUX, 28, VAR_ALTGR, U"3"},  /* KC_3 */
+    {LANG_BARU, OS_LEGEND_MACOS, 28, VAR_ALTGR, U"3"},  /* KC_3 */
     {LANG_BARU, OS_LEGEND_LINUX, 29, VAR_ALTGR, U"4"},  /* KC_4 */
+    {LANG_BARU, OS_LEGEND_MACOS, 29, VAR_ALTGR, U"4"},  /* KC_4 */
     {LANG_BARU, OS_LEGEND_LINUX, 30, VAR_ALTGR, U"5"},  /* KC_5 */
+    {LANG_BARU, OS_LEGEND_MACOS, 30, VAR_ALTGR, U"5"},  /* KC_5 */
     {LANG_BARU, OS_LEGEND_LINUX, 31, VAR_ALTGR, U"6"},  /* KC_6 */
+    {LANG_BARU, OS_LEGEND_MACOS, 31, VAR_ALTGR, U"6"},  /* KC_6 */
     {LANG_BARU, OS_LEGEND_LINUX, 32, VAR_ALTGR, U"7"},  /* KC_7 */
+    {LANG_BARU, OS_LEGEND_MACOS, 32, VAR_ALTGR, U"7"},  /* KC_7 */
     {LANG_BARU, OS_LEGEND_LINUX, 33, VAR_ALTGR, NULL},  /* KC_8 */
     {LANG_BARU, OS_LEGEND_LINUX, 34, VAR_ALTGR, U"9"},  /* KC_9 */
+    {LANG_BARU, OS_LEGEND_MACOS, 34, VAR_ALTGR, U"9"},  /* KC_9 */
     {LANG_BARU, OS_LEGEND_LINUX, 35, VAR_ALTGR, U"0"},  /* KC_0 */
+    {LANG_BARU, OS_LEGEND_MACOS, 35, VAR_ALTGR, U"0"},  /* KC_0 */
     {LANG_BARU, OS_LEGEND_MACOS, 41, VAR_ALTGR, U"–"},  /* KC_MINUS */
     {LANG_BARU, OS_LEGEND_LINUX, 42, VAR_ALTGR, EQUALS},  /* KC_EQUAL */
     {LANG_BARU, OS_LEGEND_MACOS, 43, VAR_ALTGR, PUNCT_201C},  /* KC_LBRC */
@@ -23592,22 +23719,22 @@ static const os_legend_t os_legends[] = {
     {LANG_GPGR, OS_LEGEND_LINUX, 53, VAR_CAPS, DBL_ANGLE_QMARK_L},  /* KC_NONUS_BACKSLASH */
 };
 static const uint16_t os_legend_start[NUM_LANG + 1] = {
-    0, 10, 54, 104, 122, 139, 171, 181, 181, 181, 214, 238, 280, 294, 310, 325,
-    336, 356, 373, 383, 419, 507, 524, 540, 561, 582, 628, 679, 705, 779, 786, 811,
-    824, 833, 861, 894, 909, 927, 959, 984, 1022, 1024, 1051, 1061, 1089, 1148, 1166, 1221,
-    1236, 1254, 1261, 1266, 1274, 1291, 1301, 1319, 1335, 1338, 1348, 1358, 1368, 1391, 1407, 1415,
-    1427, 1437, 1452, 1467, 1500, 1510, 1514, 1564, 1575, 1645, 1678, 1682, 1692, 1702, 1718, 1728,
-    1738, 1783, 1793, 1803, 1813, 1823, 1833, 1843, 1853, 1863, 1873, 1883, 1893, 1903, 1913, 1923,
-    1933, 1977, 2027, 2047, 2066, 2093, 2128, 2170, 2194, 2233, 2266, 2299, 2332, 2365, 2398, 2431,
-    2464, 2497, 2530, 2617, 2650, 2720, 2753, 2803, 2853, 2903, 2956, 3006, 3018, 3028, 3038, 3048,
-    3065, 3082, 3113, 3156, 3166, 3182, 3192, 3202, 3232, 3252, 3262, 3272, 3282, 3292, 3342, 3365,
-    3387, 3405, 3434, 3470, 3489, 3523, 3563, 3612, 3626, 3636, 3643, 3650, 3657, 3692, 3741, 3753,
-    3813, 3813, 3854, 3901, 3917, 3938, 3963, 3991, 4009, 4033, 4062, 4107, 4122, 4137, 4147, 4190,
-    4201, 4212, 4222, 4228, 4241, 4247, 4247, 4247, 4266, 4272, 4272, 4278, 4288, 4299, 4317, 4494,
-    4662, 4750, 4882, 5078, 5090, 5122, 5125, 5129, 5141, 5152, 5197, 5242, 5242, 5243, 5243, 5247,
-    5286, 5315, 5344, 5344, 5373, 5373, 5373, 5373, 5373, 5373, 5400, 5400, 5400, 5400, 5400, 5401,
-    5418, 5472, 5515, 5516, 5520, 5536, 5547, 5564, 5577, 5577, 5577, 5622, 5647, 5661, 5669, 5673,
-    5677, 5725, 5780, 5799, 5838, 5921,
+    0, 10, 54, 104, 122, 139, 171, 181, 181, 181, 220, 244, 286, 300, 316, 331,
+    342, 362, 379, 389, 425, 513, 530, 546, 567, 588, 634, 685, 711, 785, 792, 817,
+    830, 839, 867, 900, 915, 933, 965, 990, 1028, 1030, 1057, 1067, 1095, 1154, 1172, 1227,
+    1242, 1260, 1267, 1272, 1280, 1297, 1307, 1325, 1341, 1344, 1354, 1364, 1374, 1397, 1413, 1421,
+    1433, 1443, 1458, 1473, 1512, 1522, 1526, 1576, 1587, 1674, 1713, 1717, 1727, 1737, 1753, 1763,
+    1773, 1818, 1828, 1838, 1848, 1858, 1868, 1878, 1888, 1898, 1908, 1918, 1928, 1938, 1948, 1958,
+    1968, 2012, 2062, 2082, 2101, 2128, 2163, 2205, 2229, 2268, 2307, 2346, 2385, 2424, 2463, 2502,
+    2541, 2580, 2619, 2706, 2745, 2832, 2871, 2921, 2971, 3021, 3074, 3124, 3136, 3146, 3156, 3166,
+    3183, 3200, 3231, 3274, 3284, 3300, 3310, 3320, 3350, 3370, 3380, 3390, 3400, 3410, 3460, 3483,
+    3505, 3523, 3552, 3588, 3607, 3641, 3681, 3730, 3744, 3754, 3761, 3768, 3775, 3810, 3859, 3871,
+    3931, 3931, 3972, 4019, 4035, 4056, 4081, 4109, 4136, 4160, 4189, 4234, 4249, 4264, 4274, 4317,
+    4328, 4339, 4349, 4355, 4368, 4374, 4374, 4374, 4393, 4399, 4399, 4405, 4415, 4426, 4444, 4621,
+    4789, 4877, 5009, 5205, 5217, 5249, 5252, 5256, 5268, 5279, 5324, 5369, 5369, 5370, 5370, 5374,
+    5413, 5442, 5471, 5471, 5500, 5500, 5500, 5500, 5500, 5500, 5527, 5527, 5527, 5527, 5527, 5528,
+    5545, 5599, 5642, 5643, 5647, 5663, 5674, 5691, 5704, 5704, 5704, 5749, 5774, 5788, 5796, 5800,
+    5804, 5852, 5907, 5926, 5965, 6048,
 };
 //[[[end]]]
 
@@ -23622,30 +23749,34 @@ typedef struct {
 } shift_altgr_t;
 /*[[[cog
     import shift_altgr as _sa
-    _merged = {}
-    for _tag, _os, _key, _cps in _sa.entries():
-        _merged.setdefault((_lang_idx[_tag], _key_rows.index(_key), _key, tuple(_cps)), []).append(_os_mask[_os])
-    _rows = sorted(_merged.items())
-    cog.outl("static const shift_altgr_t shift_altgr[] = {")
-    for (_l, _row, _key, _cps), _masks in _rows:
-        _code = lang_dict[_l].replace("-", "").upper()
-        # An op or a character outside ASCII is written in octal or as \\U: no digit after
-        # it can become a part of the escape.
-        _cell = "NULL" if not _cps else 'U"' + "".join(
-            chr(c) if 0x20 <= c < 0x7F and chr(c) not in '"\\' else "\\" + chr(c) if chr(c) in '"\\' else
-            f"\\{c:03o}" if c < 0xA0 else f"\\U{c:08X}" for c in _cps) + '"'
-        cog.outl(f"    {{LANG_{_code}, {' | '.join(_masks)}, {_row}, {_cell}}},  /" + f"* {_key} *" + "/")
-    cog.outl("};")
-    _start, _i = [], 0
-    for _l in range(len(lang_dict) + 1):
-        while _i < len(_rows) and _rows[_i][0][0] < _l:
-            _i += 1
-        _start.append(_i)
-    cog.outl("static const uint16_t shift_altgr_start[NUM_LANG + 1] = {")
-    for _k in range(0, len(_start), 16):
-        cog.outl("    " + ", ".join(str(_v) for _v in _start[_k:_k + 16]) + ",")
-    cog.outl("};")
-    cog.msg(f"Shift+AltGr hints: {len(_rows)}")
+    def _altgr_table(_name, _entries):
+        _merged = {}
+        for _tag, _os, _key, _cps in _entries:
+            _merged.setdefault((_lang_idx[_tag], _key_rows.index(_key), _key, tuple(_cps)), []).append(_os_mask[_os])
+        _rows = sorted(_merged.items())
+        cog.outl(f"static const shift_altgr_t {_name}[] = {{")
+        for (_l, _row, _key, _cps), _masks in _rows:
+            _code = lang_dict[_l].replace("-", "").upper()
+            # An op or a character outside ASCII is written in octal or as \\U: no digit
+            # after it can become a part of the escape.
+            _cell = "NULL" if not _cps else 'U"' + "".join(
+                chr(c) if 0x20 <= c < 0x7F and chr(c) not in '"\\' else "\\" + chr(c) if chr(c) in '"\\' else
+                f"\\{c:03o}" if c < 0xA0 else f"\\U{c:08X}" for c in _cps) + '"'
+            cog.outl(f"    {{LANG_{_code}, {' | '.join(_masks)}, {_row}, {_cell}}},  /" + f"* {_key} *" + "/")
+        cog.outl("};")
+        _start, _i = [], 0
+        for _l in range(len(lang_dict) + 1):
+            while _i < len(_rows) and _rows[_i][0][0] < _l:
+                _i += 1
+            _start.append(_i)
+        cog.outl(f"static const uint16_t {_name}_start[NUM_LANG + 1] = {{")
+        for _k in range(0, len(_start), 16):
+            cog.outl("    " + ", ".join(str(_v) for _v in _start[_k:_k + 16]) + ",")
+        cog.outl("};")
+        cog.msg(f"{_name}: {len(_rows)}")
+    _altgr_table("shift_altgr", _sa.entries())
+    # What AltGr types on a key without an AltGr cell.
+    _altgr_table("altgr_held", _sa.held_entries())
 ]]]*/
 static const shift_altgr_t shift_altgr[] = {
     {LANG_ENUS, OS_LEGEND_MACOS, 0, U"\U000000C5"},  /* KC_A */
@@ -24314,7 +24445,7 @@ static const shift_altgr_t shift_altgr[] = {
     {LANG_ARSA, OS_LEGEND_LINUX, 26, NULL},  /* KC_1 */
     {LANG_ARSA, OS_LEGEND_MACOS, 26, U"\U00000638"},  /* KC_1 */
     {LANG_ARSA, OS_LEGEND_LINUX, 27, NULL},  /* KC_2 */
-    {LANG_ARSA, OS_LEGEND_MACOS, 27, U"\U0000274A"},  /* KC_2 */
+    {LANG_ARSA, OS_LEGEND_MACOS, 27, U"\020\U0000274A"},  /* KC_2 */
     {LANG_ARSA, OS_LEGEND_LINUX, 28, NULL},  /* KC_3 */
     {LANG_ARSA, OS_LEGEND_MACOS, 28, U"\U000000A3"},  /* KC_3 */
     {LANG_ARSA, OS_LEGEND_LINUX, 29, NULL},  /* KC_4 */
@@ -27814,7 +27945,7 @@ static const shift_altgr_t shift_altgr[] = {
     {LANG_AREG, OS_LEGEND_LINUX, 26, NULL},  /* KC_1 */
     {LANG_AREG, OS_LEGEND_MACOS, 26, U"\U00000638"},  /* KC_1 */
     {LANG_AREG, OS_LEGEND_LINUX, 27, NULL},  /* KC_2 */
-    {LANG_AREG, OS_LEGEND_MACOS, 27, U"\U0000274A"},  /* KC_2 */
+    {LANG_AREG, OS_LEGEND_MACOS, 27, U"\020\U0000274A"},  /* KC_2 */
     {LANG_AREG, OS_LEGEND_LINUX, 28, NULL},  /* KC_3 */
     {LANG_AREG, OS_LEGEND_MACOS, 28, U"\U000000A3"},  /* KC_3 */
     {LANG_AREG, OS_LEGEND_LINUX, 29, NULL},  /* KC_4 */
@@ -27985,24 +28116,15 @@ static const shift_altgr_t shift_altgr[] = {
     {LANG_ENNG, OS_LEGEND_MACOS, 51, U"\U000002D8"},  /* KC_DOT */
     {LANG_ENNG, OS_LEGEND_MACOS, 52, U"\U000000BF"},  /* KC_SLASH */
     {LANG_ENNG, OS_LEGEND_LINUX, 53, U"\U000000A6"},  /* KC_NONUS_BACKSLASH */
-    {LANG_ARMA, OS_LEGEND_WINDOWS, 2, NULL},  /* KC_C */
-    {LANG_ARMA, OS_LEGEND_MACOS, 2, U"\U00000688"},  /* KC_C */
-    {LANG_ARMA, OS_LEGEND_MACOS, 3, U"\U000006CC"},  /* KC_D */
-    {LANG_ARMA, OS_LEGEND_WINDOWS | OS_LEGEND_MACOS, 4, NULL},  /* KC_E */
+    {LANG_ARMA, OS_LEGEND_MACOS, 4, NULL},  /* KC_E */
     {LANG_ARMA, OS_LEGEND_LINUX, 5, NULL},  /* KC_F */
+    {LANG_ARMA, OS_LEGEND_MACOS, 6, NULL},  /* KC_G */
     {LANG_ARMA, OS_LEGEND_MACOS, 7, U"\U00000671"},  /* KC_H */
-    {LANG_ARMA, OS_LEGEND_MACOS, 9, U"\U00000679"},  /* KC_J */
-    {LANG_ARMA, OS_LEGEND_MACOS, 10, U"\U000006BA"},  /* KC_K */
     {LANG_ARMA, OS_LEGEND_LINUX, 13, NULL},  /* KC_N */
-    {LANG_ARMA, OS_LEGEND_WINDOWS, 16, NULL},  /* KC_Q */
-    {LANG_ARMA, OS_LEGEND_WINDOWS, 17, NULL},  /* KC_R */
+    {LANG_ARMA, OS_LEGEND_MACOS, 16, NULL},  /* KC_Q */
     {LANG_ARMA, OS_LEGEND_MACOS, 17, U"\U00000609"},  /* KC_R */
-    {LANG_ARMA, OS_LEGEND_MACOS, 18, U"\U000006D2"},  /* KC_S */
     {LANG_ARMA, OS_LEGEND_LINUX, 19, NULL},  /* KC_T */
-    {LANG_ARMA, OS_LEGEND_MACOS, 20, U"\U000006D5"},  /* KC_U */
-    {LANG_ARMA, OS_LEGEND_WINDOWS, 21, NULL},  /* KC_V */
-    {LANG_ARMA, OS_LEGEND_MACOS, 21, U"\U00000691"},  /* KC_V */
-    {LANG_ARMA, OS_LEGEND_WINDOWS, 22, NULL},  /* KC_W */
+    {LANG_ARMA, OS_LEGEND_MACOS, 22, NULL},  /* KC_W */
     {LANG_ARMA, OS_LEGEND_LINUX, 23, U"\U0000203A"},  /* KC_X */
     {LANG_ARMA, OS_LEGEND_LINUX, 25, U"\U00002039"},  /* KC_Z */
     {LANG_ARMA, OS_LEGEND_LINUX, 26, NULL},  /* KC_1 */
@@ -28015,14 +28137,13 @@ static const shift_altgr_t shift_altgr[] = {
     {LANG_ARMA, OS_LEGEND_MACOS, 29, U"\U000020AC"},  /* KC_4 */
     {LANG_ARMA, OS_LEGEND_LINUX, 30, U"\U00002030"},  /* KC_5 */
     {LANG_ARMA, OS_LEGEND_MACOS, 30, U"\U0000221E"},  /* KC_5 */
-    {LANG_ARMA, OS_LEGEND_LINUX, 31, NULL},  /* KC_6 */
-    {LANG_ARMA, OS_LEGEND_LINUX, 32, NULL},  /* KC_7 */
-    {LANG_ARMA, OS_LEGEND_LINUX, 33, NULL},  /* KC_8 */
-    {LANG_ARMA, OS_LEGEND_LINUX, 34, NULL},  /* KC_9 */
+    {LANG_ARMA, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 31, NULL},  /* KC_6 */
+    {LANG_ARMA, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 32, NULL},  /* KC_7 */
+    {LANG_ARMA, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 33, NULL},  /* KC_8 */
+    {LANG_ARMA, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 34, NULL},  /* KC_9 */
     {LANG_ARMA, OS_LEGEND_LINUX, 35, NULL},  /* KC_0 */
     {LANG_ARMA, OS_LEGEND_MACOS, 35, U"\U000000B0"},  /* KC_0 */
     {LANG_ARMA, OS_LEGEND_LINUX, 41, NULL},  /* KC_MINUS */
-    {LANG_ARMA, OS_LEGEND_MACOS, 41, U"_"},  /* KC_MINUS */
     {LANG_ARMA, OS_LEGEND_LINUX, 42, U"\U00002248"},  /* KC_EQUAL */
     {LANG_ARMA, OS_LEGEND_LINUX, 43, NULL},  /* KC_LBRC */
     {LANG_ARMA, OS_LEGEND_LINUX, 47, NULL},  /* KC_SEMICOLON */
@@ -28048,7 +28169,7 @@ static const shift_altgr_t shift_altgr[] = {
     {LANG_ARIQ, OS_LEGEND_LINUX, 26, NULL},  /* KC_1 */
     {LANG_ARIQ, OS_LEGEND_MACOS, 26, U"\U00000638"},  /* KC_1 */
     {LANG_ARIQ, OS_LEGEND_LINUX, 27, NULL},  /* KC_2 */
-    {LANG_ARIQ, OS_LEGEND_MACOS, 27, U"\U0000274A"},  /* KC_2 */
+    {LANG_ARIQ, OS_LEGEND_MACOS, 27, U"\020\U0000274A"},  /* KC_2 */
     {LANG_ARIQ, OS_LEGEND_LINUX, 28, NULL},  /* KC_3 */
     {LANG_ARIQ, OS_LEGEND_MACOS, 28, U"\U000000A3"},  /* KC_3 */
     {LANG_ARIQ, OS_LEGEND_LINUX, 29, NULL},  /* KC_4 */
@@ -30265,7 +30386,7 @@ static const shift_altgr_t shift_altgr[] = {
     {LANG_ARSY, OS_LEGEND_LINUX, 26, NULL},  /* KC_1 */
     {LANG_ARSY, OS_LEGEND_MACOS, 26, U"\U00000638"},  /* KC_1 */
     {LANG_ARSY, OS_LEGEND_LINUX, 27, NULL},  /* KC_2 */
-    {LANG_ARSY, OS_LEGEND_MACOS, 27, U"\U0000274A"},  /* KC_2 */
+    {LANG_ARSY, OS_LEGEND_MACOS, 27, U"\020\U0000274A"},  /* KC_2 */
     {LANG_ARSY, OS_LEGEND_LINUX, 28, NULL},  /* KC_3 */
     {LANG_ARSY, OS_LEGEND_MACOS, 28, U"\U000000A3"},  /* KC_3 */
     {LANG_ARSY, OS_LEGEND_LINUX, 29, NULL},  /* KC_4 */
@@ -30302,7 +30423,7 @@ static const shift_altgr_t shift_altgr[] = {
     {LANG_ARJO, OS_LEGEND_LINUX, 26, NULL},  /* KC_1 */
     {LANG_ARJO, OS_LEGEND_MACOS, 26, U"\U00000638"},  /* KC_1 */
     {LANG_ARJO, OS_LEGEND_LINUX, 27, NULL},  /* KC_2 */
-    {LANG_ARJO, OS_LEGEND_MACOS, 27, U"\U0000274A"},  /* KC_2 */
+    {LANG_ARJO, OS_LEGEND_MACOS, 27, U"\020\U0000274A"},  /* KC_2 */
     {LANG_ARJO, OS_LEGEND_LINUX, 28, NULL},  /* KC_3 */
     {LANG_ARJO, OS_LEGEND_MACOS, 28, U"\U000000A3"},  /* KC_3 */
     {LANG_ARJO, OS_LEGEND_LINUX, 29, NULL},  /* KC_4 */
@@ -30339,7 +30460,7 @@ static const shift_altgr_t shift_altgr[] = {
     {LANG_ARLB, OS_LEGEND_LINUX, 26, NULL},  /* KC_1 */
     {LANG_ARLB, OS_LEGEND_MACOS, 26, U"\U00000638"},  /* KC_1 */
     {LANG_ARLB, OS_LEGEND_LINUX, 27, NULL},  /* KC_2 */
-    {LANG_ARLB, OS_LEGEND_MACOS, 27, U"\U0000274A"},  /* KC_2 */
+    {LANG_ARLB, OS_LEGEND_MACOS, 27, U"\020\U0000274A"},  /* KC_2 */
     {LANG_ARLB, OS_LEGEND_LINUX, 28, NULL},  /* KC_3 */
     {LANG_ARLB, OS_LEGEND_MACOS, 28, U"\U000000A3"},  /* KC_3 */
     {LANG_ARLB, OS_LEGEND_LINUX, 29, NULL},  /* KC_4 */
@@ -30376,7 +30497,7 @@ static const shift_altgr_t shift_altgr[] = {
     {LANG_ARYE, OS_LEGEND_LINUX, 26, NULL},  /* KC_1 */
     {LANG_ARYE, OS_LEGEND_MACOS, 26, U"\U00000638"},  /* KC_1 */
     {LANG_ARYE, OS_LEGEND_LINUX, 27, NULL},  /* KC_2 */
-    {LANG_ARYE, OS_LEGEND_MACOS, 27, U"\U0000274A"},  /* KC_2 */
+    {LANG_ARYE, OS_LEGEND_MACOS, 27, U"\020\U0000274A"},  /* KC_2 */
     {LANG_ARYE, OS_LEGEND_LINUX, 28, NULL},  /* KC_3 */
     {LANG_ARYE, OS_LEGEND_MACOS, 28, U"\U000000A3"},  /* KC_3 */
     {LANG_ARYE, OS_LEGEND_LINUX, 29, NULL},  /* KC_4 */
@@ -30413,7 +30534,7 @@ static const shift_altgr_t shift_altgr[] = {
     {LANG_ARKW, OS_LEGEND_LINUX, 26, NULL},  /* KC_1 */
     {LANG_ARKW, OS_LEGEND_MACOS, 26, U"\U00000638"},  /* KC_1 */
     {LANG_ARKW, OS_LEGEND_LINUX, 27, NULL},  /* KC_2 */
-    {LANG_ARKW, OS_LEGEND_MACOS, 27, U"\U0000274A"},  /* KC_2 */
+    {LANG_ARKW, OS_LEGEND_MACOS, 27, U"\020\U0000274A"},  /* KC_2 */
     {LANG_ARKW, OS_LEGEND_LINUX, 28, NULL},  /* KC_3 */
     {LANG_ARKW, OS_LEGEND_MACOS, 28, U"\U000000A3"},  /* KC_3 */
     {LANG_ARKW, OS_LEGEND_LINUX, 29, NULL},  /* KC_4 */
@@ -30450,7 +30571,7 @@ static const shift_altgr_t shift_altgr[] = {
     {LANG_AROM, OS_LEGEND_LINUX, 26, NULL},  /* KC_1 */
     {LANG_AROM, OS_LEGEND_MACOS, 26, U"\U00000638"},  /* KC_1 */
     {LANG_AROM, OS_LEGEND_LINUX, 27, NULL},  /* KC_2 */
-    {LANG_AROM, OS_LEGEND_MACOS, 27, U"\U0000274A"},  /* KC_2 */
+    {LANG_AROM, OS_LEGEND_MACOS, 27, U"\020\U0000274A"},  /* KC_2 */
     {LANG_AROM, OS_LEGEND_LINUX, 28, NULL},  /* KC_3 */
     {LANG_AROM, OS_LEGEND_MACOS, 28, U"\U000000A3"},  /* KC_3 */
     {LANG_AROM, OS_LEGEND_LINUX, 29, NULL},  /* KC_4 */
@@ -30487,7 +30608,7 @@ static const shift_altgr_t shift_altgr[] = {
     {LANG_ARPS, OS_LEGEND_LINUX, 26, NULL},  /* KC_1 */
     {LANG_ARPS, OS_LEGEND_MACOS, 26, U"\U00000638"},  /* KC_1 */
     {LANG_ARPS, OS_LEGEND_LINUX, 27, NULL},  /* KC_2 */
-    {LANG_ARPS, OS_LEGEND_MACOS, 27, U"\U0000274A"},  /* KC_2 */
+    {LANG_ARPS, OS_LEGEND_MACOS, 27, U"\020\U0000274A"},  /* KC_2 */
     {LANG_ARPS, OS_LEGEND_LINUX, 28, NULL},  /* KC_3 */
     {LANG_ARPS, OS_LEGEND_MACOS, 28, U"\U000000A3"},  /* KC_3 */
     {LANG_ARPS, OS_LEGEND_LINUX, 29, NULL},  /* KC_4 */
@@ -30524,7 +30645,7 @@ static const shift_altgr_t shift_altgr[] = {
     {LANG_ARQA, OS_LEGEND_LINUX, 26, NULL},  /* KC_1 */
     {LANG_ARQA, OS_LEGEND_MACOS, 26, U"\U00000638"},  /* KC_1 */
     {LANG_ARQA, OS_LEGEND_LINUX, 27, NULL},  /* KC_2 */
-    {LANG_ARQA, OS_LEGEND_MACOS, 27, U"\U0000274A"},  /* KC_2 */
+    {LANG_ARQA, OS_LEGEND_MACOS, 27, U"\020\U0000274A"},  /* KC_2 */
     {LANG_ARQA, OS_LEGEND_LINUX, 28, NULL},  /* KC_3 */
     {LANG_ARQA, OS_LEGEND_MACOS, 28, U"\U000000A3"},  /* KC_3 */
     {LANG_ARQA, OS_LEGEND_LINUX, 29, NULL},  /* KC_4 */
@@ -30561,7 +30682,7 @@ static const shift_altgr_t shift_altgr[] = {
     {LANG_ARBH, OS_LEGEND_LINUX, 26, NULL},  /* KC_1 */
     {LANG_ARBH, OS_LEGEND_MACOS, 26, U"\U00000638"},  /* KC_1 */
     {LANG_ARBH, OS_LEGEND_LINUX, 27, NULL},  /* KC_2 */
-    {LANG_ARBH, OS_LEGEND_MACOS, 27, U"\U0000274A"},  /* KC_2 */
+    {LANG_ARBH, OS_LEGEND_MACOS, 27, U"\020\U0000274A"},  /* KC_2 */
     {LANG_ARBH, OS_LEGEND_LINUX, 28, NULL},  /* KC_3 */
     {LANG_ARBH, OS_LEGEND_MACOS, 28, U"\U000000A3"},  /* KC_3 */
     {LANG_ARBH, OS_LEGEND_LINUX, 29, NULL},  /* KC_4 */
@@ -30633,7 +30754,7 @@ static const shift_altgr_t shift_altgr[] = {
     {LANG_ARSD, OS_LEGEND_LINUX, 26, NULL},  /* KC_1 */
     {LANG_ARSD, OS_LEGEND_MACOS, 26, U"\U00000638"},  /* KC_1 */
     {LANG_ARSD, OS_LEGEND_LINUX, 27, NULL},  /* KC_2 */
-    {LANG_ARSD, OS_LEGEND_MACOS, 27, U"\U0000274A"},  /* KC_2 */
+    {LANG_ARSD, OS_LEGEND_MACOS, 27, U"\020\U0000274A"},  /* KC_2 */
     {LANG_ARSD, OS_LEGEND_LINUX, 28, NULL},  /* KC_3 */
     {LANG_ARSD, OS_LEGEND_MACOS, 28, U"\U000000A3"},  /* KC_3 */
     {LANG_ARSD, OS_LEGEND_LINUX, 29, NULL},  /* KC_4 */
@@ -30652,24 +30773,15 @@ static const shift_altgr_t shift_altgr[] = {
     {LANG_ARSD, OS_LEGEND_LINUX, 49, U"\U00000609"},  /* KC_GRAVE */
     {LANG_ARSD, OS_LEGEND_LINUX, 51, NULL},  /* KC_DOT */
     {LANG_ARSD, OS_LEGEND_LINUX, 53, U"\U000000A6"},  /* KC_NONUS_BACKSLASH */
-    {LANG_ARTN, OS_LEGEND_WINDOWS, 2, NULL},  /* KC_C */
-    {LANG_ARTN, OS_LEGEND_MACOS, 2, U"\U00000688"},  /* KC_C */
-    {LANG_ARTN, OS_LEGEND_MACOS, 3, U"\U000006CC"},  /* KC_D */
-    {LANG_ARTN, OS_LEGEND_WINDOWS | OS_LEGEND_MACOS, 4, NULL},  /* KC_E */
+    {LANG_ARTN, OS_LEGEND_MACOS, 4, NULL},  /* KC_E */
     {LANG_ARTN, OS_LEGEND_LINUX, 5, NULL},  /* KC_F */
+    {LANG_ARTN, OS_LEGEND_MACOS, 6, NULL},  /* KC_G */
     {LANG_ARTN, OS_LEGEND_MACOS, 7, U"\U00000671"},  /* KC_H */
-    {LANG_ARTN, OS_LEGEND_MACOS, 9, U"\U00000679"},  /* KC_J */
-    {LANG_ARTN, OS_LEGEND_MACOS, 10, U"\U000006BA"},  /* KC_K */
     {LANG_ARTN, OS_LEGEND_LINUX, 13, NULL},  /* KC_N */
-    {LANG_ARTN, OS_LEGEND_WINDOWS, 16, NULL},  /* KC_Q */
-    {LANG_ARTN, OS_LEGEND_WINDOWS, 17, NULL},  /* KC_R */
+    {LANG_ARTN, OS_LEGEND_MACOS, 16, NULL},  /* KC_Q */
     {LANG_ARTN, OS_LEGEND_MACOS, 17, U"\U00000609"},  /* KC_R */
-    {LANG_ARTN, OS_LEGEND_MACOS, 18, U"\U000006D2"},  /* KC_S */
     {LANG_ARTN, OS_LEGEND_LINUX, 19, NULL},  /* KC_T */
-    {LANG_ARTN, OS_LEGEND_MACOS, 20, U"\U000006D5"},  /* KC_U */
-    {LANG_ARTN, OS_LEGEND_WINDOWS, 21, NULL},  /* KC_V */
-    {LANG_ARTN, OS_LEGEND_MACOS, 21, U"\U00000691"},  /* KC_V */
-    {LANG_ARTN, OS_LEGEND_WINDOWS, 22, NULL},  /* KC_W */
+    {LANG_ARTN, OS_LEGEND_MACOS, 22, NULL},  /* KC_W */
     {LANG_ARTN, OS_LEGEND_LINUX, 23, U"\U0000203A"},  /* KC_X */
     {LANG_ARTN, OS_LEGEND_LINUX, 25, U"\U00002039"},  /* KC_Z */
     {LANG_ARTN, OS_LEGEND_LINUX, 26, NULL},  /* KC_1 */
@@ -30682,14 +30794,13 @@ static const shift_altgr_t shift_altgr[] = {
     {LANG_ARTN, OS_LEGEND_MACOS, 29, U"\U000020AC"},  /* KC_4 */
     {LANG_ARTN, OS_LEGEND_LINUX, 30, U"\U00002030"},  /* KC_5 */
     {LANG_ARTN, OS_LEGEND_MACOS, 30, U"\U0000221E"},  /* KC_5 */
-    {LANG_ARTN, OS_LEGEND_LINUX, 31, NULL},  /* KC_6 */
-    {LANG_ARTN, OS_LEGEND_LINUX, 32, NULL},  /* KC_7 */
-    {LANG_ARTN, OS_LEGEND_LINUX, 33, NULL},  /* KC_8 */
-    {LANG_ARTN, OS_LEGEND_LINUX, 34, NULL},  /* KC_9 */
+    {LANG_ARTN, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 31, NULL},  /* KC_6 */
+    {LANG_ARTN, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 32, NULL},  /* KC_7 */
+    {LANG_ARTN, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 33, NULL},  /* KC_8 */
+    {LANG_ARTN, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 34, NULL},  /* KC_9 */
     {LANG_ARTN, OS_LEGEND_LINUX, 35, NULL},  /* KC_0 */
     {LANG_ARTN, OS_LEGEND_MACOS, 35, U"\U000000B0"},  /* KC_0 */
     {LANG_ARTN, OS_LEGEND_LINUX, 41, NULL},  /* KC_MINUS */
-    {LANG_ARTN, OS_LEGEND_MACOS, 41, U"_"},  /* KC_MINUS */
     {LANG_ARTN, OS_LEGEND_LINUX, 42, U"\U00002248"},  /* KC_EQUAL */
     {LANG_ARTN, OS_LEGEND_LINUX, 43, NULL},  /* KC_LBRC */
     {LANG_ARTN, OS_LEGEND_LINUX, 47, NULL},  /* KC_SEMICOLON */
@@ -30715,7 +30826,7 @@ static const shift_altgr_t shift_altgr[] = {
     {LANG_ARLY, OS_LEGEND_LINUX, 26, NULL},  /* KC_1 */
     {LANG_ARLY, OS_LEGEND_MACOS, 26, U"\U00000638"},  /* KC_1 */
     {LANG_ARLY, OS_LEGEND_LINUX, 27, NULL},  /* KC_2 */
-    {LANG_ARLY, OS_LEGEND_MACOS, 27, U"\U0000274A"},  /* KC_2 */
+    {LANG_ARLY, OS_LEGEND_MACOS, 27, U"\020\U0000274A"},  /* KC_2 */
     {LANG_ARLY, OS_LEGEND_LINUX, 28, NULL},  /* KC_3 */
     {LANG_ARLY, OS_LEGEND_MACOS, 28, U"\U000000A3"},  /* KC_3 */
     {LANG_ARLY, OS_LEGEND_LINUX, 29, NULL},  /* KC_4 */
@@ -33947,18 +34058,9 @@ static const shift_altgr_t shift_altgr[] = {
     {LANG_BARU, OS_LEGEND_MACOS, 23, U"X"},  /* KC_X */
     {LANG_BARU, OS_LEGEND_MACOS, 24, U"\U0000040A"},  /* KC_Y */
     {LANG_BARU, OS_LEGEND_MACOS, 25, U"\U00000402"},  /* KC_Z */
-    {LANG_BARU, OS_LEGEND_MACOS, 26, U"\U00002122"},  /* KC_1 */
-    {LANG_BARU, OS_LEGEND_MACOS, 27, U"\U000000A7"},  /* KC_2 */
-    {LANG_BARU, OS_LEGEND_MACOS, 28, U"\U000000A3"},  /* KC_3 */
-    {LANG_BARU, OS_LEGEND_MACOS, 29, U"\U000020AC"},  /* KC_4 */
-    {LANG_BARU, OS_LEGEND_MACOS, 30, U"\U000000AE"},  /* KC_5 */
-    {LANG_BARU, OS_LEGEND_MACOS, 31, U"\U000000AC"},  /* KC_6 */
-    {LANG_BARU, OS_LEGEND_MACOS, 32, U"\U000000B6"},  /* KC_7 */
     {LANG_BARU, OS_LEGEND_WINDOWS, 33, NULL},  /* KC_8 */
     {LANG_BARU, OS_LEGEND_LINUX, 33, U"8"},  /* KC_8 */
     {LANG_BARU, OS_LEGEND_MACOS, 33, U"\U000000B0"},  /* KC_8 */
-    {LANG_BARU, OS_LEGEND_MACOS, 34, U"{"},  /* KC_9 */
-    {LANG_BARU, OS_LEGEND_MACOS, 35, U"}"},  /* KC_0 */
     {LANG_BARU, OS_LEGEND_LINUX, 41, U"_"},  /* KC_MINUS */
     {LANG_BARU, OS_LEGEND_MACOS, 41, U"\U00002014"},  /* KC_MINUS */
     {LANG_BARU, OS_LEGEND_LINUX, 42, U"+"},  /* KC_EQUAL */
@@ -36782,18 +36884,8087 @@ static const uint16_t shift_altgr_start[NUM_LANG + 1] = {
     1002, 1088, 1158, 1203, 1315, 1362, 1459, 1540, 1633, 1734, 1849, 1961, 2022, 2135, 2181, 2250,
     2326, 2396, 2463, 2503, 2522, 2555, 2599, 2662, 2712, 2722, 2819, 2887, 2987, 3090, 3142, 3148,
     3178, 3211, 3236, 3271, 3310, 3356, 3401, 3434, 3528, 3546, 3590, 3635, 3679, 3764, 3809, 3854,
-    3925, 3970, 4059, 4148, 4185, 4232, 4250, 4291, 4337, 4382, 4419, 4456, 4501, 4546, 4595, 4663,
-    4708, 4814, 4882, 4950, 5018, 5086, 5154, 5222, 5290, 5358, 5426, 5494, 5562, 5630, 5698, 5766,
-    5834, 5935, 6038, 6125, 6185, 6248, 6348, 6458, 6562, 6599, 6636, 6673, 6710, 6747, 6784, 6821,
-    6858, 6895, 6932, 6967, 7004, 7049, 7086, 7192, 7298, 7404, 7510, 7616, 7662, 7707, 7752, 7797,
-    7890, 7983, 8022, 8071, 8116, 8187, 8232, 8277, 8302, 8329, 8374, 8419, 8464, 8509, 8615, 8662,
-    8749, 8836, 8936, 9026, 9086, 9166, 9266, 9353, 9427, 9495, 9563, 9571, 9639, 9685, 9729, 9763,
-    9814, 9816, 9917, 10023, 10093, 10186, 10206, 10273, 10329, 10386, 10424, 10467, 10556, 10645, 10690, 10796,
-    10841, 10886, 10931, 10936, 10948, 10950, 10961, 10972, 10979, 10980, 10980, 11012, 11020, 11030, 11040, 11095,
-    11188, 11199, 11243, 11291, 11342, 11344, 11355, 11365, 11424, 11478, 11547, 11616, 11620, 11626, 11639, 11686,
-    11715, 11762, 11810, 11811, 11871, 11872, 11873, 11874, 11875, 11876, 11936, 11937, 11938, 11939, 11940, 11986,
-    12031, 12091, 12149, 12195, 12241, 12287, 12332, 12379, 12416, 12422, 12425, 12492, 12552, 12599, 12646, 12691,
-    12736, 12854, 12963, 13016, 13074, 13128,
+    3925, 3970, 4059, 4148, 4185, 4232, 4250, 4291, 4337, 4372, 4409, 4446, 4491, 4536, 4585, 4653,
+    4698, 4804, 4872, 4940, 5008, 5076, 5144, 5212, 5280, 5348, 5416, 5484, 5552, 5620, 5688, 5756,
+    5824, 5925, 6028, 6115, 6175, 6238, 6338, 6448, 6552, 6589, 6626, 6663, 6700, 6737, 6774, 6811,
+    6848, 6885, 6922, 6957, 6994, 7029, 7066, 7172, 7278, 7384, 7490, 7596, 7642, 7687, 7732, 7777,
+    7870, 7963, 8002, 8051, 8096, 8167, 8212, 8257, 8282, 8309, 8354, 8399, 8444, 8489, 8595, 8642,
+    8729, 8816, 8916, 9006, 9066, 9146, 9246, 9333, 9407, 9475, 9543, 9551, 9619, 9665, 9709, 9743,
+    9794, 9796, 9897, 10003, 10073, 10166, 10186, 10253, 10300, 10357, 10395, 10438, 10527, 10616, 10661, 10767,
+    10812, 10857, 10902, 10907, 10919, 10921, 10932, 10943, 10950, 10951, 10951, 10983, 10991, 11001, 11011, 11066,
+    11159, 11170, 11214, 11262, 11313, 11315, 11326, 11336, 11395, 11449, 11518, 11587, 11591, 11597, 11610, 11657,
+    11686, 11733, 11781, 11782, 11842, 11843, 11844, 11845, 11846, 11847, 11907, 11908, 11909, 11910, 11911, 11957,
+    12002, 12062, 12120, 12166, 12212, 12258, 12303, 12350, 12387, 12393, 12396, 12463, 12523, 12570, 12617, 12662,
+    12707, 12825, 12934, 12987, 13045, 13099,
+};
+static const shift_altgr_t altgr_held[] = {
+    {LANG_ENUS, OS_LEGEND_MACOS, 0, U"\U000000E5"},  /* KC_A */
+    {LANG_ENUS, OS_LEGEND_MACOS, 1, U"\U0000222B"},  /* KC_B */
+    {LANG_ENUS, OS_LEGEND_MACOS, 2, U"\U000000E7"},  /* KC_C */
+    {LANG_ENUS, OS_LEGEND_MACOS, 3, U"\U00002202"},  /* KC_D */
+    {LANG_ENUS, OS_LEGEND_MACOS, 4, U"\U000000B4"},  /* KC_E */
+    {LANG_ENUS, OS_LEGEND_MACOS, 5, U"\U00000192"},  /* KC_F */
+    {LANG_ENUS, OS_LEGEND_MACOS, 6, U"\U000000A9"},  /* KC_G */
+    {LANG_ENUS, OS_LEGEND_MACOS, 7, U"\U000002D9"},  /* KC_H */
+    {LANG_ENUS, OS_LEGEND_MACOS, 8, U"\U000002C6"},  /* KC_I */
+    {LANG_ENUS, OS_LEGEND_MACOS, 9, U"\U00002206"},  /* KC_J */
+    {LANG_ENUS, OS_LEGEND_MACOS, 10, U"\U000002DA"},  /* KC_K */
+    {LANG_ENUS, OS_LEGEND_MACOS, 11, U"\U000000AC"},  /* KC_L */
+    {LANG_ENUS, OS_LEGEND_MACOS, 12, U"\U000000B5"},  /* KC_M */
+    {LANG_ENUS, OS_LEGEND_MACOS, 13, U"\U000002DC"},  /* KC_N */
+    {LANG_ENUS, OS_LEGEND_MACOS, 14, U"\U000000F8"},  /* KC_O */
+    {LANG_ENUS, OS_LEGEND_MACOS, 15, U"\U000003C0"},  /* KC_P */
+    {LANG_ENUS, OS_LEGEND_MACOS, 16, U"\U00000153"},  /* KC_Q */
+    {LANG_ENUS, OS_LEGEND_MACOS, 17, U"\U000000AE"},  /* KC_R */
+    {LANG_ENUS, OS_LEGEND_MACOS, 18, U"\U000000DF"},  /* KC_S */
+    {LANG_ENUS, OS_LEGEND_MACOS, 19, U"\U00002020"},  /* KC_T */
+    {LANG_ENUS, OS_LEGEND_MACOS, 20, U"\U000000A8"},  /* KC_U */
+    {LANG_ENUS, OS_LEGEND_MACOS, 21, U"\U0000221A"},  /* KC_V */
+    {LANG_ENUS, OS_LEGEND_MACOS, 22, U"\U00002211"},  /* KC_W */
+    {LANG_ENUS, OS_LEGEND_MACOS, 23, U"\U00002248"},  /* KC_X */
+    {LANG_ENUS, OS_LEGEND_MACOS, 24, U"\U000000A5"},  /* KC_Y */
+    {LANG_ENUS, OS_LEGEND_MACOS, 25, U"\U000003A9"},  /* KC_Z */
+    {LANG_ENUS, OS_LEGEND_MACOS, 26, U"\U000000A1"},  /* KC_1 */
+    {LANG_ENUS, OS_LEGEND_MACOS, 30, U"\U0000221E"},  /* KC_5 */
+    {LANG_ENUS, OS_LEGEND_MACOS, 32, U"\U000000B6"},  /* KC_7 */
+    {LANG_ENUS, OS_LEGEND_MACOS, 34, U"\U000000AA"},  /* KC_9 */
+    {LANG_ENUS, OS_LEGEND_MACOS, 35, U"\U000000BA"},  /* KC_0 */
+    {LANG_ENUS, OS_LEGEND_MACOS, 42, U"\U00002260"},  /* KC_EQUAL */
+    {LANG_ENUS, OS_LEGEND_MACOS, 45, U"\U000000AB"},  /* KC_BACKSLASH */
+    {LANG_ENUS, OS_LEGEND_MACOS, 46, U"\U000000AB"},  /* KC_NONUS_HASH */
+    {LANG_ENUS, OS_LEGEND_MACOS, 48, U"\U000000E6"},  /* KC_QUOTE */
+    {LANG_ENUS, OS_LEGEND_MACOS, 50, U"\U00002264"},  /* KC_COMMA */
+    {LANG_ENUS, OS_LEGEND_MACOS, 51, U"\U00002265"},  /* KC_DOT */
+    {LANG_ENUS, OS_LEGEND_LINUX, 53, U"|"},  /* KC_NONUS_BACKSLASH */
+    {LANG_DEDE, OS_LEGEND_MACOS, 0, U"\U000000E5"},  /* KC_A */
+    {LANG_DEDE, OS_LEGEND_LINUX, 0, U"\U000000E6"},  /* KC_A */
+    {LANG_DEDE, OS_LEGEND_MACOS, 1, U"\U0000222B"},  /* KC_B */
+    {LANG_DEDE, OS_LEGEND_LINUX, 2, U"\U000000A2"},  /* KC_C */
+    {LANG_DEDE, OS_LEGEND_MACOS, 2, U"\U000000E7"},  /* KC_C */
+    {LANG_DEDE, OS_LEGEND_LINUX, 3, U"\U000000F0"},  /* KC_D */
+    {LANG_DEDE, OS_LEGEND_MACOS, 3, U"\U00002202"},  /* KC_D */
+    {LANG_DEDE, OS_LEGEND_LINUX, 5, U"\U00000111"},  /* KC_F */
+    {LANG_DEDE, OS_LEGEND_MACOS, 5, U"\U00000192"},  /* KC_F */
+    {LANG_DEDE, OS_LEGEND_MACOS, 6, U"\U000000A9"},  /* KC_G */
+    {LANG_DEDE, OS_LEGEND_LINUX, 6, U"\U0000014B"},  /* KC_G */
+    {LANG_DEDE, OS_LEGEND_MACOS, 7, U"\U000000AA"},  /* KC_H */
+    {LANG_DEDE, OS_LEGEND_LINUX, 7, U"\U00000127"},  /* KC_H */
+    {LANG_DEDE, OS_LEGEND_MACOS, 8, U"\U00002044"},  /* KC_I */
+    {LANG_DEDE, OS_LEGEND_LINUX, 8, U"\U00002192"},  /* KC_I */
+    {LANG_DEDE, OS_LEGEND_MACOS, 9, U"\U000000BA"},  /* KC_J */
+    {LANG_DEDE, OS_LEGEND_LINUX, 10, U"\U00000138"},  /* KC_K */
+    {LANG_DEDE, OS_LEGEND_MACOS, 10, U"\U00002206"},  /* KC_K */
+    {LANG_DEDE, OS_LEGEND_LINUX, 11, U"\U00000142"},  /* KC_L */
+    {LANG_DEDE, OS_LEGEND_LINUX, 13, U"\U0000201D"},  /* KC_N */
+    {LANG_DEDE, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 14, U"\U000000F8"},  /* KC_O */
+    {LANG_DEDE, OS_LEGEND_LINUX, 15, U"\U000000FE"},  /* KC_P */
+    {LANG_DEDE, OS_LEGEND_MACOS, 15, U"\U000003C0"},  /* KC_P */
+    {LANG_DEDE, OS_LEGEND_MACOS, 16, U"\U000000AB"},  /* KC_Q */
+    {LANG_DEDE, OS_LEGEND_MACOS, 17, U"\U000000AE"},  /* KC_R */
+    {LANG_DEDE, OS_LEGEND_LINUX, 17, U"\U000000B6"},  /* KC_R */
+    {LANG_DEDE, OS_LEGEND_LINUX, 19, U"\U00000167"},  /* KC_T */
+    {LANG_DEDE, OS_LEGEND_MACOS, 19, U"\U00002020"},  /* KC_T */
+    {LANG_DEDE, OS_LEGEND_MACOS, 20, U"\U000000A8"},  /* KC_U */
+    {LANG_DEDE, OS_LEGEND_LINUX, 20, U"\U00002193"},  /* KC_U */
+    {LANG_DEDE, OS_LEGEND_MACOS, 21, U"\U0000221A"},  /* KC_V */
+    {LANG_DEDE, OS_LEGEND_MACOS, 22, U"\U00002211"},  /* KC_W */
+    {LANG_DEDE, OS_LEGEND_LINUX, 23, U"\U000000AB"},  /* KC_X */
+    {LANG_DEDE, OS_LEGEND_MACOS, 23, U"\U00002248"},  /* KC_X */
+    {LANG_DEDE, OS_LEGEND_MACOS, 24, U"\U000003A9"},  /* KC_Y */
+    {LANG_DEDE, OS_LEGEND_LINUX, 24, U"\U00002190"},  /* KC_Y */
+    {LANG_DEDE, OS_LEGEND_MACOS, 25, U"\U000000A5"},  /* KC_Z */
+    {LANG_DEDE, OS_LEGEND_LINUX, 25, U"\U000000BB"},  /* KC_Z */
+    {LANG_DEDE, OS_LEGEND_MACOS, 26, U"\U000000A1"},  /* KC_1 */
+    {LANG_DEDE, OS_LEGEND_LINUX, 26, U"\U000000B9"},  /* KC_1 */
+    {LANG_DEDE, OS_LEGEND_MACOS, 28, U"\U000000B6"},  /* KC_3 */
+    {LANG_DEDE, OS_LEGEND_LINUX, 29, U"\U000000BC"},  /* KC_4 */
+    {LANG_DEDE, OS_LEGEND_LINUX, 30, U"\U000000BD"},  /* KC_5 */
+    {LANG_DEDE, OS_LEGEND_LINUX, 31, U"\U000000AC"},  /* KC_6 */
+    {LANG_DEDE, OS_LEGEND_MACOS, 35, U"\U00002260"},  /* KC_0 */
+    {LANG_DEDE, OS_LEGEND_MACOS, 41, U"\U000000BF"},  /* KC_MINUS */
+    {LANG_DEDE, OS_LEGEND_MACOS, 42, U"'"},  /* KC_EQUAL */
+    {LANG_DEDE, OS_LEGEND_LINUX, 42, U"\U000000B8"},  /* KC_EQUAL */
+    {LANG_DEDE, OS_LEGEND_LINUX, 43, U"\U000000A8"},  /* KC_LBRC */
+    {LANG_DEDE, OS_LEGEND_LINUX, 45, U"\U00002019"},  /* KC_BACKSLASH */
+    {LANG_DEDE, OS_LEGEND_MACOS, 47, U"\U00000153"},  /* KC_SEMICOLON */
+    {LANG_DEDE, OS_LEGEND_LINUX, 47, U"\U000002DD"},  /* KC_SEMICOLON */
+    {LANG_DEDE, OS_LEGEND_LINUX, 48, U"^"},  /* KC_QUOTE */
+    {LANG_DEDE, OS_LEGEND_MACOS, 48, U"\U000000E6"},  /* KC_QUOTE */
+    {LANG_DEDE, OS_LEGEND_LINUX, 49, U"\U00002032"},  /* KC_GRAVE */
+    {LANG_DEDE, OS_LEGEND_MACOS, 49, U"\U00002264"},  /* KC_GRAVE */
+    {LANG_DEDE, OS_LEGEND_LINUX, 50, U"\U000000B7"},  /* KC_COMMA */
+    {LANG_DEDE, OS_LEGEND_MACOS, 50, U"\U0000221E"},  /* KC_COMMA */
+    {LANG_FRFR, OS_LEGEND_LINUX, 0, U"@"},  /* KC_A */
+    {LANG_FRFR, OS_LEGEND_MACOS, 0, U"\U00002021"},  /* KC_A */
+    {LANG_FRFR, OS_LEGEND_MACOS, 1, U"\U000000DF"},  /* KC_B */
+    {LANG_FRFR, OS_LEGEND_LINUX, 1, U"\U0000201C"},  /* KC_B */
+    {LANG_FRFR, OS_LEGEND_LINUX, 2, U"\U000000A2"},  /* KC_C */
+    {LANG_FRFR, OS_LEGEND_MACOS, 2, U"\U000000A9"},  /* KC_C */
+    {LANG_FRFR, OS_LEGEND_LINUX, 3, U"\U000000F0"},  /* KC_D */
+    {LANG_FRFR, OS_LEGEND_MACOS, 3, U"\U00002202"},  /* KC_D */
+    {LANG_FRFR, OS_LEGEND_LINUX, 5, U"\U00000111"},  /* KC_F */
+    {LANG_FRFR, OS_LEGEND_MACOS, 5, U"\U00000192"},  /* KC_F */
+    {LANG_FRFR, OS_LEGEND_LINUX, 6, U"\U0000014B"},  /* KC_G */
+    {LANG_FRFR, OS_LEGEND_MACOS, 7, U"\U000000CC"},  /* KC_H */
+    {LANG_FRFR, OS_LEGEND_LINUX, 7, U"\U00000127"},  /* KC_H */
+    {LANG_FRFR, OS_LEGEND_LINUX, 8, U"\U00002192"},  /* KC_I */
+    {LANG_FRFR, OS_LEGEND_MACOS, 9, U"\U000000CF"},  /* KC_J */
+    {LANG_FRFR, OS_LEGEND_MACOS, 10, U"\U000000C8"},  /* KC_K */
+    {LANG_FRFR, OS_LEGEND_LINUX, 10, U"\U00000138"},  /* KC_K */
+    {LANG_FRFR, OS_LEGEND_MACOS, 11, U"\U000000AC"},  /* KC_L */
+    {LANG_FRFR, OS_LEGEND_LINUX, 11, U"\U00000142"},  /* KC_L */
+    {LANG_FRFR, OS_LEGEND_LINUX, 12, U"\U000000B4"},  /* KC_M */
+    {LANG_FRFR, OS_LEGEND_MACOS, 12, U"\U0000221E"},  /* KC_M */
+    {LANG_FRFR, OS_LEGEND_LINUX, 13, U"\U0000201D"},  /* KC_N */
+    {LANG_FRFR, OS_LEGEND_LINUX, 14, U"\U000000F8"},  /* KC_O */
+    {LANG_FRFR, OS_LEGEND_LINUX, 15, U"\U000000FE"},  /* KC_P */
+    {LANG_FRFR, OS_LEGEND_MACOS, 15, U"\U000003C0"},  /* KC_P */
+    {LANG_FRFR, OS_LEGEND_MACOS, 17, U"\U000000AE"},  /* KC_R */
+    {LANG_FRFR, OS_LEGEND_LINUX, 17, U"\U000000B6"},  /* KC_R */
+    {LANG_FRFR, OS_LEGEND_MACOS, 18, U"\U000000D2"},  /* KC_S */
+    {LANG_FRFR, OS_LEGEND_LINUX, 18, U"\U000000DF"},  /* KC_S */
+    {LANG_FRFR, OS_LEGEND_LINUX, 19, U"\U00000167"},  /* KC_T */
+    {LANG_FRFR, OS_LEGEND_MACOS, 19, U"\U00002020"},  /* KC_T */
+    {LANG_FRFR, OS_LEGEND_MACOS, 20, U"\U000000BA"},  /* KC_U */
+    {LANG_FRFR, OS_LEGEND_LINUX, 20, U"\U00002193"},  /* KC_U */
+    {LANG_FRFR, OS_LEGEND_LINUX, 21, U"\U0000201E"},  /* KC_V */
+    {LANG_FRFR, OS_LEGEND_MACOS, 22, U"\U000000C2"},  /* KC_W */
+    {LANG_FRFR, OS_LEGEND_MACOS, 23, U"\U00002248"},  /* KC_X */
+    {LANG_FRFR, OS_LEGEND_MACOS, 24, U"\U000000DA"},  /* KC_Y */
+    {LANG_FRFR, OS_LEGEND_LINUX, 24, U"\U00002190"},  /* KC_Y */
+    {LANG_FRFR, OS_LEGEND_LINUX, 25, U"\U00000142"},  /* KC_Z */
+    {LANG_FRFR, OS_LEGEND_MACOS, 25, U"\U00002039"},  /* KC_Z */
+    {LANG_FRFR, OS_LEGEND_LINUX, 26, U"\U000000B9"},  /* KC_1 */
+    {LANG_FRFR, OS_LEGEND_MACOS, 28, U"\U0000201C"},  /* KC_3 */
+    {LANG_FRFR, OS_LEGEND_MACOS, 29, U"\U00002018"},  /* KC_4 */
+    {LANG_FRFR, OS_LEGEND_MACOS, 31, U"\U000000B6"},  /* KC_6 */
+    {LANG_FRFR, OS_LEGEND_MACOS, 33, U"\U000000A1"},  /* KC_8 */
+    {LANG_FRFR, OS_LEGEND_MACOS, 34, U"\U000000C7"},  /* KC_9 */
+    {LANG_FRFR, OS_LEGEND_MACOS, 35, U"\U000000F8"},  /* KC_0 */
+    {LANG_FRFR, OS_LEGEND_LINUX, 43, U"\U000000A8"},  /* KC_LBRC */
+    {LANG_FRFR, OS_LEGEND_LINUX, 45, U"`"},  /* KC_BACKSLASH */
+    {LANG_FRFR, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 47, U"\U000000B5"},  /* KC_SEMICOLON */
+    {LANG_FRFR, OS_LEGEND_LINUX, 48, U"^"},  /* KC_QUOTE */
+    {LANG_FRFR, OS_LEGEND_MACOS, 48, U"\U000000D9"},  /* KC_QUOTE */
+    {LANG_FRFR, OS_LEGEND_LINUX, 49, U"\U000000AC"},  /* KC_GRAVE */
+    {LANG_FRFR, OS_LEGEND_MACOS, 49, U"\U00002264"},  /* KC_GRAVE */
+    {LANG_FRFR, OS_LEGEND_LINUX, 51, U"\U000000B7"},  /* KC_DOT */
+    {LANG_FRFR, OS_LEGEND_MACOS, 52, U"\U00002260"},  /* KC_SLASH */
+    {LANG_FRFR, OS_LEGEND_LINUX, 53, U"|"},  /* KC_NONUS_BACKSLASH */
+    {LANG_ESES, OS_LEGEND_MACOS, 0, U"\U000000E5"},  /* KC_A */
+    {LANG_ESES, OS_LEGEND_LINUX, 0, U"\U000000E6"},  /* KC_A */
+    {LANG_ESES, OS_LEGEND_MACOS, 1, U"\U000000DF"},  /* KC_B */
+    {LANG_ESES, OS_LEGEND_LINUX, 2, U"\U000000A2"},  /* KC_C */
+    {LANG_ESES, OS_LEGEND_MACOS, 2, U"\U000000A9"},  /* KC_C */
+    {LANG_ESES, OS_LEGEND_LINUX, 3, U"\U000000F0"},  /* KC_D */
+    {LANG_ESES, OS_LEGEND_MACOS, 3, U"\U00002202"},  /* KC_D */
+    {LANG_ESES, OS_LEGEND_WINDOWS, 4, U"\U000020AC"},  /* KC_E */
+    {LANG_ESES, OS_LEGEND_LINUX, 5, U"\U00000111"},  /* KC_F */
+    {LANG_ESES, OS_LEGEND_MACOS, 5, U"\U00000192"},  /* KC_F */
+    {LANG_ESES, OS_LEGEND_LINUX, 6, U"\U0000014B"},  /* KC_G */
+    {LANG_ESES, OS_LEGEND_LINUX, 7, U"\U00000127"},  /* KC_H */
+    {LANG_ESES, OS_LEGEND_MACOS, 7, U"\U00002122"},  /* KC_H */
+    {LANG_ESES, OS_LEGEND_LINUX, 8, U"\U00002192"},  /* KC_I */
+    {LANG_ESES, OS_LEGEND_MACOS, 9, U"\U000000B6"},  /* KC_J */
+    {LANG_ESES, OS_LEGEND_MACOS, 10, U"\U000000A7"},  /* KC_K */
+    {LANG_ESES, OS_LEGEND_LINUX, 10, U"\U00000138"},  /* KC_K */
+    {LANG_ESES, OS_LEGEND_LINUX, 11, U"\U00000142"},  /* KC_L */
+    {LANG_ESES, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 12, U"\U000000B5"},  /* KC_M */
+    {LANG_ESES, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 14, U"\U000000F8"},  /* KC_O */
+    {LANG_ESES, OS_LEGEND_LINUX, 15, U"\U000000FE"},  /* KC_P */
+    {LANG_ESES, OS_LEGEND_MACOS, 15, U"\U000003C0"},  /* KC_P */
+    {LANG_ESES, OS_LEGEND_LINUX, 16, U"@"},  /* KC_Q */
+    {LANG_ESES, OS_LEGEND_MACOS, 16, U"\U00000153"},  /* KC_Q */
+    {LANG_ESES, OS_LEGEND_MACOS, 17, U"\U000000AE"},  /* KC_R */
+    {LANG_ESES, OS_LEGEND_LINUX, 17, U"\U000000B6"},  /* KC_R */
+    {LANG_ESES, OS_LEGEND_LINUX, 18, U"\U000000DF"},  /* KC_S */
+    {LANG_ESES, OS_LEGEND_MACOS, 18, U"\U0000222B"},  /* KC_S */
+    {LANG_ESES, OS_LEGEND_LINUX, 19, U"\U00000167"},  /* KC_T */
+    {LANG_ESES, OS_LEGEND_MACOS, 19, U"\U00002020"},  /* KC_T */
+    {LANG_ESES, OS_LEGEND_LINUX, 20, U"\U00002193"},  /* KC_U */
+    {LANG_ESES, OS_LEGEND_LINUX, 21, U"\U0000201E"},  /* KC_V */
+    {LANG_ESES, OS_LEGEND_MACOS, 21, U"\U0000221A"},  /* KC_V */
+    {LANG_ESES, OS_LEGEND_MACOS, 22, U"\U000000E6"},  /* KC_W */
+    {LANG_ESES, OS_LEGEND_LINUX, 23, U"\U000000BB"},  /* KC_X */
+    {LANG_ESES, OS_LEGEND_MACOS, 23, U"\U00002211"},  /* KC_X */
+    {LANG_ESES, OS_LEGEND_MACOS, 24, U"\U000000A5"},  /* KC_Y */
+    {LANG_ESES, OS_LEGEND_LINUX, 24, U"\U00002190"},  /* KC_Y */
+    {LANG_ESES, OS_LEGEND_LINUX, 25, U"\U000000AB"},  /* KC_Z */
+    {LANG_ESES, OS_LEGEND_MACOS, 25, U"\U000003A9"},  /* KC_Z */
+    {LANG_ESES, OS_LEGEND_LINUX, 30, U"\U000000BD"},  /* KC_5 */
+    {LANG_ESES, OS_LEGEND_MACOS, 30, U"\U0000221E"},  /* KC_5 */
+    {LANG_ESES, OS_LEGEND_LINUX, 32, U"{"},  /* KC_7 */
+    {LANG_ESES, OS_LEGEND_LINUX, 33, U"["},  /* KC_8 */
+    {LANG_ESES, OS_LEGEND_LINUX, 34, U"]"},  /* KC_9 */
+    {LANG_ESES, OS_LEGEND_LINUX, 35, U"}"},  /* KC_0 */
+    {LANG_ESES, OS_LEGEND_MACOS, 35, U"\U00002260"},  /* KC_0 */
+    {LANG_ESES, OS_LEGEND_LINUX, 41, U"\\"},  /* KC_MINUS */
+    {LANG_ESES, OS_LEGEND_MACOS, 41, U"\U000000B4"},  /* KC_MINUS */
+    {LANG_ESES, OS_LEGEND_LINUX, 42, U"\U000000B8"},  /* KC_EQUAL */
+    {LANG_ESES, OS_LEGEND_MACOS, 42, U"\U0000201A"},  /* KC_EQUAL */
+    {LANG_ESES, OS_LEGEND_LINUX, 47, U"~"},  /* KC_SEMICOLON */
+    {LANG_ESES, OS_LEGEND_MACOS, 49, U"\U00002264"},  /* KC_GRAVE */
+    {LANG_ESES, OS_LEGEND_MACOS, 50, U"\U0000201E"},  /* KC_COMMA */
+    {LANG_ESES, OS_LEGEND_LINUX, 51, U"\U000000B7"},  /* KC_DOT */
+    {LANG_ESES, OS_LEGEND_LINUX, 53, U"|"},  /* KC_NONUS_BACKSLASH */
+    {LANG_PTPT, OS_LEGEND_MACOS, 0, U"\U000000E5"},  /* KC_A */
+    {LANG_PTPT, OS_LEGEND_LINUX, 0, U"\U000000E6"},  /* KC_A */
+    {LANG_PTPT, OS_LEGEND_MACOS, 1, U"\U0000222B"},  /* KC_B */
+    {LANG_PTPT, OS_LEGEND_LINUX, 2, U"\U000000A2"},  /* KC_C */
+    {LANG_PTPT, OS_LEGEND_MACOS, 2, U"\U000000A9"},  /* KC_C */
+    {LANG_PTPT, OS_LEGEND_LINUX, 3, U"\U000000F0"},  /* KC_D */
+    {LANG_PTPT, OS_LEGEND_MACOS, 3, U"\U00002202"},  /* KC_D */
+    {LANG_PTPT, OS_LEGEND_MACOS, 4, U"\U000000E6"},  /* KC_E */
+    {LANG_PTPT, OS_LEGEND_WINDOWS, 4, U"\U000020AC"},  /* KC_E */
+    {LANG_PTPT, OS_LEGEND_LINUX, 5, U"\U00000111"},  /* KC_F */
+    {LANG_PTPT, OS_LEGEND_MACOS, 5, U"\U00000192"},  /* KC_F */
+    {LANG_PTPT, OS_LEGEND_LINUX, 6, U"\U0000014B"},  /* KC_G */
+    {LANG_PTPT, OS_LEGEND_MACOS, 6, U"\U000002D9"},  /* KC_G */
+    {LANG_PTPT, OS_LEGEND_LINUX, 7, U"\U00000127"},  /* KC_H */
+    {LANG_PTPT, OS_LEGEND_MACOS, 7, U"\U000002C7"},  /* KC_H */
+    {LANG_PTPT, OS_LEGEND_MACOS, 8, U"\U00000131"},  /* KC_I */
+    {LANG_PTPT, OS_LEGEND_LINUX, 8, U"\U00002192"},  /* KC_I */
+    {LANG_PTPT, OS_LEGEND_MACOS, 9, U"\U000000AF"},  /* KC_J */
+    {LANG_PTPT, OS_LEGEND_LINUX, 10, U"\U00000138"},  /* KC_K */
+    {LANG_PTPT, OS_LEGEND_MACOS, 10, U"\U0000201E"},  /* KC_K */
+    {LANG_PTPT, OS_LEGEND_LINUX, 11, U"\U00000142"},  /* KC_L */
+    {LANG_PTPT, OS_LEGEND_MACOS, 11, U"\U00002018"},  /* KC_L */
+    {LANG_PTPT, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 12, U"\U000000B5"},  /* KC_M */
+    {LANG_PTPT, OS_LEGEND_MACOS, 13, U"\U000000AC"},  /* KC_N */
+    {LANG_PTPT, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 14, U"\U000000F8"},  /* KC_O */
+    {LANG_PTPT, OS_LEGEND_LINUX, 15, U"\U000000FE"},  /* KC_P */
+    {LANG_PTPT, OS_LEGEND_MACOS, 15, U"\U000003C0"},  /* KC_P */
+    {LANG_PTPT, OS_LEGEND_LINUX, 16, U"@"},  /* KC_Q */
+    {LANG_PTPT, OS_LEGEND_MACOS, 16, U"\U00000153"},  /* KC_Q */
+    {LANG_PTPT, OS_LEGEND_MACOS, 17, U"\U000000AE"},  /* KC_R */
+    {LANG_PTPT, OS_LEGEND_LINUX, 17, U"\U000000B6"},  /* KC_R */
+    {LANG_PTPT, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 18, U"\U000000DF"},  /* KC_S */
+    {LANG_PTPT, OS_LEGEND_LINUX, 19, U"\U00000167"},  /* KC_T */
+    {LANG_PTPT, OS_LEGEND_MACOS, 19, U"\U00002122"},  /* KC_T */
+    {LANG_PTPT, OS_LEGEND_MACOS, 20, U"\U00002020"},  /* KC_U */
+    {LANG_PTPT, OS_LEGEND_LINUX, 20, U"\U00002193"},  /* KC_U */
+    {LANG_PTPT, OS_LEGEND_LINUX, 21, U"\U0000201E"},  /* KC_V */
+    {LANG_PTPT, OS_LEGEND_MACOS, 21, U"\U0000221A"},  /* KC_V */
+    {LANG_PTPT, OS_LEGEND_MACOS, 22, U"\U00002211"},  /* KC_W */
+    {LANG_PTPT, OS_LEGEND_MACOS, 23, U"\U000000AB"},  /* KC_X */
+    {LANG_PTPT, OS_LEGEND_LINUX, 23, U"\U000000BB"},  /* KC_X */
+    {LANG_PTPT, OS_LEGEND_MACOS, 24, U"\U000000A5"},  /* KC_Y */
+    {LANG_PTPT, OS_LEGEND_LINUX, 24, U"\U00002190"},  /* KC_Y */
+    {LANG_PTPT, OS_LEGEND_LINUX, 25, U"\U000000AB"},  /* KC_Z */
+    {LANG_PTPT, OS_LEGEND_MACOS, 25, U"\U000003A9"},  /* KC_Z */
+    {LANG_PTPT, OS_LEGEND_LINUX, 26, U"\U000000B9"},  /* KC_1 */
+    {LANG_PTPT, OS_LEGEND_LINUX, 30, U"\U000000BD"},  /* KC_5 */
+    {LANG_PTPT, OS_LEGEND_MACOS, 30, U"\U00002030"},  /* KC_5 */
+    {LANG_PTPT, OS_LEGEND_LINUX, 31, U"\U000000AC"},  /* KC_6 */
+    {LANG_PTPT, OS_LEGEND_MACOS, 31, U"\U000000B6"},  /* KC_6 */
+    {LANG_PTPT, OS_LEGEND_MACOS, 35, U"\U00002260"},  /* KC_0 */
+    {LANG_PTPT, OS_LEGEND_LINUX, 41, U"\\"},  /* KC_MINUS */
+    {LANG_PTPT, OS_LEGEND_LINUX, 42, U"\U000000B8"},  /* KC_EQUAL */
+    {LANG_PTPT, OS_LEGEND_WINDOWS, 44, U"]"},  /* KC_RBRC */
+    {LANG_PTPT, OS_LEGEND_LINUX, 44, U"~"},  /* KC_RBRC */
+    {LANG_PTPT, OS_LEGEND_LINUX, 45, U"`"},  /* KC_BACKSLASH */
+    {LANG_PTPT, OS_LEGEND_MACOS, 45, U"\U00002039"},  /* KC_BACKSLASH */
+    {LANG_PTPT, OS_LEGEND_MACOS, 46, U"\U00002039"},  /* KC_NONUS_HASH */
+    {LANG_PTPT, OS_LEGEND_LINUX, 47, U"\U000000B4"},  /* KC_SEMICOLON */
+    {LANG_PTPT, OS_LEGEND_MACOS, 47, U"\U000000B8"},  /* KC_SEMICOLON */
+    {LANG_PTPT, OS_LEGEND_LINUX, 48, U"^"},  /* KC_QUOTE */
+    {LANG_PTPT, OS_LEGEND_MACOS, 48, U"\U000002DC"},  /* KC_QUOTE */
+    {LANG_PTPT, OS_LEGEND_LINUX, 49, U"\U000000AC"},  /* KC_GRAVE */
+    {LANG_PTPT, OS_LEGEND_MACOS, 49, U"\U00002264"},  /* KC_GRAVE */
+    {LANG_PTPT, OS_LEGEND_LINUX, 51, U"\U000000B7"},  /* KC_DOT */
+    {LANG_PTPT, OS_LEGEND_LINUX, 53, U"\\"},  /* KC_NONUS_BACKSLASH */
+    {LANG_ITIT, OS_LEGEND_MACOS, 0, U"\U000000E5"},  /* KC_A */
+    {LANG_ITIT, OS_LEGEND_LINUX, 0, U"\U000000E6"},  /* KC_A */
+    {LANG_ITIT, OS_LEGEND_MACOS, 1, U"\U0000222B"},  /* KC_B */
+    {LANG_ITIT, OS_LEGEND_LINUX, 2, U"\U000000A2"},  /* KC_C */
+    {LANG_ITIT, OS_LEGEND_MACOS, 2, U"\U000000A9"},  /* KC_C */
+    {LANG_ITIT, OS_LEGEND_LINUX, 3, U"\U000000F0"},  /* KC_D */
+    {LANG_ITIT, OS_LEGEND_MACOS, 3, U"\U00002202"},  /* KC_D */
+    {LANG_ITIT, OS_LEGEND_WINDOWS, 4, U"\U000020AC"},  /* KC_E */
+    {LANG_ITIT, OS_LEGEND_MACOS, 4, U"\U00002122"},  /* KC_E */
+    {LANG_ITIT, OS_LEGEND_LINUX, 5, U"\U00000111"},  /* KC_F */
+    {LANG_ITIT, OS_LEGEND_MACOS, 5, U"\U00000192"},  /* KC_F */
+    {LANG_ITIT, OS_LEGEND_LINUX, 6, U"\U0000014B"},  /* KC_G */
+    {LANG_ITIT, OS_LEGEND_MACOS, 6, U"\U00000178"},  /* KC_G */
+    {LANG_ITIT, OS_LEGEND_LINUX, 7, U"\U00000127"},  /* KC_H */
+    {LANG_ITIT, OS_LEGEND_MACOS, 7, U"\U00002206"},  /* KC_H */
+    {LANG_ITIT, OS_LEGEND_LINUX, 8, U"\U00002192"},  /* KC_I */
+    {LANG_ITIT, OS_LEGEND_MACOS, 9, U"\U000000AA"},  /* KC_J */
+    {LANG_ITIT, OS_LEGEND_MACOS, 10, U"\U000000BA"},  /* KC_K */
+    {LANG_ITIT, OS_LEGEND_LINUX, 10, U"\U00000138"},  /* KC_K */
+    {LANG_ITIT, OS_LEGEND_MACOS, 11, U"\U000000AC"},  /* KC_L */
+    {LANG_ITIT, OS_LEGEND_LINUX, 11, U"\U00000142"},  /* KC_L */
+    {LANG_ITIT, OS_LEGEND_LINUX, 12, U"\U000000B5"},  /* KC_M */
+    {LANG_ITIT, OS_LEGEND_MACOS, 12, U"\U000000BF"},  /* KC_M */
+    {LANG_ITIT, OS_LEGEND_LINUX, 13, U"\U000000F1"},  /* KC_N */
+    {LANG_ITIT, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 14, U"\U000000F8"},  /* KC_O */
+    {LANG_ITIT, OS_LEGEND_LINUX, 15, U"\U000000FE"},  /* KC_P */
+    {LANG_ITIT, OS_LEGEND_MACOS, 15, U"\U000003C0"},  /* KC_P */
+    {LANG_ITIT, OS_LEGEND_LINUX, 16, U"@"},  /* KC_Q */
+    {LANG_ITIT, OS_LEGEND_MACOS, 16, U"\U00002044"},  /* KC_Q */
+    {LANG_ITIT, OS_LEGEND_MACOS, 17, U"\U000000AE"},  /* KC_R */
+    {LANG_ITIT, OS_LEGEND_LINUX, 17, U"\U000000B6"},  /* KC_R */
+    {LANG_ITIT, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 18, U"\U000000DF"},  /* KC_S */
+    {LANG_ITIT, OS_LEGEND_LINUX, 19, U"\U00000167"},  /* KC_T */
+    {LANG_ITIT, OS_LEGEND_MACOS, 19, U"\U00002020"},  /* KC_T */
+    {LANG_ITIT, OS_LEGEND_MACOS, 20, U"\U000000A8"},  /* KC_U */
+    {LANG_ITIT, OS_LEGEND_LINUX, 20, U"\U00002193"},  /* KC_U */
+    {LANG_ITIT, OS_LEGEND_MACOS, 21, U"\U0000221A"},  /* KC_V */
+    {LANG_ITIT, OS_LEGEND_MACOS, 22, U"\U000003A9"},  /* KC_W */
+    {LANG_ITIT, OS_LEGEND_MACOS, 23, U"\U00002248"},  /* KC_X */
+    {LANG_ITIT, OS_LEGEND_MACOS, 24, U"\U000000A5"},  /* KC_Y */
+    {LANG_ITIT, OS_LEGEND_LINUX, 24, U"\U00002190"},  /* KC_Y */
+    {LANG_ITIT, OS_LEGEND_LINUX, 25, U"\U000000AB"},  /* KC_Z */
+    {LANG_ITIT, OS_LEGEND_MACOS, 25, U"\U00002211"},  /* KC_Z */
+    {LANG_ITIT, OS_LEGEND_LINUX, 26, U"\U000000B9"},  /* KC_1 */
+    {LANG_ITIT, OS_LEGEND_LINUX, 27, U"\U000000B2"},  /* KC_2 */
+    {LANG_ITIT, OS_LEGEND_LINUX, 28, U"\U000000B3"},  /* KC_3 */
+    {LANG_ITIT, OS_LEGEND_MACOS, 28, U"\U00002018"},  /* KC_3 */
+    {LANG_ITIT, OS_LEGEND_LINUX, 29, U"\U000000BC"},  /* KC_4 */
+    {LANG_ITIT, OS_LEGEND_LINUX, 30, U"\U000000BD"},  /* KC_5 */
+    {LANG_ITIT, OS_LEGEND_MACOS, 30, U"\U000000C7"},  /* KC_5 */
+    {LANG_ITIT, OS_LEGEND_LINUX, 31, U"\U000000AC"},  /* KC_6 */
+    {LANG_ITIT, OS_LEGEND_MACOS, 31, U"\U000000B6"},  /* KC_6 */
+    {LANG_ITIT, OS_LEGEND_LINUX, 33, U"["},  /* KC_8 */
+    {LANG_ITIT, OS_LEGEND_MACOS, 33, U"\U0000221E"},  /* KC_8 */
+    {LANG_ITIT, OS_LEGEND_LINUX, 34, U"]"},  /* KC_9 */
+    {LANG_ITIT, OS_LEGEND_MACOS, 35, U"\U000000B4"},  /* KC_0 */
+    {LANG_ITIT, OS_LEGEND_MACOS, 42, U"\U00002260"},  /* KC_EQUAL */
+    {LANG_ITIT, OS_LEGEND_MACOS, 43, U"\U00000153"},  /* KC_LBRC */
+    {LANG_ITIT, OS_LEGEND_LINUX, 45, U"`"},  /* KC_BACKSLASH */
+    {LANG_ITIT, OS_LEGEND_MACOS, 47, U"\U000000B5"},  /* KC_SEMICOLON */
+    {LANG_ITIT, OS_LEGEND_MACOS, 48, U"\U000000E6"},  /* KC_QUOTE */
+    {LANG_ITIT, OS_LEGEND_LINUX, 49, U"\U000000AC"},  /* KC_GRAVE */
+    {LANG_ITIT, OS_LEGEND_MACOS, 49, U"\U00002264"},  /* KC_GRAVE */
+    {LANG_ITIT, OS_LEGEND_LINUX, 50, U"\U000000B4"},  /* KC_COMMA */
+    {LANG_ITIT, OS_LEGEND_MACOS, 51, U"|"},  /* KC_DOT */
+    {LANG_ITIT, OS_LEGEND_LINUX, 51, U"\U000000B7"},  /* KC_DOT */
+    {LANG_ITIT, OS_LEGEND_MACOS, 52, U"\U000000A1"},  /* KC_SLASH */
+    {LANG_ITIT, OS_LEGEND_LINUX, 52, U"\U000000AF"},  /* KC_SLASH */
+    {LANG_TRTR, OS_LEGEND_LINUX, 0, U"\U000000E2"},  /* KC_A */
+    {LANG_TRTR, OS_LEGEND_MACOS, 1, U"\U0000222B"},  /* KC_B */
+    {LANG_TRTR, OS_LEGEND_LINUX, 2, U"\U000000A2"},  /* KC_C */
+    {LANG_TRTR, OS_LEGEND_MACOS, 2, U"\U000000E7"},  /* KC_C */
+    {LANG_TRTR, OS_LEGEND_MACOS, 3, U"\U00002202"},  /* KC_D */
+    {LANG_TRTR, OS_LEGEND_LINUX, 5, U"\U000000AA"},  /* KC_F */
+    {LANG_TRTR, OS_LEGEND_MACOS, 5, U"\U00000192"},  /* KC_F */
+    {LANG_TRTR, OS_LEGEND_MACOS, 6, U"\U0000011F"},  /* KC_G */
+    {LANG_TRTR, OS_LEGEND_MACOS, 7, U"^"},  /* KC_H */
+    {LANG_TRTR, OS_LEGEND_LINUX, 8, U"\U000000EE"},  /* KC_I */
+    {LANG_TRTR, OS_LEGEND_MACOS, 9, U"\U00002206"},  /* KC_J */
+    {LANG_TRTR, OS_LEGEND_MACOS, 10, U"\U000000A8"},  /* KC_K */
+    {LANG_TRTR, OS_LEGEND_MACOS, 11, U"\U000000AC"},  /* KC_L */
+    {LANG_TRTR, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 12, U"\U000000B5"},  /* KC_M */
+    {LANG_TRTR, OS_LEGEND_MACOS, 13, U"~"},  /* KC_N */
+    {LANG_TRTR, OS_LEGEND_LINUX, 14, U"\U000000F4"},  /* KC_O */
+    {LANG_TRTR, OS_LEGEND_MACOS, 14, U"\U000000F6"},  /* KC_O */
+    {LANG_TRTR, OS_LEGEND_MACOS, 15, U"\U000003C0"},  /* KC_P */
+    {LANG_TRTR, OS_LEGEND_MACOS, 17, U"\U000000AE"},  /* KC_R */
+    {LANG_TRTR, OS_LEGEND_LINUX, 17, U"\U000000B6"},  /* KC_R */
+    {LANG_TRTR, OS_LEGEND_LINUX, 20, U"\U000000FB"},  /* KC_U */
+    {LANG_TRTR, OS_LEGEND_MACOS, 20, U"\U000000FC"},  /* KC_U */
+    {LANG_TRTR, OS_LEGEND_LINUX, 21, U"\U0000201E"},  /* KC_V */
+    {LANG_TRTR, OS_LEGEND_MACOS, 21, U"\U0000221A"},  /* KC_V */
+    {LANG_TRTR, OS_LEGEND_MACOS, 22, U"\U00002211"},  /* KC_W */
+    {LANG_TRTR, OS_LEGEND_LINUX, 23, U"\U000000BB"},  /* KC_X */
+    {LANG_TRTR, OS_LEGEND_MACOS, 23, U"\U00002248"},  /* KC_X */
+    {LANG_TRTR, OS_LEGEND_MACOS, 24, U"\U000000A5"},  /* KC_Y */
+    {LANG_TRTR, OS_LEGEND_LINUX, 24, U"\U00002190"},  /* KC_Y */
+    {LANG_TRTR, OS_LEGEND_LINUX, 25, U"\U000000AB"},  /* KC_Z */
+    {LANG_TRTR, OS_LEGEND_MACOS, 25, U"\U000003A9"},  /* KC_Z */
+    {LANG_TRTR, OS_LEGEND_LINUX, 31, U"\U000000BE"},  /* KC_6 */
+    {LANG_TRTR, OS_LEGEND_LINUX, 48, U"'"},  /* KC_QUOTE */
+    {LANG_TRTR, OS_LEGEND_MACOS, 48, U"\U000000E6"},  /* KC_QUOTE */
+    {LANG_TRTR, OS_LEGEND_MACOS, 49, U"|"},  /* KC_GRAVE */
+    {LANG_TRTR, OS_LEGEND_MACOS, 50, U"\U00002264"},  /* KC_COMMA */
+    {LANG_TRTR, OS_LEGEND_LINUX, 51, U"\U000000B7"},  /* KC_DOT */
+    {LANG_TRTR, OS_LEGEND_MACOS, 51, U"\U00002265"},  /* KC_DOT */
+    {LANG_TRTR, OS_LEGEND_LINUX, 52, U"\U000002D9"},  /* KC_SLASH */
+    {LANG_TRTR, OS_LEGEND_WINDOWS | OS_LEGEND_LINUX, 53, U"|"},  /* KC_NONUS_BACKSLASH */
+    {LANG_KOKR, OS_LEGEND_MACOS, 0, U"a"},  /* KC_A */
+    {LANG_KOKR, OS_LEGEND_MACOS, 1, U"b"},  /* KC_B */
+    {LANG_KOKR, OS_LEGEND_MACOS, 2, U"c"},  /* KC_C */
+    {LANG_KOKR, OS_LEGEND_MACOS, 3, U"d"},  /* KC_D */
+    {LANG_KOKR, OS_LEGEND_MACOS, 4, U"e"},  /* KC_E */
+    {LANG_KOKR, OS_LEGEND_MACOS, 5, U"f"},  /* KC_F */
+    {LANG_KOKR, OS_LEGEND_MACOS, 6, U"g"},  /* KC_G */
+    {LANG_KOKR, OS_LEGEND_MACOS, 7, U"h"},  /* KC_H */
+    {LANG_KOKR, OS_LEGEND_MACOS, 8, U"i"},  /* KC_I */
+    {LANG_KOKR, OS_LEGEND_MACOS, 9, U"j"},  /* KC_J */
+    {LANG_KOKR, OS_LEGEND_MACOS, 10, U"k"},  /* KC_K */
+    {LANG_KOKR, OS_LEGEND_MACOS, 11, U"l"},  /* KC_L */
+    {LANG_KOKR, OS_LEGEND_MACOS, 12, U"m"},  /* KC_M */
+    {LANG_KOKR, OS_LEGEND_MACOS, 13, U"n"},  /* KC_N */
+    {LANG_KOKR, OS_LEGEND_MACOS, 14, U"o"},  /* KC_O */
+    {LANG_KOKR, OS_LEGEND_MACOS, 15, U"p"},  /* KC_P */
+    {LANG_KOKR, OS_LEGEND_MACOS, 16, U"q"},  /* KC_Q */
+    {LANG_KOKR, OS_LEGEND_MACOS, 17, U"r"},  /* KC_R */
+    {LANG_KOKR, OS_LEGEND_MACOS, 18, U"s"},  /* KC_S */
+    {LANG_KOKR, OS_LEGEND_MACOS, 19, U"t"},  /* KC_T */
+    {LANG_KOKR, OS_LEGEND_MACOS, 20, U"u"},  /* KC_U */
+    {LANG_KOKR, OS_LEGEND_MACOS, 21, U"v"},  /* KC_V */
+    {LANG_KOKR, OS_LEGEND_MACOS, 22, U"w"},  /* KC_W */
+    {LANG_KOKR, OS_LEGEND_MACOS, 23, U"x"},  /* KC_X */
+    {LANG_KOKR, OS_LEGEND_MACOS, 24, U"y"},  /* KC_Y */
+    {LANG_KOKR, OS_LEGEND_MACOS, 25, U"z"},  /* KC_Z */
+    {LANG_JAJP, OS_LEGEND_LINUX, 53, U"|"},  /* KC_NONUS_BACKSLASH */
+    {LANG_ARSA, OS_LEGEND_MACOS, 2, U"\U00000688"},  /* KC_C */
+    {LANG_ARSA, OS_LEGEND_MACOS, 3, U"\U000006CC"},  /* KC_D */
+    {LANG_ARSA, OS_LEGEND_MACOS, 6, U"\U00000653"},  /* KC_G */
+    {LANG_ARSA, OS_LEGEND_LINUX, 7, U"\U00000671"},  /* KC_H */
+    {LANG_ARSA, OS_LEGEND_MACOS, 9, U"\U00000679"},  /* KC_J */
+    {LANG_ARSA, OS_LEGEND_LINUX, 10, U"\U0000066B"},  /* KC_K */
+    {LANG_ARSA, OS_LEGEND_MACOS, 10, U"\U000006BA"},  /* KC_K */
+    {LANG_ARSA, OS_LEGEND_MACOS, 16, U"\U00002018"},  /* KC_Q */
+    {LANG_ARSA, OS_LEGEND_MACOS, 18, U"\U000006D2"},  /* KC_S */
+    {LANG_ARSA, OS_LEGEND_MACOS, 20, U"\U000006D5"},  /* KC_U */
+    {LANG_ARSA, OS_LEGEND_MACOS, 21, U"\U00000691"},  /* KC_V */
+    {LANG_ARSA, OS_LEGEND_MACOS, 22, U"\U00002019"},  /* KC_W */
+    {LANG_ARSA, OS_LEGEND_MACOS, 26, U"\U00000638"},  /* KC_1 */
+    {LANG_ARSA, OS_LEGEND_MACOS, 30, U"\U0000221E"},  /* KC_5 */
+    {LANG_ARSA, OS_LEGEND_MACOS, 31, U"\U00000671"},  /* KC_6 */
+    {LANG_ARSA, OS_LEGEND_MACOS, 41, U"_"},  /* KC_MINUS */
+    {LANG_ARSA, OS_LEGEND_LINUX, 45, U"\U000027E9"},  /* KC_BACKSLASH */
+    {LANG_ARSA, OS_LEGEND_LINUX, 48, U"\U000027E8"},  /* KC_QUOTE */
+    {LANG_ARSA, OS_LEGEND_MACOS, 50, U","},  /* KC_COMMA */
+    {LANG_ARSA, OS_LEGEND_LINUX, 50, U"\U0000066C"},  /* KC_COMMA */
+    {LANG_ARSA, OS_LEGEND_LINUX, 52, U"\U0000066D"},  /* KC_SLASH */
+    {LANG_ARSA, OS_LEGEND_LINUX, 53, U"\U000000A6"},  /* KC_NONUS_BACKSLASH */
+    {LANG_ELGR, OS_LEGEND_MACOS, 0, U"\U00002026"},  /* KC_A */
+    {LANG_ELGR, OS_LEGEND_MACOS, 2, U"\U000000E7"},  /* KC_C */
+    {LANG_ELGR, OS_LEGEND_MACOS, 3, U"\U000000F7"},  /* KC_D */
+    {LANG_ELGR, OS_LEGEND_LINUX, 3, U"\U00002193"},  /* KC_D */
+    {LANG_ELGR, OS_LEGEND_MACOS, 5, U"\U00002260"},  /* KC_F */
+    {LANG_ELGR, OS_LEGEND_LINUX, 6, U"\U000003DD"},  /* KC_G */
+    {LANG_ELGR, OS_LEGEND_MACOS, 7, U"\U000000BD"},  /* KC_H */
+    {LANG_ELGR, OS_LEGEND_MACOS, 8, U"\U00002020"},  /* KC_I */
+    {LANG_ELGR, OS_LEGEND_MACOS, 9, U"\U00002264"},  /* KC_J */
+    {LANG_ELGR, OS_LEGEND_MACOS, 12, U"\U00002019"},  /* KC_M */
+    {LANG_ELGR, OS_LEGEND_MACOS, 13, U"\U00002018"},  /* KC_N */
+    {LANG_ELGR, OS_LEGEND_MACOS, 14, U"\U00000153"},  /* KC_O */
+    {LANG_ELGR, OS_LEGEND_LINUX, 14, U"\U000003D9"},  /* KC_O */
+    {LANG_ELGR, OS_LEGEND_LINUX, 15, U"\U000003E1"},  /* KC_P */
+    {LANG_ELGR, OS_LEGEND_MACOS, 15, U"\U00002248"},  /* KC_P */
+    {LANG_ELGR, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 16, U"\U000000B7"},  /* KC_Q */
+    {LANG_ELGR, OS_LEGEND_MACOS, 18, U"\U000000DF"},  /* KC_S */
+    {LANG_ELGR, OS_LEGEND_MACOS, 19, U"\U00002122"},  /* KC_T */
+    {LANG_ELGR, OS_LEGEND_MACOS, 21, U"\U000000B1"},  /* KC_V */
+    {LANG_ELGR, OS_LEGEND_LINUX, 22, U"\U000003DB"},  /* KC_W */
+    {LANG_ELGR, OS_LEGEND_LINUX, 23, U"\U00002192"},  /* KC_X */
+    {LANG_ELGR, OS_LEGEND_MACOS, 25, U"\U000000A7"},  /* KC_Z */
+    {LANG_ELGR, OS_LEGEND_MACOS, 26, U"\U000000B9"},  /* KC_1 */
+    {LANG_ELGR, OS_LEGEND_LINUX, 29, U"\U000000BC"},  /* KC_4 */
+    {LANG_ELGR, OS_LEGEND_LINUX, 30, U"\U000020AC"},  /* KC_5 */
+    {LANG_ELGR, OS_LEGEND_LINUX, 33, U"\U000020AF"},  /* KC_8 */
+    {LANG_ELGR, OS_LEGEND_LINUX, 43, U"~"},  /* KC_LBRC */
+    {LANG_ELGR, OS_LEGEND_LINUX, 48, U"`"},  /* KC_QUOTE */
+    {LANG_ELGR, OS_LEGEND_MACOS, 50, U"\U000000AB"},  /* KC_COMMA */
+    {LANG_ELGR, OS_LEGEND_MACOS, 51, U"\U000000BB"},  /* KC_DOT */
+    {LANG_ELGR, OS_LEGEND_LINUX, 53, U"|"},  /* KC_NONUS_BACKSLASH */
+    {LANG_UKUA, OS_LEGEND_MACOS, 0, U"\U00000192"},  /* KC_A */
+    {LANG_UKUA, OS_LEGEND_LINUX, 2, U"\U000000A9"},  /* KC_C */
+    {LANG_UKUA, OS_LEGEND_MACOS, 3, U"\U0000045B"},  /* KC_D */
+    {LANG_UKUA, OS_LEGEND_MACOS, 4, U"\U0000045C"},  /* KC_E */
+    {LANG_UKUA, OS_LEGEND_LINUX, 4, U"\U0000045E"},  /* KC_E */
+    {LANG_UKUA, OS_LEGEND_MACOS, 8, U"\U00000455"},  /* KC_I */
+    {LANG_UKUA, OS_LEGEND_MACOS, 9, U"\U000000B0"},  /* KC_J */
+    {LANG_UKUA, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 10, U"\U00000459"},  /* KC_K */
+    {LANG_UKUA, OS_LEGEND_LINUX, 11, U"\U00000452"},  /* KC_L */
+    {LANG_UKUA, OS_LEGEND_LINUX, 13, U"\U00002122"},  /* KC_N */
+    {LANG_UKUA, OS_LEGEND_MACOS, 14, U"\U0000045E"},  /* KC_O */
+    {LANG_UKUA, OS_LEGEND_MACOS, 15, U"\U00002018"},  /* KC_P */
+    {LANG_UKUA, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 16, U"\U00000458"},  /* KC_Q */
+    {LANG_UKUA, OS_LEGEND_LINUX, 17, U"\U000000AE"},  /* KC_R */
+    {LANG_UKUA, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 18, U"\U0000044B"},  /* KC_S */
+    {LANG_UKUA, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 19, U"\U00000451"},  /* KC_T */
+    {LANG_UKUA, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 22, U"\U0000045F"},  /* KC_W */
+    {LANG_UKUA, OS_LEGEND_LINUX, 23, U"\U0000045B"},  /* KC_X */
+    {LANG_UKUA, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 24, U"\U0000045A"},  /* KC_Y */
+    {LANG_UKUA, OS_LEGEND_MACOS, 25, U"\U00000452"},  /* KC_Z */
+    {LANG_UKUA, OS_LEGEND_LINUX, 26, U"\U000000B9"},  /* KC_1 */
+    {LANG_UKUA, OS_LEGEND_LINUX, 27, U"\U000000B2"},  /* KC_2 */
+    {LANG_UKUA, OS_LEGEND_LINUX, 42, U"\U00002260"},  /* KC_EQUAL */
+    {LANG_UKUA, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 44, U"\U0000044A"},  /* KC_RBRC */
+    {LANG_UKUA, OS_LEGEND_MACOS, 45, U"\U00000451"},  /* KC_BACKSLASH */
+    {LANG_UKUA, OS_LEGEND_MACOS, 46, U"\U00000451"},  /* KC_NONUS_HASH */
+    {LANG_UKUA, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 48, U"\U0000044D"},  /* KC_QUOTE */
+    {LANG_UKUA, OS_LEGEND_LINUX, 49, U"\U0000E1A1"},  /* KC_GRAVE */
+    {LANG_UKUA, OS_LEGEND_MACOS, 50, U"\U00002264"},  /* KC_COMMA */
+    {LANG_UKUA, OS_LEGEND_MACOS, 51, U"\U00002265"},  /* KC_DOT */
+    {LANG_UKUA, OS_LEGEND_LINUX, 52, U"/"},  /* KC_SLASH */
+    {LANG_UKUA, OS_LEGEND_MACOS, 52, U"\U0000201C"},  /* KC_SLASH */
+    {LANG_UKUA, OS_LEGEND_LINUX, 53, U"|"},  /* KC_NONUS_BACKSLASH */
+    {LANG_RURU, OS_LEGEND_MACOS, 0, U"d"},  /* KC_A */
+    {LANG_RURU, OS_LEGEND_MACOS, 1, U"\U00000456"},  /* KC_B */
+    {LANG_RURU, OS_LEGEND_MACOS, 2, U"c"},  /* KC_C */
+    {LANG_RURU, OS_LEGEND_MACOS, 3, U"\U0000045B"},  /* KC_D */
+    {LANG_RURU, OS_LEGEND_MACOS, 4, U"\U0000045E"},  /* KC_E */
+    {LANG_RURU, OS_LEGEND_MACOS, 5, U"\U000000F7"},  /* KC_F */
+    {LANG_RURU, OS_LEGEND_MACOS, 6, U"\U00002026"},  /* KC_G */
+    {LANG_RURU, OS_LEGEND_MACOS, 7, U"\U00002022"},  /* KC_H */
+    {LANG_RURU, OS_LEGEND_MACOS, 8, U"\U00000455"},  /* KC_I */
+    {LANG_RURU, OS_LEGEND_MACOS, 9, U"\U00002206"},  /* KC_J */
+    {LANG_RURU, OS_LEGEND_MACOS, 10, U"\U00000459"},  /* KC_K */
+    {LANG_RURU, OS_LEGEND_MACOS, 11, U"l"},  /* KC_L */
+    {LANG_RURU, OS_LEGEND_MACOS, 12, U"m"},  /* KC_M */
+    {LANG_RURU, OS_LEGEND_MACOS, 13, U"\U00000192"},  /* KC_N */
+    {LANG_RURU, OS_LEGEND_MACOS, 15, U"\U00002018"},  /* KC_P */
+    {LANG_RURU, OS_LEGEND_MACOS, 16, U"\U00000458"},  /* KC_Q */
+    {LANG_RURU, OS_LEGEND_MACOS, 17, U"\U0000045C"},  /* KC_R */
+    {LANG_RURU, OS_LEGEND_MACOS, 18, U"z"},  /* KC_S */
+    {LANG_RURU, OS_LEGEND_MACOS, 19, U"\U00002020"},  /* KC_T */
+    {LANG_RURU, OS_LEGEND_MACOS, 20, U"\U00000453"},  /* KC_U */
+    {LANG_RURU, OS_LEGEND_MACOS, 21, U"v"},  /* KC_V */
+    {LANG_RURU, OS_LEGEND_MACOS, 22, U"\U0000045F"},  /* KC_W */
+    {LANG_RURU, OS_LEGEND_MACOS, 23, U"x"},  /* KC_X */
+    {LANG_RURU, OS_LEGEND_MACOS, 24, U"\U0000045A"},  /* KC_Y */
+    {LANG_RURU, OS_LEGEND_MACOS, 25, U"\U00000452"},  /* KC_Z */
+    {LANG_RURU, OS_LEGEND_MACOS, 30, U"\U000000A9"},  /* KC_5 */
+    {LANG_RURU, OS_LEGEND_MACOS, 42, U"\U00002260"},  /* KC_EQUAL */
+    {LANG_RURU, OS_LEGEND_MACOS, 47, U"\U000000AB"},  /* KC_SEMICOLON */
+    {LANG_RURU, OS_LEGEND_MACOS, 48, U"\U00000454"},  /* KC_QUOTE */
+    {LANG_RURU, OS_LEGEND_MACOS, 50, U"\U00002264"},  /* KC_COMMA */
+    {LANG_RURU, OS_LEGEND_MACOS, 51, U"\U00002265"},  /* KC_DOT */
+    {LANG_RURU, OS_LEGEND_MACOS, 52, U"\U00000457"},  /* KC_SLASH */
+    {LANG_RURU, OS_LEGEND_LINUX, 53, U"|"},  /* KC_NONUS_BACKSLASH */
+    {LANG_BEBY, OS_LEGEND_MACOS, 0, U"\U00000192"},  /* KC_A */
+    {LANG_BEBY, OS_LEGEND_MACOS, 1, U"\U00000438"},  /* KC_B */
+    {LANG_BEBY, OS_LEGEND_MACOS, 2, U"\U00002260"},  /* KC_C */
+    {LANG_BEBY, OS_LEGEND_MACOS, 3, U"\U0000045B"},  /* KC_D */
+    {LANG_BEBY, OS_LEGEND_MACOS, 4, U"\U0000045C"},  /* KC_E */
+    {LANG_BEBY, OS_LEGEND_MACOS, 5, U"\U000000F7"},  /* KC_F */
+    {LANG_BEBY, OS_LEGEND_MACOS, 6, U"\U000000A9"},  /* KC_G */
+    {LANG_BEBY, OS_LEGEND_MACOS, 7, U"\U0000221A"},  /* KC_H */
+    {LANG_BEBY, OS_LEGEND_MACOS, 8, U"\U00000455"},  /* KC_I */
+    {LANG_BEBY, OS_LEGEND_MACOS, 9, U"\U000000B0"},  /* KC_J */
+    {LANG_BEBY, OS_LEGEND_MACOS, 10, U"\U00000459"},  /* KC_K */
+    {LANG_BEBY, OS_LEGEND_MACOS, 11, U"\U00002206"},  /* KC_L */
+    {LANG_BEBY, OS_LEGEND_MACOS, 13, U"\U00002122"},  /* KC_N */
+    {LANG_BEBY, OS_LEGEND_MACOS, 15, U"\U00002019"},  /* KC_P */
+    {LANG_BEBY, OS_LEGEND_MACOS, 16, U"\U00000458"},  /* KC_Q */
+    {LANG_BEBY, OS_LEGEND_MACOS, 17, U"\U000000AE"},  /* KC_R */
+    {LANG_BEBY, OS_LEGEND_MACOS, 19, U"\U00002020"},  /* KC_T */
+    {LANG_BEBY, OS_LEGEND_MACOS, 20, U"\U00000453"},  /* KC_U */
+    {LANG_BEBY, OS_LEGEND_LINUX, 20, U"\U00000491"},  /* KC_U */
+    {LANG_BEBY, OS_LEGEND_MACOS, 21, U"\U000000B5"},  /* KC_V */
+    {LANG_BEBY, OS_LEGEND_MACOS, 22, U"\U0000045F"},  /* KC_W */
+    {LANG_BEBY, OS_LEGEND_MACOS, 23, U"\U00002248"},  /* KC_X */
+    {LANG_BEBY, OS_LEGEND_MACOS, 24, U"\U0000045A"},  /* KC_Y */
+    {LANG_BEBY, OS_LEGEND_MACOS, 25, U"\U00000452"},  /* KC_Z */
+    {LANG_BEBY, OS_LEGEND_MACOS, 30, U"%"},  /* KC_5 */
+    {LANG_BEBY, OS_LEGEND_MACOS, 33, U"*"},  /* KC_8 */
+    {LANG_BEBY, OS_LEGEND_LINUX, 33, U"\U000020BD"},  /* KC_8 */
+    {LANG_BEBY, OS_LEGEND_MACOS, 43, U"\U0000201D"},  /* KC_LBRC */
+    {LANG_BEBY, OS_LEGEND_MACOS, 44, U"\U0000044A"},  /* KC_RBRC */
+    {LANG_BEBY, OS_LEGEND_MACOS, 52, U"\U00000451"},  /* KC_SLASH */
+    {LANG_BEBY, OS_LEGEND_LINUX, 53, U"|"},  /* KC_NONUS_BACKSLASH */
+    {LANG_KKKZ, OS_LEGEND_MACOS, 0, U"\U00000192"},  /* KC_A */
+    {LANG_KKKZ, OS_LEGEND_MACOS, 2, U"\U00002260"},  /* KC_C */
+    {LANG_KKKZ, OS_LEGEND_MACOS, 3, U"\U0000045B"},  /* KC_D */
+    {LANG_KKKZ, OS_LEGEND_MACOS, 4, U"\U0000045E"},  /* KC_E */
+    {LANG_KKKZ, OS_LEGEND_MACOS, 5, U"\U000000F7"},  /* KC_F */
+    {LANG_KKKZ, OS_LEGEND_MACOS, 6, U"\U000000A9"},  /* KC_G */
+    {LANG_KKKZ, OS_LEGEND_MACOS, 8, U"\U00000455"},  /* KC_I */
+    {LANG_KKKZ, OS_LEGEND_MACOS, 9, U"\U000000B0"},  /* KC_J */
+    {LANG_KKKZ, OS_LEGEND_MACOS, 10, U"\U00000459"},  /* KC_K */
+    {LANG_KKKZ, OS_LEGEND_MACOS, 11, U"\U00002206"},  /* KC_L */
+    {LANG_KKKZ, OS_LEGEND_MACOS, 13, U"\U00002122"},  /* KC_N */
+    {LANG_KKKZ, OS_LEGEND_MACOS, 15, U"\U00002018"},  /* KC_P */
+    {LANG_KKKZ, OS_LEGEND_MACOS, 16, U"\U00000458"},  /* KC_Q */
+    {LANG_KKKZ, OS_LEGEND_MACOS, 17, U"\U0000045C"},  /* KC_R */
+    {LANG_KKKZ, OS_LEGEND_MACOS, 20, U"\U00000453"},  /* KC_U */
+    {LANG_KKKZ, OS_LEGEND_MACOS, 21, U"\U000000B5"},  /* KC_V */
+    {LANG_KKKZ, OS_LEGEND_MACOS, 22, U"\U0000045F"},  /* KC_W */
+    {LANG_KKKZ, OS_LEGEND_MACOS, 23, U"\U00002248"},  /* KC_X */
+    {LANG_KKKZ, OS_LEGEND_MACOS, 24, U"\U0000045A"},  /* KC_Y */
+    {LANG_KKKZ, OS_LEGEND_MACOS, 25, U"\U00000452"},  /* KC_Z */
+    {LANG_KKKZ, OS_LEGEND_MACOS, 26, U"1"},  /* KC_1 */
+    {LANG_KKKZ, OS_LEGEND_MACOS, 27, U"2"},  /* KC_2 */
+    {LANG_KKKZ, OS_LEGEND_MACOS, 28, U"3"},  /* KC_3 */
+    {LANG_KKKZ, OS_LEGEND_MACOS, 29, U"4"},  /* KC_4 */
+    {LANG_KKKZ, OS_LEGEND_MACOS, 30, U"5"},  /* KC_5 */
+    {LANG_KKKZ, OS_LEGEND_MACOS, 31, U"6"},  /* KC_6 */
+    {LANG_KKKZ, OS_LEGEND_MACOS, 32, U"7"},  /* KC_7 */
+    {LANG_KKKZ, OS_LEGEND_MACOS, 33, U"8"},  /* KC_8 */
+    {LANG_KKKZ, OS_LEGEND_MACOS, 34, U"9"},  /* KC_9 */
+    {LANG_KKKZ, OS_LEGEND_MACOS, 35, U"0"},  /* KC_0 */
+    {LANG_KKKZ, OS_LEGEND_MACOS, 44, U"\U00000491"},  /* KC_RBRC */
+    {LANG_KKKZ, OS_LEGEND_MACOS, 48, U"\U00000454"},  /* KC_QUOTE */
+    {LANG_KKKZ, OS_LEGEND_MACOS, 50, U"\U00002264"},  /* KC_COMMA */
+    {LANG_KKKZ, OS_LEGEND_MACOS, 51, U"\U00002265"},  /* KC_DOT */
+    {LANG_KKKZ, OS_LEGEND_MACOS, 52, U"\U00000457"},  /* KC_SLASH */
+    {LANG_BGBG, OS_LEGEND_MACOS, 0, U"a"},  /* KC_A */
+    {LANG_BGBG, OS_LEGEND_LINUX, 0, U"\U0000044B"},  /* KC_A */
+    {LANG_BGBG, OS_LEGEND_MACOS, 1, U"b"},  /* KC_B */
+    {LANG_BGBG, OS_LEGEND_MACOS, 2, U"c"},  /* KC_C */
+    {LANG_BGBG, OS_LEGEND_LINUX, 2, U"\U0000046B"},  /* KC_C */
+    {LANG_BGBG, OS_LEGEND_MACOS, 3, U"d"},  /* KC_D */
+    {LANG_BGBG, OS_LEGEND_MACOS, 4, U"e"},  /* KC_E */
+    {LANG_BGBG, OS_LEGEND_LINUX, 4, U"\U0000044D"},  /* KC_E */
+    {LANG_BGBG, OS_LEGEND_MACOS, 5, U"f"},  /* KC_F */
+    {LANG_BGBG, OS_LEGEND_MACOS, 6, U"g"},  /* KC_G */
+    {LANG_BGBG, OS_LEGEND_MACOS, 7, U"h"},  /* KC_H */
+    {LANG_BGBG, OS_LEGEND_MACOS, 8, U"i"},  /* KC_I */
+    {LANG_BGBG, OS_LEGEND_LINUX, 8, U"\U000000A9"},  /* KC_I */
+    {LANG_BGBG, OS_LEGEND_MACOS, 9, U"j"},  /* KC_J */
+    {LANG_BGBG, OS_LEGEND_LINUX, 9, U"\U00002122"},  /* KC_J */
+    {LANG_BGBG, OS_LEGEND_MACOS, 10, U"k"},  /* KC_K */
+    {LANG_BGBG, OS_LEGEND_MACOS, 11, U"l"},  /* KC_L */
+    {LANG_BGBG, OS_LEGEND_MACOS, 12, U"m"},  /* KC_M */
+    {LANG_BGBG, OS_LEGEND_MACOS, 13, U"n"},  /* KC_N */
+    {LANG_BGBG, OS_LEGEND_MACOS, 14, U"o"},  /* KC_O */
+    {LANG_BGBG, OS_LEGEND_MACOS, 15, U"p"},  /* KC_P */
+    {LANG_BGBG, OS_LEGEND_MACOS, 16, U"q"},  /* KC_Q */
+    {LANG_BGBG, OS_LEGEND_LINUX, 16, U"\U00002019"},  /* KC_Q */
+    {LANG_BGBG, OS_LEGEND_MACOS, 17, U"r"},  /* KC_R */
+    {LANG_BGBG, OS_LEGEND_LINUX, 17, U"\U0000045D"},  /* KC_R */
+    {LANG_BGBG, OS_LEGEND_MACOS, 18, U"s"},  /* KC_S */
+    {LANG_BGBG, OS_LEGEND_LINUX, 18, U"\U00000463"},  /* KC_S */
+    {LANG_BGBG, OS_LEGEND_MACOS, 19, U"t"},  /* KC_T */
+    {LANG_BGBG, OS_LEGEND_MACOS, 20, U"u"},  /* KC_U */
+    {LANG_BGBG, OS_LEGEND_LINUX, 20, U"\U000000A9"},  /* KC_U */
+    {LANG_BGBG, OS_LEGEND_MACOS, 21, U"v"},  /* KC_V */
+    {LANG_BGBG, OS_LEGEND_MACOS, 22, U"w"},  /* KC_W */
+    {LANG_BGBG, OS_LEGEND_MACOS, 23, U"x"},  /* KC_X */
+    {LANG_BGBG, OS_LEGEND_LINUX, 23, U"\U0000046D"},  /* KC_X */
+    {LANG_BGBG, OS_LEGEND_MACOS, 24, U"y"},  /* KC_Y */
+    {LANG_BGBG, OS_LEGEND_MACOS, 25, U"z"},  /* KC_Z */
+    {LANG_BGBG, OS_LEGEND_MACOS, 26, U"\U000020AC"},  /* KC_1 */
+    {LANG_BGBG, OS_LEGEND_MACOS, 28, U"$"},  /* KC_3 */
+    {LANG_BGBG, OS_LEGEND_LINUX, 28, U"\U00002020"},  /* KC_3 */
+    {LANG_BGBG, OS_LEGEND_MACOS, 29, U"\U0000201E"},  /* KC_4 */
+    {LANG_BGBG, OS_LEGEND_LINUX, 30, U"\U00003008"},  /* KC_5 */
+    {LANG_BGBG, OS_LEGEND_MACOS, 31, U"\U0000221E"},  /* KC_6 */
+    {LANG_BGBG, OS_LEGEND_MACOS, 33, U"\U00000490"},  /* KC_8 */
+    {LANG_BGBG, OS_LEGEND_LINUX, 33, U"\U0000E1A0"},  /* KC_8 */
+    {LANG_BGBG, OS_LEGEND_MACOS, 34, U"\U000000B6"},  /* KC_9 */
+    {LANG_BGBG, OS_LEGEND_MACOS, 42, U"="},  /* KC_EQUAL */
+    {LANG_BGBG, OS_LEGEND_LINUX, 45, U"\U000000AB"},  /* KC_BACKSLASH */
+    {LANG_BGBG, OS_LEGEND_MACOS, 45, U"\U00002018"},  /* KC_BACKSLASH */
+    {LANG_BGBG, OS_LEGEND_MACOS, 46, U"\U00002018"},  /* KC_NONUS_HASH */
+    {LANG_BGBG, OS_LEGEND_MACOS, 47, U";"},  /* KC_SEMICOLON */
+    {LANG_BGBG, OS_LEGEND_MACOS, 48, U"\U0000201C"},  /* KC_QUOTE */
+    {LANG_BGBG, OS_LEGEND_MACOS, 50, U","},  /* KC_COMMA */
+    {LANG_BGBG, OS_LEGEND_LINUX, 50, U"\U000000AE"},  /* KC_COMMA */
+    {LANG_BGBG, OS_LEGEND_MACOS, 51, U"."},  /* KC_DOT */
+    {LANG_BGBG, OS_LEGEND_MACOS, 52, U"/"},  /* KC_SLASH */
+    {LANG_PLPL, OS_LEGEND_MACOS, 1, U"\U0000013C"},  /* KC_B */
+    {LANG_PLPL, OS_LEGEND_LINUX, 3, U"\U000000F0"},  /* KC_D */
+    {LANG_PLPL, OS_LEGEND_MACOS, 3, U"\U00002202"},  /* KC_D */
+    {LANG_PLPL, OS_LEGEND_LINUX, 5, U"\U000000E6"},  /* KC_F */
+    {LANG_PLPL, OS_LEGEND_MACOS, 5, U"\U00000144"},  /* KC_F */
+    {LANG_PLPL, OS_LEGEND_MACOS, 6, U"\U000000A9"},  /* KC_G */
+    {LANG_PLPL, OS_LEGEND_LINUX, 6, U"\U0000014B"},  /* KC_G */
+    {LANG_PLPL, OS_LEGEND_MACOS, 7, U"\U00000137"},  /* KC_H */
+    {LANG_PLPL, OS_LEGEND_LINUX, 7, U"\U00002019"},  /* KC_H */
+    {LANG_PLPL, OS_LEGEND_MACOS, 8, U"^"},  /* KC_I */
+    {LANG_PLPL, OS_LEGEND_LINUX, 8, U"\U00002192"},  /* KC_I */
+    {LANG_PLPL, OS_LEGEND_LINUX, 9, U"\U00000259"},  /* KC_J */
+    {LANG_PLPL, OS_LEGEND_MACOS, 9, U"\U00002206"},  /* KC_J */
+    {LANG_PLPL, OS_LEGEND_MACOS, 10, U"\U0000017B"},  /* KC_K */
+    {LANG_PLPL, OS_LEGEND_LINUX, 10, U"\U00002026"},  /* KC_K */
+    {LANG_PLPL, OS_LEGEND_LINUX, 12, U"\U000000B5"},  /* KC_M */
+    {LANG_PLPL, OS_LEGEND_MACOS, 12, U"\U00000136"},  /* KC_M */
+    {LANG_PLPL, OS_LEGEND_LINUX, 15, U"\U000000FE"},  /* KC_P */
+    {LANG_PLPL, OS_LEGEND_MACOS, 15, U"\U0000013B"},  /* KC_P */
+    {LANG_PLPL, OS_LEGEND_MACOS, 16, U"\U0000014C"},  /* KC_Q */
+    {LANG_PLPL, OS_LEGEND_LINUX, 16, U"\U000003C0"},  /* KC_Q */
+    {LANG_PLPL, OS_LEGEND_LINUX, 17, U"\U000000A9"},  /* KC_R */
+    {LANG_PLPL, OS_LEGEND_MACOS, 17, U"\U000000AE"},  /* KC_R */
+    {LANG_PLPL, OS_LEGEND_LINUX, 19, U"\U000000DF"},  /* KC_T */
+    {LANG_PLPL, OS_LEGEND_MACOS, 19, U"\U00002020"},  /* KC_T */
+    {LANG_PLPL, OS_LEGEND_MACOS, 20, U"\U000000A8"},  /* KC_U */
+    {LANG_PLPL, OS_LEGEND_LINUX, 20, U"\U00002193"},  /* KC_U */
+    {LANG_PLPL, OS_LEGEND_MACOS, 21, U"\U0000221A"},  /* KC_V */
+    {LANG_PLPL, OS_LEGEND_LINUX, 22, U"\U00000153"},  /* KC_W */
+    {LANG_PLPL, OS_LEGEND_MACOS, 22, U"\U00002211"},  /* KC_W */
+    {LANG_PLPL, OS_LEGEND_MACOS, 24, U"\U0000012B"},  /* KC_Y */
+    {LANG_PLPL, OS_LEGEND_LINUX, 24, U"\U00002190"},  /* KC_Y */
+    {LANG_PLPL, OS_LEGEND_MACOS, 26, U"\U00000143"},  /* KC_1 */
+    {LANG_PLPL, OS_LEGEND_LINUX, 26, U"\U00002260"},  /* KC_1 */
+    {LANG_PLPL, OS_LEGEND_LINUX, 27, U"\U000000B2"},  /* KC_2 */
+    {LANG_PLPL, OS_LEGEND_LINUX, 28, U"\U000000B3"},  /* KC_3 */
+    {LANG_PLPL, OS_LEGEND_MACOS, 29, U"\U000000DF"},  /* KC_4 */
+    {LANG_PLPL, OS_LEGEND_MACOS, 30, U"\U0000012F"},  /* KC_5 */
+    {LANG_PLPL, OS_LEGEND_LINUX, 31, U"\U000000BD"},  /* KC_6 */
+    {LANG_PLPL, OS_LEGEND_MACOS, 32, U"\U000000B6"},  /* KC_7 */
+    {LANG_PLPL, OS_LEGEND_LINUX, 33, U"\U000000B7"},  /* KC_8 */
+    {LANG_PLPL, OS_LEGEND_MACOS, 34, U"\U0000013D"},  /* KC_9 */
+    {LANG_PLPL, OS_LEGEND_MACOS, 35, U"\U0000013E"},  /* KC_0 */
+    {LANG_PLPL, OS_LEGEND_LINUX, 42, U"\U000000B8"},  /* KC_EQUAL */
+    {LANG_PLPL, OS_LEGEND_MACOS, 42, U"\U00002260"},  /* KC_EQUAL */
+    {LANG_PLPL, OS_LEGEND_LINUX, 43, U"\U000000A8"},  /* KC_LBRC */
+    {LANG_PLPL, OS_LEGEND_LINUX, 44, U"~"},  /* KC_RBRC */
+    {LANG_PLPL, OS_LEGEND_MACOS, 44, U"\U0000201A"},  /* KC_RBRC */
+    {LANG_PLPL, OS_LEGEND_LINUX, 45, U"`"},  /* KC_BACKSLASH */
+    {LANG_PLPL, OS_LEGEND_LINUX, 47, U"\U000000B4"},  /* KC_SEMICOLON */
+    {LANG_PLPL, OS_LEGEND_LINUX, 48, U"^"},  /* KC_QUOTE */
+    {LANG_PLPL, OS_LEGEND_MACOS, 48, U"\U0000013A"},  /* KC_QUOTE */
+    {LANG_PLPL, OS_LEGEND_LINUX, 49, U"\U000000AC"},  /* KC_GRAVE */
+    {LANG_PLPL, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 50, U"\U00002264"},  /* KC_COMMA */
+    {LANG_PLPL, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 51, U"\U00002265"},  /* KC_DOT */
+    {LANG_PLPL, OS_LEGEND_LINUX, 53, U"|"},  /* KC_NONUS_BACKSLASH */
+    {LANG_PLPL, OS_LEGEND_MACOS, 53, U"\U000000AC"},  /* KC_NONUS_BACKSLASH */
+    {LANG_RORO, OS_LEGEND_MACOS, 0, U"\U000000E5"},  /* KC_A */
+    {LANG_RORO, OS_LEGEND_LINUX, 0, U"\U00000103"},  /* KC_A */
+    {LANG_RORO, OS_LEGEND_MACOS, 1, U"\U0000222B"},  /* KC_B */
+    {LANG_RORO, OS_LEGEND_MACOS, 5, U"\U00000192"},  /* KC_F */
+    {LANG_RORO, OS_LEGEND_MACOS, 6, U"\U000000A9"},  /* KC_G */
+    {LANG_RORO, OS_LEGEND_MACOS, 7, U"\U000002D9"},  /* KC_H */
+    {LANG_RORO, OS_LEGEND_LINUX, 8, U"\U000000EE"},  /* KC_I */
+    {LANG_RORO, OS_LEGEND_MACOS, 9, U"\U00002206"},  /* KC_J */
+    {LANG_RORO, OS_LEGEND_MACOS, 10, U"\U000002DA"},  /* KC_K */
+    {LANG_RORO, OS_LEGEND_MACOS, 12, U"\U000000B5"},  /* KC_M */
+    {LANG_RORO, OS_LEGEND_MACOS, 14, U"\U0000201D"},  /* KC_O */
+    {LANG_RORO, OS_LEGEND_MACOS, 15, U"\U000003C0"},  /* KC_P */
+    {LANG_RORO, OS_LEGEND_LINUX, 16, U"\U000000E2"},  /* KC_Q */
+    {LANG_RORO, OS_LEGEND_MACOS, 16, U"\U00000153"},  /* KC_Q */
+    {LANG_RORO, OS_LEGEND_MACOS, 17, U"\U000000AE"},  /* KC_R */
+    {LANG_RORO, OS_LEGEND_LINUX, 18, U"\U00000219"},  /* KC_S */
+    {LANG_RORO, OS_LEGEND_LINUX, 19, U"\U0000021B"},  /* KC_T */
+    {LANG_RORO, OS_LEGEND_MACOS, 19, U"\U000003B8"},  /* KC_T */
+    {LANG_RORO, OS_LEGEND_MACOS, 20, U"y"},  /* KC_U */
+    {LANG_RORO, OS_LEGEND_MACOS, 21, U"\U0000221A"},  /* KC_V */
+    {LANG_RORO, OS_LEGEND_MACOS, 22, U"\U00002211"},  /* KC_W */
+    {LANG_RORO, OS_LEGEND_MACOS, 23, U"\U00002248"},  /* KC_X */
+    {LANG_RORO, OS_LEGEND_MACOS, 24, U"t"},  /* KC_Y */
+    {LANG_RORO, OS_LEGEND_MACOS, 25, U"\U000001B6"},  /* KC_Z */
+    {LANG_RORO, OS_LEGEND_MACOS, 26, U"\U000002DC"},  /* KC_1 */
+    {LANG_RORO, OS_LEGEND_MACOS, 28, U"\U000002C6"},  /* KC_3 */
+    {LANG_RORO, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 30, U"\U000002DA"},  /* KC_5 */
+    {LANG_RORO, OS_LEGEND_LINUX, 43, U"\U0000201E"},  /* KC_LBRC */
+    {LANG_RORO, OS_LEGEND_LINUX, 44, U"\U0000201D"},  /* KC_RBRC */
+    {LANG_RORO, OS_LEGEND_LINUX, 45, U"\\"},  /* KC_BACKSLASH */
+    {LANG_RORO, OS_LEGEND_LINUX, 47, U";"},  /* KC_SEMICOLON */
+    {LANG_RORO, OS_LEGEND_LINUX, 48, U"'"},  /* KC_QUOTE */
+    {LANG_RORO, OS_LEGEND_WINDOWS | OS_LEGEND_LINUX | OS_LEGEND_MACOS, 49, U"`"},  /* KC_GRAVE */
+    {LANG_RORO, OS_LEGEND_MACOS, 53, U"`"},  /* KC_NONUS_BACKSLASH */
+    {LANG_RORO, OS_LEGEND_LINUX, 53, U"|"},  /* KC_NONUS_BACKSLASH */
+    {LANG_ZHCN, OS_LEGEND_MACOS, 0, U"\U000000E5"},  /* KC_A */
+    {LANG_ZHCN, OS_LEGEND_MACOS, 1, U"\U0000222B"},  /* KC_B */
+    {LANG_ZHCN, OS_LEGEND_MACOS, 2, U"\U000000E7"},  /* KC_C */
+    {LANG_ZHCN, OS_LEGEND_MACOS, 3, U"\U00002202"},  /* KC_D */
+    {LANG_ZHCN, OS_LEGEND_MACOS, 4, U"\U000000B4"},  /* KC_E */
+    {LANG_ZHCN, OS_LEGEND_MACOS, 5, U"\U00000192"},  /* KC_F */
+    {LANG_ZHCN, OS_LEGEND_MACOS, 6, U"\U000000A9"},  /* KC_G */
+    {LANG_ZHCN, OS_LEGEND_MACOS, 7, U"\U000002D9"},  /* KC_H */
+    {LANG_ZHCN, OS_LEGEND_MACOS, 8, U"\U000002C6"},  /* KC_I */
+    {LANG_ZHCN, OS_LEGEND_MACOS, 9, U"\U00002206"},  /* KC_J */
+    {LANG_ZHCN, OS_LEGEND_MACOS, 10, U"\U000002DA"},  /* KC_K */
+    {LANG_ZHCN, OS_LEGEND_MACOS, 11, U"\U000000AC"},  /* KC_L */
+    {LANG_ZHCN, OS_LEGEND_MACOS, 12, U"\U000000B5"},  /* KC_M */
+    {LANG_ZHCN, OS_LEGEND_MACOS, 13, U"\U000002DC"},  /* KC_N */
+    {LANG_ZHCN, OS_LEGEND_MACOS, 14, U"\U000000F8"},  /* KC_O */
+    {LANG_ZHCN, OS_LEGEND_MACOS, 15, U"\U000003C0"},  /* KC_P */
+    {LANG_ZHCN, OS_LEGEND_MACOS, 16, U"\U00000153"},  /* KC_Q */
+    {LANG_ZHCN, OS_LEGEND_MACOS, 17, U"\U000000AE"},  /* KC_R */
+    {LANG_ZHCN, OS_LEGEND_MACOS, 18, U"\U000000DF"},  /* KC_S */
+    {LANG_ZHCN, OS_LEGEND_MACOS, 19, U"\U00002020"},  /* KC_T */
+    {LANG_ZHCN, OS_LEGEND_MACOS, 20, U"\U000000A8"},  /* KC_U */
+    {LANG_ZHCN, OS_LEGEND_MACOS, 21, U"\U0000221A"},  /* KC_V */
+    {LANG_ZHCN, OS_LEGEND_MACOS, 22, U"\U00002211"},  /* KC_W */
+    {LANG_ZHCN, OS_LEGEND_MACOS, 23, U"\U00002248"},  /* KC_X */
+    {LANG_ZHCN, OS_LEGEND_MACOS, 24, U"\U000000A5"},  /* KC_Y */
+    {LANG_ZHCN, OS_LEGEND_MACOS, 25, U"\U000003A9"},  /* KC_Z */
+    {LANG_ZHCN, OS_LEGEND_MACOS, 26, U"\U000000A1"},  /* KC_1 */
+    {LANG_ZHCN, OS_LEGEND_MACOS, 30, U"\U0000221E"},  /* KC_5 */
+    {LANG_ZHCN, OS_LEGEND_MACOS, 32, U"\U000000B6"},  /* KC_7 */
+    {LANG_ZHCN, OS_LEGEND_MACOS, 34, U"\U000000AA"},  /* KC_9 */
+    {LANG_ZHCN, OS_LEGEND_MACOS, 35, U"\U000000BA"},  /* KC_0 */
+    {LANG_ZHCN, OS_LEGEND_MACOS, 42, U"\U00002260"},  /* KC_EQUAL */
+    {LANG_ZHCN, OS_LEGEND_MACOS, 45, U"\U000000AB"},  /* KC_BACKSLASH */
+    {LANG_ZHCN, OS_LEGEND_MACOS, 46, U"\U000000AB"},  /* KC_NONUS_HASH */
+    {LANG_ZHCN, OS_LEGEND_MACOS, 48, U"\U000000E6"},  /* KC_QUOTE */
+    {LANG_ZHCN, OS_LEGEND_MACOS, 50, U"\U00002264"},  /* KC_COMMA */
+    {LANG_ZHCN, OS_LEGEND_MACOS, 51, U"\U00002265"},  /* KC_DOT */
+    {LANG_ZHCN, OS_LEGEND_LINUX, 53, U"|"},  /* KC_NONUS_BACKSLASH */
+    {LANG_NLNL, OS_LEGEND_MACOS, 0, U"\U000000E5"},  /* KC_A */
+    {LANG_NLNL, OS_LEGEND_LINUX, 1, U"\U0000201D"},  /* KC_B */
+    {LANG_NLNL, OS_LEGEND_MACOS, 1, U"\U0000222B"},  /* KC_B */
+    {LANG_NLNL, OS_LEGEND_LINUX, 2, U"\U000000A2"},  /* KC_C */
+    {LANG_NLNL, OS_LEGEND_WINDOWS, 2, U"\U000000A9"},  /* KC_C */
+    {LANG_NLNL, OS_LEGEND_MACOS, 2, U"\U000000E7"},  /* KC_C */
+    {LANG_NLNL, OS_LEGEND_WINDOWS | OS_LEGEND_LINUX, 3, U"\U000000F0"},  /* KC_D */
+    {LANG_NLNL, OS_LEGEND_MACOS, 3, U"\U00002202"},  /* KC_D */
+    {LANG_NLNL, OS_LEGEND_MACOS, 4, U"\U000000B4"},  /* KC_E */
+    {LANG_NLNL, OS_LEGEND_LINUX, 5, U"\U000000AA"},  /* KC_F */
+    {LANG_NLNL, OS_LEGEND_MACOS, 5, U"\U00000192"},  /* KC_F */
+    {LANG_NLNL, OS_LEGEND_MACOS, 6, U"\U000000A9"},  /* KC_G */
+    {LANG_NLNL, OS_LEGEND_LINUX, 6, U"\U0000014B"},  /* KC_G */
+    {LANG_NLNL, OS_LEGEND_LINUX, 7, U"\U00000127"},  /* KC_H */
+    {LANG_NLNL, OS_LEGEND_MACOS, 7, U"\U000002D9"},  /* KC_H */
+    {LANG_NLNL, OS_LEGEND_MACOS, 8, U"^"},  /* KC_I */
+    {LANG_NLNL, OS_LEGEND_MACOS, 9, U"\U00002206"},  /* KC_J */
+    {LANG_NLNL, OS_LEGEND_LINUX, 10, U"\U00000138"},  /* KC_K */
+    {LANG_NLNL, OS_LEGEND_MACOS, 10, U"\U000002DA"},  /* KC_K */
+    {LANG_NLNL, OS_LEGEND_MACOS, 11, U"\U000000AC"},  /* KC_L */
+    {LANG_NLNL, OS_LEGEND_WINDOWS, 11, U"\U000000F8"},  /* KC_L */
+    {LANG_NLNL, OS_LEGEND_LINUX, 11, U"\U00000142"},  /* KC_L */
+    {LANG_NLNL, OS_LEGEND_WINDOWS | OS_LEGEND_MACOS, 12, U"\U000000B5"},  /* KC_M */
+    {LANG_NLNL, OS_LEGEND_LINUX, 12, U"\U000003BC"},  /* KC_M */
+    {LANG_NLNL, OS_LEGEND_MACOS, 13, U"~"},  /* KC_N */
+    {LANG_NLNL, OS_LEGEND_WINDOWS | OS_LEGEND_LINUX, 13, U"\U000000F1"},  /* KC_N */
+    {LANG_NLNL, OS_LEGEND_LINUX, 14, U"\U000000F2"},  /* KC_O */
+    {LANG_NLNL, OS_LEGEND_MACOS, 14, U"\U000000F8"},  /* KC_O */
+    {LANG_NLNL, OS_LEGEND_LINUX, 15, U"\U000000B6"},  /* KC_P */
+    {LANG_NLNL, OS_LEGEND_MACOS, 15, U"\U000003C0"},  /* KC_P */
+    {LANG_NLNL, OS_LEGEND_LINUX, 16, U"@"},  /* KC_Q */
+    {LANG_NLNL, OS_LEGEND_MACOS, 16, U"\U00000153"},  /* KC_Q */
+    {LANG_NLNL, OS_LEGEND_WINDOWS | OS_LEGEND_MACOS, 17, U"\U000000AE"},  /* KC_R */
+    {LANG_NLNL, OS_LEGEND_LINUX, 17, U"\U000000B6"},  /* KC_R */
+    {LANG_NLNL, OS_LEGEND_WINDOWS | OS_LEGEND_LINUX | OS_LEGEND_MACOS, 18, U"\U000000DF"},  /* KC_S */
+    {LANG_NLNL, OS_LEGEND_WINDOWS | OS_LEGEND_LINUX, 19, U"\U000000FE"},  /* KC_T */
+    {LANG_NLNL, OS_LEGEND_MACOS, 19, U"\U00002020"},  /* KC_T */
+    {LANG_NLNL, OS_LEGEND_MACOS, 20, U"\U000000A8"},  /* KC_U */
+    {LANG_NLNL, OS_LEGEND_LINUX, 21, U"\U0000201C"},  /* KC_V */
+    {LANG_NLNL, OS_LEGEND_MACOS, 21, U"\U0000221A"},  /* KC_V */
+    {LANG_NLNL, OS_LEGEND_WINDOWS, 22, U"\U000000E5"},  /* KC_W */
+    {LANG_NLNL, OS_LEGEND_MACOS, 22, U"\U00002211"},  /* KC_W */
+    {LANG_NLNL, OS_LEGEND_LINUX, 23, U"\U000000BB"},  /* KC_X */
+    {LANG_NLNL, OS_LEGEND_MACOS, 23, U"\U00002248"},  /* KC_X */
+    {LANG_NLNL, OS_LEGEND_MACOS, 24, U"\U000000A5"},  /* KC_Y */
+    {LANG_NLNL, OS_LEGEND_LINUX, 24, U"\U000000FF"},  /* KC_Y */
+    {LANG_NLNL, OS_LEGEND_LINUX, 25, U"\U000000AB"},  /* KC_Z */
+    {LANG_NLNL, OS_LEGEND_WINDOWS, 25, U"\U000000E6"},  /* KC_Z */
+    {LANG_NLNL, OS_LEGEND_MACOS, 25, U"\U000003A9"},  /* KC_Z */
+    {LANG_NLNL, OS_LEGEND_WINDOWS | OS_LEGEND_MACOS, 26, U"\U000000A1"},  /* KC_1 */
+    {LANG_NLNL, OS_LEGEND_LINUX, 26, U"\U000000B9"},  /* KC_1 */
+    {LANG_NLNL, OS_LEGEND_WINDOWS | OS_LEGEND_LINUX, 27, U"\U000000B2"},  /* KC_2 */
+    {LANG_NLNL, OS_LEGEND_WINDOWS | OS_LEGEND_LINUX, 28, U"\U000000B3"},  /* KC_3 */
+    {LANG_NLNL, OS_LEGEND_WINDOWS, 29, U"\U000000A4"},  /* KC_4 */
+    {LANG_NLNL, OS_LEGEND_LINUX, 29, U"\U000000BC"},  /* KC_4 */
+    {LANG_NLNL, OS_LEGEND_LINUX, 30, U"\U000000BD"},  /* KC_5 */
+    {LANG_NLNL, OS_LEGEND_MACOS, 30, U"\U0000221E"},  /* KC_5 */
+    {LANG_NLNL, OS_LEGEND_WINDOWS, 31, U"\U000000BC"},  /* KC_6 */
+    {LANG_NLNL, OS_LEGEND_LINUX, 31, U"\U000000BE"},  /* KC_6 */
+    {LANG_NLNL, OS_LEGEND_MACOS, 32, U"\U000000B6"},  /* KC_7 */
+    {LANG_NLNL, OS_LEGEND_WINDOWS, 32, U"\U000000BD"},  /* KC_7 */
+    {LANG_NLNL, OS_LEGEND_WINDOWS, 33, U"\U000000BE"},  /* KC_8 */
+    {LANG_NLNL, OS_LEGEND_MACOS, 34, U"\U000000AA"},  /* KC_9 */
+    {LANG_NLNL, OS_LEGEND_MACOS, 35, U"\U000000BA"},  /* KC_0 */
+    {LANG_NLNL, OS_LEGEND_LINUX, 42, U"\U000000B8"},  /* KC_EQUAL */
+    {LANG_NLNL, OS_LEGEND_MACOS, 42, U"\U00002260"},  /* KC_EQUAL */
+    {LANG_NLNL, OS_LEGEND_LINUX, 43, U"~"},  /* KC_LBRC */
+    {LANG_NLNL, OS_LEGEND_WINDOWS, 43, U"\U000000AB"},  /* KC_LBRC */
+    {LANG_NLNL, OS_LEGEND_MACOS, 43, U"\U0000201C"},  /* KC_LBRC */
+    {LANG_NLNL, OS_LEGEND_LINUX, 44, U"~"},  /* KC_RBRC */
+    {LANG_NLNL, OS_LEGEND_WINDOWS, 44, U"\U000000BB"},  /* KC_RBRC */
+    {LANG_NLNL, OS_LEGEND_LINUX, 45, U"`"},  /* KC_BACKSLASH */
+    {LANG_NLNL, OS_LEGEND_MACOS, 45, U"\U000000AB"},  /* KC_BACKSLASH */
+    {LANG_NLNL, OS_LEGEND_WINDOWS, 45, U"\U000000AC"},  /* KC_BACKSLASH */
+    {LANG_NLNL, OS_LEGEND_MACOS, 46, U"\U000000AB"},  /* KC_NONUS_HASH */
+    {LANG_NLNL, OS_LEGEND_LINUX, 47, U"\U000000B4"},  /* KC_SEMICOLON */
+    {LANG_NLNL, OS_LEGEND_WINDOWS, 47, U"\U000000B6"},  /* KC_SEMICOLON */
+    {LANG_NLNL, OS_LEGEND_LINUX, 48, U"'"},  /* KC_QUOTE */
+    {LANG_NLNL, OS_LEGEND_MACOS, 48, U"\U000000E6"},  /* KC_QUOTE */
+    {LANG_NLNL, OS_LEGEND_LINUX, 49, U"\U000000AC"},  /* KC_GRAVE */
+    {LANG_NLNL, OS_LEGEND_LINUX, 50, U"\U000000B8"},  /* KC_COMMA */
+    {LANG_NLNL, OS_LEGEND_WINDOWS, 50, U"\U000000E7"},  /* KC_COMMA */
+    {LANG_NLNL, OS_LEGEND_MACOS, 50, U"\U00002264"},  /* KC_COMMA */
+    {LANG_NLNL, OS_LEGEND_LINUX, 51, U"\U000000B7"},  /* KC_DOT */
+    {LANG_NLNL, OS_LEGEND_MACOS, 51, U"\U00002265"},  /* KC_DOT */
+    {LANG_NLNL, OS_LEGEND_WINDOWS, 52, U"\U000000BF"},  /* KC_SLASH */
+    {LANG_NLNL, OS_LEGEND_LINUX, 53, U"|"},  /* KC_NONUS_BACKSLASH */
+    {LANG_HEIL, OS_LEGEND_MACOS, 1, U"\U00002018"},  /* KC_B */
+    {LANG_HEIL, OS_LEGEND_MACOS, 2, U"\U0000201C"},  /* KC_C */
+    {LANG_HEIL, OS_LEGEND_MACOS, 12, U"\U000005E9\U000005C1"},  /* KC_M */
+    {LANG_HEIL, OS_LEGEND_MACOS, 13, U"\U00002019"},  /* KC_N */
+    {LANG_HEIL, OS_LEGEND_MACOS, 16, U"\U00002026"},  /* KC_Q */
+    {LANG_HEIL, OS_LEGEND_MACOS, 21, U"\U0000201D"},  /* KC_V */
+    {LANG_HEIL, OS_LEGEND_MACOS, 22, U"\U000005B8"},  /* KC_W */
+    {LANG_HEIL, OS_LEGEND_MACOS, 23, U"\U00002014"},  /* KC_X */
+    {LANG_HEIL, OS_LEGEND_MACOS, 47, U";"},  /* KC_SEMICOLON */
+    {LANG_HEIL, OS_LEGEND_MACOS, 48, U"\U000005B2"},  /* KC_QUOTE */
+    {LANG_HEIL, OS_LEGEND_LINUX, 53, U"|"},  /* KC_NONUS_BACKSLASH */
+    {LANG_SVSE, OS_LEGEND_LINUX, 0, U"\U000000AA"},  /* KC_A */
+    {LANG_SVSE, OS_LEGEND_LINUX, 1, U"\U0000201C"},  /* KC_B */
+    {LANG_SVSE, OS_LEGEND_MACOS, 1, U"\U0000203A"},  /* KC_B */
+    {LANG_SVSE, OS_LEGEND_LINUX, 2, U"\U000000A9"},  /* KC_C */
+    {LANG_SVSE, OS_LEGEND_MACOS, 2, U"\U000000E7"},  /* KC_C */
+    {LANG_SVSE, OS_LEGEND_LINUX, 3, U"\U000000F0"},  /* KC_D */
+    {LANG_SVSE, OS_LEGEND_MACOS, 3, U"\U00002202"},  /* KC_D */
+    {LANG_SVSE, OS_LEGEND_WINDOWS | OS_LEGEND_LINUX, 4, U"\U000020AC"},  /* KC_E */
+    {LANG_SVSE, OS_LEGEND_LINUX, 5, U"\U00000111"},  /* KC_F */
+    {LANG_SVSE, OS_LEGEND_MACOS, 5, U"\U00000192"},  /* KC_F */
+    {LANG_SVSE, OS_LEGEND_MACOS, 6, U"\U000000B8"},  /* KC_G */
+    {LANG_SVSE, OS_LEGEND_LINUX, 6, U"\U0000014B"},  /* KC_G */
+    {LANG_SVSE, OS_LEGEND_LINUX, 7, U"\U00000127"},  /* KC_H */
+    {LANG_SVSE, OS_LEGEND_MACOS, 7, U"\U000002DB"},  /* KC_H */
+    {LANG_SVSE, OS_LEGEND_MACOS, 8, U"\U00000131"},  /* KC_I */
+    {LANG_SVSE, OS_LEGEND_LINUX, 8, U"\U00002192"},  /* KC_I */
+    {LANG_SVSE, OS_LEGEND_MACOS, 9, U"\U0000221A"},  /* KC_J */
+    {LANG_SVSE, OS_LEGEND_MACOS, 10, U"\U000000AA"},  /* KC_K */
+    {LANG_SVSE, OS_LEGEND_LINUX, 10, U"\U00000138"},  /* KC_K */
+    {LANG_SVSE, OS_LEGEND_LINUX, 11, U"\U00000142"},  /* KC_L */
+    {LANG_SVSE, OS_LEGEND_MACOS, 13, U"\U00002018"},  /* KC_N */
+    {LANG_SVSE, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 14, U"\U00000153"},  /* KC_O */
+    {LANG_SVSE, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 15, U"\U000003C0"},  /* KC_P */
+    {LANG_SVSE, OS_LEGEND_LINUX, 16, U"\U000003C9"},  /* KC_Q */
+    {LANG_SVSE, OS_LEGEND_MACOS, 16, U"\U00002022"},  /* KC_Q */
+    {LANG_SVSE, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 17, U"\U000000AE"},  /* KC_R */
+    {LANG_SVSE, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 18, U"\U000000DF"},  /* KC_S */
+    {LANG_SVSE, OS_LEGEND_LINUX, 19, U"\U000000FE"},  /* KC_T */
+    {LANG_SVSE, OS_LEGEND_MACOS, 19, U"\U00002020"},  /* KC_T */
+    {LANG_SVSE, OS_LEGEND_MACOS, 20, U"\U000000FC"},  /* KC_U */
+    {LANG_SVSE, OS_LEGEND_LINUX, 20, U"\U00002193"},  /* KC_U */
+    {LANG_SVSE, OS_LEGEND_LINUX, 21, U"\U0000201E"},  /* KC_V */
+    {LANG_SVSE, OS_LEGEND_MACOS, 21, U"\U00002039"},  /* KC_V */
+    {LANG_SVSE, OS_LEGEND_MACOS, 22, U"\U000003A9"},  /* KC_W */
+    {LANG_SVSE, OS_LEGEND_LINUX, 22, U"\U000003C3"},  /* KC_W */
+    {LANG_SVSE, OS_LEGEND_LINUX, 23, U"\U000000BB"},  /* KC_X */
+    {LANG_SVSE, OS_LEGEND_MACOS, 23, U"\U00002248"},  /* KC_X */
+    {LANG_SVSE, OS_LEGEND_LINUX, 24, U"\U00002190"},  /* KC_Y */
+    {LANG_SVSE, OS_LEGEND_LINUX, 25, U"\U000000AB"},  /* KC_Z */
+    {LANG_SVSE, OS_LEGEND_MACOS, 25, U"\U000000F7"},  /* KC_Z */
+    {LANG_SVSE, OS_LEGEND_LINUX, 26, U"\U000000A1"},  /* KC_1 */
+    {LANG_SVSE, OS_LEGEND_MACOS, 26, U"\U000000A9"},  /* KC_1 */
+    {LANG_SVSE, OS_LEGEND_MACOS, 30, U"\U0000221E"},  /* KC_5 */
+    {LANG_SVSE, OS_LEGEND_MACOS, 35, U"\U00002248"},  /* KC_0 */
+    {LANG_SVSE, OS_LEGEND_LINUX, 43, U"\U000000A8"},  /* KC_LBRC */
+    {LANG_SVSE, OS_LEGEND_MACOS, 43, U"\U000002D9"},  /* KC_LBRC */
+    {LANG_SVSE, OS_LEGEND_LINUX, 45, U"\U000000B4"},  /* KC_BACKSLASH */
+    {LANG_SVSE, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 47, U"\U000000F8"},  /* KC_SEMICOLON */
+    {LANG_SVSE, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 48, U"\U000000E6"},  /* KC_QUOTE */
+    {LANG_SVSE, OS_LEGEND_LINUX, 49, U"\U000000B6"},  /* KC_GRAVE */
+    {LANG_SVSE, OS_LEGEND_MACOS, 49, U"\U00002264"},  /* KC_GRAVE */
+    {LANG_SVSE, OS_LEGEND_LINUX, 50, U"\U000000B8"},  /* KC_COMMA */
+    {LANG_SVSE, OS_LEGEND_MACOS, 50, U"\U0000201A"},  /* KC_COMMA */
+    {LANG_SVSE, OS_LEGEND_LINUX, 51, U"\U000000B7"},  /* KC_DOT */
+    {LANG_SVSE, OS_LEGEND_MACOS, 53, U"\U000000B6"},  /* KC_NONUS_BACKSLASH */
+    {LANG_FIFI, OS_LEGEND_LINUX, 0, U"\U00000259"},  /* KC_A */
+    {LANG_FIFI, OS_LEGEND_MACOS, 1, U"\U0000203A"},  /* KC_B */
+    {LANG_FIFI, OS_LEGEND_MACOS, 2, U"\U000000E7"},  /* KC_C */
+    {LANG_FIFI, OS_LEGEND_LINUX, 3, U"\U000000F0"},  /* KC_D */
+    {LANG_FIFI, OS_LEGEND_MACOS, 3, U"\U00002202"},  /* KC_D */
+    {LANG_FIFI, OS_LEGEND_MACOS, 4, U"\U000000E9"},  /* KC_E */
+    {LANG_FIFI, OS_LEGEND_WINDOWS, 4, U"\U000020AC"},  /* KC_E */
+    {LANG_FIFI, OS_LEGEND_MACOS, 5, U"\U00000192"},  /* KC_F */
+    {LANG_FIFI, OS_LEGEND_MACOS, 6, U"\U000000B8"},  /* KC_G */
+    {LANG_FIFI, OS_LEGEND_MACOS, 7, U"\U000002DB"},  /* KC_H */
+    {LANG_FIFI, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 8, U"\U00000131"},  /* KC_I */
+    {LANG_FIFI, OS_LEGEND_MACOS, 9, U"\U0000221A"},  /* KC_J */
+    {LANG_FIFI, OS_LEGEND_MACOS, 10, U"\U000000AA"},  /* KC_K */
+    {LANG_FIFI, OS_LEGEND_LINUX, 10, U"\U00000138"},  /* KC_K */
+    {LANG_FIFI, OS_LEGEND_LINUX, 13, U"\U0000014B"},  /* KC_N */
+    {LANG_FIFI, OS_LEGEND_MACOS, 13, U"\U00002018"},  /* KC_N */
+    {LANG_FIFI, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 14, U"\U00000153"},  /* KC_O */
+    {LANG_FIFI, OS_LEGEND_MACOS, 15, U"\U000003C0"},  /* KC_P */
+    {LANG_FIFI, OS_LEGEND_MACOS, 16, U"\U00002022"},  /* KC_Q */
+    {LANG_FIFI, OS_LEGEND_MACOS, 17, U"\U000000AE"},  /* KC_R */
+    {LANG_FIFI, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 18, U"\U000000DF"},  /* KC_S */
+    {LANG_FIFI, OS_LEGEND_LINUX, 19, U"\U000000FE"},  /* KC_T */
+    {LANG_FIFI, OS_LEGEND_MACOS, 19, U"\U00002020"},  /* KC_T */
+    {LANG_FIFI, OS_LEGEND_MACOS, 20, U"\U000000FC"},  /* KC_U */
+    {LANG_FIFI, OS_LEGEND_MACOS, 21, U"\U00002039"},  /* KC_V */
+    {LANG_FIFI, OS_LEGEND_MACOS, 22, U"\U000003A9"},  /* KC_W */
+    {LANG_FIFI, OS_LEGEND_LINUX, 23, U"\U000000D7"},  /* KC_X */
+    {LANG_FIFI, OS_LEGEND_MACOS, 23, U"\U00002248"},  /* KC_X */
+    {LANG_FIFI, OS_LEGEND_MACOS, 25, U"\U000000F7"},  /* KC_Z */
+    {LANG_FIFI, OS_LEGEND_LINUX, 25, U"\U00000292"},  /* KC_Z */
+    {LANG_FIFI, OS_LEGEND_MACOS, 26, U"\U000000A9"},  /* KC_1 */
+    {LANG_FIFI, OS_LEGEND_LINUX, 30, U"\U00002030"},  /* KC_5 */
+    {LANG_FIFI, OS_LEGEND_MACOS, 30, U"\U0000221E"},  /* KC_5 */
+    {LANG_FIFI, OS_LEGEND_LINUX, 31, U"\U0000201A"},  /* KC_6 */
+    {LANG_FIFI, OS_LEGEND_MACOS, 35, U"\U00002248"},  /* KC_0 */
+    {LANG_FIFI, OS_LEGEND_LINUX, 42, U"\U000000B8"},  /* KC_EQUAL */
+    {LANG_FIFI, OS_LEGEND_MACOS, 43, U"\U000002D9"},  /* KC_LBRC */
+    {LANG_FIFI, OS_LEGEND_LINUX, 43, U"\U000002DD"},  /* KC_LBRC */
+    {LANG_FIFI, OS_LEGEND_LINUX, 45, U"\U000002C7"},  /* KC_BACKSLASH */
+    {LANG_FIFI, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 47, U"\U000000F8"},  /* KC_SEMICOLON */
+    {LANG_FIFI, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 48, U"\U000000E6"},  /* KC_QUOTE */
+    {LANG_FIFI, OS_LEGEND_MACOS, 49, U"\U00002264"},  /* KC_GRAVE */
+    {LANG_FIFI, OS_LEGEND_MACOS, 50, U"\U0000201A"},  /* KC_COMMA */
+    {LANG_FIFI, OS_LEGEND_MACOS, 53, U"\U000000B6"},  /* KC_NONUS_BACKSLASH */
+    {LANG_NNNO, OS_LEGEND_LINUX, 0, U"\U000000AA"},  /* KC_A */
+    {LANG_NNNO, OS_LEGEND_LINUX, 1, U"\U0000201C"},  /* KC_B */
+    {LANG_NNNO, OS_LEGEND_MACOS, 1, U"\U0000203A"},  /* KC_B */
+    {LANG_NNNO, OS_LEGEND_LINUX, 2, U"\U000000A9"},  /* KC_C */
+    {LANG_NNNO, OS_LEGEND_MACOS, 2, U"\U000000E7"},  /* KC_C */
+    {LANG_NNNO, OS_LEGEND_LINUX, 3, U"\U000000F0"},  /* KC_D */
+    {LANG_NNNO, OS_LEGEND_MACOS, 3, U"\U00002202"},  /* KC_D */
+    {LANG_NNNO, OS_LEGEND_WINDOWS, 4, U"\U000020AC"},  /* KC_E */
+    {LANG_NNNO, OS_LEGEND_LINUX, 5, U"\U00000111"},  /* KC_F */
+    {LANG_NNNO, OS_LEGEND_MACOS, 5, U"\U00000192"},  /* KC_F */
+    {LANG_NNNO, OS_LEGEND_MACOS, 6, U"\U000000B8"},  /* KC_G */
+    {LANG_NNNO, OS_LEGEND_LINUX, 6, U"\U0000014B"},  /* KC_G */
+    {LANG_NNNO, OS_LEGEND_LINUX, 7, U"\U00000127"},  /* KC_H */
+    {LANG_NNNO, OS_LEGEND_MACOS, 7, U"\U000002DB"},  /* KC_H */
+    {LANG_NNNO, OS_LEGEND_MACOS, 8, U"\U00000131"},  /* KC_I */
+    {LANG_NNNO, OS_LEGEND_LINUX, 8, U"\U00002192"},  /* KC_I */
+    {LANG_NNNO, OS_LEGEND_MACOS, 9, U"\U0000221A"},  /* KC_J */
+    {LANG_NNNO, OS_LEGEND_MACOS, 10, U"\U000000AA"},  /* KC_K */
+    {LANG_NNNO, OS_LEGEND_LINUX, 10, U"\U00000138"},  /* KC_K */
+    {LANG_NNNO, OS_LEGEND_LINUX, 11, U"\U00000142"},  /* KC_L */
+    {LANG_NNNO, OS_LEGEND_LINUX, 13, U"\U0000201D"},  /* KC_N */
+    {LANG_NNNO, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 14, U"\U00000153"},  /* KC_O */
+    {LANG_NNNO, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 15, U"\U000003C0"},  /* KC_P */
+    {LANG_NNNO, OS_LEGEND_LINUX, 16, U"@"},  /* KC_Q */
+    {LANG_NNNO, OS_LEGEND_MACOS, 16, U"\U00002022"},  /* KC_Q */
+    {LANG_NNNO, OS_LEGEND_LINUX, 17, U"\U000000AE"},  /* KC_R */
+    {LANG_NNNO, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 18, U"\U000000DF"},  /* KC_S */
+    {LANG_NNNO, OS_LEGEND_LINUX, 19, U"\U000000FE"},  /* KC_T */
+    {LANG_NNNO, OS_LEGEND_MACOS, 19, U"\U00002020"},  /* KC_T */
+    {LANG_NNNO, OS_LEGEND_MACOS, 20, U"\U000000FC"},  /* KC_U */
+    {LANG_NNNO, OS_LEGEND_LINUX, 20, U"\U00002193"},  /* KC_U */
+    {LANG_NNNO, OS_LEGEND_LINUX, 21, U"\U0000201E"},  /* KC_V */
+    {LANG_NNNO, OS_LEGEND_MACOS, 21, U"\U00002039"},  /* KC_V */
+    {LANG_NNNO, OS_LEGEND_MACOS, 22, U"\U000003A9"},  /* KC_W */
+    {LANG_NNNO, OS_LEGEND_MACOS, 23, U"\U00002248"},  /* KC_X */
+    {LANG_NNNO, OS_LEGEND_LINUX, 24, U"\U00002190"},  /* KC_Y */
+    {LANG_NNNO, OS_LEGEND_MACOS, 25, U"\U000000F7"},  /* KC_Z */
+    {LANG_NNNO, OS_LEGEND_LINUX, 26, U"\U000000A1"},  /* KC_1 */
+    {LANG_NNNO, OS_LEGEND_MACOS, 26, U"\U000000A9"},  /* KC_1 */
+    {LANG_NNNO, OS_LEGEND_LINUX, 30, U"\U000000BD"},  /* KC_5 */
+    {LANG_NNNO, OS_LEGEND_MACOS, 30, U"\U0000221E"},  /* KC_5 */
+    {LANG_NNNO, OS_LEGEND_MACOS, 32, U"|"},  /* KC_7 */
+    {LANG_NNNO, OS_LEGEND_MACOS, 35, U"\U00002248"},  /* KC_0 */
+    {LANG_NNNO, OS_LEGEND_LINUX, 43, U"\U000000A8"},  /* KC_LBRC */
+    {LANG_NNNO, OS_LEGEND_MACOS, 43, U"\U000002D9"},  /* KC_LBRC */
+    {LANG_NNNO, OS_LEGEND_LINUX, 45, U"\U000002DD"},  /* KC_BACKSLASH */
+    {LANG_NNNO, OS_LEGEND_LINUX, 47, U"\U000000B4"},  /* KC_SEMICOLON */
+    {LANG_NNNO, OS_LEGEND_MACOS, 47, U"\U000000F6"},  /* KC_SEMICOLON */
+    {LANG_NNNO, OS_LEGEND_LINUX, 48, U"^"},  /* KC_QUOTE */
+    {LANG_NNNO, OS_LEGEND_MACOS, 48, U"\U000000E4"},  /* KC_QUOTE */
+    {LANG_NNNO, OS_LEGEND_LINUX, 49, U"\U000000A6"},  /* KC_GRAVE */
+    {LANG_NNNO, OS_LEGEND_MACOS, 49, U"\U00002264"},  /* KC_GRAVE */
+    {LANG_NNNO, OS_LEGEND_LINUX, 50, U"\U000000B8"},  /* KC_COMMA */
+    {LANG_NNNO, OS_LEGEND_MACOS, 50, U"\U0000201A"},  /* KC_COMMA */
+    {LANG_NNNO, OS_LEGEND_LINUX, 53, U"\U000000BD"},  /* KC_NONUS_BACKSLASH */
+    {LANG_NNNO, OS_LEGEND_MACOS, 53, U"\U000020AC"},  /* KC_NONUS_BACKSLASH */
+    {LANG_DADK, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 0, U"\U000000AA"},  /* KC_A */
+    {LANG_DADK, OS_LEGEND_MACOS, 1, U"\U0000222B"},  /* KC_B */
+    {LANG_DADK, OS_LEGEND_LINUX, 2, U"\U000000A9"},  /* KC_C */
+    {LANG_DADK, OS_LEGEND_MACOS, 2, U"\U000000E7"},  /* KC_C */
+    {LANG_DADK, OS_LEGEND_LINUX, 3, U"\U000000F0"},  /* KC_D */
+    {LANG_DADK, OS_LEGEND_MACOS, 3, U"\U00002202"},  /* KC_D */
+    {LANG_DADK, OS_LEGEND_MACOS, 4, U"\U000000E9"},  /* KC_E */
+    {LANG_DADK, OS_LEGEND_WINDOWS, 4, U"\U000020AC"},  /* KC_E */
+    {LANG_DADK, OS_LEGEND_LINUX, 5, U"\U00000111"},  /* KC_F */
+    {LANG_DADK, OS_LEGEND_MACOS, 5, U"\U00000192"},  /* KC_F */
+    {LANG_DADK, OS_LEGEND_MACOS, 6, U"\U000000A9"},  /* KC_G */
+    {LANG_DADK, OS_LEGEND_LINUX, 6, U"\U0000014B"},  /* KC_G */
+    {LANG_DADK, OS_LEGEND_MACOS, 7, U"\U000000AB"},  /* KC_H */
+    {LANG_DADK, OS_LEGEND_LINUX, 7, U"\U00000127"},  /* KC_H */
+    {LANG_DADK, OS_LEGEND_LINUX, 8, U"\U00002192"},  /* KC_I */
+    {LANG_DADK, OS_LEGEND_MACOS, 9, U"\U00002039"},  /* KC_J */
+    {LANG_DADK, OS_LEGEND_LINUX, 10, U"\U00000138"},  /* KC_K */
+    {LANG_DADK, OS_LEGEND_MACOS, 10, U"\U00002206"},  /* KC_K */
+    {LANG_DADK, OS_LEGEND_MACOS, 11, U"\U000000AC"},  /* KC_L */
+    {LANG_DADK, OS_LEGEND_LINUX, 11, U"\U00000142"},  /* KC_L */
+    {LANG_DADK, OS_LEGEND_MACOS, 13, U"\U000000F1"},  /* KC_N */
+    {LANG_DADK, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 14, U"\U00000153"},  /* KC_O */
+    {LANG_DADK, OS_LEGEND_LINUX, 15, U"\U000000FE"},  /* KC_P */
+    {LANG_DADK, OS_LEGEND_MACOS, 15, U"\U000003C0"},  /* KC_P */
+    {LANG_DADK, OS_LEGEND_LINUX, 16, U"@"},  /* KC_Q */
+    {LANG_DADK, OS_LEGEND_MACOS, 16, U"\U000000B0"},  /* KC_Q */
+    {LANG_DADK, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 17, U"\U000000AE"},  /* KC_R */
+    {LANG_DADK, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 18, U"\U000000DF"},  /* KC_S */
+    {LANG_DADK, OS_LEGEND_LINUX, 19, U"\U000000FE"},  /* KC_T */
+    {LANG_DADK, OS_LEGEND_MACOS, 19, U"\U00002020"},  /* KC_T */
+    {LANG_DADK, OS_LEGEND_MACOS, 20, U"\U000000FC"},  /* KC_U */
+    {LANG_DADK, OS_LEGEND_LINUX, 20, U"\U00002193"},  /* KC_U */
+    {LANG_DADK, OS_LEGEND_LINUX, 21, U"\U0000201E"},  /* KC_V */
+    {LANG_DADK, OS_LEGEND_MACOS, 21, U"\U0000221A"},  /* KC_V */
+    {LANG_DADK, OS_LEGEND_MACOS, 22, U"\U00002211"},  /* KC_W */
+    {LANG_DADK, OS_LEGEND_LINUX, 23, U"\U000000BB"},  /* KC_X */
+    {LANG_DADK, OS_LEGEND_MACOS, 23, U"\U00002026"},  /* KC_X */
+    {LANG_DADK, OS_LEGEND_MACOS, 24, U"\U000000A5"},  /* KC_Y */
+    {LANG_DADK, OS_LEGEND_LINUX, 24, U"\U00002190"},  /* KC_Y */
+    {LANG_DADK, OS_LEGEND_LINUX, 25, U"\U000000AB"},  /* KC_Z */
+    {LANG_DADK, OS_LEGEND_MACOS, 25, U"\U000003A9"},  /* KC_Z */
+    {LANG_DADK, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 26, U"\U000000A1"},  /* KC_1 */
+    {LANG_DADK, OS_LEGEND_LINUX, 30, U"\U000000BD"},  /* KC_5 */
+    {LANG_DADK, OS_LEGEND_MACOS, 30, U"\U0000221E"},  /* KC_5 */
+    {LANG_DADK, OS_LEGEND_MACOS, 32, U"\U000000B6"},  /* KC_7 */
+    {LANG_DADK, OS_LEGEND_MACOS, 35, U"\U00002260"},  /* KC_0 */
+    {LANG_DADK, OS_LEGEND_MACOS, 42, U"'"},  /* KC_EQUAL */
+    {LANG_DADK, OS_LEGEND_LINUX, 43, U"\U000000A8"},  /* KC_LBRC */
+    {LANG_DADK, OS_LEGEND_LINUX, 45, U"\U000002DD"},  /* KC_BACKSLASH */
+    {LANG_DADK, OS_LEGEND_LINUX, 47, U"\U000000B4"},  /* KC_SEMICOLON */
+    {LANG_DADK, OS_LEGEND_MACOS, 47, U"\U000000E4"},  /* KC_SEMICOLON */
+    {LANG_DADK, OS_LEGEND_LINUX, 48, U"^"},  /* KC_QUOTE */
+    {LANG_DADK, OS_LEGEND_MACOS, 48, U"\U000000F6"},  /* KC_QUOTE */
+    {LANG_DADK, OS_LEGEND_LINUX, 49, U"\U000000BE"},  /* KC_GRAVE */
+    {LANG_DADK, OS_LEGEND_MACOS, 49, U"\U00002264"},  /* KC_GRAVE */
+    {LANG_DADK, OS_LEGEND_LINUX, 50, U"\U000000B8"},  /* KC_COMMA */
+    {LANG_DADK, OS_LEGEND_MACOS, 50, U"\U0000201A"},  /* KC_COMMA */
+    {LANG_DADK, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 51, U"\U000000B7"},  /* KC_DOT */
+    {LANG_HUHU, OS_LEGEND_MACOS, 0, U"\U00000105"},  /* KC_A */
+    {LANG_HUHU, OS_LEGEND_MACOS, 2, U"\U00000107"},  /* KC_C */
+    {LANG_HUHU, OS_LEGEND_MACOS, 3, U"\U00002202"},  /* KC_D */
+    {LANG_HUHU, OS_LEGEND_MACOS, 5, U"\U00000144"},  /* KC_F */
+    {LANG_HUHU, OS_LEGEND_MACOS, 6, U"\U000000A9"},  /* KC_G */
+    {LANG_HUHU, OS_LEGEND_LINUX, 7, U"\U00000127"},  /* KC_H */
+    {LANG_HUHU, OS_LEGEND_MACOS, 7, U"\U00000137"},  /* KC_H */
+    {LANG_HUHU, OS_LEGEND_MACOS, 8, U"^"},  /* KC_I */
+    {LANG_HUHU, OS_LEGEND_MACOS, 9, U"\U00002206"},  /* KC_J */
+    {LANG_HUHU, OS_LEGEND_MACOS, 10, U"\U0000017B"},  /* KC_K */
+    {LANG_HUHU, OS_LEGEND_MACOS, 11, U"\U00002022"},  /* KC_L */
+    {LANG_HUHU, OS_LEGEND_WINDOWS | OS_LEGEND_LINUX, 12, U"<"},  /* KC_M */
+    {LANG_HUHU, OS_LEGEND_MACOS, 12, U"\U00000136"},  /* KC_M */
+    {LANG_HUHU, OS_LEGEND_MACOS, 13, U"~"},  /* KC_N */
+    {LANG_HUHU, OS_LEGEND_MACOS, 14, U"\U00000145"},  /* KC_O */
+    {LANG_HUHU, OS_LEGEND_MACOS, 15, U"\U0000013B"},  /* KC_P */
+    {LANG_HUHU, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 17, U"\U000000B6"},  /* KC_R */
+    {LANG_HUHU, OS_LEGEND_LINUX, 19, U"\U00000167"},  /* KC_T */
+    {LANG_HUHU, OS_LEGEND_MACOS, 19, U"\U00002020"},  /* KC_T */
+    {LANG_HUHU, OS_LEGEND_MACOS, 20, U"\U000000A8"},  /* KC_U */
+    {LANG_HUHU, OS_LEGEND_MACOS, 22, U"\U00000119"},  /* KC_W */
+    {LANG_HUHU, OS_LEGEND_MACOS, 24, U"\U0000017A"},  /* KC_Y */
+    {LANG_HUHU, OS_LEGEND_LINUX, 24, U"\U00002013"},  /* KC_Y */
+    {LANG_HUHU, OS_LEGEND_WINDOWS | OS_LEGEND_LINUX, 25, U">"},  /* KC_Z */
+    {LANG_HUHU, OS_LEGEND_LINUX, 30, U"\U000002DA"},  /* KC_5 */
+    {LANG_HUHU, OS_LEGEND_MACOS, 30, U"\U00002039"},  /* KC_5 */
+    {LANG_HUHU, OS_LEGEND_MACOS, 31, U"\U0000203A"},  /* KC_6 */
+    {LANG_HUHU, OS_LEGEND_MACOS, 42, U"\U00002260"},  /* KC_EQUAL */
+    {LANG_HUHU, OS_LEGEND_LINUX, 49, U"\U000000AC"},  /* KC_GRAVE */
+    {LANG_HUHU, OS_LEGEND_MACOS, 52, U"\U00002013"},  /* KC_SLASH */
+    {LANG_HUHU, OS_LEGEND_MACOS, 53, U"\U000000AC"},  /* KC_NONUS_BACKSLASH */
+    {LANG_CSCZ, OS_LEGEND_MACOS, 0, U"\U00000105"},  /* KC_A */
+    {LANG_CSCZ, OS_LEGEND_MACOS, 3, U"\U00002202"},  /* KC_D */
+    {LANG_CSCZ, OS_LEGEND_MACOS, 4, U"\U00000119"},  /* KC_E */
+    {LANG_CSCZ, OS_LEGEND_LINUX, 7, U"`"},  /* KC_H */
+    {LANG_CSCZ, OS_LEGEND_LINUX, 8, U"\U00002192"},  /* KC_I */
+    {LANG_CSCZ, OS_LEGEND_LINUX, 9, U"'"},  /* KC_J */
+    {LANG_CSCZ, OS_LEGEND_MACOS, 9, U"\U00002019"},  /* KC_J */
+    {LANG_CSCZ, OS_LEGEND_LINUX, 12, U"^"},  /* KC_M */
+    {LANG_CSCZ, OS_LEGEND_LINUX, 14, U"\U000000F8"},  /* KC_O */
+    {LANG_CSCZ, OS_LEGEND_LINUX, 15, U"\U000000FE"},  /* KC_P */
+    {LANG_CSCZ, OS_LEGEND_LINUX, 17, U"\U000000B6"},  /* KC_R */
+    {LANG_CSCZ, OS_LEGEND_LINUX, 19, U"\U00000167"},  /* KC_T */
+    {LANG_CSCZ, OS_LEGEND_LINUX, 20, U"\U00002193"},  /* KC_U */
+    {LANG_CSCZ, OS_LEGEND_MACOS, 22, U"\U00000117"},  /* KC_W */
+    {LANG_CSCZ, OS_LEGEND_MACOS, 24, U"\U0000017C"},  /* KC_Y */
+    {LANG_CSCZ, OS_LEGEND_LINUX, 24, U"\U00002190"},  /* KC_Y */
+    {LANG_CSCZ, OS_LEGEND_LINUX, 26, U"!"},  /* KC_1 */
+    {LANG_CSCZ, OS_LEGEND_LINUX, 27, U"@"},  /* KC_2 */
+    {LANG_CSCZ, OS_LEGEND_LINUX, 28, U"#"},  /* KC_3 */
+    {LANG_CSCZ, OS_LEGEND_LINUX, 29, U"$"},  /* KC_4 */
+    {LANG_CSCZ, OS_LEGEND_LINUX, 30, U"%"},  /* KC_5 */
+    {LANG_CSCZ, OS_LEGEND_LINUX, 32, U"&"},  /* KC_7 */
+    {LANG_CSCZ, OS_LEGEND_LINUX, 33, U"*"},  /* KC_8 */
+    {LANG_CSCZ, OS_LEGEND_LINUX, 34, U"{"},  /* KC_9 */
+    {LANG_CSCZ, OS_LEGEND_LINUX, 35, U"}"},  /* KC_0 */
+    {LANG_CSCZ, OS_LEGEND_LINUX, 41, U"\\"},  /* KC_MINUS */
+    {LANG_CSCZ, OS_LEGEND_MACOS, 42, U"^"},  /* KC_EQUAL */
+    {LANG_CSCZ, OS_LEGEND_LINUX, 42, U"\U000000AF"},  /* KC_EQUAL */
+    {LANG_CSCZ, OS_LEGEND_LINUX, 43, U"["},  /* KC_LBRC */
+    {LANG_CSCZ, OS_LEGEND_LINUX, 44, U"]"},  /* KC_RBRC */
+    {LANG_CSCZ, OS_LEGEND_LINUX, 45, U"\\"},  /* KC_BACKSLASH */
+    {LANG_CSCZ, OS_LEGEND_MACOS, 47, U";"},  /* KC_SEMICOLON */
+    {LANG_CSCZ, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 48, U"'"},  /* KC_QUOTE */
+    {LANG_CSCZ, OS_LEGEND_LINUX, 53, U"/"},  /* KC_NONUS_BACKSLASH */
+    {LANG_CSCZ, OS_LEGEND_MACOS, 53, U"\U00002264"},  /* KC_NONUS_BACKSLASH */
+    {LANG_HRHR, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 0, U"\U000000E6"},  /* KC_A */
+    {LANG_HRHR, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 2, U"\U000000A2"},  /* KC_C */
+    {LANG_HRHR, OS_LEGEND_LINUX, 3, U"\U0000201D"},  /* KC_D */
+    {LANG_HRHR, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 7, U"\U00000127"},  /* KC_H */
+    {LANG_HRHR, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 8, U"\U00002192"},  /* KC_I */
+    {LANG_HRHR, OS_LEGEND_MACOS, 9, U"\U0000014B"},  /* KC_J */
+    {LANG_HRHR, OS_LEGEND_LINUX, 10, U"\U00000142"},  /* KC_K */
+    {LANG_HRHR, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 11, U"\U00000142"},  /* KC_L */
+    {LANG_HRHR, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 12, U"\U000000A7"},  /* KC_M */
+    {LANG_HRHR, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 14, U"\U000000F8"},  /* KC_O */
+    {LANG_HRHR, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 15, U"\U000000FE"},  /* KC_P */
+    {LANG_HRHR, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 17, U"\U000000B6"},  /* KC_R */
+    {LANG_HRHR, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 19, U"\U00000167"},  /* KC_T */
+    {LANG_HRHR, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 20, U"\U00002193"},  /* KC_U */
+    {LANG_HRHR, OS_LEGEND_LINUX, 22, U"|"},  /* KC_W */
+    {LANG_HRHR, OS_LEGEND_LINUX, 23, U"\U00002019"},  /* KC_X */
+    {LANG_HRHR, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 24, U"\U00002190"},  /* KC_Y */
+    {LANG_HRHR, OS_LEGEND_LINUX, 26, U"~"},  /* KC_1 */
+    {LANG_HRHR, OS_LEGEND_LINUX, 27, U"\U000002C7"},  /* KC_2 */
+    {LANG_HRHR, OS_LEGEND_LINUX, 29, U"\U000002D8"},  /* KC_4 */
+    {LANG_HRHR, OS_LEGEND_LINUX, 31, U"\U000002DB"},  /* KC_6 */
+    {LANG_HRHR, OS_LEGEND_LINUX, 32, U"`"},  /* KC_7 */
+    {LANG_HRHR, OS_LEGEND_LINUX, 33, U"\U000002D9"},  /* KC_8 */
+    {LANG_HRHR, OS_LEGEND_LINUX, 34, U"\U000000B4"},  /* KC_9 */
+    {LANG_HRHR, OS_LEGEND_LINUX, 35, U"\U000002DD"},  /* KC_0 */
+    {LANG_HRHR, OS_LEGEND_LINUX, 41, U"\U000000A8"},  /* KC_MINUS */
+    {LANG_HRHR, OS_LEGEND_LINUX, 42, U"\U000000B8"},  /* KC_EQUAL */
+    {LANG_HRHR, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 45, U"\U000000A4"},  /* KC_BACKSLASH */
+    {LANG_HRHR, OS_LEGEND_MACOS, 46, U"\U000000A4"},  /* KC_NONUS_HASH */
+    {LANG_HRHR, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 47, U"\U000000B4"},  /* KC_SEMICOLON */
+    {LANG_HRHR, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 48, U"\U000000DF"},  /* KC_QUOTE */
+    {LANG_HRHR, OS_LEGEND_LINUX, 49, U"\U000000AC"},  /* KC_GRAVE */
+    {LANG_HRHR, OS_LEGEND_MACOS, 49, U"\U00002039"},  /* KC_GRAVE */
+    {LANG_HRHR, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 50, U"<"},  /* KC_COMMA */
+    {LANG_HRHR, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 51, U">"},  /* KC_DOT */
+    {LANG_HRHR, OS_LEGEND_MACOS, 52, U"."},  /* KC_SLASH */
+    {LANG_HRHR, OS_LEGEND_MACOS, 53, U"\U000000AB"},  /* KC_NONUS_BACKSLASH */
+    {LANG_SKSK, OS_LEGEND_MACOS, 0, U"\U00000105"},  /* KC_A */
+    {LANG_SKSK, OS_LEGEND_MACOS, 3, U"\U00002202"},  /* KC_D */
+    {LANG_SKSK, OS_LEGEND_MACOS, 4, U"\U00000119"},  /* KC_E */
+    {LANG_SKSK, OS_LEGEND_LINUX, 7, U"`"},  /* KC_H */
+    {LANG_SKSK, OS_LEGEND_LINUX, 8, U"\U00002192"},  /* KC_I */
+    {LANG_SKSK, OS_LEGEND_LINUX, 9, U"'"},  /* KC_J */
+    {LANG_SKSK, OS_LEGEND_MACOS, 9, U"\U00002019"},  /* KC_J */
+    {LANG_SKSK, OS_LEGEND_LINUX, 12, U"^"},  /* KC_M */
+    {LANG_SKSK, OS_LEGEND_LINUX, 14, U"\U000000F8"},  /* KC_O */
+    {LANG_SKSK, OS_LEGEND_LINUX, 15, U"\U000000FE"},  /* KC_P */
+    {LANG_SKSK, OS_LEGEND_LINUX, 17, U"\U000000B6"},  /* KC_R */
+    {LANG_SKSK, OS_LEGEND_LINUX, 19, U"\U00000167"},  /* KC_T */
+    {LANG_SKSK, OS_LEGEND_LINUX, 20, U"\U00002193"},  /* KC_U */
+    {LANG_SKSK, OS_LEGEND_MACOS, 22, U"\U00000117"},  /* KC_W */
+    {LANG_SKSK, OS_LEGEND_MACOS, 24, U"\U0000017C"},  /* KC_Y */
+    {LANG_SKSK, OS_LEGEND_LINUX, 24, U"\U00002190"},  /* KC_Y */
+    {LANG_SKSK, OS_LEGEND_WINDOWS, 25, U">"},  /* KC_Z */
+    {LANG_SKSK, OS_LEGEND_LINUX, 26, U"!"},  /* KC_1 */
+    {LANG_SKSK, OS_LEGEND_LINUX, 27, U"@"},  /* KC_2 */
+    {LANG_SKSK, OS_LEGEND_LINUX, 28, U"#"},  /* KC_3 */
+    {LANG_SKSK, OS_LEGEND_LINUX, 29, U"$"},  /* KC_4 */
+    {LANG_SKSK, OS_LEGEND_LINUX, 30, U"%"},  /* KC_5 */
+    {LANG_SKSK, OS_LEGEND_LINUX, 32, U"&"},  /* KC_7 */
+    {LANG_SKSK, OS_LEGEND_LINUX, 33, U"*"},  /* KC_8 */
+    {LANG_SKSK, OS_LEGEND_LINUX, 34, U"{"},  /* KC_9 */
+    {LANG_SKSK, OS_LEGEND_LINUX, 35, U"}"},  /* KC_0 */
+    {LANG_SKSK, OS_LEGEND_LINUX, 41, U"\\"},  /* KC_MINUS */
+    {LANG_SKSK, OS_LEGEND_MACOS, 42, U"^"},  /* KC_EQUAL */
+    {LANG_SKSK, OS_LEGEND_LINUX, 42, U"\U000000AF"},  /* KC_EQUAL */
+    {LANG_SKSK, OS_LEGEND_LINUX, 43, U"["},  /* KC_LBRC */
+    {LANG_SKSK, OS_LEGEND_LINUX, 44, U"]"},  /* KC_RBRC */
+    {LANG_SKSK, OS_LEGEND_LINUX, 45, U"\\"},  /* KC_BACKSLASH */
+    {LANG_SKSK, OS_LEGEND_MACOS, 47, U";"},  /* KC_SEMICOLON */
+    {LANG_SKSK, OS_LEGEND_LINUX, 53, U"/"},  /* KC_NONUS_BACKSLASH */
+    {LANG_SKSK, OS_LEGEND_WINDOWS, 53, U"<"},  /* KC_NONUS_BACKSLASH */
+    {LANG_SKSK, OS_LEGEND_MACOS, 53, U"\U00002264"},  /* KC_NONUS_BACKSLASH */
+    {LANG_LTLT, OS_LEGEND_LINUX, 0, U"\U000000E6"},  /* KC_A */
+    {LANG_LTLT, OS_LEGEND_LINUX, 2, U"\U000000A2"},  /* KC_C */
+    {LANG_LTLT, OS_LEGEND_LINUX, 3, U"\U000000F0"},  /* KC_D */
+    {LANG_LTLT, OS_LEGEND_LINUX, 5, U"\U00000111"},  /* KC_F */
+    {LANG_LTLT, OS_LEGEND_LINUX, 6, U"\U0000014B"},  /* KC_G */
+    {LANG_LTLT, OS_LEGEND_LINUX, 7, U"\U00000127"},  /* KC_H */
+    {LANG_LTLT, OS_LEGEND_LINUX, 8, U"\U00002192"},  /* KC_I */
+    {LANG_LTLT, OS_LEGEND_LINUX, 10, U"\U00000138"},  /* KC_K */
+    {LANG_LTLT, OS_LEGEND_LINUX, 11, U"\U00000142"},  /* KC_L */
+    {LANG_LTLT, OS_LEGEND_LINUX, 12, U"\U000000B5"},  /* KC_M */
+    {LANG_LTLT, OS_LEGEND_LINUX, 13, U"\U0000201D"},  /* KC_N */
+    {LANG_LTLT, OS_LEGEND_LINUX, 14, U"\U000000F8"},  /* KC_O */
+    {LANG_LTLT, OS_LEGEND_LINUX, 15, U"\U000000FE"},  /* KC_P */
+    {LANG_LTLT, OS_LEGEND_LINUX, 17, U"\U000000B6"},  /* KC_R */
+    {LANG_LTLT, OS_LEGEND_LINUX, 18, U"\U000000DF"},  /* KC_S */
+    {LANG_LTLT, OS_LEGEND_LINUX, 19, U"\U00000167"},  /* KC_T */
+    {LANG_LTLT, OS_LEGEND_LINUX, 20, U"\U00002193"},  /* KC_U */
+    {LANG_LTLT, OS_LEGEND_LINUX, 23, U"\U000000BB"},  /* KC_X */
+    {LANG_LTLT, OS_LEGEND_LINUX, 24, U"\U00002190"},  /* KC_Y */
+    {LANG_LTLT, OS_LEGEND_LINUX, 25, U"\U000000AB"},  /* KC_Z */
+    {LANG_LTLT, OS_LEGEND_LINUX, 43, U"\U000000A8"},  /* KC_LBRC */
+    {LANG_LTLT, OS_LEGEND_LINUX, 44, U"~"},  /* KC_RBRC */
+    {LANG_LTLT, OS_LEGEND_LINUX, 45, U"`"},  /* KC_BACKSLASH */
+    {LANG_LTLT, OS_LEGEND_LINUX, 47, U"\U000000B4"},  /* KC_SEMICOLON */
+    {LANG_LTLT, OS_LEGEND_LINUX, 49, U"\U000000B4"},  /* KC_GRAVE */
+    {LANG_LTLT, OS_LEGEND_LINUX, 51, U"\U000000B7"},  /* KC_DOT */
+    {LANG_LTLT, OS_LEGEND_LINUX, 53, U"|"},  /* KC_NONUS_BACKSLASH */
+    {LANG_LVLV, OS_LEGEND_MACOS, 1, U"`"},  /* KC_B */
+    {LANG_LVLV, OS_LEGEND_MACOS, 3, U"\U00002202"},  /* KC_D */
+    {LANG_LVLV, OS_LEGEND_MACOS, 5, U"^"},  /* KC_F */
+    {LANG_LVLV, OS_LEGEND_MACOS, 9, U"\U00002206"},  /* KC_J */
+    {LANG_LVLV, OS_LEGEND_MACOS, 12, U"\U000000B0"},  /* KC_M */
+    {LANG_LVLV, OS_LEGEND_MACOS, 15, U"\U000000AC"},  /* KC_P */
+    {LANG_LVLV, OS_LEGEND_MACOS, 16, U"\U000000A9"},  /* KC_Q */
+    {LANG_LVLV, OS_LEGEND_MACOS, 19, U"\U00002020"},  /* KC_T */
+    {LANG_LVLV, OS_LEGEND_MACOS, 21, U"\U0000221A"},  /* KC_V */
+    {LANG_LVLV, OS_LEGEND_MACOS, 22, U"\U00002211"},  /* KC_W */
+    {LANG_LVLV, OS_LEGEND_MACOS, 23, U"\U000000DF"},  /* KC_X */
+    {LANG_LVLV, OS_LEGEND_MACOS, 24, U"\U000000AE"},  /* KC_Y */
+    {LANG_LVLV, OS_LEGEND_LINUX, 26, U"\U000000B9"},  /* KC_1 */
+    {LANG_LVLV, OS_LEGEND_LINUX, 27, U"\U000000B2"},  /* KC_2 */
+    {LANG_LVLV, OS_LEGEND_MACOS, 28, U"#"},  /* KC_3 */
+    {LANG_LVLV, OS_LEGEND_LINUX, 28, U"\U000000B3"},  /* KC_3 */
+    {LANG_LVLV, OS_LEGEND_MACOS, 29, U"\U000000A8"},  /* KC_4 */
+    {LANG_LVLV, OS_LEGEND_LINUX, 30, U"\U000000BD"},  /* KC_5 */
+    {LANG_LVLV, OS_LEGEND_LINUX, 31, U"\U000000BE"},  /* KC_6 */
+    {LANG_LVLV, OS_LEGEND_MACOS, 31, U"\U000002C7"},  /* KC_6 */
+    {LANG_LVLV, OS_LEGEND_LINUX, 32, U"{"},  /* KC_7 */
+    {LANG_LVLV, OS_LEGEND_MACOS, 32, U"\U000000B6"},  /* KC_7 */
+    {LANG_LVLV, OS_LEGEND_LINUX, 33, U"["},  /* KC_8 */
+    {LANG_LVLV, OS_LEGEND_LINUX, 34, U"]"},  /* KC_9 */
+    {LANG_LVLV, OS_LEGEND_MACOS, 34, U"\U0000201A"},  /* KC_9 */
+    {LANG_LVLV, OS_LEGEND_LINUX, 35, U"}"},  /* KC_0 */
+    {LANG_LVLV, OS_LEGEND_LINUX, 41, U"\\"},  /* KC_MINUS */
+    {LANG_LVLV, OS_LEGEND_MACOS, 42, U"\U00002260"},  /* KC_EQUAL */
+    {LANG_LVLV, OS_LEGEND_MACOS, 43, U"\U0000201E"},  /* KC_LBRC */
+    {LANG_LVLV, OS_LEGEND_LINUX, 45, U"`"},  /* KC_BACKSLASH */
+    {LANG_LVLV, OS_LEGEND_MACOS, 48, U"~"},  /* KC_QUOTE */
+    {LANG_LVLV, OS_LEGEND_MACOS, 50, U"\U00002264"},  /* KC_COMMA */
+    {LANG_LVLV, OS_LEGEND_LINUX, 51, U"\U000000B7"},  /* KC_DOT */
+    {LANG_LVLV, OS_LEGEND_MACOS, 51, U"\U00002265"},  /* KC_DOT */
+    {LANG_LVLV, OS_LEGEND_LINUX, 53, U"|"},  /* KC_NONUS_BACKSLASH */
+    {LANG_ETEE, OS_LEGEND_LINUX, 0, U"\U000000E6"},  /* KC_A */
+    {LANG_ETEE, OS_LEGEND_MACOS, 1, U"\U0000203A"},  /* KC_B */
+    {LANG_ETEE, OS_LEGEND_LINUX, 2, U"\U000000A2"},  /* KC_C */
+    {LANG_ETEE, OS_LEGEND_MACOS, 2, U"\U0000010D"},  /* KC_C */
+    {LANG_ETEE, OS_LEGEND_LINUX, 3, U"\U000000F0"},  /* KC_D */
+    {LANG_ETEE, OS_LEGEND_MACOS, 3, U"\U00002202"},  /* KC_D */
+    {LANG_ETEE, OS_LEGEND_MACOS, 4, U"\U000000E9"},  /* KC_E */
+    {LANG_ETEE, OS_LEGEND_WINDOWS | OS_LEGEND_LINUX, 4, U"\U000020AC"},  /* KC_E */
+    {LANG_ETEE, OS_LEGEND_LINUX, 5, U"\U00000111"},  /* KC_F */
+    {LANG_ETEE, OS_LEGEND_LINUX, 6, U"\U0000014B"},  /* KC_G */
+    {LANG_ETEE, OS_LEGEND_LINUX, 7, U"\U00000127"},  /* KC_H */
+    {LANG_ETEE, OS_LEGEND_LINUX, 8, U"\U00002192"},  /* KC_I */
+    {LANG_ETEE, OS_LEGEND_MACOS, 9, U"\U0000221A"},  /* KC_J */
+    {LANG_ETEE, OS_LEGEND_LINUX, 10, U"\U00000138"},  /* KC_K */
+    {LANG_ETEE, OS_LEGEND_MACOS, 11, U"\U000000DF"},  /* KC_L */
+    {LANG_ETEE, OS_LEGEND_LINUX, 11, U"\U00000142"},  /* KC_L */
+    {LANG_ETEE, OS_LEGEND_LINUX, 12, U"\U000000B5"},  /* KC_M */
+    {LANG_ETEE, OS_LEGEND_LINUX, 13, U"\U0000201D"},  /* KC_N */
+    {LANG_ETEE, OS_LEGEND_LINUX, 14, U"\U000000F8"},  /* KC_O */
+    {LANG_ETEE, OS_LEGEND_LINUX, 15, U"\U000000FE"},  /* KC_P */
+    {LANG_ETEE, OS_LEGEND_LINUX, 16, U"@"},  /* KC_Q */
+    {LANG_ETEE, OS_LEGEND_MACOS, 16, U"\U00002022"},  /* KC_Q */
+    {LANG_ETEE, OS_LEGEND_MACOS, 17, U"\U000000AE"},  /* KC_R */
+    {LANG_ETEE, OS_LEGEND_LINUX, 17, U"\U000000B6"},  /* KC_R */
+    {LANG_ETEE, OS_LEGEND_LINUX, 19, U"\U00000167"},  /* KC_T */
+    {LANG_ETEE, OS_LEGEND_MACOS, 19, U"\U00002020"},  /* KC_T */
+    {LANG_ETEE, OS_LEGEND_LINUX, 20, U"\U00002193"},  /* KC_U */
+    {LANG_ETEE, OS_LEGEND_MACOS, 21, U"\U00002039"},  /* KC_V */
+    {LANG_ETEE, OS_LEGEND_LINUX, 22, U"\U000000DF"},  /* KC_W */
+    {LANG_ETEE, OS_LEGEND_LINUX, 23, U"\U000000BB"},  /* KC_X */
+    {LANG_ETEE, OS_LEGEND_LINUX, 24, U"\U00002190"},  /* KC_Y */
+    {LANG_ETEE, OS_LEGEND_MACOS, 26, U"\U000000A9"},  /* KC_1 */
+    {LANG_ETEE, OS_LEGEND_LINUX, 26, U"\U000000B9"},  /* KC_1 */
+    {LANG_ETEE, OS_LEGEND_MACOS, 31, U"\U000000A7"},  /* KC_6 */
+    {LANG_ETEE, OS_LEGEND_LINUX, 31, U"\U000000AC"},  /* KC_6 */
+    {LANG_ETEE, OS_LEGEND_LINUX, 42, U"`"},  /* KC_EQUAL */
+    {LANG_ETEE, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 43, U"\U000000A8"},  /* KC_LBRC */
+    {LANG_ETEE, OS_LEGEND_LINUX, 47, U"\U000000B4"},  /* KC_SEMICOLON */
+    {LANG_ETEE, OS_LEGEND_MACOS, 47, U"\U00000151"},  /* KC_SEMICOLON */
+    {LANG_ETEE, OS_LEGEND_LINUX, 50, U"<"},  /* KC_COMMA */
+    {LANG_ETEE, OS_LEGEND_MACOS, 50, U"\U00002019"},  /* KC_COMMA */
+    {LANG_ETEE, OS_LEGEND_LINUX, 51, U">"},  /* KC_DOT */
+    {LANG_ETEE, OS_LEGEND_LINUX, 52, U"|"},  /* KC_SLASH */
+    {LANG_ETEE, OS_LEGEND_MACOS, 53, U"\U000000B6"},  /* KC_NONUS_BACKSLASH */
+    {LANG_PTBR, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 0, U"\U000000E6"},  /* KC_A */
+    {LANG_PTBR, OS_LEGEND_MACOS, 1, U"\U0000222B"},  /* KC_B */
+    {LANG_PTBR, OS_LEGEND_LINUX, 2, U"\U000000A9"},  /* KC_C */
+    {LANG_PTBR, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 3, U"\U000000F0"},  /* KC_D */
+    {LANG_PTBR, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 5, U"\U00000111"},  /* KC_F */
+    {LANG_PTBR, OS_LEGEND_LINUX, 6, U"\U0000014B"},  /* KC_G */
+    {LANG_PTBR, OS_LEGEND_MACOS, 6, U"\U00002206"},  /* KC_G */
+    {LANG_PTBR, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 7, U"\U00000127"},  /* KC_H */
+    {LANG_PTBR, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 8, U"\U00002192"},  /* KC_I */
+    {LANG_PTBR, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 10, U"\U00000138"},  /* KC_K */
+    {LANG_PTBR, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 11, U"\U00000142"},  /* KC_L */
+    {LANG_PTBR, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 12, U"\U000000B5"},  /* KC_M */
+    {LANG_PTBR, OS_LEGEND_MACOS, 13, U"\U0000014B"},  /* KC_N */
+    {LANG_PTBR, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 14, U"\U000000F8"},  /* KC_O */
+    {LANG_PTBR, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 15, U"\U000000FE"},  /* KC_P */
+    {LANG_PTBR, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 17, U"\U000000AE"},  /* KC_R */
+    {LANG_PTBR, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 18, U"\U000000DF"},  /* KC_S */
+    {LANG_PTBR, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 19, U"\U00000167"},  /* KC_T */
+    {LANG_PTBR, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 20, U"\U00002193"},  /* KC_U */
+    {LANG_PTBR, OS_LEGEND_MACOS, 21, U"\U0000028B"},  /* KC_V */
+    {LANG_PTBR, OS_LEGEND_LINUX, 21, U"\U0000201E"},  /* KC_V */
+    {LANG_PTBR, OS_LEGEND_LINUX, 23, U"\U000000BB"},  /* KC_X */
+    {LANG_PTBR, OS_LEGEND_MACOS, 23, U"\U00002248"},  /* KC_X */
+    {LANG_PTBR, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 24, U"\U00002190"},  /* KC_Y */
+    {LANG_PTBR, OS_LEGEND_LINUX, 25, U"\U000000AB"},  /* KC_Z */
+    {LANG_PTBR, OS_LEGEND_MACOS, 25, U"\U000003A9"},  /* KC_Z */
+    {LANG_PTBR, OS_LEGEND_LINUX, 32, U"{"},  /* KC_7 */
+    {LANG_PTBR, OS_LEGEND_MACOS, 32, U"\U000000B6"},  /* KC_7 */
+    {LANG_PTBR, OS_LEGEND_LINUX, 33, U"["},  /* KC_8 */
+    {LANG_PTBR, OS_LEGEND_LINUX, 34, U"]"},  /* KC_9 */
+    {LANG_PTBR, OS_LEGEND_MACOS, 34, U"\U00002211"},  /* KC_9 */
+    {LANG_PTBR, OS_LEGEND_LINUX, 35, U"}"},  /* KC_0 */
+    {LANG_PTBR, OS_LEGEND_LINUX, 41, U"\\"},  /* KC_MINUS */
+    {LANG_PTBR, OS_LEGEND_LINUX, 47, U"\U000000B4"},  /* KC_SEMICOLON */
+    {LANG_PTBR, OS_LEGEND_MACOS, 47, U"\U000000B7"},  /* KC_SEMICOLON */
+    {LANG_PTBR, OS_LEGEND_MACOS, 49, U"`"},  /* KC_GRAVE */
+    {LANG_PTBR, OS_LEGEND_LINUX, 49, U"\U000000AC"},  /* KC_GRAVE */
+    {LANG_PTBR, OS_LEGEND_MACOS, 50, U"\U00002264"},  /* KC_COMMA */
+    {LANG_PTBR, OS_LEGEND_LINUX, 51, U"\U000000B7"},  /* KC_DOT */
+    {LANG_PTBR, OS_LEGEND_MACOS, 51, U"\U00002265"},  /* KC_DOT */
+    {LANG_PTBR, OS_LEGEND_LINUX, 53, U"\U000002C7"},  /* KC_NONUS_BACKSLASH */
+    {LANG_PTBR, OS_LEGEND_MACOS, 53, U"\U0000220F"},  /* KC_NONUS_BACKSLASH */
+    {LANG_SRRS, OS_LEGEND_MACOS, 0, U"a"},  /* KC_A */
+    {LANG_SRRS, OS_LEGEND_MACOS, 1, U"b"},  /* KC_B */
+    {LANG_SRRS, OS_LEGEND_MACOS, 2, U"c"},  /* KC_C */
+    {LANG_SRRS, OS_LEGEND_LINUX, 2, U"\U000000A2"},  /* KC_C */
+    {LANG_SRRS, OS_LEGEND_MACOS, 3, U"d"},  /* KC_D */
+    {LANG_SRRS, OS_LEGEND_LINUX, 3, U"\U0000201C"},  /* KC_D */
+    {LANG_SRRS, OS_LEGEND_MACOS, 4, U"e"},  /* KC_E */
+    {LANG_SRRS, OS_LEGEND_MACOS, 5, U"f"},  /* KC_F */
+    {LANG_SRRS, OS_LEGEND_MACOS, 6, U"g"},  /* KC_G */
+    {LANG_SRRS, OS_LEGEND_MACOS, 7, U"h"},  /* KC_H */
+    {LANG_SRRS, OS_LEGEND_MACOS, 8, U"i"},  /* KC_I */
+    {LANG_SRRS, OS_LEGEND_LINUX, 8, U"\U00002192"},  /* KC_I */
+    {LANG_SRRS, OS_LEGEND_MACOS, 9, U"j"},  /* KC_J */
+    {LANG_SRRS, OS_LEGEND_MACOS, 10, U"k"},  /* KC_K */
+    {LANG_SRRS, OS_LEGEND_MACOS, 11, U"l"},  /* KC_L */
+    {LANG_SRRS, OS_LEGEND_LINUX, 12, U"^"},  /* KC_M */
+    {LANG_SRRS, OS_LEGEND_MACOS, 12, U"m"},  /* KC_M */
+    {LANG_SRRS, OS_LEGEND_MACOS, 13, U"n"},  /* KC_N */
+    {LANG_SRRS, OS_LEGEND_MACOS, 14, U"o"},  /* KC_O */
+    {LANG_SRRS, OS_LEGEND_LINUX, 14, U"\U000000A7"},  /* KC_O */
+    {LANG_SRRS, OS_LEGEND_MACOS, 15, U"p"},  /* KC_P */
+    {LANG_SRRS, OS_LEGEND_MACOS, 16, U"q"},  /* KC_Q */
+    {LANG_SRRS, OS_LEGEND_MACOS, 17, U"r"},  /* KC_R */
+    {LANG_SRRS, OS_LEGEND_LINUX, 17, U"\U000000B6"},  /* KC_R */
+    {LANG_SRRS, OS_LEGEND_MACOS, 18, U"s"},  /* KC_S */
+    {LANG_SRRS, OS_LEGEND_MACOS, 19, U"t"},  /* KC_T */
+    {LANG_SRRS, OS_LEGEND_LINUX, 19, U"\U00002026"},  /* KC_T */
+    {LANG_SRRS, OS_LEGEND_MACOS, 20, U"u"},  /* KC_U */
+    {LANG_SRRS, OS_LEGEND_LINUX, 20, U"\U00002193"},  /* KC_U */
+    {LANG_SRRS, OS_LEGEND_MACOS, 21, U"v"},  /* KC_V */
+    {LANG_SRRS, OS_LEGEND_MACOS, 22, U"w"},  /* KC_W */
+    {LANG_SRRS, OS_LEGEND_LINUX, 22, U"|"},  /* KC_W */
+    {LANG_SRRS, OS_LEGEND_MACOS, 23, U"x"},  /* KC_X */
+    {LANG_SRRS, OS_LEGEND_MACOS, 24, U"y"},  /* KC_Y */
+    {LANG_SRRS, OS_LEGEND_LINUX, 24, U"\U00002190"},  /* KC_Y */
+    {LANG_SRRS, OS_LEGEND_MACOS, 25, U"z"},  /* KC_Z */
+    {LANG_SRRS, OS_LEGEND_LINUX, 25, U"\U00002018"},  /* KC_Z */
+    {LANG_SRRS, OS_LEGEND_MACOS, 26, U"\U00002020"},  /* KC_1 */
+    {LANG_SRRS, OS_LEGEND_MACOS, 31, U"\U0000221E"},  /* KC_6 */
+    {LANG_SRRS, OS_LEGEND_LINUX, 32, U"`"},  /* KC_7 */
+    {LANG_SRRS, OS_LEGEND_MACOS, 33, U"\U00000490"},  /* KC_8 */
+    {LANG_SRRS, OS_LEGEND_LINUX, 34, U"\U000000B4"},  /* KC_9 */
+    {LANG_SRRS, OS_LEGEND_MACOS, 34, U"\U000000B6"},  /* KC_9 */
+    {LANG_SRRS, OS_LEGEND_LINUX, 41, U"\U000000AF"},  /* KC_MINUS */
+    {LANG_SRRS, OS_LEGEND_MACOS, 42, U"="},  /* KC_EQUAL */
+    {LANG_SRRS, OS_LEGEND_LINUX, 45, U"\U000000A4"},  /* KC_BACKSLASH */
+    {LANG_SRRS, OS_LEGEND_MACOS, 45, U"\U00002018"},  /* KC_BACKSLASH */
+    {LANG_SRRS, OS_LEGEND_MACOS, 46, U"\U00002018"},  /* KC_NONUS_HASH */
+    {LANG_SRRS, OS_LEGEND_MACOS, 47, U";"},  /* KC_SEMICOLON */
+    {LANG_SRRS, OS_LEGEND_MACOS, 48, U"\""},  /* KC_QUOTE */
+    {LANG_SRRS, OS_LEGEND_MACOS, 52, U"/"},  /* KC_SLASH */
+    {LANG_MKMK, OS_LEGEND_MACOS, 0, U"a"},  /* KC_A */
+    {LANG_MKMK, OS_LEGEND_MACOS, 1, U"b"},  /* KC_B */
+    {LANG_MKMK, OS_LEGEND_MACOS, 2, U"c"},  /* KC_C */
+    {LANG_MKMK, OS_LEGEND_MACOS, 3, U"d"},  /* KC_D */
+    {LANG_MKMK, OS_LEGEND_MACOS, 4, U"e"},  /* KC_E */
+    {LANG_MKMK, OS_LEGEND_MACOS, 5, U"f"},  /* KC_F */
+    {LANG_MKMK, OS_LEGEND_MACOS, 6, U"g"},  /* KC_G */
+    {LANG_MKMK, OS_LEGEND_MACOS, 7, U"h"},  /* KC_H */
+    {LANG_MKMK, OS_LEGEND_MACOS, 8, U"i"},  /* KC_I */
+    {LANG_MKMK, OS_LEGEND_MACOS, 9, U"j"},  /* KC_J */
+    {LANG_MKMK, OS_LEGEND_MACOS, 10, U"k"},  /* KC_K */
+    {LANG_MKMK, OS_LEGEND_MACOS, 11, U"l"},  /* KC_L */
+    {LANG_MKMK, OS_LEGEND_MACOS, 12, U"m"},  /* KC_M */
+    {LANG_MKMK, OS_LEGEND_MACOS, 13, U"n"},  /* KC_N */
+    {LANG_MKMK, OS_LEGEND_MACOS, 14, U"o"},  /* KC_O */
+    {LANG_MKMK, OS_LEGEND_MACOS, 15, U"p"},  /* KC_P */
+    {LANG_MKMK, OS_LEGEND_MACOS, 16, U"q"},  /* KC_Q */
+    {LANG_MKMK, OS_LEGEND_MACOS, 17, U"r"},  /* KC_R */
+    {LANG_MKMK, OS_LEGEND_MACOS, 18, U"s"},  /* KC_S */
+    {LANG_MKMK, OS_LEGEND_MACOS, 19, U"t"},  /* KC_T */
+    {LANG_MKMK, OS_LEGEND_MACOS, 20, U"u"},  /* KC_U */
+    {LANG_MKMK, OS_LEGEND_MACOS, 21, U"v"},  /* KC_V */
+    {LANG_MKMK, OS_LEGEND_MACOS, 22, U"w"},  /* KC_W */
+    {LANG_MKMK, OS_LEGEND_MACOS, 23, U"x"},  /* KC_X */
+    {LANG_MKMK, OS_LEGEND_MACOS, 24, U"y"},  /* KC_Y */
+    {LANG_MKMK, OS_LEGEND_MACOS, 25, U"z"},  /* KC_Z */
+    {LANG_MKMK, OS_LEGEND_MACOS, 42, U"\U00002260"},  /* KC_EQUAL */
+    {LANG_MKMK, OS_LEGEND_MACOS, 47, U";"},  /* KC_SEMICOLON */
+    {LANG_MKMK, OS_LEGEND_MACOS, 48, U"'"},  /* KC_QUOTE */
+    {LANG_MKMK, OS_LEGEND_MACOS, 50, U"<"},  /* KC_COMMA */
+    {LANG_MKMK, OS_LEGEND_MACOS, 51, U">"},  /* KC_DOT */
+    {LANG_FAIR, OS_LEGEND_MACOS, 1, U"\U00000698"},  /* KC_B */
+    {LANG_FAIR, OS_LEGEND_MACOS, 2, U"\U00000691"},  /* KC_C */
+    {LANG_FAIR, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 3, U"\U00000649"},  /* KC_D */
+    {LANG_FAIR, OS_LEGEND_LINUX, 6, U"\U000006C0"},  /* KC_G */
+    {LANG_FAIR, OS_LEGEND_LINUX, 7, U"\U00000671"},  /* KC_H */
+    {LANG_FAIR, OS_LEGEND_MACOS, 9, U"\U00000679"},  /* KC_J */
+    {LANG_FAIR, OS_LEGEND_MACOS, 10, U"\U000006BA"},  /* KC_K */
+    {LANG_FAIR, OS_LEGEND_LINUX, 12, U"\U00002026"},  /* KC_M */
+    {LANG_FAIR, OS_LEGEND_MACOS, 13, U"\U00000625"},  /* KC_N */
+    {LANG_FAIR, OS_LEGEND_LINUX, 13, U"\U00000655"},  /* KC_N */
+    {LANG_FAIR, OS_LEGEND_MACOS, 15, U"+"},  /* KC_P */
+    {LANG_FAIR, OS_LEGEND_LINUX, 16, U"\U000000B0"},  /* KC_Q */
+    {LANG_FAIR, OS_LEGEND_MACOS, 18, U"\U000006D2"},  /* KC_S */
+    {LANG_FAIR, OS_LEGEND_MACOS, 19, U"\U000006A4"},  /* KC_T */
+    {LANG_FAIR, OS_LEGEND_MACOS, 20, U"\U000006D5"},  /* KC_U */
+    {LANG_FAIR, OS_LEGEND_LINUX, 21, U"\U00000656"},  /* KC_V */
+    {LANG_FAIR, OS_LEGEND_MACOS, 21, U"\U00000688"},  /* KC_V */
+    {LANG_FAIR, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 41, U"_"},  /* KC_MINUS */
+    {LANG_FAIR, OS_LEGEND_LINUX, 42, U"\U00002212"},  /* KC_EQUAL */
+    {LANG_FAIR, OS_LEGEND_MACOS, 43, U"*"},  /* KC_LBRC */
+    {LANG_FAIR, OS_LEGEND_MACOS, 47, U"\U00000643"},  /* KC_SEMICOLON */
+    {LANG_FAIR, OS_LEGEND_LINUX, 49, U"~"},  /* KC_GRAVE */
+    {LANG_FAIR, OS_LEGEND_LINUX, 52, U"?"},  /* KC_SLASH */
+    {LANG_FAIR, OS_LEGEND_LINUX, 53, U"|"},  /* KC_NONUS_BACKSLASH */
+    {LANG_HIIN, OS_LEGEND_WINDOWS, 3, U"\U00000952"},  /* KC_D */
+    {LANG_HIIN, OS_LEGEND_MACOS, 12, U"<"},  /* KC_M */
+    {LANG_HIIN, OS_LEGEND_LINUX, 26, U"1"},  /* KC_1 */
+    {LANG_HIIN, OS_LEGEND_LINUX, 27, U"2"},  /* KC_2 */
+    {LANG_HIIN, OS_LEGEND_LINUX, 28, U"3"},  /* KC_3 */
+    {LANG_HIIN, OS_LEGEND_LINUX, 29, U"4"},  /* KC_4 */
+    {LANG_HIIN, OS_LEGEND_LINUX, 30, U"5"},  /* KC_5 */
+    {LANG_HIIN, OS_LEGEND_LINUX, 31, U"6"},  /* KC_6 */
+    {LANG_HIIN, OS_LEGEND_LINUX, 32, U"7"},  /* KC_7 */
+    {LANG_HIIN, OS_LEGEND_LINUX, 33, U"8"},  /* KC_8 */
+    {LANG_HIIN, OS_LEGEND_LINUX, 34, U"9"},  /* KC_9 */
+    {LANG_HIIN, OS_LEGEND_LINUX, 35, U"0"},  /* KC_0 */
+    {LANG_MRIN, OS_LEGEND_LINUX, 2, U"\U00000954"},  /* KC_C */
+    {LANG_MRIN, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 5, U"\U00000962"},  /* KC_F */
+    {LANG_MRIN, OS_LEGEND_MACOS, 12, U"<"},  /* KC_M */
+    {LANG_MRIN, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 17, U"\U00000963"},  /* KC_R */
+    {LANG_MRIN, OS_LEGEND_LINUX, 25, U"\U00000953"},  /* KC_Z */
+    {LANG_MRIN, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 42, U"\U0000E10A"},  /* KC_EQUAL */
+    {LANG_MRIN, OS_LEGEND_LINUX, 47, U"\U00000952"},  /* KC_SEMICOLON */
+    {LANG_MRIN, OS_LEGEND_LINUX, 50, U"\U00000970"},  /* KC_COMMA */
+    {LANG_MRIN, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 51, U"\U00000965"},  /* KC_DOT */
+    {LANG_NENP, OS_LEGEND_MACOS, 0, U"a"},  /* KC_A */
+    {LANG_NENP, OS_LEGEND_LINUX, 0, U"\U0000E104"},  /* KC_A */
+    {LANG_NENP, OS_LEGEND_MACOS, 1, U"b"},  /* KC_B */
+    {LANG_NENP, OS_LEGEND_LINUX, 1, U"\U0000092C"},  /* KC_B */
+    {LANG_NENP, OS_LEGEND_MACOS, 2, U"c"},  /* KC_C */
+    {LANG_NENP, OS_LEGEND_LINUX, 2, U"\U0000091A"},  /* KC_C */
+    {LANG_NENP, OS_LEGEND_MACOS, 3, U"d"},  /* KC_D */
+    {LANG_NENP, OS_LEGEND_LINUX, 3, U"\U00000926"},  /* KC_D */
+    {LANG_NENP, OS_LEGEND_MACOS, 4, U"e"},  /* KC_E */
+    {LANG_NENP, OS_LEGEND_LINUX, 4, U"\U0000E10D"},  /* KC_E */
+    {LANG_NENP, OS_LEGEND_MACOS, 5, U"f"},  /* KC_F */
+    {LANG_NENP, OS_LEGEND_LINUX, 5, U"\U00000909"},  /* KC_F */
+    {LANG_NENP, OS_LEGEND_MACOS, 6, U"g"},  /* KC_G */
+    {LANG_NENP, OS_LEGEND_LINUX, 6, U"\U00000917"},  /* KC_G */
+    {LANG_NENP, OS_LEGEND_MACOS, 7, U"h"},  /* KC_H */
+    {LANG_NENP, OS_LEGEND_LINUX, 7, U"\U00000939"},  /* KC_H */
+    {LANG_NENP, OS_LEGEND_MACOS, 8, U"i"},  /* KC_I */
+    {LANG_NENP, OS_LEGEND_LINUX, 8, U"\U0000E105"},  /* KC_I */
+    {LANG_NENP, OS_LEGEND_MACOS, 9, U"j"},  /* KC_J */
+    {LANG_NENP, OS_LEGEND_LINUX, 9, U"\U0000091C"},  /* KC_J */
+    {LANG_NENP, OS_LEGEND_MACOS, 10, U"k"},  /* KC_K */
+    {LANG_NENP, OS_LEGEND_MACOS, 11, U"l"},  /* KC_L */
+    {LANG_NENP, OS_LEGEND_LINUX, 11, U"\U00000932"},  /* KC_L */
+    {LANG_NENP, OS_LEGEND_MACOS, 12, U"m"},  /* KC_M */
+    {LANG_NENP, OS_LEGEND_LINUX, 12, U"\U0000092E"},  /* KC_M */
+    {LANG_NENP, OS_LEGEND_MACOS, 13, U"n"},  /* KC_N */
+    {LANG_NENP, OS_LEGEND_LINUX, 13, U"\U00000928"},  /* KC_N */
+    {LANG_NENP, OS_LEGEND_MACOS, 14, U"o"},  /* KC_O */
+    {LANG_NENP, OS_LEGEND_LINUX, 14, U"\U0000E111"},  /* KC_O */
+    {LANG_NENP, OS_LEGEND_MACOS, 15, U"p"},  /* KC_P */
+    {LANG_NENP, OS_LEGEND_LINUX, 15, U"\U0000092A"},  /* KC_P */
+    {LANG_NENP, OS_LEGEND_MACOS, 16, U"q"},  /* KC_Q */
+    {LANG_NENP, OS_LEGEND_LINUX, 16, U"\U0000091F"},  /* KC_Q */
+    {LANG_NENP, OS_LEGEND_MACOS, 17, U"r"},  /* KC_R */
+    {LANG_NENP, OS_LEGEND_LINUX, 17, U"\U00000930"},  /* KC_R */
+    {LANG_NENP, OS_LEGEND_MACOS, 18, U"s"},  /* KC_S */
+    {LANG_NENP, OS_LEGEND_LINUX, 18, U"\U00000938"},  /* KC_S */
+    {LANG_NENP, OS_LEGEND_MACOS, 19, U"t"},  /* KC_T */
+    {LANG_NENP, OS_LEGEND_LINUX, 19, U"\U00000924"},  /* KC_T */
+    {LANG_NENP, OS_LEGEND_MACOS, 20, U"u"},  /* KC_U */
+    {LANG_NENP, OS_LEGEND_LINUX, 20, U"\U0000E107"},  /* KC_U */
+    {LANG_NENP, OS_LEGEND_MACOS, 21, U"v"},  /* KC_V */
+    {LANG_NENP, OS_LEGEND_LINUX, 21, U"\U00000935"},  /* KC_V */
+    {LANG_NENP, OS_LEGEND_MACOS, 22, U"w"},  /* KC_W */
+    {LANG_NENP, OS_LEGEND_LINUX, 22, U"\U0000E112"},  /* KC_W */
+    {LANG_NENP, OS_LEGEND_MACOS, 23, U"x"},  /* KC_X */
+    {LANG_NENP, OS_LEGEND_LINUX, 23, U"\U00000921"},  /* KC_X */
+    {LANG_NENP, OS_LEGEND_MACOS, 24, U"y"},  /* KC_Y */
+    {LANG_NENP, OS_LEGEND_LINUX, 24, U"\U0000092F"},  /* KC_Y */
+    {LANG_NENP, OS_LEGEND_MACOS, 25, U"z"},  /* KC_Z */
+    {LANG_NENP, OS_LEGEND_LINUX, 25, U"\U00000937"},  /* KC_Z */
+    {LANG_NENP, OS_LEGEND_LINUX, 43, U"\U00000907"},  /* KC_LBRC */
+    {LANG_NENP, OS_LEGEND_LINUX, 44, U"\U0000090F"},  /* KC_RBRC */
+    {LANG_NENP, OS_LEGEND_LINUX, 45, U"\U00000950"},  /* KC_BACKSLASH */
+    {LANG_NENP, OS_LEGEND_LINUX, 47, U";"},  /* KC_SEMICOLON */
+    {LANG_NENP, OS_LEGEND_LINUX, 48, U"'"},  /* KC_QUOTE */
+    {LANG_NENP, OS_LEGEND_LINUX, 49, U"\U0000093D"},  /* KC_GRAVE */
+    {LANG_NENP, OS_LEGEND_MACOS, 50, U"<"},  /* KC_COMMA */
+    {LANG_NENP, OS_LEGEND_MACOS, 51, U">"},  /* KC_DOT */
+    {LANG_NENP, OS_LEGEND_LINUX, 51, U"\U00000964"},  /* KC_DOT */
+    {LANG_NENP, OS_LEGEND_LINUX, 52, U"\U0000E113"},  /* KC_SLASH */
+    {LANG_MNMN, OS_LEGEND_LINUX, 0, U"\U000000B5"},  /* KC_A */
+    {LANG_MNMN, OS_LEGEND_LINUX, 2, U"\U000000A9"},  /* KC_C */
+    {LANG_MNMN, OS_LEGEND_MACOS, 3, U"\U0000045B"},  /* KC_D */
+    {LANG_MNMN, OS_LEGEND_MACOS, 4, U"\U0000045E"},  /* KC_E */
+    {LANG_MNMN, OS_LEGEND_LINUX, 5, U"\U0000201D"},  /* KC_F */
+    {LANG_MNMN, OS_LEGEND_LINUX, 6, U"\U0000044B"},  /* KC_G */
+    {LANG_MNMN, OS_LEGEND_LINUX, 7, U"\U0000042B"},  /* KC_H */
+    {LANG_MNMN, OS_LEGEND_MACOS, 8, U"\U00000455"},  /* KC_I */
+    {LANG_MNMN, OS_LEGEND_LINUX, 9, U"\U0000044D"},  /* KC_J */
+    {LANG_MNMN, OS_LEGEND_LINUX, 10, U"\U0000042D"},  /* KC_K */
+    {LANG_MNMN, OS_LEGEND_MACOS, 11, U"\U00000459"},  /* KC_L */
+    {LANG_MNMN, OS_LEGEND_LINUX, 11, U"\U00002116"},  /* KC_L */
+    {LANG_MNMN, OS_LEGEND_MACOS, 12, U"\U00000457"},  /* KC_M */
+    {LANG_MNMN, OS_LEGEND_MACOS, 13, U"\U00000456"},  /* KC_N */
+    {LANG_MNMN, OS_LEGEND_MACOS, 16, U"\U00000458"},  /* KC_Q */
+    {LANG_MNMN, OS_LEGEND_LINUX, 17, U"\U000000AE"},  /* KC_R */
+    {LANG_MNMN, OS_LEGEND_MACOS, 17, U"\U00000454"},  /* KC_R */
+    {LANG_MNMN, OS_LEGEND_LINUX, 18, U"\U000000A3"},  /* KC_S */
+    {LANG_MNMN, OS_LEGEND_LINUX, 19, U"\U00002122"},  /* KC_T */
+    {LANG_MNMN, OS_LEGEND_MACOS, 20, U"\U00000453"},  /* KC_U */
+    {LANG_MNMN, OS_LEGEND_LINUX, 20, U"\U0000201E"},  /* KC_U */
+    {LANG_MNMN, OS_LEGEND_MACOS, 22, U"\U0000045F"},  /* KC_W */
+    {LANG_MNMN, OS_LEGEND_LINUX, 23, U"\U00002013"},  /* KC_X */
+    {LANG_MNMN, OS_LEGEND_LINUX, 24, U"\U000000A5"},  /* KC_Y */
+    {LANG_MNMN, OS_LEGEND_MACOS, 24, U"\U0000045A"},  /* KC_Y */
+    {LANG_MNMN, OS_LEGEND_MACOS, 25, U"\U00000452"},  /* KC_Z */
+    {LANG_MNMN, OS_LEGEND_LINUX, 25, U"\U00002014"},  /* KC_Z */
+    {LANG_MNMN, OS_LEGEND_LINUX, 29, U"\U000000AC"},  /* KC_4 */
+    {LANG_MNMN, OS_LEGEND_LINUX, 31, U"\U00002260"},  /* KC_6 */
+    {LANG_MNMN, OS_LEGEND_MACOS, 34, U"("},  /* KC_9 */
+    {LANG_MNMN, OS_LEGEND_MACOS, 35, U")"},  /* KC_0 */
+    {LANG_MNMN, OS_LEGEND_LINUX, 41, U"X"},  /* KC_MINUS */
+    {LANG_MNMN, OS_LEGEND_LINUX, 42, U"L"},  /* KC_EQUAL */
+    {LANG_MNMN, OS_LEGEND_MACOS, 44, U"\U000000AB"},  /* KC_RBRC */
+    {LANG_MNMN, OS_LEGEND_LINUX, 45, U"|"},  /* KC_BACKSLASH */
+    {LANG_MNMN, OS_LEGEND_LINUX, 50, U"\U000000AB"},  /* KC_COMMA */
+    {LANG_MNMN, OS_LEGEND_LINUX, 51, U"\U000000BB"},  /* KC_DOT */
+    {LANG_MNMN, OS_LEGEND_LINUX, 53, U"|"},  /* KC_NONUS_BACKSLASH */
+    {LANG_URPK, OS_LEGEND_LINUX, 0, U"\U00000627"},  /* KC_A */
+    {LANG_URPK, OS_LEGEND_MACOS, 0, U"\U0000064E"},  /* KC_A */
+    {LANG_URPK, OS_LEGEND_LINUX, 3, U"\U0000062F"},  /* KC_D */
+    {LANG_URPK, OS_LEGEND_LINUX, 4, U"\U00000639"},  /* KC_E */
+    {LANG_URPK, OS_LEGEND_LINUX, 5, U"\U00000641"},  /* KC_F */
+    {LANG_URPK, OS_LEGEND_LINUX, 6, U"\U000006AF"},  /* KC_G */
+    {LANG_URPK, OS_LEGEND_LINUX, 7, U"\U0000062D"},  /* KC_H */
+    {LANG_URPK, OS_LEGEND_MACOS, 8, U"\U00000650"},  /* KC_I */
+    {LANG_URPK, OS_LEGEND_LINUX, 8, U"\U000006CC"},  /* KC_I */
+    {LANG_URPK, OS_LEGEND_LINUX, 9, U"\U0000062C"},  /* KC_J */
+    {LANG_URPK, OS_LEGEND_LINUX, 11, U"\U00000644"},  /* KC_L */
+    {LANG_URPK, OS_LEGEND_LINUX, 14, U"\U000006C1"},  /* KC_O */
+    {LANG_URPK, OS_LEGEND_MACOS, 14, U"\U000006C3"},  /* KC_O */
+    {LANG_URPK, OS_LEGEND_LINUX, 15, U"\U0000067E"},  /* KC_P */
+    {LANG_URPK, OS_LEGEND_LINUX, 17, U"\U00000631"},  /* KC_R */
+    {LANG_URPK, OS_LEGEND_LINUX, 18, U"\U00000633"},  /* KC_S */
+    {LANG_URPK, OS_LEGEND_LINUX, 19, U"\U0000062A"},  /* KC_T */
+    {LANG_URPK, OS_LEGEND_LINUX, 20, U"\U00000621"},  /* KC_U */
+    {LANG_URPK, OS_LEGEND_MACOS, 20, U"\U0000064F"},  /* KC_U */
+    {LANG_URPK, OS_LEGEND_LINUX, 24, U"\U000006D2"},  /* KC_Y */
+    {LANG_URPK, OS_LEGEND_MACOS, 24, U"\U000006D3"},  /* KC_Y */
+    {LANG_URPK, OS_LEGEND_MACOS, 45, U"\U00000625"},  /* KC_BACKSLASH */
+    {LANG_URPK, OS_LEGEND_MACOS, 46, U"\U00000625"},  /* KC_NONUS_HASH */
+    {LANG_URPK, OS_LEGEND_MACOS, 49, U"\U000020B9"},  /* KC_GRAVE */
+    {LANG_URPK, OS_LEGEND_MACOS, 51, U"\U0000066B"},  /* KC_DOT */
+    {LANG_URPK, OS_LEGEND_LINUX, 53, U"|"},  /* KC_NONUS_BACKSLASH */
+    {LANG_ENGB, OS_LEGEND_MACOS, 0, U"\U000000E5"},  /* KC_A */
+    {LANG_ENGB, OS_LEGEND_LINUX, 0, U"\U000000E6"},  /* KC_A */
+    {LANG_ENGB, OS_LEGEND_MACOS, 1, U"\U0000222B"},  /* KC_B */
+    {LANG_ENGB, OS_LEGEND_LINUX, 2, U"\U000000A2"},  /* KC_C */
+    {LANG_ENGB, OS_LEGEND_MACOS, 2, U"\U000000E7"},  /* KC_C */
+    {LANG_ENGB, OS_LEGEND_LINUX, 3, U"\U000000F0"},  /* KC_D */
+    {LANG_ENGB, OS_LEGEND_MACOS, 3, U"\U00002202"},  /* KC_D */
+    {LANG_ENGB, OS_LEGEND_MACOS, 4, U"\U000000B4"},  /* KC_E */
+    {LANG_ENGB, OS_LEGEND_LINUX, 5, U"\U00000111"},  /* KC_F */
+    {LANG_ENGB, OS_LEGEND_MACOS, 5, U"\U00000192"},  /* KC_F */
+    {LANG_ENGB, OS_LEGEND_MACOS, 6, U"\U000000A9"},  /* KC_G */
+    {LANG_ENGB, OS_LEGEND_LINUX, 6, U"\U0000014B"},  /* KC_G */
+    {LANG_ENGB, OS_LEGEND_LINUX, 7, U"\U00000127"},  /* KC_H */
+    {LANG_ENGB, OS_LEGEND_MACOS, 7, U"\U000002D9"},  /* KC_H */
+    {LANG_ENGB, OS_LEGEND_MACOS, 8, U"\U000002C6"},  /* KC_I */
+    {LANG_ENGB, OS_LEGEND_LINUX, 8, U"\U00002192"},  /* KC_I */
+    {LANG_ENGB, OS_LEGEND_MACOS, 9, U"\U00002206"},  /* KC_J */
+    {LANG_ENGB, OS_LEGEND_LINUX, 10, U"\U00000138"},  /* KC_K */
+    {LANG_ENGB, OS_LEGEND_MACOS, 10, U"\U000002DA"},  /* KC_K */
+    {LANG_ENGB, OS_LEGEND_MACOS, 11, U"\U000000AC"},  /* KC_L */
+    {LANG_ENGB, OS_LEGEND_LINUX, 11, U"\U00000142"},  /* KC_L */
+    {LANG_ENGB, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 12, U"\U000000B5"},  /* KC_M */
+    {LANG_ENGB, OS_LEGEND_MACOS, 13, U"\U000002DC"},  /* KC_N */
+    {LANG_ENGB, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 14, U"\U000000F8"},  /* KC_O */
+    {LANG_ENGB, OS_LEGEND_LINUX, 15, U"\U000000FE"},  /* KC_P */
+    {LANG_ENGB, OS_LEGEND_MACOS, 15, U"\U000003C0"},  /* KC_P */
+    {LANG_ENGB, OS_LEGEND_LINUX, 16, U"@"},  /* KC_Q */
+    {LANG_ENGB, OS_LEGEND_MACOS, 16, U"\U00000153"},  /* KC_Q */
+    {LANG_ENGB, OS_LEGEND_MACOS, 17, U"\U000000AE"},  /* KC_R */
+    {LANG_ENGB, OS_LEGEND_LINUX, 17, U"\U000000B6"},  /* KC_R */
+    {LANG_ENGB, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 18, U"\U000000DF"},  /* KC_S */
+    {LANG_ENGB, OS_LEGEND_LINUX, 19, U"\U00000167"},  /* KC_T */
+    {LANG_ENGB, OS_LEGEND_MACOS, 19, U"\U00002020"},  /* KC_T */
+    {LANG_ENGB, OS_LEGEND_MACOS, 20, U"\U000000A8"},  /* KC_U */
+    {LANG_ENGB, OS_LEGEND_LINUX, 20, U"\U00002193"},  /* KC_U */
+    {LANG_ENGB, OS_LEGEND_LINUX, 21, U"\U0000201E"},  /* KC_V */
+    {LANG_ENGB, OS_LEGEND_MACOS, 21, U"\U0000221A"},  /* KC_V */
+    {LANG_ENGB, OS_LEGEND_MACOS, 22, U"\U00002211"},  /* KC_W */
+    {LANG_ENGB, OS_LEGEND_LINUX, 23, U"\U000000BB"},  /* KC_X */
+    {LANG_ENGB, OS_LEGEND_MACOS, 23, U"\U00002248"},  /* KC_X */
+    {LANG_ENGB, OS_LEGEND_MACOS, 24, U"\U000000A5"},  /* KC_Y */
+    {LANG_ENGB, OS_LEGEND_LINUX, 24, U"\U00002190"},  /* KC_Y */
+    {LANG_ENGB, OS_LEGEND_LINUX, 25, U"\U000000AB"},  /* KC_Z */
+    {LANG_ENGB, OS_LEGEND_MACOS, 25, U"\U000003A9"},  /* KC_Z */
+    {LANG_ENGB, OS_LEGEND_MACOS, 26, U"\U000000A1"},  /* KC_1 */
+    {LANG_ENGB, OS_LEGEND_LINUX, 26, U"\U000000B9"},  /* KC_1 */
+    {LANG_ENGB, OS_LEGEND_LINUX, 27, U"\U000000B2"},  /* KC_2 */
+    {LANG_ENGB, OS_LEGEND_LINUX, 28, U"\U000000B3"},  /* KC_3 */
+    {LANG_ENGB, OS_LEGEND_LINUX, 30, U"\U000000BD"},  /* KC_5 */
+    {LANG_ENGB, OS_LEGEND_MACOS, 30, U"\U0000221E"},  /* KC_5 */
+    {LANG_ENGB, OS_LEGEND_LINUX, 31, U"\U000000BE"},  /* KC_6 */
+    {LANG_ENGB, OS_LEGEND_LINUX, 32, U"{"},  /* KC_7 */
+    {LANG_ENGB, OS_LEGEND_MACOS, 32, U"\U000000B6"},  /* KC_7 */
+    {LANG_ENGB, OS_LEGEND_LINUX, 33, U"["},  /* KC_8 */
+    {LANG_ENGB, OS_LEGEND_LINUX, 34, U"]"},  /* KC_9 */
+    {LANG_ENGB, OS_LEGEND_MACOS, 34, U"\U000000AA"},  /* KC_9 */
+    {LANG_ENGB, OS_LEGEND_LINUX, 35, U"}"},  /* KC_0 */
+    {LANG_ENGB, OS_LEGEND_MACOS, 35, U"\U000000BA"},  /* KC_0 */
+    {LANG_ENGB, OS_LEGEND_LINUX, 42, U"\U000000B8"},  /* KC_EQUAL */
+    {LANG_ENGB, OS_LEGEND_MACOS, 42, U"\U00002260"},  /* KC_EQUAL */
+    {LANG_ENGB, OS_LEGEND_LINUX, 43, U"\U000000A8"},  /* KC_LBRC */
+    {LANG_ENGB, OS_LEGEND_LINUX, 44, U"~"},  /* KC_RBRC */
+    {LANG_ENGB, OS_LEGEND_LINUX, 45, U"`"},  /* KC_BACKSLASH */
+    {LANG_ENGB, OS_LEGEND_MACOS, 45, U"\U000000AB"},  /* KC_BACKSLASH */
+    {LANG_ENGB, OS_LEGEND_MACOS, 46, U"\U000000AB"},  /* KC_NONUS_HASH */
+    {LANG_ENGB, OS_LEGEND_LINUX, 47, U"\U000000B4"},  /* KC_SEMICOLON */
+    {LANG_ENGB, OS_LEGEND_LINUX, 48, U"^"},  /* KC_QUOTE */
+    {LANG_ENGB, OS_LEGEND_MACOS, 48, U"\U000000E6"},  /* KC_QUOTE */
+    {LANG_ENGB, OS_LEGEND_LINUX, 49, U"|"},  /* KC_GRAVE */
+    {LANG_ENGB, OS_LEGEND_MACOS, 50, U"\U00002264"},  /* KC_COMMA */
+    {LANG_ENGB, OS_LEGEND_LINUX, 51, U"\U000000B7"},  /* KC_DOT */
+    {LANG_ENGB, OS_LEGEND_MACOS, 51, U"\U00002265"},  /* KC_DOT */
+    {LANG_ENGB, OS_LEGEND_LINUX, 53, U"|"},  /* KC_NONUS_BACKSLASH */
+    {LANG_ESMX, OS_LEGEND_LINUX, 0, U"\U000000E6"},  /* KC_A */
+    {LANG_ESMX, OS_LEGEND_LINUX, 2, U"\U000000A2"},  /* KC_C */
+    {LANG_ESMX, OS_LEGEND_MACOS, 2, U"\U000000E7"},  /* KC_C */
+    {LANG_ESMX, OS_LEGEND_LINUX, 3, U"\U000000F0"},  /* KC_D */
+    {LANG_ESMX, OS_LEGEND_MACOS, 3, U"\U00002202"},  /* KC_D */
+    {LANG_ESMX, OS_LEGEND_LINUX, 5, U"\U00000111"},  /* KC_F */
+    {LANG_ESMX, OS_LEGEND_LINUX, 6, U"\U0000014B"},  /* KC_G */
+    {LANG_ESMX, OS_LEGEND_LINUX, 7, U"\U00000127"},  /* KC_H */
+    {LANG_ESMX, OS_LEGEND_MACOS, 8, U"\U00000131"},  /* KC_I */
+    {LANG_ESMX, OS_LEGEND_LINUX, 8, U"\U00002192"},  /* KC_I */
+    {LANG_ESMX, OS_LEGEND_LINUX, 10, U"\U00000138"},  /* KC_K */
+    {LANG_ESMX, OS_LEGEND_LINUX, 11, U"\U00000142"},  /* KC_L */
+    {LANG_ESMX, OS_LEGEND_LINUX, 12, U"\U000000B5"},  /* KC_M */
+    {LANG_ESMX, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 14, U"\U000000F8"},  /* KC_O */
+    {LANG_ESMX, OS_LEGEND_LINUX, 15, U"\U000000FE"},  /* KC_P */
+    {LANG_ESMX, OS_LEGEND_MACOS, 15, U"\U000003C0"},  /* KC_P */
+    {LANG_ESMX, OS_LEGEND_LINUX, 17, U"\U000000B6"},  /* KC_R */
+    {LANG_ESMX, OS_LEGEND_LINUX, 18, U"\U000000DF"},  /* KC_S */
+    {LANG_ESMX, OS_LEGEND_LINUX, 19, U"\U00000167"},  /* KC_T */
+    {LANG_ESMX, OS_LEGEND_MACOS, 19, U"\U00002020"},  /* KC_T */
+    {LANG_ESMX, OS_LEGEND_LINUX, 20, U"\U00002193"},  /* KC_U */
+    {LANG_ESMX, OS_LEGEND_LINUX, 21, U"\U0000201E"},  /* KC_V */
+    {LANG_ESMX, OS_LEGEND_MACOS, 21, U"\U0000221A"},  /* KC_V */
+    {LANG_ESMX, OS_LEGEND_LINUX, 23, U"\U000000BB"},  /* KC_X */
+    {LANG_ESMX, OS_LEGEND_LINUX, 24, U"\U00002190"},  /* KC_Y */
+    {LANG_ESMX, OS_LEGEND_LINUX, 25, U"\U000000AB"},  /* KC_Z */
+    {LANG_ESMX, OS_LEGEND_LINUX, 26, U"|"},  /* KC_1 */
+    {LANG_ESMX, OS_LEGEND_LINUX, 27, U"@"},  /* KC_2 */
+    {LANG_ESMX, OS_LEGEND_LINUX, 28, U"\U000000B7"},  /* KC_3 */
+    {LANG_ESMX, OS_LEGEND_LINUX, 29, U"~"},  /* KC_4 */
+    {LANG_ESMX, OS_LEGEND_LINUX, 30, U"\U000000BD"},  /* KC_5 */
+    {LANG_ESMX, OS_LEGEND_MACOS, 30, U"\U0000221E"},  /* KC_5 */
+    {LANG_ESMX, OS_LEGEND_LINUX, 31, U"\U000000AC"},  /* KC_6 */
+    {LANG_ESMX, OS_LEGEND_LINUX, 32, U"{"},  /* KC_7 */
+    {LANG_ESMX, OS_LEGEND_MACOS, 32, U"\U000000B6"},  /* KC_7 */
+    {LANG_ESMX, OS_LEGEND_LINUX, 33, U"["},  /* KC_8 */
+    {LANG_ESMX, OS_LEGEND_LINUX, 34, U"]"},  /* KC_9 */
+    {LANG_ESMX, OS_LEGEND_MACOS, 34, U"\U000000AA"},  /* KC_9 */
+    {LANG_ESMX, OS_LEGEND_LINUX, 35, U"}"},  /* KC_0 */
+    {LANG_ESMX, OS_LEGEND_MACOS, 35, U"\U000000BA"},  /* KC_0 */
+    {LANG_ESMX, OS_LEGEND_LINUX, 42, U"\U000000B8"},  /* KC_EQUAL */
+    {LANG_ESMX, OS_LEGEND_MACOS, 42, U"\U00002260"},  /* KC_EQUAL */
+    {LANG_ESMX, OS_LEGEND_LINUX, 43, U"\U000000A8"},  /* KC_LBRC */
+    {LANG_ESMX, OS_LEGEND_MACOS, 43, U"\U000000AB"},  /* KC_LBRC */
+    {LANG_ESMX, OS_LEGEND_LINUX, 47, U"~"},  /* KC_SEMICOLON */
+    {LANG_ESMX, OS_LEGEND_LINUX, 51, U"\U000000B7"},  /* KC_DOT */
+    {LANG_ESMX, OS_LEGEND_LINUX, 53, U"\\"},  /* KC_NONUS_BACKSLASH */
+    {LANG_ESMX, OS_LEGEND_MACOS, 53, U"\U000000AC"},  /* KC_NONUS_BACKSLASH */
+    {LANG_DECH, OS_LEGEND_MACOS, 0, U"\U000000E5"},  /* KC_A */
+    {LANG_DECH, OS_LEGEND_LINUX, 0, U"\U000000E6"},  /* KC_A */
+    {LANG_DECH, OS_LEGEND_MACOS, 1, U"\U0000222B"},  /* KC_B */
+    {LANG_DECH, OS_LEGEND_LINUX, 2, U"\U000000A2"},  /* KC_C */
+    {LANG_DECH, OS_LEGEND_MACOS, 2, U"\U000000A9"},  /* KC_C */
+    {LANG_DECH, OS_LEGEND_LINUX, 3, U"\U000000F0"},  /* KC_D */
+    {LANG_DECH, OS_LEGEND_MACOS, 3, U"\U00002202"},  /* KC_D */
+    {LANG_DECH, OS_LEGEND_LINUX, 5, U"\U00000111"},  /* KC_F */
+    {LANG_DECH, OS_LEGEND_MACOS, 5, U"\U00000192"},  /* KC_F */
+    {LANG_DECH, OS_LEGEND_LINUX, 6, U"\U0000014B"},  /* KC_G */
+    {LANG_DECH, OS_LEGEND_MACOS, 7, U"\U000000AA"},  /* KC_H */
+    {LANG_DECH, OS_LEGEND_LINUX, 7, U"\U00000127"},  /* KC_H */
+    {LANG_DECH, OS_LEGEND_MACOS, 8, U"\U000000A1"},  /* KC_I */
+    {LANG_DECH, OS_LEGEND_LINUX, 8, U"\U00002192"},  /* KC_I */
+    {LANG_DECH, OS_LEGEND_MACOS, 9, U"\U000000BA"},  /* KC_J */
+    {LANG_DECH, OS_LEGEND_LINUX, 10, U"\U00000138"},  /* KC_K */
+    {LANG_DECH, OS_LEGEND_MACOS, 10, U"\U00002206"},  /* KC_K */
+    {LANG_DECH, OS_LEGEND_LINUX, 11, U"\U00000142"},  /* KC_L */
+    {LANG_DECH, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 12, U"\U000000B5"},  /* KC_M */
+    {LANG_DECH, OS_LEGEND_LINUX, 13, U"\U0000201D"},  /* KC_N */
+    {LANG_DECH, OS_LEGEND_MACOS, 14, U"\U000000F8"},  /* KC_O */
+    {LANG_DECH, OS_LEGEND_LINUX, 14, U"\U00000153"},  /* KC_O */
+    {LANG_DECH, OS_LEGEND_LINUX, 15, U"\U000000FE"},  /* KC_P */
+    {LANG_DECH, OS_LEGEND_MACOS, 15, U"\U000003C0"},  /* KC_P */
+    {LANG_DECH, OS_LEGEND_LINUX, 16, U"@"},  /* KC_Q */
+    {LANG_DECH, OS_LEGEND_MACOS, 16, U"\U00000153"},  /* KC_Q */
+    {LANG_DECH, OS_LEGEND_MACOS, 17, U"\U000000AE"},  /* KC_R */
+    {LANG_DECH, OS_LEGEND_LINUX, 17, U"\U000000B6"},  /* KC_R */
+    {LANG_DECH, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 18, U"\U000000DF"},  /* KC_S */
+    {LANG_DECH, OS_LEGEND_LINUX, 19, U"\U00000167"},  /* KC_T */
+    {LANG_DECH, OS_LEGEND_MACOS, 19, U"\U00002020"},  /* KC_T */
+    {LANG_DECH, OS_LEGEND_LINUX, 20, U"\U00002193"},  /* KC_U */
+    {LANG_DECH, OS_LEGEND_MACOS, 21, U"\U0000221A"},  /* KC_V */
+    {LANG_DECH, OS_LEGEND_MACOS, 22, U"\U00002211"},  /* KC_W */
+    {LANG_DECH, OS_LEGEND_LINUX, 23, U"\U000000BB"},  /* KC_X */
+    {LANG_DECH, OS_LEGEND_MACOS, 23, U"\U00002248"},  /* KC_X */
+    {LANG_DECH, OS_LEGEND_MACOS, 24, U"\U000003A9"},  /* KC_Y */
+    {LANG_DECH, OS_LEGEND_LINUX, 24, U"\U00002190"},  /* KC_Y */
+    {LANG_DECH, OS_LEGEND_MACOS, 25, U"\U000000A5"},  /* KC_Z */
+    {LANG_DECH, OS_LEGEND_LINUX, 25, U"\U000000AB"},  /* KC_Z */
+    {LANG_DECH, OS_LEGEND_LINUX, 26, U"|"},  /* KC_1 */
+    {LANG_DECH, OS_LEGEND_LINUX, 29, U"\U000000BC"},  /* KC_4 */
+    {LANG_DECH, OS_LEGEND_MACOS, 29, U"\U000000C7"},  /* KC_4 */
+    {LANG_DECH, OS_LEGEND_LINUX, 30, U"\U000000BD"},  /* KC_5 */
+    {LANG_DECH, OS_LEGEND_LINUX, 34, U"]"},  /* KC_9 */
+    {LANG_DECH, OS_LEGEND_LINUX, 35, U"}"},  /* KC_0 */
+    {LANG_DECH, OS_LEGEND_MACOS, 35, U"\U00002260"},  /* KC_0 */
+    {LANG_DECH, OS_LEGEND_MACOS, 41, U"\U000000BF"},  /* KC_MINUS */
+    {LANG_DECH, OS_LEGEND_MACOS, 45, U"\U000000B6"},  /* KC_BACKSLASH */
+    {LANG_DECH, OS_LEGEND_MACOS, 46, U"\U000000B6"},  /* KC_NONUS_HASH */
+    {LANG_DECH, OS_LEGEND_LINUX, 47, U"\U000000B4"},  /* KC_SEMICOLON */
+    {LANG_DECH, OS_LEGEND_MACOS, 48, U"\U000000E6"},  /* KC_QUOTE */
+    {LANG_DECH, OS_LEGEND_LINUX, 49, U"\U000000AC"},  /* KC_GRAVE */
+    {LANG_DECH, OS_LEGEND_MACOS, 49, U"\U00002264"},  /* KC_GRAVE */
+    {LANG_DECH, OS_LEGEND_MACOS, 50, U"\U000000AB"},  /* KC_COMMA */
+    {LANG_DECH, OS_LEGEND_LINUX, 51, U"\U000000B7"},  /* KC_DOT */
+    {LANG_FRBE, OS_LEGEND_MACOS, 0, U"\U00002021"},  /* KC_A */
+    {LANG_FRBE, OS_LEGEND_MACOS, 1, U"\U000000DF"},  /* KC_B */
+    {LANG_FRBE, OS_LEGEND_LINUX, 1, U"\U0000201C"},  /* KC_B */
+    {LANG_FRBE, OS_LEGEND_LINUX, 2, U"\U000000A2"},  /* KC_C */
+    {LANG_FRBE, OS_LEGEND_MACOS, 2, U"\U000000A9"},  /* KC_C */
+    {LANG_FRBE, OS_LEGEND_LINUX, 3, U"\U000000F0"},  /* KC_D */
+    {LANG_FRBE, OS_LEGEND_MACOS, 3, U"\U00002202"},  /* KC_D */
+    {LANG_FRBE, OS_LEGEND_LINUX, 5, U"\U00000111"},  /* KC_F */
+    {LANG_FRBE, OS_LEGEND_MACOS, 5, U"\U00000192"},  /* KC_F */
+    {LANG_FRBE, OS_LEGEND_LINUX, 6, U"\U0000014B"},  /* KC_G */
+    {LANG_FRBE, OS_LEGEND_MACOS, 7, U"\U000000CC"},  /* KC_H */
+    {LANG_FRBE, OS_LEGEND_LINUX, 7, U"\U00000127"},  /* KC_H */
+    {LANG_FRBE, OS_LEGEND_LINUX, 8, U"\U00002192"},  /* KC_I */
+    {LANG_FRBE, OS_LEGEND_MACOS, 9, U"\U000000CF"},  /* KC_J */
+    {LANG_FRBE, OS_LEGEND_MACOS, 10, U"\U000000C8"},  /* KC_K */
+    {LANG_FRBE, OS_LEGEND_LINUX, 10, U"\U00000138"},  /* KC_K */
+    {LANG_FRBE, OS_LEGEND_MACOS, 11, U"\U000000AC"},  /* KC_L */
+    {LANG_FRBE, OS_LEGEND_LINUX, 11, U"\U00000142"},  /* KC_L */
+    {LANG_FRBE, OS_LEGEND_LINUX, 12, U"\U000000B8"},  /* KC_M */
+    {LANG_FRBE, OS_LEGEND_MACOS, 12, U"\U0000221E"},  /* KC_M */
+    {LANG_FRBE, OS_LEGEND_LINUX, 13, U"\U0000201D"},  /* KC_N */
+    {LANG_FRBE, OS_LEGEND_LINUX, 15, U"\U000000FE"},  /* KC_P */
+    {LANG_FRBE, OS_LEGEND_MACOS, 15, U"\U000003C0"},  /* KC_P */
+    {LANG_FRBE, OS_LEGEND_LINUX, 16, U"@"},  /* KC_Q */
+    {LANG_FRBE, OS_LEGEND_MACOS, 17, U"\U000000AE"},  /* KC_R */
+    {LANG_FRBE, OS_LEGEND_LINUX, 17, U"\U000000B6"},  /* KC_R */
+    {LANG_FRBE, OS_LEGEND_MACOS, 18, U"\U000000D2"},  /* KC_S */
+    {LANG_FRBE, OS_LEGEND_LINUX, 18, U"\U000000DF"},  /* KC_S */
+    {LANG_FRBE, OS_LEGEND_LINUX, 19, U"\U00000167"},  /* KC_T */
+    {LANG_FRBE, OS_LEGEND_MACOS, 19, U"\U00002020"},  /* KC_T */
+    {LANG_FRBE, OS_LEGEND_MACOS, 20, U"\U000000BA"},  /* KC_U */
+    {LANG_FRBE, OS_LEGEND_LINUX, 20, U"\U00002193"},  /* KC_U */
+    {LANG_FRBE, OS_LEGEND_LINUX, 21, U"\U0000201E"},  /* KC_V */
+    {LANG_FRBE, OS_LEGEND_MACOS, 22, U"\U000000C2"},  /* KC_W */
+    {LANG_FRBE, OS_LEGEND_MACOS, 23, U"\U00002248"},  /* KC_X */
+    {LANG_FRBE, OS_LEGEND_MACOS, 24, U"\U000000DA"},  /* KC_Y */
+    {LANG_FRBE, OS_LEGEND_LINUX, 24, U"\U00002190"},  /* KC_Y */
+    {LANG_FRBE, OS_LEGEND_MACOS, 25, U"\U00002039"},  /* KC_Z */
+    {LANG_FRBE, OS_LEGEND_MACOS, 28, U"\U0000201C"},  /* KC_3 */
+    {LANG_FRBE, OS_LEGEND_LINUX, 29, U"\U000000BC"},  /* KC_4 */
+    {LANG_FRBE, OS_LEGEND_MACOS, 29, U"\U00002018"},  /* KC_4 */
+    {LANG_FRBE, OS_LEGEND_LINUX, 30, U"\U000000BD"},  /* KC_5 */
+    {LANG_FRBE, OS_LEGEND_MACOS, 31, U"\U000000B6"},  /* KC_6 */
+    {LANG_FRBE, OS_LEGEND_LINUX, 32, U"{"},  /* KC_7 */
+    {LANG_FRBE, OS_LEGEND_LINUX, 33, U"["},  /* KC_8 */
+    {LANG_FRBE, OS_LEGEND_MACOS, 33, U"\U000000A1"},  /* KC_8 */
+    {LANG_FRBE, OS_LEGEND_WINDOWS, 34, U"{"},  /* KC_9 */
+    {LANG_FRBE, OS_LEGEND_MACOS, 34, U"\U000000C7"},  /* KC_9 */
+    {LANG_FRBE, OS_LEGEND_MACOS, 35, U"\U000000F8"},  /* KC_0 */
+    {LANG_FRBE, OS_LEGEND_LINUX, 41, U"\\"},  /* KC_MINUS */
+    {LANG_FRBE, OS_LEGEND_LINUX, 42, U"\U000000B8"},  /* KC_EQUAL */
+    {LANG_FRBE, OS_LEGEND_WINDOWS, 43, U"["},  /* KC_LBRC */
+    {LANG_FRBE, OS_LEGEND_LINUX, 47, U"\U000000B4"},  /* KC_SEMICOLON */
+    {LANG_FRBE, OS_LEGEND_MACOS, 47, U"\U000000B5"},  /* KC_SEMICOLON */
+    {LANG_FRBE, OS_LEGEND_MACOS, 48, U"\U000000D9"},  /* KC_QUOTE */
+    {LANG_FRBE, OS_LEGEND_LINUX, 49, U"\U000000AC"},  /* KC_GRAVE */
+    {LANG_FRBE, OS_LEGEND_MACOS, 49, U"\U00002264"},  /* KC_GRAVE */
+    {LANG_FRBE, OS_LEGEND_LINUX, 51, U"\U000000B7"},  /* KC_DOT */
+    {LANG_FRBE, OS_LEGEND_MACOS, 52, U"\U00002260"},  /* KC_SLASH */
+    {LANG_FRCA, OS_LEGEND_MACOS, 3, U"\U00002202"},  /* KC_D */
+    {LANG_FRCA, OS_LEGEND_MACOS, 11, U"\U000000F8"},  /* KC_L */
+    {LANG_FRCA, OS_LEGEND_MACOS, 13, U"\U000000F1"},  /* KC_N */
+    {LANG_FRCA, OS_LEGEND_MACOS, 16, U"\U000003C0"},  /* KC_Q */
+    {LANG_FRCA, OS_LEGEND_LINUX, 24, U"\U000000A5"},  /* KC_Y */
+    {LANG_FRCA, OS_LEGEND_MACOS, 30, U"\U0000221E"},  /* KC_5 */
+    {LANG_FRCA, OS_LEGEND_MACOS, 34, U"\U00002020"},  /* KC_9 */
+    {LANG_FRCA, OS_LEGEND_MACOS, 42, U"\U00002260"},  /* KC_EQUAL */
+    {LANG_FRCA, OS_LEGEND_MACOS, 45, U"\U000000AB"},  /* KC_BACKSLASH */
+    {LANG_FRCA, OS_LEGEND_MACOS, 46, U"\U000000AB"},  /* KC_NONUS_HASH */
+    {LANG_FRCA, OS_LEGEND_MACOS, 50, U"\U00002018"},  /* KC_COMMA */
+    {LANG_FRCA, OS_LEGEND_MACOS, 51, U"\U000000B7"},  /* KC_DOT */
+    {LANG_THTH, OS_LEGEND_MACOS, 45, U"\U000000AB"},  /* KC_BACKSLASH */
+    {LANG_THTH, OS_LEGEND_MACOS, 46, U"\U000000AB"},  /* KC_NONUS_HASH */
+    {LANG_BNIN, OS_LEGEND_MACOS, 12, U"<"},  /* KC_M */
+    {LANG_BNIN, OS_LEGEND_MACOS, 28, U"$"},  /* KC_3 */
+    {LANG_BNIN, OS_LEGEND_LINUX, 42, U"\U0000098B"},  /* KC_EQUAL */
+    {LANG_BNIN, OS_LEGEND_MACOS, 46, U"\\"},  /* KC_NONUS_HASH */
+    {LANG_BNIN, OS_LEGEND_MACOS, 50, U"\U000009F3"},  /* KC_COMMA */
+    {LANG_BNIN, OS_LEGEND_MACOS, 51, U"\U00000965"},  /* KC_DOT */
+    {LANG_BNIN, OS_LEGEND_LINUX, 53, U"|"},  /* KC_NONUS_BACKSLASH */
+    {LANG_TEIN, OS_LEGEND_MACOS, 5, U"\U00000C62"},  /* KC_F */
+    {LANG_TEIN, OS_LEGEND_MACOS, 17, U"\U00000C63"},  /* KC_R */
+    {LANG_TEIN, OS_LEGEND_MACOS, 28, U"#"},  /* KC_3 */
+    {LANG_TEIN, OS_LEGEND_MACOS, 30, U"%"},  /* KC_5 */
+    {LANG_TEIN, OS_LEGEND_MACOS, 31, U"^"},  /* KC_6 */
+    {LANG_TEIN, OS_LEGEND_MACOS, 41, U"\U00000C7F"},  /* KC_MINUS */
+    {LANG_TEIN, OS_LEGEND_LINUX, 41, U"\U0000E142"},  /* KC_MINUS */
+    {LANG_TEIN, OS_LEGEND_LINUX, 44, U"\U00000C1E"},  /* KC_RBRC */
+    {LANG_TEIN, OS_LEGEND_MACOS, 49, U"\U000020B9"},  /* KC_GRAVE */
+    {LANG_TEIN, OS_LEGEND_MACOS, 50, U"<"},  /* KC_COMMA */
+    {LANG_TEIN, OS_LEGEND_MACOS, 51, U"\U00000965"},  /* KC_DOT */
+    {LANG_TEIN, OS_LEGEND_LINUX, 53, U"|"},  /* KC_NONUS_BACKSLASH */
+    {LANG_TAIN, OS_LEGEND_MACOS, 2, U"\U0000E16A"},  /* KC_C */
+    {LANG_TAIN, OS_LEGEND_MACOS, 6, U"\U0000E167"},  /* KC_G */
+    {LANG_TAIN, OS_LEGEND_LINUX, 26, U"1"},  /* KC_1 */
+    {LANG_TAIN, OS_LEGEND_MACOS, 26, U"\U000000A1"},  /* KC_1 */
+    {LANG_TAIN, OS_LEGEND_LINUX, 27, U"2"},  /* KC_2 */
+    {LANG_TAIN, OS_LEGEND_LINUX, 28, U"3"},  /* KC_3 */
+    {LANG_TAIN, OS_LEGEND_LINUX, 29, U"4"},  /* KC_4 */
+    {LANG_TAIN, OS_LEGEND_LINUX, 30, U"5"},  /* KC_5 */
+    {LANG_TAIN, OS_LEGEND_LINUX, 31, U"6"},  /* KC_6 */
+    {LANG_TAIN, OS_LEGEND_LINUX, 32, U"7"},  /* KC_7 */
+    {LANG_TAIN, OS_LEGEND_LINUX, 33, U"8"},  /* KC_8 */
+    {LANG_TAIN, OS_LEGEND_LINUX, 34, U"9"},  /* KC_9 */
+    {LANG_TAIN, OS_LEGEND_LINUX, 35, U"0"},  /* KC_0 */
+    {LANG_TAIN, OS_LEGEND_MACOS, 43, U"\U0000201C"},  /* KC_LBRC */
+    {LANG_TAIN, OS_LEGEND_LINUX, 44, U"\U00000B9E"},  /* KC_RBRC */
+    {LANG_TAIN, OS_LEGEND_MACOS, 44, U"\U00002018"},  /* KC_RBRC */
+    {LANG_TAIN, OS_LEGEND_MACOS, 45, U"\U000000AB"},  /* KC_BACKSLASH */
+    {LANG_TAIN, OS_LEGEND_MACOS, 46, U"\U000000AB"},  /* KC_NONUS_HASH */
+    {LANG_TAIN, OS_LEGEND_MACOS, 50, U"\U00000BF9"},  /* KC_COMMA */
+    {LANG_TAIN, OS_LEGEND_LINUX, 53, U"|"},  /* KC_NONUS_BACKSLASH */
+    {LANG_ZHTW, OS_LEGEND_MACOS, 0, U"\U000000E5"},  /* KC_A */
+    {LANG_ZHTW, OS_LEGEND_MACOS, 1, U"\U0000222B"},  /* KC_B */
+    {LANG_ZHTW, OS_LEGEND_MACOS, 2, U"\U000000E7"},  /* KC_C */
+    {LANG_ZHTW, OS_LEGEND_MACOS, 3, U"\U00002202"},  /* KC_D */
+    {LANG_ZHTW, OS_LEGEND_MACOS, 4, U"\U000000B4"},  /* KC_E */
+    {LANG_ZHTW, OS_LEGEND_MACOS, 5, U"\U00000192"},  /* KC_F */
+    {LANG_ZHTW, OS_LEGEND_MACOS, 6, U"\U000000A9"},  /* KC_G */
+    {LANG_ZHTW, OS_LEGEND_MACOS, 7, U"\U000002D9"},  /* KC_H */
+    {LANG_ZHTW, OS_LEGEND_MACOS, 8, U"\U000002C6"},  /* KC_I */
+    {LANG_ZHTW, OS_LEGEND_MACOS, 9, U"\U00002206"},  /* KC_J */
+    {LANG_ZHTW, OS_LEGEND_MACOS, 10, U"\U000002DA"},  /* KC_K */
+    {LANG_ZHTW, OS_LEGEND_MACOS, 11, U"\U000000AC"},  /* KC_L */
+    {LANG_ZHTW, OS_LEGEND_MACOS, 12, U"\U000000B5"},  /* KC_M */
+    {LANG_ZHTW, OS_LEGEND_MACOS, 13, U"\U000002DC"},  /* KC_N */
+    {LANG_ZHTW, OS_LEGEND_MACOS, 14, U"\U000000F8"},  /* KC_O */
+    {LANG_ZHTW, OS_LEGEND_MACOS, 15, U"\U000003C0"},  /* KC_P */
+    {LANG_ZHTW, OS_LEGEND_MACOS, 16, U"\U00000153"},  /* KC_Q */
+    {LANG_ZHTW, OS_LEGEND_MACOS, 17, U"\U000000AE"},  /* KC_R */
+    {LANG_ZHTW, OS_LEGEND_MACOS, 18, U"\U000000DF"},  /* KC_S */
+    {LANG_ZHTW, OS_LEGEND_MACOS, 19, U"\U00002020"},  /* KC_T */
+    {LANG_ZHTW, OS_LEGEND_MACOS, 20, U"\U000000A8"},  /* KC_U */
+    {LANG_ZHTW, OS_LEGEND_MACOS, 21, U"\U0000221A"},  /* KC_V */
+    {LANG_ZHTW, OS_LEGEND_MACOS, 22, U"\U00002211"},  /* KC_W */
+    {LANG_ZHTW, OS_LEGEND_MACOS, 23, U"\U00002248"},  /* KC_X */
+    {LANG_ZHTW, OS_LEGEND_MACOS, 24, U"\U000000A5"},  /* KC_Y */
+    {LANG_ZHTW, OS_LEGEND_MACOS, 25, U"\U000003A9"},  /* KC_Z */
+    {LANG_ZHTW, OS_LEGEND_MACOS, 42, U"\U00002260"},  /* KC_EQUAL */
+    {LANG_ZHTW, OS_LEGEND_MACOS, 45, U"\U000000AB"},  /* KC_BACKSLASH */
+    {LANG_ZHTW, OS_LEGEND_MACOS, 46, U"\U000000AB"},  /* KC_NONUS_HASH */
+    {LANG_ZHTW, OS_LEGEND_MACOS, 48, U"\U000000E6"},  /* KC_QUOTE */
+    {LANG_ZHTW, OS_LEGEND_MACOS, 50, U"\U00002264"},  /* KC_COMMA */
+    {LANG_ZHTW, OS_LEGEND_MACOS, 51, U"\U00002265"},  /* KC_DOT */
+    {LANG_KAGE, OS_LEGEND_LINUX, 26, U"'"},  /* KC_1 */
+    {LANG_KAGE, OS_LEGEND_LINUX, 29, U"\U00002116"},  /* KC_4 */
+    {LANG_KAGE, OS_LEGEND_MACOS, 34, U"\U000000BA"},  /* KC_9 */
+    {LANG_KAGE, OS_LEGEND_MACOS, 44, U"\U00002018"},  /* KC_RBRC */
+    {LANG_KAGE, OS_LEGEND_LINUX, 53, U"|"},  /* KC_NONUS_BACKSLASH */
+    {LANG_HYAM, OS_LEGEND_MACOS, 0, U"\U00000568"},  /* KC_A */
+    {LANG_HYAM, OS_LEGEND_MACOS, 2, U"\U00000581"},  /* KC_C */
+    {LANG_HYAM, OS_LEGEND_MACOS, 4, U"\U00000567"},  /* KC_E */
+    {LANG_HYAM, OS_LEGEND_MACOS, 5, U"\U00000192"},  /* KC_F */
+    {LANG_HYAM, OS_LEGEND_MACOS, 6, U"\U000000A9"},  /* KC_G */
+    {LANG_HYAM, OS_LEGEND_MACOS, 8, U"\U0000201E"},  /* KC_I */
+    {LANG_HYAM, OS_LEGEND_MACOS, 9, U"\U0000057B"},  /* KC_J */
+    {LANG_HYAM, OS_LEGEND_MACOS, 10, U"\U00000584"},  /* KC_K */
+    {LANG_HYAM, OS_LEGEND_MACOS, 11, U"\U00000572"},  /* KC_L */
+    {LANG_HYAM, OS_LEGEND_MACOS, 14, U"\U00000585"},  /* KC_O */
+    {LANG_HYAM, OS_LEGEND_MACOS, 15, U"\U00000583"},  /* KC_P */
+    {LANG_HYAM, OS_LEGEND_MACOS, 16, U"\U00000579"},  /* KC_Q */
+    {LANG_HYAM, OS_LEGEND_MACOS, 17, U"\U0000057C"},  /* KC_R */
+    {LANG_HYAM, OS_LEGEND_MACOS, 18, U"\U00000577"},  /* KC_S */
+    {LANG_HYAM, OS_LEGEND_MACOS, 19, U"\U00000569"},  /* KC_T */
+    {LANG_HYAM, OS_LEGEND_MACOS, 20, U"\U000000F7"},  /* KC_U */
+    {LANG_HYAM, OS_LEGEND_MACOS, 21, U"\U00000587"},  /* KC_V */
+    {LANG_HYAM, OS_LEGEND_MACOS, 24, U"\U00002020"},  /* KC_Y */
+    {LANG_HYAM, OS_LEGEND_WINDOWS, 41, U"-"},  /* KC_MINUS */
+    {LANG_HYAM, OS_LEGEND_MACOS, 42, U"\U00002260"},  /* KC_EQUAL */
+    {LANG_HYAM, OS_LEGEND_MACOS, 43, U"\U0000201C"},  /* KC_LBRC */
+    {LANG_HYAM, OS_LEGEND_MACOS, 44, U"\U00002018"},  /* KC_RBRC */
+    {LANG_HYAM, OS_LEGEND_MACOS, 45, U"\U000000AB"},  /* KC_BACKSLASH */
+    {LANG_HYAM, OS_LEGEND_MACOS, 46, U"\U000000AB"},  /* KC_NONUS_HASH */
+    {LANG_HYAM, OS_LEGEND_WINDOWS, 47, U";"},  /* KC_SEMICOLON */
+    {LANG_HYAM, OS_LEGEND_MACOS, 48, U"\U0000055B"},  /* KC_QUOTE */
+    {LANG_HYAM, OS_LEGEND_WINDOWS, 50, U","},  /* KC_COMMA */
+    {LANG_HYAM, OS_LEGEND_MACOS, 50, U"\U0000055D"},  /* KC_COMMA */
+    {LANG_HYAM, OS_LEGEND_MACOS, 51, U"\U00000589"},  /* KC_DOT */
+    {LANG_HYAM, OS_LEGEND_WINDOWS, 52, U"/"},  /* KC_SLASH */
+    {LANG_HYAM, OS_LEGEND_MACOS, 52, U"\U0000055E"},  /* KC_SLASH */
+    {LANG_IDID, OS_LEGEND_MACOS, 0, U"\U000000E5"},  /* KC_A */
+    {LANG_IDID, OS_LEGEND_MACOS, 1, U"\U0000222B"},  /* KC_B */
+    {LANG_IDID, OS_LEGEND_MACOS, 2, U"\U000000E7"},  /* KC_C */
+    {LANG_IDID, OS_LEGEND_MACOS, 3, U"\U00002202"},  /* KC_D */
+    {LANG_IDID, OS_LEGEND_MACOS, 4, U"\U000000B4"},  /* KC_E */
+    {LANG_IDID, OS_LEGEND_MACOS, 5, U"\U00000192"},  /* KC_F */
+    {LANG_IDID, OS_LEGEND_MACOS, 6, U"\U000000A9"},  /* KC_G */
+    {LANG_IDID, OS_LEGEND_MACOS, 7, U"\U000002D9"},  /* KC_H */
+    {LANG_IDID, OS_LEGEND_MACOS, 8, U"\U000002C6"},  /* KC_I */
+    {LANG_IDID, OS_LEGEND_MACOS, 9, U"\U00002206"},  /* KC_J */
+    {LANG_IDID, OS_LEGEND_MACOS, 10, U"\U000002DA"},  /* KC_K */
+    {LANG_IDID, OS_LEGEND_MACOS, 11, U"\U000000AC"},  /* KC_L */
+    {LANG_IDID, OS_LEGEND_MACOS, 12, U"\U000000B5"},  /* KC_M */
+    {LANG_IDID, OS_LEGEND_MACOS, 13, U"\U000002DC"},  /* KC_N */
+    {LANG_IDID, OS_LEGEND_MACOS, 14, U"\U000000F8"},  /* KC_O */
+    {LANG_IDID, OS_LEGEND_MACOS, 15, U"\U000003C0"},  /* KC_P */
+    {LANG_IDID, OS_LEGEND_MACOS, 16, U"\U00000153"},  /* KC_Q */
+    {LANG_IDID, OS_LEGEND_MACOS, 17, U"\U000000AE"},  /* KC_R */
+    {LANG_IDID, OS_LEGEND_MACOS, 18, U"\U000000DF"},  /* KC_S */
+    {LANG_IDID, OS_LEGEND_MACOS, 19, U"\U00002020"},  /* KC_T */
+    {LANG_IDID, OS_LEGEND_MACOS, 20, U"\U000000A8"},  /* KC_U */
+    {LANG_IDID, OS_LEGEND_MACOS, 21, U"\U0000221A"},  /* KC_V */
+    {LANG_IDID, OS_LEGEND_MACOS, 22, U"\U00002211"},  /* KC_W */
+    {LANG_IDID, OS_LEGEND_MACOS, 23, U"\U00002248"},  /* KC_X */
+    {LANG_IDID, OS_LEGEND_MACOS, 24, U"\U000000A5"},  /* KC_Y */
+    {LANG_IDID, OS_LEGEND_MACOS, 25, U"\U000003A9"},  /* KC_Z */
+    {LANG_IDID, OS_LEGEND_MACOS, 26, U"\U000000A1"},  /* KC_1 */
+    {LANG_IDID, OS_LEGEND_MACOS, 30, U"\U0000221E"},  /* KC_5 */
+    {LANG_IDID, OS_LEGEND_MACOS, 32, U"\U000000B6"},  /* KC_7 */
+    {LANG_IDID, OS_LEGEND_MACOS, 34, U"\U000000AA"},  /* KC_9 */
+    {LANG_IDID, OS_LEGEND_MACOS, 35, U"\U000000BA"},  /* KC_0 */
+    {LANG_IDID, OS_LEGEND_MACOS, 42, U"\U00002260"},  /* KC_EQUAL */
+    {LANG_IDID, OS_LEGEND_MACOS, 45, U"\U000000AB"},  /* KC_BACKSLASH */
+    {LANG_IDID, OS_LEGEND_MACOS, 46, U"\U000000AB"},  /* KC_NONUS_HASH */
+    {LANG_IDID, OS_LEGEND_MACOS, 48, U"\U000000E6"},  /* KC_QUOTE */
+    {LANG_IDID, OS_LEGEND_MACOS, 50, U"\U00002264"},  /* KC_COMMA */
+    {LANG_IDID, OS_LEGEND_MACOS, 51, U"\U00002265"},  /* KC_DOT */
+    {LANG_IDID, OS_LEGEND_LINUX, 53, U"|"},  /* KC_NONUS_BACKSLASH */
+    {LANG_AZAZ, OS_LEGEND_MACOS, 0, U"\U000000E4"},  /* KC_A */
+    {LANG_AZAZ, OS_LEGEND_MACOS, 1, U"\U000002D8"},  /* KC_B */
+    {LANG_AZAZ, OS_LEGEND_MACOS, 2, U"\U000000B8"},  /* KC_C */
+    {LANG_AZAZ, OS_LEGEND_MACOS, 3, U"\U000000F0"},  /* KC_D */
+    {LANG_AZAZ, OS_LEGEND_MACOS, 4, U"\U000000B4"},  /* KC_E */
+    {LANG_AZAZ, OS_LEGEND_MACOS, 5, U"\U00000192"},  /* KC_F */
+    {LANG_AZAZ, OS_LEGEND_MACOS, 6, U"\U000000A9"},  /* KC_G */
+    {LANG_AZAZ, OS_LEGEND_MACOS, 7, U"\U000002CD"},  /* KC_H */
+    {LANG_AZAZ, OS_LEGEND_MACOS, 9, U"\U000002DD"},  /* KC_J */
+    {LANG_AZAZ, OS_LEGEND_MACOS, 10, U"\U000002DA"},  /* KC_K */
+    {LANG_AZAZ, OS_LEGEND_MACOS, 11, U"-"},  /* KC_L */
+    {LANG_AZAZ, OS_LEGEND_MACOS, 12, U"\U000002DB"},  /* KC_M */
+    {LANG_AZAZ, OS_LEGEND_MACOS, 13, U"\U000002DC"},  /* KC_N */
+    {LANG_AZAZ, OS_LEGEND_MACOS, 14, U"\U000000AF"},  /* KC_O */
+    {LANG_AZAZ, OS_LEGEND_MACOS, 15, U","},  /* KC_P */
+    {LANG_AZAZ, OS_LEGEND_MACOS, 16, U"\U000002D9"},  /* KC_Q */
+    {LANG_AZAZ, OS_LEGEND_MACOS, 17, U"\U000000AE"},  /* KC_R */
+    {LANG_AZAZ, OS_LEGEND_MACOS, 18, U"\U000000DF"},  /* KC_S */
+    {LANG_AZAZ, OS_LEGEND_MACOS, 19, U"\U000000FE"},  /* KC_T */
+    {LANG_AZAZ, OS_LEGEND_MACOS, 20, U"\U000000A8"},  /* KC_U */
+    {LANG_AZAZ, OS_LEGEND_MACOS, 21, U"\U000002C7"},  /* KC_V */
+    {LANG_AZAZ, OS_LEGEND_MACOS, 23, U"."},  /* KC_X */
+    {LANG_AZAZ, OS_LEGEND_MACOS, 24, U"\U000000A5"},  /* KC_Y */
+    {LANG_AZAZ, OS_LEGEND_MACOS, 26, U"\U000000A1"},  /* KC_1 */
+    {LANG_AZAZ, OS_LEGEND_MACOS, 47, U";"},  /* KC_SEMICOLON */
+    {LANG_AZAZ, OS_LEGEND_MACOS, 50, U"<"},  /* KC_COMMA */
+    {LANG_AZAZ, OS_LEGEND_MACOS, 51, U">"},  /* KC_DOT */
+    {LANG_AZAZ, OS_LEGEND_MACOS, 52, U"?"},  /* KC_SLASH */
+    {LANG_ISIS, OS_LEGEND_MACOS, 0, U"\U000000E5"},  /* KC_A */
+    {LANG_ISIS, OS_LEGEND_LINUX, 0, U"\U000000E6"},  /* KC_A */
+    {LANG_ISIS, OS_LEGEND_MACOS, 1, U"\U0000222B"},  /* KC_B */
+    {LANG_ISIS, OS_LEGEND_LINUX, 2, U"\U000000A2"},  /* KC_C */
+    {LANG_ISIS, OS_LEGEND_MACOS, 2, U"\U000000E7"},  /* KC_C */
+    {LANG_ISIS, OS_LEGEND_MACOS, 3, U"\U00002202"},  /* KC_D */
+    {LANG_ISIS, OS_LEGEND_WINDOWS, 4, U"\U000020AC"},  /* KC_E */
+    {LANG_ISIS, OS_LEGEND_LINUX, 5, U"\U00000111"},  /* KC_F */
+    {LANG_ISIS, OS_LEGEND_MACOS, 5, U"\U00000192"},  /* KC_F */
+    {LANG_ISIS, OS_LEGEND_MACOS, 6, U"\U000000A9"},  /* KC_G */
+    {LANG_ISIS, OS_LEGEND_LINUX, 6, U"\U0000014B"},  /* KC_G */
+    {LANG_ISIS, OS_LEGEND_MACOS, 7, U"|"},  /* KC_H */
+    {LANG_ISIS, OS_LEGEND_LINUX, 7, U"\U00000127"},  /* KC_H */
+    {LANG_ISIS, OS_LEGEND_MACOS, 8, U"\U00000131"},  /* KC_I */
+    {LANG_ISIS, OS_LEGEND_LINUX, 8, U"\U00002192"},  /* KC_I */
+    {LANG_ISIS, OS_LEGEND_MACOS, 9, U"\U00002206"},  /* KC_J */
+    {LANG_ISIS, OS_LEGEND_MACOS, 10, U"\U000000AC"},  /* KC_K */
+    {LANG_ISIS, OS_LEGEND_LINUX, 10, U"\U00000138"},  /* KC_K */
+    {LANG_ISIS, OS_LEGEND_LINUX, 11, U"\U00000142"},  /* KC_L */
+    {LANG_ISIS, OS_LEGEND_MACOS, 11, U"\U00002026"},  /* KC_L */
+    {LANG_ISIS, OS_LEGEND_MACOS, 13, U"\U000002DC"},  /* KC_N */
+    {LANG_ISIS, OS_LEGEND_LINUX, 13, U"\U0000201D"},  /* KC_N */
+    {LANG_ISIS, OS_LEGEND_LINUX, 14, U"\U000000F8"},  /* KC_O */
+    {LANG_ISIS, OS_LEGEND_MACOS, 14, U"\U000002C6"},  /* KC_O */
+    {LANG_ISIS, OS_LEGEND_LINUX, 15, U"|"},  /* KC_P */
+    {LANG_ISIS, OS_LEGEND_MACOS, 15, U"\U000003C0"},  /* KC_P */
+    {LANG_ISIS, OS_LEGEND_MACOS, 17, U"\U000000AE"},  /* KC_R */
+    {LANG_ISIS, OS_LEGEND_LINUX, 17, U"\U000000B6"},  /* KC_R */
+    {LANG_ISIS, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 18, U"\U000000DF"},  /* KC_S */
+    {LANG_ISIS, OS_LEGEND_MACOS, 19, U"\U000000B0"},  /* KC_T */
+    {LANG_ISIS, OS_LEGEND_LINUX, 19, U"\U00000167"},  /* KC_T */
+    {LANG_ISIS, OS_LEGEND_MACOS, 20, U"\U000000A8"},  /* KC_U */
+    {LANG_ISIS, OS_LEGEND_LINUX, 20, U"\U00002193"},  /* KC_U */
+    {LANG_ISIS, OS_LEGEND_LINUX, 21, U"\U0000201E"},  /* KC_V */
+    {LANG_ISIS, OS_LEGEND_MACOS, 21, U"\U0000221A"},  /* KC_V */
+    {LANG_ISIS, OS_LEGEND_MACOS, 22, U"\U00002211"},  /* KC_W */
+    {LANG_ISIS, OS_LEGEND_MACOS, 23, U"~"},  /* KC_X */
+    {LANG_ISIS, OS_LEGEND_LINUX, 23, U"\U000000BB"},  /* KC_X */
+    {LANG_ISIS, OS_LEGEND_MACOS, 24, U"\U000000A5"},  /* KC_Y */
+    {LANG_ISIS, OS_LEGEND_LINUX, 24, U"\U00002190"},  /* KC_Y */
+    {LANG_ISIS, OS_LEGEND_LINUX, 25, U"\U000000AB"},  /* KC_Z */
+    {LANG_ISIS, OS_LEGEND_MACOS, 25, U"\U000003A9"},  /* KC_Z */
+    {LANG_ISIS, OS_LEGEND_MACOS, 26, U"\U000000A1"},  /* KC_1 */
+    {LANG_ISIS, OS_LEGEND_LINUX, 26, U"\U000000B9"},  /* KC_1 */
+    {LANG_ISIS, OS_LEGEND_MACOS, 27, U"@"},  /* KC_2 */
+    {LANG_ISIS, OS_LEGEND_LINUX, 27, U"\U000000B2"},  /* KC_2 */
+    {LANG_ISIS, OS_LEGEND_LINUX, 28, U"\U000000B3"},  /* KC_3 */
+    {LANG_ISIS, OS_LEGEND_LINUX, 29, U"\U000000BC"},  /* KC_4 */
+    {LANG_ISIS, OS_LEGEND_LINUX, 30, U"\U000000BD"},  /* KC_5 */
+    {LANG_ISIS, OS_LEGEND_MACOS, 30, U"\U00002030"},  /* KC_5 */
+    {LANG_ISIS, OS_LEGEND_MACOS, 31, U"^"},  /* KC_6 */
+    {LANG_ISIS, OS_LEGEND_LINUX, 31, U"\U000000AC"},  /* KC_6 */
+    {LANG_ISIS, OS_LEGEND_LINUX, 42, U"\U000000B8"},  /* KC_EQUAL */
+    {LANG_ISIS, OS_LEGEND_LINUX, 43, U"\U000000A8"},  /* KC_LBRC */
+    {LANG_ISIS, OS_LEGEND_LINUX, 47, U"^"},  /* KC_SEMICOLON */
+    {LANG_ISIS, OS_LEGEND_MACOS, 47, U"\U00000153"},  /* KC_SEMICOLON */
+    {LANG_ISIS, OS_LEGEND_LINUX, 49, U"\U000000AC"},  /* KC_GRAVE */
+    {LANG_ISIS, OS_LEGEND_MACOS, 50, U"\U00002264"},  /* KC_COMMA */
+    {LANG_ISIS, OS_LEGEND_LINUX, 51, U"\U000000B7"},  /* KC_DOT */
+    {LANG_ISIS, OS_LEGEND_MACOS, 51, U"\U00002265"},  /* KC_DOT */
+    {LANG_ISIS, OS_LEGEND_MACOS, 52, U"\U00002019"},  /* KC_SLASH */
+    {LANG_ISIS, OS_LEGEND_MACOS, 53, U"\U000000F8"},  /* KC_NONUS_BACKSLASH */
+    {LANG_VIVN, OS_LEGEND_MACOS, 0, U"\U000000E5"},  /* KC_A */
+    {LANG_VIVN, OS_LEGEND_MACOS, 6, U"\U000000A9"},  /* KC_G */
+    {LANG_VIVN, OS_LEGEND_MACOS, 8, U"^"},  /* KC_I */
+    {LANG_VIVN, OS_LEGEND_MACOS, 11, U"\U000000A3"},  /* KC_L */
+    {LANG_VIVN, OS_LEGEND_MACOS, 12, U"\U000000B5"},  /* KC_M */
+    {LANG_VIVN, OS_LEGEND_MACOS, 13, U"\U000000F1"},  /* KC_N */
+    {LANG_VIVN, OS_LEGEND_MACOS, 14, U"\U000000F8"},  /* KC_O */
+    {LANG_VIVN, OS_LEGEND_MACOS, 17, U"\U000000AE"},  /* KC_R */
+    {LANG_VIVN, OS_LEGEND_MACOS, 18, U"\U000000DF"},  /* KC_S */
+    {LANG_VIVN, OS_LEGEND_MACOS, 19, U"\U00002122"},  /* KC_T */
+    {LANG_VIVN, OS_LEGEND_MACOS, 20, U"\U000000A8"},  /* KC_U */
+    {LANG_VIVN, OS_LEGEND_MACOS, 21, U"\U000000E7"},  /* KC_V */
+    {LANG_VIVN, OS_LEGEND_MACOS, 24, U"\U000000A5"},  /* KC_Y */
+    {LANG_VIVN, OS_LEGEND_WINDOWS, 53, U"\\"},  /* KC_NONUS_BACKSLASH */
+    {LANG_VIVN, OS_LEGEND_LINUX, 53, U"|"},  /* KC_NONUS_BACKSLASH */
+    {LANG_ZHHK, OS_LEGEND_MACOS, 0, U"\U000000E5"},  /* KC_A */
+    {LANG_ZHHK, OS_LEGEND_MACOS, 1, U"\U0000222B"},  /* KC_B */
+    {LANG_ZHHK, OS_LEGEND_MACOS, 2, U"\U000000E7"},  /* KC_C */
+    {LANG_ZHHK, OS_LEGEND_MACOS, 3, U"\U00002202"},  /* KC_D */
+    {LANG_ZHHK, OS_LEGEND_MACOS, 4, U"\U000000B4"},  /* KC_E */
+    {LANG_ZHHK, OS_LEGEND_MACOS, 5, U"\U00000192"},  /* KC_F */
+    {LANG_ZHHK, OS_LEGEND_MACOS, 6, U"\U000000A9"},  /* KC_G */
+    {LANG_ZHHK, OS_LEGEND_MACOS, 7, U"\U000002D9"},  /* KC_H */
+    {LANG_ZHHK, OS_LEGEND_MACOS, 8, U"\U000002C6"},  /* KC_I */
+    {LANG_ZHHK, OS_LEGEND_MACOS, 9, U"\U00002206"},  /* KC_J */
+    {LANG_ZHHK, OS_LEGEND_MACOS, 10, U"\U000002DA"},  /* KC_K */
+    {LANG_ZHHK, OS_LEGEND_MACOS, 11, U"\U000000AC"},  /* KC_L */
+    {LANG_ZHHK, OS_LEGEND_MACOS, 12, U"\U000000B5"},  /* KC_M */
+    {LANG_ZHHK, OS_LEGEND_MACOS, 13, U"\U000002DC"},  /* KC_N */
+    {LANG_ZHHK, OS_LEGEND_MACOS, 14, U"\U000000F8"},  /* KC_O */
+    {LANG_ZHHK, OS_LEGEND_MACOS, 15, U"\U000003C0"},  /* KC_P */
+    {LANG_ZHHK, OS_LEGEND_MACOS, 16, U"\U00000153"},  /* KC_Q */
+    {LANG_ZHHK, OS_LEGEND_MACOS, 17, U"\U000000AE"},  /* KC_R */
+    {LANG_ZHHK, OS_LEGEND_MACOS, 18, U"\U000000DF"},  /* KC_S */
+    {LANG_ZHHK, OS_LEGEND_MACOS, 19, U"\U00002020"},  /* KC_T */
+    {LANG_ZHHK, OS_LEGEND_MACOS, 20, U"\U000000A8"},  /* KC_U */
+    {LANG_ZHHK, OS_LEGEND_MACOS, 21, U"\U0000221A"},  /* KC_V */
+    {LANG_ZHHK, OS_LEGEND_MACOS, 22, U"\U00002211"},  /* KC_W */
+    {LANG_ZHHK, OS_LEGEND_MACOS, 23, U"\U00002248"},  /* KC_X */
+    {LANG_ZHHK, OS_LEGEND_MACOS, 24, U"\U000000A5"},  /* KC_Y */
+    {LANG_ZHHK, OS_LEGEND_MACOS, 25, U"\U000003A9"},  /* KC_Z */
+    {LANG_ZHHK, OS_LEGEND_MACOS, 26, U"\U000000A1"},  /* KC_1 */
+    {LANG_ZHHK, OS_LEGEND_MACOS, 30, U"\U0000221E"},  /* KC_5 */
+    {LANG_ZHHK, OS_LEGEND_MACOS, 32, U"\U000000B6"},  /* KC_7 */
+    {LANG_ZHHK, OS_LEGEND_MACOS, 34, U"\U000000AA"},  /* KC_9 */
+    {LANG_ZHHK, OS_LEGEND_MACOS, 35, U"\U000000BA"},  /* KC_0 */
+    {LANG_ZHHK, OS_LEGEND_MACOS, 42, U"\U00002260"},  /* KC_EQUAL */
+    {LANG_ZHHK, OS_LEGEND_MACOS, 45, U"\U000000AB"},  /* KC_BACKSLASH */
+    {LANG_ZHHK, OS_LEGEND_MACOS, 46, U"\U000000AB"},  /* KC_NONUS_HASH */
+    {LANG_ZHHK, OS_LEGEND_MACOS, 48, U"\U000000E6"},  /* KC_QUOTE */
+    {LANG_ZHHK, OS_LEGEND_MACOS, 50, U"\U00002264"},  /* KC_COMMA */
+    {LANG_ZHHK, OS_LEGEND_MACOS, 51, U"\U00002265"},  /* KC_DOT */
+    {LANG_ENAU, OS_LEGEND_MACOS, 0, U"\U000000E5"},  /* KC_A */
+    {LANG_ENAU, OS_LEGEND_MACOS, 1, U"\U0000222B"},  /* KC_B */
+    {LANG_ENAU, OS_LEGEND_MACOS, 2, U"\U000000E7"},  /* KC_C */
+    {LANG_ENAU, OS_LEGEND_MACOS, 3, U"\U00002202"},  /* KC_D */
+    {LANG_ENAU, OS_LEGEND_MACOS, 4, U"\U000000B4"},  /* KC_E */
+    {LANG_ENAU, OS_LEGEND_MACOS, 5, U"\U00000192"},  /* KC_F */
+    {LANG_ENAU, OS_LEGEND_MACOS, 6, U"\U000000A9"},  /* KC_G */
+    {LANG_ENAU, OS_LEGEND_MACOS, 7, U"\U000002D9"},  /* KC_H */
+    {LANG_ENAU, OS_LEGEND_MACOS, 8, U"\U000002C6"},  /* KC_I */
+    {LANG_ENAU, OS_LEGEND_MACOS, 9, U"\U00002206"},  /* KC_J */
+    {LANG_ENAU, OS_LEGEND_MACOS, 10, U"\U000002DA"},  /* KC_K */
+    {LANG_ENAU, OS_LEGEND_MACOS, 11, U"\U000000AC"},  /* KC_L */
+    {LANG_ENAU, OS_LEGEND_MACOS, 12, U"\U000000B5"},  /* KC_M */
+    {LANG_ENAU, OS_LEGEND_MACOS, 13, U"\U000002DC"},  /* KC_N */
+    {LANG_ENAU, OS_LEGEND_MACOS, 14, U"\U000000F8"},  /* KC_O */
+    {LANG_ENAU, OS_LEGEND_MACOS, 15, U"\U000003C0"},  /* KC_P */
+    {LANG_ENAU, OS_LEGEND_MACOS, 16, U"\U00000153"},  /* KC_Q */
+    {LANG_ENAU, OS_LEGEND_MACOS, 17, U"\U000000AE"},  /* KC_R */
+    {LANG_ENAU, OS_LEGEND_MACOS, 18, U"\U000000DF"},  /* KC_S */
+    {LANG_ENAU, OS_LEGEND_MACOS, 19, U"\U00002020"},  /* KC_T */
+    {LANG_ENAU, OS_LEGEND_MACOS, 20, U"\U000000A8"},  /* KC_U */
+    {LANG_ENAU, OS_LEGEND_MACOS, 21, U"\U0000221A"},  /* KC_V */
+    {LANG_ENAU, OS_LEGEND_MACOS, 22, U"\U00002211"},  /* KC_W */
+    {LANG_ENAU, OS_LEGEND_MACOS, 23, U"\U00002248"},  /* KC_X */
+    {LANG_ENAU, OS_LEGEND_MACOS, 24, U"\U000000A5"},  /* KC_Y */
+    {LANG_ENAU, OS_LEGEND_MACOS, 25, U"\U000003A9"},  /* KC_Z */
+    {LANG_ENAU, OS_LEGEND_MACOS, 26, U"\U000000A1"},  /* KC_1 */
+    {LANG_ENAU, OS_LEGEND_MACOS, 30, U"\U0000221E"},  /* KC_5 */
+    {LANG_ENAU, OS_LEGEND_MACOS, 32, U"\U000000B6"},  /* KC_7 */
+    {LANG_ENAU, OS_LEGEND_MACOS, 34, U"\U000000AA"},  /* KC_9 */
+    {LANG_ENAU, OS_LEGEND_MACOS, 35, U"\U000000BA"},  /* KC_0 */
+    {LANG_ENAU, OS_LEGEND_MACOS, 42, U"\U00002260"},  /* KC_EQUAL */
+    {LANG_ENAU, OS_LEGEND_MACOS, 45, U"\U000000AB"},  /* KC_BACKSLASH */
+    {LANG_ENAU, OS_LEGEND_MACOS, 46, U"\U000000AB"},  /* KC_NONUS_HASH */
+    {LANG_ENAU, OS_LEGEND_MACOS, 48, U"\U000000E6"},  /* KC_QUOTE */
+    {LANG_ENAU, OS_LEGEND_MACOS, 50, U"\U00002264"},  /* KC_COMMA */
+    {LANG_ENAU, OS_LEGEND_MACOS, 51, U"\U00002265"},  /* KC_DOT */
+    {LANG_ENAU, OS_LEGEND_LINUX, 53, U"|"},  /* KC_NONUS_BACKSLASH */
+    {LANG_ENNZ, OS_LEGEND_MACOS, 0, U"\U00000101"},  /* KC_A */
+    {LANG_ENNZ, OS_LEGEND_MACOS, 1, U"\U0000222B"},  /* KC_B */
+    {LANG_ENNZ, OS_LEGEND_MACOS, 2, U"\U000000E7"},  /* KC_C */
+    {LANG_ENNZ, OS_LEGEND_MACOS, 3, U"\U00002202"},  /* KC_D */
+    {LANG_ENNZ, OS_LEGEND_MACOS, 4, U"\U00000113"},  /* KC_E */
+    {LANG_ENNZ, OS_LEGEND_MACOS, 5, U"\U00000192"},  /* KC_F */
+    {LANG_ENNZ, OS_LEGEND_MACOS, 6, U"\U000000A9"},  /* KC_G */
+    {LANG_ENNZ, OS_LEGEND_MACOS, 7, U"\U000002D9"},  /* KC_H */
+    {LANG_ENNZ, OS_LEGEND_MACOS, 8, U"\U0000012B"},  /* KC_I */
+    {LANG_ENNZ, OS_LEGEND_MACOS, 9, U"\U00002206"},  /* KC_J */
+    {LANG_ENNZ, OS_LEGEND_MACOS, 10, U"\U000002DA"},  /* KC_K */
+    {LANG_ENNZ, OS_LEGEND_MACOS, 11, U"\U000000AC"},  /* KC_L */
+    {LANG_ENNZ, OS_LEGEND_MACOS, 12, U"\U000000B5"},  /* KC_M */
+    {LANG_ENNZ, OS_LEGEND_MACOS, 14, U"\U0000014D"},  /* KC_O */
+    {LANG_ENNZ, OS_LEGEND_MACOS, 15, U"\U000003C0"},  /* KC_P */
+    {LANG_ENNZ, OS_LEGEND_MACOS, 16, U"\U00000153"},  /* KC_Q */
+    {LANG_ENNZ, OS_LEGEND_MACOS, 17, U"\U000000AE"},  /* KC_R */
+    {LANG_ENNZ, OS_LEGEND_MACOS, 18, U"\U000000DF"},  /* KC_S */
+    {LANG_ENNZ, OS_LEGEND_MACOS, 19, U"\U00002020"},  /* KC_T */
+    {LANG_ENNZ, OS_LEGEND_MACOS, 20, U"\U0000016B"},  /* KC_U */
+    {LANG_ENNZ, OS_LEGEND_MACOS, 21, U"\U0000221A"},  /* KC_V */
+    {LANG_ENNZ, OS_LEGEND_MACOS, 22, U"\U00002211"},  /* KC_W */
+    {LANG_ENNZ, OS_LEGEND_MACOS, 23, U"\U00002248"},  /* KC_X */
+    {LANG_ENNZ, OS_LEGEND_MACOS, 24, U"\U000000A5"},  /* KC_Y */
+    {LANG_ENNZ, OS_LEGEND_MACOS, 25, U"\U000003A9"},  /* KC_Z */
+    {LANG_ENNZ, OS_LEGEND_MACOS, 26, U"\U000000A1"},  /* KC_1 */
+    {LANG_ENNZ, OS_LEGEND_MACOS, 30, U"\U0000221E"},  /* KC_5 */
+    {LANG_ENNZ, OS_LEGEND_MACOS, 32, U"\U000000B6"},  /* KC_7 */
+    {LANG_ENNZ, OS_LEGEND_MACOS, 34, U"\U000000AA"},  /* KC_9 */
+    {LANG_ENNZ, OS_LEGEND_MACOS, 35, U"\U000000BA"},  /* KC_0 */
+    {LANG_ENNZ, OS_LEGEND_MACOS, 42, U"\U00002260"},  /* KC_EQUAL */
+    {LANG_ENNZ, OS_LEGEND_MACOS, 45, U"\U000000AB"},  /* KC_BACKSLASH */
+    {LANG_ENNZ, OS_LEGEND_MACOS, 46, U"\U000000AB"},  /* KC_NONUS_HASH */
+    {LANG_ENNZ, OS_LEGEND_MACOS, 50, U"\U00002264"},  /* KC_COMMA */
+    {LANG_ENNZ, OS_LEGEND_MACOS, 51, U"\U00002265"},  /* KC_DOT */
+    {LANG_ENNZ, OS_LEGEND_LINUX, 53, U"|"},  /* KC_NONUS_BACKSLASH */
+    {LANG_MINZ, OS_LEGEND_MACOS, 1, U"\U0000222B"},  /* KC_B */
+    {LANG_MINZ, OS_LEGEND_LINUX, 2, U"\U000000A2"},  /* KC_C */
+    {LANG_MINZ, OS_LEGEND_MACOS, 2, U"\U000000E7"},  /* KC_C */
+    {LANG_MINZ, OS_LEGEND_LINUX, 3, U"\U000000F0"},  /* KC_D */
+    {LANG_MINZ, OS_LEGEND_MACOS, 3, U"\U00002202"},  /* KC_D */
+    {LANG_MINZ, OS_LEGEND_LINUX, 5, U"\U00000111"},  /* KC_F */
+    {LANG_MINZ, OS_LEGEND_MACOS, 5, U"\U00000192"},  /* KC_F */
+    {LANG_MINZ, OS_LEGEND_MACOS, 6, U"\U000000A9"},  /* KC_G */
+    {LANG_MINZ, OS_LEGEND_LINUX, 6, U"\U0000014B"},  /* KC_G */
+    {LANG_MINZ, OS_LEGEND_LINUX, 7, U"\U00000127"},  /* KC_H */
+    {LANG_MINZ, OS_LEGEND_MACOS, 7, U"\U000002D9"},  /* KC_H */
+    {LANG_MINZ, OS_LEGEND_MACOS, 9, U"\U00002206"},  /* KC_J */
+    {LANG_MINZ, OS_LEGEND_LINUX, 10, U"\U00000138"},  /* KC_K */
+    {LANG_MINZ, OS_LEGEND_MACOS, 10, U"\U000002DA"},  /* KC_K */
+    {LANG_MINZ, OS_LEGEND_MACOS, 11, U"\U000000AC"},  /* KC_L */
+    {LANG_MINZ, OS_LEGEND_LINUX, 11, U"\U00000142"},  /* KC_L */
+    {LANG_MINZ, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 12, U"\U000000B5"},  /* KC_M */
+    {LANG_MINZ, OS_LEGEND_LINUX, 15, U"\U000000FE"},  /* KC_P */
+    {LANG_MINZ, OS_LEGEND_MACOS, 15, U"\U000003C0"},  /* KC_P */
+    {LANG_MINZ, OS_LEGEND_LINUX, 16, U"@"},  /* KC_Q */
+    {LANG_MINZ, OS_LEGEND_MACOS, 16, U"\U00000153"},  /* KC_Q */
+    {LANG_MINZ, OS_LEGEND_MACOS, 17, U"\U000000AE"},  /* KC_R */
+    {LANG_MINZ, OS_LEGEND_LINUX, 17, U"\U000000B6"},  /* KC_R */
+    {LANG_MINZ, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 18, U"\U000000DF"},  /* KC_S */
+    {LANG_MINZ, OS_LEGEND_LINUX, 19, U"\U00000167"},  /* KC_T */
+    {LANG_MINZ, OS_LEGEND_MACOS, 19, U"\U00002020"},  /* KC_T */
+    {LANG_MINZ, OS_LEGEND_LINUX, 21, U"\U0000201E"},  /* KC_V */
+    {LANG_MINZ, OS_LEGEND_MACOS, 21, U"\U0000221A"},  /* KC_V */
+    {LANG_MINZ, OS_LEGEND_MACOS, 22, U"\U00002211"},  /* KC_W */
+    {LANG_MINZ, OS_LEGEND_LINUX, 23, U"\U000000BB"},  /* KC_X */
+    {LANG_MINZ, OS_LEGEND_MACOS, 23, U"\U00002248"},  /* KC_X */
+    {LANG_MINZ, OS_LEGEND_MACOS, 24, U"\U000000A5"},  /* KC_Y */
+    {LANG_MINZ, OS_LEGEND_LINUX, 24, U"\U00002190"},  /* KC_Y */
+    {LANG_MINZ, OS_LEGEND_LINUX, 25, U"\U000000AB"},  /* KC_Z */
+    {LANG_MINZ, OS_LEGEND_MACOS, 25, U"\U000003A9"},  /* KC_Z */
+    {LANG_MINZ, OS_LEGEND_MACOS, 26, U"\U000000A1"},  /* KC_1 */
+    {LANG_MINZ, OS_LEGEND_LINUX, 26, U"\U000000B9"},  /* KC_1 */
+    {LANG_MINZ, OS_LEGEND_LINUX, 27, U"\U000000B2"},  /* KC_2 */
+    {LANG_MINZ, OS_LEGEND_LINUX, 28, U"\U000000B3"},  /* KC_3 */
+    {LANG_MINZ, OS_LEGEND_LINUX, 29, U"\U000000BC"},  /* KC_4 */
+    {LANG_MINZ, OS_LEGEND_LINUX, 30, U"\U000000BD"},  /* KC_5 */
+    {LANG_MINZ, OS_LEGEND_MACOS, 30, U"\U0000221E"},  /* KC_5 */
+    {LANG_MINZ, OS_LEGEND_LINUX, 31, U"\U000000BE"},  /* KC_6 */
+    {LANG_MINZ, OS_LEGEND_LINUX, 32, U"{"},  /* KC_7 */
+    {LANG_MINZ, OS_LEGEND_MACOS, 32, U"\U000000B6"},  /* KC_7 */
+    {LANG_MINZ, OS_LEGEND_LINUX, 33, U"["},  /* KC_8 */
+    {LANG_MINZ, OS_LEGEND_LINUX, 34, U"]"},  /* KC_9 */
+    {LANG_MINZ, OS_LEGEND_MACOS, 34, U"\U000000AA"},  /* KC_9 */
+    {LANG_MINZ, OS_LEGEND_LINUX, 35, U"}"},  /* KC_0 */
+    {LANG_MINZ, OS_LEGEND_MACOS, 35, U"\U000000BA"},  /* KC_0 */
+    {LANG_MINZ, OS_LEGEND_LINUX, 41, U"\\"},  /* KC_MINUS */
+    {LANG_MINZ, OS_LEGEND_LINUX, 42, U"\U000000B8"},  /* KC_EQUAL */
+    {LANG_MINZ, OS_LEGEND_MACOS, 42, U"\U00002260"},  /* KC_EQUAL */
+    {LANG_MINZ, OS_LEGEND_LINUX, 43, U"\U000000A8"},  /* KC_LBRC */
+    {LANG_MINZ, OS_LEGEND_LINUX, 44, U"~"},  /* KC_RBRC */
+    {LANG_MINZ, OS_LEGEND_LINUX, 45, U"`"},  /* KC_BACKSLASH */
+    {LANG_MINZ, OS_LEGEND_MACOS, 45, U"\U000000AB"},  /* KC_BACKSLASH */
+    {LANG_MINZ, OS_LEGEND_MACOS, 46, U"\U000000AB"},  /* KC_NONUS_HASH */
+    {LANG_MINZ, OS_LEGEND_LINUX, 47, U"\U000000B4"},  /* KC_SEMICOLON */
+    {LANG_MINZ, OS_LEGEND_LINUX, 48, U"^"},  /* KC_QUOTE */
+    {LANG_MINZ, OS_LEGEND_MACOS, 48, U"\U000002BB"},  /* KC_QUOTE */
+    {LANG_MINZ, OS_LEGEND_LINUX, 49, U"\U000000AC"},  /* KC_GRAVE */
+    {LANG_MINZ, OS_LEGEND_MACOS, 50, U"\U00002264"},  /* KC_COMMA */
+    {LANG_MINZ, OS_LEGEND_LINUX, 51, U"\U000000B7"},  /* KC_DOT */
+    {LANG_MINZ, OS_LEGEND_MACOS, 51, U"\U00002265"},  /* KC_DOT */
+    {LANG_MINZ, OS_LEGEND_LINUX, 53, U"|"},  /* KC_NONUS_BACKSLASH */
+    {LANG_SMWS, OS_LEGEND_MACOS, 1, U"\U0000222B"},  /* KC_B */
+    {LANG_SMWS, OS_LEGEND_MACOS, 2, U"\U000000E7"},  /* KC_C */
+    {LANG_SMWS, OS_LEGEND_MACOS, 3, U"\U00002202"},  /* KC_D */
+    {LANG_SMWS, OS_LEGEND_MACOS, 5, U"\U00000192"},  /* KC_F */
+    {LANG_SMWS, OS_LEGEND_MACOS, 6, U"\U000000A9"},  /* KC_G */
+    {LANG_SMWS, OS_LEGEND_MACOS, 7, U"\U000002D9"},  /* KC_H */
+    {LANG_SMWS, OS_LEGEND_MACOS, 9, U"\U00002206"},  /* KC_J */
+    {LANG_SMWS, OS_LEGEND_MACOS, 10, U"\U000002DA"},  /* KC_K */
+    {LANG_SMWS, OS_LEGEND_MACOS, 11, U"\U000000AC"},  /* KC_L */
+    {LANG_SMWS, OS_LEGEND_MACOS, 12, U"\U000000B5"},  /* KC_M */
+    {LANG_SMWS, OS_LEGEND_MACOS, 15, U"\U000003C0"},  /* KC_P */
+    {LANG_SMWS, OS_LEGEND_MACOS, 16, U"\U00000153"},  /* KC_Q */
+    {LANG_SMWS, OS_LEGEND_MACOS, 17, U"\U000000AE"},  /* KC_R */
+    {LANG_SMWS, OS_LEGEND_MACOS, 18, U"\U000000DF"},  /* KC_S */
+    {LANG_SMWS, OS_LEGEND_MACOS, 19, U"\U00002020"},  /* KC_T */
+    {LANG_SMWS, OS_LEGEND_MACOS, 21, U"\U0000221A"},  /* KC_V */
+    {LANG_SMWS, OS_LEGEND_MACOS, 22, U"\U00002211"},  /* KC_W */
+    {LANG_SMWS, OS_LEGEND_MACOS, 23, U"\U00002248"},  /* KC_X */
+    {LANG_SMWS, OS_LEGEND_MACOS, 24, U"\U000000A5"},  /* KC_Y */
+    {LANG_SMWS, OS_LEGEND_MACOS, 25, U"\U000003A9"},  /* KC_Z */
+    {LANG_SMWS, OS_LEGEND_MACOS, 26, U"\U000000A1"},  /* KC_1 */
+    {LANG_SMWS, OS_LEGEND_MACOS, 30, U"\U0000221E"},  /* KC_5 */
+    {LANG_SMWS, OS_LEGEND_MACOS, 32, U"\U000000B6"},  /* KC_7 */
+    {LANG_SMWS, OS_LEGEND_MACOS, 34, U"\U000000AA"},  /* KC_9 */
+    {LANG_SMWS, OS_LEGEND_MACOS, 35, U"\U000000BA"},  /* KC_0 */
+    {LANG_SMWS, OS_LEGEND_MACOS, 42, U"\U00002260"},  /* KC_EQUAL */
+    {LANG_SMWS, OS_LEGEND_MACOS, 43, U"\U0000201C"},  /* KC_LBRC */
+    {LANG_SMWS, OS_LEGEND_MACOS, 44, U"\U00002018"},  /* KC_RBRC */
+    {LANG_SMWS, OS_LEGEND_MACOS, 45, U"\U000000AB"},  /* KC_BACKSLASH */
+    {LANG_SMWS, OS_LEGEND_MACOS, 46, U"\U000000AB"},  /* KC_NONUS_HASH */
+    {LANG_SMWS, OS_LEGEND_MACOS, 50, U"\U00002264"},  /* KC_COMMA */
+    {LANG_SMWS, OS_LEGEND_MACOS, 51, U"\U00002265"},  /* KC_DOT */
+    {LANG_SMWS, OS_LEGEND_LINUX, 53, U"|"},  /* KC_NONUS_BACKSLASH */
+    {LANG_FJFJ, OS_LEGEND_MACOS, 0, U"\U000000E5"},  /* KC_A */
+    {LANG_FJFJ, OS_LEGEND_MACOS, 1, U"\U0000222B"},  /* KC_B */
+    {LANG_FJFJ, OS_LEGEND_MACOS, 2, U"\U000000E7"},  /* KC_C */
+    {LANG_FJFJ, OS_LEGEND_MACOS, 3, U"\U00002202"},  /* KC_D */
+    {LANG_FJFJ, OS_LEGEND_MACOS, 4, U"\U000000B4"},  /* KC_E */
+    {LANG_FJFJ, OS_LEGEND_MACOS, 5, U"\U00000192"},  /* KC_F */
+    {LANG_FJFJ, OS_LEGEND_MACOS, 6, U"\U000000A9"},  /* KC_G */
+    {LANG_FJFJ, OS_LEGEND_MACOS, 7, U"\U000002D9"},  /* KC_H */
+    {LANG_FJFJ, OS_LEGEND_MACOS, 8, U"\U000002C6"},  /* KC_I */
+    {LANG_FJFJ, OS_LEGEND_MACOS, 9, U"\U00002206"},  /* KC_J */
+    {LANG_FJFJ, OS_LEGEND_MACOS, 10, U"\U000002DA"},  /* KC_K */
+    {LANG_FJFJ, OS_LEGEND_MACOS, 11, U"\U000000AC"},  /* KC_L */
+    {LANG_FJFJ, OS_LEGEND_MACOS, 12, U"\U000000B5"},  /* KC_M */
+    {LANG_FJFJ, OS_LEGEND_MACOS, 13, U"\U000002DC"},  /* KC_N */
+    {LANG_FJFJ, OS_LEGEND_MACOS, 14, U"\U000000F8"},  /* KC_O */
+    {LANG_FJFJ, OS_LEGEND_MACOS, 15, U"\U000003C0"},  /* KC_P */
+    {LANG_FJFJ, OS_LEGEND_MACOS, 16, U"\U00000153"},  /* KC_Q */
+    {LANG_FJFJ, OS_LEGEND_MACOS, 17, U"\U000000AE"},  /* KC_R */
+    {LANG_FJFJ, OS_LEGEND_MACOS, 18, U"\U000000DF"},  /* KC_S */
+    {LANG_FJFJ, OS_LEGEND_MACOS, 19, U"\U00002020"},  /* KC_T */
+    {LANG_FJFJ, OS_LEGEND_MACOS, 20, U"\U000000A8"},  /* KC_U */
+    {LANG_FJFJ, OS_LEGEND_MACOS, 21, U"\U0000221A"},  /* KC_V */
+    {LANG_FJFJ, OS_LEGEND_MACOS, 22, U"\U00002211"},  /* KC_W */
+    {LANG_FJFJ, OS_LEGEND_MACOS, 23, U"\U00002248"},  /* KC_X */
+    {LANG_FJFJ, OS_LEGEND_MACOS, 24, U"\U000000A5"},  /* KC_Y */
+    {LANG_FJFJ, OS_LEGEND_MACOS, 25, U"\U000003A9"},  /* KC_Z */
+    {LANG_FJFJ, OS_LEGEND_MACOS, 26, U"\U000000A1"},  /* KC_1 */
+    {LANG_FJFJ, OS_LEGEND_MACOS, 30, U"\U0000221E"},  /* KC_5 */
+    {LANG_FJFJ, OS_LEGEND_MACOS, 32, U"\U000000B6"},  /* KC_7 */
+    {LANG_FJFJ, OS_LEGEND_MACOS, 34, U"\U000000AA"},  /* KC_9 */
+    {LANG_FJFJ, OS_LEGEND_MACOS, 35, U"\U000000BA"},  /* KC_0 */
+    {LANG_FJFJ, OS_LEGEND_MACOS, 42, U"\U00002260"},  /* KC_EQUAL */
+    {LANG_FJFJ, OS_LEGEND_MACOS, 43, U"\U0000201C"},  /* KC_LBRC */
+    {LANG_FJFJ, OS_LEGEND_MACOS, 44, U"\U00002018"},  /* KC_RBRC */
+    {LANG_FJFJ, OS_LEGEND_MACOS, 45, U"\U000000AB"},  /* KC_BACKSLASH */
+    {LANG_FJFJ, OS_LEGEND_MACOS, 46, U"\U000000AB"},  /* KC_NONUS_HASH */
+    {LANG_FJFJ, OS_LEGEND_MACOS, 48, U"\U000000E6"},  /* KC_QUOTE */
+    {LANG_FJFJ, OS_LEGEND_MACOS, 50, U"\U00002264"},  /* KC_COMMA */
+    {LANG_FJFJ, OS_LEGEND_MACOS, 51, U"\U00002265"},  /* KC_DOT */
+    {LANG_FJFJ, OS_LEGEND_LINUX, 53, U"|"},  /* KC_NONUS_BACKSLASH */
+    {LANG_TLPH, OS_LEGEND_MACOS, 0, U"\U000000E5"},  /* KC_A */
+    {LANG_TLPH, OS_LEGEND_LINUX, 0, U"\U000000E6"},  /* KC_A */
+    {LANG_TLPH, OS_LEGEND_LINUX, 1, U"\U0000201D"},  /* KC_B */
+    {LANG_TLPH, OS_LEGEND_MACOS, 1, U"\U0000222B"},  /* KC_B */
+    {LANG_TLPH, OS_LEGEND_LINUX, 2, U"\U000000A9"},  /* KC_C */
+    {LANG_TLPH, OS_LEGEND_MACOS, 2, U"\U000000E7"},  /* KC_C */
+    {LANG_TLPH, OS_LEGEND_MACOS, 3, U"\U00002202"},  /* KC_D */
+    {LANG_TLPH, OS_LEGEND_MACOS, 4, U"\U000000B4"},  /* KC_E */
+    {LANG_TLPH, OS_LEGEND_LINUX, 4, U"\U00000153"},  /* KC_E */
+    {LANG_TLPH, OS_LEGEND_MACOS, 5, U"\U00000192"},  /* KC_F */
+    {LANG_TLPH, OS_LEGEND_MACOS, 6, U"\U000000A9"},  /* KC_G */
+    {LANG_TLPH, OS_LEGEND_MACOS, 7, U"\U000002D9"},  /* KC_H */
+    {LANG_TLPH, OS_LEGEND_LINUX, 8, U"\U00000131"},  /* KC_I */
+    {LANG_TLPH, OS_LEGEND_MACOS, 8, U"\U000002C6"},  /* KC_I */
+    {LANG_TLPH, OS_LEGEND_MACOS, 9, U"\U00002206"},  /* KC_J */
+    {LANG_TLPH, OS_LEGEND_MACOS, 10, U"\U000002DA"},  /* KC_K */
+    {LANG_TLPH, OS_LEGEND_MACOS, 11, U"\U000000AC"},  /* KC_L */
+    {LANG_TLPH, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 12, U"\U000000B5"},  /* KC_M */
+    {LANG_TLPH, OS_LEGEND_LINUX, 13, U"\U000000F1"},  /* KC_N */
+    {LANG_TLPH, OS_LEGEND_MACOS, 13, U"\U000002DC"},  /* KC_N */
+    {LANG_TLPH, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 14, U"\U000000F8"},  /* KC_O */
+    {LANG_TLPH, OS_LEGEND_MACOS, 15, U"\U000003C0"},  /* KC_P */
+    {LANG_TLPH, OS_LEGEND_MACOS, 16, U"\U00000153"},  /* KC_Q */
+    {LANG_TLPH, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 17, U"\U000000AE"},  /* KC_R */
+    {LANG_TLPH, OS_LEGEND_LINUX, 18, U"\U000000A7"},  /* KC_S */
+    {LANG_TLPH, OS_LEGEND_MACOS, 18, U"\U000000DF"},  /* KC_S */
+    {LANG_TLPH, OS_LEGEND_MACOS, 19, U"\U00002020"},  /* KC_T */
+    {LANG_TLPH, OS_LEGEND_LINUX, 19, U"\U00002122"},  /* KC_T */
+    {LANG_TLPH, OS_LEGEND_MACOS, 20, U"\U000000A8"},  /* KC_U */
+    {LANG_TLPH, OS_LEGEND_LINUX, 21, U"\U0000201C"},  /* KC_V */
+    {LANG_TLPH, OS_LEGEND_MACOS, 21, U"\U0000221A"},  /* KC_V */
+    {LANG_TLPH, OS_LEGEND_MACOS, 22, U"\U00002211"},  /* KC_W */
+    {LANG_TLPH, OS_LEGEND_LINUX, 23, U"\U000000D7"},  /* KC_X */
+    {LANG_TLPH, OS_LEGEND_MACOS, 23, U"\U00002248"},  /* KC_X */
+    {LANG_TLPH, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 24, U"\U000000A5"},  /* KC_Y */
+    {LANG_TLPH, OS_LEGEND_LINUX, 25, U"\U000000AB"},  /* KC_Z */
+    {LANG_TLPH, OS_LEGEND_MACOS, 25, U"\U000003A9"},  /* KC_Z */
+    {LANG_TLPH, OS_LEGEND_MACOS, 26, U"\U000000A1"},  /* KC_1 */
+    {LANG_TLPH, OS_LEGEND_LINUX, 26, U"\U000000B9"},  /* KC_1 */
+    {LANG_TLPH, OS_LEGEND_LINUX, 27, U"\U000000B2"},  /* KC_2 */
+    {LANG_TLPH, OS_LEGEND_LINUX, 28, U"\U000000B3"},  /* KC_3 */
+    {LANG_TLPH, OS_LEGEND_LINUX, 29, U"\U000000BC"},  /* KC_4 */
+    {LANG_TLPH, OS_LEGEND_LINUX, 30, U"\U000000BD"},  /* KC_5 */
+    {LANG_TLPH, OS_LEGEND_MACOS, 30, U"\U0000221E"},  /* KC_5 */
+    {LANG_TLPH, OS_LEGEND_LINUX, 31, U"\U000000BE"},  /* KC_6 */
+    {LANG_TLPH, OS_LEGEND_MACOS, 32, U"\U000000B6"},  /* KC_7 */
+    {LANG_TLPH, OS_LEGEND_LINUX, 32, U"\U0000215B"},  /* KC_7 */
+    {LANG_TLPH, OS_LEGEND_LINUX, 33, U"\U0000215C"},  /* KC_8 */
+    {LANG_TLPH, OS_LEGEND_MACOS, 34, U"\U000000AA"},  /* KC_9 */
+    {LANG_TLPH, OS_LEGEND_LINUX, 34, U"\U0000215D"},  /* KC_9 */
+    {LANG_TLPH, OS_LEGEND_MACOS, 35, U"\U000000BA"},  /* KC_0 */
+    {LANG_TLPH, OS_LEGEND_LINUX, 35, U"\U0000215E"},  /* KC_0 */
+    {LANG_TLPH, OS_LEGEND_LINUX, 41, U"\U000000AC"},  /* KC_MINUS */
+    {LANG_TLPH, OS_LEGEND_MACOS, 42, U"\U00002260"},  /* KC_EQUAL */
+    {LANG_TLPH, OS_LEGEND_MACOS, 43, U"\U0000201C"},  /* KC_LBRC */
+    {LANG_TLPH, OS_LEGEND_MACOS, 44, U"\U00002018"},  /* KC_RBRC */
+    {LANG_TLPH, OS_LEGEND_MACOS, 45, U"\U000000AB"},  /* KC_BACKSLASH */
+    {LANG_TLPH, OS_LEGEND_LINUX, 45, U"\U00000259"},  /* KC_BACKSLASH */
+    {LANG_TLPH, OS_LEGEND_MACOS, 46, U"\U000000AB"},  /* KC_NONUS_HASH */
+    {LANG_TLPH, OS_LEGEND_MACOS, 48, U"\U000000E6"},  /* KC_QUOTE */
+    {LANG_TLPH, OS_LEGEND_LINUX, 48, U"\U0000E1A1"},  /* KC_QUOTE */
+    {LANG_TLPH, OS_LEGEND_LINUX, 49, U"\U0000E1A0"},  /* KC_GRAVE */
+    {LANG_TLPH, OS_LEGEND_MACOS, 50, U"\U00002264"},  /* KC_COMMA */
+    {LANG_TLPH, OS_LEGEND_MACOS, 51, U"\U00002265"},  /* KC_DOT */
+    {LANG_TLPH, OS_LEGEND_LINUX, 53, U"|"},  /* KC_NONUS_BACKSLASH */
+    {LANG_HWUS, OS_LEGEND_MACOS, 1, U"\U0000222B"},  /* KC_B */
+    {LANG_HWUS, OS_LEGEND_MACOS, 2, U"\U000000E7"},  /* KC_C */
+    {LANG_HWUS, OS_LEGEND_MACOS, 3, U"\U00002202"},  /* KC_D */
+    {LANG_HWUS, OS_LEGEND_MACOS, 5, U"\U00000192"},  /* KC_F */
+    {LANG_HWUS, OS_LEGEND_MACOS, 6, U"\U000000A9"},  /* KC_G */
+    {LANG_HWUS, OS_LEGEND_MACOS, 7, U"\U000002D9"},  /* KC_H */
+    {LANG_HWUS, OS_LEGEND_MACOS, 9, U"\U00002206"},  /* KC_J */
+    {LANG_HWUS, OS_LEGEND_MACOS, 10, U"\U000002DA"},  /* KC_K */
+    {LANG_HWUS, OS_LEGEND_MACOS, 11, U"\U000000AC"},  /* KC_L */
+    {LANG_HWUS, OS_LEGEND_MACOS, 12, U"\U000000B5"},  /* KC_M */
+    {LANG_HWUS, OS_LEGEND_MACOS, 15, U"\U000003C0"},  /* KC_P */
+    {LANG_HWUS, OS_LEGEND_MACOS, 16, U"\U00000153"},  /* KC_Q */
+    {LANG_HWUS, OS_LEGEND_MACOS, 17, U"\U000000AE"},  /* KC_R */
+    {LANG_HWUS, OS_LEGEND_MACOS, 18, U"\U000000DF"},  /* KC_S */
+    {LANG_HWUS, OS_LEGEND_MACOS, 19, U"\U00002020"},  /* KC_T */
+    {LANG_HWUS, OS_LEGEND_MACOS, 21, U"\U0000221A"},  /* KC_V */
+    {LANG_HWUS, OS_LEGEND_MACOS, 22, U"\U00002211"},  /* KC_W */
+    {LANG_HWUS, OS_LEGEND_MACOS, 23, U"\U00002248"},  /* KC_X */
+    {LANG_HWUS, OS_LEGEND_MACOS, 24, U"\U000000A5"},  /* KC_Y */
+    {LANG_HWUS, OS_LEGEND_MACOS, 25, U"\U000003A9"},  /* KC_Z */
+    {LANG_HWUS, OS_LEGEND_MACOS, 26, U"\U000000A1"},  /* KC_1 */
+    {LANG_HWUS, OS_LEGEND_MACOS, 30, U"\U0000221E"},  /* KC_5 */
+    {LANG_HWUS, OS_LEGEND_MACOS, 32, U"\U000000B6"},  /* KC_7 */
+    {LANG_HWUS, OS_LEGEND_MACOS, 34, U"\U000000AA"},  /* KC_9 */
+    {LANG_HWUS, OS_LEGEND_MACOS, 35, U"\U000000BA"},  /* KC_0 */
+    {LANG_HWUS, OS_LEGEND_MACOS, 42, U"\U00002260"},  /* KC_EQUAL */
+    {LANG_HWUS, OS_LEGEND_MACOS, 45, U"\U000000AB"},  /* KC_BACKSLASH */
+    {LANG_HWUS, OS_LEGEND_MACOS, 46, U"\U000000AB"},  /* KC_NONUS_HASH */
+    {LANG_HWUS, OS_LEGEND_MACOS, 50, U"\U00002264"},  /* KC_COMMA */
+    {LANG_HWUS, OS_LEGEND_MACOS, 51, U"\U00002265"},  /* KC_DOT */
+    {LANG_HWUS, OS_LEGEND_LINUX, 53, U"|"},  /* KC_NONUS_BACKSLASH */
+    {LANG_ENZA, OS_LEGEND_LINUX, 0, U"\U000000E4"},  /* KC_A */
+    {LANG_ENZA, OS_LEGEND_MACOS, 0, U"\U000000E5"},  /* KC_A */
+    {LANG_ENZA, OS_LEGEND_MACOS, 1, U"\U0000222B"},  /* KC_B */
+    {LANG_ENZA, OS_LEGEND_LINUX, 2, U"\U000000A2"},  /* KC_C */
+    {LANG_ENZA, OS_LEGEND_MACOS, 2, U"\U000000E7"},  /* KC_C */
+    {LANG_ENZA, OS_LEGEND_LINUX, 3, U"\U00001E13"},  /* KC_D */
+    {LANG_ENZA, OS_LEGEND_MACOS, 3, U"\U00002202"},  /* KC_D */
+    {LANG_ENZA, OS_LEGEND_MACOS, 4, U"\U000000B4"},  /* KC_E */
+    {LANG_ENZA, OS_LEGEND_LINUX, 4, U"\U000000EB"},  /* KC_E */
+    {LANG_ENZA, OS_LEGEND_LINUX, 5, U"\U00000111"},  /* KC_F */
+    {LANG_ENZA, OS_LEGEND_MACOS, 5, U"\U00000192"},  /* KC_F */
+    {LANG_ENZA, OS_LEGEND_MACOS, 6, U"\U000000A9"},  /* KC_G */
+    {LANG_ENZA, OS_LEGEND_LINUX, 6, U"\U0000014B"},  /* KC_G */
+    {LANG_ENZA, OS_LEGEND_LINUX, 7, U"\U00000127"},  /* KC_H */
+    {LANG_ENZA, OS_LEGEND_MACOS, 7, U"\U000002D9"},  /* KC_H */
+    {LANG_ENZA, OS_LEGEND_LINUX, 8, U"\U000000EF"},  /* KC_I */
+    {LANG_ENZA, OS_LEGEND_MACOS, 8, U"\U000002C6"},  /* KC_I */
+    {LANG_ENZA, OS_LEGEND_MACOS, 9, U"\U00002206"},  /* KC_J */
+    {LANG_ENZA, OS_LEGEND_LINUX, 10, U"\U00000138"},  /* KC_K */
+    {LANG_ENZA, OS_LEGEND_MACOS, 10, U"\U000002DA"},  /* KC_K */
+    {LANG_ENZA, OS_LEGEND_MACOS, 11, U"\U000000AC"},  /* KC_L */
+    {LANG_ENZA, OS_LEGEND_LINUX, 11, U"\U00001E3D"},  /* KC_L */
+    {LANG_ENZA, OS_LEGEND_MACOS, 12, U"\U000000B5"},  /* KC_M */
+    {LANG_ENZA, OS_LEGEND_LINUX, 12, U"\U00001E45"},  /* KC_M */
+    {LANG_ENZA, OS_LEGEND_MACOS, 13, U"\U000002DC"},  /* KC_N */
+    {LANG_ENZA, OS_LEGEND_LINUX, 13, U"\U00001E4B"},  /* KC_N */
+    {LANG_ENZA, OS_LEGEND_LINUX, 14, U"\U000000F6"},  /* KC_O */
+    {LANG_ENZA, OS_LEGEND_MACOS, 14, U"\U000000F8"},  /* KC_O */
+    {LANG_ENZA, OS_LEGEND_LINUX, 15, U"\U000000F4"},  /* KC_P */
+    {LANG_ENZA, OS_LEGEND_MACOS, 15, U"\U000003C0"},  /* KC_P */
+    {LANG_ENZA, OS_LEGEND_LINUX, 16, U"@"},  /* KC_Q */
+    {LANG_ENZA, OS_LEGEND_MACOS, 16, U"\U00000153"},  /* KC_Q */
+    {LANG_ENZA, OS_LEGEND_MACOS, 17, U"\U000000AE"},  /* KC_R */
+    {LANG_ENZA, OS_LEGEND_LINUX, 17, U"\U000000EA"},  /* KC_R */
+    {LANG_ENZA, OS_LEGEND_MACOS, 18, U"\U000000DF"},  /* KC_S */
+    {LANG_ENZA, OS_LEGEND_LINUX, 18, U"\U00000161"},  /* KC_S */
+    {LANG_ENZA, OS_LEGEND_LINUX, 19, U"\U00001E71"},  /* KC_T */
+    {LANG_ENZA, OS_LEGEND_MACOS, 19, U"\U00002020"},  /* KC_T */
+    {LANG_ENZA, OS_LEGEND_MACOS, 20, U"\U000000A8"},  /* KC_U */
+    {LANG_ENZA, OS_LEGEND_LINUX, 20, U"\U000000FC"},  /* KC_U */
+    {LANG_ENZA, OS_LEGEND_LINUX, 21, U"\U0000201E"},  /* KC_V */
+    {LANG_ENZA, OS_LEGEND_MACOS, 21, U"\U0000221A"},  /* KC_V */
+    {LANG_ENZA, OS_LEGEND_MACOS, 22, U"\U00002211"},  /* KC_W */
+    {LANG_ENZA, OS_LEGEND_LINUX, 23, U"\U000000BB"},  /* KC_X */
+    {LANG_ENZA, OS_LEGEND_MACOS, 23, U"\U00002248"},  /* KC_X */
+    {LANG_ENZA, OS_LEGEND_MACOS, 24, U"\U000000A5"},  /* KC_Y */
+    {LANG_ENZA, OS_LEGEND_LINUX, 24, U"\U000000FB"},  /* KC_Y */
+    {LANG_ENZA, OS_LEGEND_LINUX, 25, U"\U000000AB"},  /* KC_Z */
+    {LANG_ENZA, OS_LEGEND_MACOS, 25, U"\U000003A9"},  /* KC_Z */
+    {LANG_ENZA, OS_LEGEND_MACOS, 26, U"\U000000A1"},  /* KC_1 */
+    {LANG_ENZA, OS_LEGEND_LINUX, 26, U"\U000000B9"},  /* KC_1 */
+    {LANG_ENZA, OS_LEGEND_LINUX, 29, U"$"},  /* KC_4 */
+    {LANG_ENZA, OS_LEGEND_MACOS, 30, U"\U0000221E"},  /* KC_5 */
+    {LANG_ENZA, OS_LEGEND_LINUX, 31, U"^"},  /* KC_6 */
+    {LANG_ENZA, OS_LEGEND_LINUX, 32, U"{"},  /* KC_7 */
+    {LANG_ENZA, OS_LEGEND_MACOS, 32, U"\U000000B6"},  /* KC_7 */
+    {LANG_ENZA, OS_LEGEND_LINUX, 33, U"["},  /* KC_8 */
+    {LANG_ENZA, OS_LEGEND_LINUX, 34, U"]"},  /* KC_9 */
+    {LANG_ENZA, OS_LEGEND_MACOS, 34, U"\U000000AA"},  /* KC_9 */
+    {LANG_ENZA, OS_LEGEND_LINUX, 35, U"}"},  /* KC_0 */
+    {LANG_ENZA, OS_LEGEND_MACOS, 35, U"\U000000BA"},  /* KC_0 */
+    {LANG_ENZA, OS_LEGEND_LINUX, 41, U"\\"},  /* KC_MINUS */
+    {LANG_ENZA, OS_LEGEND_LINUX, 42, U"\U000000B8"},  /* KC_EQUAL */
+    {LANG_ENZA, OS_LEGEND_MACOS, 42, U"\U00002260"},  /* KC_EQUAL */
+    {LANG_ENZA, OS_LEGEND_LINUX, 43, U"\U000000A8"},  /* KC_LBRC */
+    {LANG_ENZA, OS_LEGEND_LINUX, 44, U"~"},  /* KC_RBRC */
+    {LANG_ENZA, OS_LEGEND_LINUX, 45, U"`"},  /* KC_BACKSLASH */
+    {LANG_ENZA, OS_LEGEND_MACOS, 45, U"\U000000AB"},  /* KC_BACKSLASH */
+    {LANG_ENZA, OS_LEGEND_MACOS, 46, U"\U000000AB"},  /* KC_NONUS_HASH */
+    {LANG_ENZA, OS_LEGEND_LINUX, 47, U"\U000000A8"},  /* KC_SEMICOLON */
+    {LANG_ENZA, OS_LEGEND_LINUX, 48, U"\U000000B4"},  /* KC_QUOTE */
+    {LANG_ENZA, OS_LEGEND_MACOS, 48, U"\U000000E6"},  /* KC_QUOTE */
+    {LANG_ENZA, OS_LEGEND_MACOS, 50, U"\U00002264"},  /* KC_COMMA */
+    {LANG_ENZA, OS_LEGEND_LINUX, 51, U"\U000002D9"},  /* KC_DOT */
+    {LANG_ENZA, OS_LEGEND_MACOS, 51, U"\U00002265"},  /* KC_DOT */
+    {LANG_ENZA, OS_LEGEND_LINUX, 53, U"|"},  /* KC_NONUS_BACKSLASH */
+    {LANG_AFZA, OS_LEGEND_LINUX, 0, U"\U000000E4"},  /* KC_A */
+    {LANG_AFZA, OS_LEGEND_MACOS, 0, U"\U000000E5"},  /* KC_A */
+    {LANG_AFZA, OS_LEGEND_MACOS, 1, U"\U0000222B"},  /* KC_B */
+    {LANG_AFZA, OS_LEGEND_LINUX, 2, U"\U000000A2"},  /* KC_C */
+    {LANG_AFZA, OS_LEGEND_MACOS, 2, U"\U000000E7"},  /* KC_C */
+    {LANG_AFZA, OS_LEGEND_LINUX, 3, U"\U00001E13"},  /* KC_D */
+    {LANG_AFZA, OS_LEGEND_MACOS, 3, U"\U00002202"},  /* KC_D */
+    {LANG_AFZA, OS_LEGEND_MACOS, 4, U"\U000000B4"},  /* KC_E */
+    {LANG_AFZA, OS_LEGEND_LINUX, 4, U"\U000000EB"},  /* KC_E */
+    {LANG_AFZA, OS_LEGEND_LINUX, 5, U"\U00000111"},  /* KC_F */
+    {LANG_AFZA, OS_LEGEND_MACOS, 5, U"\U00000192"},  /* KC_F */
+    {LANG_AFZA, OS_LEGEND_MACOS, 6, U"\U000000A9"},  /* KC_G */
+    {LANG_AFZA, OS_LEGEND_LINUX, 6, U"\U0000014B"},  /* KC_G */
+    {LANG_AFZA, OS_LEGEND_LINUX, 7, U"\U00000127"},  /* KC_H */
+    {LANG_AFZA, OS_LEGEND_MACOS, 7, U"\U000002D9"},  /* KC_H */
+    {LANG_AFZA, OS_LEGEND_LINUX, 8, U"\U000000EF"},  /* KC_I */
+    {LANG_AFZA, OS_LEGEND_MACOS, 8, U"\U000002C6"},  /* KC_I */
+    {LANG_AFZA, OS_LEGEND_MACOS, 9, U"\U00002206"},  /* KC_J */
+    {LANG_AFZA, OS_LEGEND_LINUX, 10, U"\U00000138"},  /* KC_K */
+    {LANG_AFZA, OS_LEGEND_MACOS, 10, U"\U000002DA"},  /* KC_K */
+    {LANG_AFZA, OS_LEGEND_MACOS, 11, U"\U000000AC"},  /* KC_L */
+    {LANG_AFZA, OS_LEGEND_LINUX, 11, U"\U00001E3D"},  /* KC_L */
+    {LANG_AFZA, OS_LEGEND_MACOS, 12, U"\U000000B5"},  /* KC_M */
+    {LANG_AFZA, OS_LEGEND_LINUX, 12, U"\U00001E45"},  /* KC_M */
+    {LANG_AFZA, OS_LEGEND_MACOS, 13, U"\U000002DC"},  /* KC_N */
+    {LANG_AFZA, OS_LEGEND_LINUX, 13, U"\U00001E4B"},  /* KC_N */
+    {LANG_AFZA, OS_LEGEND_LINUX, 14, U"\U000000F6"},  /* KC_O */
+    {LANG_AFZA, OS_LEGEND_MACOS, 14, U"\U000000F8"},  /* KC_O */
+    {LANG_AFZA, OS_LEGEND_LINUX, 15, U"\U000000F4"},  /* KC_P */
+    {LANG_AFZA, OS_LEGEND_MACOS, 15, U"\U000003C0"},  /* KC_P */
+    {LANG_AFZA, OS_LEGEND_LINUX, 16, U"@"},  /* KC_Q */
+    {LANG_AFZA, OS_LEGEND_MACOS, 16, U"\U00000153"},  /* KC_Q */
+    {LANG_AFZA, OS_LEGEND_MACOS, 17, U"\U000000AE"},  /* KC_R */
+    {LANG_AFZA, OS_LEGEND_LINUX, 17, U"\U000000EA"},  /* KC_R */
+    {LANG_AFZA, OS_LEGEND_MACOS, 18, U"\U000000DF"},  /* KC_S */
+    {LANG_AFZA, OS_LEGEND_LINUX, 18, U"\U00000161"},  /* KC_S */
+    {LANG_AFZA, OS_LEGEND_LINUX, 19, U"\U00001E71"},  /* KC_T */
+    {LANG_AFZA, OS_LEGEND_MACOS, 19, U"\U00002020"},  /* KC_T */
+    {LANG_AFZA, OS_LEGEND_MACOS, 20, U"\U000000A8"},  /* KC_U */
+    {LANG_AFZA, OS_LEGEND_LINUX, 20, U"\U000000FC"},  /* KC_U */
+    {LANG_AFZA, OS_LEGEND_LINUX, 21, U"\U0000201E"},  /* KC_V */
+    {LANG_AFZA, OS_LEGEND_MACOS, 21, U"\U0000221A"},  /* KC_V */
+    {LANG_AFZA, OS_LEGEND_MACOS, 22, U"\U00002211"},  /* KC_W */
+    {LANG_AFZA, OS_LEGEND_LINUX, 23, U"\U000000BB"},  /* KC_X */
+    {LANG_AFZA, OS_LEGEND_MACOS, 23, U"\U00002248"},  /* KC_X */
+    {LANG_AFZA, OS_LEGEND_MACOS, 24, U"\U000000A5"},  /* KC_Y */
+    {LANG_AFZA, OS_LEGEND_LINUX, 24, U"\U000000FB"},  /* KC_Y */
+    {LANG_AFZA, OS_LEGEND_LINUX, 25, U"\U000000AB"},  /* KC_Z */
+    {LANG_AFZA, OS_LEGEND_MACOS, 25, U"\U000003A9"},  /* KC_Z */
+    {LANG_AFZA, OS_LEGEND_MACOS, 26, U"\U000000A1"},  /* KC_1 */
+    {LANG_AFZA, OS_LEGEND_LINUX, 26, U"\U000000B9"},  /* KC_1 */
+    {LANG_AFZA, OS_LEGEND_LINUX, 29, U"$"},  /* KC_4 */
+    {LANG_AFZA, OS_LEGEND_MACOS, 30, U"\U0000221E"},  /* KC_5 */
+    {LANG_AFZA, OS_LEGEND_LINUX, 31, U"^"},  /* KC_6 */
+    {LANG_AFZA, OS_LEGEND_LINUX, 32, U"{"},  /* KC_7 */
+    {LANG_AFZA, OS_LEGEND_MACOS, 32, U"\U000000B6"},  /* KC_7 */
+    {LANG_AFZA, OS_LEGEND_LINUX, 33, U"["},  /* KC_8 */
+    {LANG_AFZA, OS_LEGEND_LINUX, 34, U"]"},  /* KC_9 */
+    {LANG_AFZA, OS_LEGEND_MACOS, 34, U"\U000000AA"},  /* KC_9 */
+    {LANG_AFZA, OS_LEGEND_LINUX, 35, U"}"},  /* KC_0 */
+    {LANG_AFZA, OS_LEGEND_MACOS, 35, U"\U000000BA"},  /* KC_0 */
+    {LANG_AFZA, OS_LEGEND_LINUX, 41, U"\\"},  /* KC_MINUS */
+    {LANG_AFZA, OS_LEGEND_LINUX, 42, U"\U000000B8"},  /* KC_EQUAL */
+    {LANG_AFZA, OS_LEGEND_MACOS, 42, U"\U00002260"},  /* KC_EQUAL */
+    {LANG_AFZA, OS_LEGEND_LINUX, 43, U"\U000000A8"},  /* KC_LBRC */
+    {LANG_AFZA, OS_LEGEND_LINUX, 44, U"~"},  /* KC_RBRC */
+    {LANG_AFZA, OS_LEGEND_LINUX, 45, U"`"},  /* KC_BACKSLASH */
+    {LANG_AFZA, OS_LEGEND_MACOS, 45, U"\U000000AB"},  /* KC_BACKSLASH */
+    {LANG_AFZA, OS_LEGEND_MACOS, 46, U"\U000000AB"},  /* KC_NONUS_HASH */
+    {LANG_AFZA, OS_LEGEND_LINUX, 47, U"\U000000A8"},  /* KC_SEMICOLON */
+    {LANG_AFZA, OS_LEGEND_LINUX, 48, U"\U000000B4"},  /* KC_QUOTE */
+    {LANG_AFZA, OS_LEGEND_MACOS, 48, U"\U000000E6"},  /* KC_QUOTE */
+    {LANG_AFZA, OS_LEGEND_MACOS, 50, U"\U00002264"},  /* KC_COMMA */
+    {LANG_AFZA, OS_LEGEND_LINUX, 51, U"\U000002D9"},  /* KC_DOT */
+    {LANG_AFZA, OS_LEGEND_MACOS, 51, U"\U00002265"},  /* KC_DOT */
+    {LANG_AFZA, OS_LEGEND_LINUX, 53, U"|"},  /* KC_NONUS_BACKSLASH */
+    {LANG_AREG, OS_LEGEND_MACOS, 2, U"\U00000688"},  /* KC_C */
+    {LANG_AREG, OS_LEGEND_MACOS, 3, U"\U000006CC"},  /* KC_D */
+    {LANG_AREG, OS_LEGEND_MACOS, 6, U"\U00000653"},  /* KC_G */
+    {LANG_AREG, OS_LEGEND_LINUX, 7, U"\U00000671"},  /* KC_H */
+    {LANG_AREG, OS_LEGEND_MACOS, 9, U"\U00000679"},  /* KC_J */
+    {LANG_AREG, OS_LEGEND_LINUX, 10, U"\U0000066B"},  /* KC_K */
+    {LANG_AREG, OS_LEGEND_MACOS, 10, U"\U000006BA"},  /* KC_K */
+    {LANG_AREG, OS_LEGEND_MACOS, 16, U"\U00002018"},  /* KC_Q */
+    {LANG_AREG, OS_LEGEND_MACOS, 18, U"\U000006D2"},  /* KC_S */
+    {LANG_AREG, OS_LEGEND_MACOS, 20, U"\U000006D5"},  /* KC_U */
+    {LANG_AREG, OS_LEGEND_MACOS, 21, U"\U00000691"},  /* KC_V */
+    {LANG_AREG, OS_LEGEND_MACOS, 22, U"\U00002019"},  /* KC_W */
+    {LANG_AREG, OS_LEGEND_MACOS, 26, U"\U00000638"},  /* KC_1 */
+    {LANG_AREG, OS_LEGEND_MACOS, 30, U"\U0000221E"},  /* KC_5 */
+    {LANG_AREG, OS_LEGEND_MACOS, 31, U"\U00000671"},  /* KC_6 */
+    {LANG_AREG, OS_LEGEND_MACOS, 41, U"_"},  /* KC_MINUS */
+    {LANG_AREG, OS_LEGEND_LINUX, 45, U"\U000027E9"},  /* KC_BACKSLASH */
+    {LANG_AREG, OS_LEGEND_LINUX, 48, U"\U000027E8"},  /* KC_QUOTE */
+    {LANG_AREG, OS_LEGEND_MACOS, 50, U","},  /* KC_COMMA */
+    {LANG_AREG, OS_LEGEND_LINUX, 50, U"\U0000066C"},  /* KC_COMMA */
+    {LANG_AREG, OS_LEGEND_LINUX, 52, U"\U0000066D"},  /* KC_SLASH */
+    {LANG_AREG, OS_LEGEND_LINUX, 53, U"\U000000A6"},  /* KC_NONUS_BACKSLASH */
+    {LANG_SWKE, OS_LEGEND_MACOS, 0, U"\U000000E5"},  /* KC_A */
+    {LANG_SWKE, OS_LEGEND_MACOS, 1, U"\U0000222B"},  /* KC_B */
+    {LANG_SWKE, OS_LEGEND_MACOS, 2, U"\U000000E7"},  /* KC_C */
+    {LANG_SWKE, OS_LEGEND_MACOS, 3, U"\U00002202"},  /* KC_D */
+    {LANG_SWKE, OS_LEGEND_MACOS, 4, U"\U000000B4"},  /* KC_E */
+    {LANG_SWKE, OS_LEGEND_MACOS, 5, U"\U00000192"},  /* KC_F */
+    {LANG_SWKE, OS_LEGEND_MACOS, 6, U"\U000000A9"},  /* KC_G */
+    {LANG_SWKE, OS_LEGEND_MACOS, 7, U"\U000002D9"},  /* KC_H */
+    {LANG_SWKE, OS_LEGEND_MACOS, 8, U"\U000002C6"},  /* KC_I */
+    {LANG_SWKE, OS_LEGEND_MACOS, 9, U"\U00002206"},  /* KC_J */
+    {LANG_SWKE, OS_LEGEND_MACOS, 10, U"\U000002DA"},  /* KC_K */
+    {LANG_SWKE, OS_LEGEND_MACOS, 11, U"\U000000AC"},  /* KC_L */
+    {LANG_SWKE, OS_LEGEND_MACOS, 12, U"\U000000B5"},  /* KC_M */
+    {LANG_SWKE, OS_LEGEND_MACOS, 13, U"\U000002DC"},  /* KC_N */
+    {LANG_SWKE, OS_LEGEND_MACOS, 14, U"\U000000F8"},  /* KC_O */
+    {LANG_SWKE, OS_LEGEND_MACOS, 15, U"\U000003C0"},  /* KC_P */
+    {LANG_SWKE, OS_LEGEND_MACOS, 16, U"\U00000153"},  /* KC_Q */
+    {LANG_SWKE, OS_LEGEND_MACOS, 17, U"\U000000AE"},  /* KC_R */
+    {LANG_SWKE, OS_LEGEND_MACOS, 18, U"\U000000DF"},  /* KC_S */
+    {LANG_SWKE, OS_LEGEND_MACOS, 19, U"\U00002020"},  /* KC_T */
+    {LANG_SWKE, OS_LEGEND_MACOS, 20, U"\U000000A8"},  /* KC_U */
+    {LANG_SWKE, OS_LEGEND_MACOS, 21, U"\U0000221A"},  /* KC_V */
+    {LANG_SWKE, OS_LEGEND_MACOS, 22, U"\U00002211"},  /* KC_W */
+    {LANG_SWKE, OS_LEGEND_MACOS, 23, U"\U00002248"},  /* KC_X */
+    {LANG_SWKE, OS_LEGEND_MACOS, 24, U"\U000000A5"},  /* KC_Y */
+    {LANG_SWKE, OS_LEGEND_MACOS, 25, U"\U000003A9"},  /* KC_Z */
+    {LANG_SWKE, OS_LEGEND_MACOS, 26, U"\U000000A1"},  /* KC_1 */
+    {LANG_SWKE, OS_LEGEND_MACOS, 30, U"\U0000221E"},  /* KC_5 */
+    {LANG_SWKE, OS_LEGEND_MACOS, 32, U"\U000000B6"},  /* KC_7 */
+    {LANG_SWKE, OS_LEGEND_MACOS, 34, U"\U000000AA"},  /* KC_9 */
+    {LANG_SWKE, OS_LEGEND_MACOS, 35, U"\U000000BA"},  /* KC_0 */
+    {LANG_SWKE, OS_LEGEND_MACOS, 42, U"\U00002260"},  /* KC_EQUAL */
+    {LANG_SWKE, OS_LEGEND_MACOS, 45, U"\U000000AB"},  /* KC_BACKSLASH */
+    {LANG_SWKE, OS_LEGEND_MACOS, 46, U"\U000000AB"},  /* KC_NONUS_HASH */
+    {LANG_SWKE, OS_LEGEND_MACOS, 48, U"\U000000E6"},  /* KC_QUOTE */
+    {LANG_SWKE, OS_LEGEND_LINUX, 48, U"\U0000E1A1"},  /* KC_QUOTE */
+    {LANG_SWKE, OS_LEGEND_LINUX, 49, U"\U0000E1A0"},  /* KC_GRAVE */
+    {LANG_SWKE, OS_LEGEND_MACOS, 50, U"\U00002264"},  /* KC_COMMA */
+    {LANG_SWKE, OS_LEGEND_MACOS, 51, U"\U00002265"},  /* KC_DOT */
+    {LANG_SWKE, OS_LEGEND_LINUX, 53, U"|"},  /* KC_NONUS_BACKSLASH */
+    {LANG_AMET, OS_LEGEND_MACOS, 42, U"\U00002260"},  /* KC_EQUAL */
+    {LANG_AMET, OS_LEGEND_LINUX, 43, U"\U00001340"},  /* KC_LBRC */
+    {LANG_AMET, OS_LEGEND_LINUX, 44, U"\U00001328"},  /* KC_RBRC */
+    {LANG_AMET, OS_LEGEND_MACOS, 50, U"<"},  /* KC_COMMA */
+    {LANG_AMET, OS_LEGEND_MACOS, 51, U">"},  /* KC_DOT */
+    {LANG_AMET, OS_LEGEND_LINUX, 53, U"|"},  /* KC_NONUS_BACKSLASH */
+    {LANG_YONG, OS_LEGEND_MACOS, 2, U"\U000000E7"},  /* KC_C */
+    {LANG_YONG, OS_LEGEND_MACOS, 6, U"\U000000A9"},  /* KC_G */
+    {LANG_YONG, OS_LEGEND_MACOS, 8, U"\U00000254"},  /* KC_I */
+    {LANG_YONG, OS_LEGEND_MACOS, 10, U"\U000002DA"},  /* KC_K */
+    {LANG_YONG, OS_LEGEND_MACOS, 13, U"\U0000014B"},  /* KC_N */
+    {LANG_YONG, OS_LEGEND_MACOS, 17, U"\U000000AE"},  /* KC_R */
+    {LANG_YONG, OS_LEGEND_MACOS, 19, U"\U00002020"},  /* KC_T */
+    {LANG_YONG, OS_LEGEND_MACOS, 21, U"\U000002C7 "},  /* KC_V */
+    {LANG_YONG, OS_LEGEND_MACOS, 22, U"\U0000025B"},  /* KC_W */
+    {LANG_YONG, OS_LEGEND_MACOS, 23, U"\U00002248"},  /* KC_X */
+    {LANG_YONG, OS_LEGEND_MACOS, 25, U"\U000003A9"},  /* KC_Z */
+    {LANG_YONG, OS_LEGEND_MACOS, 26, U"\U000000A1"},  /* KC_1 */
+    {LANG_YONG, OS_LEGEND_MACOS, 34, U"\U000000AA"},  /* KC_9 */
+    {LANG_YONG, OS_LEGEND_MACOS, 35, U"\U000000BA"},  /* KC_0 */
+    {LANG_YONG, OS_LEGEND_MACOS, 42, U"\U00002260"},  /* KC_EQUAL */
+    {LANG_YONG, OS_LEGEND_MACOS, 45, U"\U000000AB"},  /* KC_BACKSLASH */
+    {LANG_YONG, OS_LEGEND_MACOS, 46, U"\U000000AB"},  /* KC_NONUS_HASH */
+    {LANG_YONG, OS_LEGEND_MACOS, 50, U"\U00002264"},  /* KC_COMMA */
+    {LANG_YONG, OS_LEGEND_MACOS, 51, U"\U00002265"},  /* KC_DOT */
+    {LANG_YONG, OS_LEGEND_LINUX, 53, U"|"},  /* KC_NONUS_BACKSLASH */
+    {LANG_ENNG, OS_LEGEND_MACOS, 0, U"\U000000E5"},  /* KC_A */
+    {LANG_ENNG, OS_LEGEND_MACOS, 1, U"\U0000222B"},  /* KC_B */
+    {LANG_ENNG, OS_LEGEND_MACOS, 2, U"\U000000E7"},  /* KC_C */
+    {LANG_ENNG, OS_LEGEND_MACOS, 3, U"\U00002202"},  /* KC_D */
+    {LANG_ENNG, OS_LEGEND_MACOS, 4, U"\U000000B4"},  /* KC_E */
+    {LANG_ENNG, OS_LEGEND_MACOS, 5, U"\U00000192"},  /* KC_F */
+    {LANG_ENNG, OS_LEGEND_MACOS, 6, U"\U000000A9"},  /* KC_G */
+    {LANG_ENNG, OS_LEGEND_MACOS, 7, U"\U000002D9"},  /* KC_H */
+    {LANG_ENNG, OS_LEGEND_MACOS, 8, U"\U000002C6"},  /* KC_I */
+    {LANG_ENNG, OS_LEGEND_MACOS, 9, U"\U00002206"},  /* KC_J */
+    {LANG_ENNG, OS_LEGEND_MACOS, 10, U"\U000002DA"},  /* KC_K */
+    {LANG_ENNG, OS_LEGEND_MACOS, 11, U"\U000000AC"},  /* KC_L */
+    {LANG_ENNG, OS_LEGEND_MACOS, 12, U"\U000000B5"},  /* KC_M */
+    {LANG_ENNG, OS_LEGEND_MACOS, 13, U"\U000002DC"},  /* KC_N */
+    {LANG_ENNG, OS_LEGEND_MACOS, 14, U"\U000000F8"},  /* KC_O */
+    {LANG_ENNG, OS_LEGEND_MACOS, 15, U"\U000003C0"},  /* KC_P */
+    {LANG_ENNG, OS_LEGEND_MACOS, 16, U"\U00000153"},  /* KC_Q */
+    {LANG_ENNG, OS_LEGEND_MACOS, 17, U"\U000000AE"},  /* KC_R */
+    {LANG_ENNG, OS_LEGEND_MACOS, 18, U"\U000000DF"},  /* KC_S */
+    {LANG_ENNG, OS_LEGEND_MACOS, 19, U"\U00002020"},  /* KC_T */
+    {LANG_ENNG, OS_LEGEND_MACOS, 20, U"\U000000A8"},  /* KC_U */
+    {LANG_ENNG, OS_LEGEND_MACOS, 21, U"\U0000221A"},  /* KC_V */
+    {LANG_ENNG, OS_LEGEND_MACOS, 22, U"\U00002211"},  /* KC_W */
+    {LANG_ENNG, OS_LEGEND_MACOS, 23, U"\U00002248"},  /* KC_X */
+    {LANG_ENNG, OS_LEGEND_MACOS, 24, U"\U000000A5"},  /* KC_Y */
+    {LANG_ENNG, OS_LEGEND_MACOS, 25, U"\U000003A9"},  /* KC_Z */
+    {LANG_ENNG, OS_LEGEND_MACOS, 26, U"\U000000A1"},  /* KC_1 */
+    {LANG_ENNG, OS_LEGEND_MACOS, 30, U"\U0000221E"},  /* KC_5 */
+    {LANG_ENNG, OS_LEGEND_MACOS, 32, U"\U000000B6"},  /* KC_7 */
+    {LANG_ENNG, OS_LEGEND_MACOS, 34, U"\U000000AA"},  /* KC_9 */
+    {LANG_ENNG, OS_LEGEND_MACOS, 35, U"\U000000BA"},  /* KC_0 */
+    {LANG_ENNG, OS_LEGEND_MACOS, 42, U"\U00002260"},  /* KC_EQUAL */
+    {LANG_ENNG, OS_LEGEND_MACOS, 45, U"\U000000AB"},  /* KC_BACKSLASH */
+    {LANG_ENNG, OS_LEGEND_MACOS, 46, U"\U000000AB"},  /* KC_NONUS_HASH */
+    {LANG_ENNG, OS_LEGEND_MACOS, 48, U"\U000000E6"},  /* KC_QUOTE */
+    {LANG_ENNG, OS_LEGEND_MACOS, 50, U"\U00002264"},  /* KC_COMMA */
+    {LANG_ENNG, OS_LEGEND_MACOS, 51, U"\U00002265"},  /* KC_DOT */
+    {LANG_ENNG, OS_LEGEND_LINUX, 53, U"|"},  /* KC_NONUS_BACKSLASH */
+    {LANG_ARMA, OS_LEGEND_WINDOWS, 2, U"\U00000650\U00000651"},  /* KC_C */
+    {LANG_ARMA, OS_LEGEND_WINDOWS, 4, U"\U0000064F\U00000651"},  /* KC_E */
+    {LANG_ARMA, OS_LEGEND_LINUX, 7, U"\U00000671"},  /* KC_H */
+    {LANG_ARMA, OS_LEGEND_LINUX, 10, U"\U0000066B"},  /* KC_K */
+    {LANG_ARMA, OS_LEGEND_WINDOWS, 16, U"\U0000064E\U00000651"},  /* KC_Q */
+    {LANG_ARMA, OS_LEGEND_WINDOWS, 17, U"\U0000064C\U00000651"},  /* KC_R */
+    {LANG_ARMA, OS_LEGEND_WINDOWS, 21, U"\U0000064D\U00000651"},  /* KC_V */
+    {LANG_ARMA, OS_LEGEND_WINDOWS, 22, U"\U0000064B\U00000651"},  /* KC_W */
+    {LANG_ARMA, OS_LEGEND_LINUX, 23, U"\U000000BB"},  /* KC_X */
+    {LANG_ARMA, OS_LEGEND_LINUX, 25, U"\U000000AB"},  /* KC_Z */
+    {LANG_ARMA, OS_LEGEND_LINUX, 45, U"\U000027E9"},  /* KC_BACKSLASH */
+    {LANG_ARMA, OS_LEGEND_LINUX, 48, U"\U000027E8"},  /* KC_QUOTE */
+    {LANG_ARMA, OS_LEGEND_MACOS, 50, U","},  /* KC_COMMA */
+    {LANG_ARMA, OS_LEGEND_LINUX, 50, U"\U0000066C"},  /* KC_COMMA */
+    {LANG_ARMA, OS_LEGEND_LINUX, 52, U"\U0000066D"},  /* KC_SLASH */
+    {LANG_ARMA, OS_LEGEND_LINUX, 53, U"\U000000A6"},  /* KC_NONUS_BACKSLASH */
+    {LANG_ARIQ, OS_LEGEND_MACOS, 2, U"\U00000688"},  /* KC_C */
+    {LANG_ARIQ, OS_LEGEND_MACOS, 3, U"\U000006CC"},  /* KC_D */
+    {LANG_ARIQ, OS_LEGEND_MACOS, 6, U"\U00000653"},  /* KC_G */
+    {LANG_ARIQ, OS_LEGEND_LINUX, 7, U"\U00000671"},  /* KC_H */
+    {LANG_ARIQ, OS_LEGEND_MACOS, 9, U"\U00000679"},  /* KC_J */
+    {LANG_ARIQ, OS_LEGEND_LINUX, 10, U"\U0000066B"},  /* KC_K */
+    {LANG_ARIQ, OS_LEGEND_MACOS, 10, U"\U000006BA"},  /* KC_K */
+    {LANG_ARIQ, OS_LEGEND_MACOS, 16, U"\U00002018"},  /* KC_Q */
+    {LANG_ARIQ, OS_LEGEND_MACOS, 18, U"\U000006D2"},  /* KC_S */
+    {LANG_ARIQ, OS_LEGEND_MACOS, 20, U"\U000006D5"},  /* KC_U */
+    {LANG_ARIQ, OS_LEGEND_MACOS, 21, U"\U00000691"},  /* KC_V */
+    {LANG_ARIQ, OS_LEGEND_MACOS, 22, U"\U00002019"},  /* KC_W */
+    {LANG_ARIQ, OS_LEGEND_MACOS, 26, U"\U00000638"},  /* KC_1 */
+    {LANG_ARIQ, OS_LEGEND_MACOS, 30, U"\U0000221E"},  /* KC_5 */
+    {LANG_ARIQ, OS_LEGEND_MACOS, 31, U"\U00000671"},  /* KC_6 */
+    {LANG_ARIQ, OS_LEGEND_MACOS, 41, U"_"},  /* KC_MINUS */
+    {LANG_ARIQ, OS_LEGEND_LINUX, 45, U"\U000027E9"},  /* KC_BACKSLASH */
+    {LANG_ARIQ, OS_LEGEND_LINUX, 48, U"\U000027E8"},  /* KC_QUOTE */
+    {LANG_ARIQ, OS_LEGEND_MACOS, 50, U","},  /* KC_COMMA */
+    {LANG_ARIQ, OS_LEGEND_LINUX, 50, U"\U0000066C"},  /* KC_COMMA */
+    {LANG_ARIQ, OS_LEGEND_LINUX, 52, U"\U0000066D"},  /* KC_SLASH */
+    {LANG_ARIQ, OS_LEGEND_LINUX, 53, U"\U000000A6"},  /* KC_NONUS_BACKSLASH */
+    {LANG_KUIQ, OS_LEGEND_LINUX, 0, U"a"},  /* KC_A */
+    {LANG_KUIQ, OS_LEGEND_MACOS, 0, U"\U00000622"},  /* KC_A */
+    {LANG_KUIQ, OS_LEGEND_LINUX, 1, U"b"},  /* KC_B */
+    {LANG_KUIQ, OS_LEGEND_LINUX, 2, U"c"},  /* KC_C */
+    {LANG_KUIQ, OS_LEGEND_LINUX, 3, U"d"},  /* KC_D */
+    {LANG_KUIQ, OS_LEGEND_MACOS, 3, U"\U00000636"},  /* KC_D */
+    {LANG_KUIQ, OS_LEGEND_LINUX, 4, U"e"},  /* KC_E */
+    {LANG_KUIQ, OS_LEGEND_LINUX, 5, U"f"},  /* KC_F */
+    {LANG_KUIQ, OS_LEGEND_LINUX, 6, U"g"},  /* KC_G */
+    {LANG_KUIQ, OS_LEGEND_MACOS, 6, U"\U0000063A"},  /* KC_G */
+    {LANG_KUIQ, OS_LEGEND_LINUX, 7, U"h"},  /* KC_H */
+    {LANG_KUIQ, OS_LEGEND_LINUX, 8, U"i"},  /* KC_I */
+    {LANG_KUIQ, OS_LEGEND_MACOS, 8, U"\U00000650"},  /* KC_I */
+    {LANG_KUIQ, OS_LEGEND_LINUX, 9, U"j"},  /* KC_J */
+    {LANG_KUIQ, OS_LEGEND_LINUX, 10, U"k"},  /* KC_K */
+    {LANG_KUIQ, OS_LEGEND_LINUX, 11, U"l"},  /* KC_L */
+    {LANG_KUIQ, OS_LEGEND_LINUX, 12, U"m"},  /* KC_M */
+    {LANG_KUIQ, OS_LEGEND_LINUX, 13, U"n"},  /* KC_N */
+    {LANG_KUIQ, OS_LEGEND_LINUX, 14, U"o"},  /* KC_O */
+    {LANG_KUIQ, OS_LEGEND_LINUX, 15, U"p"},  /* KC_P */
+    {LANG_KUIQ, OS_LEGEND_LINUX, 16, U"q"},  /* KC_Q */
+    {LANG_KUIQ, OS_LEGEND_LINUX, 17, U"r"},  /* KC_R */
+    {LANG_KUIQ, OS_LEGEND_LINUX, 18, U"s"},  /* KC_S */
+    {LANG_KUIQ, OS_LEGEND_MACOS, 18, U"\U00000635"},  /* KC_S */
+    {LANG_KUIQ, OS_LEGEND_LINUX, 19, U"t"},  /* KC_T */
+    {LANG_KUIQ, OS_LEGEND_MACOS, 19, U"\U00000637"},  /* KC_T */
+    {LANG_KUIQ, OS_LEGEND_LINUX, 20, U"u"},  /* KC_U */
+    {LANG_KUIQ, OS_LEGEND_LINUX, 21, U"v"},  /* KC_V */
+    {LANG_KUIQ, OS_LEGEND_LINUX, 22, U"w"},  /* KC_W */
+    {LANG_KUIQ, OS_LEGEND_LINUX, 23, U"x"},  /* KC_X */
+    {LANG_KUIQ, OS_LEGEND_LINUX, 24, U"y"},  /* KC_Y */
+    {LANG_KUIQ, OS_LEGEND_MACOS, 24, U"\U0000064A"},  /* KC_Y */
+    {LANG_KUIQ, OS_LEGEND_LINUX, 25, U"z"},  /* KC_Z */
+    {LANG_KUIQ, OS_LEGEND_MACOS, 25, U"\U00000638"},  /* KC_Z */
+    {LANG_KUIQ, OS_LEGEND_LINUX, 42, U"\U00002212"},  /* KC_EQUAL */
+    {LANG_KUIQ, OS_LEGEND_LINUX, 43, U"\U000000FB"},  /* KC_LBRC */
+    {LANG_KUIQ, OS_LEGEND_LINUX, 44, U"\U0000015F"},  /* KC_RBRC */
+    {LANG_KUIQ, OS_LEGEND_LINUX, 45, U"\U000000E7"},  /* KC_BACKSLASH */
+    {LANG_KUIQ, OS_LEGEND_LINUX, 47, U"\U000000EA"},  /* KC_SEMICOLON */
+    {LANG_KUIQ, OS_LEGEND_LINUX, 48, U"\U000000EE"},  /* KC_QUOTE */
+    {LANG_KUIQ, OS_LEGEND_MACOS, 49, U"<"},  /* KC_GRAVE */
+    {LANG_KUIQ, OS_LEGEND_MACOS, 50, U"\U000000AB"},  /* KC_COMMA */
+    {LANG_KUIQ, OS_LEGEND_LINUX, 51, U"'"},  /* KC_DOT */
+    {LANG_KUIQ, OS_LEGEND_MACOS, 51, U"\U000000BB"},  /* KC_DOT */
+    {LANG_KUIQ, OS_LEGEND_LINUX, 53, U"|"},  /* KC_NONUS_BACKSLASH */
+    {LANG_MSMY, OS_LEGEND_MACOS, 0, U"\U000000E5"},  /* KC_A */
+    {LANG_MSMY, OS_LEGEND_MACOS, 1, U"\U0000222B"},  /* KC_B */
+    {LANG_MSMY, OS_LEGEND_MACOS, 2, U"\U000000E7"},  /* KC_C */
+    {LANG_MSMY, OS_LEGEND_MACOS, 3, U"\U00002202"},  /* KC_D */
+    {LANG_MSMY, OS_LEGEND_MACOS, 4, U"\U000000B4"},  /* KC_E */
+    {LANG_MSMY, OS_LEGEND_MACOS, 5, U"\U00000192"},  /* KC_F */
+    {LANG_MSMY, OS_LEGEND_MACOS, 6, U"\U000000A9"},  /* KC_G */
+    {LANG_MSMY, OS_LEGEND_MACOS, 7, U"\U000002D9"},  /* KC_H */
+    {LANG_MSMY, OS_LEGEND_MACOS, 8, U"\U000002C6"},  /* KC_I */
+    {LANG_MSMY, OS_LEGEND_MACOS, 9, U"\U00002206"},  /* KC_J */
+    {LANG_MSMY, OS_LEGEND_MACOS, 10, U"\U000002DA"},  /* KC_K */
+    {LANG_MSMY, OS_LEGEND_MACOS, 11, U"\U000000AC"},  /* KC_L */
+    {LANG_MSMY, OS_LEGEND_MACOS, 12, U"\U000000B5"},  /* KC_M */
+    {LANG_MSMY, OS_LEGEND_MACOS, 13, U"\U000002DC"},  /* KC_N */
+    {LANG_MSMY, OS_LEGEND_MACOS, 14, U"\U000000F8"},  /* KC_O */
+    {LANG_MSMY, OS_LEGEND_MACOS, 15, U"\U000003C0"},  /* KC_P */
+    {LANG_MSMY, OS_LEGEND_MACOS, 16, U"\U00000153"},  /* KC_Q */
+    {LANG_MSMY, OS_LEGEND_MACOS, 17, U"\U000000AE"},  /* KC_R */
+    {LANG_MSMY, OS_LEGEND_MACOS, 18, U"\U000000DF"},  /* KC_S */
+    {LANG_MSMY, OS_LEGEND_MACOS, 19, U"\U00002020"},  /* KC_T */
+    {LANG_MSMY, OS_LEGEND_MACOS, 20, U"\U000000A8"},  /* KC_U */
+    {LANG_MSMY, OS_LEGEND_MACOS, 21, U"\U0000221A"},  /* KC_V */
+    {LANG_MSMY, OS_LEGEND_MACOS, 22, U"\U00002211"},  /* KC_W */
+    {LANG_MSMY, OS_LEGEND_MACOS, 23, U"\U00002248"},  /* KC_X */
+    {LANG_MSMY, OS_LEGEND_MACOS, 24, U"\U000000A5"},  /* KC_Y */
+    {LANG_MSMY, OS_LEGEND_MACOS, 25, U"\U000003A9"},  /* KC_Z */
+    {LANG_MSMY, OS_LEGEND_MACOS, 26, U"\U000000A1"},  /* KC_1 */
+    {LANG_MSMY, OS_LEGEND_MACOS, 30, U"\U0000221E"},  /* KC_5 */
+    {LANG_MSMY, OS_LEGEND_MACOS, 32, U"\U000000B6"},  /* KC_7 */
+    {LANG_MSMY, OS_LEGEND_MACOS, 34, U"\U000000AA"},  /* KC_9 */
+    {LANG_MSMY, OS_LEGEND_MACOS, 35, U"\U000000BA"},  /* KC_0 */
+    {LANG_MSMY, OS_LEGEND_MACOS, 42, U"\U00002260"},  /* KC_EQUAL */
+    {LANG_MSMY, OS_LEGEND_MACOS, 45, U"\U000000AB"},  /* KC_BACKSLASH */
+    {LANG_MSMY, OS_LEGEND_MACOS, 46, U"\U000000AB"},  /* KC_NONUS_HASH */
+    {LANG_MSMY, OS_LEGEND_MACOS, 48, U"\U000000E6"},  /* KC_QUOTE */
+    {LANG_MSMY, OS_LEGEND_MACOS, 50, U"\U00002264"},  /* KC_COMMA */
+    {LANG_MSMY, OS_LEGEND_MACOS, 51, U"\U00002265"},  /* KC_DOT */
+    {LANG_MSMY, OS_LEGEND_LINUX, 53, U"|"},  /* KC_NONUS_BACKSLASH */
+    {LANG_UZUZ, OS_LEGEND_MACOS, 0, U"\U000000E5"},  /* KC_A */
+    {LANG_UZUZ, OS_LEGEND_MACOS, 1, U"\U0000222B"},  /* KC_B */
+    {LANG_UZUZ, OS_LEGEND_MACOS, 2, U"\U000000E7"},  /* KC_C */
+    {LANG_UZUZ, OS_LEGEND_MACOS, 3, U"\U00002202"},  /* KC_D */
+    {LANG_UZUZ, OS_LEGEND_MACOS, 4, U"\U000000B4"},  /* KC_E */
+    {LANG_UZUZ, OS_LEGEND_MACOS, 5, U"\U00000192"},  /* KC_F */
+    {LANG_UZUZ, OS_LEGEND_MACOS, 6, U"\U000000A9"},  /* KC_G */
+    {LANG_UZUZ, OS_LEGEND_MACOS, 7, U"\U000002D9"},  /* KC_H */
+    {LANG_UZUZ, OS_LEGEND_MACOS, 8, U"\U000002C6"},  /* KC_I */
+    {LANG_UZUZ, OS_LEGEND_MACOS, 9, U"\U00002206"},  /* KC_J */
+    {LANG_UZUZ, OS_LEGEND_MACOS, 10, U"\U000002DA"},  /* KC_K */
+    {LANG_UZUZ, OS_LEGEND_MACOS, 11, U"\U000000AC"},  /* KC_L */
+    {LANG_UZUZ, OS_LEGEND_MACOS, 12, U"\U000000B5"},  /* KC_M */
+    {LANG_UZUZ, OS_LEGEND_MACOS, 13, U"\U000002DC"},  /* KC_N */
+    {LANG_UZUZ, OS_LEGEND_MACOS, 14, U"\U000000F8"},  /* KC_O */
+    {LANG_UZUZ, OS_LEGEND_MACOS, 15, U"\U000003C0"},  /* KC_P */
+    {LANG_UZUZ, OS_LEGEND_MACOS, 16, U"\U00000153"},  /* KC_Q */
+    {LANG_UZUZ, OS_LEGEND_MACOS, 17, U"\U000000AE"},  /* KC_R */
+    {LANG_UZUZ, OS_LEGEND_MACOS, 18, U"\U000000DF"},  /* KC_S */
+    {LANG_UZUZ, OS_LEGEND_MACOS, 19, U"\U00002020"},  /* KC_T */
+    {LANG_UZUZ, OS_LEGEND_MACOS, 20, U"\U000000A8"},  /* KC_U */
+    {LANG_UZUZ, OS_LEGEND_MACOS, 21, U"\U0000221A"},  /* KC_V */
+    {LANG_UZUZ, OS_LEGEND_MACOS, 22, U"\U00002211"},  /* KC_W */
+    {LANG_UZUZ, OS_LEGEND_MACOS, 23, U"\U00002248"},  /* KC_X */
+    {LANG_UZUZ, OS_LEGEND_MACOS, 24, U"\U000000A5"},  /* KC_Y */
+    {LANG_UZUZ, OS_LEGEND_MACOS, 25, U"\U000003A9"},  /* KC_Z */
+    {LANG_UZUZ, OS_LEGEND_MACOS, 26, U"\U000000A1"},  /* KC_1 */
+    {LANG_UZUZ, OS_LEGEND_MACOS, 30, U"\U0000221E"},  /* KC_5 */
+    {LANG_UZUZ, OS_LEGEND_MACOS, 32, U"\U000000B6"},  /* KC_7 */
+    {LANG_UZUZ, OS_LEGEND_MACOS, 34, U"\U000000AA"},  /* KC_9 */
+    {LANG_UZUZ, OS_LEGEND_MACOS, 35, U"\U000000BA"},  /* KC_0 */
+    {LANG_UZUZ, OS_LEGEND_MACOS, 42, U"\U00002260"},  /* KC_EQUAL */
+    {LANG_UZUZ, OS_LEGEND_MACOS, 45, U"\U000000AB"},  /* KC_BACKSLASH */
+    {LANG_UZUZ, OS_LEGEND_MACOS, 46, U"\U000000AB"},  /* KC_NONUS_HASH */
+    {LANG_UZUZ, OS_LEGEND_MACOS, 48, U"\U000000E6"},  /* KC_QUOTE */
+    {LANG_UZUZ, OS_LEGEND_MACOS, 50, U"\U00002264"},  /* KC_COMMA */
+    {LANG_UZUZ, OS_LEGEND_MACOS, 51, U"\U00002265"},  /* KC_DOT */
+    {LANG_UZUZ, OS_LEGEND_LINUX, 53, U"|"},  /* KC_NONUS_BACKSLASH */
+    {LANG_ENCA, OS_LEGEND_MACOS, 0, U"\U000000E5"},  /* KC_A */
+    {LANG_ENCA, OS_LEGEND_MACOS, 1, U"\U0000222B"},  /* KC_B */
+    {LANG_ENCA, OS_LEGEND_MACOS, 2, U"\U000000E7"},  /* KC_C */
+    {LANG_ENCA, OS_LEGEND_MACOS, 3, U"\U00002202"},  /* KC_D */
+    {LANG_ENCA, OS_LEGEND_MACOS, 4, U"\U000000B4"},  /* KC_E */
+    {LANG_ENCA, OS_LEGEND_MACOS, 5, U"\U00000192"},  /* KC_F */
+    {LANG_ENCA, OS_LEGEND_MACOS, 6, U"\U000000A9"},  /* KC_G */
+    {LANG_ENCA, OS_LEGEND_MACOS, 7, U"\U000002D9"},  /* KC_H */
+    {LANG_ENCA, OS_LEGEND_MACOS, 8, U"\U000002C6"},  /* KC_I */
+    {LANG_ENCA, OS_LEGEND_MACOS, 9, U"\U00002206"},  /* KC_J */
+    {LANG_ENCA, OS_LEGEND_MACOS, 10, U"\U000002DA"},  /* KC_K */
+    {LANG_ENCA, OS_LEGEND_MACOS, 11, U"\U000000AC"},  /* KC_L */
+    {LANG_ENCA, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 12, U"\U000000B5"},  /* KC_M */
+    {LANG_ENCA, OS_LEGEND_MACOS, 13, U"\U000002DC"},  /* KC_N */
+    {LANG_ENCA, OS_LEGEND_LINUX, 14, U"\U000000A7"},  /* KC_O */
+    {LANG_ENCA, OS_LEGEND_MACOS, 14, U"\U000000F8"},  /* KC_O */
+    {LANG_ENCA, OS_LEGEND_LINUX, 15, U"\U000000B6"},  /* KC_P */
+    {LANG_ENCA, OS_LEGEND_MACOS, 15, U"\U000003C0"},  /* KC_P */
+    {LANG_ENCA, OS_LEGEND_MACOS, 16, U"\U00000153"},  /* KC_Q */
+    {LANG_ENCA, OS_LEGEND_MACOS, 17, U"\U000000AE"},  /* KC_R */
+    {LANG_ENCA, OS_LEGEND_MACOS, 18, U"\U000000DF"},  /* KC_S */
+    {LANG_ENCA, OS_LEGEND_MACOS, 19, U"\U00002020"},  /* KC_T */
+    {LANG_ENCA, OS_LEGEND_MACOS, 20, U"\U000000A8"},  /* KC_U */
+    {LANG_ENCA, OS_LEGEND_MACOS, 21, U"\U0000221A"},  /* KC_V */
+    {LANG_ENCA, OS_LEGEND_MACOS, 22, U"\U00002211"},  /* KC_W */
+    {LANG_ENCA, OS_LEGEND_MACOS, 23, U"\U00002248"},  /* KC_X */
+    {LANG_ENCA, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 24, U"\U000000A5"},  /* KC_Y */
+    {LANG_ENCA, OS_LEGEND_MACOS, 25, U"\U000003A9"},  /* KC_Z */
+    {LANG_ENCA, OS_LEGEND_MACOS, 26, U"\U000000A1"},  /* KC_1 */
+    {LANG_ENCA, OS_LEGEND_LINUX, 27, U"@"},  /* KC_2 */
+    {LANG_ENCA, OS_LEGEND_LINUX, 30, U"\U000000A4"},  /* KC_5 */
+    {LANG_ENCA, OS_LEGEND_MACOS, 30, U"\U0000221E"},  /* KC_5 */
+    {LANG_ENCA, OS_LEGEND_LINUX, 31, U"\U000000AC"},  /* KC_6 */
+    {LANG_ENCA, OS_LEGEND_LINUX, 32, U"\U000000A6"},  /* KC_7 */
+    {LANG_ENCA, OS_LEGEND_MACOS, 32, U"\U000000B6"},  /* KC_7 */
+    {LANG_ENCA, OS_LEGEND_LINUX, 33, U"\U000000B2"},  /* KC_8 */
+    {LANG_ENCA, OS_LEGEND_MACOS, 34, U"\U000000AA"},  /* KC_9 */
+    {LANG_ENCA, OS_LEGEND_LINUX, 34, U"\U000000B3"},  /* KC_9 */
+    {LANG_ENCA, OS_LEGEND_MACOS, 35, U"\U000000BA"},  /* KC_0 */
+    {LANG_ENCA, OS_LEGEND_LINUX, 35, U"\U000000BC"},  /* KC_0 */
+    {LANG_ENCA, OS_LEGEND_LINUX, 41, U"\U000000BD"},  /* KC_MINUS */
+    {LANG_ENCA, OS_LEGEND_LINUX, 42, U"\U000000BE"},  /* KC_EQUAL */
+    {LANG_ENCA, OS_LEGEND_MACOS, 42, U"\U00002260"},  /* KC_EQUAL */
+    {LANG_ENCA, OS_LEGEND_LINUX, 45, U"}"},  /* KC_BACKSLASH */
+    {LANG_ENCA, OS_LEGEND_MACOS, 45, U"\U000000AB"},  /* KC_BACKSLASH */
+    {LANG_ENCA, OS_LEGEND_MACOS, 46, U"\U000000AB"},  /* KC_NONUS_HASH */
+    {LANG_ENCA, OS_LEGEND_LINUX, 47, U"~"},  /* KC_SEMICOLON */
+    {LANG_ENCA, OS_LEGEND_LINUX, 48, U"{"},  /* KC_QUOTE */
+    {LANG_ENCA, OS_LEGEND_MACOS, 48, U"\U000000E6"},  /* KC_QUOTE */
+    {LANG_ENCA, OS_LEGEND_LINUX, 49, U"\\"},  /* KC_GRAVE */
+    {LANG_ENCA, OS_LEGEND_LINUX, 50, U"\U000000AF"},  /* KC_COMMA */
+    {LANG_ENCA, OS_LEGEND_MACOS, 50, U"\U00002264"},  /* KC_COMMA */
+    {LANG_ENCA, OS_LEGEND_MACOS, 51, U"\U00002265"},  /* KC_DOT */
+    {LANG_ENCA, OS_LEGEND_LINUX, 52, U"\U000000B4"},  /* KC_SLASH */
+    {LANG_ESAR, OS_LEGEND_LINUX, 0, U"\U000000E6"},  /* KC_A */
+    {LANG_ESAR, OS_LEGEND_LINUX, 2, U"\U000000A2"},  /* KC_C */
+    {LANG_ESAR, OS_LEGEND_MACOS, 2, U"\U000000E7"},  /* KC_C */
+    {LANG_ESAR, OS_LEGEND_LINUX, 3, U"\U000000F0"},  /* KC_D */
+    {LANG_ESAR, OS_LEGEND_MACOS, 3, U"\U00002202"},  /* KC_D */
+    {LANG_ESAR, OS_LEGEND_LINUX, 5, U"\U00000111"},  /* KC_F */
+    {LANG_ESAR, OS_LEGEND_LINUX, 6, U"\U0000014B"},  /* KC_G */
+    {LANG_ESAR, OS_LEGEND_LINUX, 7, U"\U00000127"},  /* KC_H */
+    {LANG_ESAR, OS_LEGEND_MACOS, 8, U"\U00000131"},  /* KC_I */
+    {LANG_ESAR, OS_LEGEND_LINUX, 8, U"\U00002192"},  /* KC_I */
+    {LANG_ESAR, OS_LEGEND_LINUX, 10, U"\U00000138"},  /* KC_K */
+    {LANG_ESAR, OS_LEGEND_LINUX, 11, U"\U00000142"},  /* KC_L */
+    {LANG_ESAR, OS_LEGEND_LINUX, 12, U"\U000000B5"},  /* KC_M */
+    {LANG_ESAR, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 14, U"\U000000F8"},  /* KC_O */
+    {LANG_ESAR, OS_LEGEND_LINUX, 15, U"\U000000FE"},  /* KC_P */
+    {LANG_ESAR, OS_LEGEND_MACOS, 15, U"\U000003C0"},  /* KC_P */
+    {LANG_ESAR, OS_LEGEND_LINUX, 17, U"\U000000B6"},  /* KC_R */
+    {LANG_ESAR, OS_LEGEND_LINUX, 18, U"\U000000DF"},  /* KC_S */
+    {LANG_ESAR, OS_LEGEND_LINUX, 19, U"\U00000167"},  /* KC_T */
+    {LANG_ESAR, OS_LEGEND_MACOS, 19, U"\U00002020"},  /* KC_T */
+    {LANG_ESAR, OS_LEGEND_LINUX, 20, U"\U00002193"},  /* KC_U */
+    {LANG_ESAR, OS_LEGEND_LINUX, 21, U"\U0000201E"},  /* KC_V */
+    {LANG_ESAR, OS_LEGEND_MACOS, 21, U"\U0000221A"},  /* KC_V */
+    {LANG_ESAR, OS_LEGEND_LINUX, 23, U"\U000000BB"},  /* KC_X */
+    {LANG_ESAR, OS_LEGEND_LINUX, 24, U"\U00002190"},  /* KC_Y */
+    {LANG_ESAR, OS_LEGEND_LINUX, 25, U"\U000000AB"},  /* KC_Z */
+    {LANG_ESAR, OS_LEGEND_LINUX, 26, U"|"},  /* KC_1 */
+    {LANG_ESAR, OS_LEGEND_LINUX, 27, U"@"},  /* KC_2 */
+    {LANG_ESAR, OS_LEGEND_LINUX, 28, U"\U000000B7"},  /* KC_3 */
+    {LANG_ESAR, OS_LEGEND_LINUX, 29, U"~"},  /* KC_4 */
+    {LANG_ESAR, OS_LEGEND_LINUX, 30, U"\U000000BD"},  /* KC_5 */
+    {LANG_ESAR, OS_LEGEND_MACOS, 30, U"\U0000221E"},  /* KC_5 */
+    {LANG_ESAR, OS_LEGEND_LINUX, 31, U"\U000000AC"},  /* KC_6 */
+    {LANG_ESAR, OS_LEGEND_LINUX, 32, U"{"},  /* KC_7 */
+    {LANG_ESAR, OS_LEGEND_MACOS, 32, U"\U000000B6"},  /* KC_7 */
+    {LANG_ESAR, OS_LEGEND_LINUX, 33, U"["},  /* KC_8 */
+    {LANG_ESAR, OS_LEGEND_LINUX, 34, U"]"},  /* KC_9 */
+    {LANG_ESAR, OS_LEGEND_MACOS, 34, U"\U000000AA"},  /* KC_9 */
+    {LANG_ESAR, OS_LEGEND_LINUX, 35, U"}"},  /* KC_0 */
+    {LANG_ESAR, OS_LEGEND_MACOS, 35, U"\U000000BA"},  /* KC_0 */
+    {LANG_ESAR, OS_LEGEND_LINUX, 42, U"\U000000B8"},  /* KC_EQUAL */
+    {LANG_ESAR, OS_LEGEND_MACOS, 42, U"\U00002260"},  /* KC_EQUAL */
+    {LANG_ESAR, OS_LEGEND_LINUX, 43, U"\U000000A8"},  /* KC_LBRC */
+    {LANG_ESAR, OS_LEGEND_MACOS, 43, U"\U000000AB"},  /* KC_LBRC */
+    {LANG_ESAR, OS_LEGEND_LINUX, 47, U"~"},  /* KC_SEMICOLON */
+    {LANG_ESAR, OS_LEGEND_LINUX, 51, U"\U000000B7"},  /* KC_DOT */
+    {LANG_ESAR, OS_LEGEND_LINUX, 53, U"\\"},  /* KC_NONUS_BACKSLASH */
+    {LANG_ESAR, OS_LEGEND_MACOS, 53, U"\U000000AC"},  /* KC_NONUS_BACKSLASH */
+    {LANG_ENPG, OS_LEGEND_MACOS, 0, U"\U000000E5"},  /* KC_A */
+    {LANG_ENPG, OS_LEGEND_MACOS, 1, U"\U0000222B"},  /* KC_B */
+    {LANG_ENPG, OS_LEGEND_MACOS, 2, U"\U000000E7"},  /* KC_C */
+    {LANG_ENPG, OS_LEGEND_MACOS, 3, U"\U00002202"},  /* KC_D */
+    {LANG_ENPG, OS_LEGEND_MACOS, 4, U"\U000000B4"},  /* KC_E */
+    {LANG_ENPG, OS_LEGEND_MACOS, 5, U"\U00000192"},  /* KC_F */
+    {LANG_ENPG, OS_LEGEND_MACOS, 6, U"\U000000A9"},  /* KC_G */
+    {LANG_ENPG, OS_LEGEND_MACOS, 7, U"\U000002D9"},  /* KC_H */
+    {LANG_ENPG, OS_LEGEND_MACOS, 8, U"\U000002C6"},  /* KC_I */
+    {LANG_ENPG, OS_LEGEND_MACOS, 9, U"\U00002206"},  /* KC_J */
+    {LANG_ENPG, OS_LEGEND_MACOS, 10, U"\U000002DA"},  /* KC_K */
+    {LANG_ENPG, OS_LEGEND_MACOS, 11, U"\U000000AC"},  /* KC_L */
+    {LANG_ENPG, OS_LEGEND_MACOS, 12, U"\U000000B5"},  /* KC_M */
+    {LANG_ENPG, OS_LEGEND_MACOS, 13, U"\U000002DC"},  /* KC_N */
+    {LANG_ENPG, OS_LEGEND_MACOS, 14, U"\U000000F8"},  /* KC_O */
+    {LANG_ENPG, OS_LEGEND_MACOS, 15, U"\U000003C0"},  /* KC_P */
+    {LANG_ENPG, OS_LEGEND_MACOS, 16, U"\U00000153"},  /* KC_Q */
+    {LANG_ENPG, OS_LEGEND_MACOS, 17, U"\U000000AE"},  /* KC_R */
+    {LANG_ENPG, OS_LEGEND_MACOS, 18, U"\U000000DF"},  /* KC_S */
+    {LANG_ENPG, OS_LEGEND_MACOS, 19, U"\U00002020"},  /* KC_T */
+    {LANG_ENPG, OS_LEGEND_MACOS, 20, U"\U000000A8"},  /* KC_U */
+    {LANG_ENPG, OS_LEGEND_MACOS, 21, U"\U0000221A"},  /* KC_V */
+    {LANG_ENPG, OS_LEGEND_MACOS, 22, U"\U00002211"},  /* KC_W */
+    {LANG_ENPG, OS_LEGEND_MACOS, 23, U"\U00002248"},  /* KC_X */
+    {LANG_ENPG, OS_LEGEND_MACOS, 24, U"\U000000A5"},  /* KC_Y */
+    {LANG_ENPG, OS_LEGEND_MACOS, 25, U"\U000003A9"},  /* KC_Z */
+    {LANG_ENPG, OS_LEGEND_MACOS, 26, U"\U000000A1"},  /* KC_1 */
+    {LANG_ENPG, OS_LEGEND_MACOS, 30, U"\U0000221E"},  /* KC_5 */
+    {LANG_ENPG, OS_LEGEND_MACOS, 32, U"\U000000B6"},  /* KC_7 */
+    {LANG_ENPG, OS_LEGEND_MACOS, 34, U"\U000000AA"},  /* KC_9 */
+    {LANG_ENPG, OS_LEGEND_MACOS, 35, U"\U000000BA"},  /* KC_0 */
+    {LANG_ENPG, OS_LEGEND_MACOS, 42, U"\U00002260"},  /* KC_EQUAL */
+    {LANG_ENPG, OS_LEGEND_MACOS, 45, U"\U000000AB"},  /* KC_BACKSLASH */
+    {LANG_ENPG, OS_LEGEND_MACOS, 46, U"\U000000AB"},  /* KC_NONUS_HASH */
+    {LANG_ENPG, OS_LEGEND_MACOS, 48, U"\U000000E6"},  /* KC_QUOTE */
+    {LANG_ENPG, OS_LEGEND_MACOS, 50, U"\U00002264"},  /* KC_COMMA */
+    {LANG_ENPG, OS_LEGEND_MACOS, 51, U"\U00002265"},  /* KC_DOT */
+    {LANG_ENPG, OS_LEGEND_LINUX, 53, U"|"},  /* KC_NONUS_BACKSLASH */
+    {LANG_TYPF, OS_LEGEND_LINUX, 0, U"@"},  /* KC_A */
+    {LANG_TYPF, OS_LEGEND_MACOS, 0, U"\U00002021"},  /* KC_A */
+    {LANG_TYPF, OS_LEGEND_MACOS, 1, U"\U000000DF"},  /* KC_B */
+    {LANG_TYPF, OS_LEGEND_LINUX, 1, U"\U0000201C"},  /* KC_B */
+    {LANG_TYPF, OS_LEGEND_LINUX, 2, U"\U000000A2"},  /* KC_C */
+    {LANG_TYPF, OS_LEGEND_MACOS, 2, U"\U000000A9"},  /* KC_C */
+    {LANG_TYPF, OS_LEGEND_LINUX, 3, U"\U000000F0"},  /* KC_D */
+    {LANG_TYPF, OS_LEGEND_MACOS, 3, U"\U00002202"},  /* KC_D */
+    {LANG_TYPF, OS_LEGEND_MACOS, 4, U"\U000000EA"},  /* KC_E */
+    {LANG_TYPF, OS_LEGEND_LINUX, 5, U"\U00000111"},  /* KC_F */
+    {LANG_TYPF, OS_LEGEND_MACOS, 5, U"\U00000192"},  /* KC_F */
+    {LANG_TYPF, OS_LEGEND_LINUX, 6, U"\U0000014B"},  /* KC_G */
+    {LANG_TYPF, OS_LEGEND_MACOS, 7, U"\U000000CC"},  /* KC_H */
+    {LANG_TYPF, OS_LEGEND_LINUX, 7, U"\U00000127"},  /* KC_H */
+    {LANG_TYPF, OS_LEGEND_MACOS, 8, U"\U000000EE"},  /* KC_I */
+    {LANG_TYPF, OS_LEGEND_LINUX, 8, U"\U00002192"},  /* KC_I */
+    {LANG_TYPF, OS_LEGEND_MACOS, 9, U"\U000000CF"},  /* KC_J */
+    {LANG_TYPF, OS_LEGEND_MACOS, 10, U"\U000000C8"},  /* KC_K */
+    {LANG_TYPF, OS_LEGEND_LINUX, 10, U"\U00000138"},  /* KC_K */
+    {LANG_TYPF, OS_LEGEND_MACOS, 11, U"\U000000AC"},  /* KC_L */
+    {LANG_TYPF, OS_LEGEND_LINUX, 11, U"\U00000142"},  /* KC_L */
+    {LANG_TYPF, OS_LEGEND_LINUX, 12, U"\U000000B4"},  /* KC_M */
+    {LANG_TYPF, OS_LEGEND_MACOS, 12, U"\U0000221E"},  /* KC_M */
+    {LANG_TYPF, OS_LEGEND_LINUX, 13, U"\U0000201D"},  /* KC_N */
+    {LANG_TYPF, OS_LEGEND_LINUX, 14, U"\U000000F8"},  /* KC_O */
+    {LANG_TYPF, OS_LEGEND_MACOS, 14, U"\U00000153"},  /* KC_O */
+    {LANG_TYPF, OS_LEGEND_LINUX, 15, U"\U000000FE"},  /* KC_P */
+    {LANG_TYPF, OS_LEGEND_MACOS, 15, U"\U000003C0"},  /* KC_P */
+    {LANG_TYPF, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 16, U"\U000000E6"},  /* KC_Q */
+    {LANG_TYPF, OS_LEGEND_MACOS, 17, U"\U000000AE"},  /* KC_R */
+    {LANG_TYPF, OS_LEGEND_LINUX, 17, U"\U000000B6"},  /* KC_R */
+    {LANG_TYPF, OS_LEGEND_MACOS, 18, U"\U000000D2"},  /* KC_S */
+    {LANG_TYPF, OS_LEGEND_LINUX, 18, U"\U000000DF"},  /* KC_S */
+    {LANG_TYPF, OS_LEGEND_LINUX, 19, U"\U00000167"},  /* KC_T */
+    {LANG_TYPF, OS_LEGEND_MACOS, 19, U"\U00002020"},  /* KC_T */
+    {LANG_TYPF, OS_LEGEND_MACOS, 20, U"\U000000BA"},  /* KC_U */
+    {LANG_TYPF, OS_LEGEND_LINUX, 20, U"\U00002193"},  /* KC_U */
+    {LANG_TYPF, OS_LEGEND_LINUX, 21, U"\U0000201E"},  /* KC_V */
+    {LANG_TYPF, OS_LEGEND_LINUX, 22, U"\U000000AB"},  /* KC_W */
+    {LANG_TYPF, OS_LEGEND_MACOS, 22, U"\U000000C2"},  /* KC_W */
+    {LANG_TYPF, OS_LEGEND_LINUX, 23, U"\U000000BB"},  /* KC_X */
+    {LANG_TYPF, OS_LEGEND_MACOS, 23, U"\U00002248"},  /* KC_X */
+    {LANG_TYPF, OS_LEGEND_MACOS, 24, U"\U000000DA"},  /* KC_Y */
+    {LANG_TYPF, OS_LEGEND_LINUX, 24, U"\U00002190"},  /* KC_Y */
+    {LANG_TYPF, OS_LEGEND_LINUX, 25, U"\U00000142"},  /* KC_Z */
+    {LANG_TYPF, OS_LEGEND_MACOS, 25, U"\U00002039"},  /* KC_Z */
+    {LANG_TYPF, OS_LEGEND_LINUX, 26, U"\U000000B9"},  /* KC_1 */
+    {LANG_TYPF, OS_LEGEND_MACOS, 27, U"\U000000EB"},  /* KC_2 */
+    {LANG_TYPF, OS_LEGEND_MACOS, 28, U"\U0000201C"},  /* KC_3 */
+    {LANG_TYPF, OS_LEGEND_MACOS, 29, U"\U00002018"},  /* KC_4 */
+    {LANG_TYPF, OS_LEGEND_MACOS, 31, U"\U000000B6"},  /* KC_6 */
+    {LANG_TYPF, OS_LEGEND_MACOS, 32, U"\U000000AB"},  /* KC_7 */
+    {LANG_TYPF, OS_LEGEND_MACOS, 33, U"\U000000A1"},  /* KC_8 */
+    {LANG_TYPF, OS_LEGEND_MACOS, 34, U"\U000000C7"},  /* KC_9 */
+    {LANG_TYPF, OS_LEGEND_MACOS, 35, U"\U000000F8"},  /* KC_0 */
+    {LANG_TYPF, OS_LEGEND_LINUX, 43, U"\U000000A8"},  /* KC_LBRC */
+    {LANG_TYPF, OS_LEGEND_MACOS, 43, U"\U000000F4"},  /* KC_LBRC */
+    {LANG_TYPF, OS_LEGEND_LINUX, 45, U"`"},  /* KC_BACKSLASH */
+    {LANG_TYPF, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 47, U"\U000000B5"},  /* KC_SEMICOLON */
+    {LANG_TYPF, OS_LEGEND_LINUX, 48, U"^"},  /* KC_QUOTE */
+    {LANG_TYPF, OS_LEGEND_LINUX, 49, U"\U000000AC"},  /* KC_GRAVE */
+    {LANG_TYPF, OS_LEGEND_MACOS, 49, U"\U00002264"},  /* KC_GRAVE */
+    {LANG_TYPF, OS_LEGEND_LINUX, 51, U"\U000000B7"},  /* KC_DOT */
+    {LANG_TYPF, OS_LEGEND_MACOS, 52, U"\U00002260"},  /* KC_SLASH */
+    {LANG_TYPF, OS_LEGEND_LINUX, 53, U"|"},  /* KC_NONUS_BACKSLASH */
+    {LANG_ESCO, OS_LEGEND_LINUX, 0, U"\U000000E6"},  /* KC_A */
+    {LANG_ESCO, OS_LEGEND_LINUX, 2, U"\U000000A2"},  /* KC_C */
+    {LANG_ESCO, OS_LEGEND_MACOS, 2, U"\U000000E7"},  /* KC_C */
+    {LANG_ESCO, OS_LEGEND_LINUX, 3, U"\U000000F0"},  /* KC_D */
+    {LANG_ESCO, OS_LEGEND_MACOS, 3, U"\U00002202"},  /* KC_D */
+    {LANG_ESCO, OS_LEGEND_LINUX, 5, U"\U00000111"},  /* KC_F */
+    {LANG_ESCO, OS_LEGEND_LINUX, 6, U"\U0000014B"},  /* KC_G */
+    {LANG_ESCO, OS_LEGEND_LINUX, 7, U"\U00000127"},  /* KC_H */
+    {LANG_ESCO, OS_LEGEND_MACOS, 8, U"\U00000131"},  /* KC_I */
+    {LANG_ESCO, OS_LEGEND_LINUX, 8, U"\U00002192"},  /* KC_I */
+    {LANG_ESCO, OS_LEGEND_LINUX, 10, U"\U00000138"},  /* KC_K */
+    {LANG_ESCO, OS_LEGEND_LINUX, 11, U"\U00000142"},  /* KC_L */
+    {LANG_ESCO, OS_LEGEND_LINUX, 12, U"\U000000B5"},  /* KC_M */
+    {LANG_ESCO, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 14, U"\U000000F8"},  /* KC_O */
+    {LANG_ESCO, OS_LEGEND_LINUX, 15, U"\U000000FE"},  /* KC_P */
+    {LANG_ESCO, OS_LEGEND_MACOS, 15, U"\U000003C0"},  /* KC_P */
+    {LANG_ESCO, OS_LEGEND_LINUX, 17, U"\U000000B6"},  /* KC_R */
+    {LANG_ESCO, OS_LEGEND_LINUX, 18, U"\U000000DF"},  /* KC_S */
+    {LANG_ESCO, OS_LEGEND_LINUX, 19, U"\U00000167"},  /* KC_T */
+    {LANG_ESCO, OS_LEGEND_MACOS, 19, U"\U00002020"},  /* KC_T */
+    {LANG_ESCO, OS_LEGEND_LINUX, 20, U"\U00002193"},  /* KC_U */
+    {LANG_ESCO, OS_LEGEND_LINUX, 21, U"\U0000201E"},  /* KC_V */
+    {LANG_ESCO, OS_LEGEND_MACOS, 21, U"\U0000221A"},  /* KC_V */
+    {LANG_ESCO, OS_LEGEND_LINUX, 23, U"\U000000BB"},  /* KC_X */
+    {LANG_ESCO, OS_LEGEND_LINUX, 24, U"\U00002190"},  /* KC_Y */
+    {LANG_ESCO, OS_LEGEND_LINUX, 25, U"\U000000AB"},  /* KC_Z */
+    {LANG_ESCO, OS_LEGEND_LINUX, 26, U"|"},  /* KC_1 */
+    {LANG_ESCO, OS_LEGEND_LINUX, 27, U"@"},  /* KC_2 */
+    {LANG_ESCO, OS_LEGEND_LINUX, 28, U"\U000000B7"},  /* KC_3 */
+    {LANG_ESCO, OS_LEGEND_LINUX, 29, U"~"},  /* KC_4 */
+    {LANG_ESCO, OS_LEGEND_LINUX, 30, U"\U000000BD"},  /* KC_5 */
+    {LANG_ESCO, OS_LEGEND_MACOS, 30, U"\U0000221E"},  /* KC_5 */
+    {LANG_ESCO, OS_LEGEND_LINUX, 31, U"\U000000AC"},  /* KC_6 */
+    {LANG_ESCO, OS_LEGEND_LINUX, 32, U"{"},  /* KC_7 */
+    {LANG_ESCO, OS_LEGEND_MACOS, 32, U"\U000000B6"},  /* KC_7 */
+    {LANG_ESCO, OS_LEGEND_LINUX, 33, U"["},  /* KC_8 */
+    {LANG_ESCO, OS_LEGEND_LINUX, 34, U"]"},  /* KC_9 */
+    {LANG_ESCO, OS_LEGEND_MACOS, 34, U"\U000000AA"},  /* KC_9 */
+    {LANG_ESCO, OS_LEGEND_LINUX, 35, U"}"},  /* KC_0 */
+    {LANG_ESCO, OS_LEGEND_MACOS, 35, U"\U000000BA"},  /* KC_0 */
+    {LANG_ESCO, OS_LEGEND_LINUX, 42, U"\U000000B8"},  /* KC_EQUAL */
+    {LANG_ESCO, OS_LEGEND_MACOS, 42, U"\U00002260"},  /* KC_EQUAL */
+    {LANG_ESCO, OS_LEGEND_LINUX, 43, U"\U000000A8"},  /* KC_LBRC */
+    {LANG_ESCO, OS_LEGEND_MACOS, 43, U"\U000000AB"},  /* KC_LBRC */
+    {LANG_ESCO, OS_LEGEND_LINUX, 47, U"~"},  /* KC_SEMICOLON */
+    {LANG_ESCO, OS_LEGEND_LINUX, 51, U"\U000000B7"},  /* KC_DOT */
+    {LANG_ESCO, OS_LEGEND_LINUX, 53, U"\\"},  /* KC_NONUS_BACKSLASH */
+    {LANG_ESCO, OS_LEGEND_MACOS, 53, U"\U000000AC"},  /* KC_NONUS_BACKSLASH */
+    {LANG_ESPE, OS_LEGEND_LINUX, 0, U"\U000000E6"},  /* KC_A */
+    {LANG_ESPE, OS_LEGEND_LINUX, 2, U"\U000000A2"},  /* KC_C */
+    {LANG_ESPE, OS_LEGEND_MACOS, 2, U"\U000000E7"},  /* KC_C */
+    {LANG_ESPE, OS_LEGEND_LINUX, 3, U"\U000000F0"},  /* KC_D */
+    {LANG_ESPE, OS_LEGEND_MACOS, 3, U"\U00002202"},  /* KC_D */
+    {LANG_ESPE, OS_LEGEND_LINUX, 5, U"\U00000111"},  /* KC_F */
+    {LANG_ESPE, OS_LEGEND_LINUX, 6, U"\U0000014B"},  /* KC_G */
+    {LANG_ESPE, OS_LEGEND_LINUX, 7, U"\U00000127"},  /* KC_H */
+    {LANG_ESPE, OS_LEGEND_MACOS, 8, U"\U00000131"},  /* KC_I */
+    {LANG_ESPE, OS_LEGEND_LINUX, 8, U"\U00002192"},  /* KC_I */
+    {LANG_ESPE, OS_LEGEND_LINUX, 10, U"\U00000138"},  /* KC_K */
+    {LANG_ESPE, OS_LEGEND_LINUX, 11, U"\U00000142"},  /* KC_L */
+    {LANG_ESPE, OS_LEGEND_LINUX, 12, U"\U000000B5"},  /* KC_M */
+    {LANG_ESPE, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 14, U"\U000000F8"},  /* KC_O */
+    {LANG_ESPE, OS_LEGEND_LINUX, 15, U"\U000000FE"},  /* KC_P */
+    {LANG_ESPE, OS_LEGEND_MACOS, 15, U"\U000003C0"},  /* KC_P */
+    {LANG_ESPE, OS_LEGEND_LINUX, 17, U"\U000000B6"},  /* KC_R */
+    {LANG_ESPE, OS_LEGEND_LINUX, 18, U"\U000000DF"},  /* KC_S */
+    {LANG_ESPE, OS_LEGEND_LINUX, 19, U"\U00000167"},  /* KC_T */
+    {LANG_ESPE, OS_LEGEND_MACOS, 19, U"\U00002020"},  /* KC_T */
+    {LANG_ESPE, OS_LEGEND_LINUX, 20, U"\U00002193"},  /* KC_U */
+    {LANG_ESPE, OS_LEGEND_LINUX, 21, U"\U0000201E"},  /* KC_V */
+    {LANG_ESPE, OS_LEGEND_MACOS, 21, U"\U0000221A"},  /* KC_V */
+    {LANG_ESPE, OS_LEGEND_LINUX, 23, U"\U000000BB"},  /* KC_X */
+    {LANG_ESPE, OS_LEGEND_LINUX, 24, U"\U00002190"},  /* KC_Y */
+    {LANG_ESPE, OS_LEGEND_LINUX, 25, U"\U000000AB"},  /* KC_Z */
+    {LANG_ESPE, OS_LEGEND_LINUX, 26, U"|"},  /* KC_1 */
+    {LANG_ESPE, OS_LEGEND_LINUX, 27, U"@"},  /* KC_2 */
+    {LANG_ESPE, OS_LEGEND_LINUX, 28, U"\U000000B7"},  /* KC_3 */
+    {LANG_ESPE, OS_LEGEND_LINUX, 29, U"~"},  /* KC_4 */
+    {LANG_ESPE, OS_LEGEND_LINUX, 30, U"\U000000BD"},  /* KC_5 */
+    {LANG_ESPE, OS_LEGEND_MACOS, 30, U"\U0000221E"},  /* KC_5 */
+    {LANG_ESPE, OS_LEGEND_LINUX, 31, U"\U000000AC"},  /* KC_6 */
+    {LANG_ESPE, OS_LEGEND_LINUX, 32, U"{"},  /* KC_7 */
+    {LANG_ESPE, OS_LEGEND_MACOS, 32, U"\U000000B6"},  /* KC_7 */
+    {LANG_ESPE, OS_LEGEND_LINUX, 33, U"["},  /* KC_8 */
+    {LANG_ESPE, OS_LEGEND_LINUX, 34, U"]"},  /* KC_9 */
+    {LANG_ESPE, OS_LEGEND_MACOS, 34, U"\U000000AA"},  /* KC_9 */
+    {LANG_ESPE, OS_LEGEND_LINUX, 35, U"}"},  /* KC_0 */
+    {LANG_ESPE, OS_LEGEND_MACOS, 35, U"\U000000BA"},  /* KC_0 */
+    {LANG_ESPE, OS_LEGEND_LINUX, 42, U"\U000000B8"},  /* KC_EQUAL */
+    {LANG_ESPE, OS_LEGEND_MACOS, 42, U"\U00002260"},  /* KC_EQUAL */
+    {LANG_ESPE, OS_LEGEND_LINUX, 43, U"\U000000A8"},  /* KC_LBRC */
+    {LANG_ESPE, OS_LEGEND_MACOS, 43, U"\U000000AB"},  /* KC_LBRC */
+    {LANG_ESPE, OS_LEGEND_LINUX, 47, U"~"},  /* KC_SEMICOLON */
+    {LANG_ESPE, OS_LEGEND_LINUX, 51, U"\U000000B7"},  /* KC_DOT */
+    {LANG_ESPE, OS_LEGEND_LINUX, 53, U"\\"},  /* KC_NONUS_BACKSLASH */
+    {LANG_ESPE, OS_LEGEND_MACOS, 53, U"\U000000AC"},  /* KC_NONUS_BACKSLASH */
+    {LANG_ESVE, OS_LEGEND_LINUX, 0, U"\U000000E6"},  /* KC_A */
+    {LANG_ESVE, OS_LEGEND_LINUX, 2, U"\U000000A2"},  /* KC_C */
+    {LANG_ESVE, OS_LEGEND_MACOS, 2, U"\U000000E7"},  /* KC_C */
+    {LANG_ESVE, OS_LEGEND_LINUX, 3, U"\U000000F0"},  /* KC_D */
+    {LANG_ESVE, OS_LEGEND_MACOS, 3, U"\U00002202"},  /* KC_D */
+    {LANG_ESVE, OS_LEGEND_LINUX, 5, U"\U00000111"},  /* KC_F */
+    {LANG_ESVE, OS_LEGEND_LINUX, 6, U"\U0000014B"},  /* KC_G */
+    {LANG_ESVE, OS_LEGEND_LINUX, 7, U"\U00000127"},  /* KC_H */
+    {LANG_ESVE, OS_LEGEND_MACOS, 8, U"\U00000131"},  /* KC_I */
+    {LANG_ESVE, OS_LEGEND_LINUX, 8, U"\U00002192"},  /* KC_I */
+    {LANG_ESVE, OS_LEGEND_LINUX, 10, U"\U00000138"},  /* KC_K */
+    {LANG_ESVE, OS_LEGEND_LINUX, 11, U"\U00000142"},  /* KC_L */
+    {LANG_ESVE, OS_LEGEND_LINUX, 12, U"\U000000B5"},  /* KC_M */
+    {LANG_ESVE, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 14, U"\U000000F8"},  /* KC_O */
+    {LANG_ESVE, OS_LEGEND_LINUX, 15, U"\U000000FE"},  /* KC_P */
+    {LANG_ESVE, OS_LEGEND_MACOS, 15, U"\U000003C0"},  /* KC_P */
+    {LANG_ESVE, OS_LEGEND_LINUX, 17, U"\U000000B6"},  /* KC_R */
+    {LANG_ESVE, OS_LEGEND_LINUX, 18, U"\U000000DF"},  /* KC_S */
+    {LANG_ESVE, OS_LEGEND_LINUX, 19, U"\U00000167"},  /* KC_T */
+    {LANG_ESVE, OS_LEGEND_MACOS, 19, U"\U00002020"},  /* KC_T */
+    {LANG_ESVE, OS_LEGEND_LINUX, 20, U"\U00002193"},  /* KC_U */
+    {LANG_ESVE, OS_LEGEND_LINUX, 21, U"\U0000201E"},  /* KC_V */
+    {LANG_ESVE, OS_LEGEND_MACOS, 21, U"\U0000221A"},  /* KC_V */
+    {LANG_ESVE, OS_LEGEND_LINUX, 23, U"\U000000BB"},  /* KC_X */
+    {LANG_ESVE, OS_LEGEND_LINUX, 24, U"\U00002190"},  /* KC_Y */
+    {LANG_ESVE, OS_LEGEND_LINUX, 25, U"\U000000AB"},  /* KC_Z */
+    {LANG_ESVE, OS_LEGEND_LINUX, 26, U"|"},  /* KC_1 */
+    {LANG_ESVE, OS_LEGEND_LINUX, 27, U"@"},  /* KC_2 */
+    {LANG_ESVE, OS_LEGEND_LINUX, 28, U"\U000000B7"},  /* KC_3 */
+    {LANG_ESVE, OS_LEGEND_LINUX, 29, U"~"},  /* KC_4 */
+    {LANG_ESVE, OS_LEGEND_LINUX, 30, U"\U000000BD"},  /* KC_5 */
+    {LANG_ESVE, OS_LEGEND_MACOS, 30, U"\U0000221E"},  /* KC_5 */
+    {LANG_ESVE, OS_LEGEND_LINUX, 31, U"\U000000AC"},  /* KC_6 */
+    {LANG_ESVE, OS_LEGEND_LINUX, 32, U"{"},  /* KC_7 */
+    {LANG_ESVE, OS_LEGEND_MACOS, 32, U"\U000000B6"},  /* KC_7 */
+    {LANG_ESVE, OS_LEGEND_LINUX, 33, U"["},  /* KC_8 */
+    {LANG_ESVE, OS_LEGEND_LINUX, 34, U"]"},  /* KC_9 */
+    {LANG_ESVE, OS_LEGEND_MACOS, 34, U"\U000000AA"},  /* KC_9 */
+    {LANG_ESVE, OS_LEGEND_LINUX, 35, U"}"},  /* KC_0 */
+    {LANG_ESVE, OS_LEGEND_MACOS, 35, U"\U000000BA"},  /* KC_0 */
+    {LANG_ESVE, OS_LEGEND_LINUX, 42, U"\U000000B8"},  /* KC_EQUAL */
+    {LANG_ESVE, OS_LEGEND_MACOS, 42, U"\U00002260"},  /* KC_EQUAL */
+    {LANG_ESVE, OS_LEGEND_LINUX, 43, U"\U000000A8"},  /* KC_LBRC */
+    {LANG_ESVE, OS_LEGEND_MACOS, 43, U"\U000000AB"},  /* KC_LBRC */
+    {LANG_ESVE, OS_LEGEND_LINUX, 47, U"~"},  /* KC_SEMICOLON */
+    {LANG_ESVE, OS_LEGEND_LINUX, 51, U"\U000000B7"},  /* KC_DOT */
+    {LANG_ESVE, OS_LEGEND_LINUX, 53, U"\\"},  /* KC_NONUS_BACKSLASH */
+    {LANG_ESVE, OS_LEGEND_MACOS, 53, U"\U000000AC"},  /* KC_NONUS_BACKSLASH */
+    {LANG_ESCL, OS_LEGEND_LINUX, 0, U"\U000000E6"},  /* KC_A */
+    {LANG_ESCL, OS_LEGEND_LINUX, 2, U"\U000000A2"},  /* KC_C */
+    {LANG_ESCL, OS_LEGEND_MACOS, 2, U"\U000000E7"},  /* KC_C */
+    {LANG_ESCL, OS_LEGEND_LINUX, 3, U"\U000000F0"},  /* KC_D */
+    {LANG_ESCL, OS_LEGEND_MACOS, 3, U"\U00002202"},  /* KC_D */
+    {LANG_ESCL, OS_LEGEND_LINUX, 5, U"\U00000111"},  /* KC_F */
+    {LANG_ESCL, OS_LEGEND_LINUX, 6, U"\U0000014B"},  /* KC_G */
+    {LANG_ESCL, OS_LEGEND_LINUX, 7, U"\U00000127"},  /* KC_H */
+    {LANG_ESCL, OS_LEGEND_MACOS, 8, U"\U00000131"},  /* KC_I */
+    {LANG_ESCL, OS_LEGEND_LINUX, 8, U"\U00002192"},  /* KC_I */
+    {LANG_ESCL, OS_LEGEND_LINUX, 10, U"\U00000138"},  /* KC_K */
+    {LANG_ESCL, OS_LEGEND_LINUX, 11, U"\U00000142"},  /* KC_L */
+    {LANG_ESCL, OS_LEGEND_LINUX, 12, U"\U000000B5"},  /* KC_M */
+    {LANG_ESCL, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 14, U"\U000000F8"},  /* KC_O */
+    {LANG_ESCL, OS_LEGEND_LINUX, 15, U"\U000000FE"},  /* KC_P */
+    {LANG_ESCL, OS_LEGEND_MACOS, 15, U"\U000003C0"},  /* KC_P */
+    {LANG_ESCL, OS_LEGEND_LINUX, 17, U"\U000000B6"},  /* KC_R */
+    {LANG_ESCL, OS_LEGEND_LINUX, 18, U"\U000000DF"},  /* KC_S */
+    {LANG_ESCL, OS_LEGEND_LINUX, 19, U"\U00000167"},  /* KC_T */
+    {LANG_ESCL, OS_LEGEND_MACOS, 19, U"\U00002020"},  /* KC_T */
+    {LANG_ESCL, OS_LEGEND_LINUX, 20, U"\U00002193"},  /* KC_U */
+    {LANG_ESCL, OS_LEGEND_LINUX, 21, U"\U0000201E"},  /* KC_V */
+    {LANG_ESCL, OS_LEGEND_MACOS, 21, U"\U0000221A"},  /* KC_V */
+    {LANG_ESCL, OS_LEGEND_LINUX, 23, U"\U000000BB"},  /* KC_X */
+    {LANG_ESCL, OS_LEGEND_LINUX, 24, U"\U00002190"},  /* KC_Y */
+    {LANG_ESCL, OS_LEGEND_LINUX, 25, U"\U000000AB"},  /* KC_Z */
+    {LANG_ESCL, OS_LEGEND_LINUX, 26, U"|"},  /* KC_1 */
+    {LANG_ESCL, OS_LEGEND_LINUX, 27, U"@"},  /* KC_2 */
+    {LANG_ESCL, OS_LEGEND_LINUX, 28, U"\U000000B7"},  /* KC_3 */
+    {LANG_ESCL, OS_LEGEND_LINUX, 29, U"~"},  /* KC_4 */
+    {LANG_ESCL, OS_LEGEND_LINUX, 30, U"\U000000BD"},  /* KC_5 */
+    {LANG_ESCL, OS_LEGEND_MACOS, 30, U"\U0000221E"},  /* KC_5 */
+    {LANG_ESCL, OS_LEGEND_LINUX, 31, U"\U000000AC"},  /* KC_6 */
+    {LANG_ESCL, OS_LEGEND_LINUX, 32, U"{"},  /* KC_7 */
+    {LANG_ESCL, OS_LEGEND_MACOS, 32, U"\U000000B6"},  /* KC_7 */
+    {LANG_ESCL, OS_LEGEND_LINUX, 33, U"["},  /* KC_8 */
+    {LANG_ESCL, OS_LEGEND_LINUX, 34, U"]"},  /* KC_9 */
+    {LANG_ESCL, OS_LEGEND_MACOS, 34, U"\U000000AA"},  /* KC_9 */
+    {LANG_ESCL, OS_LEGEND_LINUX, 35, U"}"},  /* KC_0 */
+    {LANG_ESCL, OS_LEGEND_MACOS, 35, U"\U000000BA"},  /* KC_0 */
+    {LANG_ESCL, OS_LEGEND_LINUX, 42, U"\U000000B8"},  /* KC_EQUAL */
+    {LANG_ESCL, OS_LEGEND_MACOS, 42, U"\U00002260"},  /* KC_EQUAL */
+    {LANG_ESCL, OS_LEGEND_LINUX, 43, U"\U000000A8"},  /* KC_LBRC */
+    {LANG_ESCL, OS_LEGEND_MACOS, 43, U"\U000000AB"},  /* KC_LBRC */
+    {LANG_ESCL, OS_LEGEND_LINUX, 47, U"~"},  /* KC_SEMICOLON */
+    {LANG_ESCL, OS_LEGEND_LINUX, 51, U"\U000000B7"},  /* KC_DOT */
+    {LANG_ESCL, OS_LEGEND_LINUX, 53, U"\\"},  /* KC_NONUS_BACKSLASH */
+    {LANG_ESCL, OS_LEGEND_MACOS, 53, U"\U000000AC"},  /* KC_NONUS_BACKSLASH */
+    {LANG_ESEC, OS_LEGEND_LINUX, 0, U"\U000000E6"},  /* KC_A */
+    {LANG_ESEC, OS_LEGEND_LINUX, 2, U"\U000000A2"},  /* KC_C */
+    {LANG_ESEC, OS_LEGEND_MACOS, 2, U"\U000000E7"},  /* KC_C */
+    {LANG_ESEC, OS_LEGEND_LINUX, 3, U"\U000000F0"},  /* KC_D */
+    {LANG_ESEC, OS_LEGEND_MACOS, 3, U"\U00002202"},  /* KC_D */
+    {LANG_ESEC, OS_LEGEND_LINUX, 5, U"\U00000111"},  /* KC_F */
+    {LANG_ESEC, OS_LEGEND_LINUX, 6, U"\U0000014B"},  /* KC_G */
+    {LANG_ESEC, OS_LEGEND_LINUX, 7, U"\U00000127"},  /* KC_H */
+    {LANG_ESEC, OS_LEGEND_MACOS, 8, U"\U00000131"},  /* KC_I */
+    {LANG_ESEC, OS_LEGEND_LINUX, 8, U"\U00002192"},  /* KC_I */
+    {LANG_ESEC, OS_LEGEND_LINUX, 10, U"\U00000138"},  /* KC_K */
+    {LANG_ESEC, OS_LEGEND_LINUX, 11, U"\U00000142"},  /* KC_L */
+    {LANG_ESEC, OS_LEGEND_LINUX, 12, U"\U000000B5"},  /* KC_M */
+    {LANG_ESEC, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 14, U"\U000000F8"},  /* KC_O */
+    {LANG_ESEC, OS_LEGEND_LINUX, 15, U"\U000000FE"},  /* KC_P */
+    {LANG_ESEC, OS_LEGEND_MACOS, 15, U"\U000003C0"},  /* KC_P */
+    {LANG_ESEC, OS_LEGEND_LINUX, 17, U"\U000000B6"},  /* KC_R */
+    {LANG_ESEC, OS_LEGEND_LINUX, 18, U"\U000000DF"},  /* KC_S */
+    {LANG_ESEC, OS_LEGEND_LINUX, 19, U"\U00000167"},  /* KC_T */
+    {LANG_ESEC, OS_LEGEND_MACOS, 19, U"\U00002020"},  /* KC_T */
+    {LANG_ESEC, OS_LEGEND_LINUX, 20, U"\U00002193"},  /* KC_U */
+    {LANG_ESEC, OS_LEGEND_LINUX, 21, U"\U0000201E"},  /* KC_V */
+    {LANG_ESEC, OS_LEGEND_MACOS, 21, U"\U0000221A"},  /* KC_V */
+    {LANG_ESEC, OS_LEGEND_LINUX, 23, U"\U000000BB"},  /* KC_X */
+    {LANG_ESEC, OS_LEGEND_LINUX, 24, U"\U00002190"},  /* KC_Y */
+    {LANG_ESEC, OS_LEGEND_LINUX, 25, U"\U000000AB"},  /* KC_Z */
+    {LANG_ESEC, OS_LEGEND_LINUX, 26, U"|"},  /* KC_1 */
+    {LANG_ESEC, OS_LEGEND_LINUX, 27, U"@"},  /* KC_2 */
+    {LANG_ESEC, OS_LEGEND_LINUX, 28, U"\U000000B7"},  /* KC_3 */
+    {LANG_ESEC, OS_LEGEND_LINUX, 29, U"~"},  /* KC_4 */
+    {LANG_ESEC, OS_LEGEND_LINUX, 30, U"\U000000BD"},  /* KC_5 */
+    {LANG_ESEC, OS_LEGEND_MACOS, 30, U"\U0000221E"},  /* KC_5 */
+    {LANG_ESEC, OS_LEGEND_LINUX, 31, U"\U000000AC"},  /* KC_6 */
+    {LANG_ESEC, OS_LEGEND_LINUX, 32, U"{"},  /* KC_7 */
+    {LANG_ESEC, OS_LEGEND_MACOS, 32, U"\U000000B6"},  /* KC_7 */
+    {LANG_ESEC, OS_LEGEND_LINUX, 33, U"["},  /* KC_8 */
+    {LANG_ESEC, OS_LEGEND_LINUX, 34, U"]"},  /* KC_9 */
+    {LANG_ESEC, OS_LEGEND_MACOS, 34, U"\U000000AA"},  /* KC_9 */
+    {LANG_ESEC, OS_LEGEND_LINUX, 35, U"}"},  /* KC_0 */
+    {LANG_ESEC, OS_LEGEND_MACOS, 35, U"\U000000BA"},  /* KC_0 */
+    {LANG_ESEC, OS_LEGEND_LINUX, 42, U"\U000000B8"},  /* KC_EQUAL */
+    {LANG_ESEC, OS_LEGEND_MACOS, 42, U"\U00002260"},  /* KC_EQUAL */
+    {LANG_ESEC, OS_LEGEND_LINUX, 43, U"\U000000A8"},  /* KC_LBRC */
+    {LANG_ESEC, OS_LEGEND_MACOS, 43, U"\U000000AB"},  /* KC_LBRC */
+    {LANG_ESEC, OS_LEGEND_LINUX, 47, U"~"},  /* KC_SEMICOLON */
+    {LANG_ESEC, OS_LEGEND_LINUX, 51, U"\U000000B7"},  /* KC_DOT */
+    {LANG_ESEC, OS_LEGEND_LINUX, 53, U"\\"},  /* KC_NONUS_BACKSLASH */
+    {LANG_ESEC, OS_LEGEND_MACOS, 53, U"\U000000AC"},  /* KC_NONUS_BACKSLASH */
+    {LANG_ESGT, OS_LEGEND_LINUX, 0, U"\U000000E6"},  /* KC_A */
+    {LANG_ESGT, OS_LEGEND_LINUX, 2, U"\U000000A2"},  /* KC_C */
+    {LANG_ESGT, OS_LEGEND_MACOS, 2, U"\U000000E7"},  /* KC_C */
+    {LANG_ESGT, OS_LEGEND_LINUX, 3, U"\U000000F0"},  /* KC_D */
+    {LANG_ESGT, OS_LEGEND_MACOS, 3, U"\U00002202"},  /* KC_D */
+    {LANG_ESGT, OS_LEGEND_LINUX, 5, U"\U00000111"},  /* KC_F */
+    {LANG_ESGT, OS_LEGEND_LINUX, 6, U"\U0000014B"},  /* KC_G */
+    {LANG_ESGT, OS_LEGEND_LINUX, 7, U"\U00000127"},  /* KC_H */
+    {LANG_ESGT, OS_LEGEND_MACOS, 8, U"\U00000131"},  /* KC_I */
+    {LANG_ESGT, OS_LEGEND_LINUX, 8, U"\U00002192"},  /* KC_I */
+    {LANG_ESGT, OS_LEGEND_LINUX, 10, U"\U00000138"},  /* KC_K */
+    {LANG_ESGT, OS_LEGEND_LINUX, 11, U"\U00000142"},  /* KC_L */
+    {LANG_ESGT, OS_LEGEND_LINUX, 12, U"\U000000B5"},  /* KC_M */
+    {LANG_ESGT, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 14, U"\U000000F8"},  /* KC_O */
+    {LANG_ESGT, OS_LEGEND_LINUX, 15, U"\U000000FE"},  /* KC_P */
+    {LANG_ESGT, OS_LEGEND_MACOS, 15, U"\U000003C0"},  /* KC_P */
+    {LANG_ESGT, OS_LEGEND_LINUX, 17, U"\U000000B6"},  /* KC_R */
+    {LANG_ESGT, OS_LEGEND_LINUX, 18, U"\U000000DF"},  /* KC_S */
+    {LANG_ESGT, OS_LEGEND_LINUX, 19, U"\U00000167"},  /* KC_T */
+    {LANG_ESGT, OS_LEGEND_MACOS, 19, U"\U00002020"},  /* KC_T */
+    {LANG_ESGT, OS_LEGEND_LINUX, 20, U"\U00002193"},  /* KC_U */
+    {LANG_ESGT, OS_LEGEND_LINUX, 21, U"\U0000201E"},  /* KC_V */
+    {LANG_ESGT, OS_LEGEND_MACOS, 21, U"\U0000221A"},  /* KC_V */
+    {LANG_ESGT, OS_LEGEND_LINUX, 23, U"\U000000BB"},  /* KC_X */
+    {LANG_ESGT, OS_LEGEND_LINUX, 24, U"\U00002190"},  /* KC_Y */
+    {LANG_ESGT, OS_LEGEND_LINUX, 25, U"\U000000AB"},  /* KC_Z */
+    {LANG_ESGT, OS_LEGEND_LINUX, 26, U"|"},  /* KC_1 */
+    {LANG_ESGT, OS_LEGEND_LINUX, 27, U"@"},  /* KC_2 */
+    {LANG_ESGT, OS_LEGEND_LINUX, 28, U"\U000000B7"},  /* KC_3 */
+    {LANG_ESGT, OS_LEGEND_LINUX, 29, U"~"},  /* KC_4 */
+    {LANG_ESGT, OS_LEGEND_LINUX, 30, U"\U000000BD"},  /* KC_5 */
+    {LANG_ESGT, OS_LEGEND_MACOS, 30, U"\U0000221E"},  /* KC_5 */
+    {LANG_ESGT, OS_LEGEND_LINUX, 31, U"\U000000AC"},  /* KC_6 */
+    {LANG_ESGT, OS_LEGEND_LINUX, 32, U"{"},  /* KC_7 */
+    {LANG_ESGT, OS_LEGEND_MACOS, 32, U"\U000000B6"},  /* KC_7 */
+    {LANG_ESGT, OS_LEGEND_LINUX, 33, U"["},  /* KC_8 */
+    {LANG_ESGT, OS_LEGEND_LINUX, 34, U"]"},  /* KC_9 */
+    {LANG_ESGT, OS_LEGEND_MACOS, 34, U"\U000000AA"},  /* KC_9 */
+    {LANG_ESGT, OS_LEGEND_LINUX, 35, U"}"},  /* KC_0 */
+    {LANG_ESGT, OS_LEGEND_MACOS, 35, U"\U000000BA"},  /* KC_0 */
+    {LANG_ESGT, OS_LEGEND_LINUX, 42, U"\U000000B8"},  /* KC_EQUAL */
+    {LANG_ESGT, OS_LEGEND_MACOS, 42, U"\U00002260"},  /* KC_EQUAL */
+    {LANG_ESGT, OS_LEGEND_LINUX, 43, U"\U000000A8"},  /* KC_LBRC */
+    {LANG_ESGT, OS_LEGEND_MACOS, 43, U"\U000000AB"},  /* KC_LBRC */
+    {LANG_ESGT, OS_LEGEND_LINUX, 47, U"~"},  /* KC_SEMICOLON */
+    {LANG_ESGT, OS_LEGEND_LINUX, 51, U"\U000000B7"},  /* KC_DOT */
+    {LANG_ESGT, OS_LEGEND_LINUX, 53, U"\\"},  /* KC_NONUS_BACKSLASH */
+    {LANG_ESGT, OS_LEGEND_MACOS, 53, U"\U000000AC"},  /* KC_NONUS_BACKSLASH */
+    {LANG_ESDO, OS_LEGEND_LINUX, 0, U"\U000000E6"},  /* KC_A */
+    {LANG_ESDO, OS_LEGEND_LINUX, 2, U"\U000000A2"},  /* KC_C */
+    {LANG_ESDO, OS_LEGEND_MACOS, 2, U"\U000000E7"},  /* KC_C */
+    {LANG_ESDO, OS_LEGEND_LINUX, 3, U"\U000000F0"},  /* KC_D */
+    {LANG_ESDO, OS_LEGEND_MACOS, 3, U"\U00002202"},  /* KC_D */
+    {LANG_ESDO, OS_LEGEND_LINUX, 5, U"\U00000111"},  /* KC_F */
+    {LANG_ESDO, OS_LEGEND_LINUX, 6, U"\U0000014B"},  /* KC_G */
+    {LANG_ESDO, OS_LEGEND_LINUX, 7, U"\U00000127"},  /* KC_H */
+    {LANG_ESDO, OS_LEGEND_MACOS, 8, U"\U00000131"},  /* KC_I */
+    {LANG_ESDO, OS_LEGEND_LINUX, 8, U"\U00002192"},  /* KC_I */
+    {LANG_ESDO, OS_LEGEND_LINUX, 10, U"\U00000138"},  /* KC_K */
+    {LANG_ESDO, OS_LEGEND_LINUX, 11, U"\U00000142"},  /* KC_L */
+    {LANG_ESDO, OS_LEGEND_LINUX, 12, U"\U000000B5"},  /* KC_M */
+    {LANG_ESDO, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 14, U"\U000000F8"},  /* KC_O */
+    {LANG_ESDO, OS_LEGEND_LINUX, 15, U"\U000000FE"},  /* KC_P */
+    {LANG_ESDO, OS_LEGEND_MACOS, 15, U"\U000003C0"},  /* KC_P */
+    {LANG_ESDO, OS_LEGEND_LINUX, 17, U"\U000000B6"},  /* KC_R */
+    {LANG_ESDO, OS_LEGEND_LINUX, 18, U"\U000000DF"},  /* KC_S */
+    {LANG_ESDO, OS_LEGEND_LINUX, 19, U"\U00000167"},  /* KC_T */
+    {LANG_ESDO, OS_LEGEND_MACOS, 19, U"\U00002020"},  /* KC_T */
+    {LANG_ESDO, OS_LEGEND_LINUX, 20, U"\U00002193"},  /* KC_U */
+    {LANG_ESDO, OS_LEGEND_LINUX, 21, U"\U0000201E"},  /* KC_V */
+    {LANG_ESDO, OS_LEGEND_MACOS, 21, U"\U0000221A"},  /* KC_V */
+    {LANG_ESDO, OS_LEGEND_LINUX, 23, U"\U000000BB"},  /* KC_X */
+    {LANG_ESDO, OS_LEGEND_LINUX, 24, U"\U00002190"},  /* KC_Y */
+    {LANG_ESDO, OS_LEGEND_LINUX, 25, U"\U000000AB"},  /* KC_Z */
+    {LANG_ESDO, OS_LEGEND_LINUX, 26, U"|"},  /* KC_1 */
+    {LANG_ESDO, OS_LEGEND_LINUX, 27, U"@"},  /* KC_2 */
+    {LANG_ESDO, OS_LEGEND_LINUX, 28, U"\U000000B7"},  /* KC_3 */
+    {LANG_ESDO, OS_LEGEND_LINUX, 29, U"~"},  /* KC_4 */
+    {LANG_ESDO, OS_LEGEND_LINUX, 30, U"\U000000BD"},  /* KC_5 */
+    {LANG_ESDO, OS_LEGEND_MACOS, 30, U"\U0000221E"},  /* KC_5 */
+    {LANG_ESDO, OS_LEGEND_LINUX, 31, U"\U000000AC"},  /* KC_6 */
+    {LANG_ESDO, OS_LEGEND_LINUX, 32, U"{"},  /* KC_7 */
+    {LANG_ESDO, OS_LEGEND_MACOS, 32, U"\U000000B6"},  /* KC_7 */
+    {LANG_ESDO, OS_LEGEND_LINUX, 33, U"["},  /* KC_8 */
+    {LANG_ESDO, OS_LEGEND_LINUX, 34, U"]"},  /* KC_9 */
+    {LANG_ESDO, OS_LEGEND_MACOS, 34, U"\U000000AA"},  /* KC_9 */
+    {LANG_ESDO, OS_LEGEND_LINUX, 35, U"}"},  /* KC_0 */
+    {LANG_ESDO, OS_LEGEND_MACOS, 35, U"\U000000BA"},  /* KC_0 */
+    {LANG_ESDO, OS_LEGEND_LINUX, 42, U"\U000000B8"},  /* KC_EQUAL */
+    {LANG_ESDO, OS_LEGEND_MACOS, 42, U"\U00002260"},  /* KC_EQUAL */
+    {LANG_ESDO, OS_LEGEND_LINUX, 43, U"\U000000A8"},  /* KC_LBRC */
+    {LANG_ESDO, OS_LEGEND_MACOS, 43, U"\U000000AB"},  /* KC_LBRC */
+    {LANG_ESDO, OS_LEGEND_LINUX, 47, U"~"},  /* KC_SEMICOLON */
+    {LANG_ESDO, OS_LEGEND_LINUX, 51, U"\U000000B7"},  /* KC_DOT */
+    {LANG_ESDO, OS_LEGEND_LINUX, 53, U"\\"},  /* KC_NONUS_BACKSLASH */
+    {LANG_ESDO, OS_LEGEND_MACOS, 53, U"\U000000AC"},  /* KC_NONUS_BACKSLASH */
+    {LANG_ESBO, OS_LEGEND_LINUX, 0, U"\U000000E6"},  /* KC_A */
+    {LANG_ESBO, OS_LEGEND_LINUX, 2, U"\U000000A2"},  /* KC_C */
+    {LANG_ESBO, OS_LEGEND_MACOS, 2, U"\U000000E7"},  /* KC_C */
+    {LANG_ESBO, OS_LEGEND_LINUX, 3, U"\U000000F0"},  /* KC_D */
+    {LANG_ESBO, OS_LEGEND_MACOS, 3, U"\U00002202"},  /* KC_D */
+    {LANG_ESBO, OS_LEGEND_LINUX, 5, U"\U00000111"},  /* KC_F */
+    {LANG_ESBO, OS_LEGEND_LINUX, 6, U"\U0000014B"},  /* KC_G */
+    {LANG_ESBO, OS_LEGEND_LINUX, 7, U"\U00000127"},  /* KC_H */
+    {LANG_ESBO, OS_LEGEND_MACOS, 8, U"\U00000131"},  /* KC_I */
+    {LANG_ESBO, OS_LEGEND_LINUX, 8, U"\U00002192"},  /* KC_I */
+    {LANG_ESBO, OS_LEGEND_LINUX, 10, U"\U00000138"},  /* KC_K */
+    {LANG_ESBO, OS_LEGEND_LINUX, 11, U"\U00000142"},  /* KC_L */
+    {LANG_ESBO, OS_LEGEND_LINUX, 12, U"\U000000B5"},  /* KC_M */
+    {LANG_ESBO, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 14, U"\U000000F8"},  /* KC_O */
+    {LANG_ESBO, OS_LEGEND_LINUX, 15, U"\U000000FE"},  /* KC_P */
+    {LANG_ESBO, OS_LEGEND_MACOS, 15, U"\U000003C0"},  /* KC_P */
+    {LANG_ESBO, OS_LEGEND_LINUX, 17, U"\U000000B6"},  /* KC_R */
+    {LANG_ESBO, OS_LEGEND_LINUX, 18, U"\U000000DF"},  /* KC_S */
+    {LANG_ESBO, OS_LEGEND_LINUX, 19, U"\U00000167"},  /* KC_T */
+    {LANG_ESBO, OS_LEGEND_MACOS, 19, U"\U00002020"},  /* KC_T */
+    {LANG_ESBO, OS_LEGEND_LINUX, 20, U"\U00002193"},  /* KC_U */
+    {LANG_ESBO, OS_LEGEND_LINUX, 21, U"\U0000201E"},  /* KC_V */
+    {LANG_ESBO, OS_LEGEND_MACOS, 21, U"\U0000221A"},  /* KC_V */
+    {LANG_ESBO, OS_LEGEND_LINUX, 23, U"\U000000BB"},  /* KC_X */
+    {LANG_ESBO, OS_LEGEND_LINUX, 24, U"\U00002190"},  /* KC_Y */
+    {LANG_ESBO, OS_LEGEND_LINUX, 25, U"\U000000AB"},  /* KC_Z */
+    {LANG_ESBO, OS_LEGEND_LINUX, 26, U"|"},  /* KC_1 */
+    {LANG_ESBO, OS_LEGEND_LINUX, 27, U"@"},  /* KC_2 */
+    {LANG_ESBO, OS_LEGEND_LINUX, 28, U"\U000000B7"},  /* KC_3 */
+    {LANG_ESBO, OS_LEGEND_LINUX, 29, U"~"},  /* KC_4 */
+    {LANG_ESBO, OS_LEGEND_LINUX, 30, U"\U000000BD"},  /* KC_5 */
+    {LANG_ESBO, OS_LEGEND_MACOS, 30, U"\U0000221E"},  /* KC_5 */
+    {LANG_ESBO, OS_LEGEND_LINUX, 31, U"\U000000AC"},  /* KC_6 */
+    {LANG_ESBO, OS_LEGEND_LINUX, 32, U"{"},  /* KC_7 */
+    {LANG_ESBO, OS_LEGEND_MACOS, 32, U"\U000000B6"},  /* KC_7 */
+    {LANG_ESBO, OS_LEGEND_LINUX, 33, U"["},  /* KC_8 */
+    {LANG_ESBO, OS_LEGEND_LINUX, 34, U"]"},  /* KC_9 */
+    {LANG_ESBO, OS_LEGEND_MACOS, 34, U"\U000000AA"},  /* KC_9 */
+    {LANG_ESBO, OS_LEGEND_LINUX, 35, U"}"},  /* KC_0 */
+    {LANG_ESBO, OS_LEGEND_MACOS, 35, U"\U000000BA"},  /* KC_0 */
+    {LANG_ESBO, OS_LEGEND_LINUX, 42, U"\U000000B8"},  /* KC_EQUAL */
+    {LANG_ESBO, OS_LEGEND_MACOS, 42, U"\U00002260"},  /* KC_EQUAL */
+    {LANG_ESBO, OS_LEGEND_LINUX, 43, U"\U000000A8"},  /* KC_LBRC */
+    {LANG_ESBO, OS_LEGEND_MACOS, 43, U"\U000000AB"},  /* KC_LBRC */
+    {LANG_ESBO, OS_LEGEND_LINUX, 47, U"~"},  /* KC_SEMICOLON */
+    {LANG_ESBO, OS_LEGEND_LINUX, 51, U"\U000000B7"},  /* KC_DOT */
+    {LANG_ESBO, OS_LEGEND_LINUX, 53, U"\\"},  /* KC_NONUS_BACKSLASH */
+    {LANG_ESBO, OS_LEGEND_MACOS, 53, U"\U000000AC"},  /* KC_NONUS_BACKSLASH */
+    {LANG_ESPY, OS_LEGEND_LINUX, 0, U"\U000000E6"},  /* KC_A */
+    {LANG_ESPY, OS_LEGEND_LINUX, 2, U"\U000000A2"},  /* KC_C */
+    {LANG_ESPY, OS_LEGEND_MACOS, 2, U"\U000000E7"},  /* KC_C */
+    {LANG_ESPY, OS_LEGEND_LINUX, 3, U"\U000000F0"},  /* KC_D */
+    {LANG_ESPY, OS_LEGEND_MACOS, 3, U"\U00002202"},  /* KC_D */
+    {LANG_ESPY, OS_LEGEND_LINUX, 5, U"\U00000111"},  /* KC_F */
+    {LANG_ESPY, OS_LEGEND_LINUX, 6, U"\U0000014B"},  /* KC_G */
+    {LANG_ESPY, OS_LEGEND_LINUX, 7, U"\U00000127"},  /* KC_H */
+    {LANG_ESPY, OS_LEGEND_MACOS, 8, U"\U00000131"},  /* KC_I */
+    {LANG_ESPY, OS_LEGEND_LINUX, 8, U"\U00002192"},  /* KC_I */
+    {LANG_ESPY, OS_LEGEND_LINUX, 10, U"\U00000138"},  /* KC_K */
+    {LANG_ESPY, OS_LEGEND_LINUX, 11, U"\U00000142"},  /* KC_L */
+    {LANG_ESPY, OS_LEGEND_LINUX, 12, U"\U000000B5"},  /* KC_M */
+    {LANG_ESPY, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 14, U"\U000000F8"},  /* KC_O */
+    {LANG_ESPY, OS_LEGEND_LINUX, 15, U"\U000000FE"},  /* KC_P */
+    {LANG_ESPY, OS_LEGEND_MACOS, 15, U"\U000003C0"},  /* KC_P */
+    {LANG_ESPY, OS_LEGEND_LINUX, 17, U"\U000000B6"},  /* KC_R */
+    {LANG_ESPY, OS_LEGEND_LINUX, 18, U"\U000000DF"},  /* KC_S */
+    {LANG_ESPY, OS_LEGEND_LINUX, 19, U"\U00000167"},  /* KC_T */
+    {LANG_ESPY, OS_LEGEND_MACOS, 19, U"\U00002020"},  /* KC_T */
+    {LANG_ESPY, OS_LEGEND_LINUX, 20, U"\U00002193"},  /* KC_U */
+    {LANG_ESPY, OS_LEGEND_LINUX, 21, U"\U0000201E"},  /* KC_V */
+    {LANG_ESPY, OS_LEGEND_MACOS, 21, U"\U0000221A"},  /* KC_V */
+    {LANG_ESPY, OS_LEGEND_LINUX, 23, U"\U000000BB"},  /* KC_X */
+    {LANG_ESPY, OS_LEGEND_LINUX, 24, U"\U00002190"},  /* KC_Y */
+    {LANG_ESPY, OS_LEGEND_LINUX, 25, U"\U000000AB"},  /* KC_Z */
+    {LANG_ESPY, OS_LEGEND_LINUX, 26, U"|"},  /* KC_1 */
+    {LANG_ESPY, OS_LEGEND_LINUX, 27, U"@"},  /* KC_2 */
+    {LANG_ESPY, OS_LEGEND_LINUX, 28, U"\U000000B7"},  /* KC_3 */
+    {LANG_ESPY, OS_LEGEND_LINUX, 29, U"~"},  /* KC_4 */
+    {LANG_ESPY, OS_LEGEND_LINUX, 30, U"\U000000BD"},  /* KC_5 */
+    {LANG_ESPY, OS_LEGEND_MACOS, 30, U"\U0000221E"},  /* KC_5 */
+    {LANG_ESPY, OS_LEGEND_LINUX, 31, U"\U000000AC"},  /* KC_6 */
+    {LANG_ESPY, OS_LEGEND_LINUX, 32, U"{"},  /* KC_7 */
+    {LANG_ESPY, OS_LEGEND_MACOS, 32, U"\U000000B6"},  /* KC_7 */
+    {LANG_ESPY, OS_LEGEND_LINUX, 33, U"["},  /* KC_8 */
+    {LANG_ESPY, OS_LEGEND_LINUX, 34, U"]"},  /* KC_9 */
+    {LANG_ESPY, OS_LEGEND_MACOS, 34, U"\U000000AA"},  /* KC_9 */
+    {LANG_ESPY, OS_LEGEND_LINUX, 35, U"}"},  /* KC_0 */
+    {LANG_ESPY, OS_LEGEND_MACOS, 35, U"\U000000BA"},  /* KC_0 */
+    {LANG_ESPY, OS_LEGEND_LINUX, 42, U"\U000000B8"},  /* KC_EQUAL */
+    {LANG_ESPY, OS_LEGEND_MACOS, 42, U"\U00002260"},  /* KC_EQUAL */
+    {LANG_ESPY, OS_LEGEND_LINUX, 43, U"\U000000A8"},  /* KC_LBRC */
+    {LANG_ESPY, OS_LEGEND_MACOS, 43, U"\U000000AB"},  /* KC_LBRC */
+    {LANG_ESPY, OS_LEGEND_LINUX, 47, U"~"},  /* KC_SEMICOLON */
+    {LANG_ESPY, OS_LEGEND_LINUX, 51, U"\U000000B7"},  /* KC_DOT */
+    {LANG_ESPY, OS_LEGEND_LINUX, 53, U"\\"},  /* KC_NONUS_BACKSLASH */
+    {LANG_ESPY, OS_LEGEND_MACOS, 53, U"\U000000AC"},  /* KC_NONUS_BACKSLASH */
+    {LANG_ESCR, OS_LEGEND_LINUX, 0, U"\U000000E6"},  /* KC_A */
+    {LANG_ESCR, OS_LEGEND_LINUX, 2, U"\U000000A2"},  /* KC_C */
+    {LANG_ESCR, OS_LEGEND_MACOS, 2, U"\U000000E7"},  /* KC_C */
+    {LANG_ESCR, OS_LEGEND_LINUX, 3, U"\U000000F0"},  /* KC_D */
+    {LANG_ESCR, OS_LEGEND_MACOS, 3, U"\U00002202"},  /* KC_D */
+    {LANG_ESCR, OS_LEGEND_LINUX, 5, U"\U00000111"},  /* KC_F */
+    {LANG_ESCR, OS_LEGEND_LINUX, 6, U"\U0000014B"},  /* KC_G */
+    {LANG_ESCR, OS_LEGEND_LINUX, 7, U"\U00000127"},  /* KC_H */
+    {LANG_ESCR, OS_LEGEND_MACOS, 8, U"\U00000131"},  /* KC_I */
+    {LANG_ESCR, OS_LEGEND_LINUX, 8, U"\U00002192"},  /* KC_I */
+    {LANG_ESCR, OS_LEGEND_LINUX, 10, U"\U00000138"},  /* KC_K */
+    {LANG_ESCR, OS_LEGEND_LINUX, 11, U"\U00000142"},  /* KC_L */
+    {LANG_ESCR, OS_LEGEND_LINUX, 12, U"\U000000B5"},  /* KC_M */
+    {LANG_ESCR, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 14, U"\U000000F8"},  /* KC_O */
+    {LANG_ESCR, OS_LEGEND_LINUX, 15, U"\U000000FE"},  /* KC_P */
+    {LANG_ESCR, OS_LEGEND_MACOS, 15, U"\U000003C0"},  /* KC_P */
+    {LANG_ESCR, OS_LEGEND_LINUX, 17, U"\U000000B6"},  /* KC_R */
+    {LANG_ESCR, OS_LEGEND_LINUX, 18, U"\U000000DF"},  /* KC_S */
+    {LANG_ESCR, OS_LEGEND_LINUX, 19, U"\U00000167"},  /* KC_T */
+    {LANG_ESCR, OS_LEGEND_MACOS, 19, U"\U00002020"},  /* KC_T */
+    {LANG_ESCR, OS_LEGEND_LINUX, 20, U"\U00002193"},  /* KC_U */
+    {LANG_ESCR, OS_LEGEND_LINUX, 21, U"\U0000201E"},  /* KC_V */
+    {LANG_ESCR, OS_LEGEND_MACOS, 21, U"\U0000221A"},  /* KC_V */
+    {LANG_ESCR, OS_LEGEND_LINUX, 23, U"\U000000BB"},  /* KC_X */
+    {LANG_ESCR, OS_LEGEND_LINUX, 24, U"\U00002190"},  /* KC_Y */
+    {LANG_ESCR, OS_LEGEND_LINUX, 25, U"\U000000AB"},  /* KC_Z */
+    {LANG_ESCR, OS_LEGEND_LINUX, 26, U"|"},  /* KC_1 */
+    {LANG_ESCR, OS_LEGEND_LINUX, 27, U"@"},  /* KC_2 */
+    {LANG_ESCR, OS_LEGEND_LINUX, 28, U"\U000000B7"},  /* KC_3 */
+    {LANG_ESCR, OS_LEGEND_LINUX, 29, U"~"},  /* KC_4 */
+    {LANG_ESCR, OS_LEGEND_LINUX, 30, U"\U000000BD"},  /* KC_5 */
+    {LANG_ESCR, OS_LEGEND_MACOS, 30, U"\U0000221E"},  /* KC_5 */
+    {LANG_ESCR, OS_LEGEND_LINUX, 31, U"\U000000AC"},  /* KC_6 */
+    {LANG_ESCR, OS_LEGEND_LINUX, 32, U"{"},  /* KC_7 */
+    {LANG_ESCR, OS_LEGEND_MACOS, 32, U"\U000000B6"},  /* KC_7 */
+    {LANG_ESCR, OS_LEGEND_LINUX, 33, U"["},  /* KC_8 */
+    {LANG_ESCR, OS_LEGEND_LINUX, 34, U"]"},  /* KC_9 */
+    {LANG_ESCR, OS_LEGEND_MACOS, 34, U"\U000000AA"},  /* KC_9 */
+    {LANG_ESCR, OS_LEGEND_LINUX, 35, U"}"},  /* KC_0 */
+    {LANG_ESCR, OS_LEGEND_MACOS, 35, U"\U000000BA"},  /* KC_0 */
+    {LANG_ESCR, OS_LEGEND_LINUX, 42, U"\U000000B8"},  /* KC_EQUAL */
+    {LANG_ESCR, OS_LEGEND_MACOS, 42, U"\U00002260"},  /* KC_EQUAL */
+    {LANG_ESCR, OS_LEGEND_LINUX, 43, U"\U000000A8"},  /* KC_LBRC */
+    {LANG_ESCR, OS_LEGEND_MACOS, 43, U"\U000000AB"},  /* KC_LBRC */
+    {LANG_ESCR, OS_LEGEND_LINUX, 47, U"~"},  /* KC_SEMICOLON */
+    {LANG_ESCR, OS_LEGEND_LINUX, 51, U"\U000000B7"},  /* KC_DOT */
+    {LANG_ESCR, OS_LEGEND_LINUX, 53, U"\\"},  /* KC_NONUS_BACKSLASH */
+    {LANG_ESCR, OS_LEGEND_MACOS, 53, U"\U000000AC"},  /* KC_NONUS_BACKSLASH */
+    {LANG_ESSV, OS_LEGEND_LINUX, 0, U"\U000000E6"},  /* KC_A */
+    {LANG_ESSV, OS_LEGEND_LINUX, 2, U"\U000000A2"},  /* KC_C */
+    {LANG_ESSV, OS_LEGEND_MACOS, 2, U"\U000000E7"},  /* KC_C */
+    {LANG_ESSV, OS_LEGEND_LINUX, 3, U"\U000000F0"},  /* KC_D */
+    {LANG_ESSV, OS_LEGEND_MACOS, 3, U"\U00002202"},  /* KC_D */
+    {LANG_ESSV, OS_LEGEND_LINUX, 5, U"\U00000111"},  /* KC_F */
+    {LANG_ESSV, OS_LEGEND_LINUX, 6, U"\U0000014B"},  /* KC_G */
+    {LANG_ESSV, OS_LEGEND_LINUX, 7, U"\U00000127"},  /* KC_H */
+    {LANG_ESSV, OS_LEGEND_MACOS, 8, U"\U00000131"},  /* KC_I */
+    {LANG_ESSV, OS_LEGEND_LINUX, 8, U"\U00002192"},  /* KC_I */
+    {LANG_ESSV, OS_LEGEND_LINUX, 10, U"\U00000138"},  /* KC_K */
+    {LANG_ESSV, OS_LEGEND_LINUX, 11, U"\U00000142"},  /* KC_L */
+    {LANG_ESSV, OS_LEGEND_LINUX, 12, U"\U000000B5"},  /* KC_M */
+    {LANG_ESSV, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 14, U"\U000000F8"},  /* KC_O */
+    {LANG_ESSV, OS_LEGEND_LINUX, 15, U"\U000000FE"},  /* KC_P */
+    {LANG_ESSV, OS_LEGEND_MACOS, 15, U"\U000003C0"},  /* KC_P */
+    {LANG_ESSV, OS_LEGEND_LINUX, 17, U"\U000000B6"},  /* KC_R */
+    {LANG_ESSV, OS_LEGEND_LINUX, 18, U"\U000000DF"},  /* KC_S */
+    {LANG_ESSV, OS_LEGEND_LINUX, 19, U"\U00000167"},  /* KC_T */
+    {LANG_ESSV, OS_LEGEND_MACOS, 19, U"\U00002020"},  /* KC_T */
+    {LANG_ESSV, OS_LEGEND_LINUX, 20, U"\U00002193"},  /* KC_U */
+    {LANG_ESSV, OS_LEGEND_LINUX, 21, U"\U0000201E"},  /* KC_V */
+    {LANG_ESSV, OS_LEGEND_MACOS, 21, U"\U0000221A"},  /* KC_V */
+    {LANG_ESSV, OS_LEGEND_LINUX, 23, U"\U000000BB"},  /* KC_X */
+    {LANG_ESSV, OS_LEGEND_LINUX, 24, U"\U00002190"},  /* KC_Y */
+    {LANG_ESSV, OS_LEGEND_LINUX, 25, U"\U000000AB"},  /* KC_Z */
+    {LANG_ESSV, OS_LEGEND_LINUX, 26, U"|"},  /* KC_1 */
+    {LANG_ESSV, OS_LEGEND_LINUX, 27, U"@"},  /* KC_2 */
+    {LANG_ESSV, OS_LEGEND_LINUX, 28, U"\U000000B7"},  /* KC_3 */
+    {LANG_ESSV, OS_LEGEND_LINUX, 29, U"~"},  /* KC_4 */
+    {LANG_ESSV, OS_LEGEND_LINUX, 30, U"\U000000BD"},  /* KC_5 */
+    {LANG_ESSV, OS_LEGEND_MACOS, 30, U"\U0000221E"},  /* KC_5 */
+    {LANG_ESSV, OS_LEGEND_LINUX, 31, U"\U000000AC"},  /* KC_6 */
+    {LANG_ESSV, OS_LEGEND_LINUX, 32, U"{"},  /* KC_7 */
+    {LANG_ESSV, OS_LEGEND_MACOS, 32, U"\U000000B6"},  /* KC_7 */
+    {LANG_ESSV, OS_LEGEND_LINUX, 33, U"["},  /* KC_8 */
+    {LANG_ESSV, OS_LEGEND_LINUX, 34, U"]"},  /* KC_9 */
+    {LANG_ESSV, OS_LEGEND_MACOS, 34, U"\U000000AA"},  /* KC_9 */
+    {LANG_ESSV, OS_LEGEND_LINUX, 35, U"}"},  /* KC_0 */
+    {LANG_ESSV, OS_LEGEND_MACOS, 35, U"\U000000BA"},  /* KC_0 */
+    {LANG_ESSV, OS_LEGEND_LINUX, 42, U"\U000000B8"},  /* KC_EQUAL */
+    {LANG_ESSV, OS_LEGEND_MACOS, 42, U"\U00002260"},  /* KC_EQUAL */
+    {LANG_ESSV, OS_LEGEND_LINUX, 43, U"\U000000A8"},  /* KC_LBRC */
+    {LANG_ESSV, OS_LEGEND_MACOS, 43, U"\U000000AB"},  /* KC_LBRC */
+    {LANG_ESSV, OS_LEGEND_LINUX, 47, U"~"},  /* KC_SEMICOLON */
+    {LANG_ESSV, OS_LEGEND_LINUX, 51, U"\U000000B7"},  /* KC_DOT */
+    {LANG_ESSV, OS_LEGEND_LINUX, 53, U"\\"},  /* KC_NONUS_BACKSLASH */
+    {LANG_ESSV, OS_LEGEND_MACOS, 53, U"\U000000AC"},  /* KC_NONUS_BACKSLASH */
+    {LANG_ESHN, OS_LEGEND_LINUX, 0, U"\U000000E6"},  /* KC_A */
+    {LANG_ESHN, OS_LEGEND_LINUX, 2, U"\U000000A2"},  /* KC_C */
+    {LANG_ESHN, OS_LEGEND_MACOS, 2, U"\U000000E7"},  /* KC_C */
+    {LANG_ESHN, OS_LEGEND_LINUX, 3, U"\U000000F0"},  /* KC_D */
+    {LANG_ESHN, OS_LEGEND_MACOS, 3, U"\U00002202"},  /* KC_D */
+    {LANG_ESHN, OS_LEGEND_LINUX, 5, U"\U00000111"},  /* KC_F */
+    {LANG_ESHN, OS_LEGEND_LINUX, 6, U"\U0000014B"},  /* KC_G */
+    {LANG_ESHN, OS_LEGEND_LINUX, 7, U"\U00000127"},  /* KC_H */
+    {LANG_ESHN, OS_LEGEND_MACOS, 8, U"\U00000131"},  /* KC_I */
+    {LANG_ESHN, OS_LEGEND_LINUX, 8, U"\U00002192"},  /* KC_I */
+    {LANG_ESHN, OS_LEGEND_LINUX, 10, U"\U00000138"},  /* KC_K */
+    {LANG_ESHN, OS_LEGEND_LINUX, 11, U"\U00000142"},  /* KC_L */
+    {LANG_ESHN, OS_LEGEND_LINUX, 12, U"\U000000B5"},  /* KC_M */
+    {LANG_ESHN, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 14, U"\U000000F8"},  /* KC_O */
+    {LANG_ESHN, OS_LEGEND_LINUX, 15, U"\U000000FE"},  /* KC_P */
+    {LANG_ESHN, OS_LEGEND_MACOS, 15, U"\U000003C0"},  /* KC_P */
+    {LANG_ESHN, OS_LEGEND_LINUX, 17, U"\U000000B6"},  /* KC_R */
+    {LANG_ESHN, OS_LEGEND_LINUX, 18, U"\U000000DF"},  /* KC_S */
+    {LANG_ESHN, OS_LEGEND_LINUX, 19, U"\U00000167"},  /* KC_T */
+    {LANG_ESHN, OS_LEGEND_MACOS, 19, U"\U00002020"},  /* KC_T */
+    {LANG_ESHN, OS_LEGEND_LINUX, 20, U"\U00002193"},  /* KC_U */
+    {LANG_ESHN, OS_LEGEND_LINUX, 21, U"\U0000201E"},  /* KC_V */
+    {LANG_ESHN, OS_LEGEND_MACOS, 21, U"\U0000221A"},  /* KC_V */
+    {LANG_ESHN, OS_LEGEND_LINUX, 23, U"\U000000BB"},  /* KC_X */
+    {LANG_ESHN, OS_LEGEND_LINUX, 24, U"\U00002190"},  /* KC_Y */
+    {LANG_ESHN, OS_LEGEND_LINUX, 25, U"\U000000AB"},  /* KC_Z */
+    {LANG_ESHN, OS_LEGEND_LINUX, 26, U"|"},  /* KC_1 */
+    {LANG_ESHN, OS_LEGEND_LINUX, 27, U"@"},  /* KC_2 */
+    {LANG_ESHN, OS_LEGEND_LINUX, 28, U"\U000000B7"},  /* KC_3 */
+    {LANG_ESHN, OS_LEGEND_LINUX, 29, U"~"},  /* KC_4 */
+    {LANG_ESHN, OS_LEGEND_LINUX, 30, U"\U000000BD"},  /* KC_5 */
+    {LANG_ESHN, OS_LEGEND_MACOS, 30, U"\U0000221E"},  /* KC_5 */
+    {LANG_ESHN, OS_LEGEND_LINUX, 31, U"\U000000AC"},  /* KC_6 */
+    {LANG_ESHN, OS_LEGEND_LINUX, 32, U"{"},  /* KC_7 */
+    {LANG_ESHN, OS_LEGEND_MACOS, 32, U"\U000000B6"},  /* KC_7 */
+    {LANG_ESHN, OS_LEGEND_LINUX, 33, U"["},  /* KC_8 */
+    {LANG_ESHN, OS_LEGEND_LINUX, 34, U"]"},  /* KC_9 */
+    {LANG_ESHN, OS_LEGEND_MACOS, 34, U"\U000000AA"},  /* KC_9 */
+    {LANG_ESHN, OS_LEGEND_LINUX, 35, U"}"},  /* KC_0 */
+    {LANG_ESHN, OS_LEGEND_MACOS, 35, U"\U000000BA"},  /* KC_0 */
+    {LANG_ESHN, OS_LEGEND_LINUX, 42, U"\U000000B8"},  /* KC_EQUAL */
+    {LANG_ESHN, OS_LEGEND_MACOS, 42, U"\U00002260"},  /* KC_EQUAL */
+    {LANG_ESHN, OS_LEGEND_LINUX, 43, U"\U000000A8"},  /* KC_LBRC */
+    {LANG_ESHN, OS_LEGEND_MACOS, 43, U"\U000000AB"},  /* KC_LBRC */
+    {LANG_ESHN, OS_LEGEND_LINUX, 47, U"~"},  /* KC_SEMICOLON */
+    {LANG_ESHN, OS_LEGEND_LINUX, 51, U"\U000000B7"},  /* KC_DOT */
+    {LANG_ESHN, OS_LEGEND_LINUX, 53, U"\\"},  /* KC_NONUS_BACKSLASH */
+    {LANG_ESHN, OS_LEGEND_MACOS, 53, U"\U000000AC"},  /* KC_NONUS_BACKSLASH */
+    {LANG_ESPA, OS_LEGEND_LINUX, 0, U"\U000000E6"},  /* KC_A */
+    {LANG_ESPA, OS_LEGEND_LINUX, 2, U"\U000000A2"},  /* KC_C */
+    {LANG_ESPA, OS_LEGEND_MACOS, 2, U"\U000000E7"},  /* KC_C */
+    {LANG_ESPA, OS_LEGEND_LINUX, 3, U"\U000000F0"},  /* KC_D */
+    {LANG_ESPA, OS_LEGEND_MACOS, 3, U"\U00002202"},  /* KC_D */
+    {LANG_ESPA, OS_LEGEND_LINUX, 5, U"\U00000111"},  /* KC_F */
+    {LANG_ESPA, OS_LEGEND_LINUX, 6, U"\U0000014B"},  /* KC_G */
+    {LANG_ESPA, OS_LEGEND_LINUX, 7, U"\U00000127"},  /* KC_H */
+    {LANG_ESPA, OS_LEGEND_MACOS, 8, U"\U00000131"},  /* KC_I */
+    {LANG_ESPA, OS_LEGEND_LINUX, 8, U"\U00002192"},  /* KC_I */
+    {LANG_ESPA, OS_LEGEND_LINUX, 10, U"\U00000138"},  /* KC_K */
+    {LANG_ESPA, OS_LEGEND_LINUX, 11, U"\U00000142"},  /* KC_L */
+    {LANG_ESPA, OS_LEGEND_LINUX, 12, U"\U000000B5"},  /* KC_M */
+    {LANG_ESPA, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 14, U"\U000000F8"},  /* KC_O */
+    {LANG_ESPA, OS_LEGEND_LINUX, 15, U"\U000000FE"},  /* KC_P */
+    {LANG_ESPA, OS_LEGEND_MACOS, 15, U"\U000003C0"},  /* KC_P */
+    {LANG_ESPA, OS_LEGEND_LINUX, 17, U"\U000000B6"},  /* KC_R */
+    {LANG_ESPA, OS_LEGEND_LINUX, 18, U"\U000000DF"},  /* KC_S */
+    {LANG_ESPA, OS_LEGEND_LINUX, 19, U"\U00000167"},  /* KC_T */
+    {LANG_ESPA, OS_LEGEND_MACOS, 19, U"\U00002020"},  /* KC_T */
+    {LANG_ESPA, OS_LEGEND_LINUX, 20, U"\U00002193"},  /* KC_U */
+    {LANG_ESPA, OS_LEGEND_LINUX, 21, U"\U0000201E"},  /* KC_V */
+    {LANG_ESPA, OS_LEGEND_MACOS, 21, U"\U0000221A"},  /* KC_V */
+    {LANG_ESPA, OS_LEGEND_LINUX, 23, U"\U000000BB"},  /* KC_X */
+    {LANG_ESPA, OS_LEGEND_LINUX, 24, U"\U00002190"},  /* KC_Y */
+    {LANG_ESPA, OS_LEGEND_LINUX, 25, U"\U000000AB"},  /* KC_Z */
+    {LANG_ESPA, OS_LEGEND_LINUX, 26, U"|"},  /* KC_1 */
+    {LANG_ESPA, OS_LEGEND_LINUX, 27, U"@"},  /* KC_2 */
+    {LANG_ESPA, OS_LEGEND_LINUX, 28, U"\U000000B7"},  /* KC_3 */
+    {LANG_ESPA, OS_LEGEND_LINUX, 29, U"~"},  /* KC_4 */
+    {LANG_ESPA, OS_LEGEND_LINUX, 30, U"\U000000BD"},  /* KC_5 */
+    {LANG_ESPA, OS_LEGEND_MACOS, 30, U"\U0000221E"},  /* KC_5 */
+    {LANG_ESPA, OS_LEGEND_LINUX, 31, U"\U000000AC"},  /* KC_6 */
+    {LANG_ESPA, OS_LEGEND_LINUX, 32, U"{"},  /* KC_7 */
+    {LANG_ESPA, OS_LEGEND_MACOS, 32, U"\U000000B6"},  /* KC_7 */
+    {LANG_ESPA, OS_LEGEND_LINUX, 33, U"["},  /* KC_8 */
+    {LANG_ESPA, OS_LEGEND_LINUX, 34, U"]"},  /* KC_9 */
+    {LANG_ESPA, OS_LEGEND_MACOS, 34, U"\U000000AA"},  /* KC_9 */
+    {LANG_ESPA, OS_LEGEND_LINUX, 35, U"}"},  /* KC_0 */
+    {LANG_ESPA, OS_LEGEND_MACOS, 35, U"\U000000BA"},  /* KC_0 */
+    {LANG_ESPA, OS_LEGEND_LINUX, 42, U"\U000000B8"},  /* KC_EQUAL */
+    {LANG_ESPA, OS_LEGEND_MACOS, 42, U"\U00002260"},  /* KC_EQUAL */
+    {LANG_ESPA, OS_LEGEND_LINUX, 43, U"\U000000A8"},  /* KC_LBRC */
+    {LANG_ESPA, OS_LEGEND_MACOS, 43, U"\U000000AB"},  /* KC_LBRC */
+    {LANG_ESPA, OS_LEGEND_LINUX, 47, U"~"},  /* KC_SEMICOLON */
+    {LANG_ESPA, OS_LEGEND_LINUX, 51, U"\U000000B7"},  /* KC_DOT */
+    {LANG_ESPA, OS_LEGEND_LINUX, 53, U"\\"},  /* KC_NONUS_BACKSLASH */
+    {LANG_ESPA, OS_LEGEND_MACOS, 53, U"\U000000AC"},  /* KC_NONUS_BACKSLASH */
+    {LANG_ESUY, OS_LEGEND_LINUX, 0, U"\U000000E6"},  /* KC_A */
+    {LANG_ESUY, OS_LEGEND_LINUX, 2, U"\U000000A2"},  /* KC_C */
+    {LANG_ESUY, OS_LEGEND_MACOS, 2, U"\U000000E7"},  /* KC_C */
+    {LANG_ESUY, OS_LEGEND_LINUX, 3, U"\U000000F0"},  /* KC_D */
+    {LANG_ESUY, OS_LEGEND_MACOS, 3, U"\U00002202"},  /* KC_D */
+    {LANG_ESUY, OS_LEGEND_LINUX, 5, U"\U00000111"},  /* KC_F */
+    {LANG_ESUY, OS_LEGEND_LINUX, 6, U"\U0000014B"},  /* KC_G */
+    {LANG_ESUY, OS_LEGEND_LINUX, 7, U"\U00000127"},  /* KC_H */
+    {LANG_ESUY, OS_LEGEND_MACOS, 8, U"\U00000131"},  /* KC_I */
+    {LANG_ESUY, OS_LEGEND_LINUX, 8, U"\U00002192"},  /* KC_I */
+    {LANG_ESUY, OS_LEGEND_LINUX, 10, U"\U00000138"},  /* KC_K */
+    {LANG_ESUY, OS_LEGEND_LINUX, 11, U"\U00000142"},  /* KC_L */
+    {LANG_ESUY, OS_LEGEND_LINUX, 12, U"\U000000B5"},  /* KC_M */
+    {LANG_ESUY, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 14, U"\U000000F8"},  /* KC_O */
+    {LANG_ESUY, OS_LEGEND_LINUX, 15, U"\U000000FE"},  /* KC_P */
+    {LANG_ESUY, OS_LEGEND_MACOS, 15, U"\U000003C0"},  /* KC_P */
+    {LANG_ESUY, OS_LEGEND_LINUX, 17, U"\U000000B6"},  /* KC_R */
+    {LANG_ESUY, OS_LEGEND_LINUX, 18, U"\U000000DF"},  /* KC_S */
+    {LANG_ESUY, OS_LEGEND_LINUX, 19, U"\U00000167"},  /* KC_T */
+    {LANG_ESUY, OS_LEGEND_MACOS, 19, U"\U00002020"},  /* KC_T */
+    {LANG_ESUY, OS_LEGEND_LINUX, 20, U"\U00002193"},  /* KC_U */
+    {LANG_ESUY, OS_LEGEND_LINUX, 21, U"\U0000201E"},  /* KC_V */
+    {LANG_ESUY, OS_LEGEND_MACOS, 21, U"\U0000221A"},  /* KC_V */
+    {LANG_ESUY, OS_LEGEND_LINUX, 23, U"\U000000BB"},  /* KC_X */
+    {LANG_ESUY, OS_LEGEND_LINUX, 24, U"\U00002190"},  /* KC_Y */
+    {LANG_ESUY, OS_LEGEND_LINUX, 25, U"\U000000AB"},  /* KC_Z */
+    {LANG_ESUY, OS_LEGEND_LINUX, 26, U"|"},  /* KC_1 */
+    {LANG_ESUY, OS_LEGEND_LINUX, 27, U"@"},  /* KC_2 */
+    {LANG_ESUY, OS_LEGEND_LINUX, 28, U"\U000000B7"},  /* KC_3 */
+    {LANG_ESUY, OS_LEGEND_LINUX, 29, U"~"},  /* KC_4 */
+    {LANG_ESUY, OS_LEGEND_LINUX, 30, U"\U000000BD"},  /* KC_5 */
+    {LANG_ESUY, OS_LEGEND_MACOS, 30, U"\U0000221E"},  /* KC_5 */
+    {LANG_ESUY, OS_LEGEND_LINUX, 31, U"\U000000AC"},  /* KC_6 */
+    {LANG_ESUY, OS_LEGEND_LINUX, 32, U"{"},  /* KC_7 */
+    {LANG_ESUY, OS_LEGEND_MACOS, 32, U"\U000000B6"},  /* KC_7 */
+    {LANG_ESUY, OS_LEGEND_LINUX, 33, U"["},  /* KC_8 */
+    {LANG_ESUY, OS_LEGEND_LINUX, 34, U"]"},  /* KC_9 */
+    {LANG_ESUY, OS_LEGEND_MACOS, 34, U"\U000000AA"},  /* KC_9 */
+    {LANG_ESUY, OS_LEGEND_LINUX, 35, U"}"},  /* KC_0 */
+    {LANG_ESUY, OS_LEGEND_MACOS, 35, U"\U000000BA"},  /* KC_0 */
+    {LANG_ESUY, OS_LEGEND_LINUX, 42, U"\U000000B8"},  /* KC_EQUAL */
+    {LANG_ESUY, OS_LEGEND_MACOS, 42, U"\U00002260"},  /* KC_EQUAL */
+    {LANG_ESUY, OS_LEGEND_LINUX, 43, U"\U000000A8"},  /* KC_LBRC */
+    {LANG_ESUY, OS_LEGEND_MACOS, 43, U"\U000000AB"},  /* KC_LBRC */
+    {LANG_ESUY, OS_LEGEND_LINUX, 47, U"~"},  /* KC_SEMICOLON */
+    {LANG_ESUY, OS_LEGEND_LINUX, 51, U"\U000000B7"},  /* KC_DOT */
+    {LANG_ESUY, OS_LEGEND_LINUX, 53, U"\\"},  /* KC_NONUS_BACKSLASH */
+    {LANG_ESUY, OS_LEGEND_MACOS, 53, U"\U000000AC"},  /* KC_NONUS_BACKSLASH */
+    {LANG_ESNI, OS_LEGEND_LINUX, 0, U"\U000000E6"},  /* KC_A */
+    {LANG_ESNI, OS_LEGEND_LINUX, 2, U"\U000000A2"},  /* KC_C */
+    {LANG_ESNI, OS_LEGEND_MACOS, 2, U"\U000000E7"},  /* KC_C */
+    {LANG_ESNI, OS_LEGEND_LINUX, 3, U"\U000000F0"},  /* KC_D */
+    {LANG_ESNI, OS_LEGEND_MACOS, 3, U"\U00002202"},  /* KC_D */
+    {LANG_ESNI, OS_LEGEND_LINUX, 5, U"\U00000111"},  /* KC_F */
+    {LANG_ESNI, OS_LEGEND_LINUX, 6, U"\U0000014B"},  /* KC_G */
+    {LANG_ESNI, OS_LEGEND_LINUX, 7, U"\U00000127"},  /* KC_H */
+    {LANG_ESNI, OS_LEGEND_MACOS, 8, U"\U00000131"},  /* KC_I */
+    {LANG_ESNI, OS_LEGEND_LINUX, 8, U"\U00002192"},  /* KC_I */
+    {LANG_ESNI, OS_LEGEND_LINUX, 10, U"\U00000138"},  /* KC_K */
+    {LANG_ESNI, OS_LEGEND_LINUX, 11, U"\U00000142"},  /* KC_L */
+    {LANG_ESNI, OS_LEGEND_LINUX, 12, U"\U000000B5"},  /* KC_M */
+    {LANG_ESNI, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 14, U"\U000000F8"},  /* KC_O */
+    {LANG_ESNI, OS_LEGEND_LINUX, 15, U"\U000000FE"},  /* KC_P */
+    {LANG_ESNI, OS_LEGEND_MACOS, 15, U"\U000003C0"},  /* KC_P */
+    {LANG_ESNI, OS_LEGEND_LINUX, 17, U"\U000000B6"},  /* KC_R */
+    {LANG_ESNI, OS_LEGEND_LINUX, 18, U"\U000000DF"},  /* KC_S */
+    {LANG_ESNI, OS_LEGEND_LINUX, 19, U"\U00000167"},  /* KC_T */
+    {LANG_ESNI, OS_LEGEND_MACOS, 19, U"\U00002020"},  /* KC_T */
+    {LANG_ESNI, OS_LEGEND_LINUX, 20, U"\U00002193"},  /* KC_U */
+    {LANG_ESNI, OS_LEGEND_LINUX, 21, U"\U0000201E"},  /* KC_V */
+    {LANG_ESNI, OS_LEGEND_MACOS, 21, U"\U0000221A"},  /* KC_V */
+    {LANG_ESNI, OS_LEGEND_LINUX, 23, U"\U000000BB"},  /* KC_X */
+    {LANG_ESNI, OS_LEGEND_LINUX, 24, U"\U00002190"},  /* KC_Y */
+    {LANG_ESNI, OS_LEGEND_LINUX, 25, U"\U000000AB"},  /* KC_Z */
+    {LANG_ESNI, OS_LEGEND_LINUX, 26, U"|"},  /* KC_1 */
+    {LANG_ESNI, OS_LEGEND_LINUX, 27, U"@"},  /* KC_2 */
+    {LANG_ESNI, OS_LEGEND_LINUX, 28, U"\U000000B7"},  /* KC_3 */
+    {LANG_ESNI, OS_LEGEND_LINUX, 29, U"~"},  /* KC_4 */
+    {LANG_ESNI, OS_LEGEND_LINUX, 30, U"\U000000BD"},  /* KC_5 */
+    {LANG_ESNI, OS_LEGEND_MACOS, 30, U"\U0000221E"},  /* KC_5 */
+    {LANG_ESNI, OS_LEGEND_LINUX, 31, U"\U000000AC"},  /* KC_6 */
+    {LANG_ESNI, OS_LEGEND_LINUX, 32, U"{"},  /* KC_7 */
+    {LANG_ESNI, OS_LEGEND_MACOS, 32, U"\U000000B6"},  /* KC_7 */
+    {LANG_ESNI, OS_LEGEND_LINUX, 33, U"["},  /* KC_8 */
+    {LANG_ESNI, OS_LEGEND_LINUX, 34, U"]"},  /* KC_9 */
+    {LANG_ESNI, OS_LEGEND_MACOS, 34, U"\U000000AA"},  /* KC_9 */
+    {LANG_ESNI, OS_LEGEND_LINUX, 35, U"}"},  /* KC_0 */
+    {LANG_ESNI, OS_LEGEND_MACOS, 35, U"\U000000BA"},  /* KC_0 */
+    {LANG_ESNI, OS_LEGEND_LINUX, 42, U"\U000000B8"},  /* KC_EQUAL */
+    {LANG_ESNI, OS_LEGEND_MACOS, 42, U"\U00002260"},  /* KC_EQUAL */
+    {LANG_ESNI, OS_LEGEND_LINUX, 43, U"\U000000A8"},  /* KC_LBRC */
+    {LANG_ESNI, OS_LEGEND_MACOS, 43, U"\U000000AB"},  /* KC_LBRC */
+    {LANG_ESNI, OS_LEGEND_LINUX, 47, U"~"},  /* KC_SEMICOLON */
+    {LANG_ESNI, OS_LEGEND_LINUX, 51, U"\U000000B7"},  /* KC_DOT */
+    {LANG_ESNI, OS_LEGEND_LINUX, 53, U"\\"},  /* KC_NONUS_BACKSLASH */
+    {LANG_ESNI, OS_LEGEND_MACOS, 53, U"\U000000AC"},  /* KC_NONUS_BACKSLASH */
+    {LANG_DEAT, OS_LEGEND_MACOS, 0, U"\U000000E5"},  /* KC_A */
+    {LANG_DEAT, OS_LEGEND_LINUX, 0, U"\U000000E6"},  /* KC_A */
+    {LANG_DEAT, OS_LEGEND_MACOS, 1, U"\U0000222B"},  /* KC_B */
+    {LANG_DEAT, OS_LEGEND_LINUX, 2, U"\U000000A2"},  /* KC_C */
+    {LANG_DEAT, OS_LEGEND_MACOS, 2, U"\U000000E7"},  /* KC_C */
+    {LANG_DEAT, OS_LEGEND_LINUX, 3, U"\U000000F0"},  /* KC_D */
+    {LANG_DEAT, OS_LEGEND_MACOS, 3, U"\U00002202"},  /* KC_D */
+    {LANG_DEAT, OS_LEGEND_LINUX, 5, U"\U00000111"},  /* KC_F */
+    {LANG_DEAT, OS_LEGEND_MACOS, 5, U"\U00000192"},  /* KC_F */
+    {LANG_DEAT, OS_LEGEND_MACOS, 6, U"\U000000A9"},  /* KC_G */
+    {LANG_DEAT, OS_LEGEND_LINUX, 6, U"\U0000014B"},  /* KC_G */
+    {LANG_DEAT, OS_LEGEND_MACOS, 7, U"\U000000AA"},  /* KC_H */
+    {LANG_DEAT, OS_LEGEND_LINUX, 7, U"\U00000127"},  /* KC_H */
+    {LANG_DEAT, OS_LEGEND_MACOS, 8, U"\U00002044"},  /* KC_I */
+    {LANG_DEAT, OS_LEGEND_LINUX, 8, U"\U00002192"},  /* KC_I */
+    {LANG_DEAT, OS_LEGEND_MACOS, 9, U"\U000000BA"},  /* KC_J */
+    {LANG_DEAT, OS_LEGEND_LINUX, 10, U"\U00000138"},  /* KC_K */
+    {LANG_DEAT, OS_LEGEND_MACOS, 10, U"\U00002206"},  /* KC_K */
+    {LANG_DEAT, OS_LEGEND_LINUX, 11, U"\U00000142"},  /* KC_L */
+    {LANG_DEAT, OS_LEGEND_LINUX, 13, U"\U0000201D"},  /* KC_N */
+    {LANG_DEAT, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 14, U"\U000000F8"},  /* KC_O */
+    {LANG_DEAT, OS_LEGEND_LINUX, 15, U"\U000000FE"},  /* KC_P */
+    {LANG_DEAT, OS_LEGEND_MACOS, 15, U"\U000003C0"},  /* KC_P */
+    {LANG_DEAT, OS_LEGEND_MACOS, 16, U"\U000000AB"},  /* KC_Q */
+    {LANG_DEAT, OS_LEGEND_MACOS, 17, U"\U000000AE"},  /* KC_R */
+    {LANG_DEAT, OS_LEGEND_LINUX, 17, U"\U000000B6"},  /* KC_R */
+    {LANG_DEAT, OS_LEGEND_LINUX, 19, U"\U00000167"},  /* KC_T */
+    {LANG_DEAT, OS_LEGEND_MACOS, 19, U"\U00002020"},  /* KC_T */
+    {LANG_DEAT, OS_LEGEND_MACOS, 20, U"\U000000A8"},  /* KC_U */
+    {LANG_DEAT, OS_LEGEND_LINUX, 20, U"\U00002193"},  /* KC_U */
+    {LANG_DEAT, OS_LEGEND_MACOS, 21, U"\U0000221A"},  /* KC_V */
+    {LANG_DEAT, OS_LEGEND_MACOS, 22, U"\U00002211"},  /* KC_W */
+    {LANG_DEAT, OS_LEGEND_LINUX, 23, U"\U000000AB"},  /* KC_X */
+    {LANG_DEAT, OS_LEGEND_MACOS, 23, U"\U00002248"},  /* KC_X */
+    {LANG_DEAT, OS_LEGEND_MACOS, 24, U"\U000003A9"},  /* KC_Y */
+    {LANG_DEAT, OS_LEGEND_LINUX, 24, U"\U00002190"},  /* KC_Y */
+    {LANG_DEAT, OS_LEGEND_MACOS, 25, U"\U000000A5"},  /* KC_Z */
+    {LANG_DEAT, OS_LEGEND_LINUX, 25, U"\U000000BB"},  /* KC_Z */
+    {LANG_DEAT, OS_LEGEND_MACOS, 26, U"\U000000A1"},  /* KC_1 */
+    {LANG_DEAT, OS_LEGEND_LINUX, 26, U"\U000000B9"},  /* KC_1 */
+    {LANG_DEAT, OS_LEGEND_MACOS, 28, U"\U000000B6"},  /* KC_3 */
+    {LANG_DEAT, OS_LEGEND_LINUX, 29, U"\U000000BC"},  /* KC_4 */
+    {LANG_DEAT, OS_LEGEND_LINUX, 30, U"\U000000BD"},  /* KC_5 */
+    {LANG_DEAT, OS_LEGEND_LINUX, 31, U"\U000000AC"},  /* KC_6 */
+    {LANG_DEAT, OS_LEGEND_MACOS, 35, U"\U00002260"},  /* KC_0 */
+    {LANG_DEAT, OS_LEGEND_MACOS, 41, U"\U000000BF"},  /* KC_MINUS */
+    {LANG_DEAT, OS_LEGEND_MACOS, 42, U"'"},  /* KC_EQUAL */
+    {LANG_DEAT, OS_LEGEND_LINUX, 42, U"\U000000B8"},  /* KC_EQUAL */
+    {LANG_DEAT, OS_LEGEND_LINUX, 43, U"\U000000A8"},  /* KC_LBRC */
+    {LANG_DEAT, OS_LEGEND_LINUX, 45, U"\U00002019"},  /* KC_BACKSLASH */
+    {LANG_DEAT, OS_LEGEND_MACOS, 47, U"\U00000153"},  /* KC_SEMICOLON */
+    {LANG_DEAT, OS_LEGEND_LINUX, 47, U"\U000002DD"},  /* KC_SEMICOLON */
+    {LANG_DEAT, OS_LEGEND_LINUX, 48, U"^"},  /* KC_QUOTE */
+    {LANG_DEAT, OS_LEGEND_MACOS, 48, U"\U000000E6"},  /* KC_QUOTE */
+    {LANG_DEAT, OS_LEGEND_LINUX, 49, U"\U00002032"},  /* KC_GRAVE */
+    {LANG_DEAT, OS_LEGEND_MACOS, 49, U"\U00002264"},  /* KC_GRAVE */
+    {LANG_DEAT, OS_LEGEND_LINUX, 50, U"\U000000B7"},  /* KC_COMMA */
+    {LANG_DEAT, OS_LEGEND_MACOS, 50, U"\U0000221E"},  /* KC_COMMA */
+    {LANG_NLBE, OS_LEGEND_LINUX, 0, U"\U000000E6"},  /* KC_A */
+    {LANG_NLBE, OS_LEGEND_MACOS, 0, U"\U00002021"},  /* KC_A */
+    {LANG_NLBE, OS_LEGEND_MACOS, 1, U"\U000000DF"},  /* KC_B */
+    {LANG_NLBE, OS_LEGEND_LINUX, 1, U"\U0000201C"},  /* KC_B */
+    {LANG_NLBE, OS_LEGEND_LINUX, 2, U"\U000000A2"},  /* KC_C */
+    {LANG_NLBE, OS_LEGEND_MACOS, 2, U"\U000000A9"},  /* KC_C */
+    {LANG_NLBE, OS_LEGEND_LINUX, 3, U"\U000000F0"},  /* KC_D */
+    {LANG_NLBE, OS_LEGEND_MACOS, 3, U"\U00002202"},  /* KC_D */
+    {LANG_NLBE, OS_LEGEND_MACOS, 4, U"\U000000EA"},  /* KC_E */
+    {LANG_NLBE, OS_LEGEND_LINUX, 5, U"\U00000111"},  /* KC_F */
+    {LANG_NLBE, OS_LEGEND_MACOS, 5, U"\U00000192"},  /* KC_F */
+    {LANG_NLBE, OS_LEGEND_LINUX, 6, U"\U0000014B"},  /* KC_G */
+    {LANG_NLBE, OS_LEGEND_MACOS, 7, U"\U000000CC"},  /* KC_H */
+    {LANG_NLBE, OS_LEGEND_LINUX, 7, U"\U00000127"},  /* KC_H */
+    {LANG_NLBE, OS_LEGEND_MACOS, 8, U"\U000000EE"},  /* KC_I */
+    {LANG_NLBE, OS_LEGEND_LINUX, 8, U"\U00002192"},  /* KC_I */
+    {LANG_NLBE, OS_LEGEND_MACOS, 9, U"\U000000CF"},  /* KC_J */
+    {LANG_NLBE, OS_LEGEND_MACOS, 10, U"\U000000C8"},  /* KC_K */
+    {LANG_NLBE, OS_LEGEND_LINUX, 10, U"\U00000138"},  /* KC_K */
+    {LANG_NLBE, OS_LEGEND_MACOS, 11, U"\U000000AC"},  /* KC_L */
+    {LANG_NLBE, OS_LEGEND_LINUX, 11, U"\U00000142"},  /* KC_L */
+    {LANG_NLBE, OS_LEGEND_LINUX, 12, U"\U000000B8"},  /* KC_M */
+    {LANG_NLBE, OS_LEGEND_MACOS, 12, U"\U0000221E"},  /* KC_M */
+    {LANG_NLBE, OS_LEGEND_LINUX, 13, U"\U0000201D"},  /* KC_N */
+    {LANG_NLBE, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 14, U"\U00000153"},  /* KC_O */
+    {LANG_NLBE, OS_LEGEND_LINUX, 15, U"\U000000FE"},  /* KC_P */
+    {LANG_NLBE, OS_LEGEND_MACOS, 15, U"\U000003C0"},  /* KC_P */
+    {LANG_NLBE, OS_LEGEND_LINUX, 16, U"@"},  /* KC_Q */
+    {LANG_NLBE, OS_LEGEND_MACOS, 16, U"\U000000E6"},  /* KC_Q */
+    {LANG_NLBE, OS_LEGEND_MACOS, 17, U"\U000000AE"},  /* KC_R */
+    {LANG_NLBE, OS_LEGEND_LINUX, 17, U"\U000000B6"},  /* KC_R */
+    {LANG_NLBE, OS_LEGEND_MACOS, 18, U"\U000000D2"},  /* KC_S */
+    {LANG_NLBE, OS_LEGEND_LINUX, 18, U"\U000000DF"},  /* KC_S */
+    {LANG_NLBE, OS_LEGEND_LINUX, 19, U"\U00000167"},  /* KC_T */
+    {LANG_NLBE, OS_LEGEND_MACOS, 19, U"\U00002020"},  /* KC_T */
+    {LANG_NLBE, OS_LEGEND_MACOS, 20, U"\U000000BA"},  /* KC_U */
+    {LANG_NLBE, OS_LEGEND_LINUX, 20, U"\U00002193"},  /* KC_U */
+    {LANG_NLBE, OS_LEGEND_LINUX, 21, U"\U0000201E"},  /* KC_V */
+    {LANG_NLBE, OS_LEGEND_MACOS, 22, U"\U000000C2"},  /* KC_W */
+    {LANG_NLBE, OS_LEGEND_LINUX, 23, U"\U000000BB"},  /* KC_X */
+    {LANG_NLBE, OS_LEGEND_MACOS, 23, U"\U00002248"},  /* KC_X */
+    {LANG_NLBE, OS_LEGEND_MACOS, 24, U"\U000000DA"},  /* KC_Y */
+    {LANG_NLBE, OS_LEGEND_LINUX, 24, U"\U00002190"},  /* KC_Y */
+    {LANG_NLBE, OS_LEGEND_LINUX, 25, U"\U000000AB"},  /* KC_Z */
+    {LANG_NLBE, OS_LEGEND_MACOS, 25, U"\U00002039"},  /* KC_Z */
+    {LANG_NLBE, OS_LEGEND_MACOS, 28, U"\U0000201C"},  /* KC_3 */
+    {LANG_NLBE, OS_LEGEND_LINUX, 29, U"\U000000BC"},  /* KC_4 */
+    {LANG_NLBE, OS_LEGEND_LINUX, 30, U"\U000000BD"},  /* KC_5 */
+    {LANG_NLBE, OS_LEGEND_MACOS, 31, U"\U000000B6"},  /* KC_6 */
+    {LANG_NLBE, OS_LEGEND_LINUX, 32, U"{"},  /* KC_7 */
+    {LANG_NLBE, OS_LEGEND_MACOS, 32, U"\U000000AB"},  /* KC_7 */
+    {LANG_NLBE, OS_LEGEND_LINUX, 33, U"["},  /* KC_8 */
+    {LANG_NLBE, OS_LEGEND_MACOS, 33, U"\U000000A1"},  /* KC_8 */
+    {LANG_NLBE, OS_LEGEND_WINDOWS, 34, U"{"},  /* KC_9 */
+    {LANG_NLBE, OS_LEGEND_MACOS, 34, U"\U000000C7"},  /* KC_9 */
+    {LANG_NLBE, OS_LEGEND_MACOS, 35, U"\U000000F8"},  /* KC_0 */
+    {LANG_NLBE, OS_LEGEND_LINUX, 41, U"\\"},  /* KC_MINUS */
+    {LANG_NLBE, OS_LEGEND_LINUX, 42, U"\U000000B8"},  /* KC_EQUAL */
+    {LANG_NLBE, OS_LEGEND_WINDOWS, 43, U"["},  /* KC_LBRC */
+    {LANG_NLBE, OS_LEGEND_MACOS, 43, U"\U000000F4"},  /* KC_LBRC */
+    {LANG_NLBE, OS_LEGEND_LINUX, 47, U"\U000000B4"},  /* KC_SEMICOLON */
+    {LANG_NLBE, OS_LEGEND_MACOS, 47, U"\U000000B5"},  /* KC_SEMICOLON */
+    {LANG_NLBE, OS_LEGEND_MACOS, 48, U"\U000000D9"},  /* KC_QUOTE */
+    {LANG_NLBE, OS_LEGEND_LINUX, 49, U"\U000000AC"},  /* KC_GRAVE */
+    {LANG_NLBE, OS_LEGEND_MACOS, 49, U"\U00002264"},  /* KC_GRAVE */
+    {LANG_NLBE, OS_LEGEND_LINUX, 51, U"\U000000B7"},  /* KC_DOT */
+    {LANG_NLBE, OS_LEGEND_MACOS, 52, U"\U00002260"},  /* KC_SLASH */
+    {LANG_CAES, OS_LEGEND_MACOS, 0, U"\U000000E5"},  /* KC_A */
+    {LANG_CAES, OS_LEGEND_LINUX, 0, U"\U000000E6"},  /* KC_A */
+    {LANG_CAES, OS_LEGEND_MACOS, 1, U"\U000000DF"},  /* KC_B */
+    {LANG_CAES, OS_LEGEND_LINUX, 2, U"\U000000A2"},  /* KC_C */
+    {LANG_CAES, OS_LEGEND_MACOS, 2, U"\U000000A9"},  /* KC_C */
+    {LANG_CAES, OS_LEGEND_LINUX, 3, U"\U000000F0"},  /* KC_D */
+    {LANG_CAES, OS_LEGEND_MACOS, 3, U"\U00002202"},  /* KC_D */
+    {LANG_CAES, OS_LEGEND_WINDOWS, 4, U"\U000020AC"},  /* KC_E */
+    {LANG_CAES, OS_LEGEND_LINUX, 5, U"\U00000111"},  /* KC_F */
+    {LANG_CAES, OS_LEGEND_MACOS, 5, U"\U00000192"},  /* KC_F */
+    {LANG_CAES, OS_LEGEND_LINUX, 6, U"\U0000014B"},  /* KC_G */
+    {LANG_CAES, OS_LEGEND_LINUX, 7, U"\U00000127"},  /* KC_H */
+    {LANG_CAES, OS_LEGEND_MACOS, 7, U"\U00002122"},  /* KC_H */
+    {LANG_CAES, OS_LEGEND_LINUX, 8, U"\U00002192"},  /* KC_I */
+    {LANG_CAES, OS_LEGEND_MACOS, 9, U"\U000000B6"},  /* KC_J */
+    {LANG_CAES, OS_LEGEND_MACOS, 10, U"\U000000A7"},  /* KC_K */
+    {LANG_CAES, OS_LEGEND_LINUX, 10, U"\U00000138"},  /* KC_K */
+    {LANG_CAES, OS_LEGEND_LINUX, 11, U"\U00000142"},  /* KC_L */
+    {LANG_CAES, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 12, U"\U000000B5"},  /* KC_M */
+    {LANG_CAES, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 14, U"\U000000F8"},  /* KC_O */
+    {LANG_CAES, OS_LEGEND_LINUX, 15, U"\U000000FE"},  /* KC_P */
+    {LANG_CAES, OS_LEGEND_MACOS, 15, U"\U000003C0"},  /* KC_P */
+    {LANG_CAES, OS_LEGEND_LINUX, 16, U"@"},  /* KC_Q */
+    {LANG_CAES, OS_LEGEND_MACOS, 16, U"\U00000153"},  /* KC_Q */
+    {LANG_CAES, OS_LEGEND_MACOS, 17, U"\U000000AE"},  /* KC_R */
+    {LANG_CAES, OS_LEGEND_LINUX, 17, U"\U000000B6"},  /* KC_R */
+    {LANG_CAES, OS_LEGEND_LINUX, 18, U"\U000000DF"},  /* KC_S */
+    {LANG_CAES, OS_LEGEND_MACOS, 18, U"\U0000222B"},  /* KC_S */
+    {LANG_CAES, OS_LEGEND_LINUX, 19, U"\U00000167"},  /* KC_T */
+    {LANG_CAES, OS_LEGEND_MACOS, 19, U"\U00002020"},  /* KC_T */
+    {LANG_CAES, OS_LEGEND_LINUX, 20, U"\U00002193"},  /* KC_U */
+    {LANG_CAES, OS_LEGEND_LINUX, 21, U"\U0000201E"},  /* KC_V */
+    {LANG_CAES, OS_LEGEND_MACOS, 21, U"\U0000221A"},  /* KC_V */
+    {LANG_CAES, OS_LEGEND_MACOS, 22, U"\U000000E6"},  /* KC_W */
+    {LANG_CAES, OS_LEGEND_MACOS, 23, U"\U00002211"},  /* KC_X */
+    {LANG_CAES, OS_LEGEND_MACOS, 24, U"\U000000A5"},  /* KC_Y */
+    {LANG_CAES, OS_LEGEND_LINUX, 24, U"\U00002190"},  /* KC_Y */
+    {LANG_CAES, OS_LEGEND_MACOS, 25, U"\U000003A9"},  /* KC_Z */
+    {LANG_CAES, OS_LEGEND_LINUX, 30, U"\U000000BD"},  /* KC_5 */
+    {LANG_CAES, OS_LEGEND_MACOS, 30, U"\U0000221E"},  /* KC_5 */
+    {LANG_CAES, OS_LEGEND_LINUX, 32, U"{"},  /* KC_7 */
+    {LANG_CAES, OS_LEGEND_LINUX, 33, U"["},  /* KC_8 */
+    {LANG_CAES, OS_LEGEND_LINUX, 34, U"]"},  /* KC_9 */
+    {LANG_CAES, OS_LEGEND_LINUX, 35, U"}"},  /* KC_0 */
+    {LANG_CAES, OS_LEGEND_MACOS, 35, U"\U00002260"},  /* KC_0 */
+    {LANG_CAES, OS_LEGEND_LINUX, 41, U"\\"},  /* KC_MINUS */
+    {LANG_CAES, OS_LEGEND_MACOS, 41, U"\U000000B4"},  /* KC_MINUS */
+    {LANG_CAES, OS_LEGEND_LINUX, 42, U"\U000000B8"},  /* KC_EQUAL */
+    {LANG_CAES, OS_LEGEND_MACOS, 42, U"\U0000201A"},  /* KC_EQUAL */
+    {LANG_CAES, OS_LEGEND_LINUX, 47, U"~"},  /* KC_SEMICOLON */
+    {LANG_CAES, OS_LEGEND_MACOS, 49, U"\U00002264"},  /* KC_GRAVE */
+    {LANG_CAES, OS_LEGEND_MACOS, 50, U"\U0000201E"},  /* KC_COMMA */
+    {LANG_CAES, OS_LEGEND_LINUX, 51, U"\U000000B7"},  /* KC_DOT */
+    {LANG_CAES, OS_LEGEND_LINUX, 53, U"|"},  /* KC_NONUS_BACKSLASH */
+    {LANG_ENIE, OS_LEGEND_LINUX, 1, U"\U000000A8"},  /* KC_B */
+    {LANG_ENIE, OS_LEGEND_MACOS, 1, U"\U000002D8"},  /* KC_B */
+    {LANG_ENIE, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 2, U"\U000000B8"},  /* KC_C */
+    {LANG_ENIE, OS_LEGEND_LINUX, 3, U"\U000000F0"},  /* KC_D */
+    {LANG_ENIE, OS_LEGEND_MACOS, 3, U"\U00002202"},  /* KC_D */
+    {LANG_ENIE, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 5, U"\U00000192"},  /* KC_F */
+    {LANG_ENIE, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 6, U"\U000000A9"},  /* KC_G */
+    {LANG_ENIE, OS_LEGEND_MACOS, 7, U"\U000000B5"},  /* KC_H */
+    {LANG_ENIE, OS_LEGEND_LINUX, 7, U"\U000002D9"},  /* KC_H */
+    {LANG_ENIE, OS_LEGEND_LINUX, 9, U"\U00000131"},  /* KC_J */
+    {LANG_ENIE, OS_LEGEND_MACOS, 9, U"\U000002DD"},  /* KC_J */
+    {LANG_ENIE, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 10, U"\U000002DA"},  /* KC_K */
+    {LANG_ENIE, OS_LEGEND_MACOS, 11, U"\U000003C0"},  /* KC_L */
+    {LANG_ENIE, OS_LEGEND_LINUX, 12, U"\U000000AF"},  /* KC_M */
+    {LANG_ENIE, OS_LEGEND_MACOS, 12, U"\U000002DB"},  /* KC_M */
+    {LANG_ENIE, OS_LEGEND_LINUX, 13, U"~"},  /* KC_N */
+    {LANG_ENIE, OS_LEGEND_MACOS, 13, U"\U000002DC"},  /* KC_N */
+    {LANG_ENIE, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 15, U"\U0000201A"},  /* KC_P */
+    {LANG_ENIE, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 16, U"\U00000153"},  /* KC_Q */
+    {LANG_ENIE, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 17, U"\U000000AE"},  /* KC_R */
+    {LANG_ENIE, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 18, U"\U000000DF"},  /* KC_S */
+    {LANG_ENIE, OS_LEGEND_LINUX, 19, U"\U000000FE"},  /* KC_T */
+    {LANG_ENIE, OS_LEGEND_MACOS, 19, U"\U0000221A"},  /* KC_T */
+    {LANG_ENIE, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 21, U"\U000002C7"},  /* KC_V */
+    {LANG_ENIE, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 22, U"\U000002D9"},  /* KC_W */
+    {LANG_ENIE, OS_LEGEND_LINUX, 23, U"\U000000D7"},  /* KC_X */
+    {LANG_ENIE, OS_LEGEND_MACOS, 23, U"\U00002248"},  /* KC_X */
+    {LANG_ENIE, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 24, U"\U000000A5"},  /* KC_Y */
+    {LANG_ENIE, OS_LEGEND_MACOS, 25, U"\U000000AF"},  /* KC_Z */
+    {LANG_ENIE, OS_LEGEND_LINUX, 25, U"\U000027E8"},  /* KC_Z */
+    {LANG_ENIE, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 26, U"\U000000A1"},  /* KC_1 */
+    {LANG_ENIE, OS_LEGEND_MACOS, 28, U"#"},  /* KC_3 */
+    {LANG_ENIE, OS_LEGEND_LINUX, 28, U"\U000000A9"},  /* KC_3 */
+    {LANG_ENIE, OS_LEGEND_LINUX, 31, U"^"},  /* KC_6 */
+    {LANG_ENIE, OS_LEGEND_MACOS, 31, U"\U000002C6"},  /* KC_6 */
+    {LANG_ENIE, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 32, U"\U000000B6"},  /* KC_7 */
+    {LANG_ENIE, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 33, U"\U000000A8"},  /* KC_8 */
+    {LANG_ENIE, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 34, U"\U000000AA"},  /* KC_9 */
+    {LANG_ENIE, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 35, U"\U000000BA"},  /* KC_0 */
+    {LANG_ENIE, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 42, U"\U00002260"},  /* KC_EQUAL */
+    {LANG_ENIE, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 45, U"\U000000AB"},  /* KC_BACKSLASH */
+    {LANG_ENIE, OS_LEGEND_MACOS, 46, U"\U000000AB"},  /* KC_NONUS_HASH */
+    {LANG_ENIE, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 48, U"\U000000E6"},  /* KC_QUOTE */
+    {LANG_ENIE, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 50, U"\U00002264"},  /* KC_COMMA */
+    {LANG_ENIE, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 51, U"\U00002265"},  /* KC_DOT */
+    {LANG_ENIE, OS_LEGEND_LINUX, 53, U"`"},  /* KC_NONUS_BACKSLASH */
+    {LANG_BSBA, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 0, U"\U000000E6"},  /* KC_A */
+    {LANG_BSBA, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 2, U"\U000000A2"},  /* KC_C */
+    {LANG_BSBA, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 3, U"\U0000201C"},  /* KC_D */
+    {LANG_BSBA, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 7, U"\U00000127"},  /* KC_H */
+    {LANG_BSBA, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 8, U"\U00002192"},  /* KC_I */
+    {LANG_BSBA, OS_LEGEND_MACOS, 9, U"\U0000014B"},  /* KC_J */
+    {LANG_BSBA, OS_LEGEND_LINUX, 10, U"\U00000142"},  /* KC_K */
+    {LANG_BSBA, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 11, U"\U00000142"},  /* KC_L */
+    {LANG_BSBA, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 12, U"\U000000A7"},  /* KC_M */
+    {LANG_BSBA, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 14, U"\U000000F8"},  /* KC_O */
+    {LANG_BSBA, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 15, U"\U000000FE"},  /* KC_P */
+    {LANG_BSBA, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 17, U"\U000000B6"},  /* KC_R */
+    {LANG_BSBA, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 19, U"\U00000167"},  /* KC_T */
+    {LANG_BSBA, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 20, U"\U00002193"},  /* KC_U */
+    {LANG_BSBA, OS_LEGEND_LINUX, 22, U"|"},  /* KC_W */
+    {LANG_BSBA, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 24, U"\U00002190"},  /* KC_Y */
+    {LANG_BSBA, OS_LEGEND_MACOS, 25, U"\U0000201A"},  /* KC_Z */
+    {LANG_BSBA, OS_LEGEND_LINUX, 26, U"~"},  /* KC_1 */
+    {LANG_BSBA, OS_LEGEND_LINUX, 27, U"\U000002C7"},  /* KC_2 */
+    {LANG_BSBA, OS_LEGEND_LINUX, 29, U"\U000002D8"},  /* KC_4 */
+    {LANG_BSBA, OS_LEGEND_LINUX, 30, U"\U000002DA"},  /* KC_5 */
+    {LANG_BSBA, OS_LEGEND_LINUX, 31, U"\U000002DB"},  /* KC_6 */
+    {LANG_BSBA, OS_LEGEND_LINUX, 32, U"`"},  /* KC_7 */
+    {LANG_BSBA, OS_LEGEND_LINUX, 33, U"\U000002D9"},  /* KC_8 */
+    {LANG_BSBA, OS_LEGEND_LINUX, 34, U"\U000000B4"},  /* KC_9 */
+    {LANG_BSBA, OS_LEGEND_LINUX, 35, U"\U000002DD"},  /* KC_0 */
+    {LANG_BSBA, OS_LEGEND_LINUX, 41, U"\U000000A8"},  /* KC_MINUS */
+    {LANG_BSBA, OS_LEGEND_LINUX, 42, U"\U000000B8"},  /* KC_EQUAL */
+    {LANG_BSBA, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 45, U"\U000000A4"},  /* KC_BACKSLASH */
+    {LANG_BSBA, OS_LEGEND_MACOS, 46, U"\U000000A4"},  /* KC_NONUS_HASH */
+    {LANG_BSBA, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 47, U"\U000000B4"},  /* KC_SEMICOLON */
+    {LANG_BSBA, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 48, U"\U000000DF"},  /* KC_QUOTE */
+    {LANG_BSBA, OS_LEGEND_LINUX, 49, U"\U000000AC"},  /* KC_GRAVE */
+    {LANG_BSBA, OS_LEGEND_MACOS, 49, U"\U00002039"},  /* KC_GRAVE */
+    {LANG_BSBA, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 50, U"<"},  /* KC_COMMA */
+    {LANG_BSBA, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 51, U">"},  /* KC_DOT */
+    {LANG_BSBA, OS_LEGEND_MACOS, 52, U"."},  /* KC_SLASH */
+    {LANG_BSBA, OS_LEGEND_MACOS, 53, U"\U000000AB"},  /* KC_NONUS_BACKSLASH */
+    {LANG_FRCH, OS_LEGEND_MACOS, 0, U"\U000000E5"},  /* KC_A */
+    {LANG_FRCH, OS_LEGEND_LINUX, 1, U"\U0000201C"},  /* KC_B */
+    {LANG_FRCH, OS_LEGEND_MACOS, 1, U"\U0000222B"},  /* KC_B */
+    {LANG_FRCH, OS_LEGEND_LINUX, 2, U"\U000000A2"},  /* KC_C */
+    {LANG_FRCH, OS_LEGEND_MACOS, 2, U"\U000000A9"},  /* KC_C */
+    {LANG_FRCH, OS_LEGEND_LINUX, 3, U"\U000000F0"},  /* KC_D */
+    {LANG_FRCH, OS_LEGEND_MACOS, 3, U"\U00002202"},  /* KC_D */
+    {LANG_FRCH, OS_LEGEND_LINUX, 5, U"\U00000111"},  /* KC_F */
+    {LANG_FRCH, OS_LEGEND_MACOS, 5, U"\U00000192"},  /* KC_F */
+    {LANG_FRCH, OS_LEGEND_LINUX, 6, U"\U0000014B"},  /* KC_G */
+    {LANG_FRCH, OS_LEGEND_MACOS, 7, U"\U000000AA"},  /* KC_H */
+    {LANG_FRCH, OS_LEGEND_LINUX, 7, U"\U00000127"},  /* KC_H */
+    {LANG_FRCH, OS_LEGEND_MACOS, 8, U"\U000000A1"},  /* KC_I */
+    {LANG_FRCH, OS_LEGEND_LINUX, 8, U"\U00002192"},  /* KC_I */
+    {LANG_FRCH, OS_LEGEND_MACOS, 9, U"\U000000BA"},  /* KC_J */
+    {LANG_FRCH, OS_LEGEND_LINUX, 10, U"\U00000138"},  /* KC_K */
+    {LANG_FRCH, OS_LEGEND_MACOS, 10, U"\U00002206"},  /* KC_K */
+    {LANG_FRCH, OS_LEGEND_LINUX, 11, U"\U00000142"},  /* KC_L */
+    {LANG_FRCH, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 12, U"\U000000B5"},  /* KC_M */
+    {LANG_FRCH, OS_LEGEND_LINUX, 13, U"\U0000201D"},  /* KC_N */
+    {LANG_FRCH, OS_LEGEND_MACOS, 14, U"\U000000F8"},  /* KC_O */
+    {LANG_FRCH, OS_LEGEND_LINUX, 15, U"\U000000FE"},  /* KC_P */
+    {LANG_FRCH, OS_LEGEND_MACOS, 15, U"\U000003C0"},  /* KC_P */
+    {LANG_FRCH, OS_LEGEND_LINUX, 16, U"@"},  /* KC_Q */
+    {LANG_FRCH, OS_LEGEND_MACOS, 17, U"\U000000AE"},  /* KC_R */
+    {LANG_FRCH, OS_LEGEND_LINUX, 17, U"\U000000B6"},  /* KC_R */
+    {LANG_FRCH, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 18, U"\U000000DF"},  /* KC_S */
+    {LANG_FRCH, OS_LEGEND_LINUX, 19, U"\U00000167"},  /* KC_T */
+    {LANG_FRCH, OS_LEGEND_MACOS, 19, U"\U00002020"},  /* KC_T */
+    {LANG_FRCH, OS_LEGEND_LINUX, 20, U"\U00002193"},  /* KC_U */
+    {LANG_FRCH, OS_LEGEND_LINUX, 21, U"\U0000201E"},  /* KC_V */
+    {LANG_FRCH, OS_LEGEND_MACOS, 21, U"\U0000221A"},  /* KC_V */
+    {LANG_FRCH, OS_LEGEND_MACOS, 22, U"\U00002211"},  /* KC_W */
+    {LANG_FRCH, OS_LEGEND_MACOS, 23, U"\U00002248"},  /* KC_X */
+    {LANG_FRCH, OS_LEGEND_MACOS, 24, U"\U000003A9"},  /* KC_Y */
+    {LANG_FRCH, OS_LEGEND_LINUX, 24, U"\U00002190"},  /* KC_Y */
+    {LANG_FRCH, OS_LEGEND_MACOS, 25, U"\U000000A5"},  /* KC_Z */
+    {LANG_FRCH, OS_LEGEND_LINUX, 26, U"|"},  /* KC_1 */
+    {LANG_FRCH, OS_LEGEND_MACOS, 27, U"\U0000201C"},  /* KC_2 */
+    {LANG_FRCH, OS_LEGEND_LINUX, 29, U"\U000000BC"},  /* KC_4 */
+    {LANG_FRCH, OS_LEGEND_MACOS, 29, U"\U000000C7"},  /* KC_4 */
+    {LANG_FRCH, OS_LEGEND_LINUX, 30, U"\U000000BD"},  /* KC_5 */
+    {LANG_FRCH, OS_LEGEND_LINUX, 34, U"]"},  /* KC_9 */
+    {LANG_FRCH, OS_LEGEND_LINUX, 35, U"}"},  /* KC_0 */
+    {LANG_FRCH, OS_LEGEND_MACOS, 35, U"\U00002260"},  /* KC_0 */
+    {LANG_FRCH, OS_LEGEND_MACOS, 41, U"\U000000BF"},  /* KC_MINUS */
+    {LANG_FRCH, OS_LEGEND_MACOS, 44, U"\U00002018"},  /* KC_RBRC */
+    {LANG_FRCH, OS_LEGEND_MACOS, 45, U"\U000000B6"},  /* KC_BACKSLASH */
+    {LANG_FRCH, OS_LEGEND_MACOS, 46, U"\U000000B6"},  /* KC_NONUS_HASH */
+    {LANG_FRCH, OS_LEGEND_LINUX, 47, U"\U000000B4"},  /* KC_SEMICOLON */
+    {LANG_FRCH, OS_LEGEND_LINUX, 49, U"\U000000AC"},  /* KC_GRAVE */
+    {LANG_FRCH, OS_LEGEND_MACOS, 49, U"\U00002264"},  /* KC_GRAVE */
+    {LANG_FRCH, OS_LEGEND_LINUX, 51, U"\U000000B7"},  /* KC_DOT */
+    {LANG_SLSI, OS_LEGEND_MACOS, 0, U"\U000000E5"},  /* KC_A */
+    {LANG_SLSI, OS_LEGEND_LINUX, 0, U"\U000000E6"},  /* KC_A */
+    {LANG_SLSI, OS_LEGEND_MACOS, 1, U"\U0000222B"},  /* KC_B */
+    {LANG_SLSI, OS_LEGEND_LINUX, 2, U"\U000000A2"},  /* KC_C */
+    {LANG_SLSI, OS_LEGEND_MACOS, 2, U"\U000000E7"},  /* KC_C */
+    {LANG_SLSI, OS_LEGEND_MACOS, 3, U"\U00002202"},  /* KC_D */
+    {LANG_SLSI, OS_LEGEND_MACOS, 5, U"\U00000192"},  /* KC_F */
+    {LANG_SLSI, OS_LEGEND_MACOS, 6, U"\U000000A9"},  /* KC_G */
+    {LANG_SLSI, OS_LEGEND_LINUX, 7, U"\U00000127"},  /* KC_H */
+    {LANG_SLSI, OS_LEGEND_MACOS, 8, U"^"},  /* KC_I */
+    {LANG_SLSI, OS_LEGEND_LINUX, 8, U"\U00002192"},  /* KC_I */
+    {LANG_SLSI, OS_LEGEND_MACOS, 9, U"\U00002206"},  /* KC_J */
+    {LANG_SLSI, OS_LEGEND_MACOS, 11, U"\U000000AC"},  /* KC_L */
+    {LANG_SLSI, OS_LEGEND_LINUX, 11, U"\U00000142"},  /* KC_L */
+    {LANG_SLSI, OS_LEGEND_MACOS, 12, U"\U000000B5"},  /* KC_M */
+    {LANG_SLSI, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 14, U"\U000000F8"},  /* KC_O */
+    {LANG_SLSI, OS_LEGEND_LINUX, 15, U"\U000000FE"},  /* KC_P */
+    {LANG_SLSI, OS_LEGEND_MACOS, 15, U"\U000003C0"},  /* KC_P */
+    {LANG_SLSI, OS_LEGEND_MACOS, 16, U"\U00000153"},  /* KC_Q */
+    {LANG_SLSI, OS_LEGEND_MACOS, 17, U"\U000000AE"},  /* KC_R */
+    {LANG_SLSI, OS_LEGEND_LINUX, 17, U"\U000000B6"},  /* KC_R */
+    {LANG_SLSI, OS_LEGEND_LINUX, 19, U"\U00000167"},  /* KC_T */
+    {LANG_SLSI, OS_LEGEND_MACOS, 19, U"\U00002020"},  /* KC_T */
+    {LANG_SLSI, OS_LEGEND_LINUX, 20, U"\U00002193"},  /* KC_U */
+    {LANG_SLSI, OS_LEGEND_MACOS, 21, U"\U0000221A"},  /* KC_V */
+    {LANG_SLSI, OS_LEGEND_MACOS, 22, U"\U00002211"},  /* KC_W */
+    {LANG_SLSI, OS_LEGEND_LINUX, 23, U"\U00002019"},  /* KC_X */
+    {LANG_SLSI, OS_LEGEND_MACOS, 23, U"\U00002248"},  /* KC_X */
+    {LANG_SLSI, OS_LEGEND_MACOS, 24, U"\U00002014"},  /* KC_Y */
+    {LANG_SLSI, OS_LEGEND_LINUX, 24, U"\U00002190"},  /* KC_Y */
+    {LANG_SLSI, OS_LEGEND_MACOS, 25, U"\U000003A9"},  /* KC_Z */
+    {LANG_SLSI, OS_LEGEND_MACOS, 26, U"\U000000A1"},  /* KC_1 */
+    {LANG_SLSI, OS_LEGEND_LINUX, 30, U"\U000002DA"},  /* KC_5 */
+    {LANG_SLSI, OS_LEGEND_MACOS, 30, U"\U0000221E"},  /* KC_5 */
+    {LANG_SLSI, OS_LEGEND_MACOS, 32, U"\U000000B6"},  /* KC_7 */
+    {LANG_SLSI, OS_LEGEND_MACOS, 34, U"\U000000AA"},  /* KC_9 */
+    {LANG_SLSI, OS_LEGEND_MACOS, 35, U"\U000000BA"},  /* KC_0 */
+    {LANG_SLSI, OS_LEGEND_MACOS, 41, U"-"},  /* KC_MINUS */
+    {LANG_SLSI, OS_LEGEND_MACOS, 42, U"\U00002260"},  /* KC_EQUAL */
+    {LANG_SLSI, OS_LEGEND_LINUX, 47, U"\U000000B4"},  /* KC_SEMICOLON */
+    {LANG_SLSI, OS_LEGEND_MACOS, 50, U"\U00002264"},  /* KC_COMMA */
+    {LANG_SLSI, OS_LEGEND_MACOS, 51, U"\U00002265"},  /* KC_DOT */
+    {LANG_SLSI, OS_LEGEND_LINUX, 53, U"|"},  /* KC_NONUS_BACKSLASH */
+    {LANG_SLSI, OS_LEGEND_MACOS, 53, U"\U00002039"},  /* KC_NONUS_BACKSLASH */
+    {LANG_FOFO, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 0, U"\U000000AA"},  /* KC_A */
+    {LANG_FOFO, OS_LEGEND_MACOS, 1, U"\U0000222B"},  /* KC_B */
+    {LANG_FOFO, OS_LEGEND_LINUX, 2, U"\U000000A9"},  /* KC_C */
+    {LANG_FOFO, OS_LEGEND_MACOS, 2, U"\U000000E7"},  /* KC_C */
+    {LANG_FOFO, OS_LEGEND_LINUX, 3, U"\U000000F0"},  /* KC_D */
+    {LANG_FOFO, OS_LEGEND_MACOS, 3, U"\U00002202"},  /* KC_D */
+    {LANG_FOFO, OS_LEGEND_MACOS, 4, U"\U000000E9"},  /* KC_E */
+    {LANG_FOFO, OS_LEGEND_WINDOWS, 4, U"\U000020AC"},  /* KC_E */
+    {LANG_FOFO, OS_LEGEND_LINUX, 5, U"\U00000111"},  /* KC_F */
+    {LANG_FOFO, OS_LEGEND_MACOS, 5, U"\U00000192"},  /* KC_F */
+    {LANG_FOFO, OS_LEGEND_MACOS, 6, U"\U000000A9"},  /* KC_G */
+    {LANG_FOFO, OS_LEGEND_LINUX, 6, U"\U0000014B"},  /* KC_G */
+    {LANG_FOFO, OS_LEGEND_MACOS, 7, U"\U000000AB"},  /* KC_H */
+    {LANG_FOFO, OS_LEGEND_LINUX, 7, U"\U00000127"},  /* KC_H */
+    {LANG_FOFO, OS_LEGEND_LINUX, 8, U"\U00002192"},  /* KC_I */
+    {LANG_FOFO, OS_LEGEND_MACOS, 9, U"<"},  /* KC_J */
+    {LANG_FOFO, OS_LEGEND_LINUX, 10, U"\U00000138"},  /* KC_K */
+    {LANG_FOFO, OS_LEGEND_MACOS, 10, U"\U00002206"},  /* KC_K */
+    {LANG_FOFO, OS_LEGEND_MACOS, 11, U"\U000000AC"},  /* KC_L */
+    {LANG_FOFO, OS_LEGEND_LINUX, 11, U"\U00000142"},  /* KC_L */
+    {LANG_FOFO, OS_LEGEND_MACOS, 13, U"\U000000F1"},  /* KC_N */
+    {LANG_FOFO, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 14, U"\U00000153"},  /* KC_O */
+    {LANG_FOFO, OS_LEGEND_LINUX, 15, U"\U000000FE"},  /* KC_P */
+    {LANG_FOFO, OS_LEGEND_MACOS, 15, U"\U000003C0"},  /* KC_P */
+    {LANG_FOFO, OS_LEGEND_LINUX, 16, U"@"},  /* KC_Q */
+    {LANG_FOFO, OS_LEGEND_MACOS, 16, U"\U000000B0"},  /* KC_Q */
+    {LANG_FOFO, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 17, U"\U000000AE"},  /* KC_R */
+    {LANG_FOFO, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 18, U"\U000000DF"},  /* KC_S */
+    {LANG_FOFO, OS_LEGEND_LINUX, 19, U"\U000000FE"},  /* KC_T */
+    {LANG_FOFO, OS_LEGEND_MACOS, 19, U"\U00002122"},  /* KC_T */
+    {LANG_FOFO, OS_LEGEND_MACOS, 20, U"\U000000FC"},  /* KC_U */
+    {LANG_FOFO, OS_LEGEND_LINUX, 20, U"\U00002193"},  /* KC_U */
+    {LANG_FOFO, OS_LEGEND_LINUX, 21, U"\U0000201E"},  /* KC_V */
+    {LANG_FOFO, OS_LEGEND_MACOS, 21, U"\U0000221A"},  /* KC_V */
+    {LANG_FOFO, OS_LEGEND_MACOS, 22, U"\U00002211"},  /* KC_W */
+    {LANG_FOFO, OS_LEGEND_LINUX, 23, U"\U000000BB"},  /* KC_X */
+    {LANG_FOFO, OS_LEGEND_MACOS, 23, U"\U00002026"},  /* KC_X */
+    {LANG_FOFO, OS_LEGEND_MACOS, 24, U"\U000000A5"},  /* KC_Y */
+    {LANG_FOFO, OS_LEGEND_LINUX, 24, U"\U00002190"},  /* KC_Y */
+    {LANG_FOFO, OS_LEGEND_LINUX, 25, U"\U000000AB"},  /* KC_Z */
+    {LANG_FOFO, OS_LEGEND_MACOS, 25, U"\U000003A9"},  /* KC_Z */
+    {LANG_FOFO, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 26, U"\U000000A1"},  /* KC_1 */
+    {LANG_FOFO, OS_LEGEND_LINUX, 30, U"\U000000BD"},  /* KC_5 */
+    {LANG_FOFO, OS_LEGEND_MACOS, 30, U"\U0000221E"},  /* KC_5 */
+    {LANG_FOFO, OS_LEGEND_MACOS, 31, U"\U000000FE"},  /* KC_6 */
+    {LANG_FOFO, OS_LEGEND_MACOS, 32, U"\U000000B6"},  /* KC_7 */
+    {LANG_FOFO, OS_LEGEND_MACOS, 35, U"\U00002260"},  /* KC_0 */
+    {LANG_FOFO, OS_LEGEND_MACOS, 42, U"'"},  /* KC_EQUAL */
+    {LANG_FOFO, OS_LEGEND_LINUX, 43, U"\U000000A8"},  /* KC_LBRC */
+    {LANG_FOFO, OS_LEGEND_LINUX, 45, U"\U000002DD"},  /* KC_BACKSLASH */
+    {LANG_FOFO, OS_LEGEND_LINUX, 47, U"\U000000B4"},  /* KC_SEMICOLON */
+    {LANG_FOFO, OS_LEGEND_MACOS, 47, U"\U000000E4"},  /* KC_SEMICOLON */
+    {LANG_FOFO, OS_LEGEND_MACOS, 48, U"\U000000A8"},  /* KC_QUOTE */
+    {LANG_FOFO, OS_LEGEND_LINUX, 49, U"\U000000BE"},  /* KC_GRAVE */
+    {LANG_FOFO, OS_LEGEND_MACOS, 49, U"\U00002264"},  /* KC_GRAVE */
+    {LANG_FOFO, OS_LEGEND_LINUX, 50, U"\U000000B8"},  /* KC_COMMA */
+    {LANG_FOFO, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 51, U"\U000000B7"},  /* KC_DOT */
+    {LANG_ARAE, OS_LEGEND_MACOS, 2, U"\U00000688"},  /* KC_C */
+    {LANG_ARAE, OS_LEGEND_MACOS, 3, U"\U000006CC"},  /* KC_D */
+    {LANG_ARAE, OS_LEGEND_MACOS, 6, U"\U00000653"},  /* KC_G */
+    {LANG_ARAE, OS_LEGEND_LINUX, 7, U"\U00000671"},  /* KC_H */
+    {LANG_ARAE, OS_LEGEND_MACOS, 9, U"\U00000679"},  /* KC_J */
+    {LANG_ARAE, OS_LEGEND_LINUX, 10, U"\U0000066B"},  /* KC_K */
+    {LANG_ARAE, OS_LEGEND_MACOS, 10, U"\U000006BA"},  /* KC_K */
+    {LANG_ARAE, OS_LEGEND_MACOS, 16, U"\U00002018"},  /* KC_Q */
+    {LANG_ARAE, OS_LEGEND_MACOS, 18, U"\U000006D2"},  /* KC_S */
+    {LANG_ARAE, OS_LEGEND_MACOS, 20, U"\U000006D5"},  /* KC_U */
+    {LANG_ARAE, OS_LEGEND_MACOS, 21, U"\U00000691"},  /* KC_V */
+    {LANG_ARAE, OS_LEGEND_MACOS, 22, U"\U00002019"},  /* KC_W */
+    {LANG_ARAE, OS_LEGEND_MACOS, 26, U"\U00000638"},  /* KC_1 */
+    {LANG_ARAE, OS_LEGEND_MACOS, 30, U"\U0000221E"},  /* KC_5 */
+    {LANG_ARAE, OS_LEGEND_MACOS, 31, U"\U00000671"},  /* KC_6 */
+    {LANG_ARAE, OS_LEGEND_MACOS, 41, U"_"},  /* KC_MINUS */
+    {LANG_ARAE, OS_LEGEND_LINUX, 45, U"\U000027E9"},  /* KC_BACKSLASH */
+    {LANG_ARAE, OS_LEGEND_LINUX, 48, U"\U000027E8"},  /* KC_QUOTE */
+    {LANG_ARAE, OS_LEGEND_MACOS, 50, U","},  /* KC_COMMA */
+    {LANG_ARAE, OS_LEGEND_LINUX, 50, U"\U0000066C"},  /* KC_COMMA */
+    {LANG_ARAE, OS_LEGEND_LINUX, 52, U"\U0000066D"},  /* KC_SLASH */
+    {LANG_ARAE, OS_LEGEND_LINUX, 53, U"\U000000A6"},  /* KC_NONUS_BACKSLASH */
+    {LANG_ARSY, OS_LEGEND_MACOS, 2, U"\U00000688"},  /* KC_C */
+    {LANG_ARSY, OS_LEGEND_MACOS, 3, U"\U000006CC"},  /* KC_D */
+    {LANG_ARSY, OS_LEGEND_MACOS, 6, U"\U00000653"},  /* KC_G */
+    {LANG_ARSY, OS_LEGEND_LINUX, 7, U"\U00000671"},  /* KC_H */
+    {LANG_ARSY, OS_LEGEND_MACOS, 9, U"\U00000679"},  /* KC_J */
+    {LANG_ARSY, OS_LEGEND_LINUX, 10, U"\U0000066B"},  /* KC_K */
+    {LANG_ARSY, OS_LEGEND_MACOS, 10, U"\U000006BA"},  /* KC_K */
+    {LANG_ARSY, OS_LEGEND_MACOS, 16, U"\U00002018"},  /* KC_Q */
+    {LANG_ARSY, OS_LEGEND_MACOS, 18, U"\U000006D2"},  /* KC_S */
+    {LANG_ARSY, OS_LEGEND_MACOS, 20, U"\U000006D5"},  /* KC_U */
+    {LANG_ARSY, OS_LEGEND_MACOS, 21, U"\U00000691"},  /* KC_V */
+    {LANG_ARSY, OS_LEGEND_MACOS, 22, U"\U00002019"},  /* KC_W */
+    {LANG_ARSY, OS_LEGEND_MACOS, 26, U"\U00000638"},  /* KC_1 */
+    {LANG_ARSY, OS_LEGEND_MACOS, 30, U"\U0000221E"},  /* KC_5 */
+    {LANG_ARSY, OS_LEGEND_MACOS, 31, U"\U00000671"},  /* KC_6 */
+    {LANG_ARSY, OS_LEGEND_MACOS, 41, U"_"},  /* KC_MINUS */
+    {LANG_ARSY, OS_LEGEND_LINUX, 45, U"\U000027E9"},  /* KC_BACKSLASH */
+    {LANG_ARSY, OS_LEGEND_LINUX, 48, U"\U000027E8"},  /* KC_QUOTE */
+    {LANG_ARSY, OS_LEGEND_MACOS, 50, U","},  /* KC_COMMA */
+    {LANG_ARSY, OS_LEGEND_LINUX, 50, U"\U0000066C"},  /* KC_COMMA */
+    {LANG_ARSY, OS_LEGEND_LINUX, 52, U"\U0000066D"},  /* KC_SLASH */
+    {LANG_ARSY, OS_LEGEND_LINUX, 53, U"\U000000A6"},  /* KC_NONUS_BACKSLASH */
+    {LANG_ARJO, OS_LEGEND_MACOS, 2, U"\U00000688"},  /* KC_C */
+    {LANG_ARJO, OS_LEGEND_MACOS, 3, U"\U000006CC"},  /* KC_D */
+    {LANG_ARJO, OS_LEGEND_MACOS, 6, U"\U00000653"},  /* KC_G */
+    {LANG_ARJO, OS_LEGEND_LINUX, 7, U"\U00000671"},  /* KC_H */
+    {LANG_ARJO, OS_LEGEND_MACOS, 9, U"\U00000679"},  /* KC_J */
+    {LANG_ARJO, OS_LEGEND_LINUX, 10, U"\U0000066B"},  /* KC_K */
+    {LANG_ARJO, OS_LEGEND_MACOS, 10, U"\U000006BA"},  /* KC_K */
+    {LANG_ARJO, OS_LEGEND_MACOS, 16, U"\U00002018"},  /* KC_Q */
+    {LANG_ARJO, OS_LEGEND_MACOS, 18, U"\U000006D2"},  /* KC_S */
+    {LANG_ARJO, OS_LEGEND_MACOS, 20, U"\U000006D5"},  /* KC_U */
+    {LANG_ARJO, OS_LEGEND_MACOS, 21, U"\U00000691"},  /* KC_V */
+    {LANG_ARJO, OS_LEGEND_MACOS, 22, U"\U00002019"},  /* KC_W */
+    {LANG_ARJO, OS_LEGEND_MACOS, 26, U"\U00000638"},  /* KC_1 */
+    {LANG_ARJO, OS_LEGEND_MACOS, 30, U"\U0000221E"},  /* KC_5 */
+    {LANG_ARJO, OS_LEGEND_MACOS, 31, U"\U00000671"},  /* KC_6 */
+    {LANG_ARJO, OS_LEGEND_MACOS, 41, U"_"},  /* KC_MINUS */
+    {LANG_ARJO, OS_LEGEND_LINUX, 45, U"\U000027E9"},  /* KC_BACKSLASH */
+    {LANG_ARJO, OS_LEGEND_LINUX, 48, U"\U000027E8"},  /* KC_QUOTE */
+    {LANG_ARJO, OS_LEGEND_MACOS, 50, U","},  /* KC_COMMA */
+    {LANG_ARJO, OS_LEGEND_LINUX, 50, U"\U0000066C"},  /* KC_COMMA */
+    {LANG_ARJO, OS_LEGEND_LINUX, 52, U"\U0000066D"},  /* KC_SLASH */
+    {LANG_ARJO, OS_LEGEND_LINUX, 53, U"\U000000A6"},  /* KC_NONUS_BACKSLASH */
+    {LANG_ARLB, OS_LEGEND_MACOS, 2, U"\U00000688"},  /* KC_C */
+    {LANG_ARLB, OS_LEGEND_MACOS, 3, U"\U000006CC"},  /* KC_D */
+    {LANG_ARLB, OS_LEGEND_MACOS, 6, U"\U00000653"},  /* KC_G */
+    {LANG_ARLB, OS_LEGEND_LINUX, 7, U"\U00000671"},  /* KC_H */
+    {LANG_ARLB, OS_LEGEND_MACOS, 9, U"\U00000679"},  /* KC_J */
+    {LANG_ARLB, OS_LEGEND_LINUX, 10, U"\U0000066B"},  /* KC_K */
+    {LANG_ARLB, OS_LEGEND_MACOS, 10, U"\U000006BA"},  /* KC_K */
+    {LANG_ARLB, OS_LEGEND_MACOS, 16, U"\U00002018"},  /* KC_Q */
+    {LANG_ARLB, OS_LEGEND_MACOS, 18, U"\U000006D2"},  /* KC_S */
+    {LANG_ARLB, OS_LEGEND_MACOS, 20, U"\U000006D5"},  /* KC_U */
+    {LANG_ARLB, OS_LEGEND_MACOS, 21, U"\U00000691"},  /* KC_V */
+    {LANG_ARLB, OS_LEGEND_MACOS, 22, U"\U00002019"},  /* KC_W */
+    {LANG_ARLB, OS_LEGEND_MACOS, 26, U"\U00000638"},  /* KC_1 */
+    {LANG_ARLB, OS_LEGEND_MACOS, 30, U"\U0000221E"},  /* KC_5 */
+    {LANG_ARLB, OS_LEGEND_MACOS, 31, U"\U00000671"},  /* KC_6 */
+    {LANG_ARLB, OS_LEGEND_MACOS, 41, U"_"},  /* KC_MINUS */
+    {LANG_ARLB, OS_LEGEND_LINUX, 45, U"\U000027E9"},  /* KC_BACKSLASH */
+    {LANG_ARLB, OS_LEGEND_LINUX, 48, U"\U000027E8"},  /* KC_QUOTE */
+    {LANG_ARLB, OS_LEGEND_MACOS, 50, U","},  /* KC_COMMA */
+    {LANG_ARLB, OS_LEGEND_LINUX, 50, U"\U0000066C"},  /* KC_COMMA */
+    {LANG_ARLB, OS_LEGEND_LINUX, 52, U"\U0000066D"},  /* KC_SLASH */
+    {LANG_ARLB, OS_LEGEND_LINUX, 53, U"\U000000A6"},  /* KC_NONUS_BACKSLASH */
+    {LANG_ARYE, OS_LEGEND_MACOS, 2, U"\U00000688"},  /* KC_C */
+    {LANG_ARYE, OS_LEGEND_MACOS, 3, U"\U000006CC"},  /* KC_D */
+    {LANG_ARYE, OS_LEGEND_MACOS, 6, U"\U00000653"},  /* KC_G */
+    {LANG_ARYE, OS_LEGEND_LINUX, 7, U"\U00000671"},  /* KC_H */
+    {LANG_ARYE, OS_LEGEND_MACOS, 9, U"\U00000679"},  /* KC_J */
+    {LANG_ARYE, OS_LEGEND_LINUX, 10, U"\U0000066B"},  /* KC_K */
+    {LANG_ARYE, OS_LEGEND_MACOS, 10, U"\U000006BA"},  /* KC_K */
+    {LANG_ARYE, OS_LEGEND_MACOS, 16, U"\U00002018"},  /* KC_Q */
+    {LANG_ARYE, OS_LEGEND_MACOS, 18, U"\U000006D2"},  /* KC_S */
+    {LANG_ARYE, OS_LEGEND_MACOS, 20, U"\U000006D5"},  /* KC_U */
+    {LANG_ARYE, OS_LEGEND_MACOS, 21, U"\U00000691"},  /* KC_V */
+    {LANG_ARYE, OS_LEGEND_MACOS, 22, U"\U00002019"},  /* KC_W */
+    {LANG_ARYE, OS_LEGEND_MACOS, 26, U"\U00000638"},  /* KC_1 */
+    {LANG_ARYE, OS_LEGEND_MACOS, 30, U"\U0000221E"},  /* KC_5 */
+    {LANG_ARYE, OS_LEGEND_MACOS, 31, U"\U00000671"},  /* KC_6 */
+    {LANG_ARYE, OS_LEGEND_MACOS, 41, U"_"},  /* KC_MINUS */
+    {LANG_ARYE, OS_LEGEND_LINUX, 45, U"\U000027E9"},  /* KC_BACKSLASH */
+    {LANG_ARYE, OS_LEGEND_LINUX, 48, U"\U000027E8"},  /* KC_QUOTE */
+    {LANG_ARYE, OS_LEGEND_MACOS, 50, U","},  /* KC_COMMA */
+    {LANG_ARYE, OS_LEGEND_LINUX, 50, U"\U0000066C"},  /* KC_COMMA */
+    {LANG_ARYE, OS_LEGEND_LINUX, 52, U"\U0000066D"},  /* KC_SLASH */
+    {LANG_ARYE, OS_LEGEND_LINUX, 53, U"\U000000A6"},  /* KC_NONUS_BACKSLASH */
+    {LANG_ARKW, OS_LEGEND_MACOS, 2, U"\U00000688"},  /* KC_C */
+    {LANG_ARKW, OS_LEGEND_MACOS, 3, U"\U000006CC"},  /* KC_D */
+    {LANG_ARKW, OS_LEGEND_MACOS, 6, U"\U00000653"},  /* KC_G */
+    {LANG_ARKW, OS_LEGEND_LINUX, 7, U"\U00000671"},  /* KC_H */
+    {LANG_ARKW, OS_LEGEND_MACOS, 9, U"\U00000679"},  /* KC_J */
+    {LANG_ARKW, OS_LEGEND_LINUX, 10, U"\U0000066B"},  /* KC_K */
+    {LANG_ARKW, OS_LEGEND_MACOS, 10, U"\U000006BA"},  /* KC_K */
+    {LANG_ARKW, OS_LEGEND_MACOS, 16, U"\U00002018"},  /* KC_Q */
+    {LANG_ARKW, OS_LEGEND_MACOS, 18, U"\U000006D2"},  /* KC_S */
+    {LANG_ARKW, OS_LEGEND_MACOS, 20, U"\U000006D5"},  /* KC_U */
+    {LANG_ARKW, OS_LEGEND_MACOS, 21, U"\U00000691"},  /* KC_V */
+    {LANG_ARKW, OS_LEGEND_MACOS, 22, U"\U00002019"},  /* KC_W */
+    {LANG_ARKW, OS_LEGEND_MACOS, 26, U"\U00000638"},  /* KC_1 */
+    {LANG_ARKW, OS_LEGEND_MACOS, 30, U"\U0000221E"},  /* KC_5 */
+    {LANG_ARKW, OS_LEGEND_MACOS, 31, U"\U00000671"},  /* KC_6 */
+    {LANG_ARKW, OS_LEGEND_MACOS, 41, U"_"},  /* KC_MINUS */
+    {LANG_ARKW, OS_LEGEND_LINUX, 45, U"\U000027E9"},  /* KC_BACKSLASH */
+    {LANG_ARKW, OS_LEGEND_LINUX, 48, U"\U000027E8"},  /* KC_QUOTE */
+    {LANG_ARKW, OS_LEGEND_MACOS, 50, U","},  /* KC_COMMA */
+    {LANG_ARKW, OS_LEGEND_LINUX, 50, U"\U0000066C"},  /* KC_COMMA */
+    {LANG_ARKW, OS_LEGEND_LINUX, 52, U"\U0000066D"},  /* KC_SLASH */
+    {LANG_ARKW, OS_LEGEND_LINUX, 53, U"\U000000A6"},  /* KC_NONUS_BACKSLASH */
+    {LANG_AROM, OS_LEGEND_MACOS, 2, U"\U00000688"},  /* KC_C */
+    {LANG_AROM, OS_LEGEND_MACOS, 3, U"\U000006CC"},  /* KC_D */
+    {LANG_AROM, OS_LEGEND_MACOS, 6, U"\U00000653"},  /* KC_G */
+    {LANG_AROM, OS_LEGEND_LINUX, 7, U"\U00000671"},  /* KC_H */
+    {LANG_AROM, OS_LEGEND_MACOS, 9, U"\U00000679"},  /* KC_J */
+    {LANG_AROM, OS_LEGEND_LINUX, 10, U"\U0000066B"},  /* KC_K */
+    {LANG_AROM, OS_LEGEND_MACOS, 10, U"\U000006BA"},  /* KC_K */
+    {LANG_AROM, OS_LEGEND_MACOS, 16, U"\U00002018"},  /* KC_Q */
+    {LANG_AROM, OS_LEGEND_MACOS, 18, U"\U000006D2"},  /* KC_S */
+    {LANG_AROM, OS_LEGEND_MACOS, 20, U"\U000006D5"},  /* KC_U */
+    {LANG_AROM, OS_LEGEND_MACOS, 21, U"\U00000691"},  /* KC_V */
+    {LANG_AROM, OS_LEGEND_MACOS, 22, U"\U00002019"},  /* KC_W */
+    {LANG_AROM, OS_LEGEND_MACOS, 26, U"\U00000638"},  /* KC_1 */
+    {LANG_AROM, OS_LEGEND_MACOS, 30, U"\U0000221E"},  /* KC_5 */
+    {LANG_AROM, OS_LEGEND_MACOS, 31, U"\U00000671"},  /* KC_6 */
+    {LANG_AROM, OS_LEGEND_MACOS, 41, U"_"},  /* KC_MINUS */
+    {LANG_AROM, OS_LEGEND_LINUX, 45, U"\U000027E9"},  /* KC_BACKSLASH */
+    {LANG_AROM, OS_LEGEND_LINUX, 48, U"\U000027E8"},  /* KC_QUOTE */
+    {LANG_AROM, OS_LEGEND_MACOS, 50, U","},  /* KC_COMMA */
+    {LANG_AROM, OS_LEGEND_LINUX, 50, U"\U0000066C"},  /* KC_COMMA */
+    {LANG_AROM, OS_LEGEND_LINUX, 52, U"\U0000066D"},  /* KC_SLASH */
+    {LANG_AROM, OS_LEGEND_LINUX, 53, U"\U000000A6"},  /* KC_NONUS_BACKSLASH */
+    {LANG_ARPS, OS_LEGEND_MACOS, 2, U"\U00000688"},  /* KC_C */
+    {LANG_ARPS, OS_LEGEND_MACOS, 3, U"\U000006CC"},  /* KC_D */
+    {LANG_ARPS, OS_LEGEND_MACOS, 6, U"\U00000653"},  /* KC_G */
+    {LANG_ARPS, OS_LEGEND_LINUX, 7, U"\U00000671"},  /* KC_H */
+    {LANG_ARPS, OS_LEGEND_MACOS, 9, U"\U00000679"},  /* KC_J */
+    {LANG_ARPS, OS_LEGEND_LINUX, 10, U"\U0000066B"},  /* KC_K */
+    {LANG_ARPS, OS_LEGEND_MACOS, 10, U"\U000006BA"},  /* KC_K */
+    {LANG_ARPS, OS_LEGEND_MACOS, 16, U"\U00002018"},  /* KC_Q */
+    {LANG_ARPS, OS_LEGEND_MACOS, 18, U"\U000006D2"},  /* KC_S */
+    {LANG_ARPS, OS_LEGEND_MACOS, 20, U"\U000006D5"},  /* KC_U */
+    {LANG_ARPS, OS_LEGEND_MACOS, 21, U"\U00000691"},  /* KC_V */
+    {LANG_ARPS, OS_LEGEND_MACOS, 22, U"\U00002019"},  /* KC_W */
+    {LANG_ARPS, OS_LEGEND_MACOS, 26, U"\U00000638"},  /* KC_1 */
+    {LANG_ARPS, OS_LEGEND_MACOS, 30, U"\U0000221E"},  /* KC_5 */
+    {LANG_ARPS, OS_LEGEND_MACOS, 31, U"\U00000671"},  /* KC_6 */
+    {LANG_ARPS, OS_LEGEND_MACOS, 41, U"_"},  /* KC_MINUS */
+    {LANG_ARPS, OS_LEGEND_LINUX, 45, U"\U000027E9"},  /* KC_BACKSLASH */
+    {LANG_ARPS, OS_LEGEND_LINUX, 48, U"\U000027E8"},  /* KC_QUOTE */
+    {LANG_ARPS, OS_LEGEND_MACOS, 50, U","},  /* KC_COMMA */
+    {LANG_ARPS, OS_LEGEND_LINUX, 50, U"\U0000066C"},  /* KC_COMMA */
+    {LANG_ARPS, OS_LEGEND_LINUX, 52, U"\U0000066D"},  /* KC_SLASH */
+    {LANG_ARPS, OS_LEGEND_LINUX, 53, U"\U000000A6"},  /* KC_NONUS_BACKSLASH */
+    {LANG_ARQA, OS_LEGEND_MACOS, 2, U"\U00000688"},  /* KC_C */
+    {LANG_ARQA, OS_LEGEND_MACOS, 3, U"\U000006CC"},  /* KC_D */
+    {LANG_ARQA, OS_LEGEND_MACOS, 6, U"\U00000653"},  /* KC_G */
+    {LANG_ARQA, OS_LEGEND_LINUX, 7, U"\U00000671"},  /* KC_H */
+    {LANG_ARQA, OS_LEGEND_MACOS, 9, U"\U00000679"},  /* KC_J */
+    {LANG_ARQA, OS_LEGEND_LINUX, 10, U"\U0000066B"},  /* KC_K */
+    {LANG_ARQA, OS_LEGEND_MACOS, 10, U"\U000006BA"},  /* KC_K */
+    {LANG_ARQA, OS_LEGEND_MACOS, 16, U"\U00002018"},  /* KC_Q */
+    {LANG_ARQA, OS_LEGEND_MACOS, 18, U"\U000006D2"},  /* KC_S */
+    {LANG_ARQA, OS_LEGEND_MACOS, 20, U"\U000006D5"},  /* KC_U */
+    {LANG_ARQA, OS_LEGEND_MACOS, 21, U"\U00000691"},  /* KC_V */
+    {LANG_ARQA, OS_LEGEND_MACOS, 22, U"\U00002019"},  /* KC_W */
+    {LANG_ARQA, OS_LEGEND_MACOS, 26, U"\U00000638"},  /* KC_1 */
+    {LANG_ARQA, OS_LEGEND_MACOS, 30, U"\U0000221E"},  /* KC_5 */
+    {LANG_ARQA, OS_LEGEND_MACOS, 31, U"\U00000671"},  /* KC_6 */
+    {LANG_ARQA, OS_LEGEND_MACOS, 41, U"_"},  /* KC_MINUS */
+    {LANG_ARQA, OS_LEGEND_LINUX, 45, U"\U000027E9"},  /* KC_BACKSLASH */
+    {LANG_ARQA, OS_LEGEND_LINUX, 48, U"\U000027E8"},  /* KC_QUOTE */
+    {LANG_ARQA, OS_LEGEND_MACOS, 50, U","},  /* KC_COMMA */
+    {LANG_ARQA, OS_LEGEND_LINUX, 50, U"\U0000066C"},  /* KC_COMMA */
+    {LANG_ARQA, OS_LEGEND_LINUX, 52, U"\U0000066D"},  /* KC_SLASH */
+    {LANG_ARQA, OS_LEGEND_LINUX, 53, U"\U000000A6"},  /* KC_NONUS_BACKSLASH */
+    {LANG_ARBH, OS_LEGEND_MACOS, 2, U"\U00000688"},  /* KC_C */
+    {LANG_ARBH, OS_LEGEND_MACOS, 3, U"\U000006CC"},  /* KC_D */
+    {LANG_ARBH, OS_LEGEND_MACOS, 6, U"\U00000653"},  /* KC_G */
+    {LANG_ARBH, OS_LEGEND_LINUX, 7, U"\U00000671"},  /* KC_H */
+    {LANG_ARBH, OS_LEGEND_MACOS, 9, U"\U00000679"},  /* KC_J */
+    {LANG_ARBH, OS_LEGEND_LINUX, 10, U"\U0000066B"},  /* KC_K */
+    {LANG_ARBH, OS_LEGEND_MACOS, 10, U"\U000006BA"},  /* KC_K */
+    {LANG_ARBH, OS_LEGEND_MACOS, 16, U"\U00002018"},  /* KC_Q */
+    {LANG_ARBH, OS_LEGEND_MACOS, 18, U"\U000006D2"},  /* KC_S */
+    {LANG_ARBH, OS_LEGEND_MACOS, 20, U"\U000006D5"},  /* KC_U */
+    {LANG_ARBH, OS_LEGEND_MACOS, 21, U"\U00000691"},  /* KC_V */
+    {LANG_ARBH, OS_LEGEND_MACOS, 22, U"\U00002019"},  /* KC_W */
+    {LANG_ARBH, OS_LEGEND_MACOS, 26, U"\U00000638"},  /* KC_1 */
+    {LANG_ARBH, OS_LEGEND_MACOS, 30, U"\U0000221E"},  /* KC_5 */
+    {LANG_ARBH, OS_LEGEND_MACOS, 31, U"\U00000671"},  /* KC_6 */
+    {LANG_ARBH, OS_LEGEND_MACOS, 41, U"_"},  /* KC_MINUS */
+    {LANG_ARBH, OS_LEGEND_LINUX, 45, U"\U000027E9"},  /* KC_BACKSLASH */
+    {LANG_ARBH, OS_LEGEND_LINUX, 48, U"\U000027E8"},  /* KC_QUOTE */
+    {LANG_ARBH, OS_LEGEND_MACOS, 50, U","},  /* KC_COMMA */
+    {LANG_ARBH, OS_LEGEND_LINUX, 50, U"\U0000066C"},  /* KC_COMMA */
+    {LANG_ARBH, OS_LEGEND_LINUX, 52, U"\U0000066D"},  /* KC_SLASH */
+    {LANG_ARBH, OS_LEGEND_LINUX, 53, U"\U000000A6"},  /* KC_NONUS_BACKSLASH */
+    {LANG_ARDZ, OS_LEGEND_WINDOWS, 2, U"\U00000650\U00000651"},  /* KC_C */
+    {LANG_ARDZ, OS_LEGEND_WINDOWS, 4, U"\U0000064F\U00000651"},  /* KC_E */
+    {LANG_ARDZ, OS_LEGEND_LINUX, 7, U"\U00000671"},  /* KC_H */
+    {LANG_ARDZ, OS_LEGEND_LINUX, 10, U"\U0000066B"},  /* KC_K */
+    {LANG_ARDZ, OS_LEGEND_WINDOWS, 16, U"\U0000064E\U00000651"},  /* KC_Q */
+    {LANG_ARDZ, OS_LEGEND_WINDOWS, 17, U"\U0000064C\U00000651"},  /* KC_R */
+    {LANG_ARDZ, OS_LEGEND_WINDOWS, 21, U"\U0000064D\U00000651"},  /* KC_V */
+    {LANG_ARDZ, OS_LEGEND_WINDOWS, 22, U"\U0000064B\U00000651"},  /* KC_W */
+    {LANG_ARDZ, OS_LEGEND_LINUX, 23, U"\U000000BB"},  /* KC_X */
+    {LANG_ARDZ, OS_LEGEND_LINUX, 25, U"\U000000AB"},  /* KC_Z */
+    {LANG_ARDZ, OS_LEGEND_LINUX, 45, U"\U000027E9"},  /* KC_BACKSLASH */
+    {LANG_ARDZ, OS_LEGEND_LINUX, 48, U"\U000027E8"},  /* KC_QUOTE */
+    {LANG_ARDZ, OS_LEGEND_MACOS, 50, U","},  /* KC_COMMA */
+    {LANG_ARDZ, OS_LEGEND_LINUX, 50, U"\U0000066C"},  /* KC_COMMA */
+    {LANG_ARDZ, OS_LEGEND_LINUX, 52, U"\U0000066D"},  /* KC_SLASH */
+    {LANG_ARDZ, OS_LEGEND_LINUX, 53, U"\U000000A6"},  /* KC_NONUS_BACKSLASH */
+    {LANG_ARSD, OS_LEGEND_MACOS, 2, U"\U00000688"},  /* KC_C */
+    {LANG_ARSD, OS_LEGEND_MACOS, 3, U"\U000006CC"},  /* KC_D */
+    {LANG_ARSD, OS_LEGEND_MACOS, 6, U"\U00000653"},  /* KC_G */
+    {LANG_ARSD, OS_LEGEND_LINUX, 7, U"\U00000671"},  /* KC_H */
+    {LANG_ARSD, OS_LEGEND_MACOS, 9, U"\U00000679"},  /* KC_J */
+    {LANG_ARSD, OS_LEGEND_LINUX, 10, U"\U0000066B"},  /* KC_K */
+    {LANG_ARSD, OS_LEGEND_MACOS, 10, U"\U000006BA"},  /* KC_K */
+    {LANG_ARSD, OS_LEGEND_MACOS, 16, U"\U00002018"},  /* KC_Q */
+    {LANG_ARSD, OS_LEGEND_MACOS, 18, U"\U000006D2"},  /* KC_S */
+    {LANG_ARSD, OS_LEGEND_MACOS, 20, U"\U000006D5"},  /* KC_U */
+    {LANG_ARSD, OS_LEGEND_MACOS, 21, U"\U00000691"},  /* KC_V */
+    {LANG_ARSD, OS_LEGEND_MACOS, 22, U"\U00002019"},  /* KC_W */
+    {LANG_ARSD, OS_LEGEND_MACOS, 26, U"\U00000638"},  /* KC_1 */
+    {LANG_ARSD, OS_LEGEND_MACOS, 30, U"\U0000221E"},  /* KC_5 */
+    {LANG_ARSD, OS_LEGEND_MACOS, 31, U"\U00000671"},  /* KC_6 */
+    {LANG_ARSD, OS_LEGEND_MACOS, 41, U"_"},  /* KC_MINUS */
+    {LANG_ARSD, OS_LEGEND_LINUX, 45, U"\U000027E9"},  /* KC_BACKSLASH */
+    {LANG_ARSD, OS_LEGEND_LINUX, 48, U"\U000027E8"},  /* KC_QUOTE */
+    {LANG_ARSD, OS_LEGEND_MACOS, 50, U","},  /* KC_COMMA */
+    {LANG_ARSD, OS_LEGEND_LINUX, 50, U"\U0000066C"},  /* KC_COMMA */
+    {LANG_ARSD, OS_LEGEND_LINUX, 52, U"\U0000066D"},  /* KC_SLASH */
+    {LANG_ARSD, OS_LEGEND_LINUX, 53, U"\U000000A6"},  /* KC_NONUS_BACKSLASH */
+    {LANG_ARTN, OS_LEGEND_WINDOWS, 2, U"\U00000650\U00000651"},  /* KC_C */
+    {LANG_ARTN, OS_LEGEND_WINDOWS, 4, U"\U0000064F\U00000651"},  /* KC_E */
+    {LANG_ARTN, OS_LEGEND_LINUX, 7, U"\U00000671"},  /* KC_H */
+    {LANG_ARTN, OS_LEGEND_LINUX, 10, U"\U0000066B"},  /* KC_K */
+    {LANG_ARTN, OS_LEGEND_WINDOWS, 16, U"\U0000064E\U00000651"},  /* KC_Q */
+    {LANG_ARTN, OS_LEGEND_WINDOWS, 17, U"\U0000064C\U00000651"},  /* KC_R */
+    {LANG_ARTN, OS_LEGEND_WINDOWS, 21, U"\U0000064D\U00000651"},  /* KC_V */
+    {LANG_ARTN, OS_LEGEND_WINDOWS, 22, U"\U0000064B\U00000651"},  /* KC_W */
+    {LANG_ARTN, OS_LEGEND_LINUX, 23, U"\U000000BB"},  /* KC_X */
+    {LANG_ARTN, OS_LEGEND_LINUX, 25, U"\U000000AB"},  /* KC_Z */
+    {LANG_ARTN, OS_LEGEND_LINUX, 45, U"\U000027E9"},  /* KC_BACKSLASH */
+    {LANG_ARTN, OS_LEGEND_LINUX, 48, U"\U000027E8"},  /* KC_QUOTE */
+    {LANG_ARTN, OS_LEGEND_MACOS, 50, U","},  /* KC_COMMA */
+    {LANG_ARTN, OS_LEGEND_LINUX, 50, U"\U0000066C"},  /* KC_COMMA */
+    {LANG_ARTN, OS_LEGEND_LINUX, 52, U"\U0000066D"},  /* KC_SLASH */
+    {LANG_ARTN, OS_LEGEND_LINUX, 53, U"\U000000A6"},  /* KC_NONUS_BACKSLASH */
+    {LANG_ARLY, OS_LEGEND_MACOS, 2, U"\U00000688"},  /* KC_C */
+    {LANG_ARLY, OS_LEGEND_MACOS, 3, U"\U000006CC"},  /* KC_D */
+    {LANG_ARLY, OS_LEGEND_MACOS, 6, U"\U00000653"},  /* KC_G */
+    {LANG_ARLY, OS_LEGEND_LINUX, 7, U"\U00000671"},  /* KC_H */
+    {LANG_ARLY, OS_LEGEND_MACOS, 9, U"\U00000679"},  /* KC_J */
+    {LANG_ARLY, OS_LEGEND_LINUX, 10, U"\U0000066B"},  /* KC_K */
+    {LANG_ARLY, OS_LEGEND_MACOS, 10, U"\U000006BA"},  /* KC_K */
+    {LANG_ARLY, OS_LEGEND_MACOS, 16, U"\U00002018"},  /* KC_Q */
+    {LANG_ARLY, OS_LEGEND_MACOS, 18, U"\U000006D2"},  /* KC_S */
+    {LANG_ARLY, OS_LEGEND_MACOS, 20, U"\U000006D5"},  /* KC_U */
+    {LANG_ARLY, OS_LEGEND_MACOS, 21, U"\U00000691"},  /* KC_V */
+    {LANG_ARLY, OS_LEGEND_MACOS, 22, U"\U00002019"},  /* KC_W */
+    {LANG_ARLY, OS_LEGEND_MACOS, 26, U"\U00000638"},  /* KC_1 */
+    {LANG_ARLY, OS_LEGEND_MACOS, 30, U"\U0000221E"},  /* KC_5 */
+    {LANG_ARLY, OS_LEGEND_MACOS, 31, U"\U00000671"},  /* KC_6 */
+    {LANG_ARLY, OS_LEGEND_MACOS, 41, U"_"},  /* KC_MINUS */
+    {LANG_ARLY, OS_LEGEND_LINUX, 45, U"\U000027E9"},  /* KC_BACKSLASH */
+    {LANG_ARLY, OS_LEGEND_LINUX, 48, U"\U000027E8"},  /* KC_QUOTE */
+    {LANG_ARLY, OS_LEGEND_MACOS, 50, U","},  /* KC_COMMA */
+    {LANG_ARLY, OS_LEGEND_LINUX, 50, U"\U0000066C"},  /* KC_COMMA */
+    {LANG_ARLY, OS_LEGEND_LINUX, 52, U"\U0000066D"},  /* KC_SLASH */
+    {LANG_ARLY, OS_LEGEND_LINUX, 53, U"\U000000A6"},  /* KC_NONUS_BACKSLASH */
+    {LANG_FRCD, OS_LEGEND_LINUX, 0, U"@"},  /* KC_A */
+    {LANG_FRCD, OS_LEGEND_MACOS, 0, U"\U00002021"},  /* KC_A */
+    {LANG_FRCD, OS_LEGEND_MACOS, 1, U"\U000000DF"},  /* KC_B */
+    {LANG_FRCD, OS_LEGEND_LINUX, 1, U"\U0000201C"},  /* KC_B */
+    {LANG_FRCD, OS_LEGEND_LINUX, 2, U"\U000000A2"},  /* KC_C */
+    {LANG_FRCD, OS_LEGEND_MACOS, 2, U"\U000000A9"},  /* KC_C */
+    {LANG_FRCD, OS_LEGEND_LINUX, 3, U"\U000000F0"},  /* KC_D */
+    {LANG_FRCD, OS_LEGEND_MACOS, 3, U"\U00002202"},  /* KC_D */
+    {LANG_FRCD, OS_LEGEND_LINUX, 5, U"\U00000111"},  /* KC_F */
+    {LANG_FRCD, OS_LEGEND_MACOS, 5, U"\U00000192"},  /* KC_F */
+    {LANG_FRCD, OS_LEGEND_LINUX, 6, U"\U0000014B"},  /* KC_G */
+    {LANG_FRCD, OS_LEGEND_MACOS, 7, U"\U000000CC"},  /* KC_H */
+    {LANG_FRCD, OS_LEGEND_LINUX, 7, U"\U00000127"},  /* KC_H */
+    {LANG_FRCD, OS_LEGEND_LINUX, 8, U"\U00002192"},  /* KC_I */
+    {LANG_FRCD, OS_LEGEND_MACOS, 9, U"\U000000CF"},  /* KC_J */
+    {LANG_FRCD, OS_LEGEND_MACOS, 10, U"\U000000C8"},  /* KC_K */
+    {LANG_FRCD, OS_LEGEND_LINUX, 10, U"\U00000138"},  /* KC_K */
+    {LANG_FRCD, OS_LEGEND_MACOS, 11, U"\U000000AC"},  /* KC_L */
+    {LANG_FRCD, OS_LEGEND_LINUX, 11, U"\U00000142"},  /* KC_L */
+    {LANG_FRCD, OS_LEGEND_LINUX, 12, U"\U000000B4"},  /* KC_M */
+    {LANG_FRCD, OS_LEGEND_MACOS, 12, U"\U0000221E"},  /* KC_M */
+    {LANG_FRCD, OS_LEGEND_LINUX, 13, U"\U0000201D"},  /* KC_N */
+    {LANG_FRCD, OS_LEGEND_LINUX, 14, U"\U000000F8"},  /* KC_O */
+    {LANG_FRCD, OS_LEGEND_LINUX, 15, U"\U000000FE"},  /* KC_P */
+    {LANG_FRCD, OS_LEGEND_MACOS, 15, U"\U000003C0"},  /* KC_P */
+    {LANG_FRCD, OS_LEGEND_MACOS, 17, U"\U000000AE"},  /* KC_R */
+    {LANG_FRCD, OS_LEGEND_LINUX, 17, U"\U000000B6"},  /* KC_R */
+    {LANG_FRCD, OS_LEGEND_MACOS, 18, U"\U000000D2"},  /* KC_S */
+    {LANG_FRCD, OS_LEGEND_LINUX, 18, U"\U000000DF"},  /* KC_S */
+    {LANG_FRCD, OS_LEGEND_LINUX, 19, U"\U00000167"},  /* KC_T */
+    {LANG_FRCD, OS_LEGEND_MACOS, 19, U"\U00002020"},  /* KC_T */
+    {LANG_FRCD, OS_LEGEND_MACOS, 20, U"\U000000BA"},  /* KC_U */
+    {LANG_FRCD, OS_LEGEND_LINUX, 20, U"\U00002193"},  /* KC_U */
+    {LANG_FRCD, OS_LEGEND_LINUX, 21, U"\U0000201E"},  /* KC_V */
+    {LANG_FRCD, OS_LEGEND_MACOS, 22, U"\U000000C2"},  /* KC_W */
+    {LANG_FRCD, OS_LEGEND_MACOS, 23, U"\U00002248"},  /* KC_X */
+    {LANG_FRCD, OS_LEGEND_MACOS, 24, U"\U000000DA"},  /* KC_Y */
+    {LANG_FRCD, OS_LEGEND_LINUX, 24, U"\U00002190"},  /* KC_Y */
+    {LANG_FRCD, OS_LEGEND_LINUX, 25, U"\U00000142"},  /* KC_Z */
+    {LANG_FRCD, OS_LEGEND_MACOS, 25, U"\U00002039"},  /* KC_Z */
+    {LANG_FRCD, OS_LEGEND_LINUX, 26, U"\U000000B9"},  /* KC_1 */
+    {LANG_FRCD, OS_LEGEND_MACOS, 28, U"\U0000201C"},  /* KC_3 */
+    {LANG_FRCD, OS_LEGEND_MACOS, 29, U"\U00002018"},  /* KC_4 */
+    {LANG_FRCD, OS_LEGEND_MACOS, 31, U"\U000000B6"},  /* KC_6 */
+    {LANG_FRCD, OS_LEGEND_MACOS, 33, U"\U000000A1"},  /* KC_8 */
+    {LANG_FRCD, OS_LEGEND_MACOS, 34, U"\U000000C7"},  /* KC_9 */
+    {LANG_FRCD, OS_LEGEND_MACOS, 35, U"\U000000F8"},  /* KC_0 */
+    {LANG_FRCD, OS_LEGEND_LINUX, 43, U"\U000000A8"},  /* KC_LBRC */
+    {LANG_FRCD, OS_LEGEND_LINUX, 45, U"`"},  /* KC_BACKSLASH */
+    {LANG_FRCD, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 47, U"\U000000B5"},  /* KC_SEMICOLON */
+    {LANG_FRCD, OS_LEGEND_LINUX, 48, U"^"},  /* KC_QUOTE */
+    {LANG_FRCD, OS_LEGEND_MACOS, 48, U"\U000000D9"},  /* KC_QUOTE */
+    {LANG_FRCD, OS_LEGEND_LINUX, 49, U"\U000000AC"},  /* KC_GRAVE */
+    {LANG_FRCD, OS_LEGEND_MACOS, 49, U"\U00002264"},  /* KC_GRAVE */
+    {LANG_FRCD, OS_LEGEND_LINUX, 51, U"\U000000B7"},  /* KC_DOT */
+    {LANG_FRCD, OS_LEGEND_MACOS, 52, U"\U00002260"},  /* KC_SLASH */
+    {LANG_FRCD, OS_LEGEND_LINUX, 53, U"|"},  /* KC_NONUS_BACKSLASH */
+    {LANG_FRCI, OS_LEGEND_LINUX, 0, U"@"},  /* KC_A */
+    {LANG_FRCI, OS_LEGEND_MACOS, 0, U"\U00002021"},  /* KC_A */
+    {LANG_FRCI, OS_LEGEND_MACOS, 1, U"\U000000DF"},  /* KC_B */
+    {LANG_FRCI, OS_LEGEND_LINUX, 1, U"\U0000201C"},  /* KC_B */
+    {LANG_FRCI, OS_LEGEND_LINUX, 2, U"\U000000A2"},  /* KC_C */
+    {LANG_FRCI, OS_LEGEND_MACOS, 2, U"\U000000A9"},  /* KC_C */
+    {LANG_FRCI, OS_LEGEND_LINUX, 3, U"\U000000F0"},  /* KC_D */
+    {LANG_FRCI, OS_LEGEND_MACOS, 3, U"\U00002202"},  /* KC_D */
+    {LANG_FRCI, OS_LEGEND_LINUX, 5, U"\U00000111"},  /* KC_F */
+    {LANG_FRCI, OS_LEGEND_MACOS, 5, U"\U00000192"},  /* KC_F */
+    {LANG_FRCI, OS_LEGEND_LINUX, 6, U"\U0000014B"},  /* KC_G */
+    {LANG_FRCI, OS_LEGEND_MACOS, 7, U"\U000000CC"},  /* KC_H */
+    {LANG_FRCI, OS_LEGEND_LINUX, 7, U"\U00000127"},  /* KC_H */
+    {LANG_FRCI, OS_LEGEND_LINUX, 8, U"\U00002192"},  /* KC_I */
+    {LANG_FRCI, OS_LEGEND_MACOS, 9, U"\U000000CF"},  /* KC_J */
+    {LANG_FRCI, OS_LEGEND_MACOS, 10, U"\U000000C8"},  /* KC_K */
+    {LANG_FRCI, OS_LEGEND_LINUX, 10, U"\U00000138"},  /* KC_K */
+    {LANG_FRCI, OS_LEGEND_MACOS, 11, U"\U000000AC"},  /* KC_L */
+    {LANG_FRCI, OS_LEGEND_LINUX, 11, U"\U00000142"},  /* KC_L */
+    {LANG_FRCI, OS_LEGEND_LINUX, 12, U"\U000000B4"},  /* KC_M */
+    {LANG_FRCI, OS_LEGEND_MACOS, 12, U"\U0000221E"},  /* KC_M */
+    {LANG_FRCI, OS_LEGEND_LINUX, 13, U"\U0000201D"},  /* KC_N */
+    {LANG_FRCI, OS_LEGEND_LINUX, 14, U"\U000000F8"},  /* KC_O */
+    {LANG_FRCI, OS_LEGEND_LINUX, 15, U"\U000000FE"},  /* KC_P */
+    {LANG_FRCI, OS_LEGEND_MACOS, 15, U"\U000003C0"},  /* KC_P */
+    {LANG_FRCI, OS_LEGEND_MACOS, 17, U"\U000000AE"},  /* KC_R */
+    {LANG_FRCI, OS_LEGEND_LINUX, 17, U"\U000000B6"},  /* KC_R */
+    {LANG_FRCI, OS_LEGEND_MACOS, 18, U"\U000000D2"},  /* KC_S */
+    {LANG_FRCI, OS_LEGEND_LINUX, 18, U"\U000000DF"},  /* KC_S */
+    {LANG_FRCI, OS_LEGEND_LINUX, 19, U"\U00000167"},  /* KC_T */
+    {LANG_FRCI, OS_LEGEND_MACOS, 19, U"\U00002020"},  /* KC_T */
+    {LANG_FRCI, OS_LEGEND_MACOS, 20, U"\U000000BA"},  /* KC_U */
+    {LANG_FRCI, OS_LEGEND_LINUX, 20, U"\U00002193"},  /* KC_U */
+    {LANG_FRCI, OS_LEGEND_LINUX, 21, U"\U0000201E"},  /* KC_V */
+    {LANG_FRCI, OS_LEGEND_MACOS, 22, U"\U000000C2"},  /* KC_W */
+    {LANG_FRCI, OS_LEGEND_MACOS, 23, U"\U00002248"},  /* KC_X */
+    {LANG_FRCI, OS_LEGEND_MACOS, 24, U"\U000000DA"},  /* KC_Y */
+    {LANG_FRCI, OS_LEGEND_LINUX, 24, U"\U00002190"},  /* KC_Y */
+    {LANG_FRCI, OS_LEGEND_LINUX, 25, U"\U00000142"},  /* KC_Z */
+    {LANG_FRCI, OS_LEGEND_MACOS, 25, U"\U00002039"},  /* KC_Z */
+    {LANG_FRCI, OS_LEGEND_LINUX, 26, U"\U000000B9"},  /* KC_1 */
+    {LANG_FRCI, OS_LEGEND_MACOS, 28, U"\U0000201C"},  /* KC_3 */
+    {LANG_FRCI, OS_LEGEND_MACOS, 29, U"\U00002018"},  /* KC_4 */
+    {LANG_FRCI, OS_LEGEND_MACOS, 31, U"\U000000B6"},  /* KC_6 */
+    {LANG_FRCI, OS_LEGEND_MACOS, 33, U"\U000000A1"},  /* KC_8 */
+    {LANG_FRCI, OS_LEGEND_MACOS, 34, U"\U000000C7"},  /* KC_9 */
+    {LANG_FRCI, OS_LEGEND_MACOS, 35, U"\U000000F8"},  /* KC_0 */
+    {LANG_FRCI, OS_LEGEND_LINUX, 43, U"\U000000A8"},  /* KC_LBRC */
+    {LANG_FRCI, OS_LEGEND_LINUX, 45, U"`"},  /* KC_BACKSLASH */
+    {LANG_FRCI, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 47, U"\U000000B5"},  /* KC_SEMICOLON */
+    {LANG_FRCI, OS_LEGEND_LINUX, 48, U"^"},  /* KC_QUOTE */
+    {LANG_FRCI, OS_LEGEND_MACOS, 48, U"\U000000D9"},  /* KC_QUOTE */
+    {LANG_FRCI, OS_LEGEND_LINUX, 49, U"\U000000AC"},  /* KC_GRAVE */
+    {LANG_FRCI, OS_LEGEND_MACOS, 49, U"\U00002264"},  /* KC_GRAVE */
+    {LANG_FRCI, OS_LEGEND_LINUX, 51, U"\U000000B7"},  /* KC_DOT */
+    {LANG_FRCI, OS_LEGEND_MACOS, 52, U"\U00002260"},  /* KC_SLASH */
+    {LANG_FRCI, OS_LEGEND_LINUX, 53, U"|"},  /* KC_NONUS_BACKSLASH */
+    {LANG_FRCM, OS_LEGEND_LINUX, 0, U"@"},  /* KC_A */
+    {LANG_FRCM, OS_LEGEND_MACOS, 0, U"\U00002021"},  /* KC_A */
+    {LANG_FRCM, OS_LEGEND_MACOS, 1, U"\U000000DF"},  /* KC_B */
+    {LANG_FRCM, OS_LEGEND_LINUX, 1, U"\U0000201C"},  /* KC_B */
+    {LANG_FRCM, OS_LEGEND_LINUX, 2, U"\U000000A2"},  /* KC_C */
+    {LANG_FRCM, OS_LEGEND_MACOS, 2, U"\U000000A9"},  /* KC_C */
+    {LANG_FRCM, OS_LEGEND_LINUX, 3, U"\U000000F0"},  /* KC_D */
+    {LANG_FRCM, OS_LEGEND_MACOS, 3, U"\U00002202"},  /* KC_D */
+    {LANG_FRCM, OS_LEGEND_LINUX, 5, U"\U00000111"},  /* KC_F */
+    {LANG_FRCM, OS_LEGEND_MACOS, 5, U"\U00000192"},  /* KC_F */
+    {LANG_FRCM, OS_LEGEND_LINUX, 6, U"\U0000014B"},  /* KC_G */
+    {LANG_FRCM, OS_LEGEND_MACOS, 7, U"\U000000CC"},  /* KC_H */
+    {LANG_FRCM, OS_LEGEND_LINUX, 7, U"\U00000127"},  /* KC_H */
+    {LANG_FRCM, OS_LEGEND_LINUX, 8, U"\U00002192"},  /* KC_I */
+    {LANG_FRCM, OS_LEGEND_MACOS, 9, U"\U000000CF"},  /* KC_J */
+    {LANG_FRCM, OS_LEGEND_MACOS, 10, U"\U000000C8"},  /* KC_K */
+    {LANG_FRCM, OS_LEGEND_LINUX, 10, U"\U00000138"},  /* KC_K */
+    {LANG_FRCM, OS_LEGEND_MACOS, 11, U"\U000000AC"},  /* KC_L */
+    {LANG_FRCM, OS_LEGEND_LINUX, 11, U"\U00000142"},  /* KC_L */
+    {LANG_FRCM, OS_LEGEND_LINUX, 12, U"\U000000B4"},  /* KC_M */
+    {LANG_FRCM, OS_LEGEND_MACOS, 12, U"\U0000221E"},  /* KC_M */
+    {LANG_FRCM, OS_LEGEND_LINUX, 13, U"\U0000201D"},  /* KC_N */
+    {LANG_FRCM, OS_LEGEND_LINUX, 14, U"\U000000F8"},  /* KC_O */
+    {LANG_FRCM, OS_LEGEND_LINUX, 15, U"\U000000FE"},  /* KC_P */
+    {LANG_FRCM, OS_LEGEND_MACOS, 15, U"\U000003C0"},  /* KC_P */
+    {LANG_FRCM, OS_LEGEND_MACOS, 17, U"\U000000AE"},  /* KC_R */
+    {LANG_FRCM, OS_LEGEND_LINUX, 17, U"\U000000B6"},  /* KC_R */
+    {LANG_FRCM, OS_LEGEND_MACOS, 18, U"\U000000D2"},  /* KC_S */
+    {LANG_FRCM, OS_LEGEND_LINUX, 18, U"\U000000DF"},  /* KC_S */
+    {LANG_FRCM, OS_LEGEND_LINUX, 19, U"\U00000167"},  /* KC_T */
+    {LANG_FRCM, OS_LEGEND_MACOS, 19, U"\U00002020"},  /* KC_T */
+    {LANG_FRCM, OS_LEGEND_MACOS, 20, U"\U000000BA"},  /* KC_U */
+    {LANG_FRCM, OS_LEGEND_LINUX, 20, U"\U00002193"},  /* KC_U */
+    {LANG_FRCM, OS_LEGEND_LINUX, 21, U"\U0000201E"},  /* KC_V */
+    {LANG_FRCM, OS_LEGEND_MACOS, 22, U"\U000000C2"},  /* KC_W */
+    {LANG_FRCM, OS_LEGEND_MACOS, 23, U"\U00002248"},  /* KC_X */
+    {LANG_FRCM, OS_LEGEND_MACOS, 24, U"\U000000DA"},  /* KC_Y */
+    {LANG_FRCM, OS_LEGEND_LINUX, 24, U"\U00002190"},  /* KC_Y */
+    {LANG_FRCM, OS_LEGEND_LINUX, 25, U"\U00000142"},  /* KC_Z */
+    {LANG_FRCM, OS_LEGEND_MACOS, 25, U"\U00002039"},  /* KC_Z */
+    {LANG_FRCM, OS_LEGEND_LINUX, 26, U"\U000000B9"},  /* KC_1 */
+    {LANG_FRCM, OS_LEGEND_MACOS, 28, U"\U0000201C"},  /* KC_3 */
+    {LANG_FRCM, OS_LEGEND_MACOS, 29, U"\U00002018"},  /* KC_4 */
+    {LANG_FRCM, OS_LEGEND_MACOS, 31, U"\U000000B6"},  /* KC_6 */
+    {LANG_FRCM, OS_LEGEND_MACOS, 33, U"\U000000A1"},  /* KC_8 */
+    {LANG_FRCM, OS_LEGEND_MACOS, 34, U"\U000000C7"},  /* KC_9 */
+    {LANG_FRCM, OS_LEGEND_MACOS, 35, U"\U000000F8"},  /* KC_0 */
+    {LANG_FRCM, OS_LEGEND_LINUX, 43, U"\U000000A8"},  /* KC_LBRC */
+    {LANG_FRCM, OS_LEGEND_LINUX, 45, U"`"},  /* KC_BACKSLASH */
+    {LANG_FRCM, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 47, U"\U000000B5"},  /* KC_SEMICOLON */
+    {LANG_FRCM, OS_LEGEND_LINUX, 48, U"^"},  /* KC_QUOTE */
+    {LANG_FRCM, OS_LEGEND_MACOS, 48, U"\U000000D9"},  /* KC_QUOTE */
+    {LANG_FRCM, OS_LEGEND_LINUX, 49, U"\U000000AC"},  /* KC_GRAVE */
+    {LANG_FRCM, OS_LEGEND_MACOS, 49, U"\U00002264"},  /* KC_GRAVE */
+    {LANG_FRCM, OS_LEGEND_LINUX, 51, U"\U000000B7"},  /* KC_DOT */
+    {LANG_FRCM, OS_LEGEND_MACOS, 52, U"\U00002260"},  /* KC_SLASH */
+    {LANG_FRCM, OS_LEGEND_LINUX, 53, U"|"},  /* KC_NONUS_BACKSLASH */
+    {LANG_FRSN, OS_LEGEND_LINUX, 0, U"@"},  /* KC_A */
+    {LANG_FRSN, OS_LEGEND_MACOS, 0, U"\U00002021"},  /* KC_A */
+    {LANG_FRSN, OS_LEGEND_MACOS, 1, U"\U000000DF"},  /* KC_B */
+    {LANG_FRSN, OS_LEGEND_LINUX, 1, U"\U0000201C"},  /* KC_B */
+    {LANG_FRSN, OS_LEGEND_LINUX, 2, U"\U000000A2"},  /* KC_C */
+    {LANG_FRSN, OS_LEGEND_MACOS, 2, U"\U000000A9"},  /* KC_C */
+    {LANG_FRSN, OS_LEGEND_LINUX, 3, U"\U000000F0"},  /* KC_D */
+    {LANG_FRSN, OS_LEGEND_MACOS, 3, U"\U00002202"},  /* KC_D */
+    {LANG_FRSN, OS_LEGEND_LINUX, 5, U"\U00000111"},  /* KC_F */
+    {LANG_FRSN, OS_LEGEND_MACOS, 5, U"\U00000192"},  /* KC_F */
+    {LANG_FRSN, OS_LEGEND_LINUX, 6, U"\U0000014B"},  /* KC_G */
+    {LANG_FRSN, OS_LEGEND_MACOS, 7, U"\U000000CC"},  /* KC_H */
+    {LANG_FRSN, OS_LEGEND_LINUX, 7, U"\U00000127"},  /* KC_H */
+    {LANG_FRSN, OS_LEGEND_LINUX, 8, U"\U00002192"},  /* KC_I */
+    {LANG_FRSN, OS_LEGEND_MACOS, 9, U"\U000000CF"},  /* KC_J */
+    {LANG_FRSN, OS_LEGEND_MACOS, 10, U"\U000000C8"},  /* KC_K */
+    {LANG_FRSN, OS_LEGEND_LINUX, 10, U"\U00000138"},  /* KC_K */
+    {LANG_FRSN, OS_LEGEND_MACOS, 11, U"\U000000AC"},  /* KC_L */
+    {LANG_FRSN, OS_LEGEND_LINUX, 11, U"\U00000142"},  /* KC_L */
+    {LANG_FRSN, OS_LEGEND_LINUX, 12, U"\U000000BF"},  /* KC_M */
+    {LANG_FRSN, OS_LEGEND_MACOS, 12, U"\U0000221E"},  /* KC_M */
+    {LANG_FRSN, OS_LEGEND_LINUX, 13, U"\U0000201D"},  /* KC_N */
+    {LANG_FRSN, OS_LEGEND_LINUX, 14, U"\U000000F8"},  /* KC_O */
+    {LANG_FRSN, OS_LEGEND_LINUX, 15, U"\U000000FE"},  /* KC_P */
+    {LANG_FRSN, OS_LEGEND_MACOS, 15, U"\U000003C0"},  /* KC_P */
+    {LANG_FRSN, OS_LEGEND_MACOS, 17, U"\U000000AE"},  /* KC_R */
+    {LANG_FRSN, OS_LEGEND_LINUX, 17, U"\U000000B6"},  /* KC_R */
+    {LANG_FRSN, OS_LEGEND_MACOS, 18, U"\U000000D2"},  /* KC_S */
+    {LANG_FRSN, OS_LEGEND_LINUX, 18, U"\U000000DF"},  /* KC_S */
+    {LANG_FRSN, OS_LEGEND_LINUX, 19, U"\U00000167"},  /* KC_T */
+    {LANG_FRSN, OS_LEGEND_MACOS, 19, U"\U00002020"},  /* KC_T */
+    {LANG_FRSN, OS_LEGEND_MACOS, 20, U"\U000000BA"},  /* KC_U */
+    {LANG_FRSN, OS_LEGEND_LINUX, 20, U"\U00002193"},  /* KC_U */
+    {LANG_FRSN, OS_LEGEND_LINUX, 21, U"\U0000201E"},  /* KC_V */
+    {LANG_FRSN, OS_LEGEND_MACOS, 22, U"\U000000C2"},  /* KC_W */
+    {LANG_FRSN, OS_LEGEND_MACOS, 23, U"\U00002248"},  /* KC_X */
+    {LANG_FRSN, OS_LEGEND_MACOS, 24, U"\U000000DA"},  /* KC_Y */
+    {LANG_FRSN, OS_LEGEND_LINUX, 24, U"\U00002190"},  /* KC_Y */
+    {LANG_FRSN, OS_LEGEND_LINUX, 25, U"\U00000142"},  /* KC_Z */
+    {LANG_FRSN, OS_LEGEND_MACOS, 25, U"\U00002039"},  /* KC_Z */
+    {LANG_FRSN, OS_LEGEND_LINUX, 26, U"|"},  /* KC_1 */
+    {LANG_FRSN, OS_LEGEND_MACOS, 28, U"\U0000201C"},  /* KC_3 */
+    {LANG_FRSN, OS_LEGEND_MACOS, 29, U"\U00002018"},  /* KC_4 */
+    {LANG_FRSN, OS_LEGEND_MACOS, 31, U"\U000000B6"},  /* KC_6 */
+    {LANG_FRSN, OS_LEGEND_MACOS, 33, U"\U000000A1"},  /* KC_8 */
+    {LANG_FRSN, OS_LEGEND_MACOS, 34, U"\U000000C7"},  /* KC_9 */
+    {LANG_FRSN, OS_LEGEND_MACOS, 35, U"\U000000F8"},  /* KC_0 */
+    {LANG_FRSN, OS_LEGEND_LINUX, 43, U"["},  /* KC_LBRC */
+    {LANG_FRSN, OS_LEGEND_LINUX, 45, U"`"},  /* KC_BACKSLASH */
+    {LANG_FRSN, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 47, U"\U000000B5"},  /* KC_SEMICOLON */
+    {LANG_FRSN, OS_LEGEND_LINUX, 48, U"\U000000B4"},  /* KC_QUOTE */
+    {LANG_FRSN, OS_LEGEND_MACOS, 48, U"\U000000D9"},  /* KC_QUOTE */
+    {LANG_FRSN, OS_LEGEND_LINUX, 49, U"\U000000AC"},  /* KC_GRAVE */
+    {LANG_FRSN, OS_LEGEND_MACOS, 49, U"\U00002264"},  /* KC_GRAVE */
+    {LANG_FRSN, OS_LEGEND_LINUX, 51, U"\U000000B7"},  /* KC_DOT */
+    {LANG_FRSN, OS_LEGEND_LINUX, 52, U"\U000000A1"},  /* KC_SLASH */
+    {LANG_FRSN, OS_LEGEND_MACOS, 52, U"\U00002260"},  /* KC_SLASH */
+    {LANG_FRSN, OS_LEGEND_LINUX, 53, U"|"},  /* KC_NONUS_BACKSLASH */
+    {LANG_FRMG, OS_LEGEND_LINUX, 0, U"@"},  /* KC_A */
+    {LANG_FRMG, OS_LEGEND_MACOS, 0, U"\U00002021"},  /* KC_A */
+    {LANG_FRMG, OS_LEGEND_MACOS, 1, U"\U000000DF"},  /* KC_B */
+    {LANG_FRMG, OS_LEGEND_LINUX, 1, U"\U0000201C"},  /* KC_B */
+    {LANG_FRMG, OS_LEGEND_LINUX, 2, U"\U000000A2"},  /* KC_C */
+    {LANG_FRMG, OS_LEGEND_MACOS, 2, U"\U000000A9"},  /* KC_C */
+    {LANG_FRMG, OS_LEGEND_LINUX, 3, U"\U000000F0"},  /* KC_D */
+    {LANG_FRMG, OS_LEGEND_MACOS, 3, U"\U00002202"},  /* KC_D */
+    {LANG_FRMG, OS_LEGEND_LINUX, 5, U"\U00000111"},  /* KC_F */
+    {LANG_FRMG, OS_LEGEND_MACOS, 5, U"\U00000192"},  /* KC_F */
+    {LANG_FRMG, OS_LEGEND_LINUX, 6, U"\U0000014B"},  /* KC_G */
+    {LANG_FRMG, OS_LEGEND_MACOS, 7, U"\U000000CC"},  /* KC_H */
+    {LANG_FRMG, OS_LEGEND_LINUX, 7, U"\U00000127"},  /* KC_H */
+    {LANG_FRMG, OS_LEGEND_LINUX, 8, U"\U00002192"},  /* KC_I */
+    {LANG_FRMG, OS_LEGEND_MACOS, 9, U"\U000000CF"},  /* KC_J */
+    {LANG_FRMG, OS_LEGEND_MACOS, 10, U"\U000000C8"},  /* KC_K */
+    {LANG_FRMG, OS_LEGEND_LINUX, 10, U"\U00000138"},  /* KC_K */
+    {LANG_FRMG, OS_LEGEND_MACOS, 11, U"\U000000AC"},  /* KC_L */
+    {LANG_FRMG, OS_LEGEND_LINUX, 11, U"\U00000142"},  /* KC_L */
+    {LANG_FRMG, OS_LEGEND_LINUX, 12, U"\U000000B4"},  /* KC_M */
+    {LANG_FRMG, OS_LEGEND_MACOS, 12, U"\U0000221E"},  /* KC_M */
+    {LANG_FRMG, OS_LEGEND_LINUX, 13, U"\U0000201D"},  /* KC_N */
+    {LANG_FRMG, OS_LEGEND_LINUX, 14, U"\U000000F8"},  /* KC_O */
+    {LANG_FRMG, OS_LEGEND_LINUX, 15, U"\U000000FE"},  /* KC_P */
+    {LANG_FRMG, OS_LEGEND_MACOS, 15, U"\U000003C0"},  /* KC_P */
+    {LANG_FRMG, OS_LEGEND_MACOS, 17, U"\U000000AE"},  /* KC_R */
+    {LANG_FRMG, OS_LEGEND_LINUX, 17, U"\U000000B6"},  /* KC_R */
+    {LANG_FRMG, OS_LEGEND_MACOS, 18, U"\U000000D2"},  /* KC_S */
+    {LANG_FRMG, OS_LEGEND_LINUX, 18, U"\U000000DF"},  /* KC_S */
+    {LANG_FRMG, OS_LEGEND_LINUX, 19, U"\U00000167"},  /* KC_T */
+    {LANG_FRMG, OS_LEGEND_MACOS, 19, U"\U00002020"},  /* KC_T */
+    {LANG_FRMG, OS_LEGEND_MACOS, 20, U"\U000000BA"},  /* KC_U */
+    {LANG_FRMG, OS_LEGEND_LINUX, 20, U"\U00002193"},  /* KC_U */
+    {LANG_FRMG, OS_LEGEND_LINUX, 21, U"\U0000201E"},  /* KC_V */
+    {LANG_FRMG, OS_LEGEND_MACOS, 22, U"\U000000C2"},  /* KC_W */
+    {LANG_FRMG, OS_LEGEND_MACOS, 23, U"\U00002248"},  /* KC_X */
+    {LANG_FRMG, OS_LEGEND_MACOS, 24, U"\U000000DA"},  /* KC_Y */
+    {LANG_FRMG, OS_LEGEND_LINUX, 24, U"\U00002190"},  /* KC_Y */
+    {LANG_FRMG, OS_LEGEND_LINUX, 25, U"\U00000142"},  /* KC_Z */
+    {LANG_FRMG, OS_LEGEND_MACOS, 25, U"\U00002039"},  /* KC_Z */
+    {LANG_FRMG, OS_LEGEND_LINUX, 26, U"\U000000B9"},  /* KC_1 */
+    {LANG_FRMG, OS_LEGEND_MACOS, 28, U"\U0000201C"},  /* KC_3 */
+    {LANG_FRMG, OS_LEGEND_MACOS, 29, U"\U00002018"},  /* KC_4 */
+    {LANG_FRMG, OS_LEGEND_MACOS, 31, U"\U000000B6"},  /* KC_6 */
+    {LANG_FRMG, OS_LEGEND_MACOS, 33, U"\U000000A1"},  /* KC_8 */
+    {LANG_FRMG, OS_LEGEND_MACOS, 34, U"\U000000C7"},  /* KC_9 */
+    {LANG_FRMG, OS_LEGEND_MACOS, 35, U"\U000000F8"},  /* KC_0 */
+    {LANG_FRMG, OS_LEGEND_LINUX, 43, U"\U000000A8"},  /* KC_LBRC */
+    {LANG_FRMG, OS_LEGEND_LINUX, 45, U"`"},  /* KC_BACKSLASH */
+    {LANG_FRMG, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 47, U"\U000000B5"},  /* KC_SEMICOLON */
+    {LANG_FRMG, OS_LEGEND_LINUX, 48, U"^"},  /* KC_QUOTE */
+    {LANG_FRMG, OS_LEGEND_MACOS, 48, U"\U000000D9"},  /* KC_QUOTE */
+    {LANG_FRMG, OS_LEGEND_LINUX, 49, U"\U000000AC"},  /* KC_GRAVE */
+    {LANG_FRMG, OS_LEGEND_MACOS, 49, U"\U00002264"},  /* KC_GRAVE */
+    {LANG_FRMG, OS_LEGEND_LINUX, 51, U"\U000000B7"},  /* KC_DOT */
+    {LANG_FRMG, OS_LEGEND_MACOS, 52, U"\U00002260"},  /* KC_SLASH */
+    {LANG_FRMG, OS_LEGEND_LINUX, 53, U"|"},  /* KC_NONUS_BACKSLASH */
+    {LANG_ENGH, OS_LEGEND_MACOS, 0, U"\U000000E5"},  /* KC_A */
+    {LANG_ENGH, OS_LEGEND_MACOS, 1, U"\U0000222B"},  /* KC_B */
+    {LANG_ENGH, OS_LEGEND_MACOS, 2, U"\U000000E7"},  /* KC_C */
+    {LANG_ENGH, OS_LEGEND_MACOS, 3, U"\U00002202"},  /* KC_D */
+    {LANG_ENGH, OS_LEGEND_MACOS, 4, U"\U000000B4"},  /* KC_E */
+    {LANG_ENGH, OS_LEGEND_MACOS, 5, U"\U00000192"},  /* KC_F */
+    {LANG_ENGH, OS_LEGEND_MACOS, 6, U"\U000000A9"},  /* KC_G */
+    {LANG_ENGH, OS_LEGEND_MACOS, 7, U"\U000002D9"},  /* KC_H */
+    {LANG_ENGH, OS_LEGEND_MACOS, 8, U"\U000002C6"},  /* KC_I */
+    {LANG_ENGH, OS_LEGEND_MACOS, 9, U"\U00002206"},  /* KC_J */
+    {LANG_ENGH, OS_LEGEND_MACOS, 10, U"\U000002DA"},  /* KC_K */
+    {LANG_ENGH, OS_LEGEND_MACOS, 11, U"\U000000AC"},  /* KC_L */
+    {LANG_ENGH, OS_LEGEND_MACOS, 12, U"\U000000B5"},  /* KC_M */
+    {LANG_ENGH, OS_LEGEND_MACOS, 13, U"\U000002DC"},  /* KC_N */
+    {LANG_ENGH, OS_LEGEND_MACOS, 14, U"\U000000F8"},  /* KC_O */
+    {LANG_ENGH, OS_LEGEND_MACOS, 15, U"\U000003C0"},  /* KC_P */
+    {LANG_ENGH, OS_LEGEND_MACOS, 16, U"\U00000153"},  /* KC_Q */
+    {LANG_ENGH, OS_LEGEND_MACOS, 17, U"\U000000AE"},  /* KC_R */
+    {LANG_ENGH, OS_LEGEND_MACOS, 18, U"\U000000DF"},  /* KC_S */
+    {LANG_ENGH, OS_LEGEND_MACOS, 19, U"\U00002020"},  /* KC_T */
+    {LANG_ENGH, OS_LEGEND_MACOS, 20, U"\U000000A8"},  /* KC_U */
+    {LANG_ENGH, OS_LEGEND_MACOS, 21, U"\U0000221A"},  /* KC_V */
+    {LANG_ENGH, OS_LEGEND_MACOS, 22, U"\U00002211"},  /* KC_W */
+    {LANG_ENGH, OS_LEGEND_MACOS, 23, U"\U00002248"},  /* KC_X */
+    {LANG_ENGH, OS_LEGEND_MACOS, 24, U"\U000000A5"},  /* KC_Y */
+    {LANG_ENGH, OS_LEGEND_MACOS, 25, U"\U000003A9"},  /* KC_Z */
+    {LANG_ENGH, OS_LEGEND_MACOS, 26, U"\U000000A1"},  /* KC_1 */
+    {LANG_ENGH, OS_LEGEND_MACOS, 30, U"\U0000221E"},  /* KC_5 */
+    {LANG_ENGH, OS_LEGEND_MACOS, 32, U"\U000000B6"},  /* KC_7 */
+    {LANG_ENGH, OS_LEGEND_MACOS, 34, U"\U000000AA"},  /* KC_9 */
+    {LANG_ENGH, OS_LEGEND_MACOS, 35, U"\U000000BA"},  /* KC_0 */
+    {LANG_ENGH, OS_LEGEND_MACOS, 42, U"\U00002260"},  /* KC_EQUAL */
+    {LANG_ENGH, OS_LEGEND_MACOS, 45, U"\U000000AB"},  /* KC_BACKSLASH */
+    {LANG_ENGH, OS_LEGEND_MACOS, 46, U"\U000000AB"},  /* KC_NONUS_HASH */
+    {LANG_ENGH, OS_LEGEND_MACOS, 48, U"\U000000E6"},  /* KC_QUOTE */
+    {LANG_ENGH, OS_LEGEND_MACOS, 50, U"\U00002264"},  /* KC_COMMA */
+    {LANG_ENGH, OS_LEGEND_MACOS, 51, U"\U00002265"},  /* KC_DOT */
+    {LANG_ENGH, OS_LEGEND_LINUX, 53, U"|"},  /* KC_NONUS_BACKSLASH */
+    {LANG_ENUG, OS_LEGEND_MACOS, 0, U"\U000000E5"},  /* KC_A */
+    {LANG_ENUG, OS_LEGEND_MACOS, 1, U"\U0000222B"},  /* KC_B */
+    {LANG_ENUG, OS_LEGEND_MACOS, 2, U"\U000000E7"},  /* KC_C */
+    {LANG_ENUG, OS_LEGEND_MACOS, 3, U"\U00002202"},  /* KC_D */
+    {LANG_ENUG, OS_LEGEND_MACOS, 4, U"\U000000B4"},  /* KC_E */
+    {LANG_ENUG, OS_LEGEND_MACOS, 5, U"\U00000192"},  /* KC_F */
+    {LANG_ENUG, OS_LEGEND_MACOS, 6, U"\U000000A9"},  /* KC_G */
+    {LANG_ENUG, OS_LEGEND_MACOS, 7, U"\U000002D9"},  /* KC_H */
+    {LANG_ENUG, OS_LEGEND_MACOS, 8, U"\U000002C6"},  /* KC_I */
+    {LANG_ENUG, OS_LEGEND_MACOS, 9, U"\U00002206"},  /* KC_J */
+    {LANG_ENUG, OS_LEGEND_MACOS, 10, U"\U000002DA"},  /* KC_K */
+    {LANG_ENUG, OS_LEGEND_MACOS, 11, U"\U000000AC"},  /* KC_L */
+    {LANG_ENUG, OS_LEGEND_MACOS, 12, U"\U000000B5"},  /* KC_M */
+    {LANG_ENUG, OS_LEGEND_MACOS, 13, U"\U000002DC"},  /* KC_N */
+    {LANG_ENUG, OS_LEGEND_MACOS, 14, U"\U000000F8"},  /* KC_O */
+    {LANG_ENUG, OS_LEGEND_MACOS, 15, U"\U000003C0"},  /* KC_P */
+    {LANG_ENUG, OS_LEGEND_MACOS, 16, U"\U00000153"},  /* KC_Q */
+    {LANG_ENUG, OS_LEGEND_MACOS, 17, U"\U000000AE"},  /* KC_R */
+    {LANG_ENUG, OS_LEGEND_MACOS, 18, U"\U000000DF"},  /* KC_S */
+    {LANG_ENUG, OS_LEGEND_MACOS, 19, U"\U00002020"},  /* KC_T */
+    {LANG_ENUG, OS_LEGEND_MACOS, 20, U"\U000000A8"},  /* KC_U */
+    {LANG_ENUG, OS_LEGEND_MACOS, 21, U"\U0000221A"},  /* KC_V */
+    {LANG_ENUG, OS_LEGEND_MACOS, 22, U"\U00002211"},  /* KC_W */
+    {LANG_ENUG, OS_LEGEND_MACOS, 23, U"\U00002248"},  /* KC_X */
+    {LANG_ENUG, OS_LEGEND_MACOS, 24, U"\U000000A5"},  /* KC_Y */
+    {LANG_ENUG, OS_LEGEND_MACOS, 25, U"\U000003A9"},  /* KC_Z */
+    {LANG_ENUG, OS_LEGEND_MACOS, 26, U"\U000000A1"},  /* KC_1 */
+    {LANG_ENUG, OS_LEGEND_MACOS, 30, U"\U0000221E"},  /* KC_5 */
+    {LANG_ENUG, OS_LEGEND_MACOS, 32, U"\U000000B6"},  /* KC_7 */
+    {LANG_ENUG, OS_LEGEND_MACOS, 34, U"\U000000AA"},  /* KC_9 */
+    {LANG_ENUG, OS_LEGEND_MACOS, 35, U"\U000000BA"},  /* KC_0 */
+    {LANG_ENUG, OS_LEGEND_MACOS, 42, U"\U00002260"},  /* KC_EQUAL */
+    {LANG_ENUG, OS_LEGEND_MACOS, 45, U"\U000000AB"},  /* KC_BACKSLASH */
+    {LANG_ENUG, OS_LEGEND_MACOS, 46, U"\U000000AB"},  /* KC_NONUS_HASH */
+    {LANG_ENUG, OS_LEGEND_MACOS, 48, U"\U000000E6"},  /* KC_QUOTE */
+    {LANG_ENUG, OS_LEGEND_MACOS, 50, U"\U00002264"},  /* KC_COMMA */
+    {LANG_ENUG, OS_LEGEND_MACOS, 51, U"\U00002265"},  /* KC_DOT */
+    {LANG_ENUG, OS_LEGEND_LINUX, 53, U"|"},  /* KC_NONUS_BACKSLASH */
+    {LANG_ENZM, OS_LEGEND_MACOS, 0, U"\U000000E5"},  /* KC_A */
+    {LANG_ENZM, OS_LEGEND_MACOS, 1, U"\U0000222B"},  /* KC_B */
+    {LANG_ENZM, OS_LEGEND_MACOS, 2, U"\U000000E7"},  /* KC_C */
+    {LANG_ENZM, OS_LEGEND_MACOS, 3, U"\U00002202"},  /* KC_D */
+    {LANG_ENZM, OS_LEGEND_MACOS, 4, U"\U000000B4"},  /* KC_E */
+    {LANG_ENZM, OS_LEGEND_MACOS, 5, U"\U00000192"},  /* KC_F */
+    {LANG_ENZM, OS_LEGEND_MACOS, 6, U"\U000000A9"},  /* KC_G */
+    {LANG_ENZM, OS_LEGEND_MACOS, 7, U"\U000002D9"},  /* KC_H */
+    {LANG_ENZM, OS_LEGEND_MACOS, 8, U"\U000002C6"},  /* KC_I */
+    {LANG_ENZM, OS_LEGEND_MACOS, 9, U"\U00002206"},  /* KC_J */
+    {LANG_ENZM, OS_LEGEND_MACOS, 10, U"\U000002DA"},  /* KC_K */
+    {LANG_ENZM, OS_LEGEND_MACOS, 11, U"\U000000AC"},  /* KC_L */
+    {LANG_ENZM, OS_LEGEND_MACOS, 12, U"\U000000B5"},  /* KC_M */
+    {LANG_ENZM, OS_LEGEND_MACOS, 13, U"\U000002DC"},  /* KC_N */
+    {LANG_ENZM, OS_LEGEND_MACOS, 14, U"\U000000F8"},  /* KC_O */
+    {LANG_ENZM, OS_LEGEND_MACOS, 15, U"\U000003C0"},  /* KC_P */
+    {LANG_ENZM, OS_LEGEND_MACOS, 16, U"\U00000153"},  /* KC_Q */
+    {LANG_ENZM, OS_LEGEND_MACOS, 17, U"\U000000AE"},  /* KC_R */
+    {LANG_ENZM, OS_LEGEND_MACOS, 18, U"\U000000DF"},  /* KC_S */
+    {LANG_ENZM, OS_LEGEND_MACOS, 19, U"\U00002020"},  /* KC_T */
+    {LANG_ENZM, OS_LEGEND_MACOS, 20, U"\U000000A8"},  /* KC_U */
+    {LANG_ENZM, OS_LEGEND_MACOS, 21, U"\U0000221A"},  /* KC_V */
+    {LANG_ENZM, OS_LEGEND_MACOS, 22, U"\U00002211"},  /* KC_W */
+    {LANG_ENZM, OS_LEGEND_MACOS, 23, U"\U00002248"},  /* KC_X */
+    {LANG_ENZM, OS_LEGEND_MACOS, 24, U"\U000000A5"},  /* KC_Y */
+    {LANG_ENZM, OS_LEGEND_MACOS, 25, U"\U000003A9"},  /* KC_Z */
+    {LANG_ENZM, OS_LEGEND_MACOS, 26, U"\U000000A1"},  /* KC_1 */
+    {LANG_ENZM, OS_LEGEND_MACOS, 30, U"\U0000221E"},  /* KC_5 */
+    {LANG_ENZM, OS_LEGEND_MACOS, 32, U"\U000000B6"},  /* KC_7 */
+    {LANG_ENZM, OS_LEGEND_MACOS, 34, U"\U000000AA"},  /* KC_9 */
+    {LANG_ENZM, OS_LEGEND_MACOS, 35, U"\U000000BA"},  /* KC_0 */
+    {LANG_ENZM, OS_LEGEND_MACOS, 42, U"\U00002260"},  /* KC_EQUAL */
+    {LANG_ENZM, OS_LEGEND_MACOS, 45, U"\U000000AB"},  /* KC_BACKSLASH */
+    {LANG_ENZM, OS_LEGEND_MACOS, 46, U"\U000000AB"},  /* KC_NONUS_HASH */
+    {LANG_ENZM, OS_LEGEND_MACOS, 48, U"\U000000E6"},  /* KC_QUOTE */
+    {LANG_ENZM, OS_LEGEND_MACOS, 50, U"\U00002264"},  /* KC_COMMA */
+    {LANG_ENZM, OS_LEGEND_MACOS, 51, U"\U00002265"},  /* KC_DOT */
+    {LANG_ENZM, OS_LEGEND_LINUX, 53, U"|"},  /* KC_NONUS_BACKSLASH */
+    {LANG_SWTZ, OS_LEGEND_MACOS, 0, U"\U000000E5"},  /* KC_A */
+    {LANG_SWTZ, OS_LEGEND_MACOS, 1, U"\U0000222B"},  /* KC_B */
+    {LANG_SWTZ, OS_LEGEND_MACOS, 2, U"\U000000E7"},  /* KC_C */
+    {LANG_SWTZ, OS_LEGEND_MACOS, 3, U"\U00002202"},  /* KC_D */
+    {LANG_SWTZ, OS_LEGEND_MACOS, 4, U"\U000000B4"},  /* KC_E */
+    {LANG_SWTZ, OS_LEGEND_MACOS, 5, U"\U00000192"},  /* KC_F */
+    {LANG_SWTZ, OS_LEGEND_MACOS, 6, U"\U000000A9"},  /* KC_G */
+    {LANG_SWTZ, OS_LEGEND_MACOS, 7, U"\U000002D9"},  /* KC_H */
+    {LANG_SWTZ, OS_LEGEND_MACOS, 8, U"\U000002C6"},  /* KC_I */
+    {LANG_SWTZ, OS_LEGEND_MACOS, 9, U"\U00002206"},  /* KC_J */
+    {LANG_SWTZ, OS_LEGEND_MACOS, 10, U"\U000002DA"},  /* KC_K */
+    {LANG_SWTZ, OS_LEGEND_MACOS, 11, U"\U000000AC"},  /* KC_L */
+    {LANG_SWTZ, OS_LEGEND_MACOS, 12, U"\U000000B5"},  /* KC_M */
+    {LANG_SWTZ, OS_LEGEND_MACOS, 13, U"\U000002DC"},  /* KC_N */
+    {LANG_SWTZ, OS_LEGEND_MACOS, 14, U"\U000000F8"},  /* KC_O */
+    {LANG_SWTZ, OS_LEGEND_MACOS, 15, U"\U000003C0"},  /* KC_P */
+    {LANG_SWTZ, OS_LEGEND_MACOS, 16, U"\U00000153"},  /* KC_Q */
+    {LANG_SWTZ, OS_LEGEND_MACOS, 17, U"\U000000AE"},  /* KC_R */
+    {LANG_SWTZ, OS_LEGEND_MACOS, 18, U"\U000000DF"},  /* KC_S */
+    {LANG_SWTZ, OS_LEGEND_MACOS, 19, U"\U00002020"},  /* KC_T */
+    {LANG_SWTZ, OS_LEGEND_MACOS, 20, U"\U000000A8"},  /* KC_U */
+    {LANG_SWTZ, OS_LEGEND_MACOS, 21, U"\U0000221A"},  /* KC_V */
+    {LANG_SWTZ, OS_LEGEND_MACOS, 22, U"\U00002211"},  /* KC_W */
+    {LANG_SWTZ, OS_LEGEND_MACOS, 23, U"\U00002248"},  /* KC_X */
+    {LANG_SWTZ, OS_LEGEND_MACOS, 24, U"\U000000A5"},  /* KC_Y */
+    {LANG_SWTZ, OS_LEGEND_MACOS, 25, U"\U000003A9"},  /* KC_Z */
+    {LANG_SWTZ, OS_LEGEND_MACOS, 26, U"\U000000A1"},  /* KC_1 */
+    {LANG_SWTZ, OS_LEGEND_MACOS, 30, U"\U0000221E"},  /* KC_5 */
+    {LANG_SWTZ, OS_LEGEND_MACOS, 32, U"\U000000B6"},  /* KC_7 */
+    {LANG_SWTZ, OS_LEGEND_MACOS, 34, U"\U000000AA"},  /* KC_9 */
+    {LANG_SWTZ, OS_LEGEND_MACOS, 35, U"\U000000BA"},  /* KC_0 */
+    {LANG_SWTZ, OS_LEGEND_MACOS, 42, U"\U00002260"},  /* KC_EQUAL */
+    {LANG_SWTZ, OS_LEGEND_MACOS, 45, U"\U000000AB"},  /* KC_BACKSLASH */
+    {LANG_SWTZ, OS_LEGEND_MACOS, 46, U"\U000000AB"},  /* KC_NONUS_HASH */
+    {LANG_SWTZ, OS_LEGEND_MACOS, 48, U"\U000000E6"},  /* KC_QUOTE */
+    {LANG_SWTZ, OS_LEGEND_MACOS, 50, U"\U00002264"},  /* KC_COMMA */
+    {LANG_SWTZ, OS_LEGEND_MACOS, 51, U"\U00002265"},  /* KC_DOT */
+    {LANG_SWTZ, OS_LEGEND_LINUX, 53, U"|"},  /* KC_NONUS_BACKSLASH */
+    {LANG_PTAO, OS_LEGEND_MACOS, 0, U"\U000000E5"},  /* KC_A */
+    {LANG_PTAO, OS_LEGEND_LINUX, 0, U"\U000000E6"},  /* KC_A */
+    {LANG_PTAO, OS_LEGEND_MACOS, 1, U"\U0000222B"},  /* KC_B */
+    {LANG_PTAO, OS_LEGEND_LINUX, 2, U"\U000000A2"},  /* KC_C */
+    {LANG_PTAO, OS_LEGEND_MACOS, 2, U"\U000000A9"},  /* KC_C */
+    {LANG_PTAO, OS_LEGEND_LINUX, 3, U"\U000000F0"},  /* KC_D */
+    {LANG_PTAO, OS_LEGEND_MACOS, 3, U"\U00002202"},  /* KC_D */
+    {LANG_PTAO, OS_LEGEND_MACOS, 4, U"\U000000E6"},  /* KC_E */
+    {LANG_PTAO, OS_LEGEND_WINDOWS, 4, U"\U000020AC"},  /* KC_E */
+    {LANG_PTAO, OS_LEGEND_LINUX, 5, U"\U00000111"},  /* KC_F */
+    {LANG_PTAO, OS_LEGEND_MACOS, 5, U"\U00000192"},  /* KC_F */
+    {LANG_PTAO, OS_LEGEND_LINUX, 6, U"\U0000014B"},  /* KC_G */
+    {LANG_PTAO, OS_LEGEND_MACOS, 6, U"\U000002D9"},  /* KC_G */
+    {LANG_PTAO, OS_LEGEND_LINUX, 7, U"\U00000127"},  /* KC_H */
+    {LANG_PTAO, OS_LEGEND_MACOS, 7, U"\U000002C7"},  /* KC_H */
+    {LANG_PTAO, OS_LEGEND_MACOS, 8, U"\U00000131"},  /* KC_I */
+    {LANG_PTAO, OS_LEGEND_LINUX, 8, U"\U00002192"},  /* KC_I */
+    {LANG_PTAO, OS_LEGEND_MACOS, 9, U"\U000000AF"},  /* KC_J */
+    {LANG_PTAO, OS_LEGEND_LINUX, 10, U"\U00000138"},  /* KC_K */
+    {LANG_PTAO, OS_LEGEND_MACOS, 10, U"\U0000201E"},  /* KC_K */
+    {LANG_PTAO, OS_LEGEND_LINUX, 11, U"\U00000142"},  /* KC_L */
+    {LANG_PTAO, OS_LEGEND_MACOS, 11, U"\U00002018"},  /* KC_L */
+    {LANG_PTAO, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 12, U"\U000000B5"},  /* KC_M */
+    {LANG_PTAO, OS_LEGEND_MACOS, 13, U"\U000000AC"},  /* KC_N */
+    {LANG_PTAO, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 14, U"\U000000F8"},  /* KC_O */
+    {LANG_PTAO, OS_LEGEND_LINUX, 15, U"\U000000FE"},  /* KC_P */
+    {LANG_PTAO, OS_LEGEND_MACOS, 15, U"\U000003C0"},  /* KC_P */
+    {LANG_PTAO, OS_LEGEND_LINUX, 16, U"@"},  /* KC_Q */
+    {LANG_PTAO, OS_LEGEND_MACOS, 16, U"\U00000153"},  /* KC_Q */
+    {LANG_PTAO, OS_LEGEND_MACOS, 17, U"\U000000AE"},  /* KC_R */
+    {LANG_PTAO, OS_LEGEND_LINUX, 17, U"\U000000B6"},  /* KC_R */
+    {LANG_PTAO, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 18, U"\U000000DF"},  /* KC_S */
+    {LANG_PTAO, OS_LEGEND_LINUX, 19, U"\U00000167"},  /* KC_T */
+    {LANG_PTAO, OS_LEGEND_MACOS, 19, U"\U00002122"},  /* KC_T */
+    {LANG_PTAO, OS_LEGEND_MACOS, 20, U"\U00002020"},  /* KC_U */
+    {LANG_PTAO, OS_LEGEND_LINUX, 20, U"\U00002193"},  /* KC_U */
+    {LANG_PTAO, OS_LEGEND_LINUX, 21, U"\U0000201E"},  /* KC_V */
+    {LANG_PTAO, OS_LEGEND_MACOS, 21, U"\U0000221A"},  /* KC_V */
+    {LANG_PTAO, OS_LEGEND_MACOS, 22, U"\U00002211"},  /* KC_W */
+    {LANG_PTAO, OS_LEGEND_MACOS, 23, U"\U000000AB"},  /* KC_X */
+    {LANG_PTAO, OS_LEGEND_LINUX, 23, U"\U000000BB"},  /* KC_X */
+    {LANG_PTAO, OS_LEGEND_MACOS, 24, U"\U000000A5"},  /* KC_Y */
+    {LANG_PTAO, OS_LEGEND_LINUX, 24, U"\U00002190"},  /* KC_Y */
+    {LANG_PTAO, OS_LEGEND_LINUX, 25, U"\U000000AB"},  /* KC_Z */
+    {LANG_PTAO, OS_LEGEND_MACOS, 25, U"\U000003A9"},  /* KC_Z */
+    {LANG_PTAO, OS_LEGEND_LINUX, 26, U"\U000000B9"},  /* KC_1 */
+    {LANG_PTAO, OS_LEGEND_LINUX, 30, U"\U000000BD"},  /* KC_5 */
+    {LANG_PTAO, OS_LEGEND_MACOS, 30, U"\U00002030"},  /* KC_5 */
+    {LANG_PTAO, OS_LEGEND_LINUX, 31, U"\U000000AC"},  /* KC_6 */
+    {LANG_PTAO, OS_LEGEND_MACOS, 31, U"\U000000B6"},  /* KC_6 */
+    {LANG_PTAO, OS_LEGEND_MACOS, 35, U"\U00002260"},  /* KC_0 */
+    {LANG_PTAO, OS_LEGEND_LINUX, 41, U"\\"},  /* KC_MINUS */
+    {LANG_PTAO, OS_LEGEND_LINUX, 42, U"\U000000B8"},  /* KC_EQUAL */
+    {LANG_PTAO, OS_LEGEND_WINDOWS, 44, U"]"},  /* KC_RBRC */
+    {LANG_PTAO, OS_LEGEND_LINUX, 44, U"~"},  /* KC_RBRC */
+    {LANG_PTAO, OS_LEGEND_LINUX, 45, U"`"},  /* KC_BACKSLASH */
+    {LANG_PTAO, OS_LEGEND_MACOS, 45, U"\U00002039"},  /* KC_BACKSLASH */
+    {LANG_PTAO, OS_LEGEND_MACOS, 46, U"\U00002039"},  /* KC_NONUS_HASH */
+    {LANG_PTAO, OS_LEGEND_LINUX, 47, U"\U000000B4"},  /* KC_SEMICOLON */
+    {LANG_PTAO, OS_LEGEND_MACOS, 47, U"\U000000B8"},  /* KC_SEMICOLON */
+    {LANG_PTAO, OS_LEGEND_LINUX, 48, U"^"},  /* KC_QUOTE */
+    {LANG_PTAO, OS_LEGEND_MACOS, 48, U"\U000002DC"},  /* KC_QUOTE */
+    {LANG_PTAO, OS_LEGEND_LINUX, 49, U"\U000000AC"},  /* KC_GRAVE */
+    {LANG_PTAO, OS_LEGEND_MACOS, 49, U"\U00002264"},  /* KC_GRAVE */
+    {LANG_PTAO, OS_LEGEND_LINUX, 51, U"\U000000B7"},  /* KC_DOT */
+    {LANG_PTAO, OS_LEGEND_LINUX, 53, U"\\"},  /* KC_NONUS_BACKSLASH */
+    {LANG_PTMZ, OS_LEGEND_MACOS, 0, U"\U000000E5"},  /* KC_A */
+    {LANG_PTMZ, OS_LEGEND_LINUX, 0, U"\U000000E6"},  /* KC_A */
+    {LANG_PTMZ, OS_LEGEND_MACOS, 1, U"\U0000222B"},  /* KC_B */
+    {LANG_PTMZ, OS_LEGEND_LINUX, 2, U"\U000000A2"},  /* KC_C */
+    {LANG_PTMZ, OS_LEGEND_MACOS, 2, U"\U000000A9"},  /* KC_C */
+    {LANG_PTMZ, OS_LEGEND_LINUX, 3, U"\U000000F0"},  /* KC_D */
+    {LANG_PTMZ, OS_LEGEND_MACOS, 3, U"\U00002202"},  /* KC_D */
+    {LANG_PTMZ, OS_LEGEND_MACOS, 4, U"\U000000E6"},  /* KC_E */
+    {LANG_PTMZ, OS_LEGEND_WINDOWS, 4, U"\U000020AC"},  /* KC_E */
+    {LANG_PTMZ, OS_LEGEND_LINUX, 5, U"\U00000111"},  /* KC_F */
+    {LANG_PTMZ, OS_LEGEND_MACOS, 5, U"\U00000192"},  /* KC_F */
+    {LANG_PTMZ, OS_LEGEND_LINUX, 6, U"\U0000014B"},  /* KC_G */
+    {LANG_PTMZ, OS_LEGEND_MACOS, 6, U"\U000002D9"},  /* KC_G */
+    {LANG_PTMZ, OS_LEGEND_LINUX, 7, U"\U00000127"},  /* KC_H */
+    {LANG_PTMZ, OS_LEGEND_MACOS, 7, U"\U000002C7"},  /* KC_H */
+    {LANG_PTMZ, OS_LEGEND_MACOS, 8, U"\U00000131"},  /* KC_I */
+    {LANG_PTMZ, OS_LEGEND_LINUX, 8, U"\U00002192"},  /* KC_I */
+    {LANG_PTMZ, OS_LEGEND_MACOS, 9, U"\U000000AF"},  /* KC_J */
+    {LANG_PTMZ, OS_LEGEND_LINUX, 10, U"\U00000138"},  /* KC_K */
+    {LANG_PTMZ, OS_LEGEND_MACOS, 10, U"\U0000201E"},  /* KC_K */
+    {LANG_PTMZ, OS_LEGEND_LINUX, 11, U"\U00000142"},  /* KC_L */
+    {LANG_PTMZ, OS_LEGEND_MACOS, 11, U"\U00002018"},  /* KC_L */
+    {LANG_PTMZ, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 12, U"\U000000B5"},  /* KC_M */
+    {LANG_PTMZ, OS_LEGEND_MACOS, 13, U"\U000000AC"},  /* KC_N */
+    {LANG_PTMZ, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 14, U"\U000000F8"},  /* KC_O */
+    {LANG_PTMZ, OS_LEGEND_LINUX, 15, U"\U000000FE"},  /* KC_P */
+    {LANG_PTMZ, OS_LEGEND_MACOS, 15, U"\U000003C0"},  /* KC_P */
+    {LANG_PTMZ, OS_LEGEND_LINUX, 16, U"@"},  /* KC_Q */
+    {LANG_PTMZ, OS_LEGEND_MACOS, 16, U"\U00000153"},  /* KC_Q */
+    {LANG_PTMZ, OS_LEGEND_MACOS, 17, U"\U000000AE"},  /* KC_R */
+    {LANG_PTMZ, OS_LEGEND_LINUX, 17, U"\U000000B6"},  /* KC_R */
+    {LANG_PTMZ, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 18, U"\U000000DF"},  /* KC_S */
+    {LANG_PTMZ, OS_LEGEND_LINUX, 19, U"\U00000167"},  /* KC_T */
+    {LANG_PTMZ, OS_LEGEND_MACOS, 19, U"\U00002122"},  /* KC_T */
+    {LANG_PTMZ, OS_LEGEND_MACOS, 20, U"\U00002020"},  /* KC_U */
+    {LANG_PTMZ, OS_LEGEND_LINUX, 20, U"\U00002193"},  /* KC_U */
+    {LANG_PTMZ, OS_LEGEND_LINUX, 21, U"\U0000201E"},  /* KC_V */
+    {LANG_PTMZ, OS_LEGEND_MACOS, 21, U"\U0000221A"},  /* KC_V */
+    {LANG_PTMZ, OS_LEGEND_MACOS, 22, U"\U00002211"},  /* KC_W */
+    {LANG_PTMZ, OS_LEGEND_MACOS, 23, U"\U000000AB"},  /* KC_X */
+    {LANG_PTMZ, OS_LEGEND_LINUX, 23, U"\U000000BB"},  /* KC_X */
+    {LANG_PTMZ, OS_LEGEND_MACOS, 24, U"\U000000A5"},  /* KC_Y */
+    {LANG_PTMZ, OS_LEGEND_LINUX, 24, U"\U00002190"},  /* KC_Y */
+    {LANG_PTMZ, OS_LEGEND_LINUX, 25, U"\U000000AB"},  /* KC_Z */
+    {LANG_PTMZ, OS_LEGEND_MACOS, 25, U"\U000003A9"},  /* KC_Z */
+    {LANG_PTMZ, OS_LEGEND_LINUX, 26, U"\U000000B9"},  /* KC_1 */
+    {LANG_PTMZ, OS_LEGEND_LINUX, 30, U"\U000000BD"},  /* KC_5 */
+    {LANG_PTMZ, OS_LEGEND_MACOS, 30, U"\U00002030"},  /* KC_5 */
+    {LANG_PTMZ, OS_LEGEND_LINUX, 31, U"\U000000AC"},  /* KC_6 */
+    {LANG_PTMZ, OS_LEGEND_MACOS, 31, U"\U000000B6"},  /* KC_6 */
+    {LANG_PTMZ, OS_LEGEND_MACOS, 35, U"\U00002260"},  /* KC_0 */
+    {LANG_PTMZ, OS_LEGEND_LINUX, 41, U"\\"},  /* KC_MINUS */
+    {LANG_PTMZ, OS_LEGEND_LINUX, 42, U"\U000000B8"},  /* KC_EQUAL */
+    {LANG_PTMZ, OS_LEGEND_WINDOWS, 44, U"]"},  /* KC_RBRC */
+    {LANG_PTMZ, OS_LEGEND_LINUX, 44, U"~"},  /* KC_RBRC */
+    {LANG_PTMZ, OS_LEGEND_LINUX, 45, U"`"},  /* KC_BACKSLASH */
+    {LANG_PTMZ, OS_LEGEND_MACOS, 45, U"\U00002039"},  /* KC_BACKSLASH */
+    {LANG_PTMZ, OS_LEGEND_MACOS, 46, U"\U00002039"},  /* KC_NONUS_HASH */
+    {LANG_PTMZ, OS_LEGEND_LINUX, 47, U"\U000000B4"},  /* KC_SEMICOLON */
+    {LANG_PTMZ, OS_LEGEND_MACOS, 47, U"\U000000B8"},  /* KC_SEMICOLON */
+    {LANG_PTMZ, OS_LEGEND_LINUX, 48, U"^"},  /* KC_QUOTE */
+    {LANG_PTMZ, OS_LEGEND_MACOS, 48, U"\U000002DC"},  /* KC_QUOTE */
+    {LANG_PTMZ, OS_LEGEND_LINUX, 49, U"\U000000AC"},  /* KC_GRAVE */
+    {LANG_PTMZ, OS_LEGEND_MACOS, 49, U"\U00002264"},  /* KC_GRAVE */
+    {LANG_PTMZ, OS_LEGEND_LINUX, 51, U"\U000000B7"},  /* KC_DOT */
+    {LANG_PTMZ, OS_LEGEND_LINUX, 53, U"\\"},  /* KC_NONUS_BACKSLASH */
+    {LANG_BNBD, OS_LEGEND_LINUX, 0, U"\U0000098B"},  /* KC_A */
+    {LANG_BNBD, OS_LEGEND_LINUX, 2, U"\U0000098F"},  /* KC_C */
+    {LANG_BNBD, OS_LEGEND_LINUX, 3, U"\U00000987"},  /* KC_D */
+    {LANG_BNBD, OS_LEGEND_WINDOWS, 5, U"\U000009E2"},  /* KC_F */
+    {LANG_BNBD, OS_LEGEND_LINUX, 6, U"\U00000965"},  /* KC_G */
+    {LANG_BNBD, OS_LEGEND_LINUX, 7, U"\U00000986"},  /* KC_H */
+    {LANG_BNBD, OS_LEGEND_MACOS, 12, U"<"},  /* KC_M */
+    {LANG_BNBD, OS_LEGEND_LINUX, 18, U"\U00000989"},  /* KC_S */
+    {LANG_BNBD, OS_LEGEND_LINUX, 23, U"\U00000993"},  /* KC_X */
+    {LANG_BNBD, OS_LEGEND_MACOS, 46, U"\\"},  /* KC_NONUS_HASH */
+    {LANG_BNBD, OS_LEGEND_MACOS, 51, U"\U00000965"},  /* KC_DOT */
+    {LANG_BNBD, OS_LEGEND_LINUX, 51, U"\U0000E123"},  /* KC_DOT */
+    {LANG_BNBD, OS_LEGEND_LINUX, 53, U"|"},  /* KC_NONUS_BACKSLASH */
+    {LANG_ENIN, OS_LEGEND_MACOS, 0, U"\U000000AF"},  /* KC_A */
+    {LANG_ENIN, OS_LEGEND_MACOS, 1, U"\U000002D8"},  /* KC_B */
+    {LANG_ENIN, OS_LEGEND_MACOS, 2, U"\U000000B8"},  /* KC_C */
+    {LANG_ENIN, OS_LEGEND_MACOS, 4, U"\U000000B4"},  /* KC_E */
+    {LANG_ENIN, OS_LEGEND_MACOS, 6, U"\U000000A9"},  /* KC_G */
+    {LANG_ENIN, OS_LEGEND_MACOS, 7, U"\U000002CD"},  /* KC_H */
+    {LANG_ENIN, OS_LEGEND_MACOS, 9, U"\U000002DD"},  /* KC_J */
+    {LANG_ENIN, OS_LEGEND_MACOS, 10, U"\U000002DA"},  /* KC_K */
+    {LANG_ENIN, OS_LEGEND_MACOS, 11, U"-"},  /* KC_L */
+    {LANG_ENIN, OS_LEGEND_MACOS, 12, U"\U000002DB"},  /* KC_M */
+    {LANG_ENIN, OS_LEGEND_MACOS, 13, U"\U000002DC"},  /* KC_N */
+    {LANG_ENIN, OS_LEGEND_MACOS, 15, U","},  /* KC_P */
+    {LANG_ENIN, OS_LEGEND_MACOS, 20, U"\U000000A8"},  /* KC_U */
+    {LANG_ENIN, OS_LEGEND_MACOS, 21, U"\U000002C7"},  /* KC_V */
+    {LANG_ENIN, OS_LEGEND_MACOS, 22, U"\U000002D9"},  /* KC_W */
+    {LANG_ENIN, OS_LEGEND_MACOS, 23, U"."},  /* KC_X */
+    {LANG_ENIN, OS_LEGEND_MACOS, 24, U"\U000000A5"},  /* KC_Y */
+    {LANG_ENIN, OS_LEGEND_MACOS, 26, U"\U000000A1"},  /* KC_1 */
+    {LANG_ENIN, OS_LEGEND_MACOS, 31, U"\U000002C6"},  /* KC_6 */
+    {LANG_ENIN, OS_LEGEND_MACOS, 32, U"\U000000B6"},  /* KC_7 */
+    {LANG_ENIN, OS_LEGEND_MACOS, 42, U"\U00002260"},  /* KC_EQUAL */
+    {LANG_ENIN, OS_LEGEND_MACOS, 45, U"\U000000AB"},  /* KC_BACKSLASH */
+    {LANG_ENIN, OS_LEGEND_MACOS, 46, U"\U000000AB"},  /* KC_NONUS_HASH */
+    {LANG_ENIN, OS_LEGEND_MACOS, 50, U"\U00002264"},  /* KC_COMMA */
+    {LANG_ENIN, OS_LEGEND_MACOS, 51, U"\U00002265"},  /* KC_DOT */
+    {LANG_ENIN, OS_LEGEND_LINUX, 53, U"|"},  /* KC_NONUS_BACKSLASH */
+    {LANG_ENPK, OS_LEGEND_MACOS, 0, U"\U000000E5"},  /* KC_A */
+    {LANG_ENPK, OS_LEGEND_MACOS, 1, U"\U0000222B"},  /* KC_B */
+    {LANG_ENPK, OS_LEGEND_MACOS, 2, U"\U000000E7"},  /* KC_C */
+    {LANG_ENPK, OS_LEGEND_MACOS, 3, U"\U00002202"},  /* KC_D */
+    {LANG_ENPK, OS_LEGEND_MACOS, 4, U"\U000000B4"},  /* KC_E */
+    {LANG_ENPK, OS_LEGEND_MACOS, 5, U"\U00000192"},  /* KC_F */
+    {LANG_ENPK, OS_LEGEND_MACOS, 6, U"\U000000A9"},  /* KC_G */
+    {LANG_ENPK, OS_LEGEND_MACOS, 7, U"\U000002D9"},  /* KC_H */
+    {LANG_ENPK, OS_LEGEND_MACOS, 8, U"\U000002C6"},  /* KC_I */
+    {LANG_ENPK, OS_LEGEND_MACOS, 9, U"\U00002206"},  /* KC_J */
+    {LANG_ENPK, OS_LEGEND_MACOS, 10, U"\U000002DA"},  /* KC_K */
+    {LANG_ENPK, OS_LEGEND_MACOS, 11, U"\U000000AC"},  /* KC_L */
+    {LANG_ENPK, OS_LEGEND_MACOS, 12, U"\U000000B5"},  /* KC_M */
+    {LANG_ENPK, OS_LEGEND_MACOS, 13, U"\U000002DC"},  /* KC_N */
+    {LANG_ENPK, OS_LEGEND_MACOS, 14, U"\U000000F8"},  /* KC_O */
+    {LANG_ENPK, OS_LEGEND_MACOS, 15, U"\U000003C0"},  /* KC_P */
+    {LANG_ENPK, OS_LEGEND_MACOS, 16, U"\U00000153"},  /* KC_Q */
+    {LANG_ENPK, OS_LEGEND_MACOS, 17, U"\U000000AE"},  /* KC_R */
+    {LANG_ENPK, OS_LEGEND_MACOS, 18, U"\U000000DF"},  /* KC_S */
+    {LANG_ENPK, OS_LEGEND_MACOS, 19, U"\U00002020"},  /* KC_T */
+    {LANG_ENPK, OS_LEGEND_MACOS, 20, U"\U000000A8"},  /* KC_U */
+    {LANG_ENPK, OS_LEGEND_MACOS, 21, U"\U0000221A"},  /* KC_V */
+    {LANG_ENPK, OS_LEGEND_MACOS, 22, U"\U00002211"},  /* KC_W */
+    {LANG_ENPK, OS_LEGEND_MACOS, 23, U"\U00002248"},  /* KC_X */
+    {LANG_ENPK, OS_LEGEND_MACOS, 24, U"\U000000A5"},  /* KC_Y */
+    {LANG_ENPK, OS_LEGEND_MACOS, 25, U"\U000003A9"},  /* KC_Z */
+    {LANG_ENPK, OS_LEGEND_MACOS, 26, U"\U000000A1"},  /* KC_1 */
+    {LANG_ENPK, OS_LEGEND_MACOS, 30, U"\U0000221E"},  /* KC_5 */
+    {LANG_ENPK, OS_LEGEND_MACOS, 32, U"\U000000B6"},  /* KC_7 */
+    {LANG_ENPK, OS_LEGEND_MACOS, 34, U"\U000000AA"},  /* KC_9 */
+    {LANG_ENPK, OS_LEGEND_MACOS, 35, U"\U000000BA"},  /* KC_0 */
+    {LANG_ENPK, OS_LEGEND_MACOS, 42, U"\U00002260"},  /* KC_EQUAL */
+    {LANG_ENPK, OS_LEGEND_MACOS, 45, U"\U000000AB"},  /* KC_BACKSLASH */
+    {LANG_ENPK, OS_LEGEND_MACOS, 46, U"\U000000AB"},  /* KC_NONUS_HASH */
+    {LANG_ENPK, OS_LEGEND_MACOS, 48, U"\U000000E6"},  /* KC_QUOTE */
+    {LANG_ENPK, OS_LEGEND_MACOS, 50, U"\U00002264"},  /* KC_COMMA */
+    {LANG_ENPK, OS_LEGEND_MACOS, 51, U"\U00002265"},  /* KC_DOT */
+    {LANG_ENPK, OS_LEGEND_LINUX, 53, U"|"},  /* KC_NONUS_BACKSLASH */
+    {LANG_ENPH, OS_LEGEND_MACOS, 0, U"\U000000E5"},  /* KC_A */
+    {LANG_ENPH, OS_LEGEND_LINUX, 0, U"\U000000E6"},  /* KC_A */
+    {LANG_ENPH, OS_LEGEND_MACOS, 1, U"\U0000222B"},  /* KC_B */
+    {LANG_ENPH, OS_LEGEND_LINUX, 2, U"\U000000A9"},  /* KC_C */
+    {LANG_ENPH, OS_LEGEND_MACOS, 2, U"\U000000E7"},  /* KC_C */
+    {LANG_ENPH, OS_LEGEND_MACOS, 3, U"\U00002202"},  /* KC_D */
+    {LANG_ENPH, OS_LEGEND_MACOS, 4, U"\U000000B4"},  /* KC_E */
+    {LANG_ENPH, OS_LEGEND_LINUX, 4, U"\U00000153"},  /* KC_E */
+    {LANG_ENPH, OS_LEGEND_MACOS, 5, U"\U00000192"},  /* KC_F */
+    {LANG_ENPH, OS_LEGEND_MACOS, 6, U"\U000000A9"},  /* KC_G */
+    {LANG_ENPH, OS_LEGEND_MACOS, 7, U"\U000002D9"},  /* KC_H */
+    {LANG_ENPH, OS_LEGEND_LINUX, 8, U"\U00000131"},  /* KC_I */
+    {LANG_ENPH, OS_LEGEND_MACOS, 8, U"\U000002C6"},  /* KC_I */
+    {LANG_ENPH, OS_LEGEND_MACOS, 9, U"\U00002206"},  /* KC_J */
+    {LANG_ENPH, OS_LEGEND_MACOS, 10, U"\U000002DA"},  /* KC_K */
+    {LANG_ENPH, OS_LEGEND_MACOS, 11, U"\U000000AC"},  /* KC_L */
+    {LANG_ENPH, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 12, U"\U000000B5"},  /* KC_M */
+    {LANG_ENPH, OS_LEGEND_LINUX, 13, U"\U000000F1"},  /* KC_N */
+    {LANG_ENPH, OS_LEGEND_MACOS, 13, U"\U000002DC"},  /* KC_N */
+    {LANG_ENPH, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 14, U"\U000000F8"},  /* KC_O */
+    {LANG_ENPH, OS_LEGEND_MACOS, 15, U"\U000003C0"},  /* KC_P */
+    {LANG_ENPH, OS_LEGEND_MACOS, 16, U"\U00000153"},  /* KC_Q */
+    {LANG_ENPH, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 17, U"\U000000AE"},  /* KC_R */
+    {LANG_ENPH, OS_LEGEND_LINUX, 18, U"\U000000A7"},  /* KC_S */
+    {LANG_ENPH, OS_LEGEND_MACOS, 18, U"\U000000DF"},  /* KC_S */
+    {LANG_ENPH, OS_LEGEND_MACOS, 19, U"\U00002020"},  /* KC_T */
+    {LANG_ENPH, OS_LEGEND_LINUX, 19, U"\U00002122"},  /* KC_T */
+    {LANG_ENPH, OS_LEGEND_MACOS, 20, U"\U000000A8"},  /* KC_U */
+    {LANG_ENPH, OS_LEGEND_MACOS, 21, U"\U0000221A"},  /* KC_V */
+    {LANG_ENPH, OS_LEGEND_MACOS, 22, U"\U00002211"},  /* KC_W */
+    {LANG_ENPH, OS_LEGEND_LINUX, 23, U"\U000000D7"},  /* KC_X */
+    {LANG_ENPH, OS_LEGEND_MACOS, 23, U"\U00002248"},  /* KC_X */
+    {LANG_ENPH, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 24, U"\U000000A5"},  /* KC_Y */
+    {LANG_ENPH, OS_LEGEND_LINUX, 25, U"\U000000AB"},  /* KC_Z */
+    {LANG_ENPH, OS_LEGEND_MACOS, 25, U"\U000003A9"},  /* KC_Z */
+    {LANG_ENPH, OS_LEGEND_MACOS, 26, U"\U000000A1"},  /* KC_1 */
+    {LANG_ENPH, OS_LEGEND_LINUX, 26, U"\U000000B9"},  /* KC_1 */
+    {LANG_ENPH, OS_LEGEND_LINUX, 27, U"\U000000B2"},  /* KC_2 */
+    {LANG_ENPH, OS_LEGEND_LINUX, 28, U"\U000000B3"},  /* KC_3 */
+    {LANG_ENPH, OS_LEGEND_LINUX, 29, U"\U000000BC"},  /* KC_4 */
+    {LANG_ENPH, OS_LEGEND_LINUX, 30, U"\U000000BD"},  /* KC_5 */
+    {LANG_ENPH, OS_LEGEND_MACOS, 30, U"\U0000221E"},  /* KC_5 */
+    {LANG_ENPH, OS_LEGEND_LINUX, 31, U"\U000000BE"},  /* KC_6 */
+    {LANG_ENPH, OS_LEGEND_MACOS, 32, U"\U000000B6"},  /* KC_7 */
+    {LANG_ENPH, OS_LEGEND_LINUX, 32, U"\U0000215B"},  /* KC_7 */
+    {LANG_ENPH, OS_LEGEND_LINUX, 33, U"\U0000215C"},  /* KC_8 */
+    {LANG_ENPH, OS_LEGEND_MACOS, 34, U"\U000000AA"},  /* KC_9 */
+    {LANG_ENPH, OS_LEGEND_LINUX, 34, U"\U0000215D"},  /* KC_9 */
+    {LANG_ENPH, OS_LEGEND_MACOS, 35, U"\U000000BA"},  /* KC_0 */
+    {LANG_ENPH, OS_LEGEND_LINUX, 35, U"\U0000215E"},  /* KC_0 */
+    {LANG_ENPH, OS_LEGEND_LINUX, 41, U"\U000000AC"},  /* KC_MINUS */
+    {LANG_ENPH, OS_LEGEND_MACOS, 42, U"\U00002260"},  /* KC_EQUAL */
+    {LANG_ENPH, OS_LEGEND_MACOS, 45, U"\U000000AB"},  /* KC_BACKSLASH */
+    {LANG_ENPH, OS_LEGEND_LINUX, 45, U"\U00000259"},  /* KC_BACKSLASH */
+    {LANG_ENPH, OS_LEGEND_MACOS, 46, U"\U000000AB"},  /* KC_NONUS_HASH */
+    {LANG_ENPH, OS_LEGEND_MACOS, 48, U"\U000000E6"},  /* KC_QUOTE */
+    {LANG_ENPH, OS_LEGEND_LINUX, 48, U"\U0000E1A1"},  /* KC_QUOTE */
+    {LANG_ENPH, OS_LEGEND_LINUX, 49, U"\U0000E1A0"},  /* KC_GRAVE */
+    {LANG_ENPH, OS_LEGEND_MACOS, 50, U"\U00002264"},  /* KC_COMMA */
+    {LANG_ENPH, OS_LEGEND_MACOS, 51, U"\U00002265"},  /* KC_DOT */
+    {LANG_ENPH, OS_LEGEND_LINUX, 53, U"|"},  /* KC_NONUS_BACKSLASH */
+    {LANG_ENSG, OS_LEGEND_MACOS, 0, U"\U000000E5"},  /* KC_A */
+    {LANG_ENSG, OS_LEGEND_MACOS, 1, U"\U0000222B"},  /* KC_B */
+    {LANG_ENSG, OS_LEGEND_MACOS, 2, U"\U000000E7"},  /* KC_C */
+    {LANG_ENSG, OS_LEGEND_MACOS, 3, U"\U00002202"},  /* KC_D */
+    {LANG_ENSG, OS_LEGEND_MACOS, 4, U"\U000000B4"},  /* KC_E */
+    {LANG_ENSG, OS_LEGEND_MACOS, 5, U"\U00000192"},  /* KC_F */
+    {LANG_ENSG, OS_LEGEND_MACOS, 6, U"\U000000A9"},  /* KC_G */
+    {LANG_ENSG, OS_LEGEND_MACOS, 7, U"\U000002D9"},  /* KC_H */
+    {LANG_ENSG, OS_LEGEND_MACOS, 8, U"\U000002C6"},  /* KC_I */
+    {LANG_ENSG, OS_LEGEND_MACOS, 9, U"\U00002206"},  /* KC_J */
+    {LANG_ENSG, OS_LEGEND_MACOS, 10, U"\U000002DA"},  /* KC_K */
+    {LANG_ENSG, OS_LEGEND_MACOS, 11, U"\U000000AC"},  /* KC_L */
+    {LANG_ENSG, OS_LEGEND_MACOS, 12, U"\U000000B5"},  /* KC_M */
+    {LANG_ENSG, OS_LEGEND_MACOS, 13, U"\U000002DC"},  /* KC_N */
+    {LANG_ENSG, OS_LEGEND_MACOS, 14, U"\U000000F8"},  /* KC_O */
+    {LANG_ENSG, OS_LEGEND_MACOS, 15, U"\U000003C0"},  /* KC_P */
+    {LANG_ENSG, OS_LEGEND_MACOS, 16, U"\U00000153"},  /* KC_Q */
+    {LANG_ENSG, OS_LEGEND_MACOS, 17, U"\U000000AE"},  /* KC_R */
+    {LANG_ENSG, OS_LEGEND_MACOS, 18, U"\U000000DF"},  /* KC_S */
+    {LANG_ENSG, OS_LEGEND_MACOS, 19, U"\U00002020"},  /* KC_T */
+    {LANG_ENSG, OS_LEGEND_MACOS, 20, U"\U000000A8"},  /* KC_U */
+    {LANG_ENSG, OS_LEGEND_MACOS, 21, U"\U0000221A"},  /* KC_V */
+    {LANG_ENSG, OS_LEGEND_MACOS, 22, U"\U00002211"},  /* KC_W */
+    {LANG_ENSG, OS_LEGEND_MACOS, 23, U"\U00002248"},  /* KC_X */
+    {LANG_ENSG, OS_LEGEND_MACOS, 24, U"\U000000A5"},  /* KC_Y */
+    {LANG_ENSG, OS_LEGEND_MACOS, 25, U"\U000003A9"},  /* KC_Z */
+    {LANG_ENSG, OS_LEGEND_MACOS, 26, U"\U000000A1"},  /* KC_1 */
+    {LANG_ENSG, OS_LEGEND_MACOS, 30, U"\U0000221E"},  /* KC_5 */
+    {LANG_ENSG, OS_LEGEND_MACOS, 32, U"\U000000B6"},  /* KC_7 */
+    {LANG_ENSG, OS_LEGEND_MACOS, 34, U"\U000000AA"},  /* KC_9 */
+    {LANG_ENSG, OS_LEGEND_MACOS, 35, U"\U000000BA"},  /* KC_0 */
+    {LANG_ENSG, OS_LEGEND_MACOS, 42, U"\U00002260"},  /* KC_EQUAL */
+    {LANG_ENSG, OS_LEGEND_MACOS, 45, U"\U000000AB"},  /* KC_BACKSLASH */
+    {LANG_ENSG, OS_LEGEND_MACOS, 46, U"\U000000AB"},  /* KC_NONUS_HASH */
+    {LANG_ENSG, OS_LEGEND_MACOS, 48, U"\U000000E6"},  /* KC_QUOTE */
+    {LANG_ENSG, OS_LEGEND_MACOS, 50, U"\U00002264"},  /* KC_COMMA */
+    {LANG_ENSG, OS_LEGEND_MACOS, 51, U"\U00002265"},  /* KC_DOT */
+    {LANG_ENSG, OS_LEGEND_LINUX, 53, U"|"},  /* KC_NONUS_BACKSLASH */
+    {LANG_ENLK, OS_LEGEND_MACOS, 0, U"\U000000E5"},  /* KC_A */
+    {LANG_ENLK, OS_LEGEND_MACOS, 1, U"\U0000222B"},  /* KC_B */
+    {LANG_ENLK, OS_LEGEND_MACOS, 2, U"\U000000E7"},  /* KC_C */
+    {LANG_ENLK, OS_LEGEND_MACOS, 3, U"\U00002202"},  /* KC_D */
+    {LANG_ENLK, OS_LEGEND_MACOS, 4, U"\U000000B4"},  /* KC_E */
+    {LANG_ENLK, OS_LEGEND_MACOS, 5, U"\U00000192"},  /* KC_F */
+    {LANG_ENLK, OS_LEGEND_MACOS, 6, U"\U000000A9"},  /* KC_G */
+    {LANG_ENLK, OS_LEGEND_MACOS, 7, U"\U000002D9"},  /* KC_H */
+    {LANG_ENLK, OS_LEGEND_MACOS, 8, U"\U000002C6"},  /* KC_I */
+    {LANG_ENLK, OS_LEGEND_MACOS, 9, U"\U00002206"},  /* KC_J */
+    {LANG_ENLK, OS_LEGEND_MACOS, 10, U"\U000002DA"},  /* KC_K */
+    {LANG_ENLK, OS_LEGEND_MACOS, 11, U"\U000000AC"},  /* KC_L */
+    {LANG_ENLK, OS_LEGEND_MACOS, 12, U"\U000000B5"},  /* KC_M */
+    {LANG_ENLK, OS_LEGEND_MACOS, 13, U"\U000002DC"},  /* KC_N */
+    {LANG_ENLK, OS_LEGEND_MACOS, 14, U"\U000000F8"},  /* KC_O */
+    {LANG_ENLK, OS_LEGEND_MACOS, 15, U"\U000003C0"},  /* KC_P */
+    {LANG_ENLK, OS_LEGEND_MACOS, 16, U"\U00000153"},  /* KC_Q */
+    {LANG_ENLK, OS_LEGEND_MACOS, 17, U"\U000000AE"},  /* KC_R */
+    {LANG_ENLK, OS_LEGEND_MACOS, 18, U"\U000000DF"},  /* KC_S */
+    {LANG_ENLK, OS_LEGEND_MACOS, 19, U"\U00002020"},  /* KC_T */
+    {LANG_ENLK, OS_LEGEND_MACOS, 20, U"\U000000A8"},  /* KC_U */
+    {LANG_ENLK, OS_LEGEND_MACOS, 21, U"\U0000221A"},  /* KC_V */
+    {LANG_ENLK, OS_LEGEND_MACOS, 22, U"\U00002211"},  /* KC_W */
+    {LANG_ENLK, OS_LEGEND_MACOS, 23, U"\U00002248"},  /* KC_X */
+    {LANG_ENLK, OS_LEGEND_MACOS, 24, U"\U000000A5"},  /* KC_Y */
+    {LANG_ENLK, OS_LEGEND_MACOS, 25, U"\U000003A9"},  /* KC_Z */
+    {LANG_ENLK, OS_LEGEND_MACOS, 26, U"\U000000A1"},  /* KC_1 */
+    {LANG_ENLK, OS_LEGEND_MACOS, 30, U"\U0000221E"},  /* KC_5 */
+    {LANG_ENLK, OS_LEGEND_MACOS, 32, U"\U000000B6"},  /* KC_7 */
+    {LANG_ENLK, OS_LEGEND_MACOS, 34, U"\U000000AA"},  /* KC_9 */
+    {LANG_ENLK, OS_LEGEND_MACOS, 35, U"\U000000BA"},  /* KC_0 */
+    {LANG_ENLK, OS_LEGEND_MACOS, 42, U"\U00002260"},  /* KC_EQUAL */
+    {LANG_ENLK, OS_LEGEND_MACOS, 45, U"\U000000AB"},  /* KC_BACKSLASH */
+    {LANG_ENLK, OS_LEGEND_MACOS, 46, U"\U000000AB"},  /* KC_NONUS_HASH */
+    {LANG_ENLK, OS_LEGEND_MACOS, 48, U"\U000000E6"},  /* KC_QUOTE */
+    {LANG_ENLK, OS_LEGEND_MACOS, 50, U"\U00002264"},  /* KC_COMMA */
+    {LANG_ENLK, OS_LEGEND_MACOS, 51, U"\U00002265"},  /* KC_DOT */
+    {LANG_ENLK, OS_LEGEND_LINUX, 53, U"|"},  /* KC_NONUS_BACKSLASH */
+    {LANG_KYKG, OS_LEGEND_MACOS, 15, U"\U00002018"},  /* KC_P */
+    {LANG_KYKG, OS_LEGEND_MACOS, 30, U"\U000000A9"},  /* KC_5 */
+    {LANG_KYKG, OS_LEGEND_MACOS, 33, U"\U000020BD"},  /* KC_8 */
+    {LANG_KYKG, OS_LEGEND_MACOS, 42, U"\U00002260"},  /* KC_EQUAL */
+    {LANG_KYKG, OS_LEGEND_LINUX, 53, U"|"},  /* KC_NONUS_BACKSLASH */
+    {LANG_TGTJ, OS_LEGEND_LINUX, 27, U"\U000000AB"},  /* KC_2 */
+    {LANG_TGTJ, OS_LEGEND_MACOS, 30, U"\U000000A9"},  /* KC_5 */
+    {LANG_TGTJ, OS_LEGEND_MACOS, 33, U"\U000020BD"},  /* KC_8 */
+    {LANG_TGTJ, OS_LEGEND_MACOS, 44, U"\U000000AB"},  /* KC_RBRC */
+    {LANG_TGTJ, OS_LEGEND_LINUX, 53, U"|"},  /* KC_NONUS_BACKSLASH */
+    {LANG_ENGU, OS_LEGEND_MACOS, 0, U"\U000000E5"},  /* KC_A */
+    {LANG_ENGU, OS_LEGEND_MACOS, 1, U"\U0000222B"},  /* KC_B */
+    {LANG_ENGU, OS_LEGEND_MACOS, 2, U"\U000000E7"},  /* KC_C */
+    {LANG_ENGU, OS_LEGEND_MACOS, 3, U"\U00002202"},  /* KC_D */
+    {LANG_ENGU, OS_LEGEND_MACOS, 4, U"\U000000B4"},  /* KC_E */
+    {LANG_ENGU, OS_LEGEND_MACOS, 5, U"\U00000192"},  /* KC_F */
+    {LANG_ENGU, OS_LEGEND_MACOS, 6, U"\U000000A9"},  /* KC_G */
+    {LANG_ENGU, OS_LEGEND_MACOS, 7, U"\U000002D9"},  /* KC_H */
+    {LANG_ENGU, OS_LEGEND_MACOS, 8, U"\U000002C6"},  /* KC_I */
+    {LANG_ENGU, OS_LEGEND_MACOS, 9, U"\U00002206"},  /* KC_J */
+    {LANG_ENGU, OS_LEGEND_MACOS, 10, U"\U000002DA"},  /* KC_K */
+    {LANG_ENGU, OS_LEGEND_MACOS, 11, U"\U000000AC"},  /* KC_L */
+    {LANG_ENGU, OS_LEGEND_MACOS, 12, U"\U000000B5"},  /* KC_M */
+    {LANG_ENGU, OS_LEGEND_MACOS, 13, U"\U000002DC"},  /* KC_N */
+    {LANG_ENGU, OS_LEGEND_MACOS, 14, U"\U000000F8"},  /* KC_O */
+    {LANG_ENGU, OS_LEGEND_MACOS, 15, U"\U000003C0"},  /* KC_P */
+    {LANG_ENGU, OS_LEGEND_MACOS, 16, U"\U00000153"},  /* KC_Q */
+    {LANG_ENGU, OS_LEGEND_MACOS, 17, U"\U000000AE"},  /* KC_R */
+    {LANG_ENGU, OS_LEGEND_MACOS, 18, U"\U000000DF"},  /* KC_S */
+    {LANG_ENGU, OS_LEGEND_MACOS, 19, U"\U00002020"},  /* KC_T */
+    {LANG_ENGU, OS_LEGEND_MACOS, 20, U"\U000000A8"},  /* KC_U */
+    {LANG_ENGU, OS_LEGEND_MACOS, 21, U"\U0000221A"},  /* KC_V */
+    {LANG_ENGU, OS_LEGEND_MACOS, 22, U"\U00002211"},  /* KC_W */
+    {LANG_ENGU, OS_LEGEND_MACOS, 23, U"\U00002248"},  /* KC_X */
+    {LANG_ENGU, OS_LEGEND_MACOS, 24, U"\U000000A5"},  /* KC_Y */
+    {LANG_ENGU, OS_LEGEND_MACOS, 25, U"\U000003A9"},  /* KC_Z */
+    {LANG_ENGU, OS_LEGEND_MACOS, 26, U"\U000000A1"},  /* KC_1 */
+    {LANG_ENGU, OS_LEGEND_MACOS, 30, U"\U0000221E"},  /* KC_5 */
+    {LANG_ENGU, OS_LEGEND_MACOS, 32, U"\U000000B6"},  /* KC_7 */
+    {LANG_ENGU, OS_LEGEND_MACOS, 34, U"\U000000AA"},  /* KC_9 */
+    {LANG_ENGU, OS_LEGEND_MACOS, 35, U"\U000000BA"},  /* KC_0 */
+    {LANG_ENGU, OS_LEGEND_MACOS, 42, U"\U00002260"},  /* KC_EQUAL */
+    {LANG_ENGU, OS_LEGEND_MACOS, 45, U"\U000000AB"},  /* KC_BACKSLASH */
+    {LANG_ENGU, OS_LEGEND_MACOS, 46, U"\U000000AB"},  /* KC_NONUS_HASH */
+    {LANG_ENGU, OS_LEGEND_MACOS, 48, U"\U000000E6"},  /* KC_QUOTE */
+    {LANG_ENGU, OS_LEGEND_MACOS, 50, U"\U00002264"},  /* KC_COMMA */
+    {LANG_ENGU, OS_LEGEND_MACOS, 51, U"\U00002265"},  /* KC_DOT */
+    {LANG_ENGU, OS_LEGEND_LINUX, 53, U"|"},  /* KC_NONUS_BACKSLASH */
+    {LANG_ENSB, OS_LEGEND_MACOS, 0, U"\U000000E5"},  /* KC_A */
+    {LANG_ENSB, OS_LEGEND_MACOS, 1, U"\U0000222B"},  /* KC_B */
+    {LANG_ENSB, OS_LEGEND_MACOS, 2, U"\U000000E7"},  /* KC_C */
+    {LANG_ENSB, OS_LEGEND_MACOS, 3, U"\U00002202"},  /* KC_D */
+    {LANG_ENSB, OS_LEGEND_MACOS, 4, U"\U000000B4"},  /* KC_E */
+    {LANG_ENSB, OS_LEGEND_MACOS, 5, U"\U00000192"},  /* KC_F */
+    {LANG_ENSB, OS_LEGEND_MACOS, 6, U"\U000000A9"},  /* KC_G */
+    {LANG_ENSB, OS_LEGEND_MACOS, 7, U"\U000002D9"},  /* KC_H */
+    {LANG_ENSB, OS_LEGEND_MACOS, 8, U"\U000002C6"},  /* KC_I */
+    {LANG_ENSB, OS_LEGEND_MACOS, 9, U"\U00002206"},  /* KC_J */
+    {LANG_ENSB, OS_LEGEND_MACOS, 10, U"\U000002DA"},  /* KC_K */
+    {LANG_ENSB, OS_LEGEND_MACOS, 11, U"\U000000AC"},  /* KC_L */
+    {LANG_ENSB, OS_LEGEND_MACOS, 12, U"\U000000B5"},  /* KC_M */
+    {LANG_ENSB, OS_LEGEND_MACOS, 13, U"\U000002DC"},  /* KC_N */
+    {LANG_ENSB, OS_LEGEND_MACOS, 14, U"\U000000F8"},  /* KC_O */
+    {LANG_ENSB, OS_LEGEND_MACOS, 15, U"\U000003C0"},  /* KC_P */
+    {LANG_ENSB, OS_LEGEND_MACOS, 16, U"\U00000153"},  /* KC_Q */
+    {LANG_ENSB, OS_LEGEND_MACOS, 17, U"\U000000AE"},  /* KC_R */
+    {LANG_ENSB, OS_LEGEND_MACOS, 18, U"\U000000DF"},  /* KC_S */
+    {LANG_ENSB, OS_LEGEND_MACOS, 19, U"\U00002020"},  /* KC_T */
+    {LANG_ENSB, OS_LEGEND_MACOS, 20, U"\U000000A8"},  /* KC_U */
+    {LANG_ENSB, OS_LEGEND_MACOS, 21, U"\U0000221A"},  /* KC_V */
+    {LANG_ENSB, OS_LEGEND_MACOS, 22, U"\U00002211"},  /* KC_W */
+    {LANG_ENSB, OS_LEGEND_MACOS, 23, U"\U00002248"},  /* KC_X */
+    {LANG_ENSB, OS_LEGEND_MACOS, 24, U"\U000000A5"},  /* KC_Y */
+    {LANG_ENSB, OS_LEGEND_MACOS, 25, U"\U000003A9"},  /* KC_Z */
+    {LANG_ENSB, OS_LEGEND_MACOS, 26, U"\U000000A1"},  /* KC_1 */
+    {LANG_ENSB, OS_LEGEND_MACOS, 30, U"\U0000221E"},  /* KC_5 */
+    {LANG_ENSB, OS_LEGEND_MACOS, 32, U"\U000000B6"},  /* KC_7 */
+    {LANG_ENSB, OS_LEGEND_MACOS, 34, U"\U000000AA"},  /* KC_9 */
+    {LANG_ENSB, OS_LEGEND_MACOS, 35, U"\U000000BA"},  /* KC_0 */
+    {LANG_ENSB, OS_LEGEND_MACOS, 42, U"\U00002260"},  /* KC_EQUAL */
+    {LANG_ENSB, OS_LEGEND_MACOS, 45, U"\U000000AB"},  /* KC_BACKSLASH */
+    {LANG_ENSB, OS_LEGEND_MACOS, 46, U"\U000000AB"},  /* KC_NONUS_HASH */
+    {LANG_ENSB, OS_LEGEND_MACOS, 48, U"\U000000E6"},  /* KC_QUOTE */
+    {LANG_ENSB, OS_LEGEND_MACOS, 50, U"\U00002264"},  /* KC_COMMA */
+    {LANG_ENSB, OS_LEGEND_MACOS, 51, U"\U00002265"},  /* KC_DOT */
+    {LANG_ENSB, OS_LEGEND_LINUX, 53, U"|"},  /* KC_NONUS_BACKSLASH */
+    {LANG_ENVU, OS_LEGEND_MACOS, 0, U"\U000000E5"},  /* KC_A */
+    {LANG_ENVU, OS_LEGEND_MACOS, 1, U"\U0000222B"},  /* KC_B */
+    {LANG_ENVU, OS_LEGEND_MACOS, 2, U"\U000000E7"},  /* KC_C */
+    {LANG_ENVU, OS_LEGEND_MACOS, 3, U"\U00002202"},  /* KC_D */
+    {LANG_ENVU, OS_LEGEND_MACOS, 4, U"\U000000B4"},  /* KC_E */
+    {LANG_ENVU, OS_LEGEND_MACOS, 5, U"\U00000192"},  /* KC_F */
+    {LANG_ENVU, OS_LEGEND_MACOS, 6, U"\U000000A9"},  /* KC_G */
+    {LANG_ENVU, OS_LEGEND_MACOS, 7, U"\U000002D9"},  /* KC_H */
+    {LANG_ENVU, OS_LEGEND_MACOS, 8, U"\U000002C6"},  /* KC_I */
+    {LANG_ENVU, OS_LEGEND_MACOS, 9, U"\U00002206"},  /* KC_J */
+    {LANG_ENVU, OS_LEGEND_MACOS, 10, U"\U000002DA"},  /* KC_K */
+    {LANG_ENVU, OS_LEGEND_MACOS, 11, U"\U000000AC"},  /* KC_L */
+    {LANG_ENVU, OS_LEGEND_MACOS, 12, U"\U000000B5"},  /* KC_M */
+    {LANG_ENVU, OS_LEGEND_MACOS, 13, U"\U000002DC"},  /* KC_N */
+    {LANG_ENVU, OS_LEGEND_MACOS, 14, U"\U000000F8"},  /* KC_O */
+    {LANG_ENVU, OS_LEGEND_MACOS, 15, U"\U000003C0"},  /* KC_P */
+    {LANG_ENVU, OS_LEGEND_MACOS, 16, U"\U00000153"},  /* KC_Q */
+    {LANG_ENVU, OS_LEGEND_MACOS, 17, U"\U000000AE"},  /* KC_R */
+    {LANG_ENVU, OS_LEGEND_MACOS, 18, U"\U000000DF"},  /* KC_S */
+    {LANG_ENVU, OS_LEGEND_MACOS, 19, U"\U00002020"},  /* KC_T */
+    {LANG_ENVU, OS_LEGEND_MACOS, 20, U"\U000000A8"},  /* KC_U */
+    {LANG_ENVU, OS_LEGEND_MACOS, 21, U"\U0000221A"},  /* KC_V */
+    {LANG_ENVU, OS_LEGEND_MACOS, 22, U"\U00002211"},  /* KC_W */
+    {LANG_ENVU, OS_LEGEND_MACOS, 23, U"\U00002248"},  /* KC_X */
+    {LANG_ENVU, OS_LEGEND_MACOS, 24, U"\U000000A5"},  /* KC_Y */
+    {LANG_ENVU, OS_LEGEND_MACOS, 25, U"\U000003A9"},  /* KC_Z */
+    {LANG_ENVU, OS_LEGEND_MACOS, 26, U"\U000000A1"},  /* KC_1 */
+    {LANG_ENVU, OS_LEGEND_MACOS, 30, U"\U0000221E"},  /* KC_5 */
+    {LANG_ENVU, OS_LEGEND_MACOS, 32, U"\U000000B6"},  /* KC_7 */
+    {LANG_ENVU, OS_LEGEND_MACOS, 34, U"\U000000AA"},  /* KC_9 */
+    {LANG_ENVU, OS_LEGEND_MACOS, 35, U"\U000000BA"},  /* KC_0 */
+    {LANG_ENVU, OS_LEGEND_MACOS, 42, U"\U00002260"},  /* KC_EQUAL */
+    {LANG_ENVU, OS_LEGEND_MACOS, 45, U"\U000000AB"},  /* KC_BACKSLASH */
+    {LANG_ENVU, OS_LEGEND_MACOS, 46, U"\U000000AB"},  /* KC_NONUS_HASH */
+    {LANG_ENVU, OS_LEGEND_MACOS, 48, U"\U000000E6"},  /* KC_QUOTE */
+    {LANG_ENVU, OS_LEGEND_MACOS, 50, U"\U00002264"},  /* KC_COMMA */
+    {LANG_ENVU, OS_LEGEND_MACOS, 51, U"\U00002265"},  /* KC_DOT */
+    {LANG_ENVU, OS_LEGEND_LINUX, 53, U"|"},  /* KC_NONUS_BACKSLASH */
+    {LANG_ENFM, OS_LEGEND_MACOS, 0, U"\U000000E5"},  /* KC_A */
+    {LANG_ENFM, OS_LEGEND_MACOS, 1, U"\U0000222B"},  /* KC_B */
+    {LANG_ENFM, OS_LEGEND_MACOS, 2, U"\U000000E7"},  /* KC_C */
+    {LANG_ENFM, OS_LEGEND_MACOS, 3, U"\U00002202"},  /* KC_D */
+    {LANG_ENFM, OS_LEGEND_MACOS, 4, U"\U000000B4"},  /* KC_E */
+    {LANG_ENFM, OS_LEGEND_MACOS, 5, U"\U00000192"},  /* KC_F */
+    {LANG_ENFM, OS_LEGEND_MACOS, 6, U"\U000000A9"},  /* KC_G */
+    {LANG_ENFM, OS_LEGEND_MACOS, 7, U"\U000002D9"},  /* KC_H */
+    {LANG_ENFM, OS_LEGEND_MACOS, 8, U"\U000002C6"},  /* KC_I */
+    {LANG_ENFM, OS_LEGEND_MACOS, 9, U"\U00002206"},  /* KC_J */
+    {LANG_ENFM, OS_LEGEND_MACOS, 10, U"\U000002DA"},  /* KC_K */
+    {LANG_ENFM, OS_LEGEND_MACOS, 11, U"\U000000AC"},  /* KC_L */
+    {LANG_ENFM, OS_LEGEND_MACOS, 12, U"\U000000B5"},  /* KC_M */
+    {LANG_ENFM, OS_LEGEND_MACOS, 13, U"\U000002DC"},  /* KC_N */
+    {LANG_ENFM, OS_LEGEND_MACOS, 14, U"\U000000F8"},  /* KC_O */
+    {LANG_ENFM, OS_LEGEND_MACOS, 15, U"\U000003C0"},  /* KC_P */
+    {LANG_ENFM, OS_LEGEND_MACOS, 16, U"\U00000153"},  /* KC_Q */
+    {LANG_ENFM, OS_LEGEND_MACOS, 17, U"\U000000AE"},  /* KC_R */
+    {LANG_ENFM, OS_LEGEND_MACOS, 18, U"\U000000DF"},  /* KC_S */
+    {LANG_ENFM, OS_LEGEND_MACOS, 19, U"\U00002020"},  /* KC_T */
+    {LANG_ENFM, OS_LEGEND_MACOS, 20, U"\U000000A8"},  /* KC_U */
+    {LANG_ENFM, OS_LEGEND_MACOS, 21, U"\U0000221A"},  /* KC_V */
+    {LANG_ENFM, OS_LEGEND_MACOS, 22, U"\U00002211"},  /* KC_W */
+    {LANG_ENFM, OS_LEGEND_MACOS, 23, U"\U00002248"},  /* KC_X */
+    {LANG_ENFM, OS_LEGEND_MACOS, 24, U"\U000000A5"},  /* KC_Y */
+    {LANG_ENFM, OS_LEGEND_MACOS, 25, U"\U000003A9"},  /* KC_Z */
+    {LANG_ENFM, OS_LEGEND_MACOS, 26, U"\U000000A1"},  /* KC_1 */
+    {LANG_ENFM, OS_LEGEND_MACOS, 30, U"\U0000221E"},  /* KC_5 */
+    {LANG_ENFM, OS_LEGEND_MACOS, 32, U"\U000000B6"},  /* KC_7 */
+    {LANG_ENFM, OS_LEGEND_MACOS, 34, U"\U000000AA"},  /* KC_9 */
+    {LANG_ENFM, OS_LEGEND_MACOS, 35, U"\U000000BA"},  /* KC_0 */
+    {LANG_ENFM, OS_LEGEND_MACOS, 42, U"\U00002260"},  /* KC_EQUAL */
+    {LANG_ENFM, OS_LEGEND_MACOS, 45, U"\U000000AB"},  /* KC_BACKSLASH */
+    {LANG_ENFM, OS_LEGEND_MACOS, 46, U"\U000000AB"},  /* KC_NONUS_HASH */
+    {LANG_ENFM, OS_LEGEND_MACOS, 48, U"\U000000E6"},  /* KC_QUOTE */
+    {LANG_ENFM, OS_LEGEND_MACOS, 50, U"\U00002264"},  /* KC_COMMA */
+    {LANG_ENFM, OS_LEGEND_MACOS, 51, U"\U00002265"},  /* KC_DOT */
+    {LANG_ENFM, OS_LEGEND_LINUX, 53, U"|"},  /* KC_NONUS_BACKSLASH */
+    {LANG_FRNC, OS_LEGEND_LINUX, 0, U"@"},  /* KC_A */
+    {LANG_FRNC, OS_LEGEND_MACOS, 0, U"\U00002021"},  /* KC_A */
+    {LANG_FRNC, OS_LEGEND_MACOS, 1, U"\U000000DF"},  /* KC_B */
+    {LANG_FRNC, OS_LEGEND_LINUX, 1, U"\U0000201C"},  /* KC_B */
+    {LANG_FRNC, OS_LEGEND_LINUX, 2, U"\U000000A2"},  /* KC_C */
+    {LANG_FRNC, OS_LEGEND_MACOS, 2, U"\U000000A9"},  /* KC_C */
+    {LANG_FRNC, OS_LEGEND_LINUX, 3, U"\U000000F0"},  /* KC_D */
+    {LANG_FRNC, OS_LEGEND_MACOS, 3, U"\U00002202"},  /* KC_D */
+    {LANG_FRNC, OS_LEGEND_LINUX, 5, U"\U00000111"},  /* KC_F */
+    {LANG_FRNC, OS_LEGEND_MACOS, 5, U"\U00000192"},  /* KC_F */
+    {LANG_FRNC, OS_LEGEND_LINUX, 6, U"\U0000014B"},  /* KC_G */
+    {LANG_FRNC, OS_LEGEND_MACOS, 7, U"\U000000CC"},  /* KC_H */
+    {LANG_FRNC, OS_LEGEND_LINUX, 7, U"\U00000127"},  /* KC_H */
+    {LANG_FRNC, OS_LEGEND_LINUX, 8, U"\U00002192"},  /* KC_I */
+    {LANG_FRNC, OS_LEGEND_MACOS, 9, U"\U000000CF"},  /* KC_J */
+    {LANG_FRNC, OS_LEGEND_MACOS, 10, U"\U000000C8"},  /* KC_K */
+    {LANG_FRNC, OS_LEGEND_LINUX, 10, U"\U00000138"},  /* KC_K */
+    {LANG_FRNC, OS_LEGEND_MACOS, 11, U"\U000000AC"},  /* KC_L */
+    {LANG_FRNC, OS_LEGEND_LINUX, 11, U"\U00000142"},  /* KC_L */
+    {LANG_FRNC, OS_LEGEND_LINUX, 12, U"\U000000B4"},  /* KC_M */
+    {LANG_FRNC, OS_LEGEND_MACOS, 12, U"\U0000221E"},  /* KC_M */
+    {LANG_FRNC, OS_LEGEND_LINUX, 13, U"\U0000201D"},  /* KC_N */
+    {LANG_FRNC, OS_LEGEND_LINUX, 14, U"\U000000F8"},  /* KC_O */
+    {LANG_FRNC, OS_LEGEND_LINUX, 15, U"\U000000FE"},  /* KC_P */
+    {LANG_FRNC, OS_LEGEND_MACOS, 15, U"\U000003C0"},  /* KC_P */
+    {LANG_FRNC, OS_LEGEND_MACOS, 17, U"\U000000AE"},  /* KC_R */
+    {LANG_FRNC, OS_LEGEND_LINUX, 17, U"\U000000B6"},  /* KC_R */
+    {LANG_FRNC, OS_LEGEND_MACOS, 18, U"\U000000D2"},  /* KC_S */
+    {LANG_FRNC, OS_LEGEND_LINUX, 18, U"\U000000DF"},  /* KC_S */
+    {LANG_FRNC, OS_LEGEND_LINUX, 19, U"\U00000167"},  /* KC_T */
+    {LANG_FRNC, OS_LEGEND_MACOS, 19, U"\U00002020"},  /* KC_T */
+    {LANG_FRNC, OS_LEGEND_MACOS, 20, U"\U000000BA"},  /* KC_U */
+    {LANG_FRNC, OS_LEGEND_LINUX, 20, U"\U00002193"},  /* KC_U */
+    {LANG_FRNC, OS_LEGEND_LINUX, 21, U"\U0000201E"},  /* KC_V */
+    {LANG_FRNC, OS_LEGEND_MACOS, 22, U"\U000000C2"},  /* KC_W */
+    {LANG_FRNC, OS_LEGEND_MACOS, 23, U"\U00002248"},  /* KC_X */
+    {LANG_FRNC, OS_LEGEND_MACOS, 24, U"\U000000DA"},  /* KC_Y */
+    {LANG_FRNC, OS_LEGEND_LINUX, 24, U"\U00002190"},  /* KC_Y */
+    {LANG_FRNC, OS_LEGEND_LINUX, 25, U"\U00000142"},  /* KC_Z */
+    {LANG_FRNC, OS_LEGEND_MACOS, 25, U"\U00002039"},  /* KC_Z */
+    {LANG_FRNC, OS_LEGEND_LINUX, 26, U"\U000000B9"},  /* KC_1 */
+    {LANG_FRNC, OS_LEGEND_MACOS, 28, U"\U0000201C"},  /* KC_3 */
+    {LANG_FRNC, OS_LEGEND_MACOS, 29, U"\U00002018"},  /* KC_4 */
+    {LANG_FRNC, OS_LEGEND_MACOS, 31, U"\U000000B6"},  /* KC_6 */
+    {LANG_FRNC, OS_LEGEND_MACOS, 33, U"\U000000A1"},  /* KC_8 */
+    {LANG_FRNC, OS_LEGEND_MACOS, 34, U"\U000000C7"},  /* KC_9 */
+    {LANG_FRNC, OS_LEGEND_MACOS, 35, U"\U000000F8"},  /* KC_0 */
+    {LANG_FRNC, OS_LEGEND_LINUX, 43, U"\U000000A8"},  /* KC_LBRC */
+    {LANG_FRNC, OS_LEGEND_LINUX, 45, U"`"},  /* KC_BACKSLASH */
+    {LANG_FRNC, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 47, U"\U000000B5"},  /* KC_SEMICOLON */
+    {LANG_FRNC, OS_LEGEND_LINUX, 48, U"^"},  /* KC_QUOTE */
+    {LANG_FRNC, OS_LEGEND_MACOS, 48, U"\U000000D9"},  /* KC_QUOTE */
+    {LANG_FRNC, OS_LEGEND_LINUX, 49, U"\U000000AC"},  /* KC_GRAVE */
+    {LANG_FRNC, OS_LEGEND_MACOS, 49, U"\U00002264"},  /* KC_GRAVE */
+    {LANG_FRNC, OS_LEGEND_LINUX, 51, U"\U000000B7"},  /* KC_DOT */
+    {LANG_FRNC, OS_LEGEND_MACOS, 52, U"\U00002260"},  /* KC_SLASH */
+    {LANG_FRNC, OS_LEGEND_LINUX, 53, U"|"},  /* KC_NONUS_BACKSLASH */
+    {LANG_TOTO, OS_LEGEND_MACOS, 1, U"\U000000D7"},  /* KC_B */
+    {LANG_TOTO, OS_LEGEND_MACOS, 2, U"\U000000E7"},  /* KC_C */
+    {LANG_TOTO, OS_LEGEND_MACOS, 5, U"\U000000A9"},  /* KC_F */
+    {LANG_TOTO, OS_LEGEND_MACOS, 6, U"\U0000014B"},  /* KC_G */
+    {LANG_TOTO, OS_LEGEND_MACOS, 7, U"\U00000394"},  /* KC_H */
+    {LANG_TOTO, OS_LEGEND_MACOS, 12, U"\U000000AF"},  /* KC_M */
+    {LANG_TOTO, OS_LEGEND_MACOS, 13, U"\U000002DC"},  /* KC_N */
+    {LANG_TOTO, OS_LEGEND_MACOS, 15, U"\U000003C0"},  /* KC_P */
+    {LANG_TOTO, OS_LEGEND_MACOS, 16, U"\U000002C6"},  /* KC_Q */
+    {LANG_TOTO, OS_LEGEND_MACOS, 17, U"\U000000AE"},  /* KC_R */
+    {LANG_TOTO, OS_LEGEND_MACOS, 18, U"\U000000DF"},  /* KC_S */
+    {LANG_TOTO, OS_LEGEND_MACOS, 19, U"\U00002020"},  /* KC_T */
+    {LANG_TOTO, OS_LEGEND_MACOS, 21, U"\U000000F8"},  /* KC_V */
+    {LANG_TOTO, OS_LEGEND_MACOS, 22, U"\U00002211"},  /* KC_W */
+    {LANG_TOTO, OS_LEGEND_MACOS, 23, U"\U000000B4"},  /* KC_X */
+    {LANG_TOTO, OS_LEGEND_MACOS, 24, U"\U000000A8"},  /* KC_Y */
+    {LANG_TOTO, OS_LEGEND_MACOS, 26, U"\U000000A1"},  /* KC_1 */
+    {LANG_TOTO, OS_LEGEND_MACOS, 30, U"\U0000221E"},  /* KC_5 */
+    {LANG_TOTO, OS_LEGEND_MACOS, 32, U"\U000000B6"},  /* KC_7 */
+    {LANG_TOTO, OS_LEGEND_MACOS, 34, U"\U000000AA"},  /* KC_9 */
+    {LANG_TOTO, OS_LEGEND_MACOS, 35, U"\U000000BA"},  /* KC_0 */
+    {LANG_TOTO, OS_LEGEND_MACOS, 42, U"\U00002260"},  /* KC_EQUAL */
+    {LANG_TOTO, OS_LEGEND_MACOS, 45, U"\U000000AB"},  /* KC_BACKSLASH */
+    {LANG_TOTO, OS_LEGEND_MACOS, 46, U"\U000000AB"},  /* KC_NONUS_HASH */
+    {LANG_TOTO, OS_LEGEND_MACOS, 48, U"\U000000E5"},  /* KC_QUOTE */
+    {LANG_TOTO, OS_LEGEND_MACOS, 50, U"\U00002264"},  /* KC_COMMA */
+    {LANG_TOTO, OS_LEGEND_MACOS, 51, U"\U00002265"},  /* KC_DOT */
+    {LANG_TOTO, OS_LEGEND_LINUX, 53, U"|"},  /* KC_NONUS_BACKSLASH */
+    {LANG_EUES, OS_LEGEND_MACOS, 0, U"\U000000E5"},  /* KC_A */
+    {LANG_EUES, OS_LEGEND_LINUX, 0, U"\U000000E6"},  /* KC_A */
+    {LANG_EUES, OS_LEGEND_MACOS, 1, U"\U000000DF"},  /* KC_B */
+    {LANG_EUES, OS_LEGEND_LINUX, 2, U"\U000000A2"},  /* KC_C */
+    {LANG_EUES, OS_LEGEND_MACOS, 2, U"\U000000A9"},  /* KC_C */
+    {LANG_EUES, OS_LEGEND_LINUX, 3, U"\U000000F0"},  /* KC_D */
+    {LANG_EUES, OS_LEGEND_MACOS, 3, U"\U00002202"},  /* KC_D */
+    {LANG_EUES, OS_LEGEND_WINDOWS, 4, U"\U000020AC"},  /* KC_E */
+    {LANG_EUES, OS_LEGEND_LINUX, 5, U"\U00000111"},  /* KC_F */
+    {LANG_EUES, OS_LEGEND_MACOS, 5, U"\U00000192"},  /* KC_F */
+    {LANG_EUES, OS_LEGEND_LINUX, 6, U"\U0000014B"},  /* KC_G */
+    {LANG_EUES, OS_LEGEND_LINUX, 7, U"\U00000127"},  /* KC_H */
+    {LANG_EUES, OS_LEGEND_MACOS, 7, U"\U00002122"},  /* KC_H */
+    {LANG_EUES, OS_LEGEND_LINUX, 8, U"\U00002192"},  /* KC_I */
+    {LANG_EUES, OS_LEGEND_MACOS, 9, U"\U000000B6"},  /* KC_J */
+    {LANG_EUES, OS_LEGEND_MACOS, 10, U"\U000000A7"},  /* KC_K */
+    {LANG_EUES, OS_LEGEND_LINUX, 10, U"\U00000138"},  /* KC_K */
+    {LANG_EUES, OS_LEGEND_LINUX, 11, U"\U00000142"},  /* KC_L */
+    {LANG_EUES, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 12, U"\U000000B5"},  /* KC_M */
+    {LANG_EUES, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 14, U"\U000000F8"},  /* KC_O */
+    {LANG_EUES, OS_LEGEND_LINUX, 15, U"\U000000FE"},  /* KC_P */
+    {LANG_EUES, OS_LEGEND_MACOS, 15, U"\U000003C0"},  /* KC_P */
+    {LANG_EUES, OS_LEGEND_LINUX, 16, U"@"},  /* KC_Q */
+    {LANG_EUES, OS_LEGEND_MACOS, 16, U"\U00000153"},  /* KC_Q */
+    {LANG_EUES, OS_LEGEND_MACOS, 17, U"\U000000AE"},  /* KC_R */
+    {LANG_EUES, OS_LEGEND_LINUX, 17, U"\U000000B6"},  /* KC_R */
+    {LANG_EUES, OS_LEGEND_LINUX, 18, U"\U000000DF"},  /* KC_S */
+    {LANG_EUES, OS_LEGEND_MACOS, 18, U"\U0000222B"},  /* KC_S */
+    {LANG_EUES, OS_LEGEND_LINUX, 19, U"\U00000167"},  /* KC_T */
+    {LANG_EUES, OS_LEGEND_MACOS, 19, U"\U00002020"},  /* KC_T */
+    {LANG_EUES, OS_LEGEND_LINUX, 20, U"\U00002193"},  /* KC_U */
+    {LANG_EUES, OS_LEGEND_LINUX, 21, U"\U0000201E"},  /* KC_V */
+    {LANG_EUES, OS_LEGEND_MACOS, 21, U"\U0000221A"},  /* KC_V */
+    {LANG_EUES, OS_LEGEND_MACOS, 22, U"\U000000E6"},  /* KC_W */
+    {LANG_EUES, OS_LEGEND_MACOS, 23, U"\U00002211"},  /* KC_X */
+    {LANG_EUES, OS_LEGEND_MACOS, 24, U"\U000000A5"},  /* KC_Y */
+    {LANG_EUES, OS_LEGEND_LINUX, 24, U"\U00002190"},  /* KC_Y */
+    {LANG_EUES, OS_LEGEND_MACOS, 25, U"\U000003A9"},  /* KC_Z */
+    {LANG_EUES, OS_LEGEND_LINUX, 30, U"\U000000BD"},  /* KC_5 */
+    {LANG_EUES, OS_LEGEND_MACOS, 30, U"\U0000221E"},  /* KC_5 */
+    {LANG_EUES, OS_LEGEND_LINUX, 32, U"{"},  /* KC_7 */
+    {LANG_EUES, OS_LEGEND_LINUX, 33, U"["},  /* KC_8 */
+    {LANG_EUES, OS_LEGEND_LINUX, 34, U"]"},  /* KC_9 */
+    {LANG_EUES, OS_LEGEND_LINUX, 35, U"}"},  /* KC_0 */
+    {LANG_EUES, OS_LEGEND_MACOS, 35, U"\U00002260"},  /* KC_0 */
+    {LANG_EUES, OS_LEGEND_LINUX, 41, U"\\"},  /* KC_MINUS */
+    {LANG_EUES, OS_LEGEND_MACOS, 41, U"\U000000B4"},  /* KC_MINUS */
+    {LANG_EUES, OS_LEGEND_LINUX, 42, U"\U000000B8"},  /* KC_EQUAL */
+    {LANG_EUES, OS_LEGEND_MACOS, 42, U"\U0000201A"},  /* KC_EQUAL */
+    {LANG_EUES, OS_LEGEND_LINUX, 47, U"~"},  /* KC_SEMICOLON */
+    {LANG_EUES, OS_LEGEND_MACOS, 49, U"\U00002264"},  /* KC_GRAVE */
+    {LANG_EUES, OS_LEGEND_MACOS, 50, U"\U0000201E"},  /* KC_COMMA */
+    {LANG_EUES, OS_LEGEND_LINUX, 51, U"\U000000B7"},  /* KC_DOT */
+    {LANG_EUES, OS_LEGEND_LINUX, 53, U"|"},  /* KC_NONUS_BACKSLASH */
+    {LANG_GLES, OS_LEGEND_MACOS, 0, U"\U000000E5"},  /* KC_A */
+    {LANG_GLES, OS_LEGEND_LINUX, 0, U"\U000000E6"},  /* KC_A */
+    {LANG_GLES, OS_LEGEND_MACOS, 1, U"\U000000DF"},  /* KC_B */
+    {LANG_GLES, OS_LEGEND_LINUX, 2, U"\U000000A2"},  /* KC_C */
+    {LANG_GLES, OS_LEGEND_MACOS, 2, U"\U000000A9"},  /* KC_C */
+    {LANG_GLES, OS_LEGEND_LINUX, 3, U"\U000000F0"},  /* KC_D */
+    {LANG_GLES, OS_LEGEND_MACOS, 3, U"\U00002202"},  /* KC_D */
+    {LANG_GLES, OS_LEGEND_WINDOWS, 4, U"\U000020AC"},  /* KC_E */
+    {LANG_GLES, OS_LEGEND_LINUX, 5, U"\U00000111"},  /* KC_F */
+    {LANG_GLES, OS_LEGEND_MACOS, 5, U"\U00000192"},  /* KC_F */
+    {LANG_GLES, OS_LEGEND_LINUX, 6, U"\U0000014B"},  /* KC_G */
+    {LANG_GLES, OS_LEGEND_LINUX, 7, U"\U00000127"},  /* KC_H */
+    {LANG_GLES, OS_LEGEND_MACOS, 7, U"\U00002122"},  /* KC_H */
+    {LANG_GLES, OS_LEGEND_LINUX, 8, U"\U00002192"},  /* KC_I */
+    {LANG_GLES, OS_LEGEND_MACOS, 9, U"\U000000B6"},  /* KC_J */
+    {LANG_GLES, OS_LEGEND_MACOS, 10, U"\U000000A7"},  /* KC_K */
+    {LANG_GLES, OS_LEGEND_LINUX, 10, U"\U00000138"},  /* KC_K */
+    {LANG_GLES, OS_LEGEND_LINUX, 11, U"\U00000142"},  /* KC_L */
+    {LANG_GLES, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 12, U"\U000000B5"},  /* KC_M */
+    {LANG_GLES, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 14, U"\U000000F8"},  /* KC_O */
+    {LANG_GLES, OS_LEGEND_LINUX, 15, U"\U000000FE"},  /* KC_P */
+    {LANG_GLES, OS_LEGEND_MACOS, 15, U"\U000003C0"},  /* KC_P */
+    {LANG_GLES, OS_LEGEND_LINUX, 16, U"@"},  /* KC_Q */
+    {LANG_GLES, OS_LEGEND_MACOS, 16, U"\U00000153"},  /* KC_Q */
+    {LANG_GLES, OS_LEGEND_MACOS, 17, U"\U000000AE"},  /* KC_R */
+    {LANG_GLES, OS_LEGEND_LINUX, 17, U"\U000000B6"},  /* KC_R */
+    {LANG_GLES, OS_LEGEND_LINUX, 18, U"\U000000DF"},  /* KC_S */
+    {LANG_GLES, OS_LEGEND_MACOS, 18, U"\U0000222B"},  /* KC_S */
+    {LANG_GLES, OS_LEGEND_LINUX, 19, U"\U00000167"},  /* KC_T */
+    {LANG_GLES, OS_LEGEND_MACOS, 19, U"\U00002020"},  /* KC_T */
+    {LANG_GLES, OS_LEGEND_LINUX, 20, U"\U00002193"},  /* KC_U */
+    {LANG_GLES, OS_LEGEND_LINUX, 21, U"\U0000201E"},  /* KC_V */
+    {LANG_GLES, OS_LEGEND_MACOS, 21, U"\U0000221A"},  /* KC_V */
+    {LANG_GLES, OS_LEGEND_MACOS, 22, U"\U000000E6"},  /* KC_W */
+    {LANG_GLES, OS_LEGEND_LINUX, 23, U"\U000000BB"},  /* KC_X */
+    {LANG_GLES, OS_LEGEND_MACOS, 23, U"\U00002211"},  /* KC_X */
+    {LANG_GLES, OS_LEGEND_MACOS, 24, U"\U000000A5"},  /* KC_Y */
+    {LANG_GLES, OS_LEGEND_LINUX, 24, U"\U00002190"},  /* KC_Y */
+    {LANG_GLES, OS_LEGEND_LINUX, 25, U"\U000000AB"},  /* KC_Z */
+    {LANG_GLES, OS_LEGEND_MACOS, 25, U"\U000003A9"},  /* KC_Z */
+    {LANG_GLES, OS_LEGEND_LINUX, 30, U"\U000000BD"},  /* KC_5 */
+    {LANG_GLES, OS_LEGEND_MACOS, 30, U"\U0000221E"},  /* KC_5 */
+    {LANG_GLES, OS_LEGEND_LINUX, 32, U"{"},  /* KC_7 */
+    {LANG_GLES, OS_LEGEND_LINUX, 33, U"["},  /* KC_8 */
+    {LANG_GLES, OS_LEGEND_LINUX, 34, U"]"},  /* KC_9 */
+    {LANG_GLES, OS_LEGEND_LINUX, 35, U"}"},  /* KC_0 */
+    {LANG_GLES, OS_LEGEND_MACOS, 35, U"\U00002260"},  /* KC_0 */
+    {LANG_GLES, OS_LEGEND_LINUX, 41, U"\\"},  /* KC_MINUS */
+    {LANG_GLES, OS_LEGEND_MACOS, 41, U"\U000000B4"},  /* KC_MINUS */
+    {LANG_GLES, OS_LEGEND_LINUX, 42, U"\U000000B8"},  /* KC_EQUAL */
+    {LANG_GLES, OS_LEGEND_MACOS, 42, U"\U0000201A"},  /* KC_EQUAL */
+    {LANG_GLES, OS_LEGEND_LINUX, 47, U"~"},  /* KC_SEMICOLON */
+    {LANG_GLES, OS_LEGEND_MACOS, 49, U"\U00002264"},  /* KC_GRAVE */
+    {LANG_GLES, OS_LEGEND_MACOS, 50, U"\U0000201E"},  /* KC_COMMA */
+    {LANG_GLES, OS_LEGEND_LINUX, 51, U"\U000000B7"},  /* KC_DOT */
+    {LANG_GLES, OS_LEGEND_LINUX, 53, U"|"},  /* KC_NONUS_BACKSLASH */
+    {LANG_RMCH, OS_LEGEND_MACOS, 0, U"\U000000E5"},  /* KC_A */
+    {LANG_RMCH, OS_LEGEND_LINUX, 0, U"\U000000E6"},  /* KC_A */
+    {LANG_RMCH, OS_LEGEND_LINUX, 1, U"\U0000201C"},  /* KC_B */
+    {LANG_RMCH, OS_LEGEND_MACOS, 1, U"\U0000222B"},  /* KC_B */
+    {LANG_RMCH, OS_LEGEND_LINUX, 2, U"\U000000A2"},  /* KC_C */
+    {LANG_RMCH, OS_LEGEND_MACOS, 2, U"\U000000A9"},  /* KC_C */
+    {LANG_RMCH, OS_LEGEND_LINUX, 3, U"\U000000F0"},  /* KC_D */
+    {LANG_RMCH, OS_LEGEND_MACOS, 3, U"\U00002202"},  /* KC_D */
+    {LANG_RMCH, OS_LEGEND_LINUX, 5, U"\U00000111"},  /* KC_F */
+    {LANG_RMCH, OS_LEGEND_MACOS, 5, U"\U00000192"},  /* KC_F */
+    {LANG_RMCH, OS_LEGEND_LINUX, 6, U"\U0000014B"},  /* KC_G */
+    {LANG_RMCH, OS_LEGEND_MACOS, 7, U"\U000000AA"},  /* KC_H */
+    {LANG_RMCH, OS_LEGEND_LINUX, 7, U"\U00000127"},  /* KC_H */
+    {LANG_RMCH, OS_LEGEND_MACOS, 8, U"\U000000A1"},  /* KC_I */
+    {LANG_RMCH, OS_LEGEND_LINUX, 8, U"\U00002192"},  /* KC_I */
+    {LANG_RMCH, OS_LEGEND_MACOS, 9, U"\U000000BA"},  /* KC_J */
+    {LANG_RMCH, OS_LEGEND_LINUX, 10, U"\U00000138"},  /* KC_K */
+    {LANG_RMCH, OS_LEGEND_MACOS, 10, U"\U00002206"},  /* KC_K */
+    {LANG_RMCH, OS_LEGEND_LINUX, 11, U"\U00000142"},  /* KC_L */
+    {LANG_RMCH, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 12, U"\U000000B5"},  /* KC_M */
+    {LANG_RMCH, OS_LEGEND_LINUX, 13, U"\U0000201D"},  /* KC_N */
+    {LANG_RMCH, OS_LEGEND_MACOS, 14, U"\U000000F8"},  /* KC_O */
+    {LANG_RMCH, OS_LEGEND_LINUX, 14, U"\U00000153"},  /* KC_O */
+    {LANG_RMCH, OS_LEGEND_LINUX, 15, U"\U000000FE"},  /* KC_P */
+    {LANG_RMCH, OS_LEGEND_MACOS, 15, U"\U000003C0"},  /* KC_P */
+    {LANG_RMCH, OS_LEGEND_LINUX, 16, U"@"},  /* KC_Q */
+    {LANG_RMCH, OS_LEGEND_MACOS, 16, U"\U00000153"},  /* KC_Q */
+    {LANG_RMCH, OS_LEGEND_MACOS, 17, U"\U000000AE"},  /* KC_R */
+    {LANG_RMCH, OS_LEGEND_LINUX, 17, U"\U000000B6"},  /* KC_R */
+    {LANG_RMCH, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 18, U"\U000000DF"},  /* KC_S */
+    {LANG_RMCH, OS_LEGEND_LINUX, 19, U"\U00000167"},  /* KC_T */
+    {LANG_RMCH, OS_LEGEND_MACOS, 19, U"\U00002020"},  /* KC_T */
+    {LANG_RMCH, OS_LEGEND_LINUX, 20, U"\U00002193"},  /* KC_U */
+    {LANG_RMCH, OS_LEGEND_LINUX, 21, U"\U0000201E"},  /* KC_V */
+    {LANG_RMCH, OS_LEGEND_MACOS, 21, U"\U0000221A"},  /* KC_V */
+    {LANG_RMCH, OS_LEGEND_MACOS, 22, U"\U00002211"},  /* KC_W */
+    {LANG_RMCH, OS_LEGEND_MACOS, 23, U"\U00002248"},  /* KC_X */
+    {LANG_RMCH, OS_LEGEND_MACOS, 24, U"\U000003A9"},  /* KC_Y */
+    {LANG_RMCH, OS_LEGEND_LINUX, 24, U"\U00002190"},  /* KC_Y */
+    {LANG_RMCH, OS_LEGEND_MACOS, 25, U"\U000000A5"},  /* KC_Z */
+    {LANG_RMCH, OS_LEGEND_LINUX, 26, U"|"},  /* KC_1 */
+    {LANG_RMCH, OS_LEGEND_MACOS, 27, U"\U0000201C"},  /* KC_2 */
+    {LANG_RMCH, OS_LEGEND_LINUX, 29, U"\U000000BC"},  /* KC_4 */
+    {LANG_RMCH, OS_LEGEND_MACOS, 29, U"\U000000C7"},  /* KC_4 */
+    {LANG_RMCH, OS_LEGEND_LINUX, 30, U"\U000000BD"},  /* KC_5 */
+    {LANG_RMCH, OS_LEGEND_LINUX, 34, U"]"},  /* KC_9 */
+    {LANG_RMCH, OS_LEGEND_LINUX, 35, U"}"},  /* KC_0 */
+    {LANG_RMCH, OS_LEGEND_MACOS, 35, U"\U00002260"},  /* KC_0 */
+    {LANG_RMCH, OS_LEGEND_MACOS, 41, U"\U000000BF"},  /* KC_MINUS */
+    {LANG_RMCH, OS_LEGEND_MACOS, 44, U"\U00002018"},  /* KC_RBRC */
+    {LANG_RMCH, OS_LEGEND_MACOS, 45, U"\U000000B6"},  /* KC_BACKSLASH */
+    {LANG_RMCH, OS_LEGEND_MACOS, 46, U"\U000000B6"},  /* KC_NONUS_HASH */
+    {LANG_RMCH, OS_LEGEND_LINUX, 47, U"\U000000B4"},  /* KC_SEMICOLON */
+    {LANG_RMCH, OS_LEGEND_MACOS, 48, U"\U000000E6"},  /* KC_QUOTE */
+    {LANG_RMCH, OS_LEGEND_LINUX, 49, U"\U000000AC"},  /* KC_GRAVE */
+    {LANG_RMCH, OS_LEGEND_MACOS, 49, U"\U00002264"},  /* KC_GRAVE */
+    {LANG_RMCH, OS_LEGEND_LINUX, 51, U"\U000000B7"},  /* KC_DOT */
+    {LANG_CYGB, OS_LEGEND_LINUX, 0, U"\U000000E6"},  /* KC_A */
+    {LANG_CYGB, OS_LEGEND_MACOS, 1, U"\U000002D8"},  /* KC_B */
+    {LANG_CYGB, OS_LEGEND_LINUX, 2, U"\U000000A2"},  /* KC_C */
+    {LANG_CYGB, OS_LEGEND_MACOS, 2, U"\U000000B8"},  /* KC_C */
+    {LANG_CYGB, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 3, U"\U000000F0"},  /* KC_D */
+    {LANG_CYGB, OS_LEGEND_LINUX, 5, U"\U00000111"},  /* KC_F */
+    {LANG_CYGB, OS_LEGEND_MACOS, 5, U"\U00000192"},  /* KC_F */
+    {LANG_CYGB, OS_LEGEND_MACOS, 6, U"\U000000A9"},  /* KC_G */
+    {LANG_CYGB, OS_LEGEND_LINUX, 6, U"\U0000014B"},  /* KC_G */
+    {LANG_CYGB, OS_LEGEND_LINUX, 7, U"\U00000127"},  /* KC_H */
+    {LANG_CYGB, OS_LEGEND_MACOS, 7, U"\U000002CD"},  /* KC_H */
+    {LANG_CYGB, OS_LEGEND_LINUX, 8, U"\U00002192"},  /* KC_I */
+    {LANG_CYGB, OS_LEGEND_MACOS, 9, U"\U000002DD"},  /* KC_J */
+    {LANG_CYGB, OS_LEGEND_LINUX, 10, U"\U00000138"},  /* KC_K */
+    {LANG_CYGB, OS_LEGEND_MACOS, 10, U"\U000002DA"},  /* KC_K */
+    {LANG_CYGB, OS_LEGEND_MACOS, 11, U"-"},  /* KC_L */
+    {LANG_CYGB, OS_LEGEND_LINUX, 11, U"\U00000142"},  /* KC_L */
+    {LANG_CYGB, OS_LEGEND_LINUX, 12, U"\U000000B5"},  /* KC_M */
+    {LANG_CYGB, OS_LEGEND_MACOS, 12, U"\U000002DB"},  /* KC_M */
+    {LANG_CYGB, OS_LEGEND_MACOS, 13, U"\U000002DC"},  /* KC_N */
+    {LANG_CYGB, OS_LEGEND_LINUX, 14, U"\U000000F8"},  /* KC_O */
+    {LANG_CYGB, OS_LEGEND_MACOS, 15, U","},  /* KC_P */
+    {LANG_CYGB, OS_LEGEND_LINUX, 15, U"\U000000FE"},  /* KC_P */
+    {LANG_CYGB, OS_LEGEND_LINUX, 16, U"@"},  /* KC_Q */
+    {LANG_CYGB, OS_LEGEND_MACOS, 16, U"\U00000153"},  /* KC_Q */
+    {LANG_CYGB, OS_LEGEND_MACOS, 17, U"\U000000AE"},  /* KC_R */
+    {LANG_CYGB, OS_LEGEND_LINUX, 17, U"\U000000B6"},  /* KC_R */
+    {LANG_CYGB, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 18, U"\U000000DF"},  /* KC_S */
+    {LANG_CYGB, OS_LEGEND_MACOS, 19, U"\U000000FE"},  /* KC_T */
+    {LANG_CYGB, OS_LEGEND_LINUX, 19, U"\U00000167"},  /* KC_T */
+    {LANG_CYGB, OS_LEGEND_LINUX, 20, U"\U00002193"},  /* KC_U */
+    {LANG_CYGB, OS_LEGEND_MACOS, 21, U"\U000002C7"},  /* KC_V */
+    {LANG_CYGB, OS_LEGEND_LINUX, 21, U"\U0000201E"},  /* KC_V */
+    {LANG_CYGB, OS_LEGEND_MACOS, 23, U"."},  /* KC_X */
+    {LANG_CYGB, OS_LEGEND_LINUX, 23, U"\U000000BB"},  /* KC_X */
+    {LANG_CYGB, OS_LEGEND_LINUX, 24, U"\U00002190"},  /* KC_Y */
+    {LANG_CYGB, OS_LEGEND_LINUX, 25, U"\U000000AB"},  /* KC_Z */
+    {LANG_CYGB, OS_LEGEND_MACOS, 26, U"\U000000A1"},  /* KC_1 */
+    {LANG_CYGB, OS_LEGEND_LINUX, 26, U"\U000000B9"},  /* KC_1 */
+    {LANG_CYGB, OS_LEGEND_LINUX, 27, U"\U000000B2"},  /* KC_2 */
+    {LANG_CYGB, OS_LEGEND_MACOS, 28, U"#"},  /* KC_3 */
+    {LANG_CYGB, OS_LEGEND_LINUX, 28, U"\U000000B3"},  /* KC_3 */
+    {LANG_CYGB, OS_LEGEND_LINUX, 30, U"\U000000BD"},  /* KC_5 */
+    {LANG_CYGB, OS_LEGEND_WINDOWS, 31, U"^"},  /* KC_6 */
+    {LANG_CYGB, OS_LEGEND_LINUX, 31, U"\U000000BE"},  /* KC_6 */
+    {LANG_CYGB, OS_LEGEND_MACOS, 31, U"\U000002C6"},  /* KC_6 */
+    {LANG_CYGB, OS_LEGEND_LINUX, 32, U"{"},  /* KC_7 */
+    {LANG_CYGB, OS_LEGEND_LINUX, 33, U"["},  /* KC_8 */
+    {LANG_CYGB, OS_LEGEND_LINUX, 34, U"]"},  /* KC_9 */
+    {LANG_CYGB, OS_LEGEND_MACOS, 34, U"\U000000B6"},  /* KC_9 */
+    {LANG_CYGB, OS_LEGEND_LINUX, 35, U"}"},  /* KC_0 */
+    {LANG_CYGB, OS_LEGEND_MACOS, 35, U"\U000000AF"},  /* KC_0 */
+    {LANG_CYGB, OS_LEGEND_LINUX, 41, U"\\"},  /* KC_MINUS */
+    {LANG_CYGB, OS_LEGEND_LINUX, 42, U"\U000000B8"},  /* KC_EQUAL */
+    {LANG_CYGB, OS_LEGEND_MACOS, 42, U"\U00002260"},  /* KC_EQUAL */
+    {LANG_CYGB, OS_LEGEND_LINUX, 44, U"~"},  /* KC_RBRC */
+    {LANG_CYGB, OS_LEGEND_LINUX, 45, U"`"},  /* KC_BACKSLASH */
+    {LANG_CYGB, OS_LEGEND_WINDOWS, 45, U"~"},  /* KC_BACKSLASH */
+    {LANG_CYGB, OS_LEGEND_MACOS, 45, U"\U000000AB"},  /* KC_BACKSLASH */
+    {LANG_CYGB, OS_LEGEND_MACOS, 46, U"\U000000AB"},  /* KC_NONUS_HASH */
+    {LANG_CYGB, OS_LEGEND_LINUX, 48, U"^"},  /* KC_QUOTE */
+    {LANG_CYGB, OS_LEGEND_MACOS, 48, U"\U000000E6"},  /* KC_QUOTE */
+    {LANG_CYGB, OS_LEGEND_LINUX, 49, U"|"},  /* KC_GRAVE */
+    {LANG_CYGB, OS_LEGEND_MACOS, 50, U"\U00002264"},  /* KC_COMMA */
+    {LANG_CYGB, OS_LEGEND_LINUX, 51, U"\U000000B7"},  /* KC_DOT */
+    {LANG_CYGB, OS_LEGEND_MACOS, 51, U"\U00002265"},  /* KC_DOT */
+    {LANG_CYGB, OS_LEGEND_LINUX, 53, U"|"},  /* KC_NONUS_BACKSLASH */
+    {LANG_GAIE, OS_LEGEND_LINUX, 1, U"\U000000A8"},  /* KC_B */
+    {LANG_GAIE, OS_LEGEND_MACOS, 1, U"\U000002D8"},  /* KC_B */
+    {LANG_GAIE, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 2, U"\U000000B8"},  /* KC_C */
+    {LANG_GAIE, OS_LEGEND_LINUX, 3, U"\U000000F0"},  /* KC_D */
+    {LANG_GAIE, OS_LEGEND_MACOS, 3, U"\U00002202"},  /* KC_D */
+    {LANG_GAIE, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 5, U"\U00000192"},  /* KC_F */
+    {LANG_GAIE, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 6, U"\U000000A9"},  /* KC_G */
+    {LANG_GAIE, OS_LEGEND_MACOS, 7, U"\U000000B5"},  /* KC_H */
+    {LANG_GAIE, OS_LEGEND_LINUX, 7, U"\U000002D9"},  /* KC_H */
+    {LANG_GAIE, OS_LEGEND_LINUX, 9, U"\U00000131"},  /* KC_J */
+    {LANG_GAIE, OS_LEGEND_MACOS, 9, U"\U000002DD"},  /* KC_J */
+    {LANG_GAIE, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 10, U"\U000002DA"},  /* KC_K */
+    {LANG_GAIE, OS_LEGEND_MACOS, 11, U"\U000003C0"},  /* KC_L */
+    {LANG_GAIE, OS_LEGEND_LINUX, 12, U"\U000000AF"},  /* KC_M */
+    {LANG_GAIE, OS_LEGEND_MACOS, 12, U"\U000002DB"},  /* KC_M */
+    {LANG_GAIE, OS_LEGEND_LINUX, 13, U"~"},  /* KC_N */
+    {LANG_GAIE, OS_LEGEND_MACOS, 13, U"\U000002DC"},  /* KC_N */
+    {LANG_GAIE, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 15, U"\U0000201A"},  /* KC_P */
+    {LANG_GAIE, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 16, U"\U00000153"},  /* KC_Q */
+    {LANG_GAIE, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 17, U"\U000000AE"},  /* KC_R */
+    {LANG_GAIE, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 18, U"\U000000DF"},  /* KC_S */
+    {LANG_GAIE, OS_LEGEND_LINUX, 19, U"\U000000FE"},  /* KC_T */
+    {LANG_GAIE, OS_LEGEND_MACOS, 19, U"\U0000221A"},  /* KC_T */
+    {LANG_GAIE, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 21, U"\U000002C7"},  /* KC_V */
+    {LANG_GAIE, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 22, U"\U000002D9"},  /* KC_W */
+    {LANG_GAIE, OS_LEGEND_LINUX, 23, U"\U000000D7"},  /* KC_X */
+    {LANG_GAIE, OS_LEGEND_MACOS, 23, U"\U00002248"},  /* KC_X */
+    {LANG_GAIE, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 24, U"\U000000A5"},  /* KC_Y */
+    {LANG_GAIE, OS_LEGEND_MACOS, 25, U"\U000000AF"},  /* KC_Z */
+    {LANG_GAIE, OS_LEGEND_LINUX, 25, U"\U000027E8"},  /* KC_Z */
+    {LANG_GAIE, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 26, U"\U000000A1"},  /* KC_1 */
+    {LANG_GAIE, OS_LEGEND_MACOS, 28, U"#"},  /* KC_3 */
+    {LANG_GAIE, OS_LEGEND_LINUX, 28, U"\U000000A9"},  /* KC_3 */
+    {LANG_GAIE, OS_LEGEND_LINUX, 31, U"^"},  /* KC_6 */
+    {LANG_GAIE, OS_LEGEND_MACOS, 31, U"\U000002C6"},  /* KC_6 */
+    {LANG_GAIE, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 32, U"\U000000B6"},  /* KC_7 */
+    {LANG_GAIE, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 33, U"\U000000A8"},  /* KC_8 */
+    {LANG_GAIE, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 34, U"\U000000AA"},  /* KC_9 */
+    {LANG_GAIE, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 35, U"\U000000BA"},  /* KC_0 */
+    {LANG_GAIE, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 42, U"\U00002260"},  /* KC_EQUAL */
+    {LANG_GAIE, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 45, U"\U000000AB"},  /* KC_BACKSLASH */
+    {LANG_GAIE, OS_LEGEND_MACOS, 46, U"\U000000AB"},  /* KC_NONUS_HASH */
+    {LANG_GAIE, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 48, U"\U000000E6"},  /* KC_QUOTE */
+    {LANG_GAIE, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 50, U"\U00002264"},  /* KC_COMMA */
+    {LANG_GAIE, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 51, U"\U00002265"},  /* KC_DOT */
+    {LANG_GAIE, OS_LEGEND_LINUX, 53, U"`"},  /* KC_NONUS_BACKSLASH */
+    {LANG_MTMT, OS_LEGEND_MACOS, 0, U"\U000000E1"},  /* KC_A */
+    {LANG_MTMT, OS_LEGEND_MACOS, 1, U"\U000002D8"},  /* KC_B */
+    {LANG_MTMT, OS_LEGEND_LINUX, 2, U"\U000000A2"},  /* KC_C */
+    {LANG_MTMT, OS_LEGEND_MACOS, 2, U"\U000000B8"},  /* KC_C */
+    {LANG_MTMT, OS_LEGEND_LINUX, 3, U"\U000000F0"},  /* KC_D */
+    {LANG_MTMT, OS_LEGEND_MACOS, 4, U"\U000000E9"},  /* KC_E */
+    {LANG_MTMT, OS_LEGEND_LINUX, 5, U"\U00000111"},  /* KC_F */
+    {LANG_MTMT, OS_LEGEND_MACOS, 5, U"\U00000192"},  /* KC_F */
+    {LANG_MTMT, OS_LEGEND_MACOS, 6, U"\U000000A9"},  /* KC_G */
+    {LANG_MTMT, OS_LEGEND_LINUX, 6, U"\U0000014B"},  /* KC_G */
+    {LANG_MTMT, OS_LEGEND_LINUX, 7, U"\U00000127"},  /* KC_H */
+    {LANG_MTMT, OS_LEGEND_MACOS, 7, U"\U000002CD"},  /* KC_H */
+    {LANG_MTMT, OS_LEGEND_MACOS, 8, U"\U000000ED"},  /* KC_I */
+    {LANG_MTMT, OS_LEGEND_MACOS, 9, U"\U000002DD"},  /* KC_J */
+    {LANG_MTMT, OS_LEGEND_LINUX, 10, U"\U00000138"},  /* KC_K */
+    {LANG_MTMT, OS_LEGEND_MACOS, 10, U"\U000002DA"},  /* KC_K */
+    {LANG_MTMT, OS_LEGEND_MACOS, 11, U"-"},  /* KC_L */
+    {LANG_MTMT, OS_LEGEND_LINUX, 11, U"\U00000142"},  /* KC_L */
+    {LANG_MTMT, OS_LEGEND_LINUX, 12, U"\U000000B5"},  /* KC_M */
+    {LANG_MTMT, OS_LEGEND_MACOS, 12, U"\U000002DB"},  /* KC_M */
+    {LANG_MTMT, OS_LEGEND_MACOS, 13, U"\U000002DC"},  /* KC_N */
+    {LANG_MTMT, OS_LEGEND_MACOS, 14, U"\U000000F3"},  /* KC_O */
+    {LANG_MTMT, OS_LEGEND_MACOS, 15, U","},  /* KC_P */
+    {LANG_MTMT, OS_LEGEND_LINUX, 15, U"\U000000FE"},  /* KC_P */
+    {LANG_MTMT, OS_LEGEND_LINUX, 16, U"@"},  /* KC_Q */
+    {LANG_MTMT, OS_LEGEND_MACOS, 16, U"\U00000153"},  /* KC_Q */
+    {LANG_MTMT, OS_LEGEND_MACOS, 17, U"\U000000AE"},  /* KC_R */
+    {LANG_MTMT, OS_LEGEND_LINUX, 17, U"\U000000B6"},  /* KC_R */
+    {LANG_MTMT, OS_LEGEND_LINUX, 18, U"\U000000DF"},  /* KC_S */
+    {LANG_MTMT, OS_LEGEND_MACOS, 19, U"\U000000FE"},  /* KC_T */
+    {LANG_MTMT, OS_LEGEND_LINUX, 19, U"\U00000167"},  /* KC_T */
+    {LANG_MTMT, OS_LEGEND_MACOS, 20, U"\U000000FA"},  /* KC_U */
+    {LANG_MTMT, OS_LEGEND_MACOS, 21, U"\U000002C7"},  /* KC_V */
+    {LANG_MTMT, OS_LEGEND_LINUX, 21, U"\U0000201E"},  /* KC_V */
+    {LANG_MTMT, OS_LEGEND_MACOS, 22, U"\U000002D9"},  /* KC_W */
+    {LANG_MTMT, OS_LEGEND_MACOS, 23, U"."},  /* KC_X */
+    {LANG_MTMT, OS_LEGEND_LINUX, 23, U"\U000000BB"},  /* KC_X */
+    {LANG_MTMT, OS_LEGEND_MACOS, 24, U"\U000000A5"},  /* KC_Y */
+    {LANG_MTMT, OS_LEGEND_LINUX, 24, U"\U00002190"},  /* KC_Y */
+    {LANG_MTMT, OS_LEGEND_LINUX, 25, U"\U000000AB"},  /* KC_Z */
+    {LANG_MTMT, OS_LEGEND_MACOS, 26, U"\U000000A1"},  /* KC_1 */
+    {LANG_MTMT, OS_LEGEND_LINUX, 26, U"\U000000B9"},  /* KC_1 */
+    {LANG_MTMT, OS_LEGEND_LINUX, 27, U"\U000000B2"},  /* KC_2 */
+    {LANG_MTMT, OS_LEGEND_MACOS, 27, U"\U000020AC"},  /* KC_2 */
+    {LANG_MTMT, OS_LEGEND_MACOS, 28, U"#"},  /* KC_3 */
+    {LANG_MTMT, OS_LEGEND_LINUX, 29, U"\U000020AC"},  /* KC_4 */
+    {LANG_MTMT, OS_LEGEND_LINUX, 30, U"\U000000BD"},  /* KC_5 */
+    {LANG_MTMT, OS_LEGEND_LINUX, 31, U"^"},  /* KC_6 */
+    {LANG_MTMT, OS_LEGEND_MACOS, 31, U"\U000002C6"},  /* KC_6 */
+    {LANG_MTMT, OS_LEGEND_MACOS, 32, U"\U000000B6"},  /* KC_7 */
+    {LANG_MTMT, OS_LEGEND_LINUX, 33, U"["},  /* KC_8 */
+    {LANG_MTMT, OS_LEGEND_MACOS, 33, U"\U000000A8"},  /* KC_8 */
+    {LANG_MTMT, OS_LEGEND_LINUX, 34, U"]"},  /* KC_9 */
+    {LANG_MTMT, OS_LEGEND_MACOS, 34, U"\U000000B4"},  /* KC_9 */
+    {LANG_MTMT, OS_LEGEND_MACOS, 35, U"\U000000AF"},  /* KC_0 */
+    {LANG_MTMT, OS_LEGEND_LINUX, 42, U"\U000000B8"},  /* KC_EQUAL */
+    {LANG_MTMT, OS_LEGEND_MACOS, 42, U"\U00002260"},  /* KC_EQUAL */
+    {LANG_MTMT, OS_LEGEND_LINUX, 45, U"`"},  /* KC_BACKSLASH */
+    {LANG_MTMT, OS_LEGEND_MACOS, 45, U"\U000000AB"},  /* KC_BACKSLASH */
+    {LANG_MTMT, OS_LEGEND_MACOS, 46, U"\U000000AB"},  /* KC_NONUS_HASH */
+    {LANG_MTMT, OS_LEGEND_LINUX, 47, U"\U000000B4"},  /* KC_SEMICOLON */
+    {LANG_MTMT, OS_LEGEND_LINUX, 48, U"^"},  /* KC_QUOTE */
+    {LANG_MTMT, OS_LEGEND_MACOS, 48, U"\U000000E6"},  /* KC_QUOTE */
+    {LANG_MTMT, OS_LEGEND_MACOS, 50, U"\U00002264"},  /* KC_COMMA */
+    {LANG_MTMT, OS_LEGEND_LINUX, 51, U"\U000000B7"},  /* KC_DOT */
+    {LANG_MTMT, OS_LEGEND_MACOS, 51, U"\U00002265"},  /* KC_DOT */
+    {LANG_MTMT, OS_LEGEND_LINUX, 53, U"\\"},  /* KC_NONUS_BACKSLASH */
+    {LANG_MTMT, OS_LEGEND_MACOS, 53, U"\U000000A7"},  /* KC_NONUS_BACKSLASH */
+    {LANG_LBLU, OS_LEGEND_MACOS, 0, U"\U000000E5"},  /* KC_A */
+    {LANG_LBLU, OS_LEGEND_LINUX, 0, U"\U000000E6"},  /* KC_A */
+    {LANG_LBLU, OS_LEGEND_MACOS, 1, U"\U0000222B"},  /* KC_B */
+    {LANG_LBLU, OS_LEGEND_LINUX, 2, U"\U000000A2"},  /* KC_C */
+    {LANG_LBLU, OS_LEGEND_MACOS, 2, U"\U000000A9"},  /* KC_C */
+    {LANG_LBLU, OS_LEGEND_LINUX, 3, U"\U000000F0"},  /* KC_D */
+    {LANG_LBLU, OS_LEGEND_MACOS, 3, U"\U00002202"},  /* KC_D */
+    {LANG_LBLU, OS_LEGEND_LINUX, 5, U"\U00000111"},  /* KC_F */
+    {LANG_LBLU, OS_LEGEND_MACOS, 5, U"\U00000192"},  /* KC_F */
+    {LANG_LBLU, OS_LEGEND_LINUX, 6, U"\U0000014B"},  /* KC_G */
+    {LANG_LBLU, OS_LEGEND_MACOS, 7, U"\U000000AA"},  /* KC_H */
+    {LANG_LBLU, OS_LEGEND_LINUX, 7, U"\U00000127"},  /* KC_H */
+    {LANG_LBLU, OS_LEGEND_MACOS, 8, U"\U000000A1"},  /* KC_I */
+    {LANG_LBLU, OS_LEGEND_LINUX, 8, U"\U00002192"},  /* KC_I */
+    {LANG_LBLU, OS_LEGEND_MACOS, 9, U"\U000000BA"},  /* KC_J */
+    {LANG_LBLU, OS_LEGEND_LINUX, 10, U"\U00000138"},  /* KC_K */
+    {LANG_LBLU, OS_LEGEND_MACOS, 10, U"\U00002206"},  /* KC_K */
+    {LANG_LBLU, OS_LEGEND_LINUX, 11, U"\U00000142"},  /* KC_L */
+    {LANG_LBLU, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 12, U"\U000000B5"},  /* KC_M */
+    {LANG_LBLU, OS_LEGEND_LINUX, 13, U"\U0000201D"},  /* KC_N */
+    {LANG_LBLU, OS_LEGEND_MACOS, 14, U"\U000000F8"},  /* KC_O */
+    {LANG_LBLU, OS_LEGEND_LINUX, 14, U"\U00000153"},  /* KC_O */
+    {LANG_LBLU, OS_LEGEND_LINUX, 15, U"\U000000FE"},  /* KC_P */
+    {LANG_LBLU, OS_LEGEND_MACOS, 15, U"\U000003C0"},  /* KC_P */
+    {LANG_LBLU, OS_LEGEND_LINUX, 16, U"@"},  /* KC_Q */
+    {LANG_LBLU, OS_LEGEND_MACOS, 16, U"\U00000153"},  /* KC_Q */
+    {LANG_LBLU, OS_LEGEND_MACOS, 17, U"\U000000AE"},  /* KC_R */
+    {LANG_LBLU, OS_LEGEND_LINUX, 17, U"\U000000B6"},  /* KC_R */
+    {LANG_LBLU, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 18, U"\U000000DF"},  /* KC_S */
+    {LANG_LBLU, OS_LEGEND_LINUX, 19, U"\U00000167"},  /* KC_T */
+    {LANG_LBLU, OS_LEGEND_MACOS, 19, U"\U00002020"},  /* KC_T */
+    {LANG_LBLU, OS_LEGEND_LINUX, 20, U"\U00002193"},  /* KC_U */
+    {LANG_LBLU, OS_LEGEND_MACOS, 21, U"\U0000221A"},  /* KC_V */
+    {LANG_LBLU, OS_LEGEND_MACOS, 22, U"\U00002211"},  /* KC_W */
+    {LANG_LBLU, OS_LEGEND_LINUX, 23, U"\U000000BB"},  /* KC_X */
+    {LANG_LBLU, OS_LEGEND_MACOS, 23, U"\U00002248"},  /* KC_X */
+    {LANG_LBLU, OS_LEGEND_MACOS, 24, U"\U000003A9"},  /* KC_Y */
+    {LANG_LBLU, OS_LEGEND_LINUX, 24, U"\U00002190"},  /* KC_Y */
+    {LANG_LBLU, OS_LEGEND_MACOS, 25, U"\U000000A5"},  /* KC_Z */
+    {LANG_LBLU, OS_LEGEND_LINUX, 25, U"\U000000AB"},  /* KC_Z */
+    {LANG_LBLU, OS_LEGEND_LINUX, 26, U"|"},  /* KC_1 */
+    {LANG_LBLU, OS_LEGEND_LINUX, 29, U"\U000000BC"},  /* KC_4 */
+    {LANG_LBLU, OS_LEGEND_MACOS, 29, U"\U000000C7"},  /* KC_4 */
+    {LANG_LBLU, OS_LEGEND_LINUX, 30, U"\U000000BD"},  /* KC_5 */
+    {LANG_LBLU, OS_LEGEND_LINUX, 34, U"]"},  /* KC_9 */
+    {LANG_LBLU, OS_LEGEND_LINUX, 35, U"}"},  /* KC_0 */
+    {LANG_LBLU, OS_LEGEND_MACOS, 35, U"\U00002260"},  /* KC_0 */
+    {LANG_LBLU, OS_LEGEND_MACOS, 41, U"\U000000BF"},  /* KC_MINUS */
+    {LANG_LBLU, OS_LEGEND_MACOS, 45, U"\U000000B6"},  /* KC_BACKSLASH */
+    {LANG_LBLU, OS_LEGEND_MACOS, 46, U"\U000000B6"},  /* KC_NONUS_HASH */
+    {LANG_LBLU, OS_LEGEND_LINUX, 47, U"\U000000B4"},  /* KC_SEMICOLON */
+    {LANG_LBLU, OS_LEGEND_MACOS, 48, U"\U000000E6"},  /* KC_QUOTE */
+    {LANG_LBLU, OS_LEGEND_LINUX, 49, U"\U000000AC"},  /* KC_GRAVE */
+    {LANG_LBLU, OS_LEGEND_MACOS, 49, U"\U00002264"},  /* KC_GRAVE */
+    {LANG_LBLU, OS_LEGEND_MACOS, 50, U"\U000000AB"},  /* KC_COMMA */
+    {LANG_LBLU, OS_LEGEND_LINUX, 51, U"\U000000B7"},  /* KC_DOT */
+    {LANG_SENO, OS_LEGEND_MACOS, 0, U"\U000000AF"},  /* KC_A */
+    {LANG_SENO, OS_LEGEND_LINUX, 1, U"\U000000BB"},  /* KC_B */
+    {LANG_SENO, OS_LEGEND_MACOS, 1, U"\U0000203A"},  /* KC_B */
+    {LANG_SENO, OS_LEGEND_MACOS, 2, U"\U000000B8"},  /* KC_C */
+    {LANG_SENO, OS_LEGEND_LINUX, 2, U"\U0000201C"},  /* KC_C */
+    {LANG_SENO, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 3, U"\U000000F0"},  /* KC_D */
+    {LANG_SENO, OS_LEGEND_MACOS, 4, U"\U000000E9"},  /* KC_E */
+    {LANG_SENO, OS_LEGEND_WINDOWS | OS_LEGEND_LINUX, 4, U"\U000020AC"},  /* KC_E */
+    {LANG_SENO, OS_LEGEND_MACOS, 5, U"\U00000192"},  /* KC_F */
+    {LANG_SENO, OS_LEGEND_MACOS, 6, U"."},  /* KC_G */
+    {LANG_SENO, OS_LEGEND_MACOS, 7, U"\U000002DB"},  /* KC_H */
+    {LANG_SENO, OS_LEGEND_MACOS, 9, U"\U000002D8"},  /* KC_J */
+    {LANG_SENO, OS_LEGEND_LINUX, 9, U"\U0000201E"},  /* KC_J */
+    {LANG_SENO, OS_LEGEND_MACOS, 11, U"-"},  /* KC_L */
+    {LANG_SENO, OS_LEGEND_LINUX, 11, U"\U000000B0"},  /* KC_L */
+    {LANG_SENO, OS_LEGEND_MACOS, 13, U"\U00002018"},  /* KC_N */
+    {LANG_SENO, OS_LEGEND_MACOS, 14, U"\U00000153"},  /* KC_O */
+    {LANG_SENO, OS_LEGEND_LINUX, 15, U"\U00000153"},  /* KC_P */
+    {LANG_SENO, OS_LEGEND_MACOS, 15, U"\U000002D9"},  /* KC_P */
+    {LANG_SENO, OS_LEGEND_LINUX, 17, U"\U000000AE"},  /* KC_R */
+    {LANG_SENO, OS_LEGEND_MACOS, 17, U"\U000002C7"},  /* KC_R */
+    {LANG_SENO, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 18, U"\U000000DF"},  /* KC_S */
+    {LANG_SENO, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 19, U"\U000000FE"},  /* KC_T */
+    {LANG_SENO, OS_LEGEND_LINUX, 20, U"\U000000FC"},  /* KC_U */
+    {LANG_SENO, OS_LEGEND_LINUX, 21, U"\U000000AB"},  /* KC_V */
+    {LANG_SENO, OS_LEGEND_MACOS, 21, U"\U00002039"},  /* KC_V */
+    {LANG_SENO, OS_LEGEND_MACOS, 25, U"\U000000F7"},  /* KC_Z */
+    {LANG_SENO, OS_LEGEND_MACOS, 26, U"\U000000A9"},  /* KC_1 */
+    {LANG_SENO, OS_LEGEND_WINDOWS | OS_LEGEND_LINUX, 27, U"@"},  /* KC_2 */
+    {LANG_SENO, OS_LEGEND_WINDOWS | OS_LEGEND_LINUX, 29, U"$"},  /* KC_4 */
+    {LANG_SENO, OS_LEGEND_MACOS, 30, U"^"},  /* KC_5 */
+    {LANG_SENO, OS_LEGEND_LINUX, 31, U"^"},  /* KC_6 */
+    {LANG_SENO, OS_LEGEND_MACOS, 35, U"\U000002DD"},  /* KC_0 */
+    {LANG_SENO, OS_LEGEND_MACOS, 42, U"\U0000E1A1"},  /* KC_EQUAL */
+    {LANG_SENO, OS_LEGEND_LINUX, 43, U"\U000000A8"},  /* KC_LBRC */
+    {LANG_SENO, OS_LEGEND_MACOS, 43, U"\U000002DA"},  /* KC_LBRC */
+    {LANG_SENO, OS_LEGEND_MACOS, 44, U"\U000000A8"},  /* KC_RBRC */
+    {LANG_SENO, OS_LEGEND_MACOS, 49, U"<"},  /* KC_GRAVE */
+    {LANG_SENO, OS_LEGEND_LINUX, 50, U"<"},  /* KC_COMMA */
+    {LANG_SENO, OS_LEGEND_MACOS, 50, U"\U0000201A"},  /* KC_COMMA */
+    {LANG_SENO, OS_LEGEND_LINUX, 51, U">"},  /* KC_DOT */
+    {LANG_GNPY, OS_LEGEND_LINUX, 0, U"\U000000E6"},  /* KC_A */
+    {LANG_GNPY, OS_LEGEND_LINUX, 1, U"\U0000201C"},  /* KC_B */
+    {LANG_GNPY, OS_LEGEND_LINUX, 2, U"\U000000A2"},  /* KC_C */
+    {LANG_GNPY, OS_LEGEND_MACOS, 2, U"\U000000E7"},  /* KC_C */
+    {LANG_GNPY, OS_LEGEND_LINUX, 3, U"\U000000F0"},  /* KC_D */
+    {LANG_GNPY, OS_LEGEND_MACOS, 3, U"\U00002202"},  /* KC_D */
+    {LANG_GNPY, OS_LEGEND_LINUX, 5, U"\U00000111"},  /* KC_F */
+    {LANG_GNPY, OS_LEGEND_LINUX, 6, U"\U0000014B"},  /* KC_G */
+    {LANG_GNPY, OS_LEGEND_LINUX, 7, U"\U00000127"},  /* KC_H */
+    {LANG_GNPY, OS_LEGEND_MACOS, 8, U"\U00000131"},  /* KC_I */
+    {LANG_GNPY, OS_LEGEND_LINUX, 8, U"\U00002192"},  /* KC_I */
+    {LANG_GNPY, OS_LEGEND_LINUX, 10, U"\U00000138"},  /* KC_K */
+    {LANG_GNPY, OS_LEGEND_LINUX, 11, U"\U00000142"},  /* KC_L */
+    {LANG_GNPY, OS_LEGEND_LINUX, 12, U"\U000000B5"},  /* KC_M */
+    {LANG_GNPY, OS_LEGEND_LINUX, 13, U"\U0000201D"},  /* KC_N */
+    {LANG_GNPY, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 14, U"\U000000F8"},  /* KC_O */
+    {LANG_GNPY, OS_LEGEND_LINUX, 15, U"\U000000FE"},  /* KC_P */
+    {LANG_GNPY, OS_LEGEND_MACOS, 15, U"\U000003C0"},  /* KC_P */
+    {LANG_GNPY, OS_LEGEND_LINUX, 17, U"\U000000B6"},  /* KC_R */
+    {LANG_GNPY, OS_LEGEND_LINUX, 18, U"\U000000DF"},  /* KC_S */
+    {LANG_GNPY, OS_LEGEND_LINUX, 19, U"\U00000167"},  /* KC_T */
+    {LANG_GNPY, OS_LEGEND_MACOS, 19, U"\U00002020"},  /* KC_T */
+    {LANG_GNPY, OS_LEGEND_LINUX, 20, U"\U00002193"},  /* KC_U */
+    {LANG_GNPY, OS_LEGEND_LINUX, 21, U"\U0000201E"},  /* KC_V */
+    {LANG_GNPY, OS_LEGEND_MACOS, 21, U"\U0000221A"},  /* KC_V */
+    {LANG_GNPY, OS_LEGEND_LINUX, 23, U"\U000000BB"},  /* KC_X */
+    {LANG_GNPY, OS_LEGEND_LINUX, 24, U"\U00002190"},  /* KC_Y */
+    {LANG_GNPY, OS_LEGEND_LINUX, 25, U"\U000000AB"},  /* KC_Z */
+    {LANG_GNPY, OS_LEGEND_LINUX, 26, U"|"},  /* KC_1 */
+    {LANG_GNPY, OS_LEGEND_LINUX, 27, U"@"},  /* KC_2 */
+    {LANG_GNPY, OS_LEGEND_MACOS, 27, U"\U0000201C"},  /* KC_2 */
+    {LANG_GNPY, OS_LEGEND_LINUX, 28, U"\U000000B7"},  /* KC_3 */
+    {LANG_GNPY, OS_LEGEND_LINUX, 29, U"~"},  /* KC_4 */
+    {LANG_GNPY, OS_LEGEND_LINUX, 30, U"\U000000BD"},  /* KC_5 */
+    {LANG_GNPY, OS_LEGEND_MACOS, 30, U"\U0000221E"},  /* KC_5 */
+    {LANG_GNPY, OS_LEGEND_LINUX, 31, U"\U000000AC"},  /* KC_6 */
+    {LANG_GNPY, OS_LEGEND_LINUX, 32, U"{"},  /* KC_7 */
+    {LANG_GNPY, OS_LEGEND_MACOS, 32, U"\U000000B6"},  /* KC_7 */
+    {LANG_GNPY, OS_LEGEND_LINUX, 33, U"["},  /* KC_8 */
+    {LANG_GNPY, OS_LEGEND_LINUX, 34, U"]"},  /* KC_9 */
+    {LANG_GNPY, OS_LEGEND_MACOS, 34, U"\U000000AA"},  /* KC_9 */
+    {LANG_GNPY, OS_LEGEND_LINUX, 35, U"}"},  /* KC_0 */
+    {LANG_GNPY, OS_LEGEND_MACOS, 35, U"\U000000BA"},  /* KC_0 */
+    {LANG_GNPY, OS_LEGEND_LINUX, 42, U"\U000000B8"},  /* KC_EQUAL */
+    {LANG_GNPY, OS_LEGEND_MACOS, 42, U"\U00002260"},  /* KC_EQUAL */
+    {LANG_GNPY, OS_LEGEND_LINUX, 43, U"\U000000A8"},  /* KC_LBRC */
+    {LANG_GNPY, OS_LEGEND_MACOS, 43, U"\U000000AB"},  /* KC_LBRC */
+    {LANG_GNPY, OS_LEGEND_LINUX, 47, U"~"},  /* KC_SEMICOLON */
+    {LANG_GNPY, OS_LEGEND_LINUX, 51, U"\U000000B7"},  /* KC_DOT */
+    {LANG_GNPY, OS_LEGEND_LINUX, 53, U"\\"},  /* KC_NONUS_BACKSLASH */
+    {LANG_GNPY, OS_LEGEND_MACOS, 53, U"\U000000AC"},  /* KC_NONUS_BACKSLASH */
+    {LANG_QUPE, OS_LEGEND_LINUX, 0, U"\U000000E6"},  /* KC_A */
+    {LANG_QUPE, OS_LEGEND_LINUX, 2, U"\U000000A2"},  /* KC_C */
+    {LANG_QUPE, OS_LEGEND_MACOS, 2, U"\U000000E7"},  /* KC_C */
+    {LANG_QUPE, OS_LEGEND_LINUX, 3, U"\U000000F0"},  /* KC_D */
+    {LANG_QUPE, OS_LEGEND_MACOS, 3, U"\U00002202"},  /* KC_D */
+    {LANG_QUPE, OS_LEGEND_LINUX, 5, U"\U00000111"},  /* KC_F */
+    {LANG_QUPE, OS_LEGEND_LINUX, 6, U"\U0000014B"},  /* KC_G */
+    {LANG_QUPE, OS_LEGEND_LINUX, 7, U"\U00000127"},  /* KC_H */
+    {LANG_QUPE, OS_LEGEND_MACOS, 8, U"\U00000131"},  /* KC_I */
+    {LANG_QUPE, OS_LEGEND_LINUX, 8, U"\U00002192"},  /* KC_I */
+    {LANG_QUPE, OS_LEGEND_LINUX, 10, U"\U00000138"},  /* KC_K */
+    {LANG_QUPE, OS_LEGEND_LINUX, 11, U"\U00000142"},  /* KC_L */
+    {LANG_QUPE, OS_LEGEND_LINUX, 12, U"\U000000B5"},  /* KC_M */
+    {LANG_QUPE, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 14, U"\U000000F8"},  /* KC_O */
+    {LANG_QUPE, OS_LEGEND_LINUX, 15, U"\U000000FE"},  /* KC_P */
+    {LANG_QUPE, OS_LEGEND_MACOS, 15, U"\U000003C0"},  /* KC_P */
+    {LANG_QUPE, OS_LEGEND_LINUX, 17, U"\U000000B6"},  /* KC_R */
+    {LANG_QUPE, OS_LEGEND_LINUX, 18, U"\U000000DF"},  /* KC_S */
+    {LANG_QUPE, OS_LEGEND_LINUX, 19, U"\U00000167"},  /* KC_T */
+    {LANG_QUPE, OS_LEGEND_MACOS, 19, U"\U00002020"},  /* KC_T */
+    {LANG_QUPE, OS_LEGEND_LINUX, 20, U"\U00002193"},  /* KC_U */
+    {LANG_QUPE, OS_LEGEND_LINUX, 21, U"\U0000201E"},  /* KC_V */
+    {LANG_QUPE, OS_LEGEND_MACOS, 21, U"\U0000221A"},  /* KC_V */
+    {LANG_QUPE, OS_LEGEND_LINUX, 23, U"\U000000BB"},  /* KC_X */
+    {LANG_QUPE, OS_LEGEND_LINUX, 24, U"\U00002190"},  /* KC_Y */
+    {LANG_QUPE, OS_LEGEND_LINUX, 25, U"\U000000AB"},  /* KC_Z */
+    {LANG_QUPE, OS_LEGEND_LINUX, 26, U"|"},  /* KC_1 */
+    {LANG_QUPE, OS_LEGEND_LINUX, 27, U"@"},  /* KC_2 */
+    {LANG_QUPE, OS_LEGEND_LINUX, 28, U"\U000000B7"},  /* KC_3 */
+    {LANG_QUPE, OS_LEGEND_LINUX, 29, U"~"},  /* KC_4 */
+    {LANG_QUPE, OS_LEGEND_LINUX, 30, U"\U000000BD"},  /* KC_5 */
+    {LANG_QUPE, OS_LEGEND_MACOS, 30, U"\U0000221E"},  /* KC_5 */
+    {LANG_QUPE, OS_LEGEND_LINUX, 31, U"\U000000AC"},  /* KC_6 */
+    {LANG_QUPE, OS_LEGEND_LINUX, 32, U"{"},  /* KC_7 */
+    {LANG_QUPE, OS_LEGEND_MACOS, 32, U"\U000000B6"},  /* KC_7 */
+    {LANG_QUPE, OS_LEGEND_LINUX, 33, U"["},  /* KC_8 */
+    {LANG_QUPE, OS_LEGEND_LINUX, 34, U"]"},  /* KC_9 */
+    {LANG_QUPE, OS_LEGEND_MACOS, 34, U"\U000000AA"},  /* KC_9 */
+    {LANG_QUPE, OS_LEGEND_LINUX, 35, U"}"},  /* KC_0 */
+    {LANG_QUPE, OS_LEGEND_MACOS, 35, U"\U000000BA"},  /* KC_0 */
+    {LANG_QUPE, OS_LEGEND_LINUX, 42, U"\U000000B8"},  /* KC_EQUAL */
+    {LANG_QUPE, OS_LEGEND_MACOS, 42, U"\U00002260"},  /* KC_EQUAL */
+    {LANG_QUPE, OS_LEGEND_LINUX, 43, U"\U000000A8"},  /* KC_LBRC */
+    {LANG_QUPE, OS_LEGEND_MACOS, 43, U"\U000000AB"},  /* KC_LBRC */
+    {LANG_QUPE, OS_LEGEND_LINUX, 47, U"~"},  /* KC_SEMICOLON */
+    {LANG_QUPE, OS_LEGEND_LINUX, 51, U"\U000000B7"},  /* KC_DOT */
+    {LANG_QUPE, OS_LEGEND_LINUX, 53, U"\\"},  /* KC_NONUS_BACKSLASH */
+    {LANG_QUPE, OS_LEGEND_MACOS, 53, U"\U000000AC"},  /* KC_NONUS_BACKSLASH */
+    {LANG_AYBO, OS_LEGEND_LINUX, 0, U"\U000000E6"},  /* KC_A */
+    {LANG_AYBO, OS_LEGEND_LINUX, 1, U"\U0000201C"},  /* KC_B */
+    {LANG_AYBO, OS_LEGEND_LINUX, 2, U"\U000000A2"},  /* KC_C */
+    {LANG_AYBO, OS_LEGEND_MACOS, 2, U"\U000000E7"},  /* KC_C */
+    {LANG_AYBO, OS_LEGEND_LINUX, 3, U"\U000000F0"},  /* KC_D */
+    {LANG_AYBO, OS_LEGEND_MACOS, 3, U"\U00002202"},  /* KC_D */
+    {LANG_AYBO, OS_LEGEND_LINUX, 5, U"\U00000111"},  /* KC_F */
+    {LANG_AYBO, OS_LEGEND_LINUX, 6, U"\U0000014B"},  /* KC_G */
+    {LANG_AYBO, OS_LEGEND_LINUX, 7, U"\U00000127"},  /* KC_H */
+    {LANG_AYBO, OS_LEGEND_MACOS, 8, U"\U00000131"},  /* KC_I */
+    {LANG_AYBO, OS_LEGEND_LINUX, 8, U"\U00002192"},  /* KC_I */
+    {LANG_AYBO, OS_LEGEND_LINUX, 10, U"\U00000138"},  /* KC_K */
+    {LANG_AYBO, OS_LEGEND_LINUX, 11, U"\U00000142"},  /* KC_L */
+    {LANG_AYBO, OS_LEGEND_LINUX, 12, U"\U000000B5"},  /* KC_M */
+    {LANG_AYBO, OS_LEGEND_LINUX, 13, U"\U0000201D"},  /* KC_N */
+    {LANG_AYBO, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 14, U"\U000000F8"},  /* KC_O */
+    {LANG_AYBO, OS_LEGEND_LINUX, 15, U"\U000000FE"},  /* KC_P */
+    {LANG_AYBO, OS_LEGEND_MACOS, 15, U"\U000003C0"},  /* KC_P */
+    {LANG_AYBO, OS_LEGEND_LINUX, 17, U"\U000000B6"},  /* KC_R */
+    {LANG_AYBO, OS_LEGEND_LINUX, 18, U"\U000000DF"},  /* KC_S */
+    {LANG_AYBO, OS_LEGEND_LINUX, 19, U"\U00000167"},  /* KC_T */
+    {LANG_AYBO, OS_LEGEND_MACOS, 19, U"\U00002020"},  /* KC_T */
+    {LANG_AYBO, OS_LEGEND_LINUX, 20, U"\U00002193"},  /* KC_U */
+    {LANG_AYBO, OS_LEGEND_LINUX, 21, U"\U0000201E"},  /* KC_V */
+    {LANG_AYBO, OS_LEGEND_MACOS, 21, U"\U0000221A"},  /* KC_V */
+    {LANG_AYBO, OS_LEGEND_LINUX, 23, U"\U000000BB"},  /* KC_X */
+    {LANG_AYBO, OS_LEGEND_LINUX, 24, U"\U00002190"},  /* KC_Y */
+    {LANG_AYBO, OS_LEGEND_LINUX, 25, U"\U000000AB"},  /* KC_Z */
+    {LANG_AYBO, OS_LEGEND_LINUX, 26, U"|"},  /* KC_1 */
+    {LANG_AYBO, OS_LEGEND_LINUX, 27, U"@"},  /* KC_2 */
+    {LANG_AYBO, OS_LEGEND_MACOS, 27, U"\U0000201C"},  /* KC_2 */
+    {LANG_AYBO, OS_LEGEND_LINUX, 28, U"\U000000B7"},  /* KC_3 */
+    {LANG_AYBO, OS_LEGEND_LINUX, 29, U"~"},  /* KC_4 */
+    {LANG_AYBO, OS_LEGEND_LINUX, 30, U"\U000000BD"},  /* KC_5 */
+    {LANG_AYBO, OS_LEGEND_MACOS, 30, U"\U0000221E"},  /* KC_5 */
+    {LANG_AYBO, OS_LEGEND_LINUX, 31, U"\U000000AC"},  /* KC_6 */
+    {LANG_AYBO, OS_LEGEND_LINUX, 32, U"{"},  /* KC_7 */
+    {LANG_AYBO, OS_LEGEND_MACOS, 32, U"\U000000B6"},  /* KC_7 */
+    {LANG_AYBO, OS_LEGEND_LINUX, 33, U"["},  /* KC_8 */
+    {LANG_AYBO, OS_LEGEND_LINUX, 34, U"]"},  /* KC_9 */
+    {LANG_AYBO, OS_LEGEND_MACOS, 34, U"\U000000AA"},  /* KC_9 */
+    {LANG_AYBO, OS_LEGEND_LINUX, 35, U"}"},  /* KC_0 */
+    {LANG_AYBO, OS_LEGEND_MACOS, 35, U"\U000000BA"},  /* KC_0 */
+    {LANG_AYBO, OS_LEGEND_LINUX, 42, U"\U000000B8"},  /* KC_EQUAL */
+    {LANG_AYBO, OS_LEGEND_MACOS, 42, U"\U00002260"},  /* KC_EQUAL */
+    {LANG_AYBO, OS_LEGEND_LINUX, 43, U"\U000000A8"},  /* KC_LBRC */
+    {LANG_AYBO, OS_LEGEND_MACOS, 43, U"\U000000AB"},  /* KC_LBRC */
+    {LANG_AYBO, OS_LEGEND_LINUX, 47, U"~"},  /* KC_SEMICOLON */
+    {LANG_AYBO, OS_LEGEND_LINUX, 51, U"\U000000B7"},  /* KC_DOT */
+    {LANG_AYBO, OS_LEGEND_LINUX, 53, U"\\"},  /* KC_NONUS_BACKSLASH */
+    {LANG_AYBO, OS_LEGEND_MACOS, 53, U"\U000000AC"},  /* KC_NONUS_BACKSLASH */
+    {LANG_NVUS, OS_LEGEND_MACOS, 13, U"\U000000F1"},  /* KC_N */
+    {LANG_NVUS, OS_LEGEND_MACOS, 34, U"\U000000AB"},  /* KC_9 */
+    {LANG_NVUS, OS_LEGEND_MACOS, 35, U"\U000000BB"},  /* KC_0 */
+    {LANG_NVUS, OS_LEGEND_MACOS, 42, U"\U00002260"},  /* KC_EQUAL */
+    {LANG_NVUS, OS_LEGEND_LINUX, 53, U"|"},  /* KC_NONUS_BACKSLASH */
+    {LANG_NHMX, OS_LEGEND_LINUX, 0, U"\U000000E6"},  /* KC_A */
+    {LANG_NHMX, OS_LEGEND_LINUX, 1, U"\U0000201C"},  /* KC_B */
+    {LANG_NHMX, OS_LEGEND_LINUX, 2, U"\U000000A2"},  /* KC_C */
+    {LANG_NHMX, OS_LEGEND_MACOS, 2, U"\U000000E7"},  /* KC_C */
+    {LANG_NHMX, OS_LEGEND_LINUX, 3, U"\U000000F0"},  /* KC_D */
+    {LANG_NHMX, OS_LEGEND_MACOS, 3, U"\U00002202"},  /* KC_D */
+    {LANG_NHMX, OS_LEGEND_LINUX, 5, U"\U00000111"},  /* KC_F */
+    {LANG_NHMX, OS_LEGEND_LINUX, 6, U"\U0000014B"},  /* KC_G */
+    {LANG_NHMX, OS_LEGEND_LINUX, 7, U"\U00000127"},  /* KC_H */
+    {LANG_NHMX, OS_LEGEND_MACOS, 8, U"\U00000131"},  /* KC_I */
+    {LANG_NHMX, OS_LEGEND_LINUX, 8, U"\U00002192"},  /* KC_I */
+    {LANG_NHMX, OS_LEGEND_LINUX, 10, U"\U00000138"},  /* KC_K */
+    {LANG_NHMX, OS_LEGEND_LINUX, 11, U"\U00000142"},  /* KC_L */
+    {LANG_NHMX, OS_LEGEND_LINUX, 12, U"\U000000B5"},  /* KC_M */
+    {LANG_NHMX, OS_LEGEND_LINUX, 13, U"\U0000201D"},  /* KC_N */
+    {LANG_NHMX, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 14, U"\U000000F8"},  /* KC_O */
+    {LANG_NHMX, OS_LEGEND_LINUX, 15, U"\U000000FE"},  /* KC_P */
+    {LANG_NHMX, OS_LEGEND_MACOS, 15, U"\U000003C0"},  /* KC_P */
+    {LANG_NHMX, OS_LEGEND_LINUX, 17, U"\U000000B6"},  /* KC_R */
+    {LANG_NHMX, OS_LEGEND_LINUX, 18, U"\U000000DF"},  /* KC_S */
+    {LANG_NHMX, OS_LEGEND_LINUX, 19, U"\U00000167"},  /* KC_T */
+    {LANG_NHMX, OS_LEGEND_MACOS, 19, U"\U00002020"},  /* KC_T */
+    {LANG_NHMX, OS_LEGEND_LINUX, 20, U"\U00002193"},  /* KC_U */
+    {LANG_NHMX, OS_LEGEND_LINUX, 21, U"\U0000201E"},  /* KC_V */
+    {LANG_NHMX, OS_LEGEND_MACOS, 21, U"\U0000221A"},  /* KC_V */
+    {LANG_NHMX, OS_LEGEND_LINUX, 23, U"\U000000BB"},  /* KC_X */
+    {LANG_NHMX, OS_LEGEND_LINUX, 24, U"\U00002190"},  /* KC_Y */
+    {LANG_NHMX, OS_LEGEND_LINUX, 25, U"\U000000AB"},  /* KC_Z */
+    {LANG_NHMX, OS_LEGEND_LINUX, 26, U"|"},  /* KC_1 */
+    {LANG_NHMX, OS_LEGEND_LINUX, 27, U"@"},  /* KC_2 */
+    {LANG_NHMX, OS_LEGEND_MACOS, 27, U"\U0000201C"},  /* KC_2 */
+    {LANG_NHMX, OS_LEGEND_LINUX, 28, U"\U000000B7"},  /* KC_3 */
+    {LANG_NHMX, OS_LEGEND_LINUX, 29, U"~"},  /* KC_4 */
+    {LANG_NHMX, OS_LEGEND_LINUX, 30, U"\U000000BD"},  /* KC_5 */
+    {LANG_NHMX, OS_LEGEND_MACOS, 30, U"\U0000221E"},  /* KC_5 */
+    {LANG_NHMX, OS_LEGEND_LINUX, 31, U"\U000000AC"},  /* KC_6 */
+    {LANG_NHMX, OS_LEGEND_LINUX, 32, U"{"},  /* KC_7 */
+    {LANG_NHMX, OS_LEGEND_MACOS, 32, U"\U000000B6"},  /* KC_7 */
+    {LANG_NHMX, OS_LEGEND_LINUX, 33, U"["},  /* KC_8 */
+    {LANG_NHMX, OS_LEGEND_LINUX, 34, U"]"},  /* KC_9 */
+    {LANG_NHMX, OS_LEGEND_MACOS, 34, U"\U000000AA"},  /* KC_9 */
+    {LANG_NHMX, OS_LEGEND_LINUX, 35, U"}"},  /* KC_0 */
+    {LANG_NHMX, OS_LEGEND_MACOS, 35, U"\U000000BA"},  /* KC_0 */
+    {LANG_NHMX, OS_LEGEND_LINUX, 42, U"\U000000B8"},  /* KC_EQUAL */
+    {LANG_NHMX, OS_LEGEND_MACOS, 42, U"\U00002260"},  /* KC_EQUAL */
+    {LANG_NHMX, OS_LEGEND_LINUX, 43, U"\U000000A8"},  /* KC_LBRC */
+    {LANG_NHMX, OS_LEGEND_MACOS, 43, U"\U000000AB"},  /* KC_LBRC */
+    {LANG_NHMX, OS_LEGEND_LINUX, 47, U"~"},  /* KC_SEMICOLON */
+    {LANG_NHMX, OS_LEGEND_LINUX, 51, U"\U000000B7"},  /* KC_DOT */
+    {LANG_NHMX, OS_LEGEND_LINUX, 53, U"\\"},  /* KC_NONUS_BACKSLASH */
+    {LANG_NHMX, OS_LEGEND_MACOS, 53, U"\U000000AC"},  /* KC_NONUS_BACKSLASH */
+    {LANG_PSAF, OS_LEGEND_MACOS, 21, U"\U00000654"},  /* KC_V */
+    {LANG_PSAF, OS_LEGEND_LINUX, 49, U"~"},  /* KC_GRAVE */
+    {LANG_PSAF, OS_LEGEND_LINUX, 53, U"|"},  /* KC_NONUS_BACKSLASH */
+    {LANG_IUCA, OS_LEGEND_WINDOWS, 26, U"!"},  /* KC_1 */
+    {LANG_IUCA, OS_LEGEND_WINDOWS, 27, U"@"},  /* KC_2 */
+    {LANG_IUCA, OS_LEGEND_WINDOWS, 28, U"#"},  /* KC_3 */
+    {LANG_IUCA, OS_LEGEND_WINDOWS, 29, U"$"},  /* KC_4 */
+    {LANG_IUCA, OS_LEGEND_WINDOWS, 30, U"%"},  /* KC_5 */
+    {LANG_IUCA, OS_LEGEND_WINDOWS, 32, U"&"},  /* KC_7 */
+    {LANG_IUCA, OS_LEGEND_WINDOWS | OS_LEGEND_MACOS, 42, U"="},  /* KC_EQUAL */
+    {LANG_IUCA, OS_LEGEND_LINUX, 44, U"\U000002D9"},  /* KC_RBRC */
+    {LANG_IUCA, OS_LEGEND_LINUX, 53, U"|"},  /* KC_NONUS_BACKSLASH */
+    {LANG_CRCA, OS_LEGEND_MACOS, 1, U"\U0000222B"},  /* KC_B */
+    {LANG_CRCA, OS_LEGEND_MACOS, 3, U"\U00002202"},  /* KC_D */
+    {LANG_CRCA, OS_LEGEND_MACOS, 5, U"\U00000192"},  /* KC_F */
+    {LANG_CRCA, OS_LEGEND_MACOS, 6, U"\U000000A9"},  /* KC_G */
+    {LANG_CRCA, OS_LEGEND_MACOS, 7, U"\U000002D9"},  /* KC_H */
+    {LANG_CRCA, OS_LEGEND_MACOS, 9, U"\U00002206"},  /* KC_J */
+    {LANG_CRCA, OS_LEGEND_MACOS, 16, U"\U00000153"},  /* KC_Q */
+    {LANG_CRCA, OS_LEGEND_MACOS, 20, U"\U000000A8"},  /* KC_U */
+    {LANG_CRCA, OS_LEGEND_MACOS, 21, U"\U0000221A"},  /* KC_V */
+    {LANG_CRCA, OS_LEGEND_MACOS, 23, U"\U00002248"},  /* KC_X */
+    {LANG_CRCA, OS_LEGEND_MACOS, 25, U"\U000003A9"},  /* KC_Z */
+    {LANG_CRCA, OS_LEGEND_MACOS, 26, U"\U000000A1"},  /* KC_1 */
+    {LANG_CRCA, OS_LEGEND_LINUX, 27, U"@"},  /* KC_2 */
+    {LANG_CRCA, OS_LEGEND_LINUX, 30, U"\U000000A4"},  /* KC_5 */
+    {LANG_CRCA, OS_LEGEND_MACOS, 30, U"\U0000221E"},  /* KC_5 */
+    {LANG_CRCA, OS_LEGEND_LINUX, 31, U"\U000000AC"},  /* KC_6 */
+    {LANG_CRCA, OS_LEGEND_LINUX, 32, U"\U000000A6"},  /* KC_7 */
+    {LANG_CRCA, OS_LEGEND_MACOS, 32, U"\U000000B6"},  /* KC_7 */
+    {LANG_CRCA, OS_LEGEND_LINUX, 33, U"\U000000B2"},  /* KC_8 */
+    {LANG_CRCA, OS_LEGEND_MACOS, 34, U"\U000000AA"},  /* KC_9 */
+    {LANG_CRCA, OS_LEGEND_LINUX, 34, U"\U000000B3"},  /* KC_9 */
+    {LANG_CRCA, OS_LEGEND_MACOS, 35, U"\U000000BA"},  /* KC_0 */
+    {LANG_CRCA, OS_LEGEND_LINUX, 35, U"\U000000BC"},  /* KC_0 */
+    {LANG_CRCA, OS_LEGEND_LINUX, 41, U"\U000000BD"},  /* KC_MINUS */
+    {LANG_CRCA, OS_LEGEND_LINUX, 42, U"\U000000BE"},  /* KC_EQUAL */
+    {LANG_CRCA, OS_LEGEND_MACOS, 42, U"\U00002260"},  /* KC_EQUAL */
+    {LANG_CRCA, OS_LEGEND_MACOS, 43, U"\U0000201C"},  /* KC_LBRC */
+    {LANG_CRCA, OS_LEGEND_MACOS, 44, U"\U00002018"},  /* KC_RBRC */
+    {LANG_CRCA, OS_LEGEND_LINUX, 45, U"}"},  /* KC_BACKSLASH */
+    {LANG_CRCA, OS_LEGEND_MACOS, 45, U"\U000000AB"},  /* KC_BACKSLASH */
+    {LANG_CRCA, OS_LEGEND_MACOS, 46, U"\U000000AB"},  /* KC_NONUS_HASH */
+    {LANG_CRCA, OS_LEGEND_LINUX, 47, U"~"},  /* KC_SEMICOLON */
+    {LANG_CRCA, OS_LEGEND_LINUX, 48, U"{"},  /* KC_QUOTE */
+    {LANG_CRCA, OS_LEGEND_MACOS, 48, U"\U000000E6"},  /* KC_QUOTE */
+    {LANG_CRCA, OS_LEGEND_LINUX, 49, U"\\"},  /* KC_GRAVE */
+    {LANG_CRCA, OS_LEGEND_LINUX, 50, U"\U000000AF"},  /* KC_COMMA */
+    {LANG_CRCA, OS_LEGEND_MACOS, 50, U"\U00002264"},  /* KC_COMMA */
+    {LANG_CRCA, OS_LEGEND_MACOS, 51, U"\U00002265"},  /* KC_DOT */
+    {LANG_CRCA, OS_LEGEND_LINUX, 52, U"\U000000B4"},  /* KC_SLASH */
+    {LANG_CKUS, OS_LEGEND_MACOS, 26, U"\U000000A1"},  /* KC_1 */
+    {LANG_CKUS, OS_LEGEND_MACOS, 27, U"\U00002122"},  /* KC_2 */
+    {LANG_CKUS, OS_LEGEND_MACOS, 28, U"\U000000A3"},  /* KC_3 */
+    {LANG_CKUS, OS_LEGEND_MACOS, 48, U"\U000000E6"},  /* KC_QUOTE */
+    {LANG_CKUS, OS_LEGEND_LINUX, 53, U"|"},  /* KC_NONUS_BACKSLASH */
+    {LANG_JAUS, OS_LEGEND_MACOS, 46, U"\U000000AB"},  /* KC_NONUS_HASH */
+    {LANG_JAUS, OS_LEGEND_LINUX, 53, U"|"},  /* KC_NONUS_BACKSLASH */
+    {LANG_SQAL, OS_LEGEND_MACOS, 0, U"\U000000AF"},  /* KC_A */
+    {LANG_SQAL, OS_LEGEND_LINUX, 0, U"\U000000E6"},  /* KC_A */
+    {LANG_SQAL, OS_LEGEND_LINUX, 2, U"\U000000A2"},  /* KC_C */
+    {LANG_SQAL, OS_LEGEND_MACOS, 3, U"\U000000F0"},  /* KC_D */
+    {LANG_SQAL, OS_LEGEND_MACOS, 5, U"\U00000192"},  /* KC_F */
+    {LANG_SQAL, OS_LEGEND_MACOS, 6, U"\U000000A9"},  /* KC_G */
+    {LANG_SQAL, OS_LEGEND_LINUX, 7, U"\U00000127"},  /* KC_H */
+    {LANG_SQAL, OS_LEGEND_MACOS, 7, U"\U000002CD"},  /* KC_H */
+    {LANG_SQAL, OS_LEGEND_LINUX, 8, U"\U00002192"},  /* KC_I */
+    {LANG_SQAL, OS_LEGEND_MACOS, 10, U"\U000002DA"},  /* KC_K */
+    {LANG_SQAL, OS_LEGEND_MACOS, 11, U"-"},  /* KC_L */
+    {LANG_SQAL, OS_LEGEND_LINUX, 11, U"\U00000142"},  /* KC_L */
+    {LANG_SQAL, OS_LEGEND_MACOS, 13, U"\U000002DC"},  /* KC_N */
+    {LANG_SQAL, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 14, U"\U000000F8"},  /* KC_O */
+    {LANG_SQAL, OS_LEGEND_MACOS, 15, U","},  /* KC_P */
+    {LANG_SQAL, OS_LEGEND_LINUX, 15, U"\U000000FE"},  /* KC_P */
+    {LANG_SQAL, OS_LEGEND_MACOS, 16, U"\U00000153"},  /* KC_Q */
+    {LANG_SQAL, OS_LEGEND_MACOS, 17, U"\U000000AE"},  /* KC_R */
+    {LANG_SQAL, OS_LEGEND_LINUX, 17, U"\U000000B6"},  /* KC_R */
+    {LANG_SQAL, OS_LEGEND_MACOS, 19, U"\U000000FE"},  /* KC_T */
+    {LANG_SQAL, OS_LEGEND_LINUX, 19, U"\U00000167"},  /* KC_T */
+    {LANG_SQAL, OS_LEGEND_LINUX, 20, U"\U00002193"},  /* KC_U */
+    {LANG_SQAL, OS_LEGEND_MACOS, 23, U"."},  /* KC_X */
+    {LANG_SQAL, OS_LEGEND_LINUX, 23, U"\U000000BB"},  /* KC_X */
+    {LANG_SQAL, OS_LEGEND_MACOS, 24, U"\U000000A5"},  /* KC_Y */
+    {LANG_SQAL, OS_LEGEND_LINUX, 24, U"\U00002190"},  /* KC_Y */
+    {LANG_SQAL, OS_LEGEND_LINUX, 25, U"\U000000AB"},  /* KC_Z */
+    {LANG_SQAL, OS_LEGEND_MACOS, 26, U"\U000000A1"},  /* KC_1 */
+    {LANG_SQAL, OS_LEGEND_LINUX, 30, U"\U000002DA"},  /* KC_5 */
+    {LANG_SQAL, OS_LEGEND_MACOS, 31, U"\U000002C6"},  /* KC_6 */
+    {LANG_SQAL, OS_LEGEND_MACOS, 32, U"\U000000B6"},  /* KC_7 */
+    {LANG_SQAL, OS_LEGEND_MACOS, 42, U"\U00002260"},  /* KC_EQUAL */
+    {LANG_SQAL, OS_LEGEND_MACOS, 45, U"\U000000AB"},  /* KC_BACKSLASH */
+    {LANG_SQAL, OS_LEGEND_MACOS, 46, U"\U000000AB"},  /* KC_NONUS_HASH */
+    {LANG_SQAL, OS_LEGEND_MACOS, 48, U"\U000000E6"},  /* KC_QUOTE */
+    {LANG_SQAL, OS_LEGEND_LINUX, 49, U"\U000000AC"},  /* KC_GRAVE */
+    {LANG_SQAL, OS_LEGEND_MACOS, 50, U"\U00002264"},  /* KC_COMMA */
+    {LANG_SQAL, OS_LEGEND_MACOS, 51, U"\U00002265"},  /* KC_DOT */
+    {LANG_SQAL, OS_LEGEND_MACOS, 53, U"`"},  /* KC_NONUS_BACKSLASH */
+    {LANG_SQAL, OS_LEGEND_LINUX, 53, U"|"},  /* KC_NONUS_BACKSLASH */
+    {LANG_BRFR, OS_LEGEND_LINUX, 0, U"@"},  /* KC_A */
+    {LANG_BRFR, OS_LEGEND_MACOS, 0, U"\U00002021"},  /* KC_A */
+    {LANG_BRFR, OS_LEGEND_MACOS, 1, U"\U000000DF"},  /* KC_B */
+    {LANG_BRFR, OS_LEGEND_LINUX, 2, U"\U000000A2"},  /* KC_C */
+    {LANG_BRFR, OS_LEGEND_MACOS, 2, U"\U000000A9"},  /* KC_C */
+    {LANG_BRFR, OS_LEGEND_LINUX, 3, U"\U000000F0"},  /* KC_D */
+    {LANG_BRFR, OS_LEGEND_MACOS, 3, U"\U00002202"},  /* KC_D */
+    {LANG_BRFR, OS_LEGEND_LINUX, 5, U"\U00000111"},  /* KC_F */
+    {LANG_BRFR, OS_LEGEND_MACOS, 5, U"\U00000192"},  /* KC_F */
+    {LANG_BRFR, OS_LEGEND_LINUX, 6, U"\U0000014B"},  /* KC_G */
+    {LANG_BRFR, OS_LEGEND_MACOS, 7, U"\U000000CC"},  /* KC_H */
+    {LANG_BRFR, OS_LEGEND_LINUX, 7, U"\U00000127"},  /* KC_H */
+    {LANG_BRFR, OS_LEGEND_MACOS, 8, U"\U000000EE"},  /* KC_I */
+    {LANG_BRFR, OS_LEGEND_LINUX, 8, U"\U00002192"},  /* KC_I */
+    {LANG_BRFR, OS_LEGEND_MACOS, 9, U"\U000000CF"},  /* KC_J */
+    {LANG_BRFR, OS_LEGEND_MACOS, 10, U"\U000000C8"},  /* KC_K */
+    {LANG_BRFR, OS_LEGEND_LINUX, 10, U"\U00000138"},  /* KC_K */
+    {LANG_BRFR, OS_LEGEND_MACOS, 11, U"\U000000AC"},  /* KC_L */
+    {LANG_BRFR, OS_LEGEND_LINUX, 11, U"\U00000142"},  /* KC_L */
+    {LANG_BRFR, OS_LEGEND_LINUX, 12, U"\U000000B4"},  /* KC_M */
+    {LANG_BRFR, OS_LEGEND_MACOS, 12, U"\U0000221E"},  /* KC_M */
+    {LANG_BRFR, OS_LEGEND_LINUX, 14, U"\U000000F8"},  /* KC_O */
+    {LANG_BRFR, OS_LEGEND_MACOS, 14, U"\U00000153"},  /* KC_O */
+    {LANG_BRFR, OS_LEGEND_LINUX, 15, U"\U000000FE"},  /* KC_P */
+    {LANG_BRFR, OS_LEGEND_MACOS, 15, U"\U000003C0"},  /* KC_P */
+    {LANG_BRFR, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 16, U"\U000000E6"},  /* KC_Q */
+    {LANG_BRFR, OS_LEGEND_MACOS, 17, U"\U000000AE"},  /* KC_R */
+    {LANG_BRFR, OS_LEGEND_LINUX, 17, U"\U000000B6"},  /* KC_R */
+    {LANG_BRFR, OS_LEGEND_MACOS, 18, U"\U000000D2"},  /* KC_S */
+    {LANG_BRFR, OS_LEGEND_LINUX, 18, U"\U000000DF"},  /* KC_S */
+    {LANG_BRFR, OS_LEGEND_LINUX, 19, U"\U00000167"},  /* KC_T */
+    {LANG_BRFR, OS_LEGEND_MACOS, 19, U"\U00002020"},  /* KC_T */
+    {LANG_BRFR, OS_LEGEND_MACOS, 20, U"\U000000BA"},  /* KC_U */
+    {LANG_BRFR, OS_LEGEND_LINUX, 20, U"\U00002193"},  /* KC_U */
+    {LANG_BRFR, OS_LEGEND_LINUX, 21, U"\U0000201E"},  /* KC_V */
+    {LANG_BRFR, OS_LEGEND_MACOS, 22, U"\U000000C2"},  /* KC_W */
+    {LANG_BRFR, OS_LEGEND_MACOS, 23, U"\U00002248"},  /* KC_X */
+    {LANG_BRFR, OS_LEGEND_MACOS, 24, U"\U000000DA"},  /* KC_Y */
+    {LANG_BRFR, OS_LEGEND_LINUX, 24, U"\U00002190"},  /* KC_Y */
+    {LANG_BRFR, OS_LEGEND_LINUX, 25, U"\U00000142"},  /* KC_Z */
+    {LANG_BRFR, OS_LEGEND_MACOS, 25, U"\U00002039"},  /* KC_Z */
+    {LANG_BRFR, OS_LEGEND_LINUX, 26, U"\U000000B9"},  /* KC_1 */
+    {LANG_BRFR, OS_LEGEND_MACOS, 27, U"\U000000EB"},  /* KC_2 */
+    {LANG_BRFR, OS_LEGEND_MACOS, 29, U"\U00002018"},  /* KC_4 */
+    {LANG_BRFR, OS_LEGEND_MACOS, 31, U"\U000000B6"},  /* KC_6 */
+    {LANG_BRFR, OS_LEGEND_MACOS, 33, U"\U000000A1"},  /* KC_8 */
+    {LANG_BRFR, OS_LEGEND_MACOS, 34, U"\U000000C7"},  /* KC_9 */
+    {LANG_BRFR, OS_LEGEND_MACOS, 35, U"\U000000F8"},  /* KC_0 */
+    {LANG_BRFR, OS_LEGEND_LINUX, 43, U"\U000000A8"},  /* KC_LBRC */
+    {LANG_BRFR, OS_LEGEND_MACOS, 43, U"\U000000F4"},  /* KC_LBRC */
+    {LANG_BRFR, OS_LEGEND_LINUX, 45, U"`"},  /* KC_BACKSLASH */
+    {LANG_BRFR, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 47, U"\U000000B5"},  /* KC_SEMICOLON */
+    {LANG_BRFR, OS_LEGEND_LINUX, 48, U"^"},  /* KC_QUOTE */
+    {LANG_BRFR, OS_LEGEND_MACOS, 48, U"\U000000D9"},  /* KC_QUOTE */
+    {LANG_BRFR, OS_LEGEND_LINUX, 49, U"\U000000AC"},  /* KC_GRAVE */
+    {LANG_BRFR, OS_LEGEND_MACOS, 49, U"\U00002264"},  /* KC_GRAVE */
+    {LANG_BRFR, OS_LEGEND_LINUX, 51, U"\U000000B7"},  /* KC_DOT */
+    {LANG_BRFR, OS_LEGEND_MACOS, 52, U"\U00002260"},  /* KC_SLASH */
+    {LANG_BRFR, OS_LEGEND_LINUX, 53, U"|"},  /* KC_NONUS_BACKSLASH */
+    {LANG_ROMD, OS_LEGEND_MACOS, 0, U"\U000000E5"},  /* KC_A */
+    {LANG_ROMD, OS_LEGEND_LINUX, 0, U"\U00000103"},  /* KC_A */
+    {LANG_ROMD, OS_LEGEND_MACOS, 1, U"\U0000222B"},  /* KC_B */
+    {LANG_ROMD, OS_LEGEND_MACOS, 5, U"\U00000192"},  /* KC_F */
+    {LANG_ROMD, OS_LEGEND_MACOS, 6, U"\U000000A9"},  /* KC_G */
+    {LANG_ROMD, OS_LEGEND_MACOS, 7, U"\U000002D9"},  /* KC_H */
+    {LANG_ROMD, OS_LEGEND_LINUX, 8, U"\U000000EE"},  /* KC_I */
+    {LANG_ROMD, OS_LEGEND_MACOS, 9, U"\U00002206"},  /* KC_J */
+    {LANG_ROMD, OS_LEGEND_MACOS, 10, U"\U000002DA"},  /* KC_K */
+    {LANG_ROMD, OS_LEGEND_MACOS, 12, U"\U000000B5"},  /* KC_M */
+    {LANG_ROMD, OS_LEGEND_MACOS, 14, U"\U0000201D"},  /* KC_O */
+    {LANG_ROMD, OS_LEGEND_MACOS, 15, U"\U000003C0"},  /* KC_P */
+    {LANG_ROMD, OS_LEGEND_LINUX, 16, U"\U000000E2"},  /* KC_Q */
+    {LANG_ROMD, OS_LEGEND_MACOS, 16, U"\U00000153"},  /* KC_Q */
+    {LANG_ROMD, OS_LEGEND_MACOS, 17, U"\U000000AE"},  /* KC_R */
+    {LANG_ROMD, OS_LEGEND_LINUX, 18, U"\U00000219"},  /* KC_S */
+    {LANG_ROMD, OS_LEGEND_LINUX, 19, U"\U0000021B"},  /* KC_T */
+    {LANG_ROMD, OS_LEGEND_MACOS, 19, U"\U000003B8"},  /* KC_T */
+    {LANG_ROMD, OS_LEGEND_MACOS, 20, U"y"},  /* KC_U */
+    {LANG_ROMD, OS_LEGEND_MACOS, 21, U"\U0000221A"},  /* KC_V */
+    {LANG_ROMD, OS_LEGEND_MACOS, 22, U"\U00002211"},  /* KC_W */
+    {LANG_ROMD, OS_LEGEND_MACOS, 23, U"\U00002248"},  /* KC_X */
+    {LANG_ROMD, OS_LEGEND_MACOS, 24, U"t"},  /* KC_Y */
+    {LANG_ROMD, OS_LEGEND_MACOS, 25, U"\U000001B6"},  /* KC_Z */
+    {LANG_ROMD, OS_LEGEND_MACOS, 26, U"\U000002DC"},  /* KC_1 */
+    {LANG_ROMD, OS_LEGEND_MACOS, 28, U"\U000002C6"},  /* KC_3 */
+    {LANG_ROMD, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 30, U"\U000002DA"},  /* KC_5 */
+    {LANG_ROMD, OS_LEGEND_LINUX, 43, U"\U0000201E"},  /* KC_LBRC */
+    {LANG_ROMD, OS_LEGEND_LINUX, 44, U"\U0000201D"},  /* KC_RBRC */
+    {LANG_ROMD, OS_LEGEND_LINUX, 45, U"\\"},  /* KC_BACKSLASH */
+    {LANG_ROMD, OS_LEGEND_LINUX, 47, U";"},  /* KC_SEMICOLON */
+    {LANG_ROMD, OS_LEGEND_LINUX, 48, U"'"},  /* KC_QUOTE */
+    {LANG_ROMD, OS_LEGEND_WINDOWS | OS_LEGEND_LINUX | OS_LEGEND_MACOS, 49, U"`"},  /* KC_GRAVE */
+    {LANG_ROMD, OS_LEGEND_MACOS, 53, U"`"},  /* KC_NONUS_BACKSLASH */
+    {LANG_ROMD, OS_LEGEND_LINUX, 53, U"|"},  /* KC_NONUS_BACKSLASH */
+    {LANG_NBNO, OS_LEGEND_LINUX, 0, U"\U000000AA"},  /* KC_A */
+    {LANG_NBNO, OS_LEGEND_LINUX, 1, U"\U0000201C"},  /* KC_B */
+    {LANG_NBNO, OS_LEGEND_MACOS, 1, U"\U0000203A"},  /* KC_B */
+    {LANG_NBNO, OS_LEGEND_LINUX, 2, U"\U000000A9"},  /* KC_C */
+    {LANG_NBNO, OS_LEGEND_MACOS, 2, U"\U000000E7"},  /* KC_C */
+    {LANG_NBNO, OS_LEGEND_LINUX, 3, U"\U000000F0"},  /* KC_D */
+    {LANG_NBNO, OS_LEGEND_MACOS, 3, U"\U00002202"},  /* KC_D */
+    {LANG_NBNO, OS_LEGEND_WINDOWS, 4, U"\U000020AC"},  /* KC_E */
+    {LANG_NBNO, OS_LEGEND_LINUX, 5, U"\U00000111"},  /* KC_F */
+    {LANG_NBNO, OS_LEGEND_MACOS, 5, U"\U00000192"},  /* KC_F */
+    {LANG_NBNO, OS_LEGEND_MACOS, 6, U"\U000000B8"},  /* KC_G */
+    {LANG_NBNO, OS_LEGEND_LINUX, 6, U"\U0000014B"},  /* KC_G */
+    {LANG_NBNO, OS_LEGEND_LINUX, 7, U"\U00000127"},  /* KC_H */
+    {LANG_NBNO, OS_LEGEND_MACOS, 7, U"\U000002DB"},  /* KC_H */
+    {LANG_NBNO, OS_LEGEND_MACOS, 8, U"\U00000131"},  /* KC_I */
+    {LANG_NBNO, OS_LEGEND_LINUX, 8, U"\U00002192"},  /* KC_I */
+    {LANG_NBNO, OS_LEGEND_MACOS, 9, U"\U0000221A"},  /* KC_J */
+    {LANG_NBNO, OS_LEGEND_MACOS, 10, U"\U000000AA"},  /* KC_K */
+    {LANG_NBNO, OS_LEGEND_LINUX, 10, U"\U00000138"},  /* KC_K */
+    {LANG_NBNO, OS_LEGEND_LINUX, 11, U"\U00000142"},  /* KC_L */
+    {LANG_NBNO, OS_LEGEND_LINUX, 13, U"\U0000201D"},  /* KC_N */
+    {LANG_NBNO, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 14, U"\U00000153"},  /* KC_O */
+    {LANG_NBNO, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 15, U"\U000003C0"},  /* KC_P */
+    {LANG_NBNO, OS_LEGEND_LINUX, 16, U"@"},  /* KC_Q */
+    {LANG_NBNO, OS_LEGEND_MACOS, 16, U"\U00002022"},  /* KC_Q */
+    {LANG_NBNO, OS_LEGEND_LINUX, 17, U"\U000000AE"},  /* KC_R */
+    {LANG_NBNO, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 18, U"\U000000DF"},  /* KC_S */
+    {LANG_NBNO, OS_LEGEND_LINUX, 19, U"\U000000FE"},  /* KC_T */
+    {LANG_NBNO, OS_LEGEND_MACOS, 19, U"\U00002020"},  /* KC_T */
+    {LANG_NBNO, OS_LEGEND_MACOS, 20, U"\U000000FC"},  /* KC_U */
+    {LANG_NBNO, OS_LEGEND_LINUX, 20, U"\U00002193"},  /* KC_U */
+    {LANG_NBNO, OS_LEGEND_LINUX, 21, U"\U0000201E"},  /* KC_V */
+    {LANG_NBNO, OS_LEGEND_MACOS, 21, U"\U00002039"},  /* KC_V */
+    {LANG_NBNO, OS_LEGEND_MACOS, 22, U"\U000003A9"},  /* KC_W */
+    {LANG_NBNO, OS_LEGEND_MACOS, 23, U"\U00002248"},  /* KC_X */
+    {LANG_NBNO, OS_LEGEND_LINUX, 24, U"\U00002190"},  /* KC_Y */
+    {LANG_NBNO, OS_LEGEND_MACOS, 25, U"\U000000F7"},  /* KC_Z */
+    {LANG_NBNO, OS_LEGEND_LINUX, 26, U"\U000000A1"},  /* KC_1 */
+    {LANG_NBNO, OS_LEGEND_MACOS, 26, U"\U000000A9"},  /* KC_1 */
+    {LANG_NBNO, OS_LEGEND_LINUX, 30, U"\U000000BD"},  /* KC_5 */
+    {LANG_NBNO, OS_LEGEND_MACOS, 30, U"\U0000221E"},  /* KC_5 */
+    {LANG_NBNO, OS_LEGEND_MACOS, 32, U"|"},  /* KC_7 */
+    {LANG_NBNO, OS_LEGEND_MACOS, 35, U"\U00002248"},  /* KC_0 */
+    {LANG_NBNO, OS_LEGEND_LINUX, 43, U"\U000000A8"},  /* KC_LBRC */
+    {LANG_NBNO, OS_LEGEND_MACOS, 43, U"\U000002D9"},  /* KC_LBRC */
+    {LANG_NBNO, OS_LEGEND_LINUX, 45, U"\U000002DD"},  /* KC_BACKSLASH */
+    {LANG_NBNO, OS_LEGEND_LINUX, 47, U"\U000000B4"},  /* KC_SEMICOLON */
+    {LANG_NBNO, OS_LEGEND_MACOS, 47, U"\U000000F6"},  /* KC_SEMICOLON */
+    {LANG_NBNO, OS_LEGEND_LINUX, 48, U"^"},  /* KC_QUOTE */
+    {LANG_NBNO, OS_LEGEND_MACOS, 48, U"\U000000E4"},  /* KC_QUOTE */
+    {LANG_NBNO, OS_LEGEND_LINUX, 49, U"\U000000A6"},  /* KC_GRAVE */
+    {LANG_NBNO, OS_LEGEND_MACOS, 49, U"\U00002264"},  /* KC_GRAVE */
+    {LANG_NBNO, OS_LEGEND_LINUX, 50, U"\U000000B8"},  /* KC_COMMA */
+    {LANG_NBNO, OS_LEGEND_MACOS, 50, U"\U0000201A"},  /* KC_COMMA */
+    {LANG_NBNO, OS_LEGEND_LINUX, 53, U"\U000000BD"},  /* KC_NONUS_BACKSLASH */
+    {LANG_NBNO, OS_LEGEND_MACOS, 53, U"\U000020AC"},  /* KC_NONUS_BACKSLASH */
+    {LANG_TKTM, OS_LEGEND_MACOS, 6, U"\U0000011F"},  /* KC_G */
+    {LANG_TKTM, OS_LEGEND_MACOS, 8, U"\U00000131"},  /* KC_I */
+    {LANG_TKTM, OS_LEGEND_MACOS, 14, U"\U00002018"},  /* KC_O */
+    {LANG_TKTM, OS_LEGEND_MACOS, 48, U"\U000000AB"},  /* KC_QUOTE */
+    {LANG_TTRU, OS_LEGEND_MACOS, 0, U"d"},  /* KC_A */
+    {LANG_TTRU, OS_LEGEND_MACOS, 1, U"\U00000456"},  /* KC_B */
+    {LANG_TTRU, OS_LEGEND_MACOS, 2, U"c"},  /* KC_C */
+    {LANG_TTRU, OS_LEGEND_MACOS, 3, U"\U0000045B"},  /* KC_D */
+    {LANG_TTRU, OS_LEGEND_MACOS, 4, U"\U0000045E"},  /* KC_E */
+    {LANG_TTRU, OS_LEGEND_MACOS, 5, U"\U000000F7"},  /* KC_F */
+    {LANG_TTRU, OS_LEGEND_MACOS, 6, U"\U00002026"},  /* KC_G */
+    {LANG_TTRU, OS_LEGEND_MACOS, 7, U"\U00002022"},  /* KC_H */
+    {LANG_TTRU, OS_LEGEND_MACOS, 8, U"\U00000455"},  /* KC_I */
+    {LANG_TTRU, OS_LEGEND_MACOS, 9, U"\U00002206"},  /* KC_J */
+    {LANG_TTRU, OS_LEGEND_MACOS, 10, U"\U00000459"},  /* KC_K */
+    {LANG_TTRU, OS_LEGEND_MACOS, 11, U"l"},  /* KC_L */
+    {LANG_TTRU, OS_LEGEND_MACOS, 12, U"m"},  /* KC_M */
+    {LANG_TTRU, OS_LEGEND_MACOS, 13, U"\U00000192"},  /* KC_N */
+    {LANG_TTRU, OS_LEGEND_MACOS, 16, U"\U00000458"},  /* KC_Q */
+    {LANG_TTRU, OS_LEGEND_MACOS, 17, U"\U0000045C"},  /* KC_R */
+    {LANG_TTRU, OS_LEGEND_MACOS, 18, U"z"},  /* KC_S */
+    {LANG_TTRU, OS_LEGEND_MACOS, 19, U"\U00002020"},  /* KC_T */
+    {LANG_TTRU, OS_LEGEND_MACOS, 20, U"\U00000453"},  /* KC_U */
+    {LANG_TTRU, OS_LEGEND_MACOS, 21, U"v"},  /* KC_V */
+    {LANG_TTRU, OS_LEGEND_MACOS, 22, U"\U0000045F"},  /* KC_W */
+    {LANG_TTRU, OS_LEGEND_MACOS, 23, U"x"},  /* KC_X */
+    {LANG_TTRU, OS_LEGEND_MACOS, 24, U"\U0000045A"},  /* KC_Y */
+    {LANG_TTRU, OS_LEGEND_MACOS, 25, U"\U00000452"},  /* KC_Z */
+    {LANG_TTRU, OS_LEGEND_MACOS, 30, U"\U000000A9"},  /* KC_5 */
+    {LANG_TTRU, OS_LEGEND_MACOS, 42, U"\U00002260"},  /* KC_EQUAL */
+    {LANG_TTRU, OS_LEGEND_MACOS, 44, U"\U000000AB"},  /* KC_RBRC */
+    {LANG_TTRU, OS_LEGEND_MACOS, 47, U"\U000000AB"},  /* KC_SEMICOLON */
+    {LANG_TTRU, OS_LEGEND_MACOS, 48, U"\U00000454"},  /* KC_QUOTE */
+    {LANG_TTRU, OS_LEGEND_MACOS, 50, U"\U00002264"},  /* KC_COMMA */
+    {LANG_TTRU, OS_LEGEND_MACOS, 51, U"\U00002265"},  /* KC_DOT */
+    {LANG_TTRU, OS_LEGEND_MACOS, 52, U"\U00000457"},  /* KC_SLASH */
+    {LANG_TTRU, OS_LEGEND_LINUX, 53, U"|"},  /* KC_NONUS_BACKSLASH */
+    {LANG_BARU, OS_LEGEND_MACOS, 0, U"d"},  /* KC_A */
+    {LANG_BARU, OS_LEGEND_MACOS, 1, U"\U00000456"},  /* KC_B */
+    {LANG_BARU, OS_LEGEND_MACOS, 2, U"c"},  /* KC_C */
+    {LANG_BARU, OS_LEGEND_MACOS, 3, U"\U0000045B"},  /* KC_D */
+    {LANG_BARU, OS_LEGEND_MACOS, 4, U"\U0000045E"},  /* KC_E */
+    {LANG_BARU, OS_LEGEND_MACOS, 5, U"\U000000F7"},  /* KC_F */
+    {LANG_BARU, OS_LEGEND_MACOS, 6, U"\U00002026"},  /* KC_G */
+    {LANG_BARU, OS_LEGEND_MACOS, 7, U"\U00002022"},  /* KC_H */
+    {LANG_BARU, OS_LEGEND_MACOS, 8, U"\U00000455"},  /* KC_I */
+    {LANG_BARU, OS_LEGEND_MACOS, 9, U"\U00002206"},  /* KC_J */
+    {LANG_BARU, OS_LEGEND_MACOS, 10, U"\U00000459"},  /* KC_K */
+    {LANG_BARU, OS_LEGEND_MACOS, 11, U"l"},  /* KC_L */
+    {LANG_BARU, OS_LEGEND_MACOS, 12, U"m"},  /* KC_M */
+    {LANG_BARU, OS_LEGEND_MACOS, 13, U"\U00000192"},  /* KC_N */
+    {LANG_BARU, OS_LEGEND_MACOS, 16, U"\U00000458"},  /* KC_Q */
+    {LANG_BARU, OS_LEGEND_MACOS, 17, U"\U0000045C"},  /* KC_R */
+    {LANG_BARU, OS_LEGEND_MACOS, 18, U"z"},  /* KC_S */
+    {LANG_BARU, OS_LEGEND_MACOS, 19, U"\U00002020"},  /* KC_T */
+    {LANG_BARU, OS_LEGEND_MACOS, 20, U"\U00000453"},  /* KC_U */
+    {LANG_BARU, OS_LEGEND_MACOS, 21, U"v"},  /* KC_V */
+    {LANG_BARU, OS_LEGEND_MACOS, 22, U"\U0000045F"},  /* KC_W */
+    {LANG_BARU, OS_LEGEND_MACOS, 23, U"x"},  /* KC_X */
+    {LANG_BARU, OS_LEGEND_MACOS, 24, U"\U0000045A"},  /* KC_Y */
+    {LANG_BARU, OS_LEGEND_MACOS, 25, U"\U00000452"},  /* KC_Z */
+    {LANG_BARU, OS_LEGEND_LINUX, 33, U"8"},  /* KC_8 */
+    {LANG_BARU, OS_LEGEND_MACOS, 42, U"\U00002260"},  /* KC_EQUAL */
+    {LANG_BARU, OS_LEGEND_MACOS, 44, U"\U000000AB"},  /* KC_RBRC */
+    {LANG_BARU, OS_LEGEND_LINUX, 45, U"\\"},  /* KC_BACKSLASH */
+    {LANG_BARU, OS_LEGEND_MACOS, 47, U"\U000000AB"},  /* KC_SEMICOLON */
+    {LANG_BARU, OS_LEGEND_MACOS, 48, U"\U00000454"},  /* KC_QUOTE */
+    {LANG_BARU, OS_LEGEND_MACOS, 50, U"\U00002264"},  /* KC_COMMA */
+    {LANG_BARU, OS_LEGEND_MACOS, 51, U"\U00002265"},  /* KC_DOT */
+    {LANG_BARU, OS_LEGEND_MACOS, 52, U"\U00000457"},  /* KC_SLASH */
+    {LANG_BARU, OS_LEGEND_LINUX, 53, U"|"},  /* KC_NONUS_BACKSLASH */
+    {LANG_KUTR, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 0, U"\U000000E2"},  /* KC_A */
+    {LANG_KUTR, OS_LEGEND_LINUX, 2, U"\U000000A2"},  /* KC_C */
+    {LANG_KUTR, OS_LEGEND_MACOS, 2, U"\U000000E7"},  /* KC_C */
+    {LANG_KUTR, OS_LEGEND_MACOS, 3, U"\U00002202"},  /* KC_D */
+    {LANG_KUTR, OS_LEGEND_LINUX, 5, U"\U000000AA"},  /* KC_F */
+    {LANG_KUTR, OS_LEGEND_MACOS, 6, U"\U0000011F"},  /* KC_G */
+    {LANG_KUTR, OS_LEGEND_MACOS, 7, U"\U00001E27"},  /* KC_H */
+    {LANG_KUTR, OS_LEGEND_MACOS, 8, U"\U000000ED"},  /* KC_I */
+    {LANG_KUTR, OS_LEGEND_LINUX, 8, U"\U00000131"},  /* KC_I */
+    {LANG_KUTR, OS_LEGEND_LINUX, 12, U"\U000000B5"},  /* KC_M */
+    {LANG_KUTR, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 14, U"\U000000F4"},  /* KC_O */
+    {LANG_KUTR, OS_LEGEND_MACOS, 15, U"\U000003C0"},  /* KC_P */
+    {LANG_KUTR, OS_LEGEND_LINUX, 17, U"\U000000B6"},  /* KC_R */
+    {LANG_KUTR, OS_LEGEND_LINUX, 18, U"\U000000DF"},  /* KC_S */
+    {LANG_KUTR, OS_LEGEND_MACOS, 18, U"\U0000015F"},  /* KC_S */
+    {LANG_KUTR, OS_LEGEND_LINUX, 20, U"\U000000FB"},  /* KC_U */
+    {LANG_KUTR, OS_LEGEND_MACOS, 20, U"\U000000FC"},  /* KC_U */
+    {LANG_KUTR, OS_LEGEND_LINUX, 21, U"\U0000201E"},  /* KC_V */
+    {LANG_KUTR, OS_LEGEND_LINUX, 23, U"\U000000BB"},  /* KC_X */
+    {LANG_KUTR, OS_LEGEND_MACOS, 23, U"\U00001E8D"},  /* KC_X */
+    {LANG_KUTR, OS_LEGEND_LINUX, 24, U"\U00002190"},  /* KC_Y */
+    {LANG_KUTR, OS_LEGEND_LINUX, 25, U"\U000000AB"},  /* KC_Z */
+    {LANG_KUTR, OS_LEGEND_LINUX, 26, U">"},  /* KC_1 */
+    {LANG_KUTR, OS_LEGEND_LINUX, 30, U"\U000000BD"},  /* KC_5 */
+    {LANG_KUTR, OS_LEGEND_LINUX, 31, U"\U000000BE"},  /* KC_6 */
+    {LANG_KUTR, OS_LEGEND_MACOS, 41, U"\\"},  /* KC_MINUS */
+    {LANG_KUTR, OS_LEGEND_LINUX, 43, U"\U0000011F"},  /* KC_LBRC */
+    {LANG_KUTR, OS_LEGEND_MACOS, 45, U"\U000000AB"},  /* KC_BACKSLASH */
+    {LANG_KUTR, OS_LEGEND_MACOS, 46, U"\U000000AB"},  /* KC_NONUS_HASH */
+    {LANG_KUTR, OS_LEGEND_LINUX, 47, U"\U000000B4"},  /* KC_SEMICOLON */
+    {LANG_KUTR, OS_LEGEND_LINUX, 48, U"'"},  /* KC_QUOTE */
+    {LANG_KUTR, OS_LEGEND_LINUX, 49, U"<"},  /* KC_GRAVE */
+    {LANG_KUTR, OS_LEGEND_LINUX, 50, U"\U000000F6"},  /* KC_COMMA */
+    {LANG_KUTR, OS_LEGEND_LINUX, 51, U"\U000000B7"},  /* KC_DOT */
+    {LANG_KUTR, OS_LEGEND_LINUX, 52, U"\U000002D9"},  /* KC_SLASH */
+    {LANG_KUTR, OS_LEGEND_LINUX, 53, U"|"},  /* KC_NONUS_BACKSLASH */
+    {LANG_HANG, OS_LEGEND_MACOS, 0, U"\U000000AF"},  /* KC_A */
+    {LANG_HANG, OS_LEGEND_MACOS, 2, U"\U000000B8"},  /* KC_C */
+    {LANG_HANG, OS_LEGEND_MACOS, 4, U"\U000000B4"},  /* KC_E */
+    {LANG_HANG, OS_LEGEND_MACOS, 5, U"\U00000192"},  /* KC_F */
+    {LANG_HANG, OS_LEGEND_MACOS, 6, U"\U000000A9"},  /* KC_G */
+    {LANG_HANG, OS_LEGEND_MACOS, 7, U"\U000002CD"},  /* KC_H */
+    {LANG_HANG, OS_LEGEND_MACOS, 9, U"\U000002DD"},  /* KC_J */
+    {LANG_HANG, OS_LEGEND_MACOS, 11, U"-"},  /* KC_L */
+    {LANG_HANG, OS_LEGEND_MACOS, 12, U"\U000002DB"},  /* KC_M */
+    {LANG_HANG, OS_LEGEND_MACOS, 13, U"\U000002DC"},  /* KC_N */
+    {LANG_HANG, OS_LEGEND_MACOS, 14, U"\U000000F8"},  /* KC_O */
+    {LANG_HANG, OS_LEGEND_MACOS, 15, U","},  /* KC_P */
+    {LANG_HANG, OS_LEGEND_MACOS, 16, U"\U00000153"},  /* KC_Q */
+    {LANG_HANG, OS_LEGEND_MACOS, 18, U"\U000000DF"},  /* KC_S */
+    {LANG_HANG, OS_LEGEND_MACOS, 19, U"\U000000FE"},  /* KC_T */
+    {LANG_HANG, OS_LEGEND_MACOS, 20, U"\U000000A8"},  /* KC_U */
+    {LANG_HANG, OS_LEGEND_MACOS, 21, U"\U000002C7"},  /* KC_V */
+    {LANG_HANG, OS_LEGEND_MACOS, 22, U"\U000002D9"},  /* KC_W */
+    {LANG_HANG, OS_LEGEND_MACOS, 23, U"."},  /* KC_X */
+    {LANG_HANG, OS_LEGEND_MACOS, 26, U"\U000000A1"},  /* KC_1 */
+    {LANG_HANG, OS_LEGEND_MACOS, 31, U"\U000002C6"},  /* KC_6 */
+    {LANG_HANG, OS_LEGEND_MACOS, 34, U"\U000000AA"},  /* KC_9 */
+    {LANG_HANG, OS_LEGEND_MACOS, 35, U"\U000000BA"},  /* KC_0 */
+    {LANG_HANG, OS_LEGEND_MACOS, 42, U"\U00002260"},  /* KC_EQUAL */
+    {LANG_HANG, OS_LEGEND_MACOS, 45, U"\U000000AB"},  /* KC_BACKSLASH */
+    {LANG_HANG, OS_LEGEND_MACOS, 46, U"\U000000AB"},  /* KC_NONUS_HASH */
+    {LANG_HANG, OS_LEGEND_WINDOWS, 48, U"\U00002019"},  /* KC_QUOTE */
+    {LANG_HANG, OS_LEGEND_MACOS, 50, U"\U00002264"},  /* KC_COMMA */
+    {LANG_HANG, OS_LEGEND_MACOS, 51, U"\U00002265"},  /* KC_DOT */
+    {LANG_HANG, OS_LEGEND_LINUX, 53, U"|"},  /* KC_NONUS_BACKSLASH */
+    {LANG_IGNG, OS_LEGEND_MACOS, 2, U"\U000000E7"},  /* KC_C */
+    {LANG_IGNG, OS_LEGEND_MACOS, 6, U"\U000000A9"},  /* KC_G */
+    {LANG_IGNG, OS_LEGEND_MACOS, 10, U"\U000002DA"},  /* KC_K */
+    {LANG_IGNG, OS_LEGEND_MACOS, 11, U"\U00000254"},  /* KC_L */
+    {LANG_IGNG, OS_LEGEND_MACOS, 12, U"\U0000014B"},  /* KC_M */
+    {LANG_IGNG, OS_LEGEND_MACOS, 17, U"\U000000AE"},  /* KC_R */
+    {LANG_IGNG, OS_LEGEND_MACOS, 19, U"\U00002020"},  /* KC_T */
+    {LANG_IGNG, OS_LEGEND_MACOS, 21, U"\U0000221A"},  /* KC_V */
+    {LANG_IGNG, OS_LEGEND_MACOS, 22, U"\U00002211"},  /* KC_W */
+    {LANG_IGNG, OS_LEGEND_MACOS, 23, U"\U00002248"},  /* KC_X */
+    {LANG_IGNG, OS_LEGEND_MACOS, 25, U"\U000003A9"},  /* KC_Z */
+    {LANG_IGNG, OS_LEGEND_MACOS, 26, U"\U000000A1"},  /* KC_1 */
+    {LANG_IGNG, OS_LEGEND_MACOS, 34, U"\U000000AA"},  /* KC_9 */
+    {LANG_IGNG, OS_LEGEND_MACOS, 35, U"\U000000BA"},  /* KC_0 */
+    {LANG_IGNG, OS_LEGEND_MACOS, 42, U"\U00002260"},  /* KC_EQUAL */
+    {LANG_IGNG, OS_LEGEND_MACOS, 45, U"\U000000AB"},  /* KC_BACKSLASH */
+    {LANG_IGNG, OS_LEGEND_MACOS, 46, U"\U000000AB"},  /* KC_NONUS_HASH */
+    {LANG_IGNG, OS_LEGEND_MACOS, 50, U"\U00002264"},  /* KC_COMMA */
+    {LANG_IGNG, OS_LEGEND_MACOS, 51, U"\U00002265"},  /* KC_DOT */
+    {LANG_IGNG, OS_LEGEND_LINUX, 53, U"|"},  /* KC_NONUS_BACKSLASH */
+    {LANG_ZUZA, OS_LEGEND_LINUX, 0, U"\U000000E4"},  /* KC_A */
+    {LANG_ZUZA, OS_LEGEND_MACOS, 0, U"\U000000E5"},  /* KC_A */
+    {LANG_ZUZA, OS_LEGEND_MACOS, 1, U"\U0000222B"},  /* KC_B */
+    {LANG_ZUZA, OS_LEGEND_LINUX, 2, U"\U000000A2"},  /* KC_C */
+    {LANG_ZUZA, OS_LEGEND_MACOS, 2, U"\U000000E7"},  /* KC_C */
+    {LANG_ZUZA, OS_LEGEND_LINUX, 3, U"\U00001E13"},  /* KC_D */
+    {LANG_ZUZA, OS_LEGEND_MACOS, 3, U"\U00002202"},  /* KC_D */
+    {LANG_ZUZA, OS_LEGEND_MACOS, 4, U"\U000000B4"},  /* KC_E */
+    {LANG_ZUZA, OS_LEGEND_LINUX, 4, U"\U000000EB"},  /* KC_E */
+    {LANG_ZUZA, OS_LEGEND_LINUX, 5, U"\U00000111"},  /* KC_F */
+    {LANG_ZUZA, OS_LEGEND_MACOS, 5, U"\U00000192"},  /* KC_F */
+    {LANG_ZUZA, OS_LEGEND_MACOS, 6, U"\U000000A9"},  /* KC_G */
+    {LANG_ZUZA, OS_LEGEND_LINUX, 6, U"\U0000014B"},  /* KC_G */
+    {LANG_ZUZA, OS_LEGEND_LINUX, 7, U"\U00000127"},  /* KC_H */
+    {LANG_ZUZA, OS_LEGEND_MACOS, 7, U"\U000002D9"},  /* KC_H */
+    {LANG_ZUZA, OS_LEGEND_LINUX, 8, U"\U000000EF"},  /* KC_I */
+    {LANG_ZUZA, OS_LEGEND_MACOS, 8, U"\U000002C6"},  /* KC_I */
+    {LANG_ZUZA, OS_LEGEND_MACOS, 9, U"\U00002206"},  /* KC_J */
+    {LANG_ZUZA, OS_LEGEND_LINUX, 10, U"\U00000138"},  /* KC_K */
+    {LANG_ZUZA, OS_LEGEND_MACOS, 10, U"\U000002DA"},  /* KC_K */
+    {LANG_ZUZA, OS_LEGEND_MACOS, 11, U"\U000000AC"},  /* KC_L */
+    {LANG_ZUZA, OS_LEGEND_LINUX, 11, U"\U00001E3D"},  /* KC_L */
+    {LANG_ZUZA, OS_LEGEND_MACOS, 12, U"\U000000B5"},  /* KC_M */
+    {LANG_ZUZA, OS_LEGEND_LINUX, 12, U"\U00001E45"},  /* KC_M */
+    {LANG_ZUZA, OS_LEGEND_MACOS, 13, U"\U000002DC"},  /* KC_N */
+    {LANG_ZUZA, OS_LEGEND_LINUX, 13, U"\U00001E4B"},  /* KC_N */
+    {LANG_ZUZA, OS_LEGEND_LINUX, 14, U"\U000000F6"},  /* KC_O */
+    {LANG_ZUZA, OS_LEGEND_MACOS, 14, U"\U000000F8"},  /* KC_O */
+    {LANG_ZUZA, OS_LEGEND_LINUX, 15, U"\U000000F4"},  /* KC_P */
+    {LANG_ZUZA, OS_LEGEND_MACOS, 15, U"\U000003C0"},  /* KC_P */
+    {LANG_ZUZA, OS_LEGEND_LINUX, 16, U"@"},  /* KC_Q */
+    {LANG_ZUZA, OS_LEGEND_MACOS, 16, U"\U00000153"},  /* KC_Q */
+    {LANG_ZUZA, OS_LEGEND_MACOS, 17, U"\U000000AE"},  /* KC_R */
+    {LANG_ZUZA, OS_LEGEND_LINUX, 17, U"\U000000EA"},  /* KC_R */
+    {LANG_ZUZA, OS_LEGEND_MACOS, 18, U"\U000000DF"},  /* KC_S */
+    {LANG_ZUZA, OS_LEGEND_LINUX, 18, U"\U00000161"},  /* KC_S */
+    {LANG_ZUZA, OS_LEGEND_LINUX, 19, U"\U00001E71"},  /* KC_T */
+    {LANG_ZUZA, OS_LEGEND_MACOS, 19, U"\U00002020"},  /* KC_T */
+    {LANG_ZUZA, OS_LEGEND_MACOS, 20, U"\U000000A8"},  /* KC_U */
+    {LANG_ZUZA, OS_LEGEND_LINUX, 20, U"\U000000FC"},  /* KC_U */
+    {LANG_ZUZA, OS_LEGEND_LINUX, 21, U"\U0000201E"},  /* KC_V */
+    {LANG_ZUZA, OS_LEGEND_MACOS, 21, U"\U0000221A"},  /* KC_V */
+    {LANG_ZUZA, OS_LEGEND_MACOS, 22, U"\U00002211"},  /* KC_W */
+    {LANG_ZUZA, OS_LEGEND_LINUX, 23, U"\U000000BB"},  /* KC_X */
+    {LANG_ZUZA, OS_LEGEND_MACOS, 23, U"\U00002248"},  /* KC_X */
+    {LANG_ZUZA, OS_LEGEND_MACOS, 24, U"\U000000A5"},  /* KC_Y */
+    {LANG_ZUZA, OS_LEGEND_LINUX, 24, U"\U000000FB"},  /* KC_Y */
+    {LANG_ZUZA, OS_LEGEND_LINUX, 25, U"\U000000AB"},  /* KC_Z */
+    {LANG_ZUZA, OS_LEGEND_MACOS, 25, U"\U000003A9"},  /* KC_Z */
+    {LANG_ZUZA, OS_LEGEND_MACOS, 26, U"\U000000A1"},  /* KC_1 */
+    {LANG_ZUZA, OS_LEGEND_LINUX, 26, U"\U000000B9"},  /* KC_1 */
+    {LANG_ZUZA, OS_LEGEND_LINUX, 29, U"$"},  /* KC_4 */
+    {LANG_ZUZA, OS_LEGEND_MACOS, 30, U"\U0000221E"},  /* KC_5 */
+    {LANG_ZUZA, OS_LEGEND_LINUX, 31, U"^"},  /* KC_6 */
+    {LANG_ZUZA, OS_LEGEND_LINUX, 32, U"{"},  /* KC_7 */
+    {LANG_ZUZA, OS_LEGEND_MACOS, 32, U"\U000000B6"},  /* KC_7 */
+    {LANG_ZUZA, OS_LEGEND_LINUX, 33, U"["},  /* KC_8 */
+    {LANG_ZUZA, OS_LEGEND_LINUX, 34, U"]"},  /* KC_9 */
+    {LANG_ZUZA, OS_LEGEND_MACOS, 34, U"\U000000AA"},  /* KC_9 */
+    {LANG_ZUZA, OS_LEGEND_LINUX, 35, U"}"},  /* KC_0 */
+    {LANG_ZUZA, OS_LEGEND_MACOS, 35, U"\U000000BA"},  /* KC_0 */
+    {LANG_ZUZA, OS_LEGEND_LINUX, 41, U"\\"},  /* KC_MINUS */
+    {LANG_ZUZA, OS_LEGEND_LINUX, 42, U"\U000000B8"},  /* KC_EQUAL */
+    {LANG_ZUZA, OS_LEGEND_MACOS, 42, U"\U00002260"},  /* KC_EQUAL */
+    {LANG_ZUZA, OS_LEGEND_LINUX, 43, U"\U000000A8"},  /* KC_LBRC */
+    {LANG_ZUZA, OS_LEGEND_LINUX, 44, U"~"},  /* KC_RBRC */
+    {LANG_ZUZA, OS_LEGEND_LINUX, 45, U"`"},  /* KC_BACKSLASH */
+    {LANG_ZUZA, OS_LEGEND_MACOS, 45, U"\U000000AB"},  /* KC_BACKSLASH */
+    {LANG_ZUZA, OS_LEGEND_MACOS, 46, U"\U000000AB"},  /* KC_NONUS_HASH */
+    {LANG_ZUZA, OS_LEGEND_LINUX, 47, U"\U000000A8"},  /* KC_SEMICOLON */
+    {LANG_ZUZA, OS_LEGEND_LINUX, 48, U"\U000000B4"},  /* KC_QUOTE */
+    {LANG_ZUZA, OS_LEGEND_MACOS, 48, U"\U000000E6"},  /* KC_QUOTE */
+    {LANG_ZUZA, OS_LEGEND_MACOS, 50, U"\U00002264"},  /* KC_COMMA */
+    {LANG_ZUZA, OS_LEGEND_LINUX, 51, U"\U000002D9"},  /* KC_DOT */
+    {LANG_ZUZA, OS_LEGEND_MACOS, 51, U"\U00002265"},  /* KC_DOT */
+    {LANG_ZUZA, OS_LEGEND_LINUX, 53, U"|"},  /* KC_NONUS_BACKSLASH */
+    {LANG_XHZA, OS_LEGEND_LINUX, 0, U"\U000000E4"},  /* KC_A */
+    {LANG_XHZA, OS_LEGEND_MACOS, 0, U"\U000000E5"},  /* KC_A */
+    {LANG_XHZA, OS_LEGEND_MACOS, 1, U"\U0000222B"},  /* KC_B */
+    {LANG_XHZA, OS_LEGEND_LINUX, 2, U"\U000000A2"},  /* KC_C */
+    {LANG_XHZA, OS_LEGEND_MACOS, 2, U"\U000000E7"},  /* KC_C */
+    {LANG_XHZA, OS_LEGEND_LINUX, 3, U"\U00001E13"},  /* KC_D */
+    {LANG_XHZA, OS_LEGEND_MACOS, 3, U"\U00002202"},  /* KC_D */
+    {LANG_XHZA, OS_LEGEND_MACOS, 4, U"\U000000B4"},  /* KC_E */
+    {LANG_XHZA, OS_LEGEND_LINUX, 4, U"\U000000EB"},  /* KC_E */
+    {LANG_XHZA, OS_LEGEND_LINUX, 5, U"\U00000111"},  /* KC_F */
+    {LANG_XHZA, OS_LEGEND_MACOS, 5, U"\U00000192"},  /* KC_F */
+    {LANG_XHZA, OS_LEGEND_MACOS, 6, U"\U000000A9"},  /* KC_G */
+    {LANG_XHZA, OS_LEGEND_LINUX, 6, U"\U0000014B"},  /* KC_G */
+    {LANG_XHZA, OS_LEGEND_LINUX, 7, U"\U00000127"},  /* KC_H */
+    {LANG_XHZA, OS_LEGEND_MACOS, 7, U"\U000002D9"},  /* KC_H */
+    {LANG_XHZA, OS_LEGEND_LINUX, 8, U"\U000000EF"},  /* KC_I */
+    {LANG_XHZA, OS_LEGEND_MACOS, 8, U"\U000002C6"},  /* KC_I */
+    {LANG_XHZA, OS_LEGEND_MACOS, 9, U"\U00002206"},  /* KC_J */
+    {LANG_XHZA, OS_LEGEND_LINUX, 10, U"\U00000138"},  /* KC_K */
+    {LANG_XHZA, OS_LEGEND_MACOS, 10, U"\U000002DA"},  /* KC_K */
+    {LANG_XHZA, OS_LEGEND_MACOS, 11, U"\U000000AC"},  /* KC_L */
+    {LANG_XHZA, OS_LEGEND_LINUX, 11, U"\U00001E3D"},  /* KC_L */
+    {LANG_XHZA, OS_LEGEND_MACOS, 12, U"\U000000B5"},  /* KC_M */
+    {LANG_XHZA, OS_LEGEND_LINUX, 12, U"\U00001E45"},  /* KC_M */
+    {LANG_XHZA, OS_LEGEND_MACOS, 13, U"\U000002DC"},  /* KC_N */
+    {LANG_XHZA, OS_LEGEND_LINUX, 13, U"\U00001E4B"},  /* KC_N */
+    {LANG_XHZA, OS_LEGEND_LINUX, 14, U"\U000000F6"},  /* KC_O */
+    {LANG_XHZA, OS_LEGEND_MACOS, 14, U"\U000000F8"},  /* KC_O */
+    {LANG_XHZA, OS_LEGEND_LINUX, 15, U"\U000000F4"},  /* KC_P */
+    {LANG_XHZA, OS_LEGEND_MACOS, 15, U"\U000003C0"},  /* KC_P */
+    {LANG_XHZA, OS_LEGEND_LINUX, 16, U"@"},  /* KC_Q */
+    {LANG_XHZA, OS_LEGEND_MACOS, 16, U"\U00000153"},  /* KC_Q */
+    {LANG_XHZA, OS_LEGEND_MACOS, 17, U"\U000000AE"},  /* KC_R */
+    {LANG_XHZA, OS_LEGEND_LINUX, 17, U"\U000000EA"},  /* KC_R */
+    {LANG_XHZA, OS_LEGEND_MACOS, 18, U"\U000000DF"},  /* KC_S */
+    {LANG_XHZA, OS_LEGEND_LINUX, 18, U"\U00000161"},  /* KC_S */
+    {LANG_XHZA, OS_LEGEND_LINUX, 19, U"\U00001E71"},  /* KC_T */
+    {LANG_XHZA, OS_LEGEND_MACOS, 19, U"\U00002020"},  /* KC_T */
+    {LANG_XHZA, OS_LEGEND_MACOS, 20, U"\U000000A8"},  /* KC_U */
+    {LANG_XHZA, OS_LEGEND_LINUX, 20, U"\U000000FC"},  /* KC_U */
+    {LANG_XHZA, OS_LEGEND_LINUX, 21, U"\U0000201E"},  /* KC_V */
+    {LANG_XHZA, OS_LEGEND_MACOS, 21, U"\U0000221A"},  /* KC_V */
+    {LANG_XHZA, OS_LEGEND_MACOS, 22, U"\U00002211"},  /* KC_W */
+    {LANG_XHZA, OS_LEGEND_LINUX, 23, U"\U000000BB"},  /* KC_X */
+    {LANG_XHZA, OS_LEGEND_MACOS, 23, U"\U00002248"},  /* KC_X */
+    {LANG_XHZA, OS_LEGEND_MACOS, 24, U"\U000000A5"},  /* KC_Y */
+    {LANG_XHZA, OS_LEGEND_LINUX, 24, U"\U000000FB"},  /* KC_Y */
+    {LANG_XHZA, OS_LEGEND_LINUX, 25, U"\U000000AB"},  /* KC_Z */
+    {LANG_XHZA, OS_LEGEND_MACOS, 25, U"\U000003A9"},  /* KC_Z */
+    {LANG_XHZA, OS_LEGEND_MACOS, 26, U"\U000000A1"},  /* KC_1 */
+    {LANG_XHZA, OS_LEGEND_LINUX, 26, U"\U000000B9"},  /* KC_1 */
+    {LANG_XHZA, OS_LEGEND_LINUX, 29, U"$"},  /* KC_4 */
+    {LANG_XHZA, OS_LEGEND_MACOS, 30, U"\U0000221E"},  /* KC_5 */
+    {LANG_XHZA, OS_LEGEND_LINUX, 31, U"^"},  /* KC_6 */
+    {LANG_XHZA, OS_LEGEND_LINUX, 32, U"{"},  /* KC_7 */
+    {LANG_XHZA, OS_LEGEND_MACOS, 32, U"\U000000B6"},  /* KC_7 */
+    {LANG_XHZA, OS_LEGEND_LINUX, 33, U"["},  /* KC_8 */
+    {LANG_XHZA, OS_LEGEND_LINUX, 34, U"]"},  /* KC_9 */
+    {LANG_XHZA, OS_LEGEND_MACOS, 34, U"\U000000AA"},  /* KC_9 */
+    {LANG_XHZA, OS_LEGEND_LINUX, 35, U"}"},  /* KC_0 */
+    {LANG_XHZA, OS_LEGEND_MACOS, 35, U"\U000000BA"},  /* KC_0 */
+    {LANG_XHZA, OS_LEGEND_LINUX, 41, U"\\"},  /* KC_MINUS */
+    {LANG_XHZA, OS_LEGEND_LINUX, 42, U"\U000000B8"},  /* KC_EQUAL */
+    {LANG_XHZA, OS_LEGEND_MACOS, 42, U"\U00002260"},  /* KC_EQUAL */
+    {LANG_XHZA, OS_LEGEND_LINUX, 43, U"\U000000A8"},  /* KC_LBRC */
+    {LANG_XHZA, OS_LEGEND_LINUX, 44, U"~"},  /* KC_RBRC */
+    {LANG_XHZA, OS_LEGEND_LINUX, 45, U"`"},  /* KC_BACKSLASH */
+    {LANG_XHZA, OS_LEGEND_MACOS, 45, U"\U000000AB"},  /* KC_BACKSLASH */
+    {LANG_XHZA, OS_LEGEND_MACOS, 46, U"\U000000AB"},  /* KC_NONUS_HASH */
+    {LANG_XHZA, OS_LEGEND_LINUX, 47, U"\U000000A8"},  /* KC_SEMICOLON */
+    {LANG_XHZA, OS_LEGEND_LINUX, 48, U"\U000000B4"},  /* KC_QUOTE */
+    {LANG_XHZA, OS_LEGEND_MACOS, 48, U"\U000000E6"},  /* KC_QUOTE */
+    {LANG_XHZA, OS_LEGEND_MACOS, 50, U"\U00002264"},  /* KC_COMMA */
+    {LANG_XHZA, OS_LEGEND_LINUX, 51, U"\U000002D9"},  /* KC_DOT */
+    {LANG_XHZA, OS_LEGEND_MACOS, 51, U"\U00002265"},  /* KC_DOT */
+    {LANG_XHZA, OS_LEGEND_LINUX, 53, U"|"},  /* KC_NONUS_BACKSLASH */
+    {LANG_SOSO, OS_LEGEND_MACOS, 0, U"\U000000E5"},  /* KC_A */
+    {LANG_SOSO, OS_LEGEND_MACOS, 1, U"\U0000222B"},  /* KC_B */
+    {LANG_SOSO, OS_LEGEND_MACOS, 2, U"\U000000E7"},  /* KC_C */
+    {LANG_SOSO, OS_LEGEND_MACOS, 3, U"\U00002202"},  /* KC_D */
+    {LANG_SOSO, OS_LEGEND_MACOS, 4, U"\U000000B4"},  /* KC_E */
+    {LANG_SOSO, OS_LEGEND_MACOS, 5, U"\U00000192"},  /* KC_F */
+    {LANG_SOSO, OS_LEGEND_MACOS, 6, U"\U000000A9"},  /* KC_G */
+    {LANG_SOSO, OS_LEGEND_MACOS, 7, U"\U000002D9"},  /* KC_H */
+    {LANG_SOSO, OS_LEGEND_MACOS, 8, U"\U000002C6"},  /* KC_I */
+    {LANG_SOSO, OS_LEGEND_MACOS, 9, U"\U00002206"},  /* KC_J */
+    {LANG_SOSO, OS_LEGEND_MACOS, 10, U"\U000002DA"},  /* KC_K */
+    {LANG_SOSO, OS_LEGEND_MACOS, 11, U"\U000000AC"},  /* KC_L */
+    {LANG_SOSO, OS_LEGEND_MACOS, 12, U"\U000000B5"},  /* KC_M */
+    {LANG_SOSO, OS_LEGEND_MACOS, 13, U"\U000002DC"},  /* KC_N */
+    {LANG_SOSO, OS_LEGEND_MACOS, 14, U"\U000000F8"},  /* KC_O */
+    {LANG_SOSO, OS_LEGEND_MACOS, 15, U"\U000003C0"},  /* KC_P */
+    {LANG_SOSO, OS_LEGEND_MACOS, 16, U"\U00000153"},  /* KC_Q */
+    {LANG_SOSO, OS_LEGEND_MACOS, 17, U"\U000000AE"},  /* KC_R */
+    {LANG_SOSO, OS_LEGEND_MACOS, 18, U"\U000000DF"},  /* KC_S */
+    {LANG_SOSO, OS_LEGEND_MACOS, 19, U"\U00002020"},  /* KC_T */
+    {LANG_SOSO, OS_LEGEND_MACOS, 20, U"\U000000A8"},  /* KC_U */
+    {LANG_SOSO, OS_LEGEND_MACOS, 21, U"\U0000221A"},  /* KC_V */
+    {LANG_SOSO, OS_LEGEND_MACOS, 22, U"\U00002211"},  /* KC_W */
+    {LANG_SOSO, OS_LEGEND_MACOS, 23, U"\U00002248"},  /* KC_X */
+    {LANG_SOSO, OS_LEGEND_MACOS, 24, U"\U000000A5"},  /* KC_Y */
+    {LANG_SOSO, OS_LEGEND_MACOS, 25, U"\U000003A9"},  /* KC_Z */
+    {LANG_SOSO, OS_LEGEND_MACOS, 26, U"\U000000A1"},  /* KC_1 */
+    {LANG_SOSO, OS_LEGEND_MACOS, 30, U"\U0000221E"},  /* KC_5 */
+    {LANG_SOSO, OS_LEGEND_MACOS, 32, U"\U000000B6"},  /* KC_7 */
+    {LANG_SOSO, OS_LEGEND_MACOS, 34, U"\U000000AA"},  /* KC_9 */
+    {LANG_SOSO, OS_LEGEND_MACOS, 35, U"\U000000BA"},  /* KC_0 */
+    {LANG_SOSO, OS_LEGEND_MACOS, 42, U"\U00002260"},  /* KC_EQUAL */
+    {LANG_SOSO, OS_LEGEND_MACOS, 45, U"\U000000AB"},  /* KC_BACKSLASH */
+    {LANG_SOSO, OS_LEGEND_MACOS, 46, U"\U000000AB"},  /* KC_NONUS_HASH */
+    {LANG_SOSO, OS_LEGEND_MACOS, 48, U"\U000000E6"},  /* KC_QUOTE */
+    {LANG_SOSO, OS_LEGEND_MACOS, 50, U"\U00002264"},  /* KC_COMMA */
+    {LANG_SOSO, OS_LEGEND_MACOS, 51, U"\U00002265"},  /* KC_DOT */
+    {LANG_SOSO, OS_LEGEND_LINUX, 53, U"|"},  /* KC_NONUS_BACKSLASH */
+    {LANG_WOSN, OS_LEGEND_LINUX, 0, U"@"},  /* KC_A */
+    {LANG_WOSN, OS_LEGEND_MACOS, 0, U"\U00002021"},  /* KC_A */
+    {LANG_WOSN, OS_LEGEND_MACOS, 1, U"\U000000DF"},  /* KC_B */
+    {LANG_WOSN, OS_LEGEND_LINUX, 2, U"\U000000A2"},  /* KC_C */
+    {LANG_WOSN, OS_LEGEND_MACOS, 2, U"\U000000A9"},  /* KC_C */
+    {LANG_WOSN, OS_LEGEND_LINUX, 3, U"\U000000F0"},  /* KC_D */
+    {LANG_WOSN, OS_LEGEND_MACOS, 3, U"\U00002202"},  /* KC_D */
+    {LANG_WOSN, OS_LEGEND_MACOS, 4, U"\U000000EA"},  /* KC_E */
+    {LANG_WOSN, OS_LEGEND_LINUX, 5, U"\U00000111"},  /* KC_F */
+    {LANG_WOSN, OS_LEGEND_MACOS, 5, U"\U00000192"},  /* KC_F */
+    {LANG_WOSN, OS_LEGEND_LINUX, 6, U"\U0000014B"},  /* KC_G */
+    {LANG_WOSN, OS_LEGEND_MACOS, 7, U"\U000000CC"},  /* KC_H */
+    {LANG_WOSN, OS_LEGEND_LINUX, 7, U"\U00000127"},  /* KC_H */
+    {LANG_WOSN, OS_LEGEND_MACOS, 8, U"\U000000EE"},  /* KC_I */
+    {LANG_WOSN, OS_LEGEND_LINUX, 8, U"\U00002192"},  /* KC_I */
+    {LANG_WOSN, OS_LEGEND_MACOS, 9, U"\U000000CF"},  /* KC_J */
+    {LANG_WOSN, OS_LEGEND_MACOS, 10, U"\U000000C8"},  /* KC_K */
+    {LANG_WOSN, OS_LEGEND_LINUX, 10, U"\U00000138"},  /* KC_K */
+    {LANG_WOSN, OS_LEGEND_MACOS, 11, U"\U000000AC"},  /* KC_L */
+    {LANG_WOSN, OS_LEGEND_LINUX, 11, U"\U00000142"},  /* KC_L */
+    {LANG_WOSN, OS_LEGEND_LINUX, 12, U"\U000000BF"},  /* KC_M */
+    {LANG_WOSN, OS_LEGEND_MACOS, 12, U"\U0000221E"},  /* KC_M */
+    {LANG_WOSN, OS_LEGEND_LINUX, 14, U"\U000000F8"},  /* KC_O */
+    {LANG_WOSN, OS_LEGEND_MACOS, 14, U"\U00000153"},  /* KC_O */
+    {LANG_WOSN, OS_LEGEND_LINUX, 15, U"\U000000FE"},  /* KC_P */
+    {LANG_WOSN, OS_LEGEND_MACOS, 15, U"\U000003C0"},  /* KC_P */
+    {LANG_WOSN, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 16, U"\U000000E6"},  /* KC_Q */
+    {LANG_WOSN, OS_LEGEND_MACOS, 17, U"\U000000AE"},  /* KC_R */
+    {LANG_WOSN, OS_LEGEND_LINUX, 17, U"\U000000B6"},  /* KC_R */
+    {LANG_WOSN, OS_LEGEND_MACOS, 18, U"\U000000D2"},  /* KC_S */
+    {LANG_WOSN, OS_LEGEND_LINUX, 18, U"\U000000DF"},  /* KC_S */
+    {LANG_WOSN, OS_LEGEND_LINUX, 19, U"\U00000167"},  /* KC_T */
+    {LANG_WOSN, OS_LEGEND_MACOS, 19, U"\U00002020"},  /* KC_T */
+    {LANG_WOSN, OS_LEGEND_MACOS, 20, U"\U000000BA"},  /* KC_U */
+    {LANG_WOSN, OS_LEGEND_LINUX, 20, U"\U00002193"},  /* KC_U */
+    {LANG_WOSN, OS_LEGEND_LINUX, 21, U"\U0000201E"},  /* KC_V */
+    {LANG_WOSN, OS_LEGEND_LINUX, 22, U"\U000000AB"},  /* KC_W */
+    {LANG_WOSN, OS_LEGEND_MACOS, 22, U"\U000000C2"},  /* KC_W */
+    {LANG_WOSN, OS_LEGEND_LINUX, 23, U"\U000000BB"},  /* KC_X */
+    {LANG_WOSN, OS_LEGEND_MACOS, 23, U"\U00002248"},  /* KC_X */
+    {LANG_WOSN, OS_LEGEND_MACOS, 24, U"\U000000DA"},  /* KC_Y */
+    {LANG_WOSN, OS_LEGEND_LINUX, 24, U"\U00002190"},  /* KC_Y */
+    {LANG_WOSN, OS_LEGEND_LINUX, 25, U"\U00000142"},  /* KC_Z */
+    {LANG_WOSN, OS_LEGEND_MACOS, 25, U"\U00002039"},  /* KC_Z */
+    {LANG_WOSN, OS_LEGEND_LINUX, 26, U"|"},  /* KC_1 */
+    {LANG_WOSN, OS_LEGEND_MACOS, 31, U"\U000000B6"},  /* KC_6 */
+    {LANG_WOSN, OS_LEGEND_MACOS, 32, U"\U000000AB"},  /* KC_7 */
+    {LANG_WOSN, OS_LEGEND_MACOS, 33, U"\U000000A1"},  /* KC_8 */
+    {LANG_WOSN, OS_LEGEND_MACOS, 34, U"\U000000C7"},  /* KC_9 */
+    {LANG_WOSN, OS_LEGEND_MACOS, 35, U"\U000000F8"},  /* KC_0 */
+    {LANG_WOSN, OS_LEGEND_LINUX, 43, U"["},  /* KC_LBRC */
+    {LANG_WOSN, OS_LEGEND_MACOS, 43, U"\U000000F4"},  /* KC_LBRC */
+    {LANG_WOSN, OS_LEGEND_LINUX, 45, U"`"},  /* KC_BACKSLASH */
+    {LANG_WOSN, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 47, U"\U000000B5"},  /* KC_SEMICOLON */
+    {LANG_WOSN, OS_LEGEND_LINUX, 48, U"\U000000B4"},  /* KC_QUOTE */
+    {LANG_WOSN, OS_LEGEND_MACOS, 48, U"\U000000D9"},  /* KC_QUOTE */
+    {LANG_WOSN, OS_LEGEND_LINUX, 49, U"\U000000AC"},  /* KC_GRAVE */
+    {LANG_WOSN, OS_LEGEND_MACOS, 49, U"\U00002264"},  /* KC_GRAVE */
+    {LANG_WOSN, OS_LEGEND_LINUX, 51, U"\U000000B7"},  /* KC_DOT */
+    {LANG_WOSN, OS_LEGEND_LINUX, 52, U"\U000000A1"},  /* KC_SLASH */
+    {LANG_WOSN, OS_LEGEND_MACOS, 52, U"\U00002260"},  /* KC_SLASH */
+    {LANG_WOSN, OS_LEGEND_LINUX, 53, U"|"},  /* KC_NONUS_BACKSLASH */
+    {LANG_RWRW, OS_LEGEND_MACOS, 0, U"\U000000E5"},  /* KC_A */
+    {LANG_RWRW, OS_LEGEND_MACOS, 1, U"\U0000222B"},  /* KC_B */
+    {LANG_RWRW, OS_LEGEND_MACOS, 2, U"\U000000E7"},  /* KC_C */
+    {LANG_RWRW, OS_LEGEND_MACOS, 3, U"\U00002202"},  /* KC_D */
+    {LANG_RWRW, OS_LEGEND_MACOS, 4, U"\U000000B4"},  /* KC_E */
+    {LANG_RWRW, OS_LEGEND_MACOS, 5, U"\U00000192"},  /* KC_F */
+    {LANG_RWRW, OS_LEGEND_MACOS, 6, U"\U000000A9"},  /* KC_G */
+    {LANG_RWRW, OS_LEGEND_MACOS, 7, U"\U000002D9"},  /* KC_H */
+    {LANG_RWRW, OS_LEGEND_MACOS, 8, U"\U000002C6"},  /* KC_I */
+    {LANG_RWRW, OS_LEGEND_MACOS, 9, U"\U00002206"},  /* KC_J */
+    {LANG_RWRW, OS_LEGEND_MACOS, 10, U"\U000002DA"},  /* KC_K */
+    {LANG_RWRW, OS_LEGEND_MACOS, 11, U"\U000000AC"},  /* KC_L */
+    {LANG_RWRW, OS_LEGEND_MACOS, 12, U"\U000000B5"},  /* KC_M */
+    {LANG_RWRW, OS_LEGEND_MACOS, 13, U"\U000002DC"},  /* KC_N */
+    {LANG_RWRW, OS_LEGEND_MACOS, 14, U"\U000000F8"},  /* KC_O */
+    {LANG_RWRW, OS_LEGEND_MACOS, 15, U"\U000003C0"},  /* KC_P */
+    {LANG_RWRW, OS_LEGEND_MACOS, 16, U"\U00000153"},  /* KC_Q */
+    {LANG_RWRW, OS_LEGEND_MACOS, 17, U"\U000000AE"},  /* KC_R */
+    {LANG_RWRW, OS_LEGEND_MACOS, 18, U"\U000000DF"},  /* KC_S */
+    {LANG_RWRW, OS_LEGEND_MACOS, 19, U"\U00002020"},  /* KC_T */
+    {LANG_RWRW, OS_LEGEND_MACOS, 20, U"\U000000A8"},  /* KC_U */
+    {LANG_RWRW, OS_LEGEND_MACOS, 21, U"\U0000221A"},  /* KC_V */
+    {LANG_RWRW, OS_LEGEND_MACOS, 22, U"\U00002211"},  /* KC_W */
+    {LANG_RWRW, OS_LEGEND_MACOS, 23, U"\U00002248"},  /* KC_X */
+    {LANG_RWRW, OS_LEGEND_MACOS, 24, U"\U000000A5"},  /* KC_Y */
+    {LANG_RWRW, OS_LEGEND_MACOS, 25, U"\U000003A9"},  /* KC_Z */
+    {LANG_RWRW, OS_LEGEND_MACOS, 26, U"\U000000A1"},  /* KC_1 */
+    {LANG_RWRW, OS_LEGEND_MACOS, 30, U"\U0000221E"},  /* KC_5 */
+    {LANG_RWRW, OS_LEGEND_MACOS, 32, U"\U000000B6"},  /* KC_7 */
+    {LANG_RWRW, OS_LEGEND_MACOS, 34, U"\U000000AA"},  /* KC_9 */
+    {LANG_RWRW, OS_LEGEND_MACOS, 35, U"\U000000BA"},  /* KC_0 */
+    {LANG_RWRW, OS_LEGEND_MACOS, 42, U"\U00002260"},  /* KC_EQUAL */
+    {LANG_RWRW, OS_LEGEND_MACOS, 43, U"\U0000201C"},  /* KC_LBRC */
+    {LANG_RWRW, OS_LEGEND_MACOS, 48, U"\U000000E6"},  /* KC_QUOTE */
+    {LANG_RWRW, OS_LEGEND_MACOS, 50, U"\U00002264"},  /* KC_COMMA */
+    {LANG_RWRW, OS_LEGEND_MACOS, 51, U"\U00002265"},  /* KC_DOT */
+    {LANG_RWRW, OS_LEGEND_LINUX, 53, U"|"},  /* KC_NONUS_BACKSLASH */
+    {LANG_JVID, OS_LEGEND_MACOS, 1, U"\U0000222B"},  /* KC_B */
+    {LANG_JVID, OS_LEGEND_MACOS, 2, U"\U000000E7"},  /* KC_C */
+    {LANG_JVID, OS_LEGEND_MACOS, 3, U"\U00002202"},  /* KC_D */
+    {LANG_JVID, OS_LEGEND_MACOS, 4, U"\U000000B4"},  /* KC_E */
+    {LANG_JVID, OS_LEGEND_MACOS, 5, U"\U00000192"},  /* KC_F */
+    {LANG_JVID, OS_LEGEND_MACOS, 6, U"\U000000A9"},  /* KC_G */
+    {LANG_JVID, OS_LEGEND_MACOS, 7, U"\U000002D9"},  /* KC_H */
+    {LANG_JVID, OS_LEGEND_MACOS, 8, U"\U000002C6"},  /* KC_I */
+    {LANG_JVID, OS_LEGEND_MACOS, 9, U"\U00002206"},  /* KC_J */
+    {LANG_JVID, OS_LEGEND_MACOS, 10, U"\U000002DA"},  /* KC_K */
+    {LANG_JVID, OS_LEGEND_MACOS, 11, U"\U000000AC"},  /* KC_L */
+    {LANG_JVID, OS_LEGEND_MACOS, 12, U"\U000000B5"},  /* KC_M */
+    {LANG_JVID, OS_LEGEND_MACOS, 13, U"\U000002DC"},  /* KC_N */
+    {LANG_JVID, OS_LEGEND_MACOS, 14, U"\U000000F8"},  /* KC_O */
+    {LANG_JVID, OS_LEGEND_MACOS, 15, U"\U000003C0"},  /* KC_P */
+    {LANG_JVID, OS_LEGEND_MACOS, 16, U"\U00000153"},  /* KC_Q */
+    {LANG_JVID, OS_LEGEND_MACOS, 17, U"\U000000AE"},  /* KC_R */
+    {LANG_JVID, OS_LEGEND_MACOS, 18, U"\U000000DF"},  /* KC_S */
+    {LANG_JVID, OS_LEGEND_MACOS, 19, U"\U00002020"},  /* KC_T */
+    {LANG_JVID, OS_LEGEND_MACOS, 20, U"\U000000A8"},  /* KC_U */
+    {LANG_JVID, OS_LEGEND_MACOS, 21, U"\U0000221A"},  /* KC_V */
+    {LANG_JVID, OS_LEGEND_MACOS, 22, U"\U00002211"},  /* KC_W */
+    {LANG_JVID, OS_LEGEND_MACOS, 23, U"\U00002248"},  /* KC_X */
+    {LANG_JVID, OS_LEGEND_MACOS, 24, U"\U000000A5"},  /* KC_Y */
+    {LANG_JVID, OS_LEGEND_MACOS, 25, U"\U000003A9"},  /* KC_Z */
+    {LANG_JVID, OS_LEGEND_MACOS, 26, U"\U000000A1"},  /* KC_1 */
+    {LANG_JVID, OS_LEGEND_MACOS, 30, U"\U0000221E"},  /* KC_5 */
+    {LANG_JVID, OS_LEGEND_MACOS, 32, U"\U000000B6"},  /* KC_7 */
+    {LANG_JVID, OS_LEGEND_MACOS, 34, U"\U000000AA"},  /* KC_9 */
+    {LANG_JVID, OS_LEGEND_MACOS, 35, U"\U000000BA"},  /* KC_0 */
+    {LANG_JVID, OS_LEGEND_MACOS, 42, U"\U00002260"},  /* KC_EQUAL */
+    {LANG_JVID, OS_LEGEND_MACOS, 45, U"\U000000AB"},  /* KC_BACKSLASH */
+    {LANG_JVID, OS_LEGEND_MACOS, 46, U"\U000000AB"},  /* KC_NONUS_HASH */
+    {LANG_JVID, OS_LEGEND_MACOS, 48, U"\U000000E6"},  /* KC_QUOTE */
+    {LANG_JVID, OS_LEGEND_MACOS, 50, U"\U00002264"},  /* KC_COMMA */
+    {LANG_JVID, OS_LEGEND_MACOS, 51, U"\U00002265"},  /* KC_DOT */
+    {LANG_JVID, OS_LEGEND_LINUX, 53, U"|"},  /* KC_NONUS_BACKSLASH */
+    {LANG_SUID, OS_LEGEND_MACOS, 0, U"\U000000E5"},  /* KC_A */
+    {LANG_SUID, OS_LEGEND_MACOS, 1, U"\U0000222B"},  /* KC_B */
+    {LANG_SUID, OS_LEGEND_MACOS, 2, U"\U000000E7"},  /* KC_C */
+    {LANG_SUID, OS_LEGEND_MACOS, 3, U"\U00002202"},  /* KC_D */
+    {LANG_SUID, OS_LEGEND_MACOS, 4, U"\U000000B4"},  /* KC_E */
+    {LANG_SUID, OS_LEGEND_MACOS, 5, U"\U00000192"},  /* KC_F */
+    {LANG_SUID, OS_LEGEND_MACOS, 6, U"\U000000A9"},  /* KC_G */
+    {LANG_SUID, OS_LEGEND_MACOS, 7, U"\U000002D9"},  /* KC_H */
+    {LANG_SUID, OS_LEGEND_MACOS, 8, U"\U000002C6"},  /* KC_I */
+    {LANG_SUID, OS_LEGEND_MACOS, 9, U"\U00002206"},  /* KC_J */
+    {LANG_SUID, OS_LEGEND_MACOS, 10, U"\U000002DA"},  /* KC_K */
+    {LANG_SUID, OS_LEGEND_MACOS, 11, U"\U000000AC"},  /* KC_L */
+    {LANG_SUID, OS_LEGEND_MACOS, 12, U"\U000000B5"},  /* KC_M */
+    {LANG_SUID, OS_LEGEND_MACOS, 13, U"\U000002DC"},  /* KC_N */
+    {LANG_SUID, OS_LEGEND_MACOS, 14, U"\U000000F8"},  /* KC_O */
+    {LANG_SUID, OS_LEGEND_MACOS, 15, U"\U000003C0"},  /* KC_P */
+    {LANG_SUID, OS_LEGEND_MACOS, 16, U"\U00000153"},  /* KC_Q */
+    {LANG_SUID, OS_LEGEND_MACOS, 17, U"\U000000AE"},  /* KC_R */
+    {LANG_SUID, OS_LEGEND_MACOS, 18, U"\U000000DF"},  /* KC_S */
+    {LANG_SUID, OS_LEGEND_MACOS, 19, U"\U00002020"},  /* KC_T */
+    {LANG_SUID, OS_LEGEND_MACOS, 20, U"\U000000A8"},  /* KC_U */
+    {LANG_SUID, OS_LEGEND_MACOS, 21, U"\U0000221A"},  /* KC_V */
+    {LANG_SUID, OS_LEGEND_MACOS, 22, U"\U00002211"},  /* KC_W */
+    {LANG_SUID, OS_LEGEND_MACOS, 23, U"\U00002248"},  /* KC_X */
+    {LANG_SUID, OS_LEGEND_MACOS, 24, U"\U000000A5"},  /* KC_Y */
+    {LANG_SUID, OS_LEGEND_MACOS, 25, U"\U000003A9"},  /* KC_Z */
+    {LANG_SUID, OS_LEGEND_MACOS, 26, U"\U000000A1"},  /* KC_1 */
+    {LANG_SUID, OS_LEGEND_MACOS, 30, U"\U0000221E"},  /* KC_5 */
+    {LANG_SUID, OS_LEGEND_MACOS, 32, U"\U000000B6"},  /* KC_7 */
+    {LANG_SUID, OS_LEGEND_MACOS, 34, U"\U000000AA"},  /* KC_9 */
+    {LANG_SUID, OS_LEGEND_MACOS, 35, U"\U000000BA"},  /* KC_0 */
+    {LANG_SUID, OS_LEGEND_MACOS, 42, U"\U00002260"},  /* KC_EQUAL */
+    {LANG_SUID, OS_LEGEND_MACOS, 45, U"\U000000AB"},  /* KC_BACKSLASH */
+    {LANG_SUID, OS_LEGEND_MACOS, 46, U"\U000000AB"},  /* KC_NONUS_HASH */
+    {LANG_SUID, OS_LEGEND_MACOS, 48, U"\U000000E6"},  /* KC_QUOTE */
+    {LANG_SUID, OS_LEGEND_MACOS, 50, U"\U00002264"},  /* KC_COMMA */
+    {LANG_SUID, OS_LEGEND_MACOS, 51, U"\U00002265"},  /* KC_DOT */
+    {LANG_SUID, OS_LEGEND_LINUX, 53, U"|"},  /* KC_NONUS_BACKSLASH */
+    {LANG_GUIN, OS_LEGEND_LINUX, 42, U"\U00000A8B"},  /* KC_EQUAL */
+    {LANG_PAIN, OS_LEGEND_LINUX, 23, U"\U0000E1F0"},  /* KC_X */
+    {LANG_PAIN, OS_LEGEND_LINUX, 41, U"\U0000E1E2"},  /* KC_MINUS */
+    {LANG_PAIN, OS_LEGEND_LINUX, 53, U"|"},  /* KC_NONUS_BACKSLASH */
+    {LANG_ASIN, OS_LEGEND_LINUX, 42, U"\U0000098B"},  /* KC_EQUAL */
+    {LANG_ASIN, OS_LEGEND_LINUX, 53, U"|"},  /* KC_NONUS_BACKSLASH */
+    {LANG_TIER, OS_LEGEND_LINUX, 43, U"\U00001340"},  /* KC_LBRC */
+    {LANG_TIER, OS_LEGEND_LINUX, 44, U"\U00001328"},  /* KC_RBRC */
+    {LANG_TIER, OS_LEGEND_LINUX, 53, U"|"},  /* KC_NONUS_BACKSLASH */
+    {LANG_TIET, OS_LEGEND_LINUX, 43, U"\U00001340"},  /* KC_LBRC */
+    {LANG_TIET, OS_LEGEND_LINUX, 44, U"\U00001328"},  /* KC_RBRC */
+    {LANG_TIET, OS_LEGEND_LINUX, 53, U"|"},  /* KC_NONUS_BACKSLASH */
+    {LANG_SDPK, OS_LEGEND_LINUX, 0, U"\U00000649"},  /* KC_A */
+    {LANG_SDPK, OS_LEGEND_LINUX, 4, U"\U00000656"},  /* KC_E */
+    {LANG_SDPK, OS_LEGEND_LINUX, 7, U"\U000006C1"},  /* KC_H */
+    {LANG_SDPK, OS_LEGEND_LINUX, 14, U"\U00000657"},  /* KC_O */
+    {LANG_SDPK, OS_LEGEND_LINUX, 16, U"\U0000064B"},  /* KC_Q */
+    {LANG_SDPK, OS_LEGEND_LINUX, 19, U"\U00000629"},  /* KC_T */
+    {LANG_SDPK, OS_LEGEND_LINUX, 21, U"\U00000624"},  /* KC_V */
+    {LANG_SDPK, OS_LEGEND_LINUX, 25, U"\U00000652"},  /* KC_Z */
+    {LANG_SDPK, OS_LEGEND_LINUX, 51, U"\U000006D4"},  /* KC_DOT */
+    {LANG_SDPK, OS_LEGEND_LINUX, 53, U"|"},  /* KC_NONUS_BACKSLASH */
+    {LANG_UGCN, OS_LEGEND_LINUX, 53, U"|"},  /* KC_NONUS_BACKSLASH */
+    {LANG_KSIN, OS_LEGEND_LINUX, 53, U"|"},  /* KC_NONUS_BACKSLASH */
+    {LANG_YIIL, OS_LEGEND_LINUX, 47, U"\U0000201E"},  /* KC_SEMICOLON */
+    {LANG_YIIL, OS_LEGEND_LINUX, 51, U"\U0000201A"},  /* KC_DOT */
+    {LANG_YIIL, OS_LEGEND_LINUX, 53, U"|"},  /* KC_NONUS_BACKSLASH */
+    {LANG_KNIN, OS_LEGEND_LINUX, 53, U"|"},  /* KC_NONUS_BACKSLASH */
+    {LANG_MLIN, OS_LEGEND_LINUX, 53, U"|"},  /* KC_NONUS_BACKSLASH */
+    {LANG_ORIN, OS_LEGEND_LINUX, 53, U"|"},  /* KC_NONUS_BACKSLASH */
+    {LANG_SILK, OS_LEGEND_LINUX, 0, U"\U0000E263"},  /* KC_A */
+    {LANG_SILK, OS_LEGEND_LINUX, 50, U"\U0000E263"},  /* KC_COMMA */
+    {LANG_SILK, OS_LEGEND_LINUX, 53, U"|"},  /* KC_NONUS_BACKSLASH */
+    {LANG_KMKH, OS_LEGEND_LINUX, 1, U"\U0000179E"},  /* KC_B */
+    {LANG_KMKH, OS_LEGEND_LINUX, 10, U"\U0000179D"},  /* KC_K */
+    {LANG_KMKH, OS_LEGEND_LINUX, 16, U"\U000017DC"},  /* KC_Q */
+    {LANG_KMKH, OS_LEGEND_LINUX, 19, U"\U000017A8"},  /* KC_T */
+    {LANG_KMKH, OS_LEGEND_LINUX, 28, U"\U0000E29B"},  /* KC_3 */
+    {LANG_KMKH, OS_LEGEND_LINUX, 42, U"\U0000E298"},  /* KC_EQUAL */
+    {LANG_KMKH, OS_LEGEND_LINUX, 47, U"\U000017D6"},  /* KC_SEMICOLON */
+    {LANG_MYMM, OS_LEGEND_LINUX, 45, U"\\"},  /* KC_BACKSLASH */
+    {LANG_ZGMA, OS_LEGEND_LINUX, 35, U"@"},  /* KC_0 */
+    {LANG_ZGMA, OS_LEGEND_LINUX, 44, U"\U000000A4"},  /* KC_RBRC */
+    {LANG_ZGMA, OS_LEGEND_LINUX, 53, U"|"},  /* KC_NONUS_BACKSLASH */
+    {LANG_NQGN, OS_LEGEND_LINUX, 29, U"\U00002E1C"},  /* KC_4 */
+    {LANG_NQGN, OS_LEGEND_LINUX, 30, U"\U00002E1D"},  /* KC_5 */
+    {LANG_NQGN, OS_LEGEND_LINUX, 44, U"\U000000A4"},  /* KC_RBRC */
+    {LANG_NQGN, OS_LEGEND_LINUX, 49, U"\U000000AC"},  /* KC_GRAVE */
+    {LANG_NQGN, OS_LEGEND_LINUX, 53, U"|"},  /* KC_NONUS_BACKSLASH */
+    {LANG_KLGL, OS_LEGEND_LINUX, 0, U"\U000000AA"},  /* KC_A */
+    {LANG_KLGL, OS_LEGEND_LINUX, 2, U"\U000000A9"},  /* KC_C */
+    {LANG_KLGL, OS_LEGEND_LINUX, 3, U"\U000000F0"},  /* KC_D */
+    {LANG_KLGL, OS_LEGEND_WINDOWS, 4, U"\U000020AC"},  /* KC_E */
+    {LANG_KLGL, OS_LEGEND_LINUX, 5, U"\U00000111"},  /* KC_F */
+    {LANG_KLGL, OS_LEGEND_LINUX, 6, U"\U0000014B"},  /* KC_G */
+    {LANG_KLGL, OS_LEGEND_LINUX, 7, U"\U00000127"},  /* KC_H */
+    {LANG_KLGL, OS_LEGEND_LINUX, 8, U"\U00002192"},  /* KC_I */
+    {LANG_KLGL, OS_LEGEND_LINUX, 10, U"\U00000138"},  /* KC_K */
+    {LANG_KLGL, OS_LEGEND_LINUX, 11, U"\U00000142"},  /* KC_L */
+    {LANG_KLGL, OS_LEGEND_LINUX, 14, U"\U00000153"},  /* KC_O */
+    {LANG_KLGL, OS_LEGEND_LINUX, 15, U"\U000000FE"},  /* KC_P */
+    {LANG_KLGL, OS_LEGEND_LINUX, 16, U"@"},  /* KC_Q */
+    {LANG_KLGL, OS_LEGEND_LINUX, 17, U"\U000000AE"},  /* KC_R */
+    {LANG_KLGL, OS_LEGEND_LINUX, 18, U"\U000000DF"},  /* KC_S */
+    {LANG_KLGL, OS_LEGEND_LINUX, 19, U"\U000000FE"},  /* KC_T */
+    {LANG_KLGL, OS_LEGEND_LINUX, 20, U"\U00002193"},  /* KC_U */
+    {LANG_KLGL, OS_LEGEND_LINUX, 21, U"\U0000201E"},  /* KC_V */
+    {LANG_KLGL, OS_LEGEND_LINUX, 23, U"\U000000BB"},  /* KC_X */
+    {LANG_KLGL, OS_LEGEND_LINUX, 24, U"\U00002190"},  /* KC_Y */
+    {LANG_KLGL, OS_LEGEND_LINUX, 25, U"\U000000AB"},  /* KC_Z */
+    {LANG_KLGL, OS_LEGEND_LINUX, 26, U"\U000000A1"},  /* KC_1 */
+    {LANG_KLGL, OS_LEGEND_LINUX, 30, U"\U000000BD"},  /* KC_5 */
+    {LANG_KLGL, OS_LEGEND_LINUX, 43, U"\U000000A8"},  /* KC_LBRC */
+    {LANG_KLGL, OS_LEGEND_LINUX, 45, U"\U000002DD"},  /* KC_BACKSLASH */
+    {LANG_KLGL, OS_LEGEND_LINUX, 47, U"\U000000B4"},  /* KC_SEMICOLON */
+    {LANG_KLGL, OS_LEGEND_LINUX, 48, U"^"},  /* KC_QUOTE */
+    {LANG_KLGL, OS_LEGEND_LINUX, 49, U"\U000000BE"},  /* KC_GRAVE */
+    {LANG_KLGL, OS_LEGEND_LINUX, 50, U"\U000000B8"},  /* KC_COMMA */
+    {LANG_KLGL, OS_LEGEND_LINUX, 51, U"\U000000B7"},  /* KC_DOT */
+    {LANG_GDGB, OS_LEGEND_LINUX, 2, U"\U000000A2"},  /* KC_C */
+    {LANG_GDGB, OS_LEGEND_LINUX, 3, U"\U000000F0"},  /* KC_D */
+    {LANG_GDGB, OS_LEGEND_LINUX, 5, U"\U00000111"},  /* KC_F */
+    {LANG_GDGB, OS_LEGEND_LINUX, 6, U"\U0000014B"},  /* KC_G */
+    {LANG_GDGB, OS_LEGEND_LINUX, 7, U"\U00000127"},  /* KC_H */
+    {LANG_GDGB, OS_LEGEND_LINUX, 10, U"\U00000138"},  /* KC_K */
+    {LANG_GDGB, OS_LEGEND_LINUX, 11, U"\U00000142"},  /* KC_L */
+    {LANG_GDGB, OS_LEGEND_LINUX, 12, U"\U000000B5"},  /* KC_M */
+    {LANG_GDGB, OS_LEGEND_LINUX, 15, U"\U000000FE"},  /* KC_P */
+    {LANG_GDGB, OS_LEGEND_LINUX, 16, U"@"},  /* KC_Q */
+    {LANG_GDGB, OS_LEGEND_LINUX, 17, U"\U000000B6"},  /* KC_R */
+    {LANG_GDGB, OS_LEGEND_LINUX, 18, U"\U000000DF"},  /* KC_S */
+    {LANG_GDGB, OS_LEGEND_LINUX, 19, U"\U00000167"},  /* KC_T */
+    {LANG_GDGB, OS_LEGEND_LINUX, 21, U"\U0000201E"},  /* KC_V */
+    {LANG_GDGB, OS_LEGEND_LINUX, 23, U"\U000000BB"},  /* KC_X */
+    {LANG_GDGB, OS_LEGEND_LINUX, 24, U"\U00002190"},  /* KC_Y */
+    {LANG_GDGB, OS_LEGEND_LINUX, 25, U"\U000000AB"},  /* KC_Z */
+    {LANG_GDGB, OS_LEGEND_LINUX, 26, U"\U000000B9"},  /* KC_1 */
+    {LANG_GDGB, OS_LEGEND_LINUX, 27, U"\U000000B2"},  /* KC_2 */
+    {LANG_GDGB, OS_LEGEND_LINUX, 28, U"\U000000B3"},  /* KC_3 */
+    {LANG_GDGB, OS_LEGEND_LINUX, 30, U"\U000000BD"},  /* KC_5 */
+    {LANG_GDGB, OS_LEGEND_LINUX, 31, U"\U000000BE"},  /* KC_6 */
+    {LANG_GDGB, OS_LEGEND_LINUX, 32, U"{"},  /* KC_7 */
+    {LANG_GDGB, OS_LEGEND_LINUX, 33, U"["},  /* KC_8 */
+    {LANG_GDGB, OS_LEGEND_LINUX, 34, U"]"},  /* KC_9 */
+    {LANG_GDGB, OS_LEGEND_LINUX, 35, U"}"},  /* KC_0 */
+    {LANG_GDGB, OS_LEGEND_LINUX, 41, U"\\"},  /* KC_MINUS */
+    {LANG_GDGB, OS_LEGEND_LINUX, 42, U"\U000000B8"},  /* KC_EQUAL */
+    {LANG_GDGB, OS_LEGEND_LINUX, 43, U"\U000000A8"},  /* KC_LBRC */
+    {LANG_GDGB, OS_LEGEND_LINUX, 44, U"~"},  /* KC_RBRC */
+    {LANG_GDGB, OS_LEGEND_LINUX, 45, U"`"},  /* KC_BACKSLASH */
+    {LANG_GDGB, OS_LEGEND_LINUX, 47, U"\U000000B4"},  /* KC_SEMICOLON */
+    {LANG_GDGB, OS_LEGEND_LINUX, 48, U"^"},  /* KC_QUOTE */
+    {LANG_GDGB, OS_LEGEND_LINUX, 49, U"|"},  /* KC_GRAVE */
+    {LANG_GDGB, OS_LEGEND_LINUX, 51, U"\U000000B7"},  /* KC_DOT */
+    {LANG_GDGB, OS_LEGEND_LINUX, 53, U"|"},  /* KC_NONUS_BACKSLASH */
+    {LANG_SESE, OS_LEGEND_LINUX, 1, U"\U000000BB"},  /* KC_B */
+    {LANG_SESE, OS_LEGEND_LINUX, 2, U"\U0000201C"},  /* KC_C */
+    {LANG_SESE, OS_LEGEND_LINUX, 3, U"\U000000F0"},  /* KC_D */
+    {LANG_SESE, OS_LEGEND_WINDOWS | OS_LEGEND_LINUX, 4, U"\U000020AC"},  /* KC_E */
+    {LANG_SESE, OS_LEGEND_LINUX, 9, U"\U0000201E"},  /* KC_J */
+    {LANG_SESE, OS_LEGEND_LINUX, 11, U"\U000000B0"},  /* KC_L */
+    {LANG_SESE, OS_LEGEND_LINUX, 15, U"\U00000153"},  /* KC_P */
+    {LANG_SESE, OS_LEGEND_LINUX, 17, U"\U000000AE"},  /* KC_R */
+    {LANG_SESE, OS_LEGEND_LINUX, 18, U"\U000000DF"},  /* KC_S */
+    {LANG_SESE, OS_LEGEND_LINUX, 19, U"\U000000FE"},  /* KC_T */
+    {LANG_SESE, OS_LEGEND_LINUX, 20, U"\U000000FC"},  /* KC_U */
+    {LANG_SESE, OS_LEGEND_LINUX, 21, U"\U000000AB"},  /* KC_V */
+    {LANG_SESE, OS_LEGEND_LINUX, 43, U"\U000000A8"},  /* KC_LBRC */
+    {LANG_SESE, OS_LEGEND_LINUX, 49, U"`"},  /* KC_GRAVE */
+    {LANG_SEFI, OS_LEGEND_LINUX, 1, U"\U000000BB"},  /* KC_B */
+    {LANG_SEFI, OS_LEGEND_LINUX, 2, U"\U0000201C"},  /* KC_C */
+    {LANG_SEFI, OS_LEGEND_LINUX, 3, U"\U000000F0"},  /* KC_D */
+    {LANG_SEFI, OS_LEGEND_WINDOWS | OS_LEGEND_LINUX, 4, U"\U000020AC"},  /* KC_E */
+    {LANG_SEFI, OS_LEGEND_LINUX, 9, U"\U0000201E"},  /* KC_J */
+    {LANG_SEFI, OS_LEGEND_LINUX, 11, U"\U000000B0"},  /* KC_L */
+    {LANG_SEFI, OS_LEGEND_LINUX, 15, U"\U00000153"},  /* KC_P */
+    {LANG_SEFI, OS_LEGEND_LINUX, 17, U"\U000000AE"},  /* KC_R */
+    {LANG_SEFI, OS_LEGEND_LINUX, 18, U"\U000000DF"},  /* KC_S */
+    {LANG_SEFI, OS_LEGEND_LINUX, 19, U"\U000000FE"},  /* KC_T */
+    {LANG_SEFI, OS_LEGEND_LINUX, 20, U"\U000000FC"},  /* KC_U */
+    {LANG_SEFI, OS_LEGEND_LINUX, 21, U"\U000000AB"},  /* KC_V */
+    {LANG_SEFI, OS_LEGEND_LINUX, 43, U"\U000000A8"},  /* KC_LBRC */
+    {LANG_SEFI, OS_LEGEND_LINUX, 49, U"`"},  /* KC_GRAVE */
+    {LANG_AKGH, OS_LEGEND_LINUX, 53, U"|"},  /* KC_NONUS_BACKSLASH */
+    {LANG_FFGH, OS_LEGEND_LINUX, 53, U"|"},  /* KC_NONUS_BACKSLASH */
+    {LANG_KIKE, OS_LEGEND_LINUX, 0, U"\U000000E6"},  /* KC_A */
+    {LANG_KIKE, OS_LEGEND_LINUX, 2, U"\U000000A2"},  /* KC_C */
+    {LANG_KIKE, OS_LEGEND_LINUX, 3, U"\U000000F0"},  /* KC_D */
+    {LANG_KIKE, OS_LEGEND_LINUX, 5, U"\U00000111"},  /* KC_F */
+    {LANG_KIKE, OS_LEGEND_LINUX, 6, U"\U0000014B"},  /* KC_G */
+    {LANG_KIKE, OS_LEGEND_LINUX, 7, U"\U00000127"},  /* KC_H */
+    {LANG_KIKE, OS_LEGEND_LINUX, 8, U"\U00002192"},  /* KC_I */
+    {LANG_KIKE, OS_LEGEND_LINUX, 10, U"\U00000138"},  /* KC_K */
+    {LANG_KIKE, OS_LEGEND_LINUX, 11, U"\U00000142"},  /* KC_L */
+    {LANG_KIKE, OS_LEGEND_LINUX, 12, U"\U000000B5"},  /* KC_M */
+    {LANG_KIKE, OS_LEGEND_LINUX, 14, U"\U000000F8"},  /* KC_O */
+    {LANG_KIKE, OS_LEGEND_LINUX, 15, U"\U000000FE"},  /* KC_P */
+    {LANG_KIKE, OS_LEGEND_LINUX, 17, U"\U000000B6"},  /* KC_R */
+    {LANG_KIKE, OS_LEGEND_LINUX, 18, U"\U000000DF"},  /* KC_S */
+    {LANG_KIKE, OS_LEGEND_LINUX, 19, U"\U00000167"},  /* KC_T */
+    {LANG_KIKE, OS_LEGEND_LINUX, 20, U"\U00002193"},  /* KC_U */
+    {LANG_KIKE, OS_LEGEND_LINUX, 21, U"\U0000201E"},  /* KC_V */
+    {LANG_KIKE, OS_LEGEND_LINUX, 23, U"\U000000BB"},  /* KC_X */
+    {LANG_KIKE, OS_LEGEND_LINUX, 24, U"\U00002190"},  /* KC_Y */
+    {LANG_KIKE, OS_LEGEND_LINUX, 25, U"\U000000AB"},  /* KC_Z */
+    {LANG_KIKE, OS_LEGEND_LINUX, 26, U"\U000000B9"},  /* KC_1 */
+    {LANG_KIKE, OS_LEGEND_LINUX, 27, U"@"},  /* KC_2 */
+    {LANG_KIKE, OS_LEGEND_LINUX, 28, U"\U000000B3"},  /* KC_3 */
+    {LANG_KIKE, OS_LEGEND_LINUX, 29, U"\U000000BC"},  /* KC_4 */
+    {LANG_KIKE, OS_LEGEND_LINUX, 30, U"\U000000BD"},  /* KC_5 */
+    {LANG_KIKE, OS_LEGEND_LINUX, 31, U"\U000000AC"},  /* KC_6 */
+    {LANG_KIKE, OS_LEGEND_LINUX, 32, U"{"},  /* KC_7 */
+    {LANG_KIKE, OS_LEGEND_LINUX, 33, U"["},  /* KC_8 */
+    {LANG_KIKE, OS_LEGEND_LINUX, 34, U"]"},  /* KC_9 */
+    {LANG_KIKE, OS_LEGEND_LINUX, 35, U"}"},  /* KC_0 */
+    {LANG_KIKE, OS_LEGEND_LINUX, 41, U"\\"},  /* KC_MINUS */
+    {LANG_KIKE, OS_LEGEND_LINUX, 42, U"\U000000B8"},  /* KC_EQUAL */
+    {LANG_KIKE, OS_LEGEND_LINUX, 43, U"\U000000A8"},  /* KC_LBRC */
+    {LANG_KIKE, OS_LEGEND_LINUX, 44, U"~"},  /* KC_RBRC */
+    {LANG_KIKE, OS_LEGEND_LINUX, 45, U"`"},  /* KC_BACKSLASH */
+    {LANG_KIKE, OS_LEGEND_LINUX, 47, U"\U000000B4"},  /* KC_SEMICOLON */
+    {LANG_KIKE, OS_LEGEND_LINUX, 48, U"^"},  /* KC_QUOTE */
+    {LANG_KIKE, OS_LEGEND_LINUX, 49, U"\U000000AC"},  /* KC_GRAVE */
+    {LANG_KIKE, OS_LEGEND_LINUX, 51, U"\U000000B7"},  /* KC_DOT */
+    {LANG_KIKE, OS_LEGEND_LINUX, 53, U"|"},  /* KC_NONUS_BACKSLASH */
+    {LANG_TNBW, OS_LEGEND_WINDOWS, 0, U"\U000000E1"},  /* KC_A */
+    {LANG_TNBW, OS_LEGEND_WINDOWS, 2, U"\U000000A9"},  /* KC_C */
+    {LANG_TNBW, OS_LEGEND_WINDOWS, 3, U"\U000000F0"},  /* KC_D */
+    {LANG_TNBW, OS_LEGEND_WINDOWS, 4, U"\U000000E9"},  /* KC_E */
+    {LANG_TNBW, OS_LEGEND_WINDOWS, 8, U"\U000000ED"},  /* KC_I */
+    {LANG_TNBW, OS_LEGEND_WINDOWS, 11, U"\U000000F8"},  /* KC_L */
+    {LANG_TNBW, OS_LEGEND_WINDOWS, 12, U"\U000000B5"},  /* KC_M */
+    {LANG_TNBW, OS_LEGEND_WINDOWS, 13, U"\U000000F1"},  /* KC_N */
+    {LANG_TNBW, OS_LEGEND_WINDOWS, 14, U"\U000000F3"},  /* KC_O */
+    {LANG_TNBW, OS_LEGEND_WINDOWS, 15, U"\U000000F6"},  /* KC_P */
+    {LANG_TNBW, OS_LEGEND_WINDOWS, 16, U"\U000000E4"},  /* KC_Q */
+    {LANG_TNBW, OS_LEGEND_WINDOWS, 17, U"\U000000AE"},  /* KC_R */
+    {LANG_TNBW, OS_LEGEND_WINDOWS, 18, U"\U000000DF"},  /* KC_S */
+    {LANG_TNBW, OS_LEGEND_WINDOWS, 19, U"\U000000FE"},  /* KC_T */
+    {LANG_TNBW, OS_LEGEND_WINDOWS, 20, U"\U000000FA"},  /* KC_U */
+    {LANG_TNBW, OS_LEGEND_WINDOWS, 22, U"\U000000E5"},  /* KC_W */
+    {LANG_TNBW, OS_LEGEND_WINDOWS, 24, U"\U000000FC"},  /* KC_Y */
+    {LANG_TNBW, OS_LEGEND_WINDOWS, 25, U"\U000000E6"},  /* KC_Z */
+    {LANG_TNBW, OS_LEGEND_WINDOWS, 26, U"\U000000A1"},  /* KC_1 */
+    {LANG_TNBW, OS_LEGEND_WINDOWS, 27, U"\U000000B2"},  /* KC_2 */
+    {LANG_TNBW, OS_LEGEND_WINDOWS, 28, U"\U000000B3"},  /* KC_3 */
+    {LANG_TNBW, OS_LEGEND_WINDOWS, 29, U"\U000000A4"},  /* KC_4 */
+    {LANG_TNBW, OS_LEGEND_WINDOWS, 31, U"\U000000BC"},  /* KC_6 */
+    {LANG_TNBW, OS_LEGEND_WINDOWS, 32, U"\U000000BD"},  /* KC_7 */
+    {LANG_TNBW, OS_LEGEND_WINDOWS, 33, U"\U000000BE"},  /* KC_8 */
+    {LANG_TNBW, OS_LEGEND_WINDOWS, 34, U"\U00002018"},  /* KC_9 */
+    {LANG_TNBW, OS_LEGEND_WINDOWS, 35, U"\U00002019"},  /* KC_0 */
+    {LANG_TNBW, OS_LEGEND_WINDOWS, 43, U"\U000000AB"},  /* KC_LBRC */
+    {LANG_TNBW, OS_LEGEND_WINDOWS, 44, U"\U000000BB"},  /* KC_RBRC */
+    {LANG_TNBW, OS_LEGEND_WINDOWS, 45, U"\U000000AC"},  /* KC_BACKSLASH */
+    {LANG_TNBW, OS_LEGEND_WINDOWS, 47, U"\U000000B6"},  /* KC_SEMICOLON */
+    {LANG_TNBW, OS_LEGEND_WINDOWS, 48, U"\U000000B4"},  /* KC_QUOTE */
+    {LANG_TNBW, OS_LEGEND_LINUX, 48, U"\U0000E1A1"},  /* KC_QUOTE */
+    {LANG_TNBW, OS_LEGEND_LINUX, 49, U"\U0000E1A0"},  /* KC_GRAVE */
+    {LANG_TNBW, OS_LEGEND_WINDOWS, 50, U"\U000000E7"},  /* KC_COMMA */
+    {LANG_TNBW, OS_LEGEND_WINDOWS, 52, U"\U000000BF"},  /* KC_SLASH */
+    {LANG_TNBW, OS_LEGEND_LINUX, 53, U"|"},  /* KC_NONUS_BACKSLASH */
+    {LANG_BMML, OS_LEGEND_LINUX, 0, U"@"},  /* KC_A */
+    {LANG_BMML, OS_LEGEND_LINUX, 2, U"\U000000A2"},  /* KC_C */
+    {LANG_BMML, OS_LEGEND_LINUX, 3, U"\U000000F0"},  /* KC_D */
+    {LANG_BMML, OS_LEGEND_LINUX, 5, U"\U00000111"},  /* KC_F */
+    {LANG_BMML, OS_LEGEND_LINUX, 7, U"\U00000127"},  /* KC_H */
+    {LANG_BMML, OS_LEGEND_LINUX, 8, U"\U00002192"},  /* KC_I */
+    {LANG_BMML, OS_LEGEND_LINUX, 10, U"\U00000138"},  /* KC_K */
+    {LANG_BMML, OS_LEGEND_LINUX, 11, U"\U00000142"},  /* KC_L */
+    {LANG_BMML, OS_LEGEND_LINUX, 12, U"\U000000B4"},  /* KC_M */
+    {LANG_BMML, OS_LEGEND_LINUX, 14, U"\U000000F8"},  /* KC_O */
+    {LANG_BMML, OS_LEGEND_LINUX, 15, U"\U000000FE"},  /* KC_P */
+    {LANG_BMML, OS_LEGEND_LINUX, 16, U"\U000000E6"},  /* KC_Q */
+    {LANG_BMML, OS_LEGEND_LINUX, 17, U"\U000000B6"},  /* KC_R */
+    {LANG_BMML, OS_LEGEND_LINUX, 18, U"\U00000161"},  /* KC_S */
+    {LANG_BMML, OS_LEGEND_LINUX, 19, U"\U00000167"},  /* KC_T */
+    {LANG_BMML, OS_LEGEND_LINUX, 20, U"\U00002193"},  /* KC_U */
+    {LANG_BMML, OS_LEGEND_LINUX, 22, U"\U0000017E"},  /* KC_W */
+    {LANG_BMML, OS_LEGEND_LINUX, 24, U"\U00002190"},  /* KC_Y */
+    {LANG_BMML, OS_LEGEND_LINUX, 25, U"\U00000142"},  /* KC_Z */
+    {LANG_BMML, OS_LEGEND_LINUX, 26, U"\U000000B9"},  /* KC_1 */
+    {LANG_BMML, OS_LEGEND_LINUX, 34, U"^"},  /* KC_9 */
+    {LANG_BMML, OS_LEGEND_LINUX, 43, U"\U000000A8"},  /* KC_LBRC */
+    {LANG_BMML, OS_LEGEND_LINUX, 44, U"\U000000A4"},  /* KC_RBRC */
+    {LANG_BMML, OS_LEGEND_LINUX, 45, U"`"},  /* KC_BACKSLASH */
+    {LANG_BMML, OS_LEGEND_LINUX, 48, U"^"},  /* KC_QUOTE */
+    {LANG_BMML, OS_LEGEND_LINUX, 49, U"\U000000AC"},  /* KC_GRAVE */
+    {LANG_BMML, OS_LEGEND_LINUX, 51, U"\U000000B7"},  /* KC_DOT */
+    {LANG_BMML, OS_LEGEND_LINUX, 53, U"|"},  /* KC_NONUS_BACKSLASH */
+    {LANG_KBDZ, OS_LEGEND_LINUX, 0, U"\U000000E4"},  /* KC_A */
+    {LANG_KBDZ, OS_LEGEND_LINUX, 1, U"\U00002193"},  /* KC_B */
+    {LANG_KBDZ, OS_LEGEND_LINUX, 5, U"\U00002018"},  /* KC_F */
+    {LANG_KBDZ, OS_LEGEND_LINUX, 8, U"\U000000EE"},  /* KC_I */
+    {LANG_KBDZ, OS_LEGEND_LINUX, 9, U"\U000000FC"},  /* KC_J */
+    {LANG_KBDZ, OS_LEGEND_LINUX, 10, U"\U000000EF"},  /* KC_K */
+    {LANG_KBDZ, OS_LEGEND_LINUX, 11, U"\U00000140"},  /* KC_L */
+    {LANG_KBDZ, OS_LEGEND_LINUX, 12, U"\U000000BF"},  /* KC_M */
+    {LANG_KBDZ, OS_LEGEND_LINUX, 13, U"\U000000AC"},  /* KC_N */
+    {LANG_KBDZ, OS_LEGEND_LINUX, 15, U"\U000000F4"},  /* KC_P */
+    {LANG_KBDZ, OS_LEGEND_LINUX, 16, U"\U000000E6"},  /* KC_Q */
+    {LANG_KBDZ, OS_LEGEND_LINUX, 20, U"\U000000FB"},  /* KC_U */
+    {LANG_KBDZ, OS_LEGEND_LINUX, 24, U"\U000000FF"},  /* KC_Y */
+    {LANG_KBDZ, OS_LEGEND_LINUX, 26, U"\U000002C7"},  /* KC_1 */
+    {LANG_KBDZ, OS_LEGEND_LINUX, 34, U"^"},  /* KC_9 */
+    {LANG_KBDZ, OS_LEGEND_LINUX, 43, U"~"},  /* KC_LBRC */
+    {LANG_KBDZ, OS_LEGEND_LINUX, 44, U"\U000000F8"},  /* KC_RBRC */
+    {LANG_KBDZ, OS_LEGEND_LINUX, 45, U"`"},  /* KC_BACKSLASH */
+    {LANG_KBDZ, OS_LEGEND_LINUX, 47, U"\U000000F6"},  /* KC_SEMICOLON */
+    {LANG_KBDZ, OS_LEGEND_LINUX, 48, U"\U000000B4"},  /* KC_QUOTE */
+    {LANG_KBDZ, OS_LEGEND_LINUX, 49, U"\U000000B9"},  /* KC_GRAVE */
+    {LANG_KBDZ, OS_LEGEND_LINUX, 52, U"\U000000A1"},  /* KC_SLASH */
+    {LANG_KBDZ, OS_LEGEND_LINUX, 53, U"\U00002264"},  /* KC_NONUS_BACKSLASH */
+    {LANG_OMET, OS_LEGEND_LINUX, 53, U"|"},  /* KC_NONUS_BACKSLASH */
+    {LANG_MGMG, OS_LEGEND_LINUX, 0, U"@"},  /* KC_A */
+    {LANG_MGMG, OS_LEGEND_LINUX, 2, U"\U000000A2"},  /* KC_C */
+    {LANG_MGMG, OS_LEGEND_LINUX, 3, U"\U000000F0"},  /* KC_D */
+    {LANG_MGMG, OS_LEGEND_LINUX, 5, U"\U00000111"},  /* KC_F */
+    {LANG_MGMG, OS_LEGEND_LINUX, 6, U"\U0000014B"},  /* KC_G */
+    {LANG_MGMG, OS_LEGEND_LINUX, 7, U"\U00000127"},  /* KC_H */
+    {LANG_MGMG, OS_LEGEND_LINUX, 8, U"\U00002192"},  /* KC_I */
+    {LANG_MGMG, OS_LEGEND_LINUX, 10, U"\U00000138"},  /* KC_K */
+    {LANG_MGMG, OS_LEGEND_LINUX, 11, U"\U00000142"},  /* KC_L */
+    {LANG_MGMG, OS_LEGEND_LINUX, 12, U"\U000000B4"},  /* KC_M */
+    {LANG_MGMG, OS_LEGEND_LINUX, 14, U"\U000000F8"},  /* KC_O */
+    {LANG_MGMG, OS_LEGEND_LINUX, 15, U"\U000000FE"},  /* KC_P */
+    {LANG_MGMG, OS_LEGEND_LINUX, 16, U"\U000000E6"},  /* KC_Q */
+    {LANG_MGMG, OS_LEGEND_LINUX, 17, U"\U000000B6"},  /* KC_R */
+    {LANG_MGMG, OS_LEGEND_LINUX, 18, U"\U000000DF"},  /* KC_S */
+    {LANG_MGMG, OS_LEGEND_LINUX, 19, U"\U00000167"},  /* KC_T */
+    {LANG_MGMG, OS_LEGEND_LINUX, 20, U"\U00002193"},  /* KC_U */
+    {LANG_MGMG, OS_LEGEND_LINUX, 21, U"\U0000201E"},  /* KC_V */
+    {LANG_MGMG, OS_LEGEND_LINUX, 24, U"\U00002190"},  /* KC_Y */
+    {LANG_MGMG, OS_LEGEND_LINUX, 25, U"\U00000142"},  /* KC_Z */
+    {LANG_MGMG, OS_LEGEND_LINUX, 26, U"\U000000B9"},  /* KC_1 */
+    {LANG_MGMG, OS_LEGEND_LINUX, 43, U"\U000000A8"},  /* KC_LBRC */
+    {LANG_MGMG, OS_LEGEND_LINUX, 45, U"`"},  /* KC_BACKSLASH */
+    {LANG_MGMG, OS_LEGEND_LINUX, 47, U"\U000000B5"},  /* KC_SEMICOLON */
+    {LANG_MGMG, OS_LEGEND_LINUX, 48, U"^"},  /* KC_QUOTE */
+    {LANG_MGMG, OS_LEGEND_LINUX, 49, U"\U000000AC"},  /* KC_GRAVE */
+    {LANG_MGMG, OS_LEGEND_LINUX, 51, U"\U000000B7"},  /* KC_DOT */
+    {LANG_MGMG, OS_LEGEND_LINUX, 53, U"|"},  /* KC_NONUS_BACKSLASH */
+    {LANG_NYMW, OS_LEGEND_LINUX, 53, U"|"},  /* KC_NONUS_BACKSLASH */
+    {LANG_SNZW, OS_LEGEND_LINUX, 53, U"|"},  /* KC_NONUS_BACKSLASH */
+    {LANG_RNBI, OS_LEGEND_LINUX, 53, U"|"},  /* KC_NONUS_BACKSLASH */
+    {LANG_STLS, OS_LEGEND_LINUX, 53, U"|"},  /* KC_NONUS_BACKSLASH */
+    {LANG_LGUG, OS_LEGEND_LINUX, 53, U"|"},  /* KC_NONUS_BACKSLASH */
+    {LANG_LNCD, OS_LEGEND_LINUX, 0, U"@"},  /* KC_A */
+    {LANG_LNCD, OS_LEGEND_LINUX, 2, U"\U000000A2"},  /* KC_C */
+    {LANG_LNCD, OS_LEGEND_LINUX, 3, U"\U000000F0"},  /* KC_D */
+    {LANG_LNCD, OS_LEGEND_LINUX, 5, U"\U00000111"},  /* KC_F */
+    {LANG_LNCD, OS_LEGEND_LINUX, 6, U"\U0000014B"},  /* KC_G */
+    {LANG_LNCD, OS_LEGEND_LINUX, 7, U"\U00000127"},  /* KC_H */
+    {LANG_LNCD, OS_LEGEND_LINUX, 8, U"\U00002192"},  /* KC_I */
+    {LANG_LNCD, OS_LEGEND_LINUX, 10, U"\U00000138"},  /* KC_K */
+    {LANG_LNCD, OS_LEGEND_LINUX, 11, U"\U00000142"},  /* KC_L */
+    {LANG_LNCD, OS_LEGEND_LINUX, 12, U"\U000000B4"},  /* KC_M */
+    {LANG_LNCD, OS_LEGEND_LINUX, 14, U"\U000000F8"},  /* KC_O */
+    {LANG_LNCD, OS_LEGEND_LINUX, 15, U"\U000000FE"},  /* KC_P */
+    {LANG_LNCD, OS_LEGEND_LINUX, 16, U"\U000000E6"},  /* KC_Q */
+    {LANG_LNCD, OS_LEGEND_LINUX, 17, U"\U000000B6"},  /* KC_R */
+    {LANG_LNCD, OS_LEGEND_LINUX, 18, U"\U000000DF"},  /* KC_S */
+    {LANG_LNCD, OS_LEGEND_LINUX, 19, U"\U00000167"},  /* KC_T */
+    {LANG_LNCD, OS_LEGEND_LINUX, 20, U"\U00002193"},  /* KC_U */
+    {LANG_LNCD, OS_LEGEND_LINUX, 21, U"\U0000201E"},  /* KC_V */
+    {LANG_LNCD, OS_LEGEND_LINUX, 22, U"\U000000AB"},  /* KC_W */
+    {LANG_LNCD, OS_LEGEND_LINUX, 23, U"\U000000BB"},  /* KC_X */
+    {LANG_LNCD, OS_LEGEND_LINUX, 24, U"\U00002190"},  /* KC_Y */
+    {LANG_LNCD, OS_LEGEND_LINUX, 25, U"\U00000142"},  /* KC_Z */
+    {LANG_LNCD, OS_LEGEND_LINUX, 26, U"\U000000B9"},  /* KC_1 */
+    {LANG_LNCD, OS_LEGEND_LINUX, 43, U"\U000000A8"},  /* KC_LBRC */
+    {LANG_LNCD, OS_LEGEND_LINUX, 45, U"`"},  /* KC_BACKSLASH */
+    {LANG_LNCD, OS_LEGEND_LINUX, 47, U"\U000000B5"},  /* KC_SEMICOLON */
+    {LANG_LNCD, OS_LEGEND_LINUX, 48, U"^"},  /* KC_QUOTE */
+    {LANG_LNCD, OS_LEGEND_LINUX, 49, U"\U000000AC"},  /* KC_GRAVE */
+    {LANG_LNCD, OS_LEGEND_LINUX, 51, U"\U000000B7"},  /* KC_DOT */
+    {LANG_LNCD, OS_LEGEND_LINUX, 53, U"|"},  /* KC_NONUS_BACKSLASH */
+    {LANG_TPPG, OS_LEGEND_LINUX, 53, U"|"},  /* KC_NONUS_BACKSLASH */
+    {LANG_BIVU, OS_LEGEND_LINUX, 53, U"|"},  /* KC_NONUS_BACKSLASH */
+    {LANG_CHGU, OS_LEGEND_LINUX, 53, U"|"},  /* KC_NONUS_BACKSLASH */
+    {LANG_MHMH, OS_LEGEND_LINUX, 53, U"|"},  /* KC_NONUS_BACKSLASH */
+    {LANG_RRCK, OS_LEGEND_LINUX, 1, U"\U0000201C"},  /* KC_B */
+    {LANG_RRCK, OS_LEGEND_LINUX, 2, U"\U000000A2"},  /* KC_C */
+    {LANG_RRCK, OS_LEGEND_LINUX, 3, U"\U000000F0"},  /* KC_D */
+    {LANG_RRCK, OS_LEGEND_LINUX, 5, U"\U00000111"},  /* KC_F */
+    {LANG_RRCK, OS_LEGEND_LINUX, 6, U"\U0000014B"},  /* KC_G */
+    {LANG_RRCK, OS_LEGEND_LINUX, 7, U"\U00000127"},  /* KC_H */
+    {LANG_RRCK, OS_LEGEND_LINUX, 10, U"\U00000138"},  /* KC_K */
+    {LANG_RRCK, OS_LEGEND_LINUX, 11, U"\U00000142"},  /* KC_L */
+    {LANG_RRCK, OS_LEGEND_LINUX, 12, U"\U000000B5"},  /* KC_M */
+    {LANG_RRCK, OS_LEGEND_LINUX, 13, U"\U0000201D"},  /* KC_N */
+    {LANG_RRCK, OS_LEGEND_LINUX, 15, U"\U000000FE"},  /* KC_P */
+    {LANG_RRCK, OS_LEGEND_LINUX, 16, U"@"},  /* KC_Q */
+    {LANG_RRCK, OS_LEGEND_LINUX, 17, U"\U000000B6"},  /* KC_R */
+    {LANG_RRCK, OS_LEGEND_LINUX, 18, U"\U000000DF"},  /* KC_S */
+    {LANG_RRCK, OS_LEGEND_LINUX, 19, U"\U00000167"},  /* KC_T */
+    {LANG_RRCK, OS_LEGEND_LINUX, 21, U"\U0000201E"},  /* KC_V */
+    {LANG_RRCK, OS_LEGEND_LINUX, 23, U"\U000000BB"},  /* KC_X */
+    {LANG_RRCK, OS_LEGEND_LINUX, 24, U"\U00002190"},  /* KC_Y */
+    {LANG_RRCK, OS_LEGEND_LINUX, 25, U"\U000000AB"},  /* KC_Z */
+    {LANG_RRCK, OS_LEGEND_LINUX, 26, U"\U000000B9"},  /* KC_1 */
+    {LANG_RRCK, OS_LEGEND_LINUX, 27, U"\U000000B2"},  /* KC_2 */
+    {LANG_RRCK, OS_LEGEND_LINUX, 28, U"\U000000B3"},  /* KC_3 */
+    {LANG_RRCK, OS_LEGEND_LINUX, 29, U"\U000000BC"},  /* KC_4 */
+    {LANG_RRCK, OS_LEGEND_LINUX, 30, U"\U000000BD"},  /* KC_5 */
+    {LANG_RRCK, OS_LEGEND_LINUX, 31, U"\U000000BE"},  /* KC_6 */
+    {LANG_RRCK, OS_LEGEND_LINUX, 32, U"{"},  /* KC_7 */
+    {LANG_RRCK, OS_LEGEND_LINUX, 33, U"["},  /* KC_8 */
+    {LANG_RRCK, OS_LEGEND_LINUX, 34, U"]"},  /* KC_9 */
+    {LANG_RRCK, OS_LEGEND_LINUX, 35, U"}"},  /* KC_0 */
+    {LANG_RRCK, OS_LEGEND_LINUX, 41, U"\\"},  /* KC_MINUS */
+    {LANG_RRCK, OS_LEGEND_LINUX, 42, U"\U000000B8"},  /* KC_EQUAL */
+    {LANG_RRCK, OS_LEGEND_LINUX, 43, U"\U000000A8"},  /* KC_LBRC */
+    {LANG_RRCK, OS_LEGEND_LINUX, 44, U"~"},  /* KC_RBRC */
+    {LANG_RRCK, OS_LEGEND_LINUX, 45, U"`"},  /* KC_BACKSLASH */
+    {LANG_RRCK, OS_LEGEND_LINUX, 47, U"\U000000B4"},  /* KC_SEMICOLON */
+    {LANG_RRCK, OS_LEGEND_LINUX, 48, U"^"},  /* KC_QUOTE */
+    {LANG_RRCK, OS_LEGEND_LINUX, 49, U"\U000000AC"},  /* KC_GRAVE */
+    {LANG_RRCK, OS_LEGEND_LINUX, 51, U"\U000000B7"},  /* KC_DOT */
+    {LANG_RRCK, OS_LEGEND_LINUX, 53, U"|"},  /* KC_NONUS_BACKSLASH */
+    {LANG_CGME, OS_LEGEND_LINUX, 0, U"\U000000E6"},  /* KC_A */
+    {LANG_CGME, OS_LEGEND_LINUX, 2, U"\U000000A2"},  /* KC_C */
+    {LANG_CGME, OS_LEGEND_LINUX, 3, U"\U0000201C"},  /* KC_D */
+    {LANG_CGME, OS_LEGEND_LINUX, 7, U"\U00000127"},  /* KC_H */
+    {LANG_CGME, OS_LEGEND_LINUX, 8, U"\U00002192"},  /* KC_I */
+    {LANG_CGME, OS_LEGEND_LINUX, 10, U"\U00000142"},  /* KC_K */
+    {LANG_CGME, OS_LEGEND_LINUX, 11, U"\U00000142"},  /* KC_L */
+    {LANG_CGME, OS_LEGEND_LINUX, 12, U"\U000000A7"},  /* KC_M */
+    {LANG_CGME, OS_LEGEND_LINUX, 14, U"\U000000F8"},  /* KC_O */
+    {LANG_CGME, OS_LEGEND_LINUX, 15, U"\U000000FE"},  /* KC_P */
+    {LANG_CGME, OS_LEGEND_LINUX, 17, U"\U000000B6"},  /* KC_R */
+    {LANG_CGME, OS_LEGEND_LINUX, 18, U"\U0000015B"},  /* KC_S */
+    {LANG_CGME, OS_LEGEND_LINUX, 19, U"\U00000167"},  /* KC_T */
+    {LANG_CGME, OS_LEGEND_LINUX, 20, U"\U00002193"},  /* KC_U */
+    {LANG_CGME, OS_LEGEND_LINUX, 22, U"|"},  /* KC_W */
+    {LANG_CGME, OS_LEGEND_LINUX, 23, U"\U00002019"},  /* KC_X */
+    {LANG_CGME, OS_LEGEND_LINUX, 24, U"\U0000017A"},  /* KC_Y */
+    {LANG_CGME, OS_LEGEND_LINUX, 25, U"\U00002018"},  /* KC_Z */
+    {LANG_CGME, OS_LEGEND_LINUX, 26, U"~"},  /* KC_1 */
+    {LANG_CGME, OS_LEGEND_LINUX, 27, U"\U000002C7"},  /* KC_2 */
+    {LANG_CGME, OS_LEGEND_LINUX, 29, U"\U000002D8"},  /* KC_4 */
+    {LANG_CGME, OS_LEGEND_LINUX, 30, U"\U000002DA"},  /* KC_5 */
+    {LANG_CGME, OS_LEGEND_LINUX, 31, U"\U000002DB"},  /* KC_6 */
+    {LANG_CGME, OS_LEGEND_LINUX, 32, U"`"},  /* KC_7 */
+    {LANG_CGME, OS_LEGEND_LINUX, 33, U"\U000002D9"},  /* KC_8 */
+    {LANG_CGME, OS_LEGEND_LINUX, 34, U"\U000000B4"},  /* KC_9 */
+    {LANG_CGME, OS_LEGEND_LINUX, 35, U"\U000002DD"},  /* KC_0 */
+    {LANG_CGME, OS_LEGEND_LINUX, 41, U"\U000000A8"},  /* KC_MINUS */
+    {LANG_CGME, OS_LEGEND_LINUX, 42, U"\U000000B8"},  /* KC_EQUAL */
+    {LANG_CGME, OS_LEGEND_LINUX, 45, U"\U000000A4"},  /* KC_BACKSLASH */
+    {LANG_CGME, OS_LEGEND_LINUX, 47, U"\U000000B4"},  /* KC_SEMICOLON */
+    {LANG_CGME, OS_LEGEND_LINUX, 48, U"\U000000DF"},  /* KC_QUOTE */
+    {LANG_CGME, OS_LEGEND_LINUX, 49, U"\U000000AC"},  /* KC_GRAVE */
+    {LANG_CGME, OS_LEGEND_LINUX, 50, U"<"},  /* KC_COMMA */
+    {LANG_CGME, OS_LEGEND_LINUX, 51, U">"},  /* KC_DOT */
+    {LANG_OCFR, OS_LEGEND_LINUX, 0, U"\U000000E4"},  /* KC_A */
+    {LANG_OCFR, OS_LEGEND_LINUX, 1, U"\U00002193"},  /* KC_B */
+    {LANG_OCFR, OS_LEGEND_LINUX, 2, U"\U000000A9"},  /* KC_C */
+    {LANG_OCFR, OS_LEGEND_LINUX, 3, U"\U000000E2"},  /* KC_D */
+    {LANG_OCFR, OS_LEGEND_LINUX, 5, U"\U00002018"},  /* KC_F */
+    {LANG_OCFR, OS_LEGEND_LINUX, 6, U"\U00002019"},  /* KC_G */
+    {LANG_OCFR, OS_LEGEND_LINUX, 9, U"\U000000EE"},  /* KC_J */
+    {LANG_OCFR, OS_LEGEND_LINUX, 11, U"\U000000F4"},  /* KC_L */
+    {LANG_OCFR, OS_LEGEND_LINUX, 12, U"\U000000BF"},  /* KC_M */
+    {LANG_OCFR, OS_LEGEND_LINUX, 13, U"\U000000F1"},  /* KC_N */
+    {LANG_OCFR, OS_LEGEND_LINUX, 17, U"\U000000EA"},  /* KC_R */
+    {LANG_OCFR, OS_LEGEND_LINUX, 18, U"\U000000DF"},  /* KC_S */
+    {LANG_OCFR, OS_LEGEND_LINUX, 19, U"\U000000EB"},  /* KC_T */
+    {LANG_OCFR, OS_LEGEND_LINUX, 21, U"\U00002192"},  /* KC_V */
+    {LANG_OCFR, OS_LEGEND_LINUX, 22, U"\U000000E6"},  /* KC_W */
+    {LANG_OCFR, OS_LEGEND_LINUX, 24, U"\U000000FB"},  /* KC_Y */
+    {LANG_OCFR, OS_LEGEND_LINUX, 26, U"\U000002C7"},  /* KC_1 */
+    {LANG_OCFR, OS_LEGEND_LINUX, 43, U"\U00000153"},  /* KC_LBRC */
+    {LANG_OCFR, OS_LEGEND_LINUX, 44, U"\U000000F8"},  /* KC_RBRC */
+    {LANG_OCFR, OS_LEGEND_LINUX, 45, U"`"},  /* KC_BACKSLASH */
+    {LANG_OCFR, OS_LEGEND_LINUX, 47, U"\U000000F6"},  /* KC_SEMICOLON */
+    {LANG_OCFR, OS_LEGEND_LINUX, 48, U"\U000000B4"},  /* KC_QUOTE */
+    {LANG_OCFR, OS_LEGEND_LINUX, 49, U"\U000000B9"},  /* KC_GRAVE */
+    {LANG_OCFR, OS_LEGEND_LINUX, 52, U"\U000000A1"},  /* KC_SLASH */
+    {LANG_OCFR, OS_LEGEND_LINUX, 53, U"\U00002264"},  /* KC_NONUS_BACKSLASH */
+    {LANG_DSDE, OS_LEGEND_LINUX, 0, U"\U000000E6"},  /* KC_A */
+    {LANG_DSDE, OS_LEGEND_LINUX, 5, U"\U00000111"},  /* KC_F */
+    {LANG_DSDE, OS_LEGEND_LINUX, 6, U"\U0000014B"},  /* KC_G */
+    {LANG_DSDE, OS_LEGEND_LINUX, 7, U"\U00000127"},  /* KC_H */
+    {LANG_DSDE, OS_LEGEND_LINUX, 8, U"\U00002192"},  /* KC_I */
+    {LANG_DSDE, OS_LEGEND_LINUX, 10, U"\U00000138"},  /* KC_K */
+    {LANG_DSDE, OS_LEGEND_LINUX, 15, U"\U000000FE"},  /* KC_P */
+    {LANG_DSDE, OS_LEGEND_LINUX, 19, U"\U000000A2"},  /* KC_T */
+    {LANG_DSDE, OS_LEGEND_LINUX, 23, U"\U000000AB"},  /* KC_X */
+    {LANG_DSDE, OS_LEGEND_LINUX, 25, U"\U000000BB"},  /* KC_Z */
+    {LANG_DSDE, OS_LEGEND_LINUX, 26, U"\U000000B9"},  /* KC_1 */
+    {LANG_DSDE, OS_LEGEND_LINUX, 29, U"\U000000BC"},  /* KC_4 */
+    {LANG_DSDE, OS_LEGEND_LINUX, 30, U"\U000000BD"},  /* KC_5 */
+    {LANG_DSDE, OS_LEGEND_LINUX, 31, U"\U000000AC"},  /* KC_6 */
+    {LANG_DSDE, OS_LEGEND_LINUX, 42, U"\U000000B8"},  /* KC_EQUAL */
+    {LANG_DSDE, OS_LEGEND_LINUX, 43, U"\U000000A8"},  /* KC_LBRC */
+    {LANG_DSDE, OS_LEGEND_LINUX, 45, U"\U00002019"},  /* KC_BACKSLASH */
+    {LANG_DSDE, OS_LEGEND_LINUX, 47, U"\U000002DD"},  /* KC_SEMICOLON */
+    {LANG_DSDE, OS_LEGEND_LINUX, 48, U"^"},  /* KC_QUOTE */
+    {LANG_DSDE, OS_LEGEND_LINUX, 49, U"\U00002032"},  /* KC_GRAVE */
+    {LANG_DSDE, OS_LEGEND_LINUX, 50, U"\U000000B7"},  /* KC_COMMA */
+    {LANG_CBPL, OS_LEGEND_LINUX, 1, U"\U0000201D"},  /* KC_B */
+    {LANG_CBPL, OS_LEGEND_LINUX, 2, U"\U000000A2"},  /* KC_C */
+    {LANG_CBPL, OS_LEGEND_LINUX, 3, U"\U000000F0"},  /* KC_D */
+    {LANG_CBPL, OS_LEGEND_LINUX, 5, U"\U00000111"},  /* KC_F */
+    {LANG_CBPL, OS_LEGEND_LINUX, 6, U"\U0000014B"},  /* KC_G */
+    {LANG_CBPL, OS_LEGEND_LINUX, 7, U"\U00000127"},  /* KC_H */
+    {LANG_CBPL, OS_LEGEND_LINUX, 10, U"\U00000138"},  /* KC_K */
+    {LANG_CBPL, OS_LEGEND_LINUX, 12, U"\U000000B5"},  /* KC_M */
+    {LANG_CBPL, OS_LEGEND_LINUX, 16, U"@"},  /* KC_Q */
+    {LANG_CBPL, OS_LEGEND_LINUX, 19, U"\U00000167"},  /* KC_T */
+    {LANG_CBPL, OS_LEGEND_LINUX, 21, U"\U0000201E"},  /* KC_V */
+    {LANG_CBPL, OS_LEGEND_LINUX, 23, U"\U000000BB"},  /* KC_X */
+    {LANG_CBPL, OS_LEGEND_LINUX, 26, U"\U000000B9"},  /* KC_1 */
+    {LANG_CBPL, OS_LEGEND_LINUX, 27, U"\U000000B2"},  /* KC_2 */
+    {LANG_CBPL, OS_LEGEND_LINUX, 28, U"\U000000B3"},  /* KC_3 */
+    {LANG_CBPL, OS_LEGEND_LINUX, 29, U"\U000000BC"},  /* KC_4 */
+    {LANG_CBPL, OS_LEGEND_LINUX, 30, U"\U000000BD"},  /* KC_5 */
+    {LANG_CBPL, OS_LEGEND_LINUX, 31, U"\U000000BE"},  /* KC_6 */
+    {LANG_CBPL, OS_LEGEND_LINUX, 32, U"{"},  /* KC_7 */
+    {LANG_CBPL, OS_LEGEND_LINUX, 33, U"["},  /* KC_8 */
+    {LANG_CBPL, OS_LEGEND_LINUX, 34, U"]"},  /* KC_9 */
+    {LANG_CBPL, OS_LEGEND_LINUX, 35, U"}"},  /* KC_0 */
+    {LANG_CBPL, OS_LEGEND_LINUX, 41, U"\\"},  /* KC_MINUS */
+    {LANG_CBPL, OS_LEGEND_LINUX, 42, U"\U000000B8"},  /* KC_EQUAL */
+    {LANG_CBPL, OS_LEGEND_LINUX, 43, U"\U000000A8"},  /* KC_LBRC */
+    {LANG_CBPL, OS_LEGEND_LINUX, 44, U"~"},  /* KC_RBRC */
+    {LANG_CBPL, OS_LEGEND_LINUX, 45, U"`"},  /* KC_BACKSLASH */
+    {LANG_CBPL, OS_LEGEND_LINUX, 47, U"\U000000B4"},  /* KC_SEMICOLON */
+    {LANG_CBPL, OS_LEGEND_LINUX, 48, U"^"},  /* KC_QUOTE */
+    {LANG_CBPL, OS_LEGEND_LINUX, 49, U"\U000000AC"},  /* KC_GRAVE */
+    {LANG_CBPL, OS_LEGEND_LINUX, 51, U"\U000000B7"},  /* KC_DOT */
+    {LANG_CBPL, OS_LEGEND_LINUX, 53, U"|"},  /* KC_NONUS_BACKSLASH */
+    {LANG_SZPL, OS_LEGEND_LINUX, 3, U"\U000000F0"},  /* KC_D */
+    {LANG_SZPL, OS_LEGEND_LINUX, 5, U"\U00000111"},  /* KC_F */
+    {LANG_SZPL, OS_LEGEND_LINUX, 6, U"\U0000014B"},  /* KC_G */
+    {LANG_SZPL, OS_LEGEND_LINUX, 7, U"\U00000127"},  /* KC_H */
+    {LANG_SZPL, OS_LEGEND_LINUX, 8, U"\U00002192"},  /* KC_I */
+    {LANG_SZPL, OS_LEGEND_LINUX, 10, U"\U00000138"},  /* KC_K */
+    {LANG_SZPL, OS_LEGEND_LINUX, 12, U"\U000000B5"},  /* KC_M */
+    {LANG_SZPL, OS_LEGEND_LINUX, 16, U"@"},  /* KC_Q */
+    {LANG_SZPL, OS_LEGEND_LINUX, 17, U"\U000000B6"},  /* KC_R */
+    {LANG_SZPL, OS_LEGEND_LINUX, 19, U"\U00000167"},  /* KC_T */
+    {LANG_SZPL, OS_LEGEND_LINUX, 24, U"\U00002190"},  /* KC_Y */
+    {LANG_SZPL, OS_LEGEND_LINUX, 26, U"\U000000B9"},  /* KC_1 */
+    {LANG_SZPL, OS_LEGEND_LINUX, 27, U"\U000000B2"},  /* KC_2 */
+    {LANG_SZPL, OS_LEGEND_LINUX, 28, U"\U000000B3"},  /* KC_3 */
+    {LANG_SZPL, OS_LEGEND_LINUX, 29, U"\U000000BC"},  /* KC_4 */
+    {LANG_SZPL, OS_LEGEND_LINUX, 30, U"\U000000BD"},  /* KC_5 */
+    {LANG_SZPL, OS_LEGEND_LINUX, 31, U"\U000000BE"},  /* KC_6 */
+    {LANG_SZPL, OS_LEGEND_LINUX, 32, U"{"},  /* KC_7 */
+    {LANG_SZPL, OS_LEGEND_LINUX, 33, U"["},  /* KC_8 */
+    {LANG_SZPL, OS_LEGEND_LINUX, 34, U"]"},  /* KC_9 */
+    {LANG_SZPL, OS_LEGEND_LINUX, 35, U"}"},  /* KC_0 */
+    {LANG_SZPL, OS_LEGEND_LINUX, 41, U"\\"},  /* KC_MINUS */
+    {LANG_SZPL, OS_LEGEND_LINUX, 42, U"\U000000B8"},  /* KC_EQUAL */
+    {LANG_SZPL, OS_LEGEND_LINUX, 43, U"\U000000A8"},  /* KC_LBRC */
+    {LANG_SZPL, OS_LEGEND_LINUX, 44, U"~"},  /* KC_RBRC */
+    {LANG_SZPL, OS_LEGEND_LINUX, 45, U"`"},  /* KC_BACKSLASH */
+    {LANG_SZPL, OS_LEGEND_LINUX, 47, U"\U000000B4"},  /* KC_SEMICOLON */
+    {LANG_SZPL, OS_LEGEND_LINUX, 48, U"^"},  /* KC_QUOTE */
+    {LANG_SZPL, OS_LEGEND_LINUX, 49, U"\U000000AC"},  /* KC_GRAVE */
+    {LANG_SZPL, OS_LEGEND_LINUX, 51, U"\U000000B7"},  /* KC_DOT */
+    {LANG_SZPL, OS_LEGEND_LINUX, 53, U"|"},  /* KC_NONUS_BACKSLASH */
+    {LANG_ATES, OS_LEGEND_LINUX, 0, U"\U000000E6"},  /* KC_A */
+    {LANG_ATES, OS_LEGEND_LINUX, 2, U"\U000000A2"},  /* KC_C */
+    {LANG_ATES, OS_LEGEND_LINUX, 3, U"\U000000F0"},  /* KC_D */
+    {LANG_ATES, OS_LEGEND_LINUX, 5, U"\U00000111"},  /* KC_F */
+    {LANG_ATES, OS_LEGEND_LINUX, 6, U"\U0000014B"},  /* KC_G */
+    {LANG_ATES, OS_LEGEND_LINUX, 8, U"\U00002192"},  /* KC_I */
+    {LANG_ATES, OS_LEGEND_LINUX, 10, U"\U00000138"},  /* KC_K */
+    {LANG_ATES, OS_LEGEND_LINUX, 12, U"\U000000B5"},  /* KC_M */
+    {LANG_ATES, OS_LEGEND_LINUX, 14, U"\U000000F8"},  /* KC_O */
+    {LANG_ATES, OS_LEGEND_LINUX, 15, U"\U000000FE"},  /* KC_P */
+    {LANG_ATES, OS_LEGEND_LINUX, 16, U"@"},  /* KC_Q */
+    {LANG_ATES, OS_LEGEND_LINUX, 17, U"\U000000B6"},  /* KC_R */
+    {LANG_ATES, OS_LEGEND_LINUX, 18, U"\U000000DF"},  /* KC_S */
+    {LANG_ATES, OS_LEGEND_LINUX, 19, U"\U00000167"},  /* KC_T */
+    {LANG_ATES, OS_LEGEND_LINUX, 20, U"\U00002193"},  /* KC_U */
+    {LANG_ATES, OS_LEGEND_LINUX, 21, U"\U0000201E"},  /* KC_V */
+    {LANG_ATES, OS_LEGEND_LINUX, 24, U"\U00002190"},  /* KC_Y */
+    {LANG_ATES, OS_LEGEND_LINUX, 30, U"\U000000BD"},  /* KC_5 */
+    {LANG_ATES, OS_LEGEND_LINUX, 31, U"\U000000AC"},  /* KC_6 */
+    {LANG_ATES, OS_LEGEND_LINUX, 41, U"\\"},  /* KC_MINUS */
+    {LANG_ATES, OS_LEGEND_LINUX, 42, U"\U000000B8"},  /* KC_EQUAL */
+    {LANG_ATES, OS_LEGEND_LINUX, 43, U"["},  /* KC_LBRC */
+    {LANG_ATES, OS_LEGEND_LINUX, 44, U"]"},  /* KC_RBRC */
+    {LANG_ATES, OS_LEGEND_LINUX, 45, U"}"},  /* KC_BACKSLASH */
+    {LANG_ATES, OS_LEGEND_LINUX, 47, U"~"},  /* KC_SEMICOLON */
+    {LANG_ATES, OS_LEGEND_LINUX, 48, U"{"},  /* KC_QUOTE */
+    {LANG_ATES, OS_LEGEND_LINUX, 51, U"\U000000B7"},  /* KC_DOT */
+    {LANG_ATES, OS_LEGEND_LINUX, 53, U"|"},  /* KC_NONUS_BACKSLASH */
+    {LANG_FUIT, OS_LEGEND_LINUX, 6, U"\U0000014B"},  /* KC_G */
+    {LANG_FUIT, OS_LEGEND_LINUX, 7, U"\U00000127"},  /* KC_H */
+    {LANG_FUIT, OS_LEGEND_LINUX, 10, U"\U00000138"},  /* KC_K */
+    {LANG_FUIT, OS_LEGEND_LINUX, 11, U"\U00000142"},  /* KC_L */
+    {LANG_FUIT, OS_LEGEND_LINUX, 13, U"\U0000207F"},  /* KC_N */
+    {LANG_FUIT, OS_LEGEND_LINUX, 15, U"\U000000FE"},  /* KC_P */
+    {LANG_FUIT, OS_LEGEND_LINUX, 16, U"@"},  /* KC_Q */
+    {LANG_FUIT, OS_LEGEND_LINUX, 17, U"\U000000B6"},  /* KC_R */
+    {LANG_FUIT, OS_LEGEND_LINUX, 18, U"\U000000DF"},  /* KC_S */
+    {LANG_FUIT, OS_LEGEND_LINUX, 23, U"\U000000BB"},  /* KC_X */
+    {LANG_FUIT, OS_LEGEND_LINUX, 24, U"\U00002190"},  /* KC_Y */
+    {LANG_FUIT, OS_LEGEND_LINUX, 25, U"\U000000AB"},  /* KC_Z */
+    {LANG_FUIT, OS_LEGEND_LINUX, 26, U"\U000000B9"},  /* KC_1 */
+    {LANG_FUIT, OS_LEGEND_LINUX, 27, U"\U000000B2"},  /* KC_2 */
+    {LANG_FUIT, OS_LEGEND_LINUX, 28, U"\U000000B3"},  /* KC_3 */
+    {LANG_FUIT, OS_LEGEND_LINUX, 29, U"\U000000BC"},  /* KC_4 */
+    {LANG_FUIT, OS_LEGEND_LINUX, 31, U"\U000000AC"},  /* KC_6 */
+    {LANG_FUIT, OS_LEGEND_LINUX, 43, U"["},  /* KC_LBRC */
+    {LANG_FUIT, OS_LEGEND_LINUX, 44, U"]"},  /* KC_RBRC */
+    {LANG_FUIT, OS_LEGEND_LINUX, 45, U"`"},  /* KC_BACKSLASH */
+    {LANG_FUIT, OS_LEGEND_LINUX, 49, U"\U000000AC"},  /* KC_GRAVE */
+    {LANG_FUIT, OS_LEGEND_LINUX, 50, U"\U000000B4"},  /* KC_COMMA */
+    {LANG_FUIT, OS_LEGEND_LINUX, 51, U"\U000000B7"},  /* KC_DOT */
+    {LANG_FUIT, OS_LEGEND_LINUX, 52, U"\U000000AF"},  /* KC_SLASH */
+    {LANG_FUIT, OS_LEGEND_LINUX, 53, U"\U000000AB"},  /* KC_NONUS_BACKSLASH */
+    {LANG_SXIT, OS_LEGEND_LINUX, 2, U"\U000000E7"},  /* KC_C */
+    {LANG_SXIT, OS_LEGEND_LINUX, 5, U"\U00000111"},  /* KC_F */
+    {LANG_SXIT, OS_LEGEND_LINUX, 6, U"\U0000014B"},  /* KC_G */
+    {LANG_SXIT, OS_LEGEND_LINUX, 7, U"\U00000127"},  /* KC_H */
+    {LANG_SXIT, OS_LEGEND_LINUX, 10, U"\U00000138"},  /* KC_K */
+    {LANG_SXIT, OS_LEGEND_LINUX, 11, U"\U00000142"},  /* KC_L */
+    {LANG_SXIT, OS_LEGEND_LINUX, 12, U"\U000000B5"},  /* KC_M */
+    {LANG_SXIT, OS_LEGEND_LINUX, 13, U"\U000000F1"},  /* KC_N */
+    {LANG_SXIT, OS_LEGEND_LINUX, 15, U"\U000000FE"},  /* KC_P */
+    {LANG_SXIT, OS_LEGEND_LINUX, 16, U"@"},  /* KC_Q */
+    {LANG_SXIT, OS_LEGEND_LINUX, 17, U"\U000000EB"},  /* KC_R */
+    {LANG_SXIT, OS_LEGEND_LINUX, 18, U"\U00000161"},  /* KC_S */
+    {LANG_SXIT, OS_LEGEND_LINUX, 19, U"\U00000167"},  /* KC_T */
+    {LANG_SXIT, OS_LEGEND_LINUX, 22, U"\U00000259"},  /* KC_W */
+    {LANG_SXIT, OS_LEGEND_LINUX, 23, U"\U000003C7"},  /* KC_X */
+    {LANG_SXIT, OS_LEGEND_LINUX, 24, U"\U00002190"},  /* KC_Y */
+    {LANG_SXIT, OS_LEGEND_LINUX, 25, U"\U000000AB"},  /* KC_Z */
+    {LANG_SXIT, OS_LEGEND_LINUX, 26, U"\U000000B9"},  /* KC_1 */
+    {LANG_SXIT, OS_LEGEND_LINUX, 27, U"\U000000B2"},  /* KC_2 */
+    {LANG_SXIT, OS_LEGEND_LINUX, 28, U"\U000000B3"},  /* KC_3 */
+    {LANG_SXIT, OS_LEGEND_LINUX, 29, U"\U000000BC"},  /* KC_4 */
+    {LANG_SXIT, OS_LEGEND_LINUX, 30, U"\U000000BD"},  /* KC_5 */
+    {LANG_SXIT, OS_LEGEND_LINUX, 31, U"\U000000AC"},  /* KC_6 */
+    {LANG_SXIT, OS_LEGEND_LINUX, 43, U"["},  /* KC_LBRC */
+    {LANG_SXIT, OS_LEGEND_LINUX, 44, U"]"},  /* KC_RBRC */
+    {LANG_SXIT, OS_LEGEND_LINUX, 45, U"`"},  /* KC_BACKSLASH */
+    {LANG_SXIT, OS_LEGEND_LINUX, 49, U"\U000000AC"},  /* KC_GRAVE */
+    {LANG_SXIT, OS_LEGEND_LINUX, 50, U"\U000000B4"},  /* KC_COMMA */
+    {LANG_SXIT, OS_LEGEND_LINUX, 51, U"\U000000B7"},  /* KC_DOT */
+    {LANG_SXIT, OS_LEGEND_LINUX, 52, U"\U000000AF"},  /* KC_SLASH */
+    {LANG_SXIT, OS_LEGEND_LINUX, 53, U"\U000000AB"},  /* KC_NONUS_BACKSLASH */
+    {LANG_CTUA, OS_LEGEND_LINUX, 1, U"\U0000201C"},  /* KC_B */
+    {LANG_CTUA, OS_LEGEND_LINUX, 2, U"\U000000A2"},  /* KC_C */
+    {LANG_CTUA, OS_LEGEND_LINUX, 5, U"\U000000ED"},  /* KC_F */
+    {LANG_CTUA, OS_LEGEND_LINUX, 8, U"\U000000EE"},  /* KC_I */
+    {LANG_CTUA, OS_LEGEND_LINUX, 9, U"\U0000012D"},  /* KC_J */
+    {LANG_CTUA, OS_LEGEND_LINUX, 12, U"\U000000B5"},  /* KC_M */
+    {LANG_CTUA, OS_LEGEND_LINUX, 13, U"\U0000201D"},  /* KC_N */
+    {LANG_CTUA, OS_LEGEND_LINUX, 14, U"\U000000F4"},  /* KC_O */
+    {LANG_CTUA, OS_LEGEND_LINUX, 17, U"\U000000B6"},  /* KC_R */
+    {LANG_CTUA, OS_LEGEND_LINUX, 18, U"\U000000DF"},  /* KC_S */
+    {LANG_CTUA, OS_LEGEND_LINUX, 19, U"\U000020BA"},  /* KC_T */
+    {LANG_CTUA, OS_LEGEND_LINUX, 20, U"\U000000FB"},  /* KC_U */
+    {LANG_CTUA, OS_LEGEND_LINUX, 21, U"\U0000201E"},  /* KC_V */
+    {LANG_CTUA, OS_LEGEND_LINUX, 23, U"\U000000BB"},  /* KC_X */
+    {LANG_CTUA, OS_LEGEND_LINUX, 24, U"\U00002190"},  /* KC_Y */
+    {LANG_CTUA, OS_LEGEND_LINUX, 25, U"\U000000AB"},  /* KC_Z */
+    {LANG_CTUA, OS_LEGEND_LINUX, 26, U">"},  /* KC_1 */
+    {LANG_CTUA, OS_LEGEND_LINUX, 30, U"\U000000BD"},  /* KC_5 */
+    {LANG_CTUA, OS_LEGEND_LINUX, 31, U"\U000000BE"},  /* KC_6 */
+    {LANG_CTUA, OS_LEGEND_LINUX, 43, U"\U000000A8"},  /* KC_LBRC */
+    {LANG_CTUA, OS_LEGEND_LINUX, 47, U"\U000000B4"},  /* KC_SEMICOLON */
+    {LANG_CTUA, OS_LEGEND_LINUX, 48, U"'"},  /* KC_QUOTE */
+    {LANG_CTUA, OS_LEGEND_LINUX, 49, U"<"},  /* KC_GRAVE */
+    {LANG_CTUA, OS_LEGEND_LINUX, 51, U"\U000000B7"},  /* KC_DOT */
+    {LANG_CTUA, OS_LEGEND_LINUX, 52, U"\U000002D9"},  /* KC_SLASH */
+    {LANG_CTUA, OS_LEGEND_LINUX, 53, U"|"},  /* KC_NONUS_BACKSLASH */
+    {LANG_CVRU, OS_LEGEND_LINUX, 53, U"|"},  /* KC_NONUS_BACKSLASH */
+    {LANG_OSRU, OS_LEGEND_LINUX, 53, U"|"},  /* KC_NONUS_BACKSLASH */
+    {LANG_FYNL, OS_LEGEND_LINUX, 2, U"\U000000A2"},  /* KC_C */
+    {LANG_FYNL, OS_LEGEND_WINDOWS, 2, U"\U000000A9"},  /* KC_C */
+    {LANG_FYNL, OS_LEGEND_WINDOWS | OS_LEGEND_LINUX, 3, U"\U000000F0"},  /* KC_D */
+    {LANG_FYNL, OS_LEGEND_LINUX, 5, U"\U000000AA"},  /* KC_F */
+    {LANG_FYNL, OS_LEGEND_LINUX, 6, U"\U0000014B"},  /* KC_G */
+    {LANG_FYNL, OS_LEGEND_LINUX, 7, U"\U00000127"},  /* KC_H */
+    {LANG_FYNL, OS_LEGEND_LINUX, 10, U"\U00000138"},  /* KC_K */
+    {LANG_FYNL, OS_LEGEND_WINDOWS, 11, U"\U000000F8"},  /* KC_L */
+    {LANG_FYNL, OS_LEGEND_LINUX, 11, U"\U00000142"},  /* KC_L */
+    {LANG_FYNL, OS_LEGEND_WINDOWS, 12, U"\U000000B5"},  /* KC_M */
+    {LANG_FYNL, OS_LEGEND_LINUX, 12, U"\U000003BC"},  /* KC_M */
+    {LANG_FYNL, OS_LEGEND_WINDOWS | OS_LEGEND_LINUX, 13, U"\U000000F1"},  /* KC_N */
+    {LANG_FYNL, OS_LEGEND_LINUX, 14, U"\U000000F2"},  /* KC_O */
+    {LANG_FYNL, OS_LEGEND_LINUX, 15, U"\U000000B6"},  /* KC_P */
+    {LANG_FYNL, OS_LEGEND_LINUX, 16, U"@"},  /* KC_Q */
+    {LANG_FYNL, OS_LEGEND_WINDOWS, 17, U"\U000000AE"},  /* KC_R */
+    {LANG_FYNL, OS_LEGEND_LINUX, 17, U"\U000000B6"},  /* KC_R */
+    {LANG_FYNL, OS_LEGEND_WINDOWS | OS_LEGEND_LINUX, 18, U"\U000000DF"},  /* KC_S */
+    {LANG_FYNL, OS_LEGEND_WINDOWS | OS_LEGEND_LINUX, 19, U"\U000000FE"},  /* KC_T */
+    {LANG_FYNL, OS_LEGEND_WINDOWS, 22, U"\U000000E5"},  /* KC_W */
+    {LANG_FYNL, OS_LEGEND_LINUX, 23, U"\U000000BB"},  /* KC_X */
+    {LANG_FYNL, OS_LEGEND_LINUX, 24, U"\U000000FF"},  /* KC_Y */
+    {LANG_FYNL, OS_LEGEND_LINUX, 25, U"\U000000AB"},  /* KC_Z */
+    {LANG_FYNL, OS_LEGEND_WINDOWS, 25, U"\U000000E6"},  /* KC_Z */
+    {LANG_FYNL, OS_LEGEND_WINDOWS, 26, U"\U000000A1"},  /* KC_1 */
+    {LANG_FYNL, OS_LEGEND_LINUX, 26, U"\U000000B9"},  /* KC_1 */
+    {LANG_FYNL, OS_LEGEND_WINDOWS | OS_LEGEND_LINUX, 27, U"\U000000B2"},  /* KC_2 */
+    {LANG_FYNL, OS_LEGEND_WINDOWS | OS_LEGEND_LINUX, 28, U"\U000000B3"},  /* KC_3 */
+    {LANG_FYNL, OS_LEGEND_WINDOWS, 29, U"\U000000A4"},  /* KC_4 */
+    {LANG_FYNL, OS_LEGEND_LINUX, 29, U"\U000000BC"},  /* KC_4 */
+    {LANG_FYNL, OS_LEGEND_LINUX, 30, U"\U000000BD"},  /* KC_5 */
+    {LANG_FYNL, OS_LEGEND_WINDOWS, 31, U"\U000000BC"},  /* KC_6 */
+    {LANG_FYNL, OS_LEGEND_LINUX, 31, U"\U000000BE"},  /* KC_6 */
+    {LANG_FYNL, OS_LEGEND_WINDOWS, 32, U"\U000000BD"},  /* KC_7 */
+    {LANG_FYNL, OS_LEGEND_WINDOWS, 33, U"\U000000BE"},  /* KC_8 */
+    {LANG_FYNL, OS_LEGEND_LINUX, 42, U"\U000000B8"},  /* KC_EQUAL */
+    {LANG_FYNL, OS_LEGEND_LINUX, 43, U"~"},  /* KC_LBRC */
+    {LANG_FYNL, OS_LEGEND_WINDOWS, 43, U"\U000000AB"},  /* KC_LBRC */
+    {LANG_FYNL, OS_LEGEND_LINUX, 44, U"~"},  /* KC_RBRC */
+    {LANG_FYNL, OS_LEGEND_WINDOWS, 44, U"\U000000BB"},  /* KC_RBRC */
+    {LANG_FYNL, OS_LEGEND_LINUX, 45, U"`"},  /* KC_BACKSLASH */
+    {LANG_FYNL, OS_LEGEND_WINDOWS, 45, U"\U000000AC"},  /* KC_BACKSLASH */
+    {LANG_FYNL, OS_LEGEND_LINUX, 47, U"\U000000B4"},  /* KC_SEMICOLON */
+    {LANG_FYNL, OS_LEGEND_WINDOWS, 47, U"\U000000B6"},  /* KC_SEMICOLON */
+    {LANG_FYNL, OS_LEGEND_LINUX, 48, U"'"},  /* KC_QUOTE */
+    {LANG_FYNL, OS_LEGEND_LINUX, 49, U"\U000000AC"},  /* KC_GRAVE */
+    {LANG_FYNL, OS_LEGEND_LINUX, 50, U"\U000000B8"},  /* KC_COMMA */
+    {LANG_FYNL, OS_LEGEND_WINDOWS, 50, U"\U000000E7"},  /* KC_COMMA */
+    {LANG_FYNL, OS_LEGEND_LINUX, 51, U"\U000000B7"},  /* KC_DOT */
+    {LANG_FYNL, OS_LEGEND_WINDOWS, 52, U"\U000000BF"},  /* KC_SLASH */
+    {LANG_FYNL, OS_LEGEND_LINUX, 53, U"|"},  /* KC_NONUS_BACKSLASH */
+    {LANG_COFR, OS_LEGEND_LINUX, 0, U"@"},  /* KC_A */
+    {LANG_COFR, OS_LEGEND_LINUX, 1, U"\U0000201C"},  /* KC_B */
+    {LANG_COFR, OS_LEGEND_LINUX, 2, U"\U000000A2"},  /* KC_C */
+    {LANG_COFR, OS_LEGEND_LINUX, 3, U"\U000000F0"},  /* KC_D */
+    {LANG_COFR, OS_LEGEND_LINUX, 5, U"\U00000111"},  /* KC_F */
+    {LANG_COFR, OS_LEGEND_LINUX, 6, U"\U0000014B"},  /* KC_G */
+    {LANG_COFR, OS_LEGEND_LINUX, 7, U"\U00000127"},  /* KC_H */
+    {LANG_COFR, OS_LEGEND_LINUX, 8, U"\U00002192"},  /* KC_I */
+    {LANG_COFR, OS_LEGEND_LINUX, 10, U"\U00000138"},  /* KC_K */
+    {LANG_COFR, OS_LEGEND_LINUX, 11, U"\U00000142"},  /* KC_L */
+    {LANG_COFR, OS_LEGEND_LINUX, 12, U"\U000000B4"},  /* KC_M */
+    {LANG_COFR, OS_LEGEND_LINUX, 13, U"\U0000201D"},  /* KC_N */
+    {LANG_COFR, OS_LEGEND_LINUX, 14, U"\U000000F8"},  /* KC_O */
+    {LANG_COFR, OS_LEGEND_LINUX, 15, U"\U000000FE"},  /* KC_P */
+    {LANG_COFR, OS_LEGEND_LINUX, 16, U"\U000000E6"},  /* KC_Q */
+    {LANG_COFR, OS_LEGEND_LINUX, 17, U"\U000000B6"},  /* KC_R */
+    {LANG_COFR, OS_LEGEND_LINUX, 18, U"\U000000DF"},  /* KC_S */
+    {LANG_COFR, OS_LEGEND_LINUX, 19, U"\U00000167"},  /* KC_T */
+    {LANG_COFR, OS_LEGEND_LINUX, 20, U"\U00002193"},  /* KC_U */
+    {LANG_COFR, OS_LEGEND_LINUX, 21, U"\U0000201E"},  /* KC_V */
+    {LANG_COFR, OS_LEGEND_LINUX, 22, U"\U000000AB"},  /* KC_W */
+    {LANG_COFR, OS_LEGEND_LINUX, 23, U"\U000000BB"},  /* KC_X */
+    {LANG_COFR, OS_LEGEND_LINUX, 24, U"\U00002190"},  /* KC_Y */
+    {LANG_COFR, OS_LEGEND_LINUX, 25, U"\U00000142"},  /* KC_Z */
+    {LANG_COFR, OS_LEGEND_LINUX, 26, U"\U000000B9"},  /* KC_1 */
+    {LANG_COFR, OS_LEGEND_LINUX, 43, U"\U000000A8"},  /* KC_LBRC */
+    {LANG_COFR, OS_LEGEND_LINUX, 45, U"`"},  /* KC_BACKSLASH */
+    {LANG_COFR, OS_LEGEND_LINUX, 47, U"\U000000B5"},  /* KC_SEMICOLON */
+    {LANG_COFR, OS_LEGEND_LINUX, 48, U"^"},  /* KC_QUOTE */
+    {LANG_COFR, OS_LEGEND_LINUX, 49, U"\U000000AC"},  /* KC_GRAVE */
+    {LANG_COFR, OS_LEGEND_LINUX, 51, U"\U000000B7"},  /* KC_DOT */
+    {LANG_COFR, OS_LEGEND_LINUX, 53, U"|"},  /* KC_NONUS_BACKSLASH */
+    {LANG_SCIT, OS_LEGEND_LINUX, 0, U"\U000000E6"},  /* KC_A */
+    {LANG_SCIT, OS_LEGEND_LINUX, 2, U"\U000000A2"},  /* KC_C */
+    {LANG_SCIT, OS_LEGEND_LINUX, 3, U"\U000000F0"},  /* KC_D */
+    {LANG_SCIT, OS_LEGEND_LINUX, 5, U"\U00000111"},  /* KC_F */
+    {LANG_SCIT, OS_LEGEND_LINUX, 6, U"\U0000014B"},  /* KC_G */
+    {LANG_SCIT, OS_LEGEND_LINUX, 7, U"\U00000127"},  /* KC_H */
+    {LANG_SCIT, OS_LEGEND_LINUX, 8, U"\U00002192"},  /* KC_I */
+    {LANG_SCIT, OS_LEGEND_LINUX, 10, U"\U00000138"},  /* KC_K */
+    {LANG_SCIT, OS_LEGEND_LINUX, 11, U"\U00000142"},  /* KC_L */
+    {LANG_SCIT, OS_LEGEND_LINUX, 12, U"\U000000B5"},  /* KC_M */
+    {LANG_SCIT, OS_LEGEND_LINUX, 13, U"\U000000F1"},  /* KC_N */
+    {LANG_SCIT, OS_LEGEND_LINUX, 14, U"\U000000F8"},  /* KC_O */
+    {LANG_SCIT, OS_LEGEND_LINUX, 15, U"\U000000FE"},  /* KC_P */
+    {LANG_SCIT, OS_LEGEND_LINUX, 16, U"@"},  /* KC_Q */
+    {LANG_SCIT, OS_LEGEND_LINUX, 17, U"\U000000B6"},  /* KC_R */
+    {LANG_SCIT, OS_LEGEND_LINUX, 18, U"\U000000DF"},  /* KC_S */
+    {LANG_SCIT, OS_LEGEND_LINUX, 19, U"\U00000167"},  /* KC_T */
+    {LANG_SCIT, OS_LEGEND_LINUX, 20, U"\U00002193"},  /* KC_U */
+    {LANG_SCIT, OS_LEGEND_LINUX, 24, U"\U00002190"},  /* KC_Y */
+    {LANG_SCIT, OS_LEGEND_LINUX, 25, U"\U000000AB"},  /* KC_Z */
+    {LANG_SCIT, OS_LEGEND_LINUX, 26, U"\U000000B9"},  /* KC_1 */
+    {LANG_SCIT, OS_LEGEND_LINUX, 27, U"\U000000B2"},  /* KC_2 */
+    {LANG_SCIT, OS_LEGEND_LINUX, 28, U"\U000000B3"},  /* KC_3 */
+    {LANG_SCIT, OS_LEGEND_LINUX, 29, U"\U000000BC"},  /* KC_4 */
+    {LANG_SCIT, OS_LEGEND_LINUX, 30, U"\U000000BD"},  /* KC_5 */
+    {LANG_SCIT, OS_LEGEND_LINUX, 31, U"\U000000AC"},  /* KC_6 */
+    {LANG_SCIT, OS_LEGEND_LINUX, 43, U"["},  /* KC_LBRC */
+    {LANG_SCIT, OS_LEGEND_LINUX, 44, U"]"},  /* KC_RBRC */
+    {LANG_SCIT, OS_LEGEND_LINUX, 45, U"`"},  /* KC_BACKSLASH */
+    {LANG_SCIT, OS_LEGEND_LINUX, 49, U"\U000000AC"},  /* KC_GRAVE */
+    {LANG_SCIT, OS_LEGEND_LINUX, 50, U"\U000000B4"},  /* KC_COMMA */
+    {LANG_SCIT, OS_LEGEND_LINUX, 51, U"\U000000B7"},  /* KC_DOT */
+    {LANG_SCIT, OS_LEGEND_LINUX, 52, U"\U000000AF"},  /* KC_SLASH */
+    {LANG_WABE, OS_LEGEND_LINUX, 0, U"\U000000E6"},  /* KC_A */
+    {LANG_WABE, OS_LEGEND_LINUX, 1, U"\U0000201C"},  /* KC_B */
+    {LANG_WABE, OS_LEGEND_LINUX, 2, U"\U000000A2"},  /* KC_C */
+    {LANG_WABE, OS_LEGEND_LINUX, 3, U"\U000000F0"},  /* KC_D */
+    {LANG_WABE, OS_LEGEND_LINUX, 5, U"\U00000111"},  /* KC_F */
+    {LANG_WABE, OS_LEGEND_LINUX, 6, U"\U0000014B"},  /* KC_G */
+    {LANG_WABE, OS_LEGEND_LINUX, 7, U"\U00000127"},  /* KC_H */
+    {LANG_WABE, OS_LEGEND_LINUX, 8, U"\U00002192"},  /* KC_I */
+    {LANG_WABE, OS_LEGEND_LINUX, 10, U"\U00000138"},  /* KC_K */
+    {LANG_WABE, OS_LEGEND_LINUX, 11, U"\U00000142"},  /* KC_L */
+    {LANG_WABE, OS_LEGEND_LINUX, 12, U"\U000000B8"},  /* KC_M */
+    {LANG_WABE, OS_LEGEND_LINUX, 13, U"\U0000201D"},  /* KC_N */
+    {LANG_WABE, OS_LEGEND_LINUX, 14, U"\U00000153"},  /* KC_O */
+    {LANG_WABE, OS_LEGEND_LINUX, 15, U"\U000000FE"},  /* KC_P */
+    {LANG_WABE, OS_LEGEND_LINUX, 16, U"@"},  /* KC_Q */
+    {LANG_WABE, OS_LEGEND_LINUX, 17, U"\U000000B6"},  /* KC_R */
+    {LANG_WABE, OS_LEGEND_LINUX, 18, U"\U000000DF"},  /* KC_S */
+    {LANG_WABE, OS_LEGEND_LINUX, 19, U"\U00000167"},  /* KC_T */
+    {LANG_WABE, OS_LEGEND_LINUX, 20, U"\U00002193"},  /* KC_U */
+    {LANG_WABE, OS_LEGEND_LINUX, 21, U"\U0000201E"},  /* KC_V */
+    {LANG_WABE, OS_LEGEND_LINUX, 23, U"\U000000BB"},  /* KC_X */
+    {LANG_WABE, OS_LEGEND_LINUX, 24, U"\U00002190"},  /* KC_Y */
+    {LANG_WABE, OS_LEGEND_LINUX, 25, U"\U000000AB"},  /* KC_Z */
+    {LANG_WABE, OS_LEGEND_LINUX, 29, U"\U000000BC"},  /* KC_4 */
+    {LANG_WABE, OS_LEGEND_LINUX, 30, U"\U000000BD"},  /* KC_5 */
+    {LANG_WABE, OS_LEGEND_LINUX, 31, U"^"},  /* KC_6 */
+    {LANG_WABE, OS_LEGEND_LINUX, 34, U"{"},  /* KC_9 */
+    {LANG_WABE, OS_LEGEND_LINUX, 42, U"\U000000B8"},  /* KC_EQUAL */
+    {LANG_WABE, OS_LEGEND_LINUX, 43, U"["},  /* KC_LBRC */
+    {LANG_WABE, OS_LEGEND_LINUX, 47, U"\U000000B4"},  /* KC_SEMICOLON */
+    {LANG_WABE, OS_LEGEND_LINUX, 48, U"\U000000B4"},  /* KC_QUOTE */
+    {LANG_WABE, OS_LEGEND_LINUX, 49, U"\U000000AC"},  /* KC_GRAVE */
+    {LANG_WABE, OS_LEGEND_LINUX, 51, U"\U000000B7"},  /* KC_DOT */
+    {LANG_WABE, OS_LEGEND_LINUX, 53, U"\\"},  /* KC_NONUS_BACKSLASH */
+    {LANG_KWGB, OS_LEGEND_LINUX, 0, U"\U000000E6"},  /* KC_A */
+    {LANG_KWGB, OS_LEGEND_LINUX, 2, U"\U000000A2"},  /* KC_C */
+    {LANG_KWGB, OS_LEGEND_LINUX, 3, U"\U000000F0"},  /* KC_D */
+    {LANG_KWGB, OS_LEGEND_LINUX, 5, U"\U00000111"},  /* KC_F */
+    {LANG_KWGB, OS_LEGEND_LINUX, 6, U"\U0000014B"},  /* KC_G */
+    {LANG_KWGB, OS_LEGEND_LINUX, 7, U"\U00000127"},  /* KC_H */
+    {LANG_KWGB, OS_LEGEND_LINUX, 8, U"\U00002192"},  /* KC_I */
+    {LANG_KWGB, OS_LEGEND_LINUX, 10, U"\U00000138"},  /* KC_K */
+    {LANG_KWGB, OS_LEGEND_LINUX, 11, U"\U00000142"},  /* KC_L */
+    {LANG_KWGB, OS_LEGEND_LINUX, 12, U"\U000000B5"},  /* KC_M */
+    {LANG_KWGB, OS_LEGEND_LINUX, 14, U"\U000000F8"},  /* KC_O */
+    {LANG_KWGB, OS_LEGEND_LINUX, 15, U"\U000000FE"},  /* KC_P */
+    {LANG_KWGB, OS_LEGEND_LINUX, 16, U"@"},  /* KC_Q */
+    {LANG_KWGB, OS_LEGEND_LINUX, 17, U"\U000000B6"},  /* KC_R */
+    {LANG_KWGB, OS_LEGEND_LINUX, 18, U"\U000000DF"},  /* KC_S */
+    {LANG_KWGB, OS_LEGEND_LINUX, 19, U"\U00000167"},  /* KC_T */
+    {LANG_KWGB, OS_LEGEND_LINUX, 20, U"\U00002193"},  /* KC_U */
+    {LANG_KWGB, OS_LEGEND_LINUX, 21, U"\U0000201E"},  /* KC_V */
+    {LANG_KWGB, OS_LEGEND_LINUX, 23, U"\U000000BB"},  /* KC_X */
+    {LANG_KWGB, OS_LEGEND_LINUX, 24, U"\U00002190"},  /* KC_Y */
+    {LANG_KWGB, OS_LEGEND_LINUX, 25, U"\U000000AB"},  /* KC_Z */
+    {LANG_KWGB, OS_LEGEND_LINUX, 26, U"\U000000B9"},  /* KC_1 */
+    {LANG_KWGB, OS_LEGEND_LINUX, 27, U"\U000000B2"},  /* KC_2 */
+    {LANG_KWGB, OS_LEGEND_LINUX, 28, U"\U000000B3"},  /* KC_3 */
+    {LANG_KWGB, OS_LEGEND_LINUX, 30, U"\U000000BD"},  /* KC_5 */
+    {LANG_KWGB, OS_LEGEND_LINUX, 31, U"\U000000BE"},  /* KC_6 */
+    {LANG_KWGB, OS_LEGEND_LINUX, 32, U"{"},  /* KC_7 */
+    {LANG_KWGB, OS_LEGEND_LINUX, 33, U"["},  /* KC_8 */
+    {LANG_KWGB, OS_LEGEND_LINUX, 34, U"]"},  /* KC_9 */
+    {LANG_KWGB, OS_LEGEND_LINUX, 35, U"}"},  /* KC_0 */
+    {LANG_KWGB, OS_LEGEND_LINUX, 41, U"\\"},  /* KC_MINUS */
+    {LANG_KWGB, OS_LEGEND_LINUX, 42, U"\U000000B8"},  /* KC_EQUAL */
+    {LANG_KWGB, OS_LEGEND_LINUX, 43, U"\U000000A8"},  /* KC_LBRC */
+    {LANG_KWGB, OS_LEGEND_LINUX, 44, U"~"},  /* KC_RBRC */
+    {LANG_KWGB, OS_LEGEND_LINUX, 45, U"`"},  /* KC_BACKSLASH */
+    {LANG_KWGB, OS_LEGEND_LINUX, 47, U"\U000000B4"},  /* KC_SEMICOLON */
+    {LANG_KWGB, OS_LEGEND_LINUX, 48, U"^"},  /* KC_QUOTE */
+    {LANG_KWGB, OS_LEGEND_LINUX, 49, U"|"},  /* KC_GRAVE */
+    {LANG_KWGB, OS_LEGEND_LINUX, 51, U"\U000000B7"},  /* KC_DOT */
+    {LANG_KWGB, OS_LEGEND_LINUX, 53, U"|"},  /* KC_NONUS_BACKSLASH */
+    {LANG_GVIM, OS_LEGEND_LINUX, 0, U"\U000000E6"},  /* KC_A */
+    {LANG_GVIM, OS_LEGEND_LINUX, 2, U"\U000000A2"},  /* KC_C */
+    {LANG_GVIM, OS_LEGEND_LINUX, 3, U"\U000000F0"},  /* KC_D */
+    {LANG_GVIM, OS_LEGEND_LINUX, 5, U"\U00000111"},  /* KC_F */
+    {LANG_GVIM, OS_LEGEND_LINUX, 6, U"\U0000014B"},  /* KC_G */
+    {LANG_GVIM, OS_LEGEND_LINUX, 7, U"\U00000127"},  /* KC_H */
+    {LANG_GVIM, OS_LEGEND_LINUX, 8, U"\U00002192"},  /* KC_I */
+    {LANG_GVIM, OS_LEGEND_LINUX, 10, U"\U00000138"},  /* KC_K */
+    {LANG_GVIM, OS_LEGEND_LINUX, 11, U"\U00000142"},  /* KC_L */
+    {LANG_GVIM, OS_LEGEND_LINUX, 12, U"\U000000B5"},  /* KC_M */
+    {LANG_GVIM, OS_LEGEND_LINUX, 14, U"\U000000F8"},  /* KC_O */
+    {LANG_GVIM, OS_LEGEND_LINUX, 15, U"\U000000FE"},  /* KC_P */
+    {LANG_GVIM, OS_LEGEND_LINUX, 16, U"@"},  /* KC_Q */
+    {LANG_GVIM, OS_LEGEND_LINUX, 17, U"\U000000B6"},  /* KC_R */
+    {LANG_GVIM, OS_LEGEND_LINUX, 18, U"\U000000DF"},  /* KC_S */
+    {LANG_GVIM, OS_LEGEND_LINUX, 19, U"\U00000167"},  /* KC_T */
+    {LANG_GVIM, OS_LEGEND_LINUX, 20, U"\U00002193"},  /* KC_U */
+    {LANG_GVIM, OS_LEGEND_LINUX, 21, U"\U0000201E"},  /* KC_V */
+    {LANG_GVIM, OS_LEGEND_LINUX, 23, U"\U000000BB"},  /* KC_X */
+    {LANG_GVIM, OS_LEGEND_LINUX, 24, U"\U00002190"},  /* KC_Y */
+    {LANG_GVIM, OS_LEGEND_LINUX, 25, U"\U000000AB"},  /* KC_Z */
+    {LANG_GVIM, OS_LEGEND_LINUX, 26, U"\U000000B9"},  /* KC_1 */
+    {LANG_GVIM, OS_LEGEND_LINUX, 27, U"\U000000B2"},  /* KC_2 */
+    {LANG_GVIM, OS_LEGEND_LINUX, 28, U"\U000000B3"},  /* KC_3 */
+    {LANG_GVIM, OS_LEGEND_LINUX, 30, U"\U000000BD"},  /* KC_5 */
+    {LANG_GVIM, OS_LEGEND_LINUX, 31, U"\U000000BE"},  /* KC_6 */
+    {LANG_GVIM, OS_LEGEND_LINUX, 32, U"{"},  /* KC_7 */
+    {LANG_GVIM, OS_LEGEND_LINUX, 33, U"["},  /* KC_8 */
+    {LANG_GVIM, OS_LEGEND_LINUX, 34, U"]"},  /* KC_9 */
+    {LANG_GVIM, OS_LEGEND_LINUX, 35, U"}"},  /* KC_0 */
+    {LANG_GVIM, OS_LEGEND_LINUX, 41, U"\\"},  /* KC_MINUS */
+    {LANG_GVIM, OS_LEGEND_LINUX, 42, U"\U000000B8"},  /* KC_EQUAL */
+    {LANG_GVIM, OS_LEGEND_LINUX, 43, U"\U000000A8"},  /* KC_LBRC */
+    {LANG_GVIM, OS_LEGEND_LINUX, 44, U"~"},  /* KC_RBRC */
+    {LANG_GVIM, OS_LEGEND_LINUX, 45, U"`"},  /* KC_BACKSLASH */
+    {LANG_GVIM, OS_LEGEND_LINUX, 47, U"\U000000B4"},  /* KC_SEMICOLON */
+    {LANG_GVIM, OS_LEGEND_LINUX, 48, U"^"},  /* KC_QUOTE */
+    {LANG_GVIM, OS_LEGEND_LINUX, 49, U"|"},  /* KC_GRAVE */
+    {LANG_GVIM, OS_LEGEND_LINUX, 51, U"\U000000B7"},  /* KC_DOT */
+    {LANG_GVIM, OS_LEGEND_LINUX, 53, U"|"},  /* KC_NONUS_BACKSLASH */
+    {LANG_PZPL, OS_LEGEND_LINUX, 0, U"\U000000E6"},  /* KC_A */
+    {LANG_PZPL, OS_LEGEND_MACOS, 0, U"\U0000016B"},  /* KC_A */
+    {LANG_PZPL, OS_LEGEND_MACOS, 1, U"\U00000171"},  /* KC_B */
+    {LANG_PZPL, OS_LEGEND_LINUX, 2, U"\U000000A2"},  /* KC_C */
+    {LANG_PZPL, OS_LEGEND_MACOS, 3, U"\U00002202"},  /* KC_D */
+    {LANG_PZPL, OS_LEGEND_MACOS, 5, U"\U0000016E"},  /* KC_F */
+    {LANG_PZPL, OS_LEGEND_MACOS, 6, U"\U000000A9"},  /* KC_G */
+    {LANG_PZPL, OS_LEGEND_LINUX, 7, U"\U00000127"},  /* KC_H */
+    {LANG_PZPL, OS_LEGEND_MACOS, 7, U"\U0000016F"},  /* KC_H */
+    {LANG_PZPL, OS_LEGEND_LINUX, 8, U"\U00002192"},  /* KC_I */
+    {LANG_PZPL, OS_LEGEND_MACOS, 9, U"\U00002206"},  /* KC_J */
+    {LANG_PZPL, OS_LEGEND_LINUX, 10, U"\U00000138"},  /* KC_K */
+    {LANG_PZPL, OS_LEGEND_MACOS, 10, U"\U00000170"},  /* KC_K */
+    {LANG_PZPL, OS_LEGEND_MACOS, 11, U"\U000000AC"},  /* KC_L */
+    {LANG_PZPL, OS_LEGEND_LINUX, 11, U"\U00000142"},  /* KC_L */
+    {LANG_PZPL, OS_LEGEND_MACOS, 12, U"\U00000172"},  /* KC_M */
+    {LANG_PZPL, OS_LEGEND_MACOS, 14, U"\U000000A3"},  /* KC_O */
+    {LANG_PZPL, OS_LEGEND_LINUX, 14, U"\U000000F8"},  /* KC_O */
+    {LANG_PZPL, OS_LEGEND_LINUX, 15, U"\U000000FE"},  /* KC_P */
+    {LANG_PZPL, OS_LEGEND_MACOS, 15, U"\U00002018"},  /* KC_P */
+    {LANG_PZPL, OS_LEGEND_MACOS, 16, U"\U0000016A"},  /* KC_Q */
+    {LANG_PZPL, OS_LEGEND_MACOS, 17, U"\U000000AE"},  /* KC_R */
+    {LANG_PZPL, OS_LEGEND_LINUX, 17, U"\U000000B6"},  /* KC_R */
+    {LANG_PZPL, OS_LEGEND_LINUX, 19, U"\U00000167"},  /* KC_T */
+    {LANG_PZPL, OS_LEGEND_MACOS, 19, U"\U00002020"},  /* KC_T */
+    {LANG_PZPL, OS_LEGEND_LINUX, 20, U"\U00002193"},  /* KC_U */
+    {LANG_PZPL, OS_LEGEND_MACOS, 21, U"\U0000221A"},  /* KC_V */
+    {LANG_PZPL, OS_LEGEND_LINUX, 22, U"|"},  /* KC_W */
+    {LANG_PZPL, OS_LEGEND_MACOS, 22, U"\U00002211"},  /* KC_W */
+    {LANG_PZPL, OS_LEGEND_LINUX, 23, U"\U000000BB"},  /* KC_X */
+    {LANG_PZPL, OS_LEGEND_MACOS, 23, U"\U00002264"},  /* KC_X */
+    {LANG_PZPL, OS_LEGEND_LINUX, 24, U"\U00002190"},  /* KC_Y */
+    {LANG_PZPL, OS_LEGEND_LINUX, 25, U"\U000000AB"},  /* KC_Z */
+    {LANG_PZPL, OS_LEGEND_MACOS, 25, U"\U00002039"},  /* KC_Z */
+    {LANG_PZPL, OS_LEGEND_MACOS, 26, U"&"},  /* KC_1 */
+    {LANG_PZPL, OS_LEGEND_MACOS, 28, U"#"},  /* KC_3 */
+    {LANG_PZPL, OS_LEGEND_MACOS, 32, U"\U000000B6"},  /* KC_7 */
+    {LANG_PZPL, OS_LEGEND_LINUX, 33, U"\U000002D9"},  /* KC_8 */
+    {LANG_PZPL, OS_LEGEND_MACOS, 35, U"\U0000201E"},  /* KC_0 */
+    {LANG_PZPL, OS_LEGEND_MACOS, 41, U"\U0000201A"},  /* KC_MINUS */
+    {LANG_PZPL, OS_LEGEND_MACOS, 42, U"\U00002260"},  /* KC_EQUAL */
+    {LANG_PZPL, OS_LEGEND_MACOS, 43, U"\U000000D3"},  /* KC_LBRC */
+    {LANG_PZPL, OS_LEGEND_LINUX, 45, U"`"},  /* KC_BACKSLASH */
+    {LANG_PZPL, OS_LEGEND_MACOS, 48, U"\U00000104"},  /* KC_QUOTE */
+    {LANG_PZPL, OS_LEGEND_MACOS, 49, U"\U000000AB"},  /* KC_GRAVE */
+    {LANG_PZPL, OS_LEGEND_LINUX, 49, U"\U000000AC"},  /* KC_GRAVE */
+    {LANG_PZPL, OS_LEGEND_MACOS, 50, U"\U00000173"},  /* KC_COMMA */
+    {LANG_PZPL, OS_LEGEND_MACOS, 51, U"\U00000122"},  /* KC_DOT */
+    {LANG_RLRS, OS_LEGEND_MACOS, 0, U"\U000000E5"},  /* KC_A */
+    {LANG_RLRS, OS_LEGEND_LINUX, 0, U"\U000000E6"},  /* KC_A */
+    {LANG_RLRS, OS_LEGEND_MACOS, 1, U"\U0000222B"},  /* KC_B */
+    {LANG_RLRS, OS_LEGEND_LINUX, 2, U"\U000000A2"},  /* KC_C */
+    {LANG_RLRS, OS_LEGEND_MACOS, 2, U"\U000000E7"},  /* KC_C */
+    {LANG_RLRS, OS_LEGEND_LINUX, 3, U"\U0000201C"},  /* KC_D */
+    {LANG_RLRS, OS_LEGEND_MACOS, 3, U"\U00002202"},  /* KC_D */
+    {LANG_RLRS, OS_LEGEND_MACOS, 5, U"\U00000192"},  /* KC_F */
+    {LANG_RLRS, OS_LEGEND_MACOS, 6, U"\U000000A9"},  /* KC_G */
+    {LANG_RLRS, OS_LEGEND_LINUX, 7, U"\U00000127"},  /* KC_H */
+    {LANG_RLRS, OS_LEGEND_MACOS, 8, U"^"},  /* KC_I */
+    {LANG_RLRS, OS_LEGEND_LINUX, 8, U"\U00002192"},  /* KC_I */
+    {LANG_RLRS, OS_LEGEND_MACOS, 9, U"\U00002206"},  /* KC_J */
+    {LANG_RLRS, OS_LEGEND_MACOS, 11, U"\U000000AC"},  /* KC_L */
+    {LANG_RLRS, OS_LEGEND_LINUX, 11, U"\U00000142"},  /* KC_L */
+    {LANG_RLRS, OS_LEGEND_MACOS, 12, U"\U000000B5"},  /* KC_M */
+    {LANG_RLRS, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 14, U"\U000000F8"},  /* KC_O */
+    {LANG_RLRS, OS_LEGEND_LINUX, 15, U"\U000000FE"},  /* KC_P */
+    {LANG_RLRS, OS_LEGEND_MACOS, 15, U"\U000003C0"},  /* KC_P */
+    {LANG_RLRS, OS_LEGEND_MACOS, 16, U"\U00000153"},  /* KC_Q */
+    {LANG_RLRS, OS_LEGEND_MACOS, 17, U"\U000000AE"},  /* KC_R */
+    {LANG_RLRS, OS_LEGEND_LINUX, 17, U"\U000000B6"},  /* KC_R */
+    {LANG_RLRS, OS_LEGEND_LINUX, 19, U"\U00000167"},  /* KC_T */
+    {LANG_RLRS, OS_LEGEND_MACOS, 19, U"\U00002020"},  /* KC_T */
+    {LANG_RLRS, OS_LEGEND_LINUX, 20, U"\U00002193"},  /* KC_U */
+    {LANG_RLRS, OS_LEGEND_MACOS, 21, U"\U0000221A"},  /* KC_V */
+    {LANG_RLRS, OS_LEGEND_MACOS, 22, U"\U00002211"},  /* KC_W */
+    {LANG_RLRS, OS_LEGEND_MACOS, 23, U"\U00002248"},  /* KC_X */
+    {LANG_RLRS, OS_LEGEND_MACOS, 24, U"\U00002014"},  /* KC_Y */
+    {LANG_RLRS, OS_LEGEND_LINUX, 24, U"\U00002190"},  /* KC_Y */
+    {LANG_RLRS, OS_LEGEND_MACOS, 25, U"\U000003A9"},  /* KC_Z */
+    {LANG_RLRS, OS_LEGEND_LINUX, 25, U"\U00002018"},  /* KC_Z */
+    {LANG_RLRS, OS_LEGEND_MACOS, 26, U"\U000000A1"},  /* KC_1 */
+    {LANG_RLRS, OS_LEGEND_LINUX, 30, U"\U000002DA"},  /* KC_5 */
+    {LANG_RLRS, OS_LEGEND_MACOS, 30, U"\U0000221E"},  /* KC_5 */
+    {LANG_RLRS, OS_LEGEND_MACOS, 32, U"\U000000B6"},  /* KC_7 */
+    {LANG_RLRS, OS_LEGEND_MACOS, 34, U"\U000000AA"},  /* KC_9 */
+    {LANG_RLRS, OS_LEGEND_MACOS, 35, U"\U000000BA"},  /* KC_0 */
+    {LANG_RLRS, OS_LEGEND_MACOS, 41, U"-"},  /* KC_MINUS */
+    {LANG_RLRS, OS_LEGEND_MACOS, 42, U"\U00002260"},  /* KC_EQUAL */
+    {LANG_RLRS, OS_LEGEND_LINUX, 47, U"\U000000B4"},  /* KC_SEMICOLON */
+    {LANG_RLRS, OS_LEGEND_LINUX, 49, U"\U000000AC"},  /* KC_GRAVE */
+    {LANG_RLRS, OS_LEGEND_MACOS, 50, U"\U00002264"},  /* KC_COMMA */
+    {LANG_RLRS, OS_LEGEND_MACOS, 51, U"\U00002265"},  /* KC_DOT */
+    {LANG_RLRS, OS_LEGEND_LINUX, 53, U"|"},  /* KC_NONUS_BACKSLASH */
+    {LANG_RLRS, OS_LEGEND_MACOS, 53, U"\U00002039"},  /* KC_NONUS_BACKSLASH */
+    {LANG_TFTR, OS_LEGEND_LINUX, 0, U"\U000000FB"},  /* KC_A */
+    {LANG_TFTR, OS_LEGEND_LINUX, 5, U"\U000000E2"},  /* KC_F */
+    {LANG_TFTR, OS_LEGEND_LINUX, 6, U"\U000000FB"},  /* KC_G */
+    {LANG_TFTR, OS_LEGEND_LINUX, 12, U"\U000000A7"},  /* KC_M */
+    {LANG_TFTR, OS_LEGEND_LINUX, 14, U"\U000000B0"},  /* KC_O */
+    {LANG_TFTR, OS_LEGEND_LINUX, 18, U"\U000000EE"},  /* KC_S */
+    {LANG_TFTR, OS_LEGEND_LINUX, 19, U"\U000000F4"},  /* KC_T */
+    {LANG_TFTR, OS_LEGEND_LINUX, 20, U"\U000000AE"},  /* KC_U */
+    {LANG_TFTR, OS_LEGEND_LINUX, 48, U"#"},  /* KC_QUOTE */
+    {LANG_TFTR, OS_LEGEND_LINUX, 52, U"\U000000B7"},  /* KC_SLASH */
+    {LANG_TFTR, OS_LEGEND_WINDOWS | OS_LEGEND_LINUX, 53, U"|"},  /* KC_NONUS_BACKSLASH */
+    {LANG_BPBG, OS_LEGEND_MACOS, 0, U"a"},  /* KC_A */
+    {LANG_BPBG, OS_LEGEND_MACOS, 1, U"b"},  /* KC_B */
+    {LANG_BPBG, OS_LEGEND_MACOS, 2, U"c"},  /* KC_C */
+    {LANG_BPBG, OS_LEGEND_LINUX, 2, U"\U000000A9"},  /* KC_C */
+    {LANG_BPBG, OS_LEGEND_MACOS, 3, U"d"},  /* KC_D */
+    {LANG_BPBG, OS_LEGEND_MACOS, 4, U"e"},  /* KC_E */
+    {LANG_BPBG, OS_LEGEND_LINUX, 4, U"\U0000044D"},  /* KC_E */
+    {LANG_BPBG, OS_LEGEND_MACOS, 5, U"f"},  /* KC_F */
+    {LANG_BPBG, OS_LEGEND_MACOS, 6, U"g"},  /* KC_G */
+    {LANG_BPBG, OS_LEGEND_MACOS, 7, U"h"},  /* KC_H */
+    {LANG_BPBG, OS_LEGEND_MACOS, 8, U"i"},  /* KC_I */
+    {LANG_BPBG, OS_LEGEND_LINUX, 8, U"\U0000045D"},  /* KC_I */
+    {LANG_BPBG, OS_LEGEND_MACOS, 9, U"j"},  /* KC_J */
+    {LANG_BPBG, OS_LEGEND_LINUX, 9, U"\U0000046D"},  /* KC_J */
+    {LANG_BPBG, OS_LEGEND_MACOS, 10, U"k"},  /* KC_K */
+    {LANG_BPBG, OS_LEGEND_MACOS, 11, U"l"},  /* KC_L */
+    {LANG_BPBG, OS_LEGEND_MACOS, 12, U"m"},  /* KC_M */
+    {LANG_BPBG, OS_LEGEND_MACOS, 13, U"n"},  /* KC_N */
+    {LANG_BPBG, OS_LEGEND_MACOS, 14, U"o"},  /* KC_O */
+    {LANG_BPBG, OS_LEGEND_MACOS, 15, U"p"},  /* KC_P */
+    {LANG_BPBG, OS_LEGEND_MACOS, 16, U"q"},  /* KC_Q */
+    {LANG_BPBG, OS_LEGEND_LINUX, 16, U"\U00000463"},  /* KC_Q */
+    {LANG_BPBG, OS_LEGEND_MACOS, 17, U"r"},  /* KC_R */
+    {LANG_BPBG, OS_LEGEND_LINUX, 17, U"\U000000AE"},  /* KC_R */
+    {LANG_BPBG, OS_LEGEND_MACOS, 18, U"s"},  /* KC_S */
+    {LANG_BPBG, OS_LEGEND_LINUX, 18, U"\U000000A9"},  /* KC_S */
+    {LANG_BPBG, OS_LEGEND_MACOS, 19, U"t"},  /* KC_T */
+    {LANG_BPBG, OS_LEGEND_LINUX, 19, U"\U00002122"},  /* KC_T */
+    {LANG_BPBG, OS_LEGEND_MACOS, 20, U"u"},  /* KC_U */
+    {LANG_BPBG, OS_LEGEND_MACOS, 21, U"v"},  /* KC_V */
+    {LANG_BPBG, OS_LEGEND_MACOS, 22, U"w"},  /* KC_W */
+    {LANG_BPBG, OS_LEGEND_MACOS, 23, U"x"},  /* KC_X */
+    {LANG_BPBG, OS_LEGEND_LINUX, 23, U"\U0000044B"},  /* KC_X */
+    {LANG_BPBG, OS_LEGEND_MACOS, 24, U"y"},  /* KC_Y */
+    {LANG_BPBG, OS_LEGEND_LINUX, 24, U"\U0000046B"},  /* KC_Y */
+    {LANG_BPBG, OS_LEGEND_MACOS, 25, U"z"},  /* KC_Z */
+    {LANG_BPBG, OS_LEGEND_MACOS, 28, U"$"},  /* KC_3 */
+    {LANG_BPBG, OS_LEGEND_LINUX, 29, U"\U000020AC"},  /* KC_4 */
+    {LANG_BPBG, OS_LEGEND_MACOS, 31, U"\U0000221E"},  /* KC_6 */
+    {LANG_BPBG, OS_LEGEND_MACOS, 33, U"\U00000490"},  /* KC_8 */
+    {LANG_BPBG, OS_LEGEND_MACOS, 34, U"\U000000B6"},  /* KC_9 */
+    {LANG_BPBG, OS_LEGEND_LINUX, 48, U"\U00002019"},  /* KC_QUOTE */
+    {LANG_BPBG, OS_LEGEND_LINUX, 50, U"\U000000AB"},  /* KC_COMMA */
+    {LANG_BPBG, OS_LEGEND_LINUX, 51, U"\U000000BB"},  /* KC_DOT */
+    {LANG_BPBG, OS_LEGEND_LINUX, 52, U"\U0000E1A0"},  /* KC_SLASH */
+    {LANG_GPGR, OS_LEGEND_MACOS, 0, U"\U00002026"},  /* KC_A */
+    {LANG_GPGR, OS_LEGEND_LINUX, 1, U"\U000003E1"},  /* KC_B */
+    {LANG_GPGR, OS_LEGEND_MACOS, 2, U"\U000003E1"},  /* KC_C */
+    {LANG_GPGR, OS_LEGEND_MACOS, 3, U"\U000000F7"},  /* KC_D */
+    {LANG_GPGR, OS_LEGEND_LINUX, 3, U"\U00002193"},  /* KC_D */
+    {LANG_GPGR, OS_LEGEND_LINUX, 5, U"\U000003DD"},  /* KC_F */
+    {LANG_GPGR, OS_LEGEND_LINUX, 6, U"\U000003DD"},  /* KC_G */
+    {LANG_GPGR, OS_LEGEND_MACOS, 11, U"\U000002D8"},  /* KC_L */
+    {LANG_GPGR, OS_LEGEND_MACOS, 13, U"\U00002019"},  /* KC_N */
+    {LANG_GPGR, OS_LEGEND_LINUX, 14, U"\U000003D9"},  /* KC_O */
+    {LANG_GPGR, OS_LEGEND_MACOS, 14, U"\U000003DB"},  /* KC_O */
+    {LANG_GPGR, OS_LEGEND_LINUX, 16, U"\U000000B7"},  /* KC_Q */
+    {LANG_GPGR, OS_LEGEND_MACOS, 16, U"\U000003D9"},  /* KC_Q */
+    {LANG_GPGR, OS_LEGEND_LINUX, 18, U"\U000003DB"},  /* KC_S */
+    {LANG_GPGR, OS_LEGEND_MACOS, 19, U"\U00002122"},  /* KC_T */
+    {LANG_GPGR, OS_LEGEND_MACOS, 21, U"\U00002018"},  /* KC_V */
+    {LANG_GPGR, OS_LEGEND_LINUX, 22, U"\U000003D9"},  /* KC_W */
+    {LANG_GPGR, OS_LEGEND_MACOS, 22, U"\U000003DD"},  /* KC_W */
+    {LANG_GPGR, OS_LEGEND_LINUX, 23, U"\U00002192"},  /* KC_X */
+    {LANG_GPGR, OS_LEGEND_MACOS, 26, U"\U000000B9"},  /* KC_1 */
+    {LANG_GPGR, OS_LEGEND_MACOS, 27, U"\U000000B2"},  /* KC_2 */
+    {LANG_GPGR, OS_LEGEND_MACOS, 28, U"\U000000B3"},  /* KC_3 */
+    {LANG_GPGR, OS_LEGEND_LINUX, 29, U"\U000000BC"},  /* KC_4 */
+    {LANG_GPGR, OS_LEGEND_LINUX, 30, U"\U00002030"},  /* KC_5 */
+    {LANG_GPGR, OS_LEGEND_LINUX, 33, U"\U000020AF"},  /* KC_8 */
+    {LANG_GPGR, OS_LEGEND_MACOS, 34, U"\U000000B7"},  /* KC_9 */
+    {LANG_GPGR, OS_LEGEND_LINUX, 43, U"\U000000AF"},  /* KC_LBRC */
+    {LANG_GPGR, OS_LEGEND_LINUX, 44, U"\U000002D8"},  /* KC_RBRC */
+    {LANG_GPGR, OS_LEGEND_MACOS, 47, U";"},  /* KC_SEMICOLON */
+    {LANG_GPGR, OS_LEGEND_MACOS, 49, U";"},  /* KC_GRAVE */
+    {LANG_GPGR, OS_LEGEND_LINUX, 53, U"|"},  /* KC_NONUS_BACKSLASH */
+};
+static const uint16_t altgr_held_start[NUM_LANG + 1] = {
+    0, 38, 96, 153, 209, 275, 343, 383, 409, 410, 432, 463, 496, 529, 560, 595,
+    650, 707, 742, 780, 867, 878, 933, 977, 1033, 1091, 1122, 1157, 1194, 1230, 1257, 1292,
+    1336, 1378, 1429, 1460, 1484, 1496, 1505, 1566, 1604, 1630, 1703, 1751, 1807, 1866, 1878, 1880,
+    1887, 1899, 1919, 1951, 1956, 1987, 2025, 2053, 2115, 2130, 2167, 2205, 2241, 2307, 2340, 2380,
+    2445, 2476, 2552, 2628, 2650, 2690, 2696, 2716, 2754, 2770, 2792, 2837, 2875, 2913, 2967, 3015,
+    3053, 3118, 3166, 3214, 3262, 3310, 3358, 3406, 3454, 3502, 3550, 3598, 3646, 3694, 3742, 3790,
+    3838, 3896, 3963, 4017, 4063, 4101, 4154, 4198, 4255, 4277, 4299, 4321, 4343, 4365, 4387, 4409,
+    4431, 4453, 4475, 4491, 4513, 4529, 4551, 4608, 4665, 4722, 4780, 4837, 4875, 4913, 4951, 4989,
+    5055, 5121, 5134, 5160, 5198, 5259, 5297, 5335, 5340, 5345, 5383, 5421, 5459, 5497, 5554, 5582,
+    5636, 5692, 5749, 5816, 5862, 5930, 5986, 6027, 6078, 6126, 6177, 6182, 6233, 6236, 6245, 6284,
+    6289, 6291, 6331, 6390, 6425, 6481, 6485, 6518, 6552, 6588, 6618, 6638, 6714, 6790, 6828, 6890,
+    6927, 6964, 7002, 7003, 7006, 7008, 7011, 7014, 7024, 7025, 7026, 7029, 7030, 7031, 7032, 7035,
+    7042, 7042, 7043, 7043, 7043, 7043, 7046, 7051, 7081, 7117, 7131, 7145, 7146, 7146, 7147, 7187,
+    7224, 7252, 7275, 7276, 7304, 7305, 7306, 7307, 7308, 7309, 7339, 7340, 7341, 7342, 7343, 7382,
+    7417, 7442, 7463, 7495, 7526, 7554, 7579, 7610, 7636, 7637, 7638, 7689, 7721, 7754, 7788, 7828,
+    7868, 7916, 7962, 7973, 8018, 8049,
 };
 //[[[end]]]
 
@@ -36898,18 +45069,30 @@ const uint32_t* translate_keycode_only_altgr(poly_lang_t used_lang, uint16_t key
     return glyph;
 }
 
-const uint32_t* translate_keycode_altgr_hint(poly_lang_t used_lang, uint16_t keycode, bool shift) {
-    if (shift && used_lang < NUM_LANG) {
-        const uint16_t index = keycode == KC_NONUS_BACKSLASH ? ALPHA + NUM + ADDITIONAL - 1 : keycode - KC_A;
-        uint8_t        bit   = active_os_bit();
-        // An unknown OS draws the lang_plane column, which is the Windows layout.
-        if ((bit & (OS_LEGEND_WINDOWS | OS_LEGEND_MACOS | OS_LEGEND_LINUX)) == 0) bit = OS_LEGEND_WINDOWS;
-        for (uint16_t i = shift_altgr_start[used_lang]; i < shift_altgr_start[used_lang + 1]; i++) {
-            const shift_altgr_t* e = &shift_altgr[i];
-            if (e->index == index && (e->os_mask & bit)) return e->glyph;
-        }
+// The entry of a key in one of the two tables, NULL without one. An unknown OS draws the
+// lang_plane column, which is the Windows layout.
+static const shift_altgr_t* altgr_entry(const shift_altgr_t* table, const uint16_t* start,
+                                        poly_lang_t used_lang, uint16_t keycode) {
+    if (used_lang >= NUM_LANG) return NULL;
+    const uint16_t index = keycode == KC_NONUS_BACKSLASH ? ALPHA + NUM + ADDITIONAL - 1 : keycode - KC_A;
+    uint8_t        bit   = active_os_bit();
+    if ((bit & (OS_LEGEND_WINDOWS | OS_LEGEND_MACOS | OS_LEGEND_LINUX)) == 0) bit = OS_LEGEND_WINDOWS;
+    for (uint16_t i = start[used_lang]; i < start[used_lang + 1]; i++) {
+        if (table[i].index == index && (table[i].os_mask & bit)) return &table[i];
     }
-    return translate_keycode_only_altgr(used_lang, keycode);
+    return NULL;
+}
+
+const uint32_t* translate_keycode_altgr_hint(poly_lang_t used_lang, uint16_t keycode, bool shift) {
+    const shift_altgr_t* e = shift ? altgr_entry(shift_altgr, shift_altgr_start, used_lang, keycode) : NULL;
+    return e != NULL ? e->glyph : translate_keycode_only_altgr(used_lang, keycode);
+}
+
+const uint32_t* translate_keycode_altgr_held(poly_lang_t used_lang, uint16_t keycode, bool shift) {
+    const uint32_t* glyph = translate_keycode_altgr_hint(used_lang, keycode, shift);
+    if (glyph != NULL || shift) return glyph;
+    const shift_altgr_t* e = altgr_entry(altgr_held, altgr_held_start, used_lang, keycode);
+    return e != NULL ? e->glyph : NULL;
 }
 
 const uint32_t* translate_keycode(poly_lang_t used_lang, uint16_t keycode, bool shift, bool caps_lock) {

@@ -64,9 +64,14 @@ characters on Windows, macOS and Linux, so one set cannot be right everywhere.
   (maintainer's rule, 2026-12-23).
 - **While AltGr is held the upper right shows the Shift+AltGr character**, in the place of
   the Shift preview (maintainer's rule, 2026-12-23): `altgr_corner()` and
-  `place_shift_preview()` in `keys_com/render_key.c`. A key without an AltGr legend keeps
-  its base legend and gets the same corner. No corner while Caps Lock is on, and none where
-  the AltGr cell is the Shift+AltGr character already.
+  `place_shift_preview()` in `keys_com/render_key.c`. No corner while Caps Lock is on, and
+  none where the legend is the Shift+AltGr character already.
+- **While AltGr is held every key shows what AltGr types** (maintainer's rule, 2026-12-23),
+  also a key without a hint at rest: the German A key shows æ on Linux. The character is in
+  the table `altgr_held[]` (`held_entries()` in `lang/shift_altgr.py`,
+  `translate_keycode_altgr_held()`) and takes the place of the base legend. A key with an
+  AltGr cell shows the cell, so a hint for orientation stays. A key on which AltGr types
+  nothing keeps its base legend.
 - **A keycap at rest shows an AltGr character only when it is used** (maintainer's rule,
   2026-12-23). `lang/altgr_use.py` has the list: what the national Windows layout types with
   AltGr; an ASCII sign, a letter or a quotation mark of the language and a currency sign

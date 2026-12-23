@@ -4,7 +4,8 @@ At rest a keycap's AltGr hint is the AltGr cell. While Shift is held the hint sh
 Shift+AltGr character instead, and no hint where Shift+AltGr types nothing. A key without
 a hint at rest shows its Shift+AltGr character too, used or not: altgr_use.py limits only
 the hints at rest, where the Shift preview needs the space. cog writes the
-table shift_altgr[] of lang_lut.c from entries(); translate_keycode_shift_altgr() reads it.
+table shift_altgr[] of lang_lut.c from entries(), and altgr_held[] from held_entries(): what
+AltGr types on the keys without a hint, which show it while AltGr is held.
 
 Nothing here is edited by hand. The characters come from the reference layouts of
 os_layouts.yaml: os_typed.yaml for Windows and Linux, altgr_levels.yaml for macOS.
@@ -73,8 +74,10 @@ def hint(drawn, altgr, both):
     return both or ""
 
 
-def entries():
-    """[(language tag, OS, key_lut row, codepoints)], codepoints [] for no hint."""
+def _keys():
+    """Yield (language tag, OS, key_lut row, legends the key draws, AltGr character,
+    Shift+AltGr character, codepoints of the AltGr cell) for each key of a known layout, and
+    the function that gives the glyphs of a character ([] when a font has not all)."""
     contract, typed = legends.load("os_layouts.yaml")["languages"], legends.load("os_typed.yaml")
     levels, overrides = legends.load("altgr_levels.yaml"), legends.load("os_legends.yaml")
     names, tabs = legends.names_to_cp(), legends.tables()
@@ -85,40 +88,60 @@ def entries():
     drawn_as = {_nfd(chr(names[n])): cp for n, cp in glyph.items()
                 if "_DC_" in n or len(_nfd(chr(names[n]))) > 1}
     fonts = cover.load_font_table()
+
+    def glyphs(text):
+        one = drawn_as.get(_nfd(text))
+        cps = [one] if one else [ord(c) for c in unicodedata.normalize("NFC", text)]
+        return [] if any(cover.font_for(fonts, c) is None for c in cps) else cps
+
+    def rows():
+        for tag, cells in tabs.items():
+            rtl = tag[:2] in legends.RTL or tag in legends.RTL_TAGS
+            for os_name in SYSTEMS:
+                keys = _typed(contract, typed, levels, tag, os_name)
+                mine = legends.drawn(tag, os_name, cells, tabs["en-US"], overrides, names) if keys else {}
+                for row, pair in keys.items():
+                    if row not in mine:
+                        continue
+                    altgr, both = (p.translate(legends.MIRROR) if rtl else p for p in pair)
+                    own = (list(cells.get(row) or []) + [None] * 4)[3]
+                    own = ((overrides.get(tag) or {}).get(os_name) or {}).get(row, {}).get("altgr", own)
+                    yield tag, os_name, row, mine[row], altgr, both, resolve_cell(own, glyph) or []
+    return rows(), glyphs
+
+
+def entries():
+    """[(language tag, OS, key_lut row, codepoints)], codepoints [] for no hint."""
+    rows, glyphs = _keys()
     out = []
-    for tag, cells in tabs.items():
-        rtl = tag[:2] in legends.RTL or tag in legends.RTL_TAGS
-        for os_name in SYSTEMS:
-            keys = _typed(contract, typed, levels, tag, os_name)
-            mine = legends.drawn(tag, os_name, cells, tabs["en-US"], overrides, names) if keys else {}
-            for row, pair in keys.items():
-                if row not in mine:
-                    continue
-                altgr, both = (p.translate(legends.MIRROR) if rtl else p for p in pair)
-                if mine[row]["altgr"]:
-                    show = hint(legends.norm(mine[row]["altgr"]), legends.norm(altgr), legends.norm(both))
-                else:
-                    legend = {legends.norm(mine[row][v]) for v in ("base", "shift") if mine[row][v]}
-                    show = None if not both or legends.norm(both) in legend else both
-                if show is None:
-                    continue
-                own = (list(cells.get(row) or []) + [None] * 4)[3]
-                own = ((overrides.get(tag) or {}).get(os_name) or {}).get(row, {}).get("altgr", own)
-                text = both if show else ""
-                one = drawn_as.get(_nfd(text))
-                cps = [one] if one else [ord(c) for c in unicodedata.normalize("NFC", text)]
-                if any(cover.font_for(fonts, c) is None for c in cps):
-                    cps = []
-                if not cps and not mine[row]["altgr"]:
-                    continue            # no hint to replace and none to show
-                ops = []
-                for c in resolve_cell(own, glyph) or []:
-                    if c >= 0x20:
-                        break
-                    if c in KEEP_OPS:
-                        ops.append(c)
-                out.append((tag, os_name, row, ops + cps if cps else []))
+    for tag, os_name, row, mine, altgr, both, own in rows:
+        if mine["altgr"]:
+            show = hint(legends.norm(mine["altgr"]), legends.norm(altgr), legends.norm(both))
+        else:
+            legend = {legends.norm(mine[v]) for v in ("base", "shift") if mine[v]}
+            show = None if not both or legends.norm(both) in legend else both
+        if show is None:
+            continue
+        cps = glyphs(both) if show else []
+        if not cps and not mine["altgr"]:
+            continue            # no hint to replace and none to show
+        ops = []
+        for c in own:
+            if c >= 0x20:
+                break
+            if c in KEEP_OPS:
+                ops.append(c)
+        out.append((tag, os_name, row, ops + cps if cps else []))
     return out
+
+
+def held_entries():
+    """[(language tag, OS, key_lut row, codepoints)]: what AltGr types on the keys without an
+    AltGr cell. They have no hint, and show the character while AltGr is held."""
+    rows, glyphs = _keys()
+    return [(tag, os_name, row, glyphs(altgr)) for tag, os_name, row, mine, altgr, _, _ in rows
+            if altgr and not mine["altgr"] and glyphs(altgr)
+            and legends.norm(altgr) != legends.norm(mine["base"] or "")]
 
 
 def typed_levels():
@@ -166,6 +189,6 @@ if __name__ == "__main__":
         sys.exit()
     # {tag: {OS: {row: codepoints}}}, for PolyKybdHost/tools/oled_preview.py
     table = {}
-    for tag, os_name, row, cps in entries():
+    for tag, os_name, row, cps in held_entries() if sys.argv[1:] == ["--held"] else entries():
         table.setdefault(tag, {}).setdefault(os_name, {})[row] = cps
     json.dump(table, sys.stdout)

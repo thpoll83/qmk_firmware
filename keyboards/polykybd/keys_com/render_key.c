@@ -244,10 +244,14 @@ static void place_shift_preview(main_legend_t* base, const uint32_t* preview, in
 }
 
 // The Shift+AltGr character of a key, for its corner while AltGr is held alone. NULL when
-// there is none, or when the AltGr cell shows it already.
+// there is none, or when the legend shows it already.
 static const uint32_t* altgr_corner(poly_lang_t lang, uint16_t keycode) {
     const uint32_t* both = translate_keycode_altgr_hint(lang, keycode, true);
-    return both == translate_keycode_only_altgr(lang, keycode) ? NULL : both;
+    const uint32_t* held = translate_keycode_altgr_held(lang, keycode, false);
+    if (both == NULL || held == NULL) return both;
+    size_t i = 0;
+    while (both[i] != 0 && both[i] == held[i]) i++;
+    return both[i] == held[i] ? NULL : both;
 }
 
 bool render_key(uint16_t keycode, led_t state, uint8_t mods) {
@@ -411,7 +415,10 @@ bool render_key(uint16_t keycode, led_t state, uint8_t mods) {
     }
 
     if (mods & MOD_RALT) {
-        const uint32_t* raw_altgr = translate_keycode_altgr_hint(local_state->lang, keycode, shift);
+        const uint32_t* raw_altgr = translate_keycode_altgr_held(local_state->lang, keycode, shift);
+        // A key without an AltGr cell has no place for one: its character takes the place
+        // of the base legend.
+        const bool no_cell = translate_keycode_only_altgr(local_state->lang, keycode) == NULL;
         const bool held_keep_top = cell_keeps_top(raw_altgr);
         // 24 code points with the terminator (maintainer's limit, 2026-12-19); the
         // longest cell in lang_lut.c is 22. A longer stacked cell is drawn as stored.
@@ -439,8 +446,8 @@ bool render_key(uint16_t keycode, led_t state, uint8_t mods) {
                 held_h_set = is_num ? SETTING_NUM_HELDHOFFSET  : SETTING_SYM_HELDHOFFSET;
             }
             // HIDE on either axis falls through to the resting legend.
-            int8_t v_off = get_setting(v_set, local_state->lang, VAR_ALTGR);
-            int8_t h_off = get_setting(h_set, local_state->lang, VAR_ALTGR);
+            int8_t v_off = get_setting(v_set, local_state->lang, no_cell ? VAR_SMALL : VAR_ALTGR);
+            int8_t h_off = get_setting(h_set, local_state->lang, no_cell ? VAR_SMALL : VAR_ALTGR);
             if(v_off!=HIDE_KEY && h_off!=HIDE_KEY) {
                 // A bare combining mark is invisible alone: compose it onto the base
                 // consonant (क + ़ = क़) so the held view shows the real output.
@@ -463,8 +470,8 @@ bool render_key(uint16_t keycode, led_t state, uint8_t mods) {
                 // ⚠️ HIDE_KEY counts as 0 here, not -128.
                 int8_t held_h = get_setting(held_h_set, local_state->lang, VAR_ALTGR);
                 int8_t held_v = get_setting(held_v_set, local_state->lang, VAR_ALTGR);
-                if (held_h == HIDE_KEY) held_h = 0;
-                if (held_v == HIDE_KEY) held_v = 0;
+                if (no_cell || held_h == HIDE_KEY) held_h = 0;
+                if (no_cell || held_v == HIDE_KEY) held_v = 0;
 
                 int8_t axmin, axmax, aymin, aymax;
                 // ⚠️ Saturate (kdisp_sat8()), do not narrow: the sum of three int8_t

@@ -51,7 +51,7 @@ class EntriesTest(unittest.TestCase):
 
     def test_a_key_without_a_hint_has_its_character(self):
         self.assertEqual(self.table["de-DE", "linux", "KC_A"], [0xC6])      # Æ
-        self.assertEqual(self.table["ba-RU", "macos", "KC_1"], [0x2122])    # ™
+        self.assertEqual(self.table["az-AZ", "macos", "KC_1"], [0x2044])    # ⁄
 
     def test_a_key_without_a_hint_gets_no_empty_entry(self):
         tabs, names = sa.legends.tables(), sa.legends.names_to_cp()
@@ -62,8 +62,14 @@ class EntriesTest(unittest.TestCase):
                 self.assertTrue(drawn[row]["altgr"], (tag, os_name, row))
 
     def test_no_entry_repeats_the_shift_legend(self):
-        # xkb gives a key without a fourth level its Shift character there
-        self.assertNotIn(("ba-RU", "linux", "KC_1"), {k for k, v in self.table.items() if v == [0x22]})
+        names, tabs = sa.legends.names_to_cp(), sa.legends.tables()
+        over = sa.legends.load("os_legends.yaml")
+        for tag in ("de-DE", "ba-RU", "ar-AE", "ar-DZ"):
+            for os_name in sa.SYSTEMS:
+                drawn = sa.legends.drawn(tag, os_name, tabs[tag], tabs["en-US"], over, names)
+                for (t, o, row), cps in self.table.items():
+                    if (t, o) == (tag, os_name) and cps and not drawn[row]["altgr"]:
+                        self.assertNotEqual("".join(map(chr, cps)), drawn[row]["shift"], (t, o, row))
 
     def test_one_entry_per_key(self):
         self.assertEqual(len(self.table), len(sa.entries()))
@@ -78,6 +84,13 @@ class EntriesTest(unittest.TestCase):
         for (tag, os_name, row), cps in self.table.items():
             if os_name == "macos":
                 self.assertIn(row, levels[tag]["macos"])
+
+    def test_altgr_held_shows_what_altgr_types(self):
+        held = {(t, o, r): c for t, o, r, c in sa.held_entries()}
+        self.assertEqual(held["de-DE", "linux", "KC_A"], [0xE6])            # æ, no hint at rest
+        self.assertNotIn(("de-DE", "linux", "KC_Q"), held)                  # the @ cell has it
+        self.assertNotIn(("ja-JP", "windows", "KC_Q"), held)
+        self.assertTrue(all(held.values()))
 
     def test_the_c_table_is_this_table(self):
         with open(os.path.join(LANG, "lang_lut.c"), encoding="utf-8") as f:

@@ -2556,7 +2556,8 @@ static void hid_cmd_51(uint8_t *data, uint8_t length, const poly_layer_t *local_
         //   4 clear   empties the slot
         //   5 read    [4..5] offset LE, [6] length (1..56); reply [5..6] offset, [7]
         //             length, [8..] the bytes of a filled slot
-        // What the keys of a slot type (v52, base/user_lang_output.h):
+        // What the keys of a slot type (v52, base/user_lang_output.h), and what they show
+        // with Shift + AltGr (v55: a section of version 2):
         //   0 info    also [30..31] the output length LE (0: none), [32..35] the CRC32
         //             LE at the end of the outputs, [36] the typing mode of op 10. Bit 3
         //             of [9] covers the outputs too.

@@ -11,9 +11,13 @@
 //   from page 1      the section, byte for byte what the host sends
 //                    (PolyKybdHost polyhost/services/user_lang_outputs.py):
 //     0   "PKLO", version (u16 LE), length (u16 LE, the CRC included)
-//     8   the kinds, 2 bits per cell, lowest bits first; cell = key * 4 + variant
-//     62  the remaps, by cell: cell, HID keycode, modifiers (0x02 Shift, 0x40 AltGr)
-//     ..  the overrides, by cell: cell, count (1..3), code points of 3 bytes LE
+//     8   the kinds, 2 bits per cell, lowest bits first; cell = key * 4 + variant.
+//         Version 2 (protocol v55) has one more cell per key, 216 + key: Shift + AltGr
+//     62  the lists; in version 2 the Shift + AltGr legends are first (54 cells as in
+//         user_lang_store.h), and the lists start at 940:
+//         the remaps, by cell: cell, HID keycode, modifiers (0x02 Shift, 0x40 AltGr)
+//         the overrides, by cell: cell, count (1..3), code points of 3 bytes LE
+//         Bit 7 of the modifiers and of the count is bit 8 of the cell.
 //     ..  CRC32 LE of everything before it
 // The header has the CRC of the legends the outputs were made for: outputs never apply
 // to other legends, also when an older firmware replaced only the legends.
@@ -33,10 +37,17 @@
 #define UOUT_SECTION_OFFSET ULANG_PAGE_BYTES
 #define UOUT_MAX_BYTES      (ULANG_SECTOR_BYTES - UOUT_SECTION_OFFSET)   // 3840
 #define UOUT_SECTION_MAGIC  0x4F4C4B50u   // "PKLO"
-#define UOUT_VERSION        1u
+#define UOUT_VERSION        1u            // of the header, and of a section without Shift + AltGr
+#define UOUT_VERSION_BOTH   2u            // a section with the Shift + AltGr level
+#define UOUT_CELLS_BOTH     (UOUT_CELLS + ULANG_KEYS)             // 270
+#define UOUT_BOTH_OFFSET    (UOUT_KINDS_OFFSET + (UOUT_CELLS_BOTH + 3u) / 4u)              // 76
+#define UOUT_LISTS_BOTH     (UOUT_BOTH_OFFSET + ULANG_KEYS * ULANG_CELL_BYTES)             // 940
+#define UOUT_CELL_BIT8      0x80u
 #define UOUT_MAX_TEXT       3u
 
-// Every cell with an override of three code points is the largest section.
+ULANG_STATIC_ASSERT(UOUT_BOTH_OFFSET % 4u == 0u, "the Shift + AltGr legends are read in place as words");
+// Every cell with an override of three code points is the largest section of version 1. In
+// version 2 that is 74 bytes too long: the host refuses such a language.
 ULANG_STATIC_ASSERT(UOUT_LISTS_OFFSET + UOUT_CELLS * (2u + 3u * UOUT_MAX_TEXT) + 4u <= UOUT_MAX_BYTES,
                     "every possible section fits");
 
@@ -85,6 +96,29 @@ static inline uint32_t uout_cp(const uint8_t *p) {
     return (uint32_t)p[0] | ((uint32_t)p[1] << 8) | ((uint32_t)p[2] << 16);
 }
 
+// The section has the Shift + AltGr level.
+static inline bool uout_has_both(const uint8_t *section) {
+    return uout_u16(section + 4) == UOUT_VERSION_BOTH;
+}
+
+static inline uint32_t uout_cells(const uint8_t *section) {
+    return uout_has_both(section) ? UOUT_CELLS_BOTH : UOUT_CELLS;
+}
+
+static inline uint32_t uout_lists(const uint8_t *section) {
+    return uout_has_both(section) ? UOUT_LISTS_BOTH : UOUT_LISTS_OFFSET;
+}
+
+// The Shift + AltGr legend of a key. The section is word-aligned, in flash and in the tests.
+static inline const uint32_t *uout_both_legend(const uint8_t *section, uint32_t key) {
+    return (const uint32_t *)(const void *)(section + UOUT_BOTH_OFFSET) + key * ULANG_CELL_WORDS;
+}
+
+// The cell of a list entry. `flags`: its modifiers or its count.
+static inline uint32_t uout_entry_cell(uint8_t cell, uint8_t flags) {
+    return cell | (uint32_t)(flags & UOUT_CELL_BIT8) << 1;
+}
+
 static inline uint8_t uout_kind(const uint8_t *section, uint32_t cell) {
     return (uint8_t)((section[UOUT_KINDS_OFFSET + cell / 4u] >> (cell % 4u * 2u)) & 3u);
 }
@@ -100,13 +134,18 @@ static inline bool uout_cp_typable(uint32_t cp) {
 // `length` bytes are readable. After this the lookups below stay inside the section.
 static inline bool uout_section_ok(const uint8_t *s, uint32_t length) {
     if (length < UOUT_MIN_BYTES || length > UOUT_MAX_BYTES) return false;
-    if (uout_u32(s) != UOUT_SECTION_MAGIC || uout_u16(s + 4) != UOUT_VERSION || uout_u16(s + 6) != length) return false;
-    const uint32_t end = length - 4u;
-    uint32_t       pos = UOUT_LISTS_OFFSET;
-    for (uint32_t cell = 0; cell < UOUT_CELLS; cell++) {
+    if (uout_u32(s) != UOUT_SECTION_MAGIC || uout_u16(s + 6) != length) return false;
+    if (uout_u16(s + 4) != UOUT_VERSION && !uout_has_both(s)) return false;
+    const uint32_t end = length - 4u, cells = uout_cells(s);
+    uint32_t       pos = uout_lists(s);
+    if (pos > end) return false;
+    for (uint32_t key = 0; uout_has_both(s) && key < ULANG_KEYS; key++) {
+        if (!ulang_cell_ok(uout_both_legend(s, key))) return false;
+    }
+    for (uint32_t cell = 0; cell < cells; cell++) {
         if (uout_kind(s, cell) != UOUT_REMAP) continue;
-        if (pos + 3u > end || s[pos] != cell || s[pos + 1] < UOUT_KC_FIRST || s[pos + 1] > UOUT_KC_LAST ||
-            (s[pos + 2] & ~(UOUT_MOD_SHIFT | UOUT_MOD_ALTGR)) != 0u) {
+        if (pos + 3u > end || uout_entry_cell(s[pos], s[pos + 2]) != cell || s[pos + 1] < UOUT_KC_FIRST || s[pos + 1] > UOUT_KC_LAST ||
+            (s[pos + 2] & ~(UOUT_MOD_SHIFT | UOUT_MOD_ALTGR | UOUT_CELL_BIT8)) != 0u) {
             return false;
         }
         pos += 3u;
@@ -114,8 +153,8 @@ static inline bool uout_section_ok(const uint8_t *s, uint32_t length) {
     int32_t last = -1;
     while (pos < end) {
         if (pos + 2u > end) return false;
-        const uint32_t cell = s[pos], n = s[pos + 1];
-        if (cell >= UOUT_CELLS || (int32_t)cell <= last || n < 1u || n > UOUT_MAX_TEXT || pos + 2u + 3u * n > end) return false;
+        const uint32_t cell = uout_entry_cell(s[pos], s[pos + 1]), n = s[pos + 1] & ~UOUT_CELL_BIT8;
+        if (cell >= cells || (int32_t)cell <= last || n < 1u || n > UOUT_MAX_TEXT || pos + 2u + 3u * n > end) return false;
         const uint8_t kind = uout_kind(s, cell);
         if (kind != UOUT_UNICODE && !(kind == UOUT_DEAD && n == 1u)) return false;
         for (uint32_t i = 0; i < n; i++) {
@@ -131,15 +170,24 @@ static inline bool uout_section_ok(const uint8_t *s, uint32_t length) {
 static inline const uint8_t *uout_remap(const uint8_t *s, uint32_t cell) {
     uint32_t n = 0;
     for (uint32_t c = 0; c < cell; c++) n += uout_kind(s, c) == UOUT_REMAP;
-    return s + UOUT_LISTS_OFFSET + 3u * n;
+    return s + uout_lists(s) + 3u * n;
 }
 
 // The override entry (cell, count, code points) of a cell, or a null pointer.
 static inline const uint8_t *uout_override(const uint8_t *s, uint32_t cell) {
     const uint32_t end = (uint32_t)uout_u16(s + 6) - 4u;
-    uint32_t       pos = (uint32_t)(uout_remap(s, UOUT_CELLS) - s);
-    while (pos < end && s[pos] < cell) pos += 2u + 3u * s[pos + 1];
-    return pos < end && s[pos] == cell ? s + pos : (const uint8_t *)0;
+    uint32_t       pos = (uint32_t)(uout_remap(s, uout_cells(s)) - s);
+    while (pos < end && uout_entry_cell(s[pos], s[pos + 1]) < cell) pos += 2u + 3u * (s[pos + 1] & ~UOUT_CELL_BIT8);
+    return pos < end && uout_entry_cell(s[pos], s[pos + 1]) == cell ? s + pos : (const uint8_t *)0;
+}
+
+// Some key types something of its own. False for a section that only shows Shift + AltGr
+// legends: the language then types as one without outputs.
+static inline bool uout_types(const uint8_t *s) {
+    for (uint32_t i = UOUT_KINDS_OFFSET; i < UOUT_KINDS_OFFSET + (uout_cells(s) + 3u) / 4u; i++) {
+        if (s[i]) return true;
+    }
+    return false;
 }
 
 // The modifiers of a press: what the board holds, one-shot ones included.
@@ -170,12 +218,12 @@ static inline bool uout_same_legend(const uint32_t *a, const uint32_t *b) {
 
 // The cell a press takes, or -1 for the physical key. `legends` are the slot's cells.
 // The rule is that of the installed layouts (PolyKybdHost services/xkb_layout.py):
-//   - Shift + AltGr has no cell, so the OS layout decides.
+//   - Shift + AltGr has a cell in a section of version 2. Without one the OS layout decides.
 //   - Caps Lock: its own output when it has one; an empty Caps legend makes Caps Lock
 //     act as Shift; a Caps legend equal to the normal or the Shift one takes that cell.
 static inline int32_t uout_cell(const uint8_t *s, const uint32_t *legends, uint32_t key, uout_mods_t m) {
     const uint32_t first = key * ULANG_VARIANTS;
-    if (m.altgr) return m.shift ? -1 : (int32_t)(first + 3u);
+    if (m.altgr) return !m.shift ? (int32_t)(first + 3u) : uout_has_both(s) ? (int32_t)(UOUT_CELLS + key) : -1;
     if (!m.caps_lock) return (int32_t)(first + (m.shift ? 1u : 0u));
     if (uout_kind(s, first + 2u) != UOUT_INHERIT) return (int32_t)(first + (m.shift ? 1u : 2u));
     const uint32_t *row  = legends + first * ULANG_CELL_WORDS;
@@ -200,7 +248,7 @@ static inline uout_action_t uout_resolve(const uint8_t *s, const uint32_t *legen
         const uint8_t *r = uout_remap(s, (uint32_t)cell);
         a.what    = UOUT_DO_REMAP;
         a.keycode = r[1];
-        a.mods    = r[2];
+        a.mods    = r[2] & (UOUT_MOD_SHIFT | UOUT_MOD_ALTGR);
         // The computer's Caps Lock is on too and inverts Shift for the letters A..Z.
         if (m.caps_lock && a.keycode <= 0x1Du) a.mods ^= UOUT_MOD_SHIFT;
         return a;
@@ -208,7 +256,7 @@ static inline uout_action_t uout_resolve(const uint8_t *s, const uint32_t *legen
     // Shortcuts keep the physical key, as an installed non-Latin layout does.
     if (kind == UOUT_INHERIT || typing < UOUT_TYPE_ALL || m.command) return a;
     const uint8_t *o = uout_override(s, (uint32_t)cell);
-    const uint32_t *w = legends + (uint32_t)cell * ULANG_CELL_WORDS;
+    const uint32_t *w = (uint32_t)cell < UOUT_CELLS ? legends + (uint32_t)cell * ULANG_CELL_WORDS : uout_both_legend(s, key);
     if (kind == UOUT_DEAD) {
         a.text[0] = o ? uout_cp(&o[2]) : compose_mark(w[0]);
         if (a.text[0] == 0u) return a;
@@ -217,7 +265,7 @@ static inline uout_action_t uout_resolve(const uint8_t *s, const uint32_t *legen
         return a;
     }
     for (uint32_t i = 0; i < UOUT_MAX_TEXT; i++) {
-        const uint32_t cp = o ? (i < o[1] ? uout_cp(&o[2u + 3u * i]) : 0u) : w[i];
+        const uint32_t cp = o ? (i < (o[1] & ~UOUT_CELL_BIT8) ? uout_cp(&o[2u + 3u * i]) : 0u) : w[i];
         if (cp == 0u) break;
         if (!uout_cp_typable(cp)) return a;      // a glyph of the keyboard: nothing to type
         a.text[a.n++] = cp;

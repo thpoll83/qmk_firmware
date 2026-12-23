@@ -29312,9 +29312,13 @@ const uint32_t* translate_keycode_only_altgr(poly_lang_t used_lang, uint16_t key
 }
 
 const uint32_t* translate_keycode_altgr_hint(poly_lang_t used_lang, uint16_t keycode, bool shift) {
+    const uint16_t index = keycode == KC_NONUS_BACKSLASH ? ALPHA + NUM + ADDITIONAL - 1 : keycode - KC_A;
+    if (shift && used_lang >= NUM_LANG) {
+        const uint32_t* glyph;
+        if (user_lang_both_cell(used_lang, index, &glyph)) return glyph;
+    }
     if (shift && used_lang < NUM_LANG) {
-        const uint16_t index = keycode == KC_NONUS_BACKSLASH ? ALPHA + NUM + ADDITIONAL - 1 : keycode - KC_A;
-        uint8_t        bit   = active_os_bit();
+        uint8_t bit = active_os_bit();
         // An unknown OS draws the lang_plane column, which is the Windows layout.
         if ((bit & (OS_LEGEND_WINDOWS | OS_LEGEND_MACOS | OS_LEGEND_LINUX)) == 0) bit = OS_LEGEND_WINDOWS;
         for (uint16_t i = shift_altgr_start[used_lang]; i < shift_altgr_start[used_lang + 1]; i++) {

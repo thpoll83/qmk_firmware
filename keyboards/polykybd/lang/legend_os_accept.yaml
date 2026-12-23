@@ -519,39 +519,9 @@ unreviewed:
   cells:
     af-ZA:
       windows:
-        KC_2:
-          altgr: [null, ¥]
-        KC_3:
-          altgr: [null, £]
-        KC_5:
-          altgr: [null, €]
-        KC_A:
-          altgr: [null, ä]
-        KC_DOT:
-          altgr: [null, ̇]
-        KC_E:
-          altgr: [null, ë]
-        KC_I:
-          altgr: [null, ï]
         KC_NONUS_BACKSLASH:
           base: [\, <]
           shift: ['|', '>']
-        KC_O:
-          altgr: [null, ö]
-        KC_P:
-          altgr: [null, ô]
-        KC_QUOTE:
-          altgr: [null, ́]
-        KC_R:
-          altgr: [null, ê]
-        KC_S:
-          altgr: [null, š]
-        KC_SEMICOLON:
-          altgr: [null, ̈]
-        KC_U:
-          altgr: [null, ü]
-        KC_Y:
-          altgr: [null, û]
     am-ET:
       linux:
         KC_0:
@@ -802,22 +772,6 @@ unreviewed:
           shift: [।, null]
         KC_GRAVE:
           base: [॥, '`']
-    at-ES:
-      linux:
-        KC_5:
-          altgr: [½, €]
-    ay-BO:
-      windows:
-        KC_1:
-          altgr: [null, '|']
-        KC_3:
-          altgr: [null, ·]
-        KC_4:
-          altgr: [null, '~']
-        KC_6:
-          altgr: [null, ¬]
-        KC_NONUS_BACKSLASH:
-          altgr: [null, \]
     az-AZ:
       windows:
         KC_NONUS_BACKSLASH:
@@ -825,8 +779,6 @@ unreviewed:
           shift: [/, '>']
     ba-RU:
       linux:
-        KC_8:
-          altgr: ['8', ₽]
         KC_NONUS_BACKSLASH:
           base: [/, \]
           shift: ['|', /]
@@ -997,22 +949,8 @@ unreviewed:
         KC_9:
           altgr: [৯, '9']
           base: ['9', ৯]
-        KC_C:
-          altgr: [null, এ]
-        KC_D:
-          altgr: [৸, ই]
         KC_DOT:
           shift: ['{', null]
-        KC_H:
-          altgr: [null, আ]
-        KC_I:
-          altgr: [ৎ, ঽ]
-        KC_K:
-          altgr: [null, ৎ]
-        KC_S:
-          altgr: [৶, উ]
-        KC_X:
-          altgr: [৺, ও]
     bn-IN:
       linux:
         KC_1:
@@ -1076,25 +1014,10 @@ unreviewed:
       linux:
         KC_GRAVE:
           shift: ['~', null]
-      windows:
-        KC_NONUS_BACKSLASH:
-          altgr: [null, '|']
-    ca-ES:
-      linux:
-        KC_5:
-          altgr: [½, €]
-        KC_L:
-          altgr: [ł, ŀ]
-      windows:
-        KC_L:
-          altgr: [null, ŀ]
     co-FR:
       linux:
         KC_GRAVE:
           shift: ['~', null]
-      windows:
-        KC_NONUS_BACKSLASH:
-          altgr: [null, '|']
     cr-CA:
       linux:
         KC_2:
@@ -1158,117 +1081,22 @@ unreviewed:
           altgr: [w, ᐗ]
         KC_Y:
           altgr: [¥, ᔭ]
-    cs-CZ:
-      linux:
-        KC_BACKSLASH:
-          altgr: [\, ¤]
-        KC_I:
-          altgr: [→, Í]
-        KC_J:
-          altgr: ['''', í]
-        KC_M:
-          altgr: [^, <]
-        KC_U:
-          altgr: [↓, €]
-      windows:
-        KC_I:
-          altgr: [null, Í]
-        KC_J:
-          altgr: [null, í]
-        KC_M:
-          altgr: [null, <]
-        KC_U:
-          altgr: [null, €]
-    ct-UA:
-      linux:
-        KC_A:
-          altgr: [â, æ]
-        KC_I:
-          altgr: [î, i]
     cv-RU:
       linux:
         KC_NONUS_BACKSLASH:
           base: [/, \]
           shift: ['|', /]
-    cy-GB:
-      linux:
-        KC_W:
-          altgr: [ſ, ŵ]
-        KC_Y:
-          altgr: [←, ŷ]
-      windows:
-        KC_GRAVE:
-          altgr: [¦, '|']
-        KC_W:
-          altgr: [ẃ, ŵ]
-        KC_Y:
-          altgr: [ý, ŷ]
-    da-DK:
-      linux:
-        KC_5:
-          altgr: [½, €]
-    ds-DE:
-      windows:
-        KC_C:
-          altgr: [null, ć]
-        KC_D:
-          altgr: [null, š]
-        KC_E:
-          altgr: [€, ě]
-        KC_N:
-          altgr: [null, ń]
-        KC_O:
-          altgr: [null, ó]
-        KC_R:
-          altgr: [null, ŕ]
-        KC_S:
-          altgr: [null, ś]
-        KC_U:
-          altgr: [null, ź]
-        KC_V:
-          altgr: [null, č]
-        KC_Y:
-          altgr: [null, ž]
-    dv-MV:
-      linux:
-        KC_F:
-          shift: [الله, null]
-      windows:
-        KC_F:
-          shift: [الله, null]
     dz-BT:
       linux:
         KC_4:
           shift: [཈, null]
     el-GR:
       linux:
-        KC_4:
-          altgr: [¼, £]
-        KC_5:
-          altgr: [€, §]
-        KC_6:
-          altgr: [ϰ, ¶]
-        KC_8:
-          altgr: [₯, ¤]
-        KC_9:
-          altgr: ['9', ¦]
-        KC_BACKSLASH:
-          altgr: [\, ¬]
-        KC_EQUAL:
-          altgr: ['=', ½]
-        KC_LBRC:
-          altgr: ['~', «]
         KC_NONUS_BACKSLASH:
           base: [«, <]
           shift: [», '>']
-        KC_RBRC:
-          altgr: [null, »]
-        KC_SEMICOLON:
-          altgr: [́, ΅]
         KC_W:
           shift: [Σ, ΅]
-        KC_Y:
-          altgr: [ϒ, ¥]
         KC_Z:
           shift: [Ζ, null]
       windows:
@@ -1281,22 +1109,12 @@ unreviewed:
           shift: ['|', '>']
     en-CA:
       linux:
-        KC_0:
-          altgr: [¼, ']']
         KC_2:
           shift: ['"', '@']
         KC_3:
           shift: [/, '#']
-        KC_4:
-          altgr: [¢, ¤]
         KC_6:
           shift: ['?', ^]
-        KC_7:
-          altgr: [¦, '{']
-        KC_8:
-          altgr: [², '}']
-        KC_9:
-          altgr: [³, '[']
         KC_BACKSLASH:
           base: [<, \]
           shift: ['>', '|']
@@ -1304,10 +1122,7 @@ unreviewed:
           shift: ['''', <]
         KC_DOT:
           shift: [., '>']
-        KC_EQUAL:
-          altgr: [¾, ¬]
         KC_GRAVE:
-          altgr: [\, '|']
           base: ['#', '`']
           shift: ['|', '~']
         KC_LBRC:
@@ -1320,36 +1135,15 @@ unreviewed:
           base: ['`', '''']
           shift: ['`', '"']
         KC_RBRC:
-          altgr: [']', '~']
           base: [̧, ']']
           shift: [̈, '}']
-        KC_SEMICOLON:
-          altgr: ['~', °]
         KC_SLASH:
           base: [é, /]
           shift: [É, '?']
       windows:
-        KC_0:
-          altgr: [null, ']']
-        KC_4:
-          altgr: [null, ¤]
-        KC_7:
-          altgr: [null, '{']
-        KC_8:
-          altgr: [null, '}']
-        KC_9:
-          altgr: [null, '[']
-        KC_EQUAL:
-          altgr: [null, ¬]
-        KC_GRAVE:
-          altgr: [null, '|']
         KC_NONUS_BACKSLASH:
           base: [\, <]
           shift: ['|', '>']
-        KC_RBRC:
-          altgr: [null, '~']
-        KC_SEMICOLON:
-          altgr: [null, °]
     en-FM:
       windows:
         KC_NONUS_BACKSLASH:
@@ -1365,52 +1159,16 @@ unreviewed:
         KC_NONUS_BACKSLASH:
           base: [\, <]
           shift: ['|', '>']
-    en-IE:
-      linux:
-        KC_GRAVE:
-          altgr: [¦, '|']
-      windows:
-        KC_GRAVE:
-          altgr: [¦, '|']
     en-IN:
       windows:
         KC_NONUS_BACKSLASH:
           base: [\, <]
           shift: ['|', '>']
     en-LK:
-      linux:
-        KC_A:
-          altgr: [a, ä]
-        KC_E:
-          altgr: [e, ë]
-        KC_I:
-          altgr: [i, ï]
-        KC_L:
-          altgr: [l, ô]
-        KC_N:
-          altgr: [n, ñ]
-        KC_O:
-          altgr: [o, ö]
-        KC_U:
-          altgr: [u, ü]
       windows:
-        KC_A:
-          altgr: [null, ä]
-        KC_E:
-          altgr: [null, ë]
-        KC_I:
-          altgr: [null, ï]
-        KC_L:
-          altgr: [null, ô]
-        KC_N:
-          altgr: [null, ñ]
         KC_NONUS_BACKSLASH:
           base: [\, <]
           shift: ['|', '>']
-        KC_O:
-          altgr: [null, ö]
-        KC_U:
-          altgr: [null, ü]
     en-NG:
       windows:
         KC_4:
@@ -1468,119 +1226,6 @@ unreviewed:
         KC_NONUS_BACKSLASH:
           base: [\, <]
           shift: ['|', '>']
-    es-ES:
-      linux:
-        KC_5:
-          altgr: [½, €]
-    eu-ES:
-      linux:
-        KC_5:
-          altgr: [½, €]
-        KC_A:
-          altgr: [æ, ä]
-        KC_B:
-          altgr: [“, í]
-        KC_C:
-          altgr: [¢, ç]
-        KC_COMMA:
-          altgr: [•, ò]
-        KC_DOT:
-          altgr: [·, ó]
-        KC_F:
-          altgr: [đ, è]
-        KC_G:
-          altgr: [ŋ, é]
-        KC_H:
-          altgr: [ħ, ù]
-        KC_I:
-          altgr: [→, ï]
-        KC_J:
-          altgr: [null, ú]
-        KC_K:
-          altgr: [ĸ, ĳ]
-        KC_L:
-          altgr: [ł, ø]
-        KC_N:
-          altgr: [”, ñ]
-        KC_O:
-          altgr: [ø, ö]
-        KC_P:
-          altgr: [þ, œ]
-        KC_Q:
-          altgr: ['@', æ]
-        KC_R:
-          altgr: [¶, ý]
-        KC_SLASH:
-          altgr: [null, ¿]
-        KC_T:
-          altgr: [ŧ, þ]
-        KC_U:
-          altgr: [↓, ü]
-        KC_V:
-          altgr: [„, ì]
-        KC_W:
-          altgr: [ſ, å]
-        KC_X:
-          altgr: [», á]
-        KC_Y:
-          altgr: [←, ÿ]
-        KC_Z:
-          altgr: [«, à]
-      windows:
-        KC_A:
-          altgr: [null, ä]
-        KC_B:
-          altgr: [null, í]
-        KC_C:
-          altgr: [null, ç]
-        KC_COMMA:
-          altgr: [null, ò]
-        KC_D:
-          altgr: [null, ð]
-        KC_DOT:
-          altgr: [null, ó]
-        KC_F:
-          altgr: [null, è]
-        KC_G:
-          altgr: [null, é]
-        KC_H:
-          altgr: [null, ù]
-        KC_I:
-          altgr: [null, ï]
-        KC_J:
-          altgr: [null, ú]
-        KC_K:
-          altgr: [null, ĳ]
-        KC_L:
-          altgr: [null, ø]
-        KC_N:
-          altgr: [null, ñ]
-        KC_O:
-          altgr: [null, ö]
-        KC_P:
-          altgr: [null, œ]
-        KC_Q:
-          altgr: [null, æ]
-        KC_R:
-          altgr: [null, ý]
-        KC_S:
-          altgr: [null, ß]
-        KC_SLASH:
-          altgr: [null, ¿]
-        KC_T:
-          altgr: [null, þ]
-        KC_U:
-          altgr: [null, ü]
-        KC_V:
-          altgr: [null, ì]
-        KC_W:
-          altgr: [null, å]
-        KC_X:
-          altgr: [null, á]
-        KC_Y:
-          altgr: [null, ÿ]
-        KC_Z:
-          altgr: [null, à]
     fa-IR:
       linux:
         KC_0:
@@ -1600,7 +1245,6 @@ unreviewed:
         KC_4:
           altgr: [$, ۴]
           base: [۴, '4']
-          shift: [ریال, $]
         KC_5:
           altgr: ['%', ۵]
           base: [۵, '5']
@@ -1629,8 +1273,6 @@ unreviewed:
           shift: [ٍ, null]
         KC_F:
           shift: [إ, null]
-        KC_G:
-          shift: [أ, null]
         KC_GRAVE:
           shift: [÷, '~']
         KC_H:
@@ -1711,14 +1353,10 @@ unreviewed:
           base: [پ, \]
         KC_D:
           shift: [ِ, null]
-        KC_DOT:
-          shift: [<, '>']
         KC_E:
           shift: [ٍ, null]
         KC_F:
           shift: [ّ, null]
-        KC_G:
-          shift: [ۀ, null]
         KC_GRAVE:
           base: [÷, '`']
           shift: [×, '~']
@@ -1759,26 +1397,15 @@ unreviewed:
           shift: [؛, null]
         KC_Z:
           shift: [ة, null]
-    fi-FI:
-      linux:
-        KC_5:
-          altgr: [‰, €]
     fj-FJ:
       windows:
         KC_NONUS_BACKSLASH:
           base: [\, <]
           shift: ['|', '>']
-    fo-FO:
-      linux:
-        KC_5:
-          altgr: [½, €]
     fr-CD:
       linux:
         KC_GRAVE:
           shift: ['~', null]
-      windows:
-        KC_NONUS_BACKSLASH:
-          altgr: [null, '|']
     fr-CI:
       linux:
         KC_GRAVE:
@@ -1809,21 +1436,13 @@ unreviewed:
           shift: [), '''']
         KC_2:
           shift: ['@', '"']
-        KC_4:
-          altgr: [¤, ¼]
-        KC_5:
-          altgr: [€, ½]
         KC_6:
-          altgr: [¼, ¾]
           shift: [^, '&']
         KC_7:
-          altgr: [½, £]
           shift: ['&', _]
         KC_8:
-          altgr: [¾, '{']
           shift: ['*', (]
         KC_9:
-          altgr: [‘, '}']
           shift: [(, )]
         KC_BACKSLASH:
           base: [\, <]
@@ -1831,38 +1450,25 @@ unreviewed:
         KC_COMMA:
           shift: [<, ;]
         KC_DOT:
-          altgr: [null, ·]
           shift: ['>', ':']
-        KC_E:
-          altgr: [é, €]
         KC_EQUAL:
-          altgr: [×, ̧]
           base: ['=', °]
           shift: [+, '~']
         KC_GRAVE:
-          altgr: [null, ¬]
           base: ['`', '@']
           shift: ['~', §]
-        KC_I:
-          altgr: [í, ï]
         KC_LBRC:
           base: ['[', ̈]
           shift: ['{', ^]
         KC_MINUS:
-          altgr: [¥, \]
           base: ['-', /]
           shift: [_, '?']
         KC_NONUS_BACKSLASH:
-          altgr: [null, ¦]
           base: [\, ']']
           shift: ['|', '[']
-        KC_O:
-          altgr: [ó, ò]
         KC_QUOTE:
           base: ['''', ́]
           shift: ['"', '`']
-        KC_R:
-          altgr: [®, ¶]
         KC_RBRC:
           base: [']', '*']
           shift: ['}', '|']
@@ -1872,39 +1478,6 @@ unreviewed:
         KC_SLASH:
           base: [/, '-']
           shift: ['?', '=']
-        KC_U:
-          altgr: [ú, ü]
-        KC_X:
-          altgr: [null, »]
-        KC_Y:
-          altgr: [ü, ÿ]
-        KC_Z:
-          altgr: [æ, «]
-    ga-IE:
-      linux:
-        KC_GRAVE:
-          altgr: [¦, '|']
-      windows:
-        KC_GRAVE:
-          altgr: [¦, '|']
-    gl-ES:
-      linux:
-        KC_5:
-          altgr: [½, €]
-    gn-PY:
-      linux:
-        KC_A:
-          altgr: [æ, ã]
-        KC_E:
-          altgr: [€, ẽ]
-        KC_I:
-          altgr: [→, ĩ]
-        KC_O:
-          altgr: [ø, õ]
-        KC_U:
-          altgr: [↓, ũ]
-        KC_Y:
-          altgr: [←, ỹ]
     gu-IN:
       linux:
         KC_3:
@@ -1961,19 +1534,6 @@ unreviewed:
           base: [<, \]
           shift: ['>', '|']
     hi-IN:
-      linux:
-        KC_H:
-          altgr: [null, ़]
-        KC_I:
-          altgr: [ग़, ़]
-        KC_K:
-          altgr: [क़, ़]
-        KC_LBRC:
-          altgr: [ड़, ़]
-        KC_P:
-          altgr: [ज़, ़]
-        KC_X:
-          altgr: [null, ़]
       windows:
         KC_0:
           base: ['0', ०]
@@ -2001,28 +1561,9 @@ unreviewed:
           shift: [श्र, '*']
         KC_9:
           base: ['9', ९]
-        KC_H:
-          altgr: [null, ़]
-        KC_I:
-          altgr: [ग़, ़]
-        KC_K:
-          altgr: [क़, ़]
-        KC_LBRC:
-          altgr: [ड़, ़]
         KC_NONUS_BACKSLASH:
           base: [ॉ, <]
           shift: [ऑ, '>']
-        KC_P:
-          altgr: [ज़, ़]
-        KC_X:
-          altgr: [null, ़]
-    hu-HU:
-      linux:
-        KC_NONUS_BACKSLASH:
-          altgr: [<, ¤]
-      windows:
-        KC_NONUS_BACKSLASH:
-          altgr: [<, ¤]
     hw-US:
       windows:
         KC_NONUS_BACKSLASH:
@@ -2199,10 +1740,6 @@ unreviewed:
         KC_NONUS_BACKSLASH:
           base: [<, \]
           shift: ['>', '|']
-    it-IT:
-      linux:
-        KC_5:
-          altgr: [½, €]
     iu-CA:
       linux:
         KC_RBRC:
@@ -2442,23 +1979,6 @@ unreviewed:
       linux:
         KC_GRAVE:
           shift: [³, null]
-        KC_NONUS_BACKSLASH:
-          altgr: [≤, '|']
-        KC_RBRC:
-          altgr: [ø, ¤]
-    kl-GL:
-      linux:
-        KC_5:
-          altgr: [½, €]
-      windows:
-        KC_D:
-          altgr: [null, ð]
-        KC_K:
-          altgr: [null, ĸ]
-        KC_P:
-          altgr: [null, þ]
-        KC_S:
-          altgr: [null, ß]
     km-KH:
       linux:
         KC_A:
@@ -2560,10 +2080,8 @@ unreviewed:
           altgr: ['6', ۶]
         KC_7:
           altgr: ['7', ۷]
-          shift: [ۖ, null]
         KC_8:
           altgr: ['8', ۸]
-          shift: [٭, null]
         KC_9:
           altgr: ['9', ۹]
         KC_NONUS_BACKSLASH:
@@ -2640,12 +2158,9 @@ unreviewed:
         KC_9:
           altgr: [null, ٩]
           base: [٩, '9']
-        KC_DOT:
-          altgr: [null, '''']
         KC_E:
           shift: [ي, ه]
         KC_GRAVE:
-          altgr: [null, '~']
           shift: ['~', ÷]
         KC_MINUS:
           shift: [_, ـ]
@@ -2655,17 +2170,10 @@ unreviewed:
           shift: ['`', null]
         KC_W:
           shift: [وو, null]
-    ku-TR:
-      linux:
-        KC_A:
-          altgr: [â, æ]
     ln-CD:
       linux:
         KC_GRAVE:
           shift: ['~', null]
-      windows:
-        KC_NONUS_BACKSLASH:
-          altgr: [null, '|']
     lo-LA:
       linux:
         KC_A:
@@ -2727,9 +2235,6 @@ unreviewed:
       linux:
         KC_GRAVE:
           shift: ['~', null]
-      windows:
-        KC_NONUS_BACKSLASH:
-          altgr: [null, '|']
     mi-NZ:
       windows:
         KC_NONUS_BACKSLASH:
@@ -2816,27 +2321,13 @@ unreviewed:
           shift: [॰, '&']
         KC_8:
           shift: [ॐ, '*']
-        KC_B:
-          shift: [ꣻ, ऴ]
         KC_GRAVE:
           base: [ॢ, ॊ]
           shift: [ऌ, ऒ]
-        KC_H:
-          altgr: [null, ़]
-        KC_I:
-          altgr: [ग़, ़]
-        KC_K:
-          altgr: [क़, ़]
-        KC_LBRC:
-          altgr: [ड़, ़]
-        KC_P:
-          altgr: [ज़, ़]
         KC_SLASH:
           shift: ['?', य़]
         KC_V:
           shift: ['"', ऩ]
-        KC_X:
-          altgr: [null, ़]
         KC_Z:
           base: ['''', ॆ]
           shift: [ॲ, ऎ]
@@ -2853,30 +2344,14 @@ unreviewed:
           shift: [क्ष, '&']
         KC_8:
           shift: [श्र, '*']
-        KC_H:
-          altgr: [null, ़]
-        KC_I:
-          altgr: [null, ़]
-        KC_K:
-          altgr: [null, ़]
-        KC_LBRC:
-          altgr: ['[', ़]
         KC_NONUS_BACKSLASH:
           base: [ॉ, <]
           shift: [ऑ, '>']
-        KC_P:
-          altgr: [null, ़]
-        KC_X:
-          altgr: [null, ़]
     ms-MY:
       windows:
         KC_NONUS_BACKSLASH:
           base: [\, <]
           shift: ['|', '>']
-    nb-NO:
-      linux:
-        KC_5:
-          altgr: [½, €]
     ne-NP:
       linux:
         KC_1:
@@ -3126,39 +2601,19 @@ unreviewed:
         KC_Z:
           base: [श, ॆ]
           shift: [श्, ऎ]
-    nh-MX:
-      windows:
-        KC_1:
-          altgr: [null, '|']
-        KC_3:
-          altgr: [null, ·]
-        KC_4:
-          altgr: [null, '~']
-        KC_6:
-          altgr: [null, ¬]
-        KC_NONUS_BACKSLASH:
-          altgr: [null, \]
     nl-NL:
       windows:
         KC_0:
           shift: [), '''']
         KC_2:
           shift: ['@', '"']
-        KC_4:
-          altgr: [¤, ¼]
-        KC_5:
-          altgr: [€, ½]
         KC_6:
-          altgr: [¼, ¾]
           shift: [^, '&']
         KC_7:
-          altgr: [½, £]
           shift: ['&', _]
         KC_8:
-          altgr: [¾, '{']
           shift: ['*', (]
         KC_9:
-          altgr: [‘, '}']
           shift: [(, )]
         KC_BACKSLASH:
           base: [\, <]
@@ -3166,34 +2621,25 @@ unreviewed:
         KC_COMMA:
           shift: [<, ;]
         KC_DOT:
-          altgr: [null, ·]
           shift: ['>', ':']
-        KC_E:
-          altgr: [é, €]
         KC_EQUAL:
-          altgr: [×, ̧]
           base: ['=', °]
           shift: [+, '~']
         KC_GRAVE:
-          altgr: [null, ¬]
           base: ['`', '@']
           shift: ['~', §]
         KC_LBRC:
           base: ['[', ̈]
           shift: ['{', ^]
         KC_MINUS:
-          altgr: [¥, \]
           base: ['-', /]
           shift: [_, '?']
         KC_NONUS_BACKSLASH:
-          altgr: [null, ¦]
           base: [\, ']']
           shift: ['|', '[']
         KC_QUOTE:
           base: ['''', ́]
           shift: ['"', '`']
-        KC_R:
-          altgr: [®, ¶]
         KC_RBRC:
           base: [']', '*']
           shift: ['}', '|']
@@ -3203,14 +2649,6 @@ unreviewed:
         KC_SLASH:
           base: [/, '-']
           shift: ['?', '=']
-        KC_X:
-          altgr: [null, »]
-        KC_Z:
-          altgr: [æ, «]
-    nn-NO:
-      linux:
-        KC_5:
-          altgr: [½, €]
     nq-GN:
       linux:
         KC_A:
@@ -3254,61 +2692,10 @@ unreviewed:
           shift: [،, null]
         KC_Z:
           shift: [ߥ, null]
-    nv-US:
-      linux:
-        KC_A:
-          altgr: [a, ą]
-        KC_E:
-          altgr: [e, ę]
-        KC_I:
-          altgr: [i, į]
-        KC_L:
-          altgr: [l, ł]
-        KC_O:
-          altgr: [o, ǫ]
     oc-FR:
       linux:
         KC_GRAVE:
           shift: [³, null]
-      windows:
-        KC_A:
-          altgr: [null, ä]
-        KC_D:
-          altgr: [null, â]
-        KC_H:
-          altgr: [null, ü]
-        KC_I:
-          altgr: [null, í]
-        KC_J:
-          altgr: [null, î]
-        KC_K:
-          altgr: [null, ï]
-        KC_L:
-          altgr: [null, ô]
-        KC_LBRC:
-          altgr: [null, œ]
-        KC_N:
-          altgr: [null, ñ]
-        KC_O:
-          altgr: [null, ó]
-        KC_P:
-          altgr: [null, ò]
-        KC_Q:
-          altgr: [null, á]
-        KC_R:
-          altgr: [null, ê]
-        KC_RBRC:
-          altgr: [¤, ø]
-        KC_SEMICOLON:
-          altgr: [null, ö]
-        KC_T:
-          altgr: [null, ë]
-        KC_U:
-          altgr: [null, ú]
-        KC_W:
-          altgr: [null, æ]
-        KC_Y:
-          altgr: [null, û]
     om-ET:
       windows:
         KC_NONUS_BACKSLASH:
@@ -3386,8 +2773,6 @@ unreviewed:
           shift: [ੱ, '#']
         KC_4:
           shift: [ੴ, ੱ]
-        KC_5:
-          shift: [☬, '%']
         KC_6:
           shift: [੬, ^]
         KC_7:
@@ -3395,14 +2780,9 @@ unreviewed:
         KC_8:
           shift: [੮, '*']
         KC_B:
-          altgr: [ਵ, ੳ]
           shift: [ਵ, ੲ]
         KC_COMMA:
           shift: [<, null]
-        KC_H:
-          altgr: [ਪ, ਫ਼]
-        KC_K:
-          altgr: [ਕ, ਖ਼]
         KC_MINUS:
           base: [ਃ, '-']
         KC_SLASH:
@@ -3447,8 +2827,6 @@ unreviewed:
           shift: ['|', '>']
     ps-AF:
       linux:
-        KC_4:
-          shift: [, null]
         KC_6:
           shift: [×, null]
         KC_E:
@@ -3473,8 +2851,6 @@ unreviewed:
         KC_Y:
           shift: [ِ, null]
       windows:
-        KC_4:
-          shift: [؋, null]
         KC_6:
           shift: [×, null]
         KC_E:
@@ -3503,143 +2879,67 @@ unreviewed:
         KC_Z:
           base: [ظ, ۍ]
           shift: [ئ, ظ]
-    pt-AO:
-      linux:
-        KC_5:
-          altgr: [½, €]
-        KC_RBRC:
-          altgr: ['~', ']']
-    pt-MZ:
-      linux:
-        KC_5:
-          altgr: [½, €]
-        KC_RBRC:
-          altgr: ['~', ']']
-    pt-PT:
-      linux:
-        KC_5:
-          altgr: [½, €]
-        KC_RBRC:
-          altgr: ['~', ']']
     pz-PL:
       linux:
         KC_GRAVE:
           base: [̇, ̨]
           shift: [̨, ̇]
       windows:
-        KC_8:
-          altgr: [·, ̇]
         KC_GRAVE:
           shift: [·, ̇]
-    qu-PE:
-      windows:
-        KC_1:
-          altgr: [null, '|']
-        KC_3:
-          altgr: [null, ·]
-        KC_4:
-          altgr: [null, '~']
-        KC_6:
-          altgr: [null, ¬]
-        KC_NONUS_BACKSLASH:
-          altgr: [null, \]
-    rm-CH:
-      windows:
-        KC_1:
-          altgr: [¦, '|']
     ro-MD:
       linux:
         KC_BACKSLASH:
           base: [\, â]
           shift: ['|', Â]
         KC_COMMA:
-          altgr: [«, < «]
           shift: [<, ;]
         KC_DOT:
-          altgr: [», '> »']
           shift: ['>', ':']
-        KC_EQUAL:
-          altgr: [̧, ¸±]
         KC_GRAVE:
           base: ['`', „]
           shift: ['~', ”]
         KC_LBRC:
-          altgr: [„, '[ {']
           base: ['[', ă]
           shift: ['{', Ă]
-        KC_MINUS:
-          altgr: [̈, ¨–]
         KC_QUOTE:
-          altgr: ['''', ’ "]
           base: ['''', ț]
           shift: ['"', Ț]
         KC_RBRC:
-          altgr: [”, '] }']
           base: [']', î]
           shift: ['}', Î]
-        KC_S:
-          altgr: [ș, ß]
         KC_SEMICOLON:
           base: [;, ș]
           shift: [':', Ș]
-      windows:
-        KC_EQUAL:
-          altgr: [̧, ¸±]
-        KC_MINUS:
-          altgr: [̈, ¨–]
-        KC_QUOTE:
-          altgr: ['''', ’ "]
     ro-RO:
       linux:
         KC_BACKSLASH:
           base: [\, â]
           shift: ['|', Â]
         KC_COMMA:
-          altgr: [«, < «]
           shift: [<, ;]
         KC_DOT:
-          altgr: [», '> »']
           shift: ['>', ':']
-        KC_EQUAL:
-          altgr: [̧, ¸±]
         KC_GRAVE:
           base: ['`', „]
           shift: ['~', ”]
         KC_LBRC:
-          altgr: [„, '[ {']
           base: ['[', ă]
           shift: ['{', Ă]
-        KC_MINUS:
-          altgr: [̈, ¨–]
         KC_QUOTE:
-          altgr: ['''', ’ "]
           base: ['''', ț]
           shift: ['"', Ț]
         KC_RBRC:
-          altgr: [”, '] }']
           base: [']', î]
           shift: ['}', Î]
-        KC_S:
-          altgr: [ș, ß]
         KC_SEMICOLON:
           base: [;, ș]
           shift: [':', Ș]
-      windows:
-        KC_EQUAL:
-          altgr: [̧, ¸±]
-        KC_MINUS:
-          altgr: [̈, ¨–]
-        KC_QUOTE:
-          altgr: ['''', ’ "]
     rw-RW:
       windows:
         KC_NONUS_BACKSLASH:
           base: [\, <]
           shift: ['|', '>']
-    sc-IT:
-      linux:
-        KC_5:
-          altgr: [½, €]
     sd-PK:
       linux:
         KC_G:
@@ -3657,24 +2957,16 @@ unreviewed:
         KC_4:
           shift: [$, ء]
         KC_5:
-          altgr: [null, …]
           shift: [٪, ء]
         KC_6:
-          altgr: [null, •]
           shift: [^, ء]
-        KC_7:
-          shift: [ۖ, ۽]
-        KC_8:
-          shift: [٭, '*']
         KC_A:
-          altgr: [null, ى]
           base: [م, ا]
           shift: [ژ, آ]
         KC_B:
           base: [ش, ب]
           shift: [ؤ, ٻ]
         KC_BACKSLASH:
-          altgr: [null, '|']
           base: [\, ڍ]
           shift: ['|', ٺ]
         KC_C:
@@ -3686,14 +2978,12 @@ unreviewed:
           base: [ر, د]
           shift: [ڑ, ڊ]
         KC_DOT:
-          altgr: [null, ۔]
           base: [۔, .]
           shift: ['>', ”]
         KC_E:
           base: [ھ, ي]
           shift: [ذ, ِ]
         KC_EQUAL:
-          altgr: [null, '=']
           base: ['=', ڌ]
         KC_F:
           base: [ن, ف]
@@ -3705,7 +2995,6 @@ unreviewed:
           base: ['`', ’]
           shift: ['~', ‘]
         KC_H:
-          altgr: [null, ہ]
           base: [ہ, ه]
           shift: [ء, ح]
         KC_I:
@@ -3726,7 +3015,6 @@ unreviewed:
         KC_M:
           base: [ع, م]
         KC_MINUS:
-          altgr: [null, '-']
           base: ['-', ڏ]
         KC_N:
           base: [غ, ن]
@@ -3759,17 +3047,14 @@ unreviewed:
           base: [؛, ک]
           shift: [':', ؛]
         KC_SLASH:
-          altgr: [null, /]
           base: [/, ئ]
         KC_T:
-          altgr: [null, ة]
           base: [ٹ, ت]
           shift: [ث, ٽ]
         KC_U:
           base: [ت, ع]
           shift: [ۃ, غ]
         KC_V:
-          altgr: [null, ؤ]
           base: [س, ڀ]
         KC_X:
           base: [ف, خ]
@@ -3783,28 +3068,13 @@ unreviewed:
         KC_EQUAL:
           base: [\, ́]
       windows:
-        KC_A:
-          altgr: [á, â]
         KC_BACKSLASH:
-          altgr: [null, '''']
           base: ['''', đ]
           shift: ['*', Đ]
-        KC_COMMA:
-          altgr: [null, <]
-        KC_DOT:
-          altgr: [null, '>']
-        KC_GRAVE:
-          altgr: [null, '|']
-        KC_H:
-          altgr: [ȟ, ǥ]
-        KC_LBRC:
-          altgr: [null, ̈]
         KC_NONUS_BACKSLASH:
-          altgr: ['|', ǯ]
           base: [<, ž]
           shift: ['>', Ž]
         KC_Q:
-          altgr: [â, q]
           base: [q, á]
           shift: [Q, Á]
         KC_RBRC:
@@ -3822,8 +3092,6 @@ unreviewed:
           altgr: [null, y]
           base: [y, ŧ]
           shift: [Y, Ŧ]
-        KC_Z:
-          altgr: [ž, ʒ]
     se-NO:
       linux:
         KC_0:
@@ -3871,10 +3139,7 @@ unreviewed:
           shift: [(, '*']
         KC_9:
           shift: [), (]
-        KC_A:
-          altgr: [á, â]
         KC_BACKSLASH:
-          altgr: [null, '''']
           base: ['''', đ]
           shift: ['*', Đ]
         KC_COMMA:
@@ -3887,17 +3152,13 @@ unreviewed:
         KC_GRAVE:
           base: ['|', '`']
           shift: [§, '~']
-        KC_H:
-          altgr: [ȟ, ǥ]
         KC_MINUS:
           base: [+, '-']
           shift: ['?', _]
         KC_NONUS_BACKSLASH:
-          altgr: [null, ǯ]
           base: [<, ž]
           shift: ['>', Ž]
         KC_Q:
-          altgr: [â, q]
           base: [q, á]
           shift: [Q, Á]
         KC_RBRC:
@@ -3923,28 +3184,13 @@ unreviewed:
         KC_EQUAL:
           base: [\, ́]
       windows:
-        KC_A:
-          altgr: [á, â]
         KC_BACKSLASH:
-          altgr: [null, '''']
           base: ['''', đ]
           shift: ['*', Đ]
-        KC_COMMA:
-          altgr: [null, <]
-        KC_DOT:
-          altgr: [null, '>']
-        KC_GRAVE:
-          altgr: [null, '|']
-        KC_H:
-          altgr: [ȟ, ǥ]
-        KC_LBRC:
-          altgr: [null, ̈]
         KC_NONUS_BACKSLASH:
-          altgr: ['|', ǯ]
           base: [<, ž]
           shift: ['>', Ž]
         KC_Q:
-          altgr: [â, q]
           base: [q, á]
           shift: [Q, Á]
         KC_RBRC:
@@ -3962,8 +3208,6 @@ unreviewed:
           altgr: [null, y]
           base: [y, ŧ]
           shift: [Y, Ŧ]
-        KC_Z:
-          altgr: [ž, ʒ]
     si-LK:
       windows:
         KC_J:
@@ -3988,10 +3232,6 @@ unreviewed:
         KC_NONUS_BACKSLASH:
           base: [\, <]
           shift: ['|', '>']
-    sx-IT:
-      linux:
-        KC_5:
-          altgr: [½, €]
     ta-IN:
       linux:
         KC_0:
@@ -4224,142 +3464,25 @@ unreviewed:
         KC_RBRC:
           base: [ጨ, ']']
           shift: [ኀ, '}']
-    tk-TM:
-      linux:
-        KC_SLASH:
-          altgr: [/, \]
     tl-PH:
       windows:
-        KC_A:
-          altgr: [null, æ]
-        KC_E:
-          altgr: [null, œ]
-        KC_N:
-          altgr: [null, ñ]
         KC_NONUS_BACKSLASH:
           base: [\, <]
           shift: ['|', '>']
-        KC_O:
-          altgr: [null, ø]
-        KC_P:
-          altgr: [null, ₱]
     tn-BW:
       linux:
-        KC_0:
-          altgr: [̌, ’]
-        KC_1:
-          altgr: ['1', ¡]
-        KC_2:
-          altgr: ['2', ²]
-        KC_3:
-          altgr: ['3', ³]
-        KC_4:
-          altgr: ['4', ¤]
-        KC_5:
-          altgr: ['5', €]
-        KC_6:
-          altgr: [̂, ¼]
-        KC_7:
-          altgr: ['7', ½]
-        KC_8:
-          altgr: [̇, ¾]
-        KC_9:
-          altgr: [̆, ‘]
-        KC_A:
-          altgr: [a, á]
-        KC_BACKSLASH:
-          altgr: [\, ¬]
-        KC_C:
-          altgr: [c, ©]
-        KC_COMMA:
-          altgr: [',', ç]
-        KC_D:
-          altgr: [d, ð]
-        KC_DOT:
-          altgr: [., š]
-        KC_E:
-          altgr: [e, é]
-        KC_EQUAL:
-          altgr: ['=', ×]
-        KC_I:
-          altgr: [i, í]
-        KC_L:
-          altgr: [l, ø]
-        KC_LBRC:
-          altgr: ['[', «]
-        KC_M:
-          altgr: [m, µ]
-        KC_MINUS:
-          altgr: [̄, ¥]
-        KC_N:
-          altgr: [n, ñ]
         KC_NONUS_BACKSLASH:
           base: [<, \]
           shift: ['>', '|']
-        KC_O:
-          altgr: [o, ó]
-        KC_P:
-          altgr: [p, ö]
-        KC_Q:
-          altgr: [q, ä]
-        KC_R:
-          altgr: [r, ®]
-        KC_RBRC:
-          altgr: [']', »]
-        KC_S:
-          altgr: [s, ß]
-        KC_SEMICOLON:
-          altgr: [̤, ¶]
-        KC_SLASH:
-          altgr: [/, ¿]
-        KC_T:
-          altgr: [t, þ]
-        KC_U:
-          altgr: [u, ú]
-        KC_W:
-          altgr: [w, å]
-        KC_Y:
-          altgr: [y, ü]
-        KC_Z:
-          altgr: [z, æ]
-    tr-TR:
-      linux:
-        KC_A:
-          altgr: [â, æ]
-        KC_I:
-          altgr: [î, i]
     tt-RU:
       linux:
-        KC_0:
-          altgr: ['0', '}']
-        KC_2:
-          altgr: ['2', '@']
-        KC_3:
-          altgr: ['3', '#']
-        KC_4:
-          altgr: ['4', $]
-        KC_7:
-          altgr: ['7', '[']
-        KC_8:
-          altgr: [₽, ']']
-        KC_9:
-          altgr: ['9', '{']
-        KC_COMMA:
-          altgr: [б, <]
-        KC_DOT:
-          altgr: [ю, '>']
         KC_NONUS_BACKSLASH:
           base: [/, \]
           shift: ['|', /]
-        KC_QUOTE:
-          altgr: [э, '''']
     ty-PF:
       linux:
         KC_GRAVE:
           shift: ['~', null]
-      windows:
-        KC_NONUS_BACKSLASH:
-          altgr: [null, '|']
     ug-CN:
       linux:
         KC_LBRC:
@@ -4371,15 +3494,8 @@ unreviewed:
           shift: [», null]
     uk-UA:
       linux:
-        KC_2:
-          altgr: [², «]
         KC_GRAVE:
           shift: [ʼ, ’]
-        KC_U:
-          altgr: [г, Ґ]
-      windows:
-        KC_2:
-          altgr: [null, «]
     ur-PK:
       linux:
         KC_0:
@@ -4399,10 +3515,8 @@ unreviewed:
           altgr: ['6', ۶]
         KC_7:
           altgr: ['7', ۷]
-          shift: ['&', null]
         KC_8:
           altgr: ['8', ۸]
-          shift: ['*', null]
         KC_9:
           altgr: ['9', ۹]
         KC_A:
@@ -4509,10 +3623,8 @@ unreviewed:
           altgr: [null, ۶]
         KC_7:
           altgr: [null, ۷]
-          shift: [ۖ, null]
         KC_8:
           altgr: [null, ۸]
-          shift: [٭, null]
         KC_9:
           altgr: [null, ۹]
     uz-UZ:
@@ -4648,15 +3760,10 @@ unreviewed:
         KC_Z:
           shift: [ⵡ, null]
     zh-CN:
-      linux:
-        KC_V:
-          altgr: [v, ü]
       windows:
         KC_NONUS_BACKSLASH:
           base: [\, <]
           shift: ['|', '>']
-        KC_V:
-          altgr: [null, ü]
     zu-ZA:
       windows:
         KC_NONUS_BACKSLASH:
@@ -4761,3 +3868,11 @@ caps-unreviewed:
           caps: [<, Ž]
         KC_RBRC:
           caps: [̈, Ŋ]
+private-code:
+  why: xkb af(ps) types the Afghani sign as U+E60B, a private code of old Pashto fonts; the keycap shows the sign
+    itself, U+060B
+  cells:
+    ps-AF:
+      linux:
+        KC_4:
+          shift: [, ؋]

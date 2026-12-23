@@ -135,8 +135,8 @@
       "index": 1,
       "slot_offset": 118784,
       "slot_size": 81920,
-      "total_size": 55072,
-      "font_count": 14,
+      "total_size": 56140,
+      "font_count": 18,
       "fonts": [
         {
           "all_fonts_index": 106,
@@ -147,7 +147,7 @@
         {
           "all_fonts_index": 107,
           "symbol": "NotoSansArabic_Regular_Isolated_16pt16b",
-          "first": 1548,
+          "first": 1545,
           "last": 1641
         },
         {
@@ -219,8 +219,32 @@
         {
           "all_fonts_index": 218,
           "symbol": "NotoSansArabic_Regular_ArabicHint_17px16b",
-          "first": 853540,
+          "first": 853513,
           "last": 853714
+        },
+        {
+          "all_fonts_index": 229,
+          "symbol": "NotoSansArabic_Regular_ArabPres_16pt16b",
+          "first": 65010,
+          "last": 65010
+        },
+        {
+          "all_fonts_index": 230,
+          "symbol": "NotoSansArabic_Regular_ArabRial_22px16b",
+          "first": 65020,
+          "last": 65020
+        },
+        {
+          "all_fonts_index": 231,
+          "symbol": "NotoSansMath_Regular_ArabAngle_16pt16b",
+          "first": 10216,
+          "last": 10217
+        },
+        {
+          "all_fonts_index": 232,
+          "symbol": "NotoSansMath_Regular_ArabAngleHint_17px16b",
+          "first": 862184,
+          "last": 862185
         }
       ]
     },
@@ -257,8 +281,8 @@
       "index": 3,
       "slot_offset": 299008,
       "slot_size": 262144,
-      "total_size": 191344,
-      "font_count": 56,
+      "total_size": 194360,
+      "font_count": 59,
       "fonts": [
         {
           "all_fonts_index": 52,
@@ -595,6 +619,24 @@
           "symbol": "NotoSerifTibetan_Regular_TibetanHintMatra_20px7b",
           "first": 910050,
           "last": 910099
+        },
+        {
+          "all_fonts_index": 233,
+          "symbol": "NotoSansGurmukhi_Regular_GurmukhiKhanda_16pt16b",
+          "first": 9772,
+          "last": 9772
+        },
+        {
+          "all_fonts_index": 234,
+          "symbol": "NotoSansDevanagari_Regular_DevaHead_16pt16b",
+          "first": 43259,
+          "last": 43259
+        },
+        {
+          "all_fonts_index": 235,
+          "symbol": "NotoSansKhmer_Regular_KhmerSym_24px16b",
+          "first": 6624,
+          "last": 6655
         }
       ]
     },

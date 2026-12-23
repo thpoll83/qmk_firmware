@@ -4,7 +4,6 @@ cells:
   header: [sq-AL, null, null, null]
   KC_B: [b, B, null, '{']
   KC_D: [d, D, null, LATIN_0110]
-  KC_E: [null, null, null, EURO_SIGN]
   KC_F: [f, F, null, '[']
   KC_G: [g, G, null, ']']
   KC_K: [k, K, null, LATIN_0142]

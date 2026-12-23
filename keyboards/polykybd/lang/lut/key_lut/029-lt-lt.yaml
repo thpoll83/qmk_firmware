@@ -3,7 +3,6 @@
 cells:
   header: [lt-LT, null, null, null]
   KC_E: [null, null, null, EURO_SIGN]
-  KC_Q: [null, null, null, '@']
   KC_1: [U"\f\f" LATIN_0105, LATIN_0104, null, 1]
   KC_2: [U"\f\f" LATIN_010D, LATIN_010C, null, 2]
   KC_3: [U"\f\f" LATIN_0119, LATIN_0118, null, 3]
@@ -15,7 +14,7 @@ cells:
   KC_9: [9, (, 9, null]
   KC_0: [ZERO, ), ZERO, null]
   KC_MINUS: ['-', _, '-', null]
-  KC_EQUAL: [U"\f\f" LATIN_017E, LATIN_017D, null, null]
+  KC_EQUAL: [U"\f\f" LATIN_017E, LATIN_017D, null, EQUALS]
   '{letter.hoffset}': [null, HIDE, null, 56]
   '{letter.voffset}': [null, HIDE, null, 16]
   '{num.hoffset}': [null, 30, null, 57]

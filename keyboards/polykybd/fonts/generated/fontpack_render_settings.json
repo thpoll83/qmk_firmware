@@ -2117,6 +2117,67 @@
       "composite": true,
       "seq_first": 910050,
       "source_file": "NotoSerifTibetan-Regular.ttf"
+    },
+    "229": {
+      "size": 16,
+      "hinting": "auto",
+      "variant": "_ArabPres_",
+      "render_height": 40,
+      "source": "noto-sans-arabic",
+      "source_file": "NotoSansArabic-Regular.ttf"
+    },
+    "230": {
+      "pixel_size": 22,
+      "hinting": "auto",
+      "variant": "_ArabRial_",
+      "render_height": 40,
+      "yadvance": 40,
+      "source": "noto-sans-arabic",
+      "source_file": "NotoSansArabic-Regular.ttf"
+    },
+    "231": {
+      "size": 16,
+      "hinting": "auto",
+      "variant": "_ArabAngle_",
+      "render_height": 40,
+      "source": "noto-sans-math",
+      "source_file": "NotoSansMath-Regular.ttf"
+    },
+    "232": {
+      "pixel_size": 17,
+      "hinting": "auto",
+      "variant": "_ArabAngleHint_",
+      "render_height": 40,
+      "yadvance": 40,
+      "offset": 851968,
+      "bits": 32,
+      "source": "noto-sans-math",
+      "source_file": "NotoSansMath-Regular.ttf"
+    },
+    "233": {
+      "size": 16,
+      "hinting": "auto",
+      "variant": "_GurmukhiKhanda_",
+      "render_height": 40,
+      "source": "noto-sans-gurmukhi",
+      "source_file": "NotoSansGurmukhi-Regular.ttf"
+    },
+    "234": {
+      "size": 16,
+      "hinting": "auto",
+      "variant": "_DevaHead_",
+      "render_height": 40,
+      "source": "noto-sans-devanagari",
+      "source_file": "NotoSansDevanagari-Regular.ttf"
+    },
+    "235": {
+      "pixel_size": 24,
+      "hinting": "auto",
+      "variant": "_KhmerSym_",
+      "render_height": 40,
+      "yadvance": 40,
+      "source": "noto-sans-khmer",
+      "source_file": "NotoSansKhmer-Regular.ttf"
     }
   }
 }

@@ -2,10 +2,14 @@
 # Rows are named in _rows.yaml. lang/lang_table.py documents the format.
 cells:
   header: [yo-NG, null, null, null]
-  KC_Q: [LATIN_1EB9, LATIN_1EB8, null, q]
-  KC_V: [LATIN_1E63, LATIN_1E62, null, v]
-  KC_X: [LATIN_1ECD, LATIN_1ECC, null, x]
-  KC_4: [4, NAIRA_SIGN, 4, $]
+  KC_Q: [LATIN_1EB9, LATIN_1EB8, null, null]
+  KC_V: [LATIN_1E63, LATIN_1E62, null, null]
+  KC_X: [LATIN_1ECD, LATIN_1ECC, null, null]
+  KC_4: [4, NAIRA_SIGN, 4, null]
+  KC_5: [null, null, null, EURO_SIGN]
+  KC_9: [null, null, null, PUNCT_2018]
+  KC_0: [null, null, null, PUNCT_2019]
+  KC_SEMICOLON: [null, null, null, PILCROW]
   '{letter.hoffset}': [null, HIDE, null, 50]
   '{letter.voffset}': [null, HIDE, null, 12]
   '{num.hoffset}': [null, 28, null, 56]

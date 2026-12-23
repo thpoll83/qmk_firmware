@@ -52,6 +52,27 @@ characters on Windows, macOS and Linux, so one set cannot be right everywhere.
   (`lang/scripts/gen_altgr_levels.py`). The keycap tuner offers them as a choice per
   key and OS: one of them, or both side by side. For Linux and macOS its export sets
   the key's `altgr` entry here.
+- **While Shift is held the hint shows the Shift+AltGr character**, and no hint where
+  Shift+AltGr types nothing (maintainer's rule, 2026-12-23). Shift+AltGr held draws the
+  same character at full size, or the Shift legend. cog writes the table `shift_altgr[]`
+  from `lang/shift_altgr.py`, which compares the AltGr cell with the reference layouts
+  (`os_typed.yaml`; `altgr_levels.yaml` for macOS). Nothing is entered by hand. The cell
+  stays unchanged with Shift when it is no answer to "what does AltGr type": the kana, the
+  Latin letters of Cherokee, an undecided difference, a cell that has the Shift+AltGr
+  character already, and a macOS key without data.
+- **A keycap shows an AltGr character only when it is used** (maintainer's rule,
+  2026-12-23). `lang/altgr_use.py` has the list: what the national Windows layout types with
+  AltGr; an ASCII sign, a letter or a quotation mark of the language and a currency sign
+  that no key types without AltGr; and on the digit and symbol keys £ ¢ ¥ § ° • ™ – — … ± × ÷.
+  The other characters of xkb and macOS (ð ŋ ħ ← ⅜ ¹ ∞) have no hint. A character on two
+  keys is shown once.
+
+  `python3 lang/altgr_use.py` prints the characters per layout and OS.
+  `lang/altgr_use.yaml` has the decisions by hand, with the reason. The letters, quotation
+  marks and currency are in `lang/cldr_writing.yaml` (CLDR 49).
+  `lang/scripts/gen_altgr_hints.py` prints the cells for `apply_tuner.py`.
+- No hint repeats a legend of its key: the Hindi 1 key shows १ and has no १ hint, although
+  Windows types it with AltGr (`lang/tests/altgr_use_test.py`).
 
 ## Current entries
 
@@ -64,6 +85,10 @@ layout the host selects (`polyhost/input/xkb_variants.py`).
 | ig-NG | Linux | xkb `ng(igbo)`: ị ṅ ụ ọ on the base of Q X ; [, the replaced characters on AltGr; no AltGr letters on I U O N; Shift+4 ₦, AltGr+4 $ |
 | ig-NG | macOS | Shift+6 types &, Caps Lock+6 types I (Apple's table) |
 | ha-NG | Linux | the host selects plain `ng` (`ng(hausa)` has no ɓ or ƙ): no AltGr letters; Shift+4 ₦, AltGr+4 $ |
+| fa-IR | Linux | xkb `ir`: ﷼ on Shift+4, and ۀ on AltGr+G (Windows Persian: Shift+G) |
+| ur-PK sd-PK | Linux | xkb `pk` types & * (ur-PK) and ۽ * (sd-PK) on Shift+7 8; Windows types ۖ ٭ |
+| pa-IN | Linux | xkb `in(guru)`: ☬ on Shift+5 |
+| mr-IN | Linux | xkb `in(marathi)`: the headstroke ꣻ on Shift+B |
 | ha-NG | macOS | the ' key types ʼ (U+02BC), also with Caps Lock; no font has it, so the legend is ’ |
 | yo-NG | Windows | the column follows xkb `ng(yoruba)`. Windows Yoruba is US QWERTY: q x v on Q X V, $ on Shift+4; ẹ ọ ṣ come from the `\` dead key |
 | yo-NG | macOS | US QWERTY with ẹ ọ ṣ on Option+E O S; [ and ] are the acute and grave tone dead keys, and type [ ] with Caps Lock; Shift+6 types &, Caps Lock+6 types I |
@@ -87,7 +112,7 @@ layout the host selects (`polyhost/input/xkb_variants.py`).
 | km-KH lo-LA my-MM bo-CN dz-BT dv-MV | Linux | xkb `kh` `la` `mm` `cn(tib)` `bt` `mv` differ from the Windows layouts on 41, 21, 6, 48, 2 and 7 keys; the generator writes those keys with all four legends |
 | bo-CN | Linux | M is the subjoin key (no character); its legend is the halanta on the dotted circle, ྅ on AltGr |
 | gd-GB | Linux | xkb `gb(gla)`: à è ì ò ù on AltGr (Windows: á é í ó ú), nothing on AltGr+Y, the UK grave key |
-| ar-SA and the other ar-* | Linux | xkb `ara`: the Arabic-Indic digits on AltGr+1..0 and چ گ ژ ڤ پ ٱ on AltGr+[ ; . T F H. The column follows Windows Arabic (101), which has no AltGr characters |
+| ar-SA and the other ar-* | Linux | xkb `ara`: the Arabic-Indic digits on AltGr+1..0 چ گ ژ ڤ پ ٱ on AltGr+[ ; . T F H, and ٪ ٭ ⟨ ⟩ on AltGr+` / \ ' (the brackets drawn mirrored). The column follows Windows Arabic (101), which has no AltGr characters |
 | ar-DZ ar-MA ar-TN | Linux | The column follows Windows Arabic (102) AZERTY, the Windows default for the three countries. xkb `dz(ar)`, `ma` and `ara(azerty)` have the same number row, but the vowel signs and brackets of Arabic (101) on Shift+A S C V [ ], and ذ on the key left of 1 |
 | ar-DZ ar-MA ar-TN | macOS | Apple Arabic - AZERTY: the brackets on 5 and - are the other way round than on Windows; Shift+A S C V [ ] as on Linux. ⚠️ From a third-party layout list, not yet checked with `dump_macos_layout.py` |
 | sm-WS to-TO | Linux | xkb has no layout for them; the host selects `us(haw)`: ʻ on the ' key, ' on AltGr+' |
@@ -102,25 +127,11 @@ layout the host selects (`polyhost/input/xkb_variants.py`).
 | sk-SK | Windows | Caps Lock leaves the number row lower case (ľ š č ť ž ý á í é); xkb `sk` and macOS Slovak type the capitals, which the table shows |
 | pt-BR | Linux | xkb `br`: © on AltGr+C (Windows Portuguese (Brazil ABNT): ₢, the table) |
 
-### AltGr hints that only Linux types (2026-12)
+### AltGr hints per system (2026-12)
 
-Many `key_lut` columns show the AltGr legends of their xkb layout. Where the culture's
-default Windows layout does not type a hint on AltGr (nor on Shift+AltGr), the
-`windows` block clears it, or shows what Windows types on AltGr there. The `macos`
-block clears a hint only where macOS types nothing new on Option; where it types
-another character the hint stays, as for every other macOS Option key (see the audit
-below). Each block's comment names the xkb and Windows layouts. 205 keys in 54 layouts:
-
-- Cleared on Windows: ba-RU (digits), be-BY, da-DK, en-CA, en-NG, en-PH, en-ZA, the
-  Spanish layouts of Latin America and gn-PY (Windows Latin American), fo-FO, fr-BE,
-  fr-CA, the French layouts on the key left of Z, kk-KZ, kl-GL, lt-LT, mi-NZ (Windows
-  Maori types macrons with a dead key), mn-MN, mt-MT (Maltese 47-key), nb-NO, nl-BE,
-  nl-NL, nn-NO, se-NO, sl-SI, sq-AL, uk-UA (Ukrainian (Enhanced)).
-- Another character on Windows: lv-LV (Latvian (Standard): « » ’ on 2 3 6; the brackets
-  are on the keys right of P), ps-AF (ى إ ~), de-CH, fr-CH, lb-LU and en-GB (¦, not |).
-- Also cleared on macOS: lt-LT Q, lv-LV 1 5, mn-MN G H K.
-- sv-SE and fi-FI had @ on AltGr+Q, which no OS types (xkb ω or q, macOS •). The cell
-  is removed from `key_lut`.
+The column has the AltGr hints of Windows, the `linux` and `macos` blocks the differences.
+ck-US is the only layout with AltGr entries in a `windows` block: its 1 2 3 keys type words
+on Windows. The characters come from the rule above.
 
 Not covered: en-IE, bm-ML, bn-BD and ka-GE, where CLDR has no file for the default
 Windows layout or the default is unclear. Which form a dead-key glyph takes

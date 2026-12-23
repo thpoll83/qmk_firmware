@@ -25,11 +25,20 @@ ha-NG:
     # Apple Hausa types ʼ (U+02BC) on the ' key, also with Caps Lock; the fonts have no
     # U+02BC, so the legend is the same-looking ’. Option on 5 9 0 ; ' types Apple's
     # symbols, not € ‘ ’ ¶ ’.
-    KC_QUOTE: {base: "PUNCT_2019", caps: "PUNCT_2019", altgr: ""}
-    KC_5: {altgr: ""}
+    KC_QUOTE: {base: "PUNCT_2019", caps: "PUNCT_2019", altgr: "'"}
+    KC_5: {altgr: 'U"\f\f\f" SECTION'}
     KC_9: {altgr: ""}
     KC_0: {altgr: ""}
-    KC_SEMICOLON: {altgr: ""}
+    KC_SEMICOLON: {altgr: "ARMENIAN_2026"}
+    KC_2: {altgr: "™"}
+    KC_3: {altgr: 'U"\f\f\f" POUND_SIGN'}
+    KC_4: {altgr: "CENT_SIGN"}
+    KC_7: {altgr: "PILCROW"}
+    KC_8: {altgr: "PUNCT_2022"}
+    KC_MINUS: {altgr: 'U"–"'}
+    KC_LBRC: {altgr: "PUNCT_201C"}
+    KC_RBRC: {altgr: "PUNCT_2018"}
+    KC_SLASH: {altgr: "DEVISION_SIGN"}
 
 ig-NG:
   linux:
@@ -57,15 +66,24 @@ ig-NG:
     KC_0: {altgr: ""}
     KC_SEMICOLON: {altgr: ""}
     KC_QUOTE: {altgr: ""}
+    KC_2: {altgr: "™"}
+    KC_3: {altgr: 'U"\f\f\f" POUND_SIGN'}
+    KC_4: {altgr: "CENT_SIGN"}
+    KC_7: {altgr: "PILCROW"}
+    KC_8: {altgr: "PUNCT_2022"}
+    KC_MINUS: {altgr: 'U"–"'}
+    KC_LBRC: {altgr: "PUNCT_201C"}
+    KC_RBRC: {altgr: "PUNCT_2018"}
+    KC_SLASH: {altgr: "DEVISION_SIGN"}
 
 yo-NG:
   windows:
     # The column follows xkb ng(yoruba). Windows Yoruba is US QWERTY: ẹ ọ ṣ come from
     # the \ dead key, Shift+4 is $.
-    KC_Q: {base: "q", shift: "Q", altgr: ""}
-    KC_X: {base: "x", shift: "X", altgr: ""}
-    KC_V: {base: "v", shift: "V", altgr: ""}
-    KC_4: {shift: "$", altgr: ""}
+    KC_Q: {base: "q", shift: "Q"}
+    KC_X: {base: "x", shift: "X"}
+    KC_V: {base: "v", shift: "V"}
+    KC_4: {shift: "$"}
   macos:
     # Apple Yoruba is US QWERTY with ẹ ọ ṣ on Option+E O S, and the [ ] keys are the
     # acute and grave tone dead keys; Caps Lock on them types [ ]. Shift+6 types &, Caps
@@ -73,13 +91,32 @@ yo-NG:
     KC_Q: {base: "q", shift: "Q", altgr: ""}
     KC_X: {base: "x", shift: "X", altgr: ""}
     KC_V: {base: "v", shift: "V", altgr: ""}
-    KC_4: {shift: "$", altgr: ""}
+    KC_4: {shift: "$", altgr: "CENT_SIGN"}
     KC_E: {altgr: "LATIN_1EB9"}
     KC_O: {altgr: "LATIN_1ECD"}
     KC_S: {altgr: "LATIN_1E63"}
-    KC_LBRC: {base: "ACUTE_ACCENT", shift: "", caps: "["}
-    KC_RBRC: {base: "GRAVE_ACCENT", shift: "", caps: "]"}
+    KC_LBRC: {base: "ACUTE_ACCENT", shift: "", caps: "[", altgr: "PUNCT_201C"}
+    KC_RBRC: {base: "GRAVE_ACCENT", shift: "", caps: "]", altgr: "PUNCT_2018"}
     KC_6: {base: "6", shift: "&", caps: "I"}
+    KC_2: {altgr: "™"}
+    KC_3: {altgr: 'U"\f\f\f" POUND_SIGN'}
+    KC_5: {altgr: ""}
+    KC_7: {altgr: "PILCROW"}
+    KC_8: {altgr: "PUNCT_2022"}
+    KC_9: {altgr: ""}
+    KC_0: {altgr: ""}
+    KC_MINUS: {altgr: 'U"–"'}
+    KC_SEMICOLON: {altgr: ""}
+    KC_SLASH: {altgr: "DEVISION_SIGN"}
+  linux:
+    KC_Q: {altgr: "q"}
+    KC_V: {altgr: "v"}
+    KC_X: {altgr: "x"}
+    KC_4: {altgr: "$"}
+    KC_5: {altgr: ""}
+    KC_9: {altgr: ""}
+    KC_0: {altgr: ""}
+    KC_SEMICOLON: {altgr: ""}
 
 as-IN:
   linux:
@@ -88,6 +125,7 @@ as-IN:
     # Shift+J.
     KC_J: {base: "BENGALI_09B0", shift: "\u09DD", caps: "BENGALI_09B0"}
     KC_B: {base: "BENGALI_09AC", caps: "BENGALI_09AC"}
+    KC_4: {altgr: 'U"\x20b9"'}
 
 ug-CN:
   linux:
@@ -113,6 +151,7 @@ kn-IN:
     KC_EQUAL: {altgr: ""}
     KC_W: {altgr: ""}
     KC_S: {altgr: ""}
+    KC_4: {altgr: 'U"\x20b9"'}
 
 ml-IN:
   linux:
@@ -128,6 +167,9 @@ ml-IN:
     KC_6: {shift: "^"}
     KC_8: {shift: "*"}
     KC_SLASH: {shift: "?"}
+    KC_Q: {altgr: ""}
+    KC_4: {altgr: 'U"\x20b9"'}
+  macos:
     KC_Q: {altgr: ""}
 
 or-IN:
@@ -145,6 +187,7 @@ or-IN:
     KC_LBRC: {altgr: ""}
     KC_X: {altgr: ""}
     KC_DOT: {shift: "", altgr: ""}
+    KC_4: {altgr: 'U"\x20b9"'}
 
 si-LK:
   linux:
@@ -153,7 +196,7 @@ si-LK:
     # digits and punctuation. Every key that differs from the Windows column is listed
     # with all four legends; lang/scripts/_gen_tier3a_cols.py writes this block
     # (si_linux). xkeyboard-config 2.41.
-    KC_A: {base: "SINHALA_0D85", shift: "SINHALA_0D86", caps: "SINHALA_0D85", altgr: "SINH_DC_0DCA"}
+    KC_A: {base: "SINHALA_0D85", shift: "SINHALA_0D86", caps: "SINHALA_0D85", altgr: ""}
     KC_B: {base: "SINHALA_0DB6", shift: "SINHALA_0DB7", caps: "SINHALA_0DB6", altgr: ""}
     KC_C: {base: "SINHALA_0DA0", shift: "SINHALA_0DA1", caps: "SINHALA_0DA0", altgr: ""}
     KC_D: {base: "SINHALA_0DAF", shift: "SINHALA_0DB0", caps: "SINHALA_0DAF", altgr: "SINHALA_0DA9"}
@@ -195,9 +238,9 @@ si-LK:
     KC_RBRC: {base: "]", shift: "}", caps: "]", altgr: ""}
     KC_SEMICOLON: {base: ";", shift: ":", caps: ";", altgr: ""}
     KC_QUOTE: {base: "'", shift: "QUOTE", caps: "'", altgr: ""}
-    KC_COMMA: {base: "COMMA", shift: "<", caps: "COMMA", altgr: "SINH_DC_0DCA"}
+    KC_COMMA: {base: "COMMA", shift: "<", caps: "COMMA", altgr: ""}
     KC_DOT: {base: ".", shift: ">", caps: ".", altgr: "SINHALA_0DF4"}
-    KC_NONUS_BACKSLASH: {altgr: 'U"\f\x06\x06\x06" U"|"'}
+    KC_NONUS_BACKSLASH: {altgr: ""}
 
 km-KH:
   linux:
@@ -205,19 +248,19 @@ km-KH:
     # column is listed with all four legends; lang/scripts/_gen_tier3b_cols.py writes
     # this block (linux). xkeyboard-config 2.41.
     KC_A: {base: "KHMR_DC_17B6", shift: "", caps: "KHMR_DC_17B6", altgr: ""}
-    KC_B: {base: "KHMER_1794", shift: "KHMER_1796", caps: "KHMER_1794", altgr: "KHMER_179E"}
+    KC_B: {base: "KHMER_1794", shift: "KHMER_1796", caps: "KHMER_1794", altgr: ""}
     KC_C: {base: "KHMER_1785", shift: "KHMER_1787", caps: "KHMER_1785", altgr: ""}
     KC_G: {base: "KHMER_1784", shift: "KHMER_17A2", caps: "KHMER_1784", altgr: ""}
     KC_I: {base: "KHMR_DC_17B7", shift: "U\"\\b\\b\" KHMR_DC_17B8", caps: "KHMR_DC_17B7", altgr: "KHMER_17A6"}
     KC_J: {base: "KHMR_DC_17D2", shift: "KHMER_1789", caps: "KHMR_DC_17D2", altgr: ""}
-    KC_K: {base: "KHMER_1780", shift: "KHMER_1782", caps: "KHMER_1780", altgr: "KHMER_179D"}
+    KC_K: {base: "KHMER_1780", shift: "KHMER_1782", caps: "KHMER_1780", altgr: ""}
     KC_L: {base: "KHMER_179B", shift: "KHMER_17A1", caps: "KHMER_179B", altgr: ""}
     KC_M: {base: "KHMER_1798", shift: "KHMR_DC_17C6", caps: "KHMER_1798", altgr: ""}
     KC_N: {base: "KHMER_1793", shift: "U\"\\b\\b\\b\" KHMER_178E", caps: "KHMER_1793", altgr: ""}
     KC_P: {base: "KHMER_1795", shift: "KHMER_1797", caps: "KHMER_1795", altgr: "KHMER_17B0"}
-    KC_Q: {base: "KHMER_1786", shift: "KHMER_1788", caps: "KHMER_1786", altgr: "KHMER_17DC"}
+    KC_Q: {base: "KHMER_1786", shift: "KHMER_1788", caps: "KHMER_1786", altgr: ""}
     KC_S: {base: "KHMER_179F", shift: "KHMR_DC_17C3", caps: "KHMER_179F", altgr: ""}
-    KC_T: {base: "KHMER_178F", shift: "U\"\\b\\b\" KHMER_1791", caps: "KHMER_178F", altgr: "KHMER_17A8"}
+    KC_T: {base: "KHMER_178F", shift: 'U"\b\b" KHMER_1791', caps: "KHMER_178F", altgr: ""}
     KC_U: {base: "KHMR_DC_17BB", shift: "U\"\\b\\b\" KHMR_DC_17BC", caps: "KHMR_DC_17BB", altgr: ""}
     KC_V: {base: "KHMER_179C", shift: "", caps: "KHMER_179C", altgr: ""}
     KC_W: {base: "KHMR_DC_17B9", shift: "KHMR_DC_17BA", caps: "KHMR_DC_17B9", altgr: "KHMR_DC_17DD"}
@@ -225,7 +268,7 @@ km-KH:
     KC_Z: {base: "KHMER_178B", shift: "KHMER_178D", caps: "KHMER_178B", altgr: ""}
     KC_1: {base: "KHMER_17E1", shift: "!", caps: "KHMER_17E1", altgr: ""}
     KC_2: {base: "KHMER_17E2", shift: "KHMER_17D7", caps: "KHMER_17E2", altgr: "@"}
-    KC_3: {base: "KHMER_17E3", shift: "QUOTE", caps: "KHMER_17E3", altgr: "KHMR_DC_17D1"}
+    KC_3: {base: "KHMER_17E3", shift: "QUOTE", caps: "KHMER_17E3", altgr: ""}
     KC_4: {base: "KHMER_17E4", shift: "KHMER_17DB", caps: "KHMER_17E4", altgr: "$"}
     KC_5: {base: "KHMER_17E5", shift: "%", caps: "KHMER_17E5", altgr: "EURO_SIGN"}
     KC_6: {base: "KHMER_17E6", shift: "KHMR_DC_17CD", caps: "KHMER_17E6", altgr: "KHMER_17D9"}
@@ -234,15 +277,15 @@ km-KH:
     KC_9: {base: "KHMER_17E9", shift: "(", caps: "KHMER_17E9", altgr: "{"}
     KC_0: {base: "KHMER_17E0", shift: ")", caps: "KHMER_17E0", altgr: "}"}
     KC_MINUS: {base: "KHMER_17A5", shift: "KHMR_DC_17CC", caps: "KHMER_17A5", altgr: "x"}
-    KC_EQUAL: {base: "KHMER_17B2", shift: "EQUALS", caps: "KHMER_17B2", altgr: "KHMR_DC_17CE"}
+    KC_EQUAL: {base: "KHMER_17B2", shift: "EQUALS", caps: "KHMER_17B2", altgr: ""}
     KC_LBRC: {base: "KHMR_DC_17C0", shift: "KHMR_DC_17BF", caps: "KHMR_DC_17C0", altgr: "KHMER_17A9"}
     KC_RBRC: {base: "KHMER_17AA", shift: "KHMER_17A7", caps: "KHMER_17AA", altgr: "KHMER_17B3"}
     KC_BACKSLASH: {base: "KHMER_17AE", shift: "KHMER_17AD", caps: "KHMER_17AE", altgr: "BACKSLASH"}
     KC_NONUS_HASH: {base: "KHMER_17AE", shift: "KHMER_17AD", caps: "KHMER_17AE", altgr: "BACKSLASH"}
-    KC_SEMICOLON: {base: "KHMR_DC_17BE", shift: "", caps: "KHMR_DC_17BE", altgr: "KHMER_17D6"}
+    KC_SEMICOLON: {base: "KHMR_DC_17BE", shift: "", caps: "KHMR_DC_17BE", altgr: ""}
     KC_QUOTE: {base: "KHMR_DC_17CB", shift: "KHMR_DC_17C9", caps: "KHMR_DC_17CB", altgr: "KHMR_DC_17C8"}
     KC_GRAVE: {base: "", shift: "", caps: "", altgr: ""}
-    KC_COMMA: {base: "", shift: "", caps: "", altgr: "COMMA"}
+    KC_COMMA: {base: "", shift: "", caps: "", altgr: ""}
     KC_DOT: {base: "KHMER_17D4", shift: "KHMER_17D5", caps: "KHMER_17D4", altgr: "."}
     KC_SLASH: {base: "KHMR_DC_17CA", shift: "?", caps: "KHMR_DC_17CA", altgr: "/"}
     KC_NONUS_BACKSLASH: {base: "<", shift: ">", caps: "<", altgr: "|"}
@@ -309,9 +352,9 @@ my-MM:
     KC_4: {base: "MYANMAR_1044", shift: "$", caps: "MYANMAR_1044", altgr: "4"}
     KC_5: {base: "MYANMAR_1045", shift: "%", caps: "MYANMAR_1045", altgr: "5"}
     KC_6: {base: "MYANMAR_1046", shift: "^", caps: "MYANMAR_1046", altgr: "6"}
-    KC_BACKSLASH: {base: "MYANMAR_104F", shift: "BACKSLASH", caps: "MYANMAR_104F", altgr: "BACKSLASH"}
-    KC_NONUS_HASH: {base: "MYANMAR_104F", shift: "BACKSLASH", caps: "MYANMAR_104F", altgr: "BACKSLASH"}
-    KC_GRAVE: {base: "GRAVE_ACCENT", shift: "MYANMAR_100E", caps: "GRAVE_ACCENT", altgr: "GRAVE_ACCENT"}
+    KC_BACKSLASH: {base: "MYANMAR_104F", shift: "BACKSLASH", caps: "MYANMAR_104F", altgr: ""}
+    KC_NONUS_HASH: {base: "MYANMAR_104F", shift: "BACKSLASH", caps: "MYANMAR_104F", altgr: ""}
+    KC_GRAVE: {base: "GRAVE_ACCENT", shift: "MYANMAR_100E", caps: "GRAVE_ACCENT", altgr: ""}
     KC_NONUS_BACKSLASH: {base: "<", shift: ">", caps: "<", altgr: "|"}
 
 bo-CN:
@@ -408,7 +451,10 @@ gd-GB:
     KC_O: {altgr: "ò"}
     KC_U: {altgr: "ù"}
     KC_Y: {altgr: ""}
-    KC_GRAVE: {shift: "¬", altgr: "|"}
+    KC_GRAVE: {shift: "¬", altgr: ""}
+    KC_B: {altgr: "PUNCT_201C"}
+    KC_N: {altgr: "PUNCT_201D"}
+    KC_COMMA: {altgr: "PUNCT_2022"}
 
 se-SE:
   linux:
@@ -417,8 +463,47 @@ se-SE:
     # lang/scripts/_gen_tier3b_cols.py writes this block (LINUX_LATIN).
     KC_MINUS: {altgr: "±"}
     KC_LBRC: {altgr: ""}
-    KC_RBRC: {altgr: ""}
-    KC_GRAVE: {base: "|", shift: "§", caps: "|", altgr: "`"}
+    KC_RBRC: {altgr: "~"}
+    KC_GRAVE: {base: "|", shift: "§", caps: "|", altgr: ""}
+    KC_A: {altgr: "LATIN_00E2"}
+    KC_B: {altgr: ""}
+    KC_C: {altgr: ""}
+    KC_D: {altgr: ""}
+    KC_F: {altgr: ""}
+    KC_H: {altgr: "LATIN_01E5"}
+    KC_N: {altgr: "PUNCT_201D"}
+    KC_Q: {altgr: "q"}
+    KC_S: {altgr: ""}
+    KC_T: {altgr: ""}
+    KC_V: {altgr: ""}
+    KC_Z: {altgr: "LATIN_0292"}
+    KC_1: {altgr: "PUNCT_2022"}
+    KC_6: {altgr: "^"}
+    KC_BACKSLASH: {altgr: "'"}
+    KC_COMMA: {altgr: "<"}
+    KC_DOT: {altgr: ">"}
+    KC_SLASH: {altgr: 'U"–"'}
+    KC_NONUS_BACKSLASH: {altgr: "LATIN_01EF"}
+  macos:
+    KC_A: {altgr: "LATIN_00E2"}
+    KC_B: {altgr: ""}
+    KC_C: {altgr: ""}
+    KC_D: {altgr: ""}
+    KC_E: {altgr: "EURO_SIGN"}
+    KC_F: {altgr: ""}
+    KC_H: {altgr: "LATIN_01E5"}
+    KC_N: {altgr: ""}
+    KC_Q: {altgr: "q"}
+    KC_S: {altgr: ""}
+    KC_T: {altgr: ""}
+    KC_V: {altgr: ""}
+    KC_Z: {altgr: "LATIN_0292"}
+    KC_LBRC: {altgr: "DIAERESIS"}
+    KC_BACKSLASH: {altgr: "'"}
+    KC_GRAVE: {altgr: "|"}
+    KC_COMMA: {altgr: "<"}
+    KC_DOT: {altgr: ">"}
+    KC_NONUS_BACKSLASH: {altgr: "LATIN_01EF"}
 
 se-FI:
   linux:
@@ -427,23 +512,120 @@ se-FI:
     # lang/scripts/_gen_tier3b_cols.py writes this block (LINUX_LATIN).
     KC_MINUS: {altgr: "±"}
     KC_LBRC: {altgr: ""}
-    KC_RBRC: {altgr: ""}
-    KC_GRAVE: {base: "|", shift: "§", caps: "|", altgr: "`"}
+    KC_RBRC: {altgr: "~"}
+    KC_GRAVE: {base: "|", shift: "§", caps: "|", altgr: ""}
+    KC_A: {altgr: "LATIN_00E2"}
+    KC_B: {altgr: ""}
+    KC_C: {altgr: ""}
+    KC_D: {altgr: ""}
+    KC_F: {altgr: ""}
+    KC_H: {altgr: "LATIN_01E5"}
+    KC_N: {altgr: "PUNCT_201D"}
+    KC_Q: {altgr: "q"}
+    KC_S: {altgr: ""}
+    KC_T: {altgr: ""}
+    KC_V: {altgr: ""}
+    KC_Z: {altgr: "LATIN_0292"}
+    KC_1: {altgr: "PUNCT_2022"}
+    KC_6: {altgr: "^"}
+    KC_BACKSLASH: {altgr: "'"}
+    KC_COMMA: {altgr: "<"}
+    KC_DOT: {altgr: ">"}
+    KC_SLASH: {altgr: 'U"–"'}
+    KC_NONUS_BACKSLASH: {altgr: "LATIN_01EF"}
+  macos:
+    KC_A: {altgr: "LATIN_00E2"}
+    KC_B: {altgr: ""}
+    KC_C: {altgr: ""}
+    KC_D: {altgr: ""}
+    KC_E: {altgr: "EURO_SIGN"}
+    KC_F: {altgr: ""}
+    KC_H: {altgr: "LATIN_01E5"}
+    KC_N: {altgr: ""}
+    KC_Q: {altgr: "q"}
+    KC_S: {altgr: ""}
+    KC_T: {altgr: ""}
+    KC_V: {altgr: ""}
+    KC_Z: {altgr: "LATIN_0292"}
+    KC_LBRC: {altgr: "DIAERESIS"}
+    KC_BACKSLASH: {altgr: "'"}
+    KC_GRAVE: {altgr: "|"}
+    KC_COMMA: {altgr: "<"}
+    KC_DOT: {altgr: ">"}
+    KC_NONUS_BACKSLASH: {altgr: "LATIN_01EF"}
 
 en-IN:
-  # AltGr ā on A and ˍ on - (Shift+AltGr) are the Windows layout's. xkb in(eng) has no
-  # AltGr characters there; Apple ABC-India types ¯ (dead key) and –.
+  # The AltGr letters and ˍ on - (Shift+AltGr) are the Windows layout's. xkb in(eng) has no
+  # AltGr characters there; on macOS it is what Apple ABC-India types, empty where no font
+  # has the character.
   linux:
     KC_A: {altgr: ""}
+    KC_D: {altgr: ""}
+    KC_E: {altgr: ""}
+    KC_G: {altgr: ""}
+    KC_H: {altgr: ""}
+    KC_I: {altgr: ""}
+    KC_M: {altgr: ""}
+    KC_N: {altgr: ""}
+    KC_O: {altgr: ""}
+    KC_Q: {altgr: ""}
+    KC_S: {altgr: ""}
+    KC_T: {altgr: ""}
+    KC_U: {altgr: ""}
+    KC_X: {altgr: ""}
+    KC_Y: {altgr: ""}
     KC_MINUS: {altgr: ""}
   macos:
-    KC_A: {altgr: 'U"\xaf"'}
+    KC_A: {altgr: ""}
+    KC_D: {altgr: 'U"\xf0"'}
+    KC_E: {altgr: ""}
+    KC_G: {altgr: ""}
+    KC_H: {altgr: ""}
+    KC_I: {altgr: ""}
+    KC_M: {altgr: ""}
+    KC_N: {altgr: ""}
+    KC_O: {altgr: 'U"\xf8"'}
+    KC_Q: {altgr: 'U"\x153"'}
+    KC_S: {altgr: 'U"\xdf"'}
+    KC_T: {altgr: 'U"\xfe"'}
+    KC_U: {altgr: ""}
+    KC_X: {altgr: ""}
+    KC_Y: {altgr: ""}
     KC_MINUS: {altgr: 'U"\x2013"'}
+    KC_F: {altgr: "LATIN_0192"}
+    KC_2: {altgr: "™"}
+    KC_3: {altgr: 'U"\f\f\f" POUND_SIGN'}
+    KC_5: {altgr: 'U"\f\f\f" SECTION'}
+    KC_8: {altgr: "PUNCT_2022"}
+    KC_0: {altgr: "DEGREE"}
+    KC_LBRC: {altgr: "PUNCT_201C"}
+    KC_RBRC: {altgr: "PUNCT_2018"}
+    KC_SEMICOLON: {altgr: "ARMENIAN_2026"}
+    KC_QUOTE: {altgr: "LETTER_AE_SMALL"}
+    KC_SLASH: {altgr: "DEVISION_SIGN"}
+
+fa-IR:
+  linux:
+    # xkb ir types < with Shift, Windows Persian >; the screen mirrors both.
+    KC_DOT: {shift: ">", altgr: "'"}
+    # xkb has ﷼ on Shift+4, and ۀ on AltGr+G; Windows has ۀ on Shift+G.
+    KC_4: {base: "4", shift: "ARABIC_FDFC", caps: "4"}
+    KC_G: {shift: "ARABIC_ALEF_HAMZA_A", altgr: ""}
+    KC_E: {altgr: "EURO_SIGN"}
+    KC_SEMICOLON: {altgr: ";"}
+    KC_QUOTE: {altgr: "QUOTE"}
+    KC_COMMA: {altgr: "COMMA"}
+  macos:
+    KC_RBRC: {altgr: "ARABIC_TEH_MARBUTA"}
+    KC_QUOTE: {altgr: "ARMENIAN_2026"}
+    KC_COMMA: {altgr: "COMMA"}
+    KC_SLASH: {altgr: "DEVISION_SIGN"}
 
 ar-SA:
   linux:
     # The base table follows Windows Arabic (101), which has no AltGr characters. xkb ara
-    # types the Arabic-Indic digits on AltGr+1..0 and the Persian letters چ گ ژ ڤ پ ٱ.
+    # types the Arabic-Indic digits on AltGr+1..0, the Persian letters چ گ ژ ڤ پ ٱ and
+    # ٪ ٭ ⟨ ⟩ (the brackets drawn mirrored).
     KC_1: {altgr: "ARABIC_INDIC_1"}
     KC_2: {altgr: "ARABIC_INDIC_2"}
     KC_3: {altgr: "ARABIC_INDIC_3"}
@@ -459,7 +641,25 @@ ar-SA:
     KC_DOT: {altgr: "ARABIC_JEH"}
     KC_T: {altgr: "ARABIC_VEH"}
     KC_F: {altgr: "ARABIC_PEH"}
-    KC_H: {altgr: "ARABIC_0671"}
+    KC_H: {altgr: ""}
+    KC_GRAVE: {altgr: ""}
+    KC_SLASH: {altgr: ""}
+    KC_BACKSLASH: {altgr: ""}
+    KC_QUOTE: {altgr: ""}
+    KC_N: {altgr: "ARABIC_0670"}
+    KC_MINUS: {altgr: 'U"–"'}
+  macos:
+    KC_B: {altgr: "ARABIC_JEH"}
+    KC_E: {altgr: "PUNCT_201C"}
+    KC_F: {altgr: "ARABIC_PEH"}
+    KC_H: {altgr: "ARABIC_0670"}
+    KC_R: {altgr: "PUNCT_201D"}
+    KC_T: {altgr: "ARABIC_VEH"}
+    KC_0: {altgr: "DEGREE"}
+    KC_LBRC: {altgr: "ARABIC_TCHEH"}
+    KC_SEMICOLON: {altgr: "ARABIC_06AF"}
+    KC_QUOTE: {altgr: "ARMENIAN_2026"}
+    KC_SLASH: {altgr: "DEVISION_SIGN"}
 
 uk-UA:
   linux:
@@ -467,25 +667,38 @@ uk-UA:
     # ' and ʼ (U+02BC). No font has U+02BC, so the Shift legend is the same-looking ’.
     KC_GRAVE: {base: "'", shift: "PUNCT_2019", caps: "'"}
     # What this OS types on the key; the column has the other OS.
-    KC_BACKSLASH: {base: "ґ", shift: "Ґ", caps: ""}
+    KC_BACKSLASH: {base: "ґ", shift: "Ґ", caps: "", altgr: "BACKSLASH"}
     KC_NONUS_BACKSLASH: {base: "/", shift: "|", caps: "/"}
-    KC_NONUS_HASH: {base: "ґ", shift: "Ґ", caps: ""}
+    KC_NONUS_HASH: {base: "ґ", shift: "Ґ", caps: "", altgr: "BACKSLASH"}
+    KC_U: {altgr: ""}
+    KC_3: {altgr: 'U"\f\f\f" SECTION'}
+    KC_4: {altgr: "$"}
+    KC_5: {altgr: "DEGREE"}
+    KC_6: {altgr: "<"}
+    KC_7: {altgr: ">"}
+    KC_8: {altgr: "PUNCT_2022"}
+    KC_9: {altgr: "["}
+    KC_0: {altgr: "]"}
+    KC_MINUS: {altgr: "ARMENIAN_2014"}
+    KC_COMMA: {altgr: "DBL_ANGLE_QMARK_L"}
+    KC_DOT: {altgr: "DBL_ANGLE_QMARK_R"}
   windows:
-    # The column has the AltGr legends of xkb ua. Windows Ukrainian (Enhanced) types
-    # nothing on AltGr there: ў љ ђ ј ы ё џ ћ њ ъ э
-    KC_E: {altgr: ""}
-    KC_K: {altgr: ""}
-    KC_L: {altgr: ""}
-    KC_Q: {altgr: ""}
-    KC_S: {altgr: ""}
-    KC_T: {altgr: ""}
-    KC_W: {altgr: ""}
-    KC_X: {altgr: ""}
-    KC_Y: {altgr: ""}
-    KC_RBRC: {altgr: ""}
-    KC_QUOTE: {altgr: ""}
     # What this OS types on the key; the column has the other OS.
     KC_GRAVE: {base: "'", shift: "₴", caps: "'"}
+  macos:
+    KC_H: {altgr: "}"}
+    KC_L: {altgr: 'U"\f\f\f\f" CYRILLIC_SM_DJE'}
+    KC_X: {altgr: "CYRILLIC_SM_TSHE"}
+    KC_2: {altgr: "DBL_ANGLE_QMARK_L"}
+    KC_3: {altgr: "#"}
+    KC_4: {altgr: "$"}
+    KC_6: {altgr: "^"}
+    KC_7: {altgr: "&"}
+    KC_MINUS: {altgr: 'U"–"'}
+    KC_EQUAL: {altgr: "DBL_ANGLE_QMARK_R"}
+    KC_LBRC: {altgr: "PUNCT_201C"}
+    KC_GRAVE: {altgr: "]"}
+    KC_NONUS_BACKSLASH: {altgr: 'U"\f\f\f" SECTION'}
 
 ar-EG:
   linux:
@@ -505,7 +718,25 @@ ar-EG:
     KC_DOT: {altgr: "ARABIC_JEH"}
     KC_T: {altgr: "ARABIC_VEH"}
     KC_F: {altgr: "ARABIC_PEH"}
-    KC_H: {altgr: "ARABIC_0671"}
+    KC_H: {altgr: ""}
+    KC_GRAVE: {altgr: ""}
+    KC_SLASH: {altgr: ""}
+    KC_BACKSLASH: {altgr: ""}
+    KC_QUOTE: {altgr: ""}
+    KC_N: {altgr: "ARABIC_0670"}
+    KC_MINUS: {altgr: 'U"–"'}
+  macos:
+    KC_B: {altgr: "ARABIC_JEH"}
+    KC_E: {altgr: "PUNCT_201C"}
+    KC_F: {altgr: "ARABIC_PEH"}
+    KC_H: {altgr: "ARABIC_0670"}
+    KC_R: {altgr: "PUNCT_201D"}
+    KC_T: {altgr: "ARABIC_VEH"}
+    KC_0: {altgr: "DEGREE"}
+    KC_LBRC: {altgr: "ARABIC_TCHEH"}
+    KC_SEMICOLON: {altgr: "ARABIC_06AF"}
+    KC_QUOTE: {altgr: "ARMENIAN_2026"}
+    KC_SLASH: {altgr: "DEVISION_SIGN"}
 
 ar-MA:
   linux:
@@ -526,15 +757,23 @@ ar-MA:
     KC_DOT: {altgr: "ARABIC_JEH"}
     KC_T: {altgr: "ARABIC_VEH"}
     KC_F: {altgr: "ARABIC_PEH"}
-    KC_H: {altgr: "ARABIC_0671"}
+    KC_H: {altgr: ""}
     KC_A: {shift: "ARABIC_KASRA"}
     KC_S: {shift: "ARABIC_KASRATAN", caps: "ARABIC_SEEN"}
-    KC_C: {shift: "{"}
-    KC_V: {shift: "}"}
+    KC_C: {shift: "{", altgr: ""}
+    KC_V: {shift: "}", altgr: ""}
     KC_LBRC: {shift: ">", altgr: "ARABIC_TCHEH"}
     KC_RBRC: {shift: "<"}
-    KC_GRAVE: {base: "ARABIC_THAL", shift: "U\"\\v\" ARABIC_SHADDA", caps: "ARABIC_THAL"}
-    KC_BACKSLASH: {base: "BACKSLASH", shift: "|", caps: "BACKSLASH"}
+    KC_GRAVE: {base: "ARABIC_THAL", shift: 'U"\v" ARABIC_SHADDA', caps: "ARABIC_THAL", altgr: ""}
+    KC_BACKSLASH: {base: "BACKSLASH", shift: "|", caps: "BACKSLASH", altgr: ""}
+    KC_SLASH: {altgr: ""}
+    KC_QUOTE: {altgr: ""}
+    KC_E: {altgr: ""}
+    KC_N: {altgr: "ARABIC_0670"}
+    KC_Q: {altgr: ""}
+    KC_R: {altgr: ""}
+    KC_W: {altgr: ""}
+    KC_MINUS: {altgr: 'U"–"'}
   macos:
     # Apple Arabic - AZERTY: ) on 5 and ( on - (drawn mirrored; Windows has them the other
     # way round), and the vowel signs and brackets of Arabic (101).
@@ -542,10 +781,22 @@ ar-MA:
     KC_MINUS: {base: ")", caps: ")"}
     KC_A: {shift: "ARABIC_KASRA"}
     KC_S: {shift: "ARABIC_KASRATAN"}
-    KC_C: {shift: "{"}
-    KC_V: {shift: "}"}
-    KC_LBRC: {shift: ">"}
+    KC_C: {shift: "{", altgr: ""}
+    KC_V: {shift: "}", altgr: ""}
+    KC_LBRC: {shift: ">", altgr: "ARABIC_TCHEH"}
     KC_RBRC: {shift: "<"}
+    KC_B: {altgr: "ARABIC_JEH"}
+    KC_E: {altgr: "PUNCT_201C"}
+    KC_F: {altgr: "ARABIC_PEH"}
+    KC_H: {altgr: "ARABIC_0670"}
+    KC_Q: {altgr: ""}
+    KC_R: {altgr: "PUNCT_201D"}
+    KC_T: {altgr: "ARABIC_VEH"}
+    KC_W: {altgr: ""}
+    KC_4: {altgr: ""}
+    KC_SEMICOLON: {altgr: "ARABIC_06AF"}
+    KC_QUOTE: {altgr: "ARMENIAN_2026"}
+    KC_SLASH: {altgr: "DEVISION_SIGN"}
 
 ar-IQ:
   linux:
@@ -565,7 +816,25 @@ ar-IQ:
     KC_DOT: {altgr: "ARABIC_JEH"}
     KC_T: {altgr: "ARABIC_VEH"}
     KC_F: {altgr: "ARABIC_PEH"}
-    KC_H: {altgr: "ARABIC_0671"}
+    KC_H: {altgr: ""}
+    KC_GRAVE: {altgr: ""}
+    KC_SLASH: {altgr: ""}
+    KC_BACKSLASH: {altgr: ""}
+    KC_QUOTE: {altgr: ""}
+    KC_N: {altgr: "ARABIC_0670"}
+    KC_MINUS: {altgr: 'U"–"'}
+  macos:
+    KC_B: {altgr: "ARABIC_JEH"}
+    KC_E: {altgr: "PUNCT_201C"}
+    KC_F: {altgr: "ARABIC_PEH"}
+    KC_H: {altgr: "ARABIC_0670"}
+    KC_R: {altgr: "PUNCT_201D"}
+    KC_T: {altgr: "ARABIC_VEH"}
+    KC_0: {altgr: "DEGREE"}
+    KC_LBRC: {altgr: "ARABIC_TCHEH"}
+    KC_SEMICOLON: {altgr: "ARABIC_06AF"}
+    KC_QUOTE: {altgr: "ARMENIAN_2026"}
+    KC_SLASH: {altgr: "DEVISION_SIGN"}
 
 ar-AE:
   linux:
@@ -585,7 +854,25 @@ ar-AE:
     KC_DOT: {altgr: "ARABIC_JEH"}
     KC_T: {altgr: "ARABIC_VEH"}
     KC_F: {altgr: "ARABIC_PEH"}
-    KC_H: {altgr: "ARABIC_0671"}
+    KC_H: {altgr: ""}
+    KC_GRAVE: {altgr: ""}
+    KC_SLASH: {altgr: ""}
+    KC_BACKSLASH: {altgr: ""}
+    KC_QUOTE: {altgr: ""}
+    KC_N: {altgr: "ARABIC_0670"}
+    KC_MINUS: {altgr: 'U"–"'}
+  macos:
+    KC_B: {altgr: "ARABIC_JEH"}
+    KC_E: {altgr: "PUNCT_201C"}
+    KC_F: {altgr: "ARABIC_PEH"}
+    KC_H: {altgr: "ARABIC_0670"}
+    KC_R: {altgr: "PUNCT_201D"}
+    KC_T: {altgr: "ARABIC_VEH"}
+    KC_0: {altgr: "DEGREE"}
+    KC_LBRC: {altgr: "ARABIC_TCHEH"}
+    KC_SEMICOLON: {altgr: "ARABIC_06AF"}
+    KC_QUOTE: {altgr: "ARMENIAN_2026"}
+    KC_SLASH: {altgr: "DEVISION_SIGN"}
 
 ar-SY:
   linux:
@@ -605,7 +892,25 @@ ar-SY:
     KC_DOT: {altgr: "ARABIC_JEH"}
     KC_T: {altgr: "ARABIC_VEH"}
     KC_F: {altgr: "ARABIC_PEH"}
-    KC_H: {altgr: "ARABIC_0671"}
+    KC_H: {altgr: ""}
+    KC_GRAVE: {altgr: ""}
+    KC_SLASH: {altgr: ""}
+    KC_BACKSLASH: {altgr: ""}
+    KC_QUOTE: {altgr: ""}
+    KC_N: {altgr: "ARABIC_0670"}
+    KC_MINUS: {altgr: 'U"–"'}
+  macos:
+    KC_B: {altgr: "ARABIC_JEH"}
+    KC_E: {altgr: "PUNCT_201C"}
+    KC_F: {altgr: "ARABIC_PEH"}
+    KC_H: {altgr: "ARABIC_0670"}
+    KC_R: {altgr: "PUNCT_201D"}
+    KC_T: {altgr: "ARABIC_VEH"}
+    KC_0: {altgr: "DEGREE"}
+    KC_LBRC: {altgr: "ARABIC_TCHEH"}
+    KC_SEMICOLON: {altgr: "ARABIC_06AF"}
+    KC_QUOTE: {altgr: "ARMENIAN_2026"}
+    KC_SLASH: {altgr: "DEVISION_SIGN"}
 
 ar-JO:
   linux:
@@ -625,7 +930,25 @@ ar-JO:
     KC_DOT: {altgr: "ARABIC_JEH"}
     KC_T: {altgr: "ARABIC_VEH"}
     KC_F: {altgr: "ARABIC_PEH"}
-    KC_H: {altgr: "ARABIC_0671"}
+    KC_H: {altgr: ""}
+    KC_GRAVE: {altgr: ""}
+    KC_SLASH: {altgr: ""}
+    KC_BACKSLASH: {altgr: ""}
+    KC_QUOTE: {altgr: ""}
+    KC_N: {altgr: "ARABIC_0670"}
+    KC_MINUS: {altgr: 'U"–"'}
+  macos:
+    KC_B: {altgr: "ARABIC_JEH"}
+    KC_E: {altgr: "PUNCT_201C"}
+    KC_F: {altgr: "ARABIC_PEH"}
+    KC_H: {altgr: "ARABIC_0670"}
+    KC_R: {altgr: "PUNCT_201D"}
+    KC_T: {altgr: "ARABIC_VEH"}
+    KC_0: {altgr: "DEGREE"}
+    KC_LBRC: {altgr: "ARABIC_TCHEH"}
+    KC_SEMICOLON: {altgr: "ARABIC_06AF"}
+    KC_QUOTE: {altgr: "ARMENIAN_2026"}
+    KC_SLASH: {altgr: "DEVISION_SIGN"}
 
 ar-LB:
   linux:
@@ -645,7 +968,25 @@ ar-LB:
     KC_DOT: {altgr: "ARABIC_JEH"}
     KC_T: {altgr: "ARABIC_VEH"}
     KC_F: {altgr: "ARABIC_PEH"}
-    KC_H: {altgr: "ARABIC_0671"}
+    KC_H: {altgr: ""}
+    KC_GRAVE: {altgr: ""}
+    KC_SLASH: {altgr: ""}
+    KC_BACKSLASH: {altgr: ""}
+    KC_QUOTE: {altgr: ""}
+    KC_N: {altgr: "ARABIC_0670"}
+    KC_MINUS: {altgr: 'U"–"'}
+  macos:
+    KC_B: {altgr: "ARABIC_JEH"}
+    KC_E: {altgr: "PUNCT_201C"}
+    KC_F: {altgr: "ARABIC_PEH"}
+    KC_H: {altgr: "ARABIC_0670"}
+    KC_R: {altgr: "PUNCT_201D"}
+    KC_T: {altgr: "ARABIC_VEH"}
+    KC_0: {altgr: "DEGREE"}
+    KC_LBRC: {altgr: "ARABIC_TCHEH"}
+    KC_SEMICOLON: {altgr: "ARABIC_06AF"}
+    KC_QUOTE: {altgr: "ARMENIAN_2026"}
+    KC_SLASH: {altgr: "DEVISION_SIGN"}
 
 ar-YE:
   linux:
@@ -665,7 +1006,25 @@ ar-YE:
     KC_DOT: {altgr: "ARABIC_JEH"}
     KC_T: {altgr: "ARABIC_VEH"}
     KC_F: {altgr: "ARABIC_PEH"}
-    KC_H: {altgr: "ARABIC_0671"}
+    KC_H: {altgr: ""}
+    KC_GRAVE: {altgr: ""}
+    KC_SLASH: {altgr: ""}
+    KC_BACKSLASH: {altgr: ""}
+    KC_QUOTE: {altgr: ""}
+    KC_N: {altgr: "ARABIC_0670"}
+    KC_MINUS: {altgr: 'U"–"'}
+  macos:
+    KC_B: {altgr: "ARABIC_JEH"}
+    KC_E: {altgr: "PUNCT_201C"}
+    KC_F: {altgr: "ARABIC_PEH"}
+    KC_H: {altgr: "ARABIC_0670"}
+    KC_R: {altgr: "PUNCT_201D"}
+    KC_T: {altgr: "ARABIC_VEH"}
+    KC_0: {altgr: "DEGREE"}
+    KC_LBRC: {altgr: "ARABIC_TCHEH"}
+    KC_SEMICOLON: {altgr: "ARABIC_06AF"}
+    KC_QUOTE: {altgr: "ARMENIAN_2026"}
+    KC_SLASH: {altgr: "DEVISION_SIGN"}
 
 ar-KW:
   linux:
@@ -685,7 +1044,25 @@ ar-KW:
     KC_DOT: {altgr: "ARABIC_JEH"}
     KC_T: {altgr: "ARABIC_VEH"}
     KC_F: {altgr: "ARABIC_PEH"}
-    KC_H: {altgr: "ARABIC_0671"}
+    KC_H: {altgr: ""}
+    KC_GRAVE: {altgr: ""}
+    KC_SLASH: {altgr: ""}
+    KC_BACKSLASH: {altgr: ""}
+    KC_QUOTE: {altgr: ""}
+    KC_N: {altgr: "ARABIC_0670"}
+    KC_MINUS: {altgr: 'U"–"'}
+  macos:
+    KC_B: {altgr: "ARABIC_JEH"}
+    KC_E: {altgr: "PUNCT_201C"}
+    KC_F: {altgr: "ARABIC_PEH"}
+    KC_H: {altgr: "ARABIC_0670"}
+    KC_R: {altgr: "PUNCT_201D"}
+    KC_T: {altgr: "ARABIC_VEH"}
+    KC_0: {altgr: "DEGREE"}
+    KC_LBRC: {altgr: "ARABIC_TCHEH"}
+    KC_SEMICOLON: {altgr: "ARABIC_06AF"}
+    KC_QUOTE: {altgr: "ARMENIAN_2026"}
+    KC_SLASH: {altgr: "DEVISION_SIGN"}
 
 ar-OM:
   linux:
@@ -705,7 +1082,25 @@ ar-OM:
     KC_DOT: {altgr: "ARABIC_JEH"}
     KC_T: {altgr: "ARABIC_VEH"}
     KC_F: {altgr: "ARABIC_PEH"}
-    KC_H: {altgr: "ARABIC_0671"}
+    KC_H: {altgr: ""}
+    KC_GRAVE: {altgr: ""}
+    KC_SLASH: {altgr: ""}
+    KC_BACKSLASH: {altgr: ""}
+    KC_QUOTE: {altgr: ""}
+    KC_N: {altgr: "ARABIC_0670"}
+    KC_MINUS: {altgr: 'U"–"'}
+  macos:
+    KC_B: {altgr: "ARABIC_JEH"}
+    KC_E: {altgr: "PUNCT_201C"}
+    KC_F: {altgr: "ARABIC_PEH"}
+    KC_H: {altgr: "ARABIC_0670"}
+    KC_R: {altgr: "PUNCT_201D"}
+    KC_T: {altgr: "ARABIC_VEH"}
+    KC_0: {altgr: "DEGREE"}
+    KC_LBRC: {altgr: "ARABIC_TCHEH"}
+    KC_SEMICOLON: {altgr: "ARABIC_06AF"}
+    KC_QUOTE: {altgr: "ARMENIAN_2026"}
+    KC_SLASH: {altgr: "DEVISION_SIGN"}
 
 ar-PS:
   linux:
@@ -725,7 +1120,25 @@ ar-PS:
     KC_DOT: {altgr: "ARABIC_JEH"}
     KC_T: {altgr: "ARABIC_VEH"}
     KC_F: {altgr: "ARABIC_PEH"}
-    KC_H: {altgr: "ARABIC_0671"}
+    KC_H: {altgr: ""}
+    KC_GRAVE: {altgr: ""}
+    KC_SLASH: {altgr: ""}
+    KC_BACKSLASH: {altgr: ""}
+    KC_QUOTE: {altgr: ""}
+    KC_N: {altgr: "ARABIC_0670"}
+    KC_MINUS: {altgr: 'U"–"'}
+  macos:
+    KC_B: {altgr: "ARABIC_JEH"}
+    KC_E: {altgr: "PUNCT_201C"}
+    KC_F: {altgr: "ARABIC_PEH"}
+    KC_H: {altgr: "ARABIC_0670"}
+    KC_R: {altgr: "PUNCT_201D"}
+    KC_T: {altgr: "ARABIC_VEH"}
+    KC_0: {altgr: "DEGREE"}
+    KC_LBRC: {altgr: "ARABIC_TCHEH"}
+    KC_SEMICOLON: {altgr: "ARABIC_06AF"}
+    KC_QUOTE: {altgr: "ARMENIAN_2026"}
+    KC_SLASH: {altgr: "DEVISION_SIGN"}
 
 ar-QA:
   linux:
@@ -745,7 +1158,25 @@ ar-QA:
     KC_DOT: {altgr: "ARABIC_JEH"}
     KC_T: {altgr: "ARABIC_VEH"}
     KC_F: {altgr: "ARABIC_PEH"}
-    KC_H: {altgr: "ARABIC_0671"}
+    KC_H: {altgr: ""}
+    KC_GRAVE: {altgr: ""}
+    KC_SLASH: {altgr: ""}
+    KC_BACKSLASH: {altgr: ""}
+    KC_QUOTE: {altgr: ""}
+    KC_N: {altgr: "ARABIC_0670"}
+    KC_MINUS: {altgr: 'U"–"'}
+  macos:
+    KC_B: {altgr: "ARABIC_JEH"}
+    KC_E: {altgr: "PUNCT_201C"}
+    KC_F: {altgr: "ARABIC_PEH"}
+    KC_H: {altgr: "ARABIC_0670"}
+    KC_R: {altgr: "PUNCT_201D"}
+    KC_T: {altgr: "ARABIC_VEH"}
+    KC_0: {altgr: "DEGREE"}
+    KC_LBRC: {altgr: "ARABIC_TCHEH"}
+    KC_SEMICOLON: {altgr: "ARABIC_06AF"}
+    KC_QUOTE: {altgr: "ARMENIAN_2026"}
+    KC_SLASH: {altgr: "DEVISION_SIGN"}
 
 ar-BH:
   linux:
@@ -765,7 +1196,25 @@ ar-BH:
     KC_DOT: {altgr: "ARABIC_JEH"}
     KC_T: {altgr: "ARABIC_VEH"}
     KC_F: {altgr: "ARABIC_PEH"}
-    KC_H: {altgr: "ARABIC_0671"}
+    KC_H: {altgr: ""}
+    KC_GRAVE: {altgr: ""}
+    KC_SLASH: {altgr: ""}
+    KC_BACKSLASH: {altgr: ""}
+    KC_QUOTE: {altgr: ""}
+    KC_N: {altgr: "ARABIC_0670"}
+    KC_MINUS: {altgr: 'U"–"'}
+  macos:
+    KC_B: {altgr: "ARABIC_JEH"}
+    KC_E: {altgr: "PUNCT_201C"}
+    KC_F: {altgr: "ARABIC_PEH"}
+    KC_H: {altgr: "ARABIC_0670"}
+    KC_R: {altgr: "PUNCT_201D"}
+    KC_T: {altgr: "ARABIC_VEH"}
+    KC_0: {altgr: "DEGREE"}
+    KC_LBRC: {altgr: "ARABIC_TCHEH"}
+    KC_SEMICOLON: {altgr: "ARABIC_06AF"}
+    KC_QUOTE: {altgr: "ARMENIAN_2026"}
+    KC_SLASH: {altgr: "DEVISION_SIGN"}
 
 ar-DZ:
   linux:
@@ -786,15 +1235,23 @@ ar-DZ:
     KC_DOT: {altgr: "ARABIC_JEH"}
     KC_T: {altgr: "ARABIC_VEH"}
     KC_F: {altgr: "ARABIC_PEH"}
-    KC_H: {altgr: "ARABIC_0671"}
+    KC_H: {altgr: ""}
     KC_A: {shift: "ARABIC_KASRA"}
     KC_S: {shift: "ARABIC_KASRATAN", caps: "ARABIC_SEEN"}
-    KC_C: {shift: "{"}
-    KC_V: {shift: "}"}
+    KC_C: {shift: "{", altgr: ""}
+    KC_V: {shift: "}", altgr: ""}
     KC_LBRC: {shift: ">", altgr: "ARABIC_TCHEH"}
     KC_RBRC: {shift: "<"}
-    KC_GRAVE: {base: "ARABIC_THAL", shift: "U\"\\v\" ARABIC_SHADDA", caps: "ARABIC_THAL"}
-    KC_BACKSLASH: {base: "BACKSLASH", shift: "|", caps: "BACKSLASH"}
+    KC_GRAVE: {base: "ARABIC_THAL", shift: 'U"\v" ARABIC_SHADDA', caps: "ARABIC_THAL", altgr: ""}
+    KC_BACKSLASH: {base: "BACKSLASH", shift: "|", caps: "BACKSLASH", altgr: ""}
+    KC_SLASH: {altgr: ""}
+    KC_QUOTE: {altgr: ""}
+    KC_E: {altgr: ""}
+    KC_N: {altgr: "ARABIC_0670"}
+    KC_Q: {altgr: ""}
+    KC_R: {altgr: ""}
+    KC_W: {altgr: ""}
+    KC_MINUS: {altgr: 'U"–"'}
   macos:
     # Apple Arabic - AZERTY: ) on 5 and ( on - (drawn mirrored; Windows has them the other
     # way round), and the vowel signs and brackets of Arabic (101).
@@ -802,10 +1259,22 @@ ar-DZ:
     KC_MINUS: {base: ")", caps: ")"}
     KC_A: {shift: "ARABIC_KASRA"}
     KC_S: {shift: "ARABIC_KASRATAN"}
-    KC_C: {shift: "{"}
-    KC_V: {shift: "}"}
-    KC_LBRC: {shift: ">"}
+    KC_C: {shift: "{", altgr: ""}
+    KC_V: {shift: "}", altgr: ""}
+    KC_LBRC: {shift: ">", altgr: "ARABIC_TCHEH"}
     KC_RBRC: {shift: "<"}
+    KC_B: {altgr: "ARABIC_JEH"}
+    KC_E: {altgr: "PUNCT_201C"}
+    KC_F: {altgr: "ARABIC_PEH"}
+    KC_H: {altgr: "ARABIC_0670"}
+    KC_Q: {altgr: ""}
+    KC_R: {altgr: "PUNCT_201D"}
+    KC_T: {altgr: "ARABIC_VEH"}
+    KC_W: {altgr: ""}
+    KC_4: {altgr: ""}
+    KC_SEMICOLON: {altgr: "ARABIC_06AF"}
+    KC_QUOTE: {altgr: "ARMENIAN_2026"}
+    KC_SLASH: {altgr: "DEVISION_SIGN"}
 
 ar-SD:
   linux:
@@ -825,7 +1294,25 @@ ar-SD:
     KC_DOT: {altgr: "ARABIC_JEH"}
     KC_T: {altgr: "ARABIC_VEH"}
     KC_F: {altgr: "ARABIC_PEH"}
-    KC_H: {altgr: "ARABIC_0671"}
+    KC_H: {altgr: ""}
+    KC_GRAVE: {altgr: ""}
+    KC_SLASH: {altgr: ""}
+    KC_BACKSLASH: {altgr: ""}
+    KC_QUOTE: {altgr: ""}
+    KC_N: {altgr: "ARABIC_0670"}
+    KC_MINUS: {altgr: 'U"–"'}
+  macos:
+    KC_B: {altgr: "ARABIC_JEH"}
+    KC_E: {altgr: "PUNCT_201C"}
+    KC_F: {altgr: "ARABIC_PEH"}
+    KC_H: {altgr: "ARABIC_0670"}
+    KC_R: {altgr: "PUNCT_201D"}
+    KC_T: {altgr: "ARABIC_VEH"}
+    KC_0: {altgr: "DEGREE"}
+    KC_LBRC: {altgr: "ARABIC_TCHEH"}
+    KC_SEMICOLON: {altgr: "ARABIC_06AF"}
+    KC_QUOTE: {altgr: "ARMENIAN_2026"}
+    KC_SLASH: {altgr: "DEVISION_SIGN"}
 
 ar-TN:
   linux:
@@ -846,15 +1333,23 @@ ar-TN:
     KC_DOT: {altgr: "ARABIC_JEH"}
     KC_T: {altgr: "ARABIC_VEH"}
     KC_F: {altgr: "ARABIC_PEH"}
-    KC_H: {altgr: "ARABIC_0671"}
+    KC_H: {altgr: ""}
     KC_A: {shift: "ARABIC_KASRA"}
     KC_S: {shift: "ARABIC_KASRATAN", caps: "ARABIC_SEEN"}
-    KC_C: {shift: "{"}
-    KC_V: {shift: "}"}
+    KC_C: {shift: "{", altgr: ""}
+    KC_V: {shift: "}", altgr: ""}
     KC_LBRC: {shift: ">", altgr: "ARABIC_TCHEH"}
     KC_RBRC: {shift: "<"}
-    KC_GRAVE: {base: "ARABIC_THAL", shift: "U\"\\v\" ARABIC_SHADDA", caps: "ARABIC_THAL"}
-    KC_BACKSLASH: {base: "BACKSLASH", shift: "|", caps: "BACKSLASH"}
+    KC_GRAVE: {base: "ARABIC_THAL", shift: 'U"\v" ARABIC_SHADDA', caps: "ARABIC_THAL", altgr: ""}
+    KC_BACKSLASH: {base: "BACKSLASH", shift: "|", caps: "BACKSLASH", altgr: ""}
+    KC_SLASH: {altgr: ""}
+    KC_QUOTE: {altgr: ""}
+    KC_E: {altgr: ""}
+    KC_N: {altgr: "ARABIC_0670"}
+    KC_Q: {altgr: ""}
+    KC_R: {altgr: ""}
+    KC_W: {altgr: ""}
+    KC_MINUS: {altgr: 'U"–"'}
   macos:
     # Apple Arabic - AZERTY: ) on 5 and ( on - (drawn mirrored; Windows has them the other
     # way round), and the vowel signs and brackets of Arabic (101).
@@ -862,10 +1357,22 @@ ar-TN:
     KC_MINUS: {base: ")", caps: ")"}
     KC_A: {shift: "ARABIC_KASRA"}
     KC_S: {shift: "ARABIC_KASRATAN"}
-    KC_C: {shift: "{"}
-    KC_V: {shift: "}"}
-    KC_LBRC: {shift: ">"}
+    KC_C: {shift: "{", altgr: ""}
+    KC_V: {shift: "}", altgr: ""}
+    KC_LBRC: {shift: ">", altgr: "ARABIC_TCHEH"}
     KC_RBRC: {shift: "<"}
+    KC_B: {altgr: "ARABIC_JEH"}
+    KC_E: {altgr: "PUNCT_201C"}
+    KC_F: {altgr: "ARABIC_PEH"}
+    KC_H: {altgr: "ARABIC_0670"}
+    KC_Q: {altgr: ""}
+    KC_R: {altgr: "PUNCT_201D"}
+    KC_T: {altgr: "ARABIC_VEH"}
+    KC_W: {altgr: ""}
+    KC_4: {altgr: ""}
+    KC_SEMICOLON: {altgr: "ARABIC_06AF"}
+    KC_QUOTE: {altgr: "ARMENIAN_2026"}
+    KC_SLASH: {altgr: "DEVISION_SIGN"}
 
 ar-LY:
   linux:
@@ -885,7 +1392,25 @@ ar-LY:
     KC_DOT: {altgr: "ARABIC_JEH"}
     KC_T: {altgr: "ARABIC_VEH"}
     KC_F: {altgr: "ARABIC_PEH"}
-    KC_H: {altgr: "ARABIC_0671"}
+    KC_H: {altgr: ""}
+    KC_GRAVE: {altgr: ""}
+    KC_SLASH: {altgr: ""}
+    KC_BACKSLASH: {altgr: ""}
+    KC_QUOTE: {altgr: ""}
+    KC_N: {altgr: "ARABIC_0670"}
+    KC_MINUS: {altgr: 'U"–"'}
+  macos:
+    KC_B: {altgr: "ARABIC_JEH"}
+    KC_E: {altgr: "PUNCT_201C"}
+    KC_F: {altgr: "ARABIC_PEH"}
+    KC_H: {altgr: "ARABIC_0670"}
+    KC_R: {altgr: "PUNCT_201D"}
+    KC_T: {altgr: "ARABIC_VEH"}
+    KC_0: {altgr: "DEGREE"}
+    KC_LBRC: {altgr: "ARABIC_TCHEH"}
+    KC_SEMICOLON: {altgr: "ARABIC_06AF"}
+    KC_QUOTE: {altgr: "ARMENIAN_2026"}
+    KC_SLASH: {altgr: "DEVISION_SIGN"}
 
 pl-PL:
   linux:
@@ -893,10 +1418,26 @@ pl-PL:
     # AltGr+U.
     KC_U: {altgr: ""}
     KC_5: {altgr: "EURO_SIGN"}
+    KC_B: {altgr: "PUNCT_201D"}
+    KC_V: {altgr: "DBL_LOW_9_QUOTE"}
+    KC_4: {altgr: "CENT_SIGN"}
+    KC_7: {altgr: 'U"\f\f\f" SECTION'}
+    KC_9: {altgr: "DBL_ANGLE_QMARK_L"}
+    KC_0: {altgr: "DBL_ANGLE_QMARK_R"}
+    KC_MINUS: {altgr: 'U"–"'}
   macos:
     # Apple Polish Pro has € on Option+3; Option+U is a dead ¨.
     KC_U: {altgr: ""}
     KC_3: {altgr: "EURO_SIGN"}
+    KC_2: {altgr: "™"}
+    KC_6: {altgr: 'U"\f\f\f" SECTION'}
+    KC_8: {altgr: "PUNCT_2022"}
+    KC_MINUS: {altgr: 'U"–"'}
+    KC_LBRC: {altgr: "DBL_LOW_9_QUOTE"}
+    KC_BACKSLASH: {altgr: "DBL_ANGLE_QMARK_L"}
+    KC_NONUS_HASH: {altgr: "DBL_ANGLE_QMARK_L"}
+    KC_SEMICOLON: {altgr: "ARMENIAN_2026"}
+    KC_SLASH: {altgr: "DEVISION_SIGN"}
 
 pz-PL:
   linux:
@@ -904,7 +1445,7 @@ pz-PL:
     # Polish (214): € on AltGr+U, ¦ on AltGr+W); Shift+4 is $, not ¤.
     KC_U: {altgr: ""}
     KC_E: {altgr: "EURO_SIGN"}
-    KC_W: {altgr: "|"}
+    KC_W: {altgr: ""}
     KC_4: {shift: "$", caps: "4"}
     # Caps Lock legends for this OS only.
     KC_LBRC: {caps: "Ż"}
@@ -912,276 +1453,100 @@ pz-PL:
     KC_QUOTE: {caps: "Ą"}
     # What this OS types on the key; the column has the other OS.
     KC_RBRC: {caps: "Ś"}
+    KC_F: {altgr: "["}
+    KC_G: {altgr: "]"}
+    KC_8: {altgr: ""}
+    KC_NONUS_HASH: {altgr: "GRAVE_ACCENT"}
+    KC_NONUS_BACKSLASH: {altgr: "|"}
   windows:
     # Caps Lock legends for this OS only.
     KC_4: {caps: "4"}
-
-ba-RU:
-  windows:
-    # The column has the AltGr legends of xkb ru(bak). Windows Bashkir types nothing
-    # on AltGr there: 1 2 3 4 5 6 7 9 0
+  macos:
+    KC_B: {altgr: ""}
+    KC_C: {altgr: "MOD_CARON"}
+    KC_D: {altgr: ""}
+    KC_E: {altgr: "ACUTE_ACCENT"}
+    KC_I: {altgr: "^"}
+    KC_M: {altgr: ""}
+    KC_N: {altgr: "~"}
+    KC_Q: {altgr: ""}
+    KC_S: {altgr: "ESZETT"}
+    KC_U: {altgr: "DIAERESIS"}
+    KC_V: {altgr: ""}
+    KC_W: {altgr: ""}
+    KC_Y: {altgr: "DEGREE"}
     KC_1: {altgr: ""}
-    KC_2: {altgr: ""}
+    KC_2: {altgr: "@"}
     KC_3: {altgr: ""}
-    KC_4: {altgr: ""}
-    KC_5: {altgr: ""}
-    KC_6: {altgr: ""}
+    KC_4: {altgr: "EURO_SIGN"}
+    KC_5: {altgr: "GRAVE_ACCENT"}
+    KC_6: {altgr: "™"}
     KC_7: {altgr: ""}
-    KC_9: {altgr: ""}
+    KC_8: {altgr: "PUNCT_2022"}
+    KC_9: {altgr: "BACKSLASH"}
     KC_0: {altgr: ""}
+    KC_MINUS: {altgr: ""}
+    KC_EQUAL: {altgr: ""}
+    KC_LBRC: {altgr: ""}
+    KC_RBRC: {altgr: "{"}
+    KC_SEMICOLON: {altgr: "ARMENIAN_2026"}
+    KC_QUOTE: {altgr: ""}
+    KC_COMMA: {altgr: ""}
+    KC_DOT: {altgr: ""}
+    KC_SLASH: {altgr: "ARMENIAN_2014"}
+    KC_NONUS_BACKSLASH: {altgr: 'U"\f\f\f" SECTION'}
 
 be-BY:
-  windows:
-    # The column has the AltGr legends of xkb by. Windows Belarusian types nothing on
-    # AltGr there: ґ
-    KC_U: {altgr: ""}
   linux:
     # What this OS types on the key; the column has the other OS.
     KC_NONUS_BACKSLASH: {base: "/", shift: "|", caps: "/"}
-
-da-DK:
-  windows:
-    # The column has the AltGr legends of xkb dk. Windows Danish types nothing on
-    # AltGr there: @
-    KC_Q: {altgr: ""}
-
-en-CA:
-  windows:
-    # The column has the AltGr legends of xkb ca. Windows US types nothing on AltGr
-    # there: € µ § ¶ ± £ ½ } {
-    KC_E: {altgr: ""}
-    KC_M: {altgr: ""}
-    KC_O: {altgr: ""}
-    KC_P: {altgr: ""}
-    KC_1: {altgr: ""}
-    KC_3: {altgr: ""}
-    KC_MINUS: {altgr: ""}
-    KC_BACKSLASH: {altgr: ""}
-    KC_QUOTE: {altgr: ""}
-
-en-NG:
-  windows:
-    # The column has the AltGr legends of xkb ng. Windows US types nothing on AltGr
-    # there: $
-    KC_4: {altgr: ""}
-
-en-PH:
-  windows:
-    # The column has the AltGr legends of xkb ph. Windows US types nothing on AltGr
-    # there: æ œ ñ ø ₱
-    KC_A: {altgr: ""}
-    KC_E: {altgr: ""}
-    KC_N: {altgr: ""}
-    KC_O: {altgr: ""}
-    KC_P: {altgr: ""}
-
-en-ZA:
-  windows:
-    # The column has the AltGr legends of xkb za. Windows US types nothing on AltGr
-    # there: ä ë ï ö ô ê š ü û ¥ £ € ¨ ´ ˙
-    KC_A: {altgr: ""}
-    KC_E: {altgr: ""}
-    KC_I: {altgr: ""}
-    KC_O: {altgr: ""}
-    KC_P: {altgr: ""}
-    KC_R: {altgr: ""}
-    KC_S: {altgr: ""}
-    KC_U: {altgr: ""}
-    KC_Y: {altgr: ""}
-    KC_2: {altgr: ""}
-    KC_3: {altgr: ""}
-    KC_5: {altgr: ""}
-    KC_SEMICOLON: {altgr: ""}
-    KC_QUOTE: {altgr: ""}
-    KC_DOT: {altgr: ""}
-
-es-AR:
-  windows:
-    # The column has the AltGr legends of xkb latam. Windows Latin American types
-    # nothing on AltGr there: | · ~ ¬ \
-    KC_1: {altgr: ""}
-    KC_3: {altgr: ""}
-    KC_4: {altgr: ""}
-    KC_6: {altgr: ""}
-    KC_NONUS_BACKSLASH: {altgr: ""}
-
-es-BO:
-  windows:
-    # The column has the AltGr legends of xkb latam. Windows Latin American types
-    # nothing on AltGr there: | · ~ ¬ \
-    KC_1: {altgr: ""}
-    KC_3: {altgr: ""}
-    KC_4: {altgr: ""}
-    KC_6: {altgr: ""}
-    KC_NONUS_BACKSLASH: {altgr: ""}
-
-es-CL:
-  windows:
-    # The column has the AltGr legends of xkb latam. Windows Latin American types
-    # nothing on AltGr there: | · ~ ¬ \
-    KC_1: {altgr: ""}
-    KC_3: {altgr: ""}
-    KC_4: {altgr: ""}
-    KC_6: {altgr: ""}
-    KC_NONUS_BACKSLASH: {altgr: ""}
-
-es-CO:
-  windows:
-    # The column has the AltGr legends of xkb latam. Windows Latin American types
-    # nothing on AltGr there: | · ~ ¬ \
-    KC_1: {altgr: ""}
-    KC_3: {altgr: ""}
-    KC_4: {altgr: ""}
-    KC_6: {altgr: ""}
-    KC_NONUS_BACKSLASH: {altgr: ""}
-
-es-CR:
-  windows:
-    # The column has the AltGr legends of xkb latam. Windows Latin American types
-    # nothing on AltGr there: | · ~ ¬ \
-    KC_1: {altgr: ""}
-    KC_3: {altgr: ""}
-    KC_4: {altgr: ""}
-    KC_6: {altgr: ""}
-    KC_NONUS_BACKSLASH: {altgr: ""}
-
-es-DO:
-  windows:
-    # The column has the AltGr legends of xkb latam. Windows Latin American types
-    # nothing on AltGr there: | · ~ ¬ \
-    KC_1: {altgr: ""}
-    KC_3: {altgr: ""}
-    KC_4: {altgr: ""}
-    KC_6: {altgr: ""}
-    KC_NONUS_BACKSLASH: {altgr: ""}
-
-es-EC:
-  windows:
-    # The column has the AltGr legends of xkb latam. Windows Latin American types
-    # nothing on AltGr there: | · ~ ¬ \
-    KC_1: {altgr: ""}
-    KC_3: {altgr: ""}
-    KC_4: {altgr: ""}
-    KC_6: {altgr: ""}
-    KC_NONUS_BACKSLASH: {altgr: ""}
-
-es-GT:
-  windows:
-    # The column has the AltGr legends of xkb latam. Windows Latin American types
-    # nothing on AltGr there: | · ~ ¬ \
-    KC_1: {altgr: ""}
-    KC_3: {altgr: ""}
-    KC_4: {altgr: ""}
-    KC_6: {altgr: ""}
-    KC_NONUS_BACKSLASH: {altgr: ""}
-
-es-HN:
-  windows:
-    # The column has the AltGr legends of xkb latam. Windows Latin American types
-    # nothing on AltGr there: | · ~ ¬ \
-    KC_1: {altgr: ""}
-    KC_3: {altgr: ""}
-    KC_4: {altgr: ""}
-    KC_6: {altgr: ""}
-    KC_NONUS_BACKSLASH: {altgr: ""}
-
-es-MX:
-  windows:
-    # The column has the AltGr legends of xkb latam. Windows Latin American types
-    # nothing on AltGr there: | · ~ ¬ \
-    KC_1: {altgr: ""}
-    KC_3: {altgr: ""}
-    KC_4: {altgr: ""}
-    KC_6: {altgr: ""}
-    KC_NONUS_BACKSLASH: {altgr: ""}
-
-es-NI:
-  windows:
-    # The column has the AltGr legends of xkb latam. Windows Latin American types
-    # nothing on AltGr there: | · ~ ¬ \
-    KC_1: {altgr: ""}
-    KC_3: {altgr: ""}
-    KC_4: {altgr: ""}
-    KC_6: {altgr: ""}
-    KC_NONUS_BACKSLASH: {altgr: ""}
-
-es-PA:
-  windows:
-    # The column has the AltGr legends of xkb latam. Windows Latin American types
-    # nothing on AltGr there: | · ~ ¬ \
-    KC_1: {altgr: ""}
-    KC_3: {altgr: ""}
-    KC_4: {altgr: ""}
-    KC_6: {altgr: ""}
-    KC_NONUS_BACKSLASH: {altgr: ""}
-
-es-PE:
-  windows:
-    # The column has the AltGr legends of xkb latam. Windows Latin American types
-    # nothing on AltGr there: | · ~ ¬ \
-    KC_1: {altgr: ""}
-    KC_3: {altgr: ""}
-    KC_4: {altgr: ""}
-    KC_6: {altgr: ""}
-    KC_NONUS_BACKSLASH: {altgr: ""}
-
-es-PY:
-  windows:
-    # The column has the AltGr legends of xkb latam. Windows Latin American types
-    # nothing on AltGr there: | · ~ ¬ \
-    KC_1: {altgr: ""}
-    KC_3: {altgr: ""}
-    KC_4: {altgr: ""}
-    KC_6: {altgr: ""}
-    KC_NONUS_BACKSLASH: {altgr: ""}
-
-es-SV:
-  windows:
-    # The column has the AltGr legends of xkb latam. Windows Latin American types
-    # nothing on AltGr there: | · ~ ¬ \
-    KC_1: {altgr: ""}
-    KC_3: {altgr: ""}
-    KC_4: {altgr: ""}
-    KC_6: {altgr: ""}
-    KC_NONUS_BACKSLASH: {altgr: ""}
-
-es-UY:
-  windows:
-    # The column has the AltGr legends of xkb latam. Windows Latin American types
-    # nothing on AltGr there: | · ~ ¬ \
-    KC_1: {altgr: ""}
-    KC_3: {altgr: ""}
-    KC_4: {altgr: ""}
-    KC_6: {altgr: ""}
-    KC_NONUS_BACKSLASH: {altgr: ""}
-
-es-VE:
-  windows:
-    # The column has the AltGr legends of xkb latam. Windows Latin American types
-    # nothing on AltGr there: | · ~ ¬ \
-    KC_1: {altgr: ""}
-    KC_3: {altgr: ""}
-    KC_4: {altgr: ""}
-    KC_6: {altgr: ""}
-    KC_NONUS_BACKSLASH: {altgr: ""}
+  macos:
+    KC_M: {altgr: "~"}
+    KC_2: {altgr: "@"}
+    KC_3: {altgr: "#"}
+    KC_4: {altgr: "$"}
+    KC_6: {altgr: "^"}
+    KC_7: {altgr: "&"}
+    KC_BACKSLASH: {altgr: "}"}
+    KC_NONUS_HASH: {altgr: "}"}
+    KC_SEMICOLON: {altgr: "ARMENIAN_2026"}
+    KC_GRAVE: {altgr: "]"}
+    KC_COMMA: {altgr: "<"}
+    KC_DOT: {altgr: ">"}
+    KC_NONUS_BACKSLASH: {altgr: 'U"\f\f\f" SECTION'}
 
 fo-FO:
-  windows:
-    # The column has the AltGr legends of xkb fo. Windows Faeroese types nothing on
-    # AltGr there: @
-    KC_Q: {altgr: ""}
   linux:
     # What this OS types on the key; the column has the other OS.
     KC_RBRC: {base: "ð", shift: "Ð", caps: ""}
+    KC_B: {altgr: "PUNCT_201C"}
+    KC_E: {altgr: "EURO_SIGN"}
+    KC_N: {altgr: "PUNCT_201D"}
+    KC_5: {altgr: ""}
+    KC_6: {altgr: "YEN_SIGN"}
+    KC_MINUS: {altgr: 'U"\f\f\f" PLUS_MINUS'}
+    KC_QUOTE: {altgr: "^"}
+  macos:
+    KC_I: {altgr: "|"}
+    KC_2: {altgr: "PUNCT_201C"}
+    KC_3: {altgr: 'U"\f\f\f" SECTION'}
+    KC_4: {altgr: 'U"\f\f\f" POUND_SIGN'}
+    KC_5: {altgr: ""}
+    KC_7: {altgr: ""}
+    KC_0: {altgr: ""}
+    KC_MINUS: {altgr: 'U"\f\f\f" PLUS_MINUS'}
+    KC_EQUAL: {altgr: ""}
+    KC_LBRC: {altgr: "PUNCT_2018"}
+    KC_BACKSLASH: {altgr: "@"}
+    KC_NONUS_HASH: {altgr: "@"}
+    KC_SLASH: {altgr: 'U"–"'}
+    KC_NONUS_BACKSLASH: {altgr: ""}
 
 fr-BE:
   windows:
-    # The column has the AltGr legends of xkb be. Windows Belgian French types nothing
-    # on AltGr there: { [ \ ¬
-    KC_7: {altgr: "", caps: ""}
-    KC_8: {altgr: "", caps: ""}
-    KC_MINUS: {altgr: "", caps: ""}
-    KC_GRAVE: {altgr: ""}
+    KC_7: {caps: ""}
+    KC_8: {caps: ""}
+    KC_MINUS: {caps: ""}
     # Caps Lock on this OS; the column has the other OS.
     KC_M: {caps: ""}
     KC_1: {caps: ""}
@@ -1205,21 +1570,46 @@ fr-BE:
     # Caps Lock legends for this OS only.
     KC_2: {caps: "É"}
     KC_7: {caps: "È"}
-    KC_9: {caps: "Ç"}
+    KC_9: {caps: "Ç", altgr: "{"}
     KC_0: {caps: "À"}
     KC_QUOTE: {caps: "Ù"}
-
-fr-CA:
-  windows:
-    # The column has the AltGr legends of xkb ca. Windows Canadian French types
-    # nothing on AltGr there: €
-    KC_E: {altgr: ""}
+    KC_A: {altgr: "LETTER_AE_SMALL"}
+    KC_O: {altgr: "LATIN_0153"}
+    KC_X: {altgr: "DBL_ANGLE_QMARK_R"}
+    KC_Z: {altgr: "DBL_ANGLE_QMARK_L"}
+    KC_4: {altgr: ""}
+    KC_5: {altgr: ""}
+    KC_LBRC: {altgr: "["}
+    KC_COMMA: {altgr: "PUNCT_2022"}
+  macos:
+    KC_E: {altgr: "LATIN_00EA"}
+    KC_I: {altgr: "I_WITH_CIRCUMF_SMALL"}
+    KC_N: {altgr: "~"}
+    KC_O: {altgr: "LATIN_0153"}
+    KC_Q: {altgr: "LETTER_AE_SMALL"}
+    KC_1: {altgr: ""}
+    KC_2: {altgr: "LATIN_00EB"}
+    KC_3: {altgr: ""}
+    KC_4: {altgr: ""}
+    KC_5: {altgr: "{"}
+    KC_6: {altgr: ""}
+    KC_7: {altgr: "DBL_ANGLE_QMARK_L"}
+    KC_0: {altgr: ""}
+    KC_MINUS: {altgr: "}"}
+    KC_EQUAL: {altgr: "ARMENIAN_2014"}
+    KC_LBRC: {altgr: "LATIN_00F4"}
+    KC_RBRC: {altgr: "EURO_SIGN"}
+    KC_BACKSLASH: {altgr: "@"}
+    KC_NONUS_HASH: {altgr: "@"}
+    KC_QUOTE: {altgr: ""}
+    KC_COMMA: {altgr: "ARMENIAN_2026"}
+    KC_DOT: {altgr: "DEVISION_SIGN"}
+    KC_SLASH: {altgr: ""}
+    KC_NONUS_BACKSLASH: {altgr: "PUNCT_2022"}
 
 fr-CI:
   windows:
-    # The column has the AltGr legends of xkb fr. Windows French types nothing on
-    # AltGr there: |
-    KC_NONUS_BACKSLASH: {altgr: "", caps: "<"}
+    KC_NONUS_BACKSLASH: {caps: "<"}
   linux:
     # Caps Lock legends for this OS only.
     KC_M: {caps: ","}
@@ -1239,16 +1629,42 @@ fr-CI:
     KC_RBRC: {caps: "$"}
     KC_BACKSLASH: {caps: "*"}
     KC_QUOTE: {caps: "Ù"}
-    KC_COMMA: {caps: ";"}
+    KC_COMMA: {caps: ";", altgr: "PUNCT_2022"}
     KC_DOT: {caps: ":"}
     KC_SLASH: {caps: "!"}
     KC_NONUS_BACKSLASH: {caps: "<"}
+    KC_Q: {altgr: "LETTER_AE_SMALL"}
+    KC_W: {altgr: "DBL_ANGLE_QMARK_L"}
+    KC_X: {altgr: "DBL_ANGLE_QMARK_R"}
+    KC_NONUS_HASH: {altgr: "GRAVE_ACCENT"}
+  macos:
+    KC_E: {altgr: "LATIN_00EA"}
+    KC_I: {altgr: "I_WITH_CIRCUMF_SMALL"}
+    KC_N: {altgr: "~"}
+    KC_O: {altgr: "LATIN_0153"}
+    KC_Q: {altgr: "LETTER_AE_SMALL"}
+    KC_2: {altgr: "LATIN_00EB"}
+    KC_3: {altgr: ""}
+    KC_4: {altgr: ""}
+    KC_5: {altgr: "{"}
+    KC_6: {altgr: ""}
+    KC_7: {altgr: "DBL_ANGLE_QMARK_L"}
+    KC_8: {altgr: ""}
+    KC_9: {altgr: ""}
+    KC_0: {altgr: ""}
+    KC_MINUS: {altgr: "}"}
+    KC_EQUAL: {altgr: "ARMENIAN_2014"}
+    KC_LBRC: {altgr: "LATIN_00F4"}
+    KC_RBRC: {altgr: "EURO_SIGN"}
+    KC_BACKSLASH: {altgr: "@"}
+    KC_NONUS_HASH: {altgr: "@"}
+    KC_COMMA: {altgr: "ARMENIAN_2026"}
+    KC_DOT: {altgr: "DEVISION_SIGN"}
+    KC_NONUS_BACKSLASH: {altgr: "PUNCT_2022"}
 
 fr-CM:
   windows:
-    # The column has the AltGr legends of xkb cm. Windows French types nothing on
-    # AltGr there: |
-    KC_NONUS_BACKSLASH: {altgr: "", caps: "<"}
+    KC_NONUS_BACKSLASH: {caps: "<"}
   linux:
     # Caps Lock legends for this OS only.
     KC_M: {caps: ","}
@@ -1268,16 +1684,42 @@ fr-CM:
     KC_RBRC: {caps: "$"}
     KC_BACKSLASH: {caps: "*"}
     KC_QUOTE: {caps: "Ù"}
-    KC_COMMA: {caps: ";"}
+    KC_COMMA: {caps: ";", altgr: "PUNCT_2022"}
     KC_DOT: {caps: ":"}
     KC_SLASH: {caps: "!"}
     KC_NONUS_BACKSLASH: {caps: "<"}
+    KC_Q: {altgr: "LETTER_AE_SMALL"}
+    KC_W: {altgr: "DBL_ANGLE_QMARK_L"}
+    KC_X: {altgr: "DBL_ANGLE_QMARK_R"}
+    KC_NONUS_HASH: {altgr: "GRAVE_ACCENT"}
+  macos:
+    KC_E: {altgr: "LATIN_00EA"}
+    KC_I: {altgr: "I_WITH_CIRCUMF_SMALL"}
+    KC_N: {altgr: "~"}
+    KC_O: {altgr: "LATIN_0153"}
+    KC_Q: {altgr: "LETTER_AE_SMALL"}
+    KC_2: {altgr: "LATIN_00EB"}
+    KC_3: {altgr: ""}
+    KC_4: {altgr: ""}
+    KC_5: {altgr: "{"}
+    KC_6: {altgr: ""}
+    KC_7: {altgr: "DBL_ANGLE_QMARK_L"}
+    KC_8: {altgr: ""}
+    KC_9: {altgr: ""}
+    KC_0: {altgr: ""}
+    KC_MINUS: {altgr: "}"}
+    KC_EQUAL: {altgr: "ARMENIAN_2014"}
+    KC_LBRC: {altgr: "LATIN_00F4"}
+    KC_RBRC: {altgr: "EURO_SIGN"}
+    KC_BACKSLASH: {altgr: "@"}
+    KC_NONUS_HASH: {altgr: "@"}
+    KC_COMMA: {altgr: "ARMENIAN_2026"}
+    KC_DOT: {altgr: "DEVISION_SIGN"}
+    KC_NONUS_BACKSLASH: {altgr: "PUNCT_2022"}
 
 fr-FR:
   windows:
-    # The column has the AltGr legends of xkb fr. Windows French types nothing on
-    # AltGr there: |
-    KC_NONUS_BACKSLASH: {altgr: "", caps: "<"}
+    KC_NONUS_BACKSLASH: {caps: "<"}
   linux:
     # Caps Lock legends for this OS only.
     KC_M: {caps: ","}
@@ -1297,16 +1739,42 @@ fr-FR:
     KC_RBRC: {caps: "$"}
     KC_BACKSLASH: {caps: "*"}
     KC_QUOTE: {caps: "Ù"}
-    KC_COMMA: {caps: ";"}
+    KC_COMMA: {caps: ";", altgr: "PUNCT_2022"}
     KC_DOT: {caps: ":"}
     KC_SLASH: {caps: "!"}
     KC_NONUS_BACKSLASH: {caps: "<"}
+    KC_Q: {altgr: "LETTER_AE_SMALL"}
+    KC_W: {altgr: "DBL_ANGLE_QMARK_L"}
+    KC_X: {altgr: "DBL_ANGLE_QMARK_R"}
+    KC_NONUS_HASH: {altgr: "GRAVE_ACCENT"}
+  macos:
+    KC_E: {altgr: "LATIN_00EA"}
+    KC_I: {altgr: "I_WITH_CIRCUMF_SMALL"}
+    KC_N: {altgr: "~"}
+    KC_O: {altgr: "LATIN_0153"}
+    KC_Q: {altgr: "LETTER_AE_SMALL"}
+    KC_2: {altgr: "LATIN_00EB"}
+    KC_3: {altgr: ""}
+    KC_4: {altgr: ""}
+    KC_5: {altgr: "{"}
+    KC_6: {altgr: ""}
+    KC_7: {altgr: "DBL_ANGLE_QMARK_L"}
+    KC_8: {altgr: ""}
+    KC_9: {altgr: ""}
+    KC_0: {altgr: ""}
+    KC_MINUS: {altgr: "}"}
+    KC_EQUAL: {altgr: "ARMENIAN_2014"}
+    KC_LBRC: {altgr: "LATIN_00F4"}
+    KC_RBRC: {altgr: "EURO_SIGN"}
+    KC_BACKSLASH: {altgr: "@"}
+    KC_NONUS_HASH: {altgr: "@"}
+    KC_COMMA: {altgr: "ARMENIAN_2026"}
+    KC_DOT: {altgr: "DEVISION_SIGN"}
+    KC_NONUS_BACKSLASH: {altgr: "PUNCT_2022"}
 
 fr-MG:
   windows:
-    # The column has the AltGr legends of xkb fr. Windows French types nothing on
-    # AltGr there: |
-    KC_NONUS_BACKSLASH: {altgr: "", caps: "<"}
+    KC_NONUS_BACKSLASH: {caps: "<"}
   linux:
     # Caps Lock legends for this OS only.
     KC_M: {caps: ","}
@@ -1326,16 +1794,42 @@ fr-MG:
     KC_RBRC: {caps: "$"}
     KC_BACKSLASH: {caps: "*"}
     KC_QUOTE: {caps: "Ù"}
-    KC_COMMA: {caps: ";"}
+    KC_COMMA: {caps: ";", altgr: "PUNCT_2022"}
     KC_DOT: {caps: ":"}
     KC_SLASH: {caps: "!"}
     KC_NONUS_BACKSLASH: {caps: "<"}
+    KC_Q: {altgr: "LETTER_AE_SMALL"}
+    KC_W: {altgr: "DBL_ANGLE_QMARK_L"}
+    KC_X: {altgr: "DBL_ANGLE_QMARK_R"}
+    KC_NONUS_HASH: {altgr: "GRAVE_ACCENT"}
+  macos:
+    KC_E: {altgr: "LATIN_00EA"}
+    KC_I: {altgr: "I_WITH_CIRCUMF_SMALL"}
+    KC_N: {altgr: "~"}
+    KC_O: {altgr: "LATIN_0153"}
+    KC_Q: {altgr: "LETTER_AE_SMALL"}
+    KC_2: {altgr: "LATIN_00EB"}
+    KC_3: {altgr: ""}
+    KC_4: {altgr: ""}
+    KC_5: {altgr: "{"}
+    KC_6: {altgr: ""}
+    KC_7: {altgr: "DBL_ANGLE_QMARK_L"}
+    KC_8: {altgr: ""}
+    KC_9: {altgr: ""}
+    KC_0: {altgr: ""}
+    KC_MINUS: {altgr: "}"}
+    KC_EQUAL: {altgr: "ARMENIAN_2014"}
+    KC_LBRC: {altgr: "LATIN_00F4"}
+    KC_RBRC: {altgr: "EURO_SIGN"}
+    KC_BACKSLASH: {altgr: "@"}
+    KC_NONUS_HASH: {altgr: "@"}
+    KC_COMMA: {altgr: "ARMENIAN_2026"}
+    KC_DOT: {altgr: "DEVISION_SIGN"}
+    KC_NONUS_BACKSLASH: {altgr: "PUNCT_2022"}
 
 fr-NC:
   windows:
-    # The column has the AltGr legends of xkb fr. Windows French types nothing on
-    # AltGr there: |
-    KC_NONUS_BACKSLASH: {altgr: "", caps: "<"}
+    KC_NONUS_BACKSLASH: {caps: "<"}
   linux:
     # Caps Lock legends for this OS only.
     KC_M: {caps: ","}
@@ -1355,16 +1849,42 @@ fr-NC:
     KC_RBRC: {caps: "$"}
     KC_BACKSLASH: {caps: "*"}
     KC_QUOTE: {caps: "Ù"}
-    KC_COMMA: {caps: ";"}
+    KC_COMMA: {caps: ";", altgr: "PUNCT_2022"}
     KC_DOT: {caps: ":"}
     KC_SLASH: {caps: "!"}
     KC_NONUS_BACKSLASH: {caps: "<"}
+    KC_Q: {altgr: "LETTER_AE_SMALL"}
+    KC_W: {altgr: "DBL_ANGLE_QMARK_L"}
+    KC_X: {altgr: "DBL_ANGLE_QMARK_R"}
+    KC_NONUS_HASH: {altgr: "GRAVE_ACCENT"}
+  macos:
+    KC_E: {altgr: "LATIN_00EA"}
+    KC_I: {altgr: "I_WITH_CIRCUMF_SMALL"}
+    KC_N: {altgr: "~"}
+    KC_O: {altgr: "LATIN_0153"}
+    KC_Q: {altgr: "LETTER_AE_SMALL"}
+    KC_2: {altgr: "LATIN_00EB"}
+    KC_3: {altgr: ""}
+    KC_4: {altgr: ""}
+    KC_5: {altgr: "{"}
+    KC_6: {altgr: ""}
+    KC_7: {altgr: "DBL_ANGLE_QMARK_L"}
+    KC_8: {altgr: ""}
+    KC_9: {altgr: ""}
+    KC_0: {altgr: ""}
+    KC_MINUS: {altgr: "}"}
+    KC_EQUAL: {altgr: "ARMENIAN_2014"}
+    KC_LBRC: {altgr: "LATIN_00F4"}
+    KC_RBRC: {altgr: "EURO_SIGN"}
+    KC_BACKSLASH: {altgr: "@"}
+    KC_NONUS_HASH: {altgr: "@"}
+    KC_COMMA: {altgr: "ARMENIAN_2026"}
+    KC_DOT: {altgr: "DEVISION_SIGN"}
+    KC_NONUS_BACKSLASH: {altgr: "PUNCT_2022"}
 
 fr-SN:
   windows:
-    # The column has the AltGr legends of xkb sn. Windows French types nothing on
-    # AltGr there: |
-    KC_NONUS_BACKSLASH: {altgr: "", caps: "<"}
+    KC_NONUS_BACKSLASH: {caps: "<"}
   linux:
     # Caps Lock legends for this OS only.
     KC_M: {caps: ","}
@@ -1381,7 +1901,7 @@ fr-SN:
     KC_MINUS: {caps: ")"}
     KC_EQUAL: {caps: "EQUALS"}
     KC_RBRC: {caps: "$"}
-    KC_COMMA: {caps: ";"}
+    KC_COMMA: {caps: ";", altgr: "PUNCT_2022"}
     KC_DOT: {caps: ":"}
     KC_SLASH: {caps: "!"}
     KC_NONUS_BACKSLASH: {caps: "<"}
@@ -1389,109 +1909,178 @@ fr-SN:
     KC_BACKSLASH: {base: "µ", shift: "£"}
     KC_LBRC: {base: "ŋ", shift: "Ŋ"}
     KC_QUOTE: {base: "ñ", shift: "Ñ"}
-
-gn-PY:
-  windows:
-    # The column has the AltGr legends of xkb latam. Windows Guarani types nothing on
-    # AltGr there: | · ~ ¬ \
-    KC_1: {altgr: ""}
+    KC_Q: {altgr: "LETTER_AE_SMALL"}
+    KC_W: {altgr: "DBL_ANGLE_QMARK_L"}
+    KC_X: {altgr: "DBL_ANGLE_QMARK_R"}
+    KC_NONUS_HASH: {altgr: "GRAVE_ACCENT"}
+  macos:
+    KC_E: {altgr: "LATIN_00EA"}
+    KC_I: {altgr: "I_WITH_CIRCUMF_SMALL"}
+    KC_N: {altgr: "~"}
+    KC_O: {altgr: "LATIN_0153"}
+    KC_Q: {altgr: "LETTER_AE_SMALL"}
+    KC_2: {altgr: "LATIN_00EB"}
     KC_3: {altgr: ""}
     KC_4: {altgr: ""}
+    KC_5: {altgr: "{"}
     KC_6: {altgr: ""}
-    KC_NONUS_BACKSLASH: {altgr: ""}
-
-kk-KZ:
-  windows:
-    # The column has the AltGr legends of xkb kz. Windows Kazakh types nothing on
-    # AltGr there: ё
-    KC_GRAVE: {altgr: ""}
-  linux:
-    # What this OS types on the key; the column has the other OS.
-    KC_NONUS_BACKSLASH: {base: "<", shift: ">", caps: "<"}
-
-kl-GL:
-  windows:
-    # The column has the AltGr legends of xkb dk. Windows Greenlandic types nothing on
-    # AltGr there: @
-    KC_Q: {altgr: ""}
-
-lt-LT:
-  windows:
-    # The column has the AltGr legends of xkb lt. Windows Lithuanian types nothing on
-    # AltGr there: @
-    KC_Q: {altgr: ""}
-  macos:
-    # macOS Lithuanian types nothing on Option there either.
-    KC_Q: {altgr: ""}
-
-lv-LV:
-  windows:
-    # The column has the AltGr legends of xkb lv. Windows Latvian (Standard) has [ ] { }
-    # on the two keys right of P and types « » ’ on AltGr+2 3 6; AltGr+1 is a no-break
-    # space, and 5 7 8 9 0 type nothing on AltGr.
-    KC_1: {altgr: ""}
-    KC_2: {altgr: "DBL_ANGLE_QMARK_L"}
-    KC_3: {altgr: "DBL_ANGLE_QMARK_R"}
-    KC_5: {altgr: ""}
-    KC_6: {altgr: "PUNCT_2019"}
-    KC_7: {altgr: ""}
+    KC_7: {altgr: "DBL_ANGLE_QMARK_L"}
     KC_8: {altgr: ""}
     KC_9: {altgr: ""}
     KC_0: {altgr: ""}
+    KC_MINUS: {altgr: "}"}
+    KC_EQUAL: {altgr: "ARMENIAN_2014"}
+    KC_LBRC: {altgr: "LATIN_00F4"}
+    KC_RBRC: {altgr: "EURO_SIGN"}
+    KC_BACKSLASH: {altgr: "@"}
+    KC_NONUS_HASH: {altgr: "@"}
+    KC_COMMA: {altgr: "ARMENIAN_2026"}
+    KC_DOT: {altgr: "DEVISION_SIGN"}
+    KC_NONUS_BACKSLASH: {altgr: "PUNCT_2022"}
+
+kk-KZ:
+  linux:
+    # What this OS types on the key; the column has the other OS.
+    KC_NONUS_BACKSLASH: {base: "<", shift: ">", caps: "<", altgr: "|"}
+    KC_GRAVE: {altgr: "CYRILLIC_SM_IO"}
+  macos:
+    KC_H: {altgr: "{"}
+    KC_M: {altgr: "~"}
+    KC_O: {altgr: "'"}
+    KC_T: {altgr: "EURO_SIGN"}
+    KC_MINUS: {altgr: "-"}
+    KC_EQUAL: {altgr: "EQUALS"}
+    KC_LBRC: {altgr: "PUNCT_201C"}
+    KC_SEMICOLON: {altgr: "ARMENIAN_2026"}
+    KC_GRAVE: {altgr: "GRAVE_ACCENT"}
+    KC_NONUS_BACKSLASH: {altgr: 'U"\f\f\f" SECTION'}
+
+lt-LT:
+  macos:
+    # macOS Lithuanian types nothing on Option there either.
+    KC_Q: {altgr: ""}
+  linux:
+    KC_B: {altgr: "PUNCT_201C"}
+    KC_Q: {altgr: "@"}
+    KC_V: {altgr: "DBL_LOW_9_QUOTE"}
+    KC_MINUS: {altgr: 'U"–"'}
+    KC_QUOTE: {altgr: "^"}
+    KC_COMMA: {altgr: "PUNCT_2022"}
+
+lv-LV:
   macos:
     # macOS Latvian types only ! and % on Option+1 and Option+5.
     KC_1: {altgr: ""}
     KC_5: {altgr: ""}
-
-mi-NZ:
-  windows:
-    # The column has the AltGr legends of xkb nz(mao). Windows Maori types nothing on
-    # AltGr there: ā ē ī ō ū
-    KC_A: {altgr: ""}
-    KC_E: {altgr: ""}
-    KC_I: {altgr: ""}
-    KC_O: {altgr: ""}
-    KC_U: {altgr: ""}
+    KC_2: {altgr: "™"}
+    KC_3: {altgr: ""}
+    KC_4: {altgr: ""}
+    KC_6: {altgr: ""}
+    KC_8: {altgr: "PUNCT_2022"}
+    KC_0: {altgr: "PUNCT_2018"}
+    KC_RBRC: {altgr: "PUNCT_201C"}
+    KC_BACKSLASH: {altgr: "DBL_ANGLE_QMARK_L"}
+    KC_NONUS_HASH: {altgr: "DBL_ANGLE_QMARK_L"}
+    KC_SEMICOLON: {altgr: "ARMENIAN_2026"}
+    KC_QUOTE: {altgr: ""}
+    KC_SLASH: {altgr: "DEVISION_SIGN"}
+    KC_NONUS_BACKSLASH: {altgr: "DEGREE"}
+  linux:
+    KC_2: {altgr: ""}
+    KC_3: {altgr: ""}
+    KC_6: {altgr: ""}
+    KC_MINUS: {altgr: ""}
+    KC_EQUAL: {altgr: 'U"–"'}
+    KC_LBRC: {altgr: "DBL_ANGLE_QMARK_L"}
+    KC_RBRC: {altgr: "DBL_ANGLE_QMARK_R"}
+    KC_QUOTE: {altgr: "PUNCT_201C"}
+    KC_GRAVE: {altgr: "ACUTE_ACCENT"}
+    KC_COMMA: {altgr: "PUNCT_2022"}
 
 mn-MN:
-  windows:
-    # The column has the AltGr legends of xkb mn. Windows Mongolian Cyrillic types
-    # nothing on AltGr there: ы Ы э Э
-    KC_G: {altgr: ""}
-    KC_H: {altgr: ""}
-    KC_J: {altgr: ""}
-    KC_K: {altgr: ""}
   macos:
     # macOS Mongolian-Cyrillic types nothing on Option there either.
     KC_G: {altgr: ""}
     KC_H: {altgr: ""}
     KC_K: {altgr: ""}
+    KC_J: {altgr: "CYRILLIC_SM_E"}
+    KC_O: {altgr: "'"}
+    KC_P: {altgr: "PUNCT_2018"}
+    KC_2: {altgr: "@"}
+    KC_3: {altgr: "#"}
+    KC_4: {altgr: "$"}
+    KC_6: {altgr: "^"}
+    KC_MINUS: {altgr: "["}
+    KC_EQUAL: {altgr: "]"}
+    KC_LBRC: {altgr: "PUNCT_201C"}
+    KC_GRAVE: {altgr: "~"}
+    KC_COMMA: {altgr: "<"}
+    KC_DOT: {altgr: ">"}
+    KC_NONUS_BACKSLASH: {altgr: 'U"\f\f\f" SECTION'}
+  linux:
+    KC_D: {altgr: "$"}
+    KC_E: {altgr: "EURO_SIGN"}
+    KC_I: {altgr: "PUNCT_201C"}
+    KC_M: {altgr: ">"}
+    KC_N: {altgr: "<"}
+    KC_O: {altgr: "PUNCT_201D"}
+    KC_Q: {altgr: "'"}
+    KC_W: {altgr: "GRAVE_ACCENT"}
+    KC_1: {altgr: "MUL_SIGN"}
+    KC_2: {altgr: "DEVISION_SIGN"}
+    KC_3: {altgr: 'U"\f\f\f" PLUS_MINUS'}
+    KC_7: {altgr: "&"}
+    KC_8: {altgr: "*"}
+    KC_9: {altgr: "["}
+    KC_0: {altgr: "]"}
+    KC_LBRC: {altgr: "{"}
+    KC_RBRC: {altgr: "}"}
+    KC_SEMICOLON: {altgr: 'U"\f\f\f" SECTION'}
+    KC_QUOTE: {altgr: "ARMENIAN_2026"}
+    KC_GRAVE: {altgr: "DEGREE"}
+    KC_SLASH: {altgr: "BACKSLASH"}
 
 mt-MT:
   windows:
-    # The column has the AltGr legends of xkb mt. Windows Maltese 47-key types nothing
-    # on AltGr there: ² € ^
-    KC_2: {altgr: "", shift: "@"}
-    KC_4: {altgr: ""}
-    KC_QUOTE: {altgr: "", shift: "QUOTE"}
+    KC_2: {shift: "@"}
+    KC_QUOTE: {shift: "QUOTE"}
     # What this OS types on the key; the column has the other OS.
     KC_BACKSLASH: {base: "ż", shift: "Ż", caps: ""}
     KC_NONUS_HASH: {base: "ż", shift: "Ż", caps: ""}
-
-nb-NO:
-  windows:
-    # The column has the AltGr legends of xkb no. Windows Norwegian types nothing on
-    # AltGr there: @
-    KC_Q: {altgr: ""}
+  linux:
+    KC_B: {altgr: "PUNCT_201C"}
+    KC_N: {altgr: "PUNCT_201D"}
+    KC_7: {altgr: "{"}
+    KC_0: {altgr: "}"}
+    KC_MINUS: {altgr: "BACKSLASH"}
+    KC_BACKSLASH: {altgr: ""}
+    KC_NONUS_HASH: {altgr: "GRAVE_ACCENT"}
+    KC_COMMA: {altgr: "PUNCT_2022"}
+    KC_NONUS_BACKSLASH: {altgr: ""}
+  macos:
+    KC_A: {altgr: ""}
+    KC_D: {altgr: "]"}
+    KC_E: {altgr: ""}
+    KC_I: {altgr: ""}
+    KC_O: {altgr: ""}
+    KC_S: {altgr: "["}
+    KC_U: {altgr: ""}
+    KC_3: {altgr: ""}
+    KC_4: {altgr: "CENT_SIGN"}
+    KC_5: {altgr: 'U"\f\f\f" SECTION'}
+    KC_MINUS: {altgr: 'U"–"'}
+    KC_LBRC: {altgr: "PUNCT_201C"}
+    KC_RBRC: {altgr: "PUNCT_2018"}
+    KC_BACKSLASH: {altgr: ""}
+    KC_SEMICOLON: {altgr: "ARMENIAN_2026"}
+    KC_SLASH: {altgr: "DEVISION_SIGN"}
+    KC_NONUS_BACKSLASH: {altgr: ""}
 
 nl-BE:
   windows:
-    # The column has the AltGr legends of xkb be. Windows Belgian (Comma) types
-    # nothing on AltGr there: { [ \ ¬
-    KC_7: {altgr: "", caps: ""}
-    KC_8: {altgr: "", caps: ""}
-    KC_MINUS: {altgr: "", caps: ""}
-    KC_GRAVE: {altgr: ""}
+    KC_7: {caps: ""}
+    KC_8: {caps: ""}
+    KC_MINUS: {caps: ""}
     # Caps Lock on this OS; the column has the other OS.
     KC_M: {caps: ""}
     KC_1: {caps: ""}
@@ -1515,82 +2104,161 @@ nl-BE:
     # Caps Lock legends for this OS only.
     KC_2: {caps: "É"}
     KC_7: {caps: "È"}
-    KC_9: {caps: "Ç"}
+    KC_9: {caps: "Ç", altgr: "{"}
     KC_0: {caps: "À"}
     KC_QUOTE: {caps: "Ù"}
-
-nl-NL:
-  windows:
-    # The column has the AltGr legends of xkb nl. Windows Dutch types nothing on AltGr
-    # there: á ï ñ ò ü ÿ
-    KC_A: {altgr: ""}
-    KC_I: {altgr: ""}
-    KC_N: {altgr: ""}
-    KC_O: {altgr: ""}
-    KC_U: {altgr: ""}
-    KC_Y: {altgr: ""}
-
-nn-NO:
-  windows:
-    # The column has the AltGr legends of xkb no. Windows Norwegian types nothing on
-    # AltGr there: @
-    KC_Q: {altgr: ""}
-
-ps-AF:
-  windows:
-    # The column has the AltGr legends of xkb af(ps). Windows Pashto (Afghanistan) types
-    # nothing on AltGr+B and S, ى on AltGr+E, إ on AltGr+H and ~ on AltGr+1.
-    KC_B: {altgr: ""}
-    KC_E: {altgr: "ى"}
-    KC_H: {altgr: "إ"}
-    KC_S: {altgr: ""}
-    KC_1: {altgr: "~"}
-
-se-NO:
-  windows:
-    # The column has the AltGr legends of xkb no(smi). Windows Sami Extended Norway
-    # types nothing on AltGr there: ð œ ß ü
-    KC_D: {altgr: ""}
-    KC_P: {altgr: ""}
-    KC_S: {altgr: ""}
-    KC_U: {altgr: ""}
-
-sl-SI:
-  windows:
-    # The column has the AltGr legends of xkb si. Windows Slovenian types nothing on
-    # AltGr there: |
-    KC_NONUS_BACKSLASH: {altgr: ""}
-
-sq-AL:
-  windows:
-    # The column has the AltGr legends of xkb al. Windows Albanian types nothing on
-    # AltGr there: €
+    KC_4: {altgr: ""}
+    KC_5: {altgr: ""}
+    KC_LBRC: {altgr: "["}
+    KC_COMMA: {altgr: "PUNCT_2022"}
+  macos:
     KC_E: {altgr: ""}
+    KC_N: {altgr: "~"}
+    KC_1: {altgr: ""}
+    KC_2: {altgr: "LATIN_00EB"}
+    KC_3: {altgr: ""}
+    KC_4: {altgr: "PUNCT_2018"}
+    KC_5: {altgr: "{"}
+    KC_6: {altgr: ""}
+    KC_0: {altgr: ""}
+    KC_MINUS: {altgr: "}"}
+    KC_EQUAL: {altgr: "ARMENIAN_2014"}
+    KC_RBRC: {altgr: "EURO_SIGN"}
+    KC_BACKSLASH: {altgr: "@"}
+    KC_NONUS_HASH: {altgr: "@"}
+    KC_QUOTE: {altgr: ""}
+    KC_COMMA: {altgr: "ARMENIAN_2026"}
+    KC_DOT: {altgr: "DEVISION_SIGN"}
+    KC_SLASH: {altgr: ""}
+    KC_NONUS_BACKSLASH: {altgr: "PUNCT_2022"}
 
-de-CH:
-  windows:
-    # xkb ch has | on AltGr+1; Windows Swiss German types ¦ there.
-    KC_1: {altgr: "BROKEN_BAR"}
+sd-PK:
+  linux:
+    # Windows types ۖ and ٭ with Shift+7 and Shift+8, xkb pk(snd) ۽ and *.
+    KC_7: {shift: "ARABIC_06FD"}
+    KC_8: {shift: "*"}
+    KC_5: {altgr: "ARMENIAN_2026"}
+    KC_6: {altgr: "PUNCT_2022"}
+    KC_MINUS: {altgr: "-"}
+    KC_EQUAL: {altgr: "EQUALS"}
+    KC_BACKSLASH: {altgr: "|"}
+    KC_SLASH: {altgr: "/"}
+  macos:
+    KC_A: {altgr: "ARABIC_ALEF_MAKSURA"}
+    KC_H: {altgr: "ARABIC_HEH_GOAL"}
+    KC_T: {altgr: "ARABIC_TEH_MARBUTA"}
+    KC_V: {altgr: "ARABIC_WAW_HAMZA_A"}
+    KC_5: {altgr: "ARMENIAN_2026"}
+    KC_6: {altgr: "PUNCT_2022"}
+    KC_MINUS: {altgr: "-"}
+    KC_EQUAL: {altgr: "EQUALS"}
+    KC_BACKSLASH: {altgr: "|"}
+    KC_DOT: {altgr: "ARABIC_FULL_STOP"}
+    KC_SLASH: {altgr: "/"}
 
-en-GB:
-  windows:
-    # xkb gb has | on AltGr and the key left of 1; Windows United Kingdom types ¦ there.
-    KC_GRAVE: {altgr: "BROKEN_BAR"}
+ur-PK:
+  linux:
+    # Windows types ۖ and ٭ with Shift+7 and Shift+8, xkb pk(urd-phonetic) & and *.
+    KC_7: {shift: "&"}
+    KC_8: {shift: "*"}
+
+pa-IN:
+  linux:
+    # xkb in(guru) has the khanda on Shift+5.
+    KC_5: {shift: "GURMUKHI_KHANDA"}
+    KC_B: {altgr: ""}
+    KC_H: {altgr: ""}
+    KC_I: {altgr: ""}
+    KC_K: {altgr: ""}
+    KC_P: {altgr: ""}
+    KC_4: {altgr: 'U"\x20b9"'}
+    KC_LBRC: {altgr: ""}
+    KC_DOT: {altgr: ""}
+  macos:
+    KC_I: {altgr: ""}
+    KC_P: {altgr: ""}
+    KC_LBRC: {altgr: ""}
+    KC_DOT: {altgr: ""}
+
+mr-IN:
+  linux:
+    # xkb in(marathi) has the headstroke on Shift+B.
+    KC_B: {shift: "DEVANAGARI_A8FB"}
+    KC_I: {altgr: "DEVANAGARI_095A"}
+    KC_K: {altgr: 'U"\x05\x1B" DEVANAGARI_0958'}
+    KC_P: {altgr: "DEVANAGARI_095B"}
+    KC_EQUAL: {altgr: ""}
+    KC_LBRC: {altgr: "DEVANAGARI_095C"}
+    KC_RBRC: {altgr: ""}
+    KC_NONUS_HASH: {altgr: "BACKSLASH"}
+    KC_SEMICOLON: {altgr: ""}
+    KC_QUOTE: {altgr: ""}
+    KC_NONUS_BACKSLASH: {altgr: "|"}
+  macos:
+    KC_H: {altgr: "DEVANAGARI_093C"}
+    KC_I: {altgr: "DEVANAGARI_093C"}
+    KC_K: {altgr: "DEVANAGARI_093C"}
+    KC_P: {altgr: "DEVANAGARI_093C"}
+    KC_X: {altgr: "DEVANAGARI_093C"}
+    KC_1: {altgr: ""}
+    KC_2: {altgr: ""}
+    KC_3: {altgr: ""}
+    KC_4: {altgr: 'U"\x20b9"'}
+    KC_5: {altgr: ""}
+    KC_6: {altgr: ""}
+    KC_7: {altgr: ""}
+    KC_8: {altgr: ""}
+    KC_9: {altgr: "{"}
+    KC_0: {altgr: "}"}
+    KC_EQUAL: {altgr: ""}
+    KC_LBRC: {altgr: "DEVANAGARI_093C"}
+    KC_RBRC: {altgr: "EQUALS"}
+    KC_NONUS_HASH: {altgr: "BACKSLASH"}
+    KC_GRAVE: {altgr: ""}
+    KC_SLASH: {altgr: ""}
 
 fr-CH:
-  windows:
-    # xkb ch(fr) has | on AltGr+1; Windows Swiss French types ¦ there.
-    KC_1: {altgr: "BROKEN_BAR"}
   linux:
     # Caps Lock legends for this OS only.
     KC_LBRC: {caps: "È"}
     KC_SEMICOLON: {caps: "É"}
     KC_QUOTE: {caps: "À"}
+    KC_A: {altgr: "LETTER_AE_SMALL"}
+    KC_O: {altgr: "LATIN_0153"}
+    KC_X: {altgr: "DBL_ANGLE_QMARK_R"}
+    KC_Z: {altgr: "DBL_ANGLE_QMARK_L"}
+    KC_1: {altgr: ""}
+    KC_4: {altgr: ""}
+    KC_5: {altgr: ""}
+    KC_COMMA: {altgr: "PUNCT_2022"}
+  macos:
+    KC_G: {altgr: "@"}
+    KC_L: {altgr: "NOT_SIGN"}
+    KC_N: {altgr: "~"}
+    KC_Q: {altgr: "LATIN_0153"}
+    KC_U: {altgr: "DEGREE"}
+    KC_1: {altgr: 'U"\f\f\f" PLUS_MINUS'}
+    KC_2: {altgr: ""}
+    KC_4: {altgr: ""}
+    KC_5: {altgr: "["}
+    KC_6: {altgr: "]"}
+    KC_8: {altgr: "{"}
+    KC_9: {altgr: "}"}
+    KC_MINUS: {altgr: ""}
+    KC_EQUAL: {altgr: "ACUTE_ACCENT"}
+    KC_LBRC: {altgr: 'U"\f\f\f" SECTION'}
+    KC_RBRC: {altgr: ""}
+    KC_BACKSLASH: {altgr: ""}
+    KC_NONUS_HASH: {altgr: ""}
+    KC_SEMICOLON: {altgr: "CENT_SIGN"}
+    KC_QUOTE: {altgr: "LETTER_AE_SMALL"}
+    KC_COMMA: {altgr: "DBL_ANGLE_QMARK_L"}
+    KC_DOT: {altgr: "ARMENIAN_2026"}
+    KC_SLASH: {altgr: 'U"–"'}
+    KC_NONUS_BACKSLASH: {altgr: ""}
 
 lb-LU:
   windows:
-    # xkb ch has | on AltGr+1; Windows Luxembourgish types ¦ there.
-    KC_1: {altgr: "BROKEN_BAR"}
     # What this OS types on the key; the column has the other OS.
     KC_LBRC: {base: "è", shift: "ü", caps: "è"}
     KC_QUOTE: {base: "à", shift: "ä", caps: "à"}
@@ -1600,17 +2268,63 @@ lb-LU:
     KC_LBRC: {caps: "Ü"}
     KC_SEMICOLON: {caps: "Ö"}
     KC_QUOTE: {caps: "Ä"}
+    KC_B: {altgr: "PUNCT_201C"}
+    KC_V: {altgr: "DBL_LOW_9_QUOTE"}
+    KC_1: {altgr: ""}
+    KC_4: {altgr: ""}
+    KC_5: {altgr: ""}
+    KC_COMMA: {altgr: "PUNCT_2022"}
+  macos:
+    KC_G: {altgr: "@"}
+    KC_L: {altgr: "NOT_SIGN"}
+    KC_N: {altgr: "~"}
+    KC_U: {altgr: "DEGREE"}
+    KC_1: {altgr: 'U"\f\f\f" PLUS_MINUS'}
+    KC_2: {altgr: "PUNCT_201C"}
+    KC_4: {altgr: ""}
+    KC_5: {altgr: "["}
+    KC_6: {altgr: "]"}
+    KC_8: {altgr: "{"}
+    KC_9: {altgr: "}"}
+    KC_MINUS: {altgr: ""}
+    KC_EQUAL: {altgr: "ACUTE_ACCENT"}
+    KC_LBRC: {altgr: 'U"\f\f\f" SECTION'}
+    KC_RBRC: {altgr: "PUNCT_2018"}
+    KC_BACKSLASH: {altgr: ""}
+    KC_NONUS_HASH: {altgr: ""}
+    KC_SEMICOLON: {altgr: "CENT_SIGN"}
+    KC_QUOTE: {altgr: ""}
+    KC_DOT: {altgr: "ARMENIAN_2026"}
+    KC_SLASH: {altgr: 'U"–"'}
+    KC_NONUS_BACKSLASH: {altgr: ""}
 
 sk-SK:
   linux:
     # xkb sk types \ and | on the ISO key left of Y; Windows Slovak types & and * there.
     KC_NONUS_BACKSLASH: {base: "BACKSLASH", shift: "|", caps: "BACKSLASH"}
     # Caps Lock legends for this OS only.
-    KC_LBRC: {caps: "Ú"}
-    KC_RBRC: {caps: "Ä"}
-    KC_BACKSLASH: {caps: "Ň"}
-    KC_NONUS_HASH: {caps: "Ň"}
+    KC_LBRC: {caps: "Ú", altgr: ""}
+    KC_RBRC: {caps: "Ä", altgr: ""}
+    KC_BACKSLASH: {caps: "Ň", altgr: ""}
+    KC_NONUS_HASH: {caps: "Ň", altgr: "BACKSLASH"}
     KC_SEMICOLON: {caps: "Ô"}
+    KC_A: {altgr: "~"}
+    KC_P: {altgr: ""}
+    KC_Z: {altgr: "DEGREE"}
+    KC_1: {altgr: ""}
+    KC_2: {altgr: ""}
+    KC_3: {altgr: ""}
+    KC_4: {altgr: ""}
+    KC_5: {altgr: ""}
+    KC_6: {altgr: "^"}
+    KC_7: {altgr: ""}
+    KC_8: {altgr: ""}
+    KC_9: {altgr: ""}
+    KC_0: {altgr: ""}
+    KC_MINUS: {altgr: ""}
+    KC_EQUAL: {altgr: ""}
+    KC_QUOTE: {altgr: "'"}
+    KC_GRAVE: {altgr: "GRAVE_ACCENT"}
   windows:
     # Windows Slovak leaves the number row lower case with Caps Lock (CLDR release-42
     # sk-t-k0-windows caps map); xkb sk and macOS Slovak type the capitals.
@@ -1623,11 +2337,57 @@ sk-SK:
     KC_8: {caps: "LATIN_00E1"}
     KC_9: {caps: "LATIN_00ED"}
     KC_0: {caps: "LATIN_00E9"}
+  macos:
+    KC_B: {altgr: ""}
+    KC_C: {altgr: ""}
+    KC_D: {altgr: ""}
+    KC_E: {altgr: ""}
+    KC_F: {altgr: ""}
+    KC_G: {altgr: ""}
+    KC_H: {altgr: "PUNCT_2018"}
+    KC_K: {altgr: ""}
+    KC_L: {altgr: "LATIN_0142"}
+    KC_N: {altgr: "LOW_9_QUOTE"}
+    KC_P: {altgr: ""}
+    KC_Q: {altgr: ""}
+    KC_R: {altgr: "EURO_SIGN"}
+    KC_S: {altgr: "ESZETT"}
+    KC_V: {altgr: ""}
+    KC_W: {altgr: ""}
+    KC_X: {altgr: ""}
+    KC_1: {altgr: "GRAVE_ACCENT"}
+    KC_2: {altgr: "@"}
+    KC_3: {altgr: "#"}
+    KC_4: {altgr: "$"}
+    KC_5: {altgr: "~"}
+    KC_6: {altgr: "^"}
+    KC_7: {altgr: "&"}
+    KC_8: {altgr: "*"}
+    KC_9: {altgr: "{"}
+    KC_0: {altgr: "}"}
+    KC_MINUS: {altgr: "DEGREE"}
+    KC_EQUAL: {altgr: ""}
+    KC_LBRC: {altgr: "["}
+    KC_RBRC: {altgr: "]"}
+    KC_BACKSLASH: {altgr: "DIAERESIS"}
+    KC_NONUS_HASH: {altgr: "DIAERESIS"}
+    KC_SEMICOLON: {altgr: ""}
+    KC_QUOTE: {altgr: "'"}
+    KC_SLASH: {altgr: 'U"–"'}
 
 pt-BR:
   linux:
     # xkb br types © on AltGr+C; Windows Portuguese (Brazil ABNT) types ₢.
-    KC_C: {altgr: "COPYRIGHT_SIGN"}
+    KC_C: {altgr: ""}
+    KC_B: {altgr: "PUNCT_201C"}
+    KC_N: {altgr: "PUNCT_201D"}
+    KC_COMMA: {altgr: "PUNCT_2022"}
+  macos:
+    KC_E: {altgr: "EURO_SIGN"}
+    KC_8: {altgr: "PUNCT_2022"}
+    KC_0: {altgr: "MASC_ORDINAL_IND"}
+    KC_MINUS: {altgr: 'U"–"'}
+    KC_SLASH: {altgr: "ARMENIAN_2026"}
 
 sm-WS:
   linux:
@@ -1636,6 +2396,14 @@ sm-WS:
   macos:
     # Apple Samoan has the same keys as Apple Hawaiian.
     KC_QUOTE: {base: "OKINA", shift: "QUOTE", caps: "OKINA", altgr: "'"}
+    KC_2: {altgr: "™"}
+    KC_3: {altgr: 'U"\f\f\f" POUND_SIGN'}
+    KC_4: {altgr: "CENT_SIGN"}
+    KC_6: {altgr: 'U"\f\f\f" SECTION'}
+    KC_8: {altgr: "PUNCT_2022"}
+    KC_MINUS: {altgr: 'U"–"'}
+    KC_SEMICOLON: {altgr: "ARMENIAN_2026"}
+    KC_SLASH: {altgr: "DEVISION_SIGN"}
 
 to-TO:
   linux:
@@ -1645,76 +2413,136 @@ to-TO:
     # Apple Tongan has ʻ on the key left of 1, and a plain ' key.
     KC_GRAVE: {base: "OKINA", shift: "~", caps: "OKINA"}
     KC_QUOTE: {altgr: ""}
+    KC_D: {altgr: "E_WITH_ACUTE_SMALL"}
+    KC_J: {altgr: "U_WITH_ACUTE_SMALL"}
+    KC_K: {altgr: "I_WITH_ACUTE_SMALL"}
+    KC_L: {altgr: "O_WITH_ACUTE_SMALL"}
+    KC_Z: {altgr: "LATIN_00E1"}
+    KC_2: {altgr: "™"}
+    KC_3: {altgr: 'U"\f\f\f" POUND_SIGN'}
+    KC_4: {altgr: "CENT_SIGN"}
+    KC_6: {altgr: 'U"\f\f\f" SECTION'}
+    KC_8: {altgr: "PUNCT_2022"}
+    KC_MINUS: {altgr: 'U"–"'}
+    KC_LBRC: {altgr: "PUNCT_201C"}
+    KC_RBRC: {altgr: "PUNCT_2018"}
+    KC_SEMICOLON: {altgr: "ARMENIAN_2026"}
+    KC_SLASH: {altgr: "DEVISION_SIGN"}
 
 rl-RS:
   linux:
     # xkb rs(latin): ` left of 1; „ “ ’ ‘ and — on AltGr, which Windows Serbian (Latin)
     # does not have; ł on both AltGr+K and AltGr+L.
-    KC_GRAVE: {base: "`", caps: "`", altgr: "NOT_SIGN"}
-    KC_L: {altgr: "LATIN_0142"}
+    KC_GRAVE: {base: "`", caps: "`", altgr: ""}
+    KC_L: {altgr: ""}
     KC_S: {altgr: "DBL_LOW_9_QUOTE"}
-    KC_D: {altgr: "PUNCT_201C"}
+    KC_D: {altgr: ""}
     KC_SLASH: {altgr: "ARMENIAN_2014"}
-    KC_NONUS_BACKSLASH: {altgr: "|"}
+    KC_NONUS_BACKSLASH: {altgr: ""}
+    KC_X: {altgr: "PUNCT_2019"}
+    KC_5: {altgr: ""}
+    KC_NONUS_HASH: {altgr: "CURRENCY_SIGN"}
   macos:
     # Apple Serbian (Latin): Y and Z are not swapped, ' on Shift+7, < > left of 1, / ? on
     # the key right of 0.
     KC_Y: {base: "y", shift: "Y"}
     KC_Z: {base: "z", shift: "Z"}
-    KC_7: {shift: "'"}
-    KC_GRAVE: {base: "<", shift: ">", caps: "<"}
-    KC_MINUS: {base: "/", shift: "?", caps: "/"}
+    KC_7: {shift: "'", altgr: ""}
+    KC_GRAVE: {base: "<", shift: ">", caps: "<", altgr: "GRAVE_ACCENT"}
+    KC_MINUS: {base: "/", shift: "?", caps: "/", altgr: ""}
+    KC_B: {altgr: ""}
+    KC_E: {altgr: "ACUTE_ACCENT"}
+    KC_F: {altgr: ""}
+    KC_G: {altgr: ""}
+    KC_K: {altgr: ""}
+    KC_L: {altgr: ""}
+    KC_M: {altgr: ""}
+    KC_N: {altgr: "~"}
+    KC_Q: {altgr: ""}
+    KC_S: {altgr: "ESZETT"}
+    KC_U: {altgr: "DIAERESIS"}
+    KC_V: {altgr: ""}
+    KC_W: {altgr: ""}
+    KC_1: {altgr: ""}
+    KC_2: {altgr: "™"}
+    KC_3: {altgr: 'U"\f\f\f" POUND_SIGN'}
+    KC_4: {altgr: "CENT_SIGN"}
+    KC_5: {altgr: ""}
+    KC_6: {altgr: 'U"\f\f\f" SECTION'}
+    KC_8: {altgr: "PUNCT_2022"}
+    KC_9: {altgr: ""}
+    KC_0: {altgr: ""}
+    KC_EQUAL: {altgr: ""}
+    KC_LBRC: {altgr: "["}
+    KC_RBRC: {altgr: "]"}
+    KC_SEMICOLON: {altgr: "ARMENIAN_2026"}
+    KC_QUOTE: {altgr: "^"}
+    KC_COMMA: {altgr: ""}
+    KC_DOT: {altgr: ""}
+    KC_SLASH: {altgr: "DEVISION_SIGN"}
 
 tf-TR:
   linux:
     # xkb tr(f): the circumflex vowels â î ô û and ® ° “ ” ¢ § · on AltGr, where Windows
     # Turkish F has æ ß ø ¢ µ.
-    KC_T: {altgr: "LATIN_00F4"}
-    KC_U: {altgr: "REGISTERED_SIGN"}
-    KC_O: {altgr: "DEGREE"}
-    KC_A: {altgr: "LATIN_00FB"}
-    KC_S: {altgr: "LATIN_00EE"}
-    KC_F: {altgr: "LATIN_00E2"}
-    KC_G: {altgr: "LATIN_00FB"}
+    KC_T: {altgr: ""}
+    KC_U: {altgr: ""}
+    KC_O: {altgr: ""}
+    KC_A: {altgr: ""}
+    KC_S: {altgr: ""}
+    KC_F: {altgr: ""}
+    KC_G: {altgr: ""}
     KC_K: {altgr: "U\"\\f\\f\\f\" MICRO_SIGN"}
     KC_C: {altgr: "PUNCT_201C"}
     KC_V: {altgr: "CENT_SIGN"}
     KC_B: {altgr: "PUNCT_201D"}
-    KC_M: {altgr: "U\"\\f\\f\\f\" SECTION"}
-    KC_QUOTE: {altgr: "#"}
-    KC_SLASH: {altgr: "MIDDLE_DOT"}
+    KC_M: {altgr: ""}
+    KC_QUOTE: {altgr: ""}
+    KC_SLASH: {altgr: ""}
+    KC_NONUS_HASH: {altgr: "GRAVE_ACCENT"}
   macos:
     # Apple Turkish F: < > left of 1.
     KC_GRAVE: {base: "<", shift: ">", caps: "<"}
+    KC_NONUS_BACKSLASH: {altgr: "|"}
 
 bp-BG:
   linux:
     # xkb bg(phonetic): the old and Russian letters and typographic signs on AltGr; “ „ –
     # on Shift; ѝ Ѝ on the ISO key. Windows Bulgarian (Phonetic Traditional) has no AltGr.
-    KC_Q: {altgr: "CYRILLIC_SM_YAT"}
-    KC_E: {altgr: "CYRILLIC_SM_E"}
-    KC_R: {altgr: "REGISTERED_SIGN"}
-    KC_T: {altgr: "U\"\\x2122\""}
-    KC_Y: {altgr: "CYRILLIC_SM_BIG_YUS"}
-    KC_I: {altgr: "CYRILLIC_SM_I_W_GRAVE"}
-    KC_S: {altgr: "COPYRIGHT_SIGN"}
-    KC_J: {altgr: "CYRILLIC_SM_IOTIFIED_BIG_YUS"}
-    KC_X: {altgr: "CYRILLIC_SM_YERU", caps: "Ь"}
-    KC_C: {altgr: "COPYRIGHT_SIGN"}
-    KC_4: {altgr: "EURO_SIGN"}
+    KC_Q: {altgr: ""}
+    KC_E: {altgr: ""}
+    KC_R: {altgr: ""}
+    KC_T: {altgr: ""}
+    KC_Y: {altgr: ""}
+    KC_I: {altgr: ""}
+    KC_S: {altgr: ""}
+    KC_J: {altgr: ""}
+    KC_X: {altgr: "", caps: "Ь"}
+    KC_C: {altgr: ""}
+    KC_4: {altgr: ""}
     KC_9: {altgr: "["}
     KC_0: {altgr: "]"}
     KC_MINUS: {shift: "PUNCT_2013"}
     KC_EQUAL: {altgr: "ARMENIAN_2014"}
     KC_SEMICOLON: {altgr: "U\"\\x2026\""}
-    KC_QUOTE: {altgr: "PUNCT_2019"}
-    KC_COMMA: {shift: "DBL_LOW_9_QUOTE", altgr: "DBL_ANGLE_QMARK_L"}
-    KC_DOT: {shift: "PUNCT_201C", altgr: "DBL_ANGLE_QMARK_R"}
+    KC_QUOTE: {altgr: ""}
+    KC_COMMA: {shift: "DBL_LOW_9_QUOTE", altgr: ""}
+    KC_DOT: {shift: "PUNCT_201C", altgr: ""}
     KC_NONUS_BACKSLASH: {base: "CYRILLIC_SM_I_W_GRAVE", shift: "CYRILLIC_I_W_GRAVE", altgr: "|"}
   macos:
     # Apple Bulgarian - QWERTY: ^ and & on Shift+6 7, as on a US keyboard.
     KC_6: {shift: "^"}
-    KC_7: {shift: "&"}
+    KC_7: {shift: "&", altgr: 'U"\f\f\f" POUND_SIGN'}
+    KC_1: {altgr: "EURO_SIGN"}
+    KC_2: {altgr: "DEGREE"}
+    KC_4: {altgr: "DBL_LOW_9_QUOTE"}
+    KC_5: {altgr: "™"}
+    KC_0: {altgr: "PUNCT_2022"}
+    KC_MINUS: {altgr: 'U"–"'}
+    KC_LBRC: {altgr: "["}
+    KC_RBRC: {altgr: "]"}
+    KC_QUOTE: {altgr: "PUNCT_201C"}
+    KC_GRAVE: {altgr: "GRAVE_ACCENT"}
   windows:
     # What this OS types on the key; the column has the other OS.
     KC_X: {caps: "Ь"}
@@ -1724,31 +2552,32 @@ gp-GR:
     # xkb gr(polytonic) has its accents on [ ] ; ' only: perispomeni and dialytika,
     # iota subscript, oxia and psili, varia and dasia. The other keys type their ASCII
     # characters, and AltGr the archaic letters.
-    KC_W: {shift: "GREEK_SIGMA", altgr: "GREEK_SM_ARCHAIC_KOPPA"}
+    KC_W: {shift: "GREEK_SIGMA", altgr: ""}
     KC_Y: {altgr: ""}
-    KC_S: {altgr: "GREEK_SM_STIGMA"}
-    KC_F: {altgr: "GREEK_SM_DIGAMMA"}
-    KC_B: {altgr: "GREEK_SM_SAMPI"}
+    KC_S: {altgr: ""}
+    KC_F: {altgr: ""}
+    KC_B: {altgr: ""}
     KC_1: {altgr: "PUNCT_2022"}
     KC_2: {altgr: "HALF_SIGN"}
     KC_3: {altgr: "U\"\\f\\f\\f\" POUND_SIGN"}
-    KC_4: {altgr: "QUATER_SIGN"}
+    KC_4: {altgr: ""}
     KC_5: {altgr: ""}
     KC_6: {altgr: ""}
     KC_8: {altgr: ""}
     KC_9: {altgr: ""}
     KC_GRAVE: {base: "`", shift: "~", caps: "`"}
     KC_MINUS: {base: "-", shift: "_", caps: "-"}
-    KC_EQUAL: {base: "EQUALS", shift: "+", caps: "EQUALS"}
-    KC_LBRC: {shift: "DIAERESIS", altgr: "MOD_MACRON"}
-    KC_RBRC: {base: "DK_YPOGEGRAMMENI", shift: "", caps: "DK_YPOGEGRAMMENI", altgr: "MOD_BREVE"}
-    KC_BACKSLASH: {base: "BACKSLASH", shift: "|", caps: "BACKSLASH"}
+    KC_EQUAL: {base: "EQUALS", shift: "+", caps: "EQUALS", altgr: ""}
+    KC_LBRC: {shift: "DIAERESIS", altgr: ""}
+    KC_RBRC: {base: "DK_YPOGEGRAMMENI", shift: "", caps: "DK_YPOGEGRAMMENI", altgr: ""}
+    KC_BACKSLASH: {base: "BACKSLASH", shift: "|", caps: "BACKSLASH", altgr: ""}
     KC_SEMICOLON: {shift: "DK_PSILI", altgr: ""}
     KC_QUOTE: {base: "DK_GRAVE", shift: "DK_DASIA", caps: "DK_GRAVE", altgr: "'"}
     KC_COMMA: {altgr: "DBL_ANGLE_QMARK_L"}
     KC_DOT: {altgr: "DBL_ANGLE_QMARK_R"}
-    KC_SLASH: {base: "/", shift: "?", caps: "/"}
+    KC_SLASH: {base: "/", shift: "?", caps: "/", altgr: ""}
     KC_NONUS_BACKSLASH: {base: "DBL_ANGLE_QMARK_L", shift: "DBL_ANGLE_QMARK_R", caps: "DBL_ANGLE_QMARK_L"}
+    KC_Q: {altgr: ""}
   macos:
     # Apple Greek Polytonic: the accents of Windows, with psili-varia on = (Windows: \),
     # psili-perispomeni on - (Windows: =) and dasia with each on Shift. Option types the
@@ -1758,10 +2587,22 @@ gp-GR:
     KC_EQUAL: {base: "DK_PSILI_VARIA", shift: "DK_DASIA_VARIA", caps: "DK_PSILI_VARIA", altgr: "="}
     KC_LBRC: {altgr: "["}
     KC_RBRC: {shift: "GRAVE_ACCENT", altgr: "]"}
-    KC_BACKSLASH: {base: "BACKSLASH", shift: "|", caps: "BACKSLASH"}
-    KC_SEMICOLON: {altgr: ";"}
+    KC_BACKSLASH: {base: "BACKSLASH", shift: "|", caps: "BACKSLASH", altgr: ""}
+    KC_SEMICOLON: {altgr: ""}
     KC_QUOTE: {altgr: "'"}
     KC_SLASH: {altgr: "/"}
+    KC_C: {altgr: ""}
+    KC_G: {altgr: "COPYRIGHT_SIGN"}
+    KC_H: {altgr: "NOT_SIGN"}
+    KC_Q: {altgr: ""}
+    KC_R: {altgr: ""}
+    KC_1: {altgr: ""}
+    KC_2: {altgr: ""}
+    KC_3: {altgr: ""}
+    KC_8: {altgr: "PUNCT_2022"}
+    KC_9: {altgr: ""}
+    KC_COMMA: {altgr: "DBL_ANGLE_QMARK_L"}
+    KC_DOT: {altgr: "DBL_ANGLE_QMARK_R"}
 
 he-IL:
   macos:
@@ -1769,8 +2610,8 @@ he-IL:
     # capital, and Option has the points on the digit row. Not shown: the direction marks
     # (Option+S D) and the accents U+059E and U+059C (Option+G K), which the fonts lack.
     KC_A: {shift: 'HEBREW_SHIN U"\b\b\b\f\f\f\f" HEBREW_SHIN_DOT', caps: "HEBREW_SHIN", altgr: 'HEBREW_SHIN U"\b\b\b\b\b\b\b\b\b\b\b\f\f\f\f" HEBREW_SIN_DOT'}
-    KC_B: {shift: "", altgr: 'U"‘"'}
-    KC_C: {shift: 'HEBREW_LAMED U"\b\b\b\b\b\f\f\f\f" HEBREW_HOLAM', caps: "HEBREW_BET", altgr: "PUNCT_201C"}
+    KC_B: {shift: "", altgr: ""}
+    KC_C: {shift: 'HEBREW_LAMED U"\b\b\b\b\b\f\f\f\f" HEBREW_HOLAM', caps: "HEBREW_BET", altgr: ""}
     KC_D: {shift: "DBL_LOW_9_QUOTE", caps: "HEBREW_GIMEL"}
     KC_E: {shift: "", altgr: ""}
     KC_F: {shift: "", altgr: "EURO_SIGN"}
@@ -1780,18 +2621,18 @@ he-IL:
     KC_J: {shift: "", altgr: "PUNCT_201D"}
     KC_K: {shift: 'HEBREW_LAMED U"\b\b\b\b\b\f\f\f\f" HEBREW_HOLAM', caps: "HEBREW_LAMED"}
     KC_L: {shift: "", altgr: 'U"’"'}
-    KC_M: {shift: "", altgr: 'HEBREW_SHIN U"\b\b\b\f\f\f\f" HEBREW_SHIN_DOT'}
-    KC_N: {shift: "", altgr: 'U"’"'}
+    KC_M: {shift: "", altgr: ""}
+    KC_N: {shift: "", altgr: ""}
     KC_O: {shift: ""}
     KC_P: {shift: "", altgr: ""}
-    KC_Q: {shift: "", altgr: 'U"…"'}
+    KC_Q: {shift: "", altgr: ""}
     KC_R: {shift: "", altgr: ""}
     KC_S: {shift: "", altgr: ""}
     KC_T: {shift: ""}
     KC_U: {shift: 'HEBREW_VAV U"\b\b\b\b\f\f\f\f\f" HEBREW_HOLAM', caps: "HEBREW_VAV", altgr: 'HEBREW_VAV U"\b\b\b\b\b\b\f\f\f\f\f\f" HEBREW_DAGESH'}
-    KC_V: {shift: "", altgr: "PUNCT_201D"}
-    KC_W: {shift: "", altgr: "HEBREW_QAMATS"}
-    KC_X: {shift: "", altgr: 'U"—"'}
+    KC_V: {shift: "", altgr: ""}
+    KC_W: {shift: "", altgr: ""}
+    KC_X: {shift: "", altgr: ""}
     KC_Y: {shift: "", altgr: ""}
     KC_Z: {shift: "", altgr: 'U"–"'}
     KC_1: {altgr: "HEBREW_HATAF_PATAH"}
@@ -1809,8 +2650,8 @@ he-IL:
     KC_LBRC: {altgr: ""}
     KC_RBRC: {altgr: ""}
     KC_BACKSLASH: {altgr: "HEBREW_MAQAF"}
-    KC_SEMICOLON: {altgr: 'U";"'}
-    KC_QUOTE: {shift: "HEBREW_GERESHAYIM", caps: "COMMA", altgr: "HEBREW_HATAF_PATAH"}
+    KC_SEMICOLON: {altgr: ""}
+    KC_QUOTE: {shift: "HEBREW_GERESHAYIM", caps: "COMMA", altgr: ""}
     KC_GRAVE: {altgr: ""}
     KC_COMMA: {altgr: "HEBREW_DAGESH"}
     KC_DOT: {altgr: ""}
@@ -1828,6 +2669,7 @@ he-IL:
     KC_QUOTE: {caps: "COMMA"}
     KC_SLASH: {caps: "."}
     KC_NONUS_BACKSLASH: {base: ">", shift: "<", caps: ">"}
+    KC_NONUS_HASH: {altgr: "HEBREW_QUBUTS"}
 
 ck-US:
   windows:
@@ -1897,17 +2739,65 @@ it-IT:
     KC_QUOTE: {caps: 'U"\f\f" A_WITH_GRAVE_SMALL'}
   linux:
     # What this OS types on the key; the column has the other OS.
-    KC_EQUAL: {caps: "Ì"}
+    KC_EQUAL: {caps: "Ì", altgr: "~"}
+    KC_B: {altgr: "PUNCT_201D"}
+    KC_E: {altgr: "EURO_SIGN"}
+    KC_V: {altgr: "PUNCT_201C"}
+    KC_X: {altgr: "DBL_ANGLE_QMARK_R"}
+    KC_5: {altgr: ""}
+    KC_7: {altgr: "{"}
+    KC_0: {altgr: "}"}
+    KC_MINUS: {altgr: "GRAVE_ACCENT"}
+    KC_NONUS_HASH: {altgr: "GRAVE_ACCENT"}
+    KC_NONUS_BACKSLASH: {altgr: "DBL_ANGLE_QMARK_L"}
+  macos:
+    KC_I: {altgr: "EURO_SIGN"}
+    KC_N: {altgr: "~"}
+    KC_1: {altgr: "DBL_ANGLE_QMARK_L"}
+    KC_2: {altgr: "PUNCT_201C"}
+    KC_4: {altgr: "{"}
+    KC_5: {altgr: ""}
+    KC_7: {altgr: "}"}
+    KC_9: {altgr: "GRAVE_ACCENT"}
+    KC_MINUS: {altgr: 'U"–"'}
+    KC_LBRC: {altgr: ""}
+    KC_RBRC: {altgr: "CENT_SIGN"}
+    KC_BACKSLASH: {altgr: "@"}
+    KC_NONUS_HASH: {altgr: "@"}
+    KC_SEMICOLON: {altgr: ""}
+    KC_QUOTE: {altgr: ""}
+    KC_COMMA: {altgr: "ARMENIAN_2026"}
 
 ro-RO:
   windows:
     # Caps Lock legends for this OS only.
     KC_LBRC: {caps: ""}
+  linux:
+    KC_S: {altgr: ""}
+    KC_W: {altgr: "ESZETT"}
+    KC_5: {altgr: ""}
+    KC_LBRC: {altgr: ""}
+    KC_RBRC: {altgr: ""}
+    KC_BACKSLASH: {altgr: ""}
+    KC_SEMICOLON: {altgr: ""}
+    KC_QUOTE: {altgr: ""}
+    KC_COMMA: {altgr: "DBL_ANGLE_QMARK_L"}
+    KC_DOT: {altgr: "DBL_ANGLE_QMARK_R"}
+  macos:
+    KC_P: {altgr: ""}
+    KC_1: {altgr: ""}
+    KC_3: {altgr: ""}
+    KC_5: {altgr: ""}
+    KC_NONUS_HASH: {altgr: "BACKSLASH"}
+    KC_SLASH: {altgr: "DEVISION_SIGN"}
 
 yi-IL:
   linux:
     # Caps Lock legends for this OS only.
     KC_NONUS_BACKSLASH: {base: ">", shift: "<", caps: ">"}
+    KC_NONUS_HASH: {altgr: "HEBREW_QUBUTS"}
+    KC_SEMICOLON: {altgr: ""}
+    KC_DOT: {altgr: ""}
 
 de-DE:
   linux:
@@ -1927,12 +2817,37 @@ de-DE:
     KC_BACKSLASH: {caps: "#"}
     KC_NONUS_HASH: {caps: "#"}
     KC_COMMA: {caps: "COMMA"}
-    KC_DOT: {caps: "."}
+    KC_DOT: {caps: ".", altgr: "ARMENIAN_2026"}
     KC_NONUS_BACKSLASH: {caps: "<"}
+    KC_B: {altgr: "PUNCT_201C"}
+    KC_V: {altgr: "DBL_LOW_9_QUOTE"}
+    KC_SLASH: {altgr: 'U"–"'}
   windows:
     # What this OS types on the key; the column has the other OS.
     KC_MINUS: {caps: ""}
     KC_NONUS_BACKSLASH: {caps: "<"}
+  macos:
+    KC_L: {altgr: "@"}
+    KC_N: {altgr: "~"}
+    KC_Q: {altgr: ""}
+    KC_S: {altgr: "LOW_9_QUOTE"}
+    KC_2: {altgr: "PUNCT_201C"}
+    KC_3: {altgr: ""}
+    KC_4: {altgr: "CENT_SIGN"}
+    KC_5: {altgr: "["}
+    KC_6: {altgr: "]"}
+    KC_7: {altgr: "|"}
+    KC_8: {altgr: "{"}
+    KC_9: {altgr: "}"}
+    KC_0: {altgr: ""}
+    KC_MINUS: {altgr: ""}
+    KC_LBRC: {altgr: "PUNCT_2022"}
+    KC_RBRC: {altgr: 'U"\f\f\f" PLUS_MINUS'}
+    KC_BACKSLASH: {altgr: "PUNCT_2018"}
+    KC_NONUS_HASH: {altgr: "PUNCT_2018"}
+    KC_DOT: {altgr: "ARMENIAN_2026"}
+    KC_SLASH: {altgr: 'U"–"'}
+    KC_NONUS_BACKSLASH: {altgr: "DBL_LOW_9_QUOTE"}
 
 ty-PF:
   linux:
@@ -1954,14 +2869,35 @@ ty-PF:
     KC_RBRC: {caps: "$"}
     KC_BACKSLASH: {caps: "*"}
     KC_QUOTE: {caps: "U_WITH_GRAVE", base: "ù"}
-    KC_COMMA: {caps: ";"}
+    KC_COMMA: {caps: ";", altgr: "PUNCT_2022"}
     KC_DOT: {caps: ":"}
     KC_SLASH: {caps: "!"}
     KC_NONUS_BACKSLASH: {caps: "<"}
+    KC_NONUS_HASH: {altgr: "GRAVE_ACCENT"}
   windows:
     # What this OS types on the key; the column has the other OS.
     KC_NONUS_BACKSLASH: {caps: "<"}
     KC_QUOTE: {base: "ù"}
+  macos:
+    KC_E: {altgr: ""}
+    KC_N: {altgr: "~"}
+    KC_2: {altgr: ""}
+    KC_3: {altgr: ""}
+    KC_4: {altgr: ""}
+    KC_5: {altgr: "{"}
+    KC_6: {altgr: ""}
+    KC_7: {altgr: ""}
+    KC_8: {altgr: ""}
+    KC_9: {altgr: ""}
+    KC_0: {altgr: ""}
+    KC_MINUS: {altgr: "}"}
+    KC_EQUAL: {altgr: "ARMENIAN_2014"}
+    KC_RBRC: {altgr: "EURO_SIGN"}
+    KC_BACKSLASH: {altgr: "@"}
+    KC_NONUS_HASH: {altgr: "@"}
+    KC_COMMA: {altgr: "ARMENIAN_2026"}
+    KC_DOT: {altgr: "DEVISION_SIGN"}
+    KC_NONUS_BACKSLASH: {altgr: "PUNCT_2022"}
 
 de-AT:
   linux:
@@ -1981,12 +2917,37 @@ de-AT:
     KC_BACKSLASH: {caps: "#"}
     KC_NONUS_HASH: {caps: "#"}
     KC_COMMA: {caps: "COMMA"}
-    KC_DOT: {caps: "."}
+    KC_DOT: {caps: ".", altgr: "ARMENIAN_2026"}
     KC_NONUS_BACKSLASH: {caps: "<"}
+    KC_B: {altgr: "PUNCT_201C"}
+    KC_V: {altgr: "DBL_LOW_9_QUOTE"}
+    KC_SLASH: {altgr: 'U"–"'}
   windows:
     # What this OS types on the key; the column has the other OS.
     KC_MINUS: {caps: ""}
     KC_NONUS_BACKSLASH: {caps: "<"}
+  macos:
+    KC_L: {altgr: "@"}
+    KC_N: {altgr: "~"}
+    KC_Q: {altgr: ""}
+    KC_S: {altgr: "LOW_9_QUOTE"}
+    KC_2: {altgr: "PUNCT_201C"}
+    KC_3: {altgr: ""}
+    KC_4: {altgr: "CENT_SIGN"}
+    KC_5: {altgr: "["}
+    KC_6: {altgr: "]"}
+    KC_7: {altgr: "|"}
+    KC_8: {altgr: "{"}
+    KC_9: {altgr: "}"}
+    KC_0: {altgr: ""}
+    KC_MINUS: {altgr: ""}
+    KC_LBRC: {altgr: "PUNCT_2022"}
+    KC_RBRC: {altgr: 'U"\f\f\f" PLUS_MINUS'}
+    KC_BACKSLASH: {altgr: "PUNCT_2018"}
+    KC_NONUS_HASH: {altgr: "PUNCT_2018"}
+    KC_DOT: {altgr: "ARMENIAN_2026"}
+    KC_SLASH: {altgr: 'U"–"'}
+    KC_NONUS_BACKSLASH: {altgr: "DBL_LOW_9_QUOTE"}
 
 fr-CD:
   linux:
@@ -2008,13 +2969,41 @@ fr-CD:
     KC_RBRC: {caps: "$"}
     KC_BACKSLASH: {caps: "*"}
     KC_QUOTE: {caps: "Ù"}
-    KC_COMMA: {caps: ";"}
+    KC_COMMA: {caps: ";", altgr: "PUNCT_2022"}
     KC_DOT: {caps: ":"}
     KC_SLASH: {caps: "!"}
     KC_NONUS_BACKSLASH: {caps: "<"}
+    KC_Q: {altgr: "LETTER_AE_SMALL"}
+    KC_W: {altgr: "DBL_ANGLE_QMARK_L"}
+    KC_X: {altgr: "DBL_ANGLE_QMARK_R"}
+    KC_NONUS_HASH: {altgr: "GRAVE_ACCENT"}
   windows:
     # What this OS types on the key; the column has the other OS.
     KC_NONUS_BACKSLASH: {caps: "<"}
+  macos:
+    KC_E: {altgr: "LATIN_00EA"}
+    KC_I: {altgr: "I_WITH_CIRCUMF_SMALL"}
+    KC_N: {altgr: "~"}
+    KC_O: {altgr: "LATIN_0153"}
+    KC_Q: {altgr: "LETTER_AE_SMALL"}
+    KC_2: {altgr: "LATIN_00EB"}
+    KC_3: {altgr: ""}
+    KC_4: {altgr: ""}
+    KC_5: {altgr: "{"}
+    KC_6: {altgr: ""}
+    KC_7: {altgr: "DBL_ANGLE_QMARK_L"}
+    KC_8: {altgr: ""}
+    KC_9: {altgr: ""}
+    KC_0: {altgr: ""}
+    KC_MINUS: {altgr: "}"}
+    KC_EQUAL: {altgr: "ARMENIAN_2014"}
+    KC_LBRC: {altgr: "LATIN_00F4"}
+    KC_RBRC: {altgr: "EURO_SIGN"}
+    KC_BACKSLASH: {altgr: "@"}
+    KC_NONUS_HASH: {altgr: "@"}
+    KC_COMMA: {altgr: "ARMENIAN_2026"}
+    KC_DOT: {altgr: "DEVISION_SIGN"}
+    KC_NONUS_BACKSLASH: {altgr: "PUNCT_2022"}
 
 br-FR:
   linux:
@@ -2036,13 +3025,38 @@ br-FR:
     KC_RBRC: {caps: "$"}
     KC_BACKSLASH: {caps: "*"}
     KC_QUOTE: {caps: "Ù"}
-    KC_COMMA: {caps: ";"}
+    KC_COMMA: {caps: ";", altgr: "PUNCT_2022"}
     KC_DOT: {caps: ":"}
     KC_SLASH: {caps: "!"}
     KC_NONUS_BACKSLASH: {caps: "<"}
+    KC_B: {altgr: "PUNCT_201C"}
+    KC_N: {altgr: "PUNCT_201D"}
+    KC_W: {altgr: "DBL_ANGLE_QMARK_L"}
+    KC_X: {altgr: "DBL_ANGLE_QMARK_R"}
+    KC_NONUS_HASH: {altgr: "GRAVE_ACCENT"}
   windows:
     # What this OS types on the key; the column has the other OS.
     KC_NONUS_BACKSLASH: {caps: "<"}
+  macos:
+    KC_E: {altgr: "LATIN_00EA"}
+    KC_N: {altgr: "~"}
+    KC_2: {altgr: ""}
+    KC_3: {altgr: "PUNCT_201C"}
+    KC_4: {altgr: ""}
+    KC_5: {altgr: "{"}
+    KC_6: {altgr: ""}
+    KC_7: {altgr: "DBL_ANGLE_QMARK_L"}
+    KC_8: {altgr: ""}
+    KC_9: {altgr: ""}
+    KC_0: {altgr: ""}
+    KC_MINUS: {altgr: "}"}
+    KC_EQUAL: {altgr: "ARMENIAN_2014"}
+    KC_RBRC: {altgr: "EURO_SIGN"}
+    KC_BACKSLASH: {altgr: "@"}
+    KC_NONUS_HASH: {altgr: "@"}
+    KC_COMMA: {altgr: "ARMENIAN_2026"}
+    KC_DOT: {altgr: "DEVISION_SIGN"}
+    KC_NONUS_BACKSLASH: {altgr: "PUNCT_2022"}
 
 wo-SN:
   linux:
@@ -2064,9 +3078,32 @@ wo-SN:
     KC_LBRC: {caps: "Ŋ"}
     KC_RBRC: {caps: "$"}
     KC_QUOTE: {caps: "Ñ"}
-    KC_COMMA: {caps: ";"}
+    KC_COMMA: {caps: ";", altgr: "PUNCT_2022"}
     KC_DOT: {caps: ":"}
     KC_SLASH: {caps: "!"}
+    KC_B: {altgr: "PUNCT_201C"}
+    KC_N: {altgr: "PUNCT_201D"}
+    KC_NONUS_HASH: {altgr: "GRAVE_ACCENT"}
+  macos:
+    KC_E: {altgr: ""}
+    KC_N: {altgr: "~"}
+    KC_2: {altgr: "LATIN_00EB"}
+    KC_3: {altgr: "PUNCT_201C"}
+    KC_4: {altgr: "PUNCT_2018"}
+    KC_5: {altgr: "{"}
+    KC_6: {altgr: ""}
+    KC_7: {altgr: ""}
+    KC_8: {altgr: ""}
+    KC_9: {altgr: ""}
+    KC_0: {altgr: ""}
+    KC_MINUS: {altgr: "}"}
+    KC_EQUAL: {altgr: "ARMENIAN_2014"}
+    KC_RBRC: {altgr: "EURO_SIGN"}
+    KC_BACKSLASH: {altgr: "@"}
+    KC_NONUS_HASH: {altgr: "@"}
+    KC_COMMA: {altgr: "ARMENIAN_2026"}
+    KC_DOT: {altgr: "DEVISION_SIGN"}
+    KC_NONUS_BACKSLASH: {altgr: "PUNCT_2022"}
 
 bm-ML:
   linux:
@@ -2080,18 +3117,22 @@ bm-ML:
     KC_6: {caps: "-"}
     KC_7: {caps: "È"}
     KC_8: {caps: "_"}
-    KC_9: {caps: "Ç"}
+    KC_9: {caps: "Ç", altgr: ""}
     KC_0: {caps: "À"}
     KC_MINUS: {caps: ")"}
     KC_EQUAL: {caps: "EQUALS"}
     KC_LBRC: {caps: "DK_CIRCUMFLEX"}
-    KC_RBRC: {caps: "$"}
+    KC_RBRC: {caps: "$", altgr: ""}
     KC_BACKSLASH: {caps: "*"}
     KC_QUOTE: {caps: "Ù"}
-    KC_COMMA: {caps: ";"}
+    KC_COMMA: {caps: ";", altgr: "PUNCT_2022"}
     KC_DOT: {caps: ":"}
     KC_SLASH: {caps: "!"}
-    KC_NONUS_BACKSLASH: {caps: "<"}
+    KC_NONUS_BACKSLASH: {caps: "<", altgr: ""}
+    KC_S: {altgr: ""}
+    KC_W: {altgr: ""}
+    KC_X: {altgr: "DBL_ANGLE_QMARK_R"}
+    KC_NONUS_HASH: {altgr: "GRAVE_ACCENT"}
 
 kb-DZ:
   linux:
@@ -2105,18 +3146,21 @@ kb-DZ:
     KC_6: {caps: "-"}
     KC_7: {caps: "È"}
     KC_8: {caps: "_"}
-    KC_9: {caps: "Ç"}
+    KC_9: {caps: "Ç", altgr: ""}
     KC_0: {caps: "À"}
     KC_MINUS: {caps: ")"}
     KC_EQUAL: {caps: "EQUALS"}
     KC_LBRC: {caps: "DK_CIRCUMFLEX"}
-    KC_RBRC: {caps: "$"}
+    KC_RBRC: {caps: "$", altgr: ""}
     KC_BACKSLASH: {caps: "*"}
     KC_QUOTE: {caps: "Ù"}
-    KC_COMMA: {caps: ";"}
-    KC_DOT: {caps: ":"}
+    KC_COMMA: {caps: ";", altgr: "MUL_SIGN"}
+    KC_DOT: {caps: ":", altgr: "DEVISION_SIGN"}
     KC_SLASH: {caps: "!"}
-    KC_NONUS_BACKSLASH: {caps: "<"}
+    KC_NONUS_BACKSLASH: {caps: "<", altgr: ""}
+    KC_X: {altgr: "DBL_ANGLE_QMARK_R"}
+    KC_Z: {altgr: "DBL_ANGLE_QMARK_L"}
+    KC_NONUS_HASH: {altgr: "GRAVE_ACCENT"}
 
 mg-MG:
   linux:
@@ -2138,13 +3182,20 @@ mg-MG:
     KC_RBRC: {caps: "$"}
     KC_BACKSLASH: {caps: "*"}
     KC_QUOTE: {caps: "Ù"}
-    KC_COMMA: {caps: ";"}
+    KC_COMMA: {caps: ";", altgr: "PUNCT_2022"}
     KC_DOT: {caps: ":"}
     KC_SLASH: {caps: "!"}
     KC_NONUS_BACKSLASH: {caps: "<"}
+    KC_B: {altgr: "PUNCT_201C"}
+    KC_N: {altgr: "PUNCT_201D"}
+    KC_W: {altgr: "DBL_ANGLE_QMARK_L"}
+    KC_X: {altgr: "DBL_ANGLE_QMARK_R"}
+    KC_NONUS_HASH: {altgr: "GRAVE_ACCENT"}
   windows:
     # What this OS types on the key; the column has the other OS.
     KC_NONUS_BACKSLASH: {caps: "<"}
+  macos:
+    KC_NONUS_BACKSLASH: {altgr: "|"}
 
 ln-CD:
   linux:
@@ -2166,13 +3217,18 @@ ln-CD:
     KC_RBRC: {caps: "$"}
     KC_BACKSLASH: {caps: "*"}
     KC_QUOTE: {caps: "Ù"}
-    KC_COMMA: {caps: ";"}
+    KC_COMMA: {caps: ";", altgr: "PUNCT_2022"}
     KC_DOT: {caps: ":"}
     KC_SLASH: {caps: "!"}
     KC_NONUS_BACKSLASH: {caps: "<"}
+    KC_B: {altgr: "PUNCT_201C"}
+    KC_N: {altgr: "PUNCT_201D"}
+    KC_NONUS_HASH: {altgr: "GRAVE_ACCENT"}
   windows:
     # What this OS types on the key; the column has the other OS.
     KC_NONUS_BACKSLASH: {caps: "<"}
+  macos:
+    KC_NONUS_BACKSLASH: {altgr: "|"}
 
 oc-FR:
   linux:
@@ -2191,16 +3247,46 @@ oc-FR:
     KC_MINUS: {caps: ")"}
     KC_EQUAL: {caps: "EQUALS"}
     KC_LBRC: {caps: "DK_CIRCUMFLEX"}
-    KC_RBRC: {caps: "$"}
+    KC_RBRC: {caps: "$", altgr: ""}
     KC_BACKSLASH: {caps: "*"}
     KC_QUOTE: {caps: "Ù"}
-    KC_COMMA: {caps: ";"}
-    KC_DOT: {caps: ":"}
+    KC_COMMA: {caps: ";", altgr: "MUL_SIGN"}
+    KC_DOT: {caps: ":", altgr: "DEVISION_SIGN"}
     KC_SLASH: {caps: "!"}
     KC_NONUS_BACKSLASH: {caps: "<"}
+    KC_H: {altgr: "UMLAUT_U_SMALL"}
+    KC_I: {altgr: "I_WITH_ACUTE_SMALL"}
+    KC_K: {altgr: "LATIN_00EF"}
+    KC_O: {altgr: "O_WITH_ACUTE_SMALL"}
+    KC_P: {altgr: "O_WITH_GRAVE_SMALL"}
+    KC_Q: {altgr: "LATIN_00E1"}
+    KC_U: {altgr: "U_WITH_ACUTE_SMALL"}
+    KC_X: {altgr: "DBL_ANGLE_QMARK_R"}
+    KC_Z: {altgr: "DBL_ANGLE_QMARK_L"}
+    KC_NONUS_HASH: {altgr: "GRAVE_ACCENT"}
   windows:
     # What this OS types on the key; the column has the other OS.
     KC_NONUS_BACKSLASH: {caps: "<"}
+  macos:
+    KC_A: {altgr: "UMLAUT_A_SMALL"}
+    KC_D: {altgr: "LATIN_00E2"}
+    KC_H: {altgr: "UMLAUT_U_SMALL"}
+    KC_I: {altgr: "I_WITH_ACUTE_SMALL"}
+    KC_J: {altgr: "I_WITH_CIRCUMF_SMALL"}
+    KC_K: {altgr: "LATIN_00EF"}
+    KC_L: {altgr: "LATIN_00F4"}
+    KC_N: {altgr: "N_WITH_TILDE_SMALL"}
+    KC_O: {altgr: "O_WITH_ACUTE_SMALL"}
+    KC_P: {altgr: "O_WITH_GRAVE_SMALL"}
+    KC_Q: {altgr: "LATIN_00E1"}
+    KC_R: {altgr: "LATIN_00EA"}
+    KC_T: {altgr: "LATIN_00EB"}
+    KC_U: {altgr: "U_WITH_ACUTE_SMALL"}
+    KC_W: {altgr: "LETTER_AE_SMALL"}
+    KC_Y: {altgr: "LATIN_00FB"}
+    KC_LBRC: {altgr: "LATIN_0153"}
+    KC_RBRC: {altgr: "LATIN_00F8"}
+    KC_SEMICOLON: {altgr: "UMLAUT_O_SMALL"}
 
 ds-DE:
   linux:
@@ -2220,12 +3306,36 @@ ds-DE:
     KC_BACKSLASH: {caps: "#"}
     KC_NONUS_HASH: {caps: "#"}
     KC_COMMA: {caps: "COMMA"}
-    KC_DOT: {caps: "."}
+    KC_DOT: {caps: ".", altgr: "ARMENIAN_2026"}
     KC_NONUS_BACKSLASH: {caps: "<"}
+    KC_B: {altgr: "PUNCT_201C"}
+    KC_C: {altgr: "LATIN_0107"}
+    KC_D: {altgr: "LATIN_0161"}
+    KC_E: {altgr: "LATIN_011B"}
+    KC_L: {altgr: "LATIN_0142"}
+    KC_N: {altgr: "LATIN_0144"}
+    KC_O: {altgr: "O_WITH_ACUTE_SMALL"}
+    KC_R: {altgr: "LATIN_0155"}
+    KC_S: {altgr: "LATIN_015B"}
+    KC_U: {altgr: "LATIN_017A"}
+    KC_V: {altgr: "LATIN_010D"}
+    KC_Y: {altgr: "LATIN_017E"}
+    KC_SLASH: {altgr: 'U"–"'}
   windows:
     # What this OS types on the key; the column has the other OS.
     KC_MINUS: {caps: ""}
     KC_NONUS_BACKSLASH: {caps: "<"}
+  macos:
+    KC_C: {altgr: "LATIN_0107"}
+    KC_D: {altgr: "LATIN_0161"}
+    KC_E: {altgr: "LATIN_011B"}
+    KC_N: {altgr: "LATIN_0144"}
+    KC_O: {altgr: "O_WITH_ACUTE_SMALL"}
+    KC_R: {altgr: "LATIN_0155"}
+    KC_S: {altgr: "LATIN_015B"}
+    KC_U: {altgr: "LATIN_017A"}
+    KC_V: {altgr: "LATIN_010D"}
+    KC_Y: {altgr: "LATIN_017E"}
 
 co-FR:
   linux:
@@ -2247,13 +3357,16 @@ co-FR:
     KC_RBRC: {caps: "$"}
     KC_BACKSLASH: {caps: "*"}
     KC_QUOTE: {caps: "Ù"}
-    KC_COMMA: {caps: ";"}
+    KC_COMMA: {caps: ";", altgr: "PUNCT_2022"}
     KC_DOT: {caps: ":"}
     KC_SLASH: {caps: "!"}
     KC_NONUS_BACKSLASH: {caps: "<"}
+    KC_NONUS_HASH: {altgr: "GRAVE_ACCENT"}
   windows:
     # What this OS types on the key; the column has the other OS.
     KC_NONUS_BACKSLASH: {caps: "<"}
+  macos:
+    KC_NONUS_BACKSLASH: {altgr: "|"}
 
 th-TH:
   windows:
@@ -2307,24 +3420,69 @@ th-TH:
     KC_DOT: {caps: ""}
     KC_SLASH: {caps: ""}
     KC_NONUS_BACKSLASH: {base: "ฃ", shift: "ฅ", caps: "ฅ"}
+  linux:
+    KC_NONUS_BACKSLASH: {altgr: "|"}
+  macos:
+    KC_MINUS: {altgr: 'U"–"'}
+    KC_LBRC: {altgr: "PUNCT_201C"}
+    KC_RBRC: {altgr: "PUNCT_2018"}
 
 bn-IN:
   linux:
     # What this OS types on the key; the column has the other OS.
     KC_B: {shift: "ব"}
+    KC_4: {altgr: 'U"\x20b9"'}
   macos:
     # What this OS types on the key; the column has the other OS.
     KC_SLASH: {base: "BENGALI_09AF", shift: "BENGALI_09DF", caps: "BENGALI_09AF"}
+    KC_F: {altgr: "ৢ"}
+    KC_R: {altgr: "ৣ"}
+    KC_4: {altgr: 'U"\x20b9"'}
+    KC_9: {altgr: "{"}
+    KC_0: {altgr: "}"}
+    KC_EQUAL: {altgr: "ৄ"}
+    KC_LBRC: {altgr: "ড়"}
+    KC_RBRC: {altgr: "EQUALS"}
+    KC_SEMICOLON: {altgr: ";"}
+    KC_QUOTE: {altgr: "'"}
 
 en-GH:
   linux:
     # What this OS types on the key; the column has the other OS.
-    KC_4: {shift: "₵"}
+    KC_4: {shift: "₵", altgr: "$"}
+  macos:
+    KC_2: {altgr: "™"}
+    KC_3: {altgr: 'U"\f\f\f" POUND_SIGN'}
+    KC_4: {altgr: "CENT_SIGN"}
+    KC_6: {altgr: 'U"\f\f\f" SECTION'}
+    KC_8: {altgr: "PUNCT_2022"}
+    KC_MINUS: {altgr: 'U"–"'}
+    KC_LBRC: {altgr: "PUNCT_201C"}
+    KC_RBRC: {altgr: "PUNCT_2018"}
+    KC_SEMICOLON: {altgr: "ARMENIAN_2026"}
+    KC_SLASH: {altgr: "DEVISION_SIGN"}
 
 is-IS:
   windows:
     # What this OS types on the key; the column has the other OS.
     KC_QUOTE: {shift: "'"}
+  linux:
+    KC_B: {altgr: "PUNCT_201C"}
+    KC_D: {altgr: "DBL_LOW_9_QUOTE"}
+    KC_E: {altgr: "EURO_SIGN"}
+    KC_5: {altgr: ""}
+    KC_NONUS_HASH: {altgr: "GRAVE_ACCENT"}
+    KC_COMMA: {altgr: "PUNCT_2022"}
+  macos:
+    KC_E: {altgr: "EURO_SIGN"}
+    KC_3: {altgr: "™"}
+    KC_4: {altgr: "CENT_SIGN"}
+    KC_5: {altgr: ""}
+    KC_EQUAL: {altgr: 'U"–"'}
+    KC_LBRC: {altgr: "DBL_LOW_9_QUOTE"}
+    KC_NONUS_HASH: {altgr: "GRAVE_ACCENT"}
+    KC_GRAVE: {altgr: "|"}
+    KC_NONUS_BACKSLASH: {altgr: ""}
 
 ky-KG:
   linux:
@@ -2334,27 +3492,123 @@ ky-KG:
     KC_MINUS: {base: "ө", shift: "Ө", caps: ""}
     KC_NONUS_BACKSLASH: {base: "/", shift: "|", caps: "/"}
     KC_NONUS_HASH: {base: "ү", shift: "Ү", caps: ""}
+    KC_E: {altgr: ""}
+    KC_J: {altgr: ""}
+    KC_Y: {altgr: ""}
+  macos:
+    KC_2: {altgr: "@"}
+    KC_3: {altgr: "#"}
+    KC_4: {altgr: "$"}
+    KC_6: {altgr: "^"}
+    KC_7: {altgr: "&"}
+    KC_MINUS: {altgr: 'U"–"'}
+    KC_LBRC: {altgr: "PUNCT_201C"}
+    KC_RBRC: {altgr: "DBL_ANGLE_QMARK_L"}
+    KC_GRAVE: {altgr: "GRAVE_ACCENT"}
+    KC_COMMA: {altgr: "<"}
+    KC_DOT: {altgr: ">"}
+    KC_NONUS_BACKSLASH: {altgr: 'U"\f\f\f" SECTION'}
 
 ru-RU:
   linux:
     # What this OS types on the key; the column has the other OS.
     KC_NONUS_BACKSLASH: {base: "/", shift: "|", caps: "/"}
+  macos:
+    KC_O: {altgr: "'"}
+    KC_2: {altgr: "@"}
+    KC_3: {altgr: "#"}
+    KC_4: {altgr: "$"}
+    KC_6: {altgr: "^"}
+    KC_7: {altgr: "&"}
+    KC_MINUS: {altgr: 'U"–"'}
+    KC_LBRC: {altgr: "PUNCT_201C"}
+    KC_RBRC: {altgr: "DBL_ANGLE_QMARK_L"}
+    KC_GRAVE: {altgr: "["}
+    KC_NONUS_BACKSLASH: {altgr: 'U"\f\f\f" SECTION'}
 
 sr-RS:
   linux:
     # What this OS types on the key; the column has the other OS.
     KC_Z: {base: "ж", shift: "Ж"}
+    KC_B: {altgr: "{"}
+    KC_F: {altgr: "["}
+    KC_G: {altgr: "]"}
+    KC_N: {altgr: "}"}
+    KC_Q: {altgr: "BACKSLASH"}
+    KC_S: {altgr: "DBL_LOW_9_QUOTE"}
+    KC_V: {altgr: "@"}
+    KC_X: {altgr: "PUNCT_2019"}
+    KC_3: {altgr: "^"}
+    KC_LBRC: {altgr: "DEVISION_SIGN"}
+    KC_RBRC: {altgr: "MUL_SIGN"}
+    KC_GRAVE: {altgr: "DEGREE"}
+    KC_SLASH: {altgr: "ARMENIAN_2014"}
+    KC_NONUS_BACKSLASH: {altgr: "|"}
+  macos:
+    KC_E: {altgr: ""}
+    KC_2: {altgr: "DEGREE"}
+    KC_3: {altgr: "EURO_SIGN"}
+    KC_4: {altgr: "DBL_LOW_9_QUOTE"}
+    KC_5: {altgr: "™"}
+    KC_7: {altgr: 'U"\f\f\f" POUND_SIGN'}
+    KC_0: {altgr: "PUNCT_2022"}
+    KC_MINUS: {altgr: 'U"–"'}
+    KC_LBRC: {altgr: "["}
+    KC_RBRC: {altgr: "]"}
+    KC_COMMA: {altgr: ""}
+    KC_DOT: {altgr: ""}
 
 tg-TJ:
   linux:
     # What this OS types on the key; the column has the other OS.
     KC_BACKSLASH: {caps: "BACKSLASH"}
+    KC_1: {altgr: 'U"\f\f\f" SECTION'}
+    KC_6: {altgr: 'U"–"'}
+    KC_7: {altgr: "&"}
+    KC_0: {altgr: "DEGREE"}
+    KC_MINUS: {altgr: "-"}
+    KC_EQUAL: {altgr: "EQUALS"}
+  macos:
+    KC_P: {altgr: "PUNCT_2018"}
+    KC_2: {altgr: "@"}
+    KC_3: {altgr: "#"}
+    KC_4: {altgr: "$"}
+    KC_6: {altgr: "^"}
+    KC_7: {altgr: "&"}
+    KC_MINUS: {altgr: "-"}
+    KC_EQUAL: {altgr: "EQUALS"}
+    KC_LBRC: {altgr: "PUNCT_201C"}
+    KC_GRAVE: {altgr: "GRAVE_ACCENT"}
+    KC_COMMA: {altgr: "<"}
+    KC_DOT: {altgr: ">"}
+    KC_NONUS_BACKSLASH: {altgr: 'U"\f\f\f" SECTION'}
 
 tk-TM:
   linux:
     # What this OS types on the key; the column has the other OS.
     KC_6: {shift: "^"}
-    KC_NONUS_BACKSLASH: {base: "<", shift: ">", caps: "<"}
+    KC_NONUS_BACKSLASH: {base: "<", shift: ">", caps: "<", altgr: "|"}
+    KC_C: {altgr: "c"}
+    KC_Q: {altgr: "q"}
+    KC_V: {altgr: "v"}
+    KC_X: {altgr: "x"}
+    KC_LBRC: {altgr: "["}
+    KC_RBRC: {altgr: "]"}
+    KC_BACKSLASH: {altgr: "BACKSLASH"}
+    KC_NONUS_HASH: {altgr: "BACKSLASH"}
+    KC_GRAVE: {altgr: "GRAVE_ACCENT"}
+    KC_SLASH: {altgr: ""}
+  macos:
+    KC_C: {altgr: "c"}
+    KC_P: {altgr: "PUNCT_201C"}
+    KC_Q: {altgr: "q"}
+    KC_V: {altgr: "v"}
+    KC_X: {altgr: "x"}
+    KC_LBRC: {altgr: "["}
+    KC_RBRC: {altgr: "]"}
+    KC_BACKSLASH: {altgr: "BACKSLASH"}
+    KC_NONUS_HASH: {altgr: "BACKSLASH"}
+    KC_SLASH: {altgr: "DEVISION_SIGN"}
 
 mk-MK:
   macos:
@@ -2365,15 +3619,2431 @@ mk-MK:
     KC_8: {base: "8", shift: "(", caps: "8"}
     KC_9: {base: "9", shift: ")", caps: "9"}
     KC_0: {base: "ZERO", shift: "=", caps: "ZERO"}
-    KC_MINUS: {base: "'", shift: "?", caps: "'"}
+    KC_MINUS: {base: "'", shift: "?", caps: "'", altgr: 'U"–"'}
     KC_EQUAL: {base: "+", shift: "*", caps: "+"}
+    KC_1: {altgr: "DEGREE"}
+    KC_LBRC: {altgr: "["}
+    KC_RBRC: {altgr: "]"}
+    KC_BACKSLASH: {altgr: "|"}
+    KC_NONUS_HASH: {altgr: "|"}
+    KC_SLASH: {altgr: "BACKSLASH"}
+    KC_NONUS_BACKSLASH: {altgr: 'U"\f\f\f" SECTION'}
+  linux:
+    KC_NONUS_BACKSLASH: {altgr: "|"}
 
 hr-HR:
   linux:
     # What this OS types on the key; the column has the other OS.
     KC_GRAVE: {base: "`", shift: "~", caps: "`"}
+    KC_S: {altgr: "DBL_LOW_9_QUOTE"}
+    KC_W: {altgr: ""}
+    KC_Z: {altgr: "PUNCT_2018"}
+    KC_1: {altgr: ""}
+    KC_2: {altgr: ""}
+    KC_4: {altgr: ""}
+    KC_6: {altgr: ""}
+    KC_7: {altgr: ""}
+    KC_8: {altgr: ""}
+    KC_9: {altgr: ""}
+    KC_0: {altgr: ""}
+    KC_MINUS: {altgr: ""}
+    KC_EQUAL: {altgr: ""}
+    KC_LBRC: {altgr: "DEVISION_SIGN"}
+    KC_RBRC: {altgr: "MUL_SIGN"}
+  macos:
+    KC_D: {altgr: "PUNCT_201C"}
+    KC_S: {altgr: "DBL_LOW_9_QUOTE"}
+    KC_X: {altgr: "PUNCT_2018"}
+    KC_Z: {altgr: "LOW_9_QUOTE"}
+    KC_8: {altgr: "PUNCT_2022"}
+    KC_LBRC: {altgr: "DEVISION_SIGN"}
+    KC_RBRC: {altgr: "MUL_SIGN"}
+    KC_NONUS_BACKSLASH: {altgr: ""}
 
 bs-BA:
   linux:
     # What this OS types on the key; the column has the other OS.
     KC_GRAVE: {base: "`", shift: "~", caps: "`"}
+    KC_S: {altgr: "DBL_LOW_9_QUOTE"}
+    KC_W: {altgr: ""}
+    KC_X: {altgr: "PUNCT_2019"}
+    KC_Z: {altgr: "PUNCT_2018"}
+    KC_1: {altgr: ""}
+    KC_2: {altgr: ""}
+    KC_4: {altgr: ""}
+    KC_5: {altgr: ""}
+    KC_6: {altgr: ""}
+    KC_7: {altgr: ""}
+    KC_8: {altgr: ""}
+    KC_9: {altgr: ""}
+    KC_0: {altgr: ""}
+    KC_MINUS: {altgr: ""}
+    KC_EQUAL: {altgr: ""}
+    KC_LBRC: {altgr: "DEVISION_SIGN"}
+    KC_RBRC: {altgr: "MUL_SIGN"}
+    KC_SLASH: {altgr: "ARMENIAN_2014"}
+  macos:
+    KC_S: {altgr: "DBL_LOW_9_QUOTE"}
+    KC_X: {altgr: "PUNCT_2018"}
+    KC_8: {altgr: "PUNCT_2022"}
+    KC_LBRC: {altgr: "DEVISION_SIGN"}
+    KC_RBRC: {altgr: "MUL_SIGN"}
+    KC_NONUS_BACKSLASH: {altgr: ""}
+
+en-US:
+  macos:
+    KC_2: {altgr: "™"}
+    KC_3: {altgr: 'U"\f\f\f" POUND_SIGN'}
+    KC_4: {altgr: "CENT_SIGN"}
+    KC_6: {altgr: 'U"\f\f\f" SECTION'}
+    KC_8: {altgr: "PUNCT_2022"}
+    KC_MINUS: {altgr: 'U"–"'}
+    KC_LBRC: {altgr: "PUNCT_201C"}
+    KC_RBRC: {altgr: "PUNCT_2018"}
+    KC_SEMICOLON: {altgr: "ARMENIAN_2026"}
+    KC_SLASH: {altgr: "DEVISION_SIGN"}
+
+es-ES:
+  linux:
+    KC_B: {altgr: "PUNCT_201C"}
+    KC_E: {altgr: "EURO_SIGN"}
+    KC_N: {altgr: "PUNCT_201D"}
+    KC_5: {altgr: ""}
+    KC_NONUS_HASH: {altgr: "}"}
+    KC_COMMA: {altgr: "PUNCT_2022"}
+  macos:
+    KC_E: {altgr: "EURO_SIGN"}
+    KC_4: {altgr: "CENT_SIGN"}
+    KC_5: {altgr: ""}
+    KC_7: {altgr: "DEVISION_SIGN"}
+    KC_8: {altgr: "PUNCT_201C"}
+    KC_9: {altgr: "PUNCT_201D"}
+    KC_NONUS_HASH: {altgr: "}"}
+    KC_SEMICOLON: {altgr: "~"}
+    KC_GRAVE: {altgr: ""}
+    KC_DOT: {altgr: "ARMENIAN_2026"}
+    KC_SLASH: {altgr: 'U"–"'}
+    KC_NONUS_BACKSLASH: {altgr: "BACKSLASH"}
+
+pt-PT:
+  linux:
+    KC_B: {altgr: "PUNCT_201C"}
+    KC_E: {altgr: "EURO_SIGN"}
+    KC_N: {altgr: "PUNCT_201D"}
+    KC_5: {altgr: ""}
+    KC_COMMA: {altgr: "PUNCT_2022"}
+  macos:
+    KC_3: {altgr: "EURO_SIGN"}
+    KC_4: {altgr: 'U"\f\f\f" POUND_SIGN'}
+    KC_5: {altgr: ""}
+    KC_7: {altgr: "DEVISION_SIGN"}
+    KC_0: {altgr: ""}
+    KC_MINUS: {altgr: 'U"\f\f\f" SECTION'}
+    KC_EQUAL: {altgr: 'U"\f\f\f" PLUS_MINUS'}
+    KC_LBRC: {altgr: "DEGREE"}
+    KC_RBRC: {altgr: "DIAERESIS"}
+    KC_COMMA: {altgr: "PUNCT_201C"}
+    KC_DOT: {altgr: "ARMENIAN_2026"}
+    KC_SLASH: {altgr: "ARMENIAN_2014"}
+
+tr-TR:
+  linux:
+    KC_A: {altgr: ""}
+    KC_B: {altgr: "PUNCT_201C"}
+    KC_I: {altgr: ""}
+    KC_N: {altgr: "PUNCT_201D"}
+    KC_NONUS_HASH: {altgr: "GRAVE_ACCENT"}
+    KC_COMMA: {altgr: "MUL_SIGN"}
+  macos:
+    KC_6: {altgr: 'U"\f\f\f" SECTION'}
+    KC_NONUS_HASH: {altgr: "GRAVE_ACCENT"}
+    KC_GRAVE: {altgr: ""}
+    KC_SLASH: {altgr: "DEVISION_SIGN"}
+
+el-GR:
+  linux:
+    KC_S: {altgr: 'U"\f\f\f" SECTION'}
+    KC_Y: {altgr: ""}
+    KC_1: {altgr: "PUNCT_2022"}
+    KC_2: {altgr: "HALF_SIGN"}
+    KC_3: {altgr: 'U"\f\f\f" POUND_SIGN'}
+    KC_4: {altgr: ""}
+    KC_5: {altgr: ""}
+    KC_6: {altgr: ""}
+    KC_8: {altgr: ""}
+    KC_9: {altgr: ""}
+    KC_EQUAL: {altgr: ""}
+    KC_LBRC: {altgr: ""}
+    KC_RBRC: {altgr: ""}
+    KC_BACKSLASH: {altgr: ""}
+    KC_SEMICOLON: {altgr: ""}
+    KC_COMMA: {altgr: "DBL_ANGLE_QMARK_L"}
+    KC_DOT: {altgr: "DBL_ANGLE_QMARK_R"}
+  macos:
+    KC_C: {altgr: ""}
+    KC_G: {altgr: "COPYRIGHT_SIGN"}
+    KC_L: {altgr: "NOT_SIGN"}
+    KC_8: {altgr: "PUNCT_2022"}
+    KC_9: {altgr: "PUNCT_201C"}
+    KC_BACKSLASH: {altgr: 'U"\f\f" BROKEN_BAR'}
+    KC_NONUS_HASH: {altgr: 'U"\f\f" BROKEN_BAR'}
+
+bg-BG:
+  linux:
+    KC_6: {altgr: "ARMENIAN_2014"}
+    KC_7: {altgr: "ARMENIAN_2026"}
+    KC_GRAVE: {altgr: "["}
+    KC_NONUS_BACKSLASH: {altgr: "|"}
+  macos:
+    KC_2: {altgr: "DEGREE"}
+    KC_5: {altgr: "™"}
+    KC_7: {altgr: 'U"\f\f\f" POUND_SIGN'}
+    KC_0: {altgr: "PUNCT_2022"}
+    KC_MINUS: {altgr: 'U"–"'}
+    KC_LBRC: {altgr: "["}
+    KC_RBRC: {altgr: "]"}
+
+zh-CN:
+  macos:
+    KC_2: {altgr: "™"}
+    KC_3: {altgr: 'U"\f\f\f" POUND_SIGN'}
+    KC_4: {altgr: "CENT_SIGN"}
+    KC_6: {altgr: 'U"\f\f\f" SECTION'}
+    KC_8: {altgr: "PUNCT_2022"}
+    KC_MINUS: {altgr: 'U"–"'}
+    KC_LBRC: {altgr: "PUNCT_201C"}
+    KC_RBRC: {altgr: "PUNCT_2018"}
+    KC_SEMICOLON: {altgr: "ARMENIAN_2026"}
+    KC_SLASH: {altgr: "DEVISION_SIGN"}
+
+nl-NL:
+  linux:
+    KC_E: {altgr: "EURO_SIGN"}
+    KC_I: {altgr: "LATIN_00EF"}
+    KC_O: {altgr: ""}
+    KC_P: {altgr: ""}
+    KC_Q: {altgr: ""}
+    KC_U: {altgr: "UMLAUT_U_SMALL"}
+    KC_Y: {altgr: ""}
+    KC_5: {altgr: ""}
+    KC_7: {altgr: 'U"\f\f\f" POUND_SIGN'}
+    KC_8: {altgr: "{"}
+    KC_9: {altgr: "}"}
+    KC_0: {altgr: "DEGREE"}
+    KC_MINUS: {altgr: "BACKSLASH"}
+    KC_EQUAL: {altgr: ""}
+  macos:
+    KC_A: {altgr: ""}
+    KC_E: {altgr: ""}
+    KC_I: {altgr: ""}
+    KC_O: {altgr: ""}
+    KC_P: {altgr: ""}
+    KC_Q: {altgr: ""}
+    KC_U: {altgr: ""}
+    KC_Y: {altgr: ""}
+    KC_2: {altgr: "EURO_SIGN"}
+    KC_3: {altgr: 'U"\f\f\f" POUND_SIGN'}
+    KC_4: {altgr: "CENT_SIGN"}
+    KC_5: {altgr: ""}
+    KC_6: {altgr: 'U"\f\f\f" SECTION'}
+    KC_8: {altgr: "PUNCT_2022"}
+    KC_9: {altgr: ""}
+    KC_0: {altgr: ""}
+    KC_MINUS: {altgr: 'U"–"'}
+    KC_EQUAL: {altgr: ""}
+    KC_RBRC: {altgr: "PUNCT_2018"}
+    KC_SEMICOLON: {altgr: "ARMENIAN_2026"}
+    KC_SLASH: {altgr: "DEVISION_SIGN"}
+    KC_NONUS_BACKSLASH: {altgr: 'U"\f\f\f" BROKEN_BAR'}
+
+sv-SE:
+  linux:
+    KC_N: {altgr: "PUNCT_201D"}
+    KC_6: {altgr: "YEN_SIGN"}
+    KC_EQUAL: {altgr: 'U"\f\f\f" PLUS_MINUS'}
+  macos:
+    KC_E: {altgr: "E_WITH_ACUTE_SMALL"}
+    KC_M: {altgr: "PUNCT_2019"}
+    KC_Y: {altgr: 'U"\f\f\f" MICRO_SIGN'}
+    KC_2: {altgr: "™"}
+    KC_5: {altgr: ""}
+    KC_6: {altgr: 'U"\f\f\f" SECTION'}
+    KC_7: {altgr: "|"}
+    KC_0: {altgr: ""}
+    KC_MINUS: {altgr: 'U"\f\f\f" PLUS_MINUS'}
+    KC_BACKSLASH: {altgr: "@"}
+    KC_NONUS_HASH: {altgr: "@"}
+    KC_DOT: {altgr: "ARMENIAN_2026"}
+    KC_SLASH: {altgr: 'U"–"'}
+    KC_NONUS_BACKSLASH: {altgr: ""}
+
+fi-FI:
+  linux:
+    KC_E: {altgr: "EURO_SIGN"}
+    KC_5: {altgr: ""}
+    KC_COMMA: {altgr: "PUNCT_2019"}
+    KC_SLASH: {altgr: 'U"–"'}
+  macos:
+    KC_M: {altgr: "PUNCT_2019"}
+    KC_Y: {altgr: 'U"\f\f\f" MICRO_SIGN'}
+    KC_5: {altgr: ""}
+    KC_6: {altgr: 'U"\f\f\f" SECTION'}
+    KC_7: {altgr: "|"}
+    KC_0: {altgr: ""}
+    KC_MINUS: {altgr: 'U"\f\f\f" PLUS_MINUS'}
+    KC_BACKSLASH: {altgr: "™"}
+    KC_NONUS_HASH: {altgr: "™"}
+    KC_DOT: {altgr: "ARMENIAN_2026"}
+    KC_SLASH: {altgr: 'U"–"'}
+    KC_NONUS_BACKSLASH: {altgr: ""}
+
+nn-NO:
+  linux:
+    KC_E: {altgr: "EURO_SIGN"}
+    KC_X: {altgr: "DBL_ANGLE_QMARK_R"}
+    KC_Z: {altgr: "DBL_ANGLE_QMARK_L"}
+    KC_5: {altgr: ""}
+    KC_6: {altgr: "YEN_SIGN"}
+    KC_MINUS: {altgr: 'U"\f\f\f" PLUS_MINUS'}
+    KC_DOT: {altgr: "ARMENIAN_2026"}
+    KC_SLASH: {altgr: 'U"–"'}
+  macos:
+    KC_E: {altgr: "E_WITH_ACUTE_SMALL"}
+    KC_M: {altgr: "PUNCT_2019"}
+    KC_N: {altgr: "PUNCT_2018"}
+    KC_Y: {altgr: 'U"\f\f\f" MICRO_SIGN'}
+    KC_2: {altgr: "™"}
+    KC_4: {altgr: "EURO_SIGN"}
+    KC_5: {altgr: ""}
+    KC_6: {altgr: 'U"\f\f\f" SECTION'}
+    KC_7: {altgr: ""}
+    KC_0: {altgr: ""}
+    KC_MINUS: {altgr: 'U"\f\f\f" PLUS_MINUS'}
+    KC_DOT: {altgr: "ARMENIAN_2026"}
+    KC_SLASH: {altgr: 'U"–"'}
+
+da-DK:
+  linux:
+    KC_B: {altgr: "PUNCT_201C"}
+    KC_E: {altgr: "EURO_SIGN"}
+    KC_N: {altgr: "PUNCT_201D"}
+    KC_5: {altgr: ""}
+    KC_6: {altgr: "YEN_SIGN"}
+    KC_MINUS: {altgr: 'U"\f\f\f" PLUS_MINUS'}
+  macos:
+    KC_I: {altgr: "|"}
+    KC_2: {altgr: "PUNCT_201C"}
+    KC_3: {altgr: 'U"\f\f\f" SECTION'}
+    KC_4: {altgr: 'U"\f\f\f" POUND_SIGN'}
+    KC_5: {altgr: ""}
+    KC_6: {altgr: "™"}
+    KC_7: {altgr: ""}
+    KC_0: {altgr: ""}
+    KC_MINUS: {altgr: 'U"\f\f\f" PLUS_MINUS'}
+    KC_EQUAL: {altgr: ""}
+    KC_LBRC: {altgr: "PUNCT_2018"}
+    KC_BACKSLASH: {altgr: "@"}
+    KC_NONUS_HASH: {altgr: "@"}
+    KC_SLASH: {altgr: 'U"–"'}
+    KC_NONUS_BACKSLASH: {altgr: ""}
+
+hu-HU:
+  linux:
+    KC_O: {altgr: "DBL_LOW_9_QUOTE"}
+    KC_P: {altgr: "PUNCT_201D"}
+    KC_5: {altgr: ""}
+    KC_NONUS_HASH: {altgr: "CURRENCY_SIGN"}
+  macos:
+    KC_A: {altgr: ""}
+    KC_B: {altgr: "PUNCT_201D"}
+    KC_C: {altgr: ""}
+    KC_D: {altgr: ""}
+    KC_E: {altgr: "EURO_SIGN"}
+    KC_F: {altgr: ""}
+    KC_G: {altgr: ""}
+    KC_I: {altgr: ""}
+    KC_J: {altgr: ""}
+    KC_K: {altgr: ""}
+    KC_L: {altgr: ""}
+    KC_N: {altgr: ""}
+    KC_Q: {altgr: "@"}
+    KC_S: {altgr: "ESZETT"}
+    KC_U: {altgr: ""}
+    KC_V: {altgr: "DBL_LOW_9_QUOTE"}
+    KC_W: {altgr: ""}
+    KC_X: {altgr: "DBL_ANGLE_QMARK_R"}
+    KC_Z: {altgr: "DBL_ANGLE_QMARK_L"}
+    KC_1: {altgr: "&"}
+    KC_2: {altgr: "™"}
+    KC_3: {altgr: 'U"\f\f\f" POUND_SIGN'}
+    KC_4: {altgr: "$"}
+    KC_5: {altgr: ""}
+    KC_6: {altgr: ""}
+    KC_7: {altgr: "{"}
+    KC_8: {altgr: "["}
+    KC_9: {altgr: "]"}
+    KC_0: {altgr: "}"}
+    KC_MINUS: {altgr: "BACKSLASH"}
+    KC_EQUAL: {altgr: ""}
+    KC_LBRC: {altgr: "DIAERESIS"}
+    KC_RBRC: {altgr: "~"}
+    KC_BACKSLASH: {altgr: "GRAVE_ACCENT"}
+    KC_NONUS_HASH: {altgr: "GRAVE_ACCENT"}
+    KC_SEMICOLON: {altgr: "ARMENIAN_2026"}
+    KC_QUOTE: {altgr: "^"}
+    KC_GRAVE: {altgr: "|"}
+    KC_COMMA: {altgr: 'U"–"'}
+    KC_DOT: {altgr: ";"}
+    KC_SLASH: {altgr: ""}
+    KC_NONUS_BACKSLASH: {altgr: ""}
+
+cs-CZ:
+  linux:
+    KC_A: {altgr: "~"}
+    KC_Z: {altgr: "DEGREE"}
+    KC_1: {altgr: ""}
+    KC_2: {altgr: ""}
+    KC_3: {altgr: ""}
+    KC_4: {altgr: ""}
+    KC_5: {altgr: ""}
+    KC_6: {altgr: "^"}
+    KC_7: {altgr: ""}
+    KC_8: {altgr: ""}
+    KC_9: {altgr: ""}
+    KC_0: {altgr: ""}
+    KC_MINUS: {altgr: ""}
+    KC_EQUAL: {altgr: ""}
+    KC_LBRC: {altgr: ""}
+    KC_RBRC: {altgr: ""}
+    KC_BACKSLASH: {altgr: ""}
+    KC_NONUS_HASH: {altgr: "BACKSLASH"}
+    KC_QUOTE: {altgr: ""}
+    KC_GRAVE: {altgr: "GRAVE_ACCENT"}
+  macos:
+    KC_C: {altgr: ""}
+    KC_D: {altgr: ""}
+    KC_E: {altgr: ""}
+    KC_H: {altgr: "PUNCT_2018"}
+    KC_I: {altgr: "I_WITH_ACUTE"}
+    KC_L: {altgr: "LATIN_0142"}
+    KC_M: {altgr: "<"}
+    KC_N: {altgr: "LOW_9_QUOTE"}
+    KC_R: {altgr: "EURO_SIGN"}
+    KC_S: {altgr: "ESZETT"}
+    KC_U: {altgr: "EURO_SIGN"}
+    KC_V: {altgr: ""}
+    KC_W: {altgr: ""}
+    KC_1: {altgr: "GRAVE_ACCENT"}
+    KC_2: {altgr: "@"}
+    KC_3: {altgr: "#"}
+    KC_4: {altgr: "$"}
+    KC_5: {altgr: "~"}
+    KC_6: {altgr: "^"}
+    KC_7: {altgr: "&"}
+    KC_8: {altgr: "*"}
+    KC_9: {altgr: "{"}
+    KC_0: {altgr: "}"}
+    KC_MINUS: {altgr: "DEGREE"}
+    KC_EQUAL: {altgr: ""}
+    KC_LBRC: {altgr: "["}
+    KC_RBRC: {altgr: "]"}
+    KC_BACKSLASH: {altgr: ""}
+    KC_SEMICOLON: {altgr: ""}
+    KC_QUOTE: {altgr: ""}
+    KC_SLASH: {altgr: 'U"–"'}
+
+et-EE:
+  linux:
+    KC_B: {altgr: "PUNCT_201C"}
+    KC_V: {altgr: "DBL_LOW_9_QUOTE"}
+    KC_NONUS_HASH: {altgr: "HALF_SIGN"}
+    KC_GRAVE: {altgr: "PUNCT_2022"}
+  macos:
+    KC_M: {altgr: "PUNCT_2018"}
+    KC_N: {altgr: "LOW_9_QUOTE"}
+    KC_5: {altgr: ""}
+    KC_NONUS_HASH: {altgr: "HALF_SIGN"}
+    KC_QUOTE: {altgr: ""}
+    KC_GRAVE: {altgr: "|"}
+    KC_DOT: {altgr: "ARMENIAN_2026"}
+    KC_SLASH: {altgr: 'U"–"'}
+    KC_NONUS_BACKSLASH: {altgr: ""}
+
+hi-IN:
+  linux:
+    KC_BACKSLASH: {altgr: "BACKSLASH"}
+    KC_NONUS_HASH: {altgr: "BACKSLASH"}
+    KC_GRAVE: {altgr: "GRAVE_ACCENT"}
+    KC_SLASH: {altgr: "/"}
+    KC_NONUS_BACKSLASH: {altgr: "|"}
+  macos:
+    KC_C: {altgr: ""}
+    KC_I: {altgr: "DEVANAGARI_093C"}
+    KC_X: {altgr: "DEVANAGARI_093C"}
+    KC_Z: {altgr: ""}
+    KC_4: {altgr: 'U"\x20b9"'}
+    KC_9: {altgr: "{"}
+    KC_0: {altgr: "}"}
+    KC_RBRC: {altgr: "EQUALS"}
+    KC_BACKSLASH: {altgr: "BACKSLASH"}
+    KC_NONUS_HASH: {altgr: "BACKSLASH"}
+    KC_SEMICOLON: {altgr: ";"}
+    KC_QUOTE: {altgr: "'"}
+    KC_COMMA: {altgr: ""}
+
+ne-NP:
+  linux:
+    KC_C: {altgr: ""}
+    KC_P: {altgr: ""}
+    KC_1: {altgr: ""}
+    KC_2: {altgr: ""}
+    KC_3: {altgr: ""}
+    KC_4: {altgr: ""}
+    KC_5: {altgr: ""}
+    KC_6: {altgr: ""}
+    KC_7: {altgr: ""}
+    KC_8: {altgr: ""}
+    KC_9: {altgr: ""}
+    KC_0: {altgr: ""}
+    KC_EQUAL: {altgr: ""}
+    KC_RBRC: {altgr: ""}
+    KC_NONUS_BACKSLASH: {altgr: "|"}
+  macos:
+    KC_C: {altgr: ""}
+    KC_P: {altgr: ""}
+    KC_EQUAL: {altgr: "EQUALS"}
+    KC_LBRC: {altgr: "["}
+    KC_RBRC: {altgr: "]"}
+    KC_BACKSLASH: {altgr: 'U"\x06\x06\x06" BACKSLASH'}
+    KC_NONUS_HASH: {altgr: 'U"\x06\x06\x06" BACKSLASH'}
+    KC_SEMICOLON: {altgr: ";"}
+    KC_QUOTE: {altgr: "'"}
+    KC_GRAVE: {altgr: 'U"\x06\x06" GRAVE_ACCENT'}
+
+en-GB:
+  linux:
+    KC_A: {altgr: ""}
+    KC_B: {altgr: "PUNCT_201C"}
+    KC_E: {altgr: ""}
+    KC_I: {altgr: ""}
+    KC_N: {altgr: "PUNCT_201D"}
+    KC_O: {altgr: ""}
+    KC_U: {altgr: ""}
+    KC_MINUS: {altgr: "BACKSLASH"}
+    KC_BACKSLASH: {altgr: ""}
+    KC_GRAVE: {altgr: ""}
+    KC_COMMA: {altgr: "PUNCT_2022"}
+  macos:
+    KC_A: {altgr: ""}
+    KC_E: {altgr: ""}
+    KC_I: {altgr: ""}
+    KC_O: {altgr: ""}
+    KC_U: {altgr: ""}
+    KC_2: {altgr: "™"}
+    KC_6: {altgr: 'U"\f\f\f" SECTION'}
+    KC_8: {altgr: "PUNCT_2022"}
+    KC_MINUS: {altgr: 'U"–"'}
+    KC_LBRC: {altgr: "PUNCT_201C"}
+    KC_RBRC: {altgr: "PUNCT_2018"}
+    KC_BACKSLASH: {altgr: ""}
+    KC_SEMICOLON: {altgr: "ARMENIAN_2026"}
+    KC_GRAVE: {altgr: ""}
+    KC_SLASH: {altgr: "DEVISION_SIGN"}
+    KC_NONUS_BACKSLASH: {altgr: 'U"\f\f" BROKEN_BAR'}
+
+es-MX:
+  linux:
+    KC_B: {altgr: "PUNCT_201C"}
+    KC_E: {altgr: "EURO_SIGN"}
+    KC_N: {altgr: "PUNCT_201D"}
+    KC_COMMA: {altgr: "PUNCT_2022"}
+  macos:
+    KC_1: {altgr: "|"}
+    KC_2: {altgr: "PUNCT_201C"}
+    KC_3: {altgr: 'U"\f\f\f" POUND_SIGN'}
+    KC_4: {altgr: "CENT_SIGN"}
+    KC_6: {altgr: "NOT_SIGN"}
+    KC_SLASH: {altgr: 'U"–"'}
+
+de-CH:
+  linux:
+    KC_B: {altgr: "PUNCT_201C"}
+    KC_V: {altgr: "DBL_LOW_9_QUOTE"}
+    KC_1: {altgr: ""}
+    KC_4: {altgr: ""}
+    KC_5: {altgr: ""}
+    KC_COMMA: {altgr: "PUNCT_2022"}
+  macos:
+    KC_G: {altgr: "@"}
+    KC_L: {altgr: "NOT_SIGN"}
+    KC_N: {altgr: "~"}
+    KC_U: {altgr: "DEGREE"}
+    KC_1: {altgr: 'U"\f\f\f" PLUS_MINUS'}
+    KC_2: {altgr: "PUNCT_201C"}
+    KC_4: {altgr: ""}
+    KC_5: {altgr: "["}
+    KC_6: {altgr: "]"}
+    KC_8: {altgr: "{"}
+    KC_9: {altgr: "}"}
+    KC_MINUS: {altgr: ""}
+    KC_EQUAL: {altgr: "ACUTE_ACCENT"}
+    KC_LBRC: {altgr: 'U"\f\f\f" SECTION'}
+    KC_RBRC: {altgr: "PUNCT_2018"}
+    KC_BACKSLASH: {altgr: ""}
+    KC_NONUS_HASH: {altgr: ""}
+    KC_SEMICOLON: {altgr: "CENT_SIGN"}
+    KC_QUOTE: {altgr: ""}
+    KC_DOT: {altgr: "ARMENIAN_2026"}
+    KC_SLASH: {altgr: 'U"–"'}
+    KC_NONUS_BACKSLASH: {altgr: ""}
+
+fr-CA:
+  linux:
+    KC_E: {altgr: "EURO_SIGN"}
+  macos:
+    KC_A: {altgr: "LETTER_AE_SMALL"}
+    KC_C: {altgr: "C_WITH_CEDILLA_SMALL"}
+    KC_E: {altgr: "EURO_SIGN"}
+    KC_M: {altgr: ""}
+    KC_O: {altgr: "LATIN_0153"}
+    KC_P: {altgr: ""}
+    KC_5: {altgr: ""}
+    KC_8: {altgr: "PUNCT_2022"}
+    KC_9: {altgr: ""}
+    KC_0: {altgr: "DEGREE"}
+    KC_MINUS: {altgr: 'U"–"'}
+    KC_EQUAL: {altgr: ""}
+    KC_BACKSLASH: {altgr: ""}
+    KC_NONUS_HASH: {altgr: ""}
+    KC_COMMA: {altgr: ""}
+    KC_SLASH: {altgr: "DEVISION_SIGN"}
+    KC_NONUS_BACKSLASH: {altgr: "BACKSLASH"}
+
+te-IN:
+  linux:
+    KC_P: {altgr: ""}
+    KC_S: {altgr: ""}
+    KC_W: {altgr: ""}
+    KC_4: {altgr: 'U"\x20b9"'}
+    KC_EQUAL: {altgr: ""}
+    KC_SEMICOLON: {altgr: ""}
+  macos:
+    KC_P: {altgr: ""}
+    KC_S: {altgr: ""}
+    KC_W: {altgr: ""}
+    KC_Z: {altgr: "ౕ"}
+    KC_4: {altgr: 'U"\x20b9"'}
+    KC_0: {altgr: "+"}
+    KC_LBRC: {altgr: "["}
+    KC_RBRC: {altgr: "]"}
+    KC_BACKSLASH: {altgr: ";"}
+    KC_NONUS_HASH: {altgr: ";"}
+    KC_SEMICOLON: {altgr: ""}
+    KC_QUOTE: {altgr: "'"}
+
+ta-IN:
+  macos:
+    KC_2: {altgr: "™"}
+    KC_4: {altgr: "CENT_SIGN"}
+    KC_5: {altgr: 'U"\f\f\f" SECTION'}
+    KC_7: {altgr: "PUNCT_2018"}
+    KC_9: {altgr: "PUNCT_201C"}
+    KC_0: {altgr: "PUNCT_201D"}
+    KC_SLASH: {altgr: "/"}
+
+zh-TW:
+  macos:
+    KC_MINUS: {altgr: 'U"–"'}
+    KC_LBRC: {altgr: "PUNCT_201C"}
+    KC_RBRC: {altgr: "PUNCT_2018"}
+    KC_SEMICOLON: {altgr: "ARMENIAN_2026"}
+    KC_SLASH: {altgr: "DEVISION_SIGN"}
+
+ka-GE:
+  linux:
+    KC_7: {altgr: 'U"\f\f\f" SECTION'}
+    KC_BACKSLASH: {altgr: "~"}
+  macos:
+    KC_2: {altgr: ""}
+    KC_3: {altgr: ""}
+    KC_5: {altgr: ""}
+    KC_6: {altgr: "EURO_SIGN"}
+    KC_8: {altgr: ""}
+    KC_LBRC: {altgr: "PUNCT_201C"}
+
+hy-AM:
+  linux:
+    KC_EQUAL: {altgr: ""}
+    KC_LBRC: {altgr: ""}
+    KC_RBRC: {altgr: ""}
+    KC_BACKSLASH: {altgr: ""}
+    KC_QUOTE: {altgr: ""}
+    KC_GRAVE: {altgr: ""}
+    KC_DOT: {altgr: ""}
+    KC_NONUS_BACKSLASH: {altgr: "|"}
+  macos:
+    KC_MINUS: {altgr: 'U"–"'}
+    KC_EQUAL: {altgr: ""}
+    KC_LBRC: {altgr: ""}
+    KC_RBRC: {altgr: ""}
+    KC_BACKSLASH: {altgr: ""}
+    KC_SEMICOLON: {altgr: "ARMENIAN_2026"}
+    KC_QUOTE: {altgr: ""}
+    KC_GRAVE: {altgr: ""}
+    KC_DOT: {altgr: ""}
+
+id-ID:
+  macos:
+    KC_2: {altgr: "™"}
+    KC_3: {altgr: 'U"\f\f\f" POUND_SIGN'}
+    KC_4: {altgr: "CENT_SIGN"}
+    KC_6: {altgr: 'U"\f\f\f" SECTION'}
+    KC_8: {altgr: "PUNCT_2022"}
+    KC_MINUS: {altgr: 'U"–"'}
+    KC_LBRC: {altgr: "PUNCT_201C"}
+    KC_RBRC: {altgr: "PUNCT_2018"}
+    KC_SEMICOLON: {altgr: "ARMENIAN_2026"}
+    KC_SLASH: {altgr: "DEVISION_SIGN"}
+
+az-AZ:
+  linux:
+    KC_NONUS_BACKSLASH: {altgr: "|"}
+  macos:
+    KC_W: {altgr: "w"}
+    KC_2: {altgr: "™"}
+    KC_3: {altgr: 'U"\f\f\f" POUND_SIGN'}
+    KC_4: {altgr: "CENT_SIGN"}
+    KC_5: {altgr: 'U"\f\f\f" SECTION'}
+    KC_8: {altgr: "PUNCT_2022"}
+    KC_MINUS: {altgr: 'U"–"'}
+    KC_LBRC: {altgr: "["}
+    KC_RBRC: {altgr: "]"}
+    KC_BACKSLASH: {altgr: "|"}
+    KC_NONUS_HASH: {altgr: "|"}
+    KC_QUOTE: {altgr: "'"}
+
+vi-VN:
+  linux:
+    KC_EQUAL: {altgr: ""}
+    KC_LBRC: {altgr: ""}
+    KC_RBRC: {altgr: ""}
+
+zh-HK:
+  macos:
+    KC_2: {altgr: "™"}
+    KC_3: {altgr: 'U"\f\f\f" POUND_SIGN'}
+    KC_4: {altgr: "CENT_SIGN"}
+    KC_6: {altgr: 'U"\f\f\f" SECTION'}
+    KC_8: {altgr: "PUNCT_2022"}
+    KC_MINUS: {altgr: 'U"–"'}
+    KC_LBRC: {altgr: "PUNCT_201C"}
+    KC_RBRC: {altgr: "PUNCT_2018"}
+    KC_SEMICOLON: {altgr: "ARMENIAN_2026"}
+    KC_SLASH: {altgr: "DEVISION_SIGN"}
+
+en-AU:
+  macos:
+    KC_2: {altgr: "™"}
+    KC_3: {altgr: 'U"\f\f\f" POUND_SIGN'}
+    KC_4: {altgr: "CENT_SIGN"}
+    KC_6: {altgr: 'U"\f\f\f" SECTION'}
+    KC_8: {altgr: "PUNCT_2022"}
+    KC_MINUS: {altgr: 'U"–"'}
+    KC_LBRC: {altgr: "PUNCT_201C"}
+    KC_RBRC: {altgr: "PUNCT_2018"}
+    KC_SEMICOLON: {altgr: "ARMENIAN_2026"}
+    KC_SLASH: {altgr: "DEVISION_SIGN"}
+
+en-NZ:
+  macos:
+    KC_2: {altgr: "™"}
+    KC_3: {altgr: 'U"\f\f\f" POUND_SIGN'}
+    KC_4: {altgr: "CENT_SIGN"}
+    KC_6: {altgr: 'U"\f\f\f" SECTION'}
+    KC_8: {altgr: "PUNCT_2022"}
+    KC_MINUS: {altgr: 'U"–"'}
+    KC_LBRC: {altgr: "PUNCT_201C"}
+    KC_RBRC: {altgr: "PUNCT_2018"}
+    KC_SEMICOLON: {altgr: "ARMENIAN_2026"}
+    KC_SLASH: {altgr: "DEVISION_SIGN"}
+
+mi-NZ:
+  linux:
+    KC_A: {altgr: "LATIN_0101"}
+    KC_B: {altgr: "PUNCT_201C"}
+    KC_E: {altgr: "LATIN_0113"}
+    KC_I: {altgr: "LATIN_012B"}
+    KC_N: {altgr: "PUNCT_201D"}
+    KC_O: {altgr: "LATIN_014D"}
+    KC_U: {altgr: "LATIN_016B"}
+    KC_COMMA: {altgr: "PUNCT_2022"}
+  macos:
+    KC_A: {altgr: "LATIN_0101"}
+    KC_E: {altgr: "LATIN_0113"}
+    KC_I: {altgr: "LATIN_012B"}
+    KC_O: {altgr: "LATIN_014D"}
+    KC_U: {altgr: "LATIN_016B"}
+    KC_2: {altgr: "™"}
+    KC_3: {altgr: 'U"\f\f\f" POUND_SIGN'}
+    KC_4: {altgr: "CENT_SIGN"}
+    KC_6: {altgr: 'U"\f\f\f" SECTION'}
+    KC_8: {altgr: "PUNCT_2022"}
+    KC_MINUS: {altgr: 'U"–"'}
+    KC_LBRC: {altgr: "PUNCT_201C"}
+    KC_RBRC: {altgr: "PUNCT_2018"}
+    KC_SEMICOLON: {altgr: "ARMENIAN_2026"}
+    KC_SLASH: {altgr: "DEVISION_SIGN"}
+
+fj-FJ:
+  macos:
+    KC_2: {altgr: "™"}
+    KC_3: {altgr: 'U"\f\f\f" POUND_SIGN'}
+    KC_4: {altgr: "CENT_SIGN"}
+    KC_6: {altgr: 'U"\f\f\f" SECTION'}
+    KC_8: {altgr: "PUNCT_2022"}
+    KC_MINUS: {altgr: 'U"–"'}
+    KC_SEMICOLON: {altgr: "ARMENIAN_2026"}
+    KC_SLASH: {altgr: "DEVISION_SIGN"}
+
+tl-PH:
+  linux:
+    KC_P: {altgr: "PESO_SIGN"}
+    KC_EQUAL: {altgr: 'U"\f\f\f" PLUS_MINUS'}
+    KC_DOT: {altgr: "ARMENIAN_2026"}
+    KC_SLASH: {altgr: "DEVISION_SIGN"}
+  macos:
+    KC_2: {altgr: "™"}
+    KC_3: {altgr: 'U"\f\f\f" POUND_SIGN'}
+    KC_4: {altgr: "CENT_SIGN"}
+    KC_6: {altgr: 'U"\f\f\f" SECTION'}
+    KC_8: {altgr: "PUNCT_2022"}
+    KC_MINUS: {altgr: 'U"–"'}
+    KC_SEMICOLON: {altgr: "ARMENIAN_2026"}
+    KC_SLASH: {altgr: "DEVISION_SIGN"}
+
+hw-US:
+  macos:
+    KC_2: {altgr: "™"}
+    KC_3: {altgr: 'U"\f\f\f" POUND_SIGN'}
+    KC_4: {altgr: "CENT_SIGN"}
+    KC_6: {altgr: 'U"\f\f\f" SECTION'}
+    KC_8: {altgr: "PUNCT_2022"}
+    KC_MINUS: {altgr: 'U"–"'}
+    KC_LBRC: {altgr: "PUNCT_201C"}
+    KC_RBRC: {altgr: "PUNCT_2018"}
+    KC_SEMICOLON: {altgr: "ARMENIAN_2026"}
+    KC_SLASH: {altgr: "DEVISION_SIGN"}
+
+en-ZA:
+  linux:
+    KC_B: {altgr: "PUNCT_201D"}
+    KC_2: {altgr: "YEN_SIGN"}
+    KC_3: {altgr: 'U"\f\f\f" POUND_SIGN'}
+    KC_5: {altgr: "EURO_SIGN"}
+    KC_COMMA: {altgr: "PUNCT_2022"}
+  macos:
+    KC_2: {altgr: "™"}
+    KC_3: {altgr: 'U"\f\f\f" POUND_SIGN'}
+    KC_4: {altgr: "CENT_SIGN"}
+    KC_6: {altgr: 'U"\f\f\f" SECTION'}
+    KC_8: {altgr: "PUNCT_2022"}
+    KC_MINUS: {altgr: 'U"–"'}
+    KC_LBRC: {altgr: "PUNCT_201C"}
+    KC_RBRC: {altgr: "PUNCT_2018"}
+    KC_SEMICOLON: {altgr: "ARMENIAN_2026"}
+    KC_SLASH: {altgr: "DEVISION_SIGN"}
+
+af-ZA:
+  linux:
+    KC_B: {altgr: "PUNCT_201D"}
+    KC_2: {altgr: "YEN_SIGN"}
+    KC_3: {altgr: 'U"\f\f\f" POUND_SIGN'}
+    KC_5: {altgr: "EURO_SIGN"}
+    KC_COMMA: {altgr: "PUNCT_2022"}
+  macos:
+    KC_2: {altgr: "™"}
+    KC_3: {altgr: 'U"\f\f\f" POUND_SIGN'}
+    KC_4: {altgr: "CENT_SIGN"}
+    KC_6: {altgr: 'U"\f\f\f" SECTION'}
+    KC_8: {altgr: "PUNCT_2022"}
+    KC_MINUS: {altgr: 'U"–"'}
+    KC_LBRC: {altgr: "PUNCT_201C"}
+    KC_RBRC: {altgr: "PUNCT_2018"}
+    KC_SEMICOLON: {altgr: "ARMENIAN_2026"}
+    KC_SLASH: {altgr: "DEVISION_SIGN"}
+
+sw-KE:
+  macos:
+    KC_2: {altgr: "™"}
+    KC_3: {altgr: 'U"\f\f\f" POUND_SIGN'}
+    KC_4: {altgr: "CENT_SIGN"}
+    KC_6: {altgr: 'U"\f\f\f" SECTION'}
+    KC_8: {altgr: "PUNCT_2022"}
+    KC_MINUS: {altgr: 'U"–"'}
+    KC_LBRC: {altgr: "PUNCT_201C"}
+    KC_RBRC: {altgr: "PUNCT_2018"}
+    KC_SEMICOLON: {altgr: "ARMENIAN_2026"}
+    KC_SLASH: {altgr: "DEVISION_SIGN"}
+
+am-ET:
+  macos:
+    KC_MINUS: {altgr: 'U"–"'}
+    KC_BACKSLASH: {altgr: "DBL_ANGLE_QMARK_L"}
+    KC_NONUS_HASH: {altgr: "DBL_ANGLE_QMARK_L"}
+    KC_SLASH: {altgr: "DEVISION_SIGN"}
+
+en-NG:
+  linux:
+    KC_4: {altgr: "$"}
+  macos:
+    KC_2: {altgr: "™"}
+    KC_3: {altgr: 'U"\f\f\f" POUND_SIGN'}
+    KC_4: {altgr: "CENT_SIGN"}
+    KC_6: {altgr: 'U"\f\f\f" SECTION'}
+    KC_8: {altgr: "PUNCT_2022"}
+    KC_MINUS: {altgr: 'U"–"'}
+    KC_LBRC: {altgr: "PUNCT_201C"}
+    KC_RBRC: {altgr: "PUNCT_2018"}
+    KC_SEMICOLON: {altgr: "ARMENIAN_2026"}
+    KC_SLASH: {altgr: "DEVISION_SIGN"}
+
+ku-IQ:
+  linux:
+    KC_MINUS: {altgr: "_"}
+    KC_GRAVE: {altgr: "~"}
+    KC_COMMA: {altgr: "COMMA"}
+    KC_SLASH: {altgr: "?"}
+
+ms-MY:
+  macos:
+    KC_2: {altgr: "™"}
+    KC_3: {altgr: 'U"\f\f\f" POUND_SIGN'}
+    KC_4: {altgr: "CENT_SIGN"}
+    KC_6: {altgr: 'U"\f\f\f" SECTION'}
+    KC_8: {altgr: "PUNCT_2022"}
+    KC_MINUS: {altgr: 'U"–"'}
+    KC_LBRC: {altgr: "PUNCT_201C"}
+    KC_RBRC: {altgr: "PUNCT_2018"}
+    KC_SEMICOLON: {altgr: "ARMENIAN_2026"}
+    KC_SLASH: {altgr: "DEVISION_SIGN"}
+
+uz-UZ:
+  macos:
+    KC_2: {altgr: "™"}
+    KC_3: {altgr: 'U"\f\f\f" POUND_SIGN'}
+    KC_4: {altgr: "CENT_SIGN"}
+    KC_6: {altgr: 'U"\f\f\f" SECTION'}
+    KC_8: {altgr: "PUNCT_2022"}
+    KC_MINUS: {altgr: 'U"–"'}
+    KC_LBRC: {altgr: "PUNCT_201C"}
+    KC_RBRC: {altgr: "PUNCT_2018"}
+    KC_SEMICOLON: {altgr: "ARMENIAN_2026"}
+    KC_SLASH: {altgr: "DEVISION_SIGN"}
+
+en-CA:
+  linux:
+    KC_E: {altgr: "EURO_SIGN"}
+    KC_1: {altgr: 'U"\f\f\f" PLUS_MINUS'}
+    KC_3: {altgr: 'U"\f\f\f" POUND_SIGN'}
+    KC_4: {altgr: "CENT_SIGN"}
+    KC_NONUS_BACKSLASH: {altgr: "DEGREE"}
+  macos:
+    KC_2: {altgr: "™"}
+    KC_3: {altgr: 'U"\f\f\f" POUND_SIGN'}
+    KC_4: {altgr: "CENT_SIGN"}
+    KC_6: {altgr: 'U"\f\f\f" SECTION'}
+    KC_8: {altgr: "PUNCT_2022"}
+    KC_MINUS: {altgr: 'U"–"'}
+    KC_LBRC: {altgr: "PUNCT_201C"}
+    KC_RBRC: {altgr: "PUNCT_2018"}
+    KC_SEMICOLON: {altgr: "ARMENIAN_2026"}
+    KC_GRAVE: {altgr: "|"}
+    KC_SLASH: {altgr: "DEVISION_SIGN"}
+
+es-AR:
+  linux:
+    KC_B: {altgr: "PUNCT_201C"}
+    KC_E: {altgr: "EURO_SIGN"}
+    KC_N: {altgr: "PUNCT_201D"}
+    KC_COMMA: {altgr: "PUNCT_2022"}
+  macos:
+    KC_1: {altgr: "|"}
+    KC_2: {altgr: "PUNCT_201C"}
+    KC_3: {altgr: 'U"\f\f\f" POUND_SIGN'}
+    KC_4: {altgr: "CENT_SIGN"}
+    KC_6: {altgr: "NOT_SIGN"}
+    KC_SLASH: {altgr: 'U"–"'}
+
+en-PG:
+  macos:
+    KC_2: {altgr: "™"}
+    KC_3: {altgr: 'U"\f\f\f" POUND_SIGN'}
+    KC_4: {altgr: "CENT_SIGN"}
+    KC_6: {altgr: 'U"\f\f\f" SECTION'}
+    KC_8: {altgr: "PUNCT_2022"}
+    KC_MINUS: {altgr: 'U"–"'}
+    KC_LBRC: {altgr: "PUNCT_201C"}
+    KC_RBRC: {altgr: "PUNCT_2018"}
+    KC_SEMICOLON: {altgr: "ARMENIAN_2026"}
+    KC_SLASH: {altgr: "DEVISION_SIGN"}
+
+es-CO:
+  linux:
+    KC_B: {altgr: "PUNCT_201C"}
+    KC_E: {altgr: "EURO_SIGN"}
+    KC_N: {altgr: "PUNCT_201D"}
+    KC_COMMA: {altgr: "PUNCT_2022"}
+  macos:
+    KC_1: {altgr: "|"}
+    KC_2: {altgr: "PUNCT_201C"}
+    KC_3: {altgr: 'U"\f\f\f" POUND_SIGN'}
+    KC_4: {altgr: "CENT_SIGN"}
+    KC_6: {altgr: "NOT_SIGN"}
+    KC_SLASH: {altgr: 'U"–"'}
+
+es-PE:
+  linux:
+    KC_B: {altgr: "PUNCT_201C"}
+    KC_E: {altgr: "EURO_SIGN"}
+    KC_N: {altgr: "PUNCT_201D"}
+    KC_COMMA: {altgr: "PUNCT_2022"}
+  macos:
+    KC_1: {altgr: "|"}
+    KC_2: {altgr: "PUNCT_201C"}
+    KC_3: {altgr: 'U"\f\f\f" POUND_SIGN'}
+    KC_4: {altgr: "CENT_SIGN"}
+    KC_6: {altgr: "NOT_SIGN"}
+    KC_SLASH: {altgr: 'U"–"'}
+
+es-VE:
+  linux:
+    KC_B: {altgr: "PUNCT_201C"}
+    KC_E: {altgr: "EURO_SIGN"}
+    KC_N: {altgr: "PUNCT_201D"}
+    KC_COMMA: {altgr: "PUNCT_2022"}
+  macos:
+    KC_1: {altgr: "|"}
+    KC_2: {altgr: "PUNCT_201C"}
+    KC_3: {altgr: 'U"\f\f\f" POUND_SIGN'}
+    KC_4: {altgr: "CENT_SIGN"}
+    KC_6: {altgr: "NOT_SIGN"}
+    KC_SLASH: {altgr: 'U"–"'}
+
+es-CL:
+  linux:
+    KC_B: {altgr: "PUNCT_201C"}
+    KC_E: {altgr: "EURO_SIGN"}
+    KC_N: {altgr: "PUNCT_201D"}
+    KC_COMMA: {altgr: "PUNCT_2022"}
+  macos:
+    KC_1: {altgr: "|"}
+    KC_2: {altgr: "PUNCT_201C"}
+    KC_3: {altgr: 'U"\f\f\f" POUND_SIGN'}
+    KC_4: {altgr: "CENT_SIGN"}
+    KC_6: {altgr: "NOT_SIGN"}
+    KC_SLASH: {altgr: 'U"–"'}
+
+es-EC:
+  linux:
+    KC_B: {altgr: "PUNCT_201C"}
+    KC_E: {altgr: "EURO_SIGN"}
+    KC_N: {altgr: "PUNCT_201D"}
+    KC_COMMA: {altgr: "PUNCT_2022"}
+  macos:
+    KC_1: {altgr: "|"}
+    KC_2: {altgr: "PUNCT_201C"}
+    KC_3: {altgr: 'U"\f\f\f" POUND_SIGN'}
+    KC_4: {altgr: "CENT_SIGN"}
+    KC_6: {altgr: "NOT_SIGN"}
+    KC_SLASH: {altgr: 'U"–"'}
+
+es-GT:
+  linux:
+    KC_B: {altgr: "PUNCT_201C"}
+    KC_E: {altgr: "EURO_SIGN"}
+    KC_N: {altgr: "PUNCT_201D"}
+    KC_COMMA: {altgr: "PUNCT_2022"}
+  macos:
+    KC_1: {altgr: "|"}
+    KC_2: {altgr: "PUNCT_201C"}
+    KC_3: {altgr: 'U"\f\f\f" POUND_SIGN'}
+    KC_4: {altgr: "CENT_SIGN"}
+    KC_6: {altgr: "NOT_SIGN"}
+    KC_SLASH: {altgr: 'U"–"'}
+
+es-DO:
+  linux:
+    KC_B: {altgr: "PUNCT_201C"}
+    KC_E: {altgr: "EURO_SIGN"}
+    KC_N: {altgr: "PUNCT_201D"}
+    KC_COMMA: {altgr: "PUNCT_2022"}
+  macos:
+    KC_1: {altgr: "|"}
+    KC_2: {altgr: "PUNCT_201C"}
+    KC_3: {altgr: 'U"\f\f\f" POUND_SIGN'}
+    KC_4: {altgr: "CENT_SIGN"}
+    KC_6: {altgr: "NOT_SIGN"}
+    KC_SLASH: {altgr: 'U"–"'}
+
+es-BO:
+  linux:
+    KC_B: {altgr: "PUNCT_201C"}
+    KC_E: {altgr: "EURO_SIGN"}
+    KC_N: {altgr: "PUNCT_201D"}
+    KC_COMMA: {altgr: "PUNCT_2022"}
+  macos:
+    KC_1: {altgr: "|"}
+    KC_2: {altgr: "PUNCT_201C"}
+    KC_3: {altgr: 'U"\f\f\f" POUND_SIGN'}
+    KC_4: {altgr: "CENT_SIGN"}
+    KC_6: {altgr: "NOT_SIGN"}
+    KC_SLASH: {altgr: 'U"–"'}
+
+es-PY:
+  linux:
+    KC_B: {altgr: "PUNCT_201C"}
+    KC_E: {altgr: "EURO_SIGN"}
+    KC_N: {altgr: "PUNCT_201D"}
+    KC_COMMA: {altgr: "PUNCT_2022"}
+  macos:
+    KC_1: {altgr: "|"}
+    KC_2: {altgr: "PUNCT_201C"}
+    KC_3: {altgr: 'U"\f\f\f" POUND_SIGN'}
+    KC_4: {altgr: "CENT_SIGN"}
+    KC_6: {altgr: "NOT_SIGN"}
+    KC_SLASH: {altgr: 'U"–"'}
+
+es-CR:
+  linux:
+    KC_B: {altgr: "PUNCT_201C"}
+    KC_E: {altgr: "EURO_SIGN"}
+    KC_N: {altgr: "PUNCT_201D"}
+    KC_COMMA: {altgr: "PUNCT_2022"}
+  macos:
+    KC_1: {altgr: "|"}
+    KC_2: {altgr: "PUNCT_201C"}
+    KC_3: {altgr: 'U"\f\f\f" POUND_SIGN'}
+    KC_4: {altgr: "CENT_SIGN"}
+    KC_6: {altgr: "NOT_SIGN"}
+    KC_SLASH: {altgr: 'U"–"'}
+
+es-SV:
+  linux:
+    KC_B: {altgr: "PUNCT_201C"}
+    KC_E: {altgr: "EURO_SIGN"}
+    KC_N: {altgr: "PUNCT_201D"}
+    KC_COMMA: {altgr: "PUNCT_2022"}
+  macos:
+    KC_1: {altgr: "|"}
+    KC_2: {altgr: "PUNCT_201C"}
+    KC_3: {altgr: 'U"\f\f\f" POUND_SIGN'}
+    KC_4: {altgr: "CENT_SIGN"}
+    KC_6: {altgr: "NOT_SIGN"}
+    KC_SLASH: {altgr: 'U"–"'}
+
+es-HN:
+  linux:
+    KC_B: {altgr: "PUNCT_201C"}
+    KC_E: {altgr: "EURO_SIGN"}
+    KC_N: {altgr: "PUNCT_201D"}
+    KC_COMMA: {altgr: "PUNCT_2022"}
+  macos:
+    KC_1: {altgr: "|"}
+    KC_2: {altgr: "PUNCT_201C"}
+    KC_3: {altgr: 'U"\f\f\f" POUND_SIGN'}
+    KC_4: {altgr: "CENT_SIGN"}
+    KC_6: {altgr: "NOT_SIGN"}
+    KC_SLASH: {altgr: 'U"–"'}
+
+es-PA:
+  linux:
+    KC_B: {altgr: "PUNCT_201C"}
+    KC_E: {altgr: "EURO_SIGN"}
+    KC_N: {altgr: "PUNCT_201D"}
+    KC_COMMA: {altgr: "PUNCT_2022"}
+  macos:
+    KC_1: {altgr: "|"}
+    KC_2: {altgr: "PUNCT_201C"}
+    KC_3: {altgr: 'U"\f\f\f" POUND_SIGN'}
+    KC_4: {altgr: "CENT_SIGN"}
+    KC_6: {altgr: "NOT_SIGN"}
+    KC_SLASH: {altgr: 'U"–"'}
+
+es-UY:
+  linux:
+    KC_B: {altgr: "PUNCT_201C"}
+    KC_E: {altgr: "EURO_SIGN"}
+    KC_N: {altgr: "PUNCT_201D"}
+    KC_COMMA: {altgr: "PUNCT_2022"}
+  macos:
+    KC_1: {altgr: "|"}
+    KC_2: {altgr: "PUNCT_201C"}
+    KC_3: {altgr: 'U"\f\f\f" POUND_SIGN'}
+    KC_4: {altgr: "CENT_SIGN"}
+    KC_6: {altgr: "NOT_SIGN"}
+    KC_SLASH: {altgr: 'U"–"'}
+
+es-NI:
+  linux:
+    KC_B: {altgr: "PUNCT_201C"}
+    KC_E: {altgr: "EURO_SIGN"}
+    KC_N: {altgr: "PUNCT_201D"}
+    KC_COMMA: {altgr: "PUNCT_2022"}
+  macos:
+    KC_1: {altgr: "|"}
+    KC_2: {altgr: "PUNCT_201C"}
+    KC_3: {altgr: 'U"\f\f\f" POUND_SIGN'}
+    KC_4: {altgr: "CENT_SIGN"}
+    KC_6: {altgr: "NOT_SIGN"}
+    KC_SLASH: {altgr: 'U"–"'}
+
+ca-ES:
+  linux:
+    KC_B: {altgr: "PUNCT_201C"}
+    KC_E: {altgr: "EURO_SIGN"}
+    KC_N: {altgr: "PUNCT_201D"}
+    KC_X: {altgr: "DBL_ANGLE_QMARK_R"}
+    KC_Z: {altgr: "DBL_ANGLE_QMARK_L"}
+    KC_5: {altgr: ""}
+    KC_NONUS_HASH: {altgr: "}"}
+    KC_COMMA: {altgr: "PUNCT_2022"}
+  macos:
+    KC_E: {altgr: "EURO_SIGN"}
+    KC_4: {altgr: "CENT_SIGN"}
+    KC_5: {altgr: ""}
+    KC_7: {altgr: "DEVISION_SIGN"}
+    KC_8: {altgr: "PUNCT_201C"}
+    KC_9: {altgr: "PUNCT_201D"}
+    KC_NONUS_HASH: {altgr: "}"}
+    KC_SEMICOLON: {altgr: "~"}
+    KC_GRAVE: {altgr: ""}
+    KC_DOT: {altgr: "ARMENIAN_2026"}
+    KC_SLASH: {altgr: 'U"–"'}
+    KC_NONUS_BACKSLASH: {altgr: "BACKSLASH"}
+
+en-IE:
+  linux:
+    KC_L: {altgr: "ACUTE_ACCENT"}
+    KC_2: {altgr: "™"}
+    KC_5: {altgr: 'U"\f\f\f" SECTION'}
+    KC_MINUS: {altgr: 'U"–"'}
+    KC_LBRC: {altgr: "PUNCT_201C"}
+    KC_RBRC: {altgr: "PUNCT_2018"}
+    KC_SEMICOLON: {altgr: "ARMENIAN_2026"}
+    KC_QUOTE: {altgr: ""}
+    KC_SLASH: {altgr: "DEVISION_SIGN"}
+  macos:
+    KC_2: {altgr: "EURO_SIGN"}
+    KC_4: {altgr: "CENT_SIGN"}
+    KC_5: {altgr: 'U"\f\f\f" SECTION'}
+    KC_MINUS: {altgr: 'U"–"'}
+    KC_LBRC: {altgr: "PUNCT_201C"}
+    KC_RBRC: {altgr: "PUNCT_2018"}
+    KC_SEMICOLON: {altgr: "ARMENIAN_2026"}
+    KC_QUOTE: {altgr: ""}
+    KC_GRAVE: {altgr: "|"}
+    KC_SLASH: {altgr: "DEVISION_SIGN"}
+
+sl-SI:
+  linux:
+    KC_D: {altgr: "PUNCT_201C"}
+    KC_L: {altgr: ""}
+    KC_S: {altgr: "DBL_LOW_9_QUOTE"}
+    KC_Z: {altgr: "PUNCT_2018"}
+    KC_5: {altgr: ""}
+    KC_NONUS_HASH: {altgr: "CURRENCY_SIGN"}
+    KC_SLASH: {altgr: "ARMENIAN_2014"}
+  macos:
+    KC_B: {altgr: ""}
+    KC_E: {altgr: "ACUTE_ACCENT"}
+    KC_F: {altgr: ""}
+    KC_G: {altgr: ""}
+    KC_K: {altgr: ""}
+    KC_L: {altgr: ""}
+    KC_M: {altgr: ""}
+    KC_N: {altgr: "~"}
+    KC_Q: {altgr: ""}
+    KC_S: {altgr: "ESZETT"}
+    KC_U: {altgr: "DIAERESIS"}
+    KC_V: {altgr: ""}
+    KC_W: {altgr: ""}
+    KC_1: {altgr: ""}
+    KC_2: {altgr: "™"}
+    KC_3: {altgr: 'U"\f\f\f" POUND_SIGN'}
+    KC_4: {altgr: "CENT_SIGN"}
+    KC_5: {altgr: ""}
+    KC_6: {altgr: 'U"\f\f\f" SECTION'}
+    KC_7: {altgr: ""}
+    KC_8: {altgr: "PUNCT_2022"}
+    KC_9: {altgr: ""}
+    KC_0: {altgr: ""}
+    KC_MINUS: {altgr: ""}
+    KC_EQUAL: {altgr: ""}
+    KC_LBRC: {altgr: "["}
+    KC_RBRC: {altgr: "]"}
+    KC_BACKSLASH: {altgr: "BACKSLASH"}
+    KC_NONUS_HASH: {altgr: "BACKSLASH"}
+    KC_SEMICOLON: {altgr: "ARMENIAN_2026"}
+    KC_QUOTE: {altgr: "^"}
+    KC_GRAVE: {altgr: "GRAVE_ACCENT"}
+    KC_COMMA: {altgr: ""}
+    KC_DOT: {altgr: ""}
+    KC_SLASH: {altgr: "DEVISION_SIGN"}
+
+en-UG:
+  macos:
+    KC_2: {altgr: "™"}
+    KC_3: {altgr: 'U"\f\f\f" POUND_SIGN'}
+    KC_4: {altgr: "CENT_SIGN"}
+    KC_6: {altgr: 'U"\f\f\f" SECTION'}
+    KC_8: {altgr: "PUNCT_2022"}
+    KC_MINUS: {altgr: 'U"–"'}
+    KC_LBRC: {altgr: "PUNCT_201C"}
+    KC_RBRC: {altgr: "PUNCT_2018"}
+    KC_SEMICOLON: {altgr: "ARMENIAN_2026"}
+    KC_SLASH: {altgr: "DEVISION_SIGN"}
+
+en-ZM:
+  macos:
+    KC_2: {altgr: "™"}
+    KC_3: {altgr: 'U"\f\f\f" POUND_SIGN'}
+    KC_4: {altgr: "CENT_SIGN"}
+    KC_6: {altgr: 'U"\f\f\f" SECTION'}
+    KC_8: {altgr: "PUNCT_2022"}
+    KC_MINUS: {altgr: 'U"–"'}
+    KC_LBRC: {altgr: "PUNCT_201C"}
+    KC_RBRC: {altgr: "PUNCT_2018"}
+    KC_SEMICOLON: {altgr: "ARMENIAN_2026"}
+    KC_SLASH: {altgr: "DEVISION_SIGN"}
+
+sw-TZ:
+  macos:
+    KC_2: {altgr: "™"}
+    KC_3: {altgr: 'U"\f\f\f" POUND_SIGN'}
+    KC_4: {altgr: "CENT_SIGN"}
+    KC_6: {altgr: 'U"\f\f\f" SECTION'}
+    KC_8: {altgr: "PUNCT_2022"}
+    KC_MINUS: {altgr: 'U"–"'}
+    KC_LBRC: {altgr: "PUNCT_201C"}
+    KC_RBRC: {altgr: "PUNCT_2018"}
+    KC_SEMICOLON: {altgr: "ARMENIAN_2026"}
+    KC_SLASH: {altgr: "DEVISION_SIGN"}
+
+pt-AO:
+  linux:
+    KC_B: {altgr: "PUNCT_201C"}
+    KC_E: {altgr: "EURO_SIGN"}
+    KC_N: {altgr: "PUNCT_201D"}
+    KC_5: {altgr: ""}
+    KC_COMMA: {altgr: "PUNCT_2022"}
+  macos:
+    KC_3: {altgr: "EURO_SIGN"}
+    KC_4: {altgr: 'U"\f\f\f" POUND_SIGN'}
+    KC_5: {altgr: ""}
+    KC_7: {altgr: "DEVISION_SIGN"}
+    KC_0: {altgr: ""}
+    KC_MINUS: {altgr: 'U"\f\f\f" SECTION'}
+    KC_EQUAL: {altgr: 'U"\f\f\f" PLUS_MINUS'}
+    KC_LBRC: {altgr: "DEGREE"}
+    KC_RBRC: {altgr: "DIAERESIS"}
+    KC_COMMA: {altgr: "PUNCT_201C"}
+    KC_DOT: {altgr: "ARMENIAN_2026"}
+    KC_SLASH: {altgr: "ARMENIAN_2014"}
+
+pt-MZ:
+  linux:
+    KC_B: {altgr: "PUNCT_201C"}
+    KC_E: {altgr: "EURO_SIGN"}
+    KC_N: {altgr: "PUNCT_201D"}
+    KC_5: {altgr: ""}
+    KC_COMMA: {altgr: "PUNCT_2022"}
+  macos:
+    KC_3: {altgr: "EURO_SIGN"}
+    KC_4: {altgr: 'U"\f\f\f" POUND_SIGN'}
+    KC_5: {altgr: ""}
+    KC_7: {altgr: "DEVISION_SIGN"}
+    KC_0: {altgr: ""}
+    KC_MINUS: {altgr: 'U"\f\f\f" SECTION'}
+    KC_EQUAL: {altgr: 'U"\f\f\f" PLUS_MINUS'}
+    KC_LBRC: {altgr: "DEGREE"}
+    KC_RBRC: {altgr: "DIAERESIS"}
+    KC_COMMA: {altgr: "PUNCT_201C"}
+    KC_DOT: {altgr: "ARMENIAN_2026"}
+    KC_SLASH: {altgr: "ARMENIAN_2014"}
+
+bn-BD:
+  linux:
+    KC_A: {altgr: ""}
+    KC_D: {altgr: ""}
+    KC_E: {altgr: "ৄ"}
+    KC_F: {altgr: "BENGALI_09F0"}
+    KC_I: {altgr: "BENGALI_09BD"}
+    KC_J: {altgr: ""}
+    KC_K: {altgr: "BENGALI_09CE"}
+    KC_L: {altgr: "ঌ"}
+    KC_Q: {altgr: "ৢ"}
+    KC_R: {altgr: ""}
+    KC_S: {altgr: ""}
+    KC_X: {altgr: ""}
+    KC_Z: {altgr: "৺"}
+    KC_EQUAL: {altgr: ""}
+    KC_LBRC: {altgr: ""}
+  macos:
+    KC_A: {altgr: ""}
+    KC_C: {altgr: "BENGALI_098F"}
+    KC_D: {altgr: "BENGALI_0987"}
+    KC_F: {altgr: "ৢ"}
+    KC_H: {altgr: "BENGALI_0986"}
+    KC_I: {altgr: ""}
+    KC_J: {altgr: ""}
+    KC_K: {altgr: "BENGALI_09CE"}
+    KC_Q: {altgr: ""}
+    KC_S: {altgr: "BENGALI_0989"}
+    KC_X: {altgr: "BENGALI_0993"}
+    KC_EQUAL: {altgr: "ৄ"}
+    KC_RBRC: {altgr: "EQUALS"}
+    KC_SEMICOLON: {altgr: ";"}
+    KC_QUOTE: {altgr: "'"}
+    KC_COMMA: {altgr: "BENGALI_09F3"}
+
+en-PK:
+  macos:
+    KC_2: {altgr: "™"}
+    KC_3: {altgr: 'U"\f\f\f" POUND_SIGN'}
+    KC_4: {altgr: "CENT_SIGN"}
+    KC_6: {altgr: 'U"\f\f\f" SECTION'}
+    KC_8: {altgr: "PUNCT_2022"}
+    KC_MINUS: {altgr: 'U"–"'}
+    KC_LBRC: {altgr: "PUNCT_201C"}
+    KC_RBRC: {altgr: "PUNCT_2018"}
+    KC_SEMICOLON: {altgr: "ARMENIAN_2026"}
+    KC_SLASH: {altgr: "DEVISION_SIGN"}
+
+en-PH:
+  linux:
+    KC_B: {altgr: "PUNCT_201D"}
+    KC_P: {altgr: "PESO_SIGN"}
+    KC_V: {altgr: "PUNCT_201C"}
+    KC_EQUAL: {altgr: 'U"\f\f\f" PLUS_MINUS'}
+    KC_DOT: {altgr: "ARMENIAN_2026"}
+    KC_SLASH: {altgr: "DEVISION_SIGN"}
+  macos:
+    KC_2: {altgr: "™"}
+    KC_3: {altgr: 'U"\f\f\f" POUND_SIGN'}
+    KC_4: {altgr: "CENT_SIGN"}
+    KC_6: {altgr: 'U"\f\f\f" SECTION'}
+    KC_8: {altgr: "PUNCT_2022"}
+    KC_MINUS: {altgr: 'U"–"'}
+    KC_LBRC: {altgr: "PUNCT_201C"}
+    KC_RBRC: {altgr: "PUNCT_2018"}
+    KC_SEMICOLON: {altgr: "ARMENIAN_2026"}
+    KC_SLASH: {altgr: "DEVISION_SIGN"}
+
+en-SG:
+  macos:
+    KC_2: {altgr: "™"}
+    KC_3: {altgr: 'U"\f\f\f" POUND_SIGN'}
+    KC_4: {altgr: "CENT_SIGN"}
+    KC_6: {altgr: 'U"\f\f\f" SECTION'}
+    KC_8: {altgr: "PUNCT_2022"}
+    KC_MINUS: {altgr: 'U"–"'}
+    KC_LBRC: {altgr: "PUNCT_201C"}
+    KC_RBRC: {altgr: "PUNCT_2018"}
+    KC_SEMICOLON: {altgr: "ARMENIAN_2026"}
+    KC_SLASH: {altgr: "DEVISION_SIGN"}
+
+en-LK:
+  macos:
+    KC_2: {altgr: "™"}
+    KC_3: {altgr: 'U"\f\f\f" POUND_SIGN'}
+    KC_4: {altgr: "CENT_SIGN"}
+    KC_6: {altgr: 'U"\f\f\f" SECTION'}
+    KC_8: {altgr: "PUNCT_2022"}
+    KC_MINUS: {altgr: 'U"–"'}
+    KC_LBRC: {altgr: "PUNCT_201C"}
+    KC_RBRC: {altgr: "PUNCT_2018"}
+    KC_SEMICOLON: {altgr: "ARMENIAN_2026"}
+    KC_SLASH: {altgr: "DEVISION_SIGN"}
+
+en-GU:
+  macos:
+    KC_2: {altgr: "™"}
+    KC_3: {altgr: 'U"\f\f\f" POUND_SIGN'}
+    KC_4: {altgr: "CENT_SIGN"}
+    KC_6: {altgr: 'U"\f\f\f" SECTION'}
+    KC_8: {altgr: "PUNCT_2022"}
+    KC_MINUS: {altgr: 'U"–"'}
+    KC_LBRC: {altgr: "PUNCT_201C"}
+    KC_RBRC: {altgr: "PUNCT_2018"}
+    KC_SEMICOLON: {altgr: "ARMENIAN_2026"}
+    KC_SLASH: {altgr: "DEVISION_SIGN"}
+
+en-SB:
+  macos:
+    KC_2: {altgr: "™"}
+    KC_3: {altgr: 'U"\f\f\f" POUND_SIGN'}
+    KC_4: {altgr: "CENT_SIGN"}
+    KC_6: {altgr: 'U"\f\f\f" SECTION'}
+    KC_8: {altgr: "PUNCT_2022"}
+    KC_MINUS: {altgr: 'U"–"'}
+    KC_LBRC: {altgr: "PUNCT_201C"}
+    KC_RBRC: {altgr: "PUNCT_2018"}
+    KC_SEMICOLON: {altgr: "ARMENIAN_2026"}
+    KC_SLASH: {altgr: "DEVISION_SIGN"}
+
+en-VU:
+  macos:
+    KC_2: {altgr: "™"}
+    KC_3: {altgr: 'U"\f\f\f" POUND_SIGN'}
+    KC_4: {altgr: "CENT_SIGN"}
+    KC_6: {altgr: 'U"\f\f\f" SECTION'}
+    KC_8: {altgr: "PUNCT_2022"}
+    KC_MINUS: {altgr: 'U"–"'}
+    KC_LBRC: {altgr: "PUNCT_201C"}
+    KC_RBRC: {altgr: "PUNCT_2018"}
+    KC_SEMICOLON: {altgr: "ARMENIAN_2026"}
+    KC_SLASH: {altgr: "DEVISION_SIGN"}
+
+en-FM:
+  macos:
+    KC_2: {altgr: "™"}
+    KC_3: {altgr: 'U"\f\f\f" POUND_SIGN'}
+    KC_4: {altgr: "CENT_SIGN"}
+    KC_6: {altgr: 'U"\f\f\f" SECTION'}
+    KC_8: {altgr: "PUNCT_2022"}
+    KC_MINUS: {altgr: 'U"–"'}
+    KC_LBRC: {altgr: "PUNCT_201C"}
+    KC_RBRC: {altgr: "PUNCT_2018"}
+    KC_SEMICOLON: {altgr: "ARMENIAN_2026"}
+    KC_SLASH: {altgr: "DEVISION_SIGN"}
+
+eu-ES:
+  linux:
+    KC_B: {altgr: "PUNCT_201C"}
+    KC_E: {altgr: "EURO_SIGN"}
+    KC_N: {altgr: "PUNCT_201D"}
+    KC_X: {altgr: "DBL_ANGLE_QMARK_R"}
+    KC_Z: {altgr: "DBL_ANGLE_QMARK_L"}
+    KC_5: {altgr: ""}
+    KC_NONUS_HASH: {altgr: "}"}
+    KC_COMMA: {altgr: "PUNCT_2022"}
+  macos:
+    KC_E: {altgr: "EURO_SIGN"}
+    KC_I: {altgr: "LATIN_00EF"}
+    KC_U: {altgr: "UMLAUT_U_SMALL"}
+    KC_4: {altgr: "CENT_SIGN"}
+    KC_5: {altgr: ""}
+    KC_7: {altgr: "DEVISION_SIGN"}
+    KC_8: {altgr: "PUNCT_201C"}
+    KC_9: {altgr: "PUNCT_201D"}
+    KC_NONUS_HASH: {altgr: "}"}
+    KC_SEMICOLON: {altgr: "~"}
+    KC_GRAVE: {altgr: ""}
+    KC_DOT: {altgr: "ARMENIAN_2026"}
+    KC_SLASH: {altgr: 'U"–"'}
+    KC_NONUS_BACKSLASH: {altgr: "BACKSLASH"}
+
+gl-ES:
+  linux:
+    KC_B: {altgr: "PUNCT_201C"}
+    KC_E: {altgr: "EURO_SIGN"}
+    KC_N: {altgr: "PUNCT_201D"}
+    KC_5: {altgr: ""}
+    KC_NONUS_HASH: {altgr: "}"}
+    KC_COMMA: {altgr: "PUNCT_2022"}
+  macos:
+    KC_E: {altgr: "EURO_SIGN"}
+    KC_4: {altgr: "CENT_SIGN"}
+    KC_5: {altgr: ""}
+    KC_7: {altgr: "DEVISION_SIGN"}
+    KC_8: {altgr: "PUNCT_201C"}
+    KC_9: {altgr: "PUNCT_201D"}
+    KC_NONUS_HASH: {altgr: "}"}
+    KC_SEMICOLON: {altgr: "~"}
+    KC_GRAVE: {altgr: ""}
+    KC_DOT: {altgr: "ARMENIAN_2026"}
+    KC_SLASH: {altgr: 'U"–"'}
+    KC_NONUS_BACKSLASH: {altgr: "BACKSLASH"}
+
+rm-CH:
+  linux:
+    KC_X: {altgr: "DBL_ANGLE_QMARK_R"}
+    KC_Z: {altgr: "DBL_ANGLE_QMARK_L"}
+    KC_1: {altgr: ""}
+    KC_4: {altgr: ""}
+    KC_5: {altgr: ""}
+    KC_COMMA: {altgr: "PUNCT_2022"}
+  macos:
+    KC_G: {altgr: "@"}
+    KC_L: {altgr: "NOT_SIGN"}
+    KC_N: {altgr: "~"}
+    KC_U: {altgr: "DEGREE"}
+    KC_1: {altgr: 'U"\f\f\f" PLUS_MINUS'}
+    KC_2: {altgr: ""}
+    KC_4: {altgr: ""}
+    KC_5: {altgr: "["}
+    KC_6: {altgr: "]"}
+    KC_8: {altgr: "{"}
+    KC_9: {altgr: "}"}
+    KC_MINUS: {altgr: ""}
+    KC_EQUAL: {altgr: "ACUTE_ACCENT"}
+    KC_LBRC: {altgr: 'U"\f\f\f" SECTION'}
+    KC_RBRC: {altgr: ""}
+    KC_BACKSLASH: {altgr: ""}
+    KC_NONUS_HASH: {altgr: ""}
+    KC_SEMICOLON: {altgr: "CENT_SIGN"}
+    KC_QUOTE: {altgr: ""}
+    KC_COMMA: {altgr: "DBL_ANGLE_QMARK_L"}
+    KC_DOT: {altgr: "ARMENIAN_2026"}
+    KC_SLASH: {altgr: 'U"–"'}
+    KC_NONUS_BACKSLASH: {altgr: ""}
+
+cy-GB:
+  linux:
+    KC_A: {altgr: ""}
+    KC_B: {altgr: "PUNCT_201C"}
+    KC_C: {altgr: ""}
+    KC_E: {altgr: ""}
+    KC_I: {altgr: ""}
+    KC_N: {altgr: "PUNCT_201D"}
+    KC_O: {altgr: ""}
+    KC_U: {altgr: ""}
+    KC_W: {altgr: ""}
+    KC_Y: {altgr: ""}
+    KC_2: {altgr: ""}
+    KC_LBRC: {altgr: "DIAERESIS"}
+    KC_SEMICOLON: {altgr: "ACUTE_ACCENT"}
+    KC_QUOTE: {altgr: ""}
+    KC_GRAVE: {altgr: ""}
+    KC_COMMA: {altgr: "PUNCT_2022"}
+  macos:
+    KC_A: {altgr: "LATIN_00E2"}
+    KC_C: {altgr: ""}
+    KC_E: {altgr: "LATIN_00EA"}
+    KC_I: {altgr: "I_WITH_CIRCUMF_SMALL"}
+    KC_O: {altgr: "LATIN_00F4"}
+    KC_U: {altgr: "LATIN_00FB"}
+    KC_W: {altgr: "LATIN_0175"}
+    KC_Y: {altgr: "LATIN_0177"}
+    KC_2: {altgr: "EURO_SIGN"}
+    KC_4: {altgr: "CENT_SIGN"}
+    KC_5: {altgr: 'U"\f\f\f" SECTION'}
+    KC_7: {altgr: "ACUTE_ACCENT"}
+    KC_8: {altgr: "DIAERESIS"}
+    KC_MINUS: {altgr: 'U"–"'}
+    KC_LBRC: {altgr: "PUNCT_201C"}
+    KC_RBRC: {altgr: "PUNCT_2018"}
+    KC_SEMICOLON: {altgr: "ARMENIAN_2026"}
+    KC_QUOTE: {altgr: ""}
+    KC_GRAVE: {altgr: ""}
+    KC_SLASH: {altgr: "DEVISION_SIGN"}
+
+ga-IE:
+  linux:
+    KC_L: {altgr: "ACUTE_ACCENT"}
+    KC_2: {altgr: "™"}
+    KC_5: {altgr: 'U"\f\f\f" SECTION'}
+    KC_MINUS: {altgr: 'U"–"'}
+    KC_LBRC: {altgr: "PUNCT_201C"}
+    KC_RBRC: {altgr: "PUNCT_2018"}
+    KC_SEMICOLON: {altgr: "ARMENIAN_2026"}
+    KC_QUOTE: {altgr: ""}
+    KC_SLASH: {altgr: "DEVISION_SIGN"}
+  macos:
+    KC_2: {altgr: "EURO_SIGN"}
+    KC_4: {altgr: "CENT_SIGN"}
+    KC_5: {altgr: 'U"\f\f\f" SECTION'}
+    KC_MINUS: {altgr: 'U"–"'}
+    KC_LBRC: {altgr: "PUNCT_201C"}
+    KC_RBRC: {altgr: "PUNCT_2018"}
+    KC_SEMICOLON: {altgr: "ARMENIAN_2026"}
+    KC_QUOTE: {altgr: ""}
+    KC_GRAVE: {altgr: "|"}
+    KC_SLASH: {altgr: "DEVISION_SIGN"}
+
+se-NO:
+  linux:
+    KC_A: {altgr: "LATIN_00E2"}
+    KC_B: {altgr: ""}
+    KC_C: {altgr: ""}
+    KC_D: {altgr: ""}
+    KC_F: {altgr: ""}
+    KC_H: {altgr: 'U"\f\f" LATIN_01E5'}
+    KC_N: {altgr: "PUNCT_201D"}
+    KC_Q: {altgr: "q"}
+    KC_S: {altgr: ""}
+    KC_T: {altgr: ""}
+    KC_V: {altgr: ""}
+    KC_Z: {altgr: "LATIN_0292"}
+    KC_1: {altgr: "PUNCT_2022"}
+    KC_MINUS: {altgr: 'U"\f\f\f" PLUS_MINUS'}
+    KC_BACKSLASH: {altgr: "'"}
+    KC_NONUS_HASH: {altgr: "'"}
+    KC_SLASH: {altgr: 'U"–"'}
+    KC_NONUS_BACKSLASH: {altgr: 'U"\f\f\f\f" LATIN_01EF'}
+  macos:
+    KC_A: {altgr: ""}
+    KC_B: {altgr: ""}
+    KC_C: {altgr: ""}
+    KC_D: {altgr: ""}
+    KC_F: {altgr: ""}
+    KC_G: {altgr: ""}
+    KC_H: {altgr: ""}
+    KC_I: {altgr: ""}
+    KC_K: {altgr: "~"}
+    KC_M: {altgr: "PUNCT_2019"}
+    KC_N: {altgr: ""}
+    KC_O: {altgr: ""}
+    KC_Q: {altgr: "q"}
+    KC_S: {altgr: ""}
+    KC_T: {altgr: ""}
+    KC_V: {altgr: ""}
+    KC_Z: {altgr: ""}
+    KC_2: {altgr: "™"}
+    KC_4: {altgr: "EURO_SIGN"}
+    KC_5: {altgr: ""}
+    KC_6: {altgr: 'U"\f\f\f" SECTION'}
+    KC_7: {altgr: "|"}
+    KC_0: {altgr: ""}
+    KC_MINUS: {altgr: 'U"\f\f\f" PLUS_MINUS'}
+    KC_EQUAL: {altgr: ""}
+    KC_RBRC: {altgr: ""}
+    KC_BACKSLASH: {altgr: "@"}
+    KC_NONUS_HASH: {altgr: "@"}
+    KC_DOT: {altgr: "ARMENIAN_2026"}
+    KC_SLASH: {altgr: 'U"–"'}
+    KC_NONUS_BACKSLASH: {altgr: 'U"\f\f\f\f" LATIN_01EF'}
+
+gn-PY:
+  linux:
+    KC_A: {altgr: ""}
+    KC_E: {altgr: "EURO_SIGN"}
+    KC_I: {altgr: ""}
+    KC_O: {altgr: ""}
+    KC_U: {altgr: ""}
+    KC_Y: {altgr: ""}
+    KC_COMMA: {altgr: "PUNCT_2022"}
+  macos:
+    KC_I: {altgr: ""}
+    KC_O: {altgr: ""}
+    KC_1: {altgr: "|"}
+    KC_3: {altgr: 'U"\f\f\f" POUND_SIGN'}
+    KC_4: {altgr: "CENT_SIGN"}
+    KC_6: {altgr: "NOT_SIGN"}
+    KC_SLASH: {altgr: 'U"–"'}
+
+qu-PE:
+  linux:
+    KC_B: {altgr: "PUNCT_201C"}
+    KC_E: {altgr: "EURO_SIGN"}
+    KC_N: {altgr: "PUNCT_201D"}
+    KC_COMMA: {altgr: "PUNCT_2022"}
+  macos:
+    KC_1: {altgr: "|"}
+    KC_2: {altgr: "PUNCT_201C"}
+    KC_3: {altgr: 'U"\f\f\f" POUND_SIGN'}
+    KC_4: {altgr: "CENT_SIGN"}
+    KC_6: {altgr: "NOT_SIGN"}
+    KC_SLASH: {altgr: 'U"–"'}
+
+ay-BO:
+  linux:
+    KC_E: {altgr: "EURO_SIGN"}
+    KC_COMMA: {altgr: "PUNCT_2022"}
+  macos:
+    KC_1: {altgr: "|"}
+    KC_3: {altgr: 'U"\f\f\f" POUND_SIGN'}
+    KC_4: {altgr: "CENT_SIGN"}
+    KC_6: {altgr: "NOT_SIGN"}
+    KC_SLASH: {altgr: 'U"–"'}
+
+nv-US:
+  linux:
+    KC_A: {altgr: ""}
+    KC_E: {altgr: ""}
+    KC_I: {altgr: ""}
+    KC_L: {altgr: ""}
+    KC_O: {altgr: ""}
+  macos:
+    KC_2: {altgr: "™"}
+    KC_MINUS: {altgr: 'U"–"'}
+
+nh-MX:
+  linux:
+    KC_E: {altgr: "EURO_SIGN"}
+    KC_COMMA: {altgr: "PUNCT_2022"}
+  macos:
+    KC_1: {altgr: "|"}
+    KC_3: {altgr: 'U"\f\f\f" POUND_SIGN'}
+    KC_4: {altgr: "CENT_SIGN"}
+    KC_6: {altgr: "NOT_SIGN"}
+    KC_SLASH: {altgr: 'U"–"'}
+
+ps-AF:
+  linux:
+    KC_B: {altgr: "ARABIC_ALEF_HAMZA_B"}
+    KC_C: {altgr: "ٕ"}
+    KC_D: {altgr: "ARABIC_ALEF_MAKSURA"}
+    KC_E: {altgr: "EURO_SIGN"}
+    KC_H: {altgr: "ARABIC_0671"}
+    KC_Q: {altgr: "DEGREE"}
+    KC_S: {altgr: "ARABIC_YEH_BARREE"}
+    KC_U: {altgr: ""}
+    KC_V: {altgr: "ٔ"}
+    KC_W: {altgr: "ٓ"}
+    KC_Y: {altgr: ""}
+    KC_1: {altgr: "`"}
+    KC_8: {altgr: "PUNCT_2022"}
+    KC_9: {altgr: ""}
+    KC_0: {altgr: ""}
+    KC_EQUAL: {altgr: ""}
+    KC_NONUS_HASH: {altgr: "|"}
+  macos:
+    KC_B: {altgr: "ARABIC_ALEF_HAMZA_B"}
+    KC_C: {altgr: "ٕ"}
+    KC_D: {altgr: "ARABIC_ALEF_MAKSURA"}
+    KC_E: {altgr: "EURO_SIGN"}
+    KC_H: {altgr: "ARABIC_0671"}
+    KC_K: {altgr: ">"}
+    KC_L: {altgr: "<"}
+    KC_Q: {altgr: "DEGREE"}
+    KC_S: {altgr: "ARABIC_YEH_BARREE"}
+    KC_W: {altgr: "ٓ"}
+    KC_Y: {altgr: "ٖ"}
+    KC_1: {altgr: "`"}
+    KC_8: {altgr: "PUNCT_2022"}
+    KC_9: {altgr: ""}
+    KC_0: {altgr: ""}
+    KC_EQUAL: {altgr: ""}
+    KC_GRAVE: {altgr: "ٔ"}
+    KC_NONUS_BACKSLASH: {altgr: "~"}
+
+iu-CA:
+  linux:
+    KC_A: {altgr: ""}
+    KC_B: {altgr: ""}
+    KC_C: {altgr: ""}
+    KC_D: {altgr: ""}
+    KC_E: {altgr: ""}
+    KC_F: {altgr: ""}
+    KC_G: {altgr: ""}
+    KC_H: {altgr: ""}
+    KC_I: {altgr: ""}
+    KC_J: {altgr: ""}
+    KC_K: {altgr: ""}
+    KC_L: {altgr: ""}
+    KC_M: {altgr: ""}
+    KC_N: {altgr: ""}
+    KC_O: {altgr: ""}
+    KC_P: {altgr: ""}
+    KC_Q: {altgr: ""}
+    KC_R: {altgr: ""}
+    KC_S: {altgr: ""}
+    KC_T: {altgr: ""}
+    KC_U: {altgr: ""}
+    KC_V: {altgr: ""}
+    KC_W: {altgr: ""}
+    KC_X: {altgr: ""}
+    KC_Y: {altgr: ""}
+    KC_Z: {altgr: ""}
+    KC_6: {altgr: ""}
+    KC_8: {altgr: ""}
+    KC_9: {altgr: ""}
+    KC_0: {altgr: ""}
+    KC_LBRC: {altgr: ""}
+    KC_RBRC: {altgr: ""}
+    KC_SEMICOLON: {altgr: ""}
+    KC_QUOTE: {altgr: ""}
+    KC_SLASH: {altgr: ""}
+  macos:
+    KC_B: {altgr: ""}
+    KC_G: {altgr: ""}
+    KC_H: {altgr: ""}
+    KC_P: {altgr: ""}
+    KC_R: {altgr: ""}
+    KC_V: {altgr: ""}
+    KC_6: {altgr: ""}
+    KC_8: {altgr: ""}
+    KC_9: {altgr: ""}
+    KC_0: {altgr: ""}
+    KC_LBRC: {altgr: ""}
+    KC_RBRC: {altgr: ""}
+    KC_SEMICOLON: {altgr: ""}
+    KC_QUOTE: {altgr: ""}
+
+cr-CA:
+  linux:
+    KC_1: {altgr: 'U"\f\f\f" PLUS_MINUS'}
+    KC_3: {altgr: 'U"\f\f\f" POUND_SIGN'}
+    KC_4: {altgr: "CENT_SIGN"}
+    KC_NONUS_BACKSLASH: {altgr: "DEGREE"}
+  macos:
+    KC_2: {altgr: "™"}
+    KC_3: {altgr: 'U"\f\f\f" POUND_SIGN'}
+    KC_4: {altgr: "CENT_SIGN"}
+    KC_6: {altgr: 'U"\f\f\f" SECTION'}
+    KC_8: {altgr: "PUNCT_2022"}
+    KC_MINUS: {altgr: 'U"–"'}
+    KC_SEMICOLON: {altgr: "ARMENIAN_2026"}
+    KC_SLASH: {altgr: "DEVISION_SIGN"}
+
+sq-AL:
+  linux:
+    KC_E: {altgr: "EURO_SIGN"}
+    KC_L: {altgr: ""}
+    KC_5: {altgr: ""}
+  macos:
+    KC_B: {altgr: "MOD_BREVE"}
+    KC_C: {altgr: "CEDILLA"}
+    KC_D: {altgr: ""}
+    KC_E: {altgr: "ACUTE_ACCENT"}
+    KC_F: {altgr: ""}
+    KC_G: {altgr: ""}
+    KC_J: {altgr: "MOD_HUNGARUMLAUT"}
+    KC_K: {altgr: ""}
+    KC_L: {altgr: ""}
+    KC_M: {altgr: "MOD_OGONEK"}
+    KC_N: {altgr: ""}
+    KC_Q: {altgr: ""}
+    KC_S: {altgr: "ESZETT"}
+    KC_U: {altgr: "DIAERESIS"}
+    KC_V: {altgr: "MOD_CARON"}
+    KC_W: {altgr: "MOD_DOT_ACCENT"}
+    KC_1: {altgr: ""}
+    KC_2: {altgr: "™"}
+    KC_3: {altgr: "EURO_SIGN"}
+    KC_4: {altgr: "CENT_SIGN"}
+    KC_5: {altgr: 'U"\f\f\f" SECTION'}
+    KC_6: {altgr: ""}
+    KC_7: {altgr: ""}
+    KC_8: {altgr: "PUNCT_2022"}
+    KC_9: {altgr: "BACKSLASH"}
+    KC_0: {altgr: "|"}
+    KC_MINUS: {altgr: 'U"–"'}
+    KC_EQUAL: {altgr: ""}
+    KC_LBRC: {altgr: "PUNCT_201C"}
+    KC_RBRC: {altgr: "PUNCT_2018"}
+    KC_BACKSLASH: {altgr: ""}
+    KC_NONUS_HASH: {altgr: ""}
+    KC_SEMICOLON: {altgr: "ARMENIAN_2026"}
+    KC_QUOTE: {altgr: ""}
+    KC_GRAVE: {altgr: "GRAVE_ACCENT"}
+    KC_COMMA: {altgr: ""}
+    KC_DOT: {altgr: ""}
+    KC_SLASH: {altgr: "DEVISION_SIGN"}
+
+ro-MD:
+  linux:
+    KC_S: {altgr: ""}
+    KC_W: {altgr: "ESZETT"}
+    KC_5: {altgr: ""}
+    KC_LBRC: {altgr: ""}
+    KC_RBRC: {altgr: ""}
+    KC_BACKSLASH: {altgr: ""}
+    KC_SEMICOLON: {altgr: ""}
+    KC_QUOTE: {altgr: ""}
+    KC_COMMA: {altgr: "DBL_ANGLE_QMARK_L"}
+    KC_DOT: {altgr: "DBL_ANGLE_QMARK_R"}
+  macos:
+    KC_P: {altgr: ""}
+    KC_1: {altgr: ""}
+    KC_3: {altgr: ""}
+    KC_5: {altgr: ""}
+    KC_NONUS_HASH: {altgr: "BACKSLASH"}
+    KC_SLASH: {altgr: "DEVISION_SIGN"}
+
+nb-NO:
+  linux:
+    KC_E: {altgr: "EURO_SIGN"}
+    KC_X: {altgr: "DBL_ANGLE_QMARK_R"}
+    KC_Z: {altgr: "DBL_ANGLE_QMARK_L"}
+    KC_5: {altgr: ""}
+    KC_6: {altgr: "YEN_SIGN"}
+    KC_MINUS: {altgr: 'U"\f\f\f" PLUS_MINUS'}
+    KC_DOT: {altgr: "ARMENIAN_2026"}
+    KC_SLASH: {altgr: 'U"–"'}
+  macos:
+    KC_E: {altgr: "E_WITH_ACUTE_SMALL"}
+    KC_M: {altgr: "PUNCT_2019"}
+    KC_N: {altgr: "PUNCT_2018"}
+    KC_Y: {altgr: 'U"\f\f\f" MICRO_SIGN'}
+    KC_2: {altgr: "™"}
+    KC_4: {altgr: "EURO_SIGN"}
+    KC_5: {altgr: ""}
+    KC_6: {altgr: 'U"\f\f\f" SECTION'}
+    KC_7: {altgr: ""}
+    KC_0: {altgr: ""}
+    KC_MINUS: {altgr: 'U"\f\f\f" PLUS_MINUS'}
+    KC_DOT: {altgr: "ARMENIAN_2026"}
+    KC_SLASH: {altgr: 'U"–"'}
+
+tt-RU:
+  linux:
+    KC_2: {altgr: ""}
+    KC_3: {altgr: ""}
+    KC_4: {altgr: ""}
+    KC_7: {altgr: ""}
+    KC_8: {altgr: "RUBLE_SIGN"}
+    KC_9: {altgr: ""}
+    KC_0: {altgr: ""}
+    KC_QUOTE: {altgr: ""}
+    KC_COMMA: {altgr: ""}
+    KC_DOT: {altgr: ""}
+  macos:
+    KC_M: {altgr: ""}
+    KC_O: {altgr: "'"}
+    KC_P: {altgr: "PUNCT_2018"}
+    KC_W: {altgr: ""}
+    KC_6: {altgr: "^"}
+    KC_7: {altgr: "&"}
+    KC_8: {altgr: "RUBLE_SIGN"}
+    KC_9: {altgr: ""}
+    KC_0: {altgr: ""}
+    KC_MINUS: {altgr: 'U"–"'}
+    KC_LBRC: {altgr: "PUNCT_201C"}
+    KC_RBRC: {altgr: ""}
+    KC_SEMICOLON: {altgr: ""}
+    KC_QUOTE: {altgr: ""}
+    KC_GRAVE: {altgr: "["}
+    KC_COMMA: {altgr: ""}
+    KC_DOT: {altgr: ""}
+    KC_NONUS_BACKSLASH: {altgr: 'U"\f\f\f" SECTION'}
+
+ba-RU:
+  linux:
+    KC_1: {altgr: "1"}
+    KC_2: {altgr: "2"}
+    KC_3: {altgr: "3"}
+    KC_4: {altgr: "4"}
+    KC_5: {altgr: "5"}
+    KC_6: {altgr: "6"}
+    KC_7: {altgr: "7"}
+    KC_8: {altgr: ""}
+    KC_9: {altgr: "9"}
+    KC_0: {altgr: "0"}
+    KC_EQUAL: {altgr: "EQUALS"}
+    KC_GRAVE: {altgr: "CYRILLIC_SM_IO"}
+  macos:
+    KC_O: {altgr: "'"}
+    KC_P: {altgr: "PUNCT_2018"}
+    KC_1: {altgr: "1"}
+    KC_2: {altgr: "2"}
+    KC_3: {altgr: "3"}
+    KC_4: {altgr: "4"}
+    KC_5: {altgr: "5"}
+    KC_6: {altgr: "6"}
+    KC_7: {altgr: "7"}
+    KC_9: {altgr: "9"}
+    KC_0: {altgr: "0"}
+    KC_MINUS: {altgr: 'U"–"'}
+    KC_LBRC: {altgr: "PUNCT_201C"}
+    KC_GRAVE: {altgr: "["}
+    KC_NONUS_BACKSLASH: {altgr: 'U"\f\f\f" SECTION'}
+
+ku-TR:
+  linux:
+    KC_A: {altgr: ""}
+    KC_B: {altgr: "PUNCT_201C"}
+    KC_I: {altgr: ""}
+    KC_N: {altgr: "PUNCT_201D"}
+    KC_S: {altgr: ""}
+    KC_T: {altgr: "LATIN_20BA"}
+    KC_1: {altgr: ""}
+    KC_5: {altgr: ""}
+    KC_LBRC: {altgr: ""}
+    KC_NONUS_HASH: {altgr: "GRAVE_ACCENT"}
+    KC_SEMICOLON: {altgr: ""}
+    KC_QUOTE: {altgr: ""}
+    KC_GRAVE: {altgr: ""}
+    KC_COMMA: {altgr: ""}
+  macos:
+    KC_A: {altgr: ""}
+    KC_I: {altgr: ""}
+    KC_S: {altgr: ""}
+    KC_2: {altgr: "EURO_SIGN"}
+    KC_MINUS: {altgr: ""}
+    KC_LBRC: {altgr: "PUNCT_201C"}
+    KC_RBRC: {altgr: "PUNCT_2018"}
+    KC_BACKSLASH: {altgr: ""}
+    KC_GRAVE: {altgr: "BACKSLASH"}
+    KC_NONUS_BACKSLASH: {altgr: "GRAVE_ACCENT"}
+
+zu-ZA:
+  linux:
+    KC_B: {altgr: "PUNCT_201D"}
+    KC_2: {altgr: "YEN_SIGN"}
+    KC_3: {altgr: 'U"\f\f\f" POUND_SIGN'}
+    KC_5: {altgr: "EURO_SIGN"}
+    KC_COMMA: {altgr: "PUNCT_2022"}
+  macos:
+    KC_2: {altgr: "™"}
+    KC_3: {altgr: 'U"\f\f\f" POUND_SIGN'}
+    KC_4: {altgr: "CENT_SIGN"}
+    KC_6: {altgr: 'U"\f\f\f" SECTION'}
+    KC_8: {altgr: "PUNCT_2022"}
+    KC_MINUS: {altgr: 'U"–"'}
+    KC_LBRC: {altgr: "PUNCT_201C"}
+    KC_RBRC: {altgr: "PUNCT_2018"}
+    KC_SEMICOLON: {altgr: "ARMENIAN_2026"}
+    KC_SLASH: {altgr: "DEVISION_SIGN"}
+
+xh-ZA:
+  linux:
+    KC_B: {altgr: "PUNCT_201D"}
+    KC_2: {altgr: "YEN_SIGN"}
+    KC_3: {altgr: 'U"\f\f\f" POUND_SIGN'}
+    KC_5: {altgr: "EURO_SIGN"}
+    KC_COMMA: {altgr: "PUNCT_2022"}
+  macos:
+    KC_2: {altgr: "™"}
+    KC_3: {altgr: 'U"\f\f\f" POUND_SIGN'}
+    KC_4: {altgr: "CENT_SIGN"}
+    KC_6: {altgr: 'U"\f\f\f" SECTION'}
+    KC_8: {altgr: "PUNCT_2022"}
+    KC_MINUS: {altgr: 'U"–"'}
+    KC_LBRC: {altgr: "PUNCT_201C"}
+    KC_RBRC: {altgr: "PUNCT_2018"}
+    KC_SEMICOLON: {altgr: "ARMENIAN_2026"}
+    KC_SLASH: {altgr: "DEVISION_SIGN"}
+
+so-SO:
+  macos:
+    KC_2: {altgr: "™"}
+    KC_3: {altgr: 'U"\f\f\f" POUND_SIGN'}
+    KC_4: {altgr: "CENT_SIGN"}
+    KC_6: {altgr: 'U"\f\f\f" SECTION'}
+    KC_8: {altgr: "PUNCT_2022"}
+    KC_MINUS: {altgr: 'U"–"'}
+    KC_LBRC: {altgr: "PUNCT_201C"}
+    KC_RBRC: {altgr: "PUNCT_2018"}
+    KC_SEMICOLON: {altgr: "ARMENIAN_2026"}
+    KC_SLASH: {altgr: "DEVISION_SIGN"}
+
+rw-RW:
+  macos:
+    KC_2: {altgr: "™"}
+    KC_3: {altgr: 'U"\f\f\f" POUND_SIGN'}
+    KC_4: {altgr: "CENT_SIGN"}
+    KC_6: {altgr: 'U"\f\f\f" SECTION'}
+    KC_8: {altgr: "PUNCT_2022"}
+    KC_MINUS: {altgr: 'U"–"'}
+    KC_RBRC: {altgr: "PUNCT_2018"}
+    KC_BACKSLASH: {altgr: "DBL_ANGLE_QMARK_L"}
+    KC_NONUS_HASH: {altgr: "DBL_ANGLE_QMARK_L"}
+    KC_SEMICOLON: {altgr: "ARMENIAN_2026"}
+    KC_SLASH: {altgr: "DEVISION_SIGN"}
+
+jv-ID:
+  macos:
+    KC_A: {altgr: "LATIN_00E5"}
+    KC_2: {altgr: "™"}
+    KC_3: {altgr: 'U"\f\f\f" POUND_SIGN'}
+    KC_4: {altgr: "CENT_SIGN"}
+    KC_6: {altgr: 'U"\f\f\f" SECTION'}
+    KC_8: {altgr: "PUNCT_2022"}
+    KC_MINUS: {altgr: 'U"–"'}
+    KC_LBRC: {altgr: "PUNCT_201C"}
+    KC_RBRC: {altgr: "PUNCT_2018"}
+    KC_SEMICOLON: {altgr: "ARMENIAN_2026"}
+    KC_SLASH: {altgr: "DEVISION_SIGN"}
+
+su-ID:
+  macos:
+    KC_2: {altgr: "™"}
+    KC_3: {altgr: 'U"\f\f\f" POUND_SIGN'}
+    KC_4: {altgr: "CENT_SIGN"}
+    KC_6: {altgr: 'U"\f\f\f" SECTION'}
+    KC_8: {altgr: "PUNCT_2022"}
+    KC_MINUS: {altgr: 'U"–"'}
+    KC_LBRC: {altgr: "PUNCT_201C"}
+    KC_RBRC: {altgr: "PUNCT_2018"}
+    KC_SEMICOLON: {altgr: "ARMENIAN_2026"}
+    KC_SLASH: {altgr: "DEVISION_SIGN"}
+
+gu-IN:
+  linux:
+    KC_4: {altgr: 'U"\x20b9"'}
+    KC_EQUAL: {altgr: ""}
+    KC_DOT: {altgr: ""}
+    KC_NONUS_BACKSLASH: {altgr: "|"}
+  macos:
+    KC_EQUAL: {altgr: ""}
+    KC_DOT: {altgr: ""}
+
+zg-MA:
+  linux:
+    KC_2: {altgr: "~"}
+    KC_9: {altgr: "^"}
+    KC_RBRC: {altgr: ""}
+
+nq-GN:
+  linux:
+    KC_4: {altgr: ""}
+    KC_5: {altgr: ""}
+    KC_RBRC: {altgr: ""}
+    KC_GRAVE: {altgr: ""}
+
+kl-GL:
+  linux:
+    KC_B: {altgr: "PUNCT_201C"}
+    KC_E: {altgr: "EURO_SIGN"}
+    KC_N: {altgr: "PUNCT_201D"}
+    KC_5: {altgr: ""}
+    KC_6: {altgr: "YEN_SIGN"}
+    KC_MINUS: {altgr: 'U"\f\f\f" PLUS_MINUS'}
+  macos:
+    KC_D: {altgr: "LATIN_00F0"}
+    KC_E: {altgr: "EURO_SIGN"}
+    KC_K: {altgr: "LATIN_0138"}
+    KC_P: {altgr: "LATIN_00FE"}
+    KC_Q: {altgr: 'U"\b\b@"'}
+    KC_S: {altgr: "ESZETT"}
+
+ee-GH:
+  linux:
+    KC_NONUS_BACKSLASH: {altgr: "|"}
+
+ki-KE:
+  linux:
+    KC_B: {altgr: "PUNCT_201C"}
+    KC_N: {altgr: "PUNCT_201D"}
+    KC_6: {altgr: ""}
+    KC_COMMA: {altgr: "PUNCT_2022"}
+
+tn-BW:
+  linux:
+    KC_5: {altgr: ""}
+    KC_MINUS: {altgr: ""}
+    KC_EQUAL: {altgr: ""}
+    KC_NONUS_HASH: {altgr: ""}
+    KC_DOT: {altgr: ""}
+  macos:
+    KC_A: {altgr: "LATIN_00E1"}
+    KC_C: {altgr: "COPYRIGHT_SIGN"}
+    KC_D: {altgr: "LATIN_00F0"}
+    KC_E: {altgr: "E_WITH_ACUTE_SMALL"}
+    KC_I: {altgr: "I_WITH_ACUTE_SMALL"}
+    KC_L: {altgr: "LATIN_00F8"}
+    KC_M: {altgr: "MICRO_SIGN"}
+    KC_N: {altgr: "N_WITH_TILDE_SMALL"}
+    KC_O: {altgr: "O_WITH_ACUTE_SMALL"}
+    KC_P: {altgr: "UMLAUT_O_SMALL"}
+    KC_Q: {altgr: "UMLAUT_A_SMALL"}
+    KC_R: {altgr: "REGISTERED_SIGN"}
+    KC_S: {altgr: "ESZETT"}
+    KC_T: {altgr: "LATIN_00FE"}
+    KC_U: {altgr: "U_WITH_ACUTE_SMALL"}
+    KC_W: {altgr: "LATIN_00E5"}
+    KC_Y: {altgr: "UMLAUT_U_SMALL"}
+    KC_Z: {altgr: "LETTER_AE_SMALL"}
+    KC_1: {altgr: "INVERTED_EMARK"}
+    KC_2: {altgr: "SUPER_SCRIPT_2"}
+    KC_3: {altgr: "SUPER_SCRIPT_3"}
+    KC_4: {altgr: "CURRENCY_SIGN"}
+    KC_6: {altgr: "QUATER_SIGN"}
+    KC_7: {altgr: "HALF_SIGN"}
+    KC_8: {altgr: "THREE_QUATER_SIGN"}
+    KC_9: {altgr: "PUNCT_2018"}
+    KC_0: {altgr: "PUNCT_2019"}
+    KC_LBRC: {altgr: "DBL_ANGLE_QMARK_L"}
+    KC_RBRC: {altgr: "DBL_ANGLE_QMARK_R"}
+    KC_BACKSLASH: {altgr: "NOT_SIGN"}
+    KC_SEMICOLON: {altgr: "PILCROW"}
+    KC_QUOTE: {altgr: "ACUTE_ACCENT"}
+    KC_COMMA: {altgr: "C_WITH_CEDILLA_SMALL"}
+    KC_SLASH: {altgr: "INVERTED_QMARK"}
+
+rr-CK:
+  linux:
+    KC_COMMA: {altgr: "PUNCT_2022"}
+
+cg-ME:
+  linux:
+    KC_S: {altgr: ""}
+    KC_W: {altgr: ""}
+    KC_Y: {altgr: ""}
+    KC_1: {altgr: ""}
+    KC_2: {altgr: ""}
+    KC_4: {altgr: ""}
+    KC_5: {altgr: ""}
+    KC_6: {altgr: ""}
+    KC_7: {altgr: ""}
+    KC_8: {altgr: ""}
+    KC_9: {altgr: ""}
+    KC_0: {altgr: ""}
+    KC_MINUS: {altgr: ""}
+    KC_EQUAL: {altgr: ""}
+    KC_LBRC: {altgr: "DEVISION_SIGN"}
+    KC_RBRC: {altgr: "MUL_SIGN"}
+    KC_SLASH: {altgr: "ARMENIAN_2014"}
+
+cb-PL:
+  linux:
+    KC_COMMA: {altgr: "PUNCT_2022"}
+
+sz-PL:
+  linux:
+    KC_B: {altgr: "PUNCT_201D"}
+    KC_L: {altgr: "LATIN_0142"}
+    KC_V: {altgr: "DBL_LOW_9_QUOTE"}
+    KC_COMMA: {altgr: "PUNCT_2022"}
+
+at-ES:
+  linux:
+    KC_B: {altgr: "PUNCT_201C"}
+    KC_N: {altgr: "PUNCT_201D"}
+    KC_X: {altgr: "DBL_ANGLE_QMARK_R"}
+    KC_Z: {altgr: "DBL_ANGLE_QMARK_L"}
+    KC_5: {altgr: ""}
+    KC_6: {altgr: ""}
+    KC_7: {altgr: "{"}
+    KC_8: {altgr: "["}
+    KC_9: {altgr: "]"}
+    KC_0: {altgr: "}"}
+    KC_LBRC: {altgr: ""}
+    KC_RBRC: {altgr: ""}
+    KC_BACKSLASH: {altgr: ""}
+    KC_NONUS_HASH: {altgr: "}"}
+    KC_QUOTE: {altgr: ""}
+    KC_COMMA: {altgr: "PUNCT_2022"}
+
+fu-IT:
+  linux:
+    KC_B: {altgr: "PUNCT_201D"}
+    KC_V: {altgr: "PUNCT_201C"}
+    KC_7: {altgr: "{"}
+    KC_8: {altgr: "["}
+    KC_9: {altgr: "]"}
+    KC_0: {altgr: "}"}
+    KC_MINUS: {altgr: "GRAVE_ACCENT"}
+    KC_EQUAL: {altgr: "~"}
+    KC_LBRC: {altgr: ""}
+    KC_RBRC: {altgr: ""}
+    KC_NONUS_HASH: {altgr: "GRAVE_ACCENT"}
+
+sx-IT:
+  linux:
+    KC_B: {altgr: "PUNCT_201D"}
+    KC_C: {altgr: ""}
+    KC_R: {altgr: ""}
+    KC_S: {altgr: ""}
+    KC_V: {altgr: "PUNCT_201C"}
+    KC_W: {altgr: ""}
+    KC_X: {altgr: ""}
+    KC_5: {altgr: ""}
+    KC_7: {altgr: "{"}
+    KC_8: {altgr: "["}
+    KC_9: {altgr: "]"}
+    KC_0: {altgr: "}"}
+    KC_MINUS: {altgr: "GRAVE_ACCENT"}
+    KC_EQUAL: {altgr: "~"}
+    KC_LBRC: {altgr: ""}
+    KC_RBRC: {altgr: ""}
+    KC_NONUS_HASH: {altgr: "GRAVE_ACCENT"}
+
+ct-UA:
+  linux:
+    KC_A: {altgr: "LATIN_00E2"}
+    KC_F: {altgr: ""}
+    KC_I: {altgr: ""}
+    KC_J: {altgr: ""}
+    KC_S: {altgr: ""}
+    KC_1: {altgr: ""}
+    KC_5: {altgr: ""}
+    KC_MINUS: {altgr: "*"}
+    KC_LBRC: {altgr: ""}
+    KC_NONUS_HASH: {altgr: "GRAVE_ACCENT"}
+    KC_SEMICOLON: {altgr: ""}
+    KC_GRAVE: {altgr: ""}
+    KC_COMMA: {altgr: "MUL_SIGN"}
+
+fy-NL:
+  linux:
+    KC_B: {altgr: "PUNCT_201D"}
+    KC_E: {altgr: "EURO_SIGN"}
+    KC_I: {altgr: "LATIN_00EF"}
+    KC_O: {altgr: ""}
+    KC_P: {altgr: ""}
+    KC_Q: {altgr: ""}
+    KC_U: {altgr: "UMLAUT_U_SMALL"}
+    KC_V: {altgr: "PUNCT_201C"}
+    KC_Y: {altgr: ""}
+    KC_5: {altgr: ""}
+    KC_7: {altgr: 'U"\f\f\f" POUND_SIGN'}
+    KC_8: {altgr: "{"}
+    KC_9: {altgr: "}"}
+    KC_0: {altgr: "DEGREE"}
+    KC_MINUS: {altgr: "BACKSLASH"}
+    KC_EQUAL: {altgr: ""}
+  macos:
+    KC_C: {altgr: "CENT_SIGN"}
+    KC_E: {altgr: "EURO_SIGN"}
+    KC_I: {altgr: "LATIN_00EF"}
+    KC_M: {altgr: 'U"\f\f\f" MICRO_SIGN'}
+    KC_N: {altgr: "N_WITH_TILDE_SMALL"}
+    KC_O: {altgr: "O_WITH_GRAVE_SMALL"}
+    KC_P: {altgr: ""}
+    KC_Q: {altgr: ""}
+    KC_R: {altgr: "PILCROW"}
+    KC_S: {altgr: "ESZETT"}
+    KC_U: {altgr: "UMLAUT_U_SMALL"}
+    KC_X: {altgr: "DBL_ANGLE_QMARK_R"}
+    KC_Y: {altgr: 'U"\f\f\f" LATIN_00FF'}
+    KC_Z: {altgr: "DBL_ANGLE_QMARK_L"}
+    KC_1: {altgr: "SUPER_SCRIPT_1"}
+    KC_2: {altgr: "SUPER_SCRIPT_2"}
+    KC_3: {altgr: "SUPER_SCRIPT_3"}
+    KC_4: {altgr: "QUATER_SIGN"}
+    KC_5: {altgr: "HALF_SIGN"}
+    KC_6: {altgr: "THREE_QUATER_SIGN"}
+    KC_7: {altgr: 'U"\f\f\f" POUND_SIGN'}
+    KC_8: {altgr: "{"}
+    KC_9: {altgr: "}"}
+    KC_0: {altgr: ""}
+    KC_MINUS: {altgr: "BACKSLASH"}
+    KC_EQUAL: {altgr: 'U"\f\f\f" CEDILLA'}
+    KC_GRAVE: {altgr: "NOT_SIGN"}
+    KC_DOT: {altgr: "MIDDLE_DOT"}
+    KC_NONUS_BACKSLASH: {altgr: 'U"\f\f\f" BROKEN_BAR'}
+
+sc-IT:
+  linux:
+    KC_B: {altgr: "PUNCT_201D"}
+    KC_V: {altgr: "PUNCT_201C"}
+    KC_X: {altgr: "DBL_ANGLE_QMARK_R"}
+    KC_5: {altgr: ""}
+    KC_7: {altgr: "{"}
+    KC_8: {altgr: "["}
+    KC_9: {altgr: "]"}
+    KC_0: {altgr: "}"}
+    KC_MINUS: {altgr: "GRAVE_ACCENT"}
+    KC_EQUAL: {altgr: "~"}
+    KC_LBRC: {altgr: ""}
+    KC_RBRC: {altgr: ""}
+    KC_NONUS_HASH: {altgr: "GRAVE_ACCENT"}
+    KC_NONUS_BACKSLASH: {altgr: "DBL_ANGLE_QMARK_L"}
+
+wa-BE:
+  linux:
+    KC_6: {altgr: ""}
+    KC_9: {altgr: ""}
+    KC_LBRC: {altgr: ""}
+    KC_QUOTE: {altgr: ""}
+    KC_GRAVE: {altgr: ""}
+    KC_COMMA: {altgr: "PUNCT_2022"}
+    KC_SLASH: {altgr: "~"}
+    KC_NONUS_BACKSLASH: {altgr: ""}
+
+kw-GB:
+  linux:
+    KC_B: {altgr: "PUNCT_201C"}
+    KC_N: {altgr: "PUNCT_201D"}
+    KC_GRAVE: {altgr: ""}
+    KC_COMMA: {altgr: "PUNCT_2022"}
+
+gv-IM:
+  linux:
+    KC_B: {altgr: "PUNCT_201C"}
+    KC_N: {altgr: "PUNCT_201D"}
+    KC_GRAVE: {altgr: ""}
+    KC_COMMA: {altgr: "PUNCT_2022"}

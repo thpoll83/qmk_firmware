@@ -2,7 +2,7 @@
 # Rows are named in _rows.yaml. lang/lang_table.py documents the format.
 cells:
   header: [en-NG, null, null, null]
-  KC_4: [4, NAIRA_SIGN, 4, $]
+  KC_4: [4, NAIRA_SIGN, 4, null]
   '{letter.hoffset}': [null, HIDE, null, 50]
   '{letter.voffset}': [null, HIDE, null, 12]
   '{num.hoffset}': [null, 28, null, 50]

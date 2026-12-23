@@ -11,7 +11,7 @@ cells:
   KC_0: [ZERO, ), ZERO, PUNCT_2019]
   KC_NONUS_HASH: [BACKSLASH, '|', BACKSLASH, null]
   KC_SEMICOLON: [;, ':', ;, PILCROW]
-  KC_QUOTE: ['''', QUOTE, '''', PUNCT_2019]
+  KC_QUOTE: ['''', QUOTE, '''', null]
   KC_NONUS_BACKSLASH: [BACKSLASH, '|', BACKSLASH, null]
   '{letter.hoffset}': [null, HIDE, null, 50]
   '{letter.voffset}': [null, HIDE, null, 12]

@@ -2,13 +2,6 @@
 # Rows are named in _rows.yaml. lang/lang_table.py documents the format.
 cells:
   header: [en-LK, null, null, null]
-  KC_A: [null, null, null, UMLAUT_A_SMALL]
-  KC_E: [null, null, null, LATIN_00EB]
-  KC_I: [null, null, null, LATIN_00EF]
-  KC_L: [null, null, null, LATIN_00F4]
-  KC_N: [null, null, null, N_WITH_TILDE_SMALL]
-  KC_O: [null, null, null, UMLAUT_O_SMALL]
-  KC_U: [null, null, null, UMLAUT_U_SMALL]
   '{letter.hoffset}': [null, HIDE, null, 52]
   '{letter.voffset}': [null, HIDE, null, 12]
   '{num.hoffset}': [null, 35, null, 52]

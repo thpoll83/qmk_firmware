@@ -1,0 +1,62 @@
+# Decisions about AltGr hints (Option on macOS) that lang/altgr_use.py cannot find from the
+# data. A key is a language tag, or a language for all its layouts (ar). `why` is required.
+#
+#   also     characters that count as used, although CLDR does not list them for the language
+#   letters  all: every letter and combining mark that AltGr types is used
+#   keep     true: the hints are a decision of their own; the rule does not touch them
+ar:
+  also: پ چ ژ ڤ گ
+  why: Arabic writes foreign names with these letters; Iraq uses them every day.
+cb-PL:
+  also: ą é ë ł ń ò ó ô ù ż ã
+  why: The Kashubian alphabet. CLDR has none.
+ct-UA:
+  also: â
+  why: The Crimean Tatar letter that no key types without AltGr. CLDR has no Crimean Tatar.
+rr-CK:
+  also: ā ē ī ō ū
+  why: The long vowels of Cook Islands Māori. CLDR has no alphabet of it.
+sm-WS:
+  also: ā ē ī ō ū
+  why: The long vowels of Samoan. CLDR has no Samoan alphabet.
+en-IN:
+  letters: all
+  why: The layout exists for its AltGr letters ā ī ū ṭ ḍ ṇ ś, which write Indian names in Latin letters.
+he-IL:
+  letters: all
+  also: ״ ׳ ־
+  why: AltGr types the vowel points, the Yiddish letters and the Hebrew punctuation; no other layer has them.
+yi-IL:
+  letters: all
+  also: ״ ׳ ־
+  why: Yiddish spelling needs the points and ligatures that only AltGr types.
+hi-IN:
+  also: ड़ ढ़ ज़ फ़ क़ ख़ ग़
+  why: Hindi writes ड़ ढ़ ज़ फ़ in everyday words, and AltGr types each of them with one key.
+mr-IN:
+  also: ड़ ढ़ ज़ फ़ क़ ख़ ग़
+  why: Marathi has the Hindi layout on Windows.
+iu-CA:
+  letters: all
+  why: The syllables with a long vowel (ᐋ ᑖ ᓈ) are on AltGr only. CLDR has no Inuktitut alphabet.
+ps-AF:
+  letters: all
+  why: AltGr types the letters of Urdu and Arabic that Pashto texts quote.
+se:
+  also: â ǧ ǥ ǩ ʒ ǯ õ ö ä å æ ø ï
+  why: The letters of the other Sámi languages (Lule, South, Skolt, Inari).
+bo-CN:
+  keep: true
+  why: Decided with the Tibetan signs. On Windows AltGr alone types nothing, so the hint is Shift+AltGr.
+dz-BT:
+  keep: true
+  why: Decided with the Tibetan signs.
+my-MM:
+  keep: true
+  why: AltGr types the Latin layer; the hints show which letter is where.
+ja:
+  keep: true
+  why: The hint is the kana of the key, as on Japanese keyboards.
+ck-US:
+  keep: true
+  why: The hint is the Latin letter of the key, for orientation.

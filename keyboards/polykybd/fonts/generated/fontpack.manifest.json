@@ -1,7 +1,7 @@
 {
   "abi_version": 4,
-  "font_count": 207,
-  "total_size": 911216,
+  "font_count": 214,
+  "total_size": 915300,
   "fonts": [
     {
       "all_fonts_index": 2,
@@ -546,7 +546,7 @@
     {
       "all_fonts_index": 107,
       "symbol": "NotoSansArabic_Regular_Isolated_16pt16b",
-      "first": 1548,
+      "first": 1545,
       "last": 1641
     },
     {
@@ -1170,7 +1170,7 @@
     {
       "all_fonts_index": 218,
       "symbol": "NotoSansArabic_Regular_ArabicHint_17px16b",
-      "first": 853540,
+      "first": 853513,
       "last": 853714
     },
     {
@@ -1235,12 +1235,54 @@
     },
     {
       "all_fonts_index": 229,
+      "symbol": "NotoSansArabic_Regular_ArabPres_16pt16b",
+      "first": 65010,
+      "last": 65010
+    },
+    {
+      "all_fonts_index": 230,
+      "symbol": "NotoSansArabic_Regular_ArabRial_22px16b",
+      "first": 65020,
+      "last": 65020
+    },
+    {
+      "all_fonts_index": 231,
+      "symbol": "NotoSansMath_Regular_ArabAngle_16pt16b",
+      "first": 10216,
+      "last": 10217
+    },
+    {
+      "all_fonts_index": 232,
+      "symbol": "NotoSansMath_Regular_ArabAngleHint_17px16b",
+      "first": 862184,
+      "last": 862185
+    },
+    {
+      "all_fonts_index": 233,
+      "symbol": "NotoSansGurmukhi_Regular_GurmukhiKhanda_16pt16b",
+      "first": 9772,
+      "last": 9772
+    },
+    {
+      "all_fonts_index": 234,
+      "symbol": "NotoSansDevanagari_Regular_DevaHead_16pt16b",
+      "first": 43259,
+      "last": 43259
+    },
+    {
+      "all_fonts_index": 235,
+      "symbol": "NotoSansKhmer_Regular_KhmerSym_24px16b",
+      "first": 6624,
+      "last": 6655
+    },
+    {
+      "all_fonts_index": 236,
       "symbol": "NotoColorEmoji_Regular_LangFlags_20pt7b",
       "first": 57344,
       "last": 57529
     },
     {
-      "all_fonts_index": 230,
+      "all_fonts_index": 237,
       "symbol": "PolyHintIcons",
       "first": 1048832,
       "last": 1048898

@@ -29,7 +29,7 @@ cells:
   KC_COMMA: [;, ., null, null]
   KC_DOT: [':', /, null, null]
   KC_SLASH: ['!', U"\f\f\f" SECTION, null, null]
-  KC_NONUS_BACKSLASH: [<, '>', null, '|']
+  KC_NONUS_BACKSLASH: [<, '>', null, null]
   '{letter.hoffset}': [null, HIDE, null, 50]
   '{letter.voffset}': [null, HIDE, null, 12]
   '{num.hoffset}': [null, 28, null, 58]

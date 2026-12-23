@@ -38,7 +38,7 @@ static void guide_hid(uint8_t *data, uint8_t length) {
     bool ok = attn_guide_parse(data, length, MATRIX_ROWS, MATRIX_COLS,
                                DYNAMIC_KEYMAP_LAYER_COUNT, KEY_ATTN_PERIOD_MIN,
                                KEY_ATTN_PERIOD_MAX, &g);
-    uint8_t slots[ATTN_GUIDE_MAX_STEPS];
+    uint8_t slots[ATTN_GUIDE_MAX_STEPS] = {0};   // the memcpy below copies all of it
     for (uint8_t i = 0; ok && i < g.nsteps; ++i) {
         slots[i] = poly_slot_of(g.step[i].row, g.step[i].col);
         ok       = slots[i] != TUT_SLOT_NONE;

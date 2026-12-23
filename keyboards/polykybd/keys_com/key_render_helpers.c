@@ -283,7 +283,7 @@ enum {
 // older bundle every language shows its national flag.
 #define LANG_FLAG_REGIONAL_VERSION 9u
 
-// A user slot shows the flag chosen for it, else that of the built-in it overrides or of a
+// A user slot shows its own picture, else the flag chosen for it, else that of the built-in it overrides or of a
 // built-in from its country (user_lang.c); with none of them, render_lang_flag_key draws an outline flag.
 #define LANG_FLAG_NONE 0xFFFFu
 
@@ -408,8 +408,13 @@ static void render_slot_flag(uint8_t slot) {
 }
 
 void render_lang_flag_key(poly_lang_t idx, const uint32_t* label, poly_lang_t current_lang) {
-    if (user_lang_is_slot(idx) && lang_flag_glyph(idx) == LANG_FLAG_NONE) {
-        render_slot_flag(user_lang_index(idx));
+    const uint8_t* const picture = user_lang_is_slot(idx) ? user_lang_picture(user_lang_index(idx), NULL) : NULL;
+    if (picture != NULL || (user_lang_is_slot(idx) && lang_flag_glyph(idx) == LANG_FLAG_NONE)) {
+        if (picture != NULL) {
+            kdisp_draw_bitmap(BUFFER_X, 0, picture, ULANG_PIC_W, ULANG_PIC_H);
+        } else {
+            render_slot_flag(user_lang_index(idx));
+        }
         kdisp_write_gfx_vtext(&NotoSans_Regular_Nano_10px7b, LABEL_COL_X, label,
                               lang_resolve(idx) == current_lang);
         return;

@@ -12,6 +12,7 @@
 //   page 0 (256 B)   ulang_header_t, the chosen flag (ulang_flag_t, v53), then 0xFF
 //   pages 1..14      the legends: ULANG_KEYS x ULANG_VARIANTS cells, each
 //                    ULANG_CELL_WORDS little-endian uint32 codepoints, 0-terminated
+//   then, up to 15   the slot's own flag picture and its CRC32 (v54), only when chosen
 // The magic and the CRCs are programmed LAST, so an interrupted write leaves no valid
 // header and the slot reads as empty.
 //
@@ -46,7 +47,19 @@
 #define ULANG_IMAGE_PAGES  ((ULANG_IMAGE_BYTES + ULANG_PAGE_BYTES - 1u) / ULANG_PAGE_BYTES)
 #define ULANG_SECTOR_BYTES 4096u
 
+// The slot's own flag picture (v54), straight after the legends: 1 bit per pixel, rows
+// from the top, the leftmost pixel in bit 7. As wide as the space left of the language
+// code on a language key. Its CRC32 (LE) follows it. The host sends both as further
+// upload bytes after the legends.
+#define ULANG_PIC_W        56u
+#define ULANG_PIC_H        40u
+#define ULANG_PIC_BYTES    (ULANG_PIC_W / 8u * ULANG_PIC_H)                   // 280
+#define ULANG_PIC_STORED   (ULANG_PIC_BYTES + 4u)                             // with its CRC32
+#define ULANG_PIC_OFFSET   ULANG_IMAGE_BYTES
+#define ULANG_PIC_PAGES    ((ULANG_PIC_OFFSET + ULANG_PIC_STORED + ULANG_PAGE_BYTES - 1u) / ULANG_PAGE_BYTES)
+
 ULANG_STATIC_ASSERT(ULANG_IMAGE_BYTES <= ULANG_SECTOR_BYTES, "a slot image fits its sector");
+ULANG_STATIC_ASSERT(ULANG_PIC_PAGES * ULANG_PAGE_BYTES <= ULANG_SECTOR_BYTES, "the flag picture fits too");
 
 #define ULANG_MAGIC         0x474E4C55u   // "ULNG"
 // 3: 16-bit base language (v49), its high byte in the byte that was `reserved`.
@@ -103,6 +116,11 @@ typedef struct {
 } ulang_flag_t;
 
 #define ULANG_FLAG_OFFSET   ((uint32_t)sizeof(ulang_header_t))
+// Instead of a language number (v54): the slot shows its own picture (ULANG_PIC_*).
+// Firmware v53 finds no built-in with this number and shows the flag of the country.
+#define ULANG_FLAG_PICTURE  0xFFFEu
+ULANG_STATIC_ASSERT(ULANG_FLAG_PICTURE > ULANG_FIRST_LANG + ULANG_SLOTS && ULANG_FLAG_PICTURE != LANG_NONE,
+                    "no language has the number of the picture");
 ULANG_STATIC_ASSERT(ULANG_FLAG_OFFSET + sizeof(ulang_flag_t) <= ULANG_PAGE_BYTES, "the chosen flag is in page 0");
 
 // A request flag of cmd 51 op 1 (v53), never stored in the header: a flag number follows
@@ -122,10 +140,26 @@ static inline poly_lang_t ulang_flag_choice(const ulang_flag_t *f, uint16_t lang
     return (poly_lang_t)f->lang;
 }
 
+static inline bool ulang_flag_is_picture(const ulang_flag_t *f) {
+    return f->lang == ULANG_FLAG_PICTURE && f->check == (uint16_t)~f->lang;
+}
+
+// The upload bytes of a slot: its legends, and with an own flag the picture and its CRC32.
+static inline uint32_t ulang_upload_bytes(const ulang_flag_t *f) {
+    return ULANG_CELLS_BYTES + (ulang_flag_is_picture(f) ? ULANG_PIC_STORED : 0u);
+}
+
+// The pages the other half needs of a slot.
+static inline uint32_t ulang_slot_pages(const ulang_flag_t *f) {
+    return ulang_flag_is_picture(f) ? ULANG_PIC_PAGES : ULANG_IMAGE_PAGES;
+}
+
 // What the two halves compare to see that they hold the same slot: the header CRC, and
-// the chosen flag, which that CRC does not cover.
-static inline uint32_t ulang_slot_crc(const ulang_header_t *h, const ulang_flag_t *f) {
-    return f->check == (uint16_t)~f->lang ? h->header_crc ^ (((uint32_t)f->lang << 16) | f->check) : h->header_crc;
+// the chosen flag and the CRC of its picture, which the header CRC does not cover.
+// `pic_crc`: 0 without an undamaged picture.
+static inline uint32_t ulang_slot_crc(const ulang_header_t *h, const ulang_flag_t *f, uint32_t pic_crc) {
+    if (f->check != (uint16_t)~f->lang) return h->header_crc;
+    return h->header_crc ^ (((uint32_t)f->lang << 16) | f->check) ^ pic_crc;
 }
 
 // Reply status of cmd 51 (data[3]); also the reason a commit was refused.
@@ -133,7 +167,7 @@ static inline uint32_t ulang_slot_crc(const ulang_header_t *h, const ulang_flag_
 #define ULANG_ERR_SLOT      1u    // no such slot
 #define ULANG_ERR_STATE     2u    // no upload begun for this slot, or one is in progress elsewhere
 #define ULANG_ERR_OFFSET    3u    // a chunk out of order or past the end
-#define ULANG_ERR_CRC       4u    // the legends do not match the CRC the host sent
+#define ULANG_ERR_CRC       4u    // the legends or the flag picture do not match the CRC the host sent
 #define ULANG_ERR_CELL      5u    // a legend is not up to three codepoints of U+0020 and above
 #define ULANG_ERR_CODE      6u    // not a language tag (ulang_tag_ok)
 #define ULANG_ERR_NO_BASE   7u    // override asked, but no built-in language has this tag
@@ -289,7 +323,7 @@ static inline bool ulang_header_fields_ok(const ulang_header_t *h, uint8_t slot)
 
 // The offset (in the slot image) and length of message `i` of the copy to the other
 // half: the legend pages first, the header page last, each page in `chunk` bytes.
-// `pages`: ULANG_IMAGE_PAGES, or uout_image_pages() for an output sector.
+// `pages`: ulang_slot_pages(), or uout_image_pages() for an output sector.
 // Returns false past the last message. Shared by the master's sender and the tests.
 static inline bool ulang_copy_step(uint32_t i, uint32_t chunk, uint32_t pages, uint32_t *offset, uint32_t *len) {
     const uint32_t per_page = ULANG_PAGE_BYTES / chunk;

@@ -58,6 +58,9 @@ uint8_t user_lang_list_codes(char* out, uint8_t slots);
 uint8_t user_lang_begin(uint8_t slot, uint8_t flags, const uint8_t tag[ULANG_TAG_BYTES], poly_lang_t builtin,
                         poly_lang_t flag);
 poly_lang_t user_lang_chosen_flag(uint8_t slot);   // the built-in whose flag the user chose, else LANG_NONE
+// The slot's own flag picture (v54: ULANG_PIC_W x ULANG_PIC_H, base/user_lang_store.h) and
+// its CRC32, NULL when it has none. The picture takes priority over every other flag.
+const uint8_t* user_lang_picture(uint8_t slot, uint32_t* crc);
 uint8_t user_lang_chunk(uint8_t slot, uint16_t offset, const uint8_t* bytes, uint8_t n);
 uint8_t user_lang_commit(uint8_t slot, uint32_t cells_crc);
 uint8_t user_lang_clear(uint8_t slot);
@@ -69,7 +72,8 @@ bool user_lang_slot_info(uint8_t slot, ulang_header_t* out, bool* other_half);
 // built-in. A key that shows a slot is inert until then, so its display (drawn by the
 // half it sits on) and the language the master selects cannot differ.
 bool user_lang_halves_agree(poly_lang_t lang);
-// `n` legend bytes from `offset` (0 .. ULANG_CELLS_BYTES) of a filled slot.
+// `n` legend bytes from `offset` (0 .. ULANG_CELLS_BYTES) of a filled slot; the flag picture, if any,
+// follows at ULANG_CELLS_BYTES.
 bool user_lang_read(uint8_t slot, uint16_t offset, uint8_t* out, uint8_t n);
 
 // What a user language types (cmd 51 ops 6..9, v52; base/user_lang_output.h). Each returns
@@ -98,6 +102,9 @@ static inline poly_lang_t user_lang_override_of(poly_lang_t builtin) { (void)bui
 static inline poly_lang_t user_lang_base(poly_lang_t lang) { (void)lang; return LANG_NONE; }
 static inline poly_lang_t user_lang_flag_lang(poly_lang_t lang) { (void)lang; return LANG_NONE; }
 static inline poly_lang_t user_lang_chosen_flag(uint8_t slot) { (void)slot; return LANG_NONE; }
+static inline const uint8_t* user_lang_picture(uint8_t slot, uint32_t* crc) {
+    (void)slot; (void)crc; return (const uint8_t*)0;
+}
 static inline const uint32_t* user_lang_cell(poly_lang_t lang, uint8_t index, uint8_t variant) {
     (void)lang; (void)index; (void)variant; return (const uint32_t*)0;
 }

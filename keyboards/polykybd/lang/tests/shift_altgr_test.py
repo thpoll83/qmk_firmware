@@ -90,6 +90,7 @@ class EntriesTest(unittest.TestCase):
         self.assertEqual(held["de-DE", "linux", "KC_A"], [0xE6])            # æ, no hint at rest
         self.assertNotIn(("de-DE", "linux", "KC_Q"), held)                  # the @ cell has it
         self.assertNotIn(("ja-JP", "windows", "KC_Q"), held)
+        self.assertNotIn(("ne-NP", "linux", "KC_Q"), held)                  # AltGr changes nothing
         self.assertTrue(all(held.values()))
 
     def test_every_layout_has_a_place_for_the_hints(self):

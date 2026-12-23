@@ -907,6 +907,13 @@ reading before you change either one.
     the flag of the country there. The CHECK between the halves includes the CRC of the
     picture (`ulang_slot_crc`).
 
+  **v55** gives a user language a Shift + AltGr level: a legend and an output for each of its
+  54 keys. No command changes. The section that cmd `51` op 6 announces can have version 2
+  ([`docs/features/user-languages.md`](../features/user-languages.md) → *Shift + AltGr*).
+  - The host sends version 1 for a language without anything on Shift + AltGr.
+  - A firmware v52 to v54 refuses version 2 (status 11). After a return to one, the outputs
+    of such a language are ignored and its keys send the physical keys.
+
 ## HID protocol (host → firmware)
 - 64-byte raw HID reports; byte 0 = Report ID, byte 1 = Command ID, byte 2+ = payload
 - All responses are prefixed `"P\xNN."` (ACK) or `"P\xNN!"` (NACK)

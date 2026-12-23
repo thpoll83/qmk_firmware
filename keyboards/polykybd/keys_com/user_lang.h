@@ -76,15 +76,19 @@ bool user_lang_halves_agree(poly_lang_t lang);
 // follows at ULANG_CELLS_BYTES.
 bool user_lang_read(uint8_t slot, uint16_t offset, uint8_t* out, uint8_t n);
 
-// What a user language types (cmd 51 ops 6..9, v52; base/user_lang_output.h). Each returns
+// What a user language types, and what it shows with Shift + AltGr (cmd 51 ops 6..9, v52;
+// base/user_lang_output.h). Each returns
 // ULANG_OK or a ULANG_ERR_* reason. Begin with length 0 removes the outputs.
 uint8_t user_lang_out_begin(uint8_t slot, uint16_t length);
 uint8_t user_lang_out_chunk(uint8_t slot, uint16_t offset, const uint8_t* bytes, uint8_t n);
 uint8_t user_lang_out_commit(uint8_t slot, uint32_t crc);
 uint16_t user_lang_out_info(uint8_t slot, uint32_t* crc);   // the length, 0 without outputs
 bool user_lang_out_read(uint8_t slot, uint16_t offset, uint8_t* out, uint8_t n);
-// The outputs of a filled slot and its legend cells; false when it has none.
+// The outputs of a filled slot and its legend cells; false when no key has one.
 bool user_lang_outputs(poly_lang_t lang, const uint8_t** section, const uint32_t** legends);
+// The Shift + AltGr legend of a key (v55), NULL when it is empty; false when the slot has no
+// such level. `index` as in user_lang_cell().
+bool user_lang_both_cell(poly_lang_t lang, uint16_t index, const uint32_t** legend);
 
 // Split handler (other half): the copy messages. false refuses the message.
 bool user_lang_slave_msg(uint8_t op, const uint8_t* payload, uint8_t len);
@@ -107,6 +111,9 @@ static inline const uint8_t* user_lang_picture(uint8_t slot, uint32_t* crc) {
 }
 static inline const uint32_t* user_lang_cell(poly_lang_t lang, uint8_t index, uint8_t variant) {
     (void)lang; (void)index; (void)variant; return (const uint32_t*)0;
+}
+static inline bool user_lang_both_cell(poly_lang_t lang, uint16_t index, const uint32_t** legend) {
+    (void)lang; (void)index; (void)legend; return false;
 }
 static inline const uint32_t* user_lang_code_text(poly_lang_t lang) { (void)lang; return U""; }
 static inline bool user_lang_code(poly_lang_t lang, char out[4]) { (void)lang; (void)out; return false; }

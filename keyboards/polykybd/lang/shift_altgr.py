@@ -100,9 +100,13 @@ def _keys():
             for os_name in SYSTEMS:
                 keys = _typed(contract, typed, levels, tag, os_name)
                 mine = legends.drawn(tag, os_name, cells, tabs["en-US"], overrides, names) if keys else {}
+                plain = {} if os_name == "macos" else _quads(contract, typed, tag, os_name)
                 for row, pair in keys.items():
                     if row not in mine:
                         continue
+                    if not mine[row]["altgr"]:
+                        # xkb gives a key without a third level its plain character there
+                        pair = ["" if c == plain.get(row, [None])[0] else c for c in pair]
                     altgr, both = (p.translate(legends.MIRROR) if rtl else p for p in pair)
                     own = (list(cells.get(row) or []) + [None] * 4)[3]
                     own = ((overrides.get(tag) or {}).get(os_name) or {}).get(row, {}).get("altgr", own)

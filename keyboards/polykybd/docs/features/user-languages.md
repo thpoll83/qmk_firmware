@@ -123,7 +123,8 @@ firmware v41..v47 (header version 1) reads as empty; a version 2 slot (v48) stil
 Since protocol v52 a user language can also define what its keys type. Without outputs a
 key sends its physical key and the computer's layout decides, as before v52.
 
-Each of the 216 cells (54 keys, 4 legends) has one of four kinds:
+Each of the 216 cells (54 keys, 4 legends), and since v55 each of the 54 Shift + AltGr cells,
+has one of four kinds:
 
 | kind | the key press |
 |---|---|
@@ -151,7 +152,8 @@ Each of the 216 cells (54 keys, 4 legends) has one of four kinds:
 - **Unicode input** uses the mode the host set with cmd 20 (IBus, WinCompose, macOS).
 - **Shortcuts**: with Ctrl, GUI or left Alt a remap cell sends its remapped key and
   every other cell the physical key.
-- **Shift + AltGr** has no cell and sends the physical key.
+- **Shift + AltGr** has a cell in a section of version 2 (next section). In version 1 it
+  sends the physical key.
 - **Caps Lock**: a cell with a Caps output uses it. An empty Caps legend makes Caps Lock
   act as Shift. A Caps legend equal to the normal or the Shift legend uses that cell. The
   installed layouts follow the same rule (PolyKybdHost `services/xkb_layout.py`).
@@ -161,6 +163,26 @@ Each of the 216 cells (54 keys, 4 legends) has one of four kinds:
 - A remap that needs the modifiers already held stays down with the key, so the computer
   repeats it. A remap that needs other modifiers is one tap. Unicode does not repeat.
 - Auto Shift does not apply to a key with an output: it types on the press.
+
+### Shift + AltGr
+
+Since protocol v55 a section can have version 2, with a fifth level for Shift + AltGr. The
+sector of the legends has no room for it, so its legends are in the section too:
+
+| offset | version 1 | version 2 |
+|---|---|---|
+| 0 | magic, version, length | the same |
+| 8 | the kinds of 216 cells (54 B) | the kinds of 270 cells (68 B), cell 216 + key for Shift + AltGr |
+| 76 | | the 54 Shift + AltGr legends, 16 B each, as in the sector of the legends |
+| 62 / 940 | the remaps, the overrides, the CRC32 | the same; bit 7 of the modifiers and of the count is bit 8 of the cell |
+
+- **Drawing**: while Shift is held, the AltGr hint is the Shift + AltGr legend, and a key
+  without one has no hint (`user_lang_both_cell()`). In version 1 the AltGr legend stays.
+  This does not depend on the typing mode.
+- **Size**: a section has at most 3840 bytes. Every cell with three characters that it does
+  not show would need 3914, so the host refuses such a language.
+- A section that only has legends is one without outputs: modes 3 and 4 then type the
+  legends, Shift + AltGr included.
 
 ### Typing from the legends
 
@@ -177,11 +199,16 @@ Chinese, which need an input method, and for a user language without outputs. Th
   Ctrl+Z is on the German Z. Ctrl and `+` send Ctrl and `=`. Other shortcuts, and all in
   mode 4, send the physical key.
 - **AltGr**: a legend of two characters (`[ {` on Romanian) shows AltGr and Shift + AltGr,
-  and types them. Shift + AltGr on every other key sends the physical key.
+  and types them.
+- **AltGr and Shift + AltGr** type the character that the keycap shows while they are held
+  (æ on the German A on Linux, Ę on the Polish E): `translate_keycode_altgr_held()`, from
+  `lang/shift_altgr.py`. A keycap that shows nothing sends the physical key.
+  `lang/tests/typed_legends_test.py` compares every such character with the layouts of
+  Windows, Linux and macOS.
 - **Marks on a dotted circle** (Hindi, Thai, Tibetan and others) type the combining mark.
   `lang_mark_text()` has the table, generated from the glyph names (`DEVA_DC_093E`).
 - **A dead key** waits for the next letter: *Dead keys*. Which keys are dead keys comes from
-  the `DK_*` legends and, for Shift and AltGr, from `lang/dead_levels.yaml`
+  the `DK_*` legends and, for Shift, AltGr and Shift + AltGr, from `lang/dead_levels.yaml`
   (`lang_dead_level()`).
 - Some legends are drawn with other characters than the key types: `ZWNJ`, `ZWJ`, `ZWSP`,
   `,,` („), `´´` (“), `--` (—) and `. . .` (…). The list is in `ltype_text()`.
@@ -201,7 +228,9 @@ a built-in one. The rule is `base/compose.h` (pure, `make test:polykybd_compose`
 | `´` `b` (no such character) | `´b` |
 | `´` Backspace, or `´` Esc | nothing: the accent is dropped |
 
-- One or two accents can wait. A third one types the first two.
+- One or two dead keys can wait. A third one types the first two.
+- A Greek polytonic dead key can have two accents: `῎` `α` types `ἄ`, and `῎` `ͺ` `α` types
+  `ᾄ`.
 - Shift, AltGr, layer and mouse keys leave the accent waiting. A shortcut, another language
   and another typing mode drop it. Every other key types the accent and then acts.
 - The letter is the character that the key types. A key that sends a keycode (a remap, or a

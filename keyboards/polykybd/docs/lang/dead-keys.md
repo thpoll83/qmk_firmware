@@ -58,7 +58,7 @@ cells. Run `dev/scripts/run_cog.sh` after it.
 The keyboard also types the characters itself in some cases, and then it composes the
 accents ([`user-languages.md`](../features/user-languages.md) → *Dead keys*). For that it
 must know every dead key, not only the ones on the base level. `lang/dead_levels.yaml` lists
-the Shift and AltGr legends that are dead keys, from xkb
+the Shift, AltGr and Shift+AltGr legends that are dead keys, from xkb
 (`lang/scripts/gen_dead_levels.py --host <PolyKybdHost>`). Run it again after a change to an
 accent legend, then `dev/scripts/run_cog.sh`.
 

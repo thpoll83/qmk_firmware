@@ -17,7 +17,7 @@
 #define LTYPE_KC_MINUS          0x2Du
 #define LTYPE_KC_NONUS_BSLS     0x64u
 #define LTYPE_DEAD_FIRST        COMPOSE_DK_FIRST   // the DK_* accents of a dead key
-#define LTYPE_DEAD_LAST         0x10005Fu
+#define LTYPE_DEAD_LAST         (COMPOSE_DK_FIRST + COMPOSE_DEAD_KEYS - 1u)
 
 // The character a glyph of the keyboard's own font stands for (a combining mark drawn on
 // a dotted circle), or 0. lang/lang_lut.c lang_mark_text().
@@ -47,7 +47,10 @@ static inline bool ltype_is(const uint32_t *text, uint8_t n, const char *want) {
 }
 
 static inline bool ltype_combining(uint32_t cp) {
-    return cp == 0x0F71u || cp == 0x0F72u || cp == 0x0F74u || cp == 0x0F80u ||       // Tibetan vowels
+    return cp == 0x093Cu || cp == 0x09BCu || cp == 0x0A3Cu || cp == 0x0B3Cu ||       // the nuktas
+           (cp >= 0x0591u && cp <= 0x05C7u) ||                                       // Hebrew points
+           (cp >= 0x064Bu && cp <= 0x065Fu) || cp == 0x0670u ||                      // Arabic vowel signs
+           cp == 0x0F71u || cp == 0x0F72u || cp == 0x0F74u || cp == 0x0F80u ||       // Tibetan vowels
            (cp >= 0x0F90u && cp <= 0x0FBCu) || (cp >= 0x0300u && cp <= 0x036Fu);     // and subjoined letters
 }
 
@@ -55,7 +58,8 @@ static inline bool ltype_combining(uint32_t cp) {
 // empty legend, a dead key, a glyph without a character).
 //   - control characters only place the glyph; a space before the character does too
 //   - a few legends are drawn with other characters than the key types
-//   - an AltGr legend of two characters shows AltGr and Shift + AltGr
+//   - an AltGr legend of two characters shows AltGr and Shift + AltGr. One of one
+//     character is what the keycap shows with these modifiers (translate_keycode_altgr_held())
 static inline uint8_t ltype_text(const uint32_t *legend, bool altgr, bool shift, ltype_mark_fn mark, uint32_t out[UOUT_MAX_TEXT]) {
     static const struct { char drawn[6]; uint16_t text; } names[] = {
         {"ZWSP", 0x200B}, {"ZWNJ", 0x200C}, {"ZWJ", 0x200D}, {"--", 0x2014}, {",,", 0x201E}, {"\xB4\xB4", 0x201C}, {". . .", 0x2026},
@@ -68,10 +72,9 @@ static inline uint8_t ltype_text(const uint32_t *legend, bool altgr, bool shift,
         if (n == 6u) return 0;
         text[n++] = *legend;
     }
-    if (altgr && shift && n < 2u) return 0;
+    if (n == 0u) return 0;
     for (uint8_t i = 0; i < sizeof(names) / sizeof(names[0]); i++) {
         if (ltype_is(text, n, names[i].drawn)) {
-            if (altgr && shift) return 0;
             out[0] = names[i].text;
             return 1;
         }
@@ -80,8 +83,6 @@ static inline uint8_t ltype_text(const uint32_t *legend, bool altgr, bool shift,
     if (altgr && n > 1u && !sequence) {
         text[0] = shift ? text[n - 1u] : text[0];
         n       = 1;
-    } else if (altgr && shift) {
-        return 0;
     }
     if (n > UOUT_MAX_TEXT || (n > 1u && !sequence)) return 0;
     for (uint8_t i = 0; i < n; i++) {
@@ -94,7 +95,7 @@ static inline uint8_t ltype_text(const uint32_t *legend, bool altgr, bool shift,
     return n;
 }
 
-// The combining mark a legend's accent arms, or 0. The accent is the first glyph.
+// The mark a legend's accent arms (base/compose.h), or 0. The accent is the first glyph.
 static inline uint32_t ltype_dead_mark(const uint32_t *legend) {
     if (!legend) return 0;
     while (*legend && *legend <= 0x20u) legend++;
@@ -106,8 +107,9 @@ static inline uint32_t ltype_dead_mark(const uint32_t *legend) {
 //   UOUT_TYPE_LEGENDS_US   the computer's layout is US English: ASCII as its US key, which
 //                          repeats and works in every program, the rest as Unicode
 //   UOUT_TYPE_LEGENDS      any other layout: everything as Unicode
-// `dead`: this Shift or AltGr legend is a dead key (lang_dead_level()). A DK_* legend
-// always is one.
+// `dead`: this Shift, AltGr or Shift + AltGr legend is a dead key (lang_dead_level()). A
+// DK_* legend always is one. A legend without an accent is typed: the keycaps of another OS
+// can show another character there.
 static inline uout_action_t ltype_resolve(const uint32_t *legend, const uint32_t *plain, uint8_t keycode, uout_mods_t m,
                                           uint8_t typing, bool dead, ltype_mark_fn mark) {
     uout_action_t a = {UOUT_DO_KEY, 0, 0, 0, {0, 0, 0}};
@@ -126,12 +128,13 @@ static inline uout_action_t ltype_resolve(const uint32_t *legend, const uint32_t
         a.mods    = m.shift ? UOUT_MOD_SHIFT : 0u;
         return a;
     }
-    if (legend && !(m.altgr && m.shift) && (dead || (legend[0] >= LTYPE_DEAD_FIRST && legend[0] <= LTYPE_DEAD_LAST))) {
+    if (legend && (dead || (legend[0] >= LTYPE_DEAD_FIRST && legend[0] <= LTYPE_DEAD_LAST))) {
         a.text[0] = ltype_dead_mark(legend);
-        if (a.text[0] == 0u) return a;
-        a.n    = 1;
-        a.what = UOUT_DO_DEAD;
-        return a;
+        if (a.text[0]) {
+            a.n    = 1;
+            a.what = UOUT_DO_DEAD;
+            return a;
+        }
     }
     a.n = ltype_text(legend, m.altgr, m.shift, mark, a.text);
     if (a.n == 0u) return a;

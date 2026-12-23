@@ -1,9 +1,9 @@
 """The AltGr hint while Shift is held: what Shift+AltGr types on each key, per OS.
 
 At rest a keycap's AltGr hint is the AltGr cell. While Shift is held the hint shows the
-Shift+AltGr character instead, and no hint where Shift+AltGr types nothing. A key with a
-character on Shift+AltGr only has no hint at rest and shows it with Shift, where
-altgr_use.py says the layout shows such a character. cog writes the
+Shift+AltGr character instead, and no hint where Shift+AltGr types nothing. A key without
+a hint at rest shows its Shift+AltGr character too, used or not: altgr_use.py limits only
+the hints at rest, where the Shift preview needs the space. cog writes the
 table shift_altgr[] of lang_lut.c from entries(); translate_keycode_shift_altgr() reads it.
 
 Nothing here is edited by hand. The characters come from the reference layouts of
@@ -85,22 +85,21 @@ def entries():
     drawn_as = {_nfd(chr(names[n])): cp for n, cp in glyph.items()
                 if "_DC_" in n or len(_nfd(chr(names[n]))) > 1}
     fonts = cover.load_font_table()
-    import altgr_use                    # imports this module
-    use = altgr_use.Use()
     out = []
     for tag, cells in tabs.items():
         rtl = tag[:2] in legends.RTL or tag in legends.RTL_TAGS
         for os_name in SYSTEMS:
             keys = _typed(contract, typed, levels, tag, os_name)
             mine = legends.drawn(tag, os_name, cells, tabs["en-US"], overrides, names) if keys else {}
-            wanted = (use.wanted(tag, os_name) if keys else None) or {}
             for row, pair in keys.items():
                 if row not in mine:
                     continue
                 altgr, both = (p.translate(legends.MIRROR) if rtl else p for p in pair)
-                show = hint(legends.norm(mine[row]["altgr"]), legends.norm(altgr), legends.norm(both))
-                if not mine[row]["altgr"] and wanted.get(row, ("x",))[0] == "":
-                    show = both = wanted[row][1]
+                if mine[row]["altgr"]:
+                    show = hint(legends.norm(mine[row]["altgr"]), legends.norm(altgr), legends.norm(both))
+                else:
+                    legend = {legends.norm(mine[row][v]) for v in ("base", "shift") if mine[row][v]}
+                    show = None if not both or legends.norm(both) in legend else both
                 if show is None:
                     continue
                 own = (list(cells.get(row) or []) + [None] * 4)[3]
@@ -110,6 +109,8 @@ def entries():
                 cps = [one] if one else [ord(c) for c in unicodedata.normalize("NFC", text)]
                 if any(cover.font_for(fonts, c) is None for c in cps):
                     cps = []
+                if not cps and not mine[row]["altgr"]:
+                    continue            # no hint to replace and none to show
                 ops = []
                 for c in resolve_cell(own, glyph) or []:
                     if c >= 0x20:

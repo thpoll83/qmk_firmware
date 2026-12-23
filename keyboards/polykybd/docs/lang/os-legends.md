@@ -60,7 +60,14 @@ characters on Windows, macOS and Linux, so one set cannot be right everywhere.
   stays unchanged with Shift when it is no answer to "what does AltGr type": the kana, the
   Latin letters of Cherokee, an undecided difference, a cell that has the Shift+AltGr
   character already, and a macOS key without data.
-- **A keycap shows an AltGr character only when it is used** (maintainer's rule,
+  A key without a hint at rest shows its Shift+AltGr character too, used or not
+  (maintainer's rule, 2026-12-23).
+- **While AltGr is held the upper right shows the Shift+AltGr character**, in the place of
+  the Shift preview (maintainer's rule, 2026-12-23): `altgr_corner()` and
+  `place_shift_preview()` in `keys_com/render_key.c`. A key without an AltGr legend keeps
+  its base legend and gets the same corner. No corner while Caps Lock is on, and none where
+  the AltGr cell is the Shift+AltGr character already.
+- **A keycap at rest shows an AltGr character only when it is used** (maintainer's rule,
   2026-12-23). `lang/altgr_use.py` has the list: what the national Windows layout types with
   AltGr; an ASCII sign, a letter or a quotation mark of the language and a currency sign
   that no key types without AltGr; and on the digit and symbol keys £ ¢ ¥ § ° • ™ – — … ± × ÷.

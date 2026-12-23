@@ -49,6 +49,22 @@ class EntriesTest(unittest.TestCase):
         self.assertEqual(self.table["en-IN", "windows", "KC_4"], [])
         self.assertNotIn(("en-IN", "linux", "KC_A"), self.table)      # no AltGr there
 
+    def test_a_key_without_a_hint_has_its_character(self):
+        self.assertEqual(self.table["de-DE", "linux", "KC_A"], [0xC6])      # Æ
+        self.assertEqual(self.table["ba-RU", "macos", "KC_1"], [0x2122])    # ™
+
+    def test_a_key_without_a_hint_gets_no_empty_entry(self):
+        tabs, names = sa.legends.tables(), sa.legends.names_to_cp()
+        over = sa.legends.load("os_legends.yaml")
+        for (tag, os_name, row), cps in self.table.items():
+            if tag in ("de-DE", "ba-RU", "ar-AE") and not cps:
+                drawn = sa.legends.drawn(tag, os_name, tabs[tag], tabs["en-US"], over, names)
+                self.assertTrue(drawn[row]["altgr"], (tag, os_name, row))
+
+    def test_no_entry_repeats_the_shift_legend(self):
+        # xkb gives a key without a fourth level its Shift character there
+        self.assertNotIn(("ba-RU", "linux", "KC_1"), {k for k, v in self.table.items() if v == [0x22]})
+
     def test_one_entry_per_key(self):
         self.assertEqual(len(self.table), len(sa.entries()))
 

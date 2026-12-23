@@ -203,6 +203,53 @@ static inline void draw_main_legend(const main_legend_t* p) {
     kdisp_write_gfx_text(g_all_fonts, g_all_font_count, p->x, p->y, p->text);
 }
 
+// The place of the Shift preview. Layouts hide the letter Shift preview because it
+// repeats the capital, and translate_keycode_only_shift() already drops those
+// (shift_preview_redundant). A remaining Shift legend (AZERTY M, Greek Q, Georgian)
+// takes the symbol keys' preview position instead.
+static void shift_preview_offsets(poly_lang_t lang, bool is_letter, int8_t h_set, int8_t v_set,
+                                  int8_t* h_pv, int8_t* v_pv) {
+    *v_pv = get_setting(v_set, lang, VAR_SHIFT);
+    *h_pv = get_setting(h_set, lang, VAR_SHIFT);
+    if (is_letter && (*v_pv == HIDE_KEY || *h_pv == HIDE_KEY)) {
+        *v_pv = get_setting(SETTING_SYM_VOFFSET, lang, VAR_SHIFT);
+        *h_pv = get_setting(SETTING_SYM_HOFFSET, lang, VAR_SHIFT);
+    }
+}
+
+// Places a preview in the upper right, clear of the main legend. If they must still
+// overlap, the flat main legend is lifted and the preview dropped, so they read
+// diagonally.
+static void place_shift_preview(main_legend_t* base, const uint32_t* preview, int8_t h_pv, int8_t v_pv,
+                                bool keep_top, int8_t* x, int8_t* y,
+                                int8_t* xmin, int8_t* xmax, int8_t* ymin, int8_t* ymax) {
+    kdisp_gfx_text_bbox(g_all_fonts, g_all_font_count, preview, xmin, xmax, ymin, ymax);
+    *x = 28 + h_pv;
+    if (*x + *xmin < base->ink_max + 2)         // keep clear of the base
+        *x = base->ink_max + 2 - *xmin;
+    *y = (int8_t)(23 + v_pv);
+    clamp_legend(x, y, *xmin, *xmax, *ymin, *ymax, keep_top);
+    if (*x + *xmin <= base->ink_max) {          // forced to overlap -> stagger
+        // Both moves are re-clamped: the panel edge takes priority.
+        if (!base->big) {
+            base->y -= 6;                       // lift the flat base
+            clamp_legend(&base->x, &base->y, base->box_xmin, base->box_xmax,
+                         base->box_ymin, base->box_ymax, false);
+            base->ink_min = (int8_t)(base->x + base->box_xmin);
+            base->ink_max = (int8_t)(base->x + base->box_xmax);
+        }
+        *y += 4;                                // drop the preview
+        clamp_legend(x, y, *xmin, *xmax, *ymin, *ymax, keep_top);
+    }
+}
+
+// The Shift+AltGr character of a key, for its corner while AltGr is held alone. NULL when
+// there is none, or when the AltGr cell shows it already.
+static const uint32_t* altgr_corner(poly_lang_t lang, uint16_t keycode) {
+    const uint32_t* both = translate_keycode_altgr_hint(lang, keycode, true);
+    return both == translate_keycode_only_altgr(lang, keycode) ? NULL : both;
+}
+
 bool render_key(uint16_t keycode, led_t state, uint8_t mods) {
     // ⚠️ A mod-tap's legend is its tap keycode's legend. to_static_text() unwraps it
     // too; without the same unwrap here RSFT_T(KC_A) drew only the mod-tap badge.
@@ -427,7 +474,28 @@ bool render_key(uint16_t keycode, led_t state, uint8_t mods) {
                 kdisp_gfx_text_bbox(g_all_fonts, g_all_font_count, letter,
                                     &axmin, &axmax, &aymin, &aymax);
                 clamp_legend(&hx, &hy, axmin, axmax, aymin, aymax, held_keep_top);
+
+                // The corner shows what Shift adds, as at rest: the Shift+AltGr character.
+                const uint32_t* corner = NULL;
+                int8_t cx = 0, cy = 0;
+                if (!shift && !state.caps_lock) {
+                    int8_t v_pv, h_pv, cxmin, cxmax, cymin, cymax;
+                    shift_preview_offsets(local_state->lang, is_letter, h_set, v_set, &h_pv, &v_pv);
+                    if (v_pv != HIDE_KEY && h_pv != HIDE_KEY) corner = altgr_corner(local_state->lang, keycode);
+                    if (corner != NULL) {
+                        main_legend_t held = {
+                            .text = letter, .x = hx, .y = hy,
+                            .ink_min = (int8_t)(hx + axmin), .ink_max = (int8_t)(hx + axmax),
+                            .box_xmin = axmin, .box_xmax = axmax, .box_ymin = aymin, .box_ymax = aymax,
+                        };
+                        place_shift_preview(&held, corner, h_pv, v_pv, cell_keeps_top(corner),
+                                            &cx, &cy, &cxmin, &cxmax, &cymin, &cymax);
+                        hx = held.x;
+                        hy = held.y;
+                    }
+                }
                 kdisp_write_gfx_text(g_all_fonts, g_all_font_count, hx, hy, letter);
+                if (corner != NULL) kdisp_write_gfx_text(g_all_fonts, g_all_font_count, cx, cy, corner);
                 return true;
             }
         }
@@ -483,40 +551,17 @@ bool render_key(uint16_t keycode, led_t state, uint8_t mods) {
         int8_t preview_x = 0, preview_y = 0;
         int8_t pmin = 0, pmax = 0, pymin = 0, pymax = 0;
         if(!shift && !state.caps_lock) {
-            int8_t v_pv = get_setting(v_set, local_state->lang, VAR_SHIFT);
-            int8_t h_pv = get_setting(h_set, local_state->lang, VAR_SHIFT);
-            // Layouts hide the letter Shift preview because it repeats the capital, and
-            // translate_keycode_only_shift() already drops those (shift_preview_redundant).
-            // A remaining Shift legend (AZERTY M, Greek Q, Georgian) takes the symbol
-            // keys' preview position instead.
-            if(is_letter && (v_pv==HIDE_KEY || h_pv==HIDE_KEY)) {
-                v_pv = get_setting(SETTING_SYM_VOFFSET, local_state->lang, VAR_SHIFT);
-                h_pv = get_setting(SETTING_SYM_HOFFSET, local_state->lang, VAR_SHIFT);
-            }
+            int8_t v_pv, h_pv;
+            shift_preview_offsets(local_state->lang, is_letter, h_set, v_set, &h_pv, &v_pv);
             if(v_pv!=HIDE_KEY && h_pv!=HIDE_KEY) {
-                shift_letter = translate_keycode_only_shift(local_state->lang, keycode);
+                // AltGr held on a key without an AltGr legend: the corner shows Shift+AltGr
+                if (mods & MOD_RALT) shift_letter = altgr_corner(local_state->lang, keycode);
+                if (shift_letter == NULL) shift_letter = translate_keycode_only_shift(local_state->lang, keycode);
                 if (cell_is_held_only(shift_letter)) shift_letter = NULL;  // no preview
                 shift_keep_top = cell_keeps_top(shift_letter);
                 if (shift_letter != NULL) {
-                    kdisp_gfx_text_bbox(g_all_fonts, g_all_font_count, shift_letter,
-                                        &pmin, &pmax, &pymin, &pymax);
-                    preview_x = 28+h_pv;
-                    if (preview_x + pmin < base_plan.ink_max + 2)         // keep clear of the base
-                        preview_x = base_plan.ink_max + 2 - pmin;
-                    preview_y = (int8_t)(23 + v_pv);
-                    clamp_legend(&preview_x, &preview_y, pmin, pmax, pymin, pymax, shift_keep_top);
-                    if (preview_x + pmin <= base_plan.ink_max) {          // forced to overlap -> stagger
-                        // Both moves are re-clamped: the panel edge takes priority.
-                        if (!base_plan.big) {
-                            base_plan.y -= 6;                             // lift the flat base
-                            clamp_legend(&base_plan.x, &base_plan.y, base_plan.box_xmin,
-                                         base_plan.box_xmax, base_plan.box_ymin, base_plan.box_ymax, false);
-                            base_plan.ink_min = (int8_t)(base_plan.x + base_plan.box_xmin);
-                            base_plan.ink_max = (int8_t)(base_plan.x + base_plan.box_xmax);
-                        }
-                        preview_y += 4;                                   // drop the preview
-                        clamp_legend(&preview_x, &preview_y, pmin, pmax, pymin, pymax, shift_keep_top);
-                    }
+                    place_shift_preview(&base_plan, shift_letter, h_pv, v_pv, shift_keep_top,
+                                        &preview_x, &preview_y, &pmin, &pmax, &pymin, &pymax);
                 }
             }
         }

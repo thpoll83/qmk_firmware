@@ -245,12 +245,14 @@ bool user_lang_type_record(uint16_t keycode, keyrecord_t* record) {
             .caps_lock = host_keyboard_led_state().caps_lock,
         };
         const uint8_t   kc     = row == ULANG_KEYS - 1u ? KC_NONUS_BACKSLASH : (uint8_t)(KC_A + row);
-        const uint32_t* legend = m.altgr ? translate_keycode_only_altgr(lang, kc) : translate_keycode(lang, kc, m.shift, m.caps_lock);
+        // What the keycap shows with these modifiers.
+        const uint32_t* legend = m.altgr ? translate_keycode_altgr_hint(lang, kc, m.shift) : translate_keycode(lang, kc, m.shift, m.caps_lock);
         uout_action_t   a;
         if (outputs) {
             a = uout_resolve(section, legends, row, m, s_typing);
         } else {
-            const bool dead = (m.altgr || m.shift) && lang_dead_level(lang, row, m.altgr);
+            const lang_dead_t level = !m.altgr ? LANG_DEAD_SHIFT : m.shift ? LANG_DEAD_SHIFT_ALTGR : LANG_DEAD_ALTGR;
+            const bool        dead  = (m.altgr || m.shift) && lang_dead_level(lang, row, level);
             a = ltype_resolve(legend, translate_keycode(lang, kc, false, false), kc, m, s_typing, dead, lang_mark_text);
         }
         if (s_dead.n && a.what != UOUT_DO_DEAD) {

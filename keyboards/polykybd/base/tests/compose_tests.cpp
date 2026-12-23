@@ -27,7 +27,7 @@ extern "C" {
 
 namespace {
 
-constexpr uint32_t ACUTE = 0x301, GRAVE = 0x300, CIRC = 0x302, DIAER = 0x308, HOOK = 0x309;
+constexpr uint32_t ACUTE = 0x301, GRAVE = 0x300, CIRC = 0x302, DIAER = 0x308, HOOK = 0x309, PERISPOMENI = 0x342;
 const char*        kTool = "python3 keyboards/polykybd/features/compose/compose_table.py ";
 constexpr uint32_t SLOT  = 0x2000;
 
@@ -105,8 +105,11 @@ TEST(ComposeTable, TheWipeSentinelIsAnEmptyTable) {
 
 TEST(Compose, MarksOfTheLegends) {
     EXPECT_EQ(compose_mark(0x10004E), ACUTE);      // DK_ACUTE
-    EXPECT_EQ(compose_mark(0x10005A), 0x304u);     // DK_MACRON, the last
-    EXPECT_EQ(compose_mark(0x10005B), 0u);
+    EXPECT_EQ(compose_mark(0x10005A), 0x304u);     // DK_MACRON
+    EXPECT_EQ(compose_mark(0x10005B), PERISPOMENI);
+    EXPECT_EQ(compose_mark(0x100060), 0x1FCEu);    // DK_PSILI_OXIA
+    EXPECT_EQ(compose_mark(0x100066), 0x1FEDu);    // DK_DIALYTIKA_VARIA, the last
+    EXPECT_EQ(compose_mark(0x100067), 0u);
     EXPECT_EQ(compose_mark('^'), CIRC);
     EXPECT_EQ(compose_mark(0xA8), DIAER);
     EXPECT_EQ(compose_mark('a'), 0u);
@@ -120,7 +123,8 @@ std::vector<uint32_t> types(std::vector<uint32_t> presses, bool flush = false) {
     std::vector<uint32_t> typed;
     uint32_t              out[COMPOSE_MAX_OUT];
     for (uint32_t p : presses) {
-        if (p >= 0x300 && p <= 0x36F) {
+        const bool two = p == 0x385 || p == 0x1FED || (p >= 0x1FCD && p <= 0x1FCF) || (p >= 0x1FDD && p <= 0x1FDF);
+        if (two || (p >= 0x300 && p <= 0x36F)) {
             const uint8_t n = compose_dead(&c, p, out);
             typed.insert(typed.end(), out, out + n);
             continue;
@@ -159,6 +163,22 @@ TEST(Compose, SeveralDeadKeys) {
     EXPECT_EQ(types({CIRC, CIRC, 'e'}), (V{'^', '^', 'e'}));
     EXPECT_EQ(types({ACUTE, GRAVE, CIRC, 'e'}), (V{0xB4, '`', 0xEA}));
     EXPECT_EQ(types({HOOK, GRAVE, GRAVE}), (V{0xA0, HOOK, '`', '`'}));
+}
+
+// Greek polytonic: a key with two accents, and the iota subscript as a second key.
+TEST(Compose, GreekPolytonic) {
+    constexpr uint32_t ALPHA = 0x3B1, IOTA_BELOW = 0x345, PSILI_OXIA = 0x1FCE, DASIA_PERISPOMENI = 0x1FDF, DIALYTIKA_TONOS = 0x385;
+    EXPECT_EQ(types({PERISPOMENI, ALPHA}), V{0x1FB6});
+    EXPECT_EQ(types({ACUTE, ALPHA}), V{0x3AC});
+    EXPECT_EQ(types({PSILI_OXIA, ALPHA}), V{0x1F04});
+    EXPECT_EQ(types({PSILI_OXIA, IOTA_BELOW, ALPHA}), V{0x1F84});
+    EXPECT_EQ(types({IOTA_BELOW, PSILI_OXIA, ALPHA}), V{0x1F84});
+    EXPECT_EQ(types({DASIA_PERISPOMENI, 0x3C9}), V{0x1F67});
+    EXPECT_EQ(types({DIALYTIKA_TONOS, 0x3B9}), V{0x390});
+    EXPECT_EQ(types({0x1FED, 0x3C5}), V{0x1FE2});
+    EXPECT_EQ(types({PSILI_OXIA}, true), V{0x1FCE});                // Space: the two in one
+    EXPECT_EQ(types({PSILI_OXIA, PSILI_OXIA}), (V{0x1FCE, 0x1FCE}));
+    EXPECT_EQ(types({PSILI_OXIA, 'x'}), (V{0x1FCE, 'x'}));
 }
 
 } // namespace

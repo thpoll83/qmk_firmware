@@ -108,10 +108,13 @@ TEST(LegendTyping, DeadKeys) {
     EXPECT_EQ(dead(U"`", "S"), "dead 0300");                // the Shift level of de-DE
     EXPECT_EQ(dead(U"`", "S", false), "remap 35 0");        // a key that types `
     EXPECT_EQ(dead(U"\f~", "G"), "dead 0303");
-    EXPECT_EQ(dead(U"~", "GS"), "key");
-    EXPECT_EQ(dead(U"x", "S"), "key");                      // no accent
+    EXPECT_EQ(dead(U"~", "GS"), "dead 0303");
+    EXPECT_EQ(dead(U"~", "GS", false), "remap 35 2");
+    EXPECT_EQ(dead(U"\u00D8", "GS"), "text 00D8");          // the keycap of another OS: no accent
     EXPECT_EQ(dead(U"", "S"), "key");
-    EXPECT_EQ(press(U"\U0010005B", EQUAL), "key");          // not a dead-key glyph yet
+    EXPECT_EQ(press(U"\U0010005B", EQUAL), "dead 0342");    // Greek perispomeni
+    EXPECT_EQ(press(U"\U00100066", EQUAL), "dead 1FED");    // dialytika and varia, the last
+    EXPECT_EQ(press(U"\U00100067", EQUAL), "key");          // not a dead-key glyph
 }
 
 TEST(LegendTyping, GlyphsThatStandForCharacters) {
@@ -131,12 +134,24 @@ TEST(LegendTyping, LegendsOfMoreThanOneCharacter) {
     EXPECT_EQ(press(U"[ {", LBRC, "G"), "remap 2F 0");
     EXPECT_EQ(press(U"[ {", LBRC, "GS"), "remap 2F 2");
     EXPECT_EQ(press(U"\u00A8\u2013", MINUS, "GS"), "text 2013");
-    EXPECT_EQ(press(U"\u20AC", E, "GS"), "key");       // no legend says what it types
     EXPECT_EQ(press(U"\u0F71\u0F72", E, "G"), "text 0F71 0F72");
-    EXPECT_EQ(press(U"\u0F71\u0F72", E, "GS"), "key");
+    EXPECT_EQ(press(U"\u0F71\u0F72", E, "GS"), "text 0F71 0F72");
+    EXPECT_EQ(press(U"\x1B\u0916\u093C", E, "GS"), "text 0916 093C");   // a letter with a nukta
+    EXPECT_EQ(press(U"\u0B22\u0B3C", E, "G"), "text 0B22 0B3C");
     EXPECT_EQ(press(U"\u0F90\u0FB5", E, "S"), "text 0F90 0FB5");
     EXPECT_EQ(press(U"ab", E), "key");
     EXPECT_EQ(press(U"abcdefgh", E), "key");
+}
+
+// The legend is the one the keycap shows with Shift and AltGr held.
+TEST(LegendTyping, ShiftAndAltGrTypeTheKeycap) {
+    EXPECT_EQ(press(U"\u0118", E, "GS"), "text 0118");
+    EXPECT_EQ(press(U"\u0118", E, "GS", UOUT_TYPE_LEGENDS), "text 0118");
+    EXPECT_EQ(press(U"|", BSLS, "GS"), "remap 31 2");
+    EXPECT_EQ(press(U"\x10ZWNJ", E, "GS"), "text 200C");
+    EXPECT_EQ(press(U"", E, "GS"), "key");
+    EXPECT_EQ(press(U"\u0118", E, "GSC"), "key");
+    EXPECT_EQ(press(U"\u0118", E, "GS", UOUT_TYPE_ALL), "key");
 }
 
 }  // namespace

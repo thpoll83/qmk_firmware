@@ -177,11 +177,15 @@ Chinese, which need an input method, and for a user language without outputs. Th
   Ctrl+Z is on the German Z. Ctrl and `+` send Ctrl and `=`. Other shortcuts, and all in
   mode 4, send the physical key.
 - **AltGr**: a legend of two characters (`[ {` on Romanian) shows AltGr and Shift + AltGr,
-  and types them. Shift + AltGr on every other key sends the physical key.
+  and types them.
+- **Shift + AltGr** types the character that the keycap shows with both held (Ę on the
+  Polish E): `translate_keycode_altgr_hint()`, from `lang/shift_altgr.py`. A keycap that
+  shows nothing sends the physical key. `lang/tests/typed_legends_test.py` compares every
+  such character with the layouts of Windows, Linux and macOS.
 - **Marks on a dotted circle** (Hindi, Thai, Tibetan and others) type the combining mark.
   `lang_mark_text()` has the table, generated from the glyph names (`DEVA_DC_093E`).
 - **A dead key** waits for the next letter: *Dead keys*. Which keys are dead keys comes from
-  the `DK_*` legends and, for Shift and AltGr, from `lang/dead_levels.yaml`
+  the `DK_*` legends and, for Shift, AltGr and Shift + AltGr, from `lang/dead_levels.yaml`
   (`lang_dead_level()`).
 - Some legends are drawn with other characters than the key types: `ZWNJ`, `ZWJ`, `ZWSP`,
   `,,` („), `´´` (“), `--` (—) and `. . .` (…). The list is in `ltype_text()`.
@@ -201,7 +205,9 @@ a built-in one. The rule is `base/compose.h` (pure, `make test:polykybd_compose`
 | `´` `b` (no such character) | `´b` |
 | `´` Backspace, or `´` Esc | nothing: the accent is dropped |
 
-- One or two accents can wait. A third one types the first two.
+- One or two dead keys can wait. A third one types the first two.
+- A Greek polytonic dead key can have two accents: `῎` `α` types `ἄ`, and `῎` `ͺ` `α` types
+  `ᾄ`.
 - Shift, AltGr, layer and mouse keys leave the accent waiting. A shortcut, another language
   and another typing mode drop it. Every other key types the accent and then acts.
 - The letter is the character that the key types. A key that sends a keycode (a remap, or a

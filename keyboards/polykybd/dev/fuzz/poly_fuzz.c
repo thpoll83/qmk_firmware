@@ -343,8 +343,9 @@ int poly_fuzz_emjdict(const uint8_t *data, size_t size) {
 
 // ── the dead-key composition table ──────────────────────────────────────────
 //
-// Input: [n <= 15] [n key bytes] [table image]. A key byte >= 0x80 is a dead key with the
-// mark U+0300 + its low 6 bits; another one is the letter with that code.
+// Input: [n <= 15] [n key bytes] [table image]. A key byte 0x80..0xBF is a dead key with the
+// mark U+0300 + its low 6 bits, one from 0xC0 is a dead key of a legend (the Greek ones have
+// two accents). Another one is the letter with that code.
 int poly_fuzz_compose(const uint8_t *data, size_t size) {
     if (size < 1) return POLY_FUZZ_OK;
     const uint8_t n = (uint8_t)(data[0] & 0x0Fu);
@@ -361,8 +362,9 @@ int poly_fuzz_compose(const uint8_t *data, size_t size) {
         const uint8_t key = data[1 + i];
         uint32_t      out[COMPOSE_MAX_OUT];
         if (key >= 0x80u) {
+            const uint32_t mark = key >= 0xC0u ? compose_mark(COMPOSE_DK_FIRST + (key & 0x3Fu) % COMPOSE_DEAD_KEYS) : 0x300u + (key & 0x3Fu);
             // 1: more accents than the buffer holds, or more marks than may wait.
-            if (compose_dead(&c, 0x300u + (key & 0x3Fu), out) > COMPOSE_MAX_OUT || c.n > COMPOSE_MARKS) rc = 1;
+            if (compose_dead(&c, mark, out) > COMPOSE_MAX_OUT || c.n > COMPOSE_MARKS) rc = 1;
         } else if (compose_letter(&c, key, compose_pair)) {
             if (c.n) rc = 2;    // 2: a composed letter leaves nothing waiting.
         } else if (compose_flush(&c, out) > COMPOSE_MAX_OUT) {

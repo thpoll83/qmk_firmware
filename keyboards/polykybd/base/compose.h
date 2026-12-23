@@ -3,6 +3,7 @@
 //
 // Dead keys that the keyboard composes itself (HID cmd 51 op 10, typing modes 2..4): the
 // mark a dead key arms, the accent it types alone, and the marks that wait for a letter.
+// A Greek polytonic dead key can arm two marks at once; its "mark" is its accent.
 // Pure, header-only, unit-tested (make test:polykybd_compose). The pairs "mark + letter ->
 // one character" are the font-pack bundle `compose` (base/compose_table.h). Used by
 // keys_com/user_lang_type.c.
@@ -16,13 +17,25 @@
 #define COMPOSE_MAX_OUT 6u          // the accents of three dead keys, two code points each
 #define COMPOSE_DK_FIRST 0x10004Eu  // DK_ACUTE, the first dead-key glyph (lang/lut/named_glyphs.yaml)
 
-// In the order of the DK_* glyphs: the combining mark, the accent (docs/lang/dead-keys.md).
+// In the order of the DK_* glyphs: the mark, the accent (docs/lang/dead-keys.md). The mark
+// is a combining mark, or the accent again for a key that arms two (compose_two[]).
 static const uint16_t compose_dead_keys[][2] = {
     {0x0301, 0x00B4}, {0x0300, 0x0060}, {0x0308, 0x00A8}, {0x0302, 0x005E}, {0x0303, 0x007E},
     {0x030A, 0x00B0}, {0x030C, 0x02C7}, {0x0306, 0x02D8}, {0x030B, 0x02DD}, {0x0328, 0x02DB},
     {0x0327, 0x00B8}, {0x0307, 0x02D9}, {0x0304, 0x00AF},
+    {0x0342, 0x1FC0}, {0x0345, 0x037A}, {0x0313, 0x1FBF}, {0x0314, 0x1FFE},   // the Greek ones
+    {0x1FCD, 0x1FCD}, {0x1FCE, 0x1FCE}, {0x1FCF, 0x1FCF}, {0x1FDD, 0x1FDD},
+    {0x1FDE, 0x1FDE}, {0x1FDF, 0x1FDF}, {0x0385, 0x0385}, {0x1FED, 0x1FED},
 };
 #define COMPOSE_DEAD_KEYS (sizeof(compose_dead_keys) / sizeof(compose_dead_keys[0]))
+
+// The two combining marks of an accent that has two.
+static const uint16_t compose_two[][3] = {
+    {0x1FCD, 0x0313, 0x0300}, {0x1FCE, 0x0313, 0x0301}, {0x1FCF, 0x0313, 0x0342},   // psili
+    {0x1FDD, 0x0314, 0x0300}, {0x1FDE, 0x0314, 0x0301}, {0x1FDF, 0x0314, 0x0342},   // dasia
+    {0x0385, 0x0308, 0x0301}, {0x1FED, 0x0308, 0x0300},                             // dialytika
+};
+#define COMPOSE_TWO (sizeof(compose_two) / sizeof(compose_two[0]))
 
 // The mark of a dead key's legend: a DK_* glyph or the accent as a character. 0: no accent.
 static inline uint32_t compose_mark(uint32_t glyph) {
@@ -73,21 +86,38 @@ static inline uint8_t compose_dead(compose_t *c, uint32_t mark, uint32_t out[COM
     return n;
 }
 
-// The one character the waiting marks form with `letter`; nothing waits after it. 0: they
-// form none, and still wait. Two marks go on the letter in either order (^ ´ e and ´ ^ e
-// are both ế).
-static inline uint32_t compose_letter(compose_t *c, uint32_t letter, compose_pair_fn pair) {
-    uint32_t cp = 0;
-    if (c->n == 1u) {
-        cp = pair(c->mark[0], letter);
-    } else if (c->n == 2u) {
-        cp = pair(c->mark[1], letter);
-        if (cp) cp = pair(c->mark[0], cp);
-        if (!cp) {
-            cp = pair(c->mark[0], letter);
-            if (cp) cp = pair(c->mark[1], cp);
+// The combining marks of a dead key's mark: 1 or 2.
+static inline uint8_t compose_marks_of(uint32_t mark, uint32_t out[2]) {
+    for (uint32_t i = 0; i < COMPOSE_TWO; i++) {
+        if (compose_two[i][0] == mark) {
+            out[0] = compose_two[i][1];
+            out[1] = compose_two[i][2];
+            return 2;
         }
     }
+    out[0] = mark;
+    return 1;
+}
+
+// The one character the waiting marks form with `letter`; nothing waits after it. 0: they
+// form none, and still wait. The marks go on the letter in any order (^ ´ e and ´ ^ e are
+// both ế).
+static inline uint32_t compose_letter(compose_t *c, uint32_t letter, compose_pair_fn pair) {
+    uint32_t marks[2u * COMPOSE_MARKS];
+    uint32_t with[1u << (2u * COMPOSE_MARKS)];   // the letter with each set of the marks, or 0
+    uint8_t  n = 0;
+    if (c->n == 0u) return 0;
+    for (uint8_t i = 0; i < c->n; i++) n += compose_marks_of(c->mark[i], &marks[n]);
+    with[0] = letter;
+    for (uint32_t set = 1; set < (1u << n); set++) {
+        with[set] = 0;
+        for (uint8_t i = 0; i < n && with[set] == 0u; i++) {
+            if (!(set & (1u << i))) continue;
+            const uint32_t rest = with[set & ~(1u << i)];
+            if (rest) with[set] = pair(marks[i], rest);
+        }
+    }
+    const uint32_t cp = with[(1u << n) - 1u];
     if (cp) c->n = 0;
     return cp;
 }

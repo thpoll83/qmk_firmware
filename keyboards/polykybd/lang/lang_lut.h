@@ -295,7 +295,8 @@ const uint32_t* translate_keycode_only_shift(poly_lang_t used_lang, uint16_t key
 const uint32_t* translate_keycode_only_altgr(poly_lang_t used_lang, uint16_t keycode);
 
 // The AltGr legend for the modifiers held now: the AltGr cell, or while Shift is held what
-// Shift+AltGr types on the active OS. NULL when that is nothing.
+// Shift+AltGr types on the active OS. NULL when that is nothing. The keycap shows it, and
+// the keyboard types it when the computer has no layout (keys_com/user_lang_type.c).
 const uint32_t* translate_keycode_altgr_hint(poly_lang_t used_lang, uint16_t keycode, bool shift);
 
 const uint32_t* translate_keycode(poly_lang_t used_lang, uint16_t keycode, bool shift, bool caps_lock);
@@ -303,9 +304,11 @@ const uint32_t* translate_keycode(poly_lang_t used_lang, uint16_t keycode, bool 
 // The combining mark a glyph of the PUA mark fonts stands for (DEVA_DC_093E -> U+093E), or 0.
 uint32_t lang_mark_text(uint32_t glyph);
 
-// The Shift (or AltGr) legend of a key is a dead key (lang/dead_levels.yaml). `key` is the
-// row: KC_A..KC_SLASH from 0, then KC_NONUS_BACKSLASH. False for a user language.
-bool lang_dead_level(poly_lang_t lang, uint8_t key, bool altgr);
+typedef enum { LANG_DEAD_SHIFT, LANG_DEAD_ALTGR, LANG_DEAD_SHIFT_ALTGR } lang_dead_t;
+
+// The Shift, AltGr or Shift + AltGr legend of a key is a dead key (lang/dead_levels.yaml).
+// `key` is the row: KC_A..KC_SLASH from 0, then KC_NONUS_BACKSLASH. False for a user language.
+bool lang_dead_level(poly_lang_t lang, uint8_t key, lang_dead_t level);
 
 enum settings_keys {
     /*[[[cog

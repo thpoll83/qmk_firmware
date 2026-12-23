@@ -283,8 +283,8 @@ enum {
 // older bundle every language shows its national flag.
 #define LANG_FLAG_REGIONAL_VERSION 9u
 
-// A user slot shows the flag of the built-in it overrides, or of a built-in from its
-// country (user_lang.c); with neither, render_lang_flag_key draws an outline flag.
+// A user slot shows the flag chosen for it, else that of the built-in it overrides or of a
+// built-in from its country (user_lang.c); with none of them, render_lang_flag_key draws an outline flag.
 #define LANG_FLAG_NONE 0xFFFFu
 
 static uint16_t lang_flag_glyph(poly_lang_t idx) {
@@ -308,6 +308,8 @@ static uint16_t lang_flag_glyph(poly_lang_t idx) {
 // when every codepoint of the letter is in a font (a missing one would draw '!').
 static const lang_badge_t* lang_key_badge(poly_lang_t idx) {
     if (user_lang_is_slot(idx)) {
+        // A chosen flag is a flag alone: the badge names the script of the built-in.
+        if (user_lang_chosen_flag(user_lang_index(idx)) != LANG_NONE) return NULL;
         idx = user_lang_flag_lang(idx);
         if (idx == LANG_NONE) return NULL;
     }

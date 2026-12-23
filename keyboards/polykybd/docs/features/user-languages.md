@@ -45,7 +45,8 @@ firmware v41..v47 (header version 1) reads as empty; a version 2 slot (v48) stil
 ## New language or override
 
 - **New language**: no built-in language may have the tag. The slot is appended to the
-  cmd 27 list with its fixed code. It shows the flag of a built-in from the same country. With none, the
+  cmd 27 list with its fixed code. It shows the flag of a built-in from the same country, or the one the user chose
+  (below). With none, the
   key shows an outline flag with the wave of the flag glyphs and the number 1..16
   (index + 1, one or two digits) in bold italic, and the tag beside it, also without a
   font pack. Both are generated
@@ -77,6 +78,11 @@ firmware v41..v47 (header version 1) reads as empty; a version 2 slot (v48) stil
   The keycodes of `LUSER(0..2)` are the last three of the slot range
   (`LANG_USER_KEY_OFFSET`, unchanged since v48); `LUSER(3..5)` are the three below
   them (`LANG_USER_KEY_OFFSET2`). The region pages use the first 38.
+- **Chosen flag** (v53, begin flag bit 1 and a language number after the tag): the slot, a
+  new language or an override, shows the flag of that built-in language, without its
+  script badge. It is stored after the header in page 0 (`ulang_flag_t`), outside the
+  header CRC, so firmware before v53 still reads the slot. The number is compared between
+  the halves (`ulang_slot_crc`).
 - **Override** (begin flag bit 0): a built-in language must have the tag. While the
   slot is filled it replaces that language: cmd 9 with the built-in's code selects the slot, the
   language layer's key for the built-in selects the slot, and the cycle key skips the
@@ -206,8 +212,8 @@ a built-in one. The rule is `base/compose.h` (pure, `make test:polykybd_compose`
 
 ## The host's upload
 
-1. `begin` with the slot, the flags and the 9-byte tag. A tag that breaks the rules
-   above is refused here (`ULANG_ERR_CODE`, `ULANG_ERR_NO_BASE`, `ULANG_ERR_TAKEN`),
+1. `begin` with the slot, the flags, the 9-byte tag and, from v53, the chosen flag. A tag that breaks the rules
+   above is refused here (`ULANG_ERR_CODE`, `ULANG_ERR_NO_BASE`, `ULANG_ERR_TAKEN`, `ULANG_ERR_FLAG`),
    and the slot keeps what it had.
 2. `data` chunks of up to 56 bytes, in order, covering all 3456 legend bytes.
 3. `commit` with the CRC32 of the legend bytes. The keyboard checks the CRC and every

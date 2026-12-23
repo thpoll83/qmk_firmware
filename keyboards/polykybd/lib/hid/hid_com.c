@@ -2530,7 +2530,10 @@ static void hid_cmd_51(uint8_t *data, uint8_t length, const poly_layer_t *local_
         //   1 begin   [4] flags (bit 0 override), [5..13] the 9-byte tag (v48). An
         //             override has the tag of a built-in, a new language none of a
         //             built-in or another slot. Checks the tag rules, then erases the
-        //             slot; the board leaves it meanwhile.
+        //             slot; the board leaves it meanwhile. v53: with bit 1 of [4],
+        //             [14..15] LE is the built-in language whose flag the slot shows;
+        //             without it the keyboard chooses the flag (the override's, else one
+        //             of the tag's country). Info [37..38] LE: that number, 0xFFFF none.
         //   2 data    [4..5] offset LE, [6] length (1..56), [7..] legend bytes, in order
         //   3 commit  [4..7] CRC32 LE of all ULANG_CELLS_BYTES legend bytes. Checks the
         //             legends, writes the magic and the CRCs; the copy to the other
@@ -2600,11 +2603,21 @@ static void hid_cmd_51(uint8_t *data, uint8_t length, const poly_layer_t *local_
                 reply[29] = (uint8_t)(out_crc >> 16);
                 reply[30] = (uint8_t)(out_crc >> 24);
                 reply[31] = user_lang_typing();
-                reply_len = 32;
+                const poly_lang_t chosen = user_lang_chosen_flag(slot);
+                reply[32] = (uint8_t)(chosen & 0xFFu);
+                reply[33] = (uint8_t)(chosen >> 8);
+                reply_len = 34;
             }
         } else if (op == 1) {
             if (hid_payload_avail(length, 4) >= 1u + ULANG_TAG_BYTES) {
-                status = user_lang_begin(slot, data[4], &data[5], builtin_with_tag(&data[5]));
+                // The flag bit without its two bytes keeps the bit: user_lang_begin refuses it.
+                const bool        with_flag = (data[4] & ULANG_REQ_FLAG) != 0u &&
+                                              hid_payload_avail(length, 4) >= 1u + ULANG_TAG_BYTES + 2u;
+                const poly_lang_t flag      = with_flag ? (poly_lang_t)(data[14] | (data[15] << 8)) : LANG_NONE;
+                const uint8_t     flags     = with_flag ? (uint8_t)(data[4] & ~ULANG_REQ_FLAG) : data[4];
+                status = with_flag && flag == LANG_NONE
+                             ? ULANG_ERR_FLAG
+                             : user_lang_begin(slot, flags, &data[5], builtin_with_tag(&data[5]), flag);
             }
         } else if (op == 2 || op == 7) {
             const uint16_t off = (uint16_t)(data[4] | (data[5] << 8));

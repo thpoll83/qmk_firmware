@@ -55,7 +55,9 @@ uint8_t user_lang_list_codes(char* out, uint8_t slots);
 // HID cmd 51 (master only); hid_com.c parses the report. Each returns ULANG_OK or a
 // ULANG_ERR_* reason (base/user_lang_store.h).
 // `builtin`: the built-in language with the same tag, else LANG_NONE (hid_com.c looks it up).
-uint8_t user_lang_begin(uint8_t slot, uint8_t flags, const uint8_t tag[ULANG_TAG_BYTES], poly_lang_t builtin);
+uint8_t user_lang_begin(uint8_t slot, uint8_t flags, const uint8_t tag[ULANG_TAG_BYTES], poly_lang_t builtin,
+                        poly_lang_t flag);
+poly_lang_t user_lang_chosen_flag(uint8_t slot);   // the built-in whose flag the user chose, else LANG_NONE
 uint8_t user_lang_chunk(uint8_t slot, uint16_t offset, const uint8_t* bytes, uint8_t n);
 uint8_t user_lang_commit(uint8_t slot, uint32_t cells_crc);
 uint8_t user_lang_clear(uint8_t slot);
@@ -95,6 +97,7 @@ static inline bool user_lang_halves_agree(poly_lang_t lang) { (void)lang; return
 static inline poly_lang_t user_lang_override_of(poly_lang_t builtin) { (void)builtin; return LANG_NONE; }
 static inline poly_lang_t user_lang_base(poly_lang_t lang) { (void)lang; return LANG_NONE; }
 static inline poly_lang_t user_lang_flag_lang(poly_lang_t lang) { (void)lang; return LANG_NONE; }
+static inline poly_lang_t user_lang_chosen_flag(uint8_t slot) { (void)slot; return LANG_NONE; }
 static inline const uint32_t* user_lang_cell(poly_lang_t lang, uint8_t index, uint8_t variant) {
     (void)lang; (void)index; (void)variant; return (const uint32_t*)0;
 }

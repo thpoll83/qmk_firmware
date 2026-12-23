@@ -2,32 +2,33 @@
 
 An OS layout can type a character with AltGr on every key, and most of them are of no use
 to a writer of the language: xkb gives nearly every European layout the same 45 characters.
-Each layout gets one of three classes per OS:
+A keycap shows one only when it is used (maintainer's rule, 2026-12-23):
 
-  common  AltGr types at least 3 letters of the language that no other layer types and no
-          dead key makes. Every AltGr character is shown.
-  signs   AltGr is the only way to type a sign people use: @ [ ] { } \\ | ~ # and the like, or
-          the currency sign of the country. Shown are
-            - what AltGr types on the Windows layout of the language. National keyboards have
-              these characters printed on their keys. US-International is left out: no
-              keyboard has its AltGr characters printed;
-            - ASCII signs that no key types without AltGr;
-            - the currency sign, quotation marks and letters of the language (cldr_writing.yaml);
-            - Latin letters that a Latin layout has on AltGr only (Akan q x);
-            - € ° § – …
-  rare    everything else. Only the digit and symbol keys show their AltGr character, and a
-          letter key only a letter of the language, or of a-z, that no other layer types.
+  - a character that the national Windows layout types with AltGr. That is what is printed on
+    real keyboards;
+  - an ASCII sign (@ [ ] { } \\ | ~ #) that no key types without AltGr;
+  - a letter of the language (cldr_writing.yaml), or of a-z, that no key types without AltGr;
+  - the quotation marks of the language, the currency sign of the country, and €;
+  - on the digit and symbol keys also £ ¢ ¥ § ° • ™ – — … ± × ÷.
 
-altgr_use.yaml decides a class by hand, with the reason. What AltGr types comes from
-shift_altgr.typed_levels(), the reference layouts of os_layouts.yaml.
+Not used are the other characters of xkb and macOS: ð ŋ ħ ← ⅜ ¹ ∞ ≠ and accents alone.
+
+US-International counts as no national layout: no keyboard has its AltGr characters printed.
+A character that AltGr types on two keys is shown once: on the key of the Windows layout, else
+on a digit or symbol key. A character the key shows already is not repeated as its hint.
 
 At rest the hint is the AltGr character, while Shift is held the Shift+AltGr character. A key
-with nothing on AltGr but a character on Shift+AltGr shows that one while Shift is held.
+with nothing on AltGr but a used character on Shift+AltGr shows that one while Shift is held.
 
-Some hints are for orientation and stay where AltGr types nothing: Latin letters and digits,
-the digits of the script, and the `keep` languages. Run as a program it prints the class of
-every layout. lang/scripts/gen_altgr_hints.py writes the cells.
+altgr_use.yaml has the decisions the data does not give, with the reason. What AltGr types
+comes from shift_altgr.typed_levels(), the reference layouts of os_layouts.yaml. Hints for
+orientation stay where AltGr types nothing: Latin letters and digits, the digits of the
+script, and the `keep` languages.
+
+Run as a program it prints the characters per layout and OS. lang/scripts/gen_altgr_hints.py
+writes the cells.
 """
+import collections
 import os
 import string
 import sys
@@ -38,13 +39,10 @@ sys.path[:0] = [os.path.join(HERE, "scripts")]
 import check_legends_os as legends  # noqa: E402
 
 SYSTEMS = ("windows", "linux", "macos")
-CLASSES = ("common", "rare", "signs", "keep")
-US_INTERNATIONAL = "00020409"
-MIN_LETTERS = 3
+# US-International and Setswana, a copy of it with š
+US_INTERNATIONAL = ("00020409", "00000432")
 ASCII_SIGNS = set(string.punctuation)
-EVERYDAY = set("€°§–…")
-ACCENTS = {"´": "\u0301", "`": "\u0300", "^": "\u0302", "¨": "\u0308", "~": "\u0303", "ˇ": "\u030C",
-           "¸": "\u0327", "˛": "\u0328", "˘": "\u0306", "˙": "\u0307", "˝": "\u030B", "¯": "\u0304"}
+EVERYDAY = set("£¢¥§°•™–—…±×÷")      # on the digit and symbol keys only
 
 
 def is_letter_key(row):
@@ -52,110 +50,87 @@ def is_letter_key(row):
 
 
 class Use:
-    """The classes and the characters of every layout. Reads the tables once."""
+    """The used AltGr characters of every layout. Reads the tables once."""
 
     def __init__(self):
         import shift_altgr
+        self.known = shift_altgr.known_rows
         self.typed = shift_altgr.typed_levels()
         self.contract = legends.load("os_layouts.yaml")["languages"]
         self.writing, self.decided = legends.load("cldr_writing.yaml"), legends.load("altgr_use.yaml")
         self.tabs, self.names = legends.tables(), legends.names_to_cp()
         self.over = legends.load("os_legends.yaml")
 
+    def decision(self, tag):
+        return self.decided.get(tag) or self.decided.get(tag[:2]) or {}
+
+    def keep(self, tag):
+        return bool(self.decision(tag).get("keep"))
+
     def drawn(self, tag, os_name):
         return legends.drawn(tag, os_name, self.tabs[tag], self.tabs["en-US"], self.over, self.names)
 
-    def _plain(self, tag, os_name):
-        """(characters typed without AltGr, accents of the dead keys among them)"""
-        plain = set()
-        for v in self.drawn(tag, os_name).values():
-            for c in (v["base"], v["shift"]):
-                plain |= {c, legends.norm(c)} if c else set()
-        # ^ ` ~ are dead keys only where the layout has another accent: not on a US layout.
-        real = any(a in plain for a in ACCENTS if a not in "^`~")
-        return plain, {ACCENTS[a] for a in ACCENTS if real and a in plain}
-
-    def letters(self, tag, chars, plain, accents):
-        """The letters of the language in `chars` that nothing without AltGr types."""
+    def plain(self, tag, os_name):
+        """The characters that keys show without AltGr. The ISO # key is left out: a layout
+        without a cell for it draws the en-US # ~, which the OS does not type."""
         out = set()
-        for c in chars & set((self.writing[tag].get("letters") or "").split()):
-            parts = unicodedata.normalize("NFD", c)
-            if c not in plain and not (len(parts) == 2 and parts[0] in plain and parts[1] in accents):
-                out.add(c)
+        for row, v in self.drawn(tag, os_name).items():
+            for c in (v["base"], v["shift"]):
+                if c and row != "KC_NONUS_HASH":
+                    out |= {c, legends.norm(c)}
         return out
 
-    def classify(self, tag, os_name):
-        """(class, reason), or (None, reason) for a layout that types nothing with AltGr."""
-        own = self.decided.get(tag) or {}
-        pairs = self.typed.get(tag, {}).get(os_name) or {}
-        chars = {a for row, (a, _) in pairs.items() if a and row not in ("KC_NONUS_HASH", "KC_NONUS_BACKSLASH")}
-        if os_name in own or "all" in own:
-            word, why = own.get(os_name) or own["all"]
-            return (word, why) if word == "keep" or pairs else (None, "AltGr types nothing, or no reference")
-        if not chars:
-            return None, "AltGr types nothing, or no reference"
-        plain, accents = self._plain(tag, os_name)
-        need = self.letters(tag, chars, plain, accents)
-        if len(need) >= MIN_LETTERS:
-            return "common", "letters only on AltGr: " + " ".join(sorted(need))
-        signs = {c for c in chars if c in ASCII_SIGNS and c not in plain}
-        signs |= {c for c in chars if c in (self.writing[tag].get("currency") or "") and c not in plain}
-        if signs:
-            return "signs", "signs only on AltGr: " + " ".join(sorted(signs))
-        return "rare", "no letter and no everyday sign that only AltGr types"
+    def national(self, tag):
+        """{row: AltGr character} of the national Windows layout, {} without one."""
+        if (self.contract[tag].get("windows") or {}).get("klid") in US_INTERNATIONAL:
+            return {}
+        return {row: a for row, (a, _) in (self.typed.get(tag, {}).get("windows") or {}).items() if a}
 
-    @staticmethod
-    def _latin(plain):
-        """a-z without a key of their own. A layout of another script with a Latin layer has none."""
+    def used(self, tag, os_name):
+        """The characters worth a hint, whether AltGr types them there or not."""
+        plain, writing, own = self.plain(tag, os_name), self.writing[tag], self.decision(tag)
+        printed = set(self.national(tag).values())
+        out = ASCII_SIGNS | set((writing.get("letters") or "").split()) | set(own.get("also", "").split())
+        out |= set(writing.get("currency") or "") | set(writing.get("quotes") or "") | {"€"} | printed
         missing = set(string.ascii_lowercase) - plain
-        return missing if len(missing) < 13 else set()
-
-    def _everyday(self, tag, os_name):
-        plain, _ = self._plain(tag, os_name)
-        writing = self.writing[tag]
-        out = {c for c in ASCII_SIGNS if c not in plain} | EVERYDAY | set(writing.get("quotes") or "")
-        out |= self._latin(plain) | set(writing.get("currency") or "") | {c for c in (writing.get("letters") or "").split() if c not in plain}
-        if (self.contract[tag].get("windows") or {}).get("klid") != US_INTERNATIONAL:
-            out |= {a for a, _ in (self.typed.get(tag, {}).get("windows") or {}).values() if a}
-        return out
+        if len(missing) < 13:       # a layout of another script has no a-z at all
+            out |= missing
+        if own.get("letters") == "all":
+            for pair in (self.typed.get(tag, {}).get(os_name) or {}).values():
+                out |= {c for c in pair if c and unicodedata.category(c[0]) in ("Ll", "Lo", "Mn", "Mc")}
+        return {c for c in out if c not in plain or c in printed}
 
     def wanted(self, tag, os_name):
         """{row: (character at rest, character while Shift is held)}, "" for no hint; only the
-        keys that show something. None when the rule does not apply (`keep`, or no reference)."""
-        word = self.classify(tag, os_name)[0]
-        pairs = dict(self.typed.get(tag, {}).get(os_name) or {})
-        for row, v in self.drawn(tag, os_name).items():
-            # The Hindi 1 key shows १ and types it with AltGr only: a hint would repeat it.
+        keys that show something. None for a `keep` language, {} without a reference."""
+        if self.keep(tag):
+            return None
+        used, national = self.used(tag, os_name), self.national(tag)
+        drawn, out, where = self.drawn(tag, os_name), {}, collections.defaultdict(list)
+        for row, pair in (self.typed.get(tag, {}).get(os_name) or {}).items():
+            v = drawn.get(row) or {"base": None, "shift": None}
             shown = {legends.norm(c) for c in (v["base"], v["shift"]) if c}
-            if row in pairs:
-                pairs[row] = tuple("" if legends.norm(c) in shown else c for c in pairs[row])
-        if word in (None, "keep") or not pairs:
-            return None if word == "keep" or not self.known(tag, os_name) else {}
-        if word == "common":
-            return {row: p for row, p in pairs.items() if any(p)}
-        out = {}
-        plain, accents = self._plain(tag, os_name)
-        everyday = self._everyday(tag, os_name) if word == "signs" else \
-            self._latin(plain) | self.letters(tag, {a for a, _ in pairs.values()}, plain, accents)
-        for row, (altgr, both) in pairs.items():
-            if word == "rare" and not is_letter_key(row):
+            altgr, both = ("" if legends.norm(c) in shown else c for c in pair)
+            char = altgr or both
+            if char in used or (char in EVERYDAY and not is_letter_key(row)):
                 out[row] = (altgr, both)
-            elif (altgr or both) in everyday:
-                out[row] = (altgr, both)
+                if row != "KC_NONUS_HASH":      # the same key as \ on another keyboard
+                    where[char].append(row)
+        for char, rows in where.items():
+            rows.sort(key=lambda r: (national.get(r) != char, not out[r][0], is_letter_key(r)))
+            for row in rows[1:]:
+                del out[row]
         return out
-
-    def known(self, tag, os_name):
-        """The rows whose AltGr characters are known, also those that type nothing."""
-        import shift_altgr
-        return shift_altgr.known_rows(tag, os_name)
 
 
 def main():
     use = Use()
     for tag in use.tabs:
         for os_name in SYSTEMS:
-            word, why = use.classify(tag, os_name)
-            print(f"{tag} {os_name}: {word or '-'}; {why}")
+            wanted = use.wanted(tag, os_name)
+            text = "decided by hand" if wanted is None else " ".join(
+                f"{row[3:]}:{a or '⇧' + both}" for row, (a, both) in wanted.items())
+            print(f"{tag} {os_name}: {text or '-'}")
 
 
 if __name__ == "__main__":

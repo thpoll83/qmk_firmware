@@ -49,7 +49,7 @@ cells:
   KC_COMMA: [b, B, null, MUL_SIGN]
   KC_DOT: [., ':', ., DEVISION_SIGN]
   KC_SLASH: [COMMA, ;, COMMA, null]
-  KC_NONUS_BACKSLASH: [<, '>', <, '|']
+  KC_NONUS_BACKSLASH: [<, '>', <, null]
   '{letter.hoffset}': [null, HIDE, null, 50]
   '{letter.voffset}': [null, HIDE, null, 12]
   '{num.hoffset}': [null, 28, null, 52]

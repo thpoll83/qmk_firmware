@@ -1,4 +1,4 @@
-"""lang/altgr_use.py: the class of a layout and the AltGr characters its keycaps show."""
+"""lang/altgr_use.py: the AltGr characters a keycap shows."""
 import os
 import sys
 import unittest
@@ -17,42 +17,48 @@ class AltgrUseTest(unittest.TestCase):
     def rest(self, tag, os_name):
         return {row: pair[0] for row, pair in self.use.wanted(tag, os_name).items()}
 
-    def test_decisions_name_a_layout_an_os_a_class_and_a_reason(self):
-        for tag, per_os in self.use.decided.items():
-            self.assertIn(tag, self.use.tabs)
-            for os_name, (word, why) in per_os.items():
-                self.assertIn(os_name, altgr_use.SYSTEMS + ("all",), tag)
-                self.assertIn(word, altgr_use.CLASSES, tag)
-                self.assertGreater(len(why), 20, tag)
+    def test_decisions_name_a_layout_and_a_reason(self):
+        for tag, d in self.use.decided.items():
+            self.assertTrue(tag in self.use.tabs or any(t[:2] == tag for t in self.use.tabs), tag)
+            self.assertLessEqual(set(d), {"also", "letters", "keep", "why"}, tag)
+            self.assertGreater(len(d["why"]), 20, tag)
+            self.assertEqual(d.get("letters", "all"), "all", tag)
 
     def test_every_language_has_its_writing_data(self):
-        self.assertEqual(set(self.use.tabs), set(self.use.writing) & set(self.use.tabs))
+        self.assertLessEqual(set(self.use.tabs), set(self.use.writing))
 
-    def test_a_language_with_letters_on_altgr_shows_every_character(self):
-        self.assertEqual(self.use.classify("pl-PL", "linux")[0], "common")
+    def test_the_letters_of_the_language_are_shown_and_no_others(self):
         shown = self.rest("pl-PL", "linux")
-        self.assertEqual((shown["KC_A"], shown["KC_F"]), ("ą", "æ"))
-
-    def test_a_dead_key_makes_a_letter_reachable(self):
-        # Spanish types á with the ´ dead key, so AltGr+A on Linux is not needed for it.
-        self.assertEqual(self.use.classify("es-ES", "linux")[0], "signs")
-
-    def test_signs_shows_what_is_printed_and_used(self):
-        self.assertEqual(self.use.classify("de-DE", "linux")[0], "signs")
-        shown = self.rest("de-DE", "linux")
-        self.assertEqual([shown.get(k) for k in ("KC_Q", "KC_E", "KC_7", "KC_M")], ["@", "€", "{", "µ"])
-        for row in ("KC_D", "KC_G", "KC_T"):        # ð ŋ ŧ
+        self.assertEqual([shown.get(k) for k in ("KC_A", "KC_L", "KC_Z")], ["ą", "ł", "ż"])
+        for row in ("KC_F", "KC_G", "KC_D", "KC_T"):        # æ ŋ ð ŧ
             self.assertNotIn(row, shown)
 
-    def test_rare_shows_digit_and_symbol_keys_only(self):
-        self.assertEqual(self.use.classify("en-US", "macos")[0], "rare")
+    def test_what_the_national_layout_types_is_shown(self):
+        shown = self.rest("de-DE", "linux")
+        self.assertEqual([shown.get(k) for k in ("KC_Q", "KC_E", "KC_7", "KC_M", "KC_2")],
+                         ["@", "€", "{", "µ", "²"])
+
+    def test_us_international_is_no_national_layout(self):
+        shown = self.rest("nl-NL", "windows")
+        self.assertEqual(shown["KC_E"], "é")                # a letter of Dutch
+        for row in ("KC_L", "KC_Z", "KC_1", "KC_6"):        # ø æ ¡ ¼
+            self.assertNotIn(row, shown)
+
+    def test_everyday_signs_are_on_digit_and_symbol_keys_only(self):
         shown = self.rest("en-US", "macos")
-        self.assertEqual(shown["KC_4"], "¢")
+        self.assertEqual((shown["KC_4"], shown["KC_MINUS"]), ("¢", "–"))
         self.assertFalse([row for row in shown if altgr_use.is_letter_key(row)])
+
+    def test_a_character_is_shown_on_one_key(self):
+        for tag in self.use.tabs:
+            for os_name in altgr_use.SYSTEMS:
+                chars = [a or both for row, (a, both) in (self.use.wanted(tag, os_name) or {}).items()
+                         if row != "KC_NONUS_HASH"]
+                self.assertEqual(len(chars), len(set(chars)), (tag, os_name))
 
     def test_keep_and_layouts_without_a_reference_are_left_alone(self):
         self.assertIsNone(self.use.wanted("ja-JP", "windows"))
-        self.assertIsNone(self.use.wanted("nv-US", "windows"))
+        self.assertEqual(self.use.wanted("nv-US", "windows"), {})
 
     def test_no_hint_repeats_a_legend_of_its_key(self):
         for tag in self.use.tabs:

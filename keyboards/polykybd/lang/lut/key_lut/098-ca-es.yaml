@@ -2,7 +2,6 @@
 # Rows are named in _rows.yaml. lang/lang_table.py documents the format.
 cells:
   header: [ca-ES, null, null, null]
-  KC_E: [null, null, null, EURO_SIGN]
   KC_1: [1, '!', 1, '|']
   KC_2: [2, QUOTE, 2, '@']
   KC_3: [3, MIDDLE_DOT, 3, '#']

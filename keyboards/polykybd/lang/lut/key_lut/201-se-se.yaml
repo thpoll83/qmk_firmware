@@ -6,7 +6,7 @@ cells:
   KC_B: [null, null, null, LATIN_0292]
   KC_C: [null, null, null, LATIN_010D]
   KC_D: [null, null, null, LATIN_0111]
-  KC_E: [e, E, null, EURO_SIGN]
+  KC_E: [e, E, null, null]
   KC_F: [null, null, null, LATIN_01E5]
   KC_G: [g, G, null, LATIN_01E7]
   KC_H: [h, H, null, ȟ]

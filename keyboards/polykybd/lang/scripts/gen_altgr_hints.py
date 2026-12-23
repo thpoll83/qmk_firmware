@@ -83,7 +83,7 @@ def plan():
     use = altgr_use.Use()
     cells, new, missing = Cells(use), collections.defaultdict(dict), []
     for tag, column in use.tabs.items():
-        if use.classify(tag, "linux")[0] == "keep":
+        if use.keep(tag):
             continue
         hidden = [row for row, v in ((use.over.get(tag) or {}).get("windows") or {}).items() if "altgr" in v]
         if hidden:          # it covers the column, where the Windows legend goes
@@ -92,7 +92,7 @@ def plan():
         for os_name in altgr_use.SYSTEMS:
             wanted, known = use.wanted(tag, os_name), use.known(tag, os_name)
             mine, own = use.drawn(tag, os_name), (use.over.get(tag) or {}).get(os_name) or {}
-            plain, _ = use._plain(tag, os_name)
+            plain = use.plain(tag, os_name)
             for row in mine:
                 now = own[row]["altgr"] if "altgr" in own.get(row, {}) else (list(column.get(row) or []) + [None] * 4)[3]
                 now = now or None
@@ -104,8 +104,6 @@ def plan():
                         target = None       # it repeats the legend above it
                     elif orientation(tag, shown, plain) and (row not in wanted or category(row) == "num" or tag in NATIVE):
                         pass
-                    elif tag == "bo-CN" and os_name == "windows":
-                        pass                # AltGr alone types nothing: the hint is Shift+AltGr
                     elif not want:
                         target = None
                     elif shown != legends.norm(want):

@@ -60,18 +60,16 @@ characters on Windows, macOS and Linux, so one set cannot be right everywhere.
   stays unchanged with Shift when it is no answer to "what does AltGr type": the kana, the
   Latin letters of Cherokee, an undecided difference, a cell that has the Shift+AltGr
   character already, and a macOS key without data.
-- **Which AltGr characters a layout shows** depends on how much the language uses AltGr
-  on that OS (maintainer's rule, 2026-12-23). `lang/altgr_use.py` finds the class:
-  - `common`: AltGr types at least 3 letters of the language that no other key types
-    (Polish, Latvian, Irish). Every AltGr character is shown.
-  - `signs`: AltGr is the only way to type an ASCII sign or the currency sign (German @ €
-    { }, most of Europe). Shown are the characters of the national Windows layout, ASCII signs,
-    quotation marks, letters and currency of the language, and € ° § – …
-  - `rare`: everything else (US English on macOS). Only the digit and symbol keys have a hint.
+- **A keycap shows an AltGr character only when it is used** (maintainer's rule,
+  2026-12-23). `lang/altgr_use.py` has the list: what the national Windows layout types with
+  AltGr; an ASCII sign, a letter or a quotation mark of the language and a currency sign
+  that no key types without AltGr; and on the digit and symbol keys £ ¢ ¥ § ° • ™ – — … ± × ÷.
+  The other characters of xkb and macOS (ð ŋ ħ ← ⅜ ¹ ∞) have no hint. A character on two
+  keys is shown once.
 
-  `python3 lang/altgr_use.py` prints the class and the reason per layout and OS.
-  `lang/altgr_use.yaml` decides a class by hand, with the reason. The letters, quotation marks
-  and currency are in `lang/cldr_writing.yaml` (CLDR 49).
+  `python3 lang/altgr_use.py` prints the characters per layout and OS.
+  `lang/altgr_use.yaml` has the decisions by hand, with the reason. The letters, quotation
+  marks and currency are in `lang/cldr_writing.yaml` (CLDR 49).
   `lang/scripts/gen_altgr_hints.py` prints the cells for `apply_tuner.py`.
 - No hint repeats a legend of its key: the Hindi 1 key shows १ and has no १ hint, although
   Windows types it with AltGr (`lang/tests/altgr_use_test.py`).
@@ -129,25 +127,11 @@ layout the host selects (`polyhost/input/xkb_variants.py`).
 | sk-SK | Windows | Caps Lock leaves the number row lower case (ľ š č ť ž ý á í é); xkb `sk` and macOS Slovak type the capitals, which the table shows |
 | pt-BR | Linux | xkb `br`: © on AltGr+C (Windows Portuguese (Brazil ABNT): ₢, the table) |
 
-### AltGr hints that only Linux types (2026-12)
+### AltGr hints per system (2026-12)
 
-Many `key_lut` columns show the AltGr legends of their xkb layout. Where the culture's
-default Windows layout does not type a hint on AltGr (nor on Shift+AltGr), the
-`windows` block clears it, or shows what Windows types on AltGr there. The `macos`
-block clears a hint only where macOS types nothing new on Option; where it types
-another character the hint stays, as for every other macOS Option key (see the audit
-below). Each block's comment names the xkb and Windows layouts. 205 keys in 54 layouts:
-
-- Cleared on Windows: ba-RU (digits), be-BY, da-DK, en-CA, en-NG, en-PH, en-ZA, the
-  Spanish layouts of Latin America and gn-PY (Windows Latin American), fo-FO, fr-BE,
-  fr-CA, the French layouts on the key left of Z, kk-KZ, kl-GL, lt-LT, mi-NZ (Windows
-  Maori types macrons with a dead key), mn-MN, mt-MT (Maltese 47-key), nb-NO, nl-BE,
-  nl-NL, nn-NO, se-NO, sl-SI, sq-AL, uk-UA (Ukrainian (Enhanced)).
-- Another character on Windows: lv-LV (Latvian (Standard): « » ’ on 2 3 6; the brackets
-  are on the keys right of P), ps-AF (ى إ ~), de-CH, fr-CH, lb-LU and en-GB (¦, not |).
-- Also cleared on macOS: lt-LT Q, lv-LV 1 5, mn-MN G H K.
-- sv-SE and fi-FI had @ on AltGr+Q, which no OS types (xkb ω or q, macOS •). The cell
-  is removed from `key_lut`.
+The column has the AltGr hints of Windows, the `linux` and `macos` blocks the differences.
+ck-US is the only layout with AltGr entries in a `windows` block: its 1 2 3 keys type words
+on Windows. The characters come from the rule above.
 
 Not covered: en-IE, bm-ML, bn-BD and ka-GE, where CLDR has no file for the default
 Windows layout or the default is unclear. Which form a dead-key glyph takes

@@ -3,7 +3,7 @@
 cells:
   header: [kl-GL, null, null, null]
   KC_D: [d, D, null, null]
-  KC_E: [e, E, null, EURO_SIGN]
+  KC_E: [e, E, null, null]
   KC_K: [k, K, null, null]
   KC_M: [m, M, null, MICRO_SIGN]
   KC_P: [p, P, null, null]

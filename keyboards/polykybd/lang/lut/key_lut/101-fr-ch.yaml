@@ -5,7 +5,7 @@ cells:
   KC_E: [e, E, null, EURO_SIGN]
   KC_Y: [z, Z, null, null]
   KC_Z: [y, Y, null, null]
-  KC_1: [1, +, 1, BROKEN_BAR]
+  KC_1: [1, +, 1, U"\f\f" BROKEN_BAR]
   KC_2: [2, QUOTE, 2, '@']
   KC_3: [3, '*', 3, '#']
   KC_4: [4, C_WITH_CEDILLA_SMALL, 4, DEGREE]

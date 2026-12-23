@@ -26,7 +26,7 @@ cells:
   KC_NONUS_HASH: [null, U"\x06\x06~", null, null]
   KC_SEMICOLON: [LATIN_0219, LATIN_0218, null, ;]
   KC_QUOTE: [LATIN_021B, LATIN_021A, null, '''']
-  KC_GRAVE: [U"\x201E", PUNCT_201D, U"\x201E", GRAVE_ACCENT]
+  KC_GRAVE: [U"\x201E", PUNCT_201D, U"\x201E", null]
   KC_COMMA: [COMMA, ;, COMMA, <]
   KC_DOT: [., ':', ., '>']
   KC_SLASH: [/, '?', /, null]

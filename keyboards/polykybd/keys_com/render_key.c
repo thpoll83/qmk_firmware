@@ -41,8 +41,8 @@ extern const GFXfont NotoSans_Regular_Nano_10px7b;
 #define C64KEYS_TL_LETTER_CX      16
 
 // The AltGr hint is drawn half-scale unless its ink is this tall or shorter. See
-// the comment at the use site for why 7 is a measured gap and not a taste call.
-#define ALTGR_HALF_MIN_INK_H 7
+// the comment at the use site for the measured gap above 8.
+#define ALTGR_HALF_MIN_INK_H 8
 // Longest AltGr cell the halving scratch holds (longest in the LUT: 9 codepoints); a
 // longer one stays full size.
 #define ALTGR_HALF_MAX_LEN   12
@@ -543,8 +543,9 @@ bool render_key(uint16_t keycode, led_t state, uint8_t mods) {
                 // half; 2 = always cut to half (HINT_CUT).
                 // ⚠️ This is data, not a size test: glyph height does not separate the crowded
                 // layouts. Change the cell, not a threshold here.
-                // ⚠️ Glyphs below 9 px ink (marks: nikud, diaeresis) stay full size;
-                // halving destroys them. The AltGr cells' height histogram is empty at 8 px.
+                // ⚠️ Glyphs up to 8 px ink (marks: nikud, diaeresis, shadda) stay full
+                // size; halving destroys them. On the layouts that halve, no hint is 9 or
+                // 10 px tall, except the degree sign of ps-AF (docs/display/legend-layout.md).
                 const int8_t half = get_setting(half_set, local_state->lang, VAR_ALTGR);
                 if (half != 0
                     && aymax - aymin + 1 > ALTGR_HALF_MIN_INK_H && letter[0] != U'\x10') {

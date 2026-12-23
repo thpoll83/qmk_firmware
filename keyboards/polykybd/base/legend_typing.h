@@ -70,6 +70,7 @@ static inline uint8_t ltype_text(const uint32_t *legend, bool altgr, bool shift,
         if (n == 6u) return 0;
         text[n++] = *legend;
     }
+    if (n == 0u) return 0;
     for (uint8_t i = 0; i < sizeof(names) / sizeof(names[0]); i++) {
         if (ltype_is(text, n, names[i].drawn)) {
             out[0] = names[i].text;

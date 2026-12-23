@@ -62,10 +62,12 @@ characters on Windows, macOS and Linux, so one set cannot be right everywhere.
   character already, and a macOS key without data.
   A key without a hint at rest shows its Shift+AltGr character too, used or not
   (maintainer's rule, 2026-12-23).
-- **While AltGr is held the upper right shows the Shift+AltGr character**, in the place of
-  the Shift preview (maintainer's rule, 2026-12-23): `altgr_corner()` and
-  `place_shift_preview()` in `keys_com/render_key.c`. No corner while Caps Lock is on, and
-  none where the legend is the Shift+AltGr character already.
+- **While AltGr is held the lower right shows the Shift+AltGr character**, in the place
+  and at the size it has while Shift is held (maintainer's rule, 2026-12-23): the AltGr hint
+  position, `place_altgr_hint()` in `keys_com/render_key.c`. A key on which AltGr types
+  nothing shows it instead of its Shift preview. No corner while Caps Lock is on, and none
+  where the legend is the Shift+AltGr character already. So every layout needs the
+  VAR_ALTGR offsets of all three categories, also one without AltGr cells.
 - **While AltGr is held every key shows what AltGr types** (maintainer's rule, 2026-12-23),
   also a key without a hint at rest: the German A key shows æ on Linux. The character is in
   the table `altgr_held[]` (`held_entries()` in `lang/shift_altgr.py`,

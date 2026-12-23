@@ -92,6 +92,14 @@ class EntriesTest(unittest.TestCase):
         self.assertNotIn(("ja-JP", "windows", "KC_Q"), held)
         self.assertTrue(all(held.values()))
 
+    def test_every_layout_has_a_place_for_the_hints(self):
+        # Every key can show its Shift+AltGr character; without offsets it covers the legend.
+        for tag, cells in sa.legends.tables().items():
+            for cat in ("letter", "num", "sym"):
+                for axis in ("hoffset", "voffset"):
+                    row = "{%s.%s}" % (cat, axis)
+                    self.assertIsNotNone((cells.get(row) or [None] * 4)[3], (tag, row))
+
     def test_the_c_table_is_this_table(self):
         with open(os.path.join(LANG, "lang_lut.c"), encoding="utf-8") as f:
             src = f.read()

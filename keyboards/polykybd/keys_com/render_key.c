@@ -243,6 +243,45 @@ static void place_shift_preview(main_legend_t* base, const uint32_t* preview, in
     }
 }
 
+// Place an AltGr hint, at half size where the layout says so (`half`), and return the text
+// to draw: `letter`, or its copy in `scratch` (ALTGR_HALF_MAX_LEN + 3). x/y get its origin,
+// the box its ink. `base` is the legend beside it, NULL for none to keep clear of.
+static const uint32_t* place_altgr_hint(const uint32_t* letter, int8_t half, int8_t h_off, int8_t v_off,
+                                        const main_legend_t* base, uint32_t* scratch, int8_t* x, int8_t* y,
+                                        int8_t* xmin, int8_t* xmax, int8_t* ymin, int8_t* ymax) {
+    const bool keep_top = cell_keeps_top(letter);  // before ½ prepends \x10
+    kdisp_gfx_text_bbox(g_all_fonts, g_all_font_count, letter, xmin, xmax, ymin, ymax);
+
+    // The AltGr hint is drawn at half size where the layout says so:
+    // `{letter|num|sym.altgrhalf}` in lang/lut/key_lut/, one cell per language
+    // and category: 1 = the small font where it has the character, else cut to
+    // half; 2 = always cut to half (HINT_CUT).
+    // ⚠️ This is data, not a size test: glyph height does not separate the crowded
+    // layouts. Change the cell, not a threshold here.
+    // ⚠️ Glyphs below 9 px ink (marks: nikud, diaeresis) stay full size;
+    // halving destroys them. The AltGr cells' height histogram is empty at 8 px.
+    if (half != 0 && *ymax - *ymin + 1 > ALTGR_HALF_MIN_INK_H && letter[0] != U'\x10') {
+        uint8_t n = 0;
+        while (n < ALTGR_HALF_MAX_LEN && letter[n] != 0) n++;
+        if (letter[n] == 0) {        // fits the scratch; else stay full size
+            uint8_t o = 0;
+            scratch[o++] = U'\x10';                  // HINT_SMALL
+            if (half == 2) scratch[o++] = U'\x1C';   // HINT_CUT
+            for (uint8_t i = 0; i < n; ++i) scratch[o++] = letter[i];
+            scratch[o] = 0;
+            letter = scratch;
+            kdisp_gfx_text_bbox(g_all_fonts, g_all_font_count, letter, xmin, xmax, ymin, ymax);
+        }
+    }
+    *x = 28 + h_off;
+    // A big legend fills the height, so separate the mark horizontally.
+    if (base != NULL && base->big && *x + *xmin < base->ink_max + 2)
+        *x = (int8_t)(base->ink_max + 2 - *xmin);
+    *y = (int8_t)(23 + v_off);
+    clamp_legend(x, y, *xmin, *xmax, *ymin, *ymax, keep_top);
+    return letter;
+}
+
 // The Shift+AltGr character of a key, for its corner while AltGr is held alone. NULL when
 // there is none, or when the legend shows it already.
 static const uint32_t* altgr_corner(poly_lang_t lang, uint16_t keycode) {
@@ -433,17 +472,20 @@ bool render_key(uint16_t keycode, led_t state, uint8_t mods) {
             int8_t h_set;
             int8_t held_v_set;   // {<cat>.heldvoffset} — the delta from the hint position
             int8_t held_h_set;   // {<cat>.heldhoffset}
+            int8_t half_set;     // {<cat>.altgrhalf}, for the corner
             if(is_letter) {
                 v_set      = SETTING_LETTER_VOFFSET;
                 h_set      = SETTING_LETTER_HOFFSET;
                 held_v_set = SETTING_LETTER_HELDVOFFSET;
                 held_h_set = SETTING_LETTER_HELDHOFFSET;
+                half_set   = SETTING_LETTER_ALTGRHALF;
             } else {
                 const bool is_num = keycode>=KC_1 && keycode<=KC_0; // yes the first is 1 and the last is 0
                 v_set      = is_num ? SETTING_NUM_VOFFSET      : SETTING_SYM_VOFFSET;
                 h_set      = is_num ? SETTING_NUM_HOFFSET      : SETTING_SYM_HOFFSET;
                 held_v_set = is_num ? SETTING_NUM_HELDVOFFSET  : SETTING_SYM_HELDVOFFSET;
                 held_h_set = is_num ? SETTING_NUM_HELDHOFFSET  : SETTING_SYM_HELDHOFFSET;
+                half_set   = is_num ? SETTING_NUM_ALTGRHALF    : SETTING_SYM_ALTGRHALF;
             }
             // HIDE on either axis falls through to the resting legend.
             int8_t v_off = get_setting(v_set, local_state->lang, no_cell ? VAR_SMALL : VAR_ALTGR);
@@ -482,27 +524,21 @@ bool render_key(uint16_t keycode, led_t state, uint8_t mods) {
                                     &axmin, &axmax, &aymin, &aymax);
                 clamp_legend(&hx, &hy, axmin, axmax, aymin, aymax, held_keep_top);
 
-                // The corner shows what Shift adds, as at rest: the Shift+AltGr character.
-                const uint32_t* corner = NULL;
-                int8_t cx = 0, cy = 0;
-                if (!shift && !state.caps_lock) {
-                    int8_t v_pv, h_pv, cxmin, cxmax, cymin, cymax;
-                    shift_preview_offsets(local_state->lang, is_letter, h_set, v_set, &h_pv, &v_pv);
-                    if (v_pv != HIDE_KEY && h_pv != HIDE_KEY) corner = altgr_corner(local_state->lang, keycode);
-                    if (corner != NULL) {
-                        main_legend_t held = {
-                            .text = letter, .x = hx, .y = hy,
-                            .ink_min = (int8_t)(hx + axmin), .ink_max = (int8_t)(hx + axmax),
-                            .box_xmin = axmin, .box_xmax = axmax, .box_ymin = aymin, .box_ymax = aymax,
-                        };
-                        place_shift_preview(&held, corner, h_pv, v_pv, cell_keeps_top(corner),
-                                            &cx, &cy, &cxmin, &cxmax, &cymin, &cymax);
-                        hx = held.x;
-                        hy = held.y;
-                    }
-                }
                 kdisp_write_gfx_text(g_all_fonts, g_all_font_count, hx, hy, letter);
-                if (corner != NULL) kdisp_write_gfx_text(g_all_fonts, g_all_font_count, cx, cy, corner);
+
+                // The corner shows what Shift adds: the Shift+AltGr character, in the place
+                // and at the size of the AltGr hint, as while Shift is held.
+                v_off = get_setting(v_set, local_state->lang, VAR_ALTGR);
+                h_off = get_setting(h_set, local_state->lang, VAR_ALTGR);
+                const uint32_t* corner = (shift || state.caps_lock || v_off == HIDE_KEY || h_off == HIDE_KEY)
+                                             ? NULL : altgr_corner(local_state->lang, keycode);
+                if (corner != NULL) {
+                    uint32_t scratch[ALTGR_HALF_MAX_LEN + 3];
+                    int8_t   cx, cy;
+                    corner = place_altgr_hint(corner, get_setting(half_set, local_state->lang, VAR_ALTGR), h_off, v_off,
+                                              NULL, scratch, &cx, &cy, &axmin, &axmax, &aymin, &aymax);
+                    kdisp_write_gfx_text(g_all_fonts, g_all_font_count, cx, cy, corner);
+                }
                 return true;
             }
         }
@@ -557,13 +593,15 @@ bool render_key(uint16_t keycode, led_t state, uint8_t mods) {
         bool shift_keep_top = false;
         int8_t preview_x = 0, preview_y = 0;
         int8_t pmin = 0, pmax = 0, pymin = 0, pymax = 0;
-        if(!shift && !state.caps_lock) {
+        // AltGr held on a key where it types nothing: the hint shows the Shift+AltGr
+        // character, and there is no Shift preview beside it.
+        const uint32_t* corner = ((mods & MOD_RALT) && !shift && !state.caps_lock)
+                                     ? altgr_corner(local_state->lang, keycode) : NULL;
+        if(!shift && !state.caps_lock && corner == NULL) {
             int8_t v_pv, h_pv;
             shift_preview_offsets(local_state->lang, is_letter, h_set, v_set, &h_pv, &v_pv);
             if(v_pv!=HIDE_KEY && h_pv!=HIDE_KEY) {
-                // AltGr held on a key without an AltGr legend: the corner shows Shift+AltGr
-                if (mods & MOD_RALT) shift_letter = altgr_corner(local_state->lang, keycode);
-                if (shift_letter == NULL) shift_letter = translate_keycode_only_shift(local_state->lang, keycode);
+                shift_letter = translate_keycode_only_shift(local_state->lang, keycode);
                 if (cell_is_held_only(shift_letter)) shift_letter = NULL;  // no preview
                 shift_keep_top = cell_keeps_top(shift_letter);
                 if (shift_letter != NULL) {
@@ -580,46 +618,15 @@ bool render_key(uint16_t keycode, led_t state, uint8_t mods) {
         // While Shift is held the hint shows the Shift+AltGr character. A held-only cell
         // (HINT_HELD) has no hint with Shift either.
         letter = translate_keycode_only_altgr(local_state->lang, keycode);
-        letter = cell_is_held_only(letter) ? NULL : translate_keycode_altgr_hint(local_state->lang, keycode, shift);
-        const bool alt_keep_top = cell_keeps_top(letter);  // before ½ prepends \x10
+        letter = corner != NULL ? corner
+                 : cell_is_held_only(letter) ? NULL : translate_keycode_altgr_hint(local_state->lang, keycode, shift);
         if (letter != NULL) {
             int8_t v_off = get_setting(v_set, local_state->lang, VAR_ALTGR);
             int8_t h_off = get_setting(h_set, local_state->lang, VAR_ALTGR);
             if(v_off!=HIDE_KEY && h_off!=HIDE_KEY) {
                 int8_t amin, amax;
-                kdisp_gfx_text_bbox(g_all_fonts, g_all_font_count, letter, &amin, &amax, &aymin, &aymax);
-
-                // The AltGr hint is drawn at half size where the layout says so:
-                // `{letter|num|sym.altgrhalf}` in lang/lut/key_lut/, one cell per language
-                // and category: 1 = the small font where it has the character, else cut to
-                // half; 2 = always cut to half (HINT_CUT).
-                // ⚠️ This is data, not a size test: glyph height does not separate the crowded
-                // layouts. Change the cell, not a threshold here.
-                // ⚠️ Glyphs below 9 px ink (marks: nikud, diaeresis) stay full size;
-                // halving destroys them. The AltGr cells' height histogram is empty at 8 px.
-                const int8_t half = get_setting(half_set, local_state->lang, VAR_ALTGR);
-                if (half != 0
-                    && aymax - aymin + 1 > ALTGR_HALF_MIN_INK_H && letter[0] != U'\x10') {
-                    uint8_t n = 0;
-                    while (n < ALTGR_HALF_MAX_LEN && letter[n] != 0) n++;
-                    if (letter[n] == 0) {        // fits the scratch; else stay full size
-                        uint8_t o = 0;
-                        alt_scratch[o++] = U'\x10';                  // HINT_SMALL
-                        if (half == 2) alt_scratch[o++] = U'\x1C';   // HINT_CUT
-                        for (uint8_t i = 0; i < n; ++i) alt_scratch[o++] = letter[i];
-                        alt_scratch[o] = 0;
-                        letter = alt_scratch;
-                        kdisp_gfx_text_bbox(g_all_fonts, g_all_font_count, letter,
-                                            &amin, &amax, &aymin, &aymax);
-                    }
-                }
-                alt_x = 28+h_off;
-                // A big legend fills the height, so separate the mark horizontally.
-                if (base_plan.big && alt_x + amin < base_plan.ink_max + 2)
-                    alt_x = (int8_t)(base_plan.ink_max + 2 - amin);
-                alt_y = (int8_t)(23 + v_off);
-                clamp_legend(&alt_x, &alt_y, amin, amax, aymin, aymax, alt_keep_top);
-                alt_letter = letter;
+                alt_letter = place_altgr_hint(letter, get_setting(half_set, local_state->lang, VAR_ALTGR), h_off, v_off,
+                                              &base_plan, alt_scratch, &alt_x, &alt_y, &amin, &amax, &aymin, &aymax);
 
                 // Keep the two hints off each other. On tall scripts their vertical
                 // offsets do not separate them, and the space depends on each key's

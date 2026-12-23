@@ -2,8 +2,8 @@
 # Rows are named in _rows.yaml. lang/lang_table.py documents the format.
 cells:
   header: [ms-MY, null, null, null]
-  '{letter.hoffset}': [null, HIDE, null, null]
-  '{letter.voffset}': [null, HIDE, null, null]
+  '{letter.hoffset}': [null, HIDE, null, 55]
+  '{letter.voffset}': [null, HIDE, null, 15]
   '{num.hoffset}': [null, 35, null, 50]
   '{num.voffset}': [null, 0, null, 12]
   '{sym.hoffset}': [null, 35, null, 50]

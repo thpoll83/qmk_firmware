@@ -884,6 +884,18 @@ reading before you change either one.
     outputs from the lowest slot up (store them again after the return to v52). A keyboard that returns to v52 after
     the legends were replaced drops the old outputs: their legend CRC does not match.
 
+  **v53** lets the user choose the flag of a user language. cmd `51` op 1 with bit 1 of
+  the flag byte `[4]` takes `[14..15]` LE, the number of the built-in language whose flag
+  the slot shows. Without the bit the keyboard chooses the flag as before: the one of the
+  built-in it overrides, else of a built-in from the country of the tag. Op 0 info has the
+  chosen number in `[37..38]` LE, `0xFFFF` for none. New status 12: no built-in language
+  has this number. A chosen flag is drawn without the script badge of its language.
+  - Stored after the slot's header, outside the header CRC, with its own check value
+    (`ulang_flag_t`). So a firmware before v53 still reads the slot and shows the flag of
+    the country. The CHECK between the halves includes the choice (`ulang_slot_crc`).
+  - A firmware before v53 refuses the bit (status 6), so a host never believes a flag was
+    stored when it was not.
+
 ## HID protocol (host → firmware)
 - 64-byte raw HID reports; byte 0 = Report ID, byte 1 = Command ID, byte 2+ = payload
 - All responses are prefixed `"P\xNN."` (ACK) or `"P\xNN!"` (NACK)

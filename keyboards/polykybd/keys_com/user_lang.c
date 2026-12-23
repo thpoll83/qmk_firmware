@@ -49,7 +49,8 @@ _Static_assert(sizeof(ulang_header_t) <= ULANG_PAGE_BYTES, "the header fits page
 // ---- The slots, read in place ---------------------------------------------------------
 
 static uint16_t s_valid;   // bit per slot: the sector holds a checked language
-// The built-in whose flag each valid slot shows (flag_for, found by load_slot): a
+// The built-in whose flag each valid slot shows (flag_for, found by load_slot): the
+// chosen one (v53), else the override's or one of the tag's country: a
 // version 3 header does not store it, a version 2 header stored only 8 bits.
 static poly_lang_t s_flag[ULANG_SLOTS];
 
@@ -86,6 +87,10 @@ static const ulang_header_t* hdr(uint8_t slot) {
     return (const ulang_header_t*)(XIP_BASE + sector_offset(slot));
 }
 
+static const ulang_flag_t* flag_xip(uint8_t slot) {
+    return (const ulang_flag_t*)(XIP_BASE + sector_offset(slot) + ULANG_FLAG_OFFSET);
+}
+
 static const uout_header_t* out_hdr(uint8_t slot) {
     return (const uout_header_t*)(XIP_BASE + sector_offset(OUT_SECTOR(slot)));
 }
@@ -116,8 +121,10 @@ static uint32_t cells_crc(uint8_t slot) {
     return crc32_1byte(cells_xip(slot), (uint16_t)ULANG_CELLS_BYTES, 0);
 }
 
-// A slot with a new language shows the flag of a built-in from the same country, if any.
-static poly_lang_t flag_for(const uint8_t tag[ULANG_TAG_BYTES], poly_lang_t base) {
+// The flag the user chose; else an override shows its built-in's, and a new language the
+// flag of a built-in from the same country, if any.
+static poly_lang_t flag_for(const uint8_t tag[ULANG_TAG_BYTES], poly_lang_t base, poly_lang_t chosen) {
+    if (chosen != LANG_NONE) return chosen;
     if (base != ULANG_NO_BASE) return base;
     for (poly_lang_t i = 0; i < NUM_LANG; i++) {
         const uint32_t c = decode_lang(i);
@@ -142,7 +149,7 @@ static void load_slot(uint8_t slot) {
     const bool ok = ulang_header_fields_ok(h, slot) && h->header_crc == header_crc(h) &&
                     (ulang_base(h) == ULANG_NO_BASE || ulang_base(h) < NUM_LANG) &&
                     h->cells_crc == cells_crc(slot) && ulang_cells_ok(cells_xip(slot));
-    s_flag[slot] = ok ? flag_for(h->tag, ulang_base(h)) : LANG_NONE;
+    s_flag[slot] = ok ? flag_for(h->tag, ulang_base(h), ulang_flag_choice(flag_xip(slot), NUM_LANG)) : LANG_NONE;
     set_valid(slot, ok);
 }
 
@@ -369,7 +376,7 @@ static bool uploading(uint8_t sector) {
 
 static uint32_t flashed_crc(uint8_t sector) {
     if (!sector_valid(sector)) return 0u;
-    return sector < ULANG_SLOTS ? hdr(sector)->header_crc : out_hdr((uint8_t)(sector - ULANG_SLOTS))->header_crc;
+    return sector < ULANG_SLOTS ? ulang_slot_crc(hdr(sector), flag_xip(sector)) : out_hdr((uint8_t)(sector - ULANG_SLOTS))->header_crc;
 }
 
 static uint32_t image_pages(uint8_t sector) {
@@ -647,11 +654,13 @@ static void leave_slot(uint8_t slot, poly_lang_t fallback) {
     }
 }
 
-uint8_t user_lang_begin(uint8_t slot, uint8_t flags, const uint8_t tag[ULANG_TAG_BYTES], poly_lang_t builtin) {
+uint8_t user_lang_begin(uint8_t slot, uint8_t flags, const uint8_t tag[ULANG_TAG_BYTES], poly_lang_t builtin,
+                        poly_lang_t flag) {
     if (slot >= ULANG_SLOTS) return ULANG_ERR_SLOT;
     if (flash_busy()) return ULANG_ERR_BUSY;
     if ((flags & ~ULANG_FLAG_OVERRIDE) != 0u || !ulang_tag_ok(tag)) return ULANG_ERR_CODE;
-    // The tag rules, checked before anything is erased.
+    // The tag and flag rules, checked before anything is erased.
+    if (flag != LANG_NONE && flag >= NUM_LANG) return ULANG_ERR_FLAG;
     if (builtin != LANG_NONE && builtin >= NUM_LANG) return ULANG_ERR_CODE;
     if (flags & ULANG_FLAG_OVERRIDE) {
         if (builtin == LANG_NONE) return ULANG_ERR_NO_BASE;
@@ -697,7 +706,13 @@ uint8_t user_lang_begin(uint8_t slot, uint8_t flags, const uint8_t tag[ULANG_TAG
     h.base_hi     = (uint8_t)(base >> 8);
     h.flag_lang   = (flags & ULANG_FLAG_OVERRIDE) ? h.base_lang : ULANG_NO_BASE_BYTE;
     ulang_tag_text(h.code_text, tag);
-    flash_program_bytes(slot, 0, (const uint8_t*)&h, sizeof(h));
+    // One write: flash_program_bytes programs the whole page.
+    struct {
+        ulang_header_t h;
+        ulang_flag_t   f;
+    } page = {h, ulang_flag_make(flag)};
+    _Static_assert(offsetof(__typeof__(page), f) == ULANG_FLAG_OFFSET, "the flag follows the header");
+    flash_program_bytes(slot, 0, (const uint8_t*)&page, sizeof(page));
     request_disp_refresh();
     return ULANG_OK;
 }
@@ -806,6 +821,11 @@ bool user_lang_slot_info(uint8_t slot, ulang_header_t* out, bool* other_half) {
     if (!slot_valid(slot)) return false;
     memcpy(out, hdr(slot), sizeof(*out));
     return true;
+}
+
+poly_lang_t user_lang_chosen_flag(uint8_t slot) {
+    if (slot >= ULANG_SLOTS || !slot_valid(slot)) return LANG_NONE;
+    return ulang_flag_choice(flag_xip(slot), NUM_LANG);
 }
 
 bool user_lang_read(uint8_t slot, uint16_t offset, uint8_t* out, uint8_t n) {

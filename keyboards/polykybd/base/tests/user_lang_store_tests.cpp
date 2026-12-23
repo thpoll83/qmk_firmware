@@ -251,6 +251,34 @@ TEST(UserLangHeader, AVersion2SlotStillReads) {
     EXPECT_FALSE(ulang_header_fields_ok(&h, 0));
 }
 
+TEST(UserLangFlag, OnlyAStoredBuiltInIsAChoice) {
+    const ulang_flag_t de = ulang_flag_make(1);
+    EXPECT_EQ(ulang_flag_choice(&de, 243), 1u);
+    const ulang_flag_t first = ulang_flag_make(0);            // en-US is a choice too
+    EXPECT_EQ(ulang_flag_choice(&first, 243), 0u);
+    const ulang_flag_t high = ulang_flag_make(300);           // 16 bits
+    EXPECT_EQ(ulang_flag_choice(&high, 301), 300u);
+    EXPECT_EQ(ulang_flag_choice(&high, 300), LANG_NONE);      // not a built-in of this firmware
+    const ulang_flag_t none = ulang_flag_make(LANG_NONE);
+    EXPECT_EQ(ulang_flag_choice(&none, 243), LANG_NONE);
+    ulang_flag_t erased;                                      // a slot written before v53
+    std::memset(&erased, 0xFF, sizeof(erased));
+    EXPECT_EQ(std::memcmp(&erased, &none, sizeof(none)), 0);
+    EXPECT_EQ(ulang_flag_choice(&erased, 0xFFFF), LANG_NONE);
+    ulang_flag_t damaged = de;
+    damaged.lang = 2;
+    EXPECT_EQ(ulang_flag_choice(&damaged, 243), LANG_NONE);
+}
+
+TEST(UserLangFlag, TheHalvesSeeADifferentFlag) {
+    ulang_header_t h = valid_header(0);
+    h.header_crc = 0x12345678u;
+    const ulang_flag_t none = ulang_flag_make(LANG_NONE), de = ulang_flag_make(1), fr = ulang_flag_make(2);
+    EXPECT_EQ(ulang_slot_crc(&h, &none), h.header_crc);       // as firmware before v53 compares
+    EXPECT_NE(ulang_slot_crc(&h, &de), h.header_crc);
+    EXPECT_NE(ulang_slot_crc(&h, &de), ulang_slot_crc(&h, &fr));
+}
+
 TEST(UserLangCase, CapitalOfSmallLetter) {
     EXPECT_TRUE(ulang_case_pair(U'a', U'A'));
     EXPECT_TRUE(ulang_case_pair(U'\u00e9', U'\u00c9'));      // é É

@@ -9,7 +9,7 @@
 // A slot is one 4 KB flash sector at the top of the staging region (fw_staging.h:
 // slots 0..2 below the combo store, slots 3..15 below those), read in place (XIP): no
 // RAM copy.
-//   page 0 (256 B)   ulang_header_t, then 0xFF
+//   page 0 (256 B)   ulang_header_t, the chosen flag (ulang_flag_t, v53), then 0xFF
 //   pages 1..14      the legends: ULANG_KEYS x ULANG_VARIANTS cells, each
 //                    ULANG_CELL_WORDS little-endian uint32 codepoints, 0-terminated
 // The magic and the CRCs are programmed LAST, so an interrupted write leaves no valid
@@ -94,6 +94,40 @@ typedef struct {
 
 ULANG_STATIC_ASSERT(sizeof(ulang_header_t) == 56u, "ulang_header_t is 56 bytes");
 
+// The flag the user chose for the slot (v53), after the header in page 0: the number of
+// the built-in language whose flag it shows. Outside the header and its CRC, so a
+// firmware before v53 still reads the slot (it shows the flag of the tag's country).
+typedef struct {
+    uint16_t lang;                         // a built-in language number
+    uint16_t check;                        // ~lang; erased flash (0xFFFF, 0xFFFF) is no choice
+} ulang_flag_t;
+
+#define ULANG_FLAG_OFFSET   ((uint32_t)sizeof(ulang_header_t))
+ULANG_STATIC_ASSERT(ULANG_FLAG_OFFSET + sizeof(ulang_flag_t) <= ULANG_PAGE_BYTES, "the chosen flag is in page 0");
+
+// A request flag of cmd 51 op 1 (v53), never stored in the header: a flag number follows
+// the tag. A firmware before v53 refuses it.
+#define ULANG_REQ_FLAG      0x02u
+
+static inline ulang_flag_t ulang_flag_make(poly_lang_t lang) {
+    ulang_flag_t f;
+    f.lang  = (uint16_t)lang;
+    f.check = lang == LANG_NONE ? 0xFFFFu : (uint16_t)~(uint16_t)lang;
+    return f;
+}
+
+// The chosen flag, else LANG_NONE: nothing stored, damaged, or not one of `langs` built-ins.
+static inline poly_lang_t ulang_flag_choice(const ulang_flag_t *f, uint16_t langs) {
+    if (f->check != (uint16_t)~f->lang || f->lang >= langs) return LANG_NONE;
+    return (poly_lang_t)f->lang;
+}
+
+// What the two halves compare to see that they hold the same slot: the header CRC, and
+// the chosen flag, which that CRC does not cover.
+static inline uint32_t ulang_slot_crc(const ulang_header_t *h, const ulang_flag_t *f) {
+    return f->check == (uint16_t)~f->lang ? h->header_crc ^ (((uint32_t)f->lang << 16) | f->check) : h->header_crc;
+}
+
 // Reply status of cmd 51 (data[3]); also the reason a commit was refused.
 #define ULANG_OK            0u
 #define ULANG_ERR_SLOT      1u    // no such slot
@@ -107,6 +141,7 @@ ULANG_STATIC_ASSERT(sizeof(ulang_header_t) == 56u, "ulang_header_t is 56 bytes")
 #define ULANG_ERR_FLASH     9u    // the flash did not read back
 #define ULANG_ERR_BUSY      10u   // a firmware update or another flash write is running
 #define ULANG_ERR_OUTPUT    11u   // the outputs are damaged or not of the format (v52, user_lang_output.h)
+#define ULANG_ERR_FLAG      12u   // no built-in language has the number of the chosen flag (v53)
 
 // A codepoint a legend may hold: printable, not a surrogate, at most U+10FFFF.
 static inline bool ulang_cp_ok(uint32_t cp) {

@@ -7,8 +7,8 @@ panel. Moved out of `CLAUDE.md` on 2026-09-10: it is needed when you touch
 
 Each note is kept WHOLE, measurement attached. In this area the evidence IS the
 specification — the clamp order decides which edge loses on an over-size glyph, and
-`ALTGR_HALF_MIN_INK_H` is 8 because no hint that gets halved is 9 or 10 px tall — so
-a rule separated from its numbers is a rule nobody can re-derive.
+`ALTGR_HALF_MIN_INK_H` is 8 because on the Windows legends no hint that gets halved is
+9 or 10 px tall — so a rule separated from its numbers is a rule nobody can re-derive.
 
 **Two skills drive the work these notes describe**: `tune-lang-lut-cells` for a
 change across many layouts, and `keycap-layout-preview` for placing and MEASURING a
@@ -162,19 +162,24 @@ that metric hid a real digit collision for a round.
   - ⚠️ **The one size test that REMAINS is the mark guard, and its threshold IS
     measured.** Halving a glyph that is already tiny destroys it — a Hebrew nikud is
     2×3 px and comes out a dot. `ALTGR_HALF_MIN_INK_H` is **8**: a hint up to 8 px tall
-    stays full size. Count the hints only on the layouts that halve them (firmware
-    1.28.1, Windows legends):
+    stays full size. Count the hints only on the layouts that halve them, without the
+    cells that start with `HINT_BASE` (Windows legends, 2026-12-23):
 
     | ink height | 1 to 7 px | 8 px | 9 and 10 px | 11 px and more |
     |---|---|---|---|---|
-    | hints | 16 | 4 | 0 | 144 |
+    | hints | 7 | 1 | 0 | 138 |
 
-    The four at 8 px are marks: R on `ar-MA`, `ar-DZ` and `ar-TN` (dammatan and shadda)
-    and W on `te-IN` (AI length mark). The Linux and macOS legends have one hint in the
-    gap, the degree sign on Q of `ps-AF` (9 px), and it is still a ring at half size.
-    Up to firmware 1.28.1 the limit was 7, chosen when no hint was 8 px tall. The new
-    legends of 1.28 brought these four. A host test (`oled_preview_hint_pair_test.py`) fails when a hint
+    The hint at 8 px is the AI length mark on W of `te-IN`. The Linux and macOS legends
+    have one hint in the gap, the degree sign on Q of `ps-AF` (9 px), and it is still a
+    ring at half size. Up to firmware 1.28.1 the limit was 7, chosen when no hint was
+    8 px tall. A host test (`oled_preview_hint_pair_test.py`) fails when a hint
     is 1 px over the limit. Measure the table again then, and choose the limit from it.
+  - **Two marks in one hint** (a vowel mark and a shadda, Q W E R C V on `ar-MA`, `ar-DZ`
+    and `ar-TN`): the font draws the shadda through a mark above the letter (Q W E R), and
+    22 px or more above a mark below it (C V). The cell draws the vowel mark, moves down
+    with `\x05` (2 px each) and draws the shadda, so the two are 1 px apart or a little
+    more. It starts with `HINT_BASE` (`\x17`), because the marks cannot be recognised at
+    half size.
   - **Measured**: hint-on-hint overlap 1 key / 22 px → **0**, `.text` +192 B, `.rodata`
     +1920 B (three settings rows at `int8_t[NUM_LANG*4]` = 640 B each), `.data`/`.bss`
     byte-identical and the monolith's `.heap` unchanged (the halving scratch is on the

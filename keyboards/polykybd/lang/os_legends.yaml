@@ -278,7 +278,8 @@ km-KH:
     KC_0: {base: "KHMER_17E0", shift: ")", caps: "KHMER_17E0", altgr: "}"}
     KC_MINUS: {base: "KHMER_17A5", shift: "KHMR_DC_17CC", caps: "KHMER_17A5", altgr: "x"}
     KC_EQUAL: {base: "KHMER_17B2", shift: "EQUALS", caps: "KHMER_17B2", altgr: ""}
-    KC_LBRC: {base: "KHMR_DC_17C0", shift: "KHMR_DC_17BF", caps: "KHMR_DC_17C0", altgr: "KHMER_17A9"}
+    # The Shift hint at half size: at full size it covers the AltGr hint.
+    KC_LBRC: {base: "KHMR_DC_17C0", shift: "U\"\\x10\" KHMR_DC_17BF", caps: "KHMR_DC_17C0", altgr: "KHMER_17A9"}
     KC_RBRC: {base: "KHMER_17AA", shift: "KHMER_17A7", caps: "KHMER_17AA", altgr: "KHMER_17B3"}
     KC_BACKSLASH: {base: "KHMER_17AE", shift: "KHMER_17AD", caps: "KHMER_17AE", altgr: "BACKSLASH"}
     KC_NONUS_HASH: {base: "KHMER_17AE", shift: "KHMER_17AD", caps: "KHMER_17AE", altgr: "BACKSLASH"}

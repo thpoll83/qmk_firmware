@@ -10908,7 +10908,7 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  kn-IN    */  KANNADA_0CA1,                 KANNADA_0CA2,                 KANNADA_0CA1,                 NULL,
     /*  ml-IN    */  MALAYALAM_0D21,               MALAYALAM_0D22,               MALAYALAM_0D21,               NULL,
     /*  or-IN    */  ORIYA_0B21,                   ORIYA_0B22,                   ORIYA_0B21,                   ORIYA_0B5C,
-    /*  si-LK    */  SINHALA_0DA4,                 SINHALA_0DA5,                 U"[",                         U"[",
+    /*  si-LK    */  SINHALA_0DA4,                 U"\x10" SINHALA_0DA5,         U"[",                         U"[",
     /*  km-KH    */  KHMR_DC_17BE,                 NULL,                         KHMR_DC_17BE,                 U"\x06\x06\x06\x06\x06" U"[",
     /*  lo-LA    */  LAO_0E9A,                     U"-",                         LAO_0E9A,                     NULL,
     /*  my-MM    */  MYANMAR_101F,                 MYANMAR_1027,                 MYANMAR_101F,                 U"[",
@@ -22269,7 +22269,7 @@ static const os_legend_t os_legends[] = {
     {LANG_KMKH, OS_LEGEND_LINUX, 42, VAR_CAPS, KHMER_17B2},  /* KC_EQUAL */
     {LANG_KMKH, OS_LEGEND_LINUX, 42, VAR_ALTGR, NULL},  /* KC_EQUAL */
     {LANG_KMKH, OS_LEGEND_LINUX, 43, VAR_SMALL, KHMR_DC_17C0},  /* KC_LBRC */
-    {LANG_KMKH, OS_LEGEND_LINUX, 43, VAR_SHIFT, KHMR_DC_17BF},  /* KC_LBRC */
+    {LANG_KMKH, OS_LEGEND_LINUX, 43, VAR_SHIFT, U"\x10" KHMR_DC_17BF},  /* KC_LBRC */
     {LANG_KMKH, OS_LEGEND_LINUX, 43, VAR_CAPS, KHMR_DC_17C0},  /* KC_LBRC */
     {LANG_KMKH, OS_LEGEND_LINUX, 43, VAR_ALTGR, KHMER_17A9},  /* KC_LBRC */
     {LANG_KMKH, OS_LEGEND_LINUX, 44, VAR_SMALL, KHMER_17AA},  /* KC_RBRC */

@@ -3128,6 +3128,7 @@
 #define KHMER_19FD                  	U"\x19FD"
 #define KHMER_19FE                  	U"\x19FE"
 #define KHMER_19FF                  	U"\x19FF"
+#define TIBETAN_0FB9                	U"\xFB9"
 //[[[end]]]
 
 // The two layer-key marks, resident in IconsFont beside ICON_LAYER. Defined here

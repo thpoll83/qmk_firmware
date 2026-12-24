@@ -949,43 +949,20 @@ unreviewed:
           base: [ঁ, z]
           shift: [ঃ, Z]
       windows:
-        KC_0:
-          altgr: [০, '0']
-          base: ['0', ০]
         KC_1:
-          altgr: [১, '1']
-          base: ['1', ১]
           shift: [অ্যা, null]
-        KC_2:
-          altgr: [২, '2']
-          base: ['2', ২]
         KC_3:
-          altgr: [৩, '3']
-          base: ['3', ৩]
           shift: [্র, '#']
         KC_4:
-          altgr: [৪, '4']
-          base: ['4', ৪]
           shift: [র্, $]
         KC_5:
-          altgr: [৫, '5']
-          base: ['5', ৫]
           shift: [জ্র, '%']
         KC_6:
-          altgr: [৬, '6']
-          base: ['6', ৬]
           shift: [ত্ষ, ^]
         KC_7:
-          altgr: [৭, '7']
-          base: ['7', ৭]
           shift: [ক্র, '&']
         KC_8:
-          altgr: [৮, '8']
-          base: ['8', ৮]
           shift: [শ্র, '*']
-        KC_9:
-          altgr: [৯, '9']
-          base: ['9', ৯]
         KC_DOT:
           shift: ['{', null]
     bn-IN:

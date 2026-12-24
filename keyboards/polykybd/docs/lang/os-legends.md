@@ -85,6 +85,7 @@ layout the host selects (`polyhost/input/xkb_variants.py`).
 | ig-NG | Linux | xkb `ng(igbo)`: ị ṅ ụ ọ on the base of Q X ; [, the replaced characters on AltGr; no AltGr letters on I U O N; Shift+4 ₦, AltGr+4 $ |
 | ig-NG | macOS | Shift+6 types &, Caps Lock+6 types I (Apple's table) |
 | ha-NG | Linux | the host selects plain `ng` (`ng(hausa)` has no ɓ or ƙ): no AltGr letters; Shift+4 ₦, AltGr+4 $ |
+| bn-BD | Linux, macOS | the digits ১ to ০, with 1 to 0 as hints (Windows Bangla `00000445`: 1 to 0, with ১ to ০ on AltGr). The hints are not checked: AltGr types other signs on xkb `bd`, and on macOS 15 Caps Lock types 1 to 0 |
 | fa-IR | Linux | xkb `ir`: the digits ۱ to ۰, with ٬ ٫ ﷼ ٪ × ، on Shift+2 to 7 and @ # $ % ^ & • on AltGr+2 to 8 (Windows Persian: 1 to 0, with ۱ to ۰ on AltGr); ۀ on AltGr+G (Windows: Shift+G) |
 | fa-IR | macOS | Apple Persian: the digits ۱ to ۰, ❊ on Shift+2, ٪ on Shift+5, no AltGr hint on the digits (Option types the same digit) |
 | ku-IQ | Linux | xkb `iq(ku_ara)`: the Latin digit on AltGr, % on Shift+5 (Windows Central Kurdish: nothing on AltGr, ٪ on Shift+5) |
@@ -137,7 +138,7 @@ The column has the AltGr hints of Windows, the `linux` and `macos` blocks the di
 ck-US is the only layout with AltGr entries in a `windows` block: its 1 2 3 keys type words
 on Windows. The characters come from the rule above.
 
-Not covered: en-IE, bm-ML, bn-BD and ka-GE, where CLDR has no file for the default
+Not covered: en-IE, bm-ML and ka-GE, where CLDR has no file for the default
 Windows layout or the default is unclear. Which form a dead-key glyph takes
 (`~` not `˜`, `°` not `˚`) is the rule in [`dead-keys.md`](dead-keys.md).
 

@@ -179,7 +179,10 @@ that metric hid a real digit collision for a round.
     22 px or more above a mark below it (C V). The cell draws the vowel mark, moves down
     with `\x05` (2 px each) and draws the shadda, so the two are 1 px apart or a little
     more. It starts with `HINT_BASE` (`\x17`), because the marks cannot be recognised at
-    half size.
+    half size. No test reports two marks that are drawn through each other in one cell:
+    look at every cell that has two marks and no letter. On `bo-CN` two of six such cells
+    were wrong. C has the combined glyph (U+0FB9) at full size now, because the hint face
+    does not have it. On U the second mark is 4 px lower.
   - **Measured**: hint-on-hint overlap 1 key / 22 px → **0**, `.text` +192 B, `.rodata`
     +1920 B (three settings rows at `int8_t[NUM_LANG*4]` = 640 B each), `.data`/`.bss`
     byte-identical and the monolith's `.heap` unchanged (the halving scratch is on the

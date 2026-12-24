@@ -785,7 +785,7 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  km-KH    */  KHMER_1785,                   KHMER_1787,                   KHMER_1785,                   U"&",
     /*  lo-LA    */  LAO_0EC1,                     LAO_0EAF,                     LAO_0EC1,                     NULL,
     /*  my-MM    */  MYANMAR_1001,                 U"\b\b" MYANMAR_1003,         NULL,                         U"c",
-    /*  bo-CN    */  TIBETAN_0F40,                 TIBETAN_0F69,                 NULL,                         U"\xf90\xfb5",
+    /*  bo-CN    */  TIBETAN_0F40,                 TIBETAN_0F69,                 NULL,                         U"\x17" TIBETAN_0FB9,
     /*  dz-BT    */  TIBETAN_0F60,                 U"\x19" TIBT_DC_0F71,         TIBETAN_0F60,                 U"\x1b" TIBETAN_0F03,
     /*  dv-MV    */  THAANA_0797,                  THAANA_079D,                  THAANA_0797,                  NULL,
     /*  zg-MA    */  TIFINAGH_2D5B,                NULL,                         TIFINAGH_2D5B,                NULL,
@@ -5231,7 +5231,7 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  km-KH    */  KHMR_DC_17BB,                 U"\b\b" KHMR_DC_17BC,         KHMR_DC_17BB,                 KHMER_17A7,
     /*  lo-LA    */  LAOO_DC_0EB5,                 NULL,                         LAOO_DC_0EB5,                 NULL,
     /*  my-MM    */  MYANMAR_1000,                 U"\x06\x06" MYANMAR_1025,     NULL,                         U"u",
-    /*  bo-CN    */  TIBT_DC_0F74,                 TIBT_DC_0F18,                 NULL,                         U"\xf71\xf74",
+    /*  bo-CN    */  TIBT_DC_0F74,                 TIBT_DC_0F18,                 NULL,                         U"\xf71\x05\x05\xf74",
     /*  dz-BT    */  TIBT_DC_0F7A,                 U"\x06\x06" TIBT_DC_0F7B,     TIBT_DC_0F7A,                 U"\x05\x05\x05" TIBETAN_0F1C,
     /*  dv-MV    */  THAA_DC_07AA,                 THAA_DC_07AB,                 THAA_DC_07AA,                 NULL,
     /*  zg-MA    */  TIFINAGH_2D53,                NULL,                         TIFINAGH_2D53,                NULL,
@@ -28288,7 +28288,7 @@ static const shift_altgr_t shift_altgr[] = {
     {LANG_MYMM, OS_LEGEND_LINUX, 53, U"\U000000A6"},  /* KC_NONUS_BACKSLASH */
     {LANG_BOCN, OS_LEGEND_LINUX, 0, U"\U00000FC4"},  /* KC_A */
     {LANG_BOCN, OS_LEGEND_LINUX, 1, U"\U00000F82"},  /* KC_B */
-    {LANG_BOCN, OS_LEGEND_LINUX, 2, U"\U00000F90\U00000FB5"},  /* KC_C */
+    {LANG_BOCN, OS_LEGEND_LINUX, 2, U"\U00000FB9"},  /* KC_C */
     {LANG_BOCN, OS_LEGEND_LINUX, 3, U"\U00000F9C"},  /* KC_D */
     {LANG_BOCN, OS_LEGEND_LINUX, 4, U"\U00000FBE"},  /* KC_E */
     {LANG_BOCN, OS_LEGEND_LINUX, 5, U"\U00000F57"},  /* KC_F */

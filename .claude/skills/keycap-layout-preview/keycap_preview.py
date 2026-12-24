@@ -64,7 +64,7 @@ VAR_SMALL, VAR_SHIFT, VAR_CAPS, VAR_ALTGR = range(4)
 
 WIN_X0, WIN_X1 = BUFFER_X, BUFFER_X + VIS_W - 1
 WIN_Y1 = H - 1
-ALTGR_HALF_MIN_INK_H = 7  # the firmware's mark guard, measured there
+ALTGR_HALF_MIN_INK_H = 8  # the same value as in keys_com/render_key.c
 
 # --- glyphs ------------------------------------------------------------------
 

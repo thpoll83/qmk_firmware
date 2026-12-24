@@ -532,7 +532,7 @@ languages:
     macos: {source: Portuguese}
   bn-BD:
     windows: {klid: "00000445"}  # Bangla
-    linux: {xkb: "bd"}
+    linux: {xkb: "in(ben)"}
     macos: {source: Bangla}
   en-IN:
     windows: {klid: "00004009"}  # English (India)

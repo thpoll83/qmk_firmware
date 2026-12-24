@@ -85,7 +85,8 @@ layout the host selects (`polyhost/input/xkb_variants.py`).
 | ig-NG | Linux | xkb `ng(igbo)`: ị ṅ ụ ọ on the base of Q X ; [, the replaced characters on AltGr; no AltGr letters on I U O N; Shift+4 ₦, AltGr+4 $ |
 | ig-NG | macOS | Shift+6 types &, Caps Lock+6 types I (Apple's table) |
 | ha-NG | Linux | the host selects plain `ng` (`ng(hausa)` has no ɓ or ƙ): no AltGr letters; Shift+4 ₦, AltGr+4 $ |
-| bn-BD | Linux, macOS | the digits ১ to ০, with 1 to 0 as hints (Windows Bangla `00000445`: 1 to 0, with ১ to ০ on AltGr). The hints are not checked: AltGr types other signs on xkb `bd`, and on macOS 15 Caps Lock types 1 to 0 |
+| bn-BD | Linux | the host selects xkb `in(ben)`, as for bn-IN: the digits ১ to ০ without a hint (Shift and AltGr type the same digit), ঋ and য় on the base of = and /, the sign । on Shift+. (Windows Bangla `00000445`: 1 to 0, with ১ to ০ on AltGr). xkb `bd` types another character than the keycap on 32 keys |
+| bn-BD | macOS | Apple Bangla (measured on macOS 15.8): the digits ১ to ০, 1 to 0 with Caps Lock, { } on Option+9 and 0 |
 | fa-IR | Linux | xkb `ir`: the digits ۱ to ۰, with ٬ ٫ ﷼ ٪ × ، on Shift+2 to 7 and @ # $ % ^ & • on AltGr+2 to 8 (Windows Persian: 1 to 0, with ۱ to ۰ on AltGr); ۀ on AltGr+G (Windows: Shift+G) |
 | fa-IR | macOS | Apple Persian: the digits ۱ to ۰, ❊ on Shift+2, ٪ on Shift+5, no AltGr hint on the digits (Option types the same digit) |
 | ku-IQ | Linux | xkb `iq(ku_ara)`: the Latin digit on AltGr, % on Shift+5 (Windows Central Kurdish: nothing on AltGr, ٪ on Shift+5) |
@@ -213,8 +214,8 @@ Before you change a legend because an OS types something else:
   is read from Microsoft's layout DLLs through kbdlayout.info, because CLDR 42 has the Shift
   character where Caps Lock acts on AltGr only.
 - `caps-unreviewed` is the same for the legends with Caps Lock on, which the check has
-  compared since 2026-12-22. The 38 cells left are in languages whose keycaps show another
-  layout than the reference (hy-AM, iu-CA, se-*, ro-*, en-CA, cr-CA, bn-BD).
+  compared since 2026-12-22. The 37 cells left are in languages whose keycaps show another
+  layout than the reference (hy-AM, iu-CA, se-*, ro-*, en-CA, cr-CA).
 - The other groups are exceptions. `confirmed` is the date the maintainer agreed; without it
   the reason is an assumption. `check_legends_os.py --review` lists them, unconfirmed ones
   first, then the longest unreviewed. When an exception still makes sense, write the date

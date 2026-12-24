@@ -196,6 +196,9 @@ si-LK:
     # digits and punctuation. Every key that differs from the Windows column is listed
     # with all four legends; lang/scripts/_gen_tier3a_cols.py writes this block
     # (si_linux). xkeyboard-config 2.41.
+    # Q: modern Sinhala does not use the Shift letter (U+0D8E), and there is no room for both,
+    # so it is drawn only while Shift is held (\x19, HINT_HELD). W and Z keep the small preview:
+    # their Shift letters are in use, and printed keyboards show both letters.
     KC_A: {base: "SINHALA_0D85", shift: "SINHALA_0D86", caps: "SINHALA_0D85", altgr: ""}
     KC_B: {base: "SINHALA_0DB6", shift: "SINHALA_0DB7", caps: "SINHALA_0DB6", altgr: ""}
     KC_C: {base: "SINHALA_0DA0", shift: "SINHALA_0DA1", caps: "SINHALA_0DA0", altgr: ""}
@@ -212,7 +215,7 @@ si-LK:
     KC_N: {base: "SINHALA_0DB1", shift: "SINHALA_0DAB", caps: "SINHALA_0DB1", altgr: "SINH_DC_0D82"}
     KC_O: {base: "SINHALA_0D94", shift: "SINHALA_0D95", caps: "SINHALA_0D94", altgr: "SINH_DC_0DDC"}
     KC_P: {base: "SINHALA_0DB4", shift: "SINHALA_0DB5", caps: "SINHALA_0DB4", altgr: ""}
-    KC_Q: {base: "SINHALA_0D8D", shift: 'U"\x10\f\f\x06\x06\x06\x06\x06" SINHALA_0D8E', caps: "SINHALA_0D8D", altgr: 'U"\f\b" SINH_DC_0DD8'}
+    KC_Q: {base: "SINHALA_0D8D", shift: 'U"\x19" SINHALA_0D8E', caps: "SINHALA_0D8D", altgr: 'U"\f\b" SINH_DC_0DD8'}
     KC_R: {base: "SINHALA_0DBB", shift: "SINH_DC_0DCA", caps: "SINHALA_0DBB", altgr: ""}
     KC_S: {base: "SINHALA_0DC3", shift: "SINHALA_0DC1", caps: "SINHALA_0DC3", altgr: "SINHALA_0DC2"}
     KC_T: {base: "SINHALA_0DAD", shift: "SINHALA_0DAE", caps: "SINHALA_0DAD", altgr: "SINHALA_0DA7"}
@@ -609,14 +612,37 @@ fa-IR:
   linux:
     # xkb ir types < with Shift, Windows Persian >; the screen mirrors both.
     KC_DOT: {shift: ">", altgr: "'"}
-    # xkb has ﷼ on Shift+4, and ۀ on AltGr+G; Windows has ۀ on Shift+G.
-    KC_4: {base: "4", shift: "ARABIC_FDFC", caps: "4"}
+    # The digit row of xkb ir: Persian digits, and ٬ ٫ ﷼ ٪ × ، on Shift+2 to 7. AltGr types the
+    # signs of the US layout (AltGr+1 the grave accent, which AltGr is not needed for). Windows
+    # Persian types the Latin digits, which the column shows.
+    KC_1: {base: "ARABIC_EXT_INDIC_1", shift: "!", caps: "ARABIC_EXT_INDIC_1", altgr: ""}
+    KC_2: {base: "ARABIC_EXT_INDIC_2", shift: "٬", caps: "ARABIC_EXT_INDIC_2", altgr: "@"}
+    KC_3: {base: "ARABIC_EXT_INDIC_3", shift: "٫", caps: "ARABIC_EXT_INDIC_3", altgr: "#"}
+    KC_4: {base: "ARABIC_EXT_INDIC_4", shift: "ARABIC_FDFC", caps: "ARABIC_EXT_INDIC_4", altgr: 'U"\x06\x06$"'}
+    KC_5: {base: "ARABIC_EXT_INDIC_5", shift: "٪", caps: "ARABIC_EXT_INDIC_5", altgr: "%"}
+    KC_6: {base: "ARABIC_EXT_INDIC_6", shift: "MUL_SIGN", caps: "ARABIC_EXT_INDIC_6", altgr: "^"}
+    KC_7: {base: "ARABIC_EXT_INDIC_7", shift: "ARABIC_COMMA", caps: "ARABIC_EXT_INDIC_7", altgr: "&"}
+    KC_8: {base: "ARABIC_EXT_INDIC_8", shift: "*", caps: "ARABIC_EXT_INDIC_8", altgr: "PUNCT_2022"}
+    KC_9: {base: "ARABIC_EXT_INDIC_9", shift: "(", caps: "ARABIC_EXT_INDIC_9", altgr: ""}
+    KC_0: {base: "ARABIC_EXT_INDIC_0", shift: ")", caps: "ARABIC_EXT_INDIC_0", altgr: ""}
+    # xkb has ۀ on AltGr+G; Windows has it on Shift+G.
     KC_G: {shift: "ARABIC_ALEF_HAMZA_A", altgr: ""}
     KC_E: {altgr: "EURO_SIGN"}
     KC_SEMICOLON: {altgr: ";"}
     KC_QUOTE: {altgr: "QUOTE"}
     KC_COMMA: {altgr: "COMMA"}
   macos:
+    # Apple Persian (CLDR 42 fa-t-k0-osx): Persian digits, also with Option; ❊ on Shift+2, ٪ on Shift+5.
+    KC_1: {base: "ARABIC_EXT_INDIC_1", shift: "!", caps: "ARABIC_EXT_INDIC_1", altgr: ""}
+    KC_2: {base: "ARABIC_EXT_INDIC_2", shift: "❊", caps: "ARABIC_EXT_INDIC_2", altgr: ""}
+    KC_3: {base: "ARABIC_EXT_INDIC_3", shift: "#", caps: "ARABIC_EXT_INDIC_3", altgr: ""}
+    KC_4: {base: "ARABIC_EXT_INDIC_4", shift: "$", caps: "ARABIC_EXT_INDIC_4", altgr: ""}
+    KC_5: {base: "ARABIC_EXT_INDIC_5", shift: "٪", caps: "ARABIC_EXT_INDIC_5", altgr: ""}
+    KC_6: {base: "ARABIC_EXT_INDIC_6", shift: "^", caps: "ARABIC_EXT_INDIC_6", altgr: ""}
+    KC_7: {base: "ARABIC_EXT_INDIC_7", shift: "&", caps: "ARABIC_EXT_INDIC_7", altgr: ""}
+    KC_8: {base: "ARABIC_EXT_INDIC_8", shift: "*", caps: "ARABIC_EXT_INDIC_8", altgr: ""}
+    KC_9: {base: "ARABIC_EXT_INDIC_9", shift: "(", caps: "ARABIC_EXT_INDIC_9", altgr: ""}
+    KC_0: {base: "ARABIC_EXT_INDIC_0", shift: ")", caps: "ARABIC_EXT_INDIC_0", altgr: ""}
     KC_RBRC: {altgr: "ARABIC_TEH_MARBUTA"}
     KC_QUOTE: {altgr: "ARMENIAN_2026"}
     KC_COMMA: {altgr: "COMMA"}
@@ -4325,6 +4351,18 @@ az-AZ:
 
 vi-VN:
   linux:
+    # xkb vn has no digits on AltGr (Windows and macOS have). It types ` ~ ´ on AltGr+5 7 8:
+    # no hint, because the same accent is the main legend of these keys (altgr_use.py).
+    KC_1: {altgr: ""}
+    KC_2: {altgr: ""}
+    KC_3: {altgr: ""}
+    KC_4: {altgr: ""}
+    KC_5: {altgr: ""}
+    KC_6: {altgr: ""}
+    KC_7: {altgr: ""}
+    KC_8: {altgr: ""}
+    KC_9: {altgr: ""}
+    KC_0: {altgr: ""}
     KC_EQUAL: {altgr: ""}
     KC_LBRC: {altgr: ""}
     KC_RBRC: {altgr: ""}
@@ -4510,10 +4548,35 @@ en-NG:
 
 ku-IQ:
   linux:
+    # xkb iq(ku_ara): the Latin digit on AltGr, % on Shift+5. Windows types ٪ there and nothing
+    # on AltGr.
+    KC_1: {altgr: "1"}
+    KC_2: {altgr: "2"}
+    KC_3: {altgr: "3"}
+    KC_4: {altgr: "4"}
+    KC_5: {shift: "%", altgr: "5"}
+    KC_6: {altgr: "6"}
+    KC_7: {altgr: "7"}
+    KC_8: {altgr: "8"}
+    KC_9: {altgr: "9"}
+    KC_0: {altgr: "0"}
     KC_MINUS: {altgr: "_"}
     KC_GRAVE: {altgr: "~"}
     KC_COMMA: {altgr: "COMMA"}
     KC_SLASH: {altgr: "?"}
+  macos:
+    # Apple Kurdish-Sorani (CLDR 42 ckb-t-k0-osx): Caps Lock types the Latin digits, and so does
+    # Option on 1 to 7. Option+8 types 9, Option+9 and 0 type brackets: no hint there.
+    KC_1: {caps: "1", altgr: "1"}
+    KC_2: {caps: "2", altgr: "2"}
+    KC_3: {caps: "3", altgr: "3"}
+    KC_4: {caps: "4", altgr: "4"}
+    KC_5: {shift: "%", caps: "5", altgr: "5"}
+    KC_6: {caps: "6", altgr: "6"}
+    KC_7: {caps: "7", altgr: "7"}
+    KC_8: {caps: "8"}
+    KC_9: {caps: "9"}
+    KC_0: {caps: "0"}
 
 ms-MY:
   macos:

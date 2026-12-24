@@ -199,7 +199,8 @@ Chinese, which need an input method, and for a user language without outputs. Th
   Ctrl+Z is on the German Z. Ctrl and `+` send Ctrl and `=`. Other shortcuts, and all in
   mode 4, send the physical key.
 - **AltGr**: a legend of two characters (`[ {` on Romanian) shows AltGr and Shift + AltGr,
-  and types them.
+  and types them. When the second character is a combining mark, the two are one text and
+  AltGr types both (vowel mark and shadda on the Arabic layouts of North Africa).
 - **Shift + AltGr** types the character that the keycap shows with both held (Ę on the
   Polish E): `translate_keycode_altgr_hint()`, from `lang/shift_altgr.py`. A keycap that
   shows nothing sends the physical key. `lang/tests/typed_legends_test.py` compares every

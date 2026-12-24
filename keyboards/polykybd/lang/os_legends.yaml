@@ -612,14 +612,37 @@ fa-IR:
   linux:
     # xkb ir types < with Shift, Windows Persian >; the screen mirrors both.
     KC_DOT: {shift: ">", altgr: "'"}
-    # xkb has ﷼ on Shift+4, and ۀ on AltGr+G; Windows has ۀ on Shift+G.
-    KC_4: {base: "4", shift: "ARABIC_FDFC", caps: "4"}
+    # The digit row of xkb ir: Persian digits, and ٬ ٫ ﷼ ٪ × ، on Shift+2 to 7. AltGr types the
+    # signs of the US layout (AltGr+1 the grave accent, which AltGr is not needed for). Windows
+    # Persian types the Latin digits, which the column shows.
+    KC_1: {base: "ARABIC_EXT_INDIC_1", shift: "!", caps: "ARABIC_EXT_INDIC_1", altgr: ""}
+    KC_2: {base: "ARABIC_EXT_INDIC_2", shift: "٬", caps: "ARABIC_EXT_INDIC_2", altgr: "@"}
+    KC_3: {base: "ARABIC_EXT_INDIC_3", shift: "٫", caps: "ARABIC_EXT_INDIC_3", altgr: "#"}
+    KC_4: {base: "ARABIC_EXT_INDIC_4", shift: "ARABIC_FDFC", caps: "ARABIC_EXT_INDIC_4", altgr: 'U"\x06\x06$"'}
+    KC_5: {base: "ARABIC_EXT_INDIC_5", shift: "٪", caps: "ARABIC_EXT_INDIC_5", altgr: "%"}
+    KC_6: {base: "ARABIC_EXT_INDIC_6", shift: "MUL_SIGN", caps: "ARABIC_EXT_INDIC_6", altgr: "^"}
+    KC_7: {base: "ARABIC_EXT_INDIC_7", shift: "ARABIC_COMMA", caps: "ARABIC_EXT_INDIC_7", altgr: "&"}
+    KC_8: {base: "ARABIC_EXT_INDIC_8", shift: "*", caps: "ARABIC_EXT_INDIC_8", altgr: "PUNCT_2022"}
+    KC_9: {base: "ARABIC_EXT_INDIC_9", shift: "(", caps: "ARABIC_EXT_INDIC_9", altgr: ""}
+    KC_0: {base: "ARABIC_EXT_INDIC_0", shift: ")", caps: "ARABIC_EXT_INDIC_0", altgr: ""}
+    # xkb has ۀ on AltGr+G; Windows has it on Shift+G.
     KC_G: {shift: "ARABIC_ALEF_HAMZA_A", altgr: ""}
     KC_E: {altgr: "EURO_SIGN"}
     KC_SEMICOLON: {altgr: ";"}
     KC_QUOTE: {altgr: "QUOTE"}
     KC_COMMA: {altgr: "COMMA"}
   macos:
+    # Apple Persian (CLDR 42 fa-t-k0-osx): Persian digits, also with Option; ❊ on Shift+2, ٪ on Shift+5.
+    KC_1: {base: "ARABIC_EXT_INDIC_1", shift: "!", caps: "ARABIC_EXT_INDIC_1", altgr: ""}
+    KC_2: {base: "ARABIC_EXT_INDIC_2", shift: "❊", caps: "ARABIC_EXT_INDIC_2", altgr: ""}
+    KC_3: {base: "ARABIC_EXT_INDIC_3", shift: "#", caps: "ARABIC_EXT_INDIC_3", altgr: ""}
+    KC_4: {base: "ARABIC_EXT_INDIC_4", shift: "$", caps: "ARABIC_EXT_INDIC_4", altgr: ""}
+    KC_5: {base: "ARABIC_EXT_INDIC_5", shift: "٪", caps: "ARABIC_EXT_INDIC_5", altgr: ""}
+    KC_6: {base: "ARABIC_EXT_INDIC_6", shift: "^", caps: "ARABIC_EXT_INDIC_6", altgr: ""}
+    KC_7: {base: "ARABIC_EXT_INDIC_7", shift: "&", caps: "ARABIC_EXT_INDIC_7", altgr: ""}
+    KC_8: {base: "ARABIC_EXT_INDIC_8", shift: "*", caps: "ARABIC_EXT_INDIC_8", altgr: ""}
+    KC_9: {base: "ARABIC_EXT_INDIC_9", shift: "(", caps: "ARABIC_EXT_INDIC_9", altgr: ""}
+    KC_0: {base: "ARABIC_EXT_INDIC_0", shift: ")", caps: "ARABIC_EXT_INDIC_0", altgr: ""}
     KC_RBRC: {altgr: "ARABIC_TEH_MARBUTA"}
     KC_QUOTE: {altgr: "ARMENIAN_2026"}
     KC_COMMA: {altgr: "COMMA"}
@@ -4328,6 +4351,18 @@ az-AZ:
 
 vi-VN:
   linux:
+    # xkb vn has no digits on AltGr (Windows and macOS have). It types ` ~ ´ on AltGr+5 7 8:
+    # no hint, because the same accent is the main legend of these keys (altgr_use.py).
+    KC_1: {altgr: ""}
+    KC_2: {altgr: ""}
+    KC_3: {altgr: ""}
+    KC_4: {altgr: ""}
+    KC_5: {altgr: ""}
+    KC_6: {altgr: ""}
+    KC_7: {altgr: ""}
+    KC_8: {altgr: ""}
+    KC_9: {altgr: ""}
+    KC_0: {altgr: ""}
     KC_EQUAL: {altgr: ""}
     KC_LBRC: {altgr: ""}
     KC_RBRC: {altgr: ""}
@@ -4513,10 +4548,35 @@ en-NG:
 
 ku-IQ:
   linux:
+    # xkb iq(ku_ara): the Latin digit on AltGr, % on Shift+5. Windows types ٪ there and nothing
+    # on AltGr.
+    KC_1: {altgr: "1"}
+    KC_2: {altgr: "2"}
+    KC_3: {altgr: "3"}
+    KC_4: {altgr: "4"}
+    KC_5: {shift: "%", altgr: "5"}
+    KC_6: {altgr: "6"}
+    KC_7: {altgr: "7"}
+    KC_8: {altgr: "8"}
+    KC_9: {altgr: "9"}
+    KC_0: {altgr: "0"}
     KC_MINUS: {altgr: "_"}
     KC_GRAVE: {altgr: "~"}
     KC_COMMA: {altgr: "COMMA"}
     KC_SLASH: {altgr: "?"}
+  macos:
+    # Apple Kurdish-Sorani (CLDR 42 ckb-t-k0-osx): Caps Lock types the Latin digits, and so does
+    # Option on 1 to 7. Option+8 types 9, Option+9 and 0 type brackets: no hint there.
+    KC_1: {caps: "1", altgr: "1"}
+    KC_2: {caps: "2", altgr: "2"}
+    KC_3: {caps: "3", altgr: "3"}
+    KC_4: {caps: "4", altgr: "4"}
+    KC_5: {shift: "%", caps: "5", altgr: "5"}
+    KC_6: {caps: "6", altgr: "6"}
+    KC_7: {caps: "7", altgr: "7"}
+    KC_8: {caps: "8"}
+    KC_9: {caps: "9"}
+    KC_0: {caps: "0"}
 
 ms-MY:
   macos:

@@ -85,7 +85,11 @@ layout the host selects (`polyhost/input/xkb_variants.py`).
 | ig-NG | Linux | xkb `ng(igbo)`: ị ṅ ụ ọ on the base of Q X ; [, the replaced characters on AltGr; no AltGr letters on I U O N; Shift+4 ₦, AltGr+4 $ |
 | ig-NG | macOS | Shift+6 types &, Caps Lock+6 types I (Apple's table) |
 | ha-NG | Linux | the host selects plain `ng` (`ng(hausa)` has no ɓ or ƙ): no AltGr letters; Shift+4 ₦, AltGr+4 $ |
-| fa-IR | Linux | xkb `ir`: ﷼ on Shift+4, and ۀ on AltGr+G (Windows Persian: Shift+G) |
+| fa-IR | Linux | xkb `ir`: the digits ۱ to ۰, with ٬ ٫ ﷼ ٪ × ، on Shift+2 to 7 and @ # $ % ^ & • on AltGr+2 to 8 (Windows Persian: 1 to 0, with ۱ to ۰ on AltGr); ۀ on AltGr+G (Windows: Shift+G) |
+| fa-IR | macOS | Apple Persian: the digits ۱ to ۰, ❊ on Shift+2, ٪ on Shift+5, no AltGr hint on the digits (Option types the same digit) |
+| ku-IQ | Linux | xkb `iq(ku_ara)`: the Latin digit on AltGr, % on Shift+5 (Windows Central Kurdish: nothing on AltGr, ٪ on Shift+5) |
+| ku-IQ | macOS | Apple Kurdish-Sorani: Caps Lock types the Latin digits, Option types them on 1 to 7; % on Shift+5 |
+| vi-VN | Linux | xkb `vn`: no digits on AltGr. AltGr+5 7 8 type ` ~ ´, which the keys show already |
 | ur-PK sd-PK | Linux | xkb `pk` types & * (ur-PK) and ۽ * (sd-PK) on Shift+7 8; Windows types ۖ ٭ |
 | pa-IN | Linux | xkb `in(guru)`: ☬ on Shift+5 |
 | mr-IN | Linux | xkb `in(marathi)`: the headstroke ꣻ on Shift+B |
@@ -220,6 +224,8 @@ Before you change a legend because an OS types something else:
   the hint is empty.
 - ck-US shows the Latin letters on AltGr as orientation on every OS, also on Linux, where
   xkb `us(chr)` does not type them (maintainer, 2026-12-22).
+- cr-CA shows the Cree syllable of each Latin letter on AltGr as orientation. No system has a
+  Cree layout, so AltGr does not type it (`syllabics-hint`, maintainer, 2026-12-24).
 - ⚠️ ar-MA, ar-DZ and ar-TN were changed twice in two days, 21 cells back to their old
   value, because no file said that their layout is Arabic (102) AZERTY.
 - ⚠️ Not compared: macOS (no snapshot; `os_layouts.yaml` names the source), and the entries
@@ -227,4 +233,8 @@ Before you change a legend because an OS types something else:
   (CLDR 42 `keyboards/osx`, `kbdlayout.info/<KLID>/download/klc`): the check passed for
   hr-HR, mk-MK and bn-IN while the new cell was wrong on Windows or macOS.
 - Right-to-left languages show brackets mirrored; the check mirrors the reference.
+
+The reasons behind the legends (Shift previews, AltGr hints, accents, digits, which layout a
+column follows) are collected for all repos in
+[`polykybd-claude/docs/glyph-decisions.md`](https://github.com/thpoll83/polykybd-claude/blob/main/docs/glyph-decisions.md).
 

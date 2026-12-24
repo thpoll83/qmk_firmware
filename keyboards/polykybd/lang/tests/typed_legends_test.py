@@ -86,6 +86,7 @@ class TypedLegendsTest(unittest.TestCase):
                             shown[(tag, *key, text)] = cps
         self.assertIn(("ar-MA", "all systems", "KC_Q", "\u064e\u0651"), shown)
         typed = type_all(list(shown.values()), shift=False)
+        self.assertEqual(len(typed), len(shown))
         self.assertEqual([(*key, got) for key, got in zip(shown, typed) if got != key[-1]], [])
 
 

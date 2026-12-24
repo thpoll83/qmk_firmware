@@ -40,7 +40,7 @@ cells:
   KC_0: ['0', ), '0', PUNCT_2019]
   KC_MINUS: ['-', _, '-', YEN_SIGN]
   KC_EQUAL: [EQUALS, +, EQUALS, MUL_SIGN]
-  KC_LBRC: [SINHALA_0DA4, SINHALA_0DA5, '[', '[']
+  KC_LBRC: [SINHALA_0DA4, U"\x10" SINHALA_0DA5, '[', '[']
   KC_RBRC: [;, ':', ']', ']']
   KC_SEMICOLON: [SINHALA_0DAD, SINHALA_0DAE, ;, SINHALA_0D96]
   KC_QUOTE: [., COMMA, ., SINHALA_0DF4]

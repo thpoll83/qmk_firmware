@@ -154,7 +154,7 @@ collision.
 From `PolyKybdHost`, with this checkout beside it as `../qmk_firmware` (about a minute):
 
 ```bash
-xvfb-run -a .venv/bin/python scripts/run_tests.py --firmware
+xvfb-run -a .venv/bin/python scripts/run_tests.py --firmware --timeout 600
 ```
 
 A failure is often a test that names a key whose legend you changed. Choose another key

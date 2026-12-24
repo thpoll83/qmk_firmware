@@ -141,6 +141,18 @@ ug-CN:
 
 kn-IN:
   linux:
+    # xkb in(kan): the keys type the digits of the script, no key types 1 to 0.
+    # Windows types 1 to 0, and the digits of the script with AltGr.
+    KC_1: {base: "KANNADA_0CE7", caps: "KANNADA_0CE7", altgr: ""}
+    KC_2: {base: "KANNADA_0CE8", caps: "KANNADA_0CE8", altgr: ""}
+    KC_3: {base: "KANNADA_0CE9", caps: "KANNADA_0CE9", altgr: ""}
+    KC_4: {base: "KANNADA_0CEA", caps: "KANNADA_0CEA", altgr: 'U"\x20b9"'}
+    KC_5: {base: "KANNADA_0CEB", caps: "KANNADA_0CEB", altgr: ""}
+    KC_6: {base: "KANNADA_0CEC", caps: "KANNADA_0CEC", altgr: ""}
+    KC_7: {base: "KANNADA_0CED", caps: "KANNADA_0CED", altgr: ""}
+    KC_8: {base: "KANNADA_0CEE", caps: "KANNADA_0CEE", altgr: ""}
+    KC_9: {base: "KANNADA_0CEF", caps: "KANNADA_0CEF", altgr: ""}
+    KC_0: {base: "KANNADA_0CE6", caps: "KANNADA_0CE6", altgr: ""}
     # The host selects xkb in(kan). It types visarga ಃ on the base of - and @ on
     # Shift+/, and has no candrabindu on Shift+X, no | on Shift+. and no AltGr marks
     # on = W S, which the Windows layout has (xkeyboard-config 2.41).
@@ -151,10 +163,33 @@ kn-IN:
     KC_EQUAL: {altgr: ""}
     KC_W: {altgr: ""}
     KC_S: {altgr: ""}
-    KC_4: {altgr: 'U"\x20b9"'}
+  macos:
+    # Apple Kannada: the keys type the digits of the script, Caps Lock types 1 to 0.
+    KC_1: {base: "KANNADA_0CE7", caps: "1", altgr: ""}
+    KC_2: {base: "KANNADA_0CE8", caps: "2", altgr: ""}
+    KC_3: {base: "KANNADA_0CE9", caps: "3", altgr: ""}
+    KC_4: {base: "KANNADA_0CEA", caps: "4", altgr: ""}
+    KC_5: {base: "KANNADA_0CEB", caps: "5", altgr: ""}
+    KC_6: {base: "KANNADA_0CEC", caps: "6", altgr: ""}
+    KC_7: {base: "KANNADA_0CED", caps: "7", altgr: ""}
+    KC_8: {base: "KANNADA_0CEE", caps: "8", altgr: ""}
+    KC_9: {base: "KANNADA_0CEF", caps: "9", altgr: ""}
+    KC_0: {base: "KANNADA_0CE6", caps: "0", altgr: ""}
 
 ml-IN:
   linux:
+    # xkb in(mal): the keys type the digits of the script, no key types 1 to 0.
+    # Windows types 1 to 0, and the digits of the script with AltGr.
+    KC_1: {base: "MALAYALAM_0D67", shift: "!", caps: "MALAYALAM_0D67", altgr: ""}
+    KC_2: {base: "MALAYALAM_0D68", shift: "@", caps: "MALAYALAM_0D68", altgr: ""}
+    KC_3: {base: "MALAYALAM_0D69", caps: "MALAYALAM_0D69", altgr: ""}
+    KC_4: {base: "MALAYALAM_0D6A", caps: "MALAYALAM_0D6A", altgr: 'U"\x20b9"'}
+    KC_5: {base: "MALAYALAM_0D6B", caps: "MALAYALAM_0D6B", altgr: ""}
+    KC_6: {base: "MALAYALAM_0D6C", shift: "^", caps: "MALAYALAM_0D6C", altgr: ""}
+    KC_7: {base: "MALAYALAM_0D6D", caps: "MALAYALAM_0D6D", altgr: ""}
+    KC_8: {base: "MALAYALAM_0D6E", shift: "*", caps: "MALAYALAM_0D6E", altgr: ""}
+    KC_9: {base: "MALAYALAM_0D6F", caps: "MALAYALAM_0D6F", altgr: ""}
+    KC_0: {base: "MALAYALAM_0D66", caps: "MALAYALAM_0D66", altgr: ""}
     # The host selects xkb in(mal). It has none of the Windows chillu letters on
     # Shift+V X . 6 8 (it types a zero-width joiner on Shift+.), and the Shift legends
     # of 1 2 6 8 / are the ASCII ones. AltGr+Q types nothing. The base of ] is a
@@ -162,18 +197,36 @@ ml-IN:
     KC_V: {shift: ""}
     KC_X: {shift: ""}
     KC_DOT: {shift: ""}
-    KC_1: {shift: "!"}
-    KC_2: {shift: "@"}
-    KC_6: {shift: "^"}
-    KC_8: {shift: "*"}
     KC_SLASH: {shift: "?"}
     KC_Q: {altgr: ""}
-    KC_4: {altgr: 'U"\x20b9"'}
   macos:
+    # Apple Malayalam: the keys type the digits of the script, Caps Lock types 1 to 0.
+    KC_1: {base: "MALAYALAM_0D67", caps: "1", altgr: ""}
+    KC_2: {base: "MALAYALAM_0D68", caps: "2", altgr: ""}
+    KC_3: {base: "MALAYALAM_0D69", caps: "3", altgr: ""}
+    KC_4: {base: "MALAYALAM_0D6A", caps: "4", altgr: ""}
+    KC_5: {base: "MALAYALAM_0D6B", caps: "5", altgr: ""}
+    KC_6: {base: "MALAYALAM_0D6C", caps: "6", altgr: ""}
+    KC_7: {base: "MALAYALAM_0D6D", caps: "7", altgr: ""}
+    KC_8: {base: "MALAYALAM_0D6E", caps: "8", altgr: ""}
+    KC_9: {base: "MALAYALAM_0D6F", caps: "9", altgr: ""}
+    KC_0: {base: "MALAYALAM_0D66", caps: "0", altgr: ""}
     KC_Q: {altgr: ""}
 
 or-IN:
   linux:
+    # xkb in(ori): the keys type the digits of the script, no key types 1 to 0.
+    # Windows types 1 to 0, and the digits of the script with AltGr.
+    KC_1: {base: "ORIYA_0B67", caps: "ORIYA_0B67", altgr: ""}
+    KC_2: {base: "ORIYA_0B68", caps: "ORIYA_0B68", altgr: ""}
+    KC_3: {base: "ORIYA_0B69", caps: "ORIYA_0B69", altgr: ""}
+    KC_4: {base: "ORIYA_0B6A", caps: "ORIYA_0B6A", altgr: 'U"\x20b9"'}
+    KC_5: {base: "ORIYA_0B6B", caps: "ORIYA_0B6B", altgr: ""}
+    KC_6: {base: "ORIYA_0B6C", caps: "ORIYA_0B6C", altgr: ""}
+    KC_7: {base: "ORIYA_0B6D", caps: "ORIYA_0B6D", altgr: ""}
+    KC_8: {base: "ORIYA_0B6E", caps: "ORIYA_0B6E", altgr: ""}
+    KC_9: {base: "ORIYA_0B6F", caps: "ORIYA_0B6F", altgr: ""}
+    KC_0: {base: "ORIYA_0B66", caps: "ORIYA_0B66", altgr: ""}
     # The host selects xkb in(ori), plain InScript: ଵ on B, nothing on Z, ଯ and @ on
     # /, visarga ଃ on the base of -, and no AltGr legends. Windows Odia puts ୱ on B,
     # ୟ ୱ on Z, ୟ ଯ on / and । ॥ on Shift and AltGr of the period key.
@@ -187,7 +240,18 @@ or-IN:
     KC_LBRC: {altgr: ""}
     KC_X: {altgr: ""}
     KC_DOT: {shift: "", altgr: ""}
-    KC_4: {altgr: 'U"\x20b9"'}
+  macos:
+    # Apple Oriya: the keys type the digits of the script, Caps Lock types 1 to 0.
+    KC_1: {base: "ORIYA_0B67", caps: "1", altgr: ""}
+    KC_2: {base: "ORIYA_0B68", caps: "2", altgr: ""}
+    KC_3: {base: "ORIYA_0B69", caps: "3", altgr: ""}
+    KC_4: {base: "ORIYA_0B6A", caps: "4", altgr: ""}
+    KC_5: {base: "ORIYA_0B6B", caps: "5", altgr: ""}
+    KC_6: {base: "ORIYA_0B6C", caps: "6", altgr: ""}
+    KC_7: {base: "ORIYA_0B6D", caps: "7", altgr: ""}
+    KC_8: {base: "ORIYA_0B6E", caps: "8", altgr: ""}
+    KC_9: {base: "ORIYA_0B6F", caps: "9", altgr: ""}
+    KC_0: {base: "ORIYA_0B66", caps: "0", altgr: ""}
 
 si-LK:
   linux:
@@ -676,13 +740,23 @@ ar-SA:
     KC_N: {altgr: "ARABIC_0670"}
     KC_MINUS: {altgr: 'U"–"'}
   macos:
+    # Apple Arabic: the Arabic-Indic digits, 1 to 0 with Caps Lock.
+    KC_1: {base: "ARABIC_INDIC_1", caps: "1"}
+    KC_2: {base: "ARABIC_INDIC_2", caps: "2"}
+    KC_3: {base: "ARABIC_INDIC_3", caps: "3"}
+    KC_4: {base: "ARABIC_INDIC_4", caps: "4"}
+    KC_5: {base: "ARABIC_INDIC_5", caps: "5"}
+    KC_6: {base: "ARABIC_INDIC_6", caps: "6"}
+    KC_7: {base: "ARABIC_INDIC_7", caps: "7"}
+    KC_8: {base: "ARABIC_INDIC_8", caps: "8"}
+    KC_9: {base: "ARABIC_INDIC_9", caps: "9"}
+    KC_0: {base: "ARABIC_INDIC_0", caps: "0", altgr: "DEGREE"}
     KC_B: {altgr: "ARABIC_JEH"}
     KC_E: {altgr: "PUNCT_201C"}
     KC_F: {altgr: "ARABIC_PEH"}
     KC_H: {altgr: "ARABIC_0670"}
     KC_R: {altgr: "PUNCT_201D"}
     KC_T: {altgr: "ARABIC_VEH"}
-    KC_0: {altgr: "DEGREE"}
     KC_LBRC: {altgr: "ARABIC_TCHEH"}
     KC_SEMICOLON: {altgr: "ARABIC_06AF"}
     KC_QUOTE: {altgr: "ARMENIAN_2026"}
@@ -753,13 +827,23 @@ ar-EG:
     KC_N: {altgr: "ARABIC_0670"}
     KC_MINUS: {altgr: 'U"–"'}
   macos:
+    # Apple Arabic: the Arabic-Indic digits, 1 to 0 with Caps Lock.
+    KC_1: {base: "ARABIC_INDIC_1", caps: "1"}
+    KC_2: {base: "ARABIC_INDIC_2", caps: "2"}
+    KC_3: {base: "ARABIC_INDIC_3", caps: "3"}
+    KC_4: {base: "ARABIC_INDIC_4", caps: "4"}
+    KC_5: {base: "ARABIC_INDIC_5", caps: "5"}
+    KC_6: {base: "ARABIC_INDIC_6", caps: "6"}
+    KC_7: {base: "ARABIC_INDIC_7", caps: "7"}
+    KC_8: {base: "ARABIC_INDIC_8", caps: "8"}
+    KC_9: {base: "ARABIC_INDIC_9", caps: "9"}
+    KC_0: {base: "ARABIC_INDIC_0", caps: "0", altgr: "DEGREE"}
     KC_B: {altgr: "ARABIC_JEH"}
     KC_E: {altgr: "PUNCT_201C"}
     KC_F: {altgr: "ARABIC_PEH"}
     KC_H: {altgr: "ARABIC_0670"}
     KC_R: {altgr: "PUNCT_201D"}
     KC_T: {altgr: "ARABIC_VEH"}
-    KC_0: {altgr: "DEGREE"}
     KC_LBRC: {altgr: "ARABIC_TCHEH"}
     KC_SEMICOLON: {altgr: "ARABIC_06AF"}
     KC_QUOTE: {altgr: "ARMENIAN_2026"}
@@ -851,13 +935,23 @@ ar-IQ:
     KC_N: {altgr: "ARABIC_0670"}
     KC_MINUS: {altgr: 'U"–"'}
   macos:
+    # Apple Arabic: the Arabic-Indic digits, 1 to 0 with Caps Lock.
+    KC_1: {base: "ARABIC_INDIC_1", caps: "1"}
+    KC_2: {base: "ARABIC_INDIC_2", caps: "2"}
+    KC_3: {base: "ARABIC_INDIC_3", caps: "3"}
+    KC_4: {base: "ARABIC_INDIC_4", caps: "4"}
+    KC_5: {base: "ARABIC_INDIC_5", caps: "5"}
+    KC_6: {base: "ARABIC_INDIC_6", caps: "6"}
+    KC_7: {base: "ARABIC_INDIC_7", caps: "7"}
+    KC_8: {base: "ARABIC_INDIC_8", caps: "8"}
+    KC_9: {base: "ARABIC_INDIC_9", caps: "9"}
+    KC_0: {base: "ARABIC_INDIC_0", caps: "0", altgr: "DEGREE"}
     KC_B: {altgr: "ARABIC_JEH"}
     KC_E: {altgr: "PUNCT_201C"}
     KC_F: {altgr: "ARABIC_PEH"}
     KC_H: {altgr: "ARABIC_0670"}
     KC_R: {altgr: "PUNCT_201D"}
     KC_T: {altgr: "ARABIC_VEH"}
-    KC_0: {altgr: "DEGREE"}
     KC_LBRC: {altgr: "ARABIC_TCHEH"}
     KC_SEMICOLON: {altgr: "ARABIC_06AF"}
     KC_QUOTE: {altgr: "ARMENIAN_2026"}
@@ -889,13 +983,23 @@ ar-AE:
     KC_N: {altgr: "ARABIC_0670"}
     KC_MINUS: {altgr: 'U"–"'}
   macos:
+    # Apple Arabic: the Arabic-Indic digits, 1 to 0 with Caps Lock.
+    KC_1: {base: "ARABIC_INDIC_1", caps: "1"}
+    KC_2: {base: "ARABIC_INDIC_2", caps: "2"}
+    KC_3: {base: "ARABIC_INDIC_3", caps: "3"}
+    KC_4: {base: "ARABIC_INDIC_4", caps: "4"}
+    KC_5: {base: "ARABIC_INDIC_5", caps: "5"}
+    KC_6: {base: "ARABIC_INDIC_6", caps: "6"}
+    KC_7: {base: "ARABIC_INDIC_7", caps: "7"}
+    KC_8: {base: "ARABIC_INDIC_8", caps: "8"}
+    KC_9: {base: "ARABIC_INDIC_9", caps: "9"}
+    KC_0: {base: "ARABIC_INDIC_0", caps: "0", altgr: "DEGREE"}
     KC_B: {altgr: "ARABIC_JEH"}
     KC_E: {altgr: "PUNCT_201C"}
     KC_F: {altgr: "ARABIC_PEH"}
     KC_H: {altgr: "ARABIC_0670"}
     KC_R: {altgr: "PUNCT_201D"}
     KC_T: {altgr: "ARABIC_VEH"}
-    KC_0: {altgr: "DEGREE"}
     KC_LBRC: {altgr: "ARABIC_TCHEH"}
     KC_SEMICOLON: {altgr: "ARABIC_06AF"}
     KC_QUOTE: {altgr: "ARMENIAN_2026"}
@@ -927,13 +1031,23 @@ ar-SY:
     KC_N: {altgr: "ARABIC_0670"}
     KC_MINUS: {altgr: 'U"–"'}
   macos:
+    # Apple Arabic: the Arabic-Indic digits, 1 to 0 with Caps Lock.
+    KC_1: {base: "ARABIC_INDIC_1", caps: "1"}
+    KC_2: {base: "ARABIC_INDIC_2", caps: "2"}
+    KC_3: {base: "ARABIC_INDIC_3", caps: "3"}
+    KC_4: {base: "ARABIC_INDIC_4", caps: "4"}
+    KC_5: {base: "ARABIC_INDIC_5", caps: "5"}
+    KC_6: {base: "ARABIC_INDIC_6", caps: "6"}
+    KC_7: {base: "ARABIC_INDIC_7", caps: "7"}
+    KC_8: {base: "ARABIC_INDIC_8", caps: "8"}
+    KC_9: {base: "ARABIC_INDIC_9", caps: "9"}
+    KC_0: {base: "ARABIC_INDIC_0", caps: "0", altgr: "DEGREE"}
     KC_B: {altgr: "ARABIC_JEH"}
     KC_E: {altgr: "PUNCT_201C"}
     KC_F: {altgr: "ARABIC_PEH"}
     KC_H: {altgr: "ARABIC_0670"}
     KC_R: {altgr: "PUNCT_201D"}
     KC_T: {altgr: "ARABIC_VEH"}
-    KC_0: {altgr: "DEGREE"}
     KC_LBRC: {altgr: "ARABIC_TCHEH"}
     KC_SEMICOLON: {altgr: "ARABIC_06AF"}
     KC_QUOTE: {altgr: "ARMENIAN_2026"}
@@ -965,13 +1079,23 @@ ar-JO:
     KC_N: {altgr: "ARABIC_0670"}
     KC_MINUS: {altgr: 'U"–"'}
   macos:
+    # Apple Arabic: the Arabic-Indic digits, 1 to 0 with Caps Lock.
+    KC_1: {base: "ARABIC_INDIC_1", caps: "1"}
+    KC_2: {base: "ARABIC_INDIC_2", caps: "2"}
+    KC_3: {base: "ARABIC_INDIC_3", caps: "3"}
+    KC_4: {base: "ARABIC_INDIC_4", caps: "4"}
+    KC_5: {base: "ARABIC_INDIC_5", caps: "5"}
+    KC_6: {base: "ARABIC_INDIC_6", caps: "6"}
+    KC_7: {base: "ARABIC_INDIC_7", caps: "7"}
+    KC_8: {base: "ARABIC_INDIC_8", caps: "8"}
+    KC_9: {base: "ARABIC_INDIC_9", caps: "9"}
+    KC_0: {base: "ARABIC_INDIC_0", caps: "0", altgr: "DEGREE"}
     KC_B: {altgr: "ARABIC_JEH"}
     KC_E: {altgr: "PUNCT_201C"}
     KC_F: {altgr: "ARABIC_PEH"}
     KC_H: {altgr: "ARABIC_0670"}
     KC_R: {altgr: "PUNCT_201D"}
     KC_T: {altgr: "ARABIC_VEH"}
-    KC_0: {altgr: "DEGREE"}
     KC_LBRC: {altgr: "ARABIC_TCHEH"}
     KC_SEMICOLON: {altgr: "ARABIC_06AF"}
     KC_QUOTE: {altgr: "ARMENIAN_2026"}
@@ -1003,13 +1127,23 @@ ar-LB:
     KC_N: {altgr: "ARABIC_0670"}
     KC_MINUS: {altgr: 'U"–"'}
   macos:
+    # Apple Arabic: the Arabic-Indic digits, 1 to 0 with Caps Lock.
+    KC_1: {base: "ARABIC_INDIC_1", caps: "1"}
+    KC_2: {base: "ARABIC_INDIC_2", caps: "2"}
+    KC_3: {base: "ARABIC_INDIC_3", caps: "3"}
+    KC_4: {base: "ARABIC_INDIC_4", caps: "4"}
+    KC_5: {base: "ARABIC_INDIC_5", caps: "5"}
+    KC_6: {base: "ARABIC_INDIC_6", caps: "6"}
+    KC_7: {base: "ARABIC_INDIC_7", caps: "7"}
+    KC_8: {base: "ARABIC_INDIC_8", caps: "8"}
+    KC_9: {base: "ARABIC_INDIC_9", caps: "9"}
+    KC_0: {base: "ARABIC_INDIC_0", caps: "0", altgr: "DEGREE"}
     KC_B: {altgr: "ARABIC_JEH"}
     KC_E: {altgr: "PUNCT_201C"}
     KC_F: {altgr: "ARABIC_PEH"}
     KC_H: {altgr: "ARABIC_0670"}
     KC_R: {altgr: "PUNCT_201D"}
     KC_T: {altgr: "ARABIC_VEH"}
-    KC_0: {altgr: "DEGREE"}
     KC_LBRC: {altgr: "ARABIC_TCHEH"}
     KC_SEMICOLON: {altgr: "ARABIC_06AF"}
     KC_QUOTE: {altgr: "ARMENIAN_2026"}
@@ -1041,13 +1175,23 @@ ar-YE:
     KC_N: {altgr: "ARABIC_0670"}
     KC_MINUS: {altgr: 'U"–"'}
   macos:
+    # Apple Arabic: the Arabic-Indic digits, 1 to 0 with Caps Lock.
+    KC_1: {base: "ARABIC_INDIC_1", caps: "1"}
+    KC_2: {base: "ARABIC_INDIC_2", caps: "2"}
+    KC_3: {base: "ARABIC_INDIC_3", caps: "3"}
+    KC_4: {base: "ARABIC_INDIC_4", caps: "4"}
+    KC_5: {base: "ARABIC_INDIC_5", caps: "5"}
+    KC_6: {base: "ARABIC_INDIC_6", caps: "6"}
+    KC_7: {base: "ARABIC_INDIC_7", caps: "7"}
+    KC_8: {base: "ARABIC_INDIC_8", caps: "8"}
+    KC_9: {base: "ARABIC_INDIC_9", caps: "9"}
+    KC_0: {base: "ARABIC_INDIC_0", caps: "0", altgr: "DEGREE"}
     KC_B: {altgr: "ARABIC_JEH"}
     KC_E: {altgr: "PUNCT_201C"}
     KC_F: {altgr: "ARABIC_PEH"}
     KC_H: {altgr: "ARABIC_0670"}
     KC_R: {altgr: "PUNCT_201D"}
     KC_T: {altgr: "ARABIC_VEH"}
-    KC_0: {altgr: "DEGREE"}
     KC_LBRC: {altgr: "ARABIC_TCHEH"}
     KC_SEMICOLON: {altgr: "ARABIC_06AF"}
     KC_QUOTE: {altgr: "ARMENIAN_2026"}
@@ -1079,13 +1223,23 @@ ar-KW:
     KC_N: {altgr: "ARABIC_0670"}
     KC_MINUS: {altgr: 'U"–"'}
   macos:
+    # Apple Arabic: the Arabic-Indic digits, 1 to 0 with Caps Lock.
+    KC_1: {base: "ARABIC_INDIC_1", caps: "1"}
+    KC_2: {base: "ARABIC_INDIC_2", caps: "2"}
+    KC_3: {base: "ARABIC_INDIC_3", caps: "3"}
+    KC_4: {base: "ARABIC_INDIC_4", caps: "4"}
+    KC_5: {base: "ARABIC_INDIC_5", caps: "5"}
+    KC_6: {base: "ARABIC_INDIC_6", caps: "6"}
+    KC_7: {base: "ARABIC_INDIC_7", caps: "7"}
+    KC_8: {base: "ARABIC_INDIC_8", caps: "8"}
+    KC_9: {base: "ARABIC_INDIC_9", caps: "9"}
+    KC_0: {base: "ARABIC_INDIC_0", caps: "0", altgr: "DEGREE"}
     KC_B: {altgr: "ARABIC_JEH"}
     KC_E: {altgr: "PUNCT_201C"}
     KC_F: {altgr: "ARABIC_PEH"}
     KC_H: {altgr: "ARABIC_0670"}
     KC_R: {altgr: "PUNCT_201D"}
     KC_T: {altgr: "ARABIC_VEH"}
-    KC_0: {altgr: "DEGREE"}
     KC_LBRC: {altgr: "ARABIC_TCHEH"}
     KC_SEMICOLON: {altgr: "ARABIC_06AF"}
     KC_QUOTE: {altgr: "ARMENIAN_2026"}
@@ -1117,13 +1271,23 @@ ar-OM:
     KC_N: {altgr: "ARABIC_0670"}
     KC_MINUS: {altgr: 'U"–"'}
   macos:
+    # Apple Arabic: the Arabic-Indic digits, 1 to 0 with Caps Lock.
+    KC_1: {base: "ARABIC_INDIC_1", caps: "1"}
+    KC_2: {base: "ARABIC_INDIC_2", caps: "2"}
+    KC_3: {base: "ARABIC_INDIC_3", caps: "3"}
+    KC_4: {base: "ARABIC_INDIC_4", caps: "4"}
+    KC_5: {base: "ARABIC_INDIC_5", caps: "5"}
+    KC_6: {base: "ARABIC_INDIC_6", caps: "6"}
+    KC_7: {base: "ARABIC_INDIC_7", caps: "7"}
+    KC_8: {base: "ARABIC_INDIC_8", caps: "8"}
+    KC_9: {base: "ARABIC_INDIC_9", caps: "9"}
+    KC_0: {base: "ARABIC_INDIC_0", caps: "0", altgr: "DEGREE"}
     KC_B: {altgr: "ARABIC_JEH"}
     KC_E: {altgr: "PUNCT_201C"}
     KC_F: {altgr: "ARABIC_PEH"}
     KC_H: {altgr: "ARABIC_0670"}
     KC_R: {altgr: "PUNCT_201D"}
     KC_T: {altgr: "ARABIC_VEH"}
-    KC_0: {altgr: "DEGREE"}
     KC_LBRC: {altgr: "ARABIC_TCHEH"}
     KC_SEMICOLON: {altgr: "ARABIC_06AF"}
     KC_QUOTE: {altgr: "ARMENIAN_2026"}
@@ -1155,13 +1319,23 @@ ar-PS:
     KC_N: {altgr: "ARABIC_0670"}
     KC_MINUS: {altgr: 'U"–"'}
   macos:
+    # Apple Arabic: the Arabic-Indic digits, 1 to 0 with Caps Lock.
+    KC_1: {base: "ARABIC_INDIC_1", caps: "1"}
+    KC_2: {base: "ARABIC_INDIC_2", caps: "2"}
+    KC_3: {base: "ARABIC_INDIC_3", caps: "3"}
+    KC_4: {base: "ARABIC_INDIC_4", caps: "4"}
+    KC_5: {base: "ARABIC_INDIC_5", caps: "5"}
+    KC_6: {base: "ARABIC_INDIC_6", caps: "6"}
+    KC_7: {base: "ARABIC_INDIC_7", caps: "7"}
+    KC_8: {base: "ARABIC_INDIC_8", caps: "8"}
+    KC_9: {base: "ARABIC_INDIC_9", caps: "9"}
+    KC_0: {base: "ARABIC_INDIC_0", caps: "0", altgr: "DEGREE"}
     KC_B: {altgr: "ARABIC_JEH"}
     KC_E: {altgr: "PUNCT_201C"}
     KC_F: {altgr: "ARABIC_PEH"}
     KC_H: {altgr: "ARABIC_0670"}
     KC_R: {altgr: "PUNCT_201D"}
     KC_T: {altgr: "ARABIC_VEH"}
-    KC_0: {altgr: "DEGREE"}
     KC_LBRC: {altgr: "ARABIC_TCHEH"}
     KC_SEMICOLON: {altgr: "ARABIC_06AF"}
     KC_QUOTE: {altgr: "ARMENIAN_2026"}
@@ -1193,13 +1367,23 @@ ar-QA:
     KC_N: {altgr: "ARABIC_0670"}
     KC_MINUS: {altgr: 'U"–"'}
   macos:
+    # Apple Arabic: the Arabic-Indic digits, 1 to 0 with Caps Lock.
+    KC_1: {base: "ARABIC_INDIC_1", caps: "1"}
+    KC_2: {base: "ARABIC_INDIC_2", caps: "2"}
+    KC_3: {base: "ARABIC_INDIC_3", caps: "3"}
+    KC_4: {base: "ARABIC_INDIC_4", caps: "4"}
+    KC_5: {base: "ARABIC_INDIC_5", caps: "5"}
+    KC_6: {base: "ARABIC_INDIC_6", caps: "6"}
+    KC_7: {base: "ARABIC_INDIC_7", caps: "7"}
+    KC_8: {base: "ARABIC_INDIC_8", caps: "8"}
+    KC_9: {base: "ARABIC_INDIC_9", caps: "9"}
+    KC_0: {base: "ARABIC_INDIC_0", caps: "0", altgr: "DEGREE"}
     KC_B: {altgr: "ARABIC_JEH"}
     KC_E: {altgr: "PUNCT_201C"}
     KC_F: {altgr: "ARABIC_PEH"}
     KC_H: {altgr: "ARABIC_0670"}
     KC_R: {altgr: "PUNCT_201D"}
     KC_T: {altgr: "ARABIC_VEH"}
-    KC_0: {altgr: "DEGREE"}
     KC_LBRC: {altgr: "ARABIC_TCHEH"}
     KC_SEMICOLON: {altgr: "ARABIC_06AF"}
     KC_QUOTE: {altgr: "ARMENIAN_2026"}
@@ -1231,13 +1415,23 @@ ar-BH:
     KC_N: {altgr: "ARABIC_0670"}
     KC_MINUS: {altgr: 'U"–"'}
   macos:
+    # Apple Arabic: the Arabic-Indic digits, 1 to 0 with Caps Lock.
+    KC_1: {base: "ARABIC_INDIC_1", caps: "1"}
+    KC_2: {base: "ARABIC_INDIC_2", caps: "2"}
+    KC_3: {base: "ARABIC_INDIC_3", caps: "3"}
+    KC_4: {base: "ARABIC_INDIC_4", caps: "4"}
+    KC_5: {base: "ARABIC_INDIC_5", caps: "5"}
+    KC_6: {base: "ARABIC_INDIC_6", caps: "6"}
+    KC_7: {base: "ARABIC_INDIC_7", caps: "7"}
+    KC_8: {base: "ARABIC_INDIC_8", caps: "8"}
+    KC_9: {base: "ARABIC_INDIC_9", caps: "9"}
+    KC_0: {base: "ARABIC_INDIC_0", caps: "0", altgr: "DEGREE"}
     KC_B: {altgr: "ARABIC_JEH"}
     KC_E: {altgr: "PUNCT_201C"}
     KC_F: {altgr: "ARABIC_PEH"}
     KC_H: {altgr: "ARABIC_0670"}
     KC_R: {altgr: "PUNCT_201D"}
     KC_T: {altgr: "ARABIC_VEH"}
-    KC_0: {altgr: "DEGREE"}
     KC_LBRC: {altgr: "ARABIC_TCHEH"}
     KC_SEMICOLON: {altgr: "ARABIC_06AF"}
     KC_QUOTE: {altgr: "ARMENIAN_2026"}
@@ -1329,13 +1523,23 @@ ar-SD:
     KC_N: {altgr: "ARABIC_0670"}
     KC_MINUS: {altgr: 'U"–"'}
   macos:
+    # Apple Arabic: the Arabic-Indic digits, 1 to 0 with Caps Lock.
+    KC_1: {base: "ARABIC_INDIC_1", caps: "1"}
+    KC_2: {base: "ARABIC_INDIC_2", caps: "2"}
+    KC_3: {base: "ARABIC_INDIC_3", caps: "3"}
+    KC_4: {base: "ARABIC_INDIC_4", caps: "4"}
+    KC_5: {base: "ARABIC_INDIC_5", caps: "5"}
+    KC_6: {base: "ARABIC_INDIC_6", caps: "6"}
+    KC_7: {base: "ARABIC_INDIC_7", caps: "7"}
+    KC_8: {base: "ARABIC_INDIC_8", caps: "8"}
+    KC_9: {base: "ARABIC_INDIC_9", caps: "9"}
+    KC_0: {base: "ARABIC_INDIC_0", caps: "0", altgr: "DEGREE"}
     KC_B: {altgr: "ARABIC_JEH"}
     KC_E: {altgr: "PUNCT_201C"}
     KC_F: {altgr: "ARABIC_PEH"}
     KC_H: {altgr: "ARABIC_0670"}
     KC_R: {altgr: "PUNCT_201D"}
     KC_T: {altgr: "ARABIC_VEH"}
-    KC_0: {altgr: "DEGREE"}
     KC_LBRC: {altgr: "ARABIC_TCHEH"}
     KC_SEMICOLON: {altgr: "ARABIC_06AF"}
     KC_QUOTE: {altgr: "ARMENIAN_2026"}
@@ -1427,13 +1631,23 @@ ar-LY:
     KC_N: {altgr: "ARABIC_0670"}
     KC_MINUS: {altgr: 'U"–"'}
   macos:
+    # Apple Arabic: the Arabic-Indic digits, 1 to 0 with Caps Lock.
+    KC_1: {base: "ARABIC_INDIC_1", caps: "1"}
+    KC_2: {base: "ARABIC_INDIC_2", caps: "2"}
+    KC_3: {base: "ARABIC_INDIC_3", caps: "3"}
+    KC_4: {base: "ARABIC_INDIC_4", caps: "4"}
+    KC_5: {base: "ARABIC_INDIC_5", caps: "5"}
+    KC_6: {base: "ARABIC_INDIC_6", caps: "6"}
+    KC_7: {base: "ARABIC_INDIC_7", caps: "7"}
+    KC_8: {base: "ARABIC_INDIC_8", caps: "8"}
+    KC_9: {base: "ARABIC_INDIC_9", caps: "9"}
+    KC_0: {base: "ARABIC_INDIC_0", caps: "0", altgr: "DEGREE"}
     KC_B: {altgr: "ARABIC_JEH"}
     KC_E: {altgr: "PUNCT_201C"}
     KC_F: {altgr: "ARABIC_PEH"}
     KC_H: {altgr: "ARABIC_0670"}
     KC_R: {altgr: "PUNCT_201D"}
     KC_T: {altgr: "ARABIC_VEH"}
-    KC_0: {altgr: "DEGREE"}
     KC_LBRC: {altgr: "ARABIC_TCHEH"}
     KC_SEMICOLON: {altgr: "ARABIC_06AF"}
     KC_QUOTE: {altgr: "ARMENIAN_2026"}
@@ -1971,6 +2185,17 @@ kk-KZ:
     KC_NONUS_BACKSLASH: {base: "<", shift: ">", caps: "<", altgr: "|"}
     KC_GRAVE: {altgr: "CYRILLIC_SM_IO"}
   macos:
+    # Apple Kazakh: Option types 1 to 0.
+    KC_1: {altgr: "1"}
+    KC_2: {altgr: "2"}
+    KC_3: {altgr: "3"}
+    KC_4: {altgr: "4"}
+    KC_5: {altgr: "5"}
+    KC_6: {altgr: "6"}
+    KC_7: {altgr: "7"}
+    KC_8: {altgr: "8"}
+    KC_9: {altgr: "9"}
+    KC_0: {altgr: "0"}
     KC_H: {altgr: "{"}
     KC_M: {altgr: "~"}
     KC_O: {altgr: "'"}
@@ -2026,6 +2251,17 @@ lv-LV:
 
 mn-MN:
   macos:
+    # Caps Lock types the digits.
+    KC_1: {caps: "1"}
+    KC_2: {caps: "2", altgr: "@"}
+    KC_3: {caps: "3", altgr: "#"}
+    KC_4: {caps: "4", altgr: "$"}
+    KC_5: {caps: "5"}
+    KC_6: {caps: "6", altgr: "^"}
+    KC_7: {caps: "7"}
+    KC_8: {caps: "8"}
+    KC_9: {caps: "9"}
+    KC_0: {caps: "0"}
     # macOS Mongolian-Cyrillic types nothing on Option there either.
     KC_G: {altgr: ""}
     KC_H: {altgr: ""}
@@ -2033,10 +2269,6 @@ mn-MN:
     KC_J: {altgr: "CYRILLIC_SM_E"}
     KC_O: {altgr: "'"}
     KC_P: {altgr: "PUNCT_2018"}
-    KC_2: {altgr: "@"}
-    KC_3: {altgr: "#"}
-    KC_4: {altgr: "$"}
-    KC_6: {altgr: "^"}
     KC_MINUS: {altgr: "["}
     KC_EQUAL: {altgr: "]"}
     KC_LBRC: {altgr: "PUNCT_201C"}
@@ -2045,6 +2277,17 @@ mn-MN:
     KC_DOT: {altgr: ">"}
     KC_NONUS_BACKSLASH: {altgr: 'U"\f\f\f" SECTION'}
   linux:
+    # xkb mn: the digits, and the signs with Shift. Windows and macOS have the reverse.
+    KC_1: {base: "1", shift: "NUMERO_SIGN", caps: "1", altgr: "MUL_SIGN"}
+    KC_2: {base: "2", shift: "-", caps: "2", altgr: "DEVISION_SIGN"}
+    KC_3: {base: "3", shift: "QUOTE", caps: "3", altgr: 'U"\f\f\f" PLUS_MINUS'}
+    KC_4: {base: "4", shift: "₮", caps: "4"}
+    KC_5: {base: "5", shift: ":", caps: "5"}
+    KC_6: {base: "6", shift: ".", caps: "6"}
+    KC_7: {base: "7", shift: "_", caps: "7", altgr: "&"}
+    KC_8: {base: "8", shift: ",", caps: "8", altgr: "*"}
+    KC_9: {base: "9", shift: "%", caps: "9", altgr: "["}
+    KC_0: {base: "0", shift: "?", caps: "0", altgr: "]"}
     KC_D: {altgr: "$"}
     KC_E: {altgr: "EURO_SIGN"}
     KC_I: {altgr: "PUNCT_201C"}
@@ -2053,13 +2296,6 @@ mn-MN:
     KC_O: {altgr: "PUNCT_201D"}
     KC_Q: {altgr: "'"}
     KC_W: {altgr: "GRAVE_ACCENT"}
-    KC_1: {altgr: "MUL_SIGN"}
-    KC_2: {altgr: "DEVISION_SIGN"}
-    KC_3: {altgr: 'U"\f\f\f" PLUS_MINUS'}
-    KC_7: {altgr: "&"}
-    KC_8: {altgr: "*"}
-    KC_9: {altgr: "["}
-    KC_0: {altgr: "]"}
     KC_LBRC: {altgr: "{"}
     KC_RBRC: {altgr: "}"}
     KC_SEMICOLON: {altgr: 'U"\f\f\f" SECTION'}
@@ -2171,12 +2407,21 @@ sd-PK:
     KC_BACKSLASH: {altgr: "|"}
     KC_SLASH: {altgr: "/"}
   macos:
+    # Apple Sindhi: the Sindhi digits. No key types 1 to 0.
+    KC_1: {base: "ARABIC_EXT_INDIC_1", caps: "ARABIC_EXT_INDIC_1"}
+    KC_2: {base: "ARABIC_EXT_INDIC_2", caps: "ARABIC_EXT_INDIC_2"}
+    KC_3: {base: "ARABIC_EXT_INDIC_3", caps: "ARABIC_EXT_INDIC_3"}
+    KC_4: {base: "ARABIC_EXT_INDIC_4", caps: "ARABIC_EXT_INDIC_4"}
+    KC_5: {base: "ARABIC_EXT_INDIC_5", caps: "ARABIC_EXT_INDIC_5", altgr: "ARMENIAN_2026"}
+    KC_6: {base: "ARABIC_EXT_INDIC_6", caps: "ARABIC_EXT_INDIC_6", altgr: "PUNCT_2022"}
+    KC_7: {base: "ARABIC_EXT_INDIC_7", caps: "ARABIC_EXT_INDIC_7"}
+    KC_8: {base: "ARABIC_EXT_INDIC_8", caps: "ARABIC_EXT_INDIC_8"}
+    KC_9: {base: "ARABIC_EXT_INDIC_9", caps: "ARABIC_EXT_INDIC_9"}
+    KC_0: {base: "ARABIC_EXT_INDIC_0", caps: "ARABIC_EXT_INDIC_0"}
     KC_A: {altgr: "ARABIC_ALEF_MAKSURA"}
     KC_H: {altgr: "ARABIC_HEH_GOAL"}
     KC_T: {altgr: "ARABIC_TEH_MARBUTA"}
     KC_V: {altgr: "ARABIC_WAW_HAMZA_A"}
-    KC_5: {altgr: "ARMENIAN_2026"}
-    KC_6: {altgr: "PUNCT_2022"}
     KC_MINUS: {altgr: "-"}
     KC_EQUAL: {altgr: "EQUALS"}
     KC_BACKSLASH: {altgr: "|"}
@@ -2188,20 +2433,53 @@ ur-PK:
     # Windows types ۖ and ٭ with Shift+7 and Shift+8, xkb pk(urd-phonetic) & and *.
     KC_7: {shift: "&"}
     KC_8: {shift: "*"}
+  macos:
+    # Apple Urdu: the Urdu digits. No key types 1 to 0.
+    KC_1: {base: "ARABIC_EXT_INDIC_1", caps: "ARABIC_EXT_INDIC_1", altgr: ""}
+    KC_2: {base: "ARABIC_EXT_INDIC_2", caps: "ARABIC_EXT_INDIC_2", altgr: ""}
+    KC_3: {base: "ARABIC_EXT_INDIC_3", caps: "ARABIC_EXT_INDIC_3", altgr: ""}
+    KC_4: {base: "ARABIC_EXT_INDIC_4", caps: "ARABIC_EXT_INDIC_4", altgr: ""}
+    KC_5: {base: "ARABIC_EXT_INDIC_5", caps: "ARABIC_EXT_INDIC_5", altgr: ""}
+    KC_6: {base: "ARABIC_EXT_INDIC_6", caps: "ARABIC_EXT_INDIC_6", altgr: ""}
+    KC_7: {base: "ARABIC_EXT_INDIC_7", caps: "ARABIC_EXT_INDIC_7", altgr: ""}
+    KC_8: {base: "ARABIC_EXT_INDIC_8", caps: "ARABIC_EXT_INDIC_8", altgr: ""}
+    KC_9: {base: "ARABIC_EXT_INDIC_9", caps: "ARABIC_EXT_INDIC_9", altgr: ""}
+    KC_0: {base: "ARABIC_EXT_INDIC_0", caps: "ARABIC_EXT_INDIC_0", altgr: ""}
 
 pa-IN:
   linux:
+    # xkb in(guru): the keys type the digits of the script, no key types 1 to 0.
+    # Windows types 1 to 0, and the digits of the script with AltGr.
+    KC_1: {base: "GURMUKHI_0A67", caps: "GURMUKHI_0A67", altgr: ""}
+    KC_2: {base: "GURMUKHI_0A68", caps: "GURMUKHI_0A68", altgr: ""}
+    KC_3: {base: "GURMUKHI_0A69", caps: "GURMUKHI_0A69", altgr: ""}
+    KC_4: {base: "GURMUKHI_0A6A", caps: "GURMUKHI_0A6A", altgr: 'U"\x20b9"'}
+    KC_5: {base: "GURMUKHI_0A6B", shift: "GURMUKHI_KHANDA", caps: "GURMUKHI_0A6B", altgr: ""}
+    KC_6: {base: "GURMUKHI_0A6C", caps: "GURMUKHI_0A6C", altgr: ""}
+    KC_7: {base: "GURMUKHI_0A6D", caps: "GURMUKHI_0A6D", altgr: ""}
+    KC_8: {base: "GURMUKHI_0A6E", caps: "GURMUKHI_0A6E", altgr: ""}
+    KC_9: {base: "GURMUKHI_0A6F", caps: "GURMUKHI_0A6F", altgr: ""}
+    KC_0: {base: "GURMUKHI_0A66", caps: "GURMUKHI_0A66", altgr: ""}
     # xkb in(guru) has the khanda on Shift+5.
-    KC_5: {shift: "GURMUKHI_KHANDA"}
     KC_B: {altgr: ""}
     KC_H: {altgr: ""}
     KC_I: {altgr: ""}
     KC_K: {altgr: ""}
     KC_P: {altgr: ""}
-    KC_4: {altgr: 'U"\x20b9"'}
     KC_LBRC: {altgr: ""}
     KC_DOT: {altgr: ""}
   macos:
+    # Apple Gurmukhi: the keys type the digits of the script, Caps Lock types 1 to 0.
+    KC_1: {base: "GURMUKHI_0A67", caps: "1", altgr: ""}
+    KC_2: {base: "GURMUKHI_0A68", caps: "2", altgr: ""}
+    KC_3: {base: "GURMUKHI_0A69", caps: "3", altgr: ""}
+    KC_4: {base: "GURMUKHI_0A6A", caps: "4", altgr: ""}
+    KC_5: {base: "GURMUKHI_0A6B", caps: "5", altgr: ""}
+    KC_6: {base: "GURMUKHI_0A6C", caps: "6", altgr: ""}
+    KC_7: {base: "GURMUKHI_0A6D", caps: "7", altgr: ""}
+    KC_8: {base: "GURMUKHI_0A6E", caps: "8", altgr: ""}
+    KC_9: {base: "GURMUKHI_0A6F", caps: "9", altgr: ""}
+    KC_0: {base: "GURMUKHI_0A66", caps: "0", altgr: ""}
     KC_I: {altgr: ""}
     KC_P: {altgr: ""}
     KC_LBRC: {altgr: ""}
@@ -4098,19 +4376,39 @@ et-EE:
 
 hi-IN:
   linux:
+    # xkb in: the keys type the digits of the script, AltGr types 1 to 0.
+    # Windows types 1 to 0, and the digits of the script with AltGr.
+    KC_1: {base: "DEVANAGARI_0967", caps: "DEVANAGARI_0967", altgr: "1"}
+    KC_2: {base: "DEVANAGARI_0968", caps: "DEVANAGARI_0968", altgr: "2"}
+    KC_3: {base: "DEVANAGARI_0969", caps: "DEVANAGARI_0969", altgr: "3"}
+    KC_4: {base: "DEVANAGARI_096A", caps: "DEVANAGARI_096A", altgr: "4"}
+    KC_5: {base: "DEVANAGARI_096B", caps: "DEVANAGARI_096B", altgr: "5"}
+    KC_6: {base: "DEVANAGARI_096C", caps: "DEVANAGARI_096C", altgr: "6"}
+    KC_7: {base: "DEVANAGARI_096D", caps: "DEVANAGARI_096D", altgr: "7"}
+    KC_8: {base: "DEVANAGARI_096E", caps: "DEVANAGARI_096E", altgr: "8"}
+    KC_9: {base: "DEVANAGARI_096F", caps: "DEVANAGARI_096F", altgr: "9"}
+    KC_0: {base: "DEVANAGARI_0966", caps: "DEVANAGARI_0966", altgr: "0"}
     KC_BACKSLASH: {altgr: "BACKSLASH"}
     KC_NONUS_HASH: {altgr: "BACKSLASH"}
     KC_GRAVE: {altgr: "GRAVE_ACCENT"}
     KC_SLASH: {altgr: "/"}
     KC_NONUS_BACKSLASH: {altgr: "|"}
   macos:
+    # Apple Devanagari: the keys type the digits of the script, Caps Lock types 1 to 0.
+    KC_1: {base: "DEVANAGARI_0967", caps: "1", altgr: ""}
+    KC_2: {base: "DEVANAGARI_0968", caps: "2", altgr: ""}
+    KC_3: {base: "DEVANAGARI_0969", caps: "3", altgr: ""}
+    KC_4: {base: "DEVANAGARI_096A", caps: "4", altgr: 'U"\x20b9"'}
+    KC_5: {base: "DEVANAGARI_096B", caps: "5", altgr: ""}
+    KC_6: {base: "DEVANAGARI_096C", caps: "6", altgr: ""}
+    KC_7: {base: "DEVANAGARI_096D", caps: "7", altgr: ""}
+    KC_8: {base: "DEVANAGARI_096E", caps: "8", altgr: ""}
+    KC_9: {base: "DEVANAGARI_096F", caps: "9", altgr: "{"}
+    KC_0: {base: "DEVANAGARI_0966", caps: "0", altgr: "}"}
     KC_C: {altgr: ""}
     KC_I: {altgr: "DEVANAGARI_093C"}
     KC_X: {altgr: "DEVANAGARI_093C"}
     KC_Z: {altgr: ""}
-    KC_4: {altgr: 'U"\x20b9"'}
-    KC_9: {altgr: "{"}
-    KC_0: {altgr: "}"}
     KC_RBRC: {altgr: "EQUALS"}
     KC_BACKSLASH: {altgr: "BACKSLASH"}
     KC_NONUS_HASH: {altgr: "BACKSLASH"}
@@ -4248,19 +4546,39 @@ fr-CA:
 
 te-IN:
   linux:
+    # xkb in(tel): the keys type the digits of the script, no key types 1 to 0.
+    # Windows types 1 to 0, and the digits of the script with AltGr.
+    KC_1: {base: "TELUGU_0C67", caps: "TELUGU_0C67", altgr: ""}
+    KC_2: {base: "TELUGU_0C68", caps: "TELUGU_0C68", altgr: ""}
+    KC_3: {base: "TELUGU_0C69", caps: "TELUGU_0C69", altgr: ""}
+    KC_4: {base: "TELUGU_0C6A", caps: "TELUGU_0C6A", altgr: 'U"\x20b9"'}
+    KC_5: {base: "TELUGU_0C6B", caps: "TELUGU_0C6B", altgr: ""}
+    KC_6: {base: "TELUGU_0C6C", caps: "TELUGU_0C6C", altgr: ""}
+    KC_7: {base: "TELUGU_0C6D", caps: "TELUGU_0C6D", altgr: ""}
+    KC_8: {base: "TELUGU_0C6E", caps: "TELUGU_0C6E", altgr: ""}
+    KC_9: {base: "TELUGU_0C6F", caps: "TELUGU_0C6F", altgr: ""}
+    KC_0: {base: "TELUGU_0C66", caps: "TELUGU_0C66", altgr: ""}
     KC_P: {altgr: ""}
     KC_S: {altgr: ""}
     KC_W: {altgr: ""}
-    KC_4: {altgr: 'U"\x20b9"'}
     KC_EQUAL: {altgr: ""}
     KC_SEMICOLON: {altgr: ""}
   macos:
+    # Apple Telugu: the keys type the digits of the script, Caps Lock types 1 to 0.
+    KC_1: {base: "TELUGU_0C67", caps: "1", altgr: ""}
+    KC_2: {base: "TELUGU_0C68", caps: "2", altgr: ""}
+    KC_3: {base: "TELUGU_0C69", caps: "3", altgr: ""}
+    KC_4: {base: "TELUGU_0C6A", caps: "4", altgr: 'U"\x20b9"'}
+    KC_5: {base: "TELUGU_0C6B", caps: "5", altgr: ""}
+    KC_6: {base: "TELUGU_0C6C", caps: "6", altgr: ""}
+    KC_7: {base: "TELUGU_0C6D", caps: "7", altgr: ""}
+    KC_8: {base: "TELUGU_0C6E", caps: "8", altgr: ""}
+    KC_9: {base: "TELUGU_0C6F", caps: "9", altgr: ""}
+    KC_0: {base: "TELUGU_0C66", caps: "0", altgr: "+"}
     KC_P: {altgr: ""}
     KC_S: {altgr: ""}
     KC_W: {altgr: ""}
     KC_Z: {altgr: "ౕ"}
-    KC_4: {altgr: 'U"\x20b9"'}
-    KC_0: {altgr: "+"}
     KC_LBRC: {altgr: "["}
     KC_RBRC: {altgr: "]"}
     KC_BACKSLASH: {altgr: ";"}
@@ -4270,13 +4588,30 @@ te-IN:
 
 ta-IN:
   macos:
+    # Apple Tamil 99: no key types the Tamil digits.
+    KC_1: {altgr: ""}
     KC_2: {altgr: "™"}
+    KC_3: {altgr: ""}
     KC_4: {altgr: "CENT_SIGN"}
     KC_5: {altgr: 'U"\f\f\f" SECTION'}
+    KC_6: {altgr: ""}
     KC_7: {altgr: "PUNCT_2018"}
+    KC_8: {altgr: ""}
     KC_9: {altgr: "PUNCT_201C"}
     KC_0: {altgr: "PUNCT_201D"}
     KC_SLASH: {altgr: "/"}
+  linux:
+    # xkb in(tam): no key types the Tamil digits. Windows types them with AltGr.
+    KC_1: {altgr: ""}
+    KC_2: {altgr: ""}
+    KC_3: {altgr: ""}
+    KC_4: {altgr: ""}
+    KC_5: {altgr: ""}
+    KC_6: {altgr: ""}
+    KC_7: {altgr: ""}
+    KC_8: {altgr: ""}
+    KC_9: {altgr: ""}
+    KC_0: {altgr: ""}
 
 zh-TW:
   macos:
@@ -4530,6 +4865,19 @@ am-ET:
     KC_BACKSLASH: {altgr: "DBL_ANGLE_QMARK_L"}
     KC_NONUS_HASH: {altgr: "DBL_ANGLE_QMARK_L"}
     KC_SLASH: {altgr: "DEVISION_SIGN"}
+  linux:
+    # xkb et: the Ethiopic numbers 1 to 9 and 100, with Shift 10 to 90 and 10000. No key
+    # types 1 to 0.
+    KC_1: {base: "ETHIOPIC_1369", shift: "፲", caps: "ETHIOPIC_1369", altgr: ""}
+    KC_2: {base: "ETHIOPIC_136A", shift: "፳", caps: "ETHIOPIC_136A", altgr: ""}
+    KC_3: {base: "ETHIOPIC_136B", shift: "፴", caps: "ETHIOPIC_136B", altgr: ""}
+    KC_4: {base: "ETHIOPIC_136C", shift: "፵", caps: "ETHIOPIC_136C", altgr: ""}
+    KC_5: {base: "ETHIOPIC_136D", shift: "፶", caps: "ETHIOPIC_136D", altgr: ""}
+    KC_6: {base: "ETHIOPIC_136E", shift: "፷", caps: "ETHIOPIC_136E", altgr: ""}
+    KC_7: {base: "ETHIOPIC_136F", shift: "፸", caps: "ETHIOPIC_136F", altgr: ""}
+    KC_8: {base: "ETHIOPIC_1370", shift: "፹", caps: "ETHIOPIC_1370", altgr: ""}
+    KC_9: {base: "ETHIOPIC_1371", shift: "፺", caps: "ETHIOPIC_1371", altgr: ""}
+    KC_0: {base: "ETHIOPIC_137B", shift: "፼", caps: "ETHIOPIC_137B", altgr: ""}
 
 en-NG:
   linux:
@@ -5700,6 +6048,7 @@ tt-RU:
 
 ba-RU:
   linux:
+    KC_8: {altgr: "8"}
     KC_1: {altgr: "1"}
     KC_2: {altgr: "2"}
     KC_3: {altgr: "3"}
@@ -5707,7 +6056,6 @@ ba-RU:
     KC_5: {altgr: "5"}
     KC_6: {altgr: "6"}
     KC_7: {altgr: "7"}
-    KC_8: {altgr: ""}
     KC_9: {altgr: "9"}
     KC_0: {altgr: "0"}
     KC_EQUAL: {altgr: "EQUALS"}
@@ -5851,11 +6199,33 @@ su-ID:
 
 gu-IN:
   linux:
-    KC_4: {altgr: 'U"\x20b9"'}
+    # xkb in(guj): the keys type the digits of the script, no key types 1 to 0.
+    # Windows types 1 to 0, and the digits of the script with AltGr.
+    KC_1: {base: "GUJARATI_0AE7", caps: "GUJARATI_0AE7", altgr: ""}
+    KC_2: {base: "GUJARATI_0AE8", caps: "GUJARATI_0AE8", altgr: ""}
+    KC_3: {base: "GUJARATI_0AE9", caps: "GUJARATI_0AE9", altgr: ""}
+    KC_4: {base: "GUJARATI_0AEA", caps: "GUJARATI_0AEA", altgr: 'U"\x20b9"'}
+    KC_5: {base: "GUJARATI_0AEB", caps: "GUJARATI_0AEB", altgr: ""}
+    KC_6: {base: "GUJARATI_0AEC", caps: "GUJARATI_0AEC", altgr: ""}
+    KC_7: {base: "GUJARATI_0AED", caps: "GUJARATI_0AED", altgr: ""}
+    KC_8: {base: "GUJARATI_0AEE", caps: "GUJARATI_0AEE", altgr: ""}
+    KC_9: {base: "GUJARATI_0AEF", caps: "GUJARATI_0AEF", altgr: ""}
+    KC_0: {base: "GUJARATI_0AE6", caps: "GUJARATI_0AE6", altgr: ""}
     KC_EQUAL: {altgr: ""}
     KC_DOT: {altgr: ""}
     KC_NONUS_BACKSLASH: {altgr: "|"}
   macos:
+    # Apple Gujarati: the keys type the digits of the script, Caps Lock types 1 to 0.
+    KC_1: {base: "GUJARATI_0AE7", caps: "1", altgr: ""}
+    KC_2: {base: "GUJARATI_0AE8", caps: "2", altgr: ""}
+    KC_3: {base: "GUJARATI_0AE9", caps: "3", altgr: ""}
+    KC_4: {base: "GUJARATI_0AEA", caps: "4", altgr: ""}
+    KC_5: {base: "GUJARATI_0AEB", caps: "5", altgr: ""}
+    KC_6: {base: "GUJARATI_0AEC", caps: "6", altgr: ""}
+    KC_7: {base: "GUJARATI_0AED", caps: "7", altgr: ""}
+    KC_8: {base: "GUJARATI_0AEE", caps: "8", altgr: ""}
+    KC_9: {base: "GUJARATI_0AEF", caps: "9", altgr: ""}
+    KC_0: {base: "GUJARATI_0AE6", caps: "0", altgr: ""}
     KC_EQUAL: {altgr: ""}
     KC_DOT: {altgr: ""}
 
@@ -6136,3 +6506,33 @@ gv-IM:
     KC_N: {altgr: "PUNCT_201D"}
     KC_GRAVE: {altgr: ""}
     KC_COMMA: {altgr: "PUNCT_2022"}
+
+ti-ER:
+  linux:
+    # xkb et: the Ethiopic numbers 1 to 9 and 100, with Shift 10 to 90 and 10000. No key
+    # types 1 to 0.
+    KC_1: {base: "ETHIOPIC_1369", shift: "፲", caps: "ETHIOPIC_1369", altgr: ""}
+    KC_2: {base: "ETHIOPIC_136A", shift: "፳", caps: "ETHIOPIC_136A", altgr: ""}
+    KC_3: {base: "ETHIOPIC_136B", shift: "፴", caps: "ETHIOPIC_136B", altgr: ""}
+    KC_4: {base: "ETHIOPIC_136C", shift: "፵", caps: "ETHIOPIC_136C", altgr: ""}
+    KC_5: {base: "ETHIOPIC_136D", shift: "፶", caps: "ETHIOPIC_136D", altgr: ""}
+    KC_6: {base: "ETHIOPIC_136E", shift: "፷", caps: "ETHIOPIC_136E", altgr: ""}
+    KC_7: {base: "ETHIOPIC_136F", shift: "፸", caps: "ETHIOPIC_136F", altgr: ""}
+    KC_8: {base: "ETHIOPIC_1370", shift: "፹", caps: "ETHIOPIC_1370", altgr: ""}
+    KC_9: {base: "ETHIOPIC_1371", shift: "፺", caps: "ETHIOPIC_1371", altgr: ""}
+    KC_0: {base: "ETHIOPIC_137B", shift: "፼", caps: "ETHIOPIC_137B", altgr: ""}
+
+ti-ET:
+  linux:
+    # xkb et: the Ethiopic numbers 1 to 9 and 100, with Shift 10 to 90 and 10000. No key
+    # types 1 to 0.
+    KC_1: {base: "ETHIOPIC_1369", shift: "፲", caps: "ETHIOPIC_1369", altgr: ""}
+    KC_2: {base: "ETHIOPIC_136A", shift: "፳", caps: "ETHIOPIC_136A", altgr: ""}
+    KC_3: {base: "ETHIOPIC_136B", shift: "፴", caps: "ETHIOPIC_136B", altgr: ""}
+    KC_4: {base: "ETHIOPIC_136C", shift: "፵", caps: "ETHIOPIC_136C", altgr: ""}
+    KC_5: {base: "ETHIOPIC_136D", shift: "፶", caps: "ETHIOPIC_136D", altgr: ""}
+    KC_6: {base: "ETHIOPIC_136E", shift: "፷", caps: "ETHIOPIC_136E", altgr: ""}
+    KC_7: {base: "ETHIOPIC_136F", shift: "፸", caps: "ETHIOPIC_136F", altgr: ""}
+    KC_8: {base: "ETHIOPIC_1370", shift: "፹", caps: "ETHIOPIC_1370", altgr: ""}
+    KC_9: {base: "ETHIOPIC_1371", shift: "፺", caps: "ETHIOPIC_1371", altgr: ""}
+    KC_0: {base: "ETHIOPIC_137B", shift: "፼", caps: "ETHIOPIC_137B", altgr: ""}

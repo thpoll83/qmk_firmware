@@ -71,8 +71,10 @@ characters on Windows, macOS and Linux, so one set cannot be right everywhere.
   `lang/altgr_use.yaml` has the decisions by hand, with the reason. The letters, quotation
   marks and currency are in `lang/cldr_writing.yaml` (CLDR 49).
   `lang/scripts/gen_altgr_hints.py` prints the cells for `apply_tuner.py`.
-- No hint repeats a legend of its key: the Hindi 1 key shows १ and has no १ hint, although
-  Windows types it with AltGr (`lang/tests/altgr_use_test.py`).
+- No hint repeats a legend of its key (`lang/tests/altgr_use_test.py`): the Gujarati 1 key
+  shows ૧ on Linux and has no ૧ hint, although xkb types it with AltGr too.
+- **The large digit is the one the key types without a modifier** (maintainer, 2026-12-24).
+  The other digits are the AltGr hint, only when AltGr types them.
 
 ## Current entries
 
@@ -87,6 +89,16 @@ layout the host selects (`polyhost/input/xkb_variants.py`).
 | ha-NG | Linux | the host selects plain `ng` (`ng(hausa)` has no ɓ or ƙ): no AltGr letters; Shift+4 ₦, AltGr+4 $ |
 | bn-BD | Linux | the host selects xkb `in(ben)`, as for bn-IN: the digits ১ to ০ without a hint (Shift and AltGr type the same digit), ঋ and য় on the base of = and /, the sign । on Shift+. (Windows Bangla `00000445`: 1 to 0, with ১ to ০ on AltGr). xkb `bd` types another character than the keycap on 32 keys |
 | bn-BD | macOS | Apple Bangla (measured on macOS 15.8): the digits ১ to ০, 1 to 0 with Caps Lock, { } on Option+9 and 0 |
+| hi-IN te-IN gu-IN pa-IN kn-IN ml-IN or-IN | Linux | xkb `in` types the digits of the script; hi-IN has 1 to 0 on AltGr. The column follows Windows: 1 to 0, with the digits of the script on AltGr |
+| hi-IN te-IN gu-IN pa-IN kn-IN ml-IN or-IN | macOS | the Apple layouts type the digits of the script, and 1 to 0 with Caps Lock (measured on macOS 15.8) |
+| ta-IN | Linux, macOS | xkb `in(tam)` and Apple Tamil 99 type 1 to 0 and have no key for the Tamil digits. Windows Tamil (`00000449`) has them on AltGr |
+| mn-MN | Linux | xkb `mn`: the digits, and № - " ₮ : . _ , % ? with Shift. Windows and Apple Mongolian Cyrillic have the reverse |
+| mn-MN | macOS | Caps Lock types the digits |
+| am-ET ti-ER ti-ET | Linux | xkb `et`: the Ethiopic numbers ፩ to ፱ and ፻, with Shift ፲ to ፺ and ፼; no key types 1 to 0 |
+| ar-SA and the 14 other Arabic (101) layouts | macOS | Apple Arabic: ١ to ٠, and 1 to 0 with Caps Lock (measured on macOS 15.8) |
+| ur-PK sd-PK | macOS | Apple Urdu and Sindhi: ۱ to ۰; no key types 1 to 0 |
+| kk-KZ | macOS | Apple Kazakh: 1 to 0 on Option. Windows and xkb `kz` have no digits on the main keys |
+| ba-RU | Linux | xkb `ru(bak)`: 1 to 0 on AltGr. Windows Bashkir has no digits on the main keys |
 | fa-IR | Linux | xkb `ir`: the digits ۱ to ۰, with ٬ ٫ ﷼ ٪ × ، on Shift+2 to 7 and @ # $ % ^ & • on AltGr+2 to 8 (Windows Persian: 1 to 0, with ۱ to ۰ on AltGr); ۀ on AltGr+G (Windows: Shift+G) |
 | fa-IR | macOS | Apple Persian: the digits ۱ to ۰, ❊ on Shift+2, ٪ on Shift+5, no AltGr hint on the digits (Option types the same digit) |
 | ku-IQ | Linux | xkb `iq(ku_ara)`: the Latin digit on AltGr, % on Shift+5 (Windows Central Kurdish: nothing on AltGr, ٪ on Shift+5) |
@@ -206,8 +218,8 @@ Before you change a legend because an OS types something else:
    `--why` for a new reason.
 
 - `unreviewed` is the state of 2026-12-22 (2,205 cells). ⚠️ It is not a list of errors.
-  Many entries are one pattern over all keys of a language, for example Latin letters or
-  native digits as AltGr hints, and such a pattern is probably a decision. Ask the
+  Many entries are one pattern over all keys of a language, for example Latin letters as
+  AltGr hints, and such a pattern is probably a decision. Ask the
   maintainer before you change it, then record the answer as a reason. The script refuses
   to add to the group.
 - Caps Lock on Linux is confirmed by typing (`scripts/type_linux_layouts.py`). On Windows it

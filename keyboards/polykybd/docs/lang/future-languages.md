@@ -152,8 +152,8 @@ types with AltGr.
   letters overlap on 8 keys.
 - The fonts are in the `asia` bundle (v4 → v5, 84,128 → 127,252 B). Font-pack layout v5
   (`PROTOCOL_VERSION` 43) grows the asia slot to 256 KB for the tier 3 scripts.
-- Settings rows come from bn-IN. The Windows Indic layouts type the native digits on
-  AltGr; the base layer already shows them, so those AltGr legends are not drawn.
+- Settings rows come from bn-IN. The Windows Indic layouts type 1 to 0, and the native
+  digits on AltGr. Since 2026-12-24 the Windows keycaps show both that way.
 - si-LK leaves out legends of more than one codepoint (yansaya and rakaransaya, ළු) and
   the zero-width joiners. Its grave key shows en-US.
 - si-LK on Linux: xkb has only the phonetic `lk(sin_phonetic)`. `si_linux()` in the
@@ -212,9 +212,9 @@ ta-IN.
   AltGr+B = ੳ, Shift+J = ੜ, Shift+4 = addak ੱ, AltGr+H = ਫ਼, AltGr+K = ਖ਼.
 - Not drawn: the Windows number-row Shift conjuncts (੍ਵ ੍ਯ and similar). They are two
   or more codepoints each.
-- The number row shows the native digits on the base layer, as hi-IN does (xkb
-  `in(guj)`, `in(guru)`). The Windows layouts type ASCII digits there and the native
-  digits on AltGr.
+- The number row shows the native digits on the base layer on Linux (xkb `in(guj)`,
+  `in(guru)`) and macOS, as hi-IN does. On Windows it shows 1 to 0, with the native
+  digits as AltGr hints, as the Windows layouts type them.
 - Both reuse the IN flag. Settings rows are copied from bn-IN (`letter.altgrhalf` 1).
 
 ## 2026-12 tier 1 batch: 17 Latin and Cyrillic locales, no new font — IMPLEMENTED

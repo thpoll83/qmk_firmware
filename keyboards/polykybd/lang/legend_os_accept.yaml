@@ -561,36 +561,6 @@ unreviewed:
           shift: ['|', '>']
     am-ET:
       linux:
-        KC_0:
-          base: [፻, '0']
-          shift: [፼, )]
-        KC_1:
-          base: [፩, '1']
-          shift: [፲, '!']
-        KC_2:
-          base: [፪, '2']
-          shift: [፳, '@']
-        KC_3:
-          base: [፫, '3']
-          shift: [፴, '#']
-        KC_4:
-          base: [፬, '4']
-          shift: [፵, $]
-        KC_5:
-          base: [፭, '5']
-          shift: [፶, '%']
-        KC_6:
-          base: [፮, '6']
-          shift: [፷, ^]
-        KC_7:
-          base: [፯, '7']
-          shift: [፸, '&']
-        KC_8:
-          base: [፰, '8']
-          shift: [፹, '*']
-        KC_9:
-          base: [፱, '9']
-          shift: [፺, (]
         KC_BACKSLASH:
           shift: [‐, '|']
         KC_LBRC:
@@ -1327,32 +1297,18 @@ unreviewed:
         KC_V:
           shift: [ન, null]
       windows:
-        KC_0:
-          base: ['0', ૦]
-        KC_1:
-          base: ['1', ૧]
-        KC_2:
-          base: ['2', ૨]
         KC_3:
-          base: ['3', ૩]
           shift: [્ર, '#']
         KC_4:
-          base: ['4', ૪]
           shift: [ર્, $]
         KC_5:
-          base: ['5', ૫]
           shift: [જ્ઞ, '%']
         KC_6:
-          base: ['6', ૬]
           shift: [ત્ર, ^]
         KC_7:
-          base: ['7', ૭]
           shift: [ક્ષ, '&']
         KC_8:
-          base: ['8', ૮]
           shift: [શ્ર, '*']
-        KC_9:
-          base: ['9', ૯]
     ha-NG:
       linux:
         KC_NONUS_BACKSLASH:
@@ -1360,32 +1316,18 @@ unreviewed:
           shift: ['>', '|']
     hi-IN:
       windows:
-        KC_0:
-          base: ['0', ०]
-        KC_1:
-          base: ['1', १]
-        KC_2:
-          base: ['2', २]
         KC_3:
-          base: ['3', ३]
           shift: [्र, '#']
         KC_4:
-          base: ['4', ४]
           shift: [र्, $]
         KC_5:
-          base: ['5', ५]
           shift: [ज्ञ, '%']
         KC_6:
-          base: ['6', ६]
           shift: [त्र, ^]
         KC_7:
-          base: ['7', ७]
           shift: [क्ष, '&']
         KC_8:
-          base: ['8', ८]
           shift: [श्र, '*']
-        KC_9:
-          base: ['9', ९]
         KC_NONUS_BACKSLASH:
           base: [ॉ, <]
           shift: [ऑ, '>']
@@ -1860,32 +1802,18 @@ unreviewed:
         KC_X:
           shift: [ಂ, null]
       windows:
-        KC_0:
-          base: ['0', ೦]
-        KC_1:
-          base: ['1', ೧]
-        KC_2:
-          base: ['2', ೨]
         KC_3:
-          base: ['3', ೩]
           shift: [್ರ, '#']
         KC_4:
-          base: ['4', ೪]
           shift: [ರ್, $]
         KC_5:
-          base: ['5', ೫]
           shift: [ಜ್ಞ, '%']
         KC_6:
-          base: ['6', ೬]
           shift: [ತ್ರ, ^]
         KC_7:
-          base: ['7', ೭]
           shift: [ಕ್ಷ, '&']
         KC_8:
-          base: ['8', ೮]
           shift: [ಶ್ರ, '*']
-        KC_9:
-          base: ['9', ೯]
     ks-IN:
       linux:
         KC_0:
@@ -2011,63 +1939,12 @@ unreviewed:
         KC_V:
           shift: [ന, null]
       windows:
-        KC_0:
-          base: ['0', ൦]
-        KC_1:
-          base: ['1', ൧]
-        KC_2:
-          base: ['2', ൨]
         KC_3:
-          base: ['3', ൩]
           shift: [്ര, '#']
-        KC_4:
-          base: ['4', ൪]
-        KC_5:
-          base: ['5', ൫]
-        KC_6:
-          base: ['6', ൬]
         KC_7:
-          base: ['7', ൭]
           shift: [ക്ഷ, '&']
-        KC_8:
-          base: ['8', ൮]
-        KC_9:
-          base: ['9', ൯]
     mn-MN:
-      linux:
-        KC_4:
-          shift: [₮, null]
       windows:
-        KC_0:
-          base: ['?', '0']
-          shift: ['0', '?']
-        KC_1:
-          base: [№, '1']
-          shift: ['1', №]
-        KC_2:
-          base: ['-', '2']
-          shift: ['2', '-']
-        KC_3:
-          base: ['"', '3']
-          shift: ['3', '"']
-        KC_4:
-          base: [₮, '4']
-          shift: ['4', null]
-        KC_5:
-          base: [':', '5']
-          shift: ['5', ':']
-        KC_6:
-          base: [., '6']
-          shift: ['6', .]
-        KC_7:
-          base: [_, '7']
-          shift: ['7', _]
-        KC_8:
-          base: [',', '8']
-          shift: ['8', ',']
-        KC_9:
-          base: ['%', '9']
-          shift: ['9', '%']
         KC_BACKSLASH:
           base: [\, '!']
         KC_NONUS_BACKSLASH:
@@ -2496,32 +2373,18 @@ unreviewed:
         KC_V:
           shift: [ନ, null]
       windows:
-        KC_0:
-          base: ['0', ୦]
-        KC_1:
-          base: ['1', ୧]
-        KC_2:
-          base: ['2', ୨]
         KC_3:
-          base: ['3', ୩]
           shift: [୍ର, '#']
         KC_4:
-          base: ['4', ୪]
           shift: [ର୍, $]
         KC_5:
-          base: ['5', ୫]
           shift: [ଜ୍ଞ, '%']
         KC_6:
-          base: ['6', ୬]
           shift: [ତ୍ର, ^]
         KC_7:
-          base: ['7', ୭]
           shift: [କ୍ଷ, '&']
         KC_8:
-          base: ['8', ୮]
           shift: [ଶ୍ର, '*']
-        KC_9:
-          base: ['9', ୯]
     os-RU:
       linux:
         KC_NONUS_BACKSLASH:
@@ -2559,29 +2422,12 @@ unreviewed:
         KC_Z:
           shift: [ਁ, Z]
       windows:
-        KC_0:
-          base: ['0', ੦]
         KC_1:
-          base: ['1', ੧]
           shift: [੍ਵ, null]
         KC_2:
-          base: ['2', ੨]
           shift: [੍ਯ, null]
         KC_3:
-          base: ['3', ੩]
           shift: [੍ਰ, '#']
-        KC_4:
-          base: ['4', ੪]
-        KC_5:
-          base: ['5', ੫]
-        KC_6:
-          base: ['6', ੬]
-        KC_7:
-          base: ['7', ੭]
-        KC_8:
-          base: ['8', ੮]
-        KC_9:
-          base: ['9', ੯]
         KC_GRAVE:
           shift: [੍ਹ, '~']
     pl-PL:
@@ -2998,34 +2844,22 @@ unreviewed:
           shift: ['|', '>']
     ta-IN:
       linux:
-        KC_0:
-          base: ['0', ௦]
         KC_1:
-          base: ['1', ௧]
           shift: ['1', null]
         KC_2:
-          base: ['2', ௨]
           shift: ['2', null]
         KC_3:
-          base: ['3', ௩]
           shift: ['3', '#']
         KC_4:
-          base: ['4', ௪]
           shift: [₹, $]
         KC_5:
-          base: ['5', ௫]
           shift: ['5', '%']
         KC_6:
-          base: ['6', ௬]
           shift: ['6', ^]
         KC_7:
-          base: ['7', ௭]
           shift: ['7', '&']
         KC_8:
-          base: ['8', ௮]
           shift: ['8', '*']
-        KC_9:
-          base: ['9', ௯]
         KC_A:
           shift: [ஓ, null]
         KC_DOT:
@@ -3073,31 +2907,16 @@ unreviewed:
         KC_V:
           shift: [న, null]
       windows:
-        KC_0:
-          base: ['0', ౦]
-        KC_1:
-          base: ['1', ౧]
-        KC_2:
-          base: ['2', ౨]
         KC_3:
-          base: ['3', ౩]
           shift: [్ర, '#']
-        KC_4:
-          base: ['4', ౪]
         KC_5:
-          base: ['5', ౫]
           shift: [జ్ఞ, '%']
         KC_6:
-          base: ['6', ౬]
           shift: [త్ర, ^]
         KC_7:
-          base: ['7', ౭]
           shift: [క్ష, '&']
         KC_8:
-          base: ['8', ౮]
           shift: [శ్ర, '*']
-        KC_9:
-          base: ['9', ౯]
         KC_V:
           shift: [న, null]
     tg-TJ:
@@ -3150,36 +2969,6 @@ unreviewed:
           altgr: [null, '9']
     ti-ER:
       linux:
-        KC_0:
-          base: [፻, '0']
-          shift: [፼, )]
-        KC_1:
-          base: [፩, '1']
-          shift: [፲, '!']
-        KC_2:
-          base: [፪, '2']
-          shift: [፳, '@']
-        KC_3:
-          base: [፫, '3']
-          shift: [፴, '#']
-        KC_4:
-          base: [፬, '4']
-          shift: [፵, $]
-        KC_5:
-          base: [፭, '5']
-          shift: [፶, '%']
-        KC_6:
-          base: [፮, '6']
-          shift: [፷, ^]
-        KC_7:
-          base: [፯, '7']
-          shift: [፸, '&']
-        KC_8:
-          base: [፰, '8']
-          shift: [፹, '*']
-        KC_9:
-          base: [፱, '9']
-          shift: [፺, (]
         KC_BACKSLASH:
           shift: [‐, '|']
         KC_LBRC:
@@ -3190,36 +2979,6 @@ unreviewed:
           shift: [ኀ, '}']
     ti-ET:
       linux:
-        KC_0:
-          base: [፻, '0']
-          shift: [፼, )]
-        KC_1:
-          base: [፩, '1']
-          shift: [፲, '!']
-        KC_2:
-          base: [፪, '2']
-          shift: [፳, '@']
-        KC_3:
-          base: [፫, '3']
-          shift: [፴, '#']
-        KC_4:
-          base: [፬, '4']
-          shift: [፵, $]
-        KC_5:
-          base: [፭, '5']
-          shift: [፶, '%']
-        KC_6:
-          base: [፮, '6']
-          shift: [፷, ^]
-        KC_7:
-          base: [፯, '7']
-          shift: [፸, '&']
-        KC_8:
-          base: [፰, '8']
-          shift: [፹, '*']
-        KC_9:
-          base: [፱, '9']
-          shift: [፺, (]
         KC_BACKSLASH:
           shift: [‐, '|']
         KC_LBRC:

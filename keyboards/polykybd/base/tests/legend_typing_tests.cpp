@@ -139,6 +139,10 @@ TEST(LegendTyping, LegendsOfMoreThanOneCharacter) {
     EXPECT_EQ(press(U"\x1B\u0916\u093C", E, "GS"), "text 0916 093C");   // a letter with a nukta
     EXPECT_EQ(press(U"\u0B22\u0B3C", E, "G"), "text 0B22 0B3C");
     EXPECT_EQ(press(U"\u0F90\u0FB5", E, "S"), "text 0F90 0FB5");
+    EXPECT_EQ(press(U"\x17\u064E\f\u0651", E, "G"), "text 064E 0651");   // a vowel mark with a shadda
+    EXPECT_EQ(press(U"\u05D5\u05BC", E, "G"), "text 05D5 05BC");         // a Hebrew letter with a point
+    EXPECT_EQ(press(U"\u05D5\u05B9", E, "S"), "text 05D5 05B9");
+    EXPECT_EQ(press(U"\u064E\u0628", E, "GS"), "text 0628");             // AltGr and Shift + AltGr
     EXPECT_EQ(press(U"ab", E), "key");
     EXPECT_EQ(press(U"abcdefgh", E), "key");
 }

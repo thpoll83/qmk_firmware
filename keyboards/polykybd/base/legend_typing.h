@@ -46,8 +46,13 @@ static inline bool ltype_is(const uint32_t *text, uint8_t n, const char *want) {
     return i == n && !want[i];
 }
 
+// A mark that belongs to the character before it. A legend with one in second place is one
+// text, not AltGr and Shift + AltGr. lang/tests/typed_legends_test.py checks that every such
+// legend is typed whole.
 static inline bool ltype_combining(uint32_t cp) {
     return cp == 0x093Cu || cp == 0x09BCu || cp == 0x0A3Cu || cp == 0x0B3Cu ||       // the nuktas
+           (cp >= 0x05B0u && cp <= 0x05BDu) || cp == 0x05C1u || cp == 0x05C2u ||     // Hebrew points
+           (cp >= 0x064Bu && cp <= 0x0652u) ||                                       // Arabic vowel marks, shadda
            cp == 0x0F71u || cp == 0x0F72u || cp == 0x0F74u || cp == 0x0F80u ||       // Tibetan vowels
            (cp >= 0x0F90u && cp <= 0x0FBCu) || (cp >= 0x0300u && cp <= 0x036Fu);     // and subjoined letters
 }

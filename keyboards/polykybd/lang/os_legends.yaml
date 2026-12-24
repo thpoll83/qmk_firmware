@@ -5037,6 +5037,16 @@ pt-MZ:
 
 bn-BD:
   linux:
+    KC_1: {base: "BENGALI_09E7", caps: "BENGALI_09E7", altgr: "1"}
+    KC_2: {base: "BENGALI_09E8", caps: "BENGALI_09E8", altgr: "2"}
+    KC_3: {base: "BENGALI_09E9", caps: "BENGALI_09E9", altgr: "3"}
+    KC_4: {base: "BENGALI_09EA", caps: "BENGALI_09EA", altgr: "4"}
+    KC_5: {base: "BENGALI_09EB", caps: "BENGALI_09EB", altgr: "5"}
+    KC_6: {base: "BENGALI_09EC", caps: "BENGALI_09EC", altgr: "6"}
+    KC_7: {base: "BENGALI_09ED", caps: "BENGALI_09ED", altgr: "7"}
+    KC_8: {base: "BENGALI_09EE", caps: "BENGALI_09EE", altgr: "8"}
+    KC_9: {base: "BENGALI_09EF", caps: "BENGALI_09EF", altgr: "9"}
+    KC_0: {base: "BENGALI_09E6", caps: "BENGALI_09E6", altgr: "0"}
     KC_A: {altgr: ""}
     KC_D: {altgr: ""}
     KC_E: {altgr: "ৄ"}
@@ -5053,6 +5063,16 @@ bn-BD:
     KC_EQUAL: {altgr: ""}
     KC_LBRC: {altgr: ""}
   macos:
+    KC_1: {base: "BENGALI_09E7", caps: "BENGALI_09E7", altgr: "1"}
+    KC_2: {base: "BENGALI_09E8", caps: "BENGALI_09E8", altgr: "2"}
+    KC_3: {base: "BENGALI_09E9", caps: "BENGALI_09E9", altgr: "3"}
+    KC_4: {base: "BENGALI_09EA", caps: "BENGALI_09EA", altgr: "4"}
+    KC_5: {base: "BENGALI_09EB", caps: "BENGALI_09EB", altgr: "5"}
+    KC_6: {base: "BENGALI_09EC", caps: "BENGALI_09EC", altgr: "6"}
+    KC_7: {base: "BENGALI_09ED", caps: "BENGALI_09ED", altgr: "7"}
+    KC_8: {base: "BENGALI_09EE", caps: "BENGALI_09EE", altgr: "8"}
+    KC_9: {base: "BENGALI_09EF", caps: "BENGALI_09EF", altgr: "9"}
+    KC_0: {base: "BENGALI_09E6", caps: "BENGALI_09E6", altgr: "0"}
     KC_A: {altgr: ""}
     KC_C: {altgr: "BENGALI_098F"}
     KC_D: {altgr: "BENGALI_0987"}

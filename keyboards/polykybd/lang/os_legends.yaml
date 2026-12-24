@@ -196,6 +196,9 @@ si-LK:
     # digits and punctuation. Every key that differs from the Windows column is listed
     # with all four legends; lang/scripts/_gen_tier3a_cols.py writes this block
     # (si_linux). xkeyboard-config 2.41.
+    # Q: modern Sinhala does not use the Shift letter (U+0D8E), and there is no room for both,
+    # so it is drawn only while Shift is held (\x19, HINT_HELD). W and Z keep the small preview:
+    # their Shift letters are in use, and printed keyboards show both letters.
     KC_A: {base: "SINHALA_0D85", shift: "SINHALA_0D86", caps: "SINHALA_0D85", altgr: ""}
     KC_B: {base: "SINHALA_0DB6", shift: "SINHALA_0DB7", caps: "SINHALA_0DB6", altgr: ""}
     KC_C: {base: "SINHALA_0DA0", shift: "SINHALA_0DA1", caps: "SINHALA_0DA0", altgr: ""}
@@ -212,7 +215,7 @@ si-LK:
     KC_N: {base: "SINHALA_0DB1", shift: "SINHALA_0DAB", caps: "SINHALA_0DB1", altgr: "SINH_DC_0D82"}
     KC_O: {base: "SINHALA_0D94", shift: "SINHALA_0D95", caps: "SINHALA_0D94", altgr: "SINH_DC_0DDC"}
     KC_P: {base: "SINHALA_0DB4", shift: "SINHALA_0DB5", caps: "SINHALA_0DB4", altgr: ""}
-    KC_Q: {base: "SINHALA_0D8D", shift: 'U"\x10\f\f\x06\x06\x06\x06\x06" SINHALA_0D8E', caps: "SINHALA_0D8D", altgr: 'U"\f\b" SINH_DC_0DD8'}
+    KC_Q: {base: "SINHALA_0D8D", shift: 'U"\x19" SINHALA_0D8E', caps: "SINHALA_0D8D", altgr: 'U"\f\b" SINH_DC_0DD8'}
     KC_R: {base: "SINHALA_0DBB", shift: "SINH_DC_0DCA", caps: "SINHALA_0DBB", altgr: ""}
     KC_S: {base: "SINHALA_0DC3", shift: "SINHALA_0DC1", caps: "SINHALA_0DC3", altgr: "SINHALA_0DC2"}
     KC_T: {base: "SINHALA_0DAD", shift: "SINHALA_0DAE", caps: "SINHALA_0DAD", altgr: "SINHALA_0DA7"}

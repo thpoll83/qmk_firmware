@@ -5037,42 +5037,47 @@ pt-MZ:
 
 bn-BD:
   linux:
-    KC_1: {base: "BENGALI_09E7", caps: "BENGALI_09E7", altgr: "1"}
-    KC_2: {base: "BENGALI_09E8", caps: "BENGALI_09E8", altgr: "2"}
-    KC_3: {base: "BENGALI_09E9", caps: "BENGALI_09E9", altgr: "3"}
-    KC_4: {base: "BENGALI_09EA", caps: "BENGALI_09EA", altgr: "4"}
-    KC_5: {base: "BENGALI_09EB", caps: "BENGALI_09EB", altgr: "5"}
-    KC_6: {base: "BENGALI_09EC", caps: "BENGALI_09EC", altgr: "6"}
-    KC_7: {base: "BENGALI_09ED", caps: "BENGALI_09ED", altgr: "7"}
-    KC_8: {base: "BENGALI_09EE", caps: "BENGALI_09EE", altgr: "8"}
-    KC_9: {base: "BENGALI_09EF", caps: "BENGALI_09EF", altgr: "9"}
-    KC_0: {base: "BENGALI_09E6", caps: "BENGALI_09E6", altgr: "0"}
+    # The host selects xkb in(ben), Bengali InScript, as for bn-IN and as-IN. xkb bd types
+    # another character than the keycap on 32 keys. The number keys type the same digit with
+    # Shift and AltGr, and nothing with Shift+4. Shift draws that digit only while it is
+    # held (\x19, HINT_HELD), and the same for B, N and V.
+    KC_1: {base: "BENGALI_09E7", shift: 'U"\x19" BENGALI_09E7', caps: "BENGALI_09E7", altgr: ""}
+    KC_2: {base: "BENGALI_09E8", shift: 'U"\x19" BENGALI_09E8', caps: "BENGALI_09E8", altgr: ""}
+    KC_3: {base: "BENGALI_09E9", shift: 'U"\x19" BENGALI_09E9', caps: "BENGALI_09E9", altgr: ""}
+    KC_4: {base: "BENGALI_09EA", shift: "", caps: "BENGALI_09EA", altgr: ""}
+    KC_5: {base: "BENGALI_09EB", shift: 'U"\x19" BENGALI_09EB', caps: "BENGALI_09EB", altgr: ""}
+    KC_6: {base: "BENGALI_09EC", shift: 'U"\x19" BENGALI_09EC', caps: "BENGALI_09EC", altgr: ""}
+    KC_7: {base: "BENGALI_09ED", shift: 'U"\x19" BENGALI_09ED', caps: "BENGALI_09ED", altgr: ""}
+    KC_8: {base: "BENGALI_09EE", shift: 'U"\x19" BENGALI_09EE', caps: "BENGALI_09EE", altgr: ""}
+    KC_9: {base: "BENGALI_09EF", caps: "BENGALI_09EF", altgr: ""}
+    KC_0: {base: "BENGALI_09E6", caps: "BENGALI_09E6", altgr: ""}
     KC_A: {altgr: ""}
     KC_D: {altgr: ""}
-    KC_E: {altgr: "ৄ"}
-    KC_F: {altgr: "BENGALI_09F0"}
-    KC_I: {altgr: "BENGALI_09BD"}
-    KC_J: {altgr: ""}
-    KC_K: {altgr: "BENGALI_09CE"}
-    KC_L: {altgr: "ঌ"}
-    KC_Q: {altgr: "ৢ"}
+    KC_I: {altgr: ""}
+    KC_Q: {altgr: ""}
     KC_R: {altgr: ""}
     KC_S: {altgr: ""}
     KC_X: {altgr: ""}
-    KC_Z: {altgr: "৺"}
-    KC_EQUAL: {altgr: ""}
     KC_LBRC: {altgr: ""}
+    KC_B: {shift: 'U"\x19" BENGALI_09AC'}
+    KC_N: {shift: 'U"\x19" BENGALI_09B2'}
+    KC_V: {shift: 'U"\x19" BENGALI_09A8'}
+    KC_J: {altgr: "", shift: "\u09DD"}
+    KC_DOT: {shift: "।"}
+    KC_EQUAL: {base: "BENGALI_098B", shift: "BENG_DC_09C3", caps: "BENGALI_098B", altgr: ""}
+    KC_SLASH: {base: "BENGALI_09DF", shift: "BENGALI_09AF", caps: "BENGALI_09DF"}
   macos:
-    KC_1: {base: "BENGALI_09E7", caps: "BENGALI_09E7", altgr: "1"}
-    KC_2: {base: "BENGALI_09E8", caps: "BENGALI_09E8", altgr: "2"}
-    KC_3: {base: "BENGALI_09E9", caps: "BENGALI_09E9", altgr: "3"}
-    KC_4: {base: "BENGALI_09EA", caps: "BENGALI_09EA", altgr: "4"}
-    KC_5: {base: "BENGALI_09EB", caps: "BENGALI_09EB", altgr: "5"}
-    KC_6: {base: "BENGALI_09EC", caps: "BENGALI_09EC", altgr: "6"}
-    KC_7: {base: "BENGALI_09ED", caps: "BENGALI_09ED", altgr: "7"}
-    KC_8: {base: "BENGALI_09EE", caps: "BENGALI_09EE", altgr: "8"}
-    KC_9: {base: "BENGALI_09EF", caps: "BENGALI_09EF", altgr: "9"}
-    KC_0: {base: "BENGALI_09E6", caps: "BENGALI_09E6", altgr: "0"}
+    # Apple's Bangla types the Latin digits with Caps Lock (macOS 15), and { } with Option+9 0.
+    KC_1: {base: "BENGALI_09E7", caps: "1", altgr: ""}
+    KC_2: {base: "BENGALI_09E8", caps: "2", altgr: ""}
+    KC_3: {base: "BENGALI_09E9", caps: "3", altgr: ""}
+    KC_4: {base: "BENGALI_09EA", caps: "4", altgr: ""}
+    KC_5: {base: "BENGALI_09EB", caps: "5", altgr: ""}
+    KC_6: {base: "BENGALI_09EC", caps: "6", altgr: ""}
+    KC_7: {base: "BENGALI_09ED", caps: "7", altgr: ""}
+    KC_8: {base: "BENGALI_09EE", caps: "8", altgr: ""}
+    KC_9: {base: "BENGALI_09EF", caps: "9", altgr: "{"}
+    KC_0: {base: "BENGALI_09E6", caps: "0", altgr: "}"}
     KC_A: {altgr: ""}
     KC_C: {altgr: "BENGALI_098F"}
     KC_D: {altgr: "BENGALI_0987"}

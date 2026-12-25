@@ -60,6 +60,11 @@ static inline const GFXglyph *kdisp_gfx_glyph(const GFXfont *const *fonts, uint8
     return kdisp_gfx_glyph_font(fonts, num_fonts, ch, NULL);
 }
 
+// Brackets are drawn mirrored: ( for ). On while a legend of a right-to-left language is
+// measured and drawn (lang_is_rtl()), off again after it. It applies to every lookup here,
+// so the bounding box and the pixels agree.
+void kdisp_set_mirror_brackets(bool on);
+
 // The hint face: a glyph drawn at the size of a HINT_SMALL run, stored at
 // KDISP_HINT_FACE_BASE + ch (fonts/fonts.yaml, the _*Hint_ fonts). Returns the glyph a
 // SMALL run draws for `ch`. *out_native is true for a hint-face glyph, which is drawn

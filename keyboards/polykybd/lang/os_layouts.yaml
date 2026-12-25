@@ -430,7 +430,7 @@ languages:
     linux: {xkb: "si"}
     macos: {source: Slovenian}
   fo-FO:
-    windows: {klid: "00000406"}  # Danish
+    windows: {klid: "00000438", why: "Microsoft installs Danish, which has no ð; Windows has this layout for Faroese"}  # Faeroese
     linux: {xkb: "fo"}
     macos: {source: Faroese}
   ar-AE:

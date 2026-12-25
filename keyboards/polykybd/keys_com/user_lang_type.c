@@ -286,7 +286,7 @@ bool user_lang_type_record(uint16_t keycode, keyrecord_t* record) {
         } else {
             const lang_dead_t level = !m.altgr ? LANG_DEAD_SHIFT : m.shift ? LANG_DEAD_SHIFT_ALTGR : LANG_DEAD_ALTGR;
             const bool        dead  = (m.altgr || m.shift) && lang_dead_level(lang, row, level);
-            a = ltype_resolve(legend, translate_keycode(lang, kc, false, false), kc, m, s_typing, dead, lang_is_rtl(lang), lang_mark_text);
+            a = ltype_resolve(legend, translate_keycode(lang, kc, false, false), kc, m, s_typing, dead, lang_mark_text);
         }
         if (s_dead.n && a.what != UOUT_DO_DEAD) {
             // The letter is what the key types as Unicode, else what the keycap shows: the

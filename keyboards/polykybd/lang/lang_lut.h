@@ -315,8 +315,9 @@ const uint32_t* translate_keycode(poly_lang_t used_lang, uint16_t keycode, bool 
 // the ligature U+FEFB -> لا. Returns how many there are, 0 for none.
 uint8_t lang_mark_text(uint32_t glyph, uint32_t out[UOUT_PRESS_TEXT]);
 
-// The language is written from right to left: its keycaps show brackets mirrored. False for
-// a user language.
+// The language is written from right to left: its keycaps show brackets mirrored
+// (base/bidi_mirror.h). A user language is when most of its letter keys have a letter of
+// such a script.
 bool lang_is_rtl(poly_lang_t lang);
 
 typedef enum { LANG_DEAD_SHIFT, LANG_DEAD_ALTGR, LANG_DEAD_SHIFT_ALTGR } lang_dead_t;

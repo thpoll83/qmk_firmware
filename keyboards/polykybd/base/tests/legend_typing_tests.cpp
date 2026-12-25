@@ -14,7 +14,7 @@ extern "C" {
 
 namespace {
 
-constexpr uint8_t A = 0x04, E = 0x08, Q = 0x14, Y = 0x1C, Z = 0x1D, K1 = 0x1E, K2 = 0x1F, K7 = 0x24, ENTER = 0x28,
+constexpr uint8_t A = 0x04, E = 0x08, Q = 0x14, Y = 0x1C, Z = 0x1D, K1 = 0x1E, K2 = 0x1F, K7 = 0x24, ENTER = 0x28, SPACE = 0x2C,
                   MINUS = 0x2D, EQUAL = 0x2E, LBRC = 0x2F, RBRC = 0x30, BSLS = 0x31, SCLN = 0x33, GRAVE = 0x35, SLASH = 0x38,
                   ISO = 0x64;
 
@@ -30,9 +30,9 @@ uout_mods_t mods(const std::string& s) {
 
 // "key", "remap <keycode> <mods>" or "text <code points>".
 std::string press(const std::u32string& legend, uint8_t kc, const std::string& m = "", uint8_t typing = UOUT_TYPE_LEGENDS_US,
-                  const std::u32string& plain = U"", bool dead = false, bool rtl = false) {
+                  const std::u32string& plain = U"", bool dead = false) {
     const auto cells = [](const std::u32string& s) { return reinterpret_cast<const uint32_t*>(s.c_str()); };
-    const uout_action_t a = ltype_resolve(cells(legend), cells(plain.empty() ? legend : plain), kc, mods(m), typing, dead, rtl, mark);
+    const uout_action_t a = ltype_resolve(cells(legend), cells(plain.empty() ? legend : plain), kc, mods(m), typing, dead, mark);
     char b[80];
     if (a.what == UOUT_DO_KEY) return "key";
     if (a.what == UOUT_DO_DEAD) { snprintf(b, sizeof b, "dead %04X", (unsigned)a.text[0]); return b; }
@@ -144,19 +144,21 @@ TEST(LegendTyping, ArabicLigaturesAreTypedAsTheirLetters) {
     EXPECT_EQ(press(U"\x19RLM", E, "S"), "text 200F");
 }
 
-// ( is typed by the key that shows ): a right-to-left text mirrors it again.
-TEST(LegendTyping, RightToLeftBracketsAreMirrored) {
-    const auto rtl = [](const std::u32string& legend, uint8_t kc, const std::string& m, uint8_t typing) {
-        return press(legend, kc, m, typing, U"", false, true);
-    };
-    EXPECT_EQ(rtl(U")", 0x26, "S", UOUT_TYPE_LEGENDS), "text 0028");
-    EXPECT_EQ(rtl(U"(", 0x26, "S", UOUT_TYPE_LEGENDS_US), "remap 27 2");
-    EXPECT_EQ(rtl(U"(", 0x27, "S", UOUT_TYPE_LEGENDS_US), "key");
-    EXPECT_EQ(rtl(U"]", LBRC, "", UOUT_TYPE_LEGENDS_US), "key");
-    EXPECT_EQ(rtl(U"]", LBRC, "C", UOUT_TYPE_LEGENDS_US), "key");
-    EXPECT_EQ(rtl(U"\u00AB", LBRC, "", UOUT_TYPE_LEGENDS), "text 00BB");
-    EXPECT_EQ(rtl(U"\u05D0", A, "", UOUT_TYPE_LEGENDS), "text 05D0");
+// The tables have the bracket that the key types; only the drawing mirrors it
+// (base/bidi_mirror.h).
+TEST(LegendTyping, BracketsAreTypedAsStored) {
     EXPECT_EQ(press(U"(", 0x26, "S", UOUT_TYPE_LEGENDS), "text 0028");
+    EXPECT_EQ(press(U")", 0x26, "S", UOUT_TYPE_LEGENDS_US), "remap 27 2");
+    EXPECT_EQ(press(U"\u00AB", LBRC, "", UOUT_TYPE_LEGENDS), "text 00AB");
+}
+
+TEST(LegendTyping, TheSpaceBarTypesItsSign) {
+    EXPECT_EQ(press(U"\u0F0B", SPACE, "", UOUT_TYPE_LEGENDS), "text 0F0B");
+    EXPECT_EQ(press(U"ZWNJ", SPACE, "S", UOUT_TYPE_LEGENDS), "text 200C");
+    EXPECT_EQ(press(U"\x10ZWSP", SPACE), "text 200B");
+    EXPECT_EQ(press(U"NBSP", SPACE, "S"), "text 00A0");
+    EXPECT_EQ(press(U"\U0010000A", SPACE), "key");                        // the space icon
+    EXPECT_EQ(press(U"\U0010000A", SPACE, "", UOUT_TYPE_LEGENDS), "key");
 }
 
 TEST(LegendTyping, ABlankKeyTypesNothing) {

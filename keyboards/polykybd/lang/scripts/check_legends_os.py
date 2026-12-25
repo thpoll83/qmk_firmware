@@ -60,9 +60,6 @@ ACCEPT = os.path.join(LANG, "legend_os_accept.yaml")
 # Characters that look the same on a keycap. ʼ (U+02BC) has no glyph and is drawn as ’.
 SAME = str.maketrans({"˜": "~", "ˆ": "^", "˚": "°", "ˉ": "¯", "μ": "µ", "ʼ": "’", "‐": "-", "−": "-",
                       "․": ".", "ˍ": "_"})
-MIRROR = str.maketrans("()[]{}<>«»‹›⟨⟩", ")(][}{><»«›‹⟩⟨")
-RTL = {"ar", "he", "fa", "ur", "ks", "ps", "ug", "dv", "sd", "nq", "yi"}
-RTL_TAGS = {"ku-IQ"}
 # Characters without a shape: the keycap names them.
 INVISIBLE = {"\u200b": "ZWSP", "\u200c": "ZWNJ", "\u200d": "ZWJ", "\u200e": "LRM", "\u200f": "RLM",
              "\u00a0": "NBSP", "\u202f": "NNBSP", "\u00ad": "SHY", "\u2060": "WJ", "\u061c": "ALM",
@@ -85,8 +82,13 @@ def load(name):
 
 
 def typed_layouts():
-    """What the layouts of os_typed.yaml type with this keyboard."""
-    return altgr_digits.typed(load("os_typed.yaml"))
+    """What the layouts of os_typed.yaml type with this keyboard. The space bar types a space
+    where the file says nothing else."""
+    typed = altgr_digits.typed(load("os_typed.yaml"))
+    for layouts in typed.values():
+        for data in layouts.values():
+            data["keys"].setdefault("KC_SPACE", [SPACE, SPACE])
+    return typed
 
 
 def names_to_cp():
@@ -134,6 +136,8 @@ def norm(s):
     s = FORMS.sub(lambda m: unicodedata.normalize("NFKC", m[0]), s)
     if s in INVISIBLE:
         return INVISIBLE[s]
+    if s == "\U0010000A":                   # ICON_SPACE
+        return SPACE
     s = s.replace("\u25CC", "").translate(SAME)
     s = s.replace("\u0631\u064a\u0627\u0644", "\u0631\u06cc\u0627\u0644")     # ريال, the word that ﷼ stands for
     if s in ACCENTS:
@@ -148,6 +152,18 @@ def tables():
         if f[:3].isdigit():
             cells = load(os.path.join("lut", "key_lut", f))["cells"]
             out[cells["header"][0]] = cells
+    return out
+
+
+def right_to_left():
+    """The languages written from right to left: most letter keys have a letter of such a
+    script. The firmware uses the same rule for a user language (lang_is_rtl())."""
+    names, out = names_to_cp(), set()
+    for tag, rows in tables().items():
+        shown = [text((quad or [None])[0], names) for row, quad in rows.items() if re.fullmatch("KC_[A-Z]", row)]
+        rtl = [unicodedata.bidirectional(c[0]) in ("R", "AL") for c in shown if c]
+        if sum(rtl) * 2 > len(rtl):
+            out.add(tag)
     return out
 
 
@@ -200,10 +216,9 @@ def differences(tag, mine, keys, caps=None):
     """{row: {level: [what the OS types, what the keyboard draws]}}. A key without a Shift
     legend keeps its base legend while Shift is held, so it is right where Shift types the
     same character or nothing."""
-    rtl = tag[:2] in RTL or tag in RTL_TAGS
     out = {}
     for row in mine:
-        quad = [c.translate(MIRROR) if c and rtl else c for c in keys.get(row) or []] + [None] * 4
+        quad = (keys.get(row) or []) + [None] * 4
         have = {lv: norm(mine[row][lv]) for lv in LEVELS}
         for lv, want in (("base", norm(quad[0])), ("shift", norm(quad[1]))):
             if lv == "shift" and have[lv] is None and want == norm(quad[0]):
@@ -216,7 +231,7 @@ def differences(tag, mine, keys, caps=None):
             out.setdefault(row, {})["altgr"] = [norm(quad[2]), have["altgr"]]
         if caps is not None:
             on = caps.get(row, (keys.get(row) or [None])[0])
-            on = [norm(c.translate(MIRROR) if c and rtl else c) for c in (on if isinstance(on, list) else [on])]
+            on = [norm(c) for c in (on if isinstance(on, list) else [on])]
             pair = [on[0], have["caps"]]
             if have["caps"] not in on and pair not in (out.get(row) or {}).values():
                 out.setdefault(row, {})["caps"] = pair

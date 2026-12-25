@@ -12,8 +12,8 @@
 #include <stdint.h>
 #include "base/user_lang_output.h"
 
-#define LTYPE_KEY_SPECIAL_FIRST 36u     // KC_ENTER..KC_SPACE: rows without a character
-#define LTYPE_KEY_SPECIAL_LAST  40u
+#define LTYPE_KEY_SPECIAL_FIRST 36u     // KC_ENTER..KC_TAB: rows without a character
+#define LTYPE_KEY_SPECIAL_LAST  39u     // KC_SPACE types what it shows; its icon is no text
 #define LTYPE_KC_MINUS          0x2Du
 #define LTYPE_KC_NONUS_BSLS     0x64u
 #define LTYPE_DEAD_FIRST        COMPOSE_DK_FIRST   // the DK_* accents of a dead key
@@ -48,16 +48,6 @@ static inline bool ltype_is(const uint32_t *text, uint8_t n, const char *want) {
     return i == n && !want[i];
 }
 
-// A keycap of a right-to-left language shows a bracket as the text shows it: the key that
-// types ( has the legend ). Returns the character to type.
-static inline uint32_t ltype_mirror(uint32_t cp) {
-    static const uint16_t pairs[] = {'(', ')', '[', ']', '{', '}', '<', '>', 0x00AB, 0x00BB, 0x2039, 0x203A, 0x27E8, 0x27E9};
-    for (uint8_t i = 0; i < sizeof(pairs) / sizeof(pairs[0]); i++) {
-        if (pairs[i] == cp) return pairs[i ^ 1u];
-    }
-    return cp;
-}
-
 // A legend that shows nothing: the key types nothing. An empty string is no legend.
 static inline bool ltype_blank(const uint32_t *legend) {
     if (!legend || !*legend) return false;
@@ -90,7 +80,7 @@ static inline bool ltype_combining(uint32_t cp) {
 //     another. Two signs are a label, such as the two accents of a Yoruba dead key
 static inline uint8_t ltype_text(const uint32_t *legend, bool altgr, bool shift, ltype_mark_fn mark, uint32_t out[UOUT_PRESS_TEXT]) {
     static const struct { char drawn[6]; uint16_t text; } names[] = {
-        {"ZWSP", 0x200B}, {"ZWNJ", 0x200C}, {"ZWJ", 0x200D}, {"LRM", 0x200E}, {"RLM", 0x200F}, {"--", 0x2014}, {",,", 0x201E}, {"\xB4\xB4", 0x201C}, {". . .", 0x2026},
+        {"ZWSP", 0x200B}, {"ZWNJ", 0x200C}, {"ZWJ", 0x200D}, {"LRM", 0x200E}, {"RLM", 0x200F}, {"NBSP", 0x00A0}, {"--", 0x2014}, {",,", 0x201E}, {"\xB4\xB4", 0x201C}, {". . .", 0x2026},
     };
     if (!legend) return 0;
     uint32_t text[6];
@@ -146,9 +136,9 @@ static inline uint32_t ltype_dead_mark(const uint32_t *legend) {
 //   UOUT_TYPE_LEGENDS      any other layout: everything as Unicode
 // `dead`: this Shift, AltGr or Shift + AltGr legend is a dead key (lang_dead_level()). A
 // DK_* legend always is one. A legend without an accent is typed: the keycaps of another OS
-// can show another character there. `rtl`: the language is written from right to left.
+// can show another character there.
 static inline uout_action_t ltype_resolve(const uint32_t *legend, const uint32_t *plain, uint8_t keycode, uout_mods_t m,
-                                          uint8_t typing, bool dead, bool rtl, ltype_mark_fn mark) {
+                                          uint8_t typing, bool dead, ltype_mark_fn mark) {
     uout_action_t a = {UOUT_DO_KEY, 0, 0, 0, {0}};
     if (typing < UOUT_TYPE_LEGENDS_US || (keycode - 4u >= LTYPE_KEY_SPECIAL_FIRST && keycode - 4u <= LTYPE_KEY_SPECIAL_LAST)) return a;
     uint8_t kc;
@@ -159,7 +149,6 @@ static inline uout_action_t ltype_resolve(const uint32_t *legend, const uint32_t
         // Shift there would change the shortcut, so it keeps the physical key; + is the
         // key of =, for Ctrl and +.
         if (typing != UOUT_TYPE_LEGENDS_US || m.altgr || ltype_text(plain, false, false, mark, a.text) != 1u) return a;
-        if (rtl) a.text[0] = ltype_mirror(a.text[0]);
         if (!ltype_us_key(a.text[0] == '+' ? '=' : a.text[0], &kc, &shift) || shift || kc == keycode) return a;
         a.what    = UOUT_DO_REMAP;
         a.keycode = kc;
@@ -179,7 +168,6 @@ static inline uout_action_t ltype_resolve(const uint32_t *legend, const uint32_t
         if (ltype_blank(legend)) a.what = UOUT_DO_TEXT;
         return a;
     }
-    for (uint8_t i = 0; rtl && i < a.n; i++) a.text[i] = ltype_mirror(a.text[i]);
     if (typing == UOUT_TYPE_LEGENDS_US && a.n == 1u && ltype_us_key(a.text[0], &kc, &shift)) {
         if (m.caps_lock && kc <= 0x1Du) shift = !shift;          // the computer's Caps Lock is on too
         if (kc == keycode && shift == m.shift && !m.altgr) return a;   // what the key sends anyway

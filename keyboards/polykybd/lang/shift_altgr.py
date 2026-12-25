@@ -103,7 +103,6 @@ def entries():
     use = altgr_use.Use()
     out = []
     for tag, cells in tabs.items():
-        rtl = tag[:2] in legends.RTL or tag in legends.RTL_TAGS
         for os_name in SYSTEMS:
             keys = layouts.levels(tag, os_name)
             mine = layouts.drawn(tag, os_name) if keys else {}
@@ -111,7 +110,7 @@ def entries():
             for row, pair in keys.items():
                 if row not in mine:
                     continue
-                altgr, both = (p.translate(legends.MIRROR) if rtl else p for p in pair)
+                altgr, both = pair
                 show = hint(legends.norm(mine[row]["altgr"]), legends.norm(altgr), legends.norm(both))
                 if not mine[row]["altgr"] and wanted.get(row, ("x",))[0] == "":
                     show = both = wanted[row][1]
@@ -148,11 +147,9 @@ def rest_hints():
 def typed_levels(layouts=None):
     """{tag: {OS: {row: [altgr, shift+altgr]}}}: the characters a keycap could show, for the
     keycap tuner. "" where the level types nothing, or no character of its own.
-    Brackets of a right-to-left layout are mirrored, as on the keycaps. A layout without a
-    reference on an OS is left out."""
+    A layout without a reference on an OS is left out."""
     layouts, out = layouts or Layouts(), {}
     for tag in layouts.tabs:
-        rtl = tag[:2] in legends.RTL or tag in legends.RTL_TAGS
         for os_name in SYSTEMS:
             keys = {}
             for row, (base, shift, *two) in layouts.quads(tag, os_name).items():
@@ -160,7 +157,7 @@ def typed_levels(layouts=None):
                 if pair[0] == pair[1]:
                     pair[1] = ""
                 if any(pair):
-                    keys[row] = [c.translate(legends.MIRROR) if rtl else c for c in pair]
+                    keys[row] = pair
             if keys:
                 out.setdefault(tag, {})[os_name] = keys
     return out

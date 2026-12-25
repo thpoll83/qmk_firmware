@@ -1,6 +1,7 @@
 """The legend check itself: today's tables pass, and each kind of mistake is reported."""
 import copy
 import os
+import re
 import subprocess
 import sys
 import unittest
@@ -83,10 +84,20 @@ class LegendCheckTest(unittest.TestCase):
                          {"KC_GRAVE": {"shift": ["ZWJ", None]}})
         self.assertEqual(check.norm("\u25cc\u0dca\u200d\u0dbb"), "\u0dca\u200d\u0dbb")     # a joiner in a sign counts
 
-    def test_right_to_left_brackets_are_mirrored(self):
+    def test_the_tables_have_the_bracket_that_the_key_types(self):
+        # Also for a right-to-left language: only the drawing mirrors it (base/bidi_mirror.h).
         names = {"base": None, "altgr": None, "caps": None}
-        self.assertEqual(check.differences("ar-SA", {"KC_9": {**names, "shift": "("}}, {"KC_9": [None, ")"]}), {})
-        self.assertTrue(check.differences("en-US", {"KC_9": {**names, "shift": "("}}, {"KC_9": [None, ")"]}))
+        for tag in ("ar-SA", "en-US"):
+            self.assertTrue(check.differences(tag, {"KC_9": {**names, "shift": "("}}, {"KC_9": [None, ")"]}))
+            self.assertEqual(check.differences(tag, {"KC_9": {**names, "shift": ")"}}, {"KC_9": [None, ")"]}), {})
+
+    def test_the_right_to_left_languages(self):
+        rtl = check.right_to_left()
+        self.assertEqual({tag[:2] for tag in rtl} - {"ku"}, {"ar", "dv", "fa", "he", "ks", "nq", "ps", "sd", "ug", "ur", "yi"})
+        self.assertEqual({tag for tag in rtl if tag[:2] == "ku"}, {"ku-IQ"})        # ku-TR is Latin
+        with open(os.path.join(LANG, "lang_lut.c"), encoding="utf-8") as f:
+            cases = f.read().split("bool lang_is_rtl(", 1)[1].split("return true;", 1)[0]
+        self.assertEqual({f"{c[:2].lower()}-{c[2:]}" for c in re.findall(r"^case LANG_(\w+):$", cases, re.M)}, rtl)
 
     def test_similar_characters_stay_different(self):
         for a, b in (("º", "o"), ("²", "2"), ("ş", "ș"), ("ě", "ĕ"), ("ő", "ŏ"), ("|", "¦"), ("…", ".")):

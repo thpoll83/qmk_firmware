@@ -2178,6 +2178,212 @@
       "yadvance": 40,
       "source": "noto-sans-khmer",
       "source_file": "NotoSansKhmer-Regular.ttf"
+    },
+    "236": {
+      "size": 16,
+      "hinting": "auto",
+      "variant": "_DevaJoined_",
+      "render_height": 40,
+      "source": "noto-sans-devanagari",
+      "sequence": "0915 094D, 0915 094D 0937, 0916 094D, 0917 094D, 091A 094D, 091C 094D, 091C 094D 091E, 091E 094D, 0924 094D, 0924 094D 0930, 0925 094D, 0926 094D, 0926 094D 0926, 0926 094D 0927, 0926 094D 092F, 0926 094D 0935, 0927 094D, 0928 094D, 092A 094D, 092C 094D, 092D 094D, 092E 094D, 0930 0942, 0930 094D 25CC, 0932 094D, 0935 094D, 0936 094D, 0936 094D 0930, 0938 094D, 0939 094D, 0939 094D 092E, 25CC 094D 0930",
+      "composite": true,
+      "seq_first": 58368,
+      "source_file": "NotoSansDevanagari-Regular.ttf"
+    },
+    "237": {
+      "size": 16,
+      "hinting": "auto",
+      "variant": "_BengaliJoined_",
+      "render_height": 40,
+      "source": "noto-sans-bengali",
+      "sequence": "0985 09CD 09AF 09BE, 0995 09CD 09B0, 0995 09CD 09B7, 099C 09CD 099E, 099C 09CD 09B0, 09A4 09CD 09B0, 09A4 09CD 09B7, 09A4 09CD 09F0, 09B0 09CD 25CC, 09B6 09CD 09B0, 09B6 09CD 09F0, 25CC 09CD 09B0, 25CC 09CD 09F0, 09F0 09CD 25CC",
+      "composite": true,
+      "seq_first": 58432,
+      "source_file": "NotoSansBengali-Regular.ttf"
+    },
+    "238": {
+      "size": 16,
+      "hinting": "auto",
+      "variant": "_GurmukhiJoined_",
+      "render_height": 40,
+      "source": "noto-sans-gurmukhi",
+      "sequence": "25CC 0A4D 0A2F, 25CC 0A4D 0A30, 25CC 0A4D 0A35, 25CC 0A4D 0A39, 0A5C 0A4D 0A39",
+      "composite": true,
+      "seq_first": 58464,
+      "source_file": "NotoSansGurmukhi-Regular.ttf"
+    },
+    "239": {
+      "size": 16,
+      "hinting": "auto",
+      "variant": "_GujaratiJoined_",
+      "render_height": 40,
+      "source": "noto-sans-gujarati",
+      "sequence": "0A95 0ACD 0AB7, 0A9C 0ACD 0A9E, 0AA4 0ACD 0AB0, 0AB0 0ACD 25CC, 0AB6 0ACD 0AB0, 25CC 0ACD 0AB0",
+      "composite": true,
+      "seq_first": 58480,
+      "source_file": "NotoSansGujarati-Regular.ttf"
+    },
+    "240": {
+      "size": 16,
+      "hinting": "auto",
+      "variant": "_OriyaJoined_",
+      "render_height": 40,
+      "source": "noto-sans-oriya",
+      "sequence": "0B15 0B4D 0B37, 0B1C 0B4D 0B1E, 0B24 0B4D 0B30, 0B30 0B4D 25CC, 0B36 0B4D 0B30, 25CC 0B4D 0B30",
+      "composite": true,
+      "seq_first": 58496,
+      "source_file": "NotoSansOriya-Regular.ttf"
+    },
+    "241": {
+      "size": 14,
+      "hinting": "auto",
+      "variant": "_TamilJoined_",
+      "render_height": 40,
+      "source": "noto-sans-tamil",
+      "sequence": "0B95 0BCD 0BB7, 0BB6 0BCD 0BB0 0BC0, 0BB8 0BCD 0BB0 0BC0",
+      "composite": true,
+      "seq_first": 58512,
+      "source_file": "NotoSansTamil-Regular.ttf"
+    },
+    "242": {
+      "size": 16,
+      "hinting": "auto",
+      "variant": "_TeluguJoined_",
+      "render_height": 40,
+      "source": "noto-sans-telugu",
+      "sequence": "0C15 0C4D 0C37, 0C1C 0C4D 0C1E, 0C24 0C4D 0C30, 0C30 0C4D, 0C36 0C4D 0C30, 25CC 0C4D 0C30",
+      "composite": true,
+      "seq_first": 58528,
+      "source_file": "NotoSansTelugu-Regular.ttf"
+    },
+    "243": {
+      "size": 16,
+      "hinting": "auto",
+      "variant": "_KannadaJoined_",
+      "render_height": 40,
+      "source": "noto-sans-kannada",
+      "sequence": "0C95 0CCD 0CB7, 0C9C 0CCD 0C9E, 0CA4 0CCD 0CB0, 0CB0 0CCD 25CC, 0CB6 0CCD 0CB0, 25CC 0CCD 0CB0",
+      "composite": true,
+      "seq_first": 58544,
+      "source_file": "NotoSansKannada-Regular.ttf"
+    },
+    "244": {
+      "size": 14,
+      "hinting": "auto",
+      "variant": "_MalayalamJoined_",
+      "render_height": 40,
+      "source": "noto-sans-malayalam",
+      "sequence": "0D15 0D4D 0D37, 0D30 0D4D, 25CC 0D4D 0D30",
+      "composite": true,
+      "seq_first": 58560,
+      "source_file": "NotoSansMalayalam-Regular.ttf"
+    },
+    "245": {
+      "size": 16,
+      "hinting": "auto",
+      "variant": "_SinhalaJoined_",
+      "render_height": 40,
+      "source": "noto-sans-sinhala",
+      "sequence": "0DC5 0DD4, 25CC 0DCA 200D 0DBB, 0DBB 0DCA 200D 25CC, 25CC 0DCA 200D 0DBA, 25CC 0DCA 200D, 25CC 200D 0DCA",
+      "composite": true,
+      "seq_first": 58576,
+      "source_file": "NotoSansSinhala-Regular.ttf"
+    },
+    "246": {
+      "size": 16,
+      "hinting": "auto",
+      "variant": "_LaoJoined_",
+      "render_height": 40,
+      "source": "noto-sans-lao",
+      "sequence": "0EAB 0EBC, 25CC 0EB1 0EC9, 25CC 0EB4 0EC9, 25CC 0EB5 0EC9, 25CC 0EB6 0EC9, 25CC 0EB7 0EC9, 25CC 0EBB 0EC9, 25CC 0ECD 0EC8",
+      "composite": true,
+      "seq_first": 58592,
+      "source_file": "NotoSansLao-Regular.ttf"
+    },
+    "247": {
+      "size": 16,
+      "hinting": "auto",
+      "variant": "_KhmerJoined_",
+      "render_height": 40,
+      "source": "noto-sans-khmer",
+      "sequence": "25CC 17B6 17C6, 25CC 17BB 17C6, 25CC 17BB 17C7, 25CC 17C1 17C7, 25CC 17C4 17C7",
+      "composite": true,
+      "seq_first": 58608,
+      "source_file": "NotoSansKhmer-Regular.ttf"
+    },
+    "248": {
+      "size": 16,
+      "hinting": "auto",
+      "variant": "_TifinaghJoined_",
+      "render_height": 40,
+      "source": "noto-sans-tifinagh",
+      "sequence": "2D33 2D6F, 2D3D 2D6F",
+      "composite": true,
+      "seq_first": 58624,
+      "source_file": "NotoSansTifinagh-Regular.ttf"
+    },
+    "249": {
+      "size": 16,
+      "hinting": "auto",
+      "variant": "_ArabicJoined_",
+      "render_height": 40,
+      "source": "noto-sans-arabic",
+      "sequence": "25CC 0610, 25CC 0611, 25CC 0612, 25CC 0613, 25CC 0614",
+      "composite": true,
+      "seq_first": 58640,
+      "source_file": "NotoSansArabic-Regular.ttf"
+    },
+    "250": {
+      "size": 16,
+      "hinting": "auto",
+      "variant": "_LatinJoined_",
+      "render_height": 40,
+      "source": "noto-sans",
+      "sequence": "1EB9 0301, 1EB9 0300, 1ECD 0301, 1ECD 0300, 1ECD 0304, 1ECB 0301, 1ECB 0300, 1ECB 0304, 1EE5 0301, 1EE5 0300, 1EE5 0304, 006D 0300, 006D 0304, 006E 0304, 0067 0303, 006C 0325, 0072 0325",
+      "composite": true,
+      "seq_first": 58656,
+      "source_file": "NotoSans-Regular.ttf"
+    },
+    "251": {
+      "size": 16,
+      "hinting": "auto",
+      "variant": "_EthiopicExt_",
+      "render_height": 40,
+      "source": "noto-sans-ethiopic",
+      "source_file": "NotoSansEthiopic-Regular.ttf"
+    },
+    "252": {
+      "size": 16,
+      "hinting": "auto",
+      "variant": "_NKoParen_",
+      "render_height": 40,
+      "source": "noto-sans-nko",
+      "source_file": "NotoSansNKo-Regular.ttf"
+    },
+    "253": {
+      "pixel_size": 46,
+      "hinting": "auto",
+      "variant": "_ArabSallah_",
+      "render_height": 40,
+      "yadvance": 40,
+      "source": "noto-sans-arabic",
+      "source_file": "NotoSansArabic-Regular.ttf"
+    },
+    "254": {
+      "size": 16,
+      "hinting": "auto",
+      "variant": "_LatinRare_",
+      "render_height": 40,
+      "source": "noto-sans",
+      "source_file": "NotoSans-Regular.ttf"
+    },
+    "255": {
+      "size": 16,
+      "hinting": "auto",
+      "variant": "_GreekKoronis_",
+      "render_height": 40,
+      "source": "noto-sans",
+      "source_file": "NotoSans-Regular.ttf"
     }
   }
 }

@@ -43,7 +43,6 @@ cells:
   KC_LBRC: [CYRILLIC_SM_TSE, CYRILLIC_TSE, null, null]
   KC_RBRC: [;, U"\f\f\f" SECTION, ;, null]
   KC_BACKSLASH: [„, “, „, null]
-  KC_NONUS_HASH: [„, “, „, null]
   KC_SEMICOLON: [CYRILLIC_SM_EM, CYRILLIC_EM, null, null]
   KC_QUOTE: [CYRILLIC_SM_CHE, CYRILLIC_CHE, null, null]
   KC_GRAVE: [(, ), (, null]

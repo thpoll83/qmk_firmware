@@ -14,7 +14,6 @@ cells:
   KC_3: [3, U"\f\f\f" POUND_SIGN, 3, null]
   KC_4: [4, $, 4, EURO_SIGN]
   KC_BACKSLASH: ['#', '~', '#', null]
-  KC_NONUS_HASH: ['#', '~', '#', null]
   KC_QUOTE: ['''', '@', '''', ACUTE_ACCENT]
   KC_GRAVE: [GRAVE_ACCENT, NOT_SIGN, GRAVE_ACCENT, U"\f\f" BROKEN_BAR]
   KC_NONUS_BACKSLASH: [BACKSLASH, '|', BACKSLASH, null]

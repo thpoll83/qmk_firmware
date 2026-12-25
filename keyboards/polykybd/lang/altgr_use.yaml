@@ -3,7 +3,8 @@
 #
 #   also     characters that count as used, although CLDR does not list them for the language
 #   letters  all: every letter and combining mark that AltGr types is used
-#   keep     true: the hints are a decision of their own; the rule does not touch them
+#   keep     true, or a list of systems: the hints are a decision of their own; the rule does
+#            not touch them
 ar:
   also: پ چ ژ ڤ گ
   why: Arabic writes foreign names with these letters; Iraq uses them every day.
@@ -46,7 +47,7 @@ se:
   also: â ǧ ǥ ǩ ʒ ǯ õ ö ä å æ ø ï
   why: The letters of the other Sámi languages (Lule, South, Skolt, Inari).
 bo-CN:
-  keep: true
+  keep: [windows, linux]
   why: >-
     Decided with the Tibetan signs. On Windows AltGr alone types nothing, so the hint is Shift+AltGr.
     The number keys show the digit, which the keyboard types itself there (altgr_digits.py).
@@ -54,7 +55,7 @@ dz-BT:
   keep: true
   why: Decided with the Tibetan signs.
 my-MM:
-  keep: true
+  keep: [windows, linux]
   why: AltGr types the Latin layer; the hints show which letter is where.
 ja:
   keep: true

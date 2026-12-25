@@ -17,6 +17,7 @@ INDIC = "bn-IN bn-BD as-IN gu-IN pa-IN kn-IN ml-IN or-IN te-IN".split()
 EXPECTED = {
     **{(t, "windows"): (ALL, "") for t in ("th-TH", "kk-KZ", "as-IN", "ku-IQ", "bo-CN", "bn-IN")},
     ("ba-RU", "windows"): (ALL, "8"),
+    ("nq-GN", "windows"): (ALL, ""),
     **{(t, "linux"): (ALL, "") for t in ("th-TH", "kk-KZ", "hy-AM", "am-ET", "ti-ER", "ti-ET", "lo-LA", "ne-NP")},
     **{(t, "linux"): (ALL, "4") for t in INDIC},
     ("vi-VN", "linux"): (ALL, "578"),

@@ -7,16 +7,14 @@ altgr_use.py says the layout shows such a character. cog writes the
 table shift_altgr[] of lang_lut.c from entries(); translate_keycode_shift_altgr() reads it.
 
 Nothing here is edited by hand. The characters come from the reference layouts of
-os_layouts.yaml: os_typed.yaml for Windows and Linux, with the digits of altgr_digits.py,
-and altgr_levels.yaml for macOS.
+os_layouts.yaml: os_typed.yaml, with the digits of altgr_digits.py.
 
 A key gets an entry only when its AltGr cell shows what AltGr types, or both characters
 side by side. Every other hint stays as it is while Shift is held:
 
   - a named exception of legend_os_accept.yaml (the kana, the Latin letters of Cherokee)
     and a difference nobody decided yet: Shift does not change what the hint stands for;
-  - a cell that already shows the Shift+AltGr character;
-  - macOS keys that altgr_levels.yaml does not list: nobody knows what they type.
+  - a cell that already shows the Shift+AltGr character.
 
 A character no font has gives no hint, like a key that types nothing.
 """
@@ -40,26 +38,41 @@ def _nfd(text):
     return unicodedata.normalize("NFD", text)
 
 
-def _quads(contract, typed, tag, os_name):
-    """{row: [base, shift, altgr, shift+altgr]} of the reference layout on Windows or Linux."""
-    ref = (contract.get(tag) or {}).get(os_name) or {}
-    if ref.get("none") or ref.get("not_compared"):
-        return {}
-    keys = (typed[os_name].get(ref.get("klid") or ref.get("xkb")) or {}).get("keys") or {}
-    return {row: (list(quad) + [None] * 4)[:4] for row, quad in keys.items()}
+class Layouts:
+    """What the reference layouts type. Reads the tables once."""
 
+    def __init__(self):
+        self.contract, self.typed = legends.load("os_layouts.yaml")["languages"], legends.typed_layouts()
+        self.names, self.tabs = legends.names_to_cp(), legends.tables()
+        self.overrides = legends.load("os_legends.yaml")
+        self._quads = {}
 
-def _typed(contract, typed, levels, tag, os_name):
-    """{row: (altgr, shift+altgr)} of the reference layout; "" is "types nothing"."""
-    if os_name == "macos":
-        return {row: (v.get("altgr") or "", v.get("shift_altgr") or "")
-                for row, v in ((levels.get(tag) or {}).get("macos") or {}).items() if row.startswith("KC_")}
-    out = {}
-    for row, (base, shift, altgr, both) in _quads(contract, typed, tag, os_name).items():
-        # A character the base or Shift legend already shows is none for the hint (xkb gives
-        # it to a key without a fourth level).
-        out[row] = (altgr or "", "" if both in (base, shift) and both != altgr else both or "")
-    return out
+    def drawn(self, tag, os_name):
+        return legends.drawn(tag, os_name, self.tabs[tag], self.tabs["en-US"], self.overrides, self.names)
+
+    def quads(self, tag, os_name):
+        """{row: [base, shift, altgr, shift+altgr]} of the reference layout for every key with a
+        legend, None where a level types nothing; {} without a reference."""
+        if (tag, os_name) not in self._quads:
+            ref, out = (self.contract.get(tag) or {}).get(os_name) or {}, {}
+            data = None if ref.get("none") or ref.get("not_compared") else \
+                self.typed[os_name].get(ref.get(legends.REF[os_name]))
+            if data:
+                mine = self.drawn(tag, os_name)
+                keys = legends.as_typed(tag, mine, os_name, data)["keys"]
+                out = {row: (list(keys.get(row) or []) + [None] * 4)[:4] for row in mine}
+            self._quads[tag, os_name] = out
+        return self._quads[tag, os_name]
+
+    def levels(self, tag, os_name):
+        """{row: (altgr, shift+altgr)} of the reference layout; "" is "types nothing"."""
+        out = {}
+        for row, (base, shift, altgr, both) in self.quads(tag, os_name).items():
+            # A character the base or Shift legend already shows is none for the hint (xkb gives
+            # it to a key without a fourth level).
+            altgr, both = (None if c in legends.INVISIBLE else c for c in (altgr, both))     # no hint for ZWNJ
+            out[row] = (altgr or "", "" if both in (base, shift) and both != altgr else both or "")
+        return out
 
 
 def hint(drawn, altgr, both):
@@ -76,15 +89,15 @@ def hint(drawn, altgr, both):
 
 def entries():
     """[(language tag, OS, key_lut row, codepoints)], codepoints [] for no hint."""
-    contract, typed = legends.load("os_layouts.yaml")["languages"], legends.typed_layouts()
-    levels, overrides = legends.load("altgr_levels.yaml"), legends.load("os_legends.yaml")
-    names, tabs = legends.names_to_cp(), legends.tables()
+    layouts = Layouts()
+    overrides, names, tabs = layouts.overrides, layouts.names, layouts.tabs
     glyph = {n: int(str(h), 16) for n, h in legends.load("lut/named_glyphs.yaml")["glyphs"]
              if n in names}
     # A sign alone is drawn on a dotted circle, and a letter of two characters (Tibetan) as
     # one glyph: the glyphs the cells use.
     drawn_as = {_nfd(chr(names[n])): cp for n, cp in glyph.items()
                 if "_DC_" in n or len(_nfd(chr(names[n]))) > 1}
+    drawn_as.update({_nfd(text): cp for cp, text in legends.joined_glyphs().items()})
     fonts = cover.load_font_table()
     import altgr_use                    # imports this module
     use = altgr_use.Use()
@@ -92,8 +105,8 @@ def entries():
     for tag, cells in tabs.items():
         rtl = tag[:2] in legends.RTL or tag in legends.RTL_TAGS
         for os_name in SYSTEMS:
-            keys = _typed(contract, typed, levels, tag, os_name)
-            mine = legends.drawn(tag, os_name, cells, tabs["en-US"], overrides, names) if keys else {}
+            keys = layouts.levels(tag, os_name)
+            mine = layouts.drawn(tag, os_name) if keys else {}
             wanted = (use.wanted(tag, os_name) if keys else None) or {}
             for row, pair in keys.items():
                 if row not in mine:
@@ -132,42 +145,25 @@ def rest_hints():
             if (tag, os_name, row) in shown and not (use.drawn(tag, os_name).get(row) or {}).get("altgr")}
 
 
-def typed_levels():
+def typed_levels(layouts=None):
     """{tag: {OS: {row: [altgr, shift+altgr]}}}: the characters a keycap could show, for the
     keycap tuner. "" where the level types nothing, or no character of its own.
     Brackets of a right-to-left layout are mirrored, as on the keycaps. A layout without a
-    reference on Windows or Linux is left out."""
-    contract, typed = legends.load("os_layouts.yaml")["languages"], legends.typed_layouts()
-    levels, out = legends.load("altgr_levels.yaml"), {}
-    for tag in legends.tables():
+    reference on an OS is left out."""
+    layouts, out = layouts or Layouts(), {}
+    for tag in layouts.tabs:
         rtl = tag[:2] in legends.RTL or tag in legends.RTL_TAGS
         for os_name in SYSTEMS:
-            pairs = {}
-            if os_name == "macos":
-                pairs = {row: (a, "" if s == a else s)
-                         for row, (a, s) in _typed(contract, typed, levels, tag, os_name).items()}
-            else:
-                for row, (base, shift, *two) in _quads(contract, typed, tag, os_name).items():
-                    pairs[row] = tuple("" if c in (base, shift) else c or "" for c in two)
-                    if pairs[row][0] == pairs[row][1]:
-                        pairs[row] = (pairs[row][0], "")
-                # Linux gives the ISO # key the key code of the backslash key
-                if os_name == "linux" and "KC_BACKSLASH" in pairs:
-                    pairs.setdefault("KC_NONUS_HASH", pairs["KC_BACKSLASH"])
-            keys = {row: [c.translate(legends.MIRROR) if rtl else c for c in pair]
-                    for row, pair in pairs.items() if any(pair)}
+            keys = {}
+            for row, (base, shift, *two) in layouts.quads(tag, os_name).items():
+                pair = ["" if c in (base, shift) or c in legends.INVISIBLE else c or "" for c in two]
+                if pair[0] == pair[1]:
+                    pair[1] = ""
+                if any(pair):
+                    keys[row] = [c.translate(legends.MIRROR) if rtl else c for c in pair]
             if keys:
                 out.setdefault(tag, {})[os_name] = keys
     return out
-
-
-def known_rows(tag, os_name, _data={}):
-    """The rows of a layout whose AltGr characters are known, also those that type nothing."""
-    if not _data:
-        _data.update(contract=legends.load("os_layouts.yaml")["languages"], typed=legends.typed_layouts(),
-                     levels=legends.load("altgr_levels.yaml"))
-    rows = set(_typed(_data["contract"], _data["typed"], _data["levels"], tag, os_name))
-    return rows | ({"KC_NONUS_HASH"} if os_name == "linux" and "KC_BACKSLASH" in rows else set())
 
 
 if __name__ == "__main__":

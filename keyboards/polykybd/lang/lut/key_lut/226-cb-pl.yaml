@@ -48,7 +48,6 @@ cells:
   KC_LBRC: ['[', '{', '[', null]
   KC_RBRC: [']', '}', ']', null]
   KC_BACKSLASH: [BACKSLASH, '|', BACKSLASH, null]
-  KC_NONUS_HASH: ['#', '~', '#', null]
   KC_SEMICOLON: [;, ':', ;, null]
   KC_QUOTE: ['''', QUOTE, '''', null]
   KC_GRAVE: [GRAVE_ACCENT, '~', GRAVE_ACCENT, null]

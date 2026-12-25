@@ -23,7 +23,6 @@ cells:
   KC_LBRC: [^, DIAERESIS, ^, null]
   KC_RBRC: [O_WITH_ACUTE_SMALL, O_WITH_ACUTE, null, CURRENCY_SIGN]
   KC_BACKSLASH: ['*', N_WITH_TILDE, null, null]
-  KC_NONUS_HASH: ['*', N_WITH_TILDE, null, null]
   KC_SEMICOLON: [m, M, null, null]
   KC_QUOTE: [U_WITH_GRAVE_SMALL, A_WITH_GRAVE, U_WITH_GRAVE_SMALL, null]
   KC_GRAVE: [LATIN_00E3, LATIN_00C3, null, null]

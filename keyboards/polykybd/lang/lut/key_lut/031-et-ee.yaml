@@ -19,7 +19,6 @@ cells:
   KC_LBRC: [U"\f\f" UMLAUT_U_SMALL, LATIN_00DC, null, null]
   KC_RBRC: [U"\f\f" LATIN_00F5, LATIN_00D5, null, U"\f\f\f" SECTION]
   KC_BACKSLASH: ['''', '*', '''', HALF_SIGN]
-  KC_NONUS_HASH: ['''', '*', '''', null]
   KC_SEMICOLON: [U"\f\f" UMLAUT_O_SMALL, LATIN_00D6, null, null]
   KC_QUOTE: [U"\f\f" UMLAUT_A_SMALL, LATIN_00C4, null, ^]
   KC_GRAVE: [ˇ, '~', ˇ, null]

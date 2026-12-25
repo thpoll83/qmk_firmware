@@ -75,15 +75,13 @@ class LegendCheckTest(unittest.TestCase):
         self.assertEqual(check.differences("az-AZ", mine, {"KC_I": ["i", "İ"]}, {"KC_I": ["I", "İ"]}), {})
         self.assertIn("caps", check.differences("az-AZ", mine, {"KC_I": ["i", "İ"]}, {"KC_I": "I"})["KC_I"])
 
-    def test_the_iso_key_beside_enter_has_the_same_caps_lock_legend(self):
-        # KC_NONUS_HASH is that key on ISO. The check compares only KC_BACKSLASH.
-        tabs = check.tables()
-        for tag, per_os in check.load("os_legends.yaml").items():
-            ansi, iso = ((tabs[tag].get(k) or [None] * 4)[:2] for k in ("KC_BACKSLASH", "KC_NONUS_HASH"))
-            for os_name, keys in per_os.items():
-                want = keys.get("KC_BACKSLASH", {}).get("caps")
-                if want is not None and ansi == iso:
-                    self.assertEqual(keys.get("KC_NONUS_HASH", {}).get("caps"), want, (tag, os_name))
+    def test_a_character_without_a_shape_is_compared_by_its_name(self):
+        for char, name in check.INVISIBLE.items():
+            self.assertEqual((check.norm(char), check.norm(name)), (name, name))
+        mine = {"KC_GRAVE": {"base": "ZWNJ", "shift": None, "altgr": None, "caps": None}}
+        self.assertEqual(check.differences("km-KH", mine, {"KC_GRAVE": ["\u200c", "\u200d"]}),
+                         {"KC_GRAVE": {"shift": ["ZWJ", None]}})
+        self.assertEqual(check.norm("\u25cc\u0dca\u200d\u0dbb"), "\u0dca\u200d\u0dbb")     # a joiner in a sign counts
 
     def test_right_to_left_brackets_are_mirrored(self):
         names = {"base": None, "altgr": None, "caps": None}
@@ -98,15 +96,17 @@ class LegendCheckTest(unittest.TestCase):
         out = subprocess.run([sys.executable, os.path.join(LANG, "scripts", "check_legends_os.py"),
                               "--review"], capture_output=True, text=True, check=True).stdout
         heads = [line for line in out.split("\n") if line and not line.startswith(" ")]
-        self.assertEqual({h.split(":")[0] for h in heads}, set(self.doc) - set(check.OPEN))
+        self.assertEqual({h.split(":")[0] for h in heads}, set(self.doc))
         states = ["NOT CONFIRMED" in h for h in heads]
         self.assertEqual(states, sorted(states, reverse=True))
 
-    def test_unreviewed_cannot_be_added_to(self):
-        r = subprocess.run([sys.executable, os.path.join(LANG, "scripts", "check_legends_os.py"),
-                            "--accept", "unreviewed"], capture_output=True, text=True)
-        self.assertNotEqual(r.returncode, 0)
-        self.assertIn("never grows", r.stderr)
+    def test_a_reason_that_the_maintainer_did_not_confirm_is_a_problem(self):
+        cells = {"cs-CZ": {"linux": {"KC_1": {"shift": ["1", "!"]}}}}
+        found = check.flat(cells)
+        for reason, problem in (({"why": "x", "cells": cells}, True),
+                                ({"why": "x", "confirmed": "2026-12-25", "cells": cells}, False)):
+            lines = check.problems(found, {("cs-CZ", "linux")}, {"new": reason})
+            self.assertEqual([line.split()[0] for line in lines], ["NOT"] if problem else [])
 
 
 if __name__ == "__main__":

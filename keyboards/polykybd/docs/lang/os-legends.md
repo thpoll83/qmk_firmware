@@ -75,6 +75,56 @@ characters on Windows, macOS and Linux, so one set cannot be right everywhere.
   shows ૧ on Linux and has no ૧ hint, although xkb types it with AltGr too.
 - **The large digit is the one the key types without a modifier** (maintainer, 2026-12-24).
   The other digits are the AltGr hint, only when AltGr types them.
+- **The keyboard types 1 to 0 with AltGr where the layout has no key for them** (maintainer,
+  2026-12-25): *Digits that the keyboard types* below.
+
+## Digits that the keyboard types
+
+Some layouts have no 1 to 0 on the main keys, for example Thai on Windows and Bengali on
+Linux. There AltGr and the number key type the digit, and the keycap shows it as the AltGr
+hint. The keyboard sends the keypad digit, as the Num layer does, so nothing is installed.
+
+| Bengali (India) on Linux, key 4 | before | now |
+|---|---|---|
+| the key | ৪ | ৪ |
+| Shift | $ | $ |
+| AltGr | ₹ | 4 |
+| Shift+AltGr | nothing | ₹ |
+
+`lang/altgr_digits.py` decides it from `os_typed.yaml`. Nothing is entered by hand:
+
+- A digit is missing when no level of a main key types it, Caps Lock included. Cherokee on
+  Linux has 1 to 3, so only 4 to 0 are added.
+- The character that AltGr typed before moves to Shift+AltGr: ₹ on 4 (nine Indic layouts on
+  Linux), ₽ on 8 (Bashkir on Windows), ` ~ ´ on 5 7 8 (Vietnamese on Linux).
+- A layout keeps its number row when more than three characters would move, or when a key
+  uses both AltGr levels: Pashto, and on Linux Tibetan, N'Ko and Khmer. The Num layer types
+  the digits there.
+- Windows and Linux only. The one macOS layout that fits, Persian, types ۱ to ۰ on the
+  keypad too.
+
+| OS | Languages |
+|---|---|
+| Windows | th-TH kk-KZ bn-IN as-IN ku-IQ ba-RU bo-CN |
+| Linux | th-TH kk-KZ bn-IN bn-BD as-IN gu-IN pa-IN kn-IN ml-IN or-IN te-IN ne-NP hy-AM vi-VN am-ET ti-ER ti-ET lo-LA ck-US |
+
+cog writes the table `altgr_digits[]` of `lang/lang_lut.c`, and `check_legends_os.py`
+compares the keycaps with the layout plus these digits. `base/altgr_digit.h` (pure,
+`make test:polykybd_altgr_digit`) decides what one press sends, and
+`keys_com/user_lang_type.c` sends it:
+
+- **AltGr waits.** In these languages the computer gets AltGr with the first key that needs
+  it. On a Windows layout without AltGr the right Alt key is Alt: with a keypad digit it
+  types a character code, and alone it opens the menu. AltGr pressed and released alone is
+  sent as a tap.
+- When Num Lock is off, the keyboard turns it on for the digit and off again.
+- A held key types one digit and does not repeat.
+- An AltGr from a tap-hold key is already down at the computer. It is released for the
+  digit and pressed again.
+- The typing modes that send Unicode (`docs/features/user-languages.md`) type the digit
+  from the legend, so this code is off there.
+- The keypad was checked on Windows Server 2025 (217 layouts, all type 1 to 0) and with
+  libxkbcommon (all 142 layouts of `os_typed.yaml`).
 
 ## Current entries
 
@@ -87,23 +137,23 @@ layout the host selects (`polyhost/input/xkb_variants.py`).
 | ig-NG | Linux | xkb `ng(igbo)`: ị ṅ ụ ọ on the base of Q X ; [, the replaced characters on AltGr; no AltGr letters on I U O N; Shift+4 ₦, AltGr+4 $ |
 | ig-NG | macOS | Shift+6 types &, Caps Lock+6 types I (Apple's table) |
 | ha-NG | Linux | the host selects plain `ng` (`ng(hausa)` has no ɓ or ƙ): no AltGr letters; Shift+4 ₦, AltGr+4 $ |
-| bn-BD | Linux | the host selects xkb `in(ben)`, as for bn-IN: the digits ১ to ০ without a hint (Shift and AltGr type the same digit), ঋ and য় on the base of = and /, the sign । on Shift+. (Windows Bangla `00000445`: 1 to 0, with ১ to ০ on AltGr). xkb `bd` types another character than the keycap on 32 keys |
+| bn-BD | Linux | the host selects xkb `in(ben)`, as for bn-IN: the digits ১ to ০, also with Shift; the keyboard types 1 to 0 with AltGr; ঋ and য় on the base of = and /, the sign । on Shift+. (Windows Bangla `00000445`: 1 to 0, with ১ to ০ on AltGr). xkb `bd` types another character than the keycap on 32 keys |
 | bn-BD | macOS | Apple Bangla (measured on macOS 15.8): the digits ১ to ০, 1 to 0 with Caps Lock, { } on Option+9 and 0 |
-| hi-IN te-IN gu-IN pa-IN kn-IN ml-IN or-IN | Linux | xkb `in` types the digits of the script; hi-IN has 1 to 0 on AltGr. The column follows Windows: 1 to 0, with the digits of the script on AltGr |
+| hi-IN te-IN gu-IN pa-IN kn-IN ml-IN or-IN | Linux | xkb `in` types the digits of the script; hi-IN has 1 to 0 on AltGr, for the others the keyboard types them. The column follows Windows: 1 to 0, with the digits of the script on AltGr |
 | hi-IN te-IN gu-IN pa-IN kn-IN ml-IN or-IN | macOS | the Apple layouts type the digits of the script, and 1 to 0 with Caps Lock (measured on macOS 15.8) |
 | ta-IN | Linux, macOS | xkb `in(tam)` and Apple Tamil 99 type 1 to 0 and have no key for the Tamil digits. Windows Tamil (`00000449`) has them on AltGr |
 | mn-MN | Linux | xkb `mn`: the digits, and № - " ₮ : . _ , % ? with Shift. Windows and Apple Mongolian Cyrillic have the reverse |
 | mn-MN | macOS | Caps Lock types the digits |
-| am-ET ti-ER ti-ET | Linux | xkb `et`: the Ethiopic numbers ፩ to ፱ and ፻, with Shift ፲ to ፺ and ፼; no key types 1 to 0 |
+| am-ET ti-ER ti-ET | Linux | xkb `et`: the Ethiopic numbers ፩ to ፱ and ፻, with Shift ፲ to ፺ and ፼; the keyboard types 1 to 0 with AltGr |
 | ar-SA and the 14 other Arabic (101) layouts | macOS | Apple Arabic: ١ to ٠, and 1 to 0 with Caps Lock (measured on macOS 15.8) |
-| ur-PK sd-PK | macOS | Apple Urdu and Sindhi: ۱ to ۰; no key types 1 to 0 |
-| kk-KZ | macOS | Apple Kazakh: 1 to 0 on Option. Windows and xkb `kz` have no digits on the main keys |
-| ba-RU | Linux | xkb `ru(bak)`: 1 to 0 on AltGr. Windows Bashkir has no digits on the main keys |
-| fa-IR | Linux | xkb `ir`: the digits ۱ to ۰, with ٬ ٫ ﷼ ٪ × ، on Shift+2 to 7 and @ # $ % ^ & • on AltGr+2 to 8 (Windows Persian: 1 to 0, with ۱ to ۰ on AltGr); ۀ on AltGr+G (Windows: Shift+G) |
+| ur-PK sd-PK | macOS | Apple Urdu and Sindhi: ۱ to ۰; no key types 1 to 0 (measured on macOS 15.8) |
+| kk-KZ | macOS | Apple Kazakh: 1 to 0 on Option. Windows and xkb `kz` have no digits on the main keys; the keyboard types them with AltGr |
+| ba-RU | Linux | xkb `ru(bak)`: 1 to 0 on AltGr. Windows Bashkir has no digits on the main keys; the keyboard types them with AltGr, and ₽ with Shift+AltGr+8 |
+| fa-IR | Linux | xkb `ir`: the digits ۱ to ۰, with ٬ ٫ ﷼ ٪ × ، on Shift+2 to 7 @ # $ % ^ & • on AltGr+2 to 8 and 1 to 0 on Shift+AltGr (Windows Persian: 1 to 0, nothing on AltGr); ۀ on AltGr+G (Windows: Shift+G) |
 | fa-IR | macOS | Apple Persian: the digits ۱ to ۰, ❊ on Shift+2, ٪ on Shift+5, no AltGr hint on the digits (Option types the same digit) |
-| ku-IQ | Linux | xkb `iq(ku_ara)`: the Latin digit on AltGr, % on Shift+5 (Windows Central Kurdish: nothing on AltGr, ٪ on Shift+5) |
+| ku-IQ | Linux | xkb `iq(ku_ara)`: the Latin digit on AltGr, % on Shift+5 (Windows Central Kurdish: no Latin digits, the keyboard types them with AltGr; ٪ on Shift+5) |
 | ku-IQ | macOS | Apple Kurdish-Sorani: Caps Lock types the Latin digits, Option types them on 1 to 7; % on Shift+5 |
-| vi-VN | Linux | xkb `vn`: no digits on AltGr. AltGr+5 7 8 type ` ~ ´, which the keys show already |
+| vi-VN | Linux | xkb `vn` has no digits; the keyboard types them with AltGr, and ` ~ ´ with Shift+AltGr+5 7 8 |
 | ur-PK sd-PK | Linux | xkb `pk` types & * (ur-PK) and ۽ * (sd-PK) on Shift+7 8; Windows types ۖ ٭ |
 | pa-IN | Linux | xkb `in(guru)`: ☬ on Shift+5 |
 | mr-IN | Linux | xkb `in(marathi)`: the headstroke ꣻ on Shift+B |

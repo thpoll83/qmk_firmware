@@ -428,20 +428,6 @@ latin-orientation:
   cells:
     ck-US:
       linux:
-        KC_0:
-          altgr: [Ꮔ, '0']
-        KC_4:
-          altgr: [Ꮩ, '4']
-        KC_5:
-          altgr: [Ꮶ, '5']
-        KC_6:
-          altgr: [Ꮬ, '6']
-        KC_7:
-          altgr: [Ꮛ, '7']
-        KC_8:
-          altgr: [Ꮦ, '8']
-        KC_9:
-          altgr: [Ꮢ, '9']
         KC_A:
           altgr: [Ꭰ, a]
         KC_B:
@@ -862,14 +848,6 @@ unreviewed:
           shift: [অ্যা, '~']
         KC_J:
           shift: [ৎ, null]
-    bo-CN:
-      windows:
-        KC_2:
-          altgr: [null, ཷ]
-        KC_4:
-          altgr: [null, ཹ]
-        KC_5:
-          altgr: [null, ཱི]
     br-FR:
       linux:
         KC_GRAVE:
@@ -1338,27 +1316,8 @@ unreviewed:
           shift: ['|', '>']
     hy-AM:
       linux:
-        KC_0:
-          altgr: [օ, '0']
-        KC_1:
-          altgr: [ֆ, '1']
-        KC_2:
-          altgr: [ձ, '2']
-        KC_3:
-          altgr: [֊, '3']
-        KC_4:
-          altgr: [',', '4']
-        KC_5:
-          altgr: [։, '5']
-        KC_6:
-          altgr: [՞, '6']
         KC_7:
-          altgr: [․, '7']
           base: [․, .]
-        KC_8:
-          altgr: [՛, '8']
-        KC_9:
-          altgr: [), '9']
       windows:
         KC_0:
           base: [ճ, օ]
@@ -2924,49 +2883,6 @@ unreviewed:
         KC_NONUS_BACKSLASH:
           base: [/, \]
           shift: ['|', /]
-    th-TH:
-      linux:
-        KC_0:
-          altgr: [จ, '0']
-        KC_1:
-          altgr: [ๅ, '1']
-        KC_2:
-          altgr: [/, '2']
-        KC_3:
-          altgr: ['-', '3']
-        KC_4:
-          altgr: [ภ, '4']
-        KC_5:
-          altgr: [ถ, '5']
-        KC_6:
-          altgr: [ุ, '6']
-        KC_7:
-          altgr: [ึ, '7']
-        KC_8:
-          altgr: [ค, '8']
-        KC_9:
-          altgr: [ต, '9']
-      windows:
-        KC_0:
-          altgr: [null, '0']
-        KC_1:
-          altgr: [null, '1']
-        KC_2:
-          altgr: [null, '2']
-        KC_3:
-          altgr: [null, '3']
-        KC_4:
-          altgr: [null, '4']
-        KC_5:
-          altgr: [null, '5']
-        KC_6:
-          altgr: [null, '6']
-        KC_7:
-          altgr: [null, '7']
-        KC_8:
-          altgr: [null, '8']
-        KC_9:
-          altgr: [null, '9']
     ti-ER:
       linux:
         KC_BACKSLASH:

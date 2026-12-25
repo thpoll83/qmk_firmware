@@ -160,6 +160,8 @@ has one of four kinds:
 - ⚠️ **AltGr with WinCompose**: right Alt is WinCompose's compose key. In typing modes 2
   to 4 the keyboard keeps a held AltGr back and sends it with the first key that needs it.
   AltGr with the mouse is therefore not sent in these modes.
+- The keyboard also keeps AltGr back, in every mode, for a built-in language whose digits it
+  types itself: `docs/lang/os-legends.md` → *Digits that the keyboard types*.
 - A remap that needs the modifiers already held stays down with the key, so the computer
   repeats it. A remap that needs other modifiers is one tap. Unicode does not repeat.
 - Auto Shift does not apply to a key with an output: it types on the press.

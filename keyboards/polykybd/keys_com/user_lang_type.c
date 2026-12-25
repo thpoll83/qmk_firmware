@@ -2,12 +2,14 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 //
 // Typing what a user language's keys say: remaps as another key, Unicode through QMK's
-// register_unicode() in the mode the host set (cmd 20). API: user_lang_type.h.
+// register_unicode() in the mode the host set (cmd 20). Also the digits on AltGr that the
+// computer's layout does not have (base/altgr_digit.h). API: user_lang_type.h.
 
 #include "user_lang_type.h"
 #include "user_lang.h"
 #include "base/user_lang_output.h"
 #include "base/legend_typing.h"
+#include "base/altgr_digit.h"
 #include "base/compose_table.h"
 #include "lang/lang_lut.h"
 #include "base/ime_held_slots.h"
@@ -19,10 +21,17 @@ _Static_assert(KC_A == 4 && KC_SLASH - KC_A == ULANG_KEYS - 2, "a slot has KC_A.
 
 static uint8_t s_typing = UOUT_TYPE_KEYS;
 
-// AltGr is held on the board and the computer has not been told. WinCompose uses right
-// Alt as its compose key, so an AltGr press sent before a Unicode character starts a
-// sequence that swallows it. AltGr is sent with the first key that needs it.
+// AltGr is held on the board and the computer has not been told. AltGr is sent with the
+// first key that needs it. Two reasons:
+//   - WinCompose uses right Alt as its compose key, so an AltGr press sent before a Unicode
+//     character starts a sequence that swallows it;
+//   - on a Windows layout without AltGr (Thai) right Alt is Alt: with a keypad digit it
+//     types a character code, and alone it opens the program's menu.
 static bool s_altgr_waiting = false;
+// The second reason, and nothing was typed yet: the release sends AltGr as a tap.
+static bool s_altgr_alone = false;
+// The AltGr key itself is down, not a tap-hold key with AltGr on hold.
+static bool s_altgr_key = false;
 
 // Remapped keys that are down, so the release lets go of the key that was sent. One
 // more at a time than the table has slots is typed as a tap.
@@ -74,7 +83,7 @@ static void send_waiting_altgr(void) {
 
 bool user_lang_set_typing(uint8_t typing) {
     if (typing > UOUT_TYPE_LEGENDS) return false;
-    if (typing < UOUT_TYPE_ALL) {   // only the modes with Unicode keep these back
+    if (typing < UOUT_TYPE_ALL) {   // the modes with Unicode kept these back
         send_waiting_altgr();
         s_dead.n = 0;
     }
@@ -90,8 +99,10 @@ void user_lang_type_early(uint16_t keycode, const keyrecord_t* record) {
         ime_slots_release(&s_held, row, col, &s_held_io);
         if (in_matrix(row, col)) s_typed[row] &= (matrix_row_t) ~((matrix_row_t)1 << col);
     } else if (keycode == KC_RIGHT_ALT) {
+        if (s_altgr_waiting && s_altgr_alone) tap_code(KC_RIGHT_ALT);
         s_altgr_waiting = false;           // QMK's own release then changes nothing
     }
+    if (keycode == KC_RIGHT_ALT) s_altgr_key = record->event.pressed;
 }
 
 // A tap-hold key that was tapped counts as its tap key.
@@ -162,6 +173,22 @@ static void type_remap(const uout_action_t* a, uint8_t mods, keypos_t pos) {
     send_keyboard_report();
 }
 
+// A digit as the keypad key, or the character that moved to Shift + AltGr.
+static void type_altgr_digit(const uout_action_t* a, uint8_t mods, keypos_t pos) {
+    if (s_altgr_key && (get_mods() & MOD_BIT_RALT)) {
+        // Sent before, for another key. It waits again: going down once more after the digit
+        // and up with nothing in between, it would open the menu.
+        del_mods(MOD_BIT_RALT);
+        send_keyboard_report();
+        s_altgr_waiting = true;
+    }
+    s_altgr_alone = false;
+    const bool num_lock = altgr_digit_is_keypad(a->keycode) && !host_keyboard_led_state().num_lock;
+    if (num_lock) tap_code(KC_NUM_LOCK);
+    type_remap(a, mods, pos);
+    if (num_lock) tap_code(KC_NUM_LOCK);
+}
+
 static void type_waiting_accents(void) {
     uint32_t      text[COMPOSE_MAX_OUT];
     const uint8_t n = compose_flush(&s_dead, text);
@@ -215,9 +242,13 @@ bool user_lang_type_record(uint16_t keycode, keyrecord_t* record) {
     const poly_lang_t lang    = get_local_state()->lang;
     const bool        outputs = s_typing != UOUT_TYPE_KEYS && user_lang_outputs(lang, &section, &legends);
     const bool        active  = outputs || (s_typing >= UOUT_TYPE_LEGENDS_US && !needs_input_method(lang));
+    // The computer's layout types this language: the digits it does not have.
+    const altgr_digits_t none = {0, 0}, digits = active || lang >= NUM_LANG ? none : lang_altgr_digits(lang);
     if (keycode == KC_RIGHT_ALT) {
-        if (!active || s_typing < UOUT_TYPE_ALL || get_unicode_input_mode() != UNICODE_MODE_WINCOMPOSE) return false;
+        const bool compose = active && s_typing >= UOUT_TYPE_ALL && get_unicode_input_mode() == UNICODE_MODE_WINCOMPOSE;
+        if (!compose && !digits.digits) return false;
         s_altgr_waiting = true;
+        s_altgr_alone   = !compose;
         update_performed();
         return true;
     }
@@ -230,7 +261,7 @@ bool user_lang_type_record(uint16_t keycode, keyrecord_t* record) {
         const uint8_t mods = get_mods() | get_oneshot_mods();
         if (end_dead(tapped, (mods & (MOD_MASK_CTRL | MOD_MASK_GUI | MOD_BIT_LALT)) != 0)) return typed_here(record);
     }
-    if (active && row < ULANG_KEYS) {
+    if ((active || digits.digits) && row < ULANG_KEYS) {
 #ifdef CAPS_WORD_ENABLE
         // QMK asks Caps Word after this handler. It sets or clears its weak Shift here, so
         // the output is the capital the keycap shows; asked again for a key that goes on
@@ -248,7 +279,9 @@ bool user_lang_type_record(uint16_t keycode, keyrecord_t* record) {
         // What the keycap shows with these modifiers.
         const uint32_t* legend = m.altgr ? translate_keycode_altgr_hint(lang, kc, m.shift) : translate_keycode(lang, kc, m.shift, m.caps_lock);
         uout_action_t   a;
-        if (outputs) {
+        if (!active) {
+            a = altgr_digit_resolve(digits, kc, m);
+        } else if (outputs) {
             a = uout_resolve(section, legends, row, m, s_typing);
         } else {
             const lang_dead_t level = !m.altgr ? LANG_DEAD_SHIFT : m.shift ? LANG_DEAD_SHIFT_ALTGR : LANG_DEAD_ALTGR;
@@ -286,6 +319,8 @@ bool user_lang_type_record(uint16_t keycode, keyrecord_t* record) {
                 const uint8_t n = compose_dead(&s_dead, a.text[0], text);
                 if (n) type_text(text, n);
                 clear_oneshot_mods();
+            } else if (!active) {
+                type_altgr_digit(&a, mods, record->event.key);
             } else {
                 type_remap(&a, mods, record->event.key);
             }

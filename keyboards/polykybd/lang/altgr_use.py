@@ -6,7 +6,8 @@ A keycap shows one only when it is used (maintainer's rule, 2026-12-23):
 
   - a character that the national Windows layout types with AltGr. That is what is printed on
     real keyboards;
-  - an ASCII sign (@ [ ] { } \\ | ~ #) that no key types without AltGr;
+  - an ASCII sign (@ [ ] { } \\ | ~ #) that no key types without AltGr, on Windows and Linux
+    also a digit (altgr_digits.py; on macOS the digit hints are set by hand);
   - a letter of the language (cldr_writing.yaml), or of a-z, that no key types without AltGr;
   - the quotation marks of the language, the currency sign of the country, and €;
   - on the digit and symbol keys also £ ¢ ¥ § ° • ™ – — … ± × ÷.
@@ -92,6 +93,8 @@ class Use:
         printed = set(self.national(tag).values())
         out = ASCII_SIGNS | set((writing.get("letters") or "").split()) | set(own.get("also", "").split())
         out |= set(writing.get("currency") or "") | set(writing.get("quotes") or "") | {"€"} | printed
+        if os_name != "macos":
+            out |= set(string.digits)
         missing = set(string.ascii_lowercase) - plain
         if len(missing) < 13:       # a layout of another script has no a-z at all
             out |= missing
@@ -111,7 +114,11 @@ class Use:
             v = drawn.get(row) or {"base": None, "shift": None}
             shown = {legends.norm(c) for c in (v["base"], v["shift"]) if c}
             altgr, both = ("" if legends.norm(c) in shown else c for c in pair)
+            if row == "KC_" + both and altgr not in used and altgr not in EVERYDAY:
+                altgr = ""                      # Persian on Linux: ` with AltGr+1, 1 with Shift
             char = altgr or both
+            if char and char in string.digits and row != "KC_" + char:
+                continue                        # Kurdish on macOS types 9 with Option+8
             if char in used or (char in EVERYDAY and not is_letter_key(row)):
                 out[row] = (altgr, both)
                 if row != "KC_NONUS_HASH":      # the same key as \ on another keyboard

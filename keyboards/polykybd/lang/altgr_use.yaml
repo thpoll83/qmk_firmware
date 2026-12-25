@@ -47,7 +47,9 @@ se:
   why: The letters of the other Sámi languages (Lule, South, Skolt, Inari).
 bo-CN:
   keep: true
-  why: Decided with the Tibetan signs. On Windows AltGr alone types nothing, so the hint is Shift+AltGr.
+  why: >-
+    Decided with the Tibetan signs. On Windows AltGr alone types nothing, so the hint is Shift+AltGr.
+    The number keys show the digit, which the keyboard types itself there (altgr_digits.py).
 dz-BT:
   keep: true
   why: Decided with the Tibetan signs.

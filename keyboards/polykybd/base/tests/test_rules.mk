@@ -199,6 +199,14 @@ polykybd_legend_typing_INC := \
 	$(POLY_BASE_PATH) \
 	keyboards/polykybd
 
+# altgr_digit.h is header-only and pure: AltGr and a number key on a layout without digits.
+polykybd_altgr_digit_SRC := \
+	$(POLY_BASE_PATH)/tests/altgr_digit_tests.cpp
+
+polykybd_altgr_digit_INC := \
+	$(POLY_BASE_PATH) \
+	keyboards/polykybd
+
 # user_lang_store.h is header-only and pure: the cmd 51 slot format.
 polykybd_user_lang_store_SRC := \
 	$(POLY_BASE_PATH)/tests/user_lang_store_tests.cpp

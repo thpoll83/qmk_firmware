@@ -54,7 +54,7 @@ CONTRACT = os.path.join(LANG, "os_layouts.yaml")
 TYPED = os.path.join(LANG, "os_typed.yaml")
 SCRIPTS = ("Latn", "Cyrl", "Arab", "Cans", "Cher")
 # Microsoft lists Serbian under both scripts; sr-RS is the Cyrillic table here.
-CULTURE = {"sr-RS": "sr-Cyrl-RS", "iu-CA": "iu-Cans-CA"}
+CULTURE = {"sr-RS": "sr-Cyrl-RS", "iu-CA": "iu-Cans-CA", "il-CA": "iu-Cans-CA"}
 
 def table(path):
     s = open(path, encoding="utf-8").read()
@@ -256,6 +256,8 @@ def main():
         lin = entry.get("linux") or {}
         picked = pick(head)
         picked = picked and f"{picked[0]}({picked[1]})" if picked and picked[1] else (picked and picked[0])
+        if "none" in lin:
+            picked = None                  # the host offers to install a layout or types itself
         if lin.get("xkb") != picked:
             errors.append(f"{head}: the host selects xkb {picked}, the contract says {lin.get('xkb')}")
         if picked and picked not in typed["linux"]:

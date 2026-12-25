@@ -443,3 +443,7 @@ layouts:
     macos:
     - {date: "2026-12-25", from: "none", to: "British-PC", tested: macOS 15.8.3,
        why: "first choice: the Apple layout of the language, else the one of the country (layout_lacks.yaml has the letters it lacks)"}
+  iu-CA:
+    windows:
+    - {date: "2026-12-25", from: "0001045d", to: "none", tested: Windows 11 25H2,
+       why: "decision of the maintainer: iu-CA shows the syllables on every system. Naqittaut types them only while Caps Lock is on, so PolyHost installs a layout or the keyboard types Unicode. The new il-CA is Naqittaut as Windows types it, with Latin letters"}

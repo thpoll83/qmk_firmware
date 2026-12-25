@@ -620,6 +620,7 @@ syllabics-hint:
 private-code:
   why: xkb af(ps) types the Afghani sign as U+E60B, a private code of old Pashto fonts; the keycap shows the sign
     itself, U+060B
+  confirmed: '2026-12-25'
   cells:
     ps-AF:
       linux:

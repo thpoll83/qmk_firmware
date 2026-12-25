@@ -13747,3 +13747,43 @@ gp-GR:
     KC_COMMA: {altgr: "«", shift_altgr: "≤"}
     KC_DOT: {altgr: "»", shift_altgr: "≥"}
     KC_SLASH: {altgr: "/", shift_altgr: "?"}
+
+il-CA:
+  windows:  # iu-t-k0-windows
+    usage: "sometimes"
+    note: "Everyday use: sometimes. Long-vowel syllables with a dot (ᐲ ᒌ) and Nunavik syllables; some words need one. Shift+AltGr on 35 key(s): 22 other letter(s) or mark(s) (ᒌ ᐲ ᕇ ᙲ ᙴ ᙶ …); 13 symbol(s) ({ } ¢ ® ¼ ½ …). CLDR has no alphabet for this language, so the letters are not sorted."
+    KC_Q: {altgr: "ᖐ", shift_altgr: "ᒌ"}
+    KC_W: {altgr: "ᐄ", shift_altgr: "ᐲ"}
+    KC_E: {altgr: "ᖀ", shift_altgr: "ᕇ"}
+    KC_T: {altgr: "ᑏ", shift_altgr: "ᙲ"}
+    KC_Y: {altgr: "ᓰ", shift_altgr: "ᙴ"}
+    KC_U: {altgr: "ᒦ", shift_altgr: "ᙶ"}
+    KC_I: {altgr: "ᓃ", shift_altgr: "ᖥ"}
+    KC_O: {altgr: "ᓖ", shift_altgr: "ᖡ"}
+    KC_A: {altgr: "ᖒ", shift_altgr: "ᒎ"}
+    KC_S: {altgr: "ᐆ", shift_altgr: "ᐴ"}
+    KC_D: {altgr: "ᖂ", shift_altgr: "ᕉ"}
+    KC_F: {altgr: "ᑰ", shift_altgr: "ᕖ"}
+    KC_J: {altgr: "ᒨ", shift_altgr: "ᔫ"}
+    KC_K: {altgr: "ᓅ", shift_altgr: "ᕘ"}
+    KC_L: {altgr: "ᓘ", shift_altgr: "ᖣ"}
+    KC_Z: {altgr: "ᖔ", shift_altgr: "ᒑ"}
+    KC_X: {altgr: "ᐋ", shift_altgr: "ᐹ"}
+    KC_C: {altgr: "ᖄ", shift_altgr: "ᕌ"}
+    KC_V: {altgr: "ᑳ", shift_altgr: "{"}
+    KC_B: {altgr: "ᑖ", shift_altgr: "}"}
+    KC_N: {altgr: "ᓵ", shift_altgr: "ᓈ"}
+    KC_M: {altgr: "ᒫ", shift_altgr: "ᓛ"}
+    KC_1: {altgr: "", shift_altgr: "¢"}
+    KC_2: {altgr: "", shift_altgr: "®"}
+    KC_3: {altgr: "", shift_altgr: "¼"}
+    KC_4: {altgr: "", shift_altgr: "½"}
+    KC_5: {altgr: "", shift_altgr: "¾"}
+    KC_7: {altgr: "", shift_altgr: "⅔"}
+    KC_8: {altgr: "•", shift_altgr: "©"}
+    KC_9: {altgr: "[", shift_altgr: "÷"}
+    KC_0: {altgr: "]", shift_altgr: "+"}
+    KC_LBRC: {altgr: "“", shift_altgr: "”"}
+    KC_RBRC: {altgr: "‘", shift_altgr: "’"}
+    KC_QUOTE: {altgr: "ł", shift_altgr: "Ł"}
+    KC_SLASH: {altgr: "ᔮ", shift_altgr: "ᕚ"}

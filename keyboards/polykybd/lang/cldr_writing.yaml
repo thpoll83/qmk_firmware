@@ -245,3 +245,4 @@ rl-RS: {letters: "dž lj nj ć č đ š ž", quotes: "„”’"}
 tf-TR: {letters: "i̇ ç ö ü ğ ı ş", quotes: "“”‘’", currency: "₺"}
 bp-BG: {letters: "а б в г д е ж з и й к л м н о п р с т у ф х ц ч ш щ ъ ь ю я", quotes: "„“", currency: "€"}
 gp-GR: {letters: "ΐ ά έ ή ί ΰ α β γ δ ε ζ η θ ι κ λ μ ν ξ ο π ρ ς σ τ υ φ χ ψ ω ϊ ϋ ό ύ ώ", quotes: "«»“”", currency: "€"}
+il-CA: {}

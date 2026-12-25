@@ -289,6 +289,7 @@ enum lang_layer {
     LANG_TFTR,
     LANG_BPBG,
     LANG_GPGR,
+    LANG_ILCA,
     //[[[end]]]
     NUM_LANG };
 

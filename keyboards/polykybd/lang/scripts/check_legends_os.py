@@ -138,6 +138,8 @@ def norm(s):
         return INVISIBLE[s]
     if s == "\U0010000A":                   # ICON_SPACE
         return SPACE
+    if s == "\U00100027":                   # 英数/かな on ja-JP: the key switches the input
+        return None                         # method and types nothing
     s = s.replace("\u25CC", "").translate(SAME)
     s = s.replace("\u0631\u064a\u0627\u0644", "\u0631\u06cc\u0627\u0644")     # ريال, the word that ﷼ stands for
     if s in ACCENTS:

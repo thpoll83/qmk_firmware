@@ -84,12 +84,22 @@ jobs:
 
       # Every legend against the reference layout of its language (lang/os_layouts.yaml).
       # All inputs are in the repository. A cell that moves away from its layout fails.
+      # A pull request that changes a reference layout, or what one types, also needs its
+      # dated reason in lang/layout_log.yaml, so it is compared with its base commit.
       - name: Keycap legends match the OS layouts
         working-directory: keyboards/polykybd
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
         run: |
           set -eu
           python3 lang/scripts/check_legends_os.py
           python3 lang/scripts/check_layout_letters.py
+          if [ -n "$BASE_SHA" ]; then
+            git fetch --quiet --depth=1 origin "$BASE_SHA"
+            python3 lang/scripts/check_layout_log.py --base "$BASE_SHA"
+          else
+            python3 lang/scripts/check_layout_log.py
+          fi
           python3 -m unittest discover -s lang/tests -p '*_test.py'
 
   test:

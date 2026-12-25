@@ -39,11 +39,13 @@ and Linux, and “ on macOS, because Option+2 types “ there.
 | `tests/os_layout_rules_test.py` | a missing legend, a cell in a row that is never drawn | every PR |
 | `tests/typed_legends_test.py` | a legend that the keyboard types as another character | every PR |
 | `scripts/check_layout_letters.py` | a reference layout that cannot type a letter of its language | every PR |
+| `scripts/check_layout_log.py` | a reference layout that changed, or types something else, without a dated reason; a return to an earlier layout | every PR |
 | `.github/workflows/polykybd-os-layouts.yml` | a stored layout that is not what Windows, macOS, xkb or Microsoft's list have today | every month, and on a PR that changes the stored layouts |
 
 | File in `lang/` | What it is | Written by |
 |---|---|---|
 | `os_layouts.yaml` | the reference layout per language and OS | hand |
+| `layout_log.yaml` | every change of a reference layout: date, tested version of the system, reason | hand |
 | `os_typed.yaml` | the characters those layouts type | `scripts/snapshot_os_layouts.py` |
 | `cldr_writing.yaml` | the letters, quotation marks and currency of each language | CLDR 49 |
 | `legend_os_accept.yaml` | the exceptions, each under a reason | `check_legends_os.py --accept` |
@@ -60,6 +62,10 @@ Before you change a legend because an OS types something else:
 2. If the layout there is wrong, correct `os_layouts.yaml`, run `snapshot_os_layouts.py`, and
    copy the file to PolyKybdHost `tests/input/data/`, where a test compares it with what the
    host selects. Faroese had Danish, which has no ð (2026-12-25).
+   Read the language in `layout_log.yaml` first, and add an entry there: the date, the version
+   of the system the layout was read from, and the reason. Going back to an earlier layout
+   needs a newer version of the system or a decision by the maintainer (`back`).
+   When a newer version of a system types something else, add it under `versions`.
 3. Let the generators write the legends, never by hand:
 
    ```bash

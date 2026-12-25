@@ -40,6 +40,9 @@ mr-IN:
 iu-CA:
   letters: all
   why: The syllables with a long vowel (ᐋ ᑖ ᓈ) are on AltGr only. CLDR has no Inuktitut alphabet.
+il-CA:
+  letters: all
+  why: The syllables with a long vowel (ᐋ ᑖ ᓈ) are on AltGr only, as in iu-CA.
 ps-AF:
   letters: all
   why: AltGr types the letters of Urdu and Arabic that Pashto texts quote.

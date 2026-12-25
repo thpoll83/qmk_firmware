@@ -547,6 +547,18 @@
     "el-Poly-GR"
    ],
    "tag_crc32": "0x1a669e25"
+  },
+  {
+   "version": 6,
+   "count": 246,
+   "crc32": "0x734d999d",
+   "add": [
+    "ilCA"
+   ],
+   "tags": [
+    "iu-Latn-CA"
+   ],
+   "tag_crc32": "0xea6dad63"
   }
  ]
 }

@@ -94,7 +94,7 @@ def shown_and_typed(level):
             for row, types in use.quads(tag, os_name).items():
                 cells = quad(tag, os_name, row)
                 cell = (cells if cells[0] else quad("en-US", os_name, row))[at]
-                if cell:
+                if cell and types[at] != sa.legends.UNKNOWN:
                     cps = sa.resolve_cell(cell, glyph)
                     out.append((tag, os_name, row, str(cell), [ord(c) for c in str(cell)] if cps is None else cps, types[at]))
     return out
@@ -141,6 +141,23 @@ class TypedLegendsTest(unittest.TestCase):
         _, _, _, _, cps, want = {e[:3]: e for e in shown_and_typed("shift")}["dv-MV", "windows", "KC_F"]
         self.assertEqual(type_all([(cps, False)], shift=True, altgr=False), [want])
         self.assertEqual(want, "\ufdf2")
+
+    def test_the_afghani_sign_is_the_character_of_the_standard(self):
+        # xkb af(ps) types the private code U+E60B of old Pashto fonts (legend_os_accept.yaml,
+        # private-code). Decision of the maintainer, 2026-12-25: the keycap shows U+060B, and
+        # the keyboard types it when it types Unicode.
+        shown = {e[:3]: e for e in shown_and_typed("shift")}
+        for os_name, want in (("windows", "\u060b"), ("linux", "\ue60b"), ("macos", "\u060b")):
+            _, _, _, _, cps, types = shown["ps-AF", os_name, "KC_4"]
+            self.assertEqual(type_all([(cps, False)], shift=True, altgr=False), ["\u060b"], os_name)
+            self.assertIn(types, (want, None), os_name)
+
+    def test_inuktitut_types_syllables_and_the_latin_entry_letters(self):
+        shown = {e[:3]: e for e in shown_and_typed("base")}
+        for os_name in sa.legends.SYSTEMS:
+            for tag, want in (("iu-CA", "\u1591"), ("il-CA", "a")):
+                cps, types = shown[tag, os_name, "KC_A"][4:]
+                self.assertEqual([types, *type_all([(cps, False)], shift=False, altgr=False)], [want] * 2, (tag, os_name))
 
     def test_a_legend_with_a_combining_mark_is_typed_whole(self):
         overrides, names = sa.legends.load("os_legends.yaml"), sa.legends.names_to_cp()

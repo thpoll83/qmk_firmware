@@ -10,6 +10,10 @@ and Linux, and “ on macOS, because Option+2 types “ there.
 
 - The reference layout is the one that the system installs for the language, or the one that
   the host app selects on Linux. `lang/os_layouts.yaml` names it.
+- A language without a layout on a system has `none` there: the host app offers to install the
+  layout of the keycaps, or the keyboard types Unicode. Its legends are still compared where a
+  Windows layout types the same characters (`caps_lock`, `same_as` in `lang/os_layouts.yaml`).
+  Inuktitut (iu-CA) on Windows shows what Naqittaut types while Caps Lock is on.
 - When versions of a system differ, the newest one decides (maintainer, 2026-12-25). A legend
   that an older version does not type does little harm. AltGr+Y types the Khmer letter ឲ on
   Windows 11, not on Windows Server 2025, and AltGr+U types the Ukrainian ґ since xkb 2.46

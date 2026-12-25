@@ -91,3 +91,5 @@ rl-RS: {macos: ["no", "Only symbols and capitals of other languages; č ć š ž
 bp-BG: {macos: ["no", "Latin capitals and symbols; no Cyrillic letter."]}
 gp-GR: {macos: [rarely, "Archaic letters (Ϙ Ϝ Ϡ), used in editions of ancient texts."]}
 ck-US: {macos: ["no", "Marks and symbols; no Cherokee letter."]}
+il-CA:
+  all: [sometimes, "Long-vowel syllables with a dot (ᐲ ᒌ) and Nunavik syllables; some words need one."]

@@ -23,7 +23,7 @@ character without a shape gets a name on the base and Shift legends only). A
 legend on a key that types nothing is a difference too. A Caps Lock difference that only
 repeats a base or Shift difference is not listed. An empty base cell takes base, Shift and
 Caps from en-US, as translate_keycode() does. Every language is compared unless
-os_layouts.yaml says `none` or `not_compared`.
+os_layouts.yaml says `none` (without `same_as` or `caps_lock`) or `not_compared`.
 
 The same legend: a character without a shape is its name (ZWNJ, see INVISIBLE); cursor
 codes and the dotted circle are dropped, a combined vowel-sign
@@ -55,6 +55,7 @@ Loader = getattr(yaml, "CSafeLoader", yaml.SafeLoader)
 LEVELS = ("base", "shift", "altgr", "caps")
 CELL = {"base": 0, "shift": 1, "caps": 2, "altgr": 3}      # level -> column of a key_lut row
 SYSTEMS = ("windows", "linux", "macos")
+UNKNOWN = ""                    # a level that is not measured (with_caps_lock())
 REF = {"windows": "klid", "linux": "xkb", "macos": "source"}
 ACCEPT = os.path.join(LANG, "legend_os_accept.yaml")
 # Characters that look the same on a keycap. ʼ (U+02BC) has no glyph and is drawn as ’.
@@ -202,17 +203,33 @@ def swapped(data):
     return {"keys": swap(data["keys"]), "caps": swap(data.get("caps") or {})}
 
 
+def with_caps_lock(data):
+    """A Windows layout as it types while Caps Lock is on. The dump has no Shift level for
+    that: UNKNOWN there."""
+    keys = {row: (list(data["keys"].get(row) or []) + [None] * 4)[:4] for row in {**data["keys"], **data["caps"]}}
+    return {"keys": {row: [data["caps"].get(row, base), UNKNOWN, altgr, both]
+                     for row, (base, _, altgr, both) in keys.items()}, "caps": {}}
+
+
 def as_typed(tag, os_name, typed, contract):
     """The reference layout as it types on this keyboard, None without one. On macOS that
     depends on the keyboard type chosen there (swapped()): the type whose two keys agree better
     with the Windows layout of the language. On a tie the one that does not type < on the key
     left of 1. That key is never the empty one of the two. The legends have no say in it:
-    a wrong legend would confirm itself."""
+    a wrong legend would confirm itself.
+
+    Two kinds of `none` have measured characters too, those of a Windows layout: `same_as`,
+    and `caps_lock` (with_caps_lock())."""
     ref = (contract.get(tag) or {}).get(os_name) or {}
+    if ref.get("same_as") == "windows":
+        return typed["windows"][contract[tag]["windows"]["klid"]]
+    if ref.get("caps_lock"):
+        return with_caps_lock(typed["windows"][ref["caps_lock"]])
     data = None if ref.get("none") or ref.get("not_compared") else typed[os_name].get(ref.get(REF[os_name]))
     if os_name != "macos" or not data:
         return data
-    windows = typed["windows"].get((contract[tag].get("windows") or {}).get("klid")) or {"keys": {}}
+    win = contract[tag].get("windows") or {}
+    windows = typed["windows"].get(win.get("klid") or win.get("caps_lock")) or {"keys": {}}
 
     def two(layout, row):
         return [norm(c) for c in ((layout["keys"].get(row) or []) + [None] * 2)[:2]]
@@ -234,7 +251,7 @@ def differences(tag, mine, keys, caps=None):
         quad = (keys.get(row) or []) + [None] * 4
         have = {lv: norm(mine[row][lv]) for lv in LEVELS}
         for lv, want in (("base", norm(quad[0])), ("shift", norm(quad[1]))):
-            if lv == "shift" and have[lv] is None and want == norm(quad[0]):
+            if lv == "shift" and (quad[1] is UNKNOWN or have[lv] is None and want == norm(quad[0])):
                 continue
             if have[lv] != want:
                 out.setdefault(row, {})[lv] = [want, have[lv]]
@@ -304,7 +321,7 @@ def compare(only=None):
         for os_name in SYSTEMS:
             ref = entry.get(os_name) or {}
             reason = ref.get("none") or ref.get("not_compared")
-            if reason:
+            if reason and not (ref.get("same_as") or ref.get("caps_lock")):
                 skipped.append((tag, os_name, reason))
                 continue
             layout = ref.get(REF[os_name])

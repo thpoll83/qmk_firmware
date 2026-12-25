@@ -7200,96 +7200,95 @@ ps-AF:
 
 iu-CA:
   linux:
-    KC_A: {base: "UCAS_1591", shift: 'U"\x06\x06" UCAS_148D', altgr: ""}
-    KC_B: {base: "UCAS_1455", shift: "UCAS_157C", altgr: ""}
-    KC_C: {base: "UCAS_1583", shift: "UCAS_154B", altgr: ""}
-    KC_D: {base: "UCAS_1581", shift: "UCAS_1548", altgr: ""}
-    KC_E: {base: "UCAS_157F", shift: "UCAS_1546", altgr: ""}
-    KC_F: {base: "UCAS_146F", shift: "UCAS_1555", altgr: ""}
-    KC_G: {base: "UCAS_1450", shift: "(", altgr: ""}
-    KC_H: {base: "UCAS_14F1", shift: ")", altgr: ""}
-    KC_I: {base: "UCAS_14C2", shift: "UCAS_15A4", altgr: ""}
-    KC_J: {base: "UCAS_14A7", shift: "UCAS_152A", altgr: ""}
-    KC_K: {base: "UCAS_14C4", shift: "UCAS_1557", altgr: ""}
-    KC_L: {base: "UCAS_14D7", shift: "UCAS_15A2", altgr: ""}
-    KC_M: {base: "UCAS_14AA", shift: "UCAS_14DA", altgr: ""}
-    KC_N: {base: "UCAS_14F4", shift: "UCAS_14C7", altgr: ""}
-    KC_O: {base: "UCAS_14D5", shift: "UCAS_15A0", altgr: ""}
-    KC_P: {base: "UCAS_1528", shift: "UCAS_15A6", altgr: ""}
-    KC_Q: {base: "UCAS_158F", shift: 'U"\x06\x06\x06" UCAS_148B', altgr: ""}
-    KC_R: {base: "UCAS_146D", shift: "UCAS_1596", altgr: ""}
-    KC_S: {base: "UCAS_1405", shift: "UCAS_1433", altgr: ""}
-    KC_T: {base: "UCAS_144E", shift: "UCAS_1671", altgr: ""}
-    KC_U: {base: "UCAS_14A5", shift: "UCAS_1675", altgr: ""}
-    KC_V: {base: "UCAS_1472", shift: "?", altgr: ""}
-    KC_W: {base: "UCAS_1403", shift: "UCAS_1431", altgr: ""}
-    KC_X: {base: "UCAS_140A", shift: "UCAS_1438", altgr: ""}
-    KC_Y: {base: "UCAS_14EF", shift: "UCAS_1673", altgr: ""}
-    KC_Z: {base: "UCAS_1593", shift: 'U"\x06\x06\x06" UCAS_1490', altgr: ""}
-    KC_6: {base: "UCAS_1585", shift: "6", altgr: ""}
-    KC_8: {base: "UCAS_14D0", shift: "8", altgr: ""}
-    KC_9: {base: "UCAS_14EA", shift: "9", altgr: ""}
-    KC_0: {base: "UCAS_153E", shift: "0", altgr: ""}
-    KC_LBRC: {base: "UCAS_14A1", shift: "UCAS_1505", altgr: ""}
+    KC_A: {altgr: ""}
+    KC_B: {altgr: ""}
+    KC_C: {altgr: ""}
+    KC_D: {altgr: ""}
+    KC_E: {altgr: ""}
+    KC_F: {altgr: ""}
+    KC_G: {altgr: ""}
+    KC_H: {altgr: ""}
+    KC_I: {altgr: ""}
+    KC_J: {altgr: ""}
+    KC_K: {altgr: ""}
+    KC_L: {altgr: ""}
+    KC_M: {altgr: ""}
+    KC_N: {altgr: ""}
+    KC_O: {altgr: ""}
+    KC_P: {altgr: ""}
+    KC_Q: {altgr: ""}
+    KC_R: {altgr: ""}
+    KC_S: {altgr: ""}
+    KC_T: {altgr: ""}
+    KC_U: {altgr: ""}
+    KC_V: {altgr: ""}
+    KC_W: {altgr: ""}
+    KC_X: {altgr: ""}
+    KC_Y: {altgr: ""}
+    KC_Z: {altgr: ""}
+    KC_6: {altgr: ""}
+    KC_8: {altgr: ""}
+    KC_9: {altgr: ""}
+    KC_0: {altgr: ""}
+    KC_LBRC: {altgr: ""}
     KC_RBRC: {base: "ZHUYIN_02D9", shift: "UCAS_141E", caps: "ZHUYIN_02D9", altgr: ""}
     KC_SEMICOLON: {altgr: ""}
     KC_QUOTE: {altgr: ""}
-    KC_SLASH: {base: "UCAS_152D", shift: "UCAS_1559", altgr: ""}
-    KC_1: {base: "UCAS_1595", shift: "1"}
-    KC_2: {base: "UCAS_1449", shift: "2"}
-    KC_3: {base: "UCAS_1550", shift: "3"}
-    KC_4: {base: "UCAS_1483", shift: "4"}
-    KC_5: {base: "UCAS_1466", shift: "5"}
-    KC_7: {base: "UCAS_14BB", shift: "7"}
-    KC_EQUAL: {base: "UCAS_155D", shift: "="}
-    KC_BACKSLASH: {caps: "BACKSLASH"}
+    KC_SLASH: {altgr: ""}
+    KC_BACKSLASH: {base: "BACKSLASH", shift: "|", caps: "BACKSLASH"}
     KC_GRAVE: {base: "UCAS_157B", shift: "UCAS_1575", caps: "UCAS_157B"}
     KC_NONUS_BACKSLASH: {base: "UCAS_1579", shift: "UCAS_1577", caps: "UCAS_1579"}
+    KC_1: {altgr: ""}
+    KC_2: {altgr: ""}
+    KC_3: {altgr: ""}
+    KC_4: {altgr: ""}
+    KC_5: {altgr: ""}
+    KC_7: {altgr: ""}
   macos:
-    KC_B: {base: "UCAS_1455", shift: "UCAS_157C", caps: "b", altgr: "ᑖ"}
-    KC_G: {base: "UCAS_1450", shift: "(", caps: "g", altgr: "ᑑ"}
-    KC_H: {base: "UCAS_14F1", shift: ")", caps: "h", altgr: "ᓲ"}
-    KC_P: {base: "UCAS_1528", shift: "UCAS_15A6", caps: "p", altgr: "ᔩ"}
-    KC_R: {base: "UCAS_146D", shift: "UCAS_1595", caps: "r", altgr: "ᑮ"}
-    KC_V: {base: "UCAS_1472", shift: "?", caps: "v", altgr: "ᑳ"}
-    KC_6: {base: "UCAS_1585", shift: "6", caps: "", altgr: "%"}
-    KC_8: {base: "UCAS_14D0", shift: "8", caps: "", altgr: "*"}
-    KC_9: {base: "UCAS_14EA", shift: "9", caps: "", altgr: "["}
-    KC_0: {base: "UCAS_153E", shift: "0", caps: "", altgr: "]"}
-    KC_LBRC: {base: "UCAS_14A1", shift: "UCAS_1505", caps: "[", altgr: ""}
+    KC_B: {caps: "b", altgr: "ᑖ"}
+    KC_G: {caps: "g", altgr: "ᑑ"}
+    KC_H: {caps: "h", altgr: "ᓲ"}
+    KC_P: {caps: "p", altgr: "ᔩ"}
+    KC_R: {shift: "UCAS_1595", caps: "r", altgr: "ᑮ"}
+    KC_V: {caps: "v", altgr: "ᑳ"}
+    KC_6: {caps: "", altgr: "%"}
+    KC_8: {caps: "", altgr: "*"}
+    KC_9: {caps: "", altgr: "["}
+    KC_0: {caps: "", altgr: "]"}
+    KC_LBRC: {caps: "[", altgr: ""}
     KC_RBRC: {base: "ZHUYIN_02D9", shift: "", altgr: ""}
     KC_SEMICOLON: {altgr: "ARMENIAN_2026"}
     KC_QUOTE: {altgr: "PUNCT_2018"}
-    KC_A: {base: "UCAS_1591", shift: 'U"\x06\x06" UCAS_148D', caps: "a"}
-    KC_C: {base: "UCAS_1583", shift: "UCAS_154B", caps: "c"}
-    KC_D: {base: "UCAS_1581", shift: "UCAS_1548", caps: "d"}
-    KC_E: {base: "UCAS_157F", shift: "UCAS_1546", caps: "e"}
-    KC_F: {base: "UCAS_146F", shift: "UCAS_1555", caps: "f"}
-    KC_I: {base: "UCAS_14C2", shift: "UCAS_15A4", caps: "i"}
-    KC_J: {base: "UCAS_14A7", shift: "UCAS_152A", caps: "j"}
-    KC_K: {base: "UCAS_14C4", shift: "UCAS_1557", caps: "k"}
-    KC_L: {base: "UCAS_14D7", shift: "UCAS_15A2", caps: "l"}
-    KC_M: {base: "UCAS_14AA", shift: "UCAS_14DA", caps: "m"}
-    KC_N: {base: "UCAS_14F4", shift: "UCAS_14C7", caps: "n"}
-    KC_O: {base: "UCAS_14D5", shift: "UCAS_15A0", caps: "o"}
-    KC_Q: {base: "UCAS_158F", shift: 'U"\x06\x06\x06" UCAS_148B', caps: "q"}
-    KC_S: {base: "UCAS_1405", shift: "UCAS_1433", caps: "s"}
-    KC_T: {base: "UCAS_144E", shift: "UCAS_1671", caps: "t"}
-    KC_U: {base: "UCAS_14A5", shift: "UCAS_1675", caps: "u"}
-    KC_W: {base: "UCAS_1403", shift: "UCAS_1431", caps: "w"}
-    KC_X: {base: "UCAS_140A", shift: "UCAS_1438", caps: "x"}
-    KC_Y: {base: "UCAS_14EF", shift: "UCAS_1673", caps: "y"}
-    KC_Z: {base: "UCAS_1593", shift: 'U"\x06\x06\x06" UCAS_1490', caps: "z"}
-    KC_1: {base: "UCAS_1595", shift: "1", caps: "", altgr: "!"}
-    KC_2: {base: "UCAS_1449", shift: "2", caps: "", altgr: "@"}
-    KC_3: {base: "UCAS_1550", shift: "3", caps: "", altgr: "#"}
-    KC_4: {base: "UCAS_1483", shift: "4", caps: "", altgr: "$"}
-    KC_5: {base: "UCAS_1466", shift: "5", caps: "", altgr: "^"}
-    KC_7: {base: "UCAS_14BB", shift: "7", caps: "", altgr: "&"}
-    KC_EQUAL: {base: "UCAS_155D", caps: "EQUALS", altgr: "EQUALS"}
-    KC_BACKSLASH: {caps: "BACKSLASH", altgr: "PUNCT_2022"}
+    KC_A: {caps: "a"}
+    KC_C: {caps: "c"}
+    KC_D: {caps: "d"}
+    KC_E: {caps: "e"}
+    KC_F: {caps: "f"}
+    KC_I: {caps: "i"}
+    KC_J: {caps: "j"}
+    KC_K: {caps: "k"}
+    KC_L: {caps: "l"}
+    KC_M: {caps: "m"}
+    KC_N: {caps: "n"}
+    KC_O: {caps: "o"}
+    KC_Q: {caps: "q"}
+    KC_S: {caps: "s"}
+    KC_T: {caps: "t"}
+    KC_U: {caps: "u"}
+    KC_W: {caps: "w"}
+    KC_X: {caps: "x"}
+    KC_Y: {caps: "y"}
+    KC_Z: {caps: "z"}
+    KC_1: {caps: "", altgr: "!"}
+    KC_2: {caps: "", altgr: "@"}
+    KC_3: {caps: "", altgr: "#"}
+    KC_4: {caps: "", altgr: "$"}
+    KC_5: {caps: "", altgr: "^"}
+    KC_7: {caps: "", altgr: "&"}
+    KC_EQUAL: {shift: "+", caps: "EQUALS", altgr: "EQUALS"}
+    KC_BACKSLASH: {base: "BACKSLASH", shift: "|", caps: "BACKSLASH", altgr: "PUNCT_2022"}
     KC_GRAVE: {base: 'U"\f\f\f" SECTION', shift: 'U"\x19" U"~"', caps: 'U"\f\f\f" SECTION'}
-    KC_SLASH: {base: "UCAS_152D", shift: "UCAS_1559", caps: "/"}
+    KC_SLASH: {caps: "/"}
     KC_NONUS_BACKSLASH: {base: "ZHUYIN_02D9", shift: "", caps: "GRAVE_ACCENT"}
     KC_MINUS: {altgr: 'U"–"'}
     KC_DOT: {altgr: "LATIN_0142"}

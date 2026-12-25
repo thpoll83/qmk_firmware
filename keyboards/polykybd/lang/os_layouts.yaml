@@ -10,9 +10,13 @@
 #          none          why there is no layout: no Windows layout types the letters. The
 #                        keycaps then show the layout that the host app installs.
 #          offer         with none: the closest layout, which the host app offers
+#          caps_lock     with none: the keycaps and the installed layout have what this layout
+#                        (a KLID) types while Caps Lock is on. Its Shift level is not measured.
 # linux    xkb           the layout the host app selects; none / not_compared as above
 # macos    source        the Apple input source (com.apple.keylayout.<source>), the PC
 #                        variant where Apple has one; none / offer / not_compared as above
+# linux, macos  same_as  with none, only "windows": the keycaps and the installed layout have
+#                        what the Windows layout of the language types
 #
 # After an edit run lang/scripts/snapshot_os_layouts.py: it checks this file against
 # Microsoft's list and the host app, and rewrites os_typed.yaml.
@@ -646,7 +650,7 @@ languages:
     linux: {xkb: "af(ps)"}
     macos: {source: AfghanPashto}
   iu-CA:
-    windows: {klid: "0001045d"}  # Inuktitut - Naqittaut
+    windows: {none: "Windows types the syllables only while Caps Lock is on; il-CA is that layout", caps_lock: "0001045d"}  # Inuktitut - Naqittaut
     linux: {xkb: "ca(ike)"}
     macos: {source: Inuktitut-Nunavut}
   cr-CA:
@@ -997,3 +1001,7 @@ languages:
     windows: {klid: "00060408", why: "Greek polytonic, the second Greek layout"}  # Greek Polytonic
     linux: {xkb: "gr(polytonic)"}
     macos: {source: GreekPolytonic}
+  il-CA:
+    windows: {klid: "0001045d", why: "Inuktitut in Latin script; iu-CA has the syllables"}  # Inuktitut - Naqittaut
+    linux: {none: "no xkb layout types the Latin letters and the syllables", same_as: windows}
+    macos: {none: "no Apple layout types the Latin letters and the syllables as Windows does", same_as: windows}

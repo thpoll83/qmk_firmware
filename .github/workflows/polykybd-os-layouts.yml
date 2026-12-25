@@ -31,7 +31,11 @@ env:
 jobs:
   windows:
     if: github.repository == 'thpoll83/qmk_firmware'
-    runs-on: windows-2025
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-2025, windows-11-arm]
+    runs-on: ${{ matrix.os }}
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
@@ -50,6 +54,8 @@ jobs:
           n = u.GetKeyboardLayoutList(0, None); a = (P * n)(); u.GetKeyboardLayoutList(n, a)
           print(n, [f"{h & 0xffffffff:08x}" for h in a])
       - run: python scripts/dump_windows_layouts.py
+      - name: Windows version
+        run: Get-ItemProperty "HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion" | Format-List ProductName, DisplayVersion, CurrentBuild, UBR
       - name: Layouts after
         shell: python
         run: |
@@ -61,7 +67,7 @@ jobs:
           print(n, [f"{h & 0xffffffff:08x}" for h in a])
       - uses: actions/upload-artifact@v6
         with:
-          name: windows
+          name: windows-${{ matrix.os }}
           path: all.json
 
   macos:

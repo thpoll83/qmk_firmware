@@ -121,6 +121,17 @@ def entries():
     return out
 
 
+def rest_hints():
+    """{(language tag, OS, key_lut row)}: the entries() that the keycap shows at rest too, with
+    every other line dark. These keys have no AltGr hint."""
+    import altgr_use                    # imports this module
+    use = altgr_use.Use()
+    shown = {(tag, os_name, row) for tag, os_name, row, cps in entries() if cps}
+    return {(tag, os_name, row) for tag in use.tabs for os_name in SYSTEMS
+            for row in use.at_rest(tag, os_name)
+            if (tag, os_name, row) in shown and not (use.drawn(tag, os_name).get(row) or {}).get("altgr")}
+
+
 def typed_levels():
     """{tag: {OS: {row: [altgr, shift+altgr]}}}: the characters a keycap could show, for the
     keycap tuner. "" where the level types nothing, or no character of its own.
@@ -163,6 +174,12 @@ if __name__ == "__main__":
     import json
     if sys.argv[1:] == ["--typed"]:
         json.dump(typed_levels(), sys.stdout)
+        sys.exit()
+    if sys.argv[1:] == ["--rest"]:      # {tag: {OS: [row]}}
+        rest = {}
+        for tag, os_name, row in sorted(rest_hints()):
+            rest.setdefault(tag, {}).setdefault(os_name, []).append(row)
+        json.dump(rest, sys.stdout)
         sys.exit()
     # {tag: {OS: {row: codepoints}}}, for PolyKybdHost/tools/oled_preview.py
     table = {}

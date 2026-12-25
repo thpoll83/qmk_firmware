@@ -99,5 +99,33 @@ class TypedLevelsTest(unittest.TestCase):
                           for pair in k.values() if not any(pair)])
 
 
+class RestHintTest(unittest.TestCase):
+    """The hints of keys without an AltGr hint, drawn at rest with every other line dark."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.rest = sa.rest_hints()
+        cls.table = {(t, o, r): c for t, o, r, c in sa.entries()}
+
+    def test_each_has_a_character_and_no_altgr_legend(self):
+        use = sa.legends
+        tabs, over, names = use.tables(), use.load("os_legends.yaml"), use.names_to_cp()
+        self.assertGreater(len(self.rest), 50)
+        for tag, os_name, row in self.rest:
+            self.assertTrue(self.table[tag, os_name, row], (tag, os_name, row))
+            drawn = use.drawn(tag, os_name, tabs[tag], tabs["en-US"], over, names)
+            self.assertFalse(drawn[row]["altgr"], (tag, os_name, row))
+
+    def test_a_character_that_moved_for_a_digit_is_not_one(self):
+        for tag, os_name, row in (("bn-IN", "linux", "KC_4"), ("ba-RU", "windows", "KC_8"), ("vi-VN", "linux", "KC_5")):
+            self.assertNotIn((tag, os_name, row), self.rest)
+
+    def test_the_c_table_has_the_flag_on_the_same_keys(self):
+        with open(os.path.join(LANG, "lang_lut.c"), encoding="utf-8") as f:
+            flagged = re.findall(r"^    \{LANG_(\w+), ([^,]+), \d+ \| SHIFT_ALTGR_AT_REST, .*/\* (KC_\w+) \*/", f.read(), re.M)
+        got = {(lang, os_name.strip()[len("OS_LEGEND_"):].lower(), row) for lang, mask, row in flagged for os_name in mask.split("|")}
+        self.assertEqual(got, {(t.replace("-", "").upper(), o, r) for t, o, r in self.rest})
+
+
 if __name__ == "__main__":
     unittest.main()

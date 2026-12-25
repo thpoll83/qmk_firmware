@@ -300,6 +300,11 @@ const uint32_t* translate_keycode_only_altgr(poly_lang_t used_lang, uint16_t key
 // the keyboard types it when the computer has no layout (keys_com/user_lang_type.c).
 const uint32_t* translate_keycode_altgr_hint(poly_lang_t used_lang, uint16_t keycode, bool shift);
 
+// The Shift+AltGr character of a key without an AltGr hint, when the character is used in
+// everyday writing (lang/altgr_use.py, at_rest()), else NULL. The keycap shows it
+// without modifiers, with every other line dark: it needs Shift too.
+const uint32_t* translate_keycode_rest_hint(poly_lang_t used_lang, uint16_t keycode);
+
 // The digits that the keyboard types with AltGr in this language on the active OS.
 altgr_digits_t lang_altgr_digits(poly_lang_t lang);
 

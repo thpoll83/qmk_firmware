@@ -19,7 +19,9 @@ A character that AltGr types on two keys is shown once: on the key of the Window
 on a digit or symbol key. A character the key shows already is not repeated as its hint.
 
 At rest the hint is the AltGr character, while Shift is held the Shift+AltGr character. A key
-with nothing on AltGr but a used character on Shift+AltGr shows that one while Shift is held.
+without an AltGr hint but with a used character on Shift+AltGr shows that one while Shift is
+held, and at rest with every other line dark when it is an everyday character (at_rest();
+maintainer's rule, 2026-12-25).
 
 altgr_use.yaml has the decisions the data does not give, with the reason. What AltGr types
 comes from shift_altgr.typed_levels(), the reference layouts of os_layouts.yaml. Hints for
@@ -61,6 +63,7 @@ class Use:
         self.writing, self.decided = legends.load("cldr_writing.yaml"), legends.load("altgr_use.yaml")
         self.tabs, self.names = legends.tables(), legends.names_to_cp()
         self.over = legends.load("os_legends.yaml")
+        self.usage = legends.load("altgr_usage.yaml")
 
     def decision(self, tag):
         return self.decided.get(tag) or self.decided.get(tag[:2]) or {}
@@ -128,6 +131,19 @@ class Use:
             for row in rows[1:]:
                 del out[row]
         return out
+
+    def at_rest(self, tag, os_name):
+        """The rows without an AltGr hint whose Shift+AltGr character shows at rest too.
+        Rare characters are left out: letters that altgr_usage.yaml calls rare (ॐ, the
+        Sanskrit vowels) and signs that are only printed (¦)."""
+        writing, own, per_os = self.writing[tag], self.decision(tag), self.usage.get(tag) or {}
+        usual = set(string.ascii_letters + string.digits) | ASCII_SIGNS | EVERYDAY | {"€"}
+        usual |= set(writing.get("currency") or "") | set(writing.get("quotes") or "")
+        usual |= set(own.get("also", "").split())
+        if (per_os.get(os_name) or per_os.get("all") or ["no"])[0] in ("daily", "often", "sometimes"):
+            usual |= set((writing.get("letters") or "").split())
+        return {row for row, (altgr, both) in (self.wanted(tag, os_name) or {}).items()
+                if not altgr and both in usual}
 
 
 def main():

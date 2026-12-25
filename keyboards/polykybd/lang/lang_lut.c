@@ -24691,27 +24691,32 @@ static const uint16_t os_legend_start[NUM_LANG + 1] = {
 // What the AltGr hint shows while Shift is held: the Shift+AltGr character of the OS's
 // layout, NULL where Shift+AltGr types nothing. A key without an entry keeps its AltGr
 // cell. lang/shift_altgr.py decides the entries; sorted by lang like os_legends[].
+// SHIFT_ALTGR_AT_REST in `index`: the key has no AltGr hint, and the keycap shows the
+// character at rest too (translate_keycode_rest_hint()).
+#define SHIFT_ALTGR_AT_REST 0x80u
+_Static_assert(ALPHA + NUM + ADDITIONAL <= SHIFT_ALTGR_AT_REST, "a lang_plane row and SHIFT_ALTGR_AT_REST share shift_altgr_t.index");
 typedef struct {
     poly_lang_t lang;
     uint8_t os_mask;
-    uint8_t index;    // lang_plane row
+    uint8_t index;    // lang_plane row, | SHIFT_ALTGR_AT_REST
     const uint32_t* glyph;
 } shift_altgr_t;
 /*[[[cog
     import shift_altgr as _sa
-    _merged = {}
+    _merged, _rest = {}, _sa.rest_hints()
     for _tag, _os, _key, _cps in _sa.entries():
-        _merged.setdefault((_lang_idx[_tag], _key_rows.index(_key), _key, tuple(_cps)), []).append(_os_mask[_os])
+        _flag = " | SHIFT_ALTGR_AT_REST" if (_tag, _os, _key) in _rest else ""
+        _merged.setdefault((_lang_idx[_tag], _key_rows.index(_key), _key, tuple(_cps), _flag), []).append(_os_mask[_os])
     _rows = sorted(_merged.items())
     cog.outl("static const shift_altgr_t shift_altgr[] = {")
-    for (_l, _row, _key, _cps), _masks in _rows:
+    for (_l, _row, _key, _cps, _flag), _masks in _rows:
         _code = lang_dict[_l].replace("-", "").upper()
         # An op or a character outside ASCII is written in octal or as \\U: no digit after
         # it can become a part of the escape.
         _cell = "NULL" if not _cps else 'U"' + "".join(
             chr(c) if 0x20 <= c < 0x7F and chr(c) not in '"\\' else "\\" + chr(c) if chr(c) in '"\\' else
             f"\\{c:03o}" if c < 0xA0 else f"\\U{c:08X}" for c in _cps) + '"'
-        cog.outl(f"    {{LANG_{_code}, {' | '.join(_masks)}, {_row}, {_cell}}},  /" + f"* {_key} *" + "/")
+        cog.outl(f"    {{LANG_{_code}, {' | '.join(_masks)}, {_row}{_flag}, {_cell}}},  /" + f"* {_key} *" + "/")
     cog.outl("};")
     _start, _i = [], 0
     for _l in range(len(lang_dict) + 1):
@@ -24722,7 +24727,7 @@ typedef struct {
     for _k in range(0, len(_start), 16):
         cog.outl("    " + ", ".join(str(_v) for _v in _start[_k:_k + 16]) + ",")
     cog.outl("};")
-    cog.msg(f"Shift+AltGr hints: {len(_rows)}")
+    cog.msg(f"Shift+AltGr hints: {len(_rows)}, at rest: {len(_rest)}")
 ]]]*/
 static const shift_altgr_t shift_altgr[] = {
     {LANG_ENUS, OS_LEGEND_MACOS, 27, U"\U000020AC"},  /* KC_2 */
@@ -25033,7 +25038,7 @@ static const shift_altgr_t shift_altgr[] = {
     {LANG_ELGR, OS_LEGEND_LINUX, 51, U"\U000000B7"},  /* KC_DOT */
     {LANG_UKUA, OS_LEGEND_MACOS, 7, U"{"},  /* KC_H */
     {LANG_UKUA, OS_LEGEND_WINDOWS | OS_LEGEND_MACOS, 20, U"\U00000490"},  /* KC_U */
-    {LANG_UKUA, OS_LEGEND_MACOS, 26, U"|"},  /* KC_1 */
+    {LANG_UKUA, OS_LEGEND_MACOS, 26 | SHIFT_ALTGR_AT_REST, U"|"},  /* KC_1 */
     {LANG_UKUA, OS_LEGEND_MACOS, 28, U"\U000000A3"},  /* KC_3 */
     {LANG_UKUA, OS_LEGEND_LINUX, 28, U"\U000020B4"},  /* KC_3 */
     {LANG_UKUA, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 29, U"\U000020AC"},  /* KC_4 */
@@ -25043,9 +25048,9 @@ static const shift_altgr_t shift_altgr[] = {
     {LANG_UKUA, OS_LEGEND_LINUX, 32, NULL},  /* KC_7 */
     {LANG_UKUA, OS_LEGEND_MACOS, 32, U"\U000000B6"},  /* KC_7 */
     {LANG_UKUA, OS_LEGEND_LINUX, 33, NULL},  /* KC_8 */
-    {LANG_UKUA, OS_LEGEND_MACOS, 34, U"'"},  /* KC_9 */
+    {LANG_UKUA, OS_LEGEND_MACOS, 34 | SHIFT_ALTGR_AT_REST, U"'"},  /* KC_9 */
     {LANG_UKUA, OS_LEGEND_LINUX, 34, U"{"},  /* KC_9 */
-    {LANG_UKUA, OS_LEGEND_MACOS, 35, U"`"},  /* KC_0 */
+    {LANG_UKUA, OS_LEGEND_MACOS, 35 | SHIFT_ALTGR_AT_REST, U"`"},  /* KC_0 */
     {LANG_UKUA, OS_LEGEND_LINUX, 35, U"}"},  /* KC_0 */
     {LANG_UKUA, OS_LEGEND_LINUX, 41, U"\U00002013"},  /* KC_MINUS */
     {LANG_UKUA, OS_LEGEND_MACOS, 41, U"\U00002014"},  /* KC_MINUS */
@@ -25057,7 +25062,7 @@ static const shift_altgr_t shift_altgr[] = {
     {LANG_UKUA, OS_LEGEND_LINUX, 51, U"\U0000201C"},  /* KC_DOT */
     {LANG_UKUA, OS_LEGEND_MACOS, 53, U"\U000000B1"},  /* KC_NONUS_BACKSLASH */
     {LANG_RURU, OS_LEGEND_MACOS, 14, U"\U0000201E"},  /* KC_O */
-    {LANG_RURU, OS_LEGEND_MACOS, 26, U"\U00002122"},  /* KC_1 */
+    {LANG_RURU, OS_LEGEND_MACOS, 26 | SHIFT_ALTGR_AT_REST, U"\U00002122"},  /* KC_1 */
     {LANG_RURU, OS_LEGEND_MACOS, 27, U"\U000000A7"},  /* KC_2 */
     {LANG_RURU, OS_LEGEND_MACOS, 28, U"\U000000A3"},  /* KC_3 */
     {LANG_RURU, OS_LEGEND_MACOS, 29, U"\U000020AC"},  /* KC_4 */
@@ -25065,23 +25070,23 @@ static const shift_altgr_t shift_altgr[] = {
     {LANG_RURU, OS_LEGEND_MACOS, 32, U"\U000000B6"},  /* KC_7 */
     {LANG_RURU, OS_LEGEND_WINDOWS | OS_LEGEND_LINUX, 33, NULL},  /* KC_8 */
     {LANG_RURU, OS_LEGEND_MACOS, 33, U"\U000000B0"},  /* KC_8 */
-    {LANG_RURU, OS_LEGEND_MACOS, 34, U"{"},  /* KC_9 */
-    {LANG_RURU, OS_LEGEND_MACOS, 35, U"}"},  /* KC_0 */
+    {LANG_RURU, OS_LEGEND_MACOS, 34 | SHIFT_ALTGR_AT_REST, U"{"},  /* KC_9 */
+    {LANG_RURU, OS_LEGEND_MACOS, 35 | SHIFT_ALTGR_AT_REST, U"}"},  /* KC_0 */
     {LANG_RURU, OS_LEGEND_MACOS, 41, U"\U00002014"},  /* KC_MINUS */
     {LANG_RURU, OS_LEGEND_MACOS, 43, U"\U0000201D"},  /* KC_LBRC */
     {LANG_RURU, OS_LEGEND_MACOS, 44, U"\U000000BB"},  /* KC_RBRC */
-    {LANG_RURU, OS_LEGEND_MACOS, 45, U"|"},  /* KC_BACKSLASH */
-    {LANG_RURU, OS_LEGEND_MACOS, 46, U"|"},  /* KC_NONUS_HASH */
+    {LANG_RURU, OS_LEGEND_MACOS, 45 | SHIFT_ALTGR_AT_REST, U"|"},  /* KC_BACKSLASH */
+    {LANG_RURU, OS_LEGEND_MACOS, 46 | SHIFT_ALTGR_AT_REST, U"|"},  /* KC_NONUS_HASH */
     {LANG_RURU, OS_LEGEND_MACOS, 49, U"]"},  /* KC_GRAVE */
     {LANG_RURU, OS_LEGEND_MACOS, 53, U"\U000000B1"},  /* KC_NONUS_BACKSLASH */
-    {LANG_BEBY, OS_LEGEND_MACOS, 26, U"|"},  /* KC_1 */
+    {LANG_BEBY, OS_LEGEND_MACOS, 26 | SHIFT_ALTGR_AT_REST, U"|"},  /* KC_1 */
     {LANG_BEBY, OS_LEGEND_MACOS, 27, NULL},  /* KC_2 */
     {LANG_BEBY, OS_LEGEND_MACOS, 28, U"\U000000A3"},  /* KC_3 */
     {LANG_BEBY, OS_LEGEND_MACOS, 29, U"\U000020AC"},  /* KC_4 */
     {LANG_BEBY, OS_LEGEND_MACOS, 31, U"\U000000AC"},  /* KC_6 */
     {LANG_BEBY, OS_LEGEND_MACOS, 32, U"\U000000B6"},  /* KC_7 */
-    {LANG_BEBY, OS_LEGEND_MACOS, 33, U"\U00002013"},  /* KC_8 */
-    {LANG_BEBY, OS_LEGEND_MACOS, 35, U"`"},  /* KC_0 */
+    {LANG_BEBY, OS_LEGEND_MACOS, 33 | SHIFT_ALTGR_AT_REST, U"\U00002013"},  /* KC_8 */
+    {LANG_BEBY, OS_LEGEND_MACOS, 35 | SHIFT_ALTGR_AT_REST, U"`"},  /* KC_0 */
     {LANG_BEBY, OS_LEGEND_MACOS, 45, U"{"},  /* KC_BACKSLASH */
     {LANG_BEBY, OS_LEGEND_MACOS, 46, U"{"},  /* KC_NONUS_HASH */
     {LANG_BEBY, OS_LEGEND_MACOS, 49, U"["},  /* KC_GRAVE */
@@ -25721,11 +25726,11 @@ static const shift_altgr_t shift_altgr[] = {
     {LANG_LVLV, OS_LEGEND_WINDOWS, 28, NULL},  /* KC_3 */
     {LANG_LVLV, OS_LEGEND_LINUX, 29, U"\U000000A2"},  /* KC_4 */
     {LANG_LVLV, OS_LEGEND_WINDOWS, 29, U"\U000000A7"},  /* KC_4 */
-    {LANG_LVLV, OS_LEGEND_WINDOWS, 30, U"\U000000B0"},  /* KC_5 */
+    {LANG_LVLV, OS_LEGEND_WINDOWS, 30 | SHIFT_ALTGR_AT_REST, U"\U000000B0"},  /* KC_5 */
     {LANG_LVLV, OS_LEGEND_WINDOWS, 31, NULL},  /* KC_6 */
-    {LANG_LVLV, OS_LEGEND_WINDOWS, 32, U"\U000000B1"},  /* KC_7 */
+    {LANG_LVLV, OS_LEGEND_WINDOWS, 32 | SHIFT_ALTGR_AT_REST, U"\U000000B1"},  /* KC_7 */
     {LANG_LVLV, OS_LEGEND_MACOS, 33, U"\U000000B0"},  /* KC_8 */
-    {LANG_LVLV, OS_LEGEND_WINDOWS, 33, U"\U000000D7"},  /* KC_8 */
+    {LANG_LVLV, OS_LEGEND_WINDOWS, 33 | SHIFT_ALTGR_AT_REST, U"\U000000D7"},  /* KC_8 */
     {LANG_LVLV, OS_LEGEND_WINDOWS | OS_LEGEND_MACOS, 41, U"\U00002014"},  /* KC_MINUS */
     {LANG_LVLV, OS_LEGEND_LINUX, 42, U"\U00002014"},  /* KC_EQUAL */
     {LANG_LVLV, OS_LEGEND_LINUX, 43, U"\U0000201C"},  /* KC_LBRC */
@@ -25822,9 +25827,9 @@ static const shift_altgr_t shift_altgr[] = {
     {LANG_SRRS, OS_LEGEND_MACOS, 44, U"}"},  /* KC_RBRC */
     {LANG_SRRS, OS_LEGEND_LINUX, 49, U"\U000000AC"},  /* KC_GRAVE */
     {LANG_SRRS, OS_LEGEND_WINDOWS | OS_LEGEND_LINUX, 50, NULL},  /* KC_COMMA */
-    {LANG_SRRS, OS_LEGEND_MACOS, 50, U"<"},  /* KC_COMMA */
+    {LANG_SRRS, OS_LEGEND_MACOS, 50 | SHIFT_ALTGR_AT_REST, U"<"},  /* KC_COMMA */
     {LANG_SRRS, OS_LEGEND_WINDOWS | OS_LEGEND_LINUX, 51, NULL},  /* KC_DOT */
-    {LANG_SRRS, OS_LEGEND_MACOS, 51, U">"},  /* KC_DOT */
+    {LANG_SRRS, OS_LEGEND_MACOS, 51 | SHIFT_ALTGR_AT_REST, U">"},  /* KC_DOT */
     {LANG_SRRS, OS_LEGEND_LINUX, 52, U"\U00002013"},  /* KC_SLASH */
     {LANG_SRRS, OS_LEGEND_LINUX, 53, U"\U000000A6"},  /* KC_NONUS_BACKSLASH */
     {LANG_MKMK, OS_LEGEND_MACOS, 26, U"\U000020AC"},  /* KC_1 */
@@ -25837,7 +25842,7 @@ static const shift_altgr_t shift_altgr[] = {
     {LANG_MKMK, OS_LEGEND_LINUX, 53, U"\U000000A6"},  /* KC_NONUS_BACKSLASH */
     {LANG_MKMK, OS_LEGEND_MACOS, 53, U"\U000000B1"},  /* KC_NONUS_BACKSLASH */
     {LANG_FAIR, OS_LEGEND_LINUX, 4, NULL},  /* KC_E */
-    {LANG_FAIR, OS_LEGEND_LINUX, 26, U"1"},  /* KC_1 */
+    {LANG_FAIR, OS_LEGEND_LINUX, 26 | SHIFT_ALTGR_AT_REST, U"1"},  /* KC_1 */
     {LANG_FAIR, OS_LEGEND_LINUX, 27, U"2"},  /* KC_2 */
     {LANG_FAIR, OS_LEGEND_LINUX, 28, U"3"},  /* KC_3 */
     {LANG_FAIR, OS_LEGEND_LINUX, 29, U"4"},  /* KC_4 */
@@ -25845,15 +25850,15 @@ static const shift_altgr_t shift_altgr[] = {
     {LANG_FAIR, OS_LEGEND_LINUX, 31, U"6"},  /* KC_6 */
     {LANG_FAIR, OS_LEGEND_LINUX, 32, U"7"},  /* KC_7 */
     {LANG_FAIR, OS_LEGEND_LINUX, 33, U"8"},  /* KC_8 */
-    {LANG_FAIR, OS_LEGEND_LINUX, 34, U"9"},  /* KC_9 */
-    {LANG_FAIR, OS_LEGEND_LINUX, 35, U"0"},  /* KC_0 */
+    {LANG_FAIR, OS_LEGEND_LINUX, 34 | SHIFT_ALTGR_AT_REST, U"9"},  /* KC_9 */
+    {LANG_FAIR, OS_LEGEND_LINUX, 35 | SHIFT_ALTGR_AT_REST, U"0"},  /* KC_0 */
     {LANG_FAIR, OS_LEGEND_LINUX, 47, NULL},  /* KC_SEMICOLON */
     {LANG_FAIR, OS_LEGEND_LINUX, 48, NULL},  /* KC_QUOTE */
     {LANG_FAIR, OS_LEGEND_LINUX, 50, NULL},  /* KC_COMMA */
     {LANG_FAIR, OS_LEGEND_LINUX, 51, NULL},  /* KC_DOT */
     {LANG_HIIN, OS_LEGEND_WINDOWS | OS_LEGEND_LINUX, 2, NULL},  /* KC_C */
     {LANG_HIIN, OS_LEGEND_WINDOWS | OS_LEGEND_LINUX | OS_LEGEND_MACOS, 5, U"\U0000090C"},  /* KC_F */
-    {LANG_HIIN, OS_LEGEND_WINDOWS | OS_LEGEND_LINUX | OS_LEGEND_MACOS, 7, U"\U0000095E"},  /* KC_H */
+    {LANG_HIIN, OS_LEGEND_WINDOWS | OS_LEGEND_LINUX | OS_LEGEND_MACOS, 7 | SHIFT_ALTGR_AT_REST, U"\U0000095E"},  /* KC_H */
     {LANG_HIIN, OS_LEGEND_WINDOWS | OS_LEGEND_LINUX, 8, NULL},  /* KC_I */
     {LANG_HIIN, OS_LEGEND_WINDOWS | OS_LEGEND_LINUX | OS_LEGEND_MACOS, 10, U"\033\U00000916\U0000093C"},  /* KC_K */
     {LANG_HIIN, OS_LEGEND_WINDOWS | OS_LEGEND_LINUX, 15, NULL},  /* KC_P */
@@ -25862,9 +25867,11 @@ static const shift_altgr_t shift_altgr[] = {
     {LANG_HIIN, OS_LEGEND_WINDOWS | OS_LEGEND_LINUX, 23, U"\U00000950"},  /* KC_X */
     {LANG_HIIN, OS_LEGEND_WINDOWS | OS_LEGEND_LINUX, 25, NULL},  /* KC_Z */
     {LANG_HIIN, OS_LEGEND_WINDOWS, 26, NULL},  /* KC_1 */
-    {LANG_HIIN, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 26, U"!"},  /* KC_1 */
+    {LANG_HIIN, OS_LEGEND_LINUX, 26, U"!"},  /* KC_1 */
+    {LANG_HIIN, OS_LEGEND_MACOS, 26 | SHIFT_ALTGR_AT_REST, U"!"},  /* KC_1 */
     {LANG_HIIN, OS_LEGEND_WINDOWS, 27, NULL},  /* KC_2 */
-    {LANG_HIIN, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 27, U"@"},  /* KC_2 */
+    {LANG_HIIN, OS_LEGEND_LINUX, 27, U"@"},  /* KC_2 */
+    {LANG_HIIN, OS_LEGEND_MACOS, 27 | SHIFT_ALTGR_AT_REST, U"@"},  /* KC_2 */
     {LANG_HIIN, OS_LEGEND_WINDOWS | OS_LEGEND_LINUX, 28, NULL},  /* KC_3 */
     {LANG_HIIN, OS_LEGEND_WINDOWS, 29, NULL},  /* KC_4 */
     {LANG_HIIN, OS_LEGEND_MACOS, 29, U"$"},  /* KC_4 */
@@ -25877,7 +25884,7 @@ static const shift_altgr_t shift_altgr[] = {
     {LANG_HIIN, OS_LEGEND_MACOS, 34, U"["},  /* KC_9 */
     {LANG_HIIN, OS_LEGEND_WINDOWS | OS_LEGEND_LINUX, 35, NULL},  /* KC_0 */
     {LANG_HIIN, OS_LEGEND_MACOS, 35, U"]"},  /* KC_0 */
-    {LANG_HIIN, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 41, U"_"},  /* KC_MINUS */
+    {LANG_HIIN, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 41 | SHIFT_ALTGR_AT_REST, U"_"},  /* KC_MINUS */
     {LANG_HIIN, OS_LEGEND_WINDOWS | OS_LEGEND_LINUX | OS_LEGEND_MACOS, 42, U"\U00000960"},  /* KC_EQUAL */
     {LANG_HIIN, OS_LEGEND_WINDOWS | OS_LEGEND_LINUX | OS_LEGEND_MACOS, 43, U"\U00000922\U0000093C"},  /* KC_LBRC */
     {LANG_HIIN, OS_LEGEND_MACOS, 44, U"+"},  /* KC_RBRC */
@@ -25891,15 +25898,17 @@ static const shift_altgr_t shift_altgr[] = {
     {LANG_HIIN, OS_LEGEND_WINDOWS | OS_LEGEND_LINUX | OS_LEGEND_MACOS, 51, U"\U0000093D"},  /* KC_DOT */
     {LANG_HIIN, OS_LEGEND_LINUX, 52, U"?"},  /* KC_SLASH */
     {LANG_HIIN, OS_LEGEND_LINUX, 53, U"\U000000A6"},  /* KC_NONUS_BACKSLASH */
-    {LANG_MRIN, OS_LEGEND_LINUX, 7, U"\U0000095E"},  /* KC_H */
+    {LANG_MRIN, OS_LEGEND_LINUX, 7 | SHIFT_ALTGR_AT_REST, U"\U0000095E"},  /* KC_H */
     {LANG_MRIN, OS_LEGEND_LINUX, 8, NULL},  /* KC_I */
     {LANG_MRIN, OS_LEGEND_LINUX, 10, U"\033\U00000916\U0000093C"},  /* KC_K */
     {LANG_MRIN, OS_LEGEND_LINUX, 15, NULL},  /* KC_P */
     {LANG_MRIN, OS_LEGEND_WINDOWS | OS_LEGEND_LINUX, 23, U"\U00000950"},  /* KC_X */
     {LANG_MRIN, OS_LEGEND_WINDOWS, 25, U"\U0000093D"},  /* KC_Z */
     {LANG_MRIN, OS_LEGEND_LINUX, 26, NULL},  /* KC_1 */
-    {LANG_MRIN, OS_LEGEND_WINDOWS | OS_LEGEND_MACOS, 26, U"!"},  /* KC_1 */
-    {LANG_MRIN, OS_LEGEND_WINDOWS | OS_LEGEND_LINUX | OS_LEGEND_MACOS, 27, U"@"},  /* KC_2 */
+    {LANG_MRIN, OS_LEGEND_WINDOWS, 26, U"!"},  /* KC_1 */
+    {LANG_MRIN, OS_LEGEND_MACOS, 26 | SHIFT_ALTGR_AT_REST, U"!"},  /* KC_1 */
+    {LANG_MRIN, OS_LEGEND_WINDOWS | OS_LEGEND_LINUX, 27, U"@"},  /* KC_2 */
+    {LANG_MRIN, OS_LEGEND_MACOS, 27 | SHIFT_ALTGR_AT_REST, U"@"},  /* KC_2 */
     {LANG_MRIN, OS_LEGEND_WINDOWS | OS_LEGEND_LINUX, 28, U"#"},  /* KC_3 */
     {LANG_MRIN, OS_LEGEND_LINUX, 29, NULL},  /* KC_4 */
     {LANG_MRIN, OS_LEGEND_WINDOWS | OS_LEGEND_MACOS, 29, U"$"},  /* KC_4 */
@@ -25913,7 +25922,7 @@ static const shift_altgr_t shift_altgr[] = {
     {LANG_MRIN, OS_LEGEND_MACOS, 34, U"["},  /* KC_9 */
     {LANG_MRIN, OS_LEGEND_WINDOWS | OS_LEGEND_LINUX, 35, NULL},  /* KC_0 */
     {LANG_MRIN, OS_LEGEND_MACOS, 35, U"]"},  /* KC_0 */
-    {LANG_MRIN, OS_LEGEND_WINDOWS | OS_LEGEND_LINUX | OS_LEGEND_MACOS, 41, U"_"},  /* KC_MINUS */
+    {LANG_MRIN, OS_LEGEND_WINDOWS | OS_LEGEND_LINUX | OS_LEGEND_MACOS, 41 | SHIFT_ALTGR_AT_REST, U"_"},  /* KC_MINUS */
     {LANG_MRIN, OS_LEGEND_WINDOWS, 42, U"+"},  /* KC_EQUAL */
     {LANG_MRIN, OS_LEGEND_WINDOWS, 43, U"{"},  /* KC_LBRC */
     {LANG_MRIN, OS_LEGEND_LINUX, 43, U"\U00000922\U0000093C"},  /* KC_LBRC */
@@ -25923,7 +25932,8 @@ static const shift_altgr_t shift_altgr[] = {
     {LANG_MRIN, OS_LEGEND_MACOS, 46, U"|"},  /* KC_NONUS_HASH */
     {LANG_MRIN, OS_LEGEND_WINDOWS | OS_LEGEND_MACOS, 47, U":"},  /* KC_SEMICOLON */
     {LANG_MRIN, OS_LEGEND_WINDOWS | OS_LEGEND_MACOS, 48, U"\""},  /* KC_QUOTE */
-    {LANG_MRIN, OS_LEGEND_WINDOWS | OS_LEGEND_LINUX | OS_LEGEND_MACOS, 49, U"~"},  /* KC_GRAVE */
+    {LANG_MRIN, OS_LEGEND_WINDOWS | OS_LEGEND_LINUX, 49, U"~"},  /* KC_GRAVE */
+    {LANG_MRIN, OS_LEGEND_MACOS, 49 | SHIFT_ALTGR_AT_REST, U"~"},  /* KC_GRAVE */
     {LANG_MRIN, OS_LEGEND_LINUX, 52, NULL},  /* KC_SLASH */
     {LANG_MRIN, OS_LEGEND_WINDOWS, 52, U"?"},  /* KC_SLASH */
     {LANG_MRIN, OS_LEGEND_LINUX, 53, U"\U000000A6"},  /* KC_NONUS_BACKSLASH */
@@ -25949,7 +25959,7 @@ static const shift_altgr_t shift_altgr[] = {
     {LANG_NENP, OS_LEGEND_MACOS, 34, U"("},  /* KC_9 */
     {LANG_NENP, OS_LEGEND_WINDOWS | OS_LEGEND_LINUX, 35, NULL},  /* KC_0 */
     {LANG_NENP, OS_LEGEND_MACOS, 35, U")"},  /* KC_0 */
-    {LANG_NENP, OS_LEGEND_MACOS, 41, U"_"},  /* KC_MINUS */
+    {LANG_NENP, OS_LEGEND_MACOS, 41 | SHIFT_ALTGR_AT_REST, U"_"},  /* KC_MINUS */
     {LANG_NENP, OS_LEGEND_WINDOWS, 42, NULL},  /* KC_EQUAL */
     {LANG_NENP, OS_LEGEND_MACOS, 42, U"+"},  /* KC_EQUAL */
     {LANG_NENP, OS_LEGEND_MACOS, 43, U"{"},  /* KC_LBRC */
@@ -25960,7 +25970,7 @@ static const shift_altgr_t shift_altgr[] = {
     {LANG_NENP, OS_LEGEND_MACOS, 47, U":"},  /* KC_SEMICOLON */
     {LANG_NENP, OS_LEGEND_MACOS, 48, U"\""},  /* KC_QUOTE */
     {LANG_NENP, OS_LEGEND_MACOS, 49, U"~"},  /* KC_GRAVE */
-    {LANG_NENP, OS_LEGEND_MACOS, 52, U"?"},  /* KC_SLASH */
+    {LANG_NENP, OS_LEGEND_MACOS, 52 | SHIFT_ALTGR_AT_REST, U"?"},  /* KC_SLASH */
     {LANG_NENP, OS_LEGEND_LINUX, 53, U"\U000000A6"},  /* KC_NONUS_BACKSLASH */
     {LANG_MNMN, OS_LEGEND_LINUX, 3, NULL},  /* KC_D */
     {LANG_MNMN, OS_LEGEND_LINUX, 4, NULL},  /* KC_E */
@@ -26186,9 +26196,9 @@ static const shift_altgr_t shift_altgr[] = {
     {LANG_THTH, OS_LEGEND_MACOS, 44, U"\U00002019"},  /* KC_RBRC */
     {LANG_THTH, OS_LEGEND_LINUX, 53, U"\U000000A6"},  /* KC_NONUS_BACKSLASH */
     {LANG_BNIN, OS_LEGEND_MACOS, 5, U"\U0000098C"},  /* KC_F */
-    {LANG_BNIN, OS_LEGEND_MACOS, 16, U"!"},  /* KC_Q */
+    {LANG_BNIN, OS_LEGEND_MACOS, 16 | SHIFT_ALTGR_AT_REST, U"!"},  /* KC_Q */
     {LANG_BNIN, OS_LEGEND_MACOS, 17, U"\U000009E1"},  /* KC_R */
-    {LANG_BNIN, OS_LEGEND_MACOS, 22, U"@"},  /* KC_W */
+    {LANG_BNIN, OS_LEGEND_MACOS, 22 | SHIFT_ALTGR_AT_REST, U"@"},  /* KC_W */
     {LANG_BNIN, OS_LEGEND_WINDOWS | OS_LEGEND_LINUX, 26, NULL},  /* KC_1 */
     {LANG_BNIN, OS_LEGEND_WINDOWS | OS_LEGEND_LINUX, 27, NULL},  /* KC_2 */
     {LANG_BNIN, OS_LEGEND_WINDOWS | OS_LEGEND_LINUX, 28, NULL},  /* KC_3 */
@@ -26203,7 +26213,7 @@ static const shift_altgr_t shift_altgr[] = {
     {LANG_BNIN, OS_LEGEND_MACOS, 34, U"["},  /* KC_9 */
     {LANG_BNIN, OS_LEGEND_WINDOWS | OS_LEGEND_LINUX, 35, NULL},  /* KC_0 */
     {LANG_BNIN, OS_LEGEND_MACOS, 35, U"]"},  /* KC_0 */
-    {LANG_BNIN, OS_LEGEND_MACOS, 41, U"_"},  /* KC_MINUS */
+    {LANG_BNIN, OS_LEGEND_MACOS, 41 | SHIFT_ALTGR_AT_REST, U"_"},  /* KC_MINUS */
     {LANG_BNIN, OS_LEGEND_MACOS, 42, U"\U000009E0"},  /* KC_EQUAL */
     {LANG_BNIN, OS_LEGEND_MACOS, 43, U"\U000009A2\U000009BC"},  /* KC_LBRC */
     {LANG_BNIN, OS_LEGEND_MACOS, 44, U"+"},  /* KC_RBRC */
@@ -26211,11 +26221,11 @@ static const shift_altgr_t shift_altgr[] = {
     {LANG_BNIN, OS_LEGEND_MACOS, 48, U"\""},  /* KC_QUOTE */
     {LANG_TEIN, OS_LEGEND_WINDOWS, 5, U"\U00000C0C"},  /* KC_F */
     {LANG_TEIN, OS_LEGEND_WINDOWS, 15, NULL},  /* KC_P */
-    {LANG_TEIN, OS_LEGEND_MACOS, 16, U"!"},  /* KC_Q */
+    {LANG_TEIN, OS_LEGEND_MACOS, 16 | SHIFT_ALTGR_AT_REST, U"!"},  /* KC_Q */
     {LANG_TEIN, OS_LEGEND_WINDOWS, 17, U"\U00000C61"},  /* KC_R */
     {LANG_TEIN, OS_LEGEND_WINDOWS, 18, NULL},  /* KC_S */
     {LANG_TEIN, OS_LEGEND_WINDOWS, 22, NULL},  /* KC_W */
-    {LANG_TEIN, OS_LEGEND_MACOS, 22, U"@"},  /* KC_W */
+    {LANG_TEIN, OS_LEGEND_MACOS, 22 | SHIFT_ALTGR_AT_REST, U"@"},  /* KC_W */
     {LANG_TEIN, OS_LEGEND_MACOS, 25, U"\U00000C56"},  /* KC_Z */
     {LANG_TEIN, OS_LEGEND_WINDOWS | OS_LEGEND_LINUX, 26, NULL},  /* KC_1 */
     {LANG_TEIN, OS_LEGEND_WINDOWS | OS_LEGEND_LINUX, 27, NULL},  /* KC_2 */
@@ -26268,7 +26278,7 @@ static const shift_altgr_t shift_altgr[] = {
     {LANG_KAGE, OS_LEGEND_MACOS, 31, NULL},  /* KC_6 */
     {LANG_KAGE, OS_LEGEND_LINUX, 32, NULL},  /* KC_7 */
     {LANG_KAGE, OS_LEGEND_WINDOWS | OS_LEGEND_LINUX, 33, NULL},  /* KC_8 */
-    {LANG_KAGE, OS_LEGEND_MACOS, 33, U"\U000000B0"},  /* KC_8 */
+    {LANG_KAGE, OS_LEGEND_MACOS, 33 | SHIFT_ALTGR_AT_REST, U"\U000000B0"},  /* KC_8 */
     {LANG_KAGE, OS_LEGEND_WINDOWS | OS_LEGEND_LINUX, 41, NULL},  /* KC_MINUS */
     {LANG_KAGE, OS_LEGEND_WINDOWS | OS_LEGEND_LINUX, 42, NULL},  /* KC_EQUAL */
     {LANG_KAGE, OS_LEGEND_MACOS, 42, U"\U000000B1"},  /* KC_EQUAL */
@@ -26296,13 +26306,13 @@ static const shift_altgr_t shift_altgr[] = {
     {LANG_HYAM, OS_LEGEND_WINDOWS, 34, U"("},  /* KC_9 */
     {LANG_HYAM, OS_LEGEND_LINUX, 35, NULL},  /* KC_0 */
     {LANG_HYAM, OS_LEGEND_WINDOWS, 35, U")"},  /* KC_0 */
-    {LANG_HYAM, OS_LEGEND_WINDOWS, 41, U"_"},  /* KC_MINUS */
+    {LANG_HYAM, OS_LEGEND_WINDOWS, 41 | SHIFT_ALTGR_AT_REST, U"_"},  /* KC_MINUS */
     {LANG_HYAM, OS_LEGEND_MACOS, 41, U"\U00002014"},  /* KC_MINUS */
     {LANG_HYAM, OS_LEGEND_WINDOWS, 42, U"+"},  /* KC_EQUAL */
     {LANG_HYAM, OS_LEGEND_WINDOWS, 43, U"{"},  /* KC_LBRC */
     {LANG_HYAM, OS_LEGEND_WINDOWS, 44, U"}"},  /* KC_RBRC */
     {LANG_HYAM, OS_LEGEND_WINDOWS, 45, U"|"},  /* KC_BACKSLASH */
-    {LANG_HYAM, OS_LEGEND_WINDOWS, 47, U":"},  /* KC_SEMICOLON */
+    {LANG_HYAM, OS_LEGEND_WINDOWS, 47 | SHIFT_ALTGR_AT_REST, U":"},  /* KC_SEMICOLON */
     {LANG_HYAM, OS_LEGEND_MACOS, 47, U"\U0000055F"},  /* KC_SEMICOLON */
     {LANG_HYAM, OS_LEGEND_WINDOWS, 48, NULL},  /* KC_QUOTE */
     {LANG_HYAM, OS_LEGEND_WINDOWS, 49, U"~"},  /* KC_GRAVE */
@@ -28027,10 +28037,10 @@ static const shift_altgr_t shift_altgr[] = {
     {LANG_BNBD, OS_LEGEND_WINDOWS, 8, NULL},  /* KC_I */
     {LANG_BNBD, OS_LEGEND_WINDOWS, 9, U"\U000009F1"},  /* KC_J */
     {LANG_BNBD, OS_LEGEND_WINDOWS, 16, NULL},  /* KC_Q */
-    {LANG_BNBD, OS_LEGEND_MACOS, 16, U"!"},  /* KC_Q */
+    {LANG_BNBD, OS_LEGEND_MACOS, 16 | SHIFT_ALTGR_AT_REST, U"!"},  /* KC_Q */
     {LANG_BNBD, OS_LEGEND_WINDOWS | OS_LEGEND_MACOS, 17, U"\U000009E1"},  /* KC_R */
     {LANG_BNBD, OS_LEGEND_WINDOWS, 18, U"\U000009F7"},  /* KC_S */
-    {LANG_BNBD, OS_LEGEND_MACOS, 22, U"@"},  /* KC_W */
+    {LANG_BNBD, OS_LEGEND_MACOS, 22 | SHIFT_ALTGR_AT_REST, U"@"},  /* KC_W */
     {LANG_BNBD, OS_LEGEND_WINDOWS, 23, NULL},  /* KC_X */
     {LANG_BNBD, OS_LEGEND_WINDOWS | OS_LEGEND_LINUX, 26, NULL},  /* KC_1 */
     {LANG_BNBD, OS_LEGEND_MACOS, 26, U"\U000009F4"},  /* KC_1 */
@@ -28047,7 +28057,7 @@ static const shift_altgr_t shift_altgr[] = {
     {LANG_BNBD, OS_LEGEND_MACOS, 34, U"["},  /* KC_9 */
     {LANG_BNBD, OS_LEGEND_WINDOWS | OS_LEGEND_LINUX, 35, NULL},  /* KC_0 */
     {LANG_BNBD, OS_LEGEND_MACOS, 35, U"]"},  /* KC_0 */
-    {LANG_BNBD, OS_LEGEND_MACOS, 41, U"_"},  /* KC_MINUS */
+    {LANG_BNBD, OS_LEGEND_MACOS, 41 | SHIFT_ALTGR_AT_REST, U"_"},  /* KC_MINUS */
     {LANG_BNBD, OS_LEGEND_WINDOWS | OS_LEGEND_MACOS, 42, U"\U000009E0"},  /* KC_EQUAL */
     {LANG_BNBD, OS_LEGEND_WINDOWS | OS_LEGEND_MACOS, 43, U"\U000009A2\U000009BC"},  /* KC_LBRC */
     {LANG_BNBD, OS_LEGEND_MACOS, 44, U"+"},  /* KC_RBRC */
@@ -28137,26 +28147,26 @@ static const shift_altgr_t shift_altgr[] = {
     {LANG_KYKG, OS_LEGEND_WINDOWS | OS_LEGEND_MACOS, 4, U"\U000004AE"},  /* KC_E */
     {LANG_KYKG, OS_LEGEND_WINDOWS | OS_LEGEND_MACOS, 9, U"\U000004E8"},  /* KC_J */
     {LANG_KYKG, OS_LEGEND_WINDOWS | OS_LEGEND_MACOS, 24, U"\U000004A2"},  /* KC_Y */
-    {LANG_KYKG, OS_LEGEND_MACOS, 26, U"\U00002122"},  /* KC_1 */
+    {LANG_KYKG, OS_LEGEND_MACOS, 26 | SHIFT_ALTGR_AT_REST, U"\U00002122"},  /* KC_1 */
     {LANG_KYKG, OS_LEGEND_MACOS, 27, U"\U000000A7"},  /* KC_2 */
     {LANG_KYKG, OS_LEGEND_MACOS, 28, U"\U000000A3"},  /* KC_3 */
     {LANG_KYKG, OS_LEGEND_MACOS, 29, U"\U000020AC"},  /* KC_4 */
     {LANG_KYKG, OS_LEGEND_MACOS, 31, U"\U000000AC"},  /* KC_6 */
     {LANG_KYKG, OS_LEGEND_MACOS, 32, U"\U000000B6"},  /* KC_7 */
-    {LANG_KYKG, OS_LEGEND_MACOS, 34, U"{"},  /* KC_9 */
-    {LANG_KYKG, OS_LEGEND_MACOS, 35, U"}"},  /* KC_0 */
+    {LANG_KYKG, OS_LEGEND_MACOS, 34 | SHIFT_ALTGR_AT_REST, U"{"},  /* KC_9 */
+    {LANG_KYKG, OS_LEGEND_MACOS, 35 | SHIFT_ALTGR_AT_REST, U"}"},  /* KC_0 */
     {LANG_KYKG, OS_LEGEND_MACOS, 41, U"\U00002014"},  /* KC_MINUS */
     {LANG_KYKG, OS_LEGEND_MACOS, 43, U"\U0000201D"},  /* KC_LBRC */
     {LANG_KYKG, OS_LEGEND_MACOS, 44, U"\U000000BB"},  /* KC_RBRC */
-    {LANG_KYKG, OS_LEGEND_MACOS, 45, U"|"},  /* KC_BACKSLASH */
-    {LANG_KYKG, OS_LEGEND_MACOS, 46, U"|"},  /* KC_NONUS_HASH */
+    {LANG_KYKG, OS_LEGEND_MACOS, 45 | SHIFT_ALTGR_AT_REST, U"|"},  /* KC_BACKSLASH */
+    {LANG_KYKG, OS_LEGEND_MACOS, 46 | SHIFT_ALTGR_AT_REST, U"|"},  /* KC_NONUS_HASH */
     {LANG_KYKG, OS_LEGEND_MACOS, 49, U"~"},  /* KC_GRAVE */
     {LANG_KYKG, OS_LEGEND_MACOS, 50, U"\U00002264"},  /* KC_COMMA */
     {LANG_KYKG, OS_LEGEND_MACOS, 51, U"\U00002265"},  /* KC_DOT */
     {LANG_KYKG, OS_LEGEND_MACOS, 53, U"\U000000B1"},  /* KC_NONUS_BACKSLASH */
     {LANG_TGTJ, OS_LEGEND_MACOS, 15, U"\U00002019"},  /* KC_P */
     {LANG_TGTJ, OS_LEGEND_LINUX, 26, NULL},  /* KC_1 */
-    {LANG_TGTJ, OS_LEGEND_MACOS, 26, U"\U00002122"},  /* KC_1 */
+    {LANG_TGTJ, OS_LEGEND_MACOS, 26 | SHIFT_ALTGR_AT_REST, U"\U00002122"},  /* KC_1 */
     {LANG_TGTJ, OS_LEGEND_MACOS, 27, U"\U000000A7"},  /* KC_2 */
     {LANG_TGTJ, OS_LEGEND_MACOS, 28, U"\U000000A3"},  /* KC_3 */
     {LANG_TGTJ, OS_LEGEND_MACOS, 29, U"\U000020AC"},  /* KC_4 */
@@ -28164,14 +28174,14 @@ static const shift_altgr_t shift_altgr[] = {
     {LANG_TGTJ, OS_LEGEND_MACOS, 31, U"\U000000AC"},  /* KC_6 */
     {LANG_TGTJ, OS_LEGEND_LINUX, 32, NULL},  /* KC_7 */
     {LANG_TGTJ, OS_LEGEND_MACOS, 32, U"\U000000B6"},  /* KC_7 */
-    {LANG_TGTJ, OS_LEGEND_MACOS, 34, U"{"},  /* KC_9 */
+    {LANG_TGTJ, OS_LEGEND_MACOS, 34 | SHIFT_ALTGR_AT_REST, U"{"},  /* KC_9 */
     {LANG_TGTJ, OS_LEGEND_LINUX, 35, NULL},  /* KC_0 */
-    {LANG_TGTJ, OS_LEGEND_MACOS, 35, U"}"},  /* KC_0 */
+    {LANG_TGTJ, OS_LEGEND_MACOS, 35 | SHIFT_ALTGR_AT_REST, U"}"},  /* KC_0 */
     {LANG_TGTJ, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 41, U"_"},  /* KC_MINUS */
     {LANG_TGTJ, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 42, U"+"},  /* KC_EQUAL */
     {LANG_TGTJ, OS_LEGEND_MACOS, 43, U"\U0000201D"},  /* KC_LBRC */
-    {LANG_TGTJ, OS_LEGEND_MACOS, 45, U"|"},  /* KC_BACKSLASH */
-    {LANG_TGTJ, OS_LEGEND_MACOS, 46, U"|"},  /* KC_NONUS_HASH */
+    {LANG_TGTJ, OS_LEGEND_MACOS, 45 | SHIFT_ALTGR_AT_REST, U"|"},  /* KC_BACKSLASH */
+    {LANG_TGTJ, OS_LEGEND_MACOS, 46 | SHIFT_ALTGR_AT_REST, U"|"},  /* KC_NONUS_HASH */
     {LANG_TGTJ, OS_LEGEND_MACOS, 49, U"~"},  /* KC_GRAVE */
     {LANG_TGTJ, OS_LEGEND_MACOS, 50, U"\U00002264"},  /* KC_COMMA */
     {LANG_TGTJ, OS_LEGEND_MACOS, 51, U"\U00002265"},  /* KC_DOT */
@@ -28565,11 +28575,12 @@ static const shift_altgr_t shift_altgr[] = {
     {LANG_SENO, OS_LEGEND_MACOS, 27, U"\U000000AE"},  /* KC_2 */
     {LANG_SENO, OS_LEGEND_WINDOWS | OS_LEGEND_LINUX, 28, NULL},  /* KC_3 */
     {LANG_SENO, OS_LEGEND_MACOS, 28, U"\U000000A5"},  /* KC_3 */
-    {LANG_SENO, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 29, U"\U000000A2"},  /* KC_4 */
+    {LANG_SENO, OS_LEGEND_MACOS, 29, U"\U000000A2"},  /* KC_4 */
+    {LANG_SENO, OS_LEGEND_LINUX, 29 | SHIFT_ALTGR_AT_REST, U"\U000000A2"},  /* KC_4 */
     {LANG_SENO, OS_LEGEND_WINDOWS, 30, NULL},  /* KC_5 */
     {LANG_SENO, OS_LEGEND_LINUX, 30, U"\U00002030"},  /* KC_5 */
     {LANG_SENO, OS_LEGEND_MACOS, 31, U"\U000000B6"},  /* KC_6 */
-    {LANG_SENO, OS_LEGEND_LINUX, 31, U"\U000000D7"},  /* KC_6 */
+    {LANG_SENO, OS_LEGEND_LINUX, 31 | SHIFT_ALTGR_AT_REST, U"\U000000D7"},  /* KC_6 */
     {LANG_SENO, OS_LEGEND_WINDOWS, 32, NULL},  /* KC_7 */
     {LANG_SENO, OS_LEGEND_MACOS, 32, U"\\"},  /* KC_7 */
     {LANG_SENO, OS_LEGEND_LINUX, 32, U"\U000000F7"},  /* KC_7 */
@@ -28591,7 +28602,7 @@ static const shift_altgr_t shift_altgr[] = {
     {LANG_SENO, OS_LEGEND_WINDOWS | OS_LEGEND_LINUX | OS_LEGEND_MACOS, 47, U"\U000000D6"},  /* KC_SEMICOLON */
     {LANG_SENO, OS_LEGEND_WINDOWS | OS_LEGEND_LINUX | OS_LEGEND_MACOS, 48, U"\U000000C4"},  /* KC_QUOTE */
     {LANG_SENO, OS_LEGEND_MACOS, 51, U"\U000000B7"},  /* KC_DOT */
-    {LANG_SENO, OS_LEGEND_LINUX, 51, U"\U00002026"},  /* KC_DOT */
+    {LANG_SENO, OS_LEGEND_LINUX, 51 | SHIFT_ALTGR_AT_REST, U"\U00002026"},  /* KC_DOT */
     {LANG_SENO, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 52, U"\U00002014"},  /* KC_SLASH */
     {LANG_SENO, OS_LEGEND_LINUX, 53, U"\U000001EE"},  /* KC_NONUS_BACKSLASH */
     {LANG_GNPY, OS_LEGEND_WINDOWS, 0, U"\U000000C3"},  /* KC_A */
@@ -28744,18 +28755,18 @@ static const shift_altgr_t shift_altgr[] = {
     {LANG_IUCA, OS_LEGEND_WINDOWS | OS_LEGEND_MACOS, 23, U"\U00001439"},  /* KC_X */
     {LANG_IUCA, OS_LEGEND_WINDOWS | OS_LEGEND_MACOS, 24, U"\U00001674"},  /* KC_Y */
     {LANG_IUCA, OS_LEGEND_WINDOWS | OS_LEGEND_MACOS, 25, U"\U00001491"},  /* KC_Z */
-    {LANG_IUCA, OS_LEGEND_WINDOWS, 26, U"\U000000A2"},  /* KC_1 */
+    {LANG_IUCA, OS_LEGEND_WINDOWS, 26 | SHIFT_ALTGR_AT_REST, U"\U000000A2"},  /* KC_1 */
     {LANG_IUCA, OS_LEGEND_WINDOWS, 31, NULL},  /* KC_6 */
     {LANG_IUCA, OS_LEGEND_WINDOWS, 33, U"\U000000A9"},  /* KC_8 */
     {LANG_IUCA, OS_LEGEND_WINDOWS, 34, U"\U000000F7"},  /* KC_9 */
     {LANG_IUCA, OS_LEGEND_WINDOWS, 35, U"+"},  /* KC_0 */
-    {LANG_IUCA, OS_LEGEND_MACOS, 42, U"\U00002014"},  /* KC_EQUAL */
+    {LANG_IUCA, OS_LEGEND_MACOS, 42 | SHIFT_ALTGR_AT_REST, U"\U00002014"},  /* KC_EQUAL */
     {LANG_IUCA, OS_LEGEND_WINDOWS, 43, U"\U0000201D"},  /* KC_LBRC */
     {LANG_IUCA, OS_LEGEND_WINDOWS, 44, U"\U00002019"},  /* KC_RBRC */
     {LANG_IUCA, OS_LEGEND_WINDOWS, 47, NULL},  /* KC_SEMICOLON */
     {LANG_IUCA, OS_LEGEND_WINDOWS, 48, U"\U00000141"},  /* KC_QUOTE */
     {LANG_IUCA, OS_LEGEND_WINDOWS | OS_LEGEND_MACOS, 52, U"\U0000155A"},  /* KC_SLASH */
-    {LANG_IUCA, OS_LEGEND_MACOS, 53, U"\U000000B1"},  /* KC_NONUS_BACKSLASH */
+    {LANG_IUCA, OS_LEGEND_MACOS, 53 | SHIFT_ALTGR_AT_REST, U"\U000000B1"},  /* KC_NONUS_BACKSLASH */
     {LANG_CRCA, OS_LEGEND_LINUX, 26, NULL},  /* KC_1 */
     {LANG_CRCA, OS_LEGEND_MACOS, 27, U"\U000020AC"},  /* KC_2 */
     {LANG_CRCA, OS_LEGEND_LINUX, 28, NULL},  /* KC_3 */
@@ -29015,8 +29026,8 @@ static const shift_altgr_t shift_altgr[] = {
     {LANG_TKTM, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 16, U"Q"},  /* KC_Q */
     {LANG_TKTM, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 21, U"V"},  /* KC_V */
     {LANG_TKTM, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 23, U"X"},  /* KC_X */
-    {LANG_TKTM, OS_LEGEND_MACOS, 41, U"\U00002014"},  /* KC_MINUS */
-    {LANG_TKTM, OS_LEGEND_MACOS, 42, U"\U000000B1"},  /* KC_EQUAL */
+    {LANG_TKTM, OS_LEGEND_MACOS, 41 | SHIFT_ALTGR_AT_REST, U"\U00002014"},  /* KC_MINUS */
+    {LANG_TKTM, OS_LEGEND_MACOS, 42 | SHIFT_ALTGR_AT_REST, U"\U000000B1"},  /* KC_EQUAL */
     {LANG_TKTM, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 43, U"{"},  /* KC_LBRC */
     {LANG_TKTM, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 44, U"}"},  /* KC_RBRC */
     {LANG_TKTM, OS_LEGEND_WINDOWS, 45, NULL},  /* KC_BACKSLASH */
@@ -29031,7 +29042,7 @@ static const shift_altgr_t shift_altgr[] = {
     {LANG_TTRU, OS_LEGEND_MACOS, 14, U"\U0000201E"},  /* KC_O */
     {LANG_TTRU, OS_LEGEND_MACOS, 15, U"\U00002019"},  /* KC_P */
     {LANG_TTRU, OS_LEGEND_WINDOWS | OS_LEGEND_LINUX, 22, U"\U00000426"},  /* KC_W */
-    {LANG_TTRU, OS_LEGEND_MACOS, 26, U"\U00002122"},  /* KC_1 */
+    {LANG_TTRU, OS_LEGEND_MACOS, 26 | SHIFT_ALTGR_AT_REST, U"\U00002122"},  /* KC_1 */
     {LANG_TTRU, OS_LEGEND_WINDOWS, 27, NULL},  /* KC_2 */
     {LANG_TTRU, OS_LEGEND_MACOS, 27, U"\U000000A7"},  /* KC_2 */
     {LANG_TTRU, OS_LEGEND_WINDOWS, 28, NULL},  /* KC_3 */
@@ -29045,14 +29056,14 @@ static const shift_altgr_t shift_altgr[] = {
     {LANG_TTRU, OS_LEGEND_MACOS, 33, U"\U000000B0"},  /* KC_8 */
     {LANG_TTRU, OS_LEGEND_WINDOWS, 33, U"\U000020BD"},  /* KC_8 */
     {LANG_TTRU, OS_LEGEND_WINDOWS, 34, NULL},  /* KC_9 */
-    {LANG_TTRU, OS_LEGEND_MACOS, 34, U"{"},  /* KC_9 */
+    {LANG_TTRU, OS_LEGEND_MACOS, 34 | SHIFT_ALTGR_AT_REST, U"{"},  /* KC_9 */
     {LANG_TTRU, OS_LEGEND_WINDOWS, 35, NULL},  /* KC_0 */
-    {LANG_TTRU, OS_LEGEND_MACOS, 35, U"}"},  /* KC_0 */
+    {LANG_TTRU, OS_LEGEND_MACOS, 35 | SHIFT_ALTGR_AT_REST, U"}"},  /* KC_0 */
     {LANG_TTRU, OS_LEGEND_MACOS, 41, U"\U00002014"},  /* KC_MINUS */
     {LANG_TTRU, OS_LEGEND_MACOS, 43, U"\U0000201D"},  /* KC_LBRC */
     {LANG_TTRU, OS_LEGEND_WINDOWS | OS_LEGEND_LINUX, 44, U"\U0000042A"},  /* KC_RBRC */
-    {LANG_TTRU, OS_LEGEND_MACOS, 45, U"|"},  /* KC_BACKSLASH */
-    {LANG_TTRU, OS_LEGEND_MACOS, 46, U"|"},  /* KC_NONUS_HASH */
+    {LANG_TTRU, OS_LEGEND_MACOS, 45 | SHIFT_ALTGR_AT_REST, U"|"},  /* KC_BACKSLASH */
+    {LANG_TTRU, OS_LEGEND_MACOS, 46 | SHIFT_ALTGR_AT_REST, U"|"},  /* KC_NONUS_HASH */
     {LANG_TTRU, OS_LEGEND_WINDOWS | OS_LEGEND_LINUX, 47, U"\U00000416"},  /* KC_SEMICOLON */
     {LANG_TTRU, OS_LEGEND_WINDOWS, 48, NULL},  /* KC_QUOTE */
     {LANG_TTRU, OS_LEGEND_MACOS, 49, U"]"},  /* KC_GRAVE */
@@ -29073,12 +29084,12 @@ static const shift_altgr_t shift_altgr[] = {
     {LANG_BARU, OS_LEGEND_WINDOWS, 33, U"\U000020BD"},  /* KC_8 */
     {LANG_BARU, OS_LEGEND_WINDOWS, 34, NULL},  /* KC_9 */
     {LANG_BARU, OS_LEGEND_WINDOWS, 35, NULL},  /* KC_0 */
-    {LANG_BARU, OS_LEGEND_LINUX, 41, U"_"},  /* KC_MINUS */
+    {LANG_BARU, OS_LEGEND_LINUX, 41 | SHIFT_ALTGR_AT_REST, U"_"},  /* KC_MINUS */
     {LANG_BARU, OS_LEGEND_MACOS, 41, U"\U00002014"},  /* KC_MINUS */
     {LANG_BARU, OS_LEGEND_LINUX, 42, U"+"},  /* KC_EQUAL */
     {LANG_BARU, OS_LEGEND_MACOS, 43, U"\U0000201D"},  /* KC_LBRC */
-    {LANG_BARU, OS_LEGEND_MACOS, 45, U"|"},  /* KC_BACKSLASH */
-    {LANG_BARU, OS_LEGEND_MACOS, 46, U"|"},  /* KC_NONUS_HASH */
+    {LANG_BARU, OS_LEGEND_MACOS, 45 | SHIFT_ALTGR_AT_REST, U"|"},  /* KC_BACKSLASH */
+    {LANG_BARU, OS_LEGEND_MACOS, 46 | SHIFT_ALTGR_AT_REST, U"|"},  /* KC_NONUS_HASH */
     {LANG_BARU, OS_LEGEND_MACOS, 49, U"]"},  /* KC_GRAVE */
     {LANG_BARU, OS_LEGEND_LINUX, 49, U"\U00000401"},  /* KC_GRAVE */
     {LANG_BARU, OS_LEGEND_MACOS, 53, U"\U000000B1"},  /* KC_NONUS_BACKSLASH */
@@ -30488,20 +30499,20 @@ static const shift_altgr_t shift_altgr[] = {
 static const uint16_t shift_altgr_start[NUM_LANG + 1] = {
     0, 10, 52, 98, 135, 164, 192, 251, 251, 251, 272, 306, 331, 349, 363, 392,
     401, 428, 467, 477, 507, 544, 585, 622, 660, 700, 787, 861, 883, 962, 979, 1013,
-    1044, 1074, 1102, 1111, 1126, 1166, 1202, 1237, 1271, 1271, 1295, 1315, 1362, 1405, 1446, 1460,
-    1484, 1512, 1519, 1524, 1551, 1583, 1593, 1608, 1651, 1674, 1684, 1694, 1704, 1722, 1736, 1744,
-    1755, 1771, 1785, 1799, 1820, 1830, 1844, 1864, 1875, 1901, 1922, 1947, 1957, 1967, 1982, 2002,
-    2012, 2049, 2069, 2089, 2109, 2129, 2149, 2169, 2189, 2209, 2229, 2249, 2269, 2289, 2309, 2329,
-    2349, 2391, 2426, 2465, 2484, 2506, 2556, 2622, 2663, 2684, 2705, 2726, 2747, 2768, 2789, 2810,
-    2831, 2852, 2873, 2899, 2920, 2946, 2967, 3013, 3059, 3105, 3151, 3197, 3208, 3218, 3228, 3238,
-    3267, 3296, 3329, 3364, 3374, 3389, 3399, 3409, 3429, 3451, 3461, 3471, 3481, 3491, 3537, 3558,
-    3597, 3634, 3680, 3715, 3734, 3761, 3808, 3869, 3892, 3912, 3929, 3931, 3948, 3993, 4031, 4043,
-    4094, 4094, 4164, 4208, 4247, 4285, 4301, 4335, 4357, 4381, 4402, 4425, 4439, 4453, 4463, 4505,
-    4516, 4527, 4537, 4552, 4571, 4582, 4592, 4602, 4608, 4608, 4608, 4638, 4654, 4669, 4687, 4740,
-    4803, 4814, 4854, 4904, 4955, 4957, 4967, 4975, 5003, 5021, 5076, 5131, 5134, 5140, 5152, 5158,
-    5162, 5180, 5205, 5205, 5236, 5236, 5236, 5236, 5236, 5236, 5265, 5265, 5265, 5265, 5265, 5271,
-    5281, 5316, 5352, 5365, 5379, 5395, 5411, 5427, 5441, 5446, 5448, 5471, 5498, 5511, 5523, 5527,
-    5531, 5601, 5664, 5709, 5724, 5759,
+    1044, 1074, 1102, 1111, 1126, 1168, 1207, 1242, 1276, 1276, 1300, 1320, 1367, 1410, 1451, 1465,
+    1489, 1517, 1524, 1529, 1556, 1588, 1598, 1613, 1656, 1679, 1689, 1699, 1709, 1727, 1741, 1749,
+    1760, 1776, 1790, 1804, 1825, 1835, 1849, 1869, 1880, 1906, 1927, 1952, 1962, 1972, 1987, 2007,
+    2017, 2054, 2074, 2094, 2114, 2134, 2154, 2174, 2194, 2214, 2234, 2254, 2274, 2294, 2314, 2334,
+    2354, 2396, 2431, 2470, 2489, 2511, 2561, 2627, 2668, 2689, 2710, 2731, 2752, 2773, 2794, 2815,
+    2836, 2857, 2878, 2904, 2925, 2951, 2972, 3018, 3064, 3110, 3156, 3202, 3213, 3223, 3233, 3243,
+    3272, 3301, 3334, 3369, 3379, 3394, 3404, 3414, 3434, 3456, 3466, 3476, 3486, 3496, 3542, 3563,
+    3602, 3639, 3685, 3720, 3739, 3766, 3813, 3875, 3898, 3918, 3935, 3937, 3954, 3999, 4037, 4049,
+    4100, 4100, 4170, 4214, 4253, 4291, 4307, 4341, 4363, 4387, 4408, 4431, 4445, 4459, 4469, 4511,
+    4522, 4533, 4543, 4558, 4577, 4588, 4598, 4608, 4614, 4614, 4614, 4644, 4660, 4675, 4693, 4746,
+    4809, 4820, 4860, 4910, 4961, 4963, 4973, 4981, 5009, 5027, 5082, 5137, 5140, 5146, 5158, 5164,
+    5168, 5186, 5211, 5211, 5242, 5242, 5242, 5242, 5242, 5242, 5271, 5271, 5271, 5271, 5271, 5277,
+    5287, 5322, 5358, 5371, 5385, 5401, 5417, 5433, 5447, 5452, 5454, 5477, 5504, 5517, 5529, 5533,
+    5537, 5607, 5670, 5715, 5730, 5765,
 };
 //[[[end]]]
 
@@ -30663,6 +30674,21 @@ altgr_digits_t lang_altgr_digits(poly_lang_t lang) {
     return (altgr_digits_t){0, 0};
 }
 
+static const shift_altgr_t* shift_altgr_entry(poly_lang_t lang, uint16_t index) {
+    const uint8_t bit = layout_os_bit();
+    for (uint16_t i = shift_altgr_start[lang]; i < shift_altgr_start[lang + 1]; i++) {
+        const shift_altgr_t* e = &shift_altgr[i];
+        if ((e->index & (uint8_t)~SHIFT_ALTGR_AT_REST) == index && (e->os_mask & bit)) return e;
+    }
+    return NULL;
+}
+
+const uint32_t* translate_keycode_rest_hint(poly_lang_t used_lang, uint16_t keycode) {
+    if (used_lang >= NUM_LANG || (keycode != KC_NONUS_BACKSLASH && (keycode < KC_A || keycode > KC_SLASH))) return NULL;
+    const shift_altgr_t* e = shift_altgr_entry(used_lang, keycode == KC_NONUS_BACKSLASH ? ALPHA + NUM + ADDITIONAL - 1 : keycode - KC_A);
+    return e != NULL && (e->index & SHIFT_ALTGR_AT_REST) ? e->glyph : NULL;
+}
+
 const uint32_t* translate_keycode_altgr_hint(poly_lang_t used_lang, uint16_t keycode, bool shift) {
     const uint16_t index = keycode == KC_NONUS_BACKSLASH ? ALPHA + NUM + ADDITIONAL - 1 : keycode - KC_A;
     if (shift && used_lang >= NUM_LANG) {
@@ -30670,11 +30696,8 @@ const uint32_t* translate_keycode_altgr_hint(poly_lang_t used_lang, uint16_t key
         if (user_lang_both_cell(used_lang, index, &glyph)) return glyph;
     }
     if (shift && used_lang < NUM_LANG) {
-        const uint8_t bit = layout_os_bit();
-        for (uint16_t i = shift_altgr_start[used_lang]; i < shift_altgr_start[used_lang + 1]; i++) {
-            const shift_altgr_t* e = &shift_altgr[i];
-            if (e->index == index && (e->os_mask & bit)) return e->glyph;
-        }
+        const shift_altgr_t* e = shift_altgr_entry(used_lang, index);
+        if (e != NULL) return e->glyph;
     }
     return translate_keycode_only_altgr(used_lang, keycode);
 }

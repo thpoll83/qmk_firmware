@@ -60,6 +60,18 @@ characters on Windows, macOS and Linux, so one set cannot be right everywhere.
   stays unchanged with Shift when it is no answer to "what does AltGr type": the kana, the
   Latin letters of Cherokee, an undecided difference, a cell that has the Shift+AltGr
   character already, and a macOS key without data.
+- **A key with no AltGr hint shows its Shift+AltGr character at rest with every other line
+  dark** (maintainer's rule, 2026-12-25): `}` on 0 of Russian on macOS. A solid hint is typed
+  with AltGr, a striped one with Shift+AltGr. While Shift is held it is solid.
+
+  Only everyday characters: ASCII signs and digits, quotation marks, currency signs, the signs
+  £ ¢ ¥ § ° • ™ – — … ± × ÷, and letters that `lang/altgr_usage.yaml` does not call rare. ॐ,
+  the Sanskrit vowels and ¦ show only while Shift is held. `at_rest()` in `lang/altgr_use.py`
+  decides it: 72 keys of 21 languages. `python3 lang/shift_altgr.py --rest` prints them.
+
+  In C: the flag `SHIFT_ALTGR_AT_REST` in `shift_altgr[]`, `translate_keycode_rest_hint()`, and
+  `kdisp_set_gfx_scanline()` in `keys_com/render_key.c`. These hints have no cell, so nobody can
+  move one with the tuner: when one would touch the Shift preview, the code moves it to the right.
 - **A keycap shows an AltGr character only when it is used** (maintainer's rule,
   2026-12-23). `lang/altgr_use.py` has the list: what the national Windows layout types with
   AltGr; an ASCII sign, a letter or a quotation mark of the language and a currency sign

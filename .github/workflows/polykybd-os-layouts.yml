@@ -72,7 +72,11 @@ jobs:
 
   macos:
     if: github.repository == 'thpoll83/qmk_firmware'
-    runs-on: macos-15
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-15, macos-26]
+    runs-on: ${{ matrix.os }}
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
@@ -80,12 +84,13 @@ jobs:
           persist-credentials: false
           sparse-checkout: keyboards/polykybd/lang/scripts
       - run: |
+          sw_vers
           mkdir dump && cd dump
           python3 ../keyboards/polykybd/lang/scripts/dump_macos_layout.py com.apple.keylayout > /dev/null
           ls | wc -l
       - uses: actions/upload-artifact@v6
         with:
-          name: macos
+          name: macos-${{ matrix.os }}
           path: dump
 
   compare:

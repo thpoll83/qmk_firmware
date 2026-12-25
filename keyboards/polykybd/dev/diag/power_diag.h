@@ -29,8 +29,8 @@ void power_diag_suspend_tick(void);
 // Slave: a POLY state frame from the master arrived (split-protocol thread).
 void power_diag_note_rx(void);
 
-// From the top of oled_task_user(): draws the diagnostic screen. True = drawn, the
-// caller returns.
+// From oled_task_user(), below the firmware screens and the macro recorder: draws the
+// diagnostic screen. True = the panel is taken.
 bool power_diag_oled(void);
 
 #else

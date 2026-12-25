@@ -755,8 +755,6 @@ bool oled_task_user(void) {
     // The idle branch re-claims the panel; any other screen leaves it released.
     status_idle_release();
 #endif
-    // Power diagnostic build: its counters replace every screen (dev/diag/power_diag.h).
-    if (power_diag_oled()) return false;
     // Tutorial brightness, on edges only. Eden's welcome tail counts as the lesson.
     const bool tut_owns_panel = tutorial_active() || startup_anim_welcome();
     if (tut_owns_panel != s_tut_oled_raised) {
@@ -840,6 +838,11 @@ bool oled_task_user(void) {
         // (also for the SAVING / SAVED tail).
         oled_scroll_off();
         oled_macro_rec_screen();
+    } else if (power_diag_oled()) {
+        // Power diagnostic build: its counters replace the idle, demo and status
+        // screens, below the firmware screens and the macro recorder
+        // (dev/diag/power_diag.h).
+        oled_scroll_off();
     } else if ((get_local_state()->flags & DISP_IDLE) != 0) {
 #if defined(KEYBOARD_polykybd_split72)
         // Obey STATUS_DISP_ON, like the tutorial branch.

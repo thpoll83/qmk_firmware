@@ -19,6 +19,8 @@
 #include "lib/split_link/bridge_helper.h"    // poly_get_link_stats()
 #include "lib/system/state.h"                // get_local_state(), get_global_state()
 #include "base/update.h"                     // get_time_since_last_update(), is_idle_tracking()
+#include "keys_com/poly_keymap.h"            // poly_fw_screen()
+#include "keys_com/poly_macro_record.h"      // POLY_REC_IDLE
 
 #define PD_LOG_MS        5000u   // console line cadence
 #define PD_SUSPEND_OLED_MS 500u  // OLED redraw cadence inside QMK's suspend loop
@@ -50,7 +52,8 @@ static uint32_t s_last_hk_ms, s_last_sp_ms, s_hk_gap_max_ms;
 static uint32_t s_last_ack_ms, s_acks_seen;
 static volatile uint32_t s_rx, s_last_rx_ms;
 static uint32_t s_last_log, s_last_sp_oled, s_last_oled;
-static bool      s_have_pre;      // s_pre holds the values from before the first SETUP
+static bool      s_pre_valid;     // s_pre was filled at least once with no SETUP seen
+static bool      s_have_pre;      // the first SETUP came: s_pre is final (if valid)
 static pd_snap_t s_pre;
 
 static uint32_t pd_age(uint32_t now, uint32_t then) {
@@ -78,7 +81,11 @@ static void pd_fill(pd_snap_t *s) {
     const uint32_t sie = usb_hw->sie_status;
     s->line      = (uint8_t)((sie & USB_SIE_STATUS_LINE_STATE_BITS) >> USB_SIE_STATUS_LINE_STATE_LSB);
     s->sie_susp  = (sie & USB_SIE_STATUS_SUSPENDED_BITS) ? 1u : 0u;
-    s->frame     = (uint16_t)(usb_hw->sof_rd & USB_SOF_RD_BITS);
+    // ⚠️ Reading SOF_RD clears a pending SOF interrupt, so not while the driver has it
+    // enabled (the same guard as suspend_watch_tick() in power.c). 0xFFFF = not read.
+    s->frame     = (usb_hw->inte & USB_INTE_DEV_SOF_BITS)
+                       ? 0xFFFFu
+                       : (uint16_t)(usb_hw->sof_rd & USB_SOF_RD_BITS);
     s->connected = is_transport_connected() ? 1u : 0u;
 
     s->irq_passes     = poly_power_diag_usb.passes;
@@ -145,18 +152,22 @@ static void pd_common_tick(uint32_t now) {
     // The host's first SETUP ends the "no host" period: keep what the board looked
     // like just before. The first SETUP is a few ms old here, so the copy shows the
     // counters at the end of the period, not at an arbitrary later time.
+    // With a host present at boot the first SETUP comes before the first tick: then
+    // there is no pre-host sample, and none is shown or logged.
     if (!s_have_pre && is_keyboard_master() && poly_power_diag_usb.setups == 0u) {
         pd_fill(&s_pre);
+        s_pre_valid = true;
     } else if (!s_have_pre && is_keyboard_master()) {
         s_have_pre = true;
-        uprintf("pdiag: host seen at %lu ms\n", (unsigned long)now);
+        uprintf("pdiag: host seen at %lu ms%s\n", (unsigned long)now,
+                s_pre_valid ? "" : " (no pre-host sample: the host was there at boot)");
     }
     if (timer_elapsed32(s_last_log) >= PD_LOG_MS) {
         s_last_log = now;
         pd_snap_t live;
         pd_fill(&live);
         pd_log("pdiag", &live);
-        if (s_have_pre) pd_log("pdiag-pre", &s_pre);
+        if (s_have_pre && s_pre_valid) pd_log("pdiag-pre", &s_pre);
     }
 }
 
@@ -177,6 +188,9 @@ void power_diag_note_rx(void) {
     s_last_rx_ms = now ? now : 1u;
 }
 
+#define PD_LINES      8u
+#define PD_ROW_PAGE_MS 2000u   // page cadence on a panel with fewer text rows
+
 // One line, padded to the panel width so a shorter value clears the old one.
 static void pd_line(uint8_t row, const char *text) {
     char    buf[32];
@@ -188,39 +202,60 @@ static void pd_line(uint8_t row, const char *text) {
 }
 
 static void pd_draw(const pd_snap_t *s, bool pre) {
-    char l[32];
-    snprintf(l, sizeof(l), "%s %s %lus", pre ? "PRE-HOST" : "PDIAG", s->master ? "M" : "S",
+    char l[PD_LINES][32];
+    snprintf(l[0], sizeof(l[0]), "%s %s %lus", pre ? "PRE-HOST" : "PDIAG", s->master ? "M" : "S",
              (unsigned long)(s->up_ms / 1000u));
-    pd_line(0, l);
-    snprintf(l, sizeof(l), "vb%u u%u ln%u ss%u f%u", s->vbus, s->usb_state, s->line, s->sie_susp,
-             s->frame);
-    pd_line(1, l);
-    snprintf(l, sizeof(l), "R%lu S%lu W%lu Q%lu", (unsigned long)s->irq_reset,
+    if (s->frame == 0xFFFFu) {
+        snprintf(l[1], sizeof(l[1]), "vb%u u%u ln%u ss%u f-", s->vbus, s->usb_state, s->line,
+                 s->sie_susp);
+    } else {
+        snprintf(l[1], sizeof(l[1]), "vb%u u%u ln%u ss%u f%u", s->vbus, s->usb_state, s->line,
+                 s->sie_susp, s->frame);
+    }
+    snprintf(l[2], sizeof(l[2]), "R%lu S%lu W%lu Q%lu", (unsigned long)s->irq_reset,
              (unsigned long)s->irq_susp, (unsigned long)s->irq_resume, (unsigned long)s->irq_setup);
-    pd_line(2, l);
-    snprintf(l, sizeof(l), "hk%lu sp%lu", (unsigned long)s->hk, (unsigned long)s->sp);
-    pd_line(3, l);
-    snprintf(l, sizeof(l), "age h%lu s%lu g%lu", pd_s(s->hk_age_ms), pd_s(s->sp_age_ms),
+    snprintf(l[3], sizeof(l[3]), "hk%lu sp%lu", (unsigned long)s->hk, (unsigned long)s->sp);
+    snprintf(l[4], sizeof(l[4]), "age h%lu s%lu g%lu", pd_s(s->hk_age_ms), pd_s(s->sp_age_ms),
              (unsigned long)s->hk_gap_max_ms);
-    pd_line(4, l);
     if (s->master) {
-        snprintf(l, sizeof(l), "L%u t%lu f%lu a%lu %lu", s->connected, (unsigned long)s->tx,
+        snprintf(l[5], sizeof(l[5]), "L%u t%lu f%lu a%lu %lu", s->connected, (unsigned long)s->tx,
                  (unsigned long)s->tx_fail, (unsigned long)s->tx_ack, pd_s(s->ack_age_ms));
     } else {
-        snprintf(l, sizeof(l), "rx%lu age%lu", (unsigned long)s->rx, pd_s(s->rx_age_ms));
+        snprintf(l[5], sizeof(l[5]), "rx%lu age%lu", (unsigned long)s->rx, pd_s(s->rx_age_ms));
     }
-    pd_line(5, l);
-    snprintf(l, sizeof(l), "c%u/%u f%02x/%02x", s->contrast_l, s->contrast_g, s->flags_l,
+    snprintf(l[6], sizeof(l[6]), "c%u/%u f%02x/%02x", s->contrast_l, s->contrast_g, s->flags_l,
              s->flags_g);
-    pd_line(6, l);
-    snprintf(l, sizeof(l), "idle %lus trk%u", (unsigned long)(s->idle_ms / 1000u), s->tracking);
-    pd_line(7, l);
+    snprintf(l[7], sizeof(l[7]), "idle %lus trk%u", (unsigned long)(s->idle_ms / 1000u), s->tracking);
+
+    const uint8_t rows = oled_max_lines();
+    if (rows >= PD_LINES) {
+        for (uint8_t i = 0; i < PD_LINES; ++i) pd_line(i, l[i]);
+        return;
+    }
+    // A shorter panel (split42: 4 rows): row 0 keeps the header, the other rows page
+    // through lines 1..7 every PD_ROW_PAGE_MS.
+    if (rows < 2u) return;
+    const uint8_t per   = (uint8_t)(rows - 1u);
+    const uint8_t pages = (uint8_t)((PD_LINES - 1u + per - 1u) / per);
+    const uint8_t page  = (uint8_t)((timer_read32() / PD_ROW_PAGE_MS) % pages);
+    pd_line(0, l[0]);
+    for (uint8_t r = 0; r < per; ++r) {
+        const uint8_t idx = (uint8_t)(1u + page * per + r);
+        pd_line((uint8_t)(r + 1u), idx < PD_LINES ? l[idx] : "");
+    }
+}
+
+// A firmware question (FW-2 / FW-9) or the macro recorder owns the status panel:
+// the diagnostic screen must not hide either.
+static bool pd_panel_taken(void) {
+    return poly_fw_screen() != POLY_FW_SCREEN_NONE ||
+           get_local_state()->rec_state != (uint8_t)POLY_REC_IDLE;
 }
 
 static void pd_draw_now(void) {
     oled_on();
     if (oled_get_brightness() != OLED_BRIGHTNESS) oled_set_brightness(OLED_BRIGHTNESS);
-    const bool show_pre = s_have_pre && ((timer_read32() / PD_PAGE_MS) & 1u);
+    const bool show_pre = s_have_pre && s_pre_valid && ((timer_read32() / PD_PAGE_MS) & 1u);
     if (show_pre) {
         pd_draw(&s_pre, true);
     } else {
@@ -236,7 +271,7 @@ void power_diag_suspend_tick(void) {
     ++s_sp;
     pd_common_tick(now);
     // oled_task() does not run in QMK's suspend loop: draw and send it here.
-    if (timer_elapsed32(s_last_sp_oled) >= PD_SUSPEND_OLED_MS) {
+    if (timer_elapsed32(s_last_sp_oled) >= PD_SUSPEND_OLED_MS && !pd_panel_taken()) {
         s_last_sp_oled = now;
         pd_draw_now();
         oled_render_dirty(true);

@@ -172,7 +172,7 @@ hint. The keyboard sends the keypad digit, as the Num layer does, so nothing is 
 | Bengali (India) on Linux, key 4 | before | now |
 |---|---|---|
 | the key | ৪ | ৪ |
-| Shift | $ | $ |
+| Shift | nothing | nothing |
 | AltGr | ₹ | 4 |
 | Shift+AltGr | nothing | ₹ |
 
@@ -190,7 +190,7 @@ hint. The keyboard sends the keypad digit, as the Num layer does, so nothing is 
 
 | OS | Languages |
 |---|---|
-| Windows | th-TH kk-KZ bn-IN as-IN ku-IQ ba-RU bo-CN |
+| Windows | th-TH kk-KZ bn-IN as-IN ku-IQ ba-RU bo-CN nq-GN |
 | Linux | th-TH kk-KZ bn-IN bn-BD as-IN gu-IN pa-IN kn-IN ml-IN or-IN te-IN ne-NP hy-AM vi-VN am-ET ti-ER ti-ET lo-LA ck-US |
 
 cog writes the table `altgr_digits[]` of `lang/lang_lut.c`, and `check_legends_os.py`

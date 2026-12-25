@@ -2328,7 +2328,7 @@
       "variant": "_ArabicJoined_",
       "render_height": 40,
       "source": "noto-sans-arabic",
-      "sequence": "25CC 0610, 25CC 0611, 25CC 0612, 25CC 0613, 25CC 0614",
+      "sequence": "25CC 0614",
       "composite": true,
       "seq_first": 58640,
       "source_file": "NotoSansArabic-Regular.ttf"
@@ -2384,6 +2384,15 @@
       "render_height": 40,
       "source": "noto-sans",
       "source_file": "NotoSans-Regular.ttf"
+    },
+    "256": {
+      "size": 17,
+      "hinting": "auto",
+      "variant": "_GeorgianMtavruli_",
+      "render_height": 40,
+      "weight": 500,
+      "source": "noto-sans-georgian",
+      "source_file": "NotoSansGeorgian-Regular.ttf"
     }
   }
 }

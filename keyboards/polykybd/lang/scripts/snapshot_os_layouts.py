@@ -162,12 +162,6 @@ def quads(layout):
     return out
 
 
-# Keys where X11 programs (Xlib) and programs on libxkbcommon differ with Caps Lock: both
-# characters are right. Typed into xterm on an X server, 2026-12-22.
-XLIB_CAPS = {("az", "KC_I"): "İ", ("az", "KC_SEMICOLON"): "I",
-             ("gr", "KC_W"): "Σ", ("gr(polytonic)", "KC_W"): "Σ"}
-
-
 def space(layout):
     """[base, shift] of the space bar, or None when both type a space."""
     out = [typed_text((layout.get("A03") or {}).get(lv)) or legends.SPACE for lv in ("base", "shift")]
@@ -271,9 +265,6 @@ def main():
             # libxkbcommon 1.6 makes a key code without a character of µ and Caps Lock
             locked = {iso: compose.get(c, c) for iso, c in xkb.caps(*name).items()}
             on = {row: c for row, c in caps(lay, locked).items() if c}
-            for (x, row), c in XLIB_CAPS.items():
-                if x == picked:
-                    on[row] = [on.get(row, lay[next(i for i, r in gal.ISO_KC.items() if r == row)]["base"]), c]
             typed["linux"][picked] = {"keys": quads(lay), "caps": on}
     if errors:
         sys.exit("\n".join(errors))
@@ -285,8 +276,7 @@ def main():
     with open(TYPED, "w", encoding="utf-8") as f:
         f.write("# What the OS layouts named in os_layouts.yaml type: key_lut row ->\n"
                 "# [base, shift, altgr, shift+altgr], trailing empty levels left out;\n"
-                "# caps: the character while Caps Lock is on, only for the keys it changes\n"
-                "# (a list: the programs differ, each one is right).\n"
+                "# caps: the character while Caps Lock is on, only for the keys it changes.\n"
                 "# Written by lang/scripts/snapshot_os_layouts.py; do not edit by hand.\n")
         for os_name in typed:
             f.write(f"{os_name}:\n")
@@ -299,15 +289,9 @@ def main():
                     f.write(f"      {row}: [{', '.join('null' if c is None else yaml_str(c) for c in q)}]\n")
                 if d["caps"]:
                     f.write("    caps: {" + ", ".join(
-                        f"{r}: {yaml_caps(c)}" for r, c in d["caps"].items()) + "}\n")
+                        f"{r}: {'null' if c is None else yaml_str(c)}" for r, c in d["caps"].items()) + "}\n")
     print(f"wrote {TYPED}: " + ", ".join(f"{len(d)} {os_name}" for os_name, d in typed.items()) + " layouts")
     return 0
-
-
-def yaml_caps(c):
-    if isinstance(c, list):
-        return "[" + ", ".join(map(yaml_str, c)) + "]"
-    return "null" if c is None else yaml_str(c)
 
 
 def yaml_str(s):

@@ -14,6 +14,10 @@ and Linux, and “ on macOS, because Option+2 types “ there.
   that an older version does not type does little harm. AltGr+Y types the Khmer letter ឲ on
   Windows 11, not on Windows Server 2025, and AltGr+U types the Ukrainian ґ since xkb 2.46
   (Ubuntu 26.04).
+- **The key left of `1` and the key beside Shift on macOS.** macOS swaps the characters of these
+  two keys when it takes a keyboard for an ISO one, and the user chooses the type. The tables
+  have the type whose two keys agree better with the Windows layout of the language
+  (`as_typed()` in `scripts/check_legends_os.py`): German `^` and `<`, US `` ` `` and `§`.
 - An exception needs a reason with the date the maintainer agreed
   (`lang/legend_os_accept.yaml`). CI fails on any other difference.
 - A character that no font has gets no legend. Today these are U+20C1 and U+0310, both

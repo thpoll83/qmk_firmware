@@ -49,7 +49,7 @@ jobs:
 
   macos:
     if: github.repository == 'thpoll83/qmk_firmware'
-    runs-on: macos-26-intel
+    runs-on: macos-26-intel        # the ARM machines of macOS 26 were not available on 2026-12-25
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
@@ -67,7 +67,7 @@ jobs:
 
   compare:
     needs: [windows, macos]
-    runs-on: ubuntu-26.04          # xkb 2.46
+    runs-on: ubuntu-26.04          # xkb 2.46, libxkbcommon 1.13
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7

@@ -256,7 +256,7 @@ languages:
   en-NZ:
     windows: {klid: "00001409"}  # NZ Aotearoa
     linux: {xkb: "nz"}
-    macos: {source: US}
+    macos: {source: NewZealand}
   mi-NZ:
     windows: {klid: "00000481"}  # Maori
     linux: {xkb: "nz(mao)"}

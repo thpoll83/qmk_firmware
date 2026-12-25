@@ -45,6 +45,7 @@
 #include "lib/system/boot_diag.h"                    // emit_boot_banner(), splash_progress(), SPLASH_DONE
 #include "lib/drivers/crash_record.h"            // crash_record_init(), the watchdog, the phase breadcrumb
 #include "dev/diag/usb_stress.h"              // no-op unless -e POLYKYBD_USB_STRESS=yes
+#include "dev/diag/power_diag.h"              // no-op unless -e POLYKYBD_POWER_DIAG=yes
 #include "base/status_brightness.h"      // one brightness scale for keycaps + status OLED
 #include "lib/split_link/slave_data.h"                   // slave_data_register(), slave_data_crash_pull_tick()
 
@@ -305,6 +306,7 @@ void housekeeping_task_user(void) {
     crash_watchdog_feed();
     (void)crash_phase_enter(CRASH_PHASE_LOOP, 0);
     usb_stress_task();   // test builds only (POLYKYBD_USB_STRESS)
+    power_diag_hk_tick(); // test builds only (POLYKYBD_POWER_DIAG)
 #ifdef RGB_MATRIX_ENABLE
     flash_rgb_tick();   // light the matrix while a font-pack/firmware flash runs
     tutorial_rgb_tick(); // …and own it through the first-run show and the lesson

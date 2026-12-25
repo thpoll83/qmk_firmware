@@ -27,6 +27,7 @@
 
 #include QMK_KEYBOARD_H
 #include "quantum.h"
+#include "dev/diag/power_diag.h"   // no-op unless -e POLYKYBD_POWER_DIAG=yes
 
 #include <stdio.h>
 
@@ -837,6 +838,11 @@ bool oled_task_user(void) {
         // (also for the SAVING / SAVED tail).
         oled_scroll_off();
         oled_macro_rec_screen();
+    } else if (power_diag_oled()) {
+        // Power diagnostic build: its counters replace the idle, demo and status
+        // screens, below the firmware screens and the macro recorder
+        // (dev/diag/power_diag.h).
+        oled_scroll_off();
     } else if ((get_local_state()->flags & DISP_IDLE) != 0) {
 #if defined(KEYBOARD_polykybd_split72)
         // Obey STATUS_DISP_ON, like the tutorial branch.

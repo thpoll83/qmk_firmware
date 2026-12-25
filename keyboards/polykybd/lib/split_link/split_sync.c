@@ -55,6 +55,8 @@ bool key_has_display(uint8_t r, uint8_t c);
 #include <stddef.h>
 #include <string.h>
 
+#include "dev/diag/power_diag.h"   // no-op unless -e POLYKYBD_POWER_DIAG=yes
+
 // The slave's overlay decode runs on core1.
 #ifndef USE_CORE1
 #    error "split_sync.c requires USE_CORE1"
@@ -88,6 +90,7 @@ void split_sync_drain_anim_replay(void) {
 
 void user_sync_poly_data_handler(uint8_t in_len, const void* in_data, uint8_t out_len, void* out_data) {
     SYNC_VALIDATE_OR_RETURN(poly_sync_t);
+    power_diag_note_rx();   // test builds only (POLYKYBD_POWER_DIAG)
     const poly_sync_t* incoming = (const poly_sync_t *)in_data;
     const poly_sync_t* current  = get_local_state();
     if (incoming->lang != current->lang) {

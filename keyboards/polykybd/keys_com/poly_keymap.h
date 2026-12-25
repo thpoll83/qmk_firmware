@@ -35,6 +35,13 @@ void sync_and_refresh_displays(void);
 // (anti-burn-in) path rather than a normal awake set.
 void set_displays(uint8_t contrast, bool idle);
 
+// What the last set_displays() call applied: its `contrast` (before the tutorial's
+// override) and `idle`. False before the first call. apply_state_diff() compares a
+// synced state against this, not against the last synced copy: that copy starts as
+// zeros, so a first frame that says "off" (the master suspended before its first
+// sync) looked like no change and the lit panels stayed on.
+bool displays_shown(uint8_t *contrast, bool *idle);
+
 // One idle tick: pulses per-key contrast and, in JITTER style, relocates each key's
 // legend as that key dims to black. Owns all idle visuals while DISP_IDLE is set.
 void kdisp_idle(uint8_t contrast);

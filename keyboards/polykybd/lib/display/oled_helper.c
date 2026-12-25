@@ -602,7 +602,7 @@ void oled_tutorial_screen(void) {
     // ⚠️ A trailing icon gets its own font array (g_all_fonts, so pack emoji work):
     // in one array with the status face it would be baseline-shifted 20 px.
     const GFXfont* const* icon_fonts  = g_all_fonts;
-    const uint8_t         icon_nfonts = g_all_font_count;
+    const font_count_t    icon_nfonts = g_all_font_count;
 
     const uint32_t* lines[2] = {l0, l1};
     const uint8_t   count    = (uint8_t)((l0 ? 1 : 0) + (l1 ? 1 : 0));

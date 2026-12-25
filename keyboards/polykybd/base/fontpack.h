@@ -6,10 +6,15 @@
 #include <stdint.h>
 #include "fonts/gfxfont.h"
 
-// Upper bound on resident + pack fonts. RAM: 4 bytes each for the pointer table; the
-// records stay in flash. 255 is the uint8_t counter limit.
-// dev/tools/tests/fontpack_capacity_test.py fails when fontpack_assemble() would cut fonts.
+// Upper bound on pack fonts, across all bundles. 255 is the uint8_t counter limit of
+// the pack (s_pack_count, the HID STATUS reply). A bundle that would pass it is refused.
 #define FONTPACK_MAX_FONTS 255
+// Upper bound on resident fonts (RESIDENT_FONTS, fonts/gfx_used_fonts.h; 24 today).
+// g_all_fonts holds FONTPACK_MAX_FONTS + FONTPACK_MAX_RESIDENT pointers (4 bytes each
+// of RAM; the records stay in flash), so a full pack never pushes a font out.
+// poly_keymap.c asserts RESIDENT_FONT_COUNT against it.
+// dev/tools/tests/fontpack_capacity_test.py checks both limits against the bundles.
+#define FONTPACK_MAX_RESIDENT 32
 
 // ── PolyKybd "PlyF" font pack — on-flash format (position-independent) ───────
 // The bulk glyph data (emoji, symbols, CJK, Indic, Arabic, ...) is in the resource
@@ -96,7 +101,7 @@ _Static_assert(offsetof(GFXglyph, width) == 4, "GFXglyph: 32-bit bitmapOffset fi
 // Assembled lookup table (resident fonts first, then the pack's). Always valid
 // after fontpack_init(); resident-only when no pack is present.
 extern const GFXfont *const *g_all_fonts;
-extern uint8_t               g_all_font_count;
+extern uint16_t              g_all_font_count;   // font_count_t (base/font_lookup.h)
 
 // Validate + load the pack from `base` (a raw XIP pointer to a "PlyF" image). False
 // (erased / corrupt / ABI mismatch) leaves the loader resident-only. fontpack_load()

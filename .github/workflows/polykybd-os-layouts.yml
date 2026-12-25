@@ -41,36 +41,15 @@ jobs:
           repository: ${{ env.HOST_REPO }}
           ref: feature/modest-volta-qwhsuv
           persist-credentials: false
-      - name: Layouts before, with German and Greek loaded
-        shell: python
-        run: |
-          import ctypes
-          u = ctypes.WinDLL("user32"); P = ctypes.c_void_p
-          u.LoadKeyboardLayoutW.restype = P
-          u.GetKeyboardLayoutList.argtypes = [ctypes.c_int, P]
-          u.LoadKeyboardLayoutW("00000407", 0x80); u.LoadKeyboardLayoutW("00000408", 0x80)
-          n = u.GetKeyboardLayoutList(0, None); a = (P * n)(); u.GetKeyboardLayoutList(n, a)
-          print(n, [f"{h & 0xffffffff:08x}" for h in a])
       - run: python scripts/dump_windows_layouts.py
-      - name: Windows version
-        run: Get-ItemProperty "HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion" | Format-List ProductName, DisplayVersion, CurrentBuild, UBR
-      - name: Layouts after
-        shell: python
-        run: |
-          import ctypes
-          u = ctypes.WinDLL("user32"); P = ctypes.c_void_p
-          u.LoadKeyboardLayoutW.restype = P
-          u.GetKeyboardLayoutList.argtypes = [ctypes.c_int, P]
-          n = u.GetKeyboardLayoutList(0, None); a = (P * n)(); u.GetKeyboardLayoutList(n, a)
-          print(n, [f"{h & 0xffffffff:08x}" for h in a])
       - uses: actions/upload-artifact@v6
         with:
-          name: windows-${{ matrix.os }}
+          name: windows
           path: all.json
 
   macos:
     if: github.repository == 'thpoll83/qmk_firmware'
-    runs-on: macos-15
+    runs-on: macos-26
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
@@ -78,13 +57,12 @@ jobs:
           persist-credentials: false
           sparse-checkout: keyboards/polykybd/lang/scripts
       - run: |
-          sw_vers
           mkdir dump && cd dump
           python3 ../keyboards/polykybd/lang/scripts/dump_macos_layout.py com.apple.keylayout > /dev/null
           ls | wc -l
       - uses: actions/upload-artifact@v6
         with:
-          name: macos-${{ matrix.os }}
+          name: macos
           path: dump
 
   compare:

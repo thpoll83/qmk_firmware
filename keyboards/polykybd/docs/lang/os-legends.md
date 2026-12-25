@@ -10,6 +10,10 @@ and Linux, and “ on macOS, because Option+2 types “ there.
 
 - The reference layout is the one that the system installs for the language, or the one that
   the host app selects on Linux. `lang/os_layouts.yaml` names it.
+- When versions of a system differ, the newest one decides (maintainer, 2026-12-25). A legend
+  that an older version does not type does little harm. AltGr+Y types the Khmer letter ឲ on
+  Windows 11, not on Windows Server 2025, and AltGr+U types the Ukrainian ґ since xkb 2.46
+  (Ubuntu 26.04).
 - An exception needs a reason with the date the maintainer agreed
   (`lang/legend_os_accept.yaml`). CI fails on any other difference.
 - A character that no font has gets no legend. Today these are U+20C1 and U+0310, both
@@ -71,7 +75,7 @@ Before you change a legend because an OS types something else:
    date in `confirmed`. `--review` lists the reasons.
 
 - Caps Lock on Linux is confirmed by typing (`scripts/type_linux_layouts.py`). On Windows it
-  is read from the layout itself on Windows Server 2025 (PolyKybdHost
+  is read from the layout itself on Windows 11 (PolyKybdHost
   `scripts/dump_windows_layouts.py`), because CLDR 42 has the Shift character where Caps Lock
   acts on AltGr only.
 - The space bar with AltGr is not compared.

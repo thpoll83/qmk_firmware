@@ -24,7 +24,7 @@ system-default:
   why: >-
     The system has another layout with these letters, but it installs this one for the
     language. Windows: French (Legacy, AZERTY), its Belgian, Swiss and Canadian forms have
-    no æ œ; Khmer has ឲ and ្ only in Khmer (NIDA); Marathi and Nepali have the rare
+    no æ œ; Marathi and Nepali have the rare
     letters only in Devanagari - INSCRIPT; Finnish has š ž only in Finnish with Sami.
   lacks:
     fr-FR: {windows: "æ œ"}
@@ -37,7 +37,6 @@ system-default:
     fr-MG: {windows: "æ œ"}
     fr-NC: {windows: "æ œ"}
     fr-CA: {windows: "æ œ"}
-    km-KH: {windows: "ឲ"}
     mr-IN: {windows: "ऌ"}
     ne-NP: {windows: "ऌ ऍ ऑ ळ ़ ऽ ॅ ॉ ॐ"}
     fi-FI: {windows macos: "š ž"}

@@ -462,6 +462,7 @@ km-KH:
     KC_SLASH: {base: "KHMR_DC_17CA", caps: "KHMR_DC_17CA", altgr: "/"}
     KC_NONUS_BACKSLASH: {base: "<", shift: ">", caps: "<", altgr: "|"}
     KC_SPACE: {base: 'U"\x10" U"ZWSP"', caps: 'U"\x10" U"ZWSP"'}
+    KC_Y: {altgr: ""}
   macos:
     KC_A: {shift: "KHMER_17AB", caps: "a", altgr: ""}
     KC_B: {caps: "b", altgr: ""}
@@ -487,7 +488,7 @@ km-KH:
     KC_V: {shift: 'U"\x19" KHMR_DC_17C8', caps: "v", altgr: ""}
     KC_W: {caps: "w"}
     KC_X: {caps: "x", altgr: ""}
-    KC_Y: {caps: "y"}
+    KC_Y: {caps: "y", altgr: ""}
     KC_Z: {caps: "z", altgr: ""}
     KC_1: {caps: "1", altgr: ""}
     KC_2: {caps: "2", altgr: "@"}
@@ -1165,7 +1166,7 @@ uk-UA:
     KC_GRAVE: {base: "'", shift: "PUNCT_2019", caps: "'"}
     KC_BACKSLASH: {base: "ґ", shift: "Ґ", caps: "", altgr: "BACKSLASH"}
     KC_NONUS_BACKSLASH: {base: "/", shift: "|", caps: "/"}
-    KC_U: {altgr: ""}
+    KC_U: {altgr: "CYRILLIC_SM_GHE_W_UPTURN"}
     KC_3: {altgr: 'U"\f\f\f" SECTION'}
     KC_4: {altgr: "$"}
     KC_5: {altgr: "DEGREE"}
@@ -3428,13 +3429,13 @@ gp-GR:
     KC_5: {altgr: ""}
     KC_6: {altgr: ""}
     KC_8: {altgr: ""}
-    KC_9: {altgr: ""}
+    KC_9: {altgr: 'U"\f\f" BROKEN_BAR'}
     KC_GRAVE: {base: "`", shift: "~", caps: "`", altgr: ""}
     KC_MINUS: {base: "-", shift: "_", caps: "-"}
     KC_EQUAL: {base: "EQUALS", shift: "+", caps: "EQUALS", altgr: ""}
     KC_LBRC: {shift: "DIAERESIS", altgr: ""}
     KC_RBRC: {base: 'U" "', shift: "", caps: "", altgr: ""}
-    KC_BACKSLASH: {base: "BACKSLASH", shift: "|", caps: "BACKSLASH", altgr: ""}
+    KC_BACKSLASH: {base: "BACKSLASH", shift: "|", caps: "BACKSLASH", altgr: "NOT_SIGN"}
     KC_SEMICOLON: {shift: "", caps: "", altgr: ""}
     KC_QUOTE: {base: "DK_GRAVE", shift: "", caps: "", altgr: "'"}
     KC_COMMA: {altgr: "DBL_ANGLE_QMARK_L"}
@@ -4898,11 +4899,11 @@ el-GR:
     KC_5: {altgr: ""}
     KC_6: {altgr: ""}
     KC_8: {altgr: ""}
-    KC_9: {altgr: ""}
+    KC_9: {altgr: 'U"\f\f" BROKEN_BAR'}
     KC_EQUAL: {altgr: ""}
     KC_LBRC: {altgr: ""}
     KC_RBRC: {altgr: ""}
-    KC_BACKSLASH: {altgr: ""}
+    KC_BACKSLASH: {altgr: "NOT_SIGN"}
     KC_SEMICOLON: {altgr: ""}
     KC_COMMA: {altgr: "DBL_ANGLE_QMARK_L"}
     KC_DOT: {altgr: "DBL_ANGLE_QMARK_R"}

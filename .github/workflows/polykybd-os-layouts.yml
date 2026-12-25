@@ -6,6 +6,8 @@
 # - by hand: Actions tab -> "PolyKybd OS layouts" -> "Run workflow".
 # A red run lists every key that differs. The files of the run (artifacts `windows` and
 # `macos`) are the input of lang/scripts/snapshot_os_layouts.py, which writes os_typed.yaml.
+# Every job runs on the newest version of its system that GitHub has: the newest version
+# decides what a keycap shows. Move the runner names on when a newer version appears.
 name: PolyKybd OS layouts
 
 permissions:
@@ -29,7 +31,7 @@ env:
 jobs:
   windows:
     if: github.repository == 'thpoll83/qmk_firmware'
-    runs-on: windows-2025
+    runs-on: windows-11-arm        # the same 218 layouts as a Windows 11 PC; Windows Server has older ones
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
@@ -62,7 +64,7 @@ jobs:
 
   compare:
     needs: [windows, macos]
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04          # xkb 2.46
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7

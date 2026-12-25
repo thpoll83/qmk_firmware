@@ -27,6 +27,7 @@
 
 #include QMK_KEYBOARD_H
 #include "quantum.h"
+#include "dev/diag/power_diag.h"   // no-op unless -e POLYKYBD_POWER_DIAG=yes
 
 #include <stdio.h>
 
@@ -754,6 +755,8 @@ bool oled_task_user(void) {
     // The idle branch re-claims the panel; any other screen leaves it released.
     status_idle_release();
 #endif
+    // Power diagnostic build: its counters replace every screen (dev/diag/power_diag.h).
+    if (power_diag_oled()) return false;
     // Tutorial brightness, on edges only. Eden's welcome tail counts as the lesson.
     const bool tut_owns_panel = tutorial_active() || startup_anim_welcome();
     if (tut_owns_panel != s_tut_oled_raised) {

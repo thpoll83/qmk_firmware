@@ -638,6 +638,16 @@ ifeq ($(strip $(POLYKYBD_DEBUG)), yes)
     OPT_DEFS += -DPOLYKYBD_DEBUG
 endif
 
+# Power diagnostic (OFF by default, never in a release). Shows USB, main-loop,
+# suspend-loop and split-link counters on both status OLEDs and prints `pdiag`
+# console lines, to see what the board does on USB power with no working host
+# (dev/diag/power_diag.h).
+ifeq ($(strip $(POLYKYBD_POWER_DIAG)), yes)
+    OPT_DEFS += -DPOLYKYBD_POWER_DIAG
+    SRC += dev/diag/power_diag.c
+    $(eval $(call POLY_APPLY_WARN,dev/diag/power_diag.c))
+endif
+
 ifeq ($(strip $(POLYKYBD_CRASH_TEST)), yes)
     OPT_DEFS += -DPOLYKYBD_CRASH_TEST
     SRC += dev/diag/crash_test.c

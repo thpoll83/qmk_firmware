@@ -27,6 +27,7 @@
 #include "doom/doom_mode.h"                  // doom_screensaver_stop()
 
 #include "hardware/structs/usb.h"            // usb_hw: SOF_RD, INTE (the stuck-suspend watch)
+#include "dev/diag/power_diag.h"              // no-op unless -e POLYKYBD_POWER_DIAG=yes
 
 // Progressive boot splash (always on): one glyph per boot step, so a hung boot shows
 // how far it got. splash_progress() and SPLASH_DONE are in boot_diag.c/.h.
@@ -221,6 +222,7 @@ void suspend_power_down_kb(void) {
     // suspend would read as a hang.
     crash_watchdog_feed();
     (void)crash_phase_enter(CRASH_PHASE_SUSPEND, 0);
+    power_diag_suspend_tick();   // test builds only (POLYKYBD_POWER_DIAG)
     suspend_watch_tick();
     // USB suspend fires on slave when master enters bootloader; skip to keep displays lit.
     if (get_local_state()->overlay_flags & BOOTLOADER_DISPLAY) {

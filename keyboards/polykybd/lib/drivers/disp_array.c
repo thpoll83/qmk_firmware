@@ -418,7 +418,7 @@ int8_t kdisp_write_gfx_char(const GFXfont *const *fonts, font_count_t num_fonts,
     // precedence is kept.
     enum { FONT_MRU_N = 4 };
     static const GFXfont *const *s_set = 0;     // font set the cache was built for
-    static uint8_t s_set_n   = 0;
+    static font_count_t s_set_n = 0;
     static uint8_t s_disjoint[16];              // bitmap: 1 = font[i] is cacheable (≤128 fonts)
     static uint8_t s_mru[FONT_MRU_N];           // MRU list of cacheable font indices
     static uint8_t s_mru_len = 0;
@@ -457,7 +457,8 @@ int8_t kdisp_write_gfx_char(const GFXfont *const *fonts, font_count_t num_fonts,
     }
 
     if (!hit) {
-        uint8_t found = 0xFF;
+        // 0xFFFF = none: with resident + pack fonts an index can be 255.
+        font_count_t found = 0xFFFFu;
         for (font_count_t idx = 0; idx < num_fonts; ++idx) {
             currentFont = fonts[idx];
             first = pgm_read_dword(&currentFont->first);
@@ -471,7 +472,7 @@ int8_t kdisp_write_gfx_char(const GFXfont *const *fonts, font_count_t num_fonts,
                 found = idx; break;
             }
         }
-        if (found == 0xFF) {
+        if (found == 0xFFFFu) {
             // No match: '!' from a font that has it. ⚠️ Not fonts[0] (IconsFont at
             // U+100000: '!' - first underflows to a wild pointer). Same rule in
             // bbox_walk(). No '!' anywhere: draw nothing.
@@ -484,7 +485,7 @@ int8_t kdisp_write_gfx_char(const GFXfont *const *fonts, font_count_t num_fonts,
         } else if (found < 128 && (s_disjoint[found >> 3] & (uint8_t)(1u << (found & 7)))) {
             uint8_t m = (s_mru_len < FONT_MRU_N) ? s_mru_len : (FONT_MRU_N - 1);
             for (; m > 0; --m) s_mru[m] = s_mru[m - 1];
-            s_mru[0] = found;                   // cache cacheable winner
+            s_mru[0] = (uint8_t)found;          // cache cacheable winner (found < 128)
             if (s_mru_len < FONT_MRU_N) ++s_mru_len;
         }
     }

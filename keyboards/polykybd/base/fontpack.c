@@ -119,7 +119,8 @@ static bool validate_and_append(const uint8_t *base, uint32_t cap, uint16_t *out
     }
     if (h->font_table_off != sizeof(fontpack_header_t)) return false;
     if (h->total_size <= sizeof(fontpack_header_t)) return false;
-    if ((uint32_t)s_pack_count + h->font_count > FONTPACK_MAX_FONTS) return false;
+    // In this form the sum cannot wrap: font_count is a 32-bit field of the pack.
+    if (h->font_count > (uint32_t)(FONTPACK_MAX_FONTS - s_pack_count)) return false;
     if ((uint32_t)h->font_table_off + (uint32_t)h->font_count * sizeof(fontpack_font_t) > h->total_size) {
         return false;
     }

@@ -72,6 +72,8 @@
 
 // For fontpack_init() in board_init.c, which cannot include fonts/gfx_used_fonts.h.
 const uint8_t resident_font_count = (uint8_t)RESIDENT_FONT_COUNT;
+_Static_assert(RESIDENT_FONT_COUNT <= FONTPACK_MAX_RESIDENT,
+               "raise FONTPACK_MAX_RESIDENT (base/fontpack.h): g_all_fonts would drop pack fonts");
 
 // ⚠️ The KC_OS_* range and enum poly_os map by position onto polymod_os_actions' rows
 // and columns. These asserts are the whole contract; every row is pinned because an

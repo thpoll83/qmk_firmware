@@ -37,7 +37,7 @@
 // Courtyard radius (Chebyshev) cleared behind a glyph; `cy_radius` 0 disables it.
 #define KDISP_CY_DEFAULT 3
 
-int8_t kdisp_write_gfx_char(const GFXfont *const *fonts, uint8_t num_fonts, int8_t x, int8_t y, uint32_t c, int8_t cy_radius);
+int8_t kdisp_write_gfx_char(const GFXfont *const *fonts, font_count_t num_fonts, int8_t x, int8_t y, uint32_t c, int8_t cy_radius);
 
 // Pixel offset added to every following gfx-char/text draw (idle jitter). 0,0 = off.
 void kdisp_set_draw_offset(int8_t ox, int8_t oy);
@@ -55,37 +55,37 @@ void kdisp_set_gfx_scanline(bool scanline, uint8_t phase);
 void kdisp_set_gfx_scanline2(bool scanline, uint8_t phase);
 
 // Glyph halved (2x2 OR) with its top-left at (x,y); no baseline align.
-void kdisp_draw_glyph_half_at(const GFXfont *const *fonts, uint8_t num_fonts, int8_t x, int8_t y, uint32_t c);
+void kdisp_draw_glyph_half_at(const GFXfont *const *fonts, font_count_t num_fonts, int8_t x, int8_t y, uint32_t c);
 
 // Halved by decimation (one pixel per 2x2). Pick per glyph: _half_at keeps thin
 // strokes but closes gaps (the Windows logo becomes a square); _thin_at keeps gaps
 // but drops a 1 px stroke on an odd row/column (Alt keeps 54%, so it uses _half_at).
-void kdisp_draw_glyph_thin_at(const GFXfont *const *fonts, uint8_t num_fonts, int8_t x, int8_t y, uint32_t c);
+void kdisp_draw_glyph_thin_at(const GFXfont *const *fonts, font_count_t num_fonts, int8_t x, int8_t y, uint32_t c);
 
 // Rotates counter-clockwise by `step` (1..24) * 15 degrees, halves, plots at (x,y)
 // like _half_at. The font pack has no diagonal arrow.
-void kdisp_draw_glyph_rot_half_at(const GFXfont *const *fonts, uint8_t num_fonts, int8_t x, int8_t y, uint32_t ch, uint8_t step);
+void kdisp_draw_glyph_rot_half_at(const GFXfont *const *fonts, font_count_t num_fonts, int8_t x, int8_t y, uint32_t ch, uint8_t step);
 
 // Glyph doubled (nearest) with its top-left at (x,y). For the A/R confirm prompt:
 // the largest face is 27 px.
-void kdisp_draw_glyph_double_at(const GFXfont *const *fonts, uint8_t num_fonts, int8_t x, int8_t y, uint32_t c);
+void kdisp_draw_glyph_double_at(const GFXfont *const *fonts, font_count_t num_fonts, int8_t x, int8_t y, uint32_t c);
 
-void kdisp_write_gfx_text(const GFXfont *const *fonts, uint8_t num_fonts, int8_t x, int8_t y, const uint32_t *text);
+void kdisp_write_gfx_text(const GFXfont *const *fonts, font_count_t num_fonts, int8_t x, int8_t y, const uint32_t *text);
 
-void kdisp_write_gfx_text_cy(const GFXfont *const *fonts, uint8_t num_fonts, int8_t x, int8_t y, const uint32_t *text, int8_t cy_radius);
+void kdisp_write_gfx_text_cy(const GFXfont *const *fonts, font_count_t num_fonts, int8_t x, int8_t y, const uint32_t *text, int8_t cy_radius);
 
 // Leftmost / rightmost lit pixel of `text` relative to origin x, without drawing.
 // Both 0 for blank text.
-void kdisp_gfx_text_bounds(const GFXfont *const *fonts, uint8_t num_fonts, const uint32_t *text, int8_t *out_min, int8_t *out_max);
+void kdisp_gfx_text_bounds(const GFXfont *const *fonts, font_count_t num_fonts, const uint32_t *text, int8_t *out_min, int8_t *out_max);
 
 // Pixel box of `text` relative to origin x and the baseline, as
 // kdisp_write_gfx_text_cy draws it. All 0 for blank text. Binds s_mid_font.
-void kdisp_gfx_text_bbox(const GFXfont *const *fonts, uint8_t num_fonts, const uint32_t *text,
+void kdisp_gfx_text_bbox(const GFXfont *const *fonts, font_count_t num_fonts, const uint32_t *text,
                          int8_t *out_xmin, int8_t *out_xmax, int8_t *out_ymin, int8_t *out_ymax);
 
 // Absolute-buffer box if drawn at (origin_x, origin_y). Resolves MOVE and the
 // composite ops, which the relative form cannot (font_lookup.h).
-void kdisp_gfx_text_bbox_abs(const GFXfont *const *fonts, uint8_t num_fonts, int8_t origin_x, int8_t origin_y,
+void kdisp_gfx_text_bbox_abs(const GFXfont *const *fonts, font_count_t num_fonts, int8_t origin_x, int8_t origin_y,
                              const uint32_t *text,
                              int8_t *out_xmin, int8_t *out_xmax, int8_t *out_ymin, int8_t *out_ymax);
 

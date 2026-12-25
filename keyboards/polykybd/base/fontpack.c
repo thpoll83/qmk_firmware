@@ -61,7 +61,7 @@ static uint8_t        s_src_count;
 static GFXfont  s_pack[FONTPACK_MAX_FONTS];      // GFXfonts built from all bundles
 static uint16_t s_pack_gidx[FONTPACK_MAX_FONTS]; // each font's global ALL_FONTS index
 #endif
-static const GFXfont *s_all[FONTPACK_MAX_FONTS]; // resident ++ pack (pointers), assembled
+static const GFXfont *s_all[FONTPACK_MAX_RESIDENT + FONTPACK_MAX_FONTS]; // resident ++ pack, assembled
 static uint8_t        s_pack_count;              // total fonts loaded across all slots
 static bool           s_loaded;                  // at least one valid (non-empty) bundle present
 
@@ -71,7 +71,7 @@ static const GFXfont *const *s_resident;
 static uint8_t               s_resident_n;
 
 const GFXfont *const *g_all_fonts      = NULL;
-uint8_t               g_all_font_count = 0;
+uint16_t              g_all_font_count = 0;
 
 // ── Bundle slot table (from the generated layout header) ─────────────────────
 #ifndef FONTPACK_HOST_TEST
@@ -272,12 +272,11 @@ bool fontpack_load_at(const uint8_t *base) {
 }
 
 void fontpack_assemble(const GFXfont *const *resident, uint8_t n_resident) {
-#if FONTPACK_MAX_FONTS < 255 // a uint8_t cannot exceed 255
-    if (n_resident > FONTPACK_MAX_FONTS) n_resident = FONTPACK_MAX_FONTS;
-#endif
+    // Never true in a build: poly_keymap.c asserts RESIDENT_FONT_COUNT.
+    if (n_resident > FONTPACK_MAX_RESIDENT) n_resident = FONTPACK_MAX_RESIDENT;
     s_resident   = resident;
     s_resident_n = n_resident;
-    uint8_t k    = 0;
+    uint16_t k   = 0;
     for (uint8_t i = 0; i < n_resident; ++i)
         s_all[k++] = resident[i];
 
@@ -300,7 +299,8 @@ void fontpack_assemble(const GFXfont *const *resident, uint8_t n_resident) {
         }
         order[j + 1] = v;
     }
-    for (uint8_t i = 0; i < s_pack_count && k < FONTPACK_MAX_FONTS; ++i) {
+    // s_pack_count <= FONTPACK_MAX_FONTS (validate_and_append()), so every pack font fits.
+    for (uint8_t i = 0; i < s_pack_count; ++i) {
         s_all[k++] = pack_font(order[i]);
     }
     g_all_fonts      = s_all;

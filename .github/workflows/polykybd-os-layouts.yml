@@ -39,7 +39,26 @@ jobs:
           repository: ${{ env.HOST_REPO }}
           ref: feature/modest-volta-qwhsuv
           persist-credentials: false
+      - name: Layouts before, with German and Greek loaded
+        shell: python
+        run: |
+          import ctypes
+          u = ctypes.WinDLL("user32"); P = ctypes.c_void_p
+          u.LoadKeyboardLayoutW.restype = P
+          u.GetKeyboardLayoutList.argtypes = [ctypes.c_int, P]
+          u.LoadKeyboardLayoutW("00000407", 0x80); u.LoadKeyboardLayoutW("00000408", 0x80)
+          n = u.GetKeyboardLayoutList(0, None); a = (P * n)(); u.GetKeyboardLayoutList(n, a)
+          print(n, [f"{h & 0xffffffff:08x}" for h in a])
       - run: python scripts/dump_windows_layouts.py
+      - name: Layouts after
+        shell: python
+        run: |
+          import ctypes
+          u = ctypes.WinDLL("user32"); P = ctypes.c_void_p
+          u.LoadKeyboardLayoutW.restype = P
+          u.GetKeyboardLayoutList.argtypes = [ctypes.c_int, P]
+          n = u.GetKeyboardLayoutList(0, None); a = (P * n)(); u.GetKeyboardLayoutList(n, a)
+          print(n, [f"{h & 0xffffffff:08x}" for h in a])
       - uses: actions/upload-artifact@v6
         with:
           name: windows

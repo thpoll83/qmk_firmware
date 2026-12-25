@@ -1,0 +1,93 @@
+# Compares lang/os_typed.yaml, which the keycap legends are checked against, with the layouts
+# that Windows, macOS and Linux have today:
+# - every month, because Microsoft, Apple and the xkb project change layouts;
+# - on a PR that changes the list of layouts, the stored characters or the scripts below, so
+#   os_typed.yaml always comes from the systems themselves;
+# - by hand: Actions tab -> "PolyKybd OS layouts" -> "Run workflow".
+# A red run lists every key that differs. The files of the run (artifacts `windows` and
+# `macos`) are the input of lang/scripts/snapshot_os_layouts.py, which writes os_typed.yaml.
+name: PolyKybd OS layouts
+
+permissions:
+  contents: read
+
+on:
+  pull_request:
+    paths:
+      - 'keyboards/polykybd/lang/os_layouts.yaml'
+      - 'keyboards/polykybd/lang/os_typed.yaml'
+      - 'keyboards/polykybd/lang/scripts/snapshot_os_layouts.py'
+      - 'keyboards/polykybd/lang/scripts/dump_macos_layout.py'
+      - '.github/workflows/polykybd-os-layouts.yml'
+  schedule:
+    - cron: '17 3 5 * *'   # the 5th of every month, 03:17 UTC
+  workflow_dispatch:
+
+env:
+  HOST_REPO: thpoll83/PolyKybdHost
+
+jobs:
+  windows:
+    if: github.repository == 'thpoll83/qmk_firmware'
+    runs-on: windows-2025
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          repository: ${{ env.HOST_REPO }}
+          persist-credentials: false
+      - run: python scripts/dump_windows_layouts.py
+      - uses: actions/upload-artifact@v6
+        with:
+          name: windows
+          path: all.json
+
+  macos:
+    if: github.repository == 'thpoll83/qmk_firmware'
+    runs-on: macos-15-intel
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          sparse-checkout: keyboards/polykybd/lang/scripts
+      - run: |
+          mkdir dump && cd dump
+          python3 ../keyboards/polykybd/lang/scripts/dump_macos_layout.py com.apple.keylayout > /dev/null
+          ls | wc -l
+      - uses: actions/upload-artifact@v6
+        with:
+          name: macos
+          path: dump
+
+  compare:
+    needs: [windows, macos]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          sparse-checkout: keyboards/polykybd
+      - uses: actions/checkout@v7
+        with:
+          repository: ${{ env.HOST_REPO }}
+          persist-credentials: false
+          path: PolyKybdHost
+      - uses: actions/download-artifact@v8
+        with:
+          path: dumps
+      - name: Install the xkb library and its layouts
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libxkbcommon0 xkb-data libx11-data python3-yaml
+      - name: Save Microsoft's list of default layouts
+        run: |
+          mkdir ms
+          base=https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop
+          curl -fsSL --retry 3 -o ms/default.html "$base/default-input-locales-for-windows-language-packs"
+          curl -fsSL --retry 3 -o ms/values.html "$base/windows-language-pack-default-values"
+      - name: Compare
+        run: >
+          /usr/bin/python3 keyboards/polykybd/lang/scripts/snapshot_os_layouts.py --check
+          --windows dumps/windows/all.json --macos dumps/macos --microsoft ms --host PolyKybdHost

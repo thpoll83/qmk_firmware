@@ -2,7 +2,7 @@
 """Write lang/os_typed.yaml: what each OS layout named in lang/os_layouts.yaml types.
 
     python3 lang/scripts/snapshot_os_layouts.py --windows windows.json --macos macos.json \\
-        --microsoft <dir with default.html and values.html> --host <PolyKybdHost>
+        --microsoft <dir with default.html and values.html> --host <PolyKybdHost> [--check]
 
 lang/os_layouts.yaml (written by hand) names the reference layout of every language on
 every OS. This script reads those layouts from the systems themselves and stores the
@@ -10,11 +10,16 @@ characters, so lang/scripts/check_legends_os.py needs no download and runs in CI
 
   windows  windows.json: PolyKybdHost scripts/dump_windows_layouts.py, run on Windows
            (it writes all.json with every layout that Windows has);
-  macos    macos.json: {name: <name>.json} of dump_macos_layout.py com.apple.keylayout,
-           run on a Mac;
+  macos    the directory with the <name>.json files of dump_macos_layout.py
+           com.apple.keylayout, run on a Mac, or one file {name: <name>.json};
   linux    xkb through libxkbcommon, read here.
 
-A dead key counts as its accent.
+A dead key counts as its accent. The space bar is stored only where it types something else
+than a space without or with Shift; ␣ is the space.
+
+--check writes nothing. It lists what differs from os_typed.yaml and exits 1 then. The
+workflow polykybd-os-layouts.yml makes the dumps every month and runs it, so a new version
+of a layout does not go unnoticed.
 
 It also checks the contract itself, and stops when it is wrong:
 
@@ -42,7 +47,7 @@ LANG = os.path.dirname(HERE)
 sys.path[:0] = [HERE, LANG]
 import gen_altgr_levels as gal  # noqa: E402
 import lang_sets  # noqa: E402
-from check_legends_os import INVISIBLE  # noqa: E402
+import check_legends_os as legends  # noqa: E402
 
 CONTRACT = os.path.join(LANG, "os_layouts.yaml")
 TYPED = os.path.join(LANG, "os_typed.yaml")
@@ -151,6 +156,8 @@ def quads(layout):
             q.pop()
         if q:
             out[row] = q
+    if space(layout):
+        out["KC_SPACE"] = space(layout)
     return out
 
 
@@ -158,6 +165,12 @@ def quads(layout):
 # characters are right. Typed into xterm on an X server, 2026-12-22.
 XLIB_CAPS = {("az", "KC_I"): "İ", ("az", "KC_SEMICOLON"): "I",
              ("gr", "KC_W"): "Σ", ("gr(polytonic)", "KC_W"): "Σ"}
+
+
+def space(layout):
+    """[base, shift] of the space bar, or None when both type a space."""
+    out = [typed_text((layout.get("A03") or {}).get(lv)) or legends.SPACE for lv in ("base", "shift")]
+    return None if out == [legends.SPACE] * 2 else out
 
 
 def caps(layout, locked):
@@ -172,21 +185,51 @@ def caps(layout, locked):
     return out
 
 
+def read_macos(path):
+    """{layout: {iso: {level: text}}} of a file or a directory of dumps."""
+    if os.path.isdir(path):
+        dumps = {}
+        for name in sorted(os.listdir(path)):
+            if name.endswith(".json"):
+                with open(os.path.join(path, name), encoding="utf-8") as f:
+                    dumps[name[:-5]] = json.load(f)
+    else:
+        with open(path, encoding="utf-8") as f:
+            dumps = json.load(f)
+    return {name: {key["iso"]: key for key in entry["keys"]} for name, entry in dumps.items()}
+
+
+def differences(old, new):
+    """A line for every key that types something else in `new` than in `old`."""
+    out = []
+    for os_name in legends.SYSTEMS:
+        a, b = old.get(os_name) or {}, new.get(os_name) or {}
+        for lay in sorted(set(a) | set(b)):
+            if lay not in a or lay not in b:
+                out.append(f"{os_name} {lay}: {'not in os_typed.yaml' if lay not in a else 'no longer there'}")
+                continue
+            for part in ("keys", "caps"):
+                was, now = a[lay].get(part) or {}, b[lay].get(part) or {}
+                out += [f"{os_name} {lay} {row}{' caps' if part == 'caps' else ''}: {was.get(row)} -> {now.get(row)}"
+                        for row in sorted(set(was) | set(now)) if was.get(row) != now.get(row)]
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--windows", required=True)
     ap.add_argument("--macos", required=True)
-    ap.add_argument("--microsoft", required=True)
+    ap.add_argument("--microsoft", help="without it the default layouts are not compared")
     ap.add_argument("--host", required=True)
+    ap.add_argument("--check", action="store_true", help="only compare with os_typed.yaml")
     a = ap.parse_args()
 
     contract = yaml.safe_load(open(CONTRACT, encoding="utf-8"))
-    defaults, names = microsoft(a.microsoft)
+    defaults, names = microsoft(a.microsoft) if a.microsoft else ({}, {})
     pick, xkb = gal.linux_picker(a.host), gal.Xkb()
     with open(a.windows, encoding="utf-8") as f:
         windows = json.load(f)
-    with open(a.macos, encoding="utf-8") as f:
-        macos = {name: {key["iso"]: key for key in entry["keys"]} for name, entry in json.load(f).items()}
+    macos = read_macos(a.macos)
     compose = one_key_compose()
     errors, typed = [], {"windows": {}, "linux": {}, "macos": {}}
     for head, tag in language_tags().items():
@@ -226,6 +269,11 @@ def main():
             typed["linux"][picked] = {"keys": quads(lay), "caps": on}
     if errors:
         sys.exit("\n".join(errors))
+    if a.check:
+        with open(TYPED, encoding="utf-8") as f:
+            lines = differences(yaml.load(f, legends.Loader), typed)
+        print("\n".join(lines) or "every layout types what os_typed.yaml says")
+        return 1 if lines else 0
     with open(TYPED, "w", encoding="utf-8") as f:
         f.write("# What the OS layouts named in os_layouts.yaml type: key_lut row ->\n"
                 "# [base, shift, altgr, shift+altgr], trailing empty levels left out;\n"
@@ -245,6 +293,7 @@ def main():
                     f.write("    caps: {" + ", ".join(
                         f"{r}: {yaml_caps(c)}" for r, c in d["caps"].items()) + "}\n")
     print(f"wrote {TYPED}: " + ", ".join(f"{len(d)} {os_name}" for os_name, d in typed.items()) + " layouts")
+    return 0
 
 
 def yaml_caps(c):
@@ -255,8 +304,8 @@ def yaml_caps(c):
 
 def yaml_str(s):
     s = s.replace("\\", "\\\\").replace('"', '\\"')
-    return '"' + "".join(f"\\u{ord(c):04X}" if c in INVISIBLE else c for c in s) + '"'
+    return '"' + "".join(f"\\u{ord(c):04X}" if c in legends.INVISIBLE else c for c in s) + '"'
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

@@ -22,6 +22,8 @@ on:
   schedule:
     - cron: '17 3 5 * *'   # the 5th of every month, 03:17 UTC
   workflow_dispatch:
+  push:
+    branches: [feature/modest-volta-qwhsuv-oslayouts]   # test only
 
 env:
   HOST_REPO: thpoll83/PolyKybdHost
@@ -35,6 +37,7 @@ jobs:
       - uses: actions/checkout@v7
         with:
           repository: ${{ env.HOST_REPO }}
+          ref: feature/modest-volta-qwhsuv
           persist-credentials: false
       - run: python scripts/dump_windows_layouts.py
       - uses: actions/upload-artifact@v6
@@ -72,6 +75,7 @@ jobs:
       - uses: actions/checkout@v7
         with:
           repository: ${{ env.HOST_REPO }}
+          ref: feature/modest-volta-qwhsuv
           persist-credentials: false
           path: PolyKybdHost
       - uses: actions/download-artifact@v8

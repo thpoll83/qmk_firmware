@@ -36,8 +36,23 @@ void show_splash_screen(void) {
     splash_progress(1);
 }
 
+static bool    s_shown_valid   = false;
+static uint8_t s_shown_contrast = DISP_OFF;
+static bool    s_shown_idle     = false;
+
+bool displays_shown(uint8_t *contrast, bool *idle) {
+    *contrast = s_shown_contrast;
+    *idle     = s_shown_idle;
+    return s_shown_valid;
+}
+
 // Configures all displays with contrast level; shows idle pulsating animation if enabled.
 void set_displays(uint8_t contrast, bool idle) {
+    // Record the request, before the tutorial override below: the synced contrast is
+    // the user's level, and apply_state_diff() compares that against this record.
+    s_shown_valid    = true;
+    s_shown_contrast = contrast;
+    s_shown_idle     = idle;
     // The tutorial keeps every keycap at POLY_INTRO_CONTRAST whatever brightness is set;
     // OFF (suspend) still turns them off. The finish edge calls this again to restore
     // the user's level.

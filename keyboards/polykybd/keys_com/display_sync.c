@@ -239,13 +239,26 @@ static void master_push_last_latin(void) {
 
 // Both halves: act on a synced state change (status OLED, RGB, contrast), then
 // advance the global copy and request a refresh.
+// Whether the last switch below left the status panel (and RGB) on. On at boot:
+// post_init seeds STATUS_DISP_ON and brings the panel up.
+static bool s_status_shown_on = true;
+
 static void apply_state_diff(uint8_t local_flags, uint8_t global_flags) {
     const bool in_idle_mode = (local_flags & DISP_IDLE) != 0;
 
-    const bool idle_changed         = has_flag_changed(local_flags, global_flags, DISP_IDLE);
-    const bool contrast_changed     = get_local_state()->contrast != get_global_state()->contrast;
-    const bool status_disp_changed  = has_flag_changed(local_flags, global_flags, STATUS_DISP_ON);
+    // ⚠️ Compare against what the panels show (displays_shown()), not the last synced
+    // copy: that copy starts as zeros, so a first frame saying "contrast 0, flags 0"
+    // (the master suspended before its first sync: USB power, no host) was no change
+    // and both halves stayed lit.
+    uint8_t    shown_contrast;
+    bool       shown_idle;
+    const bool shown = displays_shown(&shown_contrast, &shown_idle);
+    const bool idle_changed         = shown ? (in_idle_mode != shown_idle)
+                                            : has_flag_changed(local_flags, global_flags, DISP_IDLE);
+    const bool contrast_changed     = shown ? (get_local_state()->contrast != shown_contrast)
+                                            : (get_local_state()->contrast != get_global_state()->contrast);
     const bool status_disp_on       = test_flag(local_flags, STATUS_DISP_ON);
+    const bool status_disp_changed  = status_disp_on != s_status_shown_on;
 
     // ⚠️ Restore the status panel on contrast_changed as well as idle_changed: the
     // housekeeping idle block sets STATUS_DISP_ON every pass, so status_disp_changed
@@ -257,6 +270,7 @@ static void apply_state_diff(uint8_t local_flags, uint8_t global_flags) {
     }
 
     if(status_disp_changed) {
+        s_status_shown_on = status_disp_on;
         if(status_disp_on) {
             oled_set_brightness(status_oled_level(in_idle_mode));
 #ifdef RGB_MATRIX_ENABLE

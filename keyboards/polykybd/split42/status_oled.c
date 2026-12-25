@@ -66,7 +66,7 @@ static inline void pset(uint8_t* buf, int lx, int ly) {
 }
 
 // Blit a full-scale glyph at (x, baseline) in logical coords. Returns its xAdvance.
-static int pdraw_glyph(const GFXfont* const* fonts, uint8_t n, int x, int baseline, uint32_t cp, uint8_t* buf) {
+static int pdraw_glyph(const GFXfont* const* fonts, font_count_t n, int x, int baseline, uint32_t cp, uint8_t* buf) {
     const GFXfont* f;
     const GFXglyph* g = kdisp_gfx_glyph_font(fonts, n, cp, &f);
     if (!g) return 0;
@@ -86,29 +86,29 @@ static int pdraw_glyph(const GFXfont* const* fonts, uint8_t n, int x, int baseli
     return glyph_x_advance(g);
 }
 
-static int ptext_adv(const GFXfont* const* fonts, uint8_t n, const uint32_t* t) {
+static int ptext_adv(const GFXfont* const* fonts, font_count_t n, const uint32_t* t) {
     int w = 0;
     for (; *t; t++) { const GFXfont* f; const GFXglyph* g = kdisp_gfx_glyph_font(fonts, n, *t, &f); if (g) w += glyph_x_advance(g); }
     return w;
 }
 
-static void pdraw_text(const GFXfont* const* fonts, uint8_t n, int x, int baseline, const uint32_t* t, uint8_t* buf) {
+static void pdraw_text(const GFXfont* const* fonts, font_count_t n, int x, int baseline, const uint32_t* t, uint8_t* buf) {
     for (; *t; t++) x += pdraw_glyph(fonts, n, x, baseline, *t, buf);
 }
 
-static void pdraw_text_center(const GFXfont* const* fonts, uint8_t n, int baseline, const uint32_t* t, uint8_t* buf) {
+static void pdraw_text_center(const GFXfont* const* fonts, font_count_t n, int baseline, const uint32_t* t, uint8_t* buf) {
     int x = (P_W - ptext_adv(fonts, n, t)) / 2; if (x < 0) x = 0;
     pdraw_text(fonts, n, x, baseline, t, buf);
 }
 
-static void pdraw_glyph_center(const GFXfont* const* fonts, uint8_t n, int baseline, uint32_t cp, uint8_t* buf) {
+static void pdraw_glyph_center(const GFXfont* const* fonts, font_count_t n, int baseline, uint32_t cp, uint8_t* buf) {
     const GFXfont* f; const GFXglyph* g = kdisp_gfx_glyph_font(fonts, n, cp, &f); if (!g) return;
     int x = (P_W - glyph_x_advance(g)) / 2; if (x < 0) x = 0;
     pdraw_glyph(fonts, n, x, baseline, cp, buf);
 }
 
 // Draw a glyph downsampled 2x, raw top-left at (x, top_y). Returns the halved height.
-static int pdraw_glyph_half(const GFXfont* const* fonts, uint8_t n, int x, int top_y, uint32_t cp, uint8_t* buf) {
+static int pdraw_glyph_half(const GFXfont* const* fonts, font_count_t n, int x, int top_y, uint32_t cp, uint8_t* buf) {
     const GFXfont* f; const GFXglyph* g = kdisp_gfx_glyph_font(fonts, n, cp, &f); if (!g) return 0;
     uint32_t bo = glyph_bitmap_offset(g);
     int w = glyph_width(g), h = glyph_height(g);

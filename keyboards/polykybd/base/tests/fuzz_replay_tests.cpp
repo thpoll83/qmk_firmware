@@ -278,6 +278,30 @@ TEST(FuzzReplay, PackGlyphBitmapMustLieInsideThePack) {
     }
 }
 
+// Regression: g_all_fonts held 255 entries in all, so 24 resident fonts plus a pack of
+// 234 dropped the 3 pack fonts with the highest global index. The flags font (global
+// index 61440) was one of them, and every language key showed its letters instead
+// (a host bundle with 74 asia fonts, 2026-12-25). Now the whole pack fits.
+TEST(FuzzReplay, AssembleKeepsEveryPackFontAfterTheResidentOnes) {
+    static const GFXfont        resident_font = {0};
+    static const GFXfont *const resident[24]  = {
+        &resident_font, &resident_font, &resident_font, &resident_font, &resident_font, &resident_font,
+        &resident_font, &resident_font, &resident_font, &resident_font, &resident_font, &resident_font,
+        &resident_font, &resident_font, &resident_font, &resident_font, &resident_font, &resident_font,
+        &resident_font, &resident_font, &resident_font, &resident_font, &resident_font, &resident_font};
+    for (uint32_t n : {234u, 255u}) {
+        auto pack = reversed_pack(n);
+        ASSERT_TRUE(fontpack_load_at(pack.data())) << n;
+        fontpack_assemble(resident, 24);
+        ASSERT_EQ(g_all_font_count, 24u + n) << n;
+        // The font with the highest global index is the last one, not cut off.
+        EXPECT_EQ(g_all_fonts[24u + n - 1u]->first, 0x10000u) << n;
+        EXPECT_EQ(g_all_fonts[24]->first, 0x10000u + (n - 1u)) << n;
+    }
+    (void)fontpack_load_at(nullptr);
+    fontpack_assemble(nullptr, 0);
+}
+
 // Regression: fontpack_assemble() sorted with an int8_t index. From the 130th
 // font on (i = 129) the index went negative, the sort wrote order[-127] (below
 // the stack array) and the fonts after it kept their table order. Found while

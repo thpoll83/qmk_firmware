@@ -420,6 +420,40 @@ static void poly_usb_diag_count(uint32_t ints) {
 }
 #endif /* POLYKYBD_USB_RACE_DIAG */
 
+#if defined(POLYKYBD_POWER_DIAG)
+#include "poly_power_diag_usb.h"
+
+volatile poly_power_diag_usb_t poly_power_diag_usb;
+
+/* PolyKybd: count what one ISR pass saw (power diagnostic build only). */
+static void poly_power_diag_count(uint32_t ints) {
+  const uint32_t now_ms = (uint32_t)TIME_I2MS(chVTGetSystemTimeX());
+  volatile poly_power_diag_usb_t *d = &poly_power_diag_usb;
+
+  d->passes++;
+  if (ints & USB_INTS_BUS_RESET) {
+    d->bus_resets++;
+    if (d->first_reset_ms == 0U) {
+      d->first_reset_ms = now_ms ? now_ms : 1U;
+    }
+    d->last_reset_ms = now_ms;
+  }
+  if (ints & USB_INTS_DEV_SUSPEND) {
+    d->suspends++;
+    if (d->first_suspend_ms == 0U) {
+      d->first_suspend_ms = now_ms ? now_ms : 1U;
+    }
+    d->last_suspend_ms = now_ms;
+  }
+  if (ints & USB_INTS_DEV_RESUME_FROM_HOST) {
+    d->resumes++;
+  }
+  if (ints & USB_INTS_SETUP_REQ) {
+    d->setups++;
+  }
+}
+#endif /* POLYKYBD_POWER_DIAG */
+
 /*===========================================================================*/
 /* Driver interrupt handlers and threads.                                    */
 /*===========================================================================*/
@@ -436,6 +470,10 @@ OSAL_IRQ_HANDLER(RP_USBCTRL_IRQ_HANDLER) {
 
   USBDriver *usbp = &USBD1;
   uint32_t ints = USB->INTS;
+
+#if defined(POLYKYBD_POWER_DIAG)
+  poly_power_diag_count(ints);
+#endif
 
 #if defined(POLYKYBD_USB_RACE_DIAG)
   poly_usb_diag_count(ints);

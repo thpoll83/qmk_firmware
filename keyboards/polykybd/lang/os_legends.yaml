@@ -3130,9 +3130,9 @@ lb-LU:
     KC_QUOTE: {base: "à", shift: "ä", caps: "à"}
     KC_SEMICOLON: {base: "é", shift: "ö", caps: "é"}
   linux:
-    KC_LBRC: {caps: "Ü"}
-    KC_SEMICOLON: {caps: "Ö"}
-    KC_QUOTE: {caps: "Ä"}
+    KC_LBRC: {base: "è", shift: "ü", caps: "È"}
+    KC_SEMICOLON: {base: "é", shift: "ö", caps: "É"}
+    KC_QUOTE: {base: "à", shift: "ä", caps: "À"}
     KC_B: {altgr: "PUNCT_201C"}
     KC_V: {altgr: "DBL_LOW_9_QUOTE"}
     KC_1: {altgr: ""}
@@ -3153,11 +3153,11 @@ lb-LU:
     KC_9: {altgr: "}"}
     KC_MINUS: {altgr: ""}
     KC_EQUAL: {altgr: "ACUTE_ACCENT"}
-    KC_LBRC: {caps: "Ü", altgr: 'U"\f\f\f" SECTION'}
+    KC_LBRC: {base: "è", shift: "ü", caps: "è", altgr: 'U"\f\f\f" SECTION'}
     KC_RBRC: {altgr: "PUNCT_2018"}
     KC_BACKSLASH: {altgr: ""}
-    KC_SEMICOLON: {caps: "Ö", altgr: "CENT_SIGN"}
-    KC_QUOTE: {caps: "Ä", altgr: ""}
+    KC_SEMICOLON: {base: "é", shift: "ö", caps: "é", altgr: "CENT_SIGN"}
+    KC_QUOTE: {base: "à", shift: "ä", caps: "à", altgr: ""}
     KC_DOT: {altgr: "ARMENIAN_2026"}
     KC_SLASH: {altgr: 'U"–"'}
     KC_NONUS_BACKSLASH: {altgr: ""}
@@ -3470,54 +3470,51 @@ gp-GR:
 
 he-IL:
   macos:
-    KC_A: {shift: 'HEBREW_SHIN U"\b\b\b\f\f\f\f" HEBREW_SHIN_DOT', caps: "a", altgr: 'HEBREW_SHIN U"\b\b\b\b\b\b\b\b\b\b\b\f\f\f\f" HEBREW_SIN_DOT'}
-    KC_B: {shift: "", caps: "b", altgr: ""}
-    KC_C: {shift: 'HEBREW_LAMED U"\b\b\b\b\b\f\f\f\f" HEBREW_HOLAM', caps: "c", altgr: ""}
-    KC_D: {shift: "DBL_LOW_9_QUOTE", caps: "d"}
-    KC_E: {shift: "", caps: "e", altgr: ""}
-    KC_F: {shift: "", caps: "f", altgr: "EURO_SIGN"}
-    KC_G: {shift: "", caps: "g", altgr: "HEBREW_059E"}
-    KC_H: {shift: "", caps: "h", altgr: 'YIDDISH_YOD_DBL U"\b\b\b\b\b\b\b\f\f\f\f\f\f\f\f\f\f\f\f\f" HEBREW_PATAH'}
-    KC_I: {shift: "", caps: "i"}
-    KC_J: {shift: "", caps: "j", altgr: "PUNCT_201D"}
-    KC_K: {shift: 'HEBREW_LAMED U"\b\b\b\b\b\f\f\f\f" HEBREW_HOLAM', caps: "k", altgr: "HEBREW_059C"}
-    KC_L: {shift: "", caps: "l", altgr: 'U"’"'}
-    KC_M: {shift: "", caps: "m", altgr: ""}
-    KC_N: {shift: "", caps: "n", altgr: ""}
-    KC_O: {shift: "", caps: "o"}
-    KC_P: {shift: "", caps: "p", altgr: ""}
-    KC_Q: {shift: "", caps: "q", altgr: ""}
-    KC_R: {shift: "", caps: "r", altgr: ""}
-    KC_S: {shift: "", caps: "s", altgr: ""}
-    KC_T: {shift: "", caps: "t"}
-    KC_U: {shift: 'HEBREW_VAV U"\b\b\b\b\f\f\f\f\f" HEBREW_HOLAM', caps: "u", altgr: 'HEBREW_VAV U"\b\b\b\b\b\b\f\f\f\f\f\f" HEBREW_DAGESH'}
-    KC_V: {shift: "", caps: "v", altgr: ""}
-    KC_W: {base: "HEBREW_GERESH", shift: "", caps: "w", altgr: ""}
-    KC_X: {shift: "", caps: "x", altgr: ""}
-    KC_Y: {shift: "", caps: "y", altgr: ""}
-    KC_Z: {shift: "", caps: "z", altgr: 'U"–"'}
-    KC_1: {altgr: "HEBREW_HATAF_PATAH"}
-    KC_2: {altgr: "HEBREW_HATAF_QAMATS"}
-    KC_3: {altgr: "HEBREW_HATAF_SEGOL"}
-    KC_4: {altgr: "HEBREW_HIRIQ"}
-    KC_5: {altgr: "HEBREW_TSERE"}
-    KC_6: {altgr: "HEBREW_PATAH"}
-    KC_7: {shift: "NEW_SHEQEL_SIGN", altgr: "HEBREW_QAMATS"}
-    KC_8: {altgr: "HEBREW_QUBUTS"}
-    KC_9: {altgr: "HEBREW_SEGOL"}
-    KC_0: {altgr: "HEBREW_SHEVA"}
-    KC_MINUS: {altgr: ""}
-    KC_EQUAL: {altgr: "HEBREW_HOLAM"}
-    KC_LBRC: {caps: "[", altgr: ""}
-    KC_RBRC: {caps: "]", altgr: ""}
-    KC_BACKSLASH: {base: "HEBREW_RAFE", altgr: "HEBREW_MAQAF"}
+    KC_A: {shift: "A", altgr: ""}
+    KC_B: {altgr: ""}
+    KC_C: {shift: "C", altgr: ""}
+    KC_D: {shift: "D"}
+    KC_E: {altgr: "EURO_SIGN"}
+    KC_F: {altgr: ""}
+    KC_G: {altgr: ""}
+    KC_H: {altgr: "YIDDISH_YOD_DBL"}
+    KC_J: {altgr: "YIDDISH_VAV_YOD"}
+    KC_K: {shift: "K", altgr: ""}
+    KC_L: {altgr: ""}
+    KC_M: {altgr: ""}
+    KC_N: {altgr: ""}
+    KC_P: {altgr: ""}
+    KC_Q: {altgr: ""}
+    KC_R: {altgr: ""}
+    KC_S: {altgr: ""}
+    KC_U: {shift: "U", altgr: "YIDDISH_VAV_DBL"}
+    KC_V: {altgr: ""}
+    KC_W: {altgr: ""}
+    KC_X: {altgr: ""}
+    KC_Y: {altgr: ""}
+    KC_Z: {altgr: ""}
+    KC_1: {altgr: ""}
+    KC_2: {altgr: ""}
+    KC_3: {altgr: ""}
+    KC_4: {altgr: 'U"\xb" NEW_SHEQEL_SIGN'}
+    KC_5: {altgr: ""}
+    KC_6: {altgr: ""}
+    KC_7: {altgr: ""}
+    KC_8: {altgr: ""}
+    KC_9: {altgr: ""}
+    KC_0: {altgr: ""}
+    KC_MINUS: {altgr: "HEBREW_RAFE"}
+    KC_EQUAL: {altgr: ""}
+    KC_LBRC: {altgr: ""}
+    KC_RBRC: {altgr: ""}
+    KC_BACKSLASH: {altgr: ""}
     KC_SEMICOLON: {caps: ";", altgr: ""}
-    KC_QUOTE: {shift: "HEBREW_GERESHAYIM", caps: "'", altgr: ""}
-    KC_GRAVE: {caps: "GRAVE_ACCENT", altgr: ""}
-    KC_COMMA: {caps: "COMMA", altgr: "HEBREW_DAGESH"}
+    KC_QUOTE: {caps: "'", altgr: ""}
+    KC_GRAVE: {altgr: ""}
+    KC_COMMA: {caps: "COMMA", altgr: ""}
     KC_DOT: {caps: ".", altgr: ""}
     KC_SLASH: {caps: "/", altgr: ""}
-    KC_NONUS_BACKSLASH: {base: 'U" "', shift: ""}
+    KC_NONUS_BACKSLASH: {shift: 'U"\x19" U"|"', caps: "BACKSLASH"}
   windows:
     KC_SEMICOLON: {caps: ";"}
     KC_QUOTE: {caps: "'"}
@@ -8278,20 +8275,7 @@ ko-KR:
 
 ja-JP:
   linux:
-    KC_2: {shift: "QUOTE"}
-    KC_6: {shift: "&"}
-    KC_7: {shift: "'"}
-    KC_8: {shift: "("}
-    KC_9: {shift: ")"}
     KC_0: {shift: 'U"\x19" U"~"'}
-    KC_MINUS: {shift: "EQUALS"}
-    KC_EQUAL: {base: "^", shift: "~", caps: "^"}
-    KC_LBRC: {base: "@", shift: "GRAVE_ACCENT", caps: "@"}
-    KC_RBRC: {base: "[", shift: "{", caps: "["}
-    KC_BACKSLASH: {base: "]", shift: "}", caps: "]"}
-    KC_SEMICOLON: {shift: "+"}
-    KC_QUOTE: {base: ":", shift: "*", caps: ":"}
-    KC_GRAVE: {base: 'U" "', shift: "", caps: ""}
 
 ks-IN:
   linux:

@@ -25,6 +25,7 @@ It also checks the contract itself, and stops when it is wrong:
 
   - a Windows KLID that is not the one Microsoft installs for the language needs a `why`
     (learn.microsoft.com, "Default input locales for Windows language packs");
+  - a macOS layout with a PC variant (Hebrew, Hebrew-PC) needs a `why`;
   - the Linux layout must be the one the host app selects;
   - every layout named there, also as `offer`, must exist on that system.
 
@@ -199,6 +200,11 @@ def read_macos(path):
     return {name: {key["iso"]: key for key in entry["keys"]} for name, entry in dumps.items()}
 
 
+def pc_variant(source, macos):
+    """The PC variant that Apple has of a layout (Hebrew -> Hebrew-PC, Arabic -> ArabicPC)."""
+    return next((n for n in (f"{source}-PC", f"{source}PC") if n in macos), None)
+
+
 def differences(old, new):
     """A line for every key that types something else in `new` than in `old`."""
     out = []
@@ -251,6 +257,8 @@ def main():
         for os_name, have, named in (("windows", windows, (klid, win.get("offer"))),
                                      ("macos", macos, (source, mac.get("offer")))):
             errors += [f"{head}: {os_name} has no layout {n}" for n in named if n and n not in have]
+        if source and pc_variant(source, macos) and not mac.get("why"):
+            errors.append(f"{head}: Apple has the PC variant {pc_variant(source, macos)} of {source}")
         lin = entry.get("linux") or {}
         picked = pick(head)
         picked = picked and f"{picked[0]}({picked[1]})" if picked and picked[1] else (picked and picked[0])

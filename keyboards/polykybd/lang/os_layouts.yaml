@@ -50,7 +50,7 @@ languages:
     linux: {xkb: "kr", not_compared: "an IME composes Hangul; the keycaps show the jamo"}
     macos: {source: 2SetHangul}
   ja-JP:
-    windows: {klid: "00000411", why: "not on Microsoft's list (Japanese IME on the Japanese layout)"}  # Japanese
+    windows: {klid: "00000411", why: "not on Microsoft's list (Japanese IME on the Japanese layout)", not_compared: "Windows types JIS or US symbols by the hardware keyboard type. The measured machines have the 101-key type; ja-JP is for the 106/109-key type, as xkb jp, and ja-US for the 101-key type"}  # Japanese
     linux: {xkb: "jp"}
     macos: {source: US, not_compared: "the input method types the symbols of the keyboard type chosen in macOS"}
   ar-SA:
@@ -100,7 +100,7 @@ languages:
   he-IL:
     windows: {klid: "0002040d"}  # Hebrew (Standard)
     linux: {xkb: "il"}
-    macos: {source: Hebrew}
+    macos: {source: Hebrew-PC}
   sv-SE:
     windows: {klid: "0000041d"}  # Swedish
     linux: {xkb: "se"}
@@ -615,8 +615,8 @@ languages:
     macos: {source: Maltese}
   lb-LU:
     windows: {klid: "0000046e"}  # Luxembourgish
-    linux: {xkb: "ch"}
-    macos: {source: SwissGerman}
+    linux: {xkb: "ch(fr)"}
+    macos: {source: SwissFrench}
   se-NO:
     windows: {klid: "0001043b", why: "Microsoft installs the national layout with the Sámi letters on AltGr; this one types them without it, as Linux and macOS do"}  # Sami Extended Norway
     linux: {xkb: "no(smi)"}

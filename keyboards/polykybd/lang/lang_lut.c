@@ -6775,7 +6775,7 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  it-IT    */  U"2",                         QUOTE,                        U"2",                         NULL,
     /*  tr-TR    */  U"2",                         U"'",                         U"2",                         U"\f\f\f" POUND_SIGN,
     /*  ko-KR    */  U"2",                         U"@",                         U"2",                         NULL,
-    /*  ja-JP    */  U"2",                         U"@",                         U"2",                         HIRAGANA_HU,
+    /*  ja-JP    */  U"2",                         QUOTE,                        U"2",                         HIRAGANA_HU,
     /*  ar-SA    */  U"2",                         U"@",                         U"2",                         NULL,
     /*  el-GR    */  U"2",                         U"@",                         U"2",                         U" " SUPER_SCRIPT_2,
     /*  uk-UA    */  U"2",                         QUOTE,                        U"2",                         NULL,
@@ -7763,7 +7763,7 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  it-IT    */  U"6",                         U"&",                         U"6",                         NULL,
     /*  tr-TR    */  U"6",                         U"&",                         U"6",                         NULL,
     /*  ko-KR    */  U"6",                         U"^",                         U"6",                         NULL,
-    /*  ja-JP    */  U"6",                         U"^",                         U"6",                         HIRAGANA_O,
+    /*  ja-JP    */  U"6",                         U"&",                         U"6",                         HIRAGANA_O,
     /*  ar-SA    */  U"6",                         U"^",                         U"6",                         NULL,
     /*  el-GR    */  U"6",                         U"^",                         U"6",                         U"\f\f" PILCROW,
     /*  uk-UA    */  U"6",                         U":",                         U"6",                         NULL,
@@ -8010,7 +8010,7 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  it-IT    */  U"7",                         U"/",                         U"7",                         NULL,
     /*  tr-TR    */  U"7",                         U"/",                         U"7",                         U"{",
     /*  ko-KR    */  U"7",                         U"&",                         U"7",                         NULL,
-    /*  ja-JP    */  U"7",                         U"&",                         U"7",                         HIRAGANA_YA,
+    /*  ja-JP    */  U"7",                         U"'",                         U"7",                         HIRAGANA_YA,
     /*  ar-SA    */  U"7",                         U"&",                         U"7",                         NULL,
     /*  el-GR    */  U"7",                         U"&",                         U"7",                         NULL,
     /*  uk-UA    */  U"7",                         U"?",                         U"7",                         NULL,
@@ -8257,7 +8257,7 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  it-IT    */  U"8",                         U"(",                         U"8",                         NULL,
     /*  tr-TR    */  U"8",                         U"(",                         U"8",                         U"[",
     /*  ko-KR    */  U"8",                         U"*",                         U"8",                         NULL,
-    /*  ja-JP    */  U"8",                         U"*",                         U"8",                         HIRAGANA_YU,
+    /*  ja-JP    */  U"8",                         U"(",                         U"8",                         HIRAGANA_YU,
     /*  ar-SA    */  U"8",                         U"*",                         U"8",                         NULL,
     /*  el-GR    */  U"8",                         U"*",                         U"8",                         CURRENCY_SIGN,
     /*  uk-UA    */  U"8",                         U"*",                         U"8",                         NULL,
@@ -8504,7 +8504,7 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  it-IT    */  U"9",                         U")",                         U"9",                         NULL,
     /*  tr-TR    */  U"9",                         U")",                         U"9",                         U"]",
     /*  ko-KR    */  U"9",                         U"(",                         U"9",                         NULL,
-    /*  ja-JP    */  U"9",                         U"(",                         U"9",                         HIRAGANA_YO,
+    /*  ja-JP    */  U"9",                         U")",                         U"9",                         HIRAGANA_YO,
     /*  ar-SA    */  U"9",                         U")",                         U"9",                         NULL,
     /*  el-GR    */  U"9",                         U"(",                         U"9",                         U"\f\f" BROKEN_BAR,
     /*  uk-UA    */  U"9",                         U"(",                         U"9",                         NULL,
@@ -8751,7 +8751,7 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  it-IT    */  ZERO,                         EQUALS,                       ZERO,                         NULL,
     /*  tr-TR    */  ZERO,                         EQUALS,                       ZERO,                         U"}",
     /*  ko-KR    */  ZERO,                         U")",                         ZERO,                         NULL,
-    /*  ja-JP    */  ZERO,                         U"\x19" U")",                 ZERO,                         HIRAGANA_WA,
+    /*  ja-JP    */  ZERO,                         NULL,                         ZERO,                         HIRAGANA_WA,
     /*  ar-SA    */  ZERO,                         U"(",                         ZERO,                         NULL,
     /*  el-GR    */  ZERO,                         U")",                         ZERO,                         DEGREE,
     /*  uk-UA    */  ZERO,                         U")",                         ZERO,                         NULL,
@@ -10233,7 +10233,7 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  it-IT    */  U"'",                         U"?",                         U"'",                         NULL,
     /*  tr-TR    */  U"*",                         U"?",                         U"*",                         BACKSLASH,
     /*  ko-KR    */  NULL,                         NULL,                         NULL,                         NULL,
-    /*  ja-JP    */  U"-",                         U"_",                         U"-",                         HIRAGANA_HO,
+    /*  ja-JP    */  U"-",                         EQUALS,                       U"-",                         HIRAGANA_HO,
     /*  ar-SA    */  NULL,                         NULL,                         NULL,                         NULL,
     /*  el-GR    */  U"-",                         U"_",                         U"-",                         U"\f\f\f" PLUS_MINUS,
     /*  uk-UA    */  NULL,                         NULL,                         NULL,                         NULL,
@@ -10480,7 +10480,7 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  it-IT    */  U"\f\f" I_WITH_GRAVE_SMALL,   U"^",                         U"\f\f" I_WITH_GRAVE_SMALL,   NULL,
     /*  tr-TR    */  U"-",                         U"_",                         U"-",                         U"|",
     /*  ko-KR    */  NULL,                         NULL,                         NULL,                         NULL,
-    /*  ja-JP    */  EQUALS,                       U"+",                         EQUALS,                       HIRAGANA_HE,
+    /*  ja-JP    */  U"^",                         U"~",                         U"^",                         HIRAGANA_HE,
     /*  ar-SA    */  NULL,                         NULL,                         NULL,                         NULL,
     /*  el-GR    */  EQUALS,                       U"+",                         EQUALS,                       HALF_SIGN,
     /*  uk-UA    */  EQUALS,                       U"+",                         EQUALS,                       NULL,
@@ -10727,7 +10727,7 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  it-IT    */  U"\f\f" E_WITH_GRAVE_SMALL,   U"\f\f" E_WITH_ACUTE_SMALL,   E_WITH_GRAVE,                 U"[",
     /*  tr-TR    */  G_WITH_BREVE_SMALL,           G_WITH_BREVE,                 NULL,                         DIAERESIS,
     /*  ko-KR    */  NULL,                         NULL,                         NULL,                         NULL,
-    /*  ja-JP    */  U"[",                         U"{",                         U"[",                         KH_VSOUNDM,
+    /*  ja-JP    */  U"@",                         GRAVE_ACCENT,                 U"@",                         KH_VSOUNDM,
     /*  ar-SA    */  ARABIC_JEEM,                  U"<",                         ARABIC_JEEM,                  NULL,
     /*  el-GR    */  U"[",                         U"{",                         U"[",                         DBL_ANGLE_QMARK_L,
     /*  uk-UA    */  U"\f\f" CYRILLIC_SM_HA,       CYRILLIC_HA,                  NULL,                         NULL,
@@ -10974,7 +10974,7 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  it-IT    */  U"+",                         U"*",                         U"+",                         U"]",
     /*  tr-TR    */  UMLAUT_U_SMALL,               UMLAUT_U,                     NULL,                         U"~",
     /*  ko-KR    */  NULL,                         NULL,                         NULL,                         NULL,
-    /*  ja-JP    */  U"]",                         U"}",                         U"]",                         KH_SEMI_VSOUNDM,
+    /*  ja-JP    */  U"[",                         U"{",                         U"[",                         KH_SEMI_VSOUNDM,
     /*  ar-SA    */  ARABIC_DAL,                   U">",                         ARABIC_DAL,                   NULL,
     /*  el-GR    */  U"]",                         U"}",                         U"]",                         DBL_ANGLE_QMARK_R,
     /*  uk-UA    */  U"\f\f" CYRILLIC_SM_YI,       CYRILLIC_YI,                  NULL,                         NULL,
@@ -11221,7 +11221,7 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  it-IT    */  U"\f\f" U_WITH_GRAVE_SMALL,   SECTION,                      U_WITH_GRAVE,                 NULL,
     /*  tr-TR    */  U",",                         U";",                         U",",                         GRAVE_ACCENT,
     /*  ko-KR    */  NULL,                         NULL,                         NULL,                         NULL,
-    /*  ja-JP    */  BACKSLASH,                    U"|",                         BACKSLASH,                    HIRAGANA_MU,
+    /*  ja-JP    */  U"]",                         U"}",                         U"]",                         HIRAGANA_MU,
     /*  ar-SA    */  BACKSLASH,                    U"|",                         BACKSLASH,                    NULL,
     /*  el-GR    */  BACKSLASH,                    U"|",                         BACKSLASH,                    NOT_SIGN,
     /*  uk-UA    */  BACKSLASH,                    U"/",                         BACKSLASH,                    NULL,
@@ -11715,7 +11715,7 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  it-IT    */  O_WITH_GRAVE_SMALL,           C_WITH_CEDILLA_SMALL,         O_WITH_GRAVE,                 U"@",
     /*  tr-TR    */  S_WITH_CEDILLA_SMALL,         S_WITH_CEDILLA,               NULL,                         ACUTE_ACCENT,
     /*  ko-KR    */  NULL,                         NULL,                         NULL,                         NULL,
-    /*  ja-JP    */  U";",                         U":",                         U";",                         HIRAGANA_RE,
+    /*  ja-JP    */  U";",                         U"+",                         U";",                         HIRAGANA_RE,
     /*  ar-SA    */  ARABIC_KAF,                   U":",                         ARABIC_KAF,                   NULL,
     /*  el-GR    */  DK_ACUTE,                     GREEK_DIALYTIKA,              DK_ACUTE,                     GREEK_DIALYTIKA_TONOS,
     /*  uk-UA    */  U"\f\f" CYRILLIC_SM_ZHE,      CYRILLIC_ZHE,                 NULL,                         NULL,
@@ -11962,7 +11962,7 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  it-IT    */  U"\f\f" A_WITH_GRAVE_SMALL,   DEGREE,                       A_WITH_GRAVE,                 U"#",
     /*  tr-TR    */  U"i",                         I_WITH_DOT,                   NULL,                         NULL,
     /*  ko-KR    */  NULL,                         NULL,                         NULL,                         NULL,
-    /*  ja-JP    */  U"'",                         QUOTE,                        U"'",                         HIRAGANA_KE,
+    /*  ja-JP    */  U":",                         U"*",                         U":",                         HIRAGANA_KE,
     /*  ar-SA    */  ARABIC_TAH,                   QUOTE,                        ARABIC_TAH,                   NULL,
     /*  el-GR    */  U"'",                         QUOTE,                        U"'",                         NULL,
     /*  uk-UA    */  U"\f\f" CYRILLIC_SM_UA_IE,    CYRILLIC_UA_IE,               NULL,                         NULL,
@@ -12209,7 +12209,7 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  it-IT    */  BACKSLASH,                    U"|",                         BACKSLASH,                    NULL,
     /*  tr-TR    */  QUOTE,                        E_WITH_ACUTE_SMALL,           QUOTE,                        U"<",
     /*  ko-KR    */  NULL,                         NULL,                         NULL,                         NULL,
-    /*  ja-JP    */  GRAVE_ACCENT,                 U"\x19" U"~",                 GRAVE_ACCENT,                 NULL,
+    /*  ja-JP    */  U"\x100027",                  NULL,                         NULL,                         NULL,
     /*  ar-SA    */  ARABIC_THAL,                  U"\v" ARABIC_SHADDA,          ARABIC_THAL,                  NULL,
     /*  el-GR    */  GRAVE_ACCENT,                 U"~",                         GRAVE_ACCENT,                 NULL,
     /*  uk-UA    */  CYRILLIC_SM_IO,               CYRILLIC_IO,                  NULL,                         NULL,
@@ -17936,32 +17936,7 @@ static const os_legend_t os_legends[] = {
     {LANG_KOKR, OS_LEGEND_MACOS, 49, VAR_SHIFT, U"~"},  /* KC_GRAVE */
     {LANG_KOKR, OS_LEGEND_MACOS, 49, VAR_CAPS, U"\U000020A9"},  /* KC_GRAVE */
     {LANG_KOKR, OS_LEGEND_MACOS, 49, VAR_ALTGR, GRAVE_ACCENT},  /* KC_GRAVE */
-    {LANG_JAJP, OS_LEGEND_LINUX, 27, VAR_SHIFT, QUOTE},  /* KC_2 */
-    {LANG_JAJP, OS_LEGEND_LINUX, 31, VAR_SHIFT, U"&"},  /* KC_6 */
-    {LANG_JAJP, OS_LEGEND_LINUX, 32, VAR_SHIFT, U"'"},  /* KC_7 */
-    {LANG_JAJP, OS_LEGEND_LINUX, 33, VAR_SHIFT, U"("},  /* KC_8 */
-    {LANG_JAJP, OS_LEGEND_LINUX, 34, VAR_SHIFT, U")"},  /* KC_9 */
     {LANG_JAJP, OS_LEGEND_LINUX, 35, VAR_SHIFT, U"\x19" U"~"},  /* KC_0 */
-    {LANG_JAJP, OS_LEGEND_LINUX, 41, VAR_SHIFT, EQUALS},  /* KC_MINUS */
-    {LANG_JAJP, OS_LEGEND_LINUX, 42, VAR_SMALL, U"^"},  /* KC_EQUAL */
-    {LANG_JAJP, OS_LEGEND_LINUX, 42, VAR_SHIFT, U"~"},  /* KC_EQUAL */
-    {LANG_JAJP, OS_LEGEND_LINUX, 42, VAR_CAPS, U"^"},  /* KC_EQUAL */
-    {LANG_JAJP, OS_LEGEND_LINUX, 43, VAR_SMALL, U"@"},  /* KC_LBRC */
-    {LANG_JAJP, OS_LEGEND_LINUX, 43, VAR_SHIFT, GRAVE_ACCENT},  /* KC_LBRC */
-    {LANG_JAJP, OS_LEGEND_LINUX, 43, VAR_CAPS, U"@"},  /* KC_LBRC */
-    {LANG_JAJP, OS_LEGEND_LINUX, 44, VAR_SMALL, U"["},  /* KC_RBRC */
-    {LANG_JAJP, OS_LEGEND_LINUX, 44, VAR_SHIFT, U"{"},  /* KC_RBRC */
-    {LANG_JAJP, OS_LEGEND_LINUX, 44, VAR_CAPS, U"["},  /* KC_RBRC */
-    {LANG_JAJP, OS_LEGEND_LINUX, 45, VAR_SMALL, U"]"},  /* KC_BACKSLASH */
-    {LANG_JAJP, OS_LEGEND_LINUX, 45, VAR_SHIFT, U"}"},  /* KC_BACKSLASH */
-    {LANG_JAJP, OS_LEGEND_LINUX, 45, VAR_CAPS, U"]"},  /* KC_BACKSLASH */
-    {LANG_JAJP, OS_LEGEND_LINUX, 47, VAR_SHIFT, U"+"},  /* KC_SEMICOLON */
-    {LANG_JAJP, OS_LEGEND_LINUX, 48, VAR_SMALL, U":"},  /* KC_QUOTE */
-    {LANG_JAJP, OS_LEGEND_LINUX, 48, VAR_SHIFT, U"*"},  /* KC_QUOTE */
-    {LANG_JAJP, OS_LEGEND_LINUX, 48, VAR_CAPS, U":"},  /* KC_QUOTE */
-    {LANG_JAJP, OS_LEGEND_LINUX, 49, VAR_SMALL, U" "},  /* KC_GRAVE */
-    {LANG_JAJP, OS_LEGEND_LINUX, 49, VAR_SHIFT, NULL},  /* KC_GRAVE */
-    {LANG_JAJP, OS_LEGEND_LINUX, 49, VAR_CAPS, NULL},  /* KC_GRAVE */
     {LANG_ARSA, OS_LEGEND_MACOS, 1, VAR_ALTGR, ARABIC_JEH},  /* KC_B */
     {LANG_ARSA, OS_LEGEND_MACOS, 4, VAR_ALTGR, PUNCT_201C},  /* KC_E */
     {LANG_ARSA, OS_LEGEND_LINUX, 5, VAR_ALTGR, ARABIC_PEH},  /* KC_F */
@@ -18362,113 +18337,59 @@ static const os_legend_t os_legends[] = {
     {LANG_NLNL, OS_LEGEND_LINUX, 53, VAR_CAPS, U"]"},  /* KC_NONUS_BACKSLASH */
     {LANG_NLNL, OS_LEGEND_MACOS, 53, VAR_CAPS, NULL},  /* KC_NONUS_BACKSLASH */
     {LANG_NLNL, OS_LEGEND_MACOS, 53, VAR_ALTGR, NULL},  /* KC_NONUS_BACKSLASH */
-    {LANG_HEIL, OS_LEGEND_MACOS, 0, VAR_SHIFT, HEBREW_SHIN U"\b\b\b\f\f\f\f" HEBREW_SHIN_DOT},  /* KC_A */
-    {LANG_HEIL, OS_LEGEND_MACOS, 0, VAR_CAPS, U"a"},  /* KC_A */
-    {LANG_HEIL, OS_LEGEND_MACOS, 0, VAR_ALTGR, HEBREW_SHIN U"\b\b\b\b\b\b\b\b\b\b\b\f\f\f\f" HEBREW_SIN_DOT},  /* KC_A */
-    {LANG_HEIL, OS_LEGEND_MACOS, 1, VAR_SHIFT, NULL},  /* KC_B */
-    {LANG_HEIL, OS_LEGEND_MACOS, 1, VAR_CAPS, U"b"},  /* KC_B */
+    {LANG_HEIL, OS_LEGEND_MACOS, 0, VAR_SHIFT, U"A"},  /* KC_A */
+    {LANG_HEIL, OS_LEGEND_MACOS, 0, VAR_ALTGR, NULL},  /* KC_A */
     {LANG_HEIL, OS_LEGEND_MACOS, 1, VAR_ALTGR, NULL},  /* KC_B */
-    {LANG_HEIL, OS_LEGEND_MACOS, 2, VAR_SHIFT, HEBREW_LAMED U"\b\b\b\b\b\f\f\f\f" HEBREW_HOLAM},  /* KC_C */
-    {LANG_HEIL, OS_LEGEND_MACOS, 2, VAR_CAPS, U"c"},  /* KC_C */
+    {LANG_HEIL, OS_LEGEND_MACOS, 2, VAR_SHIFT, U"C"},  /* KC_C */
     {LANG_HEIL, OS_LEGEND_MACOS, 2, VAR_ALTGR, NULL},  /* KC_C */
-    {LANG_HEIL, OS_LEGEND_MACOS, 3, VAR_SHIFT, DBL_LOW_9_QUOTE},  /* KC_D */
-    {LANG_HEIL, OS_LEGEND_MACOS, 3, VAR_CAPS, U"d"},  /* KC_D */
-    {LANG_HEIL, OS_LEGEND_MACOS, 4, VAR_SHIFT, NULL},  /* KC_E */
-    {LANG_HEIL, OS_LEGEND_MACOS, 4, VAR_CAPS, U"e"},  /* KC_E */
-    {LANG_HEIL, OS_LEGEND_MACOS, 4, VAR_ALTGR, NULL},  /* KC_E */
-    {LANG_HEIL, OS_LEGEND_MACOS, 5, VAR_SHIFT, NULL},  /* KC_F */
-    {LANG_HEIL, OS_LEGEND_MACOS, 5, VAR_CAPS, U"f"},  /* KC_F */
-    {LANG_HEIL, OS_LEGEND_MACOS, 5, VAR_ALTGR, EURO_SIGN},  /* KC_F */
-    {LANG_HEIL, OS_LEGEND_MACOS, 6, VAR_SHIFT, NULL},  /* KC_G */
-    {LANG_HEIL, OS_LEGEND_MACOS, 6, VAR_CAPS, U"g"},  /* KC_G */
-    {LANG_HEIL, OS_LEGEND_MACOS, 6, VAR_ALTGR, HEBREW_059E},  /* KC_G */
-    {LANG_HEIL, OS_LEGEND_MACOS, 7, VAR_SHIFT, NULL},  /* KC_H */
-    {LANG_HEIL, OS_LEGEND_MACOS, 7, VAR_CAPS, U"h"},  /* KC_H */
-    {LANG_HEIL, OS_LEGEND_MACOS, 7, VAR_ALTGR, YIDDISH_YOD_DBL U"\b\b\b\b\b\b\b\f\f\f\f\f\f\f\f\f\f\f\f\f" HEBREW_PATAH},  /* KC_H */
-    {LANG_HEIL, OS_LEGEND_MACOS, 8, VAR_SHIFT, NULL},  /* KC_I */
-    {LANG_HEIL, OS_LEGEND_MACOS, 8, VAR_CAPS, U"i"},  /* KC_I */
-    {LANG_HEIL, OS_LEGEND_MACOS, 9, VAR_SHIFT, NULL},  /* KC_J */
-    {LANG_HEIL, OS_LEGEND_MACOS, 9, VAR_CAPS, U"j"},  /* KC_J */
-    {LANG_HEIL, OS_LEGEND_MACOS, 9, VAR_ALTGR, PUNCT_201D},  /* KC_J */
-    {LANG_HEIL, OS_LEGEND_MACOS, 10, VAR_SHIFT, HEBREW_LAMED U"\b\b\b\b\b\f\f\f\f" HEBREW_HOLAM},  /* KC_K */
-    {LANG_HEIL, OS_LEGEND_MACOS, 10, VAR_CAPS, U"k"},  /* KC_K */
-    {LANG_HEIL, OS_LEGEND_MACOS, 10, VAR_ALTGR, HEBREW_059C},  /* KC_K */
-    {LANG_HEIL, OS_LEGEND_MACOS, 11, VAR_SHIFT, NULL},  /* KC_L */
-    {LANG_HEIL, OS_LEGEND_MACOS, 11, VAR_CAPS, U"l"},  /* KC_L */
-    {LANG_HEIL, OS_LEGEND_MACOS, 11, VAR_ALTGR, U"’"},  /* KC_L */
-    {LANG_HEIL, OS_LEGEND_MACOS, 12, VAR_SHIFT, NULL},  /* KC_M */
-    {LANG_HEIL, OS_LEGEND_MACOS, 12, VAR_CAPS, U"m"},  /* KC_M */
+    {LANG_HEIL, OS_LEGEND_MACOS, 3, VAR_SHIFT, U"D"},  /* KC_D */
+    {LANG_HEIL, OS_LEGEND_MACOS, 4, VAR_ALTGR, EURO_SIGN},  /* KC_E */
+    {LANG_HEIL, OS_LEGEND_MACOS, 5, VAR_ALTGR, NULL},  /* KC_F */
+    {LANG_HEIL, OS_LEGEND_MACOS, 6, VAR_ALTGR, NULL},  /* KC_G */
+    {LANG_HEIL, OS_LEGEND_MACOS, 7, VAR_ALTGR, YIDDISH_YOD_DBL},  /* KC_H */
+    {LANG_HEIL, OS_LEGEND_MACOS, 9, VAR_ALTGR, YIDDISH_VAV_YOD},  /* KC_J */
+    {LANG_HEIL, OS_LEGEND_MACOS, 10, VAR_SHIFT, U"K"},  /* KC_K */
+    {LANG_HEIL, OS_LEGEND_MACOS, 10, VAR_ALTGR, NULL},  /* KC_K */
+    {LANG_HEIL, OS_LEGEND_MACOS, 11, VAR_ALTGR, NULL},  /* KC_L */
     {LANG_HEIL, OS_LEGEND_MACOS, 12, VAR_ALTGR, NULL},  /* KC_M */
-    {LANG_HEIL, OS_LEGEND_MACOS, 13, VAR_SHIFT, NULL},  /* KC_N */
-    {LANG_HEIL, OS_LEGEND_MACOS, 13, VAR_CAPS, U"n"},  /* KC_N */
     {LANG_HEIL, OS_LEGEND_MACOS, 13, VAR_ALTGR, NULL},  /* KC_N */
-    {LANG_HEIL, OS_LEGEND_MACOS, 14, VAR_SHIFT, NULL},  /* KC_O */
-    {LANG_HEIL, OS_LEGEND_MACOS, 14, VAR_CAPS, U"o"},  /* KC_O */
-    {LANG_HEIL, OS_LEGEND_MACOS, 15, VAR_SHIFT, NULL},  /* KC_P */
-    {LANG_HEIL, OS_LEGEND_MACOS, 15, VAR_CAPS, U"p"},  /* KC_P */
     {LANG_HEIL, OS_LEGEND_MACOS, 15, VAR_ALTGR, NULL},  /* KC_P */
-    {LANG_HEIL, OS_LEGEND_MACOS, 16, VAR_SHIFT, NULL},  /* KC_Q */
-    {LANG_HEIL, OS_LEGEND_MACOS, 16, VAR_CAPS, U"q"},  /* KC_Q */
     {LANG_HEIL, OS_LEGEND_MACOS, 16, VAR_ALTGR, NULL},  /* KC_Q */
-    {LANG_HEIL, OS_LEGEND_MACOS, 17, VAR_SHIFT, NULL},  /* KC_R */
-    {LANG_HEIL, OS_LEGEND_MACOS, 17, VAR_CAPS, U"r"},  /* KC_R */
     {LANG_HEIL, OS_LEGEND_MACOS, 17, VAR_ALTGR, NULL},  /* KC_R */
-    {LANG_HEIL, OS_LEGEND_MACOS, 18, VAR_SHIFT, NULL},  /* KC_S */
-    {LANG_HEIL, OS_LEGEND_MACOS, 18, VAR_CAPS, U"s"},  /* KC_S */
     {LANG_HEIL, OS_LEGEND_MACOS, 18, VAR_ALTGR, NULL},  /* KC_S */
-    {LANG_HEIL, OS_LEGEND_MACOS, 19, VAR_SHIFT, NULL},  /* KC_T */
-    {LANG_HEIL, OS_LEGEND_MACOS, 19, VAR_CAPS, U"t"},  /* KC_T */
-    {LANG_HEIL, OS_LEGEND_MACOS, 20, VAR_SHIFT, HEBREW_VAV U"\b\b\b\b\f\f\f\f\f" HEBREW_HOLAM},  /* KC_U */
-    {LANG_HEIL, OS_LEGEND_MACOS, 20, VAR_CAPS, U"u"},  /* KC_U */
-    {LANG_HEIL, OS_LEGEND_MACOS, 20, VAR_ALTGR, HEBREW_VAV U"\b\b\b\b\b\b\f\f\f\f\f\f" HEBREW_DAGESH},  /* KC_U */
-    {LANG_HEIL, OS_LEGEND_MACOS, 21, VAR_SHIFT, NULL},  /* KC_V */
-    {LANG_HEIL, OS_LEGEND_MACOS, 21, VAR_CAPS, U"v"},  /* KC_V */
+    {LANG_HEIL, OS_LEGEND_MACOS, 20, VAR_SHIFT, U"U"},  /* KC_U */
+    {LANG_HEIL, OS_LEGEND_MACOS, 20, VAR_ALTGR, YIDDISH_VAV_DBL},  /* KC_U */
     {LANG_HEIL, OS_LEGEND_MACOS, 21, VAR_ALTGR, NULL},  /* KC_V */
-    {LANG_HEIL, OS_LEGEND_MACOS, 22, VAR_SMALL, HEBREW_GERESH},  /* KC_W */
-    {LANG_HEIL, OS_LEGEND_MACOS, 22, VAR_SHIFT, NULL},  /* KC_W */
-    {LANG_HEIL, OS_LEGEND_MACOS, 22, VAR_CAPS, U"w"},  /* KC_W */
     {LANG_HEIL, OS_LEGEND_MACOS, 22, VAR_ALTGR, NULL},  /* KC_W */
-    {LANG_HEIL, OS_LEGEND_MACOS, 23, VAR_SHIFT, NULL},  /* KC_X */
-    {LANG_HEIL, OS_LEGEND_MACOS, 23, VAR_CAPS, U"x"},  /* KC_X */
     {LANG_HEIL, OS_LEGEND_MACOS, 23, VAR_ALTGR, NULL},  /* KC_X */
-    {LANG_HEIL, OS_LEGEND_MACOS, 24, VAR_SHIFT, NULL},  /* KC_Y */
-    {LANG_HEIL, OS_LEGEND_MACOS, 24, VAR_CAPS, U"y"},  /* KC_Y */
     {LANG_HEIL, OS_LEGEND_MACOS, 24, VAR_ALTGR, NULL},  /* KC_Y */
-    {LANG_HEIL, OS_LEGEND_MACOS, 25, VAR_SHIFT, NULL},  /* KC_Z */
-    {LANG_HEIL, OS_LEGEND_MACOS, 25, VAR_CAPS, U"z"},  /* KC_Z */
-    {LANG_HEIL, OS_LEGEND_MACOS, 25, VAR_ALTGR, U"–"},  /* KC_Z */
-    {LANG_HEIL, OS_LEGEND_MACOS, 26, VAR_ALTGR, HEBREW_HATAF_PATAH},  /* KC_1 */
-    {LANG_HEIL, OS_LEGEND_MACOS, 27, VAR_ALTGR, HEBREW_HATAF_QAMATS},  /* KC_2 */
-    {LANG_HEIL, OS_LEGEND_MACOS, 28, VAR_ALTGR, HEBREW_HATAF_SEGOL},  /* KC_3 */
-    {LANG_HEIL, OS_LEGEND_MACOS, 29, VAR_ALTGR, HEBREW_HIRIQ},  /* KC_4 */
-    {LANG_HEIL, OS_LEGEND_MACOS, 30, VAR_ALTGR, HEBREW_TSERE},  /* KC_5 */
-    {LANG_HEIL, OS_LEGEND_MACOS, 31, VAR_ALTGR, HEBREW_PATAH},  /* KC_6 */
-    {LANG_HEIL, OS_LEGEND_MACOS, 32, VAR_SHIFT, NEW_SHEQEL_SIGN},  /* KC_7 */
-    {LANG_HEIL, OS_LEGEND_MACOS, 32, VAR_ALTGR, HEBREW_QAMATS},  /* KC_7 */
-    {LANG_HEIL, OS_LEGEND_MACOS, 33, VAR_ALTGR, HEBREW_QUBUTS},  /* KC_8 */
-    {LANG_HEIL, OS_LEGEND_MACOS, 34, VAR_ALTGR, HEBREW_SEGOL},  /* KC_9 */
-    {LANG_HEIL, OS_LEGEND_MACOS, 35, VAR_ALTGR, HEBREW_SHEVA},  /* KC_0 */
-    {LANG_HEIL, OS_LEGEND_MACOS, 41, VAR_ALTGR, NULL},  /* KC_MINUS */
-    {LANG_HEIL, OS_LEGEND_MACOS, 42, VAR_ALTGR, HEBREW_HOLAM},  /* KC_EQUAL */
-    {LANG_HEIL, OS_LEGEND_MACOS, 43, VAR_CAPS, U"["},  /* KC_LBRC */
+    {LANG_HEIL, OS_LEGEND_MACOS, 25, VAR_ALTGR, NULL},  /* KC_Z */
+    {LANG_HEIL, OS_LEGEND_MACOS, 26, VAR_ALTGR, NULL},  /* KC_1 */
+    {LANG_HEIL, OS_LEGEND_MACOS, 27, VAR_ALTGR, NULL},  /* KC_2 */
+    {LANG_HEIL, OS_LEGEND_MACOS, 28, VAR_ALTGR, NULL},  /* KC_3 */
+    {LANG_HEIL, OS_LEGEND_MACOS, 29, VAR_ALTGR, U"\xb" NEW_SHEQEL_SIGN},  /* KC_4 */
+    {LANG_HEIL, OS_LEGEND_MACOS, 30, VAR_ALTGR, NULL},  /* KC_5 */
+    {LANG_HEIL, OS_LEGEND_MACOS, 31, VAR_ALTGR, NULL},  /* KC_6 */
+    {LANG_HEIL, OS_LEGEND_MACOS, 32, VAR_ALTGR, NULL},  /* KC_7 */
+    {LANG_HEIL, OS_LEGEND_MACOS, 33, VAR_ALTGR, NULL},  /* KC_8 */
+    {LANG_HEIL, OS_LEGEND_MACOS, 34, VAR_ALTGR, NULL},  /* KC_9 */
+    {LANG_HEIL, OS_LEGEND_MACOS, 35, VAR_ALTGR, NULL},  /* KC_0 */
+    {LANG_HEIL, OS_LEGEND_MACOS, 41, VAR_ALTGR, HEBREW_RAFE},  /* KC_MINUS */
+    {LANG_HEIL, OS_LEGEND_MACOS, 42, VAR_ALTGR, NULL},  /* KC_EQUAL */
     {LANG_HEIL, OS_LEGEND_MACOS, 43, VAR_ALTGR, NULL},  /* KC_LBRC */
-    {LANG_HEIL, OS_LEGEND_MACOS, 44, VAR_CAPS, U"]"},  /* KC_RBRC */
     {LANG_HEIL, OS_LEGEND_MACOS, 44, VAR_ALTGR, NULL},  /* KC_RBRC */
-    {LANG_HEIL, OS_LEGEND_MACOS, 45, VAR_SMALL, HEBREW_RAFE},  /* KC_BACKSLASH */
-    {LANG_HEIL, OS_LEGEND_MACOS, 45, VAR_ALTGR, HEBREW_MAQAF},  /* KC_BACKSLASH */
+    {LANG_HEIL, OS_LEGEND_MACOS, 45, VAR_ALTGR, NULL},  /* KC_BACKSLASH */
     {LANG_HEIL, OS_LEGEND_MACOS, 47, VAR_CAPS, U";"},  /* KC_SEMICOLON */
     {LANG_HEIL, OS_LEGEND_WINDOWS, 47, VAR_CAPS, U";"},  /* KC_SEMICOLON */
     {LANG_HEIL, OS_LEGEND_MACOS, 47, VAR_ALTGR, NULL},  /* KC_SEMICOLON */
-    {LANG_HEIL, OS_LEGEND_MACOS, 48, VAR_SHIFT, HEBREW_GERESHAYIM},  /* KC_QUOTE */
     {LANG_HEIL, OS_LEGEND_LINUX, 48, VAR_CAPS, COMMA},  /* KC_QUOTE */
     {LANG_HEIL, OS_LEGEND_MACOS, 48, VAR_CAPS, U"'"},  /* KC_QUOTE */
     {LANG_HEIL, OS_LEGEND_WINDOWS, 48, VAR_CAPS, U"'"},  /* KC_QUOTE */
     {LANG_HEIL, OS_LEGEND_MACOS, 48, VAR_ALTGR, NULL},  /* KC_QUOTE */
-    {LANG_HEIL, OS_LEGEND_MACOS, 49, VAR_CAPS, GRAVE_ACCENT},  /* KC_GRAVE */
     {LANG_HEIL, OS_LEGEND_MACOS, 49, VAR_ALTGR, NULL},  /* KC_GRAVE */
     {LANG_HEIL, OS_LEGEND_MACOS, 50, VAR_CAPS, COMMA},  /* KC_COMMA */
     {LANG_HEIL, OS_LEGEND_WINDOWS, 50, VAR_CAPS, U","},  /* KC_COMMA */
-    {LANG_HEIL, OS_LEGEND_MACOS, 50, VAR_ALTGR, HEBREW_DAGESH},  /* KC_COMMA */
+    {LANG_HEIL, OS_LEGEND_MACOS, 50, VAR_ALTGR, NULL},  /* KC_COMMA */
     {LANG_HEIL, OS_LEGEND_MACOS, 51, VAR_CAPS, U"."},  /* KC_DOT */
     {LANG_HEIL, OS_LEGEND_WINDOWS, 51, VAR_CAPS, U"."},  /* KC_DOT */
     {LANG_HEIL, OS_LEGEND_MACOS, 51, VAR_ALTGR, NULL},  /* KC_DOT */
@@ -18477,10 +18398,10 @@ static const os_legend_t os_legends[] = {
     {LANG_HEIL, OS_LEGEND_WINDOWS, 52, VAR_CAPS, U"/"},  /* KC_SLASH */
     {LANG_HEIL, OS_LEGEND_MACOS, 52, VAR_ALTGR, NULL},  /* KC_SLASH */
     {LANG_HEIL, OS_LEGEND_LINUX, 53, VAR_SMALL, U"<"},  /* KC_NONUS_BACKSLASH */
-    {LANG_HEIL, OS_LEGEND_MACOS, 53, VAR_SMALL, U" "},  /* KC_NONUS_BACKSLASH */
     {LANG_HEIL, OS_LEGEND_LINUX, 53, VAR_SHIFT, U">"},  /* KC_NONUS_BACKSLASH */
-    {LANG_HEIL, OS_LEGEND_MACOS, 53, VAR_SHIFT, NULL},  /* KC_NONUS_BACKSLASH */
+    {LANG_HEIL, OS_LEGEND_MACOS, 53, VAR_SHIFT, U"\x19" U"|"},  /* KC_NONUS_BACKSLASH */
     {LANG_HEIL, OS_LEGEND_LINUX, 53, VAR_CAPS, U"<"},  /* KC_NONUS_BACKSLASH */
+    {LANG_HEIL, OS_LEGEND_MACOS, 53, VAR_CAPS, BACKSLASH},  /* KC_NONUS_BACKSLASH */
     {LANG_HEIL, OS_LEGEND_WINDOWS, 53, VAR_CAPS, BACKSLASH},  /* KC_NONUS_BACKSLASH */
     {LANG_SVSE, OS_LEGEND_MACOS, 4, VAR_ALTGR, E_WITH_ACUTE_SMALL},  /* KC_E */
     {LANG_SVSE, OS_LEGEND_MACOS, 12, VAR_ALTGR, PUNCT_2019},  /* KC_M */
@@ -24097,24 +24018,36 @@ static const os_legend_t os_legends[] = {
     {LANG_LBLU, OS_LEGEND_MACOS, 34, VAR_ALTGR, U"}"},  /* KC_9 */
     {LANG_LBLU, OS_LEGEND_MACOS, 41, VAR_ALTGR, NULL},  /* KC_MINUS */
     {LANG_LBLU, OS_LEGEND_MACOS, 42, VAR_ALTGR, ACUTE_ACCENT},  /* KC_EQUAL */
+    {LANG_LBLU, OS_LEGEND_LINUX, 43, VAR_SMALL, U"\U000000E8"},  /* KC_LBRC */
+    {LANG_LBLU, OS_LEGEND_MACOS, 43, VAR_SMALL, U"\U000000E8"},  /* KC_LBRC */
     {LANG_LBLU, OS_LEGEND_WINDOWS, 43, VAR_SMALL, U"\U000000E8"},  /* KC_LBRC */
+    {LANG_LBLU, OS_LEGEND_LINUX, 43, VAR_SHIFT, U"\U000000FC"},  /* KC_LBRC */
+    {LANG_LBLU, OS_LEGEND_MACOS, 43, VAR_SHIFT, U"\U000000FC"},  /* KC_LBRC */
     {LANG_LBLU, OS_LEGEND_WINDOWS, 43, VAR_SHIFT, U"\U000000FC"},  /* KC_LBRC */
-    {LANG_LBLU, OS_LEGEND_LINUX, 43, VAR_CAPS, U"\U000000DC"},  /* KC_LBRC */
-    {LANG_LBLU, OS_LEGEND_MACOS, 43, VAR_CAPS, U"\U000000DC"},  /* KC_LBRC */
+    {LANG_LBLU, OS_LEGEND_LINUX, 43, VAR_CAPS, U"\U000000C8"},  /* KC_LBRC */
+    {LANG_LBLU, OS_LEGEND_MACOS, 43, VAR_CAPS, U"\U000000E8"},  /* KC_LBRC */
     {LANG_LBLU, OS_LEGEND_WINDOWS, 43, VAR_CAPS, U"\U000000E8"},  /* KC_LBRC */
     {LANG_LBLU, OS_LEGEND_MACOS, 43, VAR_ALTGR, U"\f\f\f" SECTION},  /* KC_LBRC */
     {LANG_LBLU, OS_LEGEND_MACOS, 44, VAR_ALTGR, PUNCT_2018},  /* KC_RBRC */
     {LANG_LBLU, OS_LEGEND_MACOS, 45, VAR_ALTGR, NULL},  /* KC_BACKSLASH */
+    {LANG_LBLU, OS_LEGEND_LINUX, 47, VAR_SMALL, U"\U000000E9"},  /* KC_SEMICOLON */
+    {LANG_LBLU, OS_LEGEND_MACOS, 47, VAR_SMALL, U"\U000000E9"},  /* KC_SEMICOLON */
     {LANG_LBLU, OS_LEGEND_WINDOWS, 47, VAR_SMALL, U"\U000000E9"},  /* KC_SEMICOLON */
+    {LANG_LBLU, OS_LEGEND_LINUX, 47, VAR_SHIFT, U"\U000000F6"},  /* KC_SEMICOLON */
+    {LANG_LBLU, OS_LEGEND_MACOS, 47, VAR_SHIFT, U"\U000000F6"},  /* KC_SEMICOLON */
     {LANG_LBLU, OS_LEGEND_WINDOWS, 47, VAR_SHIFT, U"\U000000F6"},  /* KC_SEMICOLON */
-    {LANG_LBLU, OS_LEGEND_LINUX, 47, VAR_CAPS, U"\U000000D6"},  /* KC_SEMICOLON */
-    {LANG_LBLU, OS_LEGEND_MACOS, 47, VAR_CAPS, U"\U000000D6"},  /* KC_SEMICOLON */
+    {LANG_LBLU, OS_LEGEND_LINUX, 47, VAR_CAPS, U"\U000000C9"},  /* KC_SEMICOLON */
+    {LANG_LBLU, OS_LEGEND_MACOS, 47, VAR_CAPS, U"\U000000E9"},  /* KC_SEMICOLON */
     {LANG_LBLU, OS_LEGEND_WINDOWS, 47, VAR_CAPS, U"\U000000E9"},  /* KC_SEMICOLON */
     {LANG_LBLU, OS_LEGEND_MACOS, 47, VAR_ALTGR, CENT_SIGN},  /* KC_SEMICOLON */
+    {LANG_LBLU, OS_LEGEND_LINUX, 48, VAR_SMALL, U"\U000000E0"},  /* KC_QUOTE */
+    {LANG_LBLU, OS_LEGEND_MACOS, 48, VAR_SMALL, U"\U000000E0"},  /* KC_QUOTE */
     {LANG_LBLU, OS_LEGEND_WINDOWS, 48, VAR_SMALL, U"\U000000E0"},  /* KC_QUOTE */
+    {LANG_LBLU, OS_LEGEND_LINUX, 48, VAR_SHIFT, U"\U000000E4"},  /* KC_QUOTE */
+    {LANG_LBLU, OS_LEGEND_MACOS, 48, VAR_SHIFT, U"\U000000E4"},  /* KC_QUOTE */
     {LANG_LBLU, OS_LEGEND_WINDOWS, 48, VAR_SHIFT, U"\U000000E4"},  /* KC_QUOTE */
-    {LANG_LBLU, OS_LEGEND_LINUX, 48, VAR_CAPS, U"\U000000C4"},  /* KC_QUOTE */
-    {LANG_LBLU, OS_LEGEND_MACOS, 48, VAR_CAPS, U"\U000000C4"},  /* KC_QUOTE */
+    {LANG_LBLU, OS_LEGEND_LINUX, 48, VAR_CAPS, U"\U000000C0"},  /* KC_QUOTE */
+    {LANG_LBLU, OS_LEGEND_MACOS, 48, VAR_CAPS, U"\U000000E0"},  /* KC_QUOTE */
     {LANG_LBLU, OS_LEGEND_WINDOWS, 48, VAR_CAPS, U"\U000000E0"},  /* KC_QUOTE */
     {LANG_LBLU, OS_LEGEND_MACOS, 48, VAR_ALTGR, NULL},  /* KC_QUOTE */
     {LANG_LBLU, OS_LEGEND_LINUX, 50, VAR_ALTGR, PUNCT_2022},  /* KC_COMMA */
@@ -28866,22 +28799,22 @@ static const os_legend_t os_legends[] = {
     {LANG_GPGR, OS_LEGEND_MACOS, 53, VAR_CAPS, U"\f\f\f" SECTION},  /* KC_NONUS_BACKSLASH */
 };
 static const uint16_t os_legend_start[NUM_LANG + 1] = {
-    0, 16, 74, 146, 165, 204, 244, 255, 266, 292, 350, 382, 429, 447, 484, 511,
-    538, 563, 605, 615, 692, 812, 830, 847, 876, 899, 943, 1005, 1037, 1120, 1153, 1187,
-    1203, 1213, 1249, 1293, 1481, 1600, 1666, 1900, 1997, 2144, 2174, 2190, 2217, 2280, 2303, 2421,
-    2491, 2581, 2737, 2742, 2811, 3026, 3036, 3063, 3080, 3100, 3110, 3120, 3130, 3153, 3163, 3171,
-    3183, 3193, 3208, 3223, 3281, 3291, 3438, 3495, 3507, 3607, 3665, 3753, 3763, 3775, 3791, 3807,
-    3817, 3884, 3900, 3916, 3932, 3948, 3964, 3980, 3996, 4012, 4028, 4044, 4060, 4076, 4092, 4108,
-    4124, 4182, 4236, 4257, 4286, 4319, 4353, 4404, 4433, 4491, 4549, 4607, 4665, 4723, 4781, 4839,
-    4897, 4955, 5013, 5113, 5171, 5271, 5329, 5401, 5473, 5545, 5621, 5693, 5705, 5715, 5725, 5735,
-    5774, 5813, 5928, 5977, 5987, 6003, 6013, 6023, 6055, 6085, 6095, 6105, 6115, 6125, 6197, 6222,
-    6245, 6264, 6292, 6338, 6367, 6409, 6451, 6508, 6536, 6552, 6565, 6605, 6618, 6675, 6946, 6958,
-    7062, 7062, 7108, 7177, 7217, 7246, 7282, 7315, 7330, 7374, 7410, 7481, 7496, 7511, 7521, 7577,
-    7587, 7598, 7608, 7688, 7792, 7859, 8003, 8149, 8221, 8239, 8242, 8283, 8374, 8468, 8567, 8749,
-    8953, 9062, 9178, 9448, 9456, 9496, 9613, 9833, 9862, 9893, 9960, 10027, 10042, 10043, 10043, 10047,
-    10095, 10125, 10207, 10217, 10272, 10280, 10288, 10296, 10305, 10315, 10368, 10376, 10384, 10392, 10400, 10417,
-    10434, 10488, 10530, 10531, 10535, 10552, 10562, 10578, 10590, 10627, 10630, 10721, 10770, 10802, 10810, 10838,
-    10867, 10959, 11016, 11055, 11098, 11194,
+    0, 16, 74, 146, 165, 204, 244, 255, 266, 267, 325, 357, 404, 422, 459, 486,
+    513, 538, 580, 590, 667, 733, 751, 768, 797, 820, 864, 926, 958, 1041, 1074, 1108,
+    1124, 1134, 1170, 1214, 1402, 1521, 1587, 1821, 1918, 2065, 2095, 2111, 2138, 2201, 2224, 2342,
+    2412, 2502, 2658, 2663, 2732, 2947, 2957, 2984, 3001, 3021, 3031, 3041, 3051, 3074, 3084, 3092,
+    3104, 3114, 3129, 3144, 3202, 3212, 3359, 3416, 3428, 3528, 3586, 3674, 3684, 3696, 3712, 3728,
+    3738, 3805, 3821, 3837, 3853, 3869, 3885, 3901, 3917, 3933, 3949, 3965, 3981, 3997, 4013, 4029,
+    4045, 4103, 4157, 4178, 4207, 4240, 4274, 4325, 4354, 4412, 4470, 4528, 4586, 4644, 4702, 4760,
+    4818, 4876, 4934, 5034, 5092, 5192, 5250, 5322, 5394, 5466, 5542, 5614, 5626, 5636, 5646, 5656,
+    5695, 5734, 5849, 5898, 5908, 5924, 5934, 5944, 5976, 6006, 6016, 6026, 6036, 6046, 6118, 6143,
+    6166, 6185, 6213, 6259, 6288, 6330, 6384, 6441, 6469, 6485, 6498, 6538, 6551, 6608, 6879, 6891,
+    6995, 6995, 7041, 7110, 7150, 7179, 7215, 7248, 7263, 7307, 7343, 7414, 7429, 7444, 7454, 7510,
+    7520, 7531, 7541, 7621, 7725, 7792, 7936, 8082, 8154, 8172, 8175, 8216, 8307, 8401, 8500, 8682,
+    8886, 8995, 9111, 9381, 9389, 9429, 9546, 9766, 9795, 9826, 9893, 9960, 9975, 9976, 9976, 9980,
+    10028, 10058, 10140, 10150, 10205, 10213, 10221, 10229, 10238, 10248, 10301, 10309, 10317, 10325, 10333, 10350,
+    10367, 10421, 10463, 10464, 10468, 10485, 10495, 10511, 10523, 10560, 10563, 10654, 10703, 10735, 10743, 10771,
+    10800, 10892, 10949, 10988, 11031, 11127,
 };
 //[[[end]]]
 
@@ -29446,40 +29379,61 @@ static const shift_altgr_t shift_altgr[] = {
     {LANG_NLNL, OS_LEGEND_MACOS, 47, U"\U000000DA"},  /* KC_SEMICOLON */
     {LANG_NLNL, OS_LEGEND_MACOS, 52, U"\U000000BF"},  /* KC_SLASH */
     {LANG_HEIL, OS_LEGEND_WINDOWS | OS_LEGEND_LINUX, 0, NULL},  /* KC_A */
+    {LANG_HEIL, OS_LEGEND_MACOS, 1, U"\U0000059C"},  /* KC_B */
     {LANG_HEIL, OS_LEGEND_WINDOWS | OS_LEGEND_LINUX, 2, NULL},  /* KC_C */
-    {LANG_HEIL, OS_LEGEND_WINDOWS | OS_LEGEND_LINUX, 4, NULL},  /* KC_E */
-    {LANG_HEIL, OS_LEGEND_WINDOWS | OS_LEGEND_LINUX | OS_LEGEND_MACOS, 6, NULL},  /* KC_G */
+    {LANG_HEIL, OS_LEGEND_MACOS, 2, U"\U0000059E"},  /* KC_C */
+    {LANG_HEIL, OS_LEGEND_WINDOWS | OS_LEGEND_LINUX | OS_LEGEND_MACOS, 4, NULL},  /* KC_E */
+    {LANG_HEIL, OS_LEGEND_WINDOWS | OS_LEGEND_LINUX, 6, NULL},  /* KC_G */
     {LANG_HEIL, OS_LEGEND_WINDOWS | OS_LEGEND_LINUX, 7, NULL},  /* KC_H */
+    {LANG_HEIL, OS_LEGEND_MACOS, 7, U"\U000005F2\U000005B7"},  /* KC_H */
     {LANG_HEIL, OS_LEGEND_WINDOWS | OS_LEGEND_LINUX | OS_LEGEND_MACOS, 9, NULL},  /* KC_J */
-    {LANG_HEIL, OS_LEGEND_MACOS, 10, NULL},  /* KC_K */
-    {LANG_HEIL, OS_LEGEND_LINUX | OS_LEGEND_MACOS, 11, NULL},  /* KC_L */
+    {LANG_HEIL, OS_LEGEND_LINUX, 11, NULL},  /* KC_L */
     {LANG_HEIL, OS_LEGEND_WINDOWS, 11, U"\U0000201C"},  /* KC_L */
     {LANG_HEIL, OS_LEGEND_WINDOWS | OS_LEGEND_LINUX, 12, NULL},  /* KC_M */
+    {LANG_HEIL, OS_LEGEND_MACOS, 12, U"\U000005E9\U000005C1"},  /* KC_M */
+    {LANG_HEIL, OS_LEGEND_MACOS, 13 | SHIFT_ALTGR_AT_REST, U"\U00002019"},  /* KC_N */
     {LANG_HEIL, OS_LEGEND_WINDOWS | OS_LEGEND_LINUX, 15, NULL},  /* KC_P */
     {LANG_HEIL, OS_LEGEND_WINDOWS | OS_LEGEND_LINUX, 16, NULL},  /* KC_Q */
     {LANG_HEIL, OS_LEGEND_WINDOWS | OS_LEGEND_LINUX, 17, NULL},  /* KC_R */
     {LANG_HEIL, OS_LEGEND_WINDOWS | OS_LEGEND_LINUX, 18, NULL},  /* KC_S */
+    {LANG_HEIL, OS_LEGEND_MACOS, 18, U"\U000005E9\U000005C2"},  /* KC_S */
     {LANG_HEIL, OS_LEGEND_LINUX, 20, NULL},  /* KC_U */
     {LANG_HEIL, OS_LEGEND_WINDOWS, 20, U"\U000005BA"},  /* KC_U */
+    {LANG_HEIL, OS_LEGEND_MACOS, 20, U"\U000005D5\U000005BC"},  /* KC_U */
+    {LANG_HEIL, OS_LEGEND_MACOS, 21 | SHIFT_ALTGR_AT_REST, U"\U0000201D"},  /* KC_V */
     {LANG_HEIL, OS_LEGEND_WINDOWS | OS_LEGEND_LINUX, 22, NULL},  /* KC_W */
     {LANG_HEIL, OS_LEGEND_WINDOWS | OS_LEGEND_LINUX, 23, NULL},  /* KC_X */
     {LANG_HEIL, OS_LEGEND_WINDOWS | OS_LEGEND_LINUX, 24, NULL},  /* KC_Y */
+    {LANG_HEIL, OS_LEGEND_MACOS, 25 | SHIFT_ALTGR_AT_REST, U"\U00002013"},  /* KC_Z */
+    {LANG_HEIL, OS_LEGEND_MACOS, 26, U"\U000005B2"},  /* KC_1 */
+    {LANG_HEIL, OS_LEGEND_MACOS, 27, U"\U000005B3"},  /* KC_2 */
     {LANG_HEIL, OS_LEGEND_WINDOWS | OS_LEGEND_LINUX, 28, NULL},  /* KC_3 */
+    {LANG_HEIL, OS_LEGEND_MACOS, 28, U"\U000005B1"},  /* KC_3 */
     {LANG_HEIL, OS_LEGEND_WINDOWS | OS_LEGEND_LINUX, 29, NULL},  /* KC_4 */
+    {LANG_HEIL, OS_LEGEND_MACOS, 29, U"\U000005B4"},  /* KC_4 */
     {LANG_HEIL, OS_LEGEND_WINDOWS | OS_LEGEND_LINUX, 30, NULL},  /* KC_5 */
+    {LANG_HEIL, OS_LEGEND_MACOS, 30, U"\U000005B5"},  /* KC_5 */
     {LANG_HEIL, OS_LEGEND_WINDOWS | OS_LEGEND_LINUX, 31, NULL},  /* KC_6 */
+    {LANG_HEIL, OS_LEGEND_MACOS, 31, U"\U000005B7"},  /* KC_6 */
     {LANG_HEIL, OS_LEGEND_WINDOWS | OS_LEGEND_LINUX, 32, NULL},  /* KC_7 */
+    {LANG_HEIL, OS_LEGEND_MACOS, 32, U"\U000005B8"},  /* KC_7 */
     {LANG_HEIL, OS_LEGEND_WINDOWS | OS_LEGEND_LINUX, 33, NULL},  /* KC_8 */
-    {LANG_HEIL, OS_LEGEND_WINDOWS | OS_LEGEND_LINUX, 41, NULL},  /* KC_MINUS */
+    {LANG_HEIL, OS_LEGEND_MACOS, 33, U"\U000005BB"},  /* KC_8 */
+    {LANG_HEIL, OS_LEGEND_MACOS, 34, U"\U000005B6"},  /* KC_9 */
+    {LANG_HEIL, OS_LEGEND_MACOS, 35, U"\U000005B0"},  /* KC_0 */
+    {LANG_HEIL, OS_LEGEND_WINDOWS | OS_LEGEND_LINUX | OS_LEGEND_MACOS, 41, NULL},  /* KC_MINUS */
     {LANG_HEIL, OS_LEGEND_WINDOWS | OS_LEGEND_LINUX, 42, NULL},  /* KC_EQUAL */
+    {LANG_HEIL, OS_LEGEND_MACOS, 42, U"\U000005B9"},  /* KC_EQUAL */
     {LANG_HEIL, OS_LEGEND_WINDOWS | OS_LEGEND_LINUX, 43, NULL},  /* KC_LBRC */
     {LANG_HEIL, OS_LEGEND_WINDOWS | OS_LEGEND_LINUX, 44, NULL},  /* KC_RBRC */
     {LANG_HEIL, OS_LEGEND_WINDOWS | OS_LEGEND_LINUX, 45, NULL},  /* KC_BACKSLASH */
+    {LANG_HEIL, OS_LEGEND_MACOS, 45 | SHIFT_ALTGR_AT_REST, U"\U000005BE"},  /* KC_BACKSLASH */
     {LANG_HEIL, OS_LEGEND_LINUX, 47, NULL},  /* KC_SEMICOLON */
     {LANG_HEIL, OS_LEGEND_WINDOWS, 47, U"\U0000201D"},  /* KC_SEMICOLON */
     {LANG_HEIL, OS_LEGEND_WINDOWS | OS_LEGEND_LINUX, 48, NULL},  /* KC_QUOTE */
     {LANG_HEIL, OS_LEGEND_WINDOWS | OS_LEGEND_LINUX, 49, NULL},  /* KC_GRAVE */
     {LANG_HEIL, OS_LEGEND_LINUX, 50, NULL},  /* KC_COMMA */
+    {LANG_HEIL, OS_LEGEND_MACOS, 50, U"\U000005BC"},  /* KC_COMMA */
     {LANG_HEIL, OS_LEGEND_WINDOWS, 50, U"\U00002018"},  /* KC_COMMA */
     {LANG_HEIL, OS_LEGEND_LINUX, 51, NULL},  /* KC_DOT */
     {LANG_HEIL, OS_LEGEND_WINDOWS, 51, U"\U00002019"},  /* KC_DOT */
@@ -35516,21 +35470,21 @@ static const shift_altgr_t shift_altgr[] = {
 };
 static const uint16_t shift_altgr_start[NUM_LANG + 1] = {
     0, 10, 51, 99, 135, 165, 194, 252, 253, 253, 274, 309, 335, 352, 365, 394,
-    407, 433, 478, 488, 518, 557, 597, 633, 672, 711, 797, 872, 933, 1012, 1037, 1070,
-    1102, 1131, 1161, 1190, 1208, 1256, 1302, 1341, 1377, 1380, 1404, 1428, 1475, 1518, 1560, 1575,
-    1607, 1638, 1659, 1659, 1686, 1736, 1746, 1764, 1805, 1829, 1829, 1839, 1849, 1867, 1881, 1889,
-    1900, 1916, 1930, 1944, 1965, 1975, 1997, 2021, 2032, 2060, 2081, 2107, 2117, 2127, 2137, 2161,
-    2171, 2211, 2235, 2259, 2283, 2307, 2331, 2355, 2379, 2403, 2427, 2451, 2475, 2499, 2523, 2547,
-    2571, 2612, 2647, 2685, 2705, 2767, 2817, 2882, 2926, 2947, 2968, 2989, 3010, 3031, 3052, 3073,
-    3094, 3115, 3136, 3164, 3185, 3213, 3234, 3282, 3330, 3378, 3424, 3472, 3483, 3493, 3503, 3513,
-    3543, 3573, 3614, 3654, 3664, 3679, 3689, 3699, 3719, 3741, 3751, 3761, 3771, 3781, 3829, 3850,
-    3888, 3924, 3970, 4006, 4026, 4055, 4102, 4157, 4187, 4211, 4232, 4244, 4265, 4309, 4362, 4362,
-    4413, 4413, 4483, 4529, 4574, 4613, 4634, 4653, 4667, 4698, 4720, 4755, 4769, 4783, 4793, 4822,
-    4832, 4843, 4853, 4885, 4916, 4943, 4963, 4985, 4993, 4996, 4996, 5056, 5087, 5117, 5150, 5216,
-    5296, 5313, 5361, 5420, 5473, 5476, 5495, 5521, 5560, 5590, 5646, 5702, 5715, 5721, 5733, 5739,
-    5752, 5769, 5800, 5810, 5857, 5865, 5873, 5881, 5890, 5900, 5944, 5952, 5960, 5968, 5976, 5991,
-    6001, 6036, 6072, 6085, 6099, 6116, 6132, 6148, 6162, 6181, 6183, 6216, 6256, 6285, 6297, 6321,
-    6346, 6420, 6484, 6533, 6548, 6586,
+    407, 433, 478, 488, 518, 578, 618, 654, 693, 732, 818, 893, 954, 1033, 1058, 1091,
+    1123, 1152, 1182, 1211, 1229, 1277, 1323, 1362, 1398, 1401, 1425, 1449, 1496, 1539, 1581, 1596,
+    1628, 1659, 1680, 1680, 1707, 1757, 1767, 1785, 1826, 1850, 1850, 1860, 1870, 1888, 1902, 1910,
+    1921, 1937, 1951, 1965, 1986, 1996, 2018, 2042, 2053, 2081, 2102, 2128, 2138, 2148, 2158, 2182,
+    2192, 2232, 2256, 2280, 2304, 2328, 2352, 2376, 2400, 2424, 2448, 2472, 2496, 2520, 2544, 2568,
+    2592, 2633, 2668, 2706, 2726, 2788, 2838, 2903, 2947, 2968, 2989, 3010, 3031, 3052, 3073, 3094,
+    3115, 3136, 3157, 3185, 3206, 3234, 3255, 3303, 3351, 3399, 3445, 3493, 3504, 3514, 3524, 3534,
+    3564, 3594, 3635, 3675, 3685, 3700, 3710, 3720, 3740, 3762, 3772, 3782, 3792, 3802, 3850, 3871,
+    3909, 3945, 3991, 4027, 4047, 4076, 4123, 4178, 4208, 4232, 4253, 4265, 4286, 4330, 4383, 4383,
+    4434, 4434, 4504, 4550, 4595, 4634, 4655, 4674, 4688, 4719, 4741, 4776, 4790, 4804, 4814, 4843,
+    4853, 4864, 4874, 4906, 4937, 4964, 4984, 5006, 5014, 5017, 5017, 5077, 5108, 5138, 5171, 5237,
+    5317, 5334, 5382, 5441, 5494, 5497, 5516, 5542, 5581, 5611, 5667, 5723, 5736, 5742, 5754, 5760,
+    5773, 5790, 5821, 5831, 5878, 5886, 5894, 5902, 5911, 5921, 5965, 5973, 5981, 5989, 5997, 6012,
+    6022, 6057, 6093, 6106, 6120, 6137, 6153, 6169, 6183, 6202, 6204, 6237, 6277, 6306, 6318, 6342,
+    6367, 6441, 6505, 6554, 6569, 6607,
 };
 //[[[end]]]
 

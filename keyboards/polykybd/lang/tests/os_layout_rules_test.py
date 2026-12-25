@@ -43,6 +43,24 @@ class EveryKeyShowsWhatTheLayoutTypesTest(unittest.TestCase):
         self.assertEqual([(t, o) for t, per_os in over.items() for o, rows in per_os.items() if "KC_NONUS_HASH" in rows], [])
 
 
+class JapaneseTest(unittest.TestCase):
+    def test_ja_jp_is_the_jis_keyboard_and_ja_us_the_101_key_one(self):
+        # Windows types the symbols of the hardware keyboard type. The machines that the
+        # layouts are read on have the 101-key type, so a measurement of the Japanese layout
+        # shows the symbols of ja-US.
+        contract = legends.load("os_layouts.yaml")["languages"]
+        self.assertTrue(contract["ja-JP"]["windows"].get("not_compared"))
+        tabs, over, names = legends.tables(), legends.load("os_legends.yaml"), legends.names_to_cp()
+        for tag, keys in (("ja-JP", {"KC_2": '2"', "KC_EQUAL": "^~", "KC_LBRC": "@`", "KC_QUOTE": ":*"}),
+                          ("ja-US", {"KC_2": "2@", "KC_EQUAL": "=+", "KC_LBRC": "[{", "KC_QUOTE": "'\""})):
+            for system in ("windows", "linux"):
+                drawn = legends.drawn(tag, system, tabs[tag], tabs["en-US"], over, names)
+                for row, (base, shift) in keys.items():
+                    self.assertEqual([drawn[row]["base"], drawn[row]["shift"]], [base, shift], (tag, system, row))
+            # Left of 1: the JIS key switches the input method, the 101-key one types a `.
+            self.assertEqual(drawn["KC_GRAVE"]["base"], {"ja-JP": "\U00100027", "ja-US": "`"}[tag])
+
+
 class LettersOfTheLanguageTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

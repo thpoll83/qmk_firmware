@@ -415,6 +415,7 @@ si-LK:
     KC_EQUAL: {altgr: ""}
     KC_BACKSLASH: {shift: 'U"\x19" SINH_CJ_200D_0DCA', altgr: ""}
     KC_SEMICOLON: {altgr: ""}
+    KC_SPACE: {base: "ICON_SPACE", shift: 'U"NBSP"', caps: "ICON_SPACE"}
 
 km-KH:
   linux:
@@ -509,7 +510,7 @@ km-KH:
     KC_COMMA: {base: "KHMER_17A6", shift: "KHMER_17B1", caps: "COMMA", altgr: "COMMA"}
     KC_DOT: {shift: "KHMER_17D5", caps: ".", altgr: 'U"\f\f\f\b\b\b" U"."'}
     KC_SLASH: {base: "KHMR_DC_17CA", shift: "KHMER_17AF", caps: "/", altgr: "?"}
-    KC_SPACE: {base: "", shift: "", caps: ""}
+    KC_SPACE: {base: "ICON_SPACE", shift: 'U"ZWSP"', caps: "ICON_SPACE"}
 
 lo-LA:
   linux:
@@ -590,7 +591,6 @@ lo-LA:
     KC_COMMA: {caps: "COMMA"}
     KC_DOT: {caps: "."}
     KC_SLASH: {caps: "/"}
-    KC_SPACE: {base: "", shift: "", caps: ""}
 
 my-MM:
   linux:
@@ -670,6 +670,7 @@ my-MM:
     KC_GRAVE: {caps: "GRAVE_ACCENT"}
     KC_NONUS_BACKSLASH: {base: 'U" "', shift: "", caps: "", altgr: ""}
     KC_DOT: {altgr: "ARMENIAN_2026"}
+    KC_SPACE: {base: "ICON_SPACE", shift: 'U"ZWSP"', caps: "ICON_SPACE"}
 
 bo-CN:
   linux:
@@ -776,6 +777,7 @@ bo-CN:
     KC_DOT: {base: "TIBETAN_0F49", shift: "", caps: ".", altgr: ""}
     KC_SLASH: {base: "TIBETAN_0F0D", shift: "TIBETAN_0F0F", caps: "/", altgr: ""}
     KC_NONUS_BACKSLASH: {caps: 'U"\f\f\f" SECTION'}
+    KC_SPACE: {base: "TIBETAN_0F0B", shift: "ICON_SPACE", caps: "TIBETAN_0F0B"}
 
 dz-BT:
   linux:
@@ -785,7 +787,6 @@ dz-BT:
     KC_4: {caps: ""}
   macos:
     KC_NONUS_BACKSLASH: {base: ""}
-    KC_SPACE: {base: "", shift: "", caps: ""}
 
 dv-MV:
   linux:
@@ -1105,6 +1106,7 @@ fa-IR:
     KC_GRAVE: {base: "ARABIC_PEH", shift: "/", caps: "ARABIC_PEH"}
     KC_DOT: {shift: "<"}
     KC_NONUS_BACKSLASH: {shift: "/"}
+    KC_SPACE: {base: "ICON_SPACE", shift: 'U"ZWNJ"', caps: "ICON_SPACE"}
 
 ar-SA:
   linux:
@@ -2929,6 +2931,7 @@ sd-PK:
     KC_NONUS_BACKSLASH: {base: 'U"\x10" U"ZWJ"', shift: "DEVISION_SIGN", caps: 'U"\x10" U"ZWJ"', altgr: "~"}
     KC_LBRC: {altgr: "}"}
     KC_RBRC: {altgr: "{"}
+    KC_SPACE: {base: "ICON_SPACE", shift: 'U"ZWNJ"', caps: "ICON_SPACE"}
 
 ur-PK:
   linux:
@@ -4491,6 +4494,7 @@ th-TH:
     KC_DOT: {caps: "."}
     KC_SLASH: {caps: "/"}
     KC_NONUS_BACKSLASH: {base: 'U" "'}
+    KC_SPACE: {base: "ICON_SPACE", shift: 'U"ZWSP"', caps: "ICON_SPACE"}
 
 bn-IN:
   linux:
@@ -7181,6 +7185,7 @@ ps-AF:
     KC_NONUS_BACKSLASH: {base: 'U"\x10" U"ZWJ"', shift: "DEVISION_SIGN", caps: 'U"\x10" U"ZWJ"', altgr: "~"}
     KC_Z: {base: 'U"\f\f\f\x06\x06" ARABIC_06CD', caps: "ARABIC_06CD"}
     KC_7: {shift: "DBL_ANGLE_QMARK_L"}
+    KC_SPACE: {base: "ICON_SPACE", shift: 'U"ZWNJ"', caps: "ICON_SPACE"}
 
 iu-CA:
   linux:

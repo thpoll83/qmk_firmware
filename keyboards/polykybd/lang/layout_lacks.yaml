@@ -37,7 +37,7 @@ system-default:
     fr-MG: {windows: "æ œ"}
     fr-NC: {windows: "æ œ"}
     fr-CA: {windows: "æ œ"}
-    km-KH: {windows: "ឲ ្"}
+    km-KH: {windows: "ឲ"}
     mr-IN: {windows: "ऌ"}
     ne-NP: {windows: "ऌ ऍ ऑ ळ ़ ऽ ॅ ॉ ॐ"}
     fi-FI: {windows macos: "š ž"}

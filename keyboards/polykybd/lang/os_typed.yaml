@@ -2565,6 +2565,7 @@ windows:
       KC_COMMA: ["អ", ",", "‹"]
       KC_DOT: ["។", ".", "›", "ឝ"]
       KC_SLASH: ["\u200B", "?", "៕", "ឞ"]
+      KC_SPACE: ["្", "␣"]
   "00000454":
     name: "Lao"
     keys:
@@ -2615,6 +2616,7 @@ windows:
       KC_COMMA: ["ມ", "ໝ"]
       KC_DOT: ["ໃ", "$"]
       KC_SLASH: ["ຝ", ")"]
+      KC_SPACE: ["␣", "\u200B"]
   "0000045c":
     name: "Cherokee Nation"
     keys:
@@ -3800,6 +3802,7 @@ windows:
       KC_COMMA: ["ས", "ྶ", ",", "࿙"]
       KC_DOT: ["ཧ", "ྷ", ".", "࿚"]
       KC_SLASH: ["ཨ", "ྸ", "/", "?"]
+      KC_SPACE: ["་", "␣"]
   "00001009":
     name: "Canadian French"
     keys:

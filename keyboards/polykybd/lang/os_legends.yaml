@@ -460,7 +460,7 @@ km-KH:
     KC_DOT: {shift: "KHMER_17D5", altgr: "."}
     KC_SLASH: {base: "KHMR_DC_17CA", caps: "KHMR_DC_17CA", altgr: "/"}
     KC_NONUS_BACKSLASH: {base: "<", shift: ">", caps: "<", altgr: "|"}
-    KC_SPACE: {base: 'U"\x10" U"ZWSP"', shift: "ICON_SPACE", caps: 'U"\x10" U"ZWSP"'}
+    KC_SPACE: {base: 'U"\x10" U"ZWSP"', caps: 'U"\x10" U"ZWSP"'}
   macos:
     KC_A: {shift: "KHMER_17AB", caps: "a", altgr: ""}
     KC_B: {caps: "b", altgr: ""}
@@ -509,6 +509,7 @@ km-KH:
     KC_COMMA: {base: "KHMER_17A6", shift: "KHMER_17B1", caps: "COMMA", altgr: "COMMA"}
     KC_DOT: {shift: "KHMER_17D5", caps: ".", altgr: 'U"\f\f\f\b\b\b" U"."'}
     KC_SLASH: {base: "KHMR_DC_17CA", shift: "KHMER_17AF", caps: "/", altgr: "?"}
+    KC_SPACE: {base: "", shift: "", caps: ""}
 
 lo-LA:
   linux:
@@ -540,6 +541,7 @@ lo-LA:
     KC_U: {shift: ""}
     KC_Y: {shift: ""}
     KC_EQUAL: {shift: ""}
+    KC_SPACE: {base: "", shift: "", caps: ""}
   macos:
     KC_A: {caps: "a"}
     KC_B: {caps: "b"}
@@ -588,6 +590,7 @@ lo-LA:
     KC_COMMA: {caps: "COMMA"}
     KC_DOT: {caps: "."}
     KC_SLASH: {caps: "/"}
+    KC_SPACE: {base: "", shift: "", caps: ""}
 
 my-MM:
   linux:
@@ -780,9 +783,9 @@ dz-BT:
     KC_H: {altgr: "PUNCT_203A"}
     KC_NONUS_BACKSLASH: {base: "TIBETAN_0F0D", shift: "TIBETAN_0F11", caps: "TIBETAN_0F0D", altgr: "TIBETAN_0F10"}
     KC_4: {caps: ""}
-    KC_SPACE: {base: "TIBETAN_0F0B", shift: "ICON_SPACE", caps: "TIBETAN_0F0B"}
   macos:
     KC_NONUS_BACKSLASH: {base: ""}
+    KC_SPACE: {base: "", shift: "", caps: ""}
 
 dv-MV:
   linux:

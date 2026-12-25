@@ -45,6 +45,7 @@
 #include "lib/system/boot_diag.h"                    // emit_boot_banner(), splash_progress(), SPLASH_DONE
 #include "lib/drivers/crash_record.h"            // crash_record_init(), the watchdog, the phase breadcrumb
 #include "dev/diag/usb_stress.h"              // no-op unless -e POLYKYBD_USB_STRESS=yes
+#include "dev/diag/power_diag.h"              // no-op unless -e POLYKYBD_POWER_DIAG=yes
 #include "base/status_brightness.h"      // one brightness scale for keycaps + status OLED
 #include "lib/split_link/slave_data.h"                   // slave_data_register(), slave_data_crash_pull_tick()
 
@@ -71,6 +72,8 @@
 
 // For fontpack_init() in board_init.c, which cannot include fonts/gfx_used_fonts.h.
 const uint8_t resident_font_count = (uint8_t)RESIDENT_FONT_COUNT;
+_Static_assert(RESIDENT_FONT_COUNT <= FONTPACK_MAX_RESIDENT,
+               "raise FONTPACK_MAX_RESIDENT (base/fontpack.h): g_all_fonts would drop pack fonts");
 
 // ⚠️ The KC_OS_* range and enum poly_os map by position onto polymod_os_actions' rows
 // and columns. These asserts are the whole contract; every row is pinned because an
@@ -305,6 +308,7 @@ void housekeeping_task_user(void) {
     crash_watchdog_feed();
     (void)crash_phase_enter(CRASH_PHASE_LOOP, 0);
     usb_stress_task();   // test builds only (POLYKYBD_USB_STRESS)
+    power_diag_hk_tick(); // test builds only (POLYKYBD_POWER_DIAG)
 #ifdef RGB_MATRIX_ENABLE
     flash_rgb_tick();   // light the matrix while a font-pack/firmware flash runs
     tutorial_rgb_tick(); // …and own it through the first-run show and the lesson

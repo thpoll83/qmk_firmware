@@ -165,6 +165,15 @@ resume path restored 60. **The lesson generalises — a flag that a periodic tas
 re-asserts every pass can never be used as a change EDGE.** The restore is now keyed
 off `contrast_changed || idle_changed`.
 
+⚠️ **`apply_state_diff()` compares against what the panels show, not against the last
+synced copy (fixed 2026-12-25).** The synced copy `g_state` starts as zeros, and
+the boot lights the panels from EEPROM. When the master suspended before its first sync
+(USB power, laptop off on its charger), the first frame said "contrast 0, flags 0", the
+same as the zeros, so neither half switched off. Now `set_displays()` records the
+contrast and idle mode it applied (`displays_shown()`), and `display_sync.c` records
+whether the status panel was last switched on or off. `contrast_changed`,
+`idle_changed` and `status_disp_changed` are computed against those records.
+
 ⚠️ **`g_user_brightness` is MASTER-side policy; on the slave it is a best-effort
 shadow.** `split_sync.c` updates it from the incoming sync on an EDGE
 (`incoming->contrast != current->contrast`) that is **skipped** whenever the same

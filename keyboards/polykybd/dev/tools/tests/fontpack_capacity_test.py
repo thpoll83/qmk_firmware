@@ -1,9 +1,9 @@
 # Copyright 2026 thpoll83
 # SPDX-License-Identifier: GPL-2.0-or-later
-"""The firmware holds at most FONTPACK_MAX_FONTS fonts: the resident ones plus every
-font of every bundle. fontpack_assemble() cuts the list at that limit without an
-error, so a font past it simply does not draw. Tier 3a went over the old limit of
-200 (24 resident + 181 pack) and lost its last 5 fonts that way."""
+"""The firmware holds at most FONTPACK_MAX_FONTS pack fonts (every font of every
+bundle) and FONTPACK_MAX_RESIDENT resident ones. Until 2026-12-25 one limit of 255
+covered both, and fontpack_assemble() cut the list there without an error: 24 resident
++ 234 pack fonts lost the flags font, so every language key showed its letters."""
 import json
 import os
 import re
@@ -21,8 +21,9 @@ def _read(*parts):
 class FontpackCapacityTest(unittest.TestCase):
 
     def test_resident_and_pack_fonts_fit_the_font_table(self):
-        limit = int(re.search(r"#define\s+FONTPACK_MAX_FONTS\s+(\d+)",
-                              _read("base", "fontpack.h")).group(1))
+        header = _read("base", "fontpack.h")
+        limit = int(re.search(r"#define\s+FONTPACK_MAX_FONTS\s+(\d+)", header).group(1))
+        res_limit = int(re.search(r"#define\s+FONTPACK_MAX_RESIDENT\s+(\d+)", header).group(1))
         body = re.search(r"RESIDENT_FONTS\s*\[\]\s*=\s*\{(.*?)\};",
                          _read("fonts", "gfx_used_fonts.h"), re.S).group(1)
         resident = len(re.findall(r"&\w+", body))
@@ -31,9 +32,11 @@ class FontpackCapacityTest(unittest.TestCase):
         pack = sum(b.get("font_count", 0) for b in bundles)
         self.assertGreater(resident, 0)
         self.assertGreater(pack, 0)
-        self.assertLessEqual(resident + pack, limit,
-                             f"{resident} resident + {pack} pack fonts > FONTPACK_MAX_FONTS "
-                             f"{limit}: fontpack_assemble() drops the rest")
+        self.assertLessEqual(pack, limit,
+                             f"{pack} pack fonts > FONTPACK_MAX_FONTS {limit}: the loader "
+                             f"refuses the bundle that passes it")
+        self.assertLessEqual(resident, res_limit,
+                             f"{resident} resident fonts > FONTPACK_MAX_RESIDENT {res_limit}")
 
     def test_the_limit_fits_the_uint8_t_counters(self):
         limit = int(re.search(r"#define\s+FONTPACK_MAX_FONTS\s+(\d+)",

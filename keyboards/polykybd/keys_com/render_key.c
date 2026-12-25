@@ -77,7 +77,7 @@ static void render_macro_key(uint8_t id);   // defined below, used from render_k
 // ⚠️ An icon that overflows at native size is halved (2x2-OR), not dropped: a 40 px
 // pack emoji does not fit the ~29 rows a caption leaves, and the host preview mirrors
 // this placement.
-static bool draw_macro_mark(const GFXfont* const* fonts, uint8_t count,
+static bool draw_macro_mark(const GFXfont* const* fonts, font_count_t count,
                             const uint32_t* mark, int8_t free_rows,
                             const GFXglyph* glyph, uint32_t cp) {
     int8_t xmin, xmax, ymin, ymax;
@@ -643,7 +643,7 @@ static bool draw_macro_caption_big(const uint32_t* text) {
 
     for (uint8_t tier = 0; tier < 4; tier++) {
         const GFXfont* const* fonts = NULL;
-        uint8_t               count = 0;
+        font_count_t          count = 0;
         const uint32_t*       run   = text;
 
         switch (tier) {

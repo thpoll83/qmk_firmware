@@ -289,7 +289,7 @@ static bool select_display_raw(uint8_t row, uint8_t disp_col) {
 extern const GFXfont NotoSans_Regular_Mid_19px7b;
 static const GFXfont *const hud_label_fonts[] = {&NotoSans_Regular_Mid_19px7b};
 
-static int8_t center_x(const GFXfont *const *fonts, uint8_t n, const uint32_t *text) {
+static int8_t center_x(const GFXfont *const *fonts, font_count_t n, const uint32_t *text) {
     int8_t gmin = 0, gmax = 0;
     kdisp_gfx_text_bounds(fonts, n, text, &gmin, &gmax);
     return (int8_t)(BUFFER_X + (SCREEN_WIDTH - (gmax - gmin)) / 2 - gmin);

@@ -201,10 +201,10 @@ int poly_fuzz_fontpack(const uint8_t *data, size_t size) {
         const fontpack_header_t *h   = (const fontpack_header_t *)b;
         const fontpack_font_t   *tbl = (const fontpack_font_t *)(b + h->font_table_off);
         const uint8_t            n   = fontpack_font_count();
-        // The table holds FONTPACK_MAX_FONTS entries: pack fonts past it are
-        // dropped, the first `m` in global order are kept.
-        const uint8_t m = n > FONTPACK_MAX_FONTS - n_res ? FONTPACK_MAX_FONTS - n_res : n;
-        // 1: every pack font that fits is in the table, after the resident fonts.
+        // The table holds FONTPACK_MAX_RESIDENT + FONTPACK_MAX_FONTS entries, so no
+        // pack font is dropped.
+        const uint8_t m = n;
+        // 1: every pack font is in the table, after the resident fonts.
         if (n != h->font_count || g_all_font_count != n_res + m) {
             rc = 1;
         }

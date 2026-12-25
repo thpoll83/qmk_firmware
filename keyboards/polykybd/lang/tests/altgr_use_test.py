@@ -49,6 +49,20 @@ class AltgrUseTest(unittest.TestCase):
         self.assertEqual((shown["KC_4"], shown["KC_MINUS"]), ("¢", "–"))
         self.assertFalse([row for row in shown if altgr_use.is_letter_key(row)])
 
+    def test_shift_altgr_alone_shows_at_rest_when_it_is_an_everyday_character(self):
+        def rows(tag, os_name):
+            return {r[3:] for r in self.use.at_rest(tag, os_name)}
+        self.assertEqual(rows("ru-RU", "macos"), {"0", "1", "9", "BACKSLASH", "NONUS_HASH"})     # } ™ { |
+        self.assertEqual(rows("lv-LV", "windows"), {"5", "7", "8"})                              # ° ± ×
+        self.assertEqual(rows("hi-IN", "windows"), {"H"})       # फ़, and not the religious ॐ on X
+        self.assertEqual(rows("fa-IR", "linux"), {"1", "9", "0"})   # 2 to 8 have an AltGr hint
+
+    def test_a_rare_shift_altgr_character_does_not_show_at_rest(self):
+        for tag, os_name, row, char in (("en-GB", "linux", "KC_NONUS_BACKSLASH", "¦"), ("mr-IN", "windows", "KC_Z", "ऽ"),
+                                        ("kn-IN", "windows", "KC_F", "ಌ"), ("bn-BD", "macos", "KC_1", "৴")):
+            self.assertEqual(self.use.wanted(tag, os_name)[row], ("", char))        # with Shift held
+            self.assertNotIn(row, self.use.at_rest(tag, os_name), (tag, char))
+
     def test_a_character_is_shown_on_one_key(self):
         for tag in self.use.tabs:
             for os_name in altgr_use.SYSTEMS:

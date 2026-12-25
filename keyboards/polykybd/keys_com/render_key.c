@@ -529,6 +529,8 @@ bool render_key(uint16_t keycode, led_t state, uint8_t mods) {
         // (HINT_HELD) has no hint with Shift either.
         letter = translate_keycode_only_altgr(local_state->lang, keycode);
         letter = cell_is_held_only(letter) ? NULL : translate_keycode_altgr_hint(local_state->lang, keycode, shift);
+        // No AltGr hint: the Shift+AltGr character, with every other line dark.
+        const bool alt_dim = !shift && letter == NULL && (letter = translate_keycode_rest_hint(local_state->lang, keycode)) != NULL;
         const bool alt_keep_top = cell_keeps_top(letter);  // before ½ prepends \x10
         if (letter != NULL) {
             int8_t v_off = get_setting(v_set, local_state->lang, VAR_ALTGR);
@@ -587,6 +589,12 @@ bool render_key(uint16_t keycode, led_t state, uint8_t mods) {
                         if (want < preview_x) preview_x = (int8_t)want;
                         // The pull only moves left; re-clamp through the shared helper.
                         clamp_legend(&preview_x, &preview_y, pmin, pmax, pymin, pymax, shift_keep_top);
+                        // No room on the left: a hint without a cell of its own, whose
+                        // position nobody can tune, goes to the right of the preview.
+                        if (alt_dim && alt_x + amin < preview_x + pmax + 2) {
+                            alt_x = (int8_t)(preview_x + pmax + 2 - amin);
+                            clamp_legend(&alt_x, &alt_y, amin, amax, aymin, aymax, alt_keep_top);
+                        }
                     }
                 }
             }
@@ -595,8 +603,12 @@ bool render_key(uint16_t keycode, led_t state, uint8_t mods) {
         draw_main_legend(&base_plan);
         if (shift_letter != NULL)
             kdisp_write_gfx_text(g_all_fonts, g_all_font_count, preview_x, preview_y, shift_letter);
-        if (alt_letter != NULL)
+        if (alt_letter != NULL) {
+            // The top line of the ink is lit, so that a line one pixel thick stays.
+            if (alt_dim) kdisp_set_gfx_scanline(true, (uint8_t)(alt_y + aymin));
             kdisp_write_gfx_text(g_all_fonts, g_all_font_count, alt_x, alt_y, alt_letter);
+            if (alt_dim) kdisp_set_gfx_scanline(false, 0);
+        }
         return true;
     }
     return false;

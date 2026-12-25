@@ -289,10 +289,15 @@ Fonts for the per-keycap OLEDs are generated using the `fontconvert` tool from t
     committing.
   - **In a fresh cloud container, build the pinned fontconvert yourself.** The
     `Adafruit-GFX-Library` repo is public: clone it to `/home/user/Adafruit-GFX-Library`,
-    check out the commit that reproduced the committed headers
-    (`git checkout 3659f73203cb`, 2026-10-30), build per `fontconvert/README.md` (`cmake -DCMAKE_BUILD_TYPE=Release ..` then
+    stay on `master`, build per `fontconvert/README.md` (`cmake -DCMAKE_BUILD_TYPE=Release ..` then
     `cmake --build .`; it fetches FreeType and HarfBuzz itself), and copy the binary to
-    `/tmp/fontconvert_pinned`. `dl-fonts.sh` ran through. Before changing a font, prove
+    `/tmp/fontconvert_pinned`. ⚠️ Do not build a commit older than Adafruit-GFX-Library#21
+    (2026-12-20), such as `3659f73203cb`, which this text named before. It wraps glyph
+    offsets at 65536, and `gen-lang-fonts.sh` then stops in `regional_flags.py` `paint()`
+    with `ValueError: min() iterable argument is empty`. The tool source of `master` at
+    `19fe005` reproduced `flag_fonts.h`, `latin_fonts.h`, `arabic_fonts.h` and
+    `hebrew_fonts.h` byte for byte (2026-12-25, with the paths in the provenance comments
+    matched). Before changing a font, prove
     the build: `--only latin --check` printed "match", and re-running one font's
     provenance command and comparing its block with the committed header showed it
     identical (2026-10-30, `_CurrencySigns_` and `_MathHints_`).

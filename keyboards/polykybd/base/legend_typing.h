@@ -109,7 +109,7 @@ static inline uint8_t ltype_text(const uint32_t *legend, bool altgr, bool shift,
         uint8_t  parts                 = 1;
         if (text[i] >= LTYPE_DEAD_FIRST && text[i] <= LTYPE_DEAD_LAST) return 0;
         const bool own = text[i] >= 0xE000u && text[i] <= 0xF8FFu;
-        if (own || (text[i] >= 0xFDF2u && text[i] <= 0xFEFCu)) {
+        if (own || (text[i] >= 0xFEF5u && text[i] <= 0xFEFCu)) {
             const uint8_t stands_for = mark(text[i], part);
             if (own && stands_for == 0u) return 0;
             if (stands_for) parts = stands_for;

@@ -137,6 +137,11 @@ class TypedLegendsTest(unittest.TestCase):
             self.assertEqual(want, char)
             self.assertEqual(type_all([(cps, False)], shift=True, altgr=False), [char])
 
+    def test_allah_is_one_character(self):
+        _, _, _, _, cps, want = {e[:3]: e for e in shown_and_typed("shift")}["dv-MV", "windows", "KC_F"]
+        self.assertEqual(type_all([(cps, False)], shift=True, altgr=False), [want])
+        self.assertEqual(want, "\ufdf2")
+
     def test_a_legend_with_a_combining_mark_is_typed_whole(self):
         overrides, names = sa.legends.load("os_legends.yaml"), sa.legends.names_to_cp()
         glyph = {n: int(str(h), 16) for n, h in sa.legends.load("lut/named_glyphs.yaml")["glyphs"] if n in names}

@@ -5556,16 +5556,16 @@ ta-IN:
     KC_T: {shift: "X", altgr: "TAML_DC_0BC7"}
     KC_GRAVE: {base: 'U" "', shift: "", caps: ""}
     KC_NONUS_BACKSLASH: {base: "GRAVE_ACCENT", shift: "~", caps: "GRAVE_ACCENT"}
-    KC_C: {altgr: "TAML_DC_0BCA"}
+    KC_C: {shift: 'U"\x19\x10" U"௵"', altgr: "TAML_DC_0BCA"}
     KC_D: {altgr: "TAML_DC_0BC1"}
-    KC_E: {shift: 'U"\x10" TAMIL_0B9C', altgr: "TAML_DC_0BC2"}
+    KC_E: {shift: 'U"\x19" TAMIL_0B9C', altgr: "TAML_DC_0BC2"}
     KC_G: {altgr: "TAML_DC_0BC6"}
     KC_Q: {altgr: "TAML_DC_0BBE"}
     KC_R: {shift: 'U"\x10" TAMIL_0BB9', altgr: "TAML_DC_0BC8"}
     KC_S: {altgr: "TAML_DC_0BBF"}
     KC_W: {altgr: "TAML_DC_0BC0"}
     KC_X: {altgr: "TAML_DC_0BCB"}
-    KC_Z: {altgr: "TAML_DC_0BCC"}
+    KC_Z: {base: 'U"\x1B" TAMIL_0B94', shift: 'U"\x19\x10" U"௳"', caps: 'U"\x1B" TAMIL_0B94', altgr: "TAML_DC_0BCC"}
     KC_MINUS: {altgr: 'U"–"'}
     KC_DOT: {altgr: "PUNCT_2022"}
     KC_Y: {shift: 'U"\x19" TAML_CJ_0BB8_0BCD_0BB0_0BC0'}
@@ -7605,7 +7605,7 @@ gu-IN:
     KC_NONUS_BACKSLASH: {base: 'U"\f\f\f" SECTION', shift: 'U"\f\f\f" PLUS_MINUS', caps: 'U" "'}
     KC_M: {altgr: "<"}
     KC_RBRC: {altgr: "EQUALS"}
-    KC_BACKSLASH: {altgr: 'U"\x10" BACKSLASH'}
+    KC_BACKSLASH: {shift: 'U"\x19" GUJARATI_0A91', altgr: "BACKSLASH"}
     KC_SEMICOLON: {altgr: ";"}
     KC_QUOTE: {altgr: "'"}
 

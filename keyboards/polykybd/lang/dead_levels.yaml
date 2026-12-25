@@ -50,7 +50,7 @@ ca-ES: {KC_LBRC: [shift, shift_altgr], KC_QUOTE: [shift, shift_altgr], KC_SEMICO
 bs-BA: {KC_MINUS: [altgr], KC_EQUAL: [altgr], KC_1: [altgr], KC_2: [altgr], KC_3: [altgr], KC_4: [altgr], KC_5: [altgr], KC_6: [altgr], KC_7: [altgr], KC_8: [altgr], KC_9: [altgr], KC_0: [altgr], KC_LBRC: [shift_altgr], KC_RBRC: [shift_altgr], KC_BACKSLASH: [shift_altgr], KC_QUOTE: [shift_altgr]}
 fr-CH: {KC_EQUAL: [shift, altgr, shift_altgr], KC_MINUS: [altgr], KC_LBRC: [shift_altgr], KC_RBRC: [shift_altgr], KC_BACKSLASH: [shift_altgr], KC_QUOTE: [shift_altgr]}
 sl-SI: {KC_MINUS: [altgr], KC_EQUAL: [altgr], KC_1: [altgr], KC_2: [altgr], KC_3: [altgr], KC_4: [altgr], KC_5: [altgr], KC_6: [altgr], KC_7: [altgr], KC_8: [altgr], KC_9: [altgr], KC_0: [altgr], KC_LBRC: [shift_altgr], KC_RBRC: [shift_altgr], KC_BACKSLASH: [shift_altgr], KC_QUOTE: [shift_altgr]}
-fo-FO: {KC_EQUAL: [shift], KC_RBRC: [altgr, shift_altgr], KC_QUOTE: [altgr, shift_altgr]}
+fo-FO: {KC_EQUAL: [shift], KC_LBRC: [altgr, shift_altgr], KC_RBRC: [altgr, shift_altgr], KC_QUOTE: [altgr, shift_altgr]}
 fr-CD: {KC_LBRC: [shift], KC_EQUAL: [shift_altgr], KC_RBRC: [shift_altgr]}
 fr-CI: {KC_LBRC: [shift], KC_EQUAL: [shift_altgr], KC_RBRC: [shift_altgr]}
 fr-CM: {KC_LBRC: [shift], KC_EQUAL: [shift_altgr], KC_RBRC: [shift_altgr]}

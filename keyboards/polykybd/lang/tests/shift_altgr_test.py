@@ -86,8 +86,8 @@ class TypedLevelsTest(unittest.TestCase):
     def test_only_altgr(self):
         self.assertEqual(self.typed["ar-AE"]["linux"]["KC_SLASH"], ["٭", ""])
 
-    def test_right_to_left_brackets_are_mirrored(self):
-        self.assertEqual(self.typed["ar-AE"]["linux"]["KC_BACKSLASH"][0], "⟩")
+    def test_a_right_to_left_language_has_the_brackets_that_it_types(self):
+        self.assertEqual(self.typed["ar-AE"]["linux"]["KC_BACKSLASH"][0], "⟨")
         self.assertEqual(self.typed["en-IE"]["linux"]["KC_Z"], ["⟨", "⟩"])
 
     def test_the_iso_key_has_no_row_of_its_own(self):

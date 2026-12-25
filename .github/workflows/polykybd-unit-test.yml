@@ -89,6 +89,7 @@ jobs:
         run: |
           set -eu
           python3 lang/scripts/check_legends_os.py
+          python3 lang/scripts/check_layout_letters.py
           python3 -m unittest discover -s lang/tests -p '*_test.py'
 
   test:

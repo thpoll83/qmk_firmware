@@ -112,4 +112,6 @@ nothing without a font pack; check with `PolyKybdHost/tools/gfx_font.py` against
 - `os_legends.yaml`: legends that differ by host OS, applied over `key_lut`
   ([`docs/lang/os-legends.md`](../docs/lang/os-legends.md)). cog reads it with the
   tables when it regenerates `lang_lut.c`.
-- [`tests/`](tests/): `shift_preview_test.py`.
+- `os_layouts.yaml`, `os_typed.yaml`: the reference layout of each language per OS and what it
+  types. A keycap must show that; the exceptions are in `legend_os_accept.yaml`.
+- [`tests/`](tests/): the tests of the tables; CI runs them.

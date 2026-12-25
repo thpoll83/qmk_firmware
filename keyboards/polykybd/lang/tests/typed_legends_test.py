@@ -37,12 +37,12 @@ static uint8_t mark(uint32_t glyph, uint32_t out[UOUT_PRESS_TEXT]) {
 }
 int main(void) {
     uint32_t legend[32];
-    unsigned n, cp, rtl, dead;
-    while (scanf("%%u %%u %%u", &rtl, &dead, &n) == 3 && n < 32u) {
+    unsigned n, cp, dead;
+    while (scanf("%%u %%u", &dead, &n) == 2 && n < 32u) {
         for (unsigned i = 0; i < n; i++) { if (scanf("%%u", &cp) != 1) return 1; legend[i] = cp; }
         legend[n] = 0;
         const uout_mods_t   m = {.shift = %s, .altgr = %s};
-        const uout_action_t a = ltype_resolve(legend, legend, 4, m, UOUT_TYPE_LEGENDS, dead, rtl, mark);
+        const uout_action_t a = ltype_resolve(legend, legend, 4, m, UOUT_TYPE_LEGENDS, dead, mark);
         printf("%%u ", a.what);
         for (unsigned i = 0; i < a.n; i++) printf("%%u ", (unsigned)a.text[i]);
         puts("");
@@ -53,13 +53,9 @@ int main(void) {
 KEY, DEAD = "key", "dead"               # the physical key goes to the computer; a dead key
 
 
-def is_rtl(tag):
-    return tag[:2] in sa.legends.RTL or tag in sa.legends.RTL_TAGS
-
-
 def type_all(legends, shift, altgr=True):
     """What each legend types: the characters, KEY or DEAD. A legend is (its code points, the
-    language is written from right to left, the level is a dead key)."""
+    level is a dead key)."""
     with open(os.path.join(LANG, "lang_lut.c"), encoding="utf-8") as f:
         source = f.read()
     marks = []
@@ -72,7 +68,7 @@ def type_all(legends, shift, altgr=True):
         with open(source, "w", encoding="utf-8") as f:
             f.write(PROGRAM % ("\n".join(marks), str(shift).lower(), str(altgr).lower()))
         subprocess.run([os.environ.get("CC", "cc"), "-std=gnu11", "-I", os.path.dirname(LANG), "-o", program, source], check=True)
-        lines = "".join(f"{int(rtl)} {int(dead)} {len(cps)} {' '.join(map(str, cps))}\n" for cps, rtl, dead in legends)
+        lines = "".join(f"{int(dead)} {len(cps)} {' '.join(map(str, cps))}\n" for cps, dead in legends)
         done = subprocess.run([program], input=lines, capture_output=True, text=True, check=True)
     out = []
     for line in done.stdout.splitlines():
@@ -107,13 +103,12 @@ def shown_and_typed(level):
 class TypedLegendsTest(unittest.TestCase):
     def test_every_shift_altgr_legend_types_the_character_of_the_os(self):
         shown = [e for e in sa.entries() if e[3]]
-        typed = type_all([(cps, is_rtl(tag), False) for tag, _, _, cps in shown], shift=True)
+        typed = type_all([(cps, False) for _, _, _, cps in shown], shift=True)
         self.assertGreater(len(shown), 1000)
         self.assertEqual(len(typed), len(shown))
         levels, wrong = sa.typed_levels(), []
         for (tag, os_name, row, _), got in zip(shown, typed):
             want = levels[tag][os_name][row][1]
-            want = want.translate(sa.legends.MIRROR) if is_rtl(tag) else want       # typed_levels() has them as drawn
             if unicodedata.normalize("NFC", got) != unicodedata.normalize("NFC", want):
                 wrong.append(f"{tag} {os_name} {row}: types {got!r}, the layout has {want!r}")
         self.assertEqual(wrong, [])
@@ -124,12 +119,14 @@ class TypedLegendsTest(unittest.TestCase):
         for level in ("base", "shift"):
             wrong = []
             shown = [e for e in shown_and_typed(level) if (*e[:3], level) not in accepted and e[0][:2] not in IME]
-            typed = type_all([(cps, is_rtl(tag), level in ((dead.get(tag) or {}).get(row) or ()))
+            typed = type_all([(cps, level in ((dead.get(tag) or {}).get(row) or ()))
                               for tag, _, row, _, cps, _ in shown], shift=level == "shift", altgr=False)
             self.assertGreater(len(shown), 25000)
             self.assertEqual(len(typed), len(shown))
             for (tag, os_name, row, cell, _, want), got in zip(shown, typed):
-                if got != DEAD and norm(got) != norm(want) and not (got == KEY and want in TWO_ACCENTS):
+                if got == KEY and want in (*TWO_ACCENTS, sa.legends.SPACE):
+                    continue
+                if got != DEAD and norm(got) != norm(want):
                     wrong.append(f"{tag} {os_name} {row} {level} {cell}: types {got!r}, the layout has {want!r}")
             self.assertEqual(wrong, [])
 
@@ -138,7 +135,12 @@ class TypedLegendsTest(unittest.TestCase):
         for tag, char in (("he-IL", "("), ("ar-SA", "("), ("en-US", ")")):
             _, _, _, _, cps, want = shown[tag, "windows", "KC_0"]
             self.assertEqual(want, char)
-            self.assertEqual(type_all([(cps, is_rtl(tag), False)], shift=True, altgr=False), [char])
+            self.assertEqual(type_all([(cps, False)], shift=True, altgr=False), [char])
+
+    def test_allah_is_one_character(self):
+        _, _, _, _, cps, want = {e[:3]: e for e in shown_and_typed("shift")}["dv-MV", "windows", "KC_F"]
+        self.assertEqual(type_all([(cps, False)], shift=True, altgr=False), [want])
+        self.assertEqual(want, "\ufdf2")
 
     def test_a_legend_with_a_combining_mark_is_typed_whole(self):
         overrides, names = sa.legends.load("os_legends.yaml"), sa.legends.names_to_cp()
@@ -155,7 +157,7 @@ class TypedLegendsTest(unittest.TestCase):
                         if len(text) > 1 and unicodedata.category(text[1]).startswith("M"):
                             shown[(tag, *key, text)] = cps
         self.assertIn(("ar-MA", "all systems", "KC_Q", "\u064e\u0651"), shown)
-        typed = type_all([(cps, False, False) for cps in shown.values()], shift=False)
+        typed = type_all([(cps, False) for cps in shown.values()], shift=False)
         self.assertEqual(len(typed), len(shown))
         self.assertEqual([(*key, got) for key, got in zip(shown, typed) if got != key[-1]], [])
 

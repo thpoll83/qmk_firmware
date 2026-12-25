@@ -62,11 +62,22 @@ Developers run these by hand, mostly while adding languages (the
   Windows XML (`--cldr`), xkb through libxkbcommon with the layout the host picks
   (`--host`), and `dump_macos_layout.py` JSON files (`--mac-dump`). Runs on Linux; an
   OS whose source is not given is left out.
-- `check_legends_os.py`: compares the base, Shift and AltGr legend of every key with the
-  reference layout of the language on Windows and Linux (`os_layouts.yaml`, `os_typed.yaml`).
-  Runs in CI. Known differences are in `legend_os_accept.yaml`. Steps: `docs/lang/os-legends.md`.
-- `snapshot_os_layouts.py`: writes `os_typed.yaml` from CLDR release-42 and xkb, and checks
-  `os_layouts.yaml` against Microsoft's list of default layouts and the host app.
+- `check_legends_os.py`: compares the base, Shift, Caps Lock and AltGr legend of every key with
+  the reference layout of the language on Windows, Linux and macOS (`os_layouts.yaml`,
+  `os_typed.yaml`). Runs in CI. Exceptions are in `legend_os_accept.yaml`. Steps:
+  `docs/lang/os-legends.md`.
+- `gen_os_legends.py`: lists the base, Shift and Caps Lock legends that are missing or not what
+  the reference layout types, and writes them with `--write`. `--missing` lists the characters
+  without a glyph.
+- `gen_altgr_hints.py`: prints the AltGr hints that are missing or wrong, for PolyKybdHost
+  `tools/apply_tuner.py`.
+- `check_layout_letters.py`: checks that each reference layout can type the letters of its
+  language (`cldr_writing.yaml`). Runs in CI. Known gaps are in `layout_lacks.yaml`. With
+  `--windows` and `--macos` dumps it names the layouts that have more of the letters.
+- `snapshot_os_layouts.py`: writes `os_typed.yaml` from the dumps of Windows and macOS and from
+  xkb, and checks `os_layouts.yaml` against Microsoft's list of default layouts and the host
+  app. `--check` compares only. `.github/workflows/polykybd-os-layouts.yml` makes the dumps
+  and runs it every month.
 - `type_linux_layouts.py`: types every key of the 143 xkb layouts in `os_typed.yaml` on a real
   X server (Xvfb, xterm), without and with Caps Lock, and compares. Run it after
   `snapshot_os_layouts.py`; it takes about 1 minute and needs python-xlib.

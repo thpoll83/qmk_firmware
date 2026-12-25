@@ -70,7 +70,7 @@ Research notes for new keyboard languages.
 
 - [`future-languages.md`](lang/future-languages.md): Future keyboard-layout languages — research notes
 - [`dead-keys.md`](lang/dead-keys.md): Dead-key legends — which accent form a dead key shows, the `DK_*` glyphs, finding dead keys, CLDR import
-- [`os-legends.md`](lang/os-legends.md): Keycap legends per host OS — `lang/os_legends.yaml`, its entries and the 2026-12 audit
+- [`os-legends.md`](lang/os-legends.md): Keycap legends per host OS — the rule that a keycap shows what the OS types, the checks, and the AltGr hints
 - [`language-market-analysis.md`](lang/language-market-analysis.md): PolyKybd Layout Market Analysis — Ranking Layouts by *Computer Users*, Not Speakers
 
 ## design/

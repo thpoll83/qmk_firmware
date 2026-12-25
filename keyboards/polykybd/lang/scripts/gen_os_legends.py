@@ -146,7 +146,6 @@ class Generator:
         mine = self.drawn(tag, os_name)
         data = legends.as_typed(tag, mine, os_name, data)
         off = legends.differences(tag, mine, data["keys"], data.get("caps") or {})
-        rtl = tag[:2] in legends.RTL or tag in legends.RTL_TAGS
         letters = set((self.writing.get(tag, {}).get("letters") or "").split())
         shown = {legends.norm(v["base"]) for v in mine.values()}
         out = {}
@@ -158,17 +157,17 @@ class Generator:
             if now[0] is None:                  # drawn as the en-US key: write the whole key
                 now = self.own("en-US", os_name, row)
             keys = (list(data["keys"].get(row) or []) + [None] * 2)[:2]
-            base, shift = (legends.norm(c.translate(legends.MIRROR) if c and rtl else c) for c in keys)
+            base, shift = map(legends.norm, keys)
             on = (data.get("caps") or {}).get(row, keys[0])
-            on = [legends.norm(c.translate(legends.MIRROR) if c and rtl else c)
-                  for c in (on if isinstance(on, list) else [on])]
+            on = [legends.norm(c) for c in (on if isinstance(on, list) else [on])]
             new = list(now[:3])
             if "base" in levels:
                 new[0] = self.cell(tag, os_name, row, "base", base) or BLANK
             if "shift" in levels:
                 had = legends.norm(mine[row]["shift"])
                 new[1] = None if shift in (None, base) else self.cell(tag, os_name, row, "shift", shift)
-                if new[1] and had is None and not (shift in letters and shift not in shown):
+                # (the space bar shows its Shift legend only while Shift is held anyway)
+                if new[1] and had is None and row != "KC_SPACE" and not (shift in letters and shift not in shown):
                     new[1] = f"{HELD} {self.literal(new[1])}"
             # Caps Lock draws the Caps cell, else the Shift legend, else the base legend
             falls = [legends.norm(legends.text(c, self.names)) for c in (new[1], new[0]) if c]

@@ -542,12 +542,20 @@ const uint32_t* to_static_text(uint16_t keycode, led_t state) {
         return U"";
     }
 
+    const poly_layer_t* local_layer = get_local_layer();
+    // A few layouts type a sign with the space bar: Khmer U+17D2 on Windows, Persian a
+    // zero-width non-joiner with Shift. The language table has a row for those; the
+    // others inherit the space icon of en-US.
+    if (keycode == KC_SPACE) {
+        const uint32_t* sign = translate_keycode(local_state->lang, KC_SPACE, (local_layer->mods & MOD_MASK_SHIFT) != 0, state.caps_lock);
+        if (sign != NULL && sign[0] != ICON_SPACE[0]) return sign;
+    }
+
     const uint32_t* text = keycode_to_static_text(keycode, state, local_state->flags);
     if(text!=NULL) {
         return text;
     }
 
-    const poly_layer_t* local_layer = get_local_layer();
     switch (keycode) {
         case QK_UNICODE_MODE_MACOS:         return local_state->unicode_mode == UNICODE_MODE_MACOS ? U"Mac\r\v" ICON_SWITCH_ON : U"Mac\r\v" ICON_SWITCH_OFF;
         case QK_UNICODE_MODE_LINUX:         return local_state->unicode_mode == UNICODE_MODE_LINUX ? U"Lnx\r\v" ICON_SWITCH_ON : U"Lnx\r\v" ICON_SWITCH_OFF;

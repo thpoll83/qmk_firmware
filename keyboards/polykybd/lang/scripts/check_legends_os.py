@@ -202,16 +202,27 @@ def swapped(data):
     return {"keys": swap(data["keys"]), "caps": swap(data.get("caps") or {})}
 
 
-def as_typed(tag, mine, os_name, data):
-    """The layout as it types on this keyboard. On macOS that depends on the keyboard type
-    chosen there (swapped()): the one that fits the legends better, on a tie the one that
-    does not type < on the key left of 1."""
-    if os_name != "macos":
+def as_typed(tag, os_name, typed, contract):
+    """The reference layout as it types on this keyboard, None without one. On macOS that
+    depends on the keyboard type chosen there (swapped()): the type whose two keys agree better
+    with the Windows layout of the language. On a tie the one that does not type < on the key
+    left of 1. That key is never the empty one of the two. The legends have no say in it:
+    a wrong legend would confirm itself."""
+    ref = (contract.get(tag) or {}).get(os_name) or {}
+    data = None if ref.get("none") or ref.get("not_compared") else typed[os_name].get(ref.get(REF[os_name]))
+    if os_name != "macos" or not data:
         return data
-    def fit(d):
-        off = differences(tag, mine, d["keys"], d["caps"])
-        return sum(len(lvs) for lvs in off.values()), (d["keys"].get("KC_GRAVE") or [None])[0] == "<"
-    return min({"keys": data["keys"], "caps": data.get("caps") or {}}, swapped(data), key=fit)
+    windows = typed["windows"].get((contract[tag].get("windows") or {}).get("klid")) or {"keys": {}}
+
+    def two(layout, row):
+        return [norm(c) for c in ((layout["keys"].get(row) or []) + [None] * 2)[:2]]
+
+    def cost(layout):
+        left = two(layout, "KC_GRAVE")
+        same = sum(a == b is not None for row in ("KC_GRAVE", "KC_NONUS_BACKSLASH")
+                   for a, b in zip(two(layout, row), two(windows, row)))
+        return not any(left), -same, left[0] == "<"
+    return min({"keys": data["keys"], "caps": data.get("caps") or {}}, swapped(data), key=cost)
 
 
 def differences(tag, mine, keys, caps=None):
@@ -232,10 +243,9 @@ def differences(tag, mine, keys, caps=None):
         if have["altgr"] and not {norm(p) for p in have["altgr"].split()} <= types:
             out.setdefault(row, {})["altgr"] = [norm(quad[2]), have["altgr"]]
         if caps is not None:
-            on = caps.get(row, (keys.get(row) or [None])[0])
-            on = [norm(c) for c in (on if isinstance(on, list) else [on])]
-            pair = [on[0], have["caps"]]
-            if have["caps"] not in on and pair not in (out.get(row) or {}).values():
+            on = norm(caps.get(row, (keys.get(row) or [None])[0]))
+            pair = [on, have["caps"]]
+            if have["caps"] != on and pair not in (out.get(row) or {}).values():
                 out.setdefault(row, {})["caps"] = pair
     return out
 
@@ -298,13 +308,12 @@ def compare(only=None):
                 skipped.append((tag, os_name, reason))
                 continue
             layout = ref.get(REF[os_name])
-            data = typed[os_name].get(layout)
+            data = as_typed(tag, os_name, typed, contract)
             if not data:
                 errors.append(f"os_typed.yaml: no {os_name} layout {layout} ({tag}); run snapshot_os_layouts.py")
                 continue
             compared.add((tag, os_name))
             mine = drawn(tag, os_name, cells, tabs["en-US"], overrides, names)
-            data = as_typed(tag, mine, os_name, data)
             cells_off = differences(tag, mine, data["keys"], data.get("caps") or {})
             for row, lvs in cells_off.items():
                 for lv, pair in lvs.items():

@@ -27,11 +27,19 @@ versions:
     date: "2026-12-25"
     how: "the xkb-data package of Ubuntu 26.04, libxkbcommon 1.6.0"
     changed: "uk-UA: AltGr+U types ґ. el-GR and gp-GR: AltGr+9 types ¦, AltGr+backslash types ¬. The Shift+AltGr characters of seven Greek keys moved too"
+  - version: xkeyboard-config 2.46 with libxkbcommon 1.13.1
+    date: "2026-12-25"
+    how: "GitHub runner ubuntu-26.04; the same result with the Debian package of libxkbcommon 1.13.1"
+    changed: "Caps Lock. ka-GE: the Latin capitals that Shift types, and a Georgian capital on the seven keys without one (Ც Ჯ Რ Ს Ტ Წ Ზ). az-AZ: İ on I and I on ı. el-GR and gp-GR: Σ on ς. The Belgian and Senegalese µ key: Μ"
   macos:
   - version: macOS 15.8.3
     date: "2026-12-25"
     how: "build 24H241, GitHub runner macos-15, UCKeyTranslate on every layout (242)"
     changed: "first measurement of every layout"
+  - version: macOS 26.7.3
+    date: "2026-12-25"
+    how: "build 25G342, GitHub runner macos-26-intel, UCKeyTranslate on every layout (249)"
+    changed: "ur-PK: 45 keys, now near the Windows layout. lt-LT: Option types the digits, and 0 types “. kk-KZ: [ and ] changed places, Option+N types ₸, Option+T €. en-IN, hi-IN, mr-IN, bn-IN, bn-BD, gu-IN, pa-IN, as-IN, or-IN, ta-IN: ` types ₹. kn-IN, ml-IN, te-IN: Option+` types ₹. el-GR: ϗ on Option+K. New layouts: NewZealand and six that no language here uses"
 layouts:
   fr-FR:
     macos:
@@ -56,7 +64,9 @@ layouts:
   en-NZ:
     macos:
     - {date: "2026-12-25", from: "NewZealand", to: "US", tested: macOS 15.8.3,
-       why: "macOS has no layout NewZealand. US and Maori type the same without Option, and English needs no macrons"}
+       why: "macOS 15 has no layout NewZealand. US and Maori type the same without Option, and English needs no macrons"}
+    - {date: "2026-12-25", from: "US", to: "NewZealand", tested: macOS 26.7.3, back: "newer version: macOS 26 has NewZealand, which types the same as Maori",
+       why: "the layout of the country"}
   sm-WS:
     windows:
     - {date: "2026-12-25", from: "none", to: "00000475", tested: Windows 11 25H2,

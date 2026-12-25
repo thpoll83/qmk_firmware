@@ -32,8 +32,7 @@ def _quad(layout, digit):
 def of_layout(layout):
     """{digit: the character that moves to Shift+AltGr, or None}; {} when the keyboard adds nothing."""
     seen = {c for quad in layout["keys"].values() for c in quad if c}
-    for c in (layout.get("caps") or {}).values():
-        seen |= set(c if isinstance(c, list) else [c])
+    seen |= set((layout.get("caps") or {}).values())
     out = {}
     for digit in DIGITS:
         if digit in seen:

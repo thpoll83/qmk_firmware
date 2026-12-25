@@ -36,7 +36,7 @@ class RuleTest(unittest.TestCase):
 
     def test_a_digit_on_any_level_or_with_caps_lock_is_not_missing(self):
         rows = {d: ["x", "y"] for d in ALL} | {"Q": ["q", "Q", "4", "5"]}
-        self.assertEqual("".join(ad.of_layout(layout(rows, {"KC_6": "6", "KC_7": ["7", "&"]}))), "123890")
+        self.assertEqual("".join(ad.of_layout(layout(rows, {"KC_6": "6", "KC_7": "7"}))), "123890")
 
     def test_an_altgr_character_moves_to_shift_altgr(self):
         self.assertEqual(ad.of_layout(layout({d: ["x", "y"] for d in ALL} | {"4": ["x", "y", "₹"]}))["4"], "₹")

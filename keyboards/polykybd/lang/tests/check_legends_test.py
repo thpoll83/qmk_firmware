@@ -71,10 +71,22 @@ class LegendCheckTest(unittest.TestCase):
         self.assertTrue(self._lines({**self.found, cell: [pair[0], "?"]}))
         self.assertTrue(self._lines({c: p for c, p in self.found.items() if c != cell}))
 
-    def test_caps_lock_accepts_both_characters_when_the_programs_differ(self):
+    def test_a_caps_lock_legend_is_compared_with_the_character_of_caps_lock(self):
         mine = {"KC_I": {"base": "i", "shift": "İ", "altgr": None, "caps": "İ"}}
-        self.assertEqual(check.differences("az-AZ", mine, {"KC_I": ["i", "İ"]}, {"KC_I": ["I", "İ"]}), {})
+        self.assertEqual(check.differences("az-AZ", mine, {"KC_I": ["i", "İ"]}, {"KC_I": "İ"}), {})
         self.assertIn("caps", check.differences("az-AZ", mine, {"KC_I": ["i", "İ"]}, {"KC_I": "I"})["KC_I"])
+
+    def test_the_keyboard_type_of_macos_follows_windows_and_not_the_legends(self):
+        """The check chose the type that fits the legends, so ₹ of Tamil stayed on the key
+        beside Shift, and Russian had the Latin Ë."""
+        contract = check.load("os_layouts.yaml")["languages"]
+        for tag, left, iso in (("en-US", "`", "§"), ("de-DE", "^", "<"), ("pt-PT", "§", "<"), ("es-ES", "º", "<"),
+                               ("ta-IN", "₹", None), ("tg-TJ", "ё", "]"), ("ky-KG", "ё", "]"),
+                               ("rl-RS", "“", "<"), ("hr-HR", "“", "<")):
+            keys = check.as_typed(tag, "macos", self.typed, contract)["keys"]
+            self.assertEqual([check.norm((keys.get(r) or [None])[0]) for r in ("KC_GRAVE", "KC_NONUS_BACKSLASH")],
+                             [left, iso], tag)
+        self.assertEqual(check.as_typed("ru-RU", "macos", self.typed, contract)["keys"]["KC_GRAVE"][:2], ["ё", "Ё"])
 
     def test_a_character_without_a_shape_is_compared_by_its_name(self):
         for char, name in check.INVISIBLE.items():

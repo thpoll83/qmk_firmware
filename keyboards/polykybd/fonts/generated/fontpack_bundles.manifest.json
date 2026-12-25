@@ -135,7 +135,7 @@
       "index": 1,
       "slot_offset": 118784,
       "slot_size": 81920,
-      "total_size": 57936,
+      "total_size": 57572,
       "font_count": 23,
       "fonts": [
         {
@@ -147,7 +147,7 @@
         {
           "all_fonts_index": 107,
           "symbol": "NotoSansArabic_Regular_Isolated_16pt16b",
-          "first": 1537,
+          "first": 1536,
           "last": 1641
         },
         {
@@ -256,7 +256,7 @@
           "all_fonts_index": 249,
           "symbol": "NotoSansArabic_Regular_ArabicJoined_16pt7b",
           "first": 58640,
-          "last": 58644
+          "last": 58640
         },
         {
           "all_fonts_index": 251,
@@ -311,8 +311,8 @@
       "index": 3,
       "slot_offset": 299008,
       "slot_size": 262144,
-      "total_size": 205480,
-      "font_count": 74,
+      "total_size": 206256,
+      "font_count": 75,
       "fonts": [
         {
           "all_fonts_index": 52,
@@ -757,6 +757,12 @@
           "symbol": "NotoSans_Regular_GreekKoronis_16pt16b",
           "first": 8125,
           "last": 8129
+        },
+        {
+          "all_fonts_index": 256,
+          "symbol": "NotoSansGeorgian_Regular_GeorgianMtavruli_17pt16b",
+          "first": 7318,
+          "last": 7343
         }
       ]
     },

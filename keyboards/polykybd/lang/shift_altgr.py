@@ -54,13 +54,9 @@ class Layouts:
         """{row: [base, shift, altgr, shift+altgr]} of the reference layout for every key with a
         legend, None where a level types nothing; {} without a reference."""
         if (tag, os_name) not in self._quads:
-            ref, out = (self.contract.get(tag) or {}).get(os_name) or {}, {}
-            data = None if ref.get("none") or ref.get("not_compared") else \
-                self.typed[os_name].get(ref.get(legends.REF[os_name]))
+            data, out = legends.as_typed(tag, os_name, self.typed, self.contract), {}
             if data:
-                mine = self.drawn(tag, os_name)
-                keys = legends.as_typed(tag, mine, os_name, data)["keys"]
-                out = {row: (list(keys.get(row) or []) + [None] * 4)[:4] for row in mine}
+                out = {row: (list(data["keys"].get(row) or []) + [None] * 4)[:4] for row in self.drawn(tag, os_name)}
             self._quads[tag, os_name] = out
         return self._quads[tag, os_name]
 

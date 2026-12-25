@@ -123,10 +123,7 @@ class Generator:
         self.missing = []
 
     def reference(self, tag, os_name):
-        ref = (self.contract.get(tag) or {}).get(os_name) or {}
-        if ref.get("none") or ref.get("not_compared"):
-            return None
-        return self.typed[os_name].get(ref.get(legends.REF[os_name]))
+        return legends.as_typed(tag, os_name, self.typed, self.contract)
 
     def own(self, tag, os_name, row):
         """The four cells of the language itself on this OS."""
@@ -144,7 +141,6 @@ class Generator:
         if data is None:
             return None
         mine = self.drawn(tag, os_name)
-        data = legends.as_typed(tag, mine, os_name, data)
         off = legends.differences(tag, mine, data["keys"], data.get("caps") or {})
         letters = set((self.writing.get(tag, {}).get("letters") or "").split())
         shown = {legends.norm(v["base"]) for v in mine.values()}
@@ -158,8 +154,7 @@ class Generator:
                 now = self.own("en-US", os_name, row)
             keys = (list(data["keys"].get(row) or []) + [None] * 2)[:2]
             base, shift = map(legends.norm, keys)
-            on = (data.get("caps") or {}).get(row, keys[0])
-            on = [legends.norm(c) for c in (on if isinstance(on, list) else [on])]
+            on = legends.norm((data.get("caps") or {}).get(row, keys[0]))
             new = list(now[:3])
             if "base" in levels:
                 new[0] = self.cell(tag, os_name, row, "base", base) or BLANK
@@ -172,12 +167,12 @@ class Generator:
             # Caps Lock draws the Caps cell, else the Shift legend, else the base legend
             falls = [legends.norm(legends.text(c, self.names)) for c in (new[1], new[0]) if c]
             have = legends.norm(legends.text(now[2], self.names)) if now[2] else None
-            if (falls or [None])[0] in on:
+            if (falls or [None])[0] == on:
                 new[2] = None
-            elif now[2] is None or have not in on:
+            elif now[2] is None or have != on:
                 same = next((c for c in (new[0], new[1]) if c and "\\x19" not in c
-                             and legends.norm(legends.text(c, self.names)) in on), None)
-                new[2] = same or (self.cell(tag, os_name, row, "caps", on[0]) if on[0] else None) or BLANK
+                             and legends.norm(legends.text(c, self.names)) == on), None)
+                new[2] = same or (self.cell(tag, os_name, row, "caps", on) if on else None) or BLANK
             if new != now[:3]:
                 out[row] = new
         return out

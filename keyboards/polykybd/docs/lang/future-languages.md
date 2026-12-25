@@ -154,8 +154,8 @@ types with AltGr.
   (`PROTOCOL_VERSION` 43) grows the asia slot to 256 KB for the tier 3 scripts.
 - Settings rows come from bn-IN. The Windows Indic layouts type 1 to 0, and the native
   digits on AltGr. Since 2026-12-24 the Windows keycaps show both that way.
-- si-LK leaves out legends of more than one codepoint (yansaya and rakaransaya, ළු) and
-  the zero-width joiners. Its grave key shows en-US.
+- si-LK types several characters with one key (yansaya, rakaransaya, ළු). Each has a glyph of
+  its own, named after its characters (`SINH_CJ_…`).
 - si-LK on Linux: xkb has only the phonetic `lk(sin_phonetic)`. `si_linux()` in the
   generator compares it with the Windows column and writes the `os_legends.yaml` block:
   44 keys with all four legends. Linux kn-IN, ml-IN and or-IN legends follow `in(kan)`,

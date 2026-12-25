@@ -1,16 +1,17 @@
-# Legends that differ by host OS. lang_lut.xlsx holds one legend set per language; an
-# entry here replaces one cell of it while the keyboard runs on that OS. Levels:
+# Legends that differ by host OS. lut/key_lut/ has one legend set per language, for Windows;
+# an entry here replaces one cell of it while the keyboard runs on that OS. Levels:
 # language, then linux | macos | windows, then the keycode, then base | shift | caps |
 # altgr. A value is plain text, a named glyph from named_glyphs.h, or a U"..." literal,
-# or several of these separated by spaces (as in the workbook); other text is drawn as
-# written. "" clears the cell. cog -r lang/lang_lut.c writes the C table. Quote every
-# value: an unquoted 4 is a number, & and [ are YAML syntax. Sources and reasons:
-# docs/lang/os-legends.md.
+# or several of these separated by spaces; other text is drawn as written. "" clears the
+# cell. cog -r lang/lang_lut.c writes the C table. Quote every value: an unquoted 4 is a
+# number, & and [ are YAML syntax.
+#
+# scripts/gen_os_legends.py --write makes the entries from the reference layouts
+# (os_layouts.yaml, os_typed.yaml), so a comment here says only what those files do not:
+# a decision about how a legend is drawn. Rules: docs/lang/os-legends.md.
 
 ha-NG:
   linux:
-    # The host selects xkb ng, which has no AltGr letters (ng(hausa) has no ɓ or ƙ).
-    # Shift+4 is ₦, AltGr+4 is $.
     KC_B: {altgr: ""}
     KC_D: {altgr: ""}
     KC_K: {altgr: ""}
@@ -23,9 +24,6 @@ ha-NG:
     KC_QUOTE: {altgr: ""}
     KC_NONUS_BACKSLASH: {base: "<", shift: ">", caps: "<"}
   macos:
-    # Apple Hausa types ʼ (U+02BC) on the ' key, also with Caps Lock; the fonts have no
-    # U+02BC, so the legend is the same-looking ’. Option on 5 9 0 ; ' types Apple's
-    # symbols, not € ‘ ’ ¶ ’.
     KC_QUOTE: {base: "PUNCT_2019", caps: "PUNCT_2019", altgr: "'"}
     KC_5: {altgr: 'U"\f\f\f" SECTION'}
     KC_9: {altgr: ""}
@@ -45,8 +43,6 @@ ha-NG:
 
 ig-NG:
   linux:
-    # xkb ng(igbo) puts ị ṅ ụ ọ on the base layer of Q X ; [ and the replaced characters
-    # on AltGr. Shift+4 is ₦, AltGr+4 is $.
     KC_Q: {base: "LATIN_1ECB", shift: "Ị", altgr: "q"}
     KC_X: {base: "LATIN_1E45", shift: "Ṅ", altgr: "x"}
     KC_SEMICOLON: {base: "LATIN_1EE5", shift: "Ụ", caps: "", altgr: ";"}
@@ -73,8 +69,6 @@ ig-NG:
     KC_COMMA: {altgr: ""}
     KC_DOT: {altgr: ""}
   macos:
-    # Apple Igbo types & on Shift+6, and I on Caps Lock+6 (Apple's layout does this).
-    # Option on 5 9 0 ; ' types Apple's symbols, not € ‘ ’ ¶ ´.
     KC_6: {base: "6", shift: "&", caps: "I"}
     KC_5: {altgr: ""}
     KC_9: {altgr: ""}
@@ -106,16 +100,11 @@ ig-NG:
 
 yo-NG:
   windows:
-    # The column follows xkb ng(yoruba). Windows Yoruba is US QWERTY: ẹ ọ ṣ come from
-    # the \ dead key, Shift+4 is $.
     KC_Q: {base: "q", shift: "Q"}
     KC_X: {base: "x", shift: "X"}
     KC_V: {base: "v", shift: "V"}
     KC_4: {shift: "$"}
   macos:
-    # Apple Yoruba is US QWERTY with ẹ ọ ṣ on Option+E O S, and the [ ] keys are the
-    # acute and grave tone dead keys; Caps Lock on them types [ ]. Shift+6 types &, Caps
-    # Lock+6 types I (Apple's layout does this).
     KC_Q: {base: "q", shift: "Q", altgr: ""}
     KC_X: {base: "x", shift: "X", altgr: ""}
     KC_V: {base: "v", shift: "V", altgr: ""}
@@ -155,9 +144,6 @@ yo-NG:
 
 as-IN:
   linux:
-    # xkb has no Assamese InScript layout; the host selects in(ben), Bengali InScript,
-    # which types র on J and ব on B where Windows Assamese types ৰ and ৱ, and ঢ় on
-    # Shift+J.
     KC_J: {base: "BENGALI_09B0", shift: "\u09DD", caps: "BENGALI_09B0"}
     KC_B: {base: "BENGALI_09AC", caps: "BENGALI_09AC"}
     KC_Z: {base: ""}
@@ -197,9 +183,6 @@ as-IN:
 
 ug-CN:
   linux:
-    # The host selects xkb cn(ug). Its letters match the Windows Uyghur layout, but
-    # six Shift legends differ: no لا on L and no » « on [ ], and — › ‹ instead of
-    # _ > < on - , . (xkeyboard-config 2.41).
     KC_L: {shift: ""}
     KC_MINUS: {shift: "—"}
     KC_LBRC: {shift: 'U"\x19" DBL_ANGLE_QMARK_R'}
@@ -217,9 +200,6 @@ ug-CN:
 
 kn-IN:
   linux:
-    # xkb in(kan): the keys type the digits of the script, no key types 1 to 0:
-    # the keyboard types them with AltGr (altgr_digits.py), and ₹ moves to Shift+AltGr+4.
-    # Windows types 1 to 0, and the digits of the script with AltGr.
     KC_1: {base: "KANNADA_0CE7", caps: "KANNADA_0CE7", altgr: "1"}
     KC_2: {base: "KANNADA_0CE8", caps: "KANNADA_0CE8", altgr: "2"}
     KC_3: {base: "KANNADA_0CE9", shift: "", caps: "", altgr: "3"}
@@ -230,9 +210,6 @@ kn-IN:
     KC_8: {base: "KANNADA_0CEE", shift: "", caps: "", altgr: "8"}
     KC_9: {base: "KANNADA_0CEF", shift: "", caps: "", altgr: "9"}
     KC_0: {base: "KANNADA_0CE6", shift: "", caps: "", altgr: "0"}
-    # The host selects xkb in(kan). It types visarga ಃ on the base of - and @ on
-    # Shift+/, and has no candrabindu on Shift+X, no | on Shift+. and no AltGr marks
-    # on = W S, which the Windows layout has (xkeyboard-config 2.41).
     KC_MINUS: {base: "KNDA_DC_0C83", shift: "", caps: "KNDA_DC_0C83"}
     KC_SLASH: {shift: "@"}
     KC_X: {caps: "KNDA_DC_0C82"}
@@ -245,7 +222,6 @@ kn-IN:
     KC_BACKSLASH: {base: ""}
     KC_NONUS_BACKSLASH: {base: ""}
   macos:
-    # Apple Kannada: the keys type the digits of the script, Caps Lock types 1 to 0.
     KC_1: {base: "KANNADA_0CE7", shift: 'U"\x19" U"!"', altgr: ""}
     KC_2: {base: "KANNADA_0CE8", shift: 'U"\x19" U"@"', altgr: ""}
     KC_3: {base: "KANNADA_0CE9", altgr: ""}
@@ -269,9 +245,6 @@ kn-IN:
 
 ml-IN:
   linux:
-    # xkb in(mal): the keys type the digits of the script, no key types 1 to 0:
-    # the keyboard types them with AltGr (altgr_digits.py), and ₹ moves to Shift+AltGr+4.
-    # Windows types 1 to 0, and the digits of the script with AltGr.
     KC_1: {base: "MALAYALAM_0D67", shift: "!", caps: "MALAYALAM_0D67", altgr: "1"}
     KC_2: {base: "MALAYALAM_0D68", shift: "@", caps: "MALAYALAM_0D68", altgr: "2"}
     KC_3: {base: "MALAYALAM_0D69", shift: "#", caps: "MALAYALAM_0D69", altgr: "3"}
@@ -282,10 +255,6 @@ ml-IN:
     KC_8: {base: "MALAYALAM_0D6E", shift: "*", caps: "MALAYALAM_0D6E", altgr: "8"}
     KC_9: {base: "MALAYALAM_0D6F", caps: "MALAYALAM_0D6F", altgr: "9"}
     KC_0: {base: "MALAYALAM_0D66", caps: "MALAYALAM_0D66", altgr: "0"}
-    # The host selects xkb in(mal). It has none of the Windows chillu letters on
-    # Shift+V X . 6 8 (it types a zero-width joiner on Shift+.), and the Shift legends
-    # of 1 2 6 8 / are the ASCII ones. AltGr+Q types nothing. The base of ] is a
-    # zero-width joiner there, so the key keeps the Windows legend ർ.
     KC_V: {shift: ""}
     KC_X: {shift: 'U"\x19" U"ZWSP"'}
     KC_DOT: {shift: 'U"\x19" U"ZWJ"'}
@@ -295,7 +264,6 @@ ml-IN:
     KC_BACKSLASH: {base: 'U"\x10" U"ZWNJ"', shift: "BACKSLASH", caps: 'U"\x10" U"ZWNJ"'}
     KC_NONUS_BACKSLASH: {base: "", altgr: "|"}
   macos:
-    # Apple Malayalam: the keys type the digits of the script, Caps Lock types 1 to 0.
     KC_1: {base: "MALAYALAM_0D67", shift: 'U"\x19" U"!"', altgr: ""}
     KC_2: {base: "MALAYALAM_0D68", shift: 'U"\x19" U"@"', altgr: ""}
     KC_3: {base: "MALAYALAM_0D69", altgr: "$"}
@@ -310,7 +278,7 @@ ml-IN:
     KC_RBRC: {base: 'U" "', caps: 'U" "', altgr: "EQUALS"}
     KC_BACKSLASH: {base: "MALAYALAM_0D7C", altgr: "BACKSLASH"}
     KC_DOT: {shift: "DEVANAGARI_0964"}
-    KC_SLASH: {shift: "MALAYALAM_0D7D", caps: "MALAYALAM_0D2F", altgr: "/"}
+    KC_SLASH: {shift: "MALAYALAM_0D7D", caps: "MALAYALAM_0D2F", altgr: 'U"\x10" U"/"'}
     KC_NONUS_BACKSLASH: {base: ""}
     KC_LBRC: {altgr: "'"}
     KC_SEMICOLON: {altgr: ";"}
@@ -318,9 +286,6 @@ ml-IN:
 
 or-IN:
   linux:
-    # xkb in(ori): the keys type the digits of the script, no key types 1 to 0:
-    # the keyboard types them with AltGr (altgr_digits.py), and ₹ moves to Shift+AltGr+4.
-    # Windows types 1 to 0, and the digits of the script with AltGr.
     KC_1: {base: "ORIYA_0B67", caps: "ORIYA_0B67", altgr: "1"}
     KC_2: {base: "ORIYA_0B68", caps: "ORIYA_0B68", altgr: "2"}
     KC_3: {base: "ORIYA_0B69", shift: "", caps: "", altgr: "3"}
@@ -331,9 +296,6 @@ or-IN:
     KC_8: {base: "ORIYA_0B6E", shift: "", caps: "", altgr: "8"}
     KC_9: {base: "ORIYA_0B6F", shift: "", caps: "", altgr: "9"}
     KC_0: {base: "ORIYA_0B66", shift: "", caps: "", altgr: "0"}
-    # The host selects xkb in(ori), plain InScript: ଵ on B, nothing on Z, ଯ and @ on
-    # /, visarga ଃ on the base of -, and no AltGr legends. Windows Odia puts ୱ on B,
-    # ୟ ୱ on Z, ୟ ଯ on / and । ॥ on Shift and AltGr of the period key.
     KC_B: {base: "ORIYA_0B35", caps: "ORIYA_0B35", altgr: ""}
     KC_Z: {base: 'U" "', shift: "", caps: ""}
     KC_SLASH: {base: "ORIYA_0B2F", shift: "@", caps: "ORIYA_0B2F"}
@@ -347,7 +309,6 @@ or-IN:
     KC_BACKSLASH: {base: ""}
     KC_NONUS_BACKSLASH: {base: ""}
   macos:
-    # Apple Oriya: the keys type the digits of the script, Caps Lock types 1 to 0.
     KC_1: {base: "ORIYA_0B67", shift: 'U"\x19" U"!"', altgr: ""}
     KC_2: {base: "ORIYA_0B68", shift: 'U"\x19" U"@"', altgr: ""}
     KC_3: {base: "ORIYA_0B69", altgr: "$"}
@@ -371,11 +332,6 @@ or-IN:
 
 si-LK:
   linux:
-    # xkb has no Wijesekara layout. The host selects lk(sin_phonetic), which puts the
-    # Sinhala letters on their Latin sound keys (අ on A, ක on K) and keeps the US
-    # digits and punctuation. Every key that differs from the Windows column is listed
-    # with all four legends; lang/scripts/_gen_tier3a_cols.py writes this block
-    # (si_linux). xkeyboard-config 2.41.
     # Q: modern Sinhala does not use the Shift letter (U+0D8E), and there is no room for both,
     # so it is drawn only while Shift is held (\x19, HINT_HELD). W and Z keep the small preview:
     # their Shift letters are in use, and printed keyboards show both letters.
@@ -462,9 +418,6 @@ si-LK:
 
 km-KH:
   linux:
-    # The host selects xkb kh. Every key whose legends differ from the Windows
-    # column is listed with all four legends; lang/scripts/_gen_tier3b_cols.py writes
-    # this block (linux). xkeyboard-config 2.41.
     KC_A: {shift: 'U"\x19" KHMR_CJ_17B6_17C6', altgr: ""}
     KC_B: {altgr: ""}
     KC_C: {altgr: ""}
@@ -559,9 +512,6 @@ km-KH:
 
 lo-LA:
   linux:
-    # The host selects xkb la. Every key whose legends differ from the Windows
-    # column is listed with all four legends; lang/scripts/_gen_tier3b_cols.py writes
-    # this block (linux). xkeyboard-config 2.41.
     KC_E: {shift: "", altgr: ""}
     KC_I: {base: "LAO_0EA3", shift: "LAO_0EAE", caps: "LAO_0EA3", altgr: ""}
     KC_O: {shift: "", altgr: ""}
@@ -641,9 +591,6 @@ lo-LA:
 
 my-MM:
   linux:
-    # The host selects xkb mm. Every key whose legends differ from the Windows
-    # column is listed with all four legends; lang/scripts/_gen_tier3b_cols.py writes
-    # this block (linux). xkeyboard-config 2.41.
     KC_A: {altgr: "a"}
     KC_B: {altgr: "b"}
     KC_C: {altgr: "c"}
@@ -723,10 +670,6 @@ my-MM:
 
 bo-CN:
   linux:
-    # The host selects xkb cn(tib), which differs from Windows Tibetan (PRC) on every
-    # key. Every key whose legends differ from the Windows
-    # column is listed with all four legends; lang/scripts/_gen_tier3b_cols.py writes
-    # this block (linux). xkeyboard-config 2.41.
     KC_A: {caps: "TIBETAN_0F60", altgr: "TIBT_DC_0FB0"}
     KC_B: {caps: "TIBETAN_0F54", altgr: "TIBT_DC_0FA4"}
     KC_C: {caps: "TIBETAN_0F40", altgr: "TIBT_DC_0F90"}
@@ -820,8 +763,8 @@ bo-CN:
     KC_Z: {shift: "TIBETAN_0F5E", caps: "z", altgr: ""}
     KC_MINUS: {base: "TIBT_DC_0F37", shift: "", caps: "-", altgr: ""}
     KC_EQUAL: {base: "TIBETAN_0F04", shift: 'U"\x06" TIBETAN_0F05', caps: "EQUALS", altgr: ""}
-    KC_LBRC: {base: "TIBETAN_0F3C", shift: "", caps: "[", altgr: ""}
-    KC_RBRC: {base: "TIBETAN_0F3D", shift: "", caps: "]", altgr: ""}
+    KC_LBRC: {base: 'U"\x1B" TIBETAN_0F3C', shift: "", caps: "[", altgr: ""}
+    KC_RBRC: {base: 'U"\x1B" TIBETAN_0F3D', shift: "", caps: "]", altgr: ""}
     KC_BACKSLASH: {base: "TIBETAN_0FBE", shift: "TIBETAN_0F11", caps: "BACKSLASH", altgr: ""}
     KC_SEMICOLON: {base: "TIBT_DC_0F84", shift: "", caps: ";", altgr: ""}
     KC_QUOTE: {base: 'U" "', shift: "", caps: "'", altgr: ""}
@@ -833,9 +776,6 @@ bo-CN:
 
 dz-BT:
   linux:
-    # The host selects xkb bt. Every key whose legends differ from the Windows
-    # column is listed with all four legends; lang/scripts/_gen_tier3b_cols.py writes
-    # this block (linux). xkeyboard-config 2.41.
     KC_G: {altgr: "PUNCT_2039"}
     KC_H: {altgr: "PUNCT_203A"}
     KC_NONUS_BACKSLASH: {base: "TIBETAN_0F0D", shift: "TIBETAN_0F11", caps: "TIBETAN_0F0D", altgr: "TIBETAN_0F10"}
@@ -846,9 +786,6 @@ dz-BT:
 
 dv-MV:
   linux:
-    # The host selects xkb mv. Every key whose legends differ from the Windows
-    # column is listed with all four legends; lang/scripts/_gen_tier3b_cols.py writes
-    # this block (linux). xkeyboard-config 2.41.
     KC_9: {shift: "(", altgr: ""}
     KC_0: {shift: ")", altgr: ""}
     KC_LBRC: {base: "[", shift: "{", caps: "[", altgr: ""}
@@ -873,9 +810,6 @@ dv-MV:
 
 gd-GB:
   linux:
-    # The host selects xkb gb(gla): grave vowels on AltGr, where Windows Scottish Gaelic has
-    # acute ones, and the UK grave key.
-    # lang/scripts/_gen_tier3b_cols.py writes this block (LINUX_LATIN).
     KC_A: {altgr: "à"}
     KC_E: {altgr: "è"}
     KC_I: {altgr: "ì"}
@@ -909,9 +843,6 @@ gd-GB:
 
 se-SE:
   linux:
-    # The host selects xkb se(smi): ± on AltGr+-, | § on the key left of 1, and no AltGr
-    # legend on å and ŋ.
-    # lang/scripts/_gen_tier3b_cols.py writes this block (LINUX_LATIN).
     KC_MINUS: {altgr: "±"}
     KC_LBRC: {altgr: "DIAERESIS"}
     KC_RBRC: {altgr: "~"}
@@ -971,9 +902,6 @@ se-SE:
 
 se-FI:
   linux:
-    # The host selects xkb fi(smi): ± on AltGr+-, | § on the key left of 1, and no AltGr
-    # legend on å and ŋ.
-    # lang/scripts/_gen_tier3b_cols.py writes this block (LINUX_LATIN).
     KC_MINUS: {altgr: "±"}
     KC_LBRC: {altgr: "DIAERESIS"}
     KC_RBRC: {altgr: "~"}
@@ -1032,9 +960,6 @@ se-FI:
     KC_SLASH: {altgr: 'U"–"'}
 
 en-IN:
-  # The AltGr letters and ˍ on - (Shift+AltGr) are the Windows layout's. xkb in(eng) has no
-  # AltGr characters there; on macOS it is what Apple ABC-India types, empty where no font
-  # has the character.
   linux:
     KC_A: {altgr: ""}
     KC_D: {altgr: ""}
@@ -1089,10 +1014,7 @@ en-IN:
 
 fa-IR:
   linux:
-    # xkb ir types < with Shift, Windows Persian >; the screen mirrors both.
     KC_DOT: {shift: "<", altgr: "'"}
-    # The digit row of xkb ir: Persian digits, and ٬ ٫ ﷼ ٪ × ، on Shift+2 to 7. AltGr types the
-    # signs of the US layout. Windows Persian types the Latin digits, which the column shows.
     KC_1: {base: "ARABIC_EXT_INDIC_1", shift: "!", caps: "ARABIC_EXT_INDIC_1", altgr: "GRAVE_ACCENT"}
     KC_2: {base: "ARABIC_EXT_INDIC_2", shift: "٬", caps: "ARABIC_EXT_INDIC_2", altgr: "@"}
     KC_3: {base: "ARABIC_EXT_INDIC_3", shift: "٫", caps: "ARABIC_EXT_INDIC_3", altgr: "#"}
@@ -1103,7 +1025,6 @@ fa-IR:
     KC_8: {base: "ARABIC_EXT_INDIC_8", shift: "*", caps: "ARABIC_EXT_INDIC_8", altgr: "PUNCT_2022"}
     KC_9: {base: "ARABIC_EXT_INDIC_9", caps: "ARABIC_EXT_INDIC_9", altgr: ""}
     KC_0: {base: "ARABIC_EXT_INDIC_0", caps: "ARABIC_EXT_INDIC_0", altgr: ""}
-    # xkb has ۀ on AltGr+G; Windows has it on Shift+G.
     KC_G: {shift: "ARABIC_ALEF_HAMZA_A", altgr: ""}
     KC_E: {altgr: "EURO_SIGN"}
     KC_SEMICOLON: {altgr: ";"}
@@ -1137,7 +1058,6 @@ fa-IR:
     KC_SLASH: {altgr: "?"}
     KC_SPACE: {base: "ICON_SPACE", shift: 'U"ZWNJ"', caps: "ICON_SPACE"}
   macos:
-    # Apple Persian (CLDR 42 fa-t-k0-osx): Persian digits, also with Option; ❊ on Shift+2, ٪ on Shift+5.
     KC_1: {base: "ARABIC_EXT_INDIC_1", shift: "!", caps: "ARABIC_EXT_INDIC_1", altgr: ""}
     KC_2: {base: "ARABIC_EXT_INDIC_2", shift: "❊", caps: "ARABIC_EXT_INDIC_2", altgr: ""}
     KC_3: {base: "ARABIC_EXT_INDIC_3", shift: "#", caps: "ARABIC_EXT_INDIC_3", altgr: ""}
@@ -1185,9 +1105,6 @@ fa-IR:
 
 ar-SA:
   linux:
-    # The base table follows Windows Arabic (101), which has no AltGr characters. xkb ara
-    # types the Arabic-Indic digits on AltGr+1..0, the Persian letters چ گ ژ ڤ پ ٱ and
-    # ٪ ٭ ⟨ ⟩ (the brackets drawn mirrored).
     KC_1: {altgr: "ARABIC_INDIC_1"}
     KC_2: {altgr: "ARABIC_INDIC_2"}
     KC_3: {altgr: "ARABIC_INDIC_3"}
@@ -1214,7 +1131,6 @@ ar-SA:
     KC_U: {shift: "GRAVE_ACCENT"}
     KC_NONUS_BACKSLASH: {base: "|", shift: "ARMENIAN_2026", caps: "|"}
   macos:
-    # Apple Arabic: the Arabic-Indic digits, 1 to 0 with Caps Lock.
     KC_1: {base: "ARABIC_INDIC_1"}
     KC_2: {base: "ARABIC_INDIC_2"}
     KC_3: {base: "ARABIC_INDIC_3"}
@@ -1241,10 +1157,7 @@ ar-SA:
 
 uk-UA:
   linux:
-    # Windows Ukrainian types ё Ё on the key left of 1 (the column follows it); xkb ua types
-    # ' and ʼ (U+02BC). No font has U+02BC, so the Shift legend is the same-looking ’.
     KC_GRAVE: {base: "'", shift: "PUNCT_2019", caps: "'"}
-    # What this OS types on the key; the column has the other OS.
     KC_BACKSLASH: {base: "ґ", shift: "Ґ", caps: "", altgr: "BACKSLASH"}
     KC_NONUS_BACKSLASH: {base: "/", shift: "|", caps: "/"}
     KC_U: {altgr: ""}
@@ -1260,7 +1173,6 @@ uk-UA:
     KC_COMMA: {altgr: "DBL_ANGLE_QMARK_L"}
     KC_DOT: {altgr: "DBL_ANGLE_QMARK_R"}
   windows:
-    # What this OS types on the key; the column has the other OS.
     KC_GRAVE: {base: "'", shift: "₴", caps: "'"}
   macos:
     KC_H: {altgr: "}"}
@@ -1282,7 +1194,6 @@ uk-UA:
 
 ar-EG:
   linux:
-    # Same as ar-SA: Windows Arabic (101) in the column, xkb ara AltGr legends on Linux.
     KC_1: {altgr: "ARABIC_INDIC_1"}
     KC_2: {altgr: "ARABIC_INDIC_2"}
     KC_3: {altgr: "ARABIC_INDIC_3"}
@@ -1309,7 +1220,6 @@ ar-EG:
     KC_U: {shift: "GRAVE_ACCENT"}
     KC_NONUS_BACKSLASH: {base: "|", shift: "ARMENIAN_2026", caps: "|"}
   macos:
-    # Apple Arabic: the Arabic-Indic digits, 1 to 0 with Caps Lock.
     KC_1: {base: "ARABIC_INDIC_1"}
     KC_2: {base: "ARABIC_INDIC_2"}
     KC_3: {base: "ARABIC_INDIC_3"}
@@ -1336,9 +1246,6 @@ ar-EG:
 
 ar-MA:
   linux:
-    # The column follows Windows Arabic (102) AZERTY. xkb ma has its number row, but the
-    # vowel signs and brackets of Arabic (101): ِ ٍ on Shift+A S, } { on Shift+C V (drawn
-    # mirrored), ذ left of 1 and \ | beside Enter; the AltGr legends of xkb ara.
     KC_1: {altgr: "ARABIC_INDIC_1"}
     KC_2: {altgr: "ARABIC_INDIC_2", caps: "É"}
     KC_3: {altgr: "ARABIC_INDIC_3"}
@@ -1374,8 +1281,6 @@ ar-MA:
     KC_U: {shift: "GRAVE_ACCENT"}
     KC_NONUS_BACKSLASH: {base: "|", shift: "ARMENIAN_2026", caps: "|"}
   macos:
-    # Apple Arabic - AZERTY: ) on 5 and ( on - (drawn mirrored; Windows has them the other
-    # way round), and the vowel signs and brackets of Arabic (101).
     KC_5: {base: ")", caps: "", altgr: "ARABIC_INDIC_5"}
     KC_MINUS: {base: "(", caps: "-"}
     KC_A: {shift: "ARABIC_KASRA"}
@@ -1410,7 +1315,6 @@ ar-MA:
 
 ar-IQ:
   linux:
-    # Same as ar-SA: Windows Arabic (101) in the column, xkb ara AltGr legends on Linux.
     KC_1: {altgr: "ARABIC_INDIC_1"}
     KC_2: {altgr: "ARABIC_INDIC_2"}
     KC_3: {altgr: "ARABIC_INDIC_3"}
@@ -1437,7 +1341,6 @@ ar-IQ:
     KC_U: {shift: "GRAVE_ACCENT"}
     KC_NONUS_BACKSLASH: {base: "|", shift: "ARMENIAN_2026", caps: "|"}
   macos:
-    # Apple Arabic: the Arabic-Indic digits, 1 to 0 with Caps Lock.
     KC_1: {base: "ARABIC_INDIC_1"}
     KC_2: {base: "ARABIC_INDIC_2"}
     KC_3: {base: "ARABIC_INDIC_3"}
@@ -1464,7 +1367,6 @@ ar-IQ:
 
 ar-AE:
   linux:
-    # Same as ar-SA: Windows Arabic (101) in the column, xkb ara AltGr legends on Linux.
     KC_1: {altgr: "ARABIC_INDIC_1"}
     KC_2: {altgr: "ARABIC_INDIC_2"}
     KC_3: {altgr: "ARABIC_INDIC_3"}
@@ -1491,7 +1393,6 @@ ar-AE:
     KC_U: {shift: "GRAVE_ACCENT"}
     KC_NONUS_BACKSLASH: {base: "|", shift: "ARMENIAN_2026", caps: "|"}
   macos:
-    # Apple Arabic: the Arabic-Indic digits, 1 to 0 with Caps Lock.
     KC_1: {base: "ARABIC_INDIC_1"}
     KC_2: {base: "ARABIC_INDIC_2"}
     KC_3: {base: "ARABIC_INDIC_3"}
@@ -1518,7 +1419,6 @@ ar-AE:
 
 ar-SY:
   linux:
-    # Same as ar-SA: Windows Arabic (101) in the column, xkb ara AltGr legends on Linux.
     KC_1: {altgr: "ARABIC_INDIC_1"}
     KC_2: {altgr: "ARABIC_INDIC_2"}
     KC_3: {altgr: "ARABIC_INDIC_3"}
@@ -1545,7 +1445,6 @@ ar-SY:
     KC_U: {shift: "GRAVE_ACCENT"}
     KC_NONUS_BACKSLASH: {base: "|", shift: "ARMENIAN_2026", caps: "|"}
   macos:
-    # Apple Arabic: the Arabic-Indic digits, 1 to 0 with Caps Lock.
     KC_1: {base: "ARABIC_INDIC_1"}
     KC_2: {base: "ARABIC_INDIC_2"}
     KC_3: {base: "ARABIC_INDIC_3"}
@@ -1572,7 +1471,6 @@ ar-SY:
 
 ar-JO:
   linux:
-    # Same as ar-SA: Windows Arabic (101) in the column, xkb ara AltGr legends on Linux.
     KC_1: {altgr: "ARABIC_INDIC_1"}
     KC_2: {altgr: "ARABIC_INDIC_2"}
     KC_3: {altgr: "ARABIC_INDIC_3"}
@@ -1599,7 +1497,6 @@ ar-JO:
     KC_U: {shift: "GRAVE_ACCENT"}
     KC_NONUS_BACKSLASH: {base: "|", shift: "ARMENIAN_2026", caps: "|"}
   macos:
-    # Apple Arabic: the Arabic-Indic digits, 1 to 0 with Caps Lock.
     KC_1: {base: "ARABIC_INDIC_1"}
     KC_2: {base: "ARABIC_INDIC_2"}
     KC_3: {base: "ARABIC_INDIC_3"}
@@ -1626,7 +1523,6 @@ ar-JO:
 
 ar-LB:
   linux:
-    # Same as ar-SA: Windows Arabic (101) in the column, xkb ara AltGr legends on Linux.
     KC_1: {altgr: "ARABIC_INDIC_1"}
     KC_2: {altgr: "ARABIC_INDIC_2"}
     KC_3: {altgr: "ARABIC_INDIC_3"}
@@ -1653,7 +1549,6 @@ ar-LB:
     KC_U: {shift: "GRAVE_ACCENT"}
     KC_NONUS_BACKSLASH: {base: "|", shift: "ARMENIAN_2026", caps: "|"}
   macos:
-    # Apple Arabic: the Arabic-Indic digits, 1 to 0 with Caps Lock.
     KC_1: {base: "ARABIC_INDIC_1"}
     KC_2: {base: "ARABIC_INDIC_2"}
     KC_3: {base: "ARABIC_INDIC_3"}
@@ -1680,7 +1575,6 @@ ar-LB:
 
 ar-YE:
   linux:
-    # Same as ar-SA: Windows Arabic (101) in the column, xkb ara AltGr legends on Linux.
     KC_1: {altgr: "ARABIC_INDIC_1"}
     KC_2: {altgr: "ARABIC_INDIC_2"}
     KC_3: {altgr: "ARABIC_INDIC_3"}
@@ -1707,7 +1601,6 @@ ar-YE:
     KC_U: {shift: "GRAVE_ACCENT"}
     KC_NONUS_BACKSLASH: {base: "|", shift: "ARMENIAN_2026", caps: "|"}
   macos:
-    # Apple Arabic: the Arabic-Indic digits, 1 to 0 with Caps Lock.
     KC_1: {base: "ARABIC_INDIC_1"}
     KC_2: {base: "ARABIC_INDIC_2"}
     KC_3: {base: "ARABIC_INDIC_3"}
@@ -1734,7 +1627,6 @@ ar-YE:
 
 ar-KW:
   linux:
-    # Same as ar-SA: Windows Arabic (101) in the column, xkb ara AltGr legends on Linux.
     KC_1: {altgr: "ARABIC_INDIC_1"}
     KC_2: {altgr: "ARABIC_INDIC_2"}
     KC_3: {altgr: "ARABIC_INDIC_3"}
@@ -1761,7 +1653,6 @@ ar-KW:
     KC_U: {shift: "GRAVE_ACCENT"}
     KC_NONUS_BACKSLASH: {base: "|", shift: "ARMENIAN_2026", caps: "|"}
   macos:
-    # Apple Arabic: the Arabic-Indic digits, 1 to 0 with Caps Lock.
     KC_1: {base: "ARABIC_INDIC_1"}
     KC_2: {base: "ARABIC_INDIC_2"}
     KC_3: {base: "ARABIC_INDIC_3"}
@@ -1788,7 +1679,6 @@ ar-KW:
 
 ar-OM:
   linux:
-    # Same as ar-SA: Windows Arabic (101) in the column, xkb ara AltGr legends on Linux.
     KC_1: {altgr: "ARABIC_INDIC_1"}
     KC_2: {altgr: "ARABIC_INDIC_2"}
     KC_3: {altgr: "ARABIC_INDIC_3"}
@@ -1815,7 +1705,6 @@ ar-OM:
     KC_U: {shift: "GRAVE_ACCENT"}
     KC_NONUS_BACKSLASH: {base: "|", shift: "ARMENIAN_2026", caps: "|"}
   macos:
-    # Apple Arabic: the Arabic-Indic digits, 1 to 0 with Caps Lock.
     KC_1: {base: "ARABIC_INDIC_1"}
     KC_2: {base: "ARABIC_INDIC_2"}
     KC_3: {base: "ARABIC_INDIC_3"}
@@ -1842,7 +1731,6 @@ ar-OM:
 
 ar-PS:
   linux:
-    # Same as ar-SA: Windows Arabic (101) in the column, xkb ara AltGr legends on Linux.
     KC_1: {altgr: "ARABIC_INDIC_1"}
     KC_2: {altgr: "ARABIC_INDIC_2"}
     KC_3: {altgr: "ARABIC_INDIC_3"}
@@ -1869,7 +1757,6 @@ ar-PS:
     KC_U: {shift: "GRAVE_ACCENT"}
     KC_NONUS_BACKSLASH: {base: "|", shift: "ARMENIAN_2026", caps: "|"}
   macos:
-    # Apple Arabic: the Arabic-Indic digits, 1 to 0 with Caps Lock.
     KC_1: {base: "ARABIC_INDIC_1"}
     KC_2: {base: "ARABIC_INDIC_2"}
     KC_3: {base: "ARABIC_INDIC_3"}
@@ -1896,7 +1783,6 @@ ar-PS:
 
 ar-QA:
   linux:
-    # Same as ar-SA: Windows Arabic (101) in the column, xkb ara AltGr legends on Linux.
     KC_1: {altgr: "ARABIC_INDIC_1"}
     KC_2: {altgr: "ARABIC_INDIC_2"}
     KC_3: {altgr: "ARABIC_INDIC_3"}
@@ -1923,7 +1809,6 @@ ar-QA:
     KC_U: {shift: "GRAVE_ACCENT"}
     KC_NONUS_BACKSLASH: {base: "|", shift: "ARMENIAN_2026", caps: "|"}
   macos:
-    # Apple Arabic: the Arabic-Indic digits, 1 to 0 with Caps Lock.
     KC_1: {base: "ARABIC_INDIC_1"}
     KC_2: {base: "ARABIC_INDIC_2"}
     KC_3: {base: "ARABIC_INDIC_3"}
@@ -1950,7 +1835,6 @@ ar-QA:
 
 ar-BH:
   linux:
-    # Same as ar-SA: Windows Arabic (101) in the column, xkb ara AltGr legends on Linux.
     KC_1: {altgr: "ARABIC_INDIC_1"}
     KC_2: {altgr: "ARABIC_INDIC_2"}
     KC_3: {altgr: "ARABIC_INDIC_3"}
@@ -1977,7 +1861,6 @@ ar-BH:
     KC_U: {shift: "GRAVE_ACCENT"}
     KC_NONUS_BACKSLASH: {base: "|", shift: "ARMENIAN_2026", caps: "|"}
   macos:
-    # Apple Arabic: the Arabic-Indic digits, 1 to 0 with Caps Lock.
     KC_1: {base: "ARABIC_INDIC_1"}
     KC_2: {base: "ARABIC_INDIC_2"}
     KC_3: {base: "ARABIC_INDIC_3"}
@@ -2004,9 +1887,6 @@ ar-BH:
 
 ar-DZ:
   linux:
-    # The column follows Windows Arabic (102) AZERTY. xkb dz(ar) has its number row, but the
-    # vowel signs and brackets of Arabic (101): ِ ٍ on Shift+A S, } { on Shift+C V (drawn
-    # mirrored), ذ left of 1 and \ | beside Enter; the AltGr legends of xkb ara.
     KC_1: {altgr: "ARABIC_INDIC_1"}
     KC_2: {altgr: "ARABIC_INDIC_2", caps: "É"}
     KC_3: {altgr: "ARABIC_INDIC_3"}
@@ -2042,8 +1922,6 @@ ar-DZ:
     KC_U: {shift: "GRAVE_ACCENT"}
     KC_NONUS_BACKSLASH: {base: "|", shift: "ARMENIAN_2026", caps: "|"}
   macos:
-    # Apple Arabic - AZERTY: ) on 5 and ( on - (drawn mirrored; Windows has them the other
-    # way round), and the vowel signs and brackets of Arabic (101).
     KC_5: {base: ")", caps: "", altgr: "ARABIC_INDIC_5"}
     KC_MINUS: {base: "(", caps: "-"}
     KC_A: {shift: "ARABIC_KASRA"}
@@ -2078,7 +1956,6 @@ ar-DZ:
 
 ar-SD:
   linux:
-    # Same as ar-SA: Windows Arabic (101) in the column, xkb ara AltGr legends on Linux.
     KC_1: {altgr: "ARABIC_INDIC_1"}
     KC_2: {altgr: "ARABIC_INDIC_2"}
     KC_3: {altgr: "ARABIC_INDIC_3"}
@@ -2105,7 +1982,6 @@ ar-SD:
     KC_U: {shift: "GRAVE_ACCENT"}
     KC_NONUS_BACKSLASH: {base: "|", shift: "ARMENIAN_2026", caps: "|"}
   macos:
-    # Apple Arabic: the Arabic-Indic digits, 1 to 0 with Caps Lock.
     KC_1: {base: "ARABIC_INDIC_1"}
     KC_2: {base: "ARABIC_INDIC_2"}
     KC_3: {base: "ARABIC_INDIC_3"}
@@ -2132,9 +2008,6 @@ ar-SD:
 
 ar-TN:
   linux:
-    # The column follows Windows Arabic (102) AZERTY. xkb ara(azerty) has its number row, but the
-    # vowel signs and brackets of Arabic (101): ِ ٍ on Shift+A S, } { on Shift+C V (drawn
-    # mirrored), ذ left of 1 and \ | beside Enter; the AltGr legends of xkb ara.
     KC_1: {altgr: "ARABIC_INDIC_1"}
     KC_2: {altgr: "ARABIC_INDIC_2", caps: "É"}
     KC_3: {altgr: "ARABIC_INDIC_3"}
@@ -2170,8 +2043,6 @@ ar-TN:
     KC_U: {shift: "GRAVE_ACCENT"}
     KC_NONUS_BACKSLASH: {base: "|", shift: "ARMENIAN_2026", caps: "|"}
   macos:
-    # Apple Arabic - AZERTY: ) on 5 and ( on - (drawn mirrored; Windows has them the other
-    # way round), and the vowel signs and brackets of Arabic (101).
     KC_5: {base: ")", caps: "", altgr: "ARABIC_INDIC_5"}
     KC_MINUS: {base: "(", caps: "-"}
     KC_A: {shift: "ARABIC_KASRA"}
@@ -2206,7 +2077,6 @@ ar-TN:
 
 ar-LY:
   linux:
-    # Same as ar-SA: Windows Arabic (101) in the column, xkb ara AltGr legends on Linux.
     KC_1: {altgr: "ARABIC_INDIC_1"}
     KC_2: {altgr: "ARABIC_INDIC_2"}
     KC_3: {altgr: "ARABIC_INDIC_3"}
@@ -2233,7 +2103,6 @@ ar-LY:
     KC_U: {shift: "GRAVE_ACCENT"}
     KC_NONUS_BACKSLASH: {base: "|", shift: "ARMENIAN_2026", caps: "|"}
   macos:
-    # Apple Arabic: the Arabic-Indic digits, 1 to 0 with Caps Lock.
     KC_1: {base: "ARABIC_INDIC_1"}
     KC_2: {base: "ARABIC_INDIC_2"}
     KC_3: {base: "ARABIC_INDIC_3"}
@@ -2260,8 +2129,6 @@ ar-LY:
 
 pl-PL:
   linux:
-    # xkb pl has € on AltGr+5; AltGr+U types ↓. Windows Polish (Programmers) has € on
-    # AltGr+U.
     KC_U: {altgr: ""}
     KC_5: {altgr: "EURO_SIGN"}
     KC_B: {altgr: "PUNCT_201D"}
@@ -2273,7 +2140,6 @@ pl-PL:
     KC_MINUS: {altgr: 'U"–"'}
     KC_NONUS_BACKSLASH: {base: "<", shift: ">", caps: "<"}
   macos:
-    # Apple Polish Pro has € on Option+3; Option+U is a dead ¨.
     KC_U: {altgr: ""}
     KC_3: {altgr: "EURO_SIGN"}
     KC_2: {altgr: "™"}
@@ -2288,17 +2154,13 @@ pl-PL:
 
 pz-PL:
   linux:
-    # The host selects xkb pl(qwertz). Its € is on AltGr+E and | on AltGr+W (Windows
-    # Polish (214): € on AltGr+U, ¦ on AltGr+W); Shift+4 is $, not ¤.
     KC_U: {altgr: ""}
     KC_E: {altgr: "EURO_SIGN"}
     KC_W: {altgr: ""}
     KC_4: {shift: "$", caps: "4"}
-    # Caps Lock legends for this OS only.
     KC_LBRC: {caps: "Ż"}
     KC_BACKSLASH: {caps: "Ó"}
     KC_QUOTE: {caps: "Ą"}
-    # What this OS types on the key; the column has the other OS.
     KC_RBRC: {caps: "Ś"}
     KC_F: {altgr: "["}
     KC_G: {altgr: "]"}
@@ -2306,7 +2168,6 @@ pz-PL:
     KC_NONUS_BACKSLASH: {base: "", shift: "", caps: "", altgr: "|"}
     KC_GRAVE: {base: "ZHUYIN_02D9", shift: "MOD_OGONEK", caps: "ZHUYIN_02D9"}
   windows:
-    # Caps Lock legends for this OS only.
     KC_4: {caps: "4"}
   macos:
     KC_B: {altgr: ""}
@@ -2347,7 +2208,6 @@ pz-PL:
 
 be-BY:
   linux:
-    # What this OS types on the key; the column has the other OS.
     KC_NONUS_BACKSLASH: {base: "/", shift: "|", caps: "/"}
   macos:
     KC_M: {altgr: "~"}
@@ -2370,7 +2230,6 @@ be-BY:
 
 fo-FO:
   linux:
-    # What this OS types on the key; the column has the other OS.
     KC_B: {altgr: "PUNCT_201C"}
     KC_E: {altgr: "EURO_SIGN"}
     KC_N: {altgr: "PUNCT_201D"}
@@ -2402,7 +2261,6 @@ fr-BE:
     KC_7: {caps: ""}
     KC_8: {caps: ""}
     KC_MINUS: {caps: ""}
-    # Caps Lock on this OS; the column has the other OS.
     KC_M: {caps: ""}
     KC_1: {caps: ""}
     KC_2: {caps: ""}
@@ -2421,7 +2279,6 @@ fr-BE:
     KC_DOT: {caps: ""}
     KC_SLASH: {caps: ""}
   linux:
-    # Caps Lock legends for this OS only.
     KC_2: {caps: "É"}
     KC_7: {caps: "È"}
     KC_9: {caps: "Ç", altgr: "{"}
@@ -2465,7 +2322,6 @@ fr-CI:
   windows:
     KC_NONUS_BACKSLASH: {caps: "<"}
   linux:
-    # Caps Lock legends for this OS only.
     KC_M: {caps: ","}
     KC_1: {caps: "&"}
     KC_2: {caps: "É"}
@@ -2524,7 +2380,6 @@ fr-CM:
   windows:
     KC_NONUS_BACKSLASH: {caps: "<"}
   linux:
-    # Caps Lock legends for this OS only.
     KC_M: {caps: ","}
     KC_1: {caps: "&"}
     KC_2: {caps: "É"}
@@ -2583,7 +2438,6 @@ fr-FR:
   windows:
     KC_NONUS_BACKSLASH: {caps: "<"}
   linux:
-    # Caps Lock legends for this OS only.
     KC_M: {caps: ","}
     KC_1: {caps: "&"}
     KC_2: {caps: "É"}
@@ -2642,7 +2496,6 @@ fr-MG:
   windows:
     KC_NONUS_BACKSLASH: {caps: "<"}
   linux:
-    # Caps Lock legends for this OS only.
     KC_M: {caps: ","}
     KC_1: {caps: "&"}
     KC_2: {caps: "É"}
@@ -2701,7 +2554,6 @@ fr-NC:
   windows:
     KC_NONUS_BACKSLASH: {caps: "<"}
   linux:
-    # Caps Lock legends for this OS only.
     KC_M: {caps: ","}
     KC_1: {caps: "&"}
     KC_2: {caps: "É"}
@@ -2760,7 +2612,6 @@ fr-SN:
   windows:
     KC_NONUS_BACKSLASH: {caps: "<"}
   linux:
-    # Caps Lock legends for this OS only.
     KC_M: {caps: ","}
     KC_1: {caps: "&"}
     KC_2: {caps: "É"}
@@ -2779,7 +2630,6 @@ fr-SN:
     KC_DOT: {caps: ":"}
     KC_SLASH: {caps: "!"}
     KC_NONUS_BACKSLASH: {caps: "<"}
-    # What this OS types on the key; the column has the other OS.
     KC_BACKSLASH: {base: "µ", shift: "£", caps: "µ"}
     KC_LBRC: {base: "ŋ", shift: "Ŋ"}
     KC_QUOTE: {base: "ñ", shift: "Ñ"}
@@ -2818,11 +2668,9 @@ fr-SN:
 
 kk-KZ:
   linux:
-    # What this OS types on the key; the column has the other OS.
     KC_NONUS_BACKSLASH: {base: "<", shift: ">", caps: "<", altgr: "|"}
     KC_GRAVE: {altgr: "CYRILLIC_SM_IO"}
   macos:
-    # Apple Kazakh: Option types 1 to 0, as in the column.
     KC_H: {altgr: "}"}
     KC_M: {altgr: "~"}
     KC_O: {altgr: "'"}
@@ -2838,7 +2686,6 @@ kk-KZ:
 
 lt-LT:
   macos:
-    # macOS Lithuanian types nothing on Option there either.
     KC_Q: {altgr: ""}
     KC_NONUS_BACKSLASH: {base: 'U"\f\f\f" SECTION', shift: "LATIN_012A", caps: 'U"\f\f\f" SECTION'}
     KC_E: {altgr: ""}
@@ -2868,7 +2715,6 @@ lt-LT:
 
 lv-LV:
   macos:
-    # macOS Latvian types only ! and % on Option+1 and Option+5.
     KC_1: {altgr: ""}
     KC_5: {altgr: ""}
     KC_2: {altgr: "™"}
@@ -2898,7 +2744,6 @@ lv-LV:
 
 mn-MN:
   macos:
-    # Caps Lock types the digits.
     KC_1: {caps: "1", altgr: "!"}
     KC_2: {caps: "2", altgr: "@"}
     KC_3: {caps: "3", altgr: "#"}
@@ -2909,7 +2754,6 @@ mn-MN:
     KC_8: {caps: "8", altgr: "*"}
     KC_9: {caps: "9", altgr: 'U"\x06\x06\x06" U"("'}
     KC_0: {caps: "0", altgr: 'U"\x06\x06\x06" U")"'}
-    # macOS Mongolian-Cyrillic types nothing on Option there either.
     KC_G: {altgr: ""}
     KC_H: {altgr: ""}
     KC_K: {altgr: ""}
@@ -2926,7 +2770,6 @@ mn-MN:
     KC_BACKSLASH: {base: "YEN_SIGN", caps: "YEN_SIGN", altgr: "BACKSLASH"}
     KC_SLASH: {altgr: "/"}
   linux:
-    # xkb mn: the digits, and the signs with Shift. Windows and macOS have the reverse.
     KC_1: {base: "1", shift: "NUMERO_SIGN", caps: "1", altgr: "MUL_SIGN"}
     KC_2: {base: "2", shift: "-", caps: "2", altgr: "DEVISION_SIGN"}
     KC_3: {base: "3", shift: "QUOTE", caps: "3", altgr: 'U"\f\f\f" PLUS_MINUS'}
@@ -2959,7 +2802,6 @@ mt-MT:
   windows:
     KC_2: {shift: "@"}
     KC_QUOTE: {shift: "QUOTE"}
-    # What this OS types on the key; the column has the other OS.
     KC_BACKSLASH: {base: "ż", shift: "Ż", caps: ""}
   linux:
     KC_B: {altgr: "PUNCT_201C"}
@@ -2997,7 +2839,6 @@ nl-BE:
     KC_7: {caps: ""}
     KC_8: {caps: ""}
     KC_MINUS: {caps: ""}
-    # Caps Lock on this OS; the column has the other OS.
     KC_M: {caps: ""}
     KC_1: {caps: ""}
     KC_2: {caps: ""}
@@ -3016,7 +2857,6 @@ nl-BE:
     KC_DOT: {caps: ""}
     KC_SLASH: {caps: ""}
   linux:
-    # Caps Lock legends for this OS only.
     KC_2: {caps: "É"}
     KC_7: {caps: "È"}
     KC_9: {caps: "Ç", altgr: "{"}
@@ -3049,7 +2889,6 @@ nl-BE:
 
 sd-PK:
   linux:
-    # Windows types ۖ and ٭ with Shift+7 and Shift+8, xkb pk(snd) ۽ and *.
     KC_7: {shift: "ARABIC_06FD"}
     KC_8: {shift: "*"}
     KC_5: {altgr: "ARMENIAN_2026"}
@@ -3060,7 +2899,6 @@ sd-PK:
     KC_SLASH: {altgr: "/"}
     KC_NONUS_BACKSLASH: {base: "<", shift: ">", caps: "<"}
   macos:
-    # Apple Sindhi: the Sindhi digits. On macOS 15.8 no key types 1 to 0.
     KC_1: {base: "ARABIC_EXT_INDIC_1", caps: "ARABIC_EXT_INDIC_1", altgr: "GRAVE_ACCENT"}
     KC_2: {base: "ARABIC_EXT_INDIC_2", shift: "@", caps: "ARABIC_EXT_INDIC_2"}
     KC_3: {base: "ARABIC_EXT_INDIC_3", shift: "#", caps: "ARABIC_EXT_INDIC_3"}
@@ -3091,10 +2929,8 @@ sd-PK:
 
 ur-PK:
   linux:
-    # Windows types ۖ and ٭ with Shift+7 and Shift+8, xkb pk(urd-phonetic) & and *.
     KC_NONUS_BACKSLASH: {base: "|", shift: "BROKEN_BAR", caps: "|"}
   macos:
-    # Apple Urdu: the Urdu digits. On macOS 15.8 no key types 1 to 0.
     KC_1: {base: "ARABIC_EXT_INDIC_1", caps: "ARABIC_EXT_INDIC_1", altgr: ""}
     KC_2: {base: "ARABIC_EXT_INDIC_2", shift: "٫", caps: "ARABIC_EXT_INDIC_2", altgr: ""}
     KC_3: {base: "ARABIC_EXT_INDIC_3", shift: 'U"\x19" ARABIC_060D', caps: "ARABIC_EXT_INDIC_3", altgr: "#"}
@@ -3145,9 +2981,6 @@ ur-PK:
 
 pa-IN:
   linux:
-    # xkb in(guru): the keys type the digits of the script, no key types 1 to 0:
-    # the keyboard types them with AltGr (altgr_digits.py), and ₹ moves to Shift+AltGr+4.
-    # Windows types 1 to 0, and the digits of the script with AltGr.
     KC_1: {base: "GURMUKHI_0A67", shift: "", caps: "GURMUKHI_0A67", altgr: "1"}
     KC_2: {base: "GURMUKHI_0A68", shift: "", caps: "GURMUKHI_0A68", altgr: "2"}
     KC_3: {base: "GURMUKHI_0A69", shift: "GURU_DC_0A71", caps: "GURMUKHI_0A69", altgr: "3"}
@@ -3158,7 +2991,6 @@ pa-IN:
     KC_8: {base: "GURMUKHI_0A6E", altgr: "8"}
     KC_9: {base: "GURMUKHI_0A6F", caps: "GURMUKHI_0A6F", altgr: "9"}
     KC_0: {base: "GURMUKHI_0A66", caps: "GURMUKHI_0A66", altgr: "0"}
-    # xkb in(guru) has the khanda on Shift+5.
     KC_B: {shift: "", caps: "", altgr: ""}
     KC_H: {altgr: ""}
     KC_I: {altgr: ""}
@@ -3176,7 +3008,6 @@ pa-IN:
     KC_NONUS_BACKSLASH: {base: ""}
     KC_GRAVE: {shift: "", caps: ""}
   macos:
-    # Apple Gurmukhi: the keys type the digits of the script, Caps Lock types 1 to 0.
     KC_1: {base: "GURMUKHI_0A67", shift: 'U"\x19" U"!"', altgr: ""}
     KC_2: {base: "GURMUKHI_0A68", shift: 'U"\x19" U"@"', altgr: ""}
     KC_3: {base: "GURMUKHI_0A69", altgr: ""}
@@ -3203,7 +3034,6 @@ pa-IN:
 
 mr-IN:
   linux:
-    # xkb in(marathi) has the headstroke on Shift+B.
     KC_B: {shift: "DEVANAGARI_A8FB", caps: "DEVANAGARI_0935"}
     KC_I: {altgr: "DEVANAGARI_095A"}
     KC_K: {altgr: 'U"\x05\x1B" DEVANAGARI_0958'}
@@ -3251,7 +3081,6 @@ mr-IN:
 
 fr-CH:
   linux:
-    # Caps Lock legends for this OS only.
     KC_LBRC: {caps: "È"}
     KC_SEMICOLON: {caps: "É"}
     KC_QUOTE: {caps: "À"}
@@ -3290,12 +3119,10 @@ fr-CH:
 
 lb-LU:
   windows:
-    # What this OS types on the key; the column has the other OS.
     KC_LBRC: {base: "è", shift: "ü", caps: "è"}
     KC_QUOTE: {base: "à", shift: "ä", caps: "à"}
     KC_SEMICOLON: {base: "é", shift: "ö", caps: "é"}
   linux:
-    # Caps Lock legends for this OS only.
     KC_LBRC: {caps: "Ü"}
     KC_SEMICOLON: {caps: "Ö"}
     KC_QUOTE: {caps: "Ä"}
@@ -3330,9 +3157,7 @@ lb-LU:
 
 sk-SK:
   linux:
-    # xkb sk types \ and | on the ISO key left of Y; Windows Slovak types & and * there.
     KC_NONUS_BACKSLASH: {base: "BACKSLASH", shift: "|", caps: "BACKSLASH"}
-    # Caps Lock legends for this OS only.
     KC_LBRC: {caps: "Ú", altgr: ""}
     KC_RBRC: {caps: "Ä", altgr: ""}
     KC_BACKSLASH: {caps: "Ň", altgr: ""}
@@ -3355,8 +3180,6 @@ sk-SK:
     KC_QUOTE: {altgr: "'"}
     KC_GRAVE: {altgr: "GRAVE_ACCENT"}
   windows:
-    # Windows Slovak leaves the number row lower case with Caps Lock (CLDR release-42
-    # sk-t-k0-windows caps map); xkb sk and macOS Slovak type the capitals.
     KC_2: {caps: "LATIN_013E"}
     KC_3: {caps: "LATIN_0161"}
     KC_4: {caps: "LATIN_010D"}
@@ -3407,7 +3230,6 @@ sk-SK:
 
 pt-BR:
   linux:
-    # xkb br types © on AltGr+C; Windows Portuguese (Brazil ABNT) types ₢.
     KC_C: {altgr: ""}
     KC_B: {altgr: "PUNCT_201C"}
     KC_N: {altgr: "PUNCT_201D"}
@@ -3422,10 +3244,8 @@ pt-BR:
 
 sm-WS:
   linux:
-    # xkb has no Samoan layout; the host selects us(haw): ʻ on the ' key, ' on AltGr+'.
     KC_QUOTE: {altgr: "'"}
   macos:
-    # Apple Samoan has the same keys as Apple Hawaiian.
     KC_QUOTE: {altgr: "'"}
     KC_2: {altgr: "™"}
     KC_3: {altgr: 'U"\f\f\f" POUND_SIGN'}
@@ -3438,10 +3258,8 @@ sm-WS:
 
 to-TO:
   linux:
-    # xkb has no Tongan layout; the host selects us(haw): ʻ on the ' key, ' on AltGr+'.
     KC_QUOTE: {altgr: "'"}
   macos:
-    # Apple Tongan has ʻ on the key left of 1, and a plain ' key.
     KC_GRAVE: {base: "OKINA", shift: "~", caps: "OKINA", altgr: "GRAVE_ACCENT"}
     KC_QUOTE: {base: "", shift: "", caps: "", altgr: ""}
     KC_D: {altgr: "E_WITH_ACUTE_SMALL"}
@@ -3463,8 +3281,6 @@ to-TO:
 
 rl-RS:
   linux:
-    # xkb rs(latin): ` left of 1; „ “ ’ ‘ and — on AltGr, which Windows Serbian (Latin)
-    # does not have; ł on both AltGr+K and AltGr+L.
     KC_GRAVE: {base: "`", caps: "`", altgr: ""}
     KC_L: {altgr: ""}
     KC_S: {altgr: "DBL_LOW_9_QUOTE"}
@@ -3474,8 +3290,6 @@ rl-RS:
     KC_X: {altgr: "PUNCT_2019"}
     KC_5: {altgr: ""}
   macos:
-    # Apple Serbian (Latin): Y and Z are not swapped, ' on Shift+7, < > left of 1, / ? on
-    # the key right of 0.
     KC_Y: {base: "y", shift: "Y"}
     KC_Z: {base: "z", shift: "Z"}
     KC_7: {shift: "'", altgr: ""}
@@ -3516,8 +3330,6 @@ rl-RS:
 
 tf-TR:
   linux:
-    # xkb tr(f): the circumflex vowels â î ô û and ® ° “ ” ¢ § · on AltGr, where Windows
-    # Turkish F has æ ß ø ¢ µ.
     KC_T: {altgr: ""}
     KC_U: {altgr: ""}
     KC_O: {altgr: ""}
@@ -3533,7 +3345,6 @@ tf-TR:
     KC_QUOTE: {altgr: ""}
     KC_SLASH: {altgr: ""}
   macos:
-    # Apple Turkish F: < > left of 1.
     KC_NONUS_BACKSLASH: {base: "+", shift: "*", caps: 'U"\f\f\f" SECTION', altgr: ""}
     KC_A: {altgr: ""}
     KC_C: {altgr: ""}
@@ -3559,8 +3370,6 @@ tf-TR:
 
 bp-BG:
   linux:
-    # xkb bg(phonetic): the old and Russian letters and typographic signs on AltGr; “ „ –
-    # on Shift; ѝ Ѝ on the ISO key. Windows Bulgarian (Phonetic Traditional) has no AltGr.
     KC_Q: {altgr: ""}
     KC_E: {altgr: ""}
     KC_R: {altgr: ""}
@@ -3582,7 +3391,6 @@ bp-BG:
     KC_DOT: {shift: "PUNCT_201C", altgr: ""}
     KC_NONUS_BACKSLASH: {base: "CYRILLIC_SM_I_W_GRAVE", shift: "CYRILLIC_I_W_GRAVE", altgr: "|"}
   macos:
-    # Apple Bulgarian - QWERTY: ^ and & on Shift+6 7, as on a US keyboard.
     KC_6: {shift: "^"}
     KC_7: {shift: "&", altgr: 'U"\f\f\f" POUND_SIGN'}
     KC_1: {altgr: "EURO_SIGN"}
@@ -3598,14 +3406,10 @@ bp-BG:
     KC_X: {caps: "Ь"}
     KC_NONUS_BACKSLASH: {base: 'U"\f\f\f" SECTION', shift: 'U"\f\f\f" PLUS_MINUS', caps: 'U"\f\f\f" SECTION'}
   windows:
-    # What this OS types on the key; the column has the other OS.
     KC_X: {caps: "Ь"}
 
 gp-GR:
   linux:
-    # xkb gr(polytonic) has its accents on [ ] ; ' only: perispomeni and dialytika,
-    # iota subscript, oxia and psili, varia and dasia. The other keys type their ASCII
-    # characters, and AltGr the archaic letters.
     KC_W: {shift: "GREEK_SIGMA", altgr: ""}
     KC_Y: {altgr: ""}
     KC_S: {altgr: ""}
@@ -3633,9 +3437,6 @@ gp-GR:
     KC_NONUS_BACKSLASH: {base: "DBL_ANGLE_QMARK_L", shift: "DBL_ANGLE_QMARK_R", caps: "DBL_ANGLE_QMARK_L"}
     KC_Q: {altgr: ""}
   macos:
-    # Apple Greek Polytonic: the accents of Windows, with psili-varia on = (Windows: \),
-    # psili-perispomeni on - (Windows: =) and dasia with each on Shift. Option types the
-    # ASCII character of an accent key.
     KC_GRAVE: {base: "`", shift: "~", caps: "`", altgr: ""}
     KC_MINUS: {base: "DK_PSILI_PERISPOMENI", shift: "DK_DASIA_PERISPOMENI", caps: "-", altgr: "-"}
     KC_EQUAL: {base: "DK_PSILI_VARIA", shift: "DK_DASIA_VARIA", caps: "EQUALS", altgr: "="}
@@ -3662,9 +3463,6 @@ gp-GR:
 
 he-IL:
   macos:
-    # Apple Hebrew: Shift types a pointed letter or a quotation mark on a few keys, no Latin
-    # capital, and Option has the points on the digit row. Not shown: the direction marks
-    # (Option+S D) and the accents U+059E and U+059C (Option+G K), which the fonts lack.
     KC_A: {shift: 'HEBREW_SHIN U"\b\b\b\f\f\f\f" HEBREW_SHIN_DOT', caps: "a", altgr: 'HEBREW_SHIN U"\b\b\b\b\b\b\b\b\b\b\b\f\f\f\f" HEBREW_SIN_DOT'}
     KC_B: {shift: "", caps: "b", altgr: ""}
     KC_C: {shift: 'HEBREW_LAMED U"\b\b\b\b\b\f\f\f\f" HEBREW_HOLAM', caps: "c", altgr: ""}
@@ -3714,7 +3512,6 @@ he-IL:
     KC_SLASH: {caps: "/", altgr: ""}
     KC_NONUS_BACKSLASH: {base: 'U" "', shift: ""}
   windows:
-    # Caps Lock legends for this OS only.
     KC_SEMICOLON: {caps: ";"}
     KC_QUOTE: {caps: "'"}
     KC_COMMA: {caps: ","}
@@ -3722,7 +3519,6 @@ he-IL:
     KC_SLASH: {caps: "/"}
     KC_NONUS_BACKSLASH: {caps: "BACKSLASH"}
   linux:
-    # Caps Lock legends for this OS only.
     KC_QUOTE: {caps: "COMMA"}
     KC_SLASH: {caps: "."}
     KC_NONUS_BACKSLASH: {base: "<", shift: ">", caps: "<"}
@@ -3736,7 +3532,6 @@ ck-US:
     KC_2: {base: 'U"\f\f\f" CHEROKEE_SMALL_13A3 CHEROKEE_SMALL_13CF CHEROKEE_SMALL_13F2', shift: 'U"\x05\x05\x05\x05\x05\x05\x05\x05" CHEROKEE_13C7', caps: 'U"\f\f\f" CHEROKEE_SMALL_13A3 CHEROKEE_SMALL_13CF CHEROKEE_SMALL_13F2', altgr: 'U"\x19" U"2"'}
     KC_3: {base: 'U"\f\f\f" CHEROKEE_SMALL_13E9 CHEROKEE_SMALL_13D9', shift: 'U"\x05\x05\x05\x05\x05\x05\x05\x05" CHEROKEE_13E7', caps: 'U"\f\f\f" CHEROKEE_SMALL_13E9 CHEROKEE_SMALL_13D9', altgr: 'U"\x19" U"3"'}
   linux:
-    # Caps Lock on this OS; the column has the other OS.
     KC_Q: {caps: ""}
     KC_W: {caps: ""}
     KC_E: {caps: ""}
@@ -3833,13 +3628,11 @@ ck-US:
 
 it-IT:
   windows:
-    # Caps Lock legends for this OS only.
     KC_LBRC: {caps: 'U"\f\f" E_WITH_GRAVE_SMALL'}
     KC_BACKSLASH: {caps: 'U"\f\f" U_WITH_GRAVE_SMALL'}
     KC_SEMICOLON: {caps: "O_WITH_GRAVE_SMALL"}
     KC_QUOTE: {caps: 'U"\f\f" A_WITH_GRAVE_SMALL'}
   linux:
-    # What this OS types on the key; the column has the other OS.
     KC_EQUAL: {caps: "Ì", altgr: "~"}
     KC_B: {altgr: "PUNCT_201D"}
     KC_E: {altgr: "EURO_SIGN"}
@@ -3872,7 +3665,6 @@ it-IT:
 
 ro-RO:
   windows:
-    # Caps Lock legends for this OS only.
     KC_LBRC: {caps: ""}
   linux:
     KC_S: {altgr: "LATIN_0219"}
@@ -3901,7 +3693,6 @@ ro-RO:
 
 yi-IL:
   linux:
-    # Caps Lock legends for this OS only.
     KC_NONUS_BACKSLASH: {base: "<", shift: ">", caps: "<"}
     KC_SEMICOLON: {caps: "", altgr: "DBL_LOW_9_QUOTE"}
     KC_DOT: {caps: "", altgr: "LOW_9_QUOTE"}
@@ -3943,7 +3734,6 @@ yi-IL:
 
 de-DE:
   linux:
-    # Caps Lock legends for this OS only.
     KC_1: {caps: "1"}
     KC_2: {caps: "2"}
     KC_3: {caps: "3"}
@@ -3964,7 +3754,6 @@ de-DE:
     KC_V: {altgr: "DBL_LOW_9_QUOTE"}
     KC_SLASH: {altgr: 'U"–"'}
   windows:
-    # What this OS types on the key; the column has the other OS.
     KC_MINUS: {caps: ""}
     KC_NONUS_BACKSLASH: {caps: "<"}
   macos:
@@ -3994,7 +3783,6 @@ de-DE:
 
 ty-PF:
   linux:
-    # Caps Lock legends for this OS only.
     KC_M: {caps: ","}
     KC_1: {caps: "&"}
     KC_2: {caps: "É"}
@@ -4018,7 +3806,6 @@ ty-PF:
     KC_NONUS_BACKSLASH: {caps: "<"}
     KC_GRAVE: {shift: 'U"\x19" U"~"'}
   windows:
-    # What this OS types on the key; the column has the other OS.
     KC_NONUS_BACKSLASH: {caps: "<"}
     KC_QUOTE: {base: "ù"}
   macos:
@@ -4049,7 +3836,6 @@ ty-PF:
 
 de-AT:
   linux:
-    # Caps Lock legends for this OS only.
     KC_1: {caps: "1"}
     KC_2: {caps: "2"}
     KC_3: {caps: "3"}
@@ -4070,7 +3856,6 @@ de-AT:
     KC_V: {altgr: "DBL_LOW_9_QUOTE"}
     KC_SLASH: {altgr: 'U"–"'}
   windows:
-    # What this OS types on the key; the column has the other OS.
     KC_MINUS: {caps: ""}
     KC_NONUS_BACKSLASH: {caps: "<"}
   macos:
@@ -4100,7 +3885,6 @@ de-AT:
 
 fr-CD:
   linux:
-    # Caps Lock legends for this OS only.
     KC_M: {caps: ","}
     KC_1: {caps: "&"}
     KC_2: {caps: "É"}
@@ -4127,7 +3911,6 @@ fr-CD:
     KC_X: {altgr: "DBL_ANGLE_QMARK_R"}
     KC_GRAVE: {shift: 'U"\x19" U"~"'}
   windows:
-    # What this OS types on the key; the column has the other OS.
     KC_NONUS_BACKSLASH: {caps: "<"}
   macos:
     KC_E: {altgr: "EURO_SIGN"}
@@ -4160,7 +3943,6 @@ fr-CD:
 
 br-FR:
   linux:
-    # Caps Lock legends for this OS only.
     KC_M: {caps: ","}
     KC_1: {caps: "&"}
     KC_2: {caps: "É"}
@@ -4188,7 +3970,6 @@ br-FR:
     KC_X: {altgr: "DBL_ANGLE_QMARK_R"}
     KC_GRAVE: {shift: 'U"\x19" U"~"'}
   windows:
-    # What this OS types on the key; the column has the other OS.
     KC_NONUS_BACKSLASH: {caps: "<"}
   macos:
     KC_E: {altgr: "EURO_SIGN"}
@@ -4218,7 +3999,6 @@ br-FR:
 
 wo-SN:
   linux:
-    # Caps Lock legends for this OS only.
     KC_M: {caps: ","}
     KC_1: {caps: "&"}
     KC_2: {caps: "É"}
@@ -4264,7 +4044,6 @@ wo-SN:
 
 bm-ML:
   linux:
-    # Caps Lock legends for this OS only.
     KC_M: {caps: ","}
     KC_1: {caps: "&"}
     KC_2: {caps: "É", altgr: ""}
@@ -4293,7 +4072,6 @@ bm-ML:
 
 kb-DZ:
   linux:
-    # Caps Lock legends for this OS only.
     KC_M: {caps: ","}
     KC_1: {caps: "&"}
     KC_2: {caps: "É"}
@@ -4352,7 +4130,6 @@ kb-DZ:
 
 mg-MG:
   linux:
-    # Caps Lock legends for this OS only.
     KC_M: {caps: ","}
     KC_1: {caps: "&"}
     KC_2: {caps: "É"}
@@ -4380,7 +4157,6 @@ mg-MG:
     KC_X: {altgr: "DBL_ANGLE_QMARK_R"}
     KC_GRAVE: {shift: 'U"\x19" U"~"'}
   windows:
-    # What this OS types on the key; the column has the other OS.
     KC_NONUS_BACKSLASH: {caps: "<"}
   macos:
     KC_NONUS_BACKSLASH: {caps: "<", altgr: "DBL_ANGLE_QMARK_L"}
@@ -4408,7 +4184,6 @@ mg-MG:
 
 ln-CD:
   linux:
-    # Caps Lock legends for this OS only.
     KC_M: {caps: ","}
     KC_1: {caps: "&"}
     KC_2: {caps: "É"}
@@ -4434,7 +4209,6 @@ ln-CD:
     KC_N: {altgr: "PUNCT_201D"}
     KC_GRAVE: {shift: 'U"\x19" U"~"'}
   windows:
-    # What this OS types on the key; the column has the other OS.
     KC_NONUS_BACKSLASH: {caps: "<"}
   macos:
     KC_NONUS_BACKSLASH: {caps: "<", altgr: ""}
@@ -4463,7 +4237,6 @@ ln-CD:
 
 oc-FR:
   linux:
-    # Caps Lock legends for this OS only.
     KC_M: {caps: ","}
     KC_1: {caps: "&"}
     KC_2: {caps: "É"}
@@ -4496,7 +4269,6 @@ oc-FR:
     KC_Z: {altgr: "DBL_ANGLE_QMARK_L"}
     KC_GRAVE: {shift: 'U"\x19" SUPER_SCRIPT_3'}
   windows:
-    # What this OS types on the key; the column has the other OS.
     KC_NONUS_BACKSLASH: {caps: "<"}
   macos:
     KC_A: {altgr: "UMLAUT_A_SMALL"}
@@ -4521,7 +4293,6 @@ oc-FR:
 
 ds-DE:
   linux:
-    # Caps Lock legends for this OS only.
     KC_1: {caps: "1"}
     KC_2: {caps: "2"}
     KC_3: {caps: "3"}
@@ -4552,7 +4323,6 @@ ds-DE:
     KC_Y: {altgr: "LATIN_017E"}
     KC_SLASH: {altgr: 'U"–"'}
   windows:
-    # What this OS types on the key; the column has the other OS.
     KC_MINUS: {caps: ""}
     KC_NONUS_BACKSLASH: {caps: "<"}
   macos:
@@ -4569,7 +4339,6 @@ ds-DE:
 
 co-FR:
   linux:
-    # Caps Lock legends for this OS only.
     KC_M: {caps: ","}
     KC_1: {caps: "&"}
     KC_2: {caps: "É"}
@@ -4593,7 +4362,6 @@ co-FR:
     KC_NONUS_BACKSLASH: {caps: "<"}
     KC_GRAVE: {shift: 'U"\x19" U"~"'}
   windows:
-    # What this OS types on the key; the column has the other OS.
     KC_NONUS_BACKSLASH: {caps: "<"}
   macos:
     KC_NONUS_BACKSLASH: {caps: "<", altgr: ""}
@@ -4621,7 +4389,6 @@ co-FR:
 
 th-TH:
   windows:
-    # Caps Lock on this OS; the column has the other OS.
     KC_Q: {caps: ""}
     KC_W: {caps: ""}
     KC_E: {caps: ""}
@@ -4724,7 +4491,6 @@ th-TH:
 
 bn-IN:
   linux:
-    # What this OS types on the key; the column has the other OS.
     KC_B: {shift: "ব"}
     KC_J: {shift: "ঢ়"}
     KC_Z: {base: ""}
@@ -4741,7 +4507,6 @@ bn-IN:
     KC_7: {shift: "", caps: ""}
     KC_8: {shift: "", caps: ""}
   macos:
-    # What this OS types on the key; the column has the other OS.
     KC_SLASH: {base: "BENGALI_09AF", shift: "BENGALI_09DF", caps: "BENGALI_09AF"}
     KC_F: {altgr: "ৢ"}
     KC_R: {altgr: "ৣ"}
@@ -4771,7 +4536,6 @@ bn-IN:
 
 en-GH:
   linux:
-    # What this OS types on the key; the column has the other OS.
     KC_4: {shift: "₵", altgr: "$"}
   macos:
     KC_2: {altgr: "™"}
@@ -4787,7 +4551,6 @@ en-GH:
 
 is-IS:
   windows:
-    # What this OS types on the key; the column has the other OS.
     KC_QUOTE: {shift: "'"}
   linux:
     KC_B: {altgr: "PUNCT_201C"}
@@ -4808,7 +4571,6 @@ is-IS:
 
 ky-KG:
   linux:
-    # What this OS types on the key; the column has the other OS.
     KC_BACKSLASH: {base: "ү", shift: "Ү", caps: ""}
     KC_EQUAL: {base: "ң", shift: "Ң", caps: ""}
     KC_MINUS: {base: "ө", shift: "Ө", caps: ""}
@@ -4834,7 +4596,6 @@ ky-KG:
 
 ru-RU:
   linux:
-    # What this OS types on the key; the column has the other OS.
     KC_NONUS_BACKSLASH: {base: "/", shift: "|", caps: "/"}
   macos:
     KC_O: {altgr: "'"}
@@ -4851,7 +4612,6 @@ ru-RU:
 
 sr-RS:
   linux:
-    # What this OS types on the key; the column has the other OS.
     KC_Z: {base: "ж", shift: "Ж"}
     KC_B: {altgr: "{"}
     KC_F: {altgr: "["}
@@ -4886,7 +4646,6 @@ sr-RS:
 
 tg-TJ:
   linux:
-    # What this OS types on the key; the column has the other OS.
     KC_BACKSLASH: {caps: "BACKSLASH"}
     KC_1: {altgr: 'U"\f\f\f" SECTION'}
     KC_6: {altgr: 'U"–"'}
@@ -4914,7 +4673,6 @@ tg-TJ:
 
 tk-TM:
   linux:
-    # What this OS types on the key; the column has the other OS.
     KC_6: {shift: "^"}
     KC_NONUS_BACKSLASH: {base: "<", shift: ">", caps: "<", altgr: "|"}
     KC_C: {altgr: "c"}
@@ -4948,7 +4706,6 @@ tk-TM:
 
 mk-MK:
   macos:
-    # What this OS types on the key; the column has the other OS.
     KC_MINUS: {shift: "_", caps: "-", altgr: 'U"–"'}
     KC_1: {altgr: "DEGREE"}
     KC_LBRC: {altgr: "["}
@@ -4983,7 +4740,6 @@ mk-MK:
 
 hr-HR:
   linux:
-    # What this OS types on the key; the column has the other OS.
     KC_GRAVE: {base: "`", shift: "~", caps: "`"}
     KC_S: {altgr: "DBL_LOW_9_QUOTE"}
     KC_W: {altgr: "|"}
@@ -5016,7 +4772,6 @@ hr-HR:
 
 bs-BA:
   linux:
-    # What this OS types on the key; the column has the other OS.
     KC_GRAVE: {base: "`", shift: "~", caps: "`"}
     KC_S: {altgr: "DBL_LOW_9_QUOTE"}
     KC_W: {altgr: "|"}
@@ -5470,8 +5225,6 @@ et-EE:
 
 hi-IN:
   linux:
-    # xkb in: the keys type the digits of the script, AltGr types 1 to 0.
-    # Windows types 1 to 0, and the digits of the script with AltGr.
     KC_1: {base: "DEVANAGARI_0967", caps: "DEVANAGARI_0967", altgr: "1"}
     KC_2: {base: "DEVANAGARI_0968", caps: "DEVANAGARI_0968", altgr: "2"}
     KC_3: {base: "DEVANAGARI_0969", shift: "#", caps: "DEVANAGARI_0969", altgr: "3"}
@@ -5487,7 +5240,6 @@ hi-IN:
     KC_SLASH: {altgr: "/"}
     KC_NONUS_BACKSLASH: {base: "", shift: "", caps: "", altgr: "|"}
   macos:
-    # Apple Devanagari: the keys type the digits of the script, Caps Lock types 1 to 0.
     KC_1: {base: "DEVANAGARI_0967", altgr: ""}
     KC_2: {base: "DEVANAGARI_0968", altgr: ""}
     KC_3: {base: "DEVANAGARI_0969", altgr: ""}
@@ -5738,9 +5490,6 @@ fr-CA:
 
 te-IN:
   linux:
-    # xkb in(tel): the keys type the digits of the script, no key types 1 to 0:
-    # the keyboard types them with AltGr (altgr_digits.py), and ₹ moves to Shift+AltGr+4.
-    # Windows types 1 to 0, and the digits of the script with AltGr.
     KC_1: {base: "TELUGU_0C67", caps: "TELUGU_0C67", altgr: "1"}
     KC_2: {base: "TELUGU_0C68", caps: "TELUGU_0C68", altgr: "2"}
     KC_3: {base: "TELUGU_0C69", shift: "#", caps: "TELUGU_0C69", altgr: "3"}
@@ -5762,7 +5511,6 @@ te-IN:
     KC_SLASH: {shift: 'U"\x19" U"@"'}
     KC_NONUS_BACKSLASH: {base: ""}
   macos:
-    # Apple Telugu: the keys type the digits of the script, Caps Lock types 1 to 0.
     KC_1: {base: "TELUGU_0C67", shift: 'U"\x19" U"!"', altgr: ""}
     KC_2: {base: "TELUGU_0C68", shift: 'U"\x19" U"@"', altgr: ""}
     KC_3: {base: "TELUGU_0C69", altgr: "#"}
@@ -5789,7 +5537,6 @@ te-IN:
 
 ta-IN:
   macos:
-    # Apple Tamil 99: no key types the Tamil digits.
     KC_1: {altgr: ""}
     KC_2: {altgr: "™"}
     KC_3: {altgr: 'U"\f\f\f" POUND_SIGN'}
@@ -5808,10 +5555,10 @@ ta-IN:
     KC_NONUS_BACKSLASH: {base: "GRAVE_ACCENT", shift: "~", caps: "GRAVE_ACCENT"}
     KC_C: {altgr: "TAML_DC_0BCA"}
     KC_D: {altgr: "TAML_DC_0BC1"}
-    KC_E: {altgr: "TAML_DC_0BC2"}
+    KC_E: {shift: 'U"\x10" TAMIL_0B9C', altgr: "TAML_DC_0BC2"}
     KC_G: {altgr: "TAML_DC_0BC6"}
     KC_Q: {altgr: "TAML_DC_0BBE"}
-    KC_R: {altgr: "TAML_DC_0BC8"}
+    KC_R: {shift: 'U"\x10" TAMIL_0BB9', altgr: "TAML_DC_0BC8"}
     KC_S: {altgr: "TAML_DC_0BBF"}
     KC_W: {altgr: "TAML_DC_0BC0"}
     KC_X: {altgr: "TAML_DC_0BCB"}
@@ -5820,7 +5567,6 @@ ta-IN:
     KC_DOT: {altgr: "PUNCT_2022"}
     KC_Y: {shift: 'U"\x19" TAML_CJ_0BB8_0BCD_0BB0_0BC0'}
   linux:
-    # xkb in(tam): no key types the Tamil digits. Windows types them with AltGr.
     KC_1: {shift: "", altgr: ""}
     KC_2: {shift: "", altgr: ""}
     KC_3: {shift: "", caps: "", altgr: ""}
@@ -5847,7 +5593,7 @@ ta-IN:
     KC_N: {shift: "TAMIL_0BB3"}
     KC_O: {base: 'U" "', shift: "", caps: ""}
     KC_P: {base: "TAMIL_0B9C", shift: "", caps: "TAMIL_0B9C"}
-    KC_Q: {base: "TAML_DC_0BCC", shift: "TAMIL_0B94", caps: "TAML_DC_0BCC"}
+    KC_Q: {base: "TAML_DC_0BCC", shift: 'U"\x10" TAMIL_0B94', caps: "TAML_DC_0BCC"}
     KC_R: {base: "TAML_DC_0BC0", shift: "TAMIL_0B88", caps: "TAML_DC_0BC0"}
     KC_S: {base: "TAML_DC_0BC7", shift: "TAMIL_0B8F", caps: "TAML_DC_0BC7"}
     KC_T: {base: "TAML_DC_0BC2", shift: "TAMIL_0B8A", caps: "TAML_DC_0BC2"}
@@ -5862,7 +5608,7 @@ ta-IN:
     KC_RBRC: {shift: "", caps: ""}
     KC_SEMICOLON: {base: "TAMIL_0B9A", shift: "", caps: "TAMIL_0B9A"}
     KC_QUOTE: {base: "TAMIL_0B9F", shift: "", caps: "TAMIL_0B9F"}
-    KC_GRAVE: {base: "TAML_DC_0BCA", shift: "TAMIL_0B92", caps: "TAML_DC_0BCA"}
+    KC_GRAVE: {base: "TAML_DC_0BCA", shift: 'U"\x10" TAMIL_0B92', caps: "TAML_DC_0BCA"}
     KC_COMMA: {shift: "TAMIL_0BB7"}
     KC_DOT: {shift: 'U"\x19" DEVANAGARI_0964'}
     KC_SLASH: {base: "TAMIL_0BAF", caps: "TAMIL_0BAF"}
@@ -6062,8 +5808,6 @@ az-AZ:
 
 vi-VN:
   linux:
-    # xkb vn has no digits on AltGr (Windows and macOS have): the keyboard types them
-    # (altgr_digits.py). The ` ~ ´ of AltGr+5 7 8 move to Shift+AltGr.
     KC_EQUAL: {altgr: ""}
     KC_LBRC: {altgr: ""}
     KC_RBRC: {altgr: ""}
@@ -6280,8 +6024,6 @@ am-ET:
     KC_LBRC: {altgr: "DBL_ANGLE_QMARK_L"}
     KC_RBRC: {altgr: "DBL_ANGLE_QMARK_R"}
   linux:
-    # xkb et: the Ethiopic numbers 1 to 9 and 100, with Shift 10 to 90 and 10000. No key
-    # types 1 to 0: the keyboard types them with AltGr (altgr_digits.py).
     KC_1: {base: "ETHIOPIC_1369", shift: "፲", caps: "ETHIOPIC_1369", altgr: "1"}
     KC_2: {base: "ETHIOPIC_136A", shift: "፳", caps: "ETHIOPIC_136A", altgr: "2"}
     KC_3: {base: "ETHIOPIC_136B", shift: "፴", caps: "ETHIOPIC_136B", altgr: "3"}
@@ -6320,8 +6062,6 @@ en-NG:
 
 ku-IQ:
   linux:
-    # xkb iq(ku_ara): the Latin digit on AltGr, % on Shift+5. Windows types ٪ there; its digits
-    # on AltGr come from the keyboard (altgr_digits.py).
     KC_5: {shift: "%"}
     KC_MINUS: {shift: "ARABIC_TATWEEL", altgr: "_"}
     KC_GRAVE: {base: 'U"\x10" U"ZWJ"', shift: "DEVISION_SIGN", caps: 'U"\x10" U"ZWJ"', altgr: "~"}
@@ -6333,8 +6073,6 @@ ku-IQ:
     KC_NONUS_BACKSLASH: {base: "<", shift: ">", caps: "<"}
     KC_SPACE: {base: "ICON_SPACE", shift: 'U"ZWNJ"', caps: "ICON_SPACE"}
   macos:
-    # Apple Kurdish-Sorani (CLDR 42 ckb-t-k0-osx): Caps Lock types the Latin digits, and so does
-    # Option on 1 to 7. Option+8 types 9, Option+9 and 0 type brackets: no hint there.
     KC_1: {caps: "1"}
     KC_2: {caps: "2"}
     KC_3: {caps: "3"}
@@ -6914,11 +6652,7 @@ pt-MZ:
 
 bn-BD:
   linux:
-    # The host selects xkb in(ben), Bengali InScript, as for bn-IN and as-IN. xkb bd types
-    # another character than the keycap on 32 keys. The number keys type the same digit with
-    # Shift, and nothing with Shift+4; 1 to 0 on AltGr come from the keyboard
-    # (altgr_digits.py), and ₹ is on Shift+AltGr+4. Shift draws its digit only while it is
-    # held (\x19, HINT_HELD), and the same for B, N and V.
+    # Shift draws its digit only while it is held (\x19, HINT_HELD), and the same for B, N and V.
     KC_1: {base: "BENGALI_09E7", shift: 'U"\x19" BENGALI_09E7', caps: "BENGALI_09E7", altgr: "1"}
     KC_2: {base: "BENGALI_09E8", shift: 'U"\x19" BENGALI_09E8', caps: "BENGALI_09E8", altgr: "2"}
     KC_3: {base: "BENGALI_09E9", shift: 'U"\x19" BENGALI_09E9', caps: "BENGALI_09E9", altgr: "3"}
@@ -6948,7 +6682,6 @@ bn-BD:
     KC_BACKSLASH: {base: ""}
     KC_NONUS_BACKSLASH: {base: ""}
   macos:
-    # Apple's Bangla types the Latin digits with Caps Lock (macOS 15), and { } with Option+9 0.
     KC_1: {base: "BENGALI_09E7", altgr: ""}
     KC_2: {base: "BENGALI_09E8", shift: 'U"\x19" U"@"', altgr: ""}
     KC_3: {base: "BENGALI_09E9", altgr: "$"}
@@ -7698,7 +7431,6 @@ ba-RU:
     KC_NONUS_BACKSLASH: {base: "/", shift: "|", caps: "/"}
     KC_BACKSLASH: {altgr: "BACKSLASH"}
   macos:
-    # Apple Russian PC types ₽ with Option+8, where the column has the digit.
     KC_8: {altgr: "RUBLE_SIGN"}
     KC_O: {altgr: "'"}
     KC_P: {altgr: "PUNCT_2018"}
@@ -7837,9 +7569,6 @@ su-ID:
 
 gu-IN:
   linux:
-    # xkb in(guj): the keys type the digits of the script, no key types 1 to 0:
-    # the keyboard types them with AltGr (altgr_digits.py), and ₹ moves to Shift+AltGr+4.
-    # Windows types 1 to 0, and the digits of the script with AltGr.
     KC_1: {base: "GUJARATI_0AE7", caps: "GUJARATI_0AE7", altgr: "1"}
     KC_2: {base: "GUJARATI_0AE8", caps: "GUJARATI_0AE8", altgr: "2"}
     KC_3: {base: "GUJARATI_0AE9", shift: "", caps: "", altgr: "3"}
@@ -7856,7 +7585,6 @@ gu-IN:
     KC_Z: {base: ""}
     KC_SLASH: {shift: 'U"\x19" U"?"'}
   macos:
-    # Apple Gujarati: the keys type the digits of the script, Caps Lock types 1 to 0.
     KC_1: {base: "GUJARATI_0AE7", altgr: ""}
     KC_2: {base: "GUJARATI_0AE8", altgr: ""}
     KC_3: {base: "GUJARATI_0AE9", altgr: ""}
@@ -7874,7 +7602,7 @@ gu-IN:
     KC_NONUS_BACKSLASH: {base: 'U"\f\f\f" SECTION', shift: 'U"\f\f\f" PLUS_MINUS', caps: 'U" "'}
     KC_M: {altgr: "<"}
     KC_RBRC: {altgr: "EQUALS"}
-    KC_BACKSLASH: {altgr: "BACKSLASH"}
+    KC_BACKSLASH: {altgr: 'U"\x10" BACKSLASH'}
     KC_SEMICOLON: {altgr: ";"}
     KC_QUOTE: {altgr: "'"}
 
@@ -8404,8 +8132,6 @@ gv-IM:
 
 ti-ER:
   linux:
-    # xkb et: the Ethiopic numbers 1 to 9 and 100, with Shift 10 to 90 and 10000. No key
-    # types 1 to 0: the keyboard types them with AltGr (altgr_digits.py).
     KC_1: {base: "ETHIOPIC_1369", shift: "፲", caps: "ETHIOPIC_1369", altgr: "1"}
     KC_2: {base: "ETHIOPIC_136A", shift: "፳", caps: "ETHIOPIC_136A", altgr: "2"}
     KC_3: {base: "ETHIOPIC_136B", shift: "፴", caps: "ETHIOPIC_136B", altgr: "3"}
@@ -8468,8 +8194,6 @@ ti-ER:
 
 ti-ET:
   linux:
-    # xkb et: the Ethiopic numbers 1 to 9 and 100, with Shift 10 to 90 and 10000. No key
-    # types 1 to 0: the keyboard types them with AltGr (altgr_digits.py).
     KC_1: {base: "ETHIOPIC_1369", shift: "፲", caps: "ETHIOPIC_1369", altgr: "1"}
     KC_2: {base: "ETHIOPIC_136A", shift: "፳", caps: "ETHIOPIC_136A", altgr: "2"}
     KC_3: {base: "ETHIOPIC_136B", shift: "፴", caps: "ETHIOPIC_136B", altgr: "3"}

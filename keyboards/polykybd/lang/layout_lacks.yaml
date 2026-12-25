@@ -1,0 +1,125 @@
+# Letters that the reference layouts of os_layouts.yaml cannot type, with the reason.
+# scripts/check_layout_letters.py reads this file: a letter of the language (CLDR,
+# cldr_writing.yaml) that no key types and that is not here fails the check, and so does an
+# entry that is no longer true. The first question for a new gap is whether os_layouts.yaml
+# names the right layout: Danish, which Windows installs for Faroese, has no ð.
+
+composed:
+  why: >-
+    More than one key types these letters. An accent key makes a letter that is no plain
+    accent (Lower Sorbian ´ l = ł and ^ c = č, Maori ` a = ā), or the input method of the
+    system builds the letter from a consonant and a vowel or from stacked signs (Ethiopic,
+    Tamil 99, Tibetan, Sinhala on macOS).
+  lacks:
+    ds-DE: {windows: "č ě ł š ž"}
+    mi-NZ: {windows: "ā ē ī ō ū"}
+    am-ET: {linux: "ሁ ሂ ሃ ሄ ህ ሆ ሉ ሊ ላ ሌ ል ሎ ሏ ሑ ሒ ሓ ሔ ሕ ሖ ሗ ሙ ሚ ማ ሜ ም ሞ ሟ ሡ ሢ ሣ ሤ ሥ ሦ ሧ ሩ ሪ ራ ሬ ር ሮ ሯ ሱ ሲ ሳ ሴ ስ ሶ ሷ ሹ ሺ ሻ ሼ ሽ ሾ ሿ ቁ ቂ ቃ ቄ ቅ ቆ ቈ ቊ ቋ ቌ ቍ ቡ ቢ ባ ቤ ብ ቦ ቧ ቩ ቪ ቫ ቬ ቭ ቮ ቯ ቱ ቲ ታ ቴ ት ቶ ቷ ቹ ቺ ቻ ቼ ች ቾ ቿ ኁ ኂ ኃ ኄ ኅ ኆ ኈ ኊ ኋ ኌ ኍ ኑ ኒ ና ኔ ን ኖ ኗ ኙ ኚ ኛ ኜ ኝ ኞ ኟ ኡ ኢ ኣ ኤ እ ኦ ኧ ኩ ኪ ካ ኬ ክ ኮ ኰ ኲ ኳ ኴ ኵ ኹ ኺ ኻ ኼ ኽ ኾ ዉ ዊ ዋ ዌ ው ዎ ዑ ዒ ዓ ዔ ዕ ዖ ዙ ዚ ዛ ዜ ዝ ዞ ዟ ዡ ዢ ዣ ዤ ዥ ዦ ዧ ዩ ዪ ያ ዬ ይ ዮ ዱ ዲ ዳ ዴ ድ ዶ ዷ ጁ ጂ ጃ ጄ ጅ ጆ ጇ ጉ ጊ ጋ ጌ ግ ጎ ጐ ጒ ጓ ጔ ጕ ጡ ጢ ጣ ጤ ጥ ጦ ጧ ጩ ጪ ጫ ጬ ጭ ጮ ጯ ጱ ጲ ጳ ጴ ጵ ጶ ጷ ጹ ጺ ጻ ጼ ጽ ጾ ጿ ፁ ፂ ፃ ፄ ፅ ፆ ፉ ፊ ፋ ፌ ፍ ፎ ፏ ፑ ፒ ፓ ፔ ፕ ፖ ፗ", macos: "ሀ ሁ ሂ ሃ ሄ ሆ ለ ሉ ሊ ላ ሌ ሎ ሏ ሐ ሑ ሒ ሓ ሔ ሖ ሗ መ ሙ ሚ ማ ሜ ሞ ሟ ሠ ሡ ሢ ሣ ሤ ሥ ሦ ሧ ረ ሩ ሪ ራ ሬ ሮ ሯ ሰ ሱ ሲ ሳ ሴ ሶ ሷ ሸ ሹ ሺ ሻ ሼ ሾ ሿ ቀ ቁ ቂ ቃ ቄ ቆ ቈ ቊ ቋ ቌ ቍ በ ቡ ቢ ባ ቤ ቦ ቧ ቨ ቩ ቪ ቫ ቬ ቮ ቯ ተ ቱ ቲ ታ ቴ ቶ ቷ ቸ ቹ ቺ ቻ ቼ ቾ ቿ ኀ ኁ ኂ ኃ ኄ ኅ ኆ ኈ ኊ ኋ ኌ ኍ ነ ኑ ኒ ና ኔ ኖ ኗ ኘ ኙ ኚ ኛ ኜ ኞ ኟ ኣ ኤ ኧ ከ ኩ ኪ ካ ኬ ኮ ኰ ኲ ኳ ኴ ኵ ኸ ኹ ኺ ኻ ኼ ኾ ወ ዉ ዊ ዋ ዌ ዎ ዐ ዑ ዒ ዓ ዔ ዕ ዖ ዘ ዙ ዚ ዛ ዜ ዞ ዟ ዠ ዡ ዢ ዣ ዤ ዦ ዧ የ ዩ ዪ ያ ዬ ዮ ደ ዱ ዲ ዳ ዴ ዶ ዷ ጀ ጁ ጂ ጃ ጄ ጆ ጇ ገ ጉ ጊ ጋ ጌ ጎ ጐ ጒ ጓ ጔ ጕ ጠ ጡ ጢ ጣ ጤ ጦ ጧ ጨ ጩ ጪ ጫ ጬ ጮ ጯ ጰ ጱ ጲ ጳ ጴ ጶ ጷ ጸ ጹ ጺ ጻ ጼ ጾ ጿ ፀ ፁ ፂ ፃ ፄ ፅ ፆ ፈ ፉ ፊ ፋ ፌ ፎ ፏ ፐ ፑ ፒ ፓ ፔ ፖ ፗ"}
+    ti-ER: {linux: "ሁ ሂ ሃ ሄ ህ ሆ ሉ ሊ ላ ሌ ል ሎ ሏ ሑ ሒ ሓ ሔ ሕ ሖ ሗ ሙ ሚ ማ ሜ ም ሞ ሟ ሡ ሢ ሣ ሤ ሥ ሦ ሧ ሩ ሪ ራ ሬ ር ሮ ሯ ሱ ሲ ሳ ሴ ስ ሶ ሷ ሹ ሺ ሻ ሼ ሽ ሾ ሿ ቁ ቂ ቃ ቄ ቅ ቆ ቈ ቊ ቋ ቌ ቍ ቑ ቒ ቓ ቔ ቕ ቖ ቘ ቚ ቛ ቜ ቝ ቡ ቢ ባ ቤ ብ ቦ ቧ ቩ ቪ ቫ ቬ ቭ ቮ ቯ ቱ ቲ ታ ቴ ት ቶ ቷ ቹ ቺ ቻ ቼ ች ቾ ቿ ኁ ኂ ኃ ኄ ኅ ኆ ኈ ኊ ኋ ኌ ኍ ኑ ኒ ና ኔ ን ኖ ኗ ኙ ኚ ኛ ኜ ኝ ኞ ኟ ኡ ኢ ኣ ኤ እ ኦ ኧ ኩ ኪ ካ ኬ ክ ኮ ኰ ኲ ኳ ኴ ኵ ኹ ኺ ኻ ኼ ኽ ኾ ዀ ዂ ዃ ዄ ዅ ዉ ዊ ዋ ዌ ው ዎ ዑ ዒ ዓ ዔ ዕ ዖ ዙ ዚ ዛ ዜ ዝ ዞ ዟ ዡ ዢ ዣ ዤ ዥ ዦ ዧ ዩ ዪ ያ ዬ ይ ዮ ዱ ዲ ዳ ዴ ድ ዶ ዷ ጁ ጂ ጃ ጄ ጅ ጆ ጇ ጉ ጊ ጋ ጌ ግ ጎ ጐ ጒ ጓ ጔ ጕ ጡ ጢ ጣ ጤ ጥ ጦ ጧ ጩ ጪ ጫ ጬ ጭ ጮ ጯ ጱ ጲ ጳ ጴ ጵ ጶ ጷ ጹ ጺ ጻ ጼ ጽ ጾ ጿ ፁ ፂ ፃ ፄ ፅ ፆ ፇ ፉ ፊ ፋ ፌ ፍ ፎ ፏ ፑ ፒ ፓ ፔ ፕ ፖ ፗ ፟", macos: "ሀ ሁ ሂ ሃ ሄ ሆ ለ ሉ ሊ ላ ሌ ሎ ሏ ሐ ሑ ሒ ሓ ሔ ሖ ሗ መ ሙ ሚ ማ ሜ ሞ ሟ ሠ ሡ ሢ ሣ ሤ ሥ ሦ ሧ ረ ሩ ሪ ራ ሬ ሮ ሯ ሰ ሱ ሲ ሳ ሴ ሶ ሷ ሸ ሹ ሺ ሻ ሼ ሾ ሿ ቀ ቁ ቂ ቃ ቄ ቆ ቈ ቊ ቋ ቌ ቍ ቐ ቑ ቒ ቓ ቔ ቖ ቘ ቚ ቛ ቜ ቝ በ ቡ ቢ ባ ቤ ቦ ቧ ቨ ቩ ቪ ቫ ቬ ቮ ቯ ተ ቱ ቲ ታ ቴ ቶ ቷ ቸ ቹ ቺ ቻ ቼ ቾ ቿ ኀ ኁ ኂ ኃ ኄ ኅ ኆ ኈ ኊ ኋ ኌ ኍ ነ ኑ ኒ ና ኔ ኖ ኗ ኘ ኙ ኚ ኛ ኜ ኞ ኟ ኣ ኤ ኧ ከ ኩ ኪ ካ ኬ ኮ ኰ ኲ ኳ ኴ ኵ ኸ ኹ ኺ ኻ ኼ ኾ ዀ ዂ ዃ ዄ ዅ ወ ዉ ዊ ዋ ዌ ዎ ዐ ዑ ዒ ዓ ዔ ዕ ዖ ዘ ዙ ዚ ዛ ዜ ዞ ዟ ዠ ዡ ዢ ዣ ዤ ዦ ዧ የ ዩ ዪ ያ ዬ ዮ ደ ዱ ዲ ዳ ዴ ዶ ዷ ጀ ጁ ጂ ጃ ጄ ጆ ጇ ገ ጉ ጊ ጋ ጌ ጎ ጐ ጒ ጓ ጔ ጕ ጠ ጡ ጢ ጣ ጤ ጦ ጧ ጨ ጩ ጪ ጫ ጬ ጮ ጯ ጰ ጱ ጲ ጳ ጴ ጶ ጷ ጸ ጹ ጺ ጻ ጼ ጾ ጿ ፀ ፁ ፂ ፃ ፄ ፅ ፆ ፇ ፈ ፉ ፊ ፋ ፌ ፎ ፏ ፐ ፑ ፒ ፓ ፔ ፖ ፗ ፟"}
+    ti-ET: {linux: "ሁ ሂ ሃ ሄ ህ ሆ ሉ ሊ ላ ሌ ል ሎ ሏ ሑ ሒ ሓ ሔ ሕ ሖ ሗ ሙ ሚ ማ ሜ ም ሞ ሟ ሡ ሢ ሣ ሤ ሥ ሦ ሧ ሩ ሪ ራ ሬ ር ሮ ሯ ሱ ሲ ሳ ሴ ስ ሶ ሷ ሹ ሺ ሻ ሼ ሽ ሾ ሿ ቁ ቂ ቃ ቄ ቅ ቆ ቈ ቊ ቋ ቌ ቍ ቑ ቒ ቓ ቔ ቕ ቖ ቘ ቚ ቛ ቜ ቝ ቡ ቢ ባ ቤ ብ ቦ ቧ ቩ ቪ ቫ ቬ ቭ ቮ ቯ ቱ ቲ ታ ቴ ት ቶ ቷ ቹ ቺ ቻ ቼ ች ቾ ቿ ኁ ኂ ኃ ኄ ኅ ኆ ኈ ኊ ኋ ኌ ኍ ኑ ኒ ና ኔ ን ኖ ኗ ኙ ኚ ኛ ኜ ኝ ኞ ኟ ኡ ኢ ኣ ኤ እ ኦ ኧ ኩ ኪ ካ ኬ ክ ኮ ኰ ኲ ኳ ኴ ኵ ኹ ኺ ኻ ኼ ኽ ኾ ዀ ዂ ዃ ዄ ዅ ዉ ዊ ዋ ዌ ው ዎ ዑ ዒ ዓ ዔ ዕ ዖ ዙ ዚ ዛ ዜ ዝ ዞ ዟ ዡ ዢ ዣ ዤ ዥ ዦ ዧ ዩ ዪ ያ ዬ ይ ዮ ዱ ዲ ዳ ዴ ድ ዶ ዷ ጁ ጂ ጃ ጄ ጅ ጆ ጇ ጉ ጊ ጋ ጌ ግ ጎ ጐ ጒ ጓ ጔ ጕ ጡ ጢ ጣ ጤ ጥ ጦ ጧ ጩ ጪ ጫ ጬ ጭ ጮ ጯ ጱ ጲ ጳ ጴ ጵ ጶ ጷ ጹ ጺ ጻ ጼ ጽ ጾ ጿ ፁ ፂ ፃ ፄ ፅ ፆ ፇ ፉ ፊ ፋ ፌ ፍ ፎ ፏ ፑ ፒ ፓ ፔ ፕ ፖ ፗ ፟", macos: "ሀ ሁ ሂ ሃ ሄ ሆ ለ ሉ ሊ ላ ሌ ሎ ሏ ሐ ሑ ሒ ሓ ሔ ሖ ሗ መ ሙ ሚ ማ ሜ ሞ ሟ ሠ ሡ ሢ ሣ ሤ ሥ ሦ ሧ ረ ሩ ሪ ራ ሬ ሮ ሯ ሰ ሱ ሲ ሳ ሴ ሶ ሷ ሸ ሹ ሺ ሻ ሼ ሾ ሿ ቀ ቁ ቂ ቃ ቄ ቆ ቈ ቊ ቋ ቌ ቍ ቐ ቑ ቒ ቓ ቔ ቖ ቘ ቚ ቛ ቜ ቝ በ ቡ ቢ ባ ቤ ቦ ቧ ቨ ቩ ቪ ቫ ቬ ቮ ቯ ተ ቱ ቲ ታ ቴ ቶ ቷ ቸ ቹ ቺ ቻ ቼ ቾ ቿ ኀ ኁ ኂ ኃ ኄ ኅ ኆ ኈ ኊ ኋ ኌ ኍ ነ ኑ ኒ ና ኔ ኖ ኗ ኘ ኙ ኚ ኛ ኜ ኞ ኟ ኣ ኤ ኧ ከ ኩ ኪ ካ ኬ ኮ ኰ ኲ ኳ ኴ ኵ ኸ ኹ ኺ ኻ ኼ ኾ ዀ ዂ ዃ ዄ ዅ ወ ዉ ዊ ዋ ዌ ዎ ዐ ዑ ዒ ዓ ዔ ዕ ዖ ዘ ዙ ዚ ዛ ዜ ዞ ዟ ዠ ዡ ዢ ዣ ዤ ዦ ዧ የ ዩ ዪ ያ ዬ ዮ ደ ዱ ዲ ዳ ዴ ዶ ዷ ጀ ጁ ጂ ጃ ጄ ጆ ጇ ገ ጉ ጊ ጋ ጌ ጎ ጐ ጒ ጓ ጔ ጕ ጠ ጡ ጢ ጣ ጤ ጦ ጧ ጨ ጩ ጪ ጫ ጬ ጮ ጯ ጰ ጱ ጲ ጳ ጴ ጶ ጷ ጸ ጹ ጺ ጻ ጼ ጾ ጿ ፀ ፁ ፂ ፃ ፄ ፅ ፆ ፇ ፈ ፉ ፊ ፋ ፌ ፎ ፏ ፐ ፑ ፒ ፓ ፔ ፖ ፗ ፟"}
+    ta-IN: {windows: "ா ி ு ூ ெ ே ை ொ ோ ௌ"}
+    bo-CN: {windows: "ཷ ཹ ཻ ཽ ཾ ཿ ྄ ྑ ྒ ྒྷ ྔ ྕ ྖ ྗ ྙ ྟ ྠ ྡ ྡྷ ྣ ྤ ྥ ྦ ྦྷ ྨ ྩ ྪ ྫ ྫྷ ྭ ྮ ྯ ྰ ྱ ྴ ྶ ྸ ྺ", macos: "ཪ ཱི ཱུ ཱྀ ཷ ཹ ྐ ྐྵ ྑ ྒ ྒྷ ྔ ྕ ྖ ྗ ྙ ྚ ྛ ྜ ྜྷ ྞ ྟ ྠ ྡ ྡྷ ྣ ྤ ྥ ྦ ྦྷ ྨ ྩ ྪ ྫ ྫྷ ྭ ྮ ྯ ྰ ྱ ྲ ྲྀ ླ ླྀ ྴ ྶ ྸ ྺ ྻ ྼ"}
+    si-LK: {macos: "ආ ඇ ඈ ඌ ඒ ඓ ඕ ඖ ෛ ෲ"}
+
+system-default:
+  why: >-
+    The system has another layout with these letters, but it installs this one for the
+    language. Windows: French (Legacy, AZERTY), its Belgian, Swiss and Canadian forms have
+    no æ œ; Khmer has ឲ and ្ only in Khmer (NIDA); Marathi and Nepali have the rare
+    letters only in Devanagari - INSCRIPT; Finnish has š ž only in Finnish with Sami.
+  lacks:
+    fr-FR: {windows: "æ œ"}
+    fr-BE: {windows: "æ œ"}
+    fr-CH: {windows: "æ œ"}
+    fr-CD: {windows: "æ œ"}
+    fr-CI: {windows: "æ œ"}
+    fr-CM: {windows: "æ œ"}
+    fr-SN: {windows: "æ œ"}
+    fr-MG: {windows: "æ œ"}
+    fr-NC: {windows: "æ œ"}
+    fr-CA: {windows: "æ œ"}
+    km-KH: {windows: "ឲ ្"}
+    mr-IN: {windows: "ऌ"}
+    ne-NP: {windows: "ऌ ऍ ऑ ळ ़ ऽ ॅ ॉ ॐ"}
+    fi-FI: {windows macos: "š ž"}
+
+xkb-default:
+  why: >-
+    xkb has these letters only in another variant of the language (te-IN in(tel-sarala),
+    gu-IN in(guj-kagapa), or-IN in(ori-bolnagri), th-TH th(tis), fr-FR fr(oss)), in a
+    phonetic layout (as-IN, bn-*), or in the layout of another language. The desktops
+    select this one, and its keys match the other systems.
+  lacks:
+    fr-FR: {linux: "œ"}
+    fr-CD: {linux: "œ"}
+    fr-CI: {linux: "œ"}
+    fr-CM: {linux: "œ"}
+    fr-SN: {linux: "œ"}
+    fr-MG: {linux: "œ"}
+    fr-NC: {linux: "œ"}
+    fr-CA: {linux: "æ œ"}
+    te-IN: {linux: "ఌ ౄ ౕ ౠ ౡ"}
+    gu-IN: {linux: "ઽ ૄ ૐ ૠ"}
+    or-IN: {linux: "ୟ ୱ"}
+    pa-IN: {linux: "ੲ ੳ"}
+    kn-IN: {linux: "ಌ ಽ ೄ ೠ ೡ"}
+    as-IN: {linux: "ৰ ৱ"}
+    bn-IN: {linux: "ঌ ঽ ৄ ৎ ৠ ৡ ৢ ৣ"}
+    bn-BD: {linux: "ঌ ঽ ৄ ৎ ৠ ৡ ৢ ৣ"}
+    ne-NP: {linux: "ऌ ऍ ऑ ळ ॅ ॉ"}
+    yo-NG: {linux: "m̄ n̄ á é í ó ú ń ḿ ẹ́ ọ́"}
+    ha-NG: {linux: "ƙ ƴ ɓ ɗ"}
+    ee-GH: {linux: "á é í ó ú ɔ́ ɛ́"}
+    ff-GH: {linux: "ŋ ɓ"}
+    ln-CD: {linux: "ɔ ɔ́ ɔ̂ ɔ̌ ɛ ɛ́ ɛ̂ ɛ̌"}
+    th-TH: {linux: "๎"}
+
+no-layout:
+  why: >-
+    No layout of the language on this system has these letters. They are rare (Kazakh and
+    Bashkir ё, Arabic superscript alef, Thai yamakkan, Bangla and Kannada vocalic
+    letters), or the language has no layout of its own (Kashmiri, Tongan, Javanese,
+    Sundanese, Luganda, Lingala, Manx).
+  lacks:
+    ar-SA: {windows: "ٰ"}
+    ar-EG: {windows: "ٰ"}
+    ar-MA: {windows: "ٰ"}
+    ar-IQ: {windows: "ٰ"}
+    ar-AE: {windows: "ٰ"}
+    ar-SY: {windows: "ٰ"}
+    ar-JO: {windows: "ٰ"}
+    ar-LB: {windows: "ٰ"}
+    ar-YE: {windows: "ٰ"}
+    ar-KW: {windows: "ٰ"}
+    ar-OM: {windows: "ٰ"}
+    ar-PS: {windows: "ٰ"}
+    ar-QA: {windows: "ٰ"}
+    ar-BH: {windows: "ٰ"}
+    ar-DZ: {windows: "ٰ"}
+    ar-SD: {windows: "ٰ"}
+    ar-TN: {windows: "ٰ"}
+    ar-LY: {windows: "ٰ"}
+    kk-KZ: {windows: "ё"}
+    ba-RU: {windows: "ё"}
+    hi-IN: {macos: "ळ"}
+    ne-NP: {macos: "ऌ ऍ ऑ ळ ़ ऽ ॅ ॉ ॐ"}
+    th-TH: {windows macos: "๎"}
+    bn-IN: {windows: "ঌ ঽ ৄ ৠ ৡ ৢ ৣ"}
+    bn-BD: {windows: "ঽ ৄ"}
+    kn-IN: {windows: "಼ ಽ"}
+    yo-NG: {windows: "m̄ n̄"}
+    ks-IN: {windows linux: "ؠ ٲ ۄ ۆ"}
+    to-TO: {windows linux: "á é í ó ú"}
+    jv-ID: {windows linux: "å é"}
+    su-ID: {windows linux: "é"}
+    lg-UG: {all: "ŋ"}
+    ln-CD: {windows macos: "ě ǎ ǐ ǒ ɔ ɔ́ ɔ̂ ɔ̌ ɛ ɛ́ ɛ̂ ɛ̌"}
+    gv-IM: {windows: "ç"}
+    ck-US: {linux macos: "ꮐ"}
+    nq-GN: {linux: "߰ ߲"}
+
+cldr-spelling:
+  why: >-
+    CLDR lists the Uyghur vowel ە with its hamza as ئه, with the letter U+0647. The
+    layouts type the ە U+06D5 of the standard.
+  lacks:
+    ug-CN: {windows linux: "ئه"}

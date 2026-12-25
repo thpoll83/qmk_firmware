@@ -9,6 +9,7 @@
 #include <stdbool.h>
 #include "named_glyphs.h"
 #include "base/lang_num.h"
+#include "base/altgr_digit.h"
 
 // Pack a 4-char language code ("enUS") into one big-endian uint32 — the form
 // decode_lang() answers with and the HID change-language command compares
@@ -298,6 +299,9 @@ const uint32_t* translate_keycode_only_altgr(poly_lang_t used_lang, uint16_t key
 // Shift+AltGr types on the active OS. NULL when that is nothing. The keycap shows it, and
 // the keyboard types it when the computer has no layout (keys_com/user_lang_type.c).
 const uint32_t* translate_keycode_altgr_hint(poly_lang_t used_lang, uint16_t keycode, bool shift);
+
+// The digits that the keyboard types with AltGr in this language on the active OS.
+altgr_digits_t lang_altgr_digits(poly_lang_t lang);
 
 const uint32_t* translate_keycode(poly_lang_t used_lang, uint16_t keycode, bool shift, bool caps_lock);
 

@@ -12,6 +12,7 @@ Inputs, all in the repository, so the result depends on nothing else:
   lang/lut/key_lut, lang/os_legends.yaml   what the keyboard draws
   lang/os_layouts.yaml                     the reference layout per language and OS
   lang/os_typed.yaml                       what those layouts type (snapshot_os_layouts.py)
+  lang/altgr_digits.py                     the digits the keyboard types itself with AltGr
   lang/legend_os_accept.yaml               the known differences, each under a reason
 
 Compared on Windows and Linux: the base and Shift legends, the legend while Caps Lock is on
@@ -43,6 +44,7 @@ import yaml
 HERE = os.path.dirname(os.path.abspath(__file__))
 LANG = os.path.dirname(HERE)
 sys.path[:0] = [LANG]
+import altgr_digits  # noqa: E402
 from shift_preview import _fold_dead_keys, resolve_cell  # noqa: E402
 
 Loader = getattr(yaml, "CSafeLoader", yaml.SafeLoader)
@@ -64,6 +66,11 @@ ACCENTS = "´`¨¸¯˘˙˝˛ˇ"
 def load(name):
     with open(os.path.join(LANG, name), encoding="utf-8") as f:
         return yaml.load(f, Loader) or {}
+
+
+def typed_layouts():
+    """What the layouts of os_typed.yaml type with this keyboard."""
+    return altgr_digits.typed(load("os_typed.yaml"))
 
 
 def names_to_cp():
@@ -197,7 +204,7 @@ def nest(cells):
 
 def compare(only=None):
     """(found cells, compared (tag, os) pairs, [not compared], [contract errors])"""
-    contract, typed = load("os_layouts.yaml")["languages"], load("os_typed.yaml")
+    contract, typed = load("os_layouts.yaml")["languages"], typed_layouts()
     names, tabs, overrides = names_to_cp(), tables(), load("os_legends.yaml")
     found, compared, skipped, errors = {}, set(), [], []
     errors += [f"os_layouts.yaml: {t} is no built-in language" for t in contract if t not in tabs]

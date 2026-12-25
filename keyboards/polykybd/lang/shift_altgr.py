@@ -7,7 +7,8 @@ altgr_use.py says the layout shows such a character. cog writes the
 table shift_altgr[] of lang_lut.c from entries(); translate_keycode_shift_altgr() reads it.
 
 Nothing here is edited by hand. The characters come from the reference layouts of
-os_layouts.yaml: os_typed.yaml for Windows and Linux, altgr_levels.yaml for macOS.
+os_layouts.yaml: os_typed.yaml for Windows and Linux, with the digits of altgr_digits.py,
+and altgr_levels.yaml for macOS.
 
 A key gets an entry only when its AltGr cell shows what AltGr types, or both characters
 side by side. Every other hint stays as it is while Shift is held:
@@ -75,7 +76,7 @@ def hint(drawn, altgr, both):
 
 def entries():
     """[(language tag, OS, key_lut row, codepoints)], codepoints [] for no hint."""
-    contract, typed = legends.load("os_layouts.yaml")["languages"], legends.load("os_typed.yaml")
+    contract, typed = legends.load("os_layouts.yaml")["languages"], legends.typed_layouts()
     levels, overrides = legends.load("altgr_levels.yaml"), legends.load("os_legends.yaml")
     names, tabs = legends.names_to_cp(), legends.tables()
     glyph = {n: int(str(h), 16) for n, h in legends.load("lut/named_glyphs.yaml")["glyphs"]
@@ -125,7 +126,7 @@ def typed_levels():
     keycap tuner. "" where the level types nothing, or no character of its own.
     Brackets of a right-to-left layout are mirrored, as on the keycaps. A layout without a
     reference on Windows or Linux is left out."""
-    contract, typed = legends.load("os_layouts.yaml")["languages"], legends.load("os_typed.yaml")
+    contract, typed = legends.load("os_layouts.yaml")["languages"], legends.typed_layouts()
     levels, out = legends.load("altgr_levels.yaml"), {}
     for tag in legends.tables():
         rtl = tag[:2] in legends.RTL or tag in legends.RTL_TAGS
@@ -152,7 +153,7 @@ def typed_levels():
 def known_rows(tag, os_name, _data={}):
     """The rows of a layout whose AltGr characters are known, also those that type nothing."""
     if not _data:
-        _data.update(contract=legends.load("os_layouts.yaml")["languages"], typed=legends.load("os_typed.yaml"),
+        _data.update(contract=legends.load("os_layouts.yaml")["languages"], typed=legends.typed_layouts(),
                      levels=legends.load("altgr_levels.yaml"))
     rows = set(_typed(_data["contract"], _data["typed"], _data["levels"], tag, os_name))
     return rows | ({"KC_NONUS_HASH"} if os_name == "linux" and "KC_BACKSLASH" in rows else set())

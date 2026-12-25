@@ -16,6 +16,7 @@ TEST_LIST += polykybd_combo_store
 TEST_LIST += polykybd_user_lang_store
 TEST_LIST += polykybd_user_lang_output
 TEST_LIST += polykybd_legend_typing
+TEST_LIST += polykybd_altgr_digit
 TEST_LIST += polykybd_compose
 TEST_LIST += polykybd_layer_names
 TEST_LIST += polykybd_midi_legend

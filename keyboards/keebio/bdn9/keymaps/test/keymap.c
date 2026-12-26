@@ -1,3 +1,5 @@
+// Copyright 2020 Danny Nguyen
+// SPDX-License-Identifier: GPL-2.0-or-later
 #include QMK_KEYBOARD_H
 
 enum encoder_names {

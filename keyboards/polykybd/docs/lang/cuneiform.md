@@ -16,7 +16,7 @@ every legend through `base/legend_typing.h` and fails when a sign is on no key.
 
 ## Decisions
 
-All are *Default*: chosen without a decision of the maintainer.
+All are *Default*, chosen without a decision of the maintainer, unless a row says *Maintainer*.
 
 | Decision | Reason |
 |---|---|

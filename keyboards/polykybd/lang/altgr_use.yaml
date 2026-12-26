@@ -21,6 +21,8 @@ ar-DZ:
   why: >-
     The letters as for ar. The keys are from the maintainer's review of ar-DZ (2026-12-23); ar-MA and
     ar-TN have the same layout.
+    On Windows, AltGr+Q W E R C V type a vowel mark with a shadda. The cells are held-only (\x19):
+    the marks are too small to read in the corner, so they show while AltGr is held (2026-12-26).
 ar-MA:
   also: پ چ ژ ڤ گ
   show:
@@ -29,6 +31,8 @@ ar-MA:
   why: >-
     The letters as for ar. The keys are from the maintainer's review of ar-DZ (2026-12-23); ar-MA and
     ar-TN have the same layout.
+    On Windows, AltGr+Q W E R C V type a vowel mark with a shadda. The cells are held-only (\x19):
+    the marks are too small to read in the corner, so they show while AltGr is held (2026-12-26).
 ar-TN:
   also: پ چ ژ ڤ گ
   show:
@@ -37,6 +41,8 @@ ar-TN:
   why: >-
     The letters as for ar. The keys are from the maintainer's review of ar-DZ (2026-12-23); ar-MA and
     ar-TN have the same layout.
+    On Windows, AltGr+Q W E R C V type a vowel mark with a shadda. The cells are held-only (\x19):
+    the marks are too small to read in the corner, so they show while AltGr is held (2026-12-26).
 az-AZ:
   show: {macos: [KC_7, KC_9, KC_0, KC_EQUAL]}
   why: The maintainer's review of az-AZ (2026-12-23) shows ¶ ª º ≠.

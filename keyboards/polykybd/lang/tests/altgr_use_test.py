@@ -71,6 +71,14 @@ class AltgrUseTest(unittest.TestCase):
             self.assertEqual(self.use.wanted(tag, os_name)[row], ("", char))        # with Shift held
             self.assertNotIn(row, self.use.at_rest(tag, os_name), (tag, char))
 
+    def test_the_arabic_mark_pairs_show_only_with_altgr_held(self):
+        """Too small to read in the corner (maintainer, 2026-12-26)."""
+        for tag in ("ar-DZ", "ar-MA", "ar-TN"):
+            for key in "QWERCV":
+                cell = self.use.tabs[tag]["KC_" + key][3]
+                self.assertTrue(str(cell).startswith('U"\\x19'), (tag, key, cell))
+                self.assertTrue(self.use.drawn(tag, "windows")["KC_" + key]["altgr"].endswith("\u0651"), (tag, key))
+
     def test_a_character_is_shown_on_one_key(self):
         for tag in self.use.tabs:
             for os_name in altgr_use.SYSTEMS:

@@ -67,9 +67,10 @@ PRIVATE_TAG_VARIANTS = {
 }
 
 # What the language key of such a layout shows instead of the tag without its middle
-# part, which would be the label of the language's first layout ("sr-RS").
+# part, which would be the label of the language's first layout ("sr-RS"). The ancient
+# languages show no country: none of today is theirs.
 KEY_LABELS = {"rlRS": "srl-RS", "tfTR": "trf-TR", "bpBG": "bgp-BG", "gpGR": "elp-GR",
-              "ilCA": "iul-CA"}
+              "ilCA": "iul-CA", "utSY": "uga", "opIR": "peo"}
 
 
 def key_label(code, tag):

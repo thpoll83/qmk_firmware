@@ -162,6 +162,29 @@ def _amazigh(base, header):
     return px
 
 
+def _sign(art):
+    """A white sign on a black flag. The sign is solid: no dither dots break its thin
+    lines, and each column moves up or down with the cloth as a whole."""
+    rows = art.strip("\n").split("\n")
+
+    def draw(base, header):
+        px = [row[:] for row in base]
+        cols = [x for x in range(W) if _cloth(base, x)]
+        for x in cols:
+            top, bot = _cloth(base, x)
+            for y in range(top + 1, bot):
+                px[y][x] = 0
+        x0 = min(cols) + (len(cols) - len(rows[0])) // 2
+        for c in range(len(rows[0])):
+            top, bot = _cloth(base, x0 + c)
+            y0 = top + 1 + (bot - top - 1 - len(rows)) // 2
+            for r, row in enumerate(rows):
+                if row[c] == "#":
+                    px[y0 + r][x0 + c] = 1
+        return px
+    return draw
+
+
 def flag_bits(header, index):
     """Glyph `index` of a flag_fonts.h text as rows of 0/1."""
     bm = header[header.index("Bitmaps[]"):]
@@ -181,7 +204,8 @@ def country_index(header, cc):
 
 
 # id -> (country whose emoji flag it starts from, drawing function). The regional
-# flags of lang/regional_flags.yaml are added from regional_flags.py below.
+# flags of lang/regional_flags.yaml and the cuneiform signs are added from
+# regional_flags.py below.
 FLAGS = {"yi": ("IL", _yiddish), "amazigh": ("EE", _amazigh)}
 
 
@@ -272,6 +296,8 @@ def _add_regional():
     import regional_flags
     for fid in regional_flags.D:
         FLAGS[fid] = ("EE", regional_flags.drawer(fid))
+    for fid, art in regional_flags.SIGNS.items():
+        FLAGS[fid] = ("EE", _sign(art))
 
 
 _add_regional()

@@ -32,7 +32,8 @@ All are *Default*: chosen without a decision of the maintainer.
 | A key of op-IR with one sign types it with Shift too | the Keyman keyboard types nothing there |
 | Caps Lock changes nothing | the scripts have no capitals; `ancient(uga)` does the same |
 | The digits stay 1 to 0, the symbols of op-IR are those of US English | as in `ancient(uga)` and the Keyman keyboard |
-| Flags of Syria and Iran, each with the first letter of the script (𐎀, 𐎠) as a badge | ar-SY and fa-IR have the same flags |
+| Flag: a white sign on a black flag, 𐎜 for Ugaritic and 𐎱 for Old Persian (*Maintainer*, 2026-12-26) | no state of today is theirs, so the flags of Syria and Iran are not shown. Each sign is the first letter of the language's own name: 𐎜𐎂𐎗𐎚 ugrt, 𐎱𐎠𐎼𐎿 Pārsa. The flags are PolyKybd's own design, not historical ones |
+| The language keys read `uga` and `peo`, without a country | the same reason. The country stays in the tag, which needs one; it puts the key beside ar-SY and fa-IR |
 | Fonts Noto Sans Ugaritic and Noto Sans Old Persian at 16 pt, in the `mideast` font pack, at the end of `fonts.yaml` | in the middle of the list they change the bytes of the `asia` pack |
 
 Both scripts are written from left to right, so no bracket is mirrored.

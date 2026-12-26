@@ -123,9 +123,51 @@ ULANG_STATIC_ASSERT(ULANG_FLAG_PICTURE > ULANG_FIRST_LANG + ULANG_SLOTS && ULANG
                     "no language has the number of the picture");
 ULANG_STATIC_ASSERT(ULANG_FLAG_OFFSET + sizeof(ulang_flag_t) <= ULANG_PAGE_BYTES, "the chosen flag is in page 0");
 
-// A request flag of cmd 51 op 1 (v53), never stored in the header: a flag number follows
-// the tag. A firmware before v53 refuses it.
-#define ULANG_REQ_FLAG      0x02u
+// The writing direction the user chose for the slot (v56), after the chosen flag and like
+// it outside the header and its CRC: firmware before v56 still reads the slot, and tells
+// the direction by the letters.
+typedef struct {
+    uint8_t dir;                           // ULANG_DIR_*
+    uint8_t check;                         // ~dir; erased flash (0xFF, 0xFF) is no choice
+} ulang_dir_t;
+
+#define ULANG_DIR_OFFSET    (ULANG_FLAG_OFFSET + (uint32_t)sizeof(ulang_flag_t))
+#define ULANG_DIR_AUTO      0u             // no choice: the letters decide (lang_is_rtl)
+#define ULANG_DIR_LTR       1u
+#define ULANG_DIR_RTL       2u
+ULANG_STATIC_ASSERT(ULANG_DIR_OFFSET + sizeof(ulang_dir_t) <= ULANG_PAGE_BYTES, "the direction is in page 0");
+
+// Request flags of cmd 51 op 1, never stored in the header. A firmware before the
+// version refuses them.
+#define ULANG_REQ_FLAG      0x02u         // v53: a flag number follows the tag
+#define ULANG_REQ_LTR       0x04u         // v56: the writing direction, at most one of the two
+#define ULANG_REQ_RTL       0x08u
+
+// The direction of the request flags; both together ask for none (user_lang_begin
+// refuses the bits that ulang_req_strip() leaves).
+static inline uint8_t ulang_req_dir(uint8_t req) {
+    const uint8_t bits = req & (ULANG_REQ_LTR | ULANG_REQ_RTL);
+    return bits == ULANG_REQ_LTR ? ULANG_DIR_LTR : bits == ULANG_REQ_RTL ? ULANG_DIR_RTL : ULANG_DIR_AUTO;
+}
+
+static inline uint8_t ulang_req_strip(uint8_t req) {
+    return ulang_req_dir(req) == ULANG_DIR_AUTO ? req : (uint8_t)(req & ~(ULANG_REQ_LTR | ULANG_REQ_RTL));
+}
+
+static inline ulang_dir_t ulang_dir_make(uint8_t dir) {
+    ulang_dir_t d = {0xFFu, 0xFFu};
+    if (dir == ULANG_DIR_LTR || dir == ULANG_DIR_RTL) {
+        d.dir   = dir;
+        d.check = (uint8_t)~dir;
+    }
+    return d;
+}
+
+// The chosen direction, ULANG_DIR_AUTO when none is stored or the record is damaged.
+static inline uint8_t ulang_dir_choice(const ulang_dir_t *d) {
+    const bool ok = d->check == (uint8_t)~d->dir && (d->dir == ULANG_DIR_LTR || d->dir == ULANG_DIR_RTL);
+    return ok ? d->dir : ULANG_DIR_AUTO;
+}
 
 static inline ulang_flag_t ulang_flag_make(poly_lang_t lang) {
     ulang_flag_t f;
@@ -155,11 +197,13 @@ static inline uint32_t ulang_slot_pages(const ulang_flag_t *f) {
 }
 
 // What the two halves compare to see that they hold the same slot: the header CRC, and
-// the chosen flag and the CRC of its picture, which the header CRC does not cover.
-// `pic_crc`: 0 without an undamaged picture.
-static inline uint32_t ulang_slot_crc(const ulang_header_t *h, const ulang_flag_t *f, uint32_t pic_crc) {
-    if (f->check != (uint16_t)~f->lang) return h->header_crc;
-    return h->header_crc ^ (((uint32_t)f->lang << 16) | f->check) ^ pic_crc;
+// the chosen flag, the CRC of its picture and the direction, which the header CRC does
+// not cover. `pic_crc`: 0 without an undamaged picture.
+static inline uint32_t ulang_slot_crc(const ulang_header_t *h, const ulang_flag_t *f, uint32_t pic_crc,
+                                      const ulang_dir_t *d) {
+    const uint32_t crc = h->header_crc ^ (ulang_dir_choice(d) * 0x9E3779B1u);
+    if (f->check != (uint16_t)~f->lang) return crc;
+    return crc ^ (((uint32_t)f->lang << 16) | f->check) ^ pic_crc;
 }
 
 // Reply status of cmd 51 (data[3]); also the reason a commit was refused.

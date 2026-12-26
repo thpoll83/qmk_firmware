@@ -87,6 +87,14 @@ firmware v41..v47 (header version 1) reads as empty; a version 2 slot (v48) stil
   left of the language code in place of any flag. It needs no font pack. It is stored with its
   CRC32 straight after the legends (offset 3712 of the sector, 284 bytes). A damaged picture is
   not drawn: the slot then shows the flag of the country.
+- **Writing direction** (v56, begin flag bit 2 left to right, bit 3 right to left): the keycaps
+  of a right-to-left language draw their brackets mirrored, as the text on the screen shows them.
+  Without a choice the letters of the A to Z keys decide (`lang_is_rtl()`): more Hebrew, Arabic,
+  Syriac, Thaana or N'Ko letters than others mean right to left. Example: a layout with Arabic
+  letters on Shift only counts as left to right, so its author chooses right to left. Both bits
+  together are refused (`ULANG_ERR_CODE`). It is stored after the chosen flag in page 0
+  (`ulang_dir_t`), outside the header CRC, so firmware before v56 still reads the slot. The
+  halves compare it (`ulang_slot_crc`).
 - **Override** (begin flag bit 0): a built-in language must have the tag. While the
   slot is filled it replaces that language: cmd 9 with the built-in's code selects the slot, the
   language layer's key for the built-in selects the slot, and the cycle key skips the
@@ -248,7 +256,8 @@ a built-in one. The rule is `base/compose.h` (pure, `make test:polykybd_compose`
 
 ## The host's upload
 
-1. `begin` with the slot, the flags, the 9-byte tag and, from v53, the chosen flag. A tag that breaks the rules
+1. `begin` with the slot, the flags, the 9-byte tag and, from v53, the chosen flag, from
+   v56 the writing direction as two of the flag bits. A tag that breaks the rules
    above is refused here (`ULANG_ERR_CODE`, `ULANG_ERR_NO_BASE`, `ULANG_ERR_TAKEN`, `ULANG_ERR_FLAG`),
    and the slot keeps what it had.
 2. `data` chunks of up to 56 bytes, in order, covering all 3456 legend bytes, then with an own

@@ -92,6 +92,10 @@ static const ulang_flag_t* flag_xip(uint8_t slot) {
     return (const ulang_flag_t*)(XIP_BASE + sector_offset(slot) + ULANG_FLAG_OFFSET);
 }
 
+static const ulang_dir_t* dir_xip(uint8_t slot) {
+    return (const ulang_dir_t*)(XIP_BASE + sector_offset(slot) + ULANG_DIR_OFFSET);
+}
+
 static const uint8_t* pic_xip(uint8_t slot) {
     return (const uint8_t*)(XIP_BASE + sector_offset(slot) + ULANG_PIC_OFFSET);
 }
@@ -406,7 +410,8 @@ static bool uploading(uint8_t sector) {
 
 static uint32_t flashed_crc(uint8_t sector) {
     if (!sector_valid(sector)) return 0u;
-    return sector < ULANG_SLOTS ? ulang_slot_crc(hdr(sector), flag_xip(sector), pic_crc(sector)) : out_hdr((uint8_t)(sector - ULANG_SLOTS))->header_crc;
+    return sector < ULANG_SLOTS ? ulang_slot_crc(hdr(sector), flag_xip(sector), pic_crc(sector), dir_xip(sector))
+                                : out_hdr((uint8_t)(sector - ULANG_SLOTS))->header_crc;
 }
 
 static uint32_t image_pages(uint8_t sector) {
@@ -685,7 +690,7 @@ static void leave_slot(uint8_t slot, poly_lang_t fallback) {
 }
 
 uint8_t user_lang_begin(uint8_t slot, uint8_t flags, const uint8_t tag[ULANG_TAG_BYTES], poly_lang_t builtin,
-                        poly_lang_t flag) {
+                        poly_lang_t flag, uint8_t dir) {
     if (slot >= ULANG_SLOTS) return ULANG_ERR_SLOT;
     if (flash_busy()) return ULANG_ERR_BUSY;
     if ((flags & ~ULANG_FLAG_OVERRIDE) != 0u || !ulang_tag_ok(tag)) return ULANG_ERR_CODE;
@@ -740,8 +745,10 @@ uint8_t user_lang_begin(uint8_t slot, uint8_t flags, const uint8_t tag[ULANG_TAG
     struct {
         ulang_header_t h;
         ulang_flag_t   f;
-    } page = {h, ulang_flag_make(flag)};
+        ulang_dir_t    d;
+    } page = {h, ulang_flag_make(flag), ulang_dir_make(dir)};
     _Static_assert(offsetof(__typeof__(page), f) == ULANG_FLAG_OFFSET, "the flag follows the header");
+    _Static_assert(offsetof(__typeof__(page), d) == ULANG_DIR_OFFSET, "the direction follows the flag");
     flash_program_bytes(slot, 0, (const uint8_t*)&page, sizeof(page));
     request_disp_refresh();
     return ULANG_OK;
@@ -862,6 +869,11 @@ const uint8_t* user_lang_picture(uint8_t slot, uint32_t* crc) {
 poly_lang_t user_lang_chosen_flag(uint8_t slot) {
     if (slot >= ULANG_SLOTS || !slot_valid(slot)) return LANG_NONE;
     return ulang_flag_choice(flag_xip(slot), NUM_LANG);
+}
+
+uint8_t user_lang_direction(poly_lang_t lang) {
+    if (!user_lang_filled(lang)) return ULANG_DIR_AUTO;
+    return ulang_dir_choice(dir_xip(user_lang_index(lang)));
 }
 
 bool user_lang_read(uint8_t slot, uint16_t offset, uint8_t* out, uint8_t n) {

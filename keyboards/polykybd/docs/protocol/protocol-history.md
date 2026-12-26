@@ -914,6 +914,18 @@ reading before you change either one.
   - A firmware v52 to v54 refuses version 2 (status 11). After a return to one, the outputs
     of such a language are ignored and its keys send the physical keys.
 
+  **v56** lets the user choose the writing direction of a user language. cmd `51` op 1 has two
+  more flag bits in `[4]`: bit 2 left to right, bit 3 right to left. The keycaps of a
+  right-to-left language draw their brackets mirrored. Without a bit the letters decide, as
+  since firmware 1.29.0. Op 0 info has the choice in `[43]`: 0 none, 1 left to right, 2 right
+  to left.
+  - Both bits together are refused (status 6).
+  - Stored after the chosen flag, outside the header CRC, with its own check value
+    (`ulang_dir_t`). So a firmware before v56 still reads the slot, and its letters decide.
+    The CHECK between the halves includes the choice (`ulang_slot_crc`).
+  - A firmware before v56 refuses the bits (status 6), so a host never believes a direction
+    was stored when it was not.
+
 ## HID protocol (host → firmware)
 - 64-byte raw HID reports; byte 0 = Report ID, byte 1 = Command ID, byte 2+ = payload
 - All responses are prefixed `"P\xNN."` (ACK) or `"P\xNN!"` (NACK)

@@ -36419,6 +36419,8 @@ case LANG_NQGN:
             return true;
         default: break;
     }
+    const uint8_t chosen = lang >= NUM_LANG ? user_lang_direction(lang) : ULANG_DIR_AUTO;
+    if (chosen != ULANG_DIR_AUTO) return chosen == ULANG_DIR_RTL;
     int8_t score = 0;
     for (uint8_t row = 0; lang >= NUM_LANG && row <= KC_Z - KC_A; row++) {
         const uint32_t* cell = user_lang_cell(lang, row, VAR_SMALL);

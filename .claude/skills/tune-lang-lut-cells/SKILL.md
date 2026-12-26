@@ -150,6 +150,18 @@ backgrounded build beside another one corrupts the link — and it presents as a
 missing symbol (`undefined reference to doom_shim_menu_key_tile`), not as a
 collision.
 
+**Then the host tests that read these tables.** A pull request here does not run them.
+From `PolyKybdHost`, with this checkout beside it as `../qmk_firmware` (about a minute):
+
+```bash
+xvfb-run -a .venv/bin/python scripts/run_tests.py --firmware --timeout 600
+```
+
+A failure is often a test that names a key whose legend you changed. Choose another key
+for it, and check that the new key draws what the test compares. After the legend changes
+of firmware 1.28.0, 6 of the 16 tests in `oled_preview_hint_pair_test.py` failed, and
+nobody saw it for a release (2026-12-23).
+
 ## Pitfalls
 
 - **A settings row must be INSERTED, not appended** (`lut_edit.py insert-setting`):

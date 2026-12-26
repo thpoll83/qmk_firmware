@@ -1,0 +1,117 @@
+# Compares lang/os_typed.yaml, which the keycap legends are checked against, with the layouts
+# that Windows, macOS and Linux have today:
+# - every month, because Microsoft, Apple and the xkb project change layouts;
+# - on a PR that changes the list of layouts, the stored characters or the scripts below, so
+#   os_typed.yaml always comes from the systems themselves;
+# - by hand: Actions tab -> "PolyKybd OS layouts" -> "Run workflow".
+# A red run lists every key that differs. The files of the run (artifacts `windows` and
+# `macos`) are the input of lang/scripts/snapshot_os_layouts.py, which writes os_typed.yaml.
+# Every job runs on the newest version of its system that GitHub has: the newest version
+# decides what a keycap shows. Move the runner names on when a newer version appears.
+# The scripts and the layout choice of the host come from PolyKybdHost: from the branch with
+# the name of this PR's branch, for a change that needs both repos, or else from its main.
+name: PolyKybd OS layouts
+
+permissions:
+  contents: read
+
+on:
+  pull_request:
+    paths:
+      - 'keyboards/polykybd/lang/os_layouts.yaml'
+      - 'keyboards/polykybd/lang/os_typed.yaml'
+      - 'keyboards/polykybd/lang/scripts/snapshot_os_layouts.py'
+      - 'keyboards/polykybd/lang/scripts/dump_macos_layout.py'
+      - '.github/workflows/polykybd-os-layouts.yml'
+  schedule:
+    - cron: '17 3 5 * *'   # the 5th of every month, 03:17 UTC
+  workflow_dispatch:
+
+env:
+  HOST_REPO: thpoll83/PolyKybdHost
+
+jobs:
+  host:
+    if: github.repository == 'thpoll83/qmk_firmware'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      ref: ${{ steps.pick.outputs.ref }}
+    steps:
+      - id: pick
+        env:
+          BRANCH: ${{ github.head_ref }}
+        run: |
+          ref=main
+          if [ -n "$BRANCH" ]; then      # a failed git call ends the step; no output: no such branch
+            found=$(git ls-remote "https://github.com/$HOST_REPO" "refs/heads/$BRANCH")
+            if [ -n "$found" ]; then ref="$BRANCH"; fi
+          fi
+          echo "ref=$ref" | tee -a "$GITHUB_OUTPUT"
+
+  windows:
+    needs: host
+    runs-on: windows-11-arm        # the same 218 layouts as a Windows 11 PC; Windows Server has older ones
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: ${{ env.HOST_REPO }}
+          ref: ${{ needs.host.outputs.ref }}
+          persist-credentials: false
+      - run: python scripts/dump_windows_layouts.py
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: windows
+          path: all.json
+
+  macos:
+    if: github.repository == 'thpoll83/qmk_firmware'
+    runs-on: macos-26-intel        # the ARM machines of macOS 26 were not available on 2026-12-25
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: keyboards/polykybd/lang/scripts
+      - run: |
+          mkdir dump && cd dump
+          python3 ../keyboards/polykybd/lang/scripts/dump_macos_layout.py com.apple.keylayout > /dev/null
+          ls | wc -l
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: macos
+          path: dump
+
+  compare:
+    needs: [host, windows, macos]
+    runs-on: ubuntu-26.04          # xkb 2.46, libxkbcommon 1.13
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: keyboards/polykybd
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: ${{ env.HOST_REPO }}
+          ref: ${{ needs.host.outputs.ref }}
+          persist-credentials: false
+          path: PolyKybdHost
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          path: dumps
+      - name: Install the xkb library and its layouts
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libxkbcommon0 xkb-data libx11-data python3-yaml
+      - name: Save Microsoft's list of default layouts
+        run: |
+          mkdir ms
+          base=https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop
+          curl -fsSL --retry 3 -o ms/default.html "$base/default-input-locales-for-windows-language-packs"
+          curl -fsSL --retry 3 -o ms/values.html "$base/windows-language-pack-default-values"
+      - name: Compare
+        run: >
+          /usr/bin/python3 keyboards/polykybd/lang/scripts/snapshot_os_layouts.py --check
+          --windows dumps/windows/all.json --macos dumps/macos --microsoft ms --host PolyKybdHost

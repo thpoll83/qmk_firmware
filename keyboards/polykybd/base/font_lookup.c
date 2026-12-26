@@ -7,10 +7,28 @@
 // base/tests/font_bbox_tests.cpp (make test:polykybd_font_bbox).
 
 #include "font_lookup.h"
+#include "base/bidi_mirror.h"
 
-const GFXglyph *kdisp_gfx_glyph_font(const GFXfont *const *fonts, uint8_t num_fonts, uint32_t ch,
+static bool s_mirror_brackets = false;
+
+void kdisp_set_mirror_brackets(bool on) {
+    s_mirror_brackets = on;
+}
+
+// The bracket to draw. The big legend sizes and the hint face have their characters at a
+// fixed offset (legend_plan.c glyph_size_base, KDISP_HINT_FACE_BASE).
+static uint32_t mirrored(uint32_t ch) {
+    static const uint32_t bases[] = {0xF3000u, 0xF0000u, KDISP_HINT_FACE_BASE};
+    for (uint8_t i = 0; i < sizeof(bases) / sizeof(bases[0]); ++i) {
+        if (ch >= bases[i] && ch < bases[i] + 0x3000u) return bases[i] + bidi_mirror(ch - bases[i]);
+    }
+    return bidi_mirror(ch);
+}
+
+const GFXglyph *kdisp_gfx_glyph_font(const GFXfont *const *fonts, font_count_t num_fonts, uint32_t ch,
                                      const GFXfont **out_font) {
-    for (uint8_t idx = 0; idx < num_fonts; ++idx) {
+    if (s_mirror_brackets) ch = mirrored(ch);
+    for (font_count_t idx = 0; idx < num_fonts; ++idx) {
         const GFXfont *f = fonts[idx];
         uint32_t first = pgm_read_dword(&f->first);
         uint32_t last  = pgm_read_dword(&f->last);
@@ -28,7 +46,7 @@ const GFXglyph *kdisp_gfx_glyph_font(const GFXfont *const *fonts, uint8_t num_fo
     return NULL;
 }
 
-const GFXglyph *kdisp_gfx_small_glyph(const GFXfont *const *fonts, uint8_t num_fonts, uint32_t ch,
+const GFXglyph *kdisp_gfx_small_glyph(const GFXfont *const *fonts, font_count_t num_fonts, uint32_t ch,
                                       bool cut, const GFXfont **out_font, bool *out_native) {
     // Only scripts from Arabic (U+0600) up have a hint face; the other characters skip
     // the extra table scan.
@@ -93,8 +111,8 @@ void kdisp_gfx_rot_half_extent(int16_t w, int16_t h, uint8_t step, kdisp_rot_hal
 // `resolve`: the cursor names a real buffer position (only when the caller gave the
 // origin). It gates resolving a MOVE and measuring the composite ops, which plot at the
 // cursor.
-static void bbox_walk(const GFXfont *const *fonts, uint8_t num_fonts,
-                      const GFXfont *const *mid_font, uint8_t mid_count, const uint32_t *text,
+static void bbox_walk(const GFXfont *const *fonts, font_count_t num_fonts,
+                      const GFXfont *const *mid_font, font_count_t mid_count, const uint32_t *text,
                       int16_t ox, int16_t oy, bool resolve, bool saturate,
                       int8_t *out_xmin, int8_t *out_xmax, int8_t *out_ymin, int8_t *out_ymax) {
     // Cursor. Mirrors every cursor rule of kdisp_write_gfx_text_cy, including the
@@ -235,7 +253,7 @@ static void bbox_walk(const GFXfont *const *fonts, uint8_t num_fonts,
                 // the mid face actually has.
                 const bool            use_mid = mid && kdisp_gfx_glyph(mid_font, mid_count, *text) != NULL;
                 const GFXfont *const *pool = use_mid ? mid_font : fonts;
-                const uint8_t         cnt  = use_mid ? mid_count : num_fonts;
+                const font_count_t    cnt  = use_mid ? mid_count : num_fonts;
                 // ⚠️ Resolve through kdisp_gfx_glyph_font, the lookup every draw uses: it
                 // skips 0x0 gap records, so the box measures the glyph the draw produces
                 // (plan_main_legend() positions from this box).
@@ -300,15 +318,15 @@ static void bbox_walk(const GFXfont *const *fonts, uint8_t num_fonts,
     *out_ymax = (int8_t)ymx;
 }
 
-void kdisp_gfx_text_bbox_in(const GFXfont *const *fonts, uint8_t num_fonts,
-                            const GFXfont *const *mid_font, uint8_t mid_count, const uint32_t *text,
+void kdisp_gfx_text_bbox_in(const GFXfont *const *fonts, font_count_t num_fonts,
+                            const GFXfont *const *mid_font, font_count_t mid_count, const uint32_t *text,
                             int8_t *out_xmin, int8_t *out_xmax, int8_t *out_ymin, int8_t *out_ymax) {
     bbox_walk(fonts, num_fonts, mid_font, mid_count, text, 0, 0, false, false,
               out_xmin, out_xmax, out_ymin, out_ymax);
 }
 
-void kdisp_gfx_text_bbox_abs_in(const GFXfont *const *fonts, uint8_t num_fonts,
-                                const GFXfont *const *mid_font, uint8_t mid_count, const uint32_t *text,
+void kdisp_gfx_text_bbox_abs_in(const GFXfont *const *fonts, font_count_t num_fonts,
+                                const GFXfont *const *mid_font, font_count_t mid_count, const uint32_t *text,
                                 int8_t origin_x, int8_t origin_y,
                                 int8_t *out_xmin, int8_t *out_xmax, int8_t *out_ymin, int8_t *out_ymax) {
     bbox_walk(fonts, num_fonts, mid_font, mid_count, text, origin_x, origin_y, true, true,

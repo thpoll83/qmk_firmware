@@ -7,8 +7,8 @@ panel. Moved out of `CLAUDE.md` on 2026-09-10: it is needed when you touch
 
 Each note is kept WHOLE, measurement attached. In this area the evidence IS the
 specification — the clamp order decides which edge loses on an over-size glyph, and
-`ALTGR_HALF_MIN_INK_H` is 7 because the ink histogram has an empty bin at 8 px — so
-a rule separated from its numbers is a rule nobody can re-derive.
+`ALTGR_HALF_MIN_INK_H` is 8 because on the Windows legends no hint that gets halved is
+9 or 10 px tall — so a rule separated from its numbers is a rule nobody can re-derive.
 
 **Two skills drive the work these notes describe**: `tune-lang-lut-cells` for a
 change across many layouts, and `keycap-layout-preview` for placing and MEASURING a
@@ -161,14 +161,28 @@ that metric hid a real digit collision for a round.
     tables carry — so do not "clean up" the all-blank `{num.…}` one.
   - ⚠️ **The one size test that REMAINS is the mark guard, and its threshold IS
     measured.** Halving a glyph that is already tiny destroys it — a Hebrew nikud is
-    2×3 px and comes out a dot. Over the **318 distinct AltGr cells** the ink-height
-    histogram has an **EMPTY BIN at 8 px**: 44 cells below it (nikud, diaeresis, middle
-    dot, hyphen) and 274 letterforms from 9 px up. So `ALTGR_HALF_MIN_INK_H` is 7
-    because the data separates itself there, and a host test asserts nothing inks
-    exactly 8 px tall — a new language landing in the gap has to **re-derive** the
-    constant from the histogram, not nudge it. It carries most of the **Indic** layouts
-    on its own: their letter AltGr hints are mostly bare combining marks at a median
-    4 px, so they stay full size even though the layout opted in.
+    2×3 px and comes out a dot. `ALTGR_HALF_MIN_INK_H` is **8**: a hint up to 8 px tall
+    stays full size. Count the hints only on the layouts that halve them, without the
+    cells that start with `HINT_BASE` (Windows legends, 2026-12-23):
+
+    | ink height | 1 to 7 px | 8 px | 9 and 10 px | 11 px and more |
+    |---|---|---|---|---|
+    | hints | 7 | 1 | 0 | 138 |
+
+    The hint at 8 px is the AI length mark on W of `te-IN`. The Linux and macOS legends
+    have one hint in the gap, the degree sign on Q of `ps-AF` (9 px), and it is still a
+    ring at half size. Up to firmware 1.28.1 the limit was 7, chosen when no hint was
+    8 px tall. A host test (`oled_preview_hint_pair_test.py`) fails when a hint
+    is 1 px over the limit. Measure the table again then, and choose the limit from it.
+  - **Two marks in one hint** (a vowel mark and a shadda, Q W E R C V on `ar-MA`, `ar-DZ`
+    and `ar-TN`): the font draws the shadda through a mark above the letter (Q W E R), and
+    22 px or more above a mark below it (C V). The cell draws the vowel mark, moves down
+    with `\x05` (2 px each) and draws the shadda, so the two are 1 px apart or a little
+    more. It starts with `HINT_BASE` (`\x17`), because the marks cannot be recognised at
+    half size. No test reports two marks that are drawn through each other in one cell:
+    look at every cell that has two marks and no letter. On `bo-CN` two of six such cells
+    were wrong. C has the combined glyph (U+0FB9) at full size now, because the hint face
+    does not have it. On U the second mark is 4 px lower.
   - **Measured**: hint-on-hint overlap 1 key / 22 px → **0**, `.text` +192 B, `.rodata`
     +1920 B (three settings rows at `int8_t[NUM_LANG*4]` = 640 B each), `.data`/`.bss`
     byte-identical and the monolith's `.heap` unchanged (the halving scratch is on the

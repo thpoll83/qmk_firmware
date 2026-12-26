@@ -236,6 +236,17 @@
     "NotoSansGurmukhi_Regular_GurmukhiKhanda_16pt16b",
     "NotoSansDevanagari_Regular_DevaHead_16pt16b",
     "NotoSansKhmer_Regular_KhmerSym_24px16b",
+    "NotoSansDevanagari_Regular_DevaJoined_16pt7b",
+    "NotoSansKhmer_Regular_KhmerJoined_16pt7b",
+    "NotoSansTifinagh_Regular_TifinaghJoined_16pt7b",
+    "NotoSansArabic_Regular_ArabicJoined_16pt7b",
+    "NotoSans_Regular_LatinJoined_16pt7b",
+    "NotoSansEthiopic_Regular_EthiopicExt_16pt16b",
+    "NotoSansNKo_Regular_NKoParen_16pt16b",
+    "NotoSansArabic_Regular_ArabSallah_46px16b",
+    "NotoSans_Regular_LatinRare_16pt16b",
+    "NotoSans_Regular_GreekKoronis_16pt16b",
+    "NotoSansGeorgian_Regular_GeorgianMtavruli_17pt16b",
     "NotoColorEmoji_Regular_LangFlags_20pt7b",
     "PolyHintIcons"
   ]

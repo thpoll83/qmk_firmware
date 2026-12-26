@@ -45,7 +45,7 @@ flags:
   - {id: sami,                bit: 22, set: 4, langs: [se-NO, se-SE, se-FI]}
   - {id: hawaii,              bit: 23, set: 4, langs: [hw-US]}
   - {id: navajo,              bit: 24, set: 4, langs: [nv-US]}
-  - {id: nunavut,             bit: 25, set: 4, langs: [iu-CA]}
+  - {id: nunavut,             bit: 25, set: 4, langs: [iu-CA, il-CA]}
   - {id: wiphala,             bit: 26, set: 4, langs: [ay-BO, qu-PE]}
   - {id: tino-rangatiratanga, bit: 27, set: 4, langs: [mi-NZ]}
   - {id: kanak,               bit: 28, glyph: NC,       langs: [fr-NC]}

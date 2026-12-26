@@ -24,7 +24,7 @@ The 6-bit Latin pick packing has its own unit test suite in CI:
 
 - `typed_legends_test.py`: builds `ltype_text()` (`../../base/legend_typing.h`) with the C
   compiler (`CC`, else `cc`) and checks that every legend of the `shift_altgr[]` table types
-  the character of the reference layout.
+  the character of the reference layout, and that a legend with a combining mark is typed whole.
 
 ## Core concepts
 

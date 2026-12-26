@@ -99,9 +99,13 @@ class Workbook:
         return self._sheets[name]
 
 
+#: The same data from PyYAML's C reader, 5 times faster; an installation can lack it.
+_Loader = getattr(yaml, "CSafeLoader", yaml.SafeLoader)
+
+
 def _read(path):
     with open(path, encoding="utf-8") as f:
-        return yaml.safe_load(f)
+        return yaml.load(f, Loader=_Loader)
 
 
 def _dump(data, header=None, flow=None) -> str:

@@ -6,13 +6,13 @@ export for PolyKybdHost/tools/apply_tuner.py:
     python3 <host>/tools/apply_tuner.py hints.txt --qmk <qmk_firmware>
 
 A cell that already shows the right character stays as it is, with its nudges. The `keep`
-languages are left out. The Windows
-legend goes into the column, a difference on Linux or macOS into os_legends.yaml. A key
-whose characters nobody knows keeps what it shows. A character no font has gets no hint;
---missing lists these.
+languages are left out, and the cells with a reason in legend_os_accept.yaml. The Windows
+legend goes into the column, a difference on Linux or macOS into os_legends.yaml. On an OS
+without a reference layout the column counts, and the entries that are there stay. A character no font has
+gets no hint; --missing lists these.
 
 The cells are a start: look at the keycaps with the tuner afterwards and move what
-overlaps. A cell changed by hand afterwards is not a mistake, so no test compares them.
+overlaps. tests/os_layout_rules_test.py fails while this script still has something to print.
 """
 import argparse
 import collections
@@ -29,22 +29,10 @@ import check_legends_os as legends  # noqa: E402
 
 DEFAULT_OFFSET = (50, 12)         # horizontal, vertical: the tuner's position for a new hint
 CATEGORIES = {"letter": altgr_use.is_letter_key, "num": lambda r: len(r) == 4 and r[3].isdigit()}
-NATIVE = {"cr-CA", "am-ET", "ti-ER", "ti-ET"}      # hints of another layer, for orientation
 
 
 def category(row):
     return next((c for c, test in CATEGORIES.items() if test(row)), "sym")
-
-
-def orientation(tag, shown, plain):
-    """A hint that shows which character belongs to the key, and that AltGr need not type:
-    a Latin letter or a digit no legend has, or the characters of the script (NATIVE)."""
-    if not shown or len(shown) != 1:
-        return False
-    if tag in NATIVE:
-        return ord(shown) > 0x24F
-    return (shown.isascii() and shown.isalnum() and shown not in plain) or \
-        (not shown.isascii() and unicodedata.category(shown) == "Nd")
 
 
 class Cells:
@@ -61,9 +49,10 @@ class Cells:
                 if row.startswith("KC_") and cell and "\\x19" not in str(cell):
                     seen[legends.norm(legends.text(cell, use.names))][str(cell)] += 1
         self.known = {c: n.most_common(1)[0][0] for c, n in seen.items() if c}
-        self.glyph = {}
+        self.glyph, joined = {}, legends.joined_glyphs()
         for name, cp in named:
-            for key in {unicodedata.normalize("NFD", chr(use.names[name])), chr(use.names[name])}:
+            char = joined.get(cp) or chr(use.names[name])
+            for key in {unicodedata.normalize("NFD", char), char}:
                 if key not in self.glyph or "_DC_" in name:
                     self.glyph[key] = (name, cp)
 
@@ -82,28 +71,31 @@ def plan():
     """({(tag, os or None): {row: cell or None}}, [(tag, os, row, character without a glyph)])"""
     use = altgr_use.Use()
     cells, new, missing = Cells(use), collections.defaultdict(dict), []
+    pairs, _ = legends.accepted(legends.load("legend_os_accept.yaml"))
+    decided = {c[:3]: p for c, p in pairs.items() if c[3] == "altgr"}
     for tag, column in use.tabs.items():
-        if use.keep(tag):
-            continue
         hidden = [row for row, v in ((use.over.get(tag) or {}).get("windows") or {}).items() if "altgr" in v]
-        if hidden:          # it covers the column, where the Windows legend goes
+        if hidden and not use.keep(tag, "windows"):     # it covers the column, where the Windows legend goes
             sys.exit(f"{tag}: move the windows altgr entries of {', '.join(hidden)} in os_legends.yaml to the column")
         targets = {}
         for os_name in altgr_use.SYSTEMS:
-            wanted, known = use.wanted(tag, os_name), use.known(tag, os_name)
+            wanted, known = use.wanted(tag, os_name), use.layouts.quads(tag, os_name)
             mine, own = use.drawn(tag, os_name), (use.over.get(tag) or {}).get(os_name) or {}
-            plain = use.plain(tag, os_name)
+            if wanted is None and os_name == "windows":
+                own = {}
             for row in mine:
                 now = own[row]["altgr"] if "altgr" in own.get(row, {}) else (list(column.get(row) or []) + [None] * 4)[3]
                 now = now or None
                 target = now
+                if os_name != "windows" and not known and "altgr" not in own.get(row, {}):
+                    target = targets[row]["windows"]        # no reference layout: the column
                 if wanted is not None and row in known:
                     want = wanted.get(row, ("", ""))[0]
                     shown = legends.norm(mine[row]["altgr"])
-                    if shown and shown in {legends.norm(c) for c in (mine[row]["base"], mine[row]["shift"]) if c}:
-                        target = None       # it repeats the legend above it
-                    elif orientation(tag, shown, plain) and (row not in wanted or category(row) == "num" or tag in NATIVE):
+                    if shown and decided.get((tag, os_name, row), [None, None])[1] == mine[row]["altgr"]:
                         pass
+                    elif shown and shown in {legends.norm(c) for c in (mine[row]["base"], mine[row]["shift"]) if c}:
+                        target = None       # it repeats the legend above it
                     elif not want:
                         target = None
                     elif shown != legends.norm(want):

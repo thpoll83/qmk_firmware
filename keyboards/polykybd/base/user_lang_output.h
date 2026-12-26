@@ -44,6 +44,9 @@
 #define UOUT_LISTS_BOTH     (UOUT_BOTH_OFFSET + ULANG_KEYS * ULANG_CELL_BYTES)             // 940
 #define UOUT_CELL_BIT8      0x80u
 #define UOUT_MAX_TEXT       3u
+// The code points one key press types: the longest text of a key in all reference layouts
+// (Bengali অ্যা). lang/tests/typed_legends_test.py fails when a legend needs more.
+#define UOUT_PRESS_TEXT     4u
 
 ULANG_STATIC_ASSERT(UOUT_BOTH_OFFSET % 4u == 0u, "the Shift + AltGr legends are read in place as words");
 // Every cell with an override of three code points is the largest section of version 1. In
@@ -204,8 +207,8 @@ typedef struct {
     uout_do_t what;             // UOUT_DO_KEY: send the physical key, change nothing
     uint8_t   keycode;          // REMAP
     uint8_t   mods;             // REMAP: UOUT_MOD_*, the only Shift / AltGr to hold
-    uint8_t   n;                // TEXT: 1..UOUT_MAX_TEXT; DEAD: 1, the combining mark
-    uint32_t  text[UOUT_MAX_TEXT];
+    uint8_t   n;                // TEXT: 1..UOUT_PRESS_TEXT; DEAD: 1, the combining mark
+    uint32_t  text[UOUT_PRESS_TEXT];
 } uout_action_t;
 
 static inline bool uout_same_legend(const uint32_t *a, const uint32_t *b) {
@@ -239,7 +242,7 @@ static inline int32_t uout_cell(const uint8_t *s, const uint32_t *legends, uint3
 // A dead key takes its mark from its override, or from the accent it shows.
 static inline uout_action_t uout_resolve(const uint8_t *s, const uint32_t *legends, uint32_t key,
                                          uout_mods_t m, uint8_t typing) {
-    uout_action_t a = {UOUT_DO_KEY, 0, 0, 0, {0, 0, 0}};
+    uout_action_t a = {UOUT_DO_KEY, 0, 0, 0, {0}};
     if (typing == UOUT_TYPE_KEYS || key >= ULANG_KEYS) return a;
     const int32_t cell = uout_cell(s, legends, key, m);
     if (cell < 0) return a;

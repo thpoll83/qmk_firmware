@@ -27,6 +27,7 @@
 #include "doom/doom_mode.h"                  // doom_screensaver_stop()
 
 #include "hardware/structs/usb.h"            // usb_hw: SOF_RD, INTE (the stuck-suspend watch)
+#include "dev/diag/power_diag.h"              // no-op unless -e POLYKYBD_POWER_DIAG=yes
 
 // Progressive boot splash (always on): one glyph per boot step, so a hung boot shows
 // how far it got. splash_progress() and SPLASH_DONE are in boot_diag.c/.h.
@@ -35,8 +36,23 @@ void show_splash_screen(void) {
     splash_progress(1);
 }
 
+static bool    s_shown_valid   = false;
+static uint8_t s_shown_contrast = DISP_OFF;
+static bool    s_shown_idle     = false;
+
+bool displays_shown(uint8_t *contrast, bool *idle) {
+    *contrast = s_shown_contrast;
+    *idle     = s_shown_idle;
+    return s_shown_valid;
+}
+
 // Configures all displays with contrast level; shows idle pulsating animation if enabled.
 void set_displays(uint8_t contrast, bool idle) {
+    // Record the request, before the tutorial override below: the synced contrast is
+    // the user's level, and apply_state_diff() compares that against this record.
+    s_shown_valid    = true;
+    s_shown_contrast = contrast;
+    s_shown_idle     = idle;
     // The tutorial keeps every keycap at POLY_INTRO_CONTRAST whatever brightness is set;
     // OFF (suspend) still turns them off. The finish edge calls this again to restore
     // the user's level.
@@ -221,6 +237,7 @@ void suspend_power_down_kb(void) {
     // suspend would read as a hang.
     crash_watchdog_feed();
     (void)crash_phase_enter(CRASH_PHASE_SUSPEND, 0);
+    power_diag_suspend_tick();   // test builds only (POLYKYBD_POWER_DIAG)
     suspend_watch_tick();
     // USB suspend fires on slave when master enters bootloader; skip to keep displays lit.
     if (get_local_state()->overlay_flags & BOOTLOADER_DISPLAY) {

@@ -10,6 +10,10 @@
 
 #include "fonts/gfxfont.h"
 
+// A count of fonts in a font list. 16 bits: g_all_fonts holds up to FONTPACK_MAX_FONTS
+// pack fonts plus the resident ones (base/fontpack.h), which is more than 255.
+typedef uint16_t font_count_t;
+
 // Host-built tests have no AVR/ARM progmem macros; QMK's progmem.h maps the
 // accessors to plain reads there. Firmware builds get them from quantum.h before
 // this header is reached (same pattern as glyph_meta.h).
@@ -54,11 +58,16 @@ static inline int16_t glyph_3q_extent(int16_t w) {
 // fallback). out_font (if not NULL) gets the owning font: the single-font baseline
 // paths draw through it alone, because kdisp_write_gfx_char aligns every glyph to
 // fonts[0]->yAdvance.
-const GFXglyph *kdisp_gfx_glyph_font(const GFXfont *const *fonts, uint8_t num_fonts, uint32_t ch, const GFXfont **out_font);
+const GFXglyph *kdisp_gfx_glyph_font(const GFXfont *const *fonts, font_count_t num_fonts, uint32_t ch, const GFXfont **out_font);
 
-static inline const GFXglyph *kdisp_gfx_glyph(const GFXfont *const *fonts, uint8_t num_fonts, uint32_t ch) {
+static inline const GFXglyph *kdisp_gfx_glyph(const GFXfont *const *fonts, font_count_t num_fonts, uint32_t ch) {
     return kdisp_gfx_glyph_font(fonts, num_fonts, ch, NULL);
 }
+
+// Brackets are drawn mirrored: ( for ). On while a legend of a right-to-left language is
+// measured and drawn (lang_is_rtl()), off again after it. It applies to every lookup here,
+// so the bounding box and the pixels agree.
+void kdisp_set_mirror_brackets(bool on);
 
 // The hint face: a glyph drawn at the size of a HINT_SMALL run, stored at
 // KDISP_HINT_FACE_BASE + ch (fonts/fonts.yaml, the _*Hint_ fonts). Returns the glyph a
@@ -66,7 +75,7 @@ static inline const GFXglyph *kdisp_gfx_glyph(const GFXfont *const *fonts, uint8
 // pixel for pixel, and false for the full-size glyph, which is cut to half. A font pack
 // without the hint face gives the full-size glyph, and so does `cut` (HINT_CUT, \x1C).
 #define KDISP_HINT_FACE_BASE 0xD0000u
-const GFXglyph *kdisp_gfx_small_glyph(const GFXfont *const *fonts, uint8_t num_fonts, uint32_t ch, bool cut, const GFXfont **out_font, bool *out_native);
+const GFXglyph *kdisp_gfx_small_glyph(const GFXfont *const *fonts, font_count_t num_fonts, uint32_t ch, bool cut, const GFXfont **out_font, bool *out_native);
 
 // The display-list bounding box with the HINT_MID face pool passed explicitly:
 // mid_font/mid_count is the single-font array \x16 switches to, per glyph, with
@@ -75,7 +84,7 @@ const GFXglyph *kdisp_gfx_small_glyph(const GFXfont *const *fonts, uint8_t num_f
 // Mirrors the draw's cursor rules, op-argument consumption and per-glyph yAdvance
 // shift. A MOVE (\x0E) is unknowable here: its arguments are consumed, the move is
 // ignored. Empty / whitespace-only input reports all-zero.
-void kdisp_gfx_text_bbox_in(const GFXfont *const *fonts, uint8_t num_fonts, const GFXfont *const *mid_font, uint8_t mid_count, const uint32_t *text, int8_t *out_xmin, int8_t *out_xmax, int8_t *out_ymin, int8_t *out_ymax);
+void kdisp_gfx_text_bbox_in(const GFXfont *const *fonts, font_count_t num_fonts, const GFXfont *const *mid_font, font_count_t mid_count, const uint32_t *text, int8_t *out_xmin, int8_t *out_xmax, int8_t *out_ymin, int8_t *out_ymax);
 
 // The geometry of kdisp_draw_glyph_rot_half_at(): a `w` x `h` glyph (plotted size)
 // rotated counter-clockwise by `step` * 15 degrees and then halved, as the rotated frame
@@ -103,4 +112,4 @@ void kdisp_gfx_rot_half_extent(int16_t w, int16_t h, uint8_t step, kdisp_rot_hal
 // resolves a MOVE (\x0E) and measures the composite ops (\x0F HALF, \x11 THIN, \x15 ROT,
 // \x13 BADGE, \x12 FRAME), which the relative form skips. The idle jitter measures with
 // this, because it moves the whole legend.
-void kdisp_gfx_text_bbox_abs_in(const GFXfont *const *fonts, uint8_t num_fonts, const GFXfont *const *mid_font, uint8_t mid_count, const uint32_t *text, int8_t origin_x, int8_t origin_y, int8_t *out_xmin, int8_t *out_xmax, int8_t *out_ymin, int8_t *out_ymax);
+void kdisp_gfx_text_bbox_abs_in(const GFXfont *const *fonts, font_count_t num_fonts, const GFXfont *const *mid_font, font_count_t mid_count, const uint32_t *text, int8_t origin_x, int8_t origin_y, int8_t *out_xmin, int8_t *out_xmax, int8_t *out_ymin, int8_t *out_ymax);

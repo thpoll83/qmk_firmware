@@ -31,7 +31,6 @@ cells:
   KC_LBRC: [C_WITH_CEDILLA_SMALL, C_WITH_CEDILLA, null, DEVISION_SIGN]
   KC_RBRC: ['@', '''', '@', MUL_SIGN]
   KC_BACKSLASH: [']', '}', ']', CURRENCY_SIGN]
-  KC_NONUS_HASH: [']', '}', ']', CURRENCY_SIGN]
   KC_SEMICOLON: [LATIN_00EB, LATIN_00CB, null, $]
   KC_QUOTE: ['[', '{', '[', ESZETT]
   KC_GRAVE: [BACKSLASH, '|', BACKSLASH, null]

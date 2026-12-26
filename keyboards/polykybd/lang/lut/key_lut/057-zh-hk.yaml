@@ -43,7 +43,6 @@ cells:
   KC_LBRC: ['[', LLENTICULAR_BRACKET, '[', null]
   KC_RBRC: [']', RLENTICULAR_BRACKET, ']', null]
   KC_BACKSLASH: [CJK_IDEOG_COMMA, KANGXI_RADICAL_ONE, CJK_IDEOG_COMMA, null]
-  KC_NONUS_HASH: ['#', '~', '#', null]
   KC_SEMICOLON: [;, ':', ;, null]
   KC_QUOTE: ['''', QUOTE, '''', null]
   KC_GRAVE: [GRAVE_ACCENT, '~', GRAVE_ACCENT, null]

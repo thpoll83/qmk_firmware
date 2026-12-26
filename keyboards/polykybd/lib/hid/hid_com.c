@@ -705,6 +705,7 @@ static const char k_lang_codes[] =
     "tfTR"
     "bpBG"
     "gpGR"
+    "ilCA"
     //[[[end]]]
     ;
 _Static_assert(sizeof(k_lang_codes) == NUM_LANG * 4u + 1u,
@@ -721,8 +722,8 @@ _ver, _crc = lang_sets.check(languages)
 cog.outl(f"#define LANG_SET_VERSION {_ver}u")
 cog.outl(f"#define LANG_SET_CRC32   0x{_crc:08x}u")
 ]]]*/
-#define LANG_SET_VERSION 5u
-#define LANG_SET_CRC32   0xd604143au
+#define LANG_SET_VERSION 6u
+#define LANG_SET_CRC32   0x734d999du
 //[[[end]]]
 
 // The language tag of each built-in language (protocol v47), 9 bytes each, indexed by
@@ -987,8 +988,9 @@ static const char k_lang_tags[] =
     "tr\0FkeyTR"  // tr-Fkey-TR
     "bg\0PhonBG"  // bg-Phon-BG
     "el\0PolyGR"  // el-Poly-GR
+    "iu\0LatnCA"  // iu-Latn-CA
     ;
-#define LANG_SET_TAG_CRC32 0x1a669e25u
+#define LANG_SET_TAG_CRC32 0xea6dad63u
 //[[[end]]]
 _Static_assert(sizeof(k_lang_tags) == NUM_LANG * LANG_TAG_BYTES + 1u,
                "k_lang_tags must have one 9-byte entry per enum lang value");
@@ -1805,6 +1807,7 @@ static const uint8_t k_lang_pairs[NUM_LANG * 2u] = {
         0xcd, 0xe0,  // tfTR
         0xce, 0x15,  // bpBG
         0xcf, 0x58,  // gpGR
+        0xd0, 0x25,  // ilCA
         //[[[end]]]
     };
 
@@ -1832,7 +1835,7 @@ static const char k_iso_lang[] =
         "nyocojomorospapiplpsptqurmrnrorurwsascsdsesgsisk"
         "slsmsnsosqsrssstsusvswtatetgthtitktltntotrtstttw"
         "tyugukuruzvevivowawoxhyiyozazhzuhwnhckzgnqkbtprr"
-        "qaqbqccgdscbszatfusxctpzrltfbpgp"
+        "qaqbqccgdscbszatfusxctpzrltfbpgpil"
         ;
     static const char k_iso_country[] =
         "ADAEAFAGAIALAMAOAQARASATAUAWAXAZBABBBDBEBFBGBHBI"
@@ -2549,6 +2552,10 @@ static void hid_cmd_51(uint8_t *data, uint8_t length, const poly_layer_t *local_
         //             v54: the number 0xFFFE is an own flag picture: 280 bytes and their
         //             CRC32 LE follow the legends in op 2 (offset 3456 on), and op 5 reads
         //             the 280 bytes there. Info [39..42] LE: that CRC32, else 0.
+        //             v56: bit 2 of [4] says the language is written from left to right,
+        //             bit 3 from right to left (its brackets are drawn mirrored). Without
+        //             both, the letters decide. Info [43]: 0 no choice, 1 left to right,
+        //             2 right to left.
         //   2 data    [4..5] offset LE, [6] length (1..56), [7..] legend bytes, in order
         //   3 commit  [4..7] CRC32 LE of all ULANG_CELLS_BYTES legend bytes. Checks the
         //             legends, writes the magic and the CRCs; the copy to the other
@@ -2628,7 +2635,8 @@ static void hid_cmd_51(uint8_t *data, uint8_t length, const poly_layer_t *local_
                 reply[35] = (uint8_t)(pic_crc >> 8);
                 reply[36] = (uint8_t)(pic_crc >> 16);
                 reply[37] = (uint8_t)(pic_crc >> 24);
-                reply_len = 38;
+                reply[38] = user_lang_direction(num);
+                reply_len = 39;
             }
         } else if (op == 1) {
             if (hid_payload_avail(length, 4) >= 1u + ULANG_TAG_BYTES) {
@@ -2636,10 +2644,11 @@ static void hid_cmd_51(uint8_t *data, uint8_t length, const poly_layer_t *local_
                 const bool        with_flag = (data[4] & ULANG_REQ_FLAG) != 0u &&
                                               hid_payload_avail(length, 4) >= 1u + ULANG_TAG_BYTES + 2u;
                 const poly_lang_t flag      = with_flag ? (poly_lang_t)(data[14] | (data[15] << 8)) : LANG_NONE;
-                const uint8_t     flags     = with_flag ? (uint8_t)(data[4] & ~ULANG_REQ_FLAG) : data[4];
+                const uint8_t     flags     = ulang_req_strip(with_flag ? (uint8_t)(data[4] & ~ULANG_REQ_FLAG) : data[4]);
                 status = with_flag && flag == LANG_NONE
                              ? ULANG_ERR_FLAG
-                             : user_lang_begin(slot, flags, &data[5], builtin_with_tag(&data[5]), flag);
+                             : user_lang_begin(slot, flags, &data[5], builtin_with_tag(&data[5]), flag,
+                                               ulang_req_dir(data[4]));
             }
         } else if (op == 2 || op == 7) {
             const uint16_t off = (uint16_t)(data[4] | (data[5] << 8));

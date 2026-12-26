@@ -14,6 +14,7 @@ import argparse
 import concurrent.futures as cf
 import os
 import re
+import string
 import subprocess
 import sys
 import tempfile
@@ -23,6 +24,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [HERE, os.path.dirname(HERE)]
 import check_legends_os as check  # noqa: E402
 import gen_altgr_levels as gal  # noqa: E402
+from snapshot_os_layouts import typed_text  # noqa: E402
 
 KEYS = {code: gal.ISO_KC[iso] for iso, code in gal.EVDEV.items()}
 SPACE, RETURN, SHIFT, CAPS = 65, 36, 50, 66
@@ -30,6 +32,10 @@ SPACE, RETURN, SHIFT, CAPS = 65, 36, 50, 66
 ACCENT = {"'": "´", '"': "¨", ",": "¸"}
 # The snapshot has no text for dead_iota, and Compose turns this Khmer keysym into two signs.
 KNOWN = {("gr(polytonic)", "KC_RBRC"), ("kh", "KC_COMMA")}
+# With Caps Lock, X11 programs type something else here than programs on libxkbcommon 1.13
+# (Wayland), which the tables follow.
+X11_CAPS = {("be", "KC_BACKSLASH"), ("sn", "KC_BACKSLASH"),
+            *(("ge", f"KC_{c}") for c in string.ascii_uppercase)}
 READER = ("import os,sys,tty\ntty.setraw(0)\nf=open(sys.argv[1],'wb',0)\n"
           "while True:\n b=os.read(0,4096)\n if not b: break\n f.write(b)\n")
 
@@ -126,10 +132,11 @@ def main():
             for row, rec in zip(KEYS.values(), records):
                 want = (keys.get(row) or [None])[0]
                 want = caps.get(row, want) if level == "caps" else want
-                want = {check.norm(c) for c in (want if isinstance(want, list) else [want])}
-                c = gal.printable(clean(rec))
+                want = {check.norm(want)}
+                c = typed_text(clean(rec))
                 have = {check.norm(c)} | ({check.norm(ACCENT[c])} if c in ACCENT else set())
-                if not have & want and (lay, row) not in KNOWN:
+                known = KNOWN | X11_CAPS if level == "caps" else KNOWN
+                if not have & want and (lay, row) not in known:
                     bad += 1
                     print(f"DIFFERS  {lay} {row} {level}: os_typed.yaml {want}, typed {c!r}")
     print(f"{len(todo)} layouts, {2 * len(KEYS) * len(todo)} keys typed, {bad} differ")

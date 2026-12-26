@@ -40,6 +40,7 @@ poly_lang_t user_lang_override_of(poly_lang_t builtin); // the slot language ove
 poly_lang_t user_lang_base(poly_lang_t lang);          // the built-in a slot overrides, else LANG_NONE
 poly_lang_t user_lang_flag_lang(poly_lang_t lang);     // the built-in whose flag a slot shows, else LANG_NONE
 const uint32_t* user_lang_cell(poly_lang_t lang, uint8_t index, uint8_t variant);   // NULL: empty legend
+uint8_t user_lang_direction(poly_lang_t lang);          // the writing direction the user chose, ULANG_DIR_*
 const uint32_t* user_lang_code_text(poly_lang_t lang);  // U"haw-US", U"" for an empty slot
 // The 4-character code of a filled slot on cmd 7 and 9: its built-in's for an
 // override, else the slot's fixed code ("qaZZ", ulang_slot_code).
@@ -56,7 +57,7 @@ uint8_t user_lang_list_codes(char* out, uint8_t slots);
 // ULANG_ERR_* reason (base/user_lang_store.h).
 // `builtin`: the built-in language with the same tag, else LANG_NONE (hid_com.c looks it up).
 uint8_t user_lang_begin(uint8_t slot, uint8_t flags, const uint8_t tag[ULANG_TAG_BYTES], poly_lang_t builtin,
-                        poly_lang_t flag);
+                        poly_lang_t flag, uint8_t dir);
 poly_lang_t user_lang_chosen_flag(uint8_t slot);   // the built-in whose flag the user chose, else LANG_NONE
 // The slot's own flag picture (v54: ULANG_PIC_W x ULANG_PIC_H, base/user_lang_store.h) and
 // its CRC32, NULL when it has none. The picture takes priority over every other flag.
@@ -115,6 +116,7 @@ static inline const uint32_t* user_lang_cell(poly_lang_t lang, uint8_t index, ui
 static inline bool user_lang_both_cell(poly_lang_t lang, uint16_t index, const uint32_t** legend) {
     (void)lang; (void)index; (void)legend; return false;
 }
+static inline uint8_t user_lang_direction(poly_lang_t lang) { (void)lang; return ULANG_DIR_AUTO; }
 static inline const uint32_t* user_lang_code_text(poly_lang_t lang) { (void)lang; return U""; }
 static inline bool user_lang_code(poly_lang_t lang, char out[4]) { (void)lang; (void)out; return false; }
 static inline poly_lang_t user_lang_find_code(uint32_t code) { (void)code; return LANG_NONE; }

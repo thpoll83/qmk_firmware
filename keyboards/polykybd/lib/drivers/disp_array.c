@@ -138,7 +138,7 @@ int16_t get_scratch_buffer_size(void) {
 // Body of _half_at (any_of_block = true) and _thin_at (false). always_inline with a
 // constant argument, so the branch is removed at compile time.
 static inline void __attribute__((always_inline))
-draw_glyph_halved_at(const GFXfont *const *fonts, uint8_t num_fonts, int8_t x, int8_t y, uint32_t ch, bool any_of_block) {
+draw_glyph_halved_at(const GFXfont *const *fonts, font_count_t num_fonts, int8_t x, int8_t y, uint32_t ch, bool any_of_block) {
     const GFXfont *font = NULL;
     const GFXglyph *glyph = kdisp_gfx_glyph_font(fonts, num_fonts, ch, &font);
     if (glyph == NULL || font == NULL) return;
@@ -173,18 +173,18 @@ draw_glyph_halved_at(const GFXfont *const *fonts, uint8_t num_fonts, int8_t x, i
     }
 }
 
-void kdisp_draw_glyph_half_at(const GFXfont *const *fonts, uint8_t num_fonts, int8_t x, int8_t y, uint32_t ch) {
+void kdisp_draw_glyph_half_at(const GFXfont *const *fonts, font_count_t num_fonts, int8_t x, int8_t y, uint32_t ch) {
     draw_glyph_halved_at(fonts, num_fonts, x, y, ch, true);
 }
 
-void kdisp_draw_glyph_thin_at(const GFXfont *const *fonts, uint8_t num_fonts, int8_t x, int8_t y, uint32_t ch) {
+void kdisp_draw_glyph_thin_at(const GFXfont *const *fonts, font_count_t num_fonts, int8_t x, int8_t y, uint32_t ch) {
     draw_glyph_halved_at(fonts, num_fonts, x, y, ch, false);
 }
 
 // ⚠️ Rotates at full resolution, then halves: halving first breaks the edges. Each
 // output pixel inverse-maps its four source positions, so nothing is buffered. The
 // frame comes from kdisp_gfx_rot_half_extent() (font_lookup.c).
-void kdisp_draw_glyph_rot_half_at(const GFXfont *const *fonts, uint8_t num_fonts, int8_t x, int8_t y, uint32_t ch, uint8_t step) {
+void kdisp_draw_glyph_rot_half_at(const GFXfont *const *fonts, font_count_t num_fonts, int8_t x, int8_t y, uint32_t ch, uint8_t step) {
     const GFXfont  *font  = NULL;
     const GFXglyph *glyph = kdisp_gfx_glyph_font(fonts, num_fonts, ch, &font);
     if (glyph == NULL || font == NULL) return;
@@ -225,7 +225,7 @@ void kdisp_draw_glyph_rot_half_at(const GFXfont *const *fonts, uint8_t num_fonts
     }
 }
 
-void kdisp_draw_glyph_double_at(const GFXfont *const *fonts, uint8_t num_fonts, int8_t x, int8_t y, uint32_t ch) {
+void kdisp_draw_glyph_double_at(const GFXfont *const *fonts, font_count_t num_fonts, int8_t x, int8_t y, uint32_t ch) {
     const GFXfont *font = NULL;
     const GFXglyph *glyph = kdisp_gfx_glyph_font(fonts, num_fonts, ch, &font);
     if (glyph == NULL || font == NULL) return;
@@ -408,7 +408,7 @@ void kdisp_draw_badge_rect(int8_t x, int8_t y, int8_t width, int8_t height, int8
 }
 
 // One codepoint (SMP allowed) at baseline-left (x,y).
-int8_t kdisp_write_gfx_char(const GFXfont *const *fonts, uint8_t num_fonts, int8_t x, int8_t y, uint32_t ch, int8_t cy_radius) {
+int8_t kdisp_write_gfx_char(const GFXfont *const *fonts, font_count_t num_fonts, int8_t x, int8_t y, uint32_t ch, int8_t cy_radius) {
     const GFXfont * currentFont = 0;
     uint32_t first = 0;
     uint32_t last = 0;
@@ -418,7 +418,7 @@ int8_t kdisp_write_gfx_char(const GFXfont *const *fonts, uint8_t num_fonts, int8
     // precedence is kept.
     enum { FONT_MRU_N = 4 };
     static const GFXfont *const *s_set = 0;     // font set the cache was built for
-    static uint8_t s_set_n   = 0;
+    static font_count_t s_set_n = 0;
     static uint8_t s_disjoint[16];              // bitmap: 1 = font[i] is cacheable (≤128 fonts)
     static uint8_t s_mru[FONT_MRU_N];           // MRU list of cacheable font indices
     static uint8_t s_mru_len = 0;
@@ -427,11 +427,11 @@ int8_t kdisp_write_gfx_char(const GFXfont *const *fonts, uint8_t num_fonts, int8
         s_set = fonts; s_set_n = num_fonts; s_mru_len = 0;
         memset(s_disjoint, 0, sizeof(s_disjoint));
         if (num_fonts <= 128) {
-            for (uint8_t i = 0; i < num_fonts; ++i) {
+            for (font_count_t i = 0; i < num_fonts; ++i) {
                 uint32_t fi = pgm_read_dword(&fonts[i]->first);
                 uint32_t li = pgm_read_dword(&fonts[i]->last);
                 bool overlaps = false;
-                for (uint8_t j = 0; j < num_fonts; ++j) {
+                for (font_count_t j = 0; j < num_fonts; ++j) {
                     if (j == i) continue;
                     uint32_t fj = pgm_read_dword(&fonts[j]->first);
                     uint32_t lj = pgm_read_dword(&fonts[j]->last);
@@ -457,8 +457,9 @@ int8_t kdisp_write_gfx_char(const GFXfont *const *fonts, uint8_t num_fonts, int8
     }
 
     if (!hit) {
-        uint8_t found = 0xFF;
-        for (uint8_t idx = 0; idx < num_fonts; ++idx) {
+        // 0xFFFF = none: with resident + pack fonts an index can be 255.
+        font_count_t found = 0xFFFFu;
+        for (font_count_t idx = 0; idx < num_fonts; ++idx) {
             currentFont = fonts[idx];
             first = pgm_read_dword(&currentFont->first);
             last  = pgm_read_dword(&currentFont->last);
@@ -471,7 +472,7 @@ int8_t kdisp_write_gfx_char(const GFXfont *const *fonts, uint8_t num_fonts, int8
                 found = idx; break;
             }
         }
-        if (found == 0xFF) {
+        if (found == 0xFFFFu) {
             // No match: '!' from a font that has it. ⚠️ Not fonts[0] (IconsFont at
             // U+100000: '!' - first underflows to a wild pointer). Same rule in
             // bbox_walk(). No '!' anywhere: draw nothing.
@@ -484,7 +485,7 @@ int8_t kdisp_write_gfx_char(const GFXfont *const *fonts, uint8_t num_fonts, int8
         } else if (found < 128 && (s_disjoint[found >> 3] & (uint8_t)(1u << (found & 7)))) {
             uint8_t m = (s_mru_len < FONT_MRU_N) ? s_mru_len : (FONT_MRU_N - 1);
             for (; m > 0; --m) s_mru[m] = s_mru[m - 1];
-            s_mru[0] = found;                   // cache cacheable winner
+            s_mru[0] = (uint8_t)found;          // cache cacheable winner (found < 128)
             if (s_mru_len < FONT_MRU_N) ++s_mru_len;
         }
     }
@@ -568,7 +569,7 @@ int8_t kdisp_write_gfx_char(const GFXfont *const *fonts, uint8_t num_fonts, int8
 // Unlike kdisp_draw_glyph_half_at() (literal top-left, no advance). The baseline is
 // not halved, only the glyph offsets. A character with a hint-face glyph
 // (kdisp_gfx_small_glyph) is drawn from that glyph instead, unless `cut` (HINT_CUT).
-static int8_t kdisp_write_gfx_char_half(const GFXfont *const *fonts, uint8_t num_fonts, int8_t x, int8_t y, uint32_t ch, bool cut) {
+static int8_t kdisp_write_gfx_char_half(const GFXfont *const *fonts, font_count_t num_fonts, int8_t x, int8_t y, uint32_t ch, bool cut) {
     const GFXfont  *font  = NULL;
     bool            native = false;   // a hint-face glyph: plot it as it is
     const GFXglyph *glyph = kdisp_gfx_small_glyph(fonts, num_fonts, ch, cut, &font, &native);
@@ -614,7 +615,7 @@ static int8_t kdisp_write_gfx_char_half(const GFXfont *const *fonts, uint8_t num
 
 // HINT_3Q (\x1B): 3/4 scale; pixel (sx, sy) goes to (3*sx/4, 3*sy/4), ORed, so no
 // stroke is lost. For legends taller than 40 px. kdisp_gfx_text_bbox mirrors it.
-static int8_t kdisp_write_gfx_char_3q(const GFXfont *const *fonts, uint8_t num_fonts, int8_t x, int8_t y, uint32_t ch) {
+static int8_t kdisp_write_gfx_char_3q(const GFXfont *const *fonts, font_count_t num_fonts, int8_t x, int8_t y, uint32_t ch) {
     const GFXfont  *font  = NULL;
     const GFXglyph *glyph = kdisp_gfx_glyph_font(fonts, num_fonts, ch, &font);
     if (glyph == NULL || font == NULL) return 0;
@@ -638,12 +639,12 @@ static int8_t kdisp_write_gfx_char_3q(const GFXfont *const *fonts, uint8_t num_f
     return (int8_t)((pgm_read_byte(&glyph->xAdvance) * 3 + 3) / 4);
 }
 
-void kdisp_write_gfx_text(const GFXfont *const *fonts, uint8_t num_fonts, int8_t x, int8_t y, const uint32_t *text) {
+void kdisp_write_gfx_text(const GFXfont *const *fonts, font_count_t num_fonts, int8_t x, int8_t y, const uint32_t *text) {
     kdisp_write_gfx_text_cy(fonts, num_fonts, x, y, text, 0);
 }
 
 // One walk of the display list (twice with a courtyard, see kdisp_write_gfx_text_cy).
-static void gfx_text_run(const GFXfont *const *fonts, uint8_t num_fonts, int8_t x, int8_t y, const uint32_t *text, int8_t cy_radius) {
+static void gfx_text_run(const GFXfont *const *fonts, font_count_t num_fonts, int8_t x, int8_t y, const uint32_t *text, int8_t cy_radius) {
     // ⚠️ The jitter offset is applied once, to the cursor, so the composite ops move
     // with the text.
     x = kdisp_sat8((int16_t)x + s_draw_ox);
@@ -775,7 +776,7 @@ static void gfx_text_run(const GFXfont *const *fonts, uint8_t num_fonts, int8_t 
                 // In a MID run, non-ASCII falls back to the caller's pool.
                 const bool            use_mid = mid && kdisp_gfx_glyph(s_mid_font, 1, *text) != NULL;
                 const GFXfont *const *f = use_mid ? s_mid_font : fonts;
-                const uint8_t         n = use_mid ? 1u : num_fonts;
+                const font_count_t    n = use_mid ? 1u : num_fonts;
                 x_cursor += small   ? kdisp_write_gfx_char_half(f, n, x_cursor, y_cursor, *text, cut)
                           : three_q ? kdisp_write_gfx_char_3q(f, n, x_cursor, y_cursor, *text)
                           :           kdisp_write_gfx_char(f, n, x_cursor, y_cursor, *text, cy_radius);
@@ -787,7 +788,7 @@ static void gfx_text_run(const GFXfont *const *fonts, uint8_t num_fonts, int8_t 
     if (erase_latched) s_gfx_erase = erase_prev;
 }
 
-void kdisp_write_gfx_text_cy(const GFXfont *const *fonts, uint8_t num_fonts, int8_t x, int8_t y, const uint32_t *text, int8_t cy_radius) {
+void kdisp_write_gfx_text_cy(const GFXfont *const *fonts, font_count_t num_fonts, int8_t x, int8_t y, const uint32_t *text, int8_t cy_radius) {
     // ⚠️ Two passes with a courtyard: it is cleared per glyph, so glyph N+1's margin
     // cuts into glyph N. Pass 2 redraws without clearing and restores that ink; the
     // art underneath stays cleared. Every op is idempotent.
@@ -797,13 +798,13 @@ void kdisp_write_gfx_text_cy(const GFXfont *const *fonts, uint8_t num_fonts, int
     gfx_text_run(fonts, num_fonts, x, y, text, 0);
 }
 
-void kdisp_gfx_text_bbox(const GFXfont *const *fonts, uint8_t num_fonts, const uint32_t *text,
+void kdisp_gfx_text_bbox(const GFXfont *const *fonts, font_count_t num_fonts, const uint32_t *text,
                          int8_t *out_xmin, int8_t *out_xmax, int8_t *out_ymin, int8_t *out_ymax) {
     // Binds s_mid_font, so measurement and draw use the same \x16 face.
     kdisp_gfx_text_bbox_in(fonts, num_fonts, s_mid_font, 1, text, out_xmin, out_xmax, out_ymin, out_ymax);
 }
 
-void kdisp_gfx_text_bbox_abs(const GFXfont *const *fonts, uint8_t num_fonts, int8_t origin_x, int8_t origin_y,
+void kdisp_gfx_text_bbox_abs(const GFXfont *const *fonts, font_count_t num_fonts, int8_t origin_x, int8_t origin_y,
                              const uint32_t *text,
                              int8_t *out_xmin, int8_t *out_xmax, int8_t *out_ymin, int8_t *out_ymax) {
     // Binds s_mid_font, like kdisp_gfx_text_bbox.
@@ -811,7 +812,7 @@ void kdisp_gfx_text_bbox_abs(const GFXfont *const *fonts, uint8_t num_fonts, int
                                out_xmin, out_xmax, out_ymin, out_ymax);
 }
 
-void kdisp_gfx_text_bounds(const GFXfont *const *fonts, uint8_t num_fonts, const uint32_t *text, int8_t *out_min, int8_t *out_max) {
+void kdisp_gfx_text_bounds(const GFXfont *const *fonts, font_count_t num_fonts, const uint32_t *text, int8_t *out_min, int8_t *out_max) {
     int8_t ymin, ymax;
     kdisp_gfx_text_bbox(fonts, num_fonts, text, out_min, out_max, &ymin, &ymax);
 }

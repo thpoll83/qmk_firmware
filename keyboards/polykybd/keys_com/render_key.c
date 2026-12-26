@@ -41,8 +41,8 @@ extern const GFXfont NotoSans_Regular_Nano_10px7b;
 #define C64KEYS_TL_LETTER_CX      16
 
 // The AltGr hint is drawn half-scale unless its ink is this tall or shorter. See
-// the comment at the use site for why 7 is a measured gap and not a taste call.
-#define ALTGR_HALF_MIN_INK_H 7
+// the comment at the use site for the measured gap above 8.
+#define ALTGR_HALF_MIN_INK_H 8
 // Longest AltGr cell the halving scratch holds (longest in the LUT: 9 codepoints); a
 // longer one stays full size.
 #define ALTGR_HALF_MAX_LEN   12
@@ -77,7 +77,7 @@ static void render_macro_key(uint8_t id);   // defined below, used from render_k
 // ⚠️ An icon that overflows at native size is halved (2x2-OR), not dropped: a 40 px
 // pack emoji does not fit the ~29 rows a caption leaves, and the host preview mirrors
 // this placement.
-static bool draw_macro_mark(const GFXfont* const* fonts, uint8_t count,
+static bool draw_macro_mark(const GFXfont* const* fonts, font_count_t count,
                             const uint32_t* mark, int8_t free_rows,
                             const GFXglyph* glyph, uint32_t cp) {
     int8_t xmin, xmax, ymin, ymax;
@@ -258,8 +258,9 @@ static const uint32_t* place_altgr_hint(const uint32_t* letter, int8_t half, int
     // half; 2 = always cut to half (HINT_CUT).
     // ⚠️ This is data, not a size test: glyph height does not separate the crowded
     // layouts. Change the cell, not a threshold here.
-    // ⚠️ Glyphs below 9 px ink (marks: nikud, diaeresis) stay full size;
-    // halving destroys them. The AltGr cells' height histogram is empty at 8 px.
+    // ⚠️ Glyphs up to 8 px ink (marks: nikud, diaeresis, shadda) stay full
+    // size; halving destroys them. On the layouts that halve, no hint is 9 or
+    // 10 px tall, except the degree sign of ps-AF (docs/display/legend-layout.md).
     if (half != 0 && *ymax - *ymin + 1 > ALTGR_HALF_MIN_INK_H && letter[0] != U'\x10') {
         uint8_t n = 0;
         while (n < ALTGR_HALF_MAX_LEN && letter[n] != 0) n++;
@@ -293,11 +294,21 @@ static const uint32_t* altgr_corner(poly_lang_t lang, uint16_t keycode) {
     return both[i] == held[i] ? NULL : both;
 }
 
+static bool render_tap_key(uint16_t keycode, led_t state, uint8_t mods);
+
 bool render_key(uint16_t keycode, led_t state, uint8_t mods) {
     // ⚠️ A mod-tap's legend is its tap keycode's legend. to_static_text() unwraps it
     // too; without the same unwrap here RSFT_T(KC_A) drew only the mod-tap badge.
     keycode = poly_mt_tap(keycode);
+    // ⚠️ Static flag: off again after the key, or the texts of other keys get it.
+    const bool lang_key = (keycode >= KC_A && keycode <= KC_SLASH) || keycode == KC_NONUS_HASH || keycode == KC_NONUS_BACKSLASH;
+    kdisp_set_mirror_brackets(lang_key && lang_is_rtl(get_local_state()->lang));
+    const bool drawn = render_tap_key(keycode, state, mods);
+    kdisp_set_mirror_brackets(false);
+    return drawn;
+}
 
+static bool render_tap_key(uint16_t keycode, led_t state, uint8_t mods) {
     const poly_layer_t* local_layer = get_local_layer();
 
     const bool shift = ((local_layer->mods & MOD_MASK_SHIFT) != 0);
@@ -620,6 +631,9 @@ bool render_key(uint16_t keycode, led_t state, uint8_t mods) {
         letter = translate_keycode_only_altgr(local_state->lang, keycode);
         letter = corner != NULL ? corner
                  : cell_is_held_only(letter) ? NULL : translate_keycode_altgr_hint(local_state->lang, keycode, shift);
+        // No AltGr hint: the Shift+AltGr character, with every other line dark.
+        const bool alt_dim = !shift && letter == NULL && (letter = translate_keycode_rest_hint(local_state->lang, keycode)) != NULL;
+        const bool alt_keep_top = cell_keeps_top(letter);  // before ½ prepends \x10
         if (letter != NULL) {
             int8_t v_off = get_setting(v_set, local_state->lang, VAR_ALTGR);
             int8_t h_off = get_setting(h_set, local_state->lang, VAR_ALTGR);
@@ -645,6 +659,16 @@ bool render_key(uint16_t keycode, led_t state, uint8_t mods) {
                         if (want < preview_x) preview_x = (int8_t)want;
                         // The pull only moves left; re-clamp through the shared helper.
                         clamp_legend(&preview_x, &preview_y, pmin, pmax, pymin, pymax, shift_keep_top);
+                        // No room on the left: a hint without a cell of its own, whose
+                        // position nobody can tune, goes to the right of the preview.
+                        if (alt_dim && alt_x + amin < preview_x + pmax + 2) {
+                            alt_x = (int8_t)(preview_x + pmax + 2 - amin);
+                            clamp_legend(&alt_x, &alt_y, amin, amax, aymin, aymax, alt_keep_top);
+                            if (alt_x + amin <= preview_x + pmax) {   // none on the right either: below it
+                                alt_y = (int8_t)(preview_y + pymax + 2 - aymin);
+                                clamp_legend(&alt_x, &alt_y, amin, amax, aymin, aymax, alt_keep_top);
+                            }
+                        }
                     }
                 }
             }
@@ -653,8 +677,12 @@ bool render_key(uint16_t keycode, led_t state, uint8_t mods) {
         draw_main_legend(&base_plan);
         if (shift_letter != NULL)
             kdisp_write_gfx_text(g_all_fonts, g_all_font_count, preview_x, preview_y, shift_letter);
-        if (alt_letter != NULL)
+        if (alt_letter != NULL) {
+            // The top line of the ink is lit, so that a line one pixel thick stays.
+            if (alt_dim) kdisp_set_gfx_scanline(true, (uint8_t)(alt_y + aymin));
             kdisp_write_gfx_text(g_all_fonts, g_all_font_count, alt_x, alt_y, alt_letter);
+            if (alt_dim) kdisp_set_gfx_scanline(false, 0);
+        }
         return true;
     }
     return false;
@@ -679,7 +707,7 @@ static bool draw_macro_caption_big(const uint32_t* text) {
 
     for (uint8_t tier = 0; tier < 4; tier++) {
         const GFXfont* const* fonts = NULL;
-        uint8_t               count = 0;
+        font_count_t          count = 0;
         const uint32_t*       run   = text;
 
         switch (tier) {

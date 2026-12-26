@@ -16,6 +16,23 @@ Adding a language therefore = three things:
 
 ---
 
+## 2026-12 Inuktitut in Latin script: il-CA — IMPLEMENTED
+
+Language set 6 (245 → 246). iu-CA shows the syllables on every system. il-CA is what
+Windows *Inuktitut - Naqittaut* types: Latin letters at rest, the syllables with Caps Lock
+and AltGr. Decision of the maintainer, 2026-12-25.
+
+| Code | Tag | Key label | Key A: at rest / Caps Lock | Windows | Linux | macOS |
+|---|---|---|---|---|---|---|
+| iu-CA | `iu-CA` | iu-CA | ᖑ / ᖑ (macOS: a) | none | `ca(ike)` | Inuktitut-Nunavut |
+| il-CA | `iu-Latn-CA` | iul-CA | a / ᖑ | 0001045d | none | none |
+
+- Where it says none, the host offers to install the layout of the keycaps, or the keyboard
+  types Unicode.
+- The legends of a `none` system are still compared with a measurement: `caps_lock` (the
+  Naqittaut layout while Caps Lock is on) and `same_as: windows` in `lang/os_layouts.yaml`.
+- No new flag and no new font: il-CA uses the flag of Nunavut.
+
 ## 2026-12 second layouts: rl-RS tf-TR bp-BG gp-GR — IMPLEMENTED
 
 Language set 5 (241 → 245). Each is another layout of a language that is already built in
@@ -152,10 +169,10 @@ types with AltGr.
   letters overlap on 8 keys.
 - The fonts are in the `asia` bundle (v4 → v5, 84,128 → 127,252 B). Font-pack layout v5
   (`PROTOCOL_VERSION` 43) grows the asia slot to 256 KB for the tier 3 scripts.
-- Settings rows come from bn-IN. The Windows Indic layouts type the native digits on
-  AltGr; the base layer already shows them, so those AltGr legends are not drawn.
-- si-LK leaves out legends of more than one codepoint (yansaya and rakaransaya, ළු) and
-  the zero-width joiners. Its grave key shows en-US.
+- Settings rows come from bn-IN. The Windows Indic layouts type 1 to 0, and the native
+  digits on AltGr. Since 2026-12-24 the Windows keycaps show both that way.
+- si-LK types several characters with one key (yansaya, rakaransaya, ළු). Each has a glyph of
+  its own, named after its characters (`SINH_CJ_…`).
 - si-LK on Linux: xkb has only the phonetic `lk(sin_phonetic)`. `si_linux()` in the
   generator compares it with the Windows column and writes the `os_legends.yaml` block:
   44 keys with all four legends. Linux kn-IN, ml-IN and or-IN legends follow `in(kan)`,
@@ -212,9 +229,9 @@ ta-IN.
   AltGr+B = ੳ, Shift+J = ੜ, Shift+4 = addak ੱ, AltGr+H = ਫ਼, AltGr+K = ਖ਼.
 - Not drawn: the Windows number-row Shift conjuncts (੍ਵ ੍ਯ and similar). They are two
   or more codepoints each.
-- The number row shows the native digits on the base layer, as hi-IN does (xkb
-  `in(guj)`, `in(guru)`). The Windows layouts type ASCII digits there and the native
-  digits on AltGr.
+- The number row shows the native digits on the base layer on Linux (xkb `in(guj)`,
+  `in(guru)`) and macOS, as hi-IN does. On Windows it shows 1 to 0, with the native
+  digits as AltGr hints, as the Windows layouts type them.
 - Both reuse the IN flag. Settings rows are copied from bn-IN (`letter.altgrhalf` 1).
 
 ## 2026-12 tier 1 batch: 17 Latin and Cyrillic locales, no new font — IMPLEMENTED
@@ -267,9 +284,9 @@ new flags: AL MD TM SO RW).
 
 | Limit | Used | Max | Left |
 |---|---|---|---|
-| Language keycodes: `0xA000 + enum lang` (protocol v47) | 245 | 8192 (0xA000..0xBFFF, above `UM(0x1FFF)`) | more than the language numbers allow |
-| Language numbers: 16 bits, `NUM_LANG <= 8176`, 16 user languages fixed at 8176..8191 (protocol v51) | 245 | 8176 | 7931; the language recents hold 16-bit numbers since v51 |
-| Fonts: resident + pack, `FONTPACK_MAX_FONTS` | 24 + 207 | 255 | 24 (`dev/tools/tests/fontpack_capacity_test.py`) |
+| Language keycodes: `0xA000 + enum lang` (protocol v47) | 246 | 8192 (0xA000..0xBFFF, above `UM(0x1FFF)`) | more than the language numbers allow |
+| Language numbers: 16 bits, `NUM_LANG <= 8176`, 16 user languages fixed at 8176..8191 (protocol v51) | 246 | 8176 | 7930; the language recents hold 16-bit numbers since v51 |
+| Fonts: pack (`FONTPACK_MAX_FONTS`) and resident (`FONTPACK_MAX_RESIDENT`), counted apart since 2026-12-25 | 225 pack, 24 resident | 255 pack, 32 resident | 30 pack, 8 resident (`dev/tools/tests/fontpack_capacity_test.py`) |
 | Firmware image (split72, text + data) | 702 KB | 2 MB partition | about 1.3 MB; one Latin column costs about 1 KB, one Indic column about 1.5 KB |
 | Flags font: the glyph bitmap offset is 32 bits (pack ABI 4) | last flag starts at 61,446 B | 4 GB | no limit of its own |
 | `flags` bundle slot | 63,760 B | 131,072 B | about 163 new flags (399 B bitmap + 12 B record each) |
@@ -277,9 +294,9 @@ new flags: AL MD TM SO RW).
 | `mideast` bundle slot (layout v6) | 55,072 B | 81,920 B | 26 KB |
 | `symbol` bundle slot (layout v6) | 98,892 B | 114,688 B | 15 KB |
 
-The font limit runs out first if the new layouts need more than 24 new pack fonts (a
+The font limit runs out first if the new layouts need more than 30 new pack fonts (a
 new script usually needs one or two). The `flags` slot holds about 163 more flags. The
-language number (16 bits since v49) leaves room for 7935 more languages (16 user
+language number (16 bits since v49) leaves room for 7930 more languages (16 user
 languages since v51); the recents row holds every language number since v51.
 
 ## 2026-10 Japanese: romaji first, and ja-US for the 101-key OS layout — IMPLEMENTED

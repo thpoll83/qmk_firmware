@@ -274,9 +274,52 @@ TEST(UserLangFlag, TheHalvesSeeADifferentFlag) {
     ulang_header_t h = valid_header(0);
     h.header_crc = 0x12345678u;
     const ulang_flag_t none = ulang_flag_make(LANG_NONE), de = ulang_flag_make(1), fr = ulang_flag_make(2);
-    EXPECT_EQ(ulang_slot_crc(&h, &none, 0), h.header_crc);    // as firmware before v53 compares
-    EXPECT_NE(ulang_slot_crc(&h, &de, 0), h.header_crc);
-    EXPECT_NE(ulang_slot_crc(&h, &de, 0), ulang_slot_crc(&h, &fr, 0));
+    const ulang_dir_t  automatic = ulang_dir_make(ULANG_DIR_AUTO);
+    EXPECT_EQ(ulang_slot_crc(&h, &none, 0, &automatic), h.header_crc);    // as firmware before v53 compares
+    EXPECT_NE(ulang_slot_crc(&h, &de, 0, &automatic), h.header_crc);
+    EXPECT_NE(ulang_slot_crc(&h, &de, 0, &automatic), ulang_slot_crc(&h, &fr, 0, &automatic));
+}
+
+TEST(UserLangDirection, OnlyAStoredDirectionIsAChoice) {
+    const ulang_dir_t ltr = ulang_dir_make(ULANG_DIR_LTR), rtl = ulang_dir_make(ULANG_DIR_RTL);
+    EXPECT_EQ(ulang_dir_choice(&ltr), ULANG_DIR_LTR);
+    EXPECT_EQ(ulang_dir_choice(&rtl), ULANG_DIR_RTL);
+    ulang_dir_t erased;                                       // a slot written before v56
+    std::memset(&erased, 0xFF, sizeof(erased));
+    const ulang_dir_t none = ulang_dir_make(ULANG_DIR_AUTO), unknown = ulang_dir_make(3);
+    EXPECT_EQ(std::memcmp(&erased, &none, sizeof(none)), 0);
+    EXPECT_EQ(std::memcmp(&erased, &unknown, sizeof(unknown)), 0);
+    EXPECT_EQ(ulang_dir_choice(&erased), ULANG_DIR_AUTO);
+    ulang_dir_t damaged = ltr;
+    damaged.dir = ULANG_DIR_RTL;
+    EXPECT_EQ(ulang_dir_choice(&damaged), ULANG_DIR_AUTO);
+    ulang_dir_t newer = {3u, (uint8_t)~3u};                   // a direction this firmware does not know
+    EXPECT_EQ(ulang_dir_choice(&newer), ULANG_DIR_AUTO);
+}
+
+TEST(UserLangDirection, TheRequestFlagsAreNotStoredInTheHeader) {
+    EXPECT_EQ(ulang_req_dir(ULANG_FLAG_OVERRIDE | ULANG_REQ_LTR), ULANG_DIR_LTR);
+    EXPECT_EQ(ulang_req_strip(ULANG_FLAG_OVERRIDE | ULANG_REQ_LTR), ULANG_FLAG_OVERRIDE);
+    EXPECT_EQ(ulang_req_dir(ULANG_REQ_RTL), ULANG_DIR_RTL);
+    EXPECT_EQ(ulang_req_strip(ULANG_REQ_RTL), 0u);
+    EXPECT_EQ(ulang_req_dir(ULANG_FLAG_OVERRIDE), ULANG_DIR_AUTO);
+    EXPECT_EQ(ulang_req_strip(0x10u), 0x10u);                 // an unknown flag stays, BEGIN refuses it
+    const uint8_t both = ULANG_REQ_LTR | ULANG_REQ_RTL;       // no direction: the bits stay
+    EXPECT_EQ(ulang_req_dir(both), ULANG_DIR_AUTO);
+    EXPECT_EQ(ulang_req_strip(both), both);
+}
+
+TEST(UserLangDirection, TheHalvesSeeADifferentDirection) {
+    ulang_header_t h = valid_header(0);
+    h.header_crc = 0x12345678u;
+    const ulang_flag_t none = ulang_flag_make(LANG_NONE), de = ulang_flag_make(1);
+    const ulang_dir_t  automatic = ulang_dir_make(ULANG_DIR_AUTO), ltr = ulang_dir_make(ULANG_DIR_LTR),
+                       rtl = ulang_dir_make(ULANG_DIR_RTL);
+    for (const ulang_flag_t *f : {&none, &de}) {
+        EXPECT_NE(ulang_slot_crc(&h, f, 0, &ltr), ulang_slot_crc(&h, f, 0, &automatic));
+        EXPECT_NE(ulang_slot_crc(&h, f, 0, &rtl), ulang_slot_crc(&h, f, 0, &automatic));
+        EXPECT_NE(ulang_slot_crc(&h, f, 0, &ltr), ulang_slot_crc(&h, f, 0, &rtl));
+    }
 }
 
 TEST(UserLangPicture, IsNoLanguageAndIsAfterTheLegends) {
@@ -307,7 +350,8 @@ TEST(UserLangPicture, TheOtherHalfGetsAllOfIt) {
     EXPECT_EQ(off + len, ULANG_PAGE_BYTES);                   // page 0 is still the last
     ulang_header_t h = valid_header(0);
     h.header_crc = 0x12345678u;
-    EXPECT_NE(ulang_slot_crc(&h, &own, 1u), ulang_slot_crc(&h, &own, 2u));   // another picture
+    const ulang_dir_t automatic = ulang_dir_make(ULANG_DIR_AUTO);
+    EXPECT_NE(ulang_slot_crc(&h, &own, 1u, &automatic), ulang_slot_crc(&h, &own, 2u, &automatic));   // another picture
 }
 
 TEST(UserLangCase, CapitalOfSmallLetter) {

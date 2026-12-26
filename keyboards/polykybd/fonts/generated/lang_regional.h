@@ -13,7 +13,7 @@ typedef struct { uint16_t lang; uint16_t glyph; uint8_t bit; } lang_regional_t;
 // column flag_to, drawn as the cut edge; edge_bottom 0: no edge.
 typedef struct { uint16_t lang; uint8_t flag_from, flag_to, edge_top, edge_bottom; uint32_t text[LANG_BADGE_TEXT_MAX + 1]; } lang_badge_t;
 // Sorted by lang.
-static const lang_regional_t LANG_REGIONAL[39] = {
+static const lang_regional_t LANG_REGIONAL[40] = {
     {  50,  46, 33 },   // zh-TW
     {  60, 182, 27 },   // mi-NZ
     {  64, 178, 23 },   // hw-US
@@ -53,6 +53,7 @@ static const lang_regional_t LANG_REGIONAL[39] = {
     { 236, 167, 12 },   // sc-IT
     { 237, 169, 14 },   // wa-BE
     { 238, 161,  6 },   // kw-GB
+    { 245, 180, 25 },   // il-CA
 };
 // Sorted by lang.
 static const lang_badge_t LANG_BADGE[18] = {

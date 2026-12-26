@@ -3,10 +3,43 @@
 #
 #   also     characters that count as used, although CLDR does not list them for the language
 #   letters  all: every letter and combining mark that AltGr types is used
-#   keep     true: the hints are a decision of their own; the rule does not touch them
+#   show     {system: keys} whose AltGr character is shown although the rule leaves it out:
+#            the maintainer chose them key by key in the keycap tuner
+#   keep     true, or a list of systems: the hints are a decision of their own; the rule does
+#            not touch them
 ar:
   also: پ چ ژ ڤ گ
-  why: Arabic writes foreign names with these letters; Iraq uses them every day.
+  show: {linux: [KC_GRAVE, KC_EQUAL, KC_Z, KC_X], macos: [KC_2, KC_3, KC_4]}
+  why: >-
+    Arabic writes foreign names with these letters; Iraq uses them every day. The keys are from the
+    maintainer's review of ar-AE (2026-12-23), for all layouts with the same keys.
+ar-DZ:
+  also: پ چ ژ ڤ گ
+  show:
+    linux: [KC_GRAVE, KC_EQUAL]
+    macos: [KC_Q, KC_W, KC_U, KC_S, KC_D, KC_G, KC_J, KC_K, KC_C, KC_V]
+  why: >-
+    The letters as for ar. The keys are from the maintainer's review of ar-DZ (2026-12-23); ar-MA and
+    ar-TN have the same layout.
+ar-MA:
+  also: پ چ ژ ڤ گ
+  show:
+    linux: [KC_GRAVE, KC_EQUAL]
+    macos: [KC_Q, KC_W, KC_U, KC_S, KC_D, KC_G, KC_J, KC_K, KC_C, KC_V]
+  why: >-
+    The letters as for ar. The keys are from the maintainer's review of ar-DZ (2026-12-23); ar-MA and
+    ar-TN have the same layout.
+ar-TN:
+  also: پ چ ژ ڤ گ
+  show:
+    linux: [KC_GRAVE, KC_EQUAL]
+    macos: [KC_Q, KC_W, KC_U, KC_S, KC_D, KC_G, KC_J, KC_K, KC_C, KC_V]
+  why: >-
+    The letters as for ar. The keys are from the maintainer's review of ar-DZ (2026-12-23); ar-MA and
+    ar-TN have the same layout.
+az-AZ:
+  show: {macos: [KC_7, KC_9, KC_0, KC_EQUAL]}
+  why: The maintainer's review of az-AZ (2026-12-23) shows ¶ ª º ≠.
 cb-PL:
   also: ą é ë ł ń ò ó ô ù ż ã
   why: The Kashubian alphabet. CLDR has none.
@@ -39,6 +72,9 @@ mr-IN:
 iu-CA:
   letters: all
   why: The syllables with a long vowel (ᐋ ᑖ ᓈ) are on AltGr only. CLDR has no Inuktitut alphabet.
+il-CA:
+  letters: all
+  why: The syllables with a long vowel (ᐋ ᑖ ᓈ) are on AltGr only, as in iu-CA.
 ps-AF:
   letters: all
   why: AltGr types the letters of Urdu and Arabic that Pashto texts quote.
@@ -46,13 +82,15 @@ se:
   also: â ǧ ǥ ǩ ʒ ǯ õ ö ä å æ ø ï
   why: The letters of the other Sámi languages (Lule, South, Skolt, Inari).
 bo-CN:
-  keep: true
-  why: Decided with the Tibetan signs. On Windows AltGr alone types nothing, so the hint is Shift+AltGr.
+  keep: [windows, linux]
+  why: >-
+    Decided with the Tibetan signs. On Windows AltGr alone types nothing, so the hint is Shift+AltGr.
+    The number keys show the digit, which the keyboard types itself there (altgr_digits.py).
 dz-BT:
   keep: true
   why: Decided with the Tibetan signs.
 my-MM:
-  keep: true
+  keep: [windows, linux]
   why: AltGr types the Latin layer; the hints show which letter is where.
 ja:
   keep: true

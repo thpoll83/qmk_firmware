@@ -37,7 +37,6 @@ cells:
   KC_LBRC: [U"\f\f" LATIN_0151, Ő, null, DEVISION_SIGN]
   KC_RBRC: [U"\f\f" U_WITH_ACUTE_SMALL, U_WITH_ACUTE, null, LATIN_00D7]
   KC_BACKSLASH: [U"\f\f" LATIN_0171, Ű, null, CURRENCY_SIGN]
-  KC_NONUS_HASH: [U"\f\f" LATIN_0171, Ű, null, null]
   KC_SEMICOLON: [U"\f\f" E_WITH_ACUTE_SMALL, E_WITH_ACUTE, null, $]
   KC_QUOTE: [U"\f\f" LATIN_00E1, LATIN_00C1, null, ESZETT]
   KC_GRAVE: [ZERO, §, ZERO, null]

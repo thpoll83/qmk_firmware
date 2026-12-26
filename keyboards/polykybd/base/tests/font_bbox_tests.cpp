@@ -11,6 +11,7 @@
 
 extern "C" {
 #include "font_lookup.h"
+#include "bidi_mirror.h"
 }
 
 #include <vector>
@@ -513,6 +514,52 @@ TEST(FontLookupTest, UncoveredCodepointReturnsNullAndNullFont) {
     EXPECT_EQ(kdisp_gfx_glyph_font(fonts, 1, 0x1F0, &owner), nullptr);
     EXPECT_EQ(owner, nullptr);
     EXPECT_EQ(kdisp_gfx_glyph(fonts, 0, 0x104), nullptr);   // empty pool
+}
+
+// ---------------------------------------------------------------------------
+// Brackets of a right-to-left language: every lookup draws the mirrored one, also in the
+// big sizes and in the hint face, and only while the flag is on.
+
+TEST(FontLookupTest, BracketsAreMirroredOnlyWhileTheFlagIsOn) {
+    TestFont small(0x20, 0x7E, 40), medium(0xF0020, 0xF007E, 54), large(0xF3020, 0xF307E, 66), guil(0xAB, 0xBB, 40);
+    for (TestFont *f : {&small, &medium, &large}) {
+        const uint32_t at = f->font.first - 0x20;
+        f->set(at + '(', 3, 14, 5, 0, -14);
+        f->set(at + ')', 4, 14, 6, 1, -14);
+        f->set(at + 'a', 6, 10, 8, 1, -10);
+    }
+    guil.set(0xAB, 7, 6, 9, 0, -8);
+    guil.set(0xBB, 8, 6, 9, 0, -8);
+    const GFXfont *fonts[4] = {&small.font, &medium.font, &large.font, &guil.font};
+    const auto width = [&](uint32_t cp) { return (int)kdisp_gfx_glyph(fonts, 4, cp)->width; };
+
+    kdisp_set_mirror_brackets(true);
+    for (uint32_t at : {0u, 0xF0000u, 0xF3000u}) {
+        EXPECT_EQ(width(at + '('), 4) << std::hex << at;
+        EXPECT_EQ(width(at + ')'), 3) << std::hex << at;
+        EXPECT_EQ(width(at + 'a'), 6) << std::hex << at;
+    }
+    EXPECT_EQ(width(0xAB), 8);
+    kdisp_set_mirror_brackets(false);
+    EXPECT_EQ(width('('), 3);
+    EXPECT_EQ(width(0xF0000u + '('), 3);
+    EXPECT_EQ(width(0xAB), 7);
+}
+
+TEST(BidiMirror, EveryPairAndNothingElse) {
+    int pairs = 0;
+    for (uint32_t cp = 0; cp < 0x3000u; ++cp) {
+        EXPECT_EQ(bidi_mirror(bidi_mirror(cp)), cp);
+        pairs += bidi_mirror(cp) != cp;
+    }
+    EXPECT_EQ(pairs, 14);
+    EXPECT_EQ(bidi_mirror('['), (uint32_t)']');
+    EXPECT_EQ(bidi_mirror(0x27E9), 0x27E8u);
+}
+
+TEST(BidiMirror, LettersOfRightToLeftScripts) {
+    for (uint32_t cp : {0x05D0u, 0x0627u, 0x0780u, 0x07CAu, 0xFEFBu}) EXPECT_TRUE(bidi_rtl_letter(cp)) << std::hex << cp;
+    for (uint32_t cp : {(uint32_t)'a', 0x0905u, 0x10D0u, 0xFEFFu}) EXPECT_FALSE(bidi_rtl_letter(cp)) << std::hex << cp;
 }
 
 // ---------------------------------------------------------------------------

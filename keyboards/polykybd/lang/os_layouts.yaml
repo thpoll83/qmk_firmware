@@ -6,10 +6,17 @@
 #
 # windows  klid          the KLID Microsoft installs for the language
 #          why           required when Microsoft installs another one, or lists none
-#          not_compared  why the cells are not compared (no data, or an IME)
-#          none          Microsoft lists no layout for the language
+#          not_compared  why the cells are not compared (an input method)
+#          none          why there is no layout: no Windows layout types the letters. The
+#                        keycaps then show the layout that the host app installs.
+#          offer         with none: the closest layout, which the host app offers
+#          caps_lock     with none: the keycaps and the installed layout have what this layout
+#                        (a KLID) types while Caps Lock is on. Its Shift level is not measured.
 # linux    xkb           the layout the host app selects; none / not_compared as above
-# macos    source        the Apple input source (com.apple.keylayout.<source>)
+# macos    source        the Apple input source (com.apple.keylayout.<source>), the PC
+#                        variant where Apple has one; none / offer / not_compared as above
+# linux, macos  same_as  with none, only "windows": the keycaps and the installed layout have
+#                        what the Windows layout of the language types
 #
 # After an edit run lang/scripts/snapshot_os_layouts.py: it checks this file against
 # Microsoft's list and the host app, and rewrites os_typed.yaml.
@@ -25,7 +32,7 @@ languages:
   fr-FR:
     windows: {klid: "0000040c"}  # French
     linux: {xkb: "fr"}
-    macos: {source: French}
+    macos: {source: French-PC}
   es-ES:
     windows: {klid: "0000040a"}  # Spanish
     linux: {xkb: "es"}
@@ -37,7 +44,7 @@ languages:
   it-IT:
     windows: {klid: "00000410"}  # Italian
     linux: {xkb: "it"}
-    macos: {source: Italian}
+    macos: {source: Italian-Pro}
   tr-TR:
     windows: {klid: "0000041f"}  # Turkish Q
     linux: {xkb: "tr"}
@@ -47,13 +54,13 @@ languages:
     linux: {xkb: "kr", not_compared: "an IME composes Hangul; the keycaps show the jamo"}
     macos: {source: 2SetHangul}
   ja-JP:
-    windows: {klid: "00000411", why: "not on Microsoft's list (Japanese IME on the Japanese layout)"}  # Japanese
+    windows: {klid: "00000411", why: "not on Microsoft's list (Japanese IME on the Japanese layout)", not_compared: "Windows types JIS or US symbols by the hardware keyboard type. The measured machines have the 101-key type; ja-JP is for the 106/109-key type, as xkb jp, and ja-US for the 101-key type"}  # Japanese
     linux: {xkb: "jp"}
-    macos: {source: US}
+    macos: {source: US, not_compared: "the input method types the symbols of the keyboard type chosen in macOS"}
   ar-SA:
     windows: {klid: "00000401"}  # Arabic (101)
     linux: {xkb: "ara"}
-    macos: {source: Arabic}
+    macos: {source: ArabicPC}
   el-GR:
     windows: {klid: "00000408"}  # Greek
     linux: {xkb: "gr"}
@@ -97,7 +104,7 @@ languages:
   he-IL:
     windows: {klid: "0002040d"}  # Hebrew (Standard)
     linux: {xkb: "il"}
-    macos: {source: Hebrew}
+    macos: {source: Hebrew-PC}
   sv-SE:
     windows: {klid: "0000041d"}  # Swedish
     linux: {xkb: "se"}
@@ -123,7 +130,7 @@ languages:
     linux: {xkb: "cz"}
     macos: {source: Czech}
   hr-HR:
-    windows: {klid: "0000041a", not_compared: "CLDR 42 has no file for Standard"}  # Standard
+    windows: {klid: "0000041a"}  # Standard
     linux: {xkb: "hr"}
     macos: {source: Croatian-PC}
   sk-SK:
@@ -151,7 +158,7 @@ languages:
     linux: {xkb: "rs"}
     macos: {source: Serbian}
   mk-MK:
-    windows: {klid: "0001042f", not_compared: "CLDR 42 has no file for Macedonian - Standard"}  # Macedonian - Standard
+    windows: {klid: "0001042f"}  # Macedonian - Standard
     linux: {xkb: "mk"}
     macos: {source: Macedonian}
   fa-IR:
@@ -176,7 +183,7 @@ languages:
     macos: {source: Mongolian-Cyrillic}
   ur-PK:
     windows: {klid: "00000420"}  # Urdu
-    linux: {xkb: "pk"}
+    linux: {xkb: "pk(urd-nla)"}
     macos: {source: Urdu}
   en-GB:
     windows: {klid: "00000809"}  # United Kingdom
@@ -211,13 +218,13 @@ languages:
     linux: {xkb: "in(tel)"}
     macos: {source: Telugu}
   ta-IN:
-    windows: {klid: "00020449", not_compared: "CLDR 42 has no file for Tamil 99"}  # Tamil 99
+    windows: {klid: "00020449"}  # Tamil 99
     linux: {xkb: "in(tam)"}
     macos: {source: Tamil99}
   zh-TW:
     windows: {none: "an IME composes; the keycaps show Bopomofo"}
     linux: {xkb: "tw", not_compared: "an IME composes; the keycaps show Bopomofo"}
-    macos: {source: US}
+    macos: {source: US, not_compared: "an IME composes; the keycaps show Bopomofo"}
   ka-GE:
     windows: {klid: "00010437"}  # Georgian (QWERTY)
     linux: {xkb: "ge"}
@@ -245,13 +252,13 @@ languages:
   zh-HK:
     windows: {none: "an IME composes; the keycaps show Cangjie"}
     linux: {none: "xkb has no layout for it"}
-    macos: {source: US}
+    macos: {source: US, not_compared: "an IME composes; the keycaps show Cangjie"}
   en-AU:
     windows: {klid: "00000409"}  # US
     linux: {xkb: "au"}
     macos: {source: Australian}
   en-NZ:
-    windows: {klid: "00001409", not_compared: "CLDR 42 has no file for NZ Aotearoa"}  # NZ Aotearoa
+    windows: {klid: "00001409"}  # NZ Aotearoa
     linux: {xkb: "nz"}
     macos: {source: NewZealand}
   mi-NZ:
@@ -259,7 +266,7 @@ languages:
     linux: {xkb: "nz(mao)"}
     macos: {source: Maori}
   sm-WS:
-    windows: {none: "Microsoft lists no layout for it"}
+    windows: {klid: "00000475", why: "not on Microsoft's list; types the long vowels and the ʻ of the language"}  # Hawaiian
     linux: {xkb: "us(haw)"}
     macos: {source: Samoan}
   fj-FJ:
@@ -285,13 +292,13 @@ languages:
   ar-EG:
     windows: {klid: "00000401"}  # Arabic (101)
     linux: {xkb: "eg"}
-    macos: {source: Arabic}
+    macos: {source: ArabicPC}
   sw-KE:
     windows: {klid: "00000409"}  # US
     linux: {xkb: "ke"}
     macos: {source: US}
   am-ET:
-    windows: {none: "Microsoft lists no layout for it"}
+    windows: {none: "Windows types Ethiopic with an input method"}
     linux: {xkb: "et"}
     macos: {source: Geez-QWERTY}
   yo-NG:
@@ -309,7 +316,7 @@ languages:
   ar-IQ:
     windows: {klid: "00000401"}  # Arabic (101)
     linux: {xkb: "iq"}
-    macos: {source: Arabic}
+    macos: {source: ArabicPC}
   ku-IQ:
     windows: {klid: "00000492"}  # Central Kurdish
     linux: {xkb: "iq(ku_ara)"}
@@ -324,7 +331,7 @@ languages:
     macos: {source: US}
   en-CA:
     windows: {klid: "00000409"}  # US
-    linux: {xkb: "ca"}
+    linux: {xkb: "us"}
     macos: {source: Canadian}
   es-AR:
     windows: {klid: "0000080a"}  # Latin American
@@ -337,7 +344,7 @@ languages:
   ty-PF:
     windows: {klid: "0000040c", why: "not on Microsoft's list; French like the French-speaking countries"}  # French
     linux: {xkb: "fr"}
-    macos: {source: French}
+    macos: {source: French-PC}
   es-CO:
     windows: {klid: "0000080a"}  # Latin American
     linux: {xkb: "latam"}
@@ -415,7 +422,7 @@ languages:
     linux: {xkb: "ie"}
     macos: {source: Irish}
   bs-BA:
-    windows: {klid: "0000041a", not_compared: "CLDR 42 has no file for Standard"}  # Standard
+    windows: {klid: "0000041a"}  # Standard
     linux: {xkb: "ba"}
     macos: {source: Croatian-PC}
   fr-CH:
@@ -427,49 +434,49 @@ languages:
     linux: {xkb: "si"}
     macos: {source: Slovenian}
   fo-FO:
-    windows: {klid: "00000406"}  # Danish
+    windows: {klid: "00000438", why: "Microsoft installs Danish, which has no ð; Windows has this layout for Faroese"}  # Faeroese
     linux: {xkb: "fo"}
     macos: {source: Faroese}
   ar-AE:
     windows: {klid: "00000401"}  # Arabic (101)
     linux: {xkb: "ara"}
-    macos: {source: Arabic}
+    macos: {source: ArabicPC}
   ar-SY:
     windows: {klid: "00000401"}  # Arabic (101)
     linux: {xkb: "sy"}
-    macos: {source: Arabic}
+    macos: {source: ArabicPC}
   ar-JO:
     windows: {klid: "00000401"}  # Arabic (101)
     linux: {xkb: "ara"}
-    macos: {source: Arabic}
+    macos: {source: ArabicPC}
   ar-LB:
     windows: {klid: "00000401"}  # Arabic (101)
     linux: {xkb: "ara"}
-    macos: {source: Arabic}
+    macos: {source: ArabicPC}
   ar-YE:
     windows: {klid: "00000401"}  # Arabic (101)
     linux: {xkb: "ara"}
-    macos: {source: Arabic}
+    macos: {source: ArabicPC}
   ar-KW:
     windows: {klid: "00000401"}  # Arabic (101)
     linux: {xkb: "ara"}
-    macos: {source: Arabic}
+    macos: {source: ArabicPC}
   ar-OM:
     windows: {klid: "00000401"}  # Arabic (101)
     linux: {xkb: "ara"}
-    macos: {source: Arabic}
+    macos: {source: ArabicPC}
   ar-PS:
     windows: {klid: "00000401", why: "not on Microsoft's list; Arabic (101) as in ar-SA"}  # Arabic (101)
     linux: {xkb: "ara"}
-    macos: {source: Arabic}
+    macos: {source: ArabicPC}
   ar-QA:
     windows: {klid: "00000401"}  # Arabic (101)
     linux: {xkb: "ara"}
-    macos: {source: Arabic}
+    macos: {source: ArabicPC}
   ar-BH:
     windows: {klid: "00000401"}  # Arabic (101)
     linux: {xkb: "ara"}
-    macos: {source: Arabic}
+    macos: {source: ArabicPC}
   ar-DZ:
     windows: {klid: "00020401"}  # Arabic (102) AZERTY
     linux: {xkb: "dz(ar)"}
@@ -477,7 +484,7 @@ languages:
   ar-SD:
     windows: {klid: "00000401", why: "not on Microsoft's list; Arabic (101) as in ar-SA"}  # Arabic (101)
     linux: {xkb: "ara"}
-    macos: {source: Arabic}
+    macos: {source: ArabicPC}
   ar-TN:
     windows: {klid: "00020401"}  # Arabic (102) AZERTY
     linux: {xkb: "ara(azerty)"}
@@ -485,27 +492,27 @@ languages:
   ar-LY:
     windows: {klid: "00000401"}  # Arabic (101)
     linux: {xkb: "ara"}
-    macos: {source: Arabic}
+    macos: {source: ArabicPC}
   fr-CD:
     windows: {klid: "0000040c"}  # French
     linux: {xkb: "fr"}
-    macos: {source: French}
+    macos: {source: French-PC}
   fr-CI:
     windows: {klid: "0000040c"}  # French
     linux: {xkb: "fr"}
-    macos: {source: French}
+    macos: {source: French-PC}
   fr-CM:
     windows: {klid: "0000040c"}  # French
     linux: {xkb: "cm(french)"}
-    macos: {source: French}
+    macos: {source: French-PC}
   fr-SN:
     windows: {klid: "0000040c"}  # French
     linux: {xkb: "sn"}
-    macos: {source: French}
+    macos: {source: French-PC}
   fr-MG:
     windows: {klid: "0000040c", why: "not on Microsoft's list; French like the French-speaking countries"}  # French
     linux: {xkb: "fr"}
-    macos: {source: French}
+    macos: {source: French-PC}
   en-GH:
     windows: {klid: "00000409", why: "not on Microsoft's list; US like the other languages of the region"}  # US
     linux: {xkb: "gh"}
@@ -532,7 +539,7 @@ languages:
     macos: {source: Portuguese}
   bn-BD:
     windows: {klid: "00000445"}  # Bangla
-    linux: {xkb: "bd"}
+    linux: {xkb: "in(ben)"}
     macos: {source: Bangla}
   en-IN:
     windows: {klid: "00004009"}  # English (India)
@@ -581,9 +588,9 @@ languages:
   fr-NC:
     windows: {klid: "0000040c", why: "not on Microsoft's list; French like the French-speaking countries"}  # French
     linux: {xkb: "fr"}
-    macos: {source: French}
+    macos: {source: French-PC}
   to-TO:
-    windows: {none: "Microsoft lists no layout for it"}
+    windows: {klid: "00000475", why: "not on Microsoft's list; types the long vowels and the ʻ of the language"}  # Hawaiian
     linux: {xkb: "us(haw)"}
     macos: {source: Tongan}
   eu-ES:
@@ -612,10 +619,10 @@ languages:
     macos: {source: Maltese}
   lb-LU:
     windows: {klid: "0000046e"}  # Luxembourgish
-    linux: {xkb: "ch"}
+    linux: {xkb: "ch(fr)"}
     macos: {source: SwissFrench}
   se-NO:
-    windows: {klid: "0000043b"}  # Norwegian with Sami
+    windows: {klid: "0001043b", why: "Microsoft installs the national layout with the Sámi letters on AltGr; this one types them without it, as Linux and macOS do"}  # Sami Extended Norway
     linux: {xkb: "no(smi)"}
     macos: {source: NorthernSami}
   gn-PY:
@@ -631,7 +638,7 @@ languages:
     linux: {xkb: "latam"}
     macos: {source: LatinAmerican}
   nv-US:
-    windows: {none: "Microsoft lists no layout for it"}
+    windows: {none: "no Windows layout types its letters", offer: "00000409"}  # US
     linux: {xkb: "us"}
     macos: {source: Navajo}
   nh-MX:
@@ -643,13 +650,13 @@ languages:
     linux: {xkb: "af(ps)"}
     macos: {source: AfghanPashto}
   iu-CA:
-    windows: {klid: "0001045d"}  # Inuktitut - Naqittaut
+    windows: {none: "Windows types the syllables only while Caps Lock is on; il-CA is that layout", caps_lock: "0001045d"}  # Inuktitut - Naqittaut
     linux: {xkb: "ca(ike)"}
     macos: {source: Inuktitut-Nunavut}
   cr-CA:
-    windows: {none: "Microsoft lists no layout for it"}
-    linux: {xkb: "ca"}
-    macos: {source: US}
+    windows: {none: "no Windows layout types its letters", offer: "00000409"}  # US
+    linux: {xkb: "us"}
+    macos: {none: "no Apple layout types its letters", offer: US}
   ck-US:
     windows: {klid: "0000045c"}  # Cherokee Nation
     linux: {xkb: "us(chr)"}
@@ -665,7 +672,7 @@ languages:
   br-FR:
     windows: {klid: "0000040c"}  # French
     linux: {xkb: "fr"}
-    macos: {source: French}
+    macos: {source: French-PC}
   ro-MD:
     windows: {klid: "00010418"}  # Romanian (Standard)
     linux: {xkb: "md"}
@@ -681,13 +688,13 @@ languages:
   tt-RU:
     windows: {klid: "00010444"}  # Tatar
     linux: {xkb: "ru(tt)"}
-    macos: {source: RussianWin}
+    macos: {none: "no Apple layout types its letters", offer: RussianWin}
   ba-RU:
     windows: {klid: "0000046d"}  # Bashkir
     linux: {xkb: "ru(bak)"}
-    macos: {source: RussianWin}
+    macos: {none: "no Apple layout types its letters", offer: RussianWin}
   ku-TR:
-    windows: {none: "Microsoft lists no layout for it"}
+    windows: {none: "no Windows layout types its letters", offer: "0000041f"}  # Turkish Q
     linux: {xkb: "tr(ku)"}
     macos: {source: Kurdish-Kurmanji}
   ha-NG:
@@ -713,7 +720,7 @@ languages:
   wo-SN:
     windows: {klid: "00000488"}  # Wolof
     linux: {xkb: "sn"}
-    macos: {source: French}
+    macos: {none: "no Apple layout types its letters", offer: French-PC}
   rw-RW:
     windows: {klid: "00000409"}  # US
     linux: {xkb: "us"}
@@ -729,251 +736,251 @@ languages:
   gu-IN:
     windows: {klid: "00000447"}  # Gujarati
     linux: {xkb: "in(guj)"}
-    macos: {none: "not decided"}
+    macos: {source: Gujarati}
   pa-IN:
     windows: {klid: "00000446"}  # Punjabi
     linux: {xkb: "in(guru)"}
-    macos: {none: "not decided"}
+    macos: {source: Gurmukhi}
   as-IN:
     windows: {klid: "0000044d"}  # Assamese - INSCRIPT
     linux: {xkb: "in(ben)"}
-    macos: {none: "not decided"}
+    macos: {source: Assamese}
   ti-ER:
-    windows: {none: "Microsoft lists no layout for it"}
+    windows: {none: "Windows types Ethiopic with an input method"}
     linux: {xkb: "et"}
-    macos: {none: "not decided"}
+    macos: {source: Geez-QWERTY}
   ti-ET:
-    windows: {none: "Microsoft lists no layout for it"}
+    windows: {none: "Windows types Ethiopic with an input method"}
     linux: {xkb: "et"}
-    macos: {none: "not decided"}
+    macos: {source: Geez-QWERTY}
   sd-PK:
-    windows: {klid: "00000420"}  # Urdu
+    windows: {none: "Microsoft installs Urdu, which does not type the Sindhi letters"}
     linux: {xkb: "pk(snd)"}
-    macos: {none: "not decided"}
+    macos: {source: Sindhi}
   ug-CN:
     windows: {klid: "00010480"}  # Uyghur
     linux: {xkb: "cn(ug)"}
-    macos: {none: "not decided"}
+    macos: {source: Uyghur}
   ks-IN:
-    windows: {none: "Microsoft lists no layout for it"}
+    windows: {klid: "00000420", why: "not on Microsoft's list; Urdu as on Linux, no layout has the Kashmiri letters"}  # Urdu
     linux: {xkb: "in(urd-winkeys)"}
-    macos: {none: "not decided"}
+    macos: {none: "no Apple layout types its letters"}
   yi-IL:
-    windows: {none: "Microsoft lists no layout for it"}
+    windows: {klid: "0002040d", why: "not on Microsoft's list; AltGr types the Yiddish letters"}  # Hebrew (Standard)
     linux: {xkb: "il"}
-    macos: {none: "not decided"}
+    macos: {source: Hebrew-PC}
   kn-IN:
     windows: {klid: "0000044b"}  # Kannada
     linux: {xkb: "in(kan)"}
-    macos: {none: "not decided"}
+    macos: {source: Kannada}
   ml-IN:
     windows: {klid: "0000044c"}  # Malayalam
     linux: {xkb: "in(mal)"}
-    macos: {none: "not decided"}
+    macos: {source: Malayalam}
   or-IN:
     windows: {klid: "00000448"}  # Odia
     linux: {xkb: "in(ori)"}
-    macos: {none: "not decided"}
+    macos: {source: Oriya}
   si-LK:
     windows: {klid: "0001045b", why: "the keycaps show Sinhala - Wij 9, and the host selects it when it is installed"}  # Sinhala - Wij 9
     linux: {xkb: "lk"}
-    macos: {none: "not decided"}
+    macos: {source: Sinhala}
   km-KH:
     windows: {klid: "00000453"}  # Khmer
     linux: {xkb: "kh"}
-    macos: {none: "not decided"}
+    macos: {source: Khmer}
   lo-LA:
     windows: {klid: "00000454"}  # Lao
     linux: {xkb: "la"}
-    macos: {none: "not decided"}
+    macos: {source: Lao}
   my-MM:
-    windows: {klid: "00130c00", not_compared: "CLDR 42 has no file for Myanmar (Visual order)"}  # Myanmar (Visual order)
+    windows: {klid: "00130c00"}  # Myanmar (Visual order)
     linux: {xkb: "mm"}
-    macos: {none: "not decided"}
+    macos: {source: Myanmar}
   bo-CN:
     windows: {klid: "00010451"}  # Tibetan (PRC) - Updated
     linux: {xkb: "cn(tib)"}
-    macos: {none: "not decided"}
+    macos: {source: Tibetan-QWERTY}
   dz-BT:
     windows: {klid: "00000c51"}  # Dzongkha
     linux: {xkb: "bt"}
-    macos: {none: "not decided"}
+    macos: {source: Dzongkha}
   dv-MV:
     windows: {klid: "00000465"}  # Divehi Phonetic
     linux: {xkb: "mv"}
-    macos: {none: "not decided"}
+    macos: {source: Dhivehi-QWERTY}
   zg-MA:
-    windows: {none: "Microsoft lists no layout for it"}
+    windows: {klid: "0000105f", why: "not on Microsoft's list; the Windows layout for Tifinagh"}  # Tifinagh (Basic)
     linux: {xkb: "ma(tifinagh)"}
-    macos: {none: "not decided"}
+    macos: {source: Tifinagh-AZERTY}
   nq-GN:
-    windows: {none: "Microsoft lists no layout for it"}
+    windows: {klid: "00090c00", why: "not on Microsoft's list; the Windows layout for N'Ko"}  # N’Ko
     linux: {xkb: "gn"}
-    macos: {none: "not decided"}
+    macos: {source: NKo}
   kl-GL:
     windows: {klid: "00000406"}  # Danish
     linux: {xkb: "dk"}
-    macos: {none: "not decided"}
+    macos: {source: Danish}
   gd-GB:
     windows: {klid: "00011809"}  # Scottish Gaelic
     linux: {xkb: "gb(gla)"}
-    macos: {none: "not decided"}
+    macos: {source: British-PC}
   se-SE:
-    windows: {klid: "0000083b"}  # Swedish with Sami
+    windows: {klid: "0002083b", why: "Microsoft installs the national layout with the Sámi letters on AltGr; this one types them without it, as Linux and macOS do"}  # Sami Extended Finland-Sweden
     linux: {xkb: "se(smi)"}
-    macos: {none: "not decided"}
+    macos: {source: Sami-PC}
   se-FI:
-    windows: {klid: "0001083b"}  # Finnish with Sami
+    windows: {klid: "0002083b", why: "Microsoft installs the national layout with the Sámi letters on AltGr; this one types them without it, as Linux and macOS do"}  # Sami Extended Finland-Sweden
     linux: {xkb: "fi(smi)"}
-    macos: {none: "not decided"}
+    macos: {source: Sami-PC}
   ak-GH:
-    windows: {none: "Microsoft lists no layout for it"}
+    windows: {none: "no Windows layout types its letters", offer: "00000409"}  # US
     linux: {xkb: "gh(akan)"}
-    macos: {none: "not decided"}
+    macos: {source: Akan}
   ee-GH:
-    windows: {none: "Microsoft lists no layout for it"}
+    windows: {none: "no Windows layout types its letters", offer: "00000409"}  # US
     linux: {xkb: "gh(ewe)"}
-    macos: {none: "not decided"}
+    macos: {none: "no Apple layout types its letters", offer: US}
   ff-GH:
-    windows: {none: "Microsoft lists no layout for it"}
+    windows: {none: "no Windows layout types its letters", offer: "00000409"}  # US
     linux: {xkb: "gh(fula)"}
-    macos: {none: "not decided"}
+    macos: {none: "no Apple layout types its letters", offer: US}
   ki-KE:
-    windows: {none: "Microsoft lists no layout for it"}
+    windows: {none: "no Windows layout types its letters", offer: "00000409"}  # US
     linux: {xkb: "ke(kik)"}
-    macos: {none: "not decided"}
+    macos: {none: "no Apple layout types its letters", offer: US}
   tn-BW:
     windows: {klid: "00000432"}  # Setswana
     linux: {xkb: "bw"}
-    macos: {none: "not decided"}
+    macos: {source: US}
   bm-ML:
-    windows: {none: "Microsoft lists no layout for it"}
+    windows: {none: "no Windows layout types its letters", offer: "0000040c"}  # French
     linux: {xkb: "ml"}
-    macos: {none: "not decided"}
+    macos: {none: "no Apple layout types its letters", offer: French-PC}
   kb-DZ:
-    windows: {none: "Microsoft lists no layout for it"}
+    windows: {none: "no Windows layout types its letters", offer: "0000040c"}  # French
     linux: {xkb: "dz"}
-    macos: {none: "not decided"}
+    macos: {source: Kabyle-AZERTY}
   om-ET:
     windows: {klid: "00000409"}  # US
     linux: {xkb: "us"}
-    macos: {none: "not decided"}
+    macos: {source: US}
   mg-MG:
     windows: {klid: "0000040c", why: "not on Microsoft's list; French like the French-speaking countries"}  # French
     linux: {xkb: "fr"}
-    macos: {none: "not decided"}
+    macos: {source: French-PC}
   ny-MW:
-    windows: {none: "Microsoft lists no layout for it"}
+    windows: {klid: "00000409", why: "not on Microsoft's list; US like the other languages of the region"}  # US
     linux: {xkb: "us"}
-    macos: {none: "not decided"}
+    macos: {source: US}
   sn-ZW:
-    windows: {none: "Microsoft lists no layout for it"}
+    windows: {klid: "00000409", why: "not on Microsoft's list; US like the other languages of the region"}  # US
     linux: {xkb: "us"}
-    macos: {none: "not decided"}
+    macos: {source: US}
   rn-BI:
-    windows: {none: "Microsoft lists no layout for it"}
+    windows: {klid: "00000409", why: "not on Microsoft's list; US like the other languages of the region"}  # US
     linux: {xkb: "us"}
-    macos: {none: "not decided"}
+    macos: {source: US}
   st-LS:
-    windows: {none: "Microsoft lists no layout for it"}
+    windows: {klid: "00000409", why: "not on Microsoft's list; US like the other languages of the region"}  # US
     linux: {xkb: "us"}
-    macos: {none: "not decided"}
+    macos: {source: US}
   lg-UG:
-    windows: {none: "Microsoft lists no layout for it"}
+    windows: {klid: "00000409", why: "not on Microsoft's list; US like the other languages of the region"}  # US
     linux: {xkb: "us"}
-    macos: {none: "not decided"}
+    macos: {source: US}
   ln-CD:
     windows: {klid: "0000040c", why: "not on Microsoft's list; French like the French-speaking countries"}  # French
     linux: {xkb: "fr"}
-    macos: {none: "not decided"}
+    macos: {source: French-PC}
   tp-PG:
-    windows: {none: "Microsoft lists no layout for it"}
+    windows: {klid: "00000409", why: "not on Microsoft's list; US like the other languages of the region"}  # US
     linux: {xkb: "us"}
-    macos: {none: "not decided"}
+    macos: {source: US}
   bi-VU:
-    windows: {none: "Microsoft lists no layout for it"}
+    windows: {klid: "00000409", why: "not on Microsoft's list; US like the other languages of the region"}  # US
     linux: {xkb: "us"}
-    macos: {none: "not decided"}
+    macos: {source: US}
   ch-GU:
-    windows: {none: "Microsoft lists no layout for it"}
+    windows: {klid: "00000409", why: "not on Microsoft's list; US like the other languages of the region"}  # US
     linux: {xkb: "us"}
-    macos: {none: "not decided"}
+    macos: {source: US}
   mh-MH:
-    windows: {none: "Microsoft lists no layout for it"}
+    windows: {klid: "00000409", why: "not on Microsoft's list; US like the other languages of the region"}  # US
     linux: {xkb: "us"}
-    macos: {none: "not decided"}
+    macos: {source: US}
   rr-CK:
-    windows: {none: "Microsoft lists no layout for it"}
+    windows: {klid: "00000475", why: "not on Microsoft's list; types the long vowels and the ʻ of the language"}  # Hawaiian
     linux: {xkb: "nz(mao)"}
-    macos: {none: "not decided"}
+    macos: {source: Maori}
   cg-ME:
-    windows: {none: "Microsoft lists no layout for it"}
+    windows: {none: "no Windows layout types its letters", offer: "0000081a"}  # Serbian (Latin)
     linux: {xkb: "me"}
-    macos: {none: "not decided"}
+    macos: {none: "no Apple layout types its letters", offer: Croatian-PC}
   oc-FR:
     windows: {klid: "0000040c"}  # French
     linux: {xkb: "fr(oci)"}
-    macos: {none: "not decided"}
+    macos: {none: "no Apple layout types its letters", offer: French-PC}
   ds-DE:
     windows: {klid: "0002042e"}  # Sorbian Standard
     linux: {xkb: "de(dsb_qwertz)"}
-    macos: {none: "not decided"}
+    macos: {none: "no Apple layout types its letters", offer: German}
   cb-PL:
-    windows: {none: "Microsoft lists no layout for it"}
+    windows: {none: "no Windows layout types its letters", offer: "00000415"}  # Polish (Programmers)
     linux: {xkb: "pl(csb)"}
-    macos: {none: "not decided"}
+    macos: {none: "no Apple layout types its letters", offer: PolishPro}
   sz-PL:
-    windows: {none: "Microsoft lists no layout for it"}
+    windows: {none: "no Windows layout types its letters", offer: "00000415"}  # Polish (Programmers)
     linux: {xkb: "pl(szl)"}
-    macos: {none: "not decided"}
+    macos: {none: "no Apple layout types its letters", offer: PolishPro}
   at-ES:
-    windows: {none: "Microsoft lists no layout for it"}
+    windows: {none: "no Windows layout types its letters", offer: "0000040a"}  # Spanish
     linux: {xkb: "es(ast)"}
-    macos: {none: "not decided"}
+    macos: {none: "no Apple layout types its letters", offer: Spanish-ISO}
   fu-IT:
-    windows: {none: "Microsoft lists no layout for it"}
+    windows: {none: "no Windows layout types its letters", offer: "00000410"}  # Italian
     linux: {xkb: "it(fur)"}
-    macos: {none: "not decided"}
+    macos: {none: "no Apple layout types its letters", offer: Italian-Pro}
   sx-IT:
-    windows: {none: "Microsoft lists no layout for it"}
+    windows: {none: "no Windows layout types its letters", offer: "00000410"}  # Italian
     linux: {xkb: "it(scn)"}
-    macos: {none: "not decided"}
+    macos: {none: "no Apple layout types its letters", offer: Italian-Pro}
   ct-UA:
-    windows: {none: "Microsoft lists no layout for it"}
+    windows: {none: "no Windows layout types its letters", offer: "0000041f"}  # Turkish Q
     linux: {xkb: "ua(crh)"}
-    macos: {none: "not decided"}
+    macos: {none: "no Apple layout types its letters", offer: Turkish-QWERTY-PC}
   cv-RU:
-    windows: {none: "Microsoft lists no layout for it"}
+    windows: {none: "no Windows layout types its letters", offer: "00000419"}  # Russian
     linux: {xkb: "ru(cv)"}
-    macos: {none: "not decided"}
+    macos: {source: Chuvash}
   os-RU:
-    windows: {none: "Microsoft lists no layout for it"}
+    windows: {none: "no Windows layout types its letters", offer: "00000419"}  # Russian
     linux: {xkb: "ru(os_winkeys)"}
-    macos: {none: "not decided"}
+    macos: {none: "no Apple layout types its letters", offer: RussianWin}
   fy-NL:
     windows: {klid: "00020409"}  # United States-International
     linux: {xkb: "nl"}
-    macos: {none: "not decided"}
+    macos: {source: Dutch}
   co-FR:
     windows: {klid: "0000040c"}  # French
     linux: {xkb: "fr"}
-    macos: {none: "not decided"}
+    macos: {source: French-PC}
   sc-IT:
-    windows: {none: "Microsoft lists no layout for it"}
+    windows: {klid: "00000410", why: "not on Microsoft's list; Italian as in the country"}  # Italian
     linux: {xkb: "it"}
-    macos: {none: "not decided"}
+    macos: {source: Italian-Pro}
   wa-BE:
-    windows: {none: "Microsoft lists no layout for it"}
+    windows: {none: "no Windows layout types its letters", offer: "0000080c"}  # Belgian French
     linux: {xkb: "be"}
-    macos: {none: "not decided"}
+    macos: {none: "no Apple layout types its letters", offer: Belgian}
   kw-GB:
-    windows: {none: "Microsoft lists no layout for it"}
+    windows: {klid: "00000809", why: "not on Microsoft's list; United Kingdom as in the country"}  # United Kingdom
     linux: {xkb: "gb"}
-    macos: {none: "not decided"}
+    macos: {source: British-PC}
   gv-IM:
-    windows: {none: "Microsoft lists no layout for it"}
+    windows: {klid: "00000809", why: "not on Microsoft's list; United Kingdom as in the country"}  # United Kingdom
     linux: {xkb: "gb"}
-    macos: {none: "not decided"}
+    macos: {source: British-PC}
   pz-PL:
     windows: {klid: "00010415", why: "Polish (214), the second Polish layout"}  # Polish (214)
     linux: {xkb: "pl(qwertz)"}
@@ -994,3 +1001,7 @@ languages:
     windows: {klid: "00060408", why: "Greek polytonic, the second Greek layout"}  # Greek Polytonic
     linux: {xkb: "gr(polytonic)"}
     macos: {source: GreekPolytonic}
+  il-CA:
+    windows: {klid: "0001045d", why: "Inuktitut in Latin script; iu-CA has the syllables"}  # Inuktitut - Naqittaut
+    linux: {none: "no xkb layout types the Latin letters and the syllables", same_as: windows}
+    macos: {none: "no Apple layout types the Latin letters and the syllables as Windows does", same_as: windows}

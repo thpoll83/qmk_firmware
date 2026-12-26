@@ -26,6 +26,10 @@
 # subfolders include "config.h" and "lib/system/state.h" from the keyboard root;
 # without it cppcheck misses config.h, USE_CORE1 is undefined and the
 # `#error "... requires USE_CORE1"` guards fire.
+#
+# The version is fixed, and built from source: the Ubuntu package was 2.19 on GitHub and
+# 2.13 in a developer's container, so a check here found what a local run did not. To
+# update, set CPPCHECK_COMMIT to the commit of a newer release tag and fix what it finds.
 name: cppcheck (polykybd)
 
 on:
@@ -35,6 +39,9 @@ on:
   pull_request:
     paths: ['keyboards/polykybd/**', 'modules/polykybd/**', '.github/workflows/cppcheck.yml', '!**/*.md']
   workflow_dispatch:
+
+env:
+  CPPCHECK_COMMIT: b2fa303dfc82a80cb8a019a04165c41e0c3a72c1   # tag 2.23.1, which prints "2.23.0"
 
 jobs:
   cppcheck:
@@ -47,17 +54,28 @@ jobs:
         with:
           fetch-depth: 1
 
-      - name: Install cppcheck
+      - name: Restore cppcheck
+        id: cache
+        uses: actions/cache@v6
+        with:
+          path: ~/cppcheck
+          key: cppcheck-${{ env.CPPCHECK_COMMIT }}
+
+      - name: Build cppcheck
+        if: steps.cache.outputs.cache-hit != 'true'
         run: |
-          # packages.microsoft.com is an apt source on the runner image that this job does
-          # not use; it answers 403 at times and apt-get update then exits 100.
-          grep -l packages.microsoft.com /etc/apt/sources.list.d/* 2>/dev/null | xargs -r sudo rm -f
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq cppcheck
+          src="$RUNNER_TEMP/cppcheck-src"
+          git init -q "$src"
+          git -C "$src" fetch -q --depth 1 https://github.com/cppcheck-opensource/cppcheck.git "$CPPCHECK_COMMIT"
+          git -C "$src" checkout -q FETCH_HEAD
+          make -C "$src" -j"$(nproc)" CXXFLAGS="-O2 -DNDEBUG" FILESDIR="$HOME/cppcheck" cppcheck > /dev/null
+          mkdir -p "$HOME/cppcheck"
+          cp -r "$src/cfg" "$src/platforms" "$src/addons" "$src/cppcheck" "$HOME/cppcheck/"
 
       - name: Run cppcheck
         run: |
-          cppcheck \
+          ~/cppcheck/cppcheck --version
+          ~/cppcheck/cppcheck \
             --enable=warning,performance,portability \
             --inline-suppr \
             --suppressions-list=keyboards/polykybd/.cppcheck-suppressions \

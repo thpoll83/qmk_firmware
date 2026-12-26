@@ -43,7 +43,6 @@ cells:
   KC_LBRC: ['@', GRAVE_ACCENT, '@', KH_VSOUNDM]
   KC_RBRC: ['[', '{', '[', KH_SEMI_VSOUNDM]
   KC_BACKSLASH: [']', '}', ']', HIRAGANA_MU]
-  KC_NONUS_HASH: [']', '}', ']', HIRAGANA_MU]
   KC_SEMICOLON: [;, +, ;, HIRAGANA_RE]
   KC_QUOTE: [':', '*', ':', HIRAGANA_KE]
   KC_GRAVE: [U"\x100027", null, null, null]

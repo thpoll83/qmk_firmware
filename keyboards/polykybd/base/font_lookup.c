@@ -7,9 +7,27 @@
 // base/tests/font_bbox_tests.cpp (make test:polykybd_font_bbox).
 
 #include "font_lookup.h"
+#include "base/bidi_mirror.h"
+
+static bool s_mirror_brackets = false;
+
+void kdisp_set_mirror_brackets(bool on) {
+    s_mirror_brackets = on;
+}
+
+// The bracket to draw. The big legend sizes and the hint face have their characters at a
+// fixed offset (legend_plan.c glyph_size_base, KDISP_HINT_FACE_BASE).
+static uint32_t mirrored(uint32_t ch) {
+    static const uint32_t bases[] = {0xF3000u, 0xF0000u, KDISP_HINT_FACE_BASE};
+    for (uint8_t i = 0; i < sizeof(bases) / sizeof(bases[0]); ++i) {
+        if (ch >= bases[i] && ch < bases[i] + 0x3000u) return bases[i] + bidi_mirror(ch - bases[i]);
+    }
+    return bidi_mirror(ch);
+}
 
 const GFXglyph *kdisp_gfx_glyph_font(const GFXfont *const *fonts, font_count_t num_fonts, uint32_t ch,
                                      const GFXfont **out_font) {
+    if (s_mirror_brackets) ch = mirrored(ch);
     for (font_count_t idx = 0; idx < num_fonts; ++idx) {
         const GFXfont *f = fonts[idx];
         uint32_t first = pgm_read_dword(&f->first);

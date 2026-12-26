@@ -52,10 +52,10 @@ class AltgrUseTest(unittest.TestCase):
     def test_shift_altgr_alone_shows_at_rest_when_it_is_an_everyday_character(self):
         def rows(tag, os_name):
             return {r[3:] for r in self.use.at_rest(tag, os_name)}
-        self.assertEqual(rows("ru-RU", "macos"), {"0", "1", "9", "BACKSLASH", "NONUS_HASH"})     # } ™ { |
+        self.assertEqual(rows("ru-RU", "macos"), {"0", "1", "9", "BACKSLASH"})     # } ™ { |
         self.assertEqual(rows("lv-LV", "windows"), {"5", "7", "8"})                              # ° ± ×
         self.assertEqual(rows("hi-IN", "windows"), {"H"})       # फ़, and not the religious ॐ on X
-        self.assertEqual(rows("fa-IR", "linux"), {"1", "9", "0"})   # 2 to 8 have an AltGr hint
+        self.assertEqual(rows("fa-IR", "linux"), {"9", "0"})        # 1 to 8 have an AltGr hint
 
     def test_a_rare_shift_altgr_character_does_not_show_at_rest(self):
         for tag, os_name, row, char in (("en-GB", "linux", "KC_NONUS_BACKSLASH", "¦"), ("mr-IN", "windows", "KC_Z", "ऽ"),
@@ -66,8 +66,7 @@ class AltgrUseTest(unittest.TestCase):
     def test_a_character_is_shown_on_one_key(self):
         for tag in self.use.tabs:
             for os_name in altgr_use.SYSTEMS:
-                chars = [a or both for row, (a, both) in (self.use.wanted(tag, os_name) or {}).items()
-                         if row != "KC_NONUS_HASH"]
+                chars = [a or both for a, both in (self.use.wanted(tag, os_name) or {}).values()]
                 self.assertEqual(len(chars), len(set(chars)), (tag, os_name))
 
     def test_keep_and_layouts_without_a_reference_are_left_alone(self):

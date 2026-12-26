@@ -135,8 +135,8 @@
       "index": 1,
       "slot_offset": 118784,
       "slot_size": 81920,
-      "total_size": 56140,
-      "font_count": 18,
+      "total_size": 57572,
+      "font_count": 23,
       "fonts": [
         {
           "all_fonts_index": 106,
@@ -147,7 +147,7 @@
         {
           "all_fonts_index": 107,
           "symbol": "NotoSansArabic_Regular_Isolated_16pt16b",
-          "first": 1545,
+          "first": 1536,
           "last": 1641
         },
         {
@@ -177,7 +177,7 @@
         {
           "all_fonts_index": 134,
           "symbol": "NotoSansHebrew_Medium_HebrewDots_22pt16b",
-          "first": 1456,
+          "first": 1436,
           "last": 1479
         },
         {
@@ -245,6 +245,36 @@
           "symbol": "NotoSansMath_Regular_ArabAngleHint_17px16b",
           "first": 862184,
           "last": 862185
+        },
+        {
+          "all_fonts_index": 238,
+          "symbol": "NotoSansTifinagh_Regular_TifinaghJoined_16pt7b",
+          "first": 58624,
+          "last": 58625
+        },
+        {
+          "all_fonts_index": 239,
+          "symbol": "NotoSansArabic_Regular_ArabicJoined_16pt7b",
+          "first": 58640,
+          "last": 58640
+        },
+        {
+          "all_fonts_index": 241,
+          "symbol": "NotoSansEthiopic_Regular_EthiopicExt_16pt16b",
+          "first": 11667,
+          "last": 11667
+        },
+        {
+          "all_fonts_index": 242,
+          "symbol": "NotoSansNKo_Regular_NKoParen_16pt16b",
+          "first": 64830,
+          "last": 64831
+        },
+        {
+          "all_fonts_index": 243,
+          "symbol": "NotoSansArabic_Regular_ArabSallah_46px16b",
+          "first": 65018,
+          "last": 65018
         }
       ]
     },
@@ -281,8 +311,8 @@
       "index": 3,
       "slot_offset": 299008,
       "slot_size": 262144,
-      "total_size": 194360,
-      "font_count": 59,
+      "total_size": 206048,
+      "font_count": 65,
       "fonts": [
         {
           "all_fonts_index": 52,
@@ -336,7 +366,7 @@
           "all_fonts_index": 112,
           "symbol": "NotoSansBengali_Regular_BengaliMatra_16pt7b",
           "first": 57632,
-          "last": 57646
+          "last": 57660
         },
         {
           "all_fonts_index": 113,
@@ -348,7 +378,7 @@
           "all_fonts_index": 114,
           "symbol": "NotoSansTelugu_Regular_TeluguMatra_16pt7b",
           "first": 57664,
-          "last": 57680
+          "last": 57686
         },
         {
           "all_fonts_index": 115,
@@ -360,7 +390,7 @@
           "all_fonts_index": 116,
           "symbol": "NotoSansTamil_Regular_TamilMatra_14pt7b",
           "first": 57696,
-          "last": 57709
+          "last": 57712
         },
         {
           "all_fonts_index": 117,
@@ -438,7 +468,7 @@
           "all_fonts_index": 191,
           "symbol": "NotoSansGujarati_Regular_GujaratiMatra_16pt7b",
           "first": 57792,
-          "last": 57811
+          "last": 57817
         },
         {
           "all_fonts_index": 192,
@@ -450,7 +480,7 @@
           "all_fonts_index": 193,
           "symbol": "NotoSansGurmukhi_Regular_GurmukhiMatra_16pt7b",
           "first": 57824,
-          "last": 57841
+          "last": 57846
         },
         {
           "all_fonts_index": 195,
@@ -462,7 +492,7 @@
           "all_fonts_index": 196,
           "symbol": "NotoSansKannada_Regular_KannadaMatra_16pt7b",
           "first": 57856,
-          "last": 57878
+          "last": 57884
         },
         {
           "all_fonts_index": 197,
@@ -474,7 +504,7 @@
           "all_fonts_index": 198,
           "symbol": "NotoSansMalayalam_Regular_MalayalamMatra_14pt7b",
           "first": 57888,
-          "last": 57910
+          "last": 57913
         },
         {
           "all_fonts_index": 199,
@@ -486,7 +516,7 @@
           "all_fonts_index": 200,
           "symbol": "NotoSansOriya_Regular_OriyaMatra_16pt7b",
           "first": 57920,
-          "last": 57940
+          "last": 57946
         },
         {
           "all_fonts_index": 201,
@@ -498,7 +528,7 @@
           "all_fonts_index": 202,
           "symbol": "NotoSansSinhala_Regular_SinhalaMatra_16pt7b",
           "first": 57952,
-          "last": 57972
+          "last": 57978
         },
         {
           "all_fonts_index": 203,
@@ -522,7 +552,7 @@
           "all_fonts_index": 206,
           "symbol": "NotoSansLao_Regular_LaoMatra_16pt7b",
           "first": 58016,
-          "last": 58030
+          "last": 58038
         },
         {
           "all_fonts_index": 207,
@@ -637,6 +667,42 @@
           "symbol": "NotoSansKhmer_Regular_KhmerSym_24px16b",
           "first": 6624,
           "last": 6655
+        },
+        {
+          "all_fonts_index": 236,
+          "symbol": "NotoSansDevanagari_Regular_DevaJoined_16pt7b",
+          "first": 58368,
+          "last": 58399
+        },
+        {
+          "all_fonts_index": 237,
+          "symbol": "NotoSansKhmer_Regular_KhmerJoined_16pt7b",
+          "first": 58608,
+          "last": 58612
+        },
+        {
+          "all_fonts_index": 240,
+          "symbol": "NotoSans_Regular_LatinJoined_16pt7b",
+          "first": 58656,
+          "last": 58672
+        },
+        {
+          "all_fonts_index": 244,
+          "symbol": "NotoSans_Regular_LatinRare_16pt16b",
+          "first": 8266,
+          "last": 8266
+        },
+        {
+          "all_fonts_index": 245,
+          "symbol": "NotoSans_Regular_GreekKoronis_16pt16b",
+          "first": 8125,
+          "last": 8129
+        },
+        {
+          "all_fonts_index": 246,
+          "symbol": "NotoSansGeorgian_Regular_GeorgianMtavruli_17pt16b",
+          "first": 7318,
+          "last": 7343
         }
       ]
     },

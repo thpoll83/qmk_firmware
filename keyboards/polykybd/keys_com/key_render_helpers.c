@@ -655,9 +655,11 @@ bool render_idle_key(uint16_t keycode, led_t state, uint32_t seed) {
     const poly_sync_t* local_state = get_local_state();
     uint32_t unimap[2] = {0, 0};
     const uint32_t* text = to_static_text(keycode, state);
+    bool mirror = false;   // a language legend: brackets as the text shows them
     if (text == NULL) {
         // letter / symbol legends come from the language table (unshifted, no AltGr)
-        text = translate_keycode(local_state->lang, keycode, false, state.caps_lock);
+        text   = translate_keycode(local_state->lang, keycode, false, state.caps_lock);
+        mirror = lang_is_rtl(local_state->lang);
     }
     if (text == NULL && (keycode & QK_UNICODEMAP_PAIR) == QK_UNICODEMAP_PAIR) {
         uint16_t chr = state.caps_lock ? QK_UNICODEMAP_PAIR_GET_SHIFTED_INDEX(keycode)
@@ -672,6 +674,7 @@ bool render_idle_key(uint16_t keycode, led_t state, uint32_t seed) {
     // legend shrinks until wake. roll_idle_offset() must measure the same text it moves.
     uint32_t      scratch[GLYPH_SIZE_MAX_LEN + 1];
     main_legend_t plan;
+    kdisp_set_mirror_brackets(mirror);
     plan_main_legend(text, BUFFER_X, 23, scratch, (uint8_t)(GLYPH_SIZE_MAX_LEN + 1), &plan);
     int8_t dx, dy;
     roll_idle_offset(plan.text, plan.x, plan.y, seed, &dx, &dy);
@@ -679,6 +682,7 @@ bool render_idle_key(uint16_t keycode, led_t state, uint32_t seed) {
     kdisp_set_draw_offset(dx, dy);
     kdisp_write_gfx_text(g_all_fonts, g_all_font_count, plan.x, plan.y, plan.text);
     kdisp_set_draw_offset(0, 0);
+    kdisp_set_mirror_brackets(false);
     // The draw may land up to IDLE_TRAVEL_OVERHANG_PX px outside the 72x40 window
     // (roll_idle_offset); that ink is inside the scratch buffer and this send ignores it.
     kdisp_send_window();
@@ -707,8 +711,10 @@ bool eden_idle_erase_legend(uint8_t disp_idx) {
     led_t state = local_layer->led_state;
     uint32_t unimap[2] = {0, 0};
     const uint32_t* text = to_static_text(keycode, state);
+    bool mirror = false;   // as in render_idle_key()
     if (text == NULL) {
-        text = translate_keycode(local_state->lang, keycode, false, state.caps_lock);
+        text   = translate_keycode(local_state->lang, keycode, false, state.caps_lock);
+        mirror = lang_is_rtl(local_state->lang);
     }
     if (text == NULL && (keycode & QK_UNICODEMAP_PAIR) == QK_UNICODEMAP_PAIR) {
         uint16_t chr = state.caps_lock ? QK_UNICODEMAP_PAIR_GET_SHIFTED_INDEX(keycode)
@@ -724,6 +730,7 @@ bool eden_idle_erase_legend(uint8_t disp_idx) {
     // plan as render_idle_key().
     uint32_t      scratch[GLYPH_SIZE_MAX_LEN + 1];
     main_legend_t plan;
+    kdisp_set_mirror_brackets(mirror);
     plan_main_legend(text, BUFFER_X, 23, scratch, (uint8_t)(GLYPH_SIZE_MAX_LEN + 1), &plan);
     uint32_t epoch = timer_read32() / EDEN_LEGEND_DRIFT_MS;
     uint32_t seed  = epoch * 2654435761u + disp_idx;
@@ -738,6 +745,7 @@ bool eden_idle_erase_legend(uint8_t disp_idx) {
     kdisp_write_gfx_text(g_all_fonts, g_all_font_count, plan.x, plan.y, plan.text);
     kdisp_set_draw_offset(0, 0);
     kdisp_set_gfx_scanline(false, 0);
+    kdisp_set_mirror_brackets(false);
     return true;
 }
 

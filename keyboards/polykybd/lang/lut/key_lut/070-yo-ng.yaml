@@ -2,7 +2,11 @@
 # Rows are named in _rows.yaml. lang/lang_table.py documents the format.
 cells:
   header: [yo-NG, null, null, null]
+  KC_A: [null, null, null, LATN_CJ_1ECD_0301]
+  KC_K: [null, null, null, LATN_CJ_1EB9_0301]
+  KC_L: [null, null, null, LATN_CJ_1EB9_0300]
   KC_Q: [LATIN_1EB9, LATIN_1EB8, null, null]
+  KC_S: [null, null, null, LATN_CJ_1ECD_0300]
   KC_V: [LATIN_1E63, LATIN_1E62, null, null]
   KC_X: [LATIN_1ECD, LATIN_1ECC, null, null]
   KC_4: [4, NAIRA_SIGN, 4, null]

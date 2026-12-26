@@ -67,6 +67,7 @@ EVDEV.update({f"E{i:02}": 9 + i for i in range(1, 11)})
 EVDEV.update({f"D{i:02}": 23 + i for i in range(1, 11)})
 EVDEV.update({f"C{i:02}": 37 + i for i in range(1, 10)})
 EVDEV.update({f"B{i:02}": 51 + i for i in range(1, 8)})
+SPACE = {"A03": 65}         # only Xkb.layout() reads it: a few layouts type a sign with it
 
 
 class Layout(dict):
@@ -152,7 +153,7 @@ class Xkb:
         for lvl, mask in zip(LEVELS, (0, shift, l3, shift | l3)):
             st = X.xkb_state_new(km)
             X.xkb_state_update_mask(st, mask, 0, 0, 0, 0, 0)
-            for iso, code in EVDEV.items():
+            for iso, code in (EVDEV | SPACE).items():
                 sym = X.xkb_state_key_get_one_sym(st, code)
                 out.setdefault(iso, {})[lvl] = self.text(sym)
                 if sym:

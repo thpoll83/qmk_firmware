@@ -1,6 +1,7 @@
 """The legend check itself: today's tables pass, and each kind of mistake is reported."""
 import copy
 import os
+import re
 import subprocess
 import sys
 import unittest
@@ -70,25 +71,45 @@ class LegendCheckTest(unittest.TestCase):
         self.assertTrue(self._lines({**self.found, cell: [pair[0], "?"]}))
         self.assertTrue(self._lines({c: p for c, p in self.found.items() if c != cell}))
 
-    def test_caps_lock_accepts_both_characters_when_the_programs_differ(self):
+    def test_a_caps_lock_legend_is_compared_with_the_character_of_caps_lock(self):
         mine = {"KC_I": {"base": "i", "shift": "İ", "altgr": None, "caps": "İ"}}
-        self.assertEqual(check.differences("az-AZ", mine, {"KC_I": ["i", "İ"]}, {"KC_I": ["I", "İ"]}), {})
+        self.assertEqual(check.differences("az-AZ", mine, {"KC_I": ["i", "İ"]}, {"KC_I": "İ"}), {})
         self.assertIn("caps", check.differences("az-AZ", mine, {"KC_I": ["i", "İ"]}, {"KC_I": "I"})["KC_I"])
 
-    def test_the_iso_key_beside_enter_has_the_same_caps_lock_legend(self):
-        # KC_NONUS_HASH is that key on ISO. The check compares only KC_BACKSLASH.
-        tabs = check.tables()
-        for tag, per_os in check.load("os_legends.yaml").items():
-            ansi, iso = ((tabs[tag].get(k) or [None] * 4)[:2] for k in ("KC_BACKSLASH", "KC_NONUS_HASH"))
-            for os_name, keys in per_os.items():
-                want = keys.get("KC_BACKSLASH", {}).get("caps")
-                if want is not None and ansi == iso:
-                    self.assertEqual(keys.get("KC_NONUS_HASH", {}).get("caps"), want, (tag, os_name))
+    def test_the_keyboard_type_of_macos_follows_windows_and_not_the_legends(self):
+        """The check chose the type that fits the legends, so ₹ of Tamil stayed on the key
+        beside Shift, and Russian had the Latin Ë."""
+        contract = check.load("os_layouts.yaml")["languages"]
+        for tag, left, iso in (("en-US", "`", "§"), ("de-DE", "^", "<"), ("pt-PT", "§", "<"), ("es-ES", "º", "<"),
+                               ("ta-IN", "₹", None), ("tg-TJ", "ё", "]"), ("ky-KG", "ё", "]"),
+                               ("rl-RS", "“", "<"), ("hr-HR", "“", "<")):
+            keys = check.as_typed(tag, "macos", self.typed, contract)["keys"]
+            self.assertEqual([check.norm((keys.get(r) or [None])[0]) for r in ("KC_GRAVE", "KC_NONUS_BACKSLASH")],
+                             [left, iso], tag)
+        self.assertEqual(check.as_typed("ru-RU", "macos", self.typed, contract)["keys"]["KC_GRAVE"][:2], ["ё", "Ё"])
 
-    def test_right_to_left_brackets_are_mirrored(self):
+    def test_a_character_without_a_shape_is_compared_by_its_name(self):
+        for char, name in check.INVISIBLE.items():
+            self.assertEqual((check.norm(char), check.norm(name)), (name, name))
+        mine = {"KC_GRAVE": {"base": "ZWNJ", "shift": None, "altgr": None, "caps": None}}
+        self.assertEqual(check.differences("km-KH", mine, {"KC_GRAVE": ["\u200c", "\u200d"]}),
+                         {"KC_GRAVE": {"shift": ["ZWJ", None]}})
+        self.assertEqual(check.norm("\u25cc\u0dca\u200d\u0dbb"), "\u0dca\u200d\u0dbb")     # a joiner in a sign counts
+
+    def test_the_tables_have_the_bracket_that_the_key_types(self):
+        # Also for a right-to-left language: only the drawing mirrors it (base/bidi_mirror.h).
         names = {"base": None, "altgr": None, "caps": None}
-        self.assertEqual(check.differences("ar-SA", {"KC_9": {**names, "shift": "("}}, {"KC_9": [None, ")"]}), {})
-        self.assertTrue(check.differences("en-US", {"KC_9": {**names, "shift": "("}}, {"KC_9": [None, ")"]}))
+        for tag in ("ar-SA", "en-US"):
+            self.assertTrue(check.differences(tag, {"KC_9": {**names, "shift": "("}}, {"KC_9": [None, ")"]}))
+            self.assertEqual(check.differences(tag, {"KC_9": {**names, "shift": ")"}}, {"KC_9": [None, ")"]}), {})
+
+    def test_the_right_to_left_languages(self):
+        rtl = check.right_to_left()
+        self.assertEqual({tag[:2] for tag in rtl} - {"ku"}, {"ar", "dv", "fa", "he", "ks", "nq", "ps", "sd", "ug", "ur", "yi"})
+        self.assertEqual({tag for tag in rtl if tag[:2] == "ku"}, {"ku-IQ"})        # ku-TR is Latin
+        with open(os.path.join(LANG, "lang_lut.c"), encoding="utf-8") as f:
+            cases = f.read().split("bool lang_is_rtl(", 1)[1].split("return true;", 1)[0]
+        self.assertEqual({f"{c[:2].lower()}-{c[2:]}" for c in re.findall(r"^case LANG_(\w+):$", cases, re.M)}, rtl)
 
     def test_similar_characters_stay_different(self):
         for a, b in (("º", "o"), ("²", "2"), ("ş", "ș"), ("ě", "ĕ"), ("ő", "ŏ"), ("|", "¦"), ("…", ".")):
@@ -98,15 +119,17 @@ class LegendCheckTest(unittest.TestCase):
         out = subprocess.run([sys.executable, os.path.join(LANG, "scripts", "check_legends_os.py"),
                               "--review"], capture_output=True, text=True, check=True).stdout
         heads = [line for line in out.split("\n") if line and not line.startswith(" ")]
-        self.assertEqual({h.split(":")[0] for h in heads}, set(self.doc) - set(check.OPEN))
+        self.assertEqual({h.split(":")[0] for h in heads}, set(self.doc))
         states = ["NOT CONFIRMED" in h for h in heads]
         self.assertEqual(states, sorted(states, reverse=True))
 
-    def test_unreviewed_cannot_be_added_to(self):
-        r = subprocess.run([sys.executable, os.path.join(LANG, "scripts", "check_legends_os.py"),
-                            "--accept", "unreviewed"], capture_output=True, text=True)
-        self.assertNotEqual(r.returncode, 0)
-        self.assertIn("never grows", r.stderr)
+    def test_a_reason_that_the_maintainer_did_not_confirm_is_a_problem(self):
+        cells = {"cs-CZ": {"linux": {"KC_1": {"shift": ["1", "!"]}}}}
+        found = check.flat(cells)
+        for reason, problem in (({"why": "x", "cells": cells}, True),
+                                ({"why": "x", "confirmed": "2026-12-25", "cells": cells}, False)):
+            lines = check.problems(found, {("cs-CZ", "linux")}, {"new": reason})
+            self.assertEqual([line.split()[0] for line in lines], ["NOT"] if problem else [])
 
 
 if __name__ == "__main__":

@@ -1,0 +1,449 @@
+# Every change of a reference layout (os_layouts.yaml), and every version of a system that
+# the layouts were read from (os_typed.yaml). The keycaps follow these two files, so this is
+# the answer to "why did this legend change", for all languages.
+#
+# A change needs a new entry at the end of its list, and scripts/check_layout_log.py fails
+# without one. An entry is never edited or removed. `tested` is the version of the system that
+# the layout was read from, `from`/`to` are the names in os_layouts.yaml.
+# Going back to an earlier layout also needs `back`, one of
+#   back: "newer version: <what the newer version of the system types>"
+#   back: "maintainer 2027-01-31: <the decision>"
+versions:
+  windows:
+  - version: Windows Server 2025
+    date: "2026-12-25"
+    how: "build 26100.34034, GitHub runner windows-2025, ToUnicodeEx on every layout (217)"
+    changed: "first measurement"
+  - version: Windows 11 25H2
+    date: "2026-12-25"
+    how: "build 26200.10251, GitHub runner windows-11-arm, ToUnicodeEx on every layout (218); identical on the Windows 11 PC of the maintainer"
+    changed: "km-KH: AltGr+Y types ឲ. New layout 00030401 Arabic (101, Legacy), used by no language"
+  linux:
+  - version: xkeyboard-config 2.41
+    date: "2026-12-25"
+    how: "Ubuntu 24.04, libxkbcommon 1.6.0"
+    changed: "first measurement"
+  - version: xkeyboard-config 2.46
+    date: "2026-12-25"
+    how: "the xkb-data package of Ubuntu 26.04, libxkbcommon 1.6.0"
+    changed: "uk-UA: AltGr+U types ґ. el-GR and gp-GR: AltGr+9 types ¦, AltGr+backslash types ¬. The Shift+AltGr characters of seven Greek keys moved too"
+  - version: xkeyboard-config 2.46 with libxkbcommon 1.13.1
+    date: "2026-12-25"
+    how: "GitHub runner ubuntu-26.04; the same result with the Debian package of libxkbcommon 1.13.1"
+    changed: "Caps Lock. ka-GE: the Latin capitals that Shift types, and a Georgian capital on the seven keys without one (Ც Ჯ Რ Ს Ტ Წ Ზ). az-AZ: İ on I and I on ı. el-GR and gp-GR: Σ on ς. The Belgian and Senegalese µ key: Μ"
+  macos:
+  - version: macOS 15.8.3
+    date: "2026-12-25"
+    how: "build 24H241, GitHub runner macos-15, UCKeyTranslate on every layout (242)"
+    changed: "first measurement of every layout"
+  - version: macOS 26.7.3
+    date: "2026-12-25"
+    how: "build 25G342, GitHub runner macos-26-intel, UCKeyTranslate on every layout (249)"
+    changed: "ur-PK: 45 keys, now near the Windows layout. lt-LT: Option types the digits, and 0 types “. kk-KZ: [ and ] changed places, Option+N types ₸, Option+T €. en-IN, hi-IN, mr-IN, bn-IN, bn-BD, gu-IN, pa-IN, as-IN, or-IN, ta-IN: ` types ₹. kn-IN, ml-IN, te-IN: Option+` types ₹. el-GR: ϗ on Option+K. New layouts: NewZealand and six that no language here uses"
+layouts:
+  fr-FR:
+    macos:
+    - {date: "2026-12-25", from: "French", to: "French-PC", tested: macOS 15.8.3,
+       why: "the PC variant, as for every language where Apple has one"}
+  it-IT:
+    macos:
+    - {date: "2026-12-25", from: "Italian", to: "Italian-Pro", tested: macOS 15.8.3,
+       why: "the Apple layout \"Italian\" is QZERTY, the typewriter order; Italian-Pro is QWERTY like Windows and xkb"}
+  ar-SA:
+    macos:
+    - {date: "2026-12-25", from: "Arabic", to: "ArabicPC", tested: macOS 15.8.3,
+       why: "the PC variant, as for every language where Apple has one"}
+  he-IL:
+    macos:
+    - {date: "2026-12-25", from: "Hebrew", to: "Hebrew-PC", tested: macOS 15.8.3,
+       why: "the PC variant, as for every language where Apple has one: 92 of 92 base and Shift characters of the Windows layout, Hebrew has 62"}
+  ur-PK:
+    linux:
+    - {date: "2026-12-25", from: "pk", to: "pk(urd-nla)", tested: xkeyboard-config 2.46,
+       why: "urd-nla has 47 of the 48 keys of the Windows layout, the default pk has 21"}
+  en-NZ:
+    macos:
+    - {date: "2026-12-25", from: "NewZealand", to: "US", tested: macOS 15.8.3,
+       why: "macOS 15 has no layout NewZealand. US and Maori type the same without Option, and English needs no macrons"}
+    - {date: "2026-12-25", from: "US", to: "NewZealand", tested: macOS 26.7.3, back: "newer version: macOS 26 has NewZealand, which types the same as Maori",
+       why: "the layout of the country"}
+  sm-WS:
+    windows:
+    - {date: "2026-12-25", from: "none", to: "00000475", tested: Windows 11 25H2,
+       why: "Hawaiian types the long vowels and the ʻ of the language; Microsoft lists no layout for it"}
+  ar-EG:
+    macos:
+    - {date: "2026-12-25", from: "Arabic", to: "ArabicPC", tested: macOS 15.8.3,
+       why: "the PC variant, as for every language where Apple has one"}
+  ar-IQ:
+    macos:
+    - {date: "2026-12-25", from: "Arabic", to: "ArabicPC", tested: macOS 15.8.3,
+       why: "the PC variant, as for every language where Apple has one"}
+  en-CA:
+    linux:
+    - {date: "2026-12-25", from: "ca", to: "us", tested: xkeyboard-config 2.46,
+       why: "ca is the French layout of Canada (é on the slash key); Windows installs US for English (Canada), and Cree types on it"}
+  ty-PF:
+    macos:
+    - {date: "2026-12-25", from: "French", to: "French-PC", tested: macOS 15.8.3,
+       why: "the PC variant, as for every language where Apple has one"}
+  fo-FO:
+    windows:
+    - {date: "2026-12-25", from: "00000406", to: "00000438", tested: Windows 11 25H2,
+       why: "Microsoft installs Danish, which has no ð; Windows has a Faeroese layout"}
+  ar-AE:
+    macos:
+    - {date: "2026-12-25", from: "Arabic", to: "ArabicPC", tested: macOS 15.8.3,
+       why: "the PC variant, as for every language where Apple has one"}
+  ar-SY:
+    macos:
+    - {date: "2026-12-25", from: "Arabic", to: "ArabicPC", tested: macOS 15.8.3,
+       why: "the PC variant, as for every language where Apple has one"}
+  ar-JO:
+    macos:
+    - {date: "2026-12-25", from: "Arabic", to: "ArabicPC", tested: macOS 15.8.3,
+       why: "the PC variant, as for every language where Apple has one"}
+  ar-LB:
+    macos:
+    - {date: "2026-12-25", from: "Arabic", to: "ArabicPC", tested: macOS 15.8.3,
+       why: "the PC variant, as for every language where Apple has one"}
+  ar-YE:
+    macos:
+    - {date: "2026-12-25", from: "Arabic", to: "ArabicPC", tested: macOS 15.8.3,
+       why: "the PC variant, as for every language where Apple has one"}
+  ar-KW:
+    macos:
+    - {date: "2026-12-25", from: "Arabic", to: "ArabicPC", tested: macOS 15.8.3,
+       why: "the PC variant, as for every language where Apple has one"}
+  ar-OM:
+    macos:
+    - {date: "2026-12-25", from: "Arabic", to: "ArabicPC", tested: macOS 15.8.3,
+       why: "the PC variant, as for every language where Apple has one"}
+  ar-PS:
+    macos:
+    - {date: "2026-12-25", from: "Arabic", to: "ArabicPC", tested: macOS 15.8.3,
+       why: "the PC variant, as for every language where Apple has one"}
+  ar-QA:
+    macos:
+    - {date: "2026-12-25", from: "Arabic", to: "ArabicPC", tested: macOS 15.8.3,
+       why: "the PC variant, as for every language where Apple has one"}
+  ar-BH:
+    macos:
+    - {date: "2026-12-25", from: "Arabic", to: "ArabicPC", tested: macOS 15.8.3,
+       why: "the PC variant, as for every language where Apple has one"}
+  ar-SD:
+    macos:
+    - {date: "2026-12-25", from: "Arabic", to: "ArabicPC", tested: macOS 15.8.3,
+       why: "the PC variant, as for every language where Apple has one"}
+  ar-LY:
+    macos:
+    - {date: "2026-12-25", from: "Arabic", to: "ArabicPC", tested: macOS 15.8.3,
+       why: "the PC variant, as for every language where Apple has one"}
+  fr-CD:
+    macos:
+    - {date: "2026-12-25", from: "French", to: "French-PC", tested: macOS 15.8.3,
+       why: "the PC variant, as for every language where Apple has one"}
+  fr-CI:
+    macos:
+    - {date: "2026-12-25", from: "French", to: "French-PC", tested: macOS 15.8.3,
+       why: "the PC variant, as for every language where Apple has one"}
+  fr-CM:
+    macos:
+    - {date: "2026-12-25", from: "French", to: "French-PC", tested: macOS 15.8.3,
+       why: "the PC variant, as for every language where Apple has one"}
+  fr-SN:
+    macos:
+    - {date: "2026-12-25", from: "French", to: "French-PC", tested: macOS 15.8.3,
+       why: "the PC variant, as for every language where Apple has one"}
+  fr-MG:
+    macos:
+    - {date: "2026-12-25", from: "French", to: "French-PC", tested: macOS 15.8.3,
+       why: "the PC variant, as for every language where Apple has one"}
+  fr-NC:
+    macos:
+    - {date: "2026-12-25", from: "French", to: "French-PC", tested: macOS 15.8.3,
+       why: "the PC variant, as for every language where Apple has one"}
+  to-TO:
+    windows:
+    - {date: "2026-12-25", from: "none", to: "00000475", tested: Windows 11 25H2,
+       why: "Hawaiian types the long vowels and the ʻ of the language; Microsoft lists no layout for it"}
+  lb-LU:
+    linux:
+    - {date: "2026-12-25", from: "ch", to: "ch(fr)", tested: xkeyboard-config 2.46,
+       why: "Luxembourg uses the Swiss French layout, and Microsoft installs it for French (Luxembourg). The Luxembourgish layout of Windows has 92 of 92 base and Shift characters of ch(fr), and 86 of ch, which is Swiss German"}
+  se-NO:
+    windows:
+    - {date: "2026-12-25", from: "0000043b", to: "0001043b", tested: Windows 11 25H2,
+       why: "the national layout has the Sámi letters on AltGr; this one types them without it, as Linux and macOS do"}
+  cr-CA:
+    linux:
+    - {date: "2026-12-25", from: "ca", to: "us", tested: xkeyboard-config 2.46,
+       why: "ca is the French layout of Canada (é on the slash key); Windows installs US for English (Canada), and Cree types on it"}
+    macos:
+    - {date: "2026-12-25", from: "US", to: "none", tested: macOS 15.8.3,
+       why: "no Apple layout types the letters of the language; the host installs one made of the keycaps"}
+  br-FR:
+    macos:
+    - {date: "2026-12-25", from: "French", to: "French-PC", tested: macOS 15.8.3,
+       why: "the PC variant, as for every language where Apple has one"}
+  tt-RU:
+    macos:
+    - {date: "2026-12-25", from: "RussianWin", to: "none", tested: macOS 15.8.3,
+       why: "no Apple layout types the letters of the language; the host installs one made of the keycaps"}
+  ba-RU:
+    macos:
+    - {date: "2026-12-25", from: "RussianWin", to: "none", tested: macOS 15.8.3,
+       why: "no Apple layout types the letters of the language; the host installs one made of the keycaps"}
+  wo-SN:
+    macos:
+    - {date: "2026-12-25", from: "French", to: "none", tested: macOS 15.8.3,
+       why: "no Apple layout types the letters of the language; the host installs one made of the keycaps"}
+  gu-IN:
+    macos:
+    - {date: "2026-12-25", from: "none", to: "Gujarati", tested: macOS 15.8.3,
+       why: "first choice: the Apple layout of the language, else the one of the country (layout_lacks.yaml has the letters it lacks)"}
+  pa-IN:
+    macos:
+    - {date: "2026-12-25", from: "none", to: "Gurmukhi", tested: macOS 15.8.3,
+       why: "first choice: the Apple layout of the language, else the one of the country (layout_lacks.yaml has the letters it lacks)"}
+  as-IN:
+    macos:
+    - {date: "2026-12-25", from: "none", to: "Assamese", tested: macOS 15.8.3,
+       why: "first choice: the Apple layout of the language, else the one of the country (layout_lacks.yaml has the letters it lacks)"}
+  ti-ER:
+    macos:
+    - {date: "2026-12-25", from: "none", to: "Geez-QWERTY", tested: macOS 15.8.3,
+       why: "first choice: the Apple layout of the language, else the one of the country (layout_lacks.yaml has the letters it lacks)"}
+  ti-ET:
+    macos:
+    - {date: "2026-12-25", from: "none", to: "Geez-QWERTY", tested: macOS 15.8.3,
+       why: "first choice: the Apple layout of the language, else the one of the country (layout_lacks.yaml has the letters it lacks)"}
+  sd-PK:
+    windows:
+    - {date: "2026-12-25", from: "00000420", to: "none", tested: Windows 11 25H2,
+       why: "Microsoft installs Urdu, which does not type the Sindhi letters"}
+    macos:
+    - {date: "2026-12-25", from: "none", to: "Sindhi", tested: macOS 15.8.3,
+       why: "first choice: the Apple layout of the language, else the one of the country (layout_lacks.yaml has the letters it lacks)"}
+  ug-CN:
+    macos:
+    - {date: "2026-12-25", from: "none", to: "Uyghur", tested: macOS 15.8.3,
+       why: "first choice: the Apple layout of the language, else the one of the country (layout_lacks.yaml has the letters it lacks)"}
+  ks-IN:
+    windows:
+    - {date: "2026-12-25", from: "none", to: "00000420", tested: Windows 11 25H2,
+       why: "Urdu, which Microsoft installs for Kashmiri, and Linux uses too. No layout has all Kashmiri letters"}
+  yi-IL:
+    windows:
+    - {date: "2026-12-25", from: "none", to: "0002040d", tested: Windows 11 25H2,
+       why: "Hebrew (Standard) types װ ױ ײ with AltGr"}
+    macos:
+    - {date: "2026-12-25", from: "none", to: "Hebrew-PC", tested: macOS 15.8.3,
+       why: "first choice: the Apple layout of the language, else the one of the country (layout_lacks.yaml has the letters it lacks)"}
+  kn-IN:
+    macos:
+    - {date: "2026-12-25", from: "none", to: "Kannada", tested: macOS 15.8.3,
+       why: "first choice: the Apple layout of the language, else the one of the country (layout_lacks.yaml has the letters it lacks)"}
+  ml-IN:
+    macos:
+    - {date: "2026-12-25", from: "none", to: "Malayalam", tested: macOS 15.8.3,
+       why: "first choice: the Apple layout of the language, else the one of the country (layout_lacks.yaml has the letters it lacks)"}
+  or-IN:
+    macos:
+    - {date: "2026-12-25", from: "none", to: "Oriya", tested: macOS 15.8.3,
+       why: "first choice: the Apple layout of the language, else the one of the country (layout_lacks.yaml has the letters it lacks)"}
+  si-LK:
+    macos:
+    - {date: "2026-12-25", from: "none", to: "Sinhala", tested: macOS 15.8.3,
+       why: "first choice: the Apple layout of the language, else the one of the country (layout_lacks.yaml has the letters it lacks)"}
+  km-KH:
+    macos:
+    - {date: "2026-12-25", from: "none", to: "Khmer", tested: macOS 15.8.3,
+       why: "first choice: the Apple layout of the language, else the one of the country (layout_lacks.yaml has the letters it lacks)"}
+  lo-LA:
+    macos:
+    - {date: "2026-12-25", from: "none", to: "Lao", tested: macOS 15.8.3,
+       why: "first choice: the Apple layout of the language, else the one of the country (layout_lacks.yaml has the letters it lacks)"}
+  my-MM:
+    macos:
+    - {date: "2026-12-25", from: "none", to: "Myanmar", tested: macOS 15.8.3,
+       why: "first choice: the Apple layout of the language, else the one of the country (layout_lacks.yaml has the letters it lacks)"}
+  bo-CN:
+    macos:
+    - {date: "2026-12-25", from: "none", to: "Tibetan-QWERTY", tested: macOS 15.8.3,
+       why: "first choice: the Apple layout of the language, else the one of the country (layout_lacks.yaml has the letters it lacks)"}
+  dz-BT:
+    macos:
+    - {date: "2026-12-25", from: "none", to: "Dzongkha", tested: macOS 15.8.3,
+       why: "first choice: the Apple layout of the language, else the one of the country (layout_lacks.yaml has the letters it lacks)"}
+  dv-MV:
+    macos:
+    - {date: "2026-12-25", from: "none", to: "Dhivehi-QWERTY", tested: macOS 15.8.3,
+       why: "first choice: the Apple layout of the language, else the one of the country (layout_lacks.yaml has the letters it lacks)"}
+  zg-MA:
+    windows:
+    - {date: "2026-12-25", from: "none", to: "0000105f", tested: Windows 11 25H2,
+       why: "the Windows layout for Tifinagh (Basic)"}
+    macos:
+    - {date: "2026-12-25", from: "none", to: "Tifinagh-AZERTY", tested: macOS 15.8.3,
+       why: "first choice: the Apple layout of the language, else the one of the country (layout_lacks.yaml has the letters it lacks)"}
+  nq-GN:
+    windows:
+    - {date: "2026-12-25", from: "none", to: "00090c00", tested: Windows 11 25H2,
+       why: "the Windows layout for N'Ko"}
+    macos:
+    - {date: "2026-12-25", from: "none", to: "NKo", tested: macOS 15.8.3,
+       why: "first choice: the Apple layout of the language, else the one of the country (layout_lacks.yaml has the letters it lacks)"}
+  kl-GL:
+    macos:
+    - {date: "2026-12-25", from: "none", to: "Danish", tested: macOS 15.8.3,
+       why: "first choice: the Apple layout of the language, else the one of the country (layout_lacks.yaml has the letters it lacks)"}
+  gd-GB:
+    macos:
+    - {date: "2026-12-25", from: "none", to: "British-PC", tested: macOS 15.8.3,
+       why: "first choice: the Apple layout of the language, else the one of the country (layout_lacks.yaml has the letters it lacks)"}
+  se-SE:
+    windows:
+    - {date: "2026-12-25", from: "0000083b", to: "0002083b", tested: Windows 11 25H2,
+       why: "the national layout has the Sámi letters on AltGr; this one types them without it, as Linux and macOS do"}
+    macos:
+    - {date: "2026-12-25", from: "none", to: "Sami-PC", tested: macOS 15.8.3,
+       why: "first choice: the Apple layout of the language, else the one of the country (layout_lacks.yaml has the letters it lacks)"}
+  se-FI:
+    windows:
+    - {date: "2026-12-25", from: "0001083b", to: "0002083b", tested: Windows 11 25H2,
+       why: "the national layout has the Sámi letters on AltGr; this one types them without it, as Linux and macOS do"}
+    macos:
+    - {date: "2026-12-25", from: "none", to: "Sami-PC", tested: macOS 15.8.3,
+       why: "first choice: the Apple layout of the language, else the one of the country (layout_lacks.yaml has the letters it lacks)"}
+  ak-GH:
+    macos:
+    - {date: "2026-12-25", from: "none", to: "Akan", tested: macOS 15.8.3,
+       why: "first choice: the Apple layout of the language, else the one of the country (layout_lacks.yaml has the letters it lacks)"}
+  tn-BW:
+    macos:
+    - {date: "2026-12-25", from: "none", to: "US", tested: macOS 15.8.3,
+       why: "first choice: the Apple layout of the language, else the one of the country (layout_lacks.yaml has the letters it lacks)"}
+  kb-DZ:
+    macos:
+    - {date: "2026-12-25", from: "none", to: "Kabyle-AZERTY", tested: macOS 15.8.3,
+       why: "first choice: the Apple layout of the language, else the one of the country (layout_lacks.yaml has the letters it lacks)"}
+  om-ET:
+    macos:
+    - {date: "2026-12-25", from: "none", to: "US", tested: macOS 15.8.3,
+       why: "first choice: the Apple layout of the language, else the one of the country (layout_lacks.yaml has the letters it lacks)"}
+  mg-MG:
+    macos:
+    - {date: "2026-12-25", from: "none", to: "French-PC", tested: macOS 15.8.3,
+       why: "first choice: the Apple layout of the language, else the one of the country (layout_lacks.yaml has the letters it lacks)"}
+  ny-MW:
+    windows:
+    - {date: "2026-12-25", from: "none", to: "00000409", tested: Windows 11 25H2,
+       why: "US, as on Linux. It types every letter of the language (check_layout_letters.py)"}
+    macos:
+    - {date: "2026-12-25", from: "none", to: "US", tested: macOS 15.8.3,
+       why: "first choice: the Apple layout of the language, else the one of the country (layout_lacks.yaml has the letters it lacks)"}
+  sn-ZW:
+    windows:
+    - {date: "2026-12-25", from: "none", to: "00000409", tested: Windows 11 25H2,
+       why: "US, as on Linux. It types every letter of the language (check_layout_letters.py)"}
+    macos:
+    - {date: "2026-12-25", from: "none", to: "US", tested: macOS 15.8.3,
+       why: "first choice: the Apple layout of the language, else the one of the country (layout_lacks.yaml has the letters it lacks)"}
+  rn-BI:
+    windows:
+    - {date: "2026-12-25", from: "none", to: "00000409", tested: Windows 11 25H2,
+       why: "US, as on Linux. It types every letter of the language (check_layout_letters.py)"}
+    macos:
+    - {date: "2026-12-25", from: "none", to: "US", tested: macOS 15.8.3,
+       why: "first choice: the Apple layout of the language, else the one of the country (layout_lacks.yaml has the letters it lacks)"}
+  st-LS:
+    windows:
+    - {date: "2026-12-25", from: "none", to: "00000409", tested: Windows 11 25H2,
+       why: "US, as on Linux. It types every letter of the language (check_layout_letters.py)"}
+    macos:
+    - {date: "2026-12-25", from: "none", to: "US", tested: macOS 15.8.3,
+       why: "first choice: the Apple layout of the language, else the one of the country (layout_lacks.yaml has the letters it lacks)"}
+  lg-UG:
+    windows:
+    - {date: "2026-12-25", from: "none", to: "00000409", tested: Windows 11 25H2,
+       why: "US, as on Linux and macOS. It has no ŋ, and Windows has no layout for Luganda"}
+    macos:
+    - {date: "2026-12-25", from: "none", to: "US", tested: macOS 15.8.3,
+       why: "first choice: the Apple layout of the language, else the one of the country (layout_lacks.yaml has the letters it lacks)"}
+  ln-CD:
+    macos:
+    - {date: "2026-12-25", from: "none", to: "French-PC", tested: macOS 15.8.3,
+       why: "first choice: the Apple layout of the language, else the one of the country (layout_lacks.yaml has the letters it lacks)"}
+  tp-PG:
+    windows:
+    - {date: "2026-12-25", from: "none", to: "00000409", tested: Windows 11 25H2,
+       why: "US, as on Linux. It types every letter of the language (check_layout_letters.py)"}
+    macos:
+    - {date: "2026-12-25", from: "none", to: "US", tested: macOS 15.8.3,
+       why: "first choice: the Apple layout of the language, else the one of the country (layout_lacks.yaml has the letters it lacks)"}
+  bi-VU:
+    windows:
+    - {date: "2026-12-25", from: "none", to: "00000409", tested: Windows 11 25H2,
+       why: "US, as on Linux. It types every letter of the language (check_layout_letters.py)"}
+    macos:
+    - {date: "2026-12-25", from: "none", to: "US", tested: macOS 15.8.3,
+       why: "first choice: the Apple layout of the language, else the one of the country (layout_lacks.yaml has the letters it lacks)"}
+  ch-GU:
+    windows:
+    - {date: "2026-12-25", from: "none", to: "00000409", tested: Windows 11 25H2,
+       why: "US, as on Linux. It types every letter of the language (check_layout_letters.py)"}
+    macos:
+    - {date: "2026-12-25", from: "none", to: "US", tested: macOS 15.8.3,
+       why: "first choice: the Apple layout of the language, else the one of the country (layout_lacks.yaml has the letters it lacks)"}
+  mh-MH:
+    windows:
+    - {date: "2026-12-25", from: "none", to: "00000409", tested: Windows 11 25H2,
+       why: "US, as on Linux. It types every letter of the language (check_layout_letters.py)"}
+    macos:
+    - {date: "2026-12-25", from: "none", to: "US", tested: macOS 15.8.3,
+       why: "first choice: the Apple layout of the language, else the one of the country (layout_lacks.yaml has the letters it lacks)"}
+  rr-CK:
+    windows:
+    - {date: "2026-12-25", from: "none", to: "00000475", tested: Windows 11 25H2,
+       why: "Hawaiian types the long vowels and the ʻ of the language; Microsoft lists no layout for it"}
+    macos:
+    - {date: "2026-12-25", from: "none", to: "Maori", tested: macOS 15.8.3,
+       why: "first choice: the Apple layout of the language, else the one of the country (layout_lacks.yaml has the letters it lacks)"}
+  cv-RU:
+    macos:
+    - {date: "2026-12-25", from: "none", to: "Chuvash", tested: macOS 15.8.3,
+       why: "first choice: the Apple layout of the language, else the one of the country (layout_lacks.yaml has the letters it lacks)"}
+  fy-NL:
+    macos:
+    - {date: "2026-12-25", from: "none", to: "Dutch", tested: macOS 15.8.3,
+       why: "first choice: the Apple layout of the language, else the one of the country (layout_lacks.yaml has the letters it lacks)"}
+  co-FR:
+    macos:
+    - {date: "2026-12-25", from: "none", to: "French-PC", tested: macOS 15.8.3,
+       why: "first choice: the Apple layout of the language, else the one of the country (layout_lacks.yaml has the letters it lacks)"}
+  sc-IT:
+    windows:
+    - {date: "2026-12-25", from: "none", to: "00000410", tested: Windows 11 25H2,
+       why: "the layout of the country. It types every letter of the language (check_layout_letters.py)"}
+    macos:
+    - {date: "2026-12-25", from: "none", to: "Italian-Pro", tested: macOS 15.8.3,
+       why: "first choice: the Apple layout of the language, else the one of the country (layout_lacks.yaml has the letters it lacks)"}
+  kw-GB:
+    windows:
+    - {date: "2026-12-25", from: "none", to: "00000809", tested: Windows 11 25H2,
+       why: "the layout of the country. It types every letter of the language (check_layout_letters.py)"}
+    macos:
+    - {date: "2026-12-25", from: "none", to: "British-PC", tested: macOS 15.8.3,
+       why: "first choice: the Apple layout of the language, else the one of the country (layout_lacks.yaml has the letters it lacks)"}
+  gv-IM:
+    windows:
+    - {date: "2026-12-25", from: "none", to: "00000809", tested: Windows 11 25H2,
+       why: "the layout of the country, as on Linux and macOS. It has no ç, and Windows has no layout for Manx"}
+    macos:
+    - {date: "2026-12-25", from: "none", to: "British-PC", tested: macOS 15.8.3,
+       why: "first choice: the Apple layout of the language, else the one of the country (layout_lacks.yaml has the letters it lacks)"}
+  iu-CA:
+    windows:
+    - {date: "2026-12-25", from: "0001045d", to: "none", tested: Windows 11 25H2,
+       why: "decision of the maintainer: iu-CA shows the syllables on every system. Naqittaut types them only while Caps Lock is on, so PolyHost installs a layout or the keyboard types Unicode. The new il-CA is Naqittaut as Windows types it, with Latin letters"}

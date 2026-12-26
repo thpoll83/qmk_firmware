@@ -10,6 +10,7 @@
 #include "named_glyphs.h"
 #include "base/lang_num.h"
 #include "base/altgr_digit.h"
+#include "base/user_lang_output.h"   // UOUT_PRESS_TEXT
 
 // Pack a 4-char language code ("enUS") into one big-endian uint32 — the form
 // decode_lang() answers with and the HID change-language command compares
@@ -288,6 +289,7 @@ enum lang_layer {
     LANG_TFTR,
     LANG_BPBG,
     LANG_GPGR,
+    LANG_ILCA,
     //[[[end]]]
     NUM_LANG };
 
@@ -310,8 +312,14 @@ altgr_digits_t lang_altgr_digits(poly_lang_t lang);
 
 const uint32_t* translate_keycode(poly_lang_t used_lang, uint16_t keycode, bool shift, bool caps_lock);
 
-// The combining mark a glyph of the PUA mark fonts stands for (DEVA_DC_093E -> U+093E), or 0.
-uint32_t lang_mark_text(uint32_t glyph);
+// The characters a glyph stands for: DEVA_DC_093E -> U+093E, DEVA_CJ_0915_094D_0937 -> क्ष,
+// the ligature U+FEFB -> لا. Returns how many there are, 0 for none.
+uint8_t lang_mark_text(uint32_t glyph, uint32_t out[UOUT_PRESS_TEXT]);
+
+// The language is written from right to left: its keycaps show brackets mirrored
+// (base/bidi_mirror.h). A user language is when most of its letter keys have a letter of
+// such a script.
+bool lang_is_rtl(poly_lang_t lang);
 
 typedef enum { LANG_DEAD_SHIFT, LANG_DEAD_ALTGR, LANG_DEAD_SHIFT_ALTGR } lang_dead_t;
 

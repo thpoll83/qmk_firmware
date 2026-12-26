@@ -203,11 +203,21 @@ static inline void draw_main_legend(const main_legend_t* p) {
     kdisp_write_gfx_text(g_all_fonts, g_all_font_count, p->x, p->y, p->text);
 }
 
+static bool render_tap_key(uint16_t keycode, led_t state, uint8_t mods);
+
 bool render_key(uint16_t keycode, led_t state, uint8_t mods) {
     // ⚠️ A mod-tap's legend is its tap keycode's legend. to_static_text() unwraps it
     // too; without the same unwrap here RSFT_T(KC_A) drew only the mod-tap badge.
     keycode = poly_mt_tap(keycode);
+    // ⚠️ Static flag: off again after the key, or the texts of other keys get it.
+    const bool lang_key = (keycode >= KC_A && keycode <= KC_SLASH) || keycode == KC_NONUS_HASH || keycode == KC_NONUS_BACKSLASH;
+    kdisp_set_mirror_brackets(lang_key && lang_is_rtl(get_local_state()->lang));
+    const bool drawn = render_tap_key(keycode, state, mods);
+    kdisp_set_mirror_brackets(false);
+    return drawn;
+}
 
+static bool render_tap_key(uint16_t keycode, led_t state, uint8_t mods) {
     const poly_layer_t* local_layer = get_local_layer();
 
     const bool shift = ((local_layer->mods & MOD_MASK_SHIFT) != 0);

@@ -17,6 +17,7 @@ INDIC = "bn-IN bn-BD as-IN gu-IN pa-IN kn-IN ml-IN or-IN te-IN".split()
 EXPECTED = {
     **{(t, "windows"): (ALL, "") for t in ("th-TH", "kk-KZ", "as-IN", "ku-IQ", "bo-CN", "bn-IN")},
     ("ba-RU", "windows"): (ALL, "8"),
+    ("nq-GN", "windows"): (ALL, ""),
     **{(t, "linux"): (ALL, "") for t in ("th-TH", "kk-KZ", "hy-AM", "am-ET", "ti-ER", "ti-ET", "lo-LA", "ne-NP")},
     **{(t, "linux"): (ALL, "4") for t in INDIC},
     ("vi-VN", "linux"): (ALL, "578"),
@@ -35,7 +36,7 @@ class RuleTest(unittest.TestCase):
 
     def test_a_digit_on_any_level_or_with_caps_lock_is_not_missing(self):
         rows = {d: ["x", "y"] for d in ALL} | {"Q": ["q", "Q", "4", "5"]}
-        self.assertEqual("".join(ad.of_layout(layout(rows, {"KC_6": "6", "KC_7": ["7", "&"]}))), "123890")
+        self.assertEqual("".join(ad.of_layout(layout(rows, {"KC_6": "6", "KC_7": "7"}))), "123890")
 
     def test_an_altgr_character_moves_to_shift_altgr(self):
         self.assertEqual(ad.of_layout(layout({d: ["x", "y"] for d in ALL} | {"4": ["x", "y", "₹"]}))["4"], "₹")

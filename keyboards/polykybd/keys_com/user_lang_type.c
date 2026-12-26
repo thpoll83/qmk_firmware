@@ -291,7 +291,7 @@ bool user_lang_type_record(uint16_t keycode, keyrecord_t* record) {
         if (s_dead.n && a.what != UOUT_DO_DEAD) {
             // The letter is what the key types as Unicode, else what the keycap shows: the
             // computer's layout chooses the character of a remapped or plain key.
-            uint32_t letter = a.text[0], shown[UOUT_MAX_TEXT] = {0};
+            uint32_t letter = a.text[0], shown[UOUT_PRESS_TEXT] = {0};
             uint8_t  n      = a.what == UOUT_DO_TEXT ? a.n : 0u;
             if (a.what != UOUT_DO_TEXT) {
                 n      = ltype_text(legend, m.altgr, m.shift, lang_mark_text, shown);

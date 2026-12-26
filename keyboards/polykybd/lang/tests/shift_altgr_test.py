@@ -58,10 +58,10 @@ class EntriesTest(unittest.TestCase):
         self.assertFalse([c for c in accept if c[:3] in self.table])
 
     def test_macos_never_hides_a_hint_without_a_source(self):
-        levels = sa.legends.load("altgr_levels.yaml")
-        for (tag, os_name, row), cps in self.table.items():
+        layouts = sa.Layouts()
+        for tag, os_name, row in self.table:
             if os_name == "macos":
-                self.assertIn(row, levels[tag]["macos"])
+                self.assertIn(row, layouts.quads(tag, "macos"))
 
     def test_the_c_table_is_this_table(self):
         with open(os.path.join(LANG, "lang_lut.c"), encoding="utf-8") as f:
@@ -86,13 +86,15 @@ class TypedLevelsTest(unittest.TestCase):
     def test_only_altgr(self):
         self.assertEqual(self.typed["ar-AE"]["linux"]["KC_SLASH"], ["٭", ""])
 
-    def test_right_to_left_brackets_are_mirrored(self):
-        self.assertEqual(self.typed["ar-AE"]["linux"]["KC_BACKSLASH"][0], "⟩")
+    def test_a_right_to_left_language_has_the_brackets_that_it_types(self):
+        self.assertEqual(self.typed["ar-AE"]["linux"]["KC_BACKSLASH"][0], "⟨")
         self.assertEqual(self.typed["en-IE"]["linux"]["KC_Z"], ["⟨", "⟩"])
 
-    def test_the_iso_key_is_the_backslash_key_on_linux(self):
-        keys = self.typed["ar-AE"]["linux"]
-        self.assertEqual(keys["KC_NONUS_HASH"], keys["KC_BACKSLASH"])
+    def test_the_iso_key_has_no_row_of_its_own(self):
+        # It has the key code of the backslash key: legend_row() in lang_lut.c.
+        rows = {r for o in self.typed.values() for keys in o.values() for r in keys}
+        self.assertIn("KC_BACKSLASH", rows)
+        self.assertNotIn("KC_NONUS_HASH", rows)
 
     def test_no_empty_pair(self):
         self.assertFalse([1 for o in self.typed.values() for k in o.values()

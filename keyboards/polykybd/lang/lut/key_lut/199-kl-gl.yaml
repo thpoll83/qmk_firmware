@@ -23,7 +23,6 @@ cells:
   KC_LBRC: [U"\f\f" LATIN_00E5, LATIN_00C5, null, null]
   KC_RBRC: [DK_DIAERESIS, ^, DK_DIAERESIS, '~']
   KC_BACKSLASH: ['''', '*', '''', null]
-  KC_NONUS_HASH: ['''', '*', '''', null]
   KC_SEMICOLON: [LETTER_AE_SMALL, LATIN_00C6, null, null]
   KC_QUOTE: [LATIN_00F8, LATIN_00D8, null, null]
   KC_GRAVE: [U"\f\f" HALF_SIGN, U"\f\f\f" SECTION, HALF_SIGN, null]

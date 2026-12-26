@@ -23,6 +23,7 @@ cells:
   KC_COMMA: [COMMA, ;, COMMA, null]
   KC_DOT: [., ':', ., null]
   KC_SLASH: ['-', _, '-', null]
+  KC_NONUS_BACKSLASH: [<, '>', <, null]
   '{letter.hoffset}': [null, HIDE, null, 54]
   '{letter.voffset}': [null, HIDE, null, 17]
   '{num.hoffset}': [null, 30, null, 50]

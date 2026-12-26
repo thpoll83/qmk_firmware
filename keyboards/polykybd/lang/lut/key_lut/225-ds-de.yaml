@@ -22,7 +22,6 @@ cells:
   KC_LBRC: [U"\f\f" UMLAUT_U_SMALL, UMLAUT_U, null, null]
   KC_RBRC: [+, '*', null, '~']
   KC_BACKSLASH: ['#', '''', null, null]
-  KC_NONUS_HASH: ['#', '''', null, null]
   KC_SEMICOLON: [U"\f\f" UMLAUT_O_SMALL, UMLAUT_O, null, null]
   KC_QUOTE: [U"\f\f" UMLAUT_A_SMALL, UMLAUT_A, null, null]
   KC_GRAVE: [DK_CIRCUMFLEX, DEGREE, DK_CIRCUMFLEX, null]

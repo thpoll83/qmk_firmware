@@ -8455,3 +8455,36 @@ mh-MH:
     KC_MINUS: {altgr: 'U"–"'}
     KC_SEMICOLON: {altgr: "ARMENIAN_2026"}
     KC_SLASH: {altgr: "DEVISION_SIGN"}
+
+gt-UA:
+  linux:
+    KC_C: {base: "c", shift: 'U"\x19" U"C"'}
+    KC_J: {base: "𐌸"}
+    KC_Y: {base: "𐌾"}
+    KC_1: {base: "𐌰", shift: "𐌹", caps: "𐌰", altgr: "1"}
+    KC_2: {base: "𐌱", shift: "𐌺", caps: "𐌱", altgr: "2"}
+    KC_3: {base: "𐌲", shift: "𐌻", caps: "𐌲", altgr: "3"}
+    KC_4: {base: "𐌳", shift: "𐌼", caps: "𐌳", altgr: "4"}
+    KC_5: {base: "𐌴", shift: "𐌽", caps: "𐌴", altgr: "5"}
+    KC_6: {base: "𐌵", shift: "𐌾", caps: "𐌵", altgr: "6"}
+    KC_7: {base: "𐌶", shift: "𐌿", caps: "𐌶", altgr: "7"}
+    KC_8: {base: "𐌷", shift: "𐍀", caps: "𐌷", altgr: "8"}
+    KC_9: {base: "𐌸", shift: "𐍁", caps: "𐌸", altgr: "9"}
+    KC_0: {base: "𐍊", shift: "𐍂", caps: "𐍊", altgr: "0"}
+    KC_LBRC: {base: "[", shift: "{", caps: "["}
+    KC_RBRC: {base: "]", shift: "}", caps: "]"}
+    KC_BACKSLASH: {base: "BACKSLASH", shift: "|", caps: "BACKSLASH"}
+    KC_SEMICOLON: {base: ";", shift: ":", caps: ";"}
+    KC_GRAVE: {base: "GRAVE_ACCENT", caps: "GRAVE_ACCENT"}
+    KC_SLASH: {base: "/", shift: "?", caps: "/"}
+    KC_NONUS_BACKSLASH: {base: "<", shift: 'U"\x19" U">"', caps: "<"}
+
+og-IE:
+  linux:
+    KC_BACKSLASH: {base: "OGHAM_1680", shift: "", caps: ""}
+    KC_QUOTE: {base: 'U" "'}
+    KC_GRAVE: {base: "᚜"}
+    KC_COMMA: {base: "᚜"}
+    KC_DOT: {base: "᚛"}
+    KC_SLASH: {base: "OGHAM_1680"}
+    KC_NONUS_BACKSLASH: {base: "᚛", shift: 'U"\x19" U"᚜"', caps: "᚛"}

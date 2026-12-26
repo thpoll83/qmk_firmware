@@ -22,6 +22,9 @@ EXPECTED = {
     **{(t, "linux"): (ALL, "4") for t in INDIC},
     ("vi-VN", "linux"): (ALL, "578"),
     ("ck-US", "linux"): ("4567890", ""),
+    ("fk-SE", "windows"): ("123456789", ""),
+    ("gt-UA", "linux"): (ALL, ""),
+    **{("og-IE", o): (ALL, "") for o in ("windows", "linux")},
 }
 
 

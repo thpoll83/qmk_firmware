@@ -107,6 +107,12 @@ fonts:
   - name: Noto Sans Old Persian
     url: https://raw.githubusercontent.com/google/fonts/main/ofl/notosansoldpersian/NotoSansOldPersian-Regular.ttf
     dest: noto-sans-old-persian/NotoSansOldPersian-Regular.ttf
+  - name: Noto Sans Gothic
+    url: https://raw.githubusercontent.com/google/fonts/main/ofl/notosansgothic/NotoSansGothic-Regular.ttf
+    dest: noto-sans-gothic/NotoSansGothic-Regular.ttf
+  - name: Noto Sans Ogham
+    url: https://raw.githubusercontent.com/google/fonts/main/ofl/notosansogham/NotoSansOgham-Regular.ttf
+    dest: noto-sans-ogham/NotoSansOgham-Regular.ttf
   - name: Noto Emoji (monochrome)
     url: https://raw.githubusercontent.com/google/fonts/main/ofl/notoemoji/NotoEmoji%5Bwght%5D.ttf
     dest: Noto_Emoji/static/NotoEmoji-Medium.ttf

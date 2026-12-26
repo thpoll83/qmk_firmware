@@ -2301,6 +2301,42 @@
       "bits": 32,
       "source": "noto-sans-old-persian",
       "source_file": "NotoSansOldPersian-Regular.ttf"
+    },
+    "249": {
+      "size": 16,
+      "hinting": "auto",
+      "variant": "_RunicText_",
+      "render_height": 40,
+      "source": "noto-sans-runic",
+      "source_file": "NotoSansRunic-Regular.ttf"
+    },
+    "250": {
+      "size": 16,
+      "hinting": "auto",
+      "variant": "_Gothic_",
+      "render_height": 40,
+      "bits": 32,
+      "source": "noto-sans-gothic",
+      "source_file": "NotoSansGothic-Regular.ttf"
+    },
+    "251": {
+      "size": 16,
+      "hinting": "auto",
+      "variant": "_GothicJoined_",
+      "render_height": 40,
+      "source": "noto-sans-gothic",
+      "sequence": "10339 0308, 25CC 0331 0304, 25CC 0305",
+      "composite": true,
+      "seq_first": 58616,
+      "source_file": "NotoSansGothic-Regular.ttf"
+    },
+    "252": {
+      "size": 20,
+      "hinting": "auto",
+      "variant": "_Ogham_",
+      "render_height": 40,
+      "source": "noto-sans-ogham",
+      "source_file": "NotoSansOgham-Regular.ttf"
     }
   }
 }

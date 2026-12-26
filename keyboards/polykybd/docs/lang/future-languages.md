@@ -16,6 +16,11 @@ Adding a language therefore = three things:
 
 ---
 
+## 2026-12 ancient scripts: fk-SE gt-UA og-IE — IMPLEMENTED
+
+Language set 8 (248 → 251): runes, Gothic and Ogham, each the layout of Windows. The decisions
+and what was tested are in [`ancient-scripts.md`](ancient-scripts.md).
+
 ## 2026-12 cuneiform: ut-SY op-IR — TEST
 
 Language set 7 (246 → 248): Ugaritic and Old Persian. The layouts, the decisions and what was

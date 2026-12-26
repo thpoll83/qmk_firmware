@@ -3271,6 +3271,10 @@
 #define GEORGIAN_1CAA               	U"\x1CAA"
 #define GEORGIAN_1CAC               	U"\x1CAC"
 #define GEORGIAN_1CAF               	U"\x1CAF"
+#define GOTH_CJ_10339_0308          	U"\xE4F8"
+#define GOTH_CJ_0331_0304           	U"\xE4F9"
+#define GOTH_DC_0305                	U"\xE4FA"
+#define OGHAM_1680                  	U"\x1680"
 //[[[end]]]
 
 // The two layer-key marks, resident in IconsFont beside ICON_LAYER. Defined here

@@ -24,7 +24,7 @@
 // stable sort).
 
 static const uint16_t REGION_OFFSET[NUM_LANG_REGIONS + 1] = {
-    0, 31, 107, 131, 180, 229, 248,
+    0, 31, 110, 134, 183, 232, 251,
 };
 
 static const uint16_t REGION_LANGS[NUM_LANG] = {
@@ -33,18 +33,18 @@ static const uint16_t REGION_LANGS[NUM_LANG] = {
     //                gn-PY es-SV en-US nv-US ck-US es-UY es-VE
      78,  88, 153,  32,  45,  77, 157, 158, 245,  84,  81,  90,  87,  85, 199,  86,
      92,  42, 155,  95,  93,  82, 152,  89, 151,  91,   0, 154, 159,  94,  83,
-    // Europe (76): sq-AL de-AT bs-BA fr-BE nl-BE wa-BE bg-BG bp-BG be-BY de-CH fr-CH rm-CH
+    // Europe (79): sq-AL de-AT bs-BA fr-BE nl-BE wa-BE bg-BG bp-BG be-BY de-CH fr-CH rm-CH
     //              cs-CZ de-DE ds-DE da-DK et-EE es-ES ca-ES eu-ES gl-ES at-ES fi-FI se-FI
     //              fo-FO fr-FR br-FR oc-FR co-FR en-GB cy-GB gd-GB kw-GB el-GR gp-GR hr-HR
-    //              hu-HU en-IE ga-IE gv-IM is-IS it-IT fu-IT sx-IT sc-IT lt-LT lb-LU lv-LV
-    //              ro-MD cg-ME mk-MK mt-MT nl-NL fy-NL nn-NO se-NO nb-NO pl-PL cb-PL sz-PL
-    //              pz-PL pt-PT ro-RO sr-RS rl-RS ru-RU tt-RU ba-RU cv-RU os-RU sv-SE se-SE
-    //              sl-SI sk-SK uk-UA ct-UA
+    //              hu-HU en-IE ga-IE og-IE gv-IM is-IS it-IT fu-IT sx-IT sc-IT lt-LT lb-LU
+    //              lv-LV ro-MD cg-ME mk-MK mt-MT nl-NL fy-NL nn-NO se-NO nb-NO pl-PL cb-PL
+    //              sz-PL pz-PL pt-PT ro-RO sr-RS rl-RS ru-RU tt-RU ba-RU cv-RU os-RU sv-SE
+    //              se-SE fk-SE sl-SI sk-SK uk-UA ct-UA gt-UA
     161,  96, 100,  44,  97, 237,  15, 243,  13,  43, 101, 145,  26,   1, 225,  24,
      31,   3,  98, 143, 144, 228,  22, 202, 103,   2, 162, 224, 235,  41, 146, 200,
-    238,  10, 244,  27,  25,  99, 147, 239,  55,   5, 229, 230, 236,  29, 149,  30,
-    163, 223,  34, 148,  19, 234,  23, 150, 164,  16, 226, 227, 240,   4,  17,  33,
-    241,  12, 166, 167, 232, 233,  21, 201, 102,  28,  11, 231,
+    238,  10, 244,  27,  25,  99, 147, 250, 239,  55,   5, 229, 230, 236,  29, 149,
+     30, 163, 223,  34, 148,  19, 234,  23, 150, 164,  16, 226, 227, 240,   4,  17,
+     33, 241,  12, 166, 167, 232, 233,  21, 201, 248, 102,  28,  11, 231, 249,
     // Middle East & Caucasus (24): ar-AE hy-AM az-AZ ar-BH ka-GE he-IL yi-IL ar-IQ ku-IQ fa-IR
     //                              op-IR ar-JO ar-KW ar-LB ar-OM ar-PS ar-QA ar-SA ar-SY ut-SY
     //                              tr-TR ku-TR tf-TR ar-YE

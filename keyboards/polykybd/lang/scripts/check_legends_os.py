@@ -125,7 +125,7 @@ def joined_glyphs():
     DEVA_CJ_0915_094D_0937 is क्ष."""
     out = {}
     for name, h in load("lut/named_glyphs.yaml")["glyphs"]:
-        m = re.search(r"_CJ_([0-9A-F]{4}(?:_[0-9A-F]{4})+)$", name)
+        m = re.search(r"_CJ_([0-9A-F]{4,5}(?:_[0-9A-F]{4,5})+)$", name)
         if m:
             out[int(str(h), 16)] = "".join(chr(int(c, 16)) for c in m[1].split("_"))
     return out
@@ -144,8 +144,8 @@ def norm(s):
     s = s.replace("\u25CC", "").translate(SAME)
     s = s.replace("\u0631\u064a\u0627\u0644", "\u0631\u06cc\u0627\u0644")     # ريال, the word that ﷼ stands for
     if s in ACCENTS:
-        s = unicodedata.normalize("NFKD", s).strip()
-    return unicodedata.normalize("NFC", s).strip() or None
+        s = unicodedata.normalize("NFKD", s).strip(" ")
+    return unicodedata.normalize("NFC", s).strip(" ") or None      # only the space: U+1680 has a shape
 
 
 def tables():

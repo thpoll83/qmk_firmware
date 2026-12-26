@@ -25,7 +25,7 @@ IME = ("ja", "ko", "zh")                # needs_input_method() in keys_com/user_
 PROGRAM = r"""
 #include <stdio.h>
 #include "base/legend_typing.h"
-static const uint16_t marks[][1 + UOUT_PRESS_TEXT] = {%s};
+static const uint32_t marks[][1 + UOUT_PRESS_TEXT] = {%s};
 static uint8_t mark(uint32_t glyph, uint32_t out[UOUT_PRESS_TEXT]) {
     uint8_t n = 0;
     for (unsigned i = 0; i < sizeof marks / sizeof marks[0]; i++) {

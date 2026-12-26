@@ -68,6 +68,7 @@ Keyboard features: keycodes, layers, macros, MIDI, trackpad, tutorial.
 
 Research notes for new keyboard languages.
 
+- [`cuneiform.md`](lang/cuneiform.md): Cuneiform: Ugaritic (ut-SY) and Old Persian (op-IR)
 - [`future-languages.md`](lang/future-languages.md): Future keyboard-layout languages — research notes
 - [`dead-keys.md`](lang/dead-keys.md): Dead-key legends — which accent form a dead key shows, the `DK_*` glyphs, finding dead keys, CLDR import
 - [`os-legends.md`](lang/os-legends.md): Keycap legends per host OS — the rule that a keycap shows what the OS types, the checks, and the AltGr hints

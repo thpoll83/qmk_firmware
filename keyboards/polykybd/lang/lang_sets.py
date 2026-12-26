@@ -52,7 +52,7 @@ PRIVATE_TAG_LANGS = {
     "hw": "haw", "nh": "nah", "ck": "chr", "zg": "zgh",
     "nq": "nqo", "kb": "kab", "tp": "tpi", "rr": "rar",
     "cg": "cnr", "ds": "dsb", "cb": "csb", "sz": "szl", "at": "ast", "fu": "fur",
-    "sx": "scn", "ct": "crh", "pz": "pol",
+    "sx": "scn", "ct": "crh", "pz": "pol", "ut": "uga", "op": "peo",
 }
 
 # A second layout of a language that is already built in, whose tag keeps the language's

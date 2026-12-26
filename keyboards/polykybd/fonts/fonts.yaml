@@ -47,6 +47,8 @@ sources:
   noto-sans-mayan:     fonts/Noto_Sans_Mayan_Numerals/NotoSansMayanNumerals-Regular.ttf
   noto-sans-canadian-aboriginal: fonts/noto-sans-canadian-aboriginal/NotoSansCanadianAboriginal-Regular.ttf
   noto-sans-cherokee:  fonts/noto-sans-cherokee/NotoSansCherokee-Regular.ttf
+  noto-sans-ugaritic:  fonts/noto-sans-ugaritic/NotoSansUgaritic-Regular.ttf
+  noto-sans-old-persian: fonts/noto-sans-old-persian/NotoSansOldPersian-Regular.ttf
   # Alcarin Tengwar (OFL 1.1) — the "fantasy" glyph-script bundle (no Noto Tengwar exists).
   alcarin-tengwar:     fonts/tengwar/AlcarinTengwar-Regular.otf
   # 2026-07 glyph-script expansion — all in the "fantasy" bundle (HID cmd 30).
@@ -148,7 +150,7 @@ bundles:
     # Layout v6 (pack ABI 4, 12-byte glyph records): symbol 96 -> 112 KB, mideast
     # 96 -> 80 KB. mideast ends where it did, so no later slot moves.
     - {id: symbol,   slot_kb: 112,  categories: [symbols], pack_extra: [PolyHintIcons]}
-    - {id: mideast,  slot_kb: 80,   categories: [arabic, hebrew, ethiopic, tifinagh, nko]}
+    - {id: mideast,  slot_kb: 80,   categories: [arabic, hebrew, ethiopic, tifinagh, nko, cuneiform]}
     - {id: syllabic, slot_kb: 96,   categories: [canadian, cherokee]}
     # Layout v5: asia 128 -> 256 KB for the tier 3 Indic and Southeast Asian
     # scripts (about 99 KB). flags, emoji, emojidict, fantasy and latinbig each
@@ -340,6 +342,9 @@ categories:
   cherokee:
     output: cherokee_fonts.h
     defaults: {source: noto-sans-cherokee, size: 13, render_height: 40, hinting: auto}
+  cuneiform:
+    output: cuneiform_fonts.h
+    defaults: {size: 16, render_height: 40, hinting: auto, bits: 32}
   tengwar:
     # Glyph-script OVERRIDE (not a language): Tengwar letters/digits for the
     # "fantasy" bundle. The font entry uses sequence -F to relocate the CSUR
@@ -527,7 +532,7 @@ fonts:
   - {category: armenian, variant: _Armenian_, ranges: [[0x530, 0x58f]], note: 'Armenian block (letters + punctuation + dram sign) for hy-AM, transcribed from xkb symbols/am basic. Bicameral, no combining marks.'}
   - {category: bopomofo, variant: _Bopomofo_, ranges: [[0x3105, 0x312f]], note: 'Bopomofo/Zhuyin symbols for zh-TW (standard 大千 layout). Tone marks (U+02C7/02CA/02CB/02D9) are already covered by the latin _LetterMod_ font. No combining marks.'}
   - {category: ethiopic, variant: _Ethiopic_, ranges: [[0x1200, 0x137c]], note: 'Ethiopic block (Geez syllabograms, punctuation, numerals) for am-ET, transcribed from xkb symbols/et olpc. Unassigned codepoints inside the block are skipped by fontconvert. The OS-side phonetic IME composes the vowel orders; keycaps show the base (first-order) syllabograms.'}
-  - {category: latin, variant: _Okina_, render_height: 44, ranges: [[0x2b7, 0x2b7], [0x2bb, 0x2bb]], note: 'ʻ MODIFIER LETTER TURNED COMMA — Hawaiian okina (hw-US), Samoan koma liliu (sm-WS) and the Uzbek-Latin tutuq belgisi (uz-UZ).'}
+  - {category: latin, variant: _Okina_, render_height: 44, ranges: [[0x2b7, 0x2b7], [0x2bb, 0x2bc]], note: 'ʻ MODIFIER LETTER TURNED COMMA — Hawaiian okina (hw-US), Samoan koma liliu (sm-WS) and the Uzbek-Latin tutuq belgisi (uz-UZ). ʼ MODIFIER LETTER APOSTROPHE is on M of ut-SY.'}
   - {category: latin, variant: _LatinExtAdd_, render_height: 44, ranges: [[0x1e00, 0x1eff]], note: 'Latin Extended Additional, the WHOLE block. This is the accent picker''s bulk supply: every base letter + combining mark form Unicode precomposes lives here or in Latin-1/Ext-A/Ext-B, so covering it outright is what lets the picker offer the complete set for a letter (Yoruba yo-NG dot-below, Guarani gn-PY tilde, Welsh cy-GB, Irish ga-IE seimhiu, the Vietnamese double-diacritics, and the line-below/ring-above transliteration forms). It grew from 13 sparse sub-ranges: the span was ALREADY 0x1E02..0x1EF9 (248 of 256 records) because a fontconvert font is one contiguous first..last table, so widening to the block costs 8 more records -- the real cost is the ~256 glyph bitmaps (~32 KB), paid once, in the firmware image because `latin` is resident.'}
   - {category: latin, variant: _Naira_, ranges: [[0x20a6, 0x20a6]], note: '₦ NAIRA SIGN for en-NG / yo-NG (xkb ng: Shift+4).'}
   - {category: arabic, variant: _Sorani_, ranges: [[0x695, 0x695], [0x6a4, 0x6a4], [0x6b5, 0x6b5], [0x6c6, 0x6c6], [0x6ce, 0x6ce], [0x6d5, 0x6d5]], note: 'Sorani Kurdish extras for ku-IQ beyond the fa-IR Perso-Arabic set: ڕ ڤ ڵ ۆ ێ ە.'}
@@ -779,3 +784,6 @@ fonts:
   - {category: vietnamese, source: noto-sans, variant: _LatinRare_, ranges: [[0x204a, 0x204a]], note: '⁊ on Shift+AltGr+7 of gd-GB on Windows.'}
   - {category: vietnamese, source: noto-sans, variant: _GreekKoronis_, ranges: [[0x1fbd, 0x1fbd], [0x1fc1, 0x1fc1]], note: '᾽ and ῁ of gp-GR.'}
   - {category: georgian, variant: _GeorgianMtavruli_, ranges: [[0x1c96, 0x1c96], [0x1ca0, 0x1ca2], [0x1caa, 0x1caa], [0x1cac, 0x1cac], [0x1caf, 0x1caf]], note: 'Capitals that Caps Lock types on seven keys of ka-GE on Linux (libxkbcommon 1.13).'}
+  # The two cuneiform alphabets. Sumerian and Akkadian cuneiform (U+12000..) is not here.
+  - {category: cuneiform, variant: _Ugaritic_, source: noto-sans-ugaritic, ranges: [[0x10380, 0x1039f]], note: 'Ugaritic block for ut-SY (xkb ancient(uga)).'}
+  - {category: cuneiform, variant: _OldPersian_, source: noto-sans-old-persian, ranges: [[0x103a0, 0x103d5]], note: 'Old Persian block for op-IR: 36 signs, 8 word signs, the word divider and 5 numbers.'}

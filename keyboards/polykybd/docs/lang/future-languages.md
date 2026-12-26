@@ -16,6 +16,11 @@ Adding a language therefore = three things:
 
 ---
 
+## 2026-12 cuneiform: ut-SY op-IR — TEST
+
+Language set 7 (246 → 248): Ugaritic and Old Persian. The layouts, the decisions and what was
+tested are in [`cuneiform.md`](cuneiform.md).
+
 ## 2026-12 Inuktitut in Latin script: il-CA — IMPLEMENTED
 
 Language set 6 (245 → 246). iu-CA shows the syllables on every system. il-CA is what

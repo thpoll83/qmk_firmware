@@ -2283,6 +2283,24 @@
       "weight": 500,
       "source": "noto-sans-georgian",
       "source_file": "NotoSansGeorgian-Regular.ttf"
+    },
+    "247": {
+      "size": 16,
+      "hinting": "auto",
+      "variant": "_Ugaritic_",
+      "render_height": 40,
+      "bits": 32,
+      "source": "noto-sans-ugaritic",
+      "source_file": "NotoSansUgaritic-Regular.ttf"
+    },
+    "248": {
+      "size": 16,
+      "hinting": "auto",
+      "variant": "_OldPersian_",
+      "render_height": 40,
+      "bits": 32,
+      "source": "noto-sans-old-persian",
+      "source_file": "NotoSansOldPersian-Regular.ttf"
     }
   }
 }

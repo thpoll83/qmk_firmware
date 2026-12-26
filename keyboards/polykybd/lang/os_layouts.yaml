@@ -1005,3 +1005,11 @@ languages:
     windows: {klid: "0001045d", why: "Inuktitut in Latin script; iu-CA has the syllables"}  # Inuktitut - Naqittaut
     linux: {none: "no xkb layout types the Latin letters and the syllables", same_as: windows}
     macos: {none: "no Apple layout types the Latin letters and the syllables as Windows does", same_as: windows}
+  ut-SY:
+    windows: {none: "no Windows layout types Ugaritic"}
+    linux: {xkb: "ancient(uga)"}
+    macos: {none: "no Apple layout types Ugaritic"}
+  op-IR:
+    windows: {none: "no Windows layout types Old Persian"}
+    linux: {none: "no xkb layout types Old Persian"}
+    macos: {none: "no Apple layout types Old Persian"}

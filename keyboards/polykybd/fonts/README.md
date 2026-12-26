@@ -290,7 +290,8 @@ Fonts for the per-keycap OLEDs are generated using the `fontconvert` tool from t
   - **In a fresh cloud container, build the pinned fontconvert yourself.** The
     `Adafruit-GFX-Library` repo is public: clone it to `/home/user/Adafruit-GFX-Library`,
     check out the commit that reproduced the committed headers
-    (`git checkout 3659f73203cb`, 2026-10-30), build per `fontconvert/README.md` (`cmake -DCMAKE_BUILD_TYPE=Release ..` then
+    (`git checkout 19fe0059c714`, 2026-12-25; commits before Adafruit-GFX-Library#21
+    wrap the glyph offsets of `flag_fonts.h`), build per `fontconvert/README.md` (`cmake -DCMAKE_BUILD_TYPE=Release ..` then
     `cmake --build .`; it fetches FreeType and HarfBuzz itself), and copy the binary to
     `/tmp/fontconvert_pinned`. `dl-fonts.sh` ran through. Before changing a font, prove
     the build: `--only latin --check` printed "match", and re-running one font's

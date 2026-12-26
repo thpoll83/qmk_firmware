@@ -44,7 +44,9 @@
 #define UOUT_LISTS_BOTH     (UOUT_BOTH_OFFSET + ULANG_KEYS * ULANG_CELL_BYTES)             // 940
 #define UOUT_CELL_BIT8      0x80u
 #define UOUT_MAX_TEXT       3u
-#define UOUT_PRESS_TEXT     4u          // one press: a legend can be 4 characters (Bengali অ্যা)
+// The code points one key press types: the longest text of a key in all reference layouts
+// (Bengali অ্যা). lang/tests/typed_legends_test.py fails when a legend needs more.
+#define UOUT_PRESS_TEXT     4u
 
 ULANG_STATIC_ASSERT(UOUT_BOTH_OFFSET % 4u == 0u, "the Shift + AltGr legends are read in place as words");
 // Every cell with an override of three code points is the largest section of version 1. In

@@ -43,9 +43,9 @@ jobs:
           BRANCH: ${{ github.head_ref }}
         run: |
           ref=main
-          if [ -n "$BRANCH" ] &&
-             git ls-remote --exit-code "https://github.com/$HOST_REPO" "refs/heads/$BRANCH"; then
-            ref="$BRANCH"
+          if [ -n "$BRANCH" ]; then      # a failed git call ends the step; no output: no such branch
+            found=$(git ls-remote "https://github.com/$HOST_REPO" "refs/heads/$BRANCH")
+            if [ -n "$found" ]; then ref="$BRANCH"; fi
           fi
           echo "ref=$ref" | tee -a "$GITHUB_OUTPUT"
 
@@ -54,13 +54,13 @@ jobs:
     runs-on: windows-11-arm        # the same 218 layouts as a Windows 11 PC; Windows Server has older ones
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: ${{ env.HOST_REPO }}
           ref: ${{ needs.host.outputs.ref }}
           persist-credentials: false
       - run: python scripts/dump_windows_layouts.py
-      - uses: actions/upload-artifact@v6
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         with:
           name: windows
           path: all.json
@@ -70,7 +70,7 @@ jobs:
     runs-on: macos-26-intel        # the ARM machines of macOS 26 were not available on 2026-12-25
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
           sparse-checkout: keyboards/polykybd/lang/scripts
@@ -78,7 +78,7 @@ jobs:
           mkdir dump && cd dump
           python3 ../keyboards/polykybd/lang/scripts/dump_macos_layout.py com.apple.keylayout > /dev/null
           ls | wc -l
-      - uses: actions/upload-artifact@v6
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         with:
           name: macos
           path: dump
@@ -88,17 +88,17 @@ jobs:
     runs-on: ubuntu-26.04          # xkb 2.46, libxkbcommon 1.13
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
           sparse-checkout: keyboards/polykybd
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: ${{ env.HOST_REPO }}
           ref: ${{ needs.host.outputs.ref }}
           persist-credentials: false
           path: PolyKybdHost
-      - uses: actions/download-artifact@v8
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
         with:
           path: dumps
       - name: Install the xkb library and its layouts

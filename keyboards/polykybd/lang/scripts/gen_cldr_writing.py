@@ -26,6 +26,8 @@ from gen_altgr_levels import parse_exemplars, q  # noqa: E402
 SIGNS = {"EUR": "€", "GBP": "£", "INR": "₹", "RUB": "₽", "UAH": "₴", "TRY": "₺", "ILS": "₪", "VND": "₫",
          "NGN": "₦", "KZT": "₸", "GEL": "₾", "AMD": "֏", "AZN": "₼", "PYG": "₲", "GHS": "₵", "CRC": "₡",
          "PHP": "₱", "BDT": "৳", "KHR": "៛", "LAK": "₭", "MNT": "₮", "IRR": "﷼"}
+# Ancient languages: the country in the tag is where they were written, its money is not theirs
+ANCIENT = ("ut-SY", "op-IR")
 
 
 def tags():
@@ -71,7 +73,7 @@ def main():
             marks = read((loc, "delimiters.json"))["main"][loc]["delimiters"]
             entry = {"letters": "" if lang in ("zh", "ja", "ko") else " ".join(letters), "quotes": "".join(dict.fromkeys("".join(marks.values())))}
         now = [k for x in money.get(country, []) for k, v in x.items()
-               if "_to" not in v and v.get("_tender") != "false" and k in SIGNS]
+               if "_to" not in v and v.get("_tender") != "false" and k in SIGNS and code not in ANCIENT]
         entry["currency"] = "".join(SIGNS[k] for k in now)
         lines.append(f"{code}: {{" + ", ".join(f"{k}: {q(v)}" for k, v in entry.items() if v) + "}")
     with open(a.out, "w", encoding="utf-8") as f:

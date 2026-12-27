@@ -31,14 +31,14 @@ Repos: `qmk_firmware` (firmware + CI job), `polykybd-ctnd` (the harness + baseli
 
 Three ways; pick by context.
 
-- **On an open PR** — add the `perf` label. This is the normal path for "did my
+- **On an open PR** — add the `hil-perf` label (the bare `perf` label starts nothing). This is the normal path for "did my
   change cost time". The label persists, so later pushes to that PR keep measuring.
 - **On the default branch** — manual dispatch:
   ```
   mcp__github__actions_run_trigger  method=run_workflow
       owner=thpoll83 repo=qmk_firmware workflow_id=qmk-test.yml ref=PolyKybd
   ```
-- **`[perf]` in a commit message** — push events only (see Pitfalls).
+- **`[hil-perf]` in a commit message** — push events only (see Pitfalls).
 
 ### 2. Wait for it, then find the run
 
@@ -147,7 +147,7 @@ Run was clean (gates passed, ovl_iters == reports).
   were flashed — the profiler is compiled out of normal builds and that NACK is the
   deliberate capability signal. It is *not* the same error as the device not
   answering at all; the harness distinguishes them.
-- **`[perf]` in a commit message does nothing on a PR** — `github.event.head_commit`
+- **`[hil-perf]` in a commit message does nothing on a PR** — `github.event.head_commit`
   exists only on push events. And `workflow_dispatch` is only available once the
   workflow is on the default branch. On a PR, use the label.
 - **The rig runs the *installed* `/opt/polykybd-ctnd`.** CI force-syncs it to

@@ -202,7 +202,7 @@ git tag --list --sort=-v:refname | grep -E '^[0-9]+\.[0-9]+\.[0-9]+$' | head -5
    git push origin $(git branch --show-current)
    ```
 
-8b. **Label the PR `perf`.** A catch-up merge is the change most likely to move
+8b. **Label the PR `hil-perf`** (the bare `perf` label starts nothing). A catch-up merge is the change most likely to move
    main-loop timing with **no PolyKybd source touched** — new ChibiOS / pico-sdk pins
    and core split/USB/scheduler changes — and it is the PR CodeRabbit skips, so
    `Build firmware` + `HIL test` are the only other checks and neither measures

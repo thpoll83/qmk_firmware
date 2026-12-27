@@ -42,7 +42,62 @@ Together 125 KB in place of 399 KB. The strings themselves are the same in both 
   zeros) alone covers 6,542 of the 13,284 language-key pairs.
 - **A column** is the 54 groups of one language. Languages with equal columns share one.
 
-An entry of `compact_os` and `compact_both`:
+### One language in C
+
+A language is not one block. It is a column of 54 group numbers, and its entries in
+`compact_os` and `compact_both`. German (`LANG_DEDE`, language 1), shortened, with
+comments that the generated file does not have:
+
+```c
+// 1. The column of each language.
+static const uint8_t legend_column_of[NUM_LANG] = {
+    0, 1, 2, 3, /* ... */              // [LANG_DEDE] is 1
+};
+
+// 2. A group for each key: A to Z, then the digits and the other keys.
+static const uint16_t legend_column[][ALPHA + NUM + ADDITIONAL] = {
+    /* ... */
+    // column 1. 46 is the empty group: the key takes its legends from en-US.
+    // A   B   C   D   E   F  ...  M  ...  Q  ...  Y   Z   1
+    {46, 46, 46, 46, 53, 46, /*...*/ 54, /*...*/ 55, /*...*/ 25, 24, 56, /*...*/},
+};
+
+// 3. A group: the legend numbers of base, Shift, Caps, AltGr.
+static const uint16_t legend_group[][4] = {
+    /* ... */
+    {0, 0, 0, 0},                      // 46: empty
+    {0, 0, 0, 100},                    // 53: the euro sign on AltGr
+    {0, 0, 0, 102},                    // 55: @ on AltGr
+};
+
+// 4. The legends.
+static const uint32_t* const legend_text[] = {
+    NULL,                              // 0: an empty cell
+    /* ... */
+    U"\b\b@",                          // 102
+};
+
+// 5. The cells that differ on one OS. German has the entries 16 to 73.
+static const uint16_t compact_os_start[NUM_LANG + 1] = {0, 16, 74, /* ... */};
+static const compact_legend_t compact_os[] = {
+    /* ... */
+    {47, OS_LEGEND_MACOS, 56},         // row 11 (L), AltGr: show @
+    {67, OS_LEGEND_MACOS, 0},          // row 16 (Q), AltGr: show nothing
+};
+
+// 6. The hint while Shift and AltGr are held.
+static const compact_legend_t compact_both[] = {
+    /* ... */
+    {16, OS_LEGEND_WINDOWS, 0},        // row 16 (Q): types nothing, hide the hint
+    {16, OS_LEGEND_LINUX, 3524},       // row 16 (Q): show Ω
+};
+```
+
+A language with a column of its own costs 108 B plus the groups and legends that no
+other language has. With a shared column it costs one byte. The old `lang_plane` took
+864 B for each language. The entries of 5 and 6 come on top.
+
+### The entries of `compact_os` and `compact_both`
 
 ```c
 typedef struct {
@@ -59,6 +114,18 @@ typedef struct {
 
 ⚠️ **An entry with number 0 is not the same as no entry.** The entry clears the cell on
 that OS. Without an entry the cell of the column stays.
+
+### Why Shift+AltGr is not in a group
+
+A group has the four cells of the YAML files. The Shift+AltGr character is in a list of its own:
+
+- It often differs between the OSes: Q on a German keyboard gives Ω on Linux and
+  nothing on Windows. A group has no OS, so a list would be needed anyway.
+- No entry and an empty entry have different meanings. Without an entry the AltGr
+  legend stays while Shift is held. An entry with number 0 hides it. In a group, 0 can
+  have only one of the two meanings.
+
+`lang/shift_altgr.py` decides the entries from the reference layouts, not from the YAML cells.
 
 ## A lookup
 

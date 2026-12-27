@@ -302,6 +302,16 @@ The guard is not behind a define, and a merge that loses it still compiles and l
 only the marker grep (`static bool initialised`) finds the loss. If upstream changes
 `ws2812_init()`, keep the guard as its first statement.
 
+## builddefs/build_test.mk and builddefs/testlist.mk
+
+Each has one `include` per PolyKybd test suite, for `keyboards/polykybd/` and
+`modules/polykybd/`. Upstream changes both files when it adds a suite of its own, as in
+0.35.2 (`keycode_cache`), so the diff of the diffs shows shifted context there.
+
+A lost line removes a suite from CI without an error, unless all of them are gone. After a merge,
+both files must have the same number of PolyKybd lines as before:
+`grep -c polykybd builddefs/build_test.mk builddefs/testlist.mk` (10 each on 2026-12-27).
+
 ## ChibiOS-Contrib RP2040 USB driver (vendored, `lib/chibios_overrides/`)
 
 **Not a patch to a tracked file — a COPY.** `lib/chibios-contrib` is a pinned

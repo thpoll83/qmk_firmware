@@ -71,6 +71,7 @@ Research notes for new keyboard languages.
 - [`future-languages.md`](lang/future-languages.md): Future keyboard-layout languages — research notes
 - [`dead-keys.md`](lang/dead-keys.md): Dead-key legends — which accent form a dead key shows, the `DK_*` glyphs, finding dead keys, CLDR import
 - [`os-legends.md`](lang/os-legends.md): Keycap legends per host OS — the rule that a keycap shows what the OS types, the checks, and the AltGr hints
+- [`compact-tables.md`](lang/compact-tables.md): The compact legend tables — the format in flash, a lookup step by step, limits, how to regenerate
 - [`language-market-analysis.md`](lang/language-market-analysis.md): PolyKybd Layout Market Analysis — Ranking Layouts by *Computer Users*, Not Speakers
 
 ## design/

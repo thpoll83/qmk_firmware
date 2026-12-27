@@ -47,6 +47,8 @@ Developers run these by hand, mostly while adding languages (the
   where Windows has no layout; Tswana reads `lang/layouts/tn-windows.xml`. Imports
   `_gen_tier1_cols.py` for the sheet helpers; writes `/tmp/tier4_cols.json` and
   `/tmp/tier4_named.json`.
+- `gen_compact_lang.py`: writes `../lang_compact.h`, the legend tables the firmware compiles,
+  from `../lang_lut.c`. `dev/scripts/run_cog.sh` runs it; `--check` fails when it is out of date.
 - `gen_altgr_hints.py`: prints the AltGr cells that `lang/altgr_use.py` asks for, as an
   export for `PolyKybdHost/tools/apply_tuner.py`. `--missing` lists the characters no font has.
 - `gen_cldr_writing.py`: writes `lang/cldr_writing.yaml` (alphabet, quotation marks and

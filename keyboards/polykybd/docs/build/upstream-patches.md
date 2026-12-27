@@ -37,7 +37,17 @@ that upstream left the files alone —
 merge, 2026-08-11) — and finish with a `grep` for one marker per patch
 (`raw_hid_pre_receive_kb`, `ifndef RAW_EPSIZE`, `ifndef CDC_EPSIZE`, `POLY_SPLIT_SHMEM_RPC_GUARD`,
 `POLYKYBD_VREG_VSEL`, `oled_render_dirty(true)`, `wear_leveling_rp2040_flash_quiesce`,
-`MIDI_SEND_ONLY`, `midi_set_channel`, `SERIAL_PIO_RX_DMA`).
+`MIDI_SEND_ONLY`, `midi_set_channel`, `SERIAL_PIO_RX_DMA`,
+`static bool initialised` in `ws2812_vendor.c`).
+
+⚠️ **Merge the PR of an upstream merge with "Create a merge commit", never with a
+squash.** A squash keeps the content and drops the upstream parent, so
+`git merge-base` stays at the older merge point, the commit counts are too high, and a
+later merge can conflict on changes that are already here. #449 (0.34.8) was squashed:
+the merge base stayed at `1e340cd59c` (2026-09-24). The 0.35.2 merge repairs that,
+because it has the tag as a parent. After the PR is merged, check it:
+`git merge-base --is-ancestor <tag> origin/PolyKybd`. When the last merge was squashed,
+use its tag (not `git merge-base`) as `<old-merge-base>` in the diff above.
 
 ## `MIDI_SEND_ONLY`: a USB MIDI interface without the receive path (8 files)
 
@@ -277,6 +287,20 @@ links with `-Wl,--require-defined=serial_vendor_rx_dma_present`, a symbol only t
 patched file defines, so a merge that loses the patch fails to link. If upstream changes this driver, re-apply the patch on
 top and run the extended HIL tier (link soak) plus a perf run: the bridge time must
 stay near 3.7 ms and the idle loop near 840/s.
+
+## platforms/chibios/drivers/vendor/RP/RP2040/ws2812_vendor.c
+
+`ws2812_init()` returns at once when it has already run (`static bool initialised`).
+Added 2026-11-27 (026866bf10), in this tracker since the 0.35.2 merge.
+
+The keyboard calls `ws2812_init()` early, in `keys_com/board_init.c`, to blank the LEDs
+before `split_pre_init()`, where a Rev.2 slave waits 2 s for USB. `rgb_matrix_init()`
+calls it again later. Each call claims a PIO state machine, a program slot and a DMA
+channel, so without the guard the second call claims a second set.
+
+The guard is not behind a define, and a merge that loses it still compiles and links:
+only the marker grep (`static bool initialised`) finds the loss. If upstream changes
+`ws2812_init()`, keep the guard as its first statement.
 
 ## ChibiOS-Contrib RP2040 USB driver (vendored, `lib/chibios_overrides/`)
 

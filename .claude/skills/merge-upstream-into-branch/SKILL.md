@@ -126,7 +126,7 @@ git tag --list --sort=-v:refname | grep -E '^[0-9]+\.[0-9]+\.[0-9]+$' | head -5
    Identical output means every patch survived *and* upstream didn't restructure
    around it. Finish with a `grep` for one marker per patch (`raw_hid_pre_receive_kb`,
    `ifndef RAW_EPSIZE`, `POLY_SPLIT_SHMEM_RPC_GUARD`, `POLYKYBD_VREG_VSEL`,
-   `oled_render_dirty(true)`, `SERIAL_PIO_RX_DMA`). Full procedure in `keyboards/polykybd/docs/build/upstream-patches.md`.
+   `oled_render_dirty(true)`, `SERIAL_PIO_RX_DMA`, and the others listed there). Full procedure in `keyboards/polykybd/docs/build/upstream-patches.md`.
 
    ⚠️ **The diff above cannot see the vendored USB driver**, because it lives under
    `keyboards/polykybd/lib/chibios_overrides/` and no merge touches it. Its risk is the
@@ -227,6 +227,11 @@ git tag --list --sort=-v:refname | grep -E '^[0-9]+\.[0-9]+\.[0-9]+$' | head -5
    For reference, 0.33.13 itself was **performance-neutral**: every metric within
    ~1% except that idle artefact and a ~1 ms wobble on the 12 ms RLE total. The
    baseline was deliberately left where it was.
+
+8c. **Merge the PR with a merge commit, never a squash**
+   (`-f merge_method=merge`). A squash drops the upstream parent and leaves
+   `git merge-base` at the older point (#449, 0.34.8). Check after the merge:
+   `git merge-base --is-ancestor <tag> origin/PolyKybd`.
 
 9. **Report**:
    - Number of upstream commits merged.

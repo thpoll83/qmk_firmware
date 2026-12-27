@@ -74,13 +74,14 @@ jobs:
           done
           exit "$failed"
 
-      - name: Display index, icon slots and glyph coverage
+      - name: Display index, icon slots, glyph coverage and compact legends
         working-directory: keyboards/polykybd
         run: |
           set -eu
           python3 dev/tools/check_disp_index.py
           python3 dev/tools/check_icon_slots.py
           python3 dev/tools/check_glyph_coverage.py
+          python3 lang/scripts/gen_compact_lang.py --check
 
       # Every legend against the reference layout of its language (lang/os_layouts.yaml).
       # All inputs are in the repository. A cell that moves away from its layout fails.

@@ -113,7 +113,8 @@ single cells while the keyboard runs on one OS.
   whose `key_lut` base cell is empty stops the key from taking its cells from en-US, so
   give it a `caps` entry too when Caps Lock does not type the Shift character (a digit
   or punctuation key).
-- `cog -r lang/lang_lut.c` writes the `os_legends` table. `linux` covers
+- `dev/scripts/run_cog.sh` writes the `os_legends` table and its compact form
+  (`lang/README.md` → *The compact tables*). `linux` covers
   `POLY_OS_LINUX`, `POLY_OS_LINUX_GNOME` and `POLY_OS_LINUX_KDE`. Android and an
   unknown OS keep the `key_lut` legends.
 - The OS is `active_os`: a manual pin (`KC_OS_SET_*`), else the OS the host app sends

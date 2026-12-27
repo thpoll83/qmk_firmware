@@ -26,6 +26,10 @@ The 6-bit Latin pick packing has its own unit test suite in CI:
   compiler (`CC`, else `cc`) and checks that every legend of the `shift_altgr[]` table types
   the character of the reference layout, and that a legend with a combining mark is typed whole.
 
+- `compact_lang_test.py`: builds the lookups of `../lang_lookup.h` with the C compiler and
+  compares them with the readable tables of `lang_lut.c` for every language, key, variant
+  and OS. Also fails when `lang_compact.h` is out of date.
+
 ## Core concepts
 
 - `shift_preview.py` runs at build time (cog), where Python's Unicode case tables

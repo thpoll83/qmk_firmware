@@ -114,4 +114,23 @@ nothing without a font pack; check with `PolyKybdHost/tools/gfx_font.py` against
   tables when it regenerates `lang_lut.c`.
 - `os_layouts.yaml`, `os_typed.yaml`: the reference layout of each language per OS and what it
   types. A keycap must show that; the exceptions are in `legend_os_accept.yaml`.
+- `lang_compact.h` (generated) and `lang_lookup.h`: the legend tables the firmware compiles.
 - [`tests/`](tests/): the tests of the tables; CI runs them.
+
+## The compact tables
+
+`lang_lut.c` holds three readable tables: `lang_plane`, `os_legends` and `shift_altgr`.
+Other tools parse them, but the firmware does not compile them.
+`scripts/gen_compact_lang.py` writes the same legends to `lang_compact.h` without the
+empty and repeated cells (398 KB to 123 KB on 2026-12-27, no RAM):
+
+- `legend_column_of[lang]`: languages with equal columns share one.
+- `legend_column[column][key]`: the number of a group of four cells (base, Shift, Caps, AltGr).
+- `legend_group[group][variant]`: the number of a legend, 0 for an empty cell.
+- `legend_text[]`: every legend once.
+- `compact_os[]`, `compact_both[]`: `os_legends` and `shift_altgr` with 4 bytes per entry,
+  sorted by key, so `lang_lookup.h` finds an entry by bisection.
+
+⚠️ After a change to `lang_lut.c`, run `dev/scripts/run_cog.sh`, not `cog` alone: a stale
+`lang_compact.h` keeps the old legends on the keycaps. CI fails on it.
+`-e POLYKYBD_FULL_LANG_TABLES=yes` compiles the readable tables, for an A/B run.

@@ -10,6 +10,10 @@ Firmware releases are **GitHub Releases** (tag `PolyKybd-fw-vX.Y.Z`; `FW_VERSION
 `polykybd-github-release` skill to draft the notes and drive the flow. The mechanics
 that cost real debugging to learn (2026-07):
 
+- **Publishing starts a perf run on the rig.** `release.yml` starts `qmk-test.yml` on the tag
+  with `tier: perf`, and the job `perf-release-asset` attaches the report as
+  `perf_split72_v<version>.json`. Later perf runs are compared with it. When the asset is
+  missing (rig offline), start `qmk-test.yml` by hand with the tag as the ref and `tier: perf`.
 - ⚠️ **A `PROTOCOL_VERSION` bump means BOTH artifacts get released, and the check that
   catches it is the PUBLISHED versions, not the in-tree ones.** The existing "bump
   `__protocol__` in lockstep with `PROTOCOL_VERSION`" rule is about the *sources*, and

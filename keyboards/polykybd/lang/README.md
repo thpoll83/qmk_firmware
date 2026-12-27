@@ -122,14 +122,8 @@ nothing without a font pack; check with `PolyKybdHost/tools/gfx_font.py` against
 `lang_lut.c` holds three readable tables: `lang_plane`, `os_legends` and `shift_altgr`.
 Other tools parse them, but the firmware does not compile them.
 `scripts/gen_compact_lang.py` writes the same legends to `lang_compact.h` without the
-empty and repeated cells (398 KB to 123 KB on 2026-12-27, no RAM):
-
-- `legend_column_of[lang]`: languages with equal columns share one.
-- `legend_column[column][key]`: the number of a group of four cells (base, Shift, Caps, AltGr).
-- `legend_group[group][variant]`: the number of a legend, 0 for an empty cell.
-- `legend_text[]`: every legend once.
-- `compact_os[]`, `compact_both[]`: `os_legends` and `shift_altgr` with 4 bytes per entry,
-  sorted by key, so `lang_lookup.h` finds an entry by bisection.
+empty and repeated cells (399 KB to 125 KB on 2026-12-27, no RAM). The format, a lookup
+step by step and the limits: [`docs/lang/compact-tables.md`](../docs/lang/compact-tables.md).
 
 ⚠️ After a change to `lang_lut.c`, run `dev/scripts/run_cog.sh`, not `cog` alone: a stale
 `lang_compact.h` keeps the old legends on the keycaps. CI fails on it.

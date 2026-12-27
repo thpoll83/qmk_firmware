@@ -17,6 +17,9 @@
 #include "base/bidi_mirror.h"
 #include "keys_com/user_lang.h"   // the three user language slots (cmd 51), language numbers NUM_LANG..
 
+// POLYKYBD_FULL_LANG_TABLES compiles the readable tables below. Without it the firmware
+// compiles the same legends from lang_compact.h, without the empty and repeated cells.
+#ifdef POLYKYBD_FULL_LANG_TABLES
 static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*[[[cog
     import cog
@@ -13491,6 +13494,7 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     },
     //[[[end]]]
 };
+#endif // POLYKYBD_FULL_LANG_TABLES
 
 /*[[[cog
 #count settings keys
@@ -17641,6 +17645,7 @@ _Static_assert(POLY_OS_LINUX_KDE < 8, "os_legend_t.os_mask holds one bit per enu
 #define OS_LEGEND_WINDOWS (1u << POLY_OS_WINDOWS)
 #define OS_LEGEND_MACOS   (1u << POLY_OS_MACOS)
 #define OS_LEGEND_LINUX   ((1u << POLY_OS_LINUX) | (1u << POLY_OS_LINUX_GNOME) | (1u << POLY_OS_LINUX_KDE))
+#ifdef POLYKYBD_FULL_LANG_TABLES
 typedef struct {
     poly_lang_t lang;
     uint8_t os_mask;
@@ -28770,6 +28775,7 @@ static const uint16_t os_legend_start[NUM_LANG + 1] = {
     10684, 10776, 10831, 10870, 10913, 11010, 11010,
 };
 //[[[end]]]
+#endif // POLYKYBD_FULL_LANG_TABLES
 
 // What the AltGr hint shows while Shift is held: the Shift+AltGr character of the OS's
 // layout, NULL where Shift+AltGr types nothing. A key without an entry keeps its AltGr
@@ -28778,6 +28784,7 @@ static const uint16_t os_legend_start[NUM_LANG + 1] = {
 // character at rest too (translate_keycode_rest_hint()).
 #define SHIFT_ALTGR_AT_REST 0x80u
 _Static_assert(ALPHA + NUM + ADDITIONAL <= SHIFT_ALTGR_AT_REST, "a lang_plane row and SHIFT_ALTGR_AT_REST share shift_altgr_t.index");
+#ifdef POLYKYBD_FULL_LANG_TABLES
 typedef struct {
     poly_lang_t lang;
     uint8_t os_mask;
@@ -35483,6 +35490,9 @@ static const uint16_t shift_altgr_start[NUM_LANG + 1] = {
     6374, 6448, 6512, 6561, 6576, 6614, 6650,
 };
 //[[[end]]]
+#else
+#    include "lang/lang_lookup.h"
+#endif // POLYKYBD_FULL_LANG_TABLES
 
 // The digits that the keyboard types with AltGr, where the OS's layout has none, and the
 // characters that move to Shift+AltGr for them. lang/altgr_digits.py decides the entries.
@@ -35537,6 +35547,9 @@ static uint8_t active_os_bit(void) {
 // The OS override for one built-in cell: true and *glyph set when one applies.
 static bool os_legend(poly_lang_t used_lang, uint16_t index, uint8_t variant, const uint32_t** glyph) {
     const uint8_t bit = active_os_bit();
+#ifndef POLYKYBD_FULL_LANG_TABLES
+    return compact_os_legend(used_lang, index, variant, bit, glyph);
+#else
     for (uint16_t i = os_legend_start[used_lang]; i < os_legend_start[used_lang + 1]; i++) {
         const os_legend_t* e = &os_legends[i];
         if (e->index == index && e->variant == variant && (e->os_mask & bit)) {
@@ -35545,6 +35558,7 @@ static bool os_legend(poly_lang_t used_lang, uint16_t index, uint8_t variant, co
         }
     }
     return false;
+#endif
 }
 
 // The ISO key KC_NONUS_HASH uses the row of KC_BACKSLASH: Windows, Linux and macOS give both
@@ -35561,7 +35575,11 @@ static const uint32_t* lang_cell(poly_lang_t used_lang, uint16_t index, uint8_t 
         index = built_in_row(index);
         const uint32_t* glyph;
         if (os_legend(used_lang, index, variant, &glyph)) return glyph;
+#ifndef POLYKYBD_FULL_LANG_TABLES
+        return compact_plane_cell(used_lang, index, variant);
+#else
         return lang_plane[index][used_lang*4 + variant];
+#endif
     }
     return user_lang_cell(used_lang, (uint8_t)index, variant);
 }
@@ -35652,20 +35670,30 @@ altgr_digits_t lang_altgr_digits(poly_lang_t lang) {
     return (altgr_digits_t){0, 0};
 }
 
-static const shift_altgr_t* shift_altgr_entry(poly_lang_t lang, uint16_t index) {
+// The Shift+AltGr entry of a key on this OS: false when there is none.
+static bool shift_altgr_entry(poly_lang_t lang, uint16_t index, const uint32_t** glyph, bool* at_rest) {
     const uint8_t bit = layout_os_bit();
+#ifndef POLYKYBD_FULL_LANG_TABLES
+    return compact_shift_altgr(lang, index, bit, glyph, at_rest);
+#else
     for (uint16_t i = shift_altgr_start[lang]; i < shift_altgr_start[lang + 1]; i++) {
         const shift_altgr_t* e = &shift_altgr[i];
-        if ((e->index & (uint8_t)~SHIFT_ALTGR_AT_REST) == index && (e->os_mask & bit)) return e;
+        if ((e->index & (uint8_t)~SHIFT_ALTGR_AT_REST) == index && (e->os_mask & bit)) {
+            *glyph   = e->glyph;
+            *at_rest = (e->index & SHIFT_ALTGR_AT_REST) != 0;
+            return true;
+        }
     }
-    return NULL;
+    return false;
+#endif
 }
 
 const uint32_t* translate_keycode_rest_hint(poly_lang_t used_lang, uint16_t keycode) {
     const uint16_t index = legend_row(used_lang, keycode);
     if (used_lang >= NUM_LANG || index == NO_LEGEND_ROW) return NULL;
-    const shift_altgr_t* e = shift_altgr_entry(used_lang, index);
-    return e != NULL && (e->index & SHIFT_ALTGR_AT_REST) ? e->glyph : NULL;
+    const uint32_t* glyph;
+    bool            at_rest;
+    return shift_altgr_entry(used_lang, index, &glyph, &at_rest) && at_rest ? glyph : NULL;
 }
 
 const uint32_t* translate_keycode_altgr_hint(poly_lang_t used_lang, uint16_t keycode, bool shift) {
@@ -35676,8 +35704,9 @@ const uint32_t* translate_keycode_altgr_hint(poly_lang_t used_lang, uint16_t key
         if (user_lang_both_cell(used_lang, index, &glyph)) return glyph;
     }
     if (shift && used_lang < NUM_LANG) {
-        const shift_altgr_t* e = shift_altgr_entry(used_lang, index);
-        if (e != NULL) return e->glyph;
+        const uint32_t* glyph;
+        bool            at_rest;
+        if (shift_altgr_entry(used_lang, index, &glyph, &at_rest)) return glyph;
     }
     return translate_keycode_only_altgr(used_lang, keycode);
 }

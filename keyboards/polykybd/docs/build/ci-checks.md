@@ -680,8 +680,9 @@ in either shape, so "not failed" is never "passed".
 - **`Performance measurement (split72)` is OPT-IN and never gates.** It builds a
   second pair of HIL images with `-e POLYKYBD_LOOP_PROFILE=yes` and has the rig
   measure main-loop timing, overlay cost (bridge/render/rest) and HID latency, then
-  posts a table to the job summary + a PR comment and compares against the baseline
-  committed in `polykybd-ctnd` (`perf/baselines/split72.json`). Trigger it with the
+  posts a table to the job summary + a PR comment. It compares the run with the last
+  release and with the run on `PolyKybd` before the change (`perf-references`,
+  `dev/tools/perf_references.py`); every release is measured (`releases.md`). Trigger it with the
   **`hil-perf` PR label** (the way to measure a PR), **`[hil-perf]` in a commit message**
   (PUSH events only — `head_commit` doesn't exist on a `pull_request` event, so it
   does nothing on a PR), or a manual **`workflow_dispatch`** (only available once
@@ -711,18 +712,10 @@ in either shape, so "not failed" is never "passed".
   files), so `Build firmware` + `HIL test` are the only other verification and
   neither measures timing. The job is report-only, so it cannot redden an already
   unreviewable PR. Apply `hil-perf` as its **own** label call (N labels in one call fire
-  N runs — see the labeling note above). ⚠️ **Then move the baseline — but only if
-  something actually moved.** `perf/baselines/split72.json` is compared against,
-  never auto-updated, so a real shift left unrecorded becomes a phantom regression
-  on every later PR; equally, re-baselining on noise creates a phantom regression in
-  the other direction. **"Idle — worst iteration" is a max-of-window sample and
-  swings ~2× run to run** — the 0.33.13 dispatch read 1.88 ms against a 3.85 ms
-  baseline ("-51%") on a window whose histogram was 4055 iterations `<1 ms` + 110 in
-  `1-2 ms` and *nothing above 2 ms*, i.e. the old value was one outlier iteration,
-  while the main-loop rate over the same window moved -1.3%. Trust the rate/total
-  rows; treat the worst-iteration rows as anecdotes. **0.33.13 measured
-  performance-neutral** (everything within ~1%), so its baseline was deliberately
-  left in place.
+  N runs — see the labeling note above). **Measure `PolyKybd` first** (`tier: perf`), so
+  the report shows the release, the state before the merge and the merge. Steps:
+  the `merge-upstream-into-branch` skill, 8b. Trust the rate and total rows; the
+  "worst iteration" rows are one sample each and change by up to 2x between runs.
 
 ## Generated files
 
@@ -730,7 +723,9 @@ The `Generated files match their inputs` job in `polykybd-unit-test.yml` runs
 `cog --check` on every `.c` and `.h` file under `keyboards/polykybd/` that has a cog
 block, then `check_disp_index.py`, `check_icon_slots.py` and
 `check_glyph_coverage.py`. A red job names the file; run `cog -r <file>` from
-`keyboards/polykybd/` and commit the result. The font headers are not covered:
+`keyboards/polykybd/` and commit the result. It also runs `gen_compact_lang.py --check`:
+after a change to `lang_lut.c`, `lang/lang_compact.h` must be written again
+(`dev/scripts/run_cog.sh` does both). The font headers are not covered:
 regenerating them needs the pinned `fontconvert`.
 
 ## Continuous integration (PR checks)

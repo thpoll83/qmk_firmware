@@ -81,7 +81,7 @@ same split with the halves reversed).
   hardware is correct, and only the editor is wrong. `KC_IDLE_TIMEOUT` first
   rendered as `idle_t…` exactly this way. ⚠️ The substituted value is the setting's
   BOOT value, which is **not always index 0** — the idle timeout defaults to
-  `IDLE_TIMEOUT_2MIN`, so the first row would show a state no keyboard boots with.
+  `IDLE_TIMEOUT_1MIN`, so the first row would show a state no keyboard boots with.
 - ⚠️ **Measure a new label's WIDTH; do not eyeball it.** `IDLE IN:` put its last lit
   pixel at x=71 of the 72 px window — no margin at all, against 68 for `SCRIPT:`.
   (That label is gone: `KC_IDLE_TIMEOUT` reads `IDLE` plus a half-scale 🕑 now. The

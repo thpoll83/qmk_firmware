@@ -126,7 +126,7 @@ git tag --list --sort=-v:refname | grep -E '^[0-9]+\.[0-9]+\.[0-9]+$' | head -5
    Identical output means every patch survived *and* upstream didn't restructure
    around it. Finish with a `grep` for one marker per patch (`raw_hid_pre_receive_kb`,
    `ifndef RAW_EPSIZE`, `POLY_SPLIT_SHMEM_RPC_GUARD`, `POLYKYBD_VREG_VSEL`,
-   `oled_render_dirty(true)`, `SERIAL_PIO_RX_DMA`). Full procedure in `keyboards/polykybd/docs/build/upstream-patches.md`.
+   `oled_render_dirty(true)`, `SERIAL_PIO_RX_DMA`, and the others listed there). Full procedure in `keyboards/polykybd/docs/build/upstream-patches.md`.
 
    ⚠️ **The diff above cannot see the vendored USB driver**, because it lives under
    `keyboards/polykybd/lib/chibios_overrides/` and no merge touches it. Its risk is the
@@ -202,31 +202,27 @@ git tag --list --sort=-v:refname | grep -E '^[0-9]+\.[0-9]+\.[0-9]+$' | head -5
    git push origin $(git branch --show-current)
    ```
 
-8b. **Label the PR `perf`.** A catch-up merge is the change most likely to move
-   main-loop timing with **no PolyKybd source touched** — new ChibiOS / pico-sdk pins
-   and core split/USB/scheduler changes — and it is the PR CodeRabbit skips, so
-   `Build firmware` + `HIL test` are the only other checks and neither measures
-   timing. `Performance measurement (split72)` is report-only, so it cannot redden the
-   PR. Apply it as its **own** label call: each label fires its own workflow run, so
-   batching it with `bump:*` starts two identical rig runs.
+8b. **Measure before and after.** A catch-up merge can move the main-loop timing with **no
+   PolyKybd source touched** (ChibiOS / pico-sdk pins, split, USB and scheduler changes).
+   The report has three columns: the last release, `PolyKybd` before the merge, and the merge.
 
-   After the merge lands, **move the baseline only if something actually moved.**
-   `polykybd-ctnd`'s `perf/baselines/split72.json` is compared against, never
-   auto-updated, so a real shift left unrecorded becomes a phantom regression on
-   every later PR — but a re-baseline is not free either. ⚠️ **"Idle — worst
-   iteration" is a max-of-window sample and swings ~2× run to run.** The 0.33.13
-   measurement read 1.88 ms against a 3.85 ms baseline — a headline "-51%" that the
-   histogram refutes outright: that window was 4055 iterations `<1 ms` + 110 in
-   `1-2 ms` and **nothing above 2 ms**, so the baseline's 3.85 ms was one outlier
-   iteration, and the mean-like metric over the same window (main-loop rate) moved
-   -1.3%. Re-baselining to a lucky-low sample makes the next ordinary run look like
-   a +100% regression. Judge each row against its own stability — trust the
-   rate/total rows, treat the worst-iteration rows as anecdotes — and re-baseline
-   only when a stable metric has genuinely shifted.
+   1. **Before**, while `PolyKybd` is still the commit the branch started from:
+      `gh api -X POST repos/thpoll83/qmk_firmware/actions/workflows/qmk-test.yml/dispatches -f ref=PolyKybd -f 'inputs[tier]=perf'`.
+      Wait until its perf job is done.
+   2. **After**: label the PR `hil-perf` (the bare `perf` label starts nothing). Its report finds
+      the run of step 1 by itself. If `PolyKybd` moves before that, repeat step 1.
 
-   For reference, 0.33.13 itself was **performance-neutral**: every metric within
-   ~1% except that idle artefact and a ~1 ms wobble on the 12 ms RLE total. The
-   baseline was deliberately left where it was.
+   Apply each label with its **own** call: each label fires its own workflow run. The
+   measurement is report-only, so it cannot redden the PR.
+
+   Read the "vs before" column. Trust the rate and total rows. The "worst iteration" rows are one
+   sample each and change by up to 2x between runs. The "vs release" column shows what the
+   firmware gained or lost since the release for any reason.
+
+8c. **Merge the PR with a merge commit, never a squash**
+   (`-f merge_method=merge`). A squash drops the upstream parent and leaves
+   `git merge-base` at the older point (#449, 0.34.8). Check after the merge:
+   `git merge-base --is-ancestor <tag> origin/PolyKybd`.
 
 9. **Report**:
    - Number of upstream commits merged.

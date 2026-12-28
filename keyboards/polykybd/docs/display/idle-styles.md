@@ -25,7 +25,9 @@ compile-time **`FADE_OUT_TIME` (2 minutes)** on every board. Since protocol v18 
 a per-board setting: **`enum poly_idle_timeout`** in `base/idle_timeout.h`, six
 presets — 15 s, 30 s, 45 s, 1 min, 2 min, 5 min — read through
 `get_idle_timeout_ms()` and set over HID cmd 40 (`polyctl idle-timeout`, or the tray's
-*Idle Display → Idle After*).
+*Idle Display → Idle After*). The default is **1 minute** (2 minutes until 2026-12-28). A
+keyboard that stored the old default keeps 2 minutes, because `save_user_settings()`
+writes the timeout with every save.
 
 - **`FADE_OUT_TIME` is deleted, not deprecated.** A stale `> FADE_OUT_TIME` left
   anywhere would compile and then silently ignore the user's choice, which is the
@@ -51,7 +53,7 @@ presets — 15 s, 30 s, 45 s, 1 min, 2 min, 5 min — read through
 - ⚠️ **Persisted as the enum BIASED BY ONE** (`poly_eeconf_t.idle_timeout`,
   `idle_timeout_pack()` / `idle_timeout_unpack()`), so a byte reading 0 — what QMK's
   wear levelling hands back for a byte no build ever wrote — is unambiguously "never
-  chosen" and resolves to the 2-minute default. **This deliberately replaces a second
+  chosen" and resolves to the default. **This deliberately replaces a second
   sentinel byte of the `idle_style_fmt` kind.** That one had to exist because
   `IDLE_STYLE_PULSE` is 0, so an explicit choice and an unwritten byte were the same
   value and no scheme could separate them *afterwards*; biasing removes the collision

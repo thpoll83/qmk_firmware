@@ -11,6 +11,7 @@ them.
   `lang/lang_lut.h`, `lang/named_glyphs.h`, `keys_com/poly_keymap.c`,
   `keys_com/keycode_helper.h`, `keys_com/uni.h` and `lib/hid/hid_com.c`. The cog
   blocks read `lang/lut/` through `lang/lang_table.py`. Needs `cogapp` and `pyyaml`.
+  Then runs `lang/scripts/gen_compact_lang.py`, which writes `lang/lang_compact.h`.
 - `create_fonts.sh`: deprecated. It prints a note and runs
   `fonts/generate_fonts.py` with the same arguments (for example `--check` or
   `--fontconvert PATH`).

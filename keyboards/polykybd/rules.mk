@@ -202,6 +202,12 @@ ifeq ($(strip $(POLYKYBD_BULK_PIPE)), yes)
     SRC += lib/hid/poly_pipe.c
 endif
 
+# `-e POLYKYBD_FULL_LANG_TABLES=yes` compiles the readable legend tables of lang_lut.c in
+# place of lang_compact.h, for an A/B run on the rig.
+ifeq ($(strip $(POLYKYBD_FULL_LANG_TABLES)), yes)
+    OPT_DEFS += -DPOLYKYBD_FULL_LANG_TABLES
+endif
+
 # Optional main-loop timing instrumentation (OFF by default). Measures the per-
 # iteration loop time (== the matrix-scan interval), split by overlay vs normal
 # iterations, plus the blocking time spent in send_to_bridge(). Purpose: measure

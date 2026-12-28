@@ -31,14 +31,14 @@ Repos: `qmk_firmware` (firmware + CI job), `polykybd-ctnd` (the harness + baseli
 
 Three ways; pick by context.
 
-- **On an open PR** — add the `perf` label. This is the normal path for "did my
+- **On an open PR** — add the `hil-perf` label (the bare `perf` label starts nothing). This is the normal path for "did my
   change cost time". The label persists, so later pushes to that PR keep measuring.
 - **On the default branch** — manual dispatch:
   ```
   mcp__github__actions_run_trigger  method=run_workflow
       owner=thpoll83 repo=qmk_firmware workflow_id=qmk-test.yml ref=PolyKybd
   ```
-- **`[perf]` in a commit message** — push events only (see Pitfalls).
+- **`[hil-perf]` in a commit message** — push events only (see Pitfalls).
 
 ### 2. Wait for it, then find the run
 
@@ -94,8 +94,7 @@ Reject the run if any of these fail:
 
 ### 5. Interpret
 
-Compare against `polykybd-ctnd/perf/baselines/<board>.json` (the report does this
-automatically when a baseline exists). Then read the **overlay attribution**, which
+The report compares with the last release and with the run before the change (step 6). Then read the **overlay attribution**, which
 is the part that actually drives decisions:
 
 - **`render` dominant** ⇒ render-bound. The fix is in the render path (coalesce
@@ -108,13 +107,17 @@ is the part that actually drives decisions:
 Also report `long_iters_ge_10ms` — iterations long enough to swallow a fast key
 tap, i.e. the missed-keystroke risk.
 
-### 6. Recording a baseline (only when asked, or when none exists)
+### 6. The two references
 
-Commit the run's **exact** `perf-report.json` to
-`polykybd-ctnd/perf/baselines/<label>.json` on a fresh branch cut from `main`, with
-a message saying *why* the numbers moved. There is deliberately no automatic
-update — a self-rewriting baseline ratchets a slow regression in silently. See
-`perf/baselines/README.md`.
+The report shows the last release and the run on `PolyKybd` before the change
+(`dev/tools/perf_references.py` finds both). The verdict is against "before".
+
+- **No "before" column, or one that is many commits old:** start `qmk-test.yml` on `PolyKybd`
+  with `tier: perf`, wait for it, then measure the change again.
+- **Release:** publishing a release starts its perf run and attaches the report as
+  `perf_split72_v<version>.json`. Nothing has to be committed.
+- `polykybd-ctnd/perf/baselines/<label>.json` is used while no release has a report, and by the
+  station UI. Details: `perf/baselines/README.md` there.
 
 ## Output format
 
@@ -147,7 +150,7 @@ Run was clean (gates passed, ovl_iters == reports).
   were flashed — the profiler is compiled out of normal builds and that NACK is the
   deliberate capability signal. It is *not* the same error as the device not
   answering at all; the harness distinguishes them.
-- **`[perf]` in a commit message does nothing on a PR** — `github.event.head_commit`
+- **`[hil-perf]` in a commit message does nothing on a PR** — `github.event.head_commit`
   exists only on push events. And `workflow_dispatch` is only available once the
   workflow is on the default branch. On a PR, use the label.
 - **The rig runs the *installed* `/opt/polykybd-ctnd`.** CI force-syncs it to

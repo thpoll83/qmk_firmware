@@ -428,3 +428,18 @@ jobs:
             gh release create "$TAG" "${NOTES_ARGS[@]}" "${ASSETS[@]}" \
             || gh release upload "$TAG" "${ASSETS[@]}" --clobber
           fi
+
+  # Measure the release on the rig. The report becomes an asset of the release, and later
+  # perf runs are compared with it (qmk-test.yml, perf-release-asset).
+  measure:
+    name: Start the perf run of the release
+    needs: release
+    if: github.event_name == 'release'
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.release.tag_name }}
+        run: gh workflow run qmk-test.yml --repo "$GITHUB_REPOSITORY" --ref "$TAG" -f tier=perf

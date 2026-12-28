@@ -101,6 +101,12 @@ fonts:
   - name: Noto Sans Cherokee
     url: https://raw.githubusercontent.com/google/fonts/main/ofl/notosanscherokee/NotoSansCherokee%5Bwght%5D.ttf
     dest: noto-sans-cherokee/NotoSansCherokee-Regular.ttf
+  - name: Noto Sans Ugaritic
+    url: https://raw.githubusercontent.com/google/fonts/main/ofl/notosansugaritic/NotoSansUgaritic-Regular.ttf
+    dest: noto-sans-ugaritic/NotoSansUgaritic-Regular.ttf
+  - name: Noto Sans Old Persian
+    url: https://raw.githubusercontent.com/google/fonts/main/ofl/notosansoldpersian/NotoSansOldPersian-Regular.ttf
+    dest: noto-sans-old-persian/NotoSansOldPersian-Regular.ttf
   - name: Noto Emoji (monochrome)
     url: https://raw.githubusercontent.com/google/fonts/main/ofl/notoemoji/NotoEmoji%5Bwght%5D.ttf
     dest: Noto_Emoji/static/NotoEmoji-Medium.ttf

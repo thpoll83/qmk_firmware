@@ -24,7 +24,7 @@
 // stable sort).
 
 static const uint16_t REGION_OFFSET[NUM_LANG_REGIONS + 1] = {
-    0, 31, 107, 129, 178, 227, 246,
+    0, 31, 107, 131, 180, 229, 248,
 };
 
 static const uint16_t REGION_LANGS[NUM_LANG] = {
@@ -45,11 +45,11 @@ static const uint16_t REGION_LANGS[NUM_LANG] = {
     238,  10, 244,  27,  25,  99, 147, 239,  55,   5, 229, 230, 236,  29, 149,  30,
     163, 223,  34, 148,  19, 234,  23, 150, 164,  16, 226, 227, 240,   4,  17,  33,
     241,  12, 166, 167, 232, 233,  21, 201, 102,  28,  11, 231,
-    // Middle East & Caucasus (22): ar-AE hy-AM az-AZ ar-BH ka-GE he-IL yi-IL ar-IQ ku-IQ fa-IR
-    //                              ar-JO ar-KW ar-LB ar-OM ar-PS ar-QA ar-SA ar-SY tr-TR ku-TR
-    //                              tf-TR ar-YE
-    104,  52,  54, 113,  51,  20, 186,  73,  74,  35, 106, 109, 107, 110, 111, 112,
-      9, 105,   6, 168, 242, 108,
+    // Middle East & Caucasus (24): ar-AE hy-AM az-AZ ar-BH ka-GE he-IL yi-IL ar-IQ ku-IQ fa-IR
+    //                              op-IR ar-JO ar-KW ar-LB ar-OM ar-PS ar-QA ar-SA ar-SY ut-SY
+    //                              tr-TR ku-TR tf-TR ar-YE
+    104,  52,  54, 113,  51,  20, 186,  73,  74,  35, 247, 106, 109, 107, 110, 111,
+    112,   9, 105, 246,   6, 168, 242, 108,
     // Africa (49): pt-AO rn-BI tn-BW fr-CD ln-CD fr-CI fr-CM ar-DZ kb-DZ ar-EG ti-ER am-ET
     //              ti-ET om-ET en-GH ak-GH ee-GH ff-GH nq-GN sw-KE ki-KE st-LS ar-LY ar-MA
     //              zg-MA fr-MG mg-MG bm-ML ny-MW pt-MZ yo-NG en-NG ha-NG ig-NG rw-RW ar-SD

@@ -307,7 +307,8 @@ flashes all stale bundles, `flash <id>` force-flashes one).
   headers previously had **no generator at all** (hand-made from a long-gone local
   `NotoSans-Medium.ttf`); `gen-lang-fonts.sh` now owns only the flag font.
   - A language with no country flag of its own gets a drawn flag:
-    `fonts/custom_flags.py` (`FLAGS`: `yi` for yi-IL, `amazigh` for zg-MA).
+    `fonts/custom_flags.py` (`FLAGS`: `yi` for yi-IL, `amazigh` for zg-MA, `ugaritic` for ut-SY,
+    `old-persian` for op-IR).
     `gen-lang-fonts.sh` renders the drawn flag's base country flag at its glyph and
     `custom_flags.py replace` draws over it, and `lang_flags.json` lists the ids and
     glyph indices under `custom`. The host shows `polyhost/res/flags/custom-<id>.png`

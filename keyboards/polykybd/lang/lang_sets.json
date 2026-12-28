@@ -559,6 +559,20 @@
     "iu-Latn-CA"
    ],
    "tag_crc32": "0xea6dad63"
+  },
+  {
+   "version": 7,
+   "count": 248,
+   "crc32": "0x76a739b5",
+   "add": [
+    "utSY",
+    "opIR"
+   ],
+   "tags": [
+    "uga-SY",
+    "peo-IR"
+   ],
+   "tag_crc32": "0x4b63c626"
   }
  ]
 }

@@ -31,6 +31,7 @@
 #include "generated/ethiopic_fonts.h"
 #include "generated/canadian_fonts.h"
 #include "generated/cherokee_fonts.h"
+#include "generated/cuneiform_fonts.h"
 #include "generated/tengwar_fonts.h"
 #include "generated/gscript_fonts.h"
 #include "generated/symbol_fonts.h"

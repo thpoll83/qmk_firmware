@@ -52,7 +52,7 @@ PRIVATE_TAG_LANGS = {
     "hw": "haw", "nh": "nah", "ck": "chr", "zg": "zgh",
     "nq": "nqo", "kb": "kab", "tp": "tpi", "rr": "rar",
     "cg": "cnr", "ds": "dsb", "cb": "csb", "sz": "szl", "at": "ast", "fu": "fur",
-    "sx": "scn", "ct": "crh", "pz": "pol",
+    "sx": "scn", "ct": "crh", "pz": "pol", "ut": "uga", "op": "peo",
 }
 
 # A second layout of a language that is already built in, whose tag keeps the language's
@@ -67,9 +67,10 @@ PRIVATE_TAG_VARIANTS = {
 }
 
 # What the language key of such a layout shows instead of the tag without its middle
-# part, which would be the label of the language's first layout ("sr-RS").
+# part, which would be the label of the language's first layout ("sr-RS"). The ancient
+# languages show no country: none of today is theirs.
 KEY_LABELS = {"rlRS": "srl-RS", "tfTR": "trf-TR", "bpBG": "bgp-BG", "gpGR": "elp-GR",
-              "ilCA": "iul-CA"}
+              "ilCA": "iul-CA", "utSY": "uga", "opIR": "peo"}
 
 
 def key_label(code, tag):

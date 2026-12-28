@@ -39,7 +39,7 @@ jobs:
     env:
       PR: ${{ github.event.issue.number || inputs.pr-number }}
     steps:
-      # The review job holds the Codex login, so it never reviews code from a fork.
+      # The review job holds the model credentials, so it never reviews code from a fork.
       - name: Require a same-repo PR head
         env:
           GH_TOKEN: ${{ github.token }}
@@ -50,16 +50,37 @@ jobs:
         with:
           ref: refs/pull/${{ env.PR }}/head
           fetch-depth: 0
+      # The Cursor CLI (since mid-December 2026) refuses a folder without this marker
+      # ("Workspace Trust Required"), and J-Bot does not pass --trust. In the action's
+      # container, HOME is $RUNNER_TEMP/_github_home and the checkout is
+      # /github/workspace. A trusted CLI loads agent files from the PR head, so a PR
+      # could change its reviewer's instructions: delete those files first. J-Bot reads
+      # the project rules from the base commit and the diff from GitHub, not from here.
+      - name: Trust the checkout for the Cursor CLI
+        run: |
+          # The names that CLI build 2026.12.23 reads from a project.
+          find . -path ./.git -prune -o \( -name '.cursor*' -o -name '.claude*' -o -name .codex \
+            -o -name .grok -o -name .agents -o -name .mcp.json -o -iname AGENTS.md \
+            -o -iname CLAUDE.md -o -iname CLAUDE.local.md \) -prune -exec rm -rf {} +
+          dir="$RUNNER_TEMP/_github_home/.cursor/projects/github-workspace"
+          mkdir -p "$dir"
+          echo '{"workspacePath":"/github/workspace","trustMethod":"cli-flag"}' > "$dir/.workspace-trusted"
       # Pinned to the commit of tag v0 (2026-10-04). This action's action.yml
       # still runs the image ghcr.io/pgup-ai/jbot-review:latest, so the image
       # itself is not pinned by this SHA.
       - uses: pgup-ai/jbot-review-action@134542a97c6088aa3f42e62dbad575908606132c # v0
         with:
           pr-number: ${{ env.PR }}
-          # Codex: a ChatGPT Plus/Pro `codex login`. CODEX_AUTH_JSON is the whole
-          # ~/.codex/auth.json. Set JBOT_REVIEW_MODEL to a google/... id to go
-          # back to Gemini without editing this file.
-          model: ${{ vars.JBOT_REVIEW_MODEL || 'codex/default' }}
+          # Grok through the Cursor CLI. CURSOR_API_KEY is a personal key from
+          # grok.com/dashboard/api-keys with the permission "Sign in to the Grok
+          # Build CLI and SDK"; it expires after at most 1 year. Name a Grok or
+          # Composer model: the subscription does not include other vendors' models.
+          # The Plus plan allows medium effort only.
+          # To switch without editing this file, set JBOT_REVIEW_MODEL to
+          # codex/default (CODEX_AUTH_JSON, the whole ~/.codex/auth.json) or to a
+          # google/... id (GEMINI_API_KEY).
+          model: ${{ vars.JBOT_REVIEW_MODEL || 'cursor/grok-4.7-medium' }}
+          cursor-api-key: ${{ secrets.CURSOR_API_KEY }}
           codex-auth: ${{ secrets.CODEX_AUTH_JSON }}
           gemini-api-key: ${{ secrets.GEMINI_API_KEY }}
           github-token: ${{ secrets.GITHUB_TOKEN }}

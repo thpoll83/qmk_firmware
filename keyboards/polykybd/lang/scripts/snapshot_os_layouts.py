@@ -111,6 +111,13 @@ def one_key_compose():
     return out
 
 
+def adlam(value):
+    """The Windows layout ADLaM types some characters as private code points, U+EF00 to U+EF5F,
+    which only Microsoft's own font draws: U+EF44 is U+1E944. The keycap shows the character
+    that Unicode has for it."""
+    return "".join(chr(0x1E900 + ord(c) - 0xEF00) if "\uef00" <= c <= "\uef5f" else c for c in value)
+
+
 def assigned(value):
     """None for a code point that is no character: xkb has a few private and unassigned ones
     (U+E656, U+0CB4). U+20C1 is newer than the Unicode tables of Python."""
@@ -241,7 +248,10 @@ def main():
             errors.append(f"{head}: Microsoft installs {want} ({names.get(want)}), the contract says "
                           f"{klid} without a `why`")
         if klid in windows:
-            lay, on = from_dump(windows[klid]["keys"], gal.LEVELS)
+            entry_keys = windows[klid]["keys"]
+            if klid == "00140c00":
+                entry_keys = {iso: {lv: adlam(c) if c else c for lv, c in row.items()} for iso, row in entry_keys.items()}
+            lay, on = from_dump(entry_keys, gal.LEVELS)
             typed["windows"][klid] = {"name": windows[klid]["name"], "keys": quads(lay), "caps": caps(lay, on)}
         mac = entry.get("macos") or {}
         source = mac.get("source")

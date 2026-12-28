@@ -8548,3 +8548,64 @@ og-IE:
     KC_COMMA: {base: "COMMA", shift: "<", caps: "COMMA"}
     KC_DOT: {base: ".", shift: ">", caps: "."}
     KC_SLASH: {base: "/", shift: "?", caps: "/"}
+mn-CN:
+  linux:
+    KC_1: {shift: "!"}
+    KC_BACKSLASH: {shift: "ARMENIAN_2014"}
+    KC_SEMICOLON: {base: ";", caps: ";"}
+    KC_SLASH: {shift: "?"}
+    KC_NONUS_BACKSLASH: {base: "<", shift: 'U"\x19" U">"', caps: "<", altgr: "|"}
+
+jw-ID:
+  linux:
+    KC_A: {base: "JAVA_DC_A9BB", shift: 'U"\x10" U"ꦄ"', caps: "JAVA_DC_A9BB", altgr: ""}
+    KC_E: {base: "JAVA_DC_A9BC", shift: 'U"\x10" U"ꦌ"', caps: "JAVA_DC_A9BC", altgr: ""}
+    KC_F: {base: "ꦝ", shift: 'U"\x10" U"ꦞ"', caps: "ꦝ"}
+    KC_I: {base: "JAVA_DC_A9B6", shift: 'U"\x10" JAVA_DC_A9B7', caps: "JAVA_DC_A9B6", altgr: ""}
+    KC_J: {shift: 'U"\x10\x1B" U"ꦙ"', altgr: ""}
+    KC_L: {shift: 'U"\x10" U"ꦊ"'}
+    KC_M: {shift: 'U"\x10" JAVA_DC_A980'}
+    KC_O: {base: "JAVA_DC_A9BA", shift: 'U"\x10" JAVA_DC_A9B4', caps: "JAVA_DC_A9BA"}
+    KC_Q: {base: "ꦐ", shift: 'U"\x10" U"ꦰ"', caps: "ꦐ", altgr: ""}
+    KC_R: {shift: 'U"\x10" U"ꦬ"', altgr: ""}
+    KC_U: {base: "JAVA_DC_A9B8", shift: 'U"\x10" JAVA_DC_A9B9', caps: "JAVA_DC_A9B8"}
+    KC_V: {base: "ꦛ", shift: 'U"\x10" U"ꦜ"', caps: "ꦛ", altgr: ""}
+    KC_W: {shift: 'U"\x10" U"ꦍ"'}
+    KC_X: {base: "ꦚ", shift: 'U"\x10" U"ꦘ"', caps: "ꦚ", altgr: ""}
+    KC_Z: {base: "ꦔ", shift: 'U"\x10" JAVA_DC_A981', caps: "ꦔ"}
+    KC_1: {shift: 'U"\x10" U"꧆"', caps: "꧑"}
+    KC_3: {shift: 'U"\x10\f\f\x06\x06\x06\x06\x06" U"꧃"'}
+    KC_4: {shift: 'U"\x10\f\f\x06\x06\x06\x06\x06" U"꧄"'}
+    KC_5: {shift: 'U"\x10\f\f\x06\x06\x06\x06\x06" U"꧅"'}
+    KC_6: {shift: 'U"\x10" JAVA_DC_A9BF'}
+    KC_7: {shift: 'U"\x10" JAVA_DC_A9BD'}
+    KC_8: {shift: 'U"\x10" JAVA_DC_A9B3'}
+    KC_9: {shift: 'U"\x10" U"꧁"'}
+    KC_0: {shift: 'U"\x10" U"꧂"'}
+    KC_MINUS: {base: "ꦎ", shift: 'U"\x19" U"_"', caps: "ꦎ", altgr: ""}
+    KC_EQUAL: {base: "ꦉ", shift: 'U"\x10" U"ꦋ"', caps: "ꦉ", altgr: ""}
+    KC_LBRC: {base: "꧊", shift: 'U"\x10" U"꧋"', caps: "꧊", altgr: ""}
+    KC_RBRC: {base: 'U"\x1B" U"꧌"', shift: 'U"\x10\x1B" U"꧍"', caps: 'U"\x1B" U"꧌"', altgr: ""}
+    KC_BACKSLASH: {base: "JAVA_DC_A9C0", shift: 'U"\x10" U"ꦅ"', caps: "JAVA_DC_A9C0"}
+    KC_SEMICOLON: {base: "꧇", shift: 'U"\x10" U"ꦈ"', caps: "꧇"}
+    KC_QUOTE: {base: "JAVA_DC_A9B5", shift: "QUOTE", caps: "JAVA_DC_A9B5"}
+    KC_GRAVE: {base: "꧞", shift: 'U"\x10" U"꧟"', caps: "꧞", altgr: ""}
+    KC_COMMA: {shift: 'U"\x10" U"ꦆ"'}
+    KC_DOT: {shift: 'U"\x10" U"ꦇ"', caps: "꧉"}
+    KC_SLASH: {base: "JAVA_DC_A982", caps: "JAVA_DC_A982", altgr: ""}
+    KC_NONUS_BACKSLASH: {base: "|", shift: 'U"\x19" BROKEN_BAR', caps: "|"}
+    KC_K: {altgr: ""}
+    KC_S: {altgr: ""}
+
+ff-GN:
+  macos:
+    KC_BACKSLASH: {base: "»", shift: "«", caps: "»", altgr: "|"}
+    KC_COMMA: {shift: ">"}
+    KC_DOT: {shift: "<"}
+    KC_NONUS_BACKSLASH: {base: 'U"\f\f\f" SECTION', shift: 'U"\f\f\f" PLUS_MINUS', caps: 'U"\f\f\f" SECTION'}
+    KC_O: {altgr: ""}
+    KC_MINUS: {altgr: 'U"–"'}
+    KC_SEMICOLON: {altgr: ""}
+    KC_QUOTE: {altgr: ""}
+    KC_GRAVE: {altgr: ""}
+    KC_SLASH: {altgr: "DEVISION_SIGN"}

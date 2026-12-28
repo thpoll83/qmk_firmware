@@ -14,15 +14,16 @@
 
 // The mirrored bracket, any other character unchanged.
 static inline uint32_t bidi_mirror(uint32_t cp) {
-    static const uint16_t pairs[] = {'(', ')', '[', ']', '{', '}', '<', '>', 0x00AB, 0x00BB, 0x2039, 0x203A, 0x27E8, 0x27E9};
-    if (cp < '(' || cp > 0x27E9u) return cp;
+    static const uint16_t pairs[] = {'(', ')', '[', ']', '{', '}', '<', '>', 0x00AB, 0x00BB, 0x2039, 0x203A, 0x27E8, 0x27E9, 0x2E28, 0x2E29};
+    if (cp < '(' || cp > 0x2E29u) return cp;
     for (uint8_t i = 0; i < sizeof(pairs) / sizeof(pairs[0]); i++) {
         if (pairs[i] == cp) return pairs[i ^ 1u];
     }
     return cp;
 }
 
-// A letter of Hebrew, Arabic, Syriac, Thaana or N'Ko, also as a presentation form.
+// A letter of Hebrew, Arabic, Syriac, Thaana, N'Ko or Adlam, also as a presentation form.
 static inline bool bidi_rtl_letter(uint32_t cp) {
-    return (cp >= 0x0590u && cp <= 0x08FFu) || (cp >= 0xFB1Du && cp <= 0xFDFFu) || (cp >= 0xFE70u && cp <= 0xFEFEu);
+    return (cp >= 0x0590u && cp <= 0x08FFu) || (cp >= 0xFB1Du && cp <= 0xFDFFu) || (cp >= 0xFE70u && cp <= 0xFEFEu) ||
+           (cp >= 0x1E900u && cp <= 0x1E95Fu);
 }

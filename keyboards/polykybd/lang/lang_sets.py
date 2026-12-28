@@ -57,14 +57,15 @@ PRIVATE_TAG_LANGS = {
 }
 
 # A second layout of a language that is already built in, whose tag keeps the language's
-# own 2-letter code: private code -> (language, middle part). Serbian and Inuktitut have a
-# real script code. The other middle parts are private: no ISO 15924 script has these names.
+# own 2-letter code: private code -> (language, middle part). Serbian, Inuktitut and Javanese
+# have a real script code. The other middle parts are private: no ISO 15924 script has these names.
 PRIVATE_TAG_VARIANTS = {
     "rl": ("sr", "Latn"),   # Serbian in Latin script
     "tf": ("tr", "Fkey"),   # Turkish F
     "bp": ("bg", "Phon"),   # Bulgarian phonetic
     "gp": ("el", "Poly"),   # Greek polytonic
     "il": ("iu", "Latn"),   # Inuktitut in Latin script
+    "jw": ("jv", "Java"),   # Javanese in Javanese script
 }
 
 # What the language key of such a layout shows instead of the tag without its middle
@@ -72,7 +73,7 @@ PRIVATE_TAG_VARIANTS = {
 # languages show no country: none of today is theirs.
 KEY_LABELS = {"rlRS": "srl-RS", "tfTR": "trf-TR", "bpBG": "bgp-BG", "gpGR": "elp-GR",
               "ilCA": "iul-CA", "utSY": "uga", "opIR": "peo",
-              "fkSE": "gem", "gtUA": "got", "ogIE": "sga"}
+              "fkSE": "gem", "gtUA": "got", "ogIE": "sga", "jwID": "jvj-ID"}
 
 
 def key_label(code, tag):

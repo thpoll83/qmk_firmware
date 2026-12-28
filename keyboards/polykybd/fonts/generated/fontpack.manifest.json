@@ -1,7 +1,7 @@
 {
   "abi_version": 4,
-  "font_count": 231,
-  "total_size": 947548,
+  "font_count": 245,
+  "total_size": 971232,
   "fonts": [
     {
       "all_fonts_index": 2,
@@ -1379,12 +1379,96 @@
     },
     {
       "all_fonts_index": 253,
+      "symbol": "NotoSansMongolian_Regular_Mongolian_14pt16b",
+      "first": 6144,
+      "last": 6210
+    },
+    {
+      "all_fonts_index": 254,
+      "symbol": "NotoSansMongolian_Regular_MongolianCtrl_16pt16b",
+      "first": 6155,
+      "last": 6158
+    },
+    {
+      "all_fonts_index": 255,
+      "symbol": "NotoSansMongolian_Regular_MongolianSym_16pt16b",
+      "first": 8239,
+      "last": 8265
+    },
+    {
+      "all_fonts_index": 256,
+      "symbol": "unifont_InvisibleBox_32px16b",
+      "first": 8203,
+      "last": 8205
+    },
+    {
+      "all_fonts_index": 257,
+      "symbol": "NotoSansTC_Regular_VerticalForms_16pt16b",
+      "first": 65044,
+      "last": 65073
+    },
+    {
+      "all_fonts_index": 258,
+      "symbol": "NotoSansJavanese_Regular_Javanese_12pt16b",
+      "first": 43396,
+      "last": 43487
+    },
+    {
+      "all_fonts_index": 259,
+      "symbol": "NotoSansJavanese_Regular_JavaneseMatra_12pt7b",
+      "first": 58240,
+      "last": 58261
+    },
+    {
+      "all_fonts_index": 260,
+      "symbol": "NotoSansJavanese_Regular_JavaneseTall_11pt7b",
+      "first": 58262,
+      "last": 58262
+    },
+    {
+      "all_fonts_index": 261,
+      "symbol": "NotoSansJavanese_Regular_JavaneseHint_17px16b",
+      "first": 895364,
+      "last": 895455
+    },
+    {
+      "all_fonts_index": 262,
+      "symbol": "NotoSansJavanese_Regular_JavaneseHintMatra_17px7b",
+      "first": 910208,
+      "last": 910230
+    },
+    {
+      "all_fonts_index": 263,
+      "symbol": "NotoSansAdlam_Regular_Adlam_16pt16b",
+      "first": 125184,
+      "last": 125279
+    },
+    {
+      "all_fonts_index": 264,
+      "symbol": "NotoSansAdlam_Regular_AdlamMatra_16pt7b",
+      "first": 58272,
+      "last": 58278
+    },
+    {
+      "all_fonts_index": 265,
+      "symbol": "NotoSansAdlam_Regular_AdlamPunct_16pt16b",
+      "first": 11816,
+      "last": 11841
+    },
+    {
+      "all_fonts_index": 266,
+      "symbol": "NotoSansAdlam_Regular_AdlamSemicolon_16pt16b",
+      "first": 8271,
+      "last": 8271
+    },
+    {
+      "all_fonts_index": 267,
       "symbol": "NotoColorEmoji_Regular_LangFlags_20pt7b",
       "first": 57344,
       "last": 57534
     },
     {
-      "all_fonts_index": 254,
+      "all_fonts_index": 268,
       "symbol": "PolyHintIcons",
       "first": 1048832,
       "last": 1048898

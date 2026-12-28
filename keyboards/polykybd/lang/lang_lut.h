@@ -295,6 +295,9 @@ enum lang_layer {
     LANG_FKSE,
     LANG_GTUA,
     LANG_OGIE,
+    LANG_MNCN,
+    LANG_JWID,
+    LANG_FFGN,
     //[[[end]]]
     NUM_LANG };
 

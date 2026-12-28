@@ -2337,6 +2337,147 @@
       "render_height": 40,
       "source": "noto-sans-ogham",
       "source_file": "NotoSansOgham-Regular.ttf"
+    },
+    "253": {
+      "size": 14,
+      "hinting": "auto",
+      "variant": "_Mongolian_",
+      "render_height": 40,
+      "source": "noto-sans-mongolian",
+      "source_file": "NotoSansMongolian-Regular.ttf"
+    },
+    "254": {
+      "size": 16,
+      "hinting": "auto",
+      "variant": "_MongolianCtrl_",
+      "render_height": 40,
+      "source": "noto-sans-mongolian",
+      "source_file": "NotoSansMongolian-Regular.ttf"
+    },
+    "255": {
+      "size": 16,
+      "hinting": "auto",
+      "variant": "_MongolianSym_",
+      "render_height": 40,
+      "source": "noto-sans-mongolian",
+      "source_file": "NotoSansMongolian-Regular.ttf"
+    },
+    "256": {
+      "pixel_size": 32,
+      "hinting": "auto",
+      "variant": "_InvisibleBox_",
+      "render_height": 40,
+      "source": "unifont",
+      "source_file": "unifont.otf"
+    },
+    "257": {
+      "size": 16,
+      "hinting": "auto",
+      "variant": "_VerticalForms_",
+      "render_height": 40,
+      "xshift": -14,
+      "weight": 500,
+      "source": "noto-sans-tc",
+      "source_file": "NotoSansTC-Regular.ttf"
+    },
+    "258": {
+      "size": 12,
+      "hinting": "auto",
+      "variant": "_Javanese_",
+      "render_height": 40,
+      "weight": 400,
+      "source": "noto-sans-javanese",
+      "source_file": "NotoSansJavanese-Regular.ttf"
+    },
+    "259": {
+      "size": 12,
+      "hinting": "auto",
+      "variant": "_JavaneseMatra_",
+      "render_height": 40,
+      "weight": 400,
+      "source": "noto-sans-javanese",
+      "sequence": "25CC A980, 25CC A981, 25CC A982, 25CC A983, 25CC A9B3, 25CC A9B4, 25CC A9B5, 25CC A9B6, 25CC A9B7, 25CC A9B8, 25CC A9B9, 25CC A9BA, 25CC A9BC, 25CC A9BD, 25CC A9BE, 25CC A9BF, 25CC A9C0, A984 A9BC, A984 A9B4, 25CC A9C0 A9AD, 25CC A9C0 A9AE, 25CC A9BA A9B4",
+      "composite": true,
+      "seq_first": 58240,
+      "source_file": "NotoSansJavanese-Regular.ttf"
+    },
+    "260": {
+      "size": 11,
+      "hinting": "auto",
+      "variant": "_JavaneseTall_",
+      "render_height": 40,
+      "weight": 400,
+      "source": "noto-sans-javanese",
+      "sequence": "25CC A9BB",
+      "composite": true,
+      "seq_first": 58262,
+      "source_file": "NotoSansJavanese-Regular.ttf"
+    },
+    "261": {
+      "pixel_size": 17,
+      "hinting": "auto",
+      "variant": "_JavaneseHint_",
+      "render_height": 40,
+      "yadvance": 40,
+      "weight": 400,
+      "offset": 851968,
+      "bits": 32,
+      "source": "noto-sans-javanese",
+      "source_file": "NotoSansJavanese-Regular.ttf"
+    },
+    "262": {
+      "pixel_size": 17,
+      "hinting": "auto",
+      "variant": "_JavaneseHintMatra_",
+      "render_height": 40,
+      "yadvance": 40,
+      "weight": 400,
+      "bits": 32,
+      "source": "noto-sans-javanese",
+      "sequence": "25CC A980, 25CC A981, 25CC A982, 25CC A983, 25CC A9B3, 25CC A9B4, 25CC A9B5, 25CC A9B6, 25CC A9B7, 25CC A9B8, 25CC A9B9, 25CC A9BA, 25CC A9BC, 25CC A9BD, 25CC A9BE, 25CC A9BF, 25CC A9C0, A984 A9BC, A984 A9B4, 25CC A9C0 A9AD, 25CC A9C0 A9AE, 25CC A9BA A9B4, 25CC A9BB",
+      "composite": true,
+      "seq_first": 910208,
+      "source_file": "NotoSansJavanese-Regular.ttf"
+    },
+    "263": {
+      "size": 16,
+      "hinting": "auto",
+      "variant": "_Adlam_",
+      "render_height": 40,
+      "weight": 500,
+      "bits": 32,
+      "source": "noto-sans-adlam",
+      "source_file": "NotoSansAdlam-Regular.ttf"
+    },
+    "264": {
+      "size": 16,
+      "hinting": "auto",
+      "variant": "_AdlamMatra_",
+      "render_height": 40,
+      "weight": 500,
+      "source": "noto-sans-adlam",
+      "sequence": "25CC 1E944, 25CC 1E945, 25CC 1E946, 25CC 1E947, 25CC 1E948, 25CC 1E949, 25CC 1E94A",
+      "composite": true,
+      "seq_first": 58272,
+      "source_file": "NotoSansAdlam-Regular.ttf"
+    },
+    "265": {
+      "size": 16,
+      "hinting": "auto",
+      "variant": "_AdlamPunct_",
+      "render_height": 40,
+      "weight": 500,
+      "source": "noto-sans-adlam",
+      "source_file": "NotoSansAdlam-Regular.ttf"
+    },
+    "266": {
+      "size": 16,
+      "hinting": "auto",
+      "variant": "_AdlamSemicolon_",
+      "render_height": 40,
+      "weight": 500,
+      "source": "noto-sans-adlam",
+      "source_file": "NotoSansAdlam-Regular.ttf"
     }
   }
 }

@@ -711,6 +711,9 @@ static const char k_lang_codes[] =
     "fkSE"
     "gtUA"
     "ogIE"
+    "mnCN"
+    "jwID"
+    "ffGN"
     //[[[end]]]
     ;
 _Static_assert(sizeof(k_lang_codes) == NUM_LANG * 4u + 1u,
@@ -727,8 +730,8 @@ _ver, _crc = lang_sets.check(languages)
 cog.outl(f"#define LANG_SET_VERSION {_ver}u")
 cog.outl(f"#define LANG_SET_CRC32   0x{_crc:08x}u")
 ]]]*/
-#define LANG_SET_VERSION 8u
-#define LANG_SET_CRC32   0x8c375be6u
+#define LANG_SET_VERSION 9u
+#define LANG_SET_CRC32   0xcba5b910u
 //[[[end]]]
 
 // The language tag of each built-in language (protocol v47), 9 bytes each, indexed by
@@ -999,8 +1002,11 @@ static const char k_lang_tags[] =
     "gem\0\0\0\0SE"  // gem-SE
     "got\0\0\0\0UA"  // got-UA
     "sga\0\0\0\0IE"  // sga-IE
+    "mn\0MongCN"  // mn-Mong-CN
+    "jv\0JavaID"  // jv-Java-ID
+    "ff\0AdlmGN"  // ff-Adlm-GN
     ;
-#define LANG_SET_TAG_CRC32 0xc290d4c9u
+#define LANG_SET_TAG_CRC32 0x13408b36u
 //[[[end]]]
 _Static_assert(sizeof(k_lang_tags) == NUM_LANG * LANG_TAG_BYTES + 1u,
                "k_lang_tags must have one 9-byte entry per enum lang value");
@@ -1823,6 +1829,9 @@ static const uint8_t k_lang_pairs[NUM_LANG * 2u] = {
         0xd3, 0xc4,  // fkSE
         0xd4, 0xe5,  // gtUA
         0xd5, 0x65,  // ogIE
+        0x69, 0x2f,  // mnCN
+        0xd6, 0x64,  // jwID
+        0x2b, 0x55,  // ffGN
         //[[[end]]]
     };
 
@@ -1850,7 +1859,7 @@ static const char k_iso_lang[] =
         "nyocojomorospapiplpsptqurmrnrorurwsascsdsesgsisk"
         "slsmsnsosqsrssstsusvswtatetgthtitktltntotrtstttw"
         "tyugukuruzvevivowawoxhyiyozazhzuhwnhckzgnqkbtprr"
-        "qaqbqccgdscbszatfusxctpzrltfbpgpilutopfkgtog"
+        "qaqbqccgdscbszatfusxctpzrltfbpgpilutopfkgtogjw"
         ;
     static const char k_iso_country[] =
         "ADAEAFAGAIALAMAOAQARASATAUAWAXAZBABBBDBEBFBGBHBI"

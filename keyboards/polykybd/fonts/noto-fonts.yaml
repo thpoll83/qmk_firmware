@@ -116,6 +116,15 @@ fonts:
   - name: Noto Sans Ogham
     url: https://raw.githubusercontent.com/google/fonts/main/ofl/notosansogham/NotoSansOgham-Regular.ttf
     dest: noto-sans-ogham/NotoSansOgham-Regular.ttf
+  - name: Noto Sans Mongolian
+    url: https://raw.githubusercontent.com/google/fonts/main/ofl/notosansmongolian/NotoSansMongolian-Regular.ttf
+    dest: noto-sans-mongolian/NotoSansMongolian-Regular.ttf
+  - name: Noto Sans Javanese
+    url: https://raw.githubusercontent.com/google/fonts/main/ofl/notosansjavanese/NotoSansJavanese%5Bwght%5D.ttf
+    dest: noto-sans-javanese/NotoSansJavanese-Regular.ttf
+  - name: Noto Sans Adlam
+    url: https://raw.githubusercontent.com/google/fonts/main/ofl/notosansadlam/NotoSansAdlam%5Bwght%5D.ttf
+    dest: noto-sans-adlam/NotoSansAdlam-Regular.ttf
   - name: Noto Emoji (monochrome)
     url: https://raw.githubusercontent.com/google/fonts/main/ofl/notoemoji/NotoEmoji%5Bwght%5D.ttf
     dest: Noto_Emoji/static/NotoEmoji-Medium.ttf

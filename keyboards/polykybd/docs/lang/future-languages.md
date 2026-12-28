@@ -310,8 +310,8 @@ new flags: AL MD TM SO RW).
 | `syllabic` bundle slot (also the ancient scripts and Adlam) | 68,692 B | 98,304 B | 28 KB |
 | `symbol` bundle slot (layout v6) | 98,892 B | 114,688 B | 15 KB |
 
-The `syllabic` bundle slot runs out first: Adlam took 6 KB of it. A new script needs one to
-five of the 139 free font places. The `flags` slot holds about 127 more flags. The
+A new script needs one to five of the 139 free font places, and room in its bundle slot:
+Adlam took 6 KB, Mongolian and Javanese together 17 KB. The `flags` slot holds about 127 more flags. The
 language number (16 bits since v49) leaves room for 7922 more languages (16 user
 languages since v51); the recents row holds every language number since v51.
 

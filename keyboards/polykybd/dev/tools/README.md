@@ -84,6 +84,8 @@ Each check exits 1 on a failure, so it can gate a commit.
   DoomPack `.plyx`, in place, and verifies it before it writes.
 - `make_hand_uf2.py`: builds a UF2 that writes one half's handedness stamp to the
   sector at `FW_HAND_STAMP_OFFSET` (`base/hand_stamp.h`). `--verify` checks a file.
+- `perf_references.py`: finds the perf reports of the last release and of `PolyKybd` before a
+  change, for the perf job of `qmk-test.yml`. Tests in `tests/perf_references_test.py`.
 - `require_fwapply_run.py`: the release gate. Refuses to publish unless a
   firmware-APPLY run of `qmk-test.yml` covers the release commit, or an ancestor
   whose delta is only the version bump. Needs `GH_TOKEN`, `REPO` and `SHA`;

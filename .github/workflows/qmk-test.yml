@@ -526,13 +526,50 @@ jobs:
           path: "*_perf_hil_*.uf2"
           retention-days: 7
 
+  # The two reports the measurement is compared with: the last release and the run on
+  # PolyKybd before this change. Not on the rig, which gets no token for this.
+  perf-references:
+    name: Find perf references
+    needs: build-perf
+    if: ${{ !cancelled() && needs.build-perf.result == 'success' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      release_name: ${{ steps.find.outputs.release_name }}
+      before_name: ${{ steps.find.outputs.before_name }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          sparse-checkout: keyboards/polykybd/dev/tools
+
+      - id: find
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          RELEASE_TAG: ${{ startsWith(github.ref, 'refs/tags/') && github.ref_name || '' }}
+        run: |
+          mkdir -p references
+          python3 keyboards/polykybd/dev/tools/perf_references.py \
+            --repo "$GITHUB_REPOSITORY" --sha "$GITHUB_SHA" \
+            --base "$BASE_SHA" --tag "$RELEASE_TAG" --out references
+
+      - uses: actions/upload-artifact@v6
+        with:
+          name: perf-references
+          path: references/
+          if-no-files-found: ignore
+          retention-days: 7
+
   perf-test:
     name: Performance measurement (split72)
     # Ordered after hil-test so the two rig jobs can't interleave their flashes.
     # `!cancelled()` so a red HIL suite doesn't skip the measurement — a perf number
     # is often exactly what explains a timing-related HIL failure. It still needs
     # its own build to have succeeded.
-    needs: [build-perf, hil-test]
+    # Without the references it still measures, so only build-perf has to succeed.
+    needs: [build-perf, hil-test, perf-references]
     if: ${{ !cancelled() && needs.build-perf.result == 'success' }}
     runs-on: [self-hosted, polykybd-ctnd]
     # The rig runs one job at a time, so a hung flash would otherwise hold every
@@ -600,11 +637,30 @@ jobs:
           name: firmware-perf
           path: ${{ steps.ctnd.outputs.dir }}/firmware
 
+      # There is no artifact when neither reference exists.
+      - uses: actions/download-artifact@v7
+        continue-on-error: true
+        with:
+          name: perf-references
+          path: ${{ runner.temp }}/perf-references
+
       - name: Measure
+        env:
+          RELEASE_NAME: ${{ needs.perf-references.outputs.release_name }}
+          BEFORE_NAME: ${{ needs.perf-references.outputs.before_name }}
         run: |
           cd ${{ steps.ctnd.outputs.dir }}
           set -o pipefail
+          refs=()
+          dir="$RUNNER_TEMP/perf-references"
+          if [ -f "$dir/release.json" ]; then
+            refs+=(--baseline "$dir/release.json" --baseline-name "$RELEASE_NAME")
+          fi
+          if [ -f "$dir/before.json" ]; then
+            refs+=(--before "$dir/before.json" --before-name "$BEFORE_NAME")
+          fi
           venv/bin/python -u -m station.perf_runner \
+            "${refs[@]}" \
             --left  "firmware/${{ needs.build-perf.outputs.hil_left }}" \
             --right "firmware/${{ needs.build-perf.outputs.hil_right }}" \
             --label split72 \
@@ -612,9 +668,8 @@ jobs:
             --markdown /tmp/perf-report.md \
             2>&1 | tee /tmp/perf-run.log
 
-      # The JSON is what you commit to polykybd-ctnd's perf/baselines/split72.json
-      # to move the baseline — there is deliberately no automatic baseline update
-      # (an auto-updating baseline ratchets a slow regression in silently).
+      # On a release this report becomes a release asset (perf-release-asset), and later
+      # runs are compared with it (polykybd-ctnd perf/baselines/README.md).
       # !cancelled(), not always(): the report still goes out after a failed run,
       # but a cancelled run stops here (GitHub support's advice, 2026-11-26).
       - name: Upload perf report
@@ -649,6 +704,29 @@ jobs:
               issue_number: context.issue.number,
               body,
             });
+
+  # The perf report of a release stays with the release: artifacts expire after 30 days.
+  # release.yml starts this workflow on the tag.
+  perf-release-asset:
+    name: Attach the perf report to the release
+    needs: perf-test
+    if: ${{ !cancelled() && needs.perf-test.result == 'success' && startsWith(github.ref, 'refs/tags/PolyKybd-fw-v') }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/download-artifact@v7
+        with:
+          name: perf-report
+
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          asset="perf_split72_v${TAG#PolyKybd-fw-v}.json"
+          cp perf-report.json "$asset"
+          gh release upload "$TAG" "$asset" --clobber --repo "$GITHUB_REPOSITORY"
 
   # ── FW-9 signed DOOM engine-pack HIL coverage (opt-in) ─────────────────────
   # Builds a HIL image + a matching signed .plyx so the rig can exercise the

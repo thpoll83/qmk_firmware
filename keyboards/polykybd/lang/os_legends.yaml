@@ -8456,6 +8456,46 @@ mh-MH:
     KC_SEMICOLON: {altgr: "ARMENIAN_2026"}
     KC_SLASH: {altgr: "DEVISION_SIGN"}
 
+# No system layout: the keys that the Windows layout leaves empty have more runes
+# (docs/lang/ancient-scripts.md).
+fk-SE:
+  linux:
+    KC_1: {base: "ᛆ"}
+    KC_2: {base: "ᚭ"}
+    KC_3: {base: "ᚽ"}
+    KC_4: {base: "ᛌ"}
+    KC_5: {base: "ᛓ"}
+    KC_6: {base: "ᛙ"}
+    KC_MINUS: {base: "ᛧ"}
+    KC_EQUAL: {base: "ᛄ"}
+    KC_LBRC: {base: "ᚪ"}
+    KC_RBRC: {base: "ᚫ"}
+    KC_C: {base: "ᛍ", shift: "ᚳ"}
+    KC_V: {base: "ᚡ"}
+    KC_X: {base: "ᛪ"}
+    KC_E: {shift: "ᛠ"}
+    KC_I: {shift: "ᛡ"}
+    KC_O: {shift: "ᚩ"}
+    KC_Y: {shift: "ᚣ"}
+  macos:
+    KC_1: {base: "ᛆ"}
+    KC_2: {base: "ᚭ"}
+    KC_3: {base: "ᚽ"}
+    KC_4: {base: "ᛌ"}
+    KC_5: {base: "ᛓ"}
+    KC_6: {base: "ᛙ"}
+    KC_MINUS: {base: "ᛧ"}
+    KC_EQUAL: {base: "ᛄ"}
+    KC_LBRC: {base: "ᚪ"}
+    KC_RBRC: {base: "ᚫ"}
+    KC_C: {base: "ᛍ", shift: "ᚳ"}
+    KC_V: {base: "ᚡ"}
+    KC_X: {base: "ᛪ"}
+    KC_E: {shift: "ᛠ"}
+    KC_I: {shift: "ᛡ"}
+    KC_O: {shift: "ᚩ"}
+    KC_Y: {shift: "ᚣ"}
+
 gt-UA:
   linux:
     KC_C: {base: "c", shift: 'U"\x19" U"C"'}
@@ -8488,3 +8528,23 @@ og-IE:
     KC_DOT: {base: "᚛"}
     KC_SLASH: {base: "OGHAM_1680"}
     KC_NONUS_BACKSLASH: {base: "᚛", shift: 'U"\x19" U"᚜"', caps: "᚛"}
+  macos:                                      # no system layout: the empty keys are as in en-US
+    KC_1: {base: "1", shift: "!", caps: "1", altgr: ""}
+    KC_2: {base: "2", shift: "@", caps: "2", altgr: ""}
+    KC_3: {base: "3", shift: "#", caps: "3", altgr: ""}
+    KC_4: {base: "4", shift: "$", caps: "4", altgr: ""}
+    KC_5: {base: "5", shift: "%", caps: "5", altgr: ""}
+    KC_6: {base: "6", shift: "^", caps: "6", altgr: ""}
+    KC_7: {base: "7", shift: "&", caps: "7", altgr: ""}
+    KC_8: {base: "8", shift: "*", caps: "8", altgr: ""}
+    KC_9: {base: "9", shift: "(", caps: "9", altgr: ""}
+    KC_0: {base: "ZERO", shift: ")", caps: "ZERO", altgr: ""}
+    KC_GRAVE: {base: "`", shift: "~", caps: "`"}
+    KC_MINUS: {base: "-", shift: "_", caps: "-"}
+    KC_EQUAL: {base: "EQUALS", shift: "+", caps: "EQUALS"}
+    KC_LBRC: {base: "[", shift: "{", caps: "["}
+    KC_RBRC: {base: "]", shift: "}", caps: "]"}
+    KC_SEMICOLON: {base: ";", shift: ":", caps: ";"}
+    KC_COMMA: {base: "COMMA", shift: "<", caps: "COMMA"}
+    KC_DOT: {base: ".", shift: ">", caps: "."}
+    KC_SLASH: {base: "/", shift: "?", caps: "/"}

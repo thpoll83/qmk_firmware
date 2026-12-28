@@ -15,14 +15,18 @@ def chars(first, last):
 
 
 class CuneiformTest(unittest.TestCase):
-    def types(self, tag):
-        """{character: ["KC_A shift"]}: what each legend types, taken through the firmware's C code."""
+    def types(self, tag, os_name=None):
+        """{character: ["KC_A shift"]}: what each legend types, taken through the firmware's C code.
+        `os_name`: with the cells of os_legends.yaml for that system."""
+        own = (sa.legends.load("os_legends.yaml").get(tag) or {}).get(os_name) or {}
         glyph = {n: int(str(h), 16) for n, h in sa.legends.load("lut/named_glyphs.yaml")["glyphs"]}
         out = {}
         for column, level, shift, altgr in ((0, "", False, False), (1, "shift", True, False),
                                             (3, "altgr", False, True), (3, "shift+altgr", True, True)):
-            rows = [(row, cells[column]) for row, cells in sa.legends.tables()[tag].items()
-                    if row.startswith("KC_") and cells and cells[column]]
+            name = ("base", "shift", "caps", "altgr")[column]
+            rows = [(row, own.get(row, {}).get(name, cells[column])) for row, cells in sa.legends.tables()[tag].items()
+                    if row.startswith("KC_") and cells]
+            rows = [(row, cell) for row, cell in rows if cell]
             legends = []
             for _row, cell in rows:
                 cps = sa.resolve_cell(cell, glyph)

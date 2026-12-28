@@ -9,6 +9,8 @@ import cuneiform_test as cuneiform
 
 ELDER = "ᚠᚢᚦᚨᚱᚲᚷᚹᚺᚾᛁᛃᛇᛈᛉᛊᛏᛒᛖᛗᛚᛜᛞᛟ"
 YOUNGER = "ᚠᚢᚦᚬᚱᚴᚼᚾᛁᛅᛋᛏᛒᛘᛚᛦ"
+ANGLO_SAXON = "ᚠᚢᚦᚩᚱᚳᚷᚹᚻᚾᛁᛄᛇᛈᛉᛋᛏᛒᛖᛗᛚᛝᛟᛞᚪᚫᚣᛡᛠ"
+VARIANTS = "ᚭᚽᛆᛌᛓᛙᛧ"           # Windows types these with the dead key \
 
 
 class AncientScriptsTest(unittest.TestCase):
@@ -20,6 +22,19 @@ class AncientScriptsTest(unittest.TestCase):
         self.assertEqual((set(ELDER) | set(YOUNGER)) - set(types), set())
         self.assertEqual({r for r in ELDER if types[r][0].endswith("shift")}, set())
         self.assertEqual((types["ᚲ"], types["ᚴ"]), (["KC_K"], ["KC_K shift"]))
+
+    def test_more_runes_without_a_system_layout(self):
+        self.assertEqual((len(ANGLO_SAXON), len(VARIANTS)), (29, 7))
+        for os_name in ("linux", "macos"):
+            types = self.types("fk-SE", os_name)
+            self.assertEqual(set(ELDER + YOUNGER + ANGLO_SAXON + VARIANTS) - set(types), set())
+            self.assertEqual((types["ᛆ"], types["1"]), (["KC_1"], ["KC_1 altgr", "KC_1 shift+altgr"]))
+        self.assertNotIn("ᛆ", self.types("fk-SE", "windows"))
+
+    def test_ogham_on_macos_has_digits_and_punctuation(self):
+        types = self.types("og-IE", "macos")
+        self.assertEqual((cuneiform.chars(0x1680, 0x169C) | set("1234567890!@#$%^&*()`~-_=+[]{};:,<.>/?")) - set(types), set())
+        self.assertEqual((types["1"], types["\u1680"]), (["KC_1"], ["KC_QUOTE"]))
 
     def test_every_gothic_letter(self):
         types = self.types("gt-UA")

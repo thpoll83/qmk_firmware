@@ -27,7 +27,7 @@ SIGNS = {"EUR": "€", "GBP": "£", "INR": "₹", "RUB": "₽", "UAH": "₴", "T
          "NGN": "₦", "KZT": "₸", "GEL": "₾", "AMD": "֏", "AZN": "₼", "PYG": "₲", "GHS": "₵", "CRC": "₡",
          "PHP": "₱", "BDT": "৳", "KHR": "៛", "LAK": "₭", "MNT": "₮", "IRR": "﷼"}
 # Ancient languages: the country in the tag is where they were written, its money is not theirs
-ANCIENT = ("ut-SY", "op-IR")
+ANCIENT = ("ut-SY", "op-IR", "fk-SE", "gt-UA", "og-IE")
 
 
 def tags():

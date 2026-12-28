@@ -63,8 +63,6 @@ fetch "https://raw.githubusercontent.com/Tosche/Alcarin-Tengwar/main/Fonts%20Sta
 # ---------------------------------------------------------------------------
 # 2026-07 glyph-script expansion — 9 more scripts in the "fantasy" bundle.
 # Fetchable-URL sources (OFL / CC0):
-fetch "https://raw.githubusercontent.com/google/fonts/main/ofl/notosansrunic/NotoSansRunic-Regular.ttf" \
-      "fantasy/NotoSansRunic-Regular.ttf"                                    # Elder Futhark (OFL)
 fetch "https://raw.githubusercontent.com/standardgalactic/alphabet/core/Sga-Regular.ttf" \
       "fantasy/Sga-Regular.ttf"                                              # Standard Galactic (CC0)
 fetch "https://raw.githubusercontent.com/kittykatattack/ga/master/examples/fonts/PetMe64.ttf" \

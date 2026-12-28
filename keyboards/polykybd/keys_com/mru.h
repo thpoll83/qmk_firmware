@@ -39,8 +39,7 @@ void     mru_emoji_clear(void);
 void     mru_emoji_set_all(const uint16_t codes[MRU_CAP]);
 
 // ── Language recents (language numbers, base/lang_num.h) ─────────────────────
-// Stored in the byte form, so a language with no byte form (a built-in at 252 or
-// above) is not pushed.
+// 16-bit numbers, in the EEPROM and the split sync too (v51), so every language can be here.
 void        mru_lang_push(poly_lang_t lang);
 void        mru_lang_remove(poly_lang_t lang);
 poly_lang_t mru_lang_get(uint8_t pos);   // MRU_LANG_EMPTY if empty

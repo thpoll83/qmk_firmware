@@ -292,6 +292,9 @@ enum lang_layer {
     LANG_ILCA,
     LANG_UTSY,
     LANG_OPIR,
+    LANG_FKSE,
+    LANG_GTUA,
+    LANG_OGIE,
     //[[[end]]]
     NUM_LANG };
 

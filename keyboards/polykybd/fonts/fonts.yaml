@@ -49,6 +49,8 @@ sources:
   noto-sans-cherokee:  fonts/noto-sans-cherokee/NotoSansCherokee-Regular.ttf
   noto-sans-ugaritic:  fonts/noto-sans-ugaritic/NotoSansUgaritic-Regular.ttf
   noto-sans-old-persian: fonts/noto-sans-old-persian/NotoSansOldPersian-Regular.ttf
+  noto-sans-gothic:    fonts/noto-sans-gothic/NotoSansGothic-Regular.ttf
+  noto-sans-ogham:     fonts/noto-sans-ogham/NotoSansOgham-Regular.ttf
   # Alcarin Tengwar (OFL 1.1) — the "fantasy" glyph-script bundle (no Noto Tengwar exists).
   alcarin-tengwar:     fonts/tengwar/AlcarinTengwar-Regular.otf
   # 2026-07 glyph-script expansion — all in the "fantasy" bundle (HID cmd 30).
@@ -151,7 +153,7 @@ bundles:
     # 96 -> 80 KB. mideast ends where it did, so no later slot moves.
     - {id: symbol,   slot_kb: 112,  categories: [symbols], pack_extra: [PolyHintIcons]}
     - {id: mideast,  slot_kb: 80,   categories: [arabic, hebrew, ethiopic, tifinagh, nko, cuneiform]}
-    - {id: syllabic, slot_kb: 96,   categories: [canadian, cherokee]}
+    - {id: syllabic, slot_kb: 96,   categories: [canadian, cherokee, ancient]}
     # Layout v5: asia 128 -> 256 KB for the tier 3 Indic and Southeast Asian
     # scripts (about 99 KB). flags, emoji, emojidict, fantasy and latinbig each
     # start 128 KB later, so a keyboard re-flashes them once; latinbig gives the
@@ -345,6 +347,9 @@ categories:
   cuneiform:
     output: cuneiform_fonts.h
     defaults: {size: 16, render_height: 40, hinting: auto, bits: 32}
+  ancient:
+    output: ancient_fonts.h
+    defaults: {size: 16, render_height: 40, hinting: auto}
   tengwar:
     # Glyph-script OVERRIDE (not a language): Tengwar letters/digits for the
     # "fantasy" bundle. The font entry uses sequence -F to relocate the CSUR
@@ -787,3 +792,9 @@ fonts:
   # The two cuneiform alphabets. Sumerian and Akkadian cuneiform (U+12000..) is not here.
   - {category: cuneiform, variant: _Ugaritic_, source: noto-sans-ugaritic, ranges: [[0x10380, 0x1039f]], note: 'Ugaritic block for ut-SY (xkb ancient(uga)).'}
   - {category: cuneiform, variant: _OldPersian_, source: noto-sans-old-persian, ranges: [[0x103a0, 0x103d5]], note: 'Old Persian block for op-IR: 36 signs, 8 word signs, the word divider and 5 numbers.'}
+  # The scripts of docs/lang/ancient-scripts.md. The runes of the glyph script (category
+  # gscript) are 26 of these at private code points, one for each letter of the alphabet.
+  - {category: ancient, variant: _RunicText_, source: noto-sans-runic, ranges: [[0x16a0, 0x16f8]], note: 'Runic block for fk-SE (Windows Futhark).'}
+  - {category: ancient, variant: _Gothic_, source: noto-sans-gothic, bits: 32, ranges: [[0x10330, 0x1034a]], note: 'Gothic block for gt-UA.'}
+  - {category: ancient, variant: _GothicJoined_, source: noto-sans-gothic, extra_args: ['-F0xE4F8', '-C'], sequence: '10339 0308, 25CC 0331 0304, 25CC 0305', note: 'Three keys of gt-UA on Windows: 𐌹̈ on Y, the two lines of a number on ` and the overline on the backslash key.'}
+  - {category: ancient, variant: _Ogham_, source: noto-sans-ogham, size: 20, ranges: [[0x1680, 0x169c]], note: 'Ogham block for og-IE. Larger, because the letters differ only in the number of strokes.'}

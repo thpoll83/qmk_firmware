@@ -708,6 +708,9 @@ static const char k_lang_codes[] =
     "ilCA"
     "utSY"
     "opIR"
+    "fkSE"
+    "gtUA"
+    "ogIE"
     //[[[end]]]
     ;
 _Static_assert(sizeof(k_lang_codes) == NUM_LANG * 4u + 1u,
@@ -724,8 +727,8 @@ _ver, _crc = lang_sets.check(languages)
 cog.outl(f"#define LANG_SET_VERSION {_ver}u")
 cog.outl(f"#define LANG_SET_CRC32   0x{_crc:08x}u")
 ]]]*/
-#define LANG_SET_VERSION 7u
-#define LANG_SET_CRC32   0x76a739b5u
+#define LANG_SET_VERSION 8u
+#define LANG_SET_CRC32   0x8c375be6u
 //[[[end]]]
 
 // The language tag of each built-in language (protocol v47), 9 bytes each, indexed by
@@ -993,8 +996,11 @@ static const char k_lang_tags[] =
     "iu\0LatnCA"  // iu-Latn-CA
     "uga\0\0\0\0SY"  // uga-SY
     "peo\0\0\0\0IR"  // peo-IR
+    "gem\0\0\0\0SE"  // gem-SE
+    "got\0\0\0\0UA"  // got-UA
+    "sga\0\0\0\0IE"  // sga-IE
     ;
-#define LANG_SET_TAG_CRC32 0x4b63c626u
+#define LANG_SET_TAG_CRC32 0xc290d4c9u
 //[[[end]]]
 _Static_assert(sizeof(k_lang_tags) == NUM_LANG * LANG_TAG_BYTES + 1u,
                "k_lang_tags must have one 9-byte entry per enum lang value");
@@ -1814,6 +1820,9 @@ static const uint8_t k_lang_pairs[NUM_LANG * 2u] = {
         0xd0, 0x25,  // ilCA
         0xd1, 0xd3,  // utSY
         0xd2, 0x6b,  // opIR
+        0xd3, 0xc4,  // fkSE
+        0xd4, 0xe5,  // gtUA
+        0xd5, 0x65,  // ogIE
         //[[[end]]]
     };
 
@@ -1841,7 +1850,7 @@ static const char k_iso_lang[] =
         "nyocojomorospapiplpsptqurmrnrorurwsascsdsesgsisk"
         "slsmsnsosqsrssstsusvswtatetgthtitktltntotrtstttw"
         "tyugukuruzvevivowawoxhyiyozazhzuhwnhckzgnqkbtprr"
-        "qaqbqccgdscbszatfusxctpzrltfbpgpilutop"
+        "qaqbqccgdscbszatfusxctpzrltfbpgpilutopfkgtog"
         ;
     static const char k_iso_country[] =
         "ADAEAFAGAIALAMAOAQARASATAUAWAXAZBABBBDBEBFBGBHBI"

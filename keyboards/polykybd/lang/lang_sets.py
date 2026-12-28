@@ -53,6 +53,7 @@ PRIVATE_TAG_LANGS = {
     "nq": "nqo", "kb": "kab", "tp": "tpi", "rr": "rar",
     "cg": "cnr", "ds": "dsb", "cb": "csb", "sz": "szl", "at": "ast", "fu": "fur",
     "sx": "scn", "ct": "crh", "pz": "pol", "ut": "uga", "op": "peo",
+    "fk": "gem", "gt": "got", "og": "sga",
 }
 
 # A second layout of a language that is already built in, whose tag keeps the language's
@@ -70,7 +71,8 @@ PRIVATE_TAG_VARIANTS = {
 # part, which would be the label of the language's first layout ("sr-RS"). The ancient
 # languages show no country: none of today is theirs.
 KEY_LABELS = {"rlRS": "srl-RS", "tfTR": "trf-TR", "bpBG": "bgp-BG", "gpGR": "elp-GR",
-              "ilCA": "iul-CA", "utSY": "uga", "opIR": "peo"}
+              "ilCA": "iul-CA", "utSY": "uga", "opIR": "peo",
+              "fkSE": "gem", "gtUA": "got", "ogIE": "sga"}
 
 
 def key_label(code, tag):

@@ -1013,3 +1013,15 @@ languages:
     windows: {none: "no Windows layout types Old Persian"}
     linux: {none: "no xkb layout types Old Persian"}
     macos: {none: "no Apple layout types Old Persian"}
+  fk-SE:
+    windows: {klid: "00120c00", why: "not on Microsoft's list; the Windows layout for runes"}  # Futhark
+    linux: {none: "no xkb layout types runes"}
+    macos: {none: "no Apple layout types runes"}
+  gt-UA:
+    windows: {klid: "000c0c00", why: "not on Microsoft's list; the Windows layout for Gothic"}  # Gothic
+    linux: {xkb: "ancient(got)"}
+    macos: {none: "no Apple layout types Gothic"}
+  og-IE:
+    windows: {klid: "00040c00", why: "not on Microsoft's list; the Windows layout for Ogham"}  # Ogham
+    linux: {xkb: "ie(ogam)"}
+    macos: {none: "no Apple layout types Ogham"}

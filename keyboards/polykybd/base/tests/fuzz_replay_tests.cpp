@@ -289,15 +289,25 @@ TEST(FuzzReplay, AssembleKeepsEveryPackFontAfterTheResidentOnes) {
         &resident_font, &resident_font, &resident_font, &resident_font, &resident_font, &resident_font,
         &resident_font, &resident_font, &resident_font, &resident_font, &resident_font, &resident_font,
         &resident_font, &resident_font, &resident_font, &resident_font, &resident_font, &resident_font};
-    for (uint32_t n : {234u, 255u}) {
+    for (uint32_t n : {234u, 255u, 256u, 300u, (uint32_t)FONTPACK_MAX_FONTS}) {
         auto pack = reversed_pack(n);
         ASSERT_TRUE(fontpack_load_at(pack.data())) << n;
         fontpack_assemble(resident, 24);
         ASSERT_EQ(g_all_font_count, 24u + n) << n;
+        EXPECT_EQ(fontpack_font_count(), n);
         // The font with the highest global index is the last one, not cut off.
         EXPECT_EQ(g_all_fonts[24u + n - 1u]->first, 0x10000u) << n;
         EXPECT_EQ(g_all_fonts[24]->first, 0x10000u + (n - 1u)) << n;
     }
+    (void)fontpack_load_at(nullptr);
+    fontpack_assemble(nullptr, 0);
+}
+
+// One font more than the table holds: the pack is refused, not cut.
+TEST(FuzzReplay, PackWithMoreFontsThanTheLimitIsRefused) {
+    auto pack = reversed_pack(FONTPACK_MAX_FONTS + 1u);
+    EXPECT_FALSE(fontpack_load_at(pack.data()));
+    EXPECT_EQ(fontpack_font_count(), 0u);
     (void)fontpack_load_at(nullptr);
     fontpack_assemble(nullptr, 0);
 }
@@ -308,7 +318,7 @@ TEST(FuzzReplay, AssembleKeepsEveryPackFontAfterTheResidentOnes) {
 // writing the fontpack fuzzer's order invariant (UBSan reports the write);
 // dev/fuzz/corpus/fontpack/regress_130_fonts_reversed is the same input.
 TEST(FuzzReplay, AssembleSortsPacksWithMoreThan128Fonts) {
-    for (uint32_t n : {2u, 127u, 128u, 129u, 130u, 199u}) {
+    for (uint32_t n : {2u, 127u, 128u, 129u, 130u, 199u, 255u, 256u, 257u, 300u, (uint32_t)FONTPACK_MAX_FONTS}) {
         auto pack = reversed_pack(n);
         ASSERT_TRUE(fontpack_load_at(pack.data())) << n;
         fontpack_assemble(nullptr, 0);

@@ -186,7 +186,10 @@ bool hid_fontpack_receive(uint8_t *data, uint8_t length) {
             data[4] = (uint8_t)FONTPACK_ABI_VERSION;
             uint16_t cver = fontpack_content_version();
             memcpy(&data[5], &cver, 2);
-            data[7] = fontpack_font_count();
+            // Byte 8 is the high byte (always 0 in older firmware), so no new protocol
+            // version: a host that reads byte 7 only shows the count modulo 256.
+            data[7] = (uint8_t)fontpack_font_count();
+            data[8] = (uint8_t)(fontpack_font_count() >> 8);
             raw_hid_send(data, length);
             uprintf("FONTPACK_STATUS: present=%d abi=%u cver=%u fonts=%u\n",
                     fontpack_present(), (unsigned)FONTPACK_ABI_VERSION,

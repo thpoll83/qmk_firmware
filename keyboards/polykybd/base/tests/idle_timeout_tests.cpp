@@ -23,9 +23,9 @@ namespace {
 
 TEST(IdleTimeoutEncoding, AnUnwrittenByteMeansTheBoardDefault) {
     // The whole point: 0 is what a byte no build ever wrote reads back as, and it
-    // must resolve to the 2 minutes every board had before this setting existed.
+    // must resolve to the default.
     EXPECT_EQ(idle_timeout_unpack(IDLE_TIMEOUT_UNSET), POLY_DEFAULT_IDLE_TIMEOUT);
-    EXPECT_EQ(idle_timeout_ms_of(idle_timeout_unpack(0)), 120000u);
+    EXPECT_EQ(idle_timeout_ms_of(idle_timeout_unpack(0)), 60000u);
 }
 
 TEST(IdleTimeoutEncoding, AnErasedByteAlsoMeansTheBoardDefault) {
@@ -68,11 +68,15 @@ TEST(IdleTimeoutDurations, ThePresetsAreTheAdvertisedDurations) {
     EXPECT_EQ(idle_timeout_ms_of(IDLE_TIMEOUT_5MIN), 300000u);
 }
 
-TEST(IdleTimeoutDurations, TheDefaultIsWhatFadeOutTimeAlwaysWas) {
-    // FADE_OUT_TIME was 120000 for every board that ever shipped. If this moves,
-    // every existing keyboard changes behaviour on a firmware update.
-    EXPECT_EQ(idle_timeout_ms_of(POLY_DEFAULT_IDLE_TIMEOUT), 120000u);
-    EXPECT_EQ(POLY_DEFAULT_IDLE_TIMEOUT_MS, 120000u);
+TEST(IdleTimeoutDurations, TheDefaultIsOneMinute) {
+    EXPECT_EQ(idle_timeout_ms_of(POLY_DEFAULT_IDLE_TIMEOUT), 60000u);
+    EXPECT_EQ(POLY_DEFAULT_IDLE_TIMEOUT_MS, 60000u);
+}
+
+TEST(IdleTimeoutEncoding, AStoredTwoMinutesSurvivesTheNewDefault) {
+    // 5 is what every board with the old default has in its EEPROM (2 min, biased).
+    EXPECT_EQ(idle_timeout_pack(IDLE_TIMEOUT_2MIN), 5u);
+    EXPECT_EQ(idle_timeout_ms_of(idle_timeout_unpack(5)), 120000u);
 }
 
 TEST(IdleTimeoutDurations, NoPresetIsZeroAndTheyIncrease) {

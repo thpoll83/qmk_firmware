@@ -773,7 +773,7 @@ fonts:
   - {category: devanagari, variant: _DevaHead_, ranges: [[0xa8fb, 0xa8fb]], note: 'Headstroke on Shift+B of mr-IN on Linux.'}
   - {category: khmer, size: null, pixel_size: 24, yadvance: 40, variant: _KhmerSym_, ranges: [[0x19e0, 0x19ff]], note: 'Lunar date signs on Shift+AltGr of km-KH.'}
   # Several characters that one key types, and letters with an accent that Unicode has no
-  # character for: one shaped glyph each. The firmware holds 255 fonts, so most are at the end
+  # character for: one shaped glyph each. The font table is limited (FONTPACK_MAX_FONTS), so most are at the end
   # of the _*Matra_ font of their script; the rest are at PUA 0xE400..0xE530. The glyph is
   # named after its characters (DEVA_CJ_0915_094D_0937 = क्ष); check_legends_os.py reads them
   # from the name.

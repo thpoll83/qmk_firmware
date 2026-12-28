@@ -34,7 +34,7 @@ static inline uint8_t fontpack_commit_status(bool master_ok, bool slave_ok, bool
     return FONTPACK_COMMIT_NO_SLAVE;
 }
 
-#define CMD_FONTPACK_STATUS  0x53  // reply: [3]=present [4]=abi [5..6]=content_version [7]=font_count
+#define CMD_FONTPACK_STATUS  0x53  // reply: [3]=present [4]=abi [5..6]=content_version [7..8]=font_count
 
 // Handles commands 0x50–0x53 from raw_hid_receive(). True = handled, response sent.
 bool hid_fontpack_receive(uint8_t *data, uint8_t length);

@@ -26,6 +26,8 @@ python3 -m unittest discover -v -s keyboards/polykybd/dev/tools/tests -p '*_test
 - `make_hand_uf2_test.py`: tests `../make_hand_uf2.py` against the RP2040 bootrom's
   acceptance rules, written out again here (`bootrom_accepts()`). Pins
   `payloadSize` 256, the stamp record the firmware reads, and the target sector.
+- `mru_lang_numbers_test.py`: compiles `keys_com/mru.c` and takes language numbers up to
+  8191 through the EEPROM and split sync form of the language recents.
 - `prc_tool_test.py`: tests `modules/polykybd/polymod_prc/tools/prc_tool.py`.
   Encodes the images of the golden vectors in the module's `tests/prc_vectors.h`
   and requires the same payload bytes that the host's encoder produced.

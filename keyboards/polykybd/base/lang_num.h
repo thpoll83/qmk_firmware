@@ -7,10 +7,10 @@
 // v51 were 8189..8191: indices 13..15 now, so a stored keymap keeps their keys. LANG_NONE is
 // "no language". Header-only and pure, so the unit tests include it.
 //
-// The EEPROM and the split MRU sync keep one BYTE per language (lang_to_byte): the
-// numbers below 252 as they are, the user slots as 252 .. 254 (their numbers before
-// v49), 255 for none. A built-in language at 252 or above has no byte; the EEPROM
-// keeps the active language's high byte in a separate field (lib/system/state.h).
+// A stored language is a 16-bit number: the active one since v49, the recents since v51
+// (lib/system/state.h, keys_com/mru.c). The one-byte form before that (lang_to_byte) is
+// still written for older firmware: the numbers below 252 as they are, three user slots as
+// 252 .. 254 (their numbers before v49), 255 for none and for a built-in at 252 or above.
 
 #pragma once
 

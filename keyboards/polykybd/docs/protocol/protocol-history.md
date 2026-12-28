@@ -115,8 +115,8 @@ reading before you change either one.
   (`base/idle_timeout.h`) — 15 s / 30 s / 45 s / 1 min / 2 min / 5 min. The reply is
   `data[3]` = the preset and `data[4..5]` = its duration in SECONDS, little-endian.
   It replaces what was the compile-time `FADE_OUT_TIME`, 2 minutes on every board,
-  which is `IDLE_TIMEOUT_2MIN` and the default — so an untouched keyboard behaves
-  exactly as it always did.
+  which was `IDLE_TIMEOUT_2MIN` and the default, so an untouched keyboard behaved
+  as before. The default is `IDLE_TIMEOUT_1MIN` since 2026-12-28.
   - ⚠️ **The SET range is CLOSED, the deliberate opposite of the glyph SCRIPT one
     command family over (v10).** An unknown script degrades to the normal legend, so
     accepting it costs nothing and lets the host offer faces a keyboard lacks; an

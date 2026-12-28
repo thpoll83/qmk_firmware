@@ -22,8 +22,8 @@ enum poly_idle_timeout {
     IDLE_TIMEOUT_15S  = 0,
     IDLE_TIMEOUT_30S  = 1,
     IDLE_TIMEOUT_45S  = 2,
-    IDLE_TIMEOUT_1MIN = 3,
-    IDLE_TIMEOUT_2MIN = 4,   // what FADE_OUT_TIME always was — the default
+    IDLE_TIMEOUT_1MIN = 3,   // the default
+    IDLE_TIMEOUT_2MIN = 4,   // the default before 2026-12-28
     IDLE_TIMEOUT_5MIN = 5,
     IDLE_TIMEOUT_COUNT
 };
@@ -39,11 +39,11 @@ enum poly_idle_timeout {
     X(IDLE_TIMEOUT_2MIN, 120000u)  \
     X(IDLE_TIMEOUT_5MIN, 300000u)
 
-// The timeout a board comes up with when nothing has been chosen: the 2 minutes
-// every board had before this setting existed, so an existing keyboard behaves
-// exactly as it did until someone picks something else.
-#define POLY_DEFAULT_IDLE_TIMEOUT    IDLE_TIMEOUT_2MIN
-#define POLY_DEFAULT_IDLE_TIMEOUT_MS 120000u
+// The timeout of a board with a new or reset EEPROM. It was 2 minutes until 2026-12-28.
+// A board that stored the old default keeps 2 minutes: save_user_settings() writes the
+// timeout with every save, so a stored 2 minutes can be the owner's choice.
+#define POLY_DEFAULT_IDLE_TIMEOUT    IDLE_TIMEOUT_1MIN
+#define POLY_DEFAULT_IDLE_TIMEOUT_MS 60000u
 
 #define POLY_IDLE_TIMEOUT_ONE(name, ms) + 1
 static_assert((0 POLY_IDLE_TIMEOUT_LIST(POLY_IDLE_TIMEOUT_ONE)) == IDLE_TIMEOUT_COUNT,

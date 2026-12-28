@@ -38,11 +38,6 @@ class FontpackCapacityTest(unittest.TestCase):
         self.assertLessEqual(resident, res_limit,
                              f"{resident} resident fonts > FONTPACK_MAX_RESIDENT {res_limit}")
 
-    def test_the_limit_fits_the_uint8_t_counters(self):
-        limit = int(re.search(r"#define\s+FONTPACK_MAX_FONTS\s+(\d+)",
-                              _read("base", "fontpack.h")).group(1))
-        self.assertLessEqual(limit, 255)
-
     def test_both_manifests_list_the_same_fonts(self):
         """reship_bundles.py writes the bundle manifest only. The index is not compared:
         the bundles give the fonts of the tail (flags, hint icons) fixed numbers."""

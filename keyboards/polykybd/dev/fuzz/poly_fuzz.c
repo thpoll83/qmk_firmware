@@ -200,16 +200,16 @@ int poly_fuzz_fontpack(const uint8_t *data, size_t size) {
         fontpack_assemble(resident, n_res);
         const fontpack_header_t *h   = (const fontpack_header_t *)b;
         const fontpack_font_t   *tbl = (const fontpack_font_t *)(b + h->font_table_off);
-        const uint8_t            n   = fontpack_font_count();
+        const uint16_t           n   = fontpack_font_count();
         // The table holds FONTPACK_MAX_RESIDENT + FONTPACK_MAX_FONTS entries, so no
         // pack font is dropped.
-        const uint8_t m = n;
+        const uint16_t m = n;
         // 1: every pack font is in the table, after the resident fonts.
         if (n != h->font_count || g_all_font_count != n_res + m) {
             rc = 1;
         }
         // 2: every glyph array lies inside the image.
-        for (uint8_t i = 0; rc == POLY_FUZZ_OK && i < m; ++i) {
+        for (uint16_t i = 0; rc == POLY_FUZZ_OK && i < m; ++i) {
             const GFXfont *f   = g_all_fonts[2 + i];
             const uint8_t *g0  = (const uint8_t *)f->glyph;
             uint64_t       len = ((uint64_t)f->last - f->first + 1u) * sizeof(GFXglyph);
@@ -223,19 +223,19 @@ int poly_fuzz_fontpack(const uint8_t *data, size_t size) {
         // `reserved` field), records with the same index in table order. Fonts are
         // compared by content, so two equal records may be in either order.
         if (rc == POLY_FUZZ_OK) {
-            uint8_t order[256];
-            for (uint8_t i = 0; i < n; ++i)
+            uint16_t order[FONTPACK_MAX_FONTS];
+            for (uint16_t i = 0; i < n; ++i)
                 order[i] = i;
             for (int i = 1; i < n; ++i) { // stable insertion sort, int indices
-                uint8_t v = order[i];
-                int     j = i - 1;
+                uint16_t v = order[i];
+                int      j = i - 1;
                 while (j >= 0 && tbl[order[j]].reserved > tbl[v].reserved) {
                     order[j + 1] = order[j];
                     --j;
                 }
                 order[j + 1] = v;
             }
-            for (uint8_t i = 0; i < m; ++i) {
+            for (uint16_t i = 0; i < m; ++i) {
                 const fontpack_font_t *t    = &tbl[order[i]];
                 GFXfont                want = {
                                    .bitmap   = b + (t->bitmap_addr - h->load_addr),

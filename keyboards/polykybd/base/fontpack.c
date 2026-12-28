@@ -53,7 +53,7 @@ _Static_assert(offsetof(GFXfont, yAdvance) == offsetof(fontpack_font_t, yAdvance
 #    define FONTPACK_MAX_SOURCES FONTPACK_BUNDLE_COUNT
 typedef struct {
     const fontpack_font_t *tbl;
-    uint8_t                n;
+    uint16_t               n;
 } fontpack_src_t;
 static fontpack_src_t s_src[FONTPACK_MAX_SOURCES];
 static uint8_t        s_src_count;
@@ -62,7 +62,7 @@ static GFXfont  s_pack[FONTPACK_MAX_FONTS];      // GFXfonts built from all bund
 static uint16_t s_pack_gidx[FONTPACK_MAX_FONTS]; // each font's global ALL_FONTS index
 #endif
 static const GFXfont *s_all[FONTPACK_MAX_RESIDENT + FONTPACK_MAX_FONTS]; // resident ++ pack, assembled
-static uint8_t        s_pack_count;              // total fonts loaded across all slots
+static uint16_t       s_pack_count;              // total fonts loaded across all slots
 static bool           s_loaded;                  // at least one valid (non-empty) bundle present
 
 // Resident set remembered from the last assemble, so a pack (re)flash can
@@ -201,9 +201,9 @@ static bool validate_and_append(const uint8_t *base, uint32_t cap, uint16_t *out
 
 #if FONTPACK_RECORDS_IN_PLACE
     s_src[s_src_count].tbl = tbl;
-    s_src[s_src_count].n   = (uint8_t)h->font_count;
+    s_src[s_src_count].n   = (uint16_t)h->font_count; // <= FONTPACK_MAX_FONTS
     s_src_count++;
-    s_pack_count = (uint8_t)(s_pack_count + h->font_count);
+    s_pack_count = (uint16_t)(s_pack_count + h->font_count);
 #else
     for (uint32_t i = 0; i < h->font_count; ++i) {
         GFXfont *f = &s_pack[s_pack_count];
@@ -237,8 +237,8 @@ static void pack_clear(void) {
 #endif
 }
 
-// Pack font i (0 .. s_pack_count) in load order, and its global ALL_FONTS index.
-static const GFXfont *pack_font(uint8_t i) {
+// Pack font i (0 .. s_pack_count) in load order.
+static const GFXfont *pack_font(uint16_t i) {
 #if FONTPACK_RECORDS_IN_PLACE
     for (uint8_t s = 0; s < s_src_count; ++s) {
         if (i < s_src[s].n) {
@@ -248,7 +248,7 @@ static const GFXfont *pack_font(uint8_t i) {
             return (const GFXfont *)(const void *)&s_src[s].tbl[i];
 #    pragma GCC diagnostic pop
         }
-        i = (uint8_t)(i - s_src[s].n);
+        i = (uint16_t)(i - s_src[s].n);
     }
     return NULL; // not reached: i < s_pack_count
 #else
@@ -256,11 +256,12 @@ static const GFXfont *pack_font(uint8_t i) {
 #endif
 }
 
-static uint16_t pack_gidx(uint8_t i) {
+// The global ALL_FONTS index of a font that pack_font() returned.
+static uint16_t pack_gidx(const GFXfont *f) {
 #if FONTPACK_RECORDS_IN_PLACE
-    return ((const fontpack_font_t *)(const void *)pack_font(i))->reserved;
+    return ((const fontpack_font_t *)(const void *)f)->reserved;
 #else
-    return s_pack_gidx[i];
+    return s_pack_gidx[f - s_pack];
 #endif
 }
 
@@ -282,27 +283,17 @@ void fontpack_assemble(const GFXfont *const *resident, uint8_t n_resident) {
         s_all[k++] = resident[i];
 
     // Merge all loaded bundle fonts back into global ALL_FONTS order (the bundles
-    // were sliced out of one ordered list; their global indices interleave). A
-    // small insertion sort on an index array keeps the records put.
-    uint8_t order[FONTPACK_MAX_FONTS];
-    for (uint8_t i = 0; i < s_pack_count; ++i)
-        order[i] = i;
-    // ⚠️ `j` must hold -1 .. FONTPACK_MAX_FONTS-1. As an int8_t it went negative
-    // from i = 129 on, and `order[j + 1] = v` wrote below the array (a stack write
-    // at boot from a flashed pack with more than 129 fonts; see dev/fuzz/).
-    for (uint8_t i = 1; i < s_pack_count; ++i) {
-        uint8_t  v  = order[i];
-        uint16_t vg = pack_gidx(v);
-        int16_t  j  = (int16_t)i - 1;
-        while (j >= 0 && pack_gidx(order[j]) > vg) {
-            order[j + 1] = order[j];
-            --j;
-        }
-        order[j + 1] = v;
-    }
+    // were sliced out of one ordered list; their global indices interleave): an
+    // insertion sort of the pointers in s_all itself, so it needs no second array on
+    // the stack. Fonts with the same index keep their load order.
     // s_pack_count <= FONTPACK_MAX_FONTS (validate_and_append()), so every pack font fits.
-    for (uint8_t i = 0; i < s_pack_count; ++i) {
-        s_all[k++] = pack_font(order[i]);
+    for (uint16_t i = 0; i < s_pack_count; ++i) {
+        const GFXfont *f = pack_font(i);
+        const uint16_t g = pack_gidx(f);
+        uint16_t       j = k++;
+        for (; j > n_resident && pack_gidx(s_all[j - 1]) > g; --j)
+            s_all[j] = s_all[j - 1];
+        s_all[j] = f;
     }
     g_all_fonts      = s_all;
     g_all_font_count = k;
@@ -311,7 +302,7 @@ void fontpack_assemble(const GFXfont *const *resident, uint8_t n_resident) {
 bool fontpack_present(void) {
     return s_loaded;
 }
-uint8_t fontpack_font_count(void) {
+uint16_t fontpack_font_count(void) {
     return s_pack_count;
 }
 
@@ -378,7 +369,7 @@ bool fontpack_load(void) {
     for (uint8_t i = 0; i < FONTPACK_N_SLOTS; ++i) {
         const uint8_t *base   = FONTPACK_XIP_BASE + s_slots[i].offset;
         uint16_t       ver    = 0;
-        uint8_t        before = s_pack_count;
+        uint16_t       before = s_pack_count;
 #    ifdef FONTPACK_ICONS_BUNDLE_ID
         // The icon library is a PlyI, validated by its own loader and never
         // appended to the font table: an icon id would otherwise sit in the

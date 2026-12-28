@@ -6,9 +6,10 @@
 #include <stdint.h>
 #include "fonts/gfxfont.h"
 
-// Upper bound on pack fonts, across all bundles. 255 is the uint8_t counter limit of
-// the pack (s_pack_count, the HID STATUS reply). A bundle that would pass it is refused.
-#define FONTPACK_MAX_FONTS 255
+// Upper bound on pack fonts, across all bundles. A bundle that would pass it is refused.
+// Not a format limit (the counters are 16 bits): each place costs a 4-byte pointer of RAM
+// in g_all_fonts, used or not.
+#define FONTPACK_MAX_FONTS 384
 // Upper bound on resident fonts (RESIDENT_FONTS, fonts/gfx_used_fonts.h; 24 today).
 // g_all_fonts holds FONTPACK_MAX_FONTS + FONTPACK_MAX_RESIDENT pointers (4 bytes each
 // of RAM; the records stay in flash), so a full pack never pushes a font out.
@@ -118,7 +119,7 @@ void fontpack_init(const GFXfont *const *resident, uint8_t n_resident);
 
 bool     fontpack_present(void);         // a valid pack is currently loaded
 uint16_t fontpack_content_version(void); // loaded pack's content_version (0 if none)
-uint8_t  fontpack_font_count(void);      // number of pack fonts (0 if none)
+uint16_t fontpack_font_count(void);      // number of pack fonts (0 if none)
 
 // ── Split-pack bundles ───────────────────────────────────────────────────────
 // The pack is flashed as N independently-versioned bundles, each in a fixed slot

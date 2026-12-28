@@ -107,6 +107,9 @@ fonts:
   - name: Noto Sans Old Persian
     url: https://raw.githubusercontent.com/google/fonts/main/ofl/notosansoldpersian/NotoSansOldPersian-Regular.ttf
     dest: noto-sans-old-persian/NotoSansOldPersian-Regular.ttf
+  - name: Noto Sans Runic
+    url: https://raw.githubusercontent.com/google/fonts/main/ofl/notosansrunic/NotoSansRunic-Regular.ttf
+    dest: fantasy/NotoSansRunic-Regular.ttf
   - name: Noto Sans Gothic
     url: https://raw.githubusercontent.com/google/fonts/main/ofl/notosansgothic/NotoSansGothic-Regular.ttf
     dest: noto-sans-gothic/NotoSansGothic-Regular.ttf

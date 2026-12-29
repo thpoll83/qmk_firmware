@@ -37,8 +37,21 @@ static const uint16_t compose_two[][3] = {
 };
 #define COMPOSE_TWO (sizeof(compose_two) / sizeof(compose_two[0]))
 
-// The mark of a dead key's legend: a DK_* glyph or the accent as a character. 0: no accent.
+// The dead vowels of the Ethiopic layout of Linux: ኣ then ለ types ላ. The legend is the mark,
+// and it is what the key types alone. u i a e ə o, then the vowels after a w: o i a e u.
+static const uint16_t compose_vowels[] = {0x12A1, 0x12A2, 0x12A3, 0x12A4, 0x12A5, 0x12A6, 0x12B0, 0x12B2, 0x12B3, 0x12B4, 0x12B5};
+
+static inline bool compose_is_vowel(uint32_t mark) {
+    for (uint32_t i = 0; i < sizeof(compose_vowels) / sizeof(compose_vowels[0]); i++) {
+        if (compose_vowels[i] == mark) return true;
+    }
+    return false;
+}
+
+// The mark of a dead key's legend: a DK_* glyph, the accent as a character or an Ethiopic
+// vowel. 0: no accent. ⚠️ Only for a legend that is a dead key: other keys type ኣ.
 static inline uint32_t compose_mark(uint32_t glyph) {
+    if (compose_is_vowel(glyph)) return glyph;
     if (glyph >= COMPOSE_DK_FIRST && glyph < COMPOSE_DK_FIRST + COMPOSE_DEAD_KEYS) return compose_dead_keys[glyph - COMPOSE_DK_FIRST][0];
     for (uint32_t i = 0; i < COMPOSE_DEAD_KEYS; i++) {
         if (compose_dead_keys[i][1] == glyph) return compose_dead_keys[i][0];
@@ -57,6 +70,7 @@ typedef uint32_t (*compose_pair_fn)(uint32_t mark, uint32_t letter);
 
 // The accent a mark types alone. A mark without one goes on a no-break space.
 static inline uint8_t compose_accent(uint32_t mark, uint32_t *out) {
+    if (compose_is_vowel(mark)) { out[0] = mark; return 1; }
     for (uint32_t i = 0; i < COMPOSE_DEAD_KEYS; i++) {
         if (compose_dead_keys[i][0] == mark) { out[0] = compose_dead_keys[i][1]; return 1; }
     }
@@ -74,9 +88,11 @@ static inline uint8_t compose_flush(compose_t *c, uint32_t out[COMPOSE_MAX_OUT])
 }
 
 // A dead key was pressed: the accents to type now, usually none. The same one twice types
-// its accent twice, as on Windows.
+// its accent twice, as on Windows. Vowels do not combine: a second one types what waits, and
+// waits itself (ኣ ኡ ለ types ኣሉ).
 static inline uint8_t compose_dead(compose_t *c, uint32_t mark, uint32_t out[COMPOSE_MAX_OUT]) {
     uint8_t n = 0;
+    if (c->n > 0u && (compose_is_vowel(mark) || compose_is_vowel(c->mark[c->n - 1u]))) n = compose_flush(c, out);
     if (c->n > 0u && c->mark[c->n - 1u] == mark) {
         n = compose_flush(c, out);
         return (uint8_t)(n + compose_accent(mark, &out[n]));

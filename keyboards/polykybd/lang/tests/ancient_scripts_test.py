@@ -31,10 +31,12 @@ class AncientScriptsTest(unittest.TestCase):
             self.assertEqual((types["ᛆ"], types["1"]), (["KC_1"], ["KC_1 altgr", "KC_1 shift+altgr"]))
         self.assertNotIn("ᛆ", self.types("fk-SE", "windows"))
 
-    def test_ogham_on_macos_has_digits_and_punctuation(self):
+    def test_ogham_on_macos_is_the_windows_layout(self):
+        # The keys without a sign show the US character with every other line dark, and type nothing.
         types = self.types("og-IE", "macos")
-        self.assertEqual((cuneiform.chars(0x1680, 0x169C) | set("1234567890!@#$%^&*()`~-_=+[]{};:,<.>/?")) - set(types), set())
-        self.assertEqual((types["1"], types["\u1680"]), (["KC_1"], ["KC_QUOTE"]))
+        self.assertEqual(types, self.types("og-IE", "windows"))
+        self.assertEqual((types["1"], types["\u1680"]), (["KC_1 altgr", "KC_1 shift+altgr"], ["KC_QUOTE"]))
+        self.assertNotIn("/", types)
 
     def test_every_gothic_letter(self):
         types = self.types("gt-UA")

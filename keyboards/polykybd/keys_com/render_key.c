@@ -16,6 +16,7 @@
 #include "lib/split_link/split_sync.h"
 #include "lang/lang_lut.h"
 #include "lang/lang_lut_ext.h"
+#include "base/legend_typing.h"           // ltype_blank()
 #include "keycode_helper.h"
 #include "lang_layer.h"
 #include "latin_picker.h"
@@ -203,15 +204,51 @@ static inline void draw_main_legend(const main_legend_t* p) {
     kdisp_write_gfx_text(g_all_fonts, g_all_font_count, p->x, p->y, p->text);
 }
 
+// The layout has no character on this key. A key that types one only with Caps Lock (Z of
+// Hindi on macOS) is unused while Caps Lock is off.
+static bool key_is_unused(poly_lang_t lang, uint16_t keycode, bool caps_lock) {
+    if (!ltype_blank(translate_keycode(lang, keycode, false, false))) return false;
+    if (!ltype_blank(translate_keycode(lang, keycode, true, false))) return false;
+    if (caps_lock && !ltype_blank(translate_keycode(lang, keycode, false, true))) return false;
+    for (uint8_t shift = 0; shift < 2; shift++) {
+        const uint32_t* altgr = translate_keycode_altgr_hint(lang, keycode, shift != 0);
+        if (altgr != NULL && *altgr != 0 && !ltype_blank(altgr)) return false;
+    }
+    return true;
+}
+
+// An unused key: the en-US character with every other line dark, so that the key does not
+// look broken (docs/lang/os-legends.md, "Unused keys"). It types nothing, as before.
+static bool render_unused_key(uint16_t keycode) {
+    const uint32_t* text = translate_keycode(LANG_ENUS, keycode, false, false);
+    if (text == NULL) return false;
+    uint32_t      scratch[GLYPH_SIZE_MAX_LEN + 1];
+    main_legend_t plan;
+    plan_main_legend(text, 28, 23, scratch, (uint8_t)(GLYPH_SIZE_MAX_LEN + 1), &plan);
+    int8_t xmin, xmax, ymin, ymax;
+    kdisp_gfx_text_bbox(g_all_fonts, g_all_font_count, plan.text, &xmin, &xmax, &ymin, &ymax);
+    // ⚠️ The US key is printed on the board as it is: no mirrored bracket in a
+    // right-to-left language.
+    kdisp_set_mirror_brackets(false);
+    kdisp_set_gfx_scanline(true, (uint8_t)(plan.y + ymin));   // the top line of the ink is lit
+    draw_main_legend(&plan);
+    kdisp_set_gfx_scanline(false, 0);
+    return true;
+}
+
 static bool render_tap_key(uint16_t keycode, led_t state, uint8_t mods);
+
+// A key with a legend of the language.
+static inline bool is_lang_key(uint16_t keycode) {
+    return (keycode >= KC_A && keycode <= KC_SLASH) || keycode == KC_NONUS_HASH || keycode == KC_NONUS_BACKSLASH;
+}
 
 bool render_key(uint16_t keycode, led_t state, uint8_t mods) {
     // ⚠️ A mod-tap's legend is its tap keycode's legend. to_static_text() unwraps it
     // too; without the same unwrap here RSFT_T(KC_A) drew only the mod-tap badge.
     keycode = poly_mt_tap(keycode);
     // ⚠️ Static flag: off again after the key, or the texts of other keys get it.
-    const bool lang_key = (keycode >= KC_A && keycode <= KC_SLASH) || keycode == KC_NONUS_HASH || keycode == KC_NONUS_BACKSLASH;
-    kdisp_set_mirror_brackets(lang_key && lang_is_rtl(get_local_state()->lang));
+    kdisp_set_mirror_brackets(is_lang_key(keycode) && lang_is_rtl(get_local_state()->lang));
     const bool drawn = render_tap_key(keycode, state, mods);
     kdisp_set_mirror_brackets(false);
     return drawn;
@@ -371,6 +408,10 @@ static bool render_tap_key(uint16_t keycode, led_t state, uint8_t mods) {
         // A shifted slot with nothing behind it draws BLANK rather than "M16" -- the
         // keycap is the documentation for how far the second bank goes.
         return true;
+    }
+
+    if (is_lang_key(keycode) && key_is_unused(local_state->lang, keycode, state.caps_lock)) {
+        return render_unused_key(keycode);
     }
 
     if (mods & MOD_RALT) {

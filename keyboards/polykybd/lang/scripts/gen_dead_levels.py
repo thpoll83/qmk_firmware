@@ -12,6 +12,9 @@ Source: the xkb layout the host picks for the language, as in dead_key_cells.py.
 listed when that level is a dead key there and its legend begins with the same accent on
 Windows, Linux or macOS (os_legends.yaml; shift_altgr.py for Shift+AltGr). A language
 without an xkb layout has no entry. Run dev/scripts/run_cog.sh afterwards.
+
+`linux` has the dead vowels of the Ethiopic layout, for the base legend too: they have no
+glyph of their own, and on Windows and macOS a key that shows the same letter types it.
 Runs on Linux (libxkbcommon).
 """
 import argparse
@@ -29,9 +32,10 @@ from dead_key_cells import DK  # noqa: E402
 
 OUT = os.path.join(LANG, "dead_levels.yaml")
 LEVELS = (("shift", (b"Shift",)), ("altgr", (b"Mod5",)), ("shift_altgr", (b"Shift", b"Mod5")))
+VOWELS = {f"dead_{name}": letter for name, letter in gal.ETHIOPIC_DEAD.items()}
 
 
-def dead_syms(xkb, layout, variant, modifiers):
+def dead_syms(xkb, layout, variant, modifiers, known=DK):
     """{keycode row: dead keysym name} of one level of an xkb layout, or None."""
     X = xkb.X
     names = xkb.Names(b"evdev", b"pc105", layout.encode(), (variant or "").encode(), b"")
@@ -47,7 +51,7 @@ def dead_syms(xkb, layout, variant, modifiers):
         sym = X.xkb_state_key_get_one_sym(st, code)
         if sym:
             X.xkb_keysym_get_name(sym, buf, 64)
-            if buf.value.decode() in DK:
+            if buf.value.decode() in known:
                 out[gal.ISO_KC[iso]] = buf.value.decode()
     X.xkb_state_unref(st)
     return out
@@ -75,8 +79,16 @@ def text(host):
                         if glyphs and glyphs[0] in DK[sym][1]:
                             rows.setdefault(row, []).append(level)
                             break
-        if rows:
-            lines.append(f"{tag}: {{" + ", ".join(f"{k}: [{', '.join(v)}]" for k, v in rows.items()) + "}")
+        vowels = {}
+        for level, modifiers in (("base", ()), LEVELS[0]) if lay else ():
+            for kc, sym in (dead_syms(xkb, *lay, modifiers, VOWELS) or {}).items():
+                if ((shown["linux"].get(kc) or {}).get(level) or "").strip() == VOWELS[sym]:
+                    vowels.setdefault(kc, []).append(level)
+        fields = [f"{k}: [{', '.join(v)}]" for k, v in rows.items()]
+        if vowels:
+            fields.append("linux: {" + ", ".join(f"{k}: [{', '.join(v)}]" for k, v in vowels.items()) + "}")
+        if fields:
+            lines.append(f"{tag}: {{" + ", ".join(fields) + "}")
     return "\n".join(lines) + "\n"
 
 

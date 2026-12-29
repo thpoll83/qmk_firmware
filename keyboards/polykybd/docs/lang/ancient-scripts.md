@@ -31,13 +31,13 @@ All are *Default*, chosen without a decision of the maintainer, unless a row say
 | macOS: no layout for any of the three | none is in the 249 layouts of the CI dump. The same two ways as for the runes on Linux |
 | fk-SE: Shift and Caps Lock have 7 runes of the Younger Futhark | Windows does it. At rest the keys have the 24 runes of the Elder Futhark. The other 9 of the 16 Younger runes are the same characters in both |
 | fk-SE on Windows: 7 more variants are not on the keycaps: ᚭ ᚽ ᛆ ᛌ ᛓ ᛙ ᛧ | Windows types them with the dead key `\` and a rune. The keycap shows `\` |
-| Keys that the Windows layout leaves empty have a sign where the system has no layout: fk-SE on Linux and macOS, og-IE on macOS | *Maintainer*, 2026-12-28. The entries are in `os_legends.yaml`. Windows and Linux keep the keycaps of their own layout |
+| Keys that the Windows layout leaves empty have a sign where the system has no layout: fk-SE on Linux and macOS | *Maintainer*, 2026-12-28. The entries are in `os_legends.yaml`. Windows and Linux keep the keycaps of their own layout |
 | fk-SE there: the 7 variants on 1 to 6 and `-`; ᛍ ᚡ ᛪ on C, V, X; ᛄ ᚪ ᚫ on `=`, `[`, `]`; ᚩ ᚳ ᚣ ᛡ ᛠ on Shift+O, C, Y, I, E | *Maintainer*, 2026-12-28. With them all 29 Anglo-Saxon runes are on a key. Unicode names ᛍ, ᚡ and ᛪ the runic letters C, V and X |
-| og-IE there: digits and punctuation as on the US layout | *Maintainer*, 2026-12-28. Every Ogham sign is on a key already. `'` and `"` are on no key, because that key has the space mark |
+| og-IE on macOS has the keycaps of Windows. A key without a sign shows the US character with every other line dark and types nothing | *Maintainer*, 2026-12-29: the rule for every unused key ([`os-legends.md`](os-legends.md) → *Unused keys*). Every Ogham sign is on a key already |
 | gt-UA: the keys Y, `` ` `` and `\` have a joined glyph | Y types 𐌹 and U+0308. `` ` `` types U+0331 and U+0304, `\` types U+0305: marks, drawn on a dotted circle |
 | gt-UA on Linux: Y is 𐌾, J is 𐌸, C is c, and the number row has Gothic letters | `ancient(got)` types them. Gothic writes numbers with letters: 𐌰 is 1 |
 | og-IE: the space mark U+1680 is on `'` | Windows. Its glyph is a line. On Linux it is on `\` and `/` |
-| Digits that a layout lacks are on AltGr, except og-IE on macOS. In fk-SE the keys 7, 8 and 9 have a rune, and 0 is a digit | the rule of [`altgr_digits.py`](../../lang/altgr_digits.py), as for Thai |
+| Digits that a layout lacks are on AltGr. In fk-SE the keys 7, 8 and 9 have a rune, and 0 is a digit | the rule of [`altgr_digits.py`](../../lang/altgr_digits.py), as for Thai |
 | Flag: white on a black flag. ᚠ for the runes, 𐌲 for Gothic, the word ᚑᚌᚐᚋ (*ogam*) for Ogham | *Maintainer* for the design, 2026-12-26 (Ugaritic and Old Persian). One Ogham letter is a line with strokes and says little. The flags are PolyKybd's own design, not historical ones |
 | The language keys read `gem`, `got` and `sga`, without a country | as for the cuneiform alphabets |
 | Fonts Noto Sans Runic and Noto Sans Gothic at 16 pt, Noto Sans Ogham at 20 pt, in the `syllabic` font pack | at 16 pt the strokes of Ogham are too close together |

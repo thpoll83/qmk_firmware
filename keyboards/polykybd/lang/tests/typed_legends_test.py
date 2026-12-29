@@ -119,8 +119,9 @@ class TypedLegendsTest(unittest.TestCase):
         for level in ("base", "shift"):
             wrong = []
             shown = [e for e in shown_and_typed(level) if (*e[:3], level) not in accepted and e[0][:2] not in IME]
-            typed = type_all([(cps, level in ((dead.get(tag) or {}).get(row) or ()))
-                              for tag, _, row, _, cps, _ in shown], shift=level == "shift", altgr=False)
+            typed = type_all([(cps, any(level in (of.get(row) or ()) for of in
+                                        (dead.get(tag) or {}, (dead.get(tag) or {}).get(os_name) or {})))
+                              for tag, os_name, row, _, cps, _ in shown], shift=level == "shift", altgr=False)
             self.assertGreater(len(shown), 25000)
             self.assertEqual(len(typed), len(shown))
             for (tag, os_name, row, cell, _, want), got in zip(shown, typed):

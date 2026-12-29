@@ -40,7 +40,24 @@ key types. This page is the rule for what a dead key's keycap shows.
 Greek polytonic (gp-GR) has 12 more: `DK_PERISPOMENI`, `DK_YPOGEGRAMMENI`, `DK_PSILI`,
 `DK_DASIA`, their combinations with varia, oxia and perispomeni, and `DK_DIALYTIKA_TONOS`
 and `DK_DIALYTIKA_VARIA`. Its Shift cells use them too: at 27 px the two breathings are
-3 px wide and cannot be told apart.
+3 px wide and cannot be told apart. On Linux gp-GR has three of them on other keys: `ͺ` on `]`,
+`᾿` on Shift+`;` and `῾` on Shift+`'`. The two breathings show only while Shift is held.
+
+### Ethiopic vowels
+
+The Linux layout of am-ET, ti-ER and ti-ET has the vowels as dead keys, before the consonant:
+`ኣ` then `ለ` types `ላ`. The keycap shows the vowel's own letter (maintainer, 2026-12-29).
+
+| Key | Alone | With Shift |
+|---|---|---|
+| A | `ኣ` | `ኳ` |
+| E | `ኤ` | `ኴ` |
+| I | `ኢ` | `ኲ` |
+| O | `ኦ` | `ኰ` |
+| U | `ኡ` | `ኵ` |
+| C | `ቸ` (not dead) | `እ` |
+
+They are dead only there. The same letter on Windows or macOS is a character the key types.
 
 ## Which keys are dead keys
 
@@ -58,8 +75,8 @@ cells. Run `dev/scripts/run_cog.sh` after it.
 The keyboard also types the characters itself in some cases, and then it composes the
 accents ([`user-languages.md`](../features/user-languages.md) → *Dead keys*). For that it
 must know every dead key, not only the ones on the base level. `lang/dead_levels.yaml` lists
-the Shift, AltGr and Shift+AltGr legends that are dead keys, from xkb
-(`lang/scripts/gen_dead_levels.py --host <PolyKybdHost>`). Run it again after a change to an
+the Shift, AltGr and Shift+AltGr legends that are dead keys, from xkb, and under `linux` the
+Ethiopic vowels, base legend included (`lang/scripts/gen_dead_levels.py --host <PolyKybdHost>`). Run it again after a change to an
 accent legend, then `dev/scripts/run_cog.sh`.
 
 ## Importing a layout from CLDR

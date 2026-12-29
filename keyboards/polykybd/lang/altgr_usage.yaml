@@ -54,6 +54,11 @@ ig-NG: {all: [often, "Capital Ọ Ụ Ị Ṅ start many sentences (Ọ bụ) an
 
 hi-IN: {all: [rarely, "ऌ and ऽ are for Sanskrit; ॐ appears in religious text."]}
 mr-IN: {all: [rarely, "ऌ and ऽ are for Sanskrit; ॐ appears in religious text."]}
+sa-IN: {all: [rarely, "ॠ, ऌ and the Vedic accents are in old texts only. ऽ and ॐ are used often: altgr_use.yaml."]}
+kq-IN: {all: [rarely, "ऌ and ऽ are for Sanskrit; ॐ appears in religious text."]}
+bx-IN: {all: [rarely, "ऌ and ऽ are for Sanskrit; ॐ appears in religious text."]}
+dg-IN: {all: [rarely, "ऌ and ऽ are for Sanskrit; ॐ appears in religious text."]}
+mq-IN: {all: [rarely, "ऌ and ऽ are for Sanskrit; ॐ appears in religious text."]}
 gu-IN: {all: [rarely, "ૠ and ઽ are for Sanskrit; ૐ appears in religious text."]}
 pa-IN: {all: [rarely, "ੴ appears in religious text; the bare vowel carriers ੲ ੳ are not used alone."]}
 kn-IN: {all: [rarely, "ೡ ಌ ೠ are vowels used only in Sanskrit."]}

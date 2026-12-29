@@ -637,6 +637,34 @@
     "nso-ZA"
    ],
    "tag_crc32": "0x451057b5"
+  },
+  {
+   "version": 11,
+   "count": 274,
+   "crc32": "0xe2fdcf07",
+   "add": [
+    "ljSE",
+    "ajSE",
+    "njFI",
+    "tjFI",
+    "saIN",
+    "kqIN",
+    "bxIN",
+    "dgIN",
+    "mqIN"
+   ],
+   "tags": [
+    "smj-SE",
+    "sma-SE",
+    "smn-FI",
+    "sms-FI",
+    "sa-IN",
+    "kok-IN",
+    "brx-IN",
+    "doi-IN",
+    "mai-IN"
+   ],
+   "tag_crc32": "0x16efcbc8"
   }
  ]
 }

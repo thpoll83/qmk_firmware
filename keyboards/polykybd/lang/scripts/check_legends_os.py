@@ -58,7 +58,7 @@ SYSTEMS = ("windows", "linux", "macos")
 UNKNOWN = ""                    # a level that is not measured (with_caps_lock())
 REF = {"windows": "klid", "linux": "xkb", "macos": "source"}
 ACCEPT = os.path.join(LANG, "legend_os_accept.yaml")
-# Characters that look the same on a keycap. ʼ (U+02BC) has no glyph and is drawn as ’.
+# Characters that look the same on a keycap: ʼ (U+02BC) and ’ have one shape in the font.
 SAME = str.maketrans({"˜": "~", "ˆ": "^", "˚": "°", "ˉ": "¯", "μ": "µ", "ʼ": "’", "‐": "-", "−": "-",
                       "․": ".", "ˍ": "_"})
 # Characters without a shape: the keycap shows their sign in a box (fonts/invisible_signs.py),

@@ -900,6 +900,15 @@ const uint32_t* to_static_text(uint16_t keycode, led_t state) {
                 U"msj-MY",
                 U"bsc-BA",
                 U"nso-ZA",
+                U"smj-SE",
+                U"sma-SE",
+                U"smn-FI",
+                U"sms-FI",
+                U"sa-IN",
+                U"kok-IN",
+                U"brx-IN",
+                U"doi-IN",
+                U"mai-IN",
                 //[[[end]]]
             };
             return lang_code[keycode - KCL_ENUS];

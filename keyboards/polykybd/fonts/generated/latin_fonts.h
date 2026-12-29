@@ -3410,26 +3410,29 @@ const GFXfont NotoSans_Regular_CurrencySigns_14pt16b PROGMEM = {
 
 // Approx. 6431 bytes
 
-// /tmp/fontconvert_pinned -f /home/user/qmk_firmware/keyboards/polykybd/fonts/noto-sans/NotoSans-Regular.ttf -s 14 -H auto -v _Okina_ -r 44 695 695 699 700 
+// /tmp/fontconvert_pinned -f /home/user/qmk_firmware/keyboards/polykybd/fonts/noto-sans/NotoSans-Regular.ttf -s 14 -H auto -v _Okina_ -r 44 695 695 697 697 699 700 
 // Visualize your font via https://tchapi.github.io/Adafruit-GFX-Font-Customiser
 
-/* num ranges: 2 */
+/* num ranges: 3 */
 const uint8_t NotoSans_Regular_Okina_14pt16bBitmaps[] PROGMEM = {
   /* range 0 (0x2b7 - 0x2b7): */  0x01, 0x00, 0x0F, 0x00, 0xFC, 0x00, 0xC0, 0x01, 0xE0, 0x01, 0x3C, 0x00,
   0x07, 0x00, 0x07, 0x00, 0x3C, 0x00, 0xE0, 0x01, 0xC0, 0x01, 0xF8, 0x00,
   0x1F, 0x00, 0x01, 0x00
-  /* range 1 (0x2bb - 0x2bc): */  , 0x20, 0x38, 0x3F, 0x0F, 0x20, 0x3E, 0x1F, 0x07
+  /* range 1 (0x2b9 - 0x2b9): */  , 0x20, 0x3E, 0x1F, 0x07
+  /* range 2 (0x2bb - 0x2bc): */  , 0x20, 0x38, 0x3F, 0x0F,
+  0x20, 0x3E, 0x1F, 0x07
  };
 
 const GFXglyph NotoSans_Regular_Okina_14pt16bGlyphs[] PROGMEM = {
 // bmpOff,   w,   h,xAdv, xOff, yOff      range 0 (0x2b7 - 0x2b7)
   {     0,  14,   9,  14,    0,  -16 },   // 0x2B7 uni02B7  (#0)
   {     0,   0,   0,   0,    0,    0 },   // 0x2B8 (skip)
-  {     0,   0,   0,   0,    0,    0 },   // 0x2B9 (skip)
+// bmpOff,   w,   h,xAdv, xOff, yOff      range 1 (0x2b9 - 0x2b9)
+  {    28,   4,   6,   5,    0,  -18 },   // 0x2B9 uni02B9  (#1)
   {     0,   0,   0,   0,    0,    0 },   // 0x2BA (skip)
-// bmpOff,   w,   h,xAdv, xOff, yOff      range 1 (0x2bb - 0x2bc)
-  {    28,   4,   6,   5,    0,  -18 },   // 0x2BB uni02BB  (#1)
-  {    32,   4,   6,   5,    0,  -18 } }; // 0x2BC uni02BC  (#2)
+// bmpOff,   w,   h,xAdv, xOff, yOff      range 2 (0x2bb - 0x2bc)
+  {    32,   4,   6,   5,    0,  -18 },   // 0x2BB uni02BB  (#2)
+  {    36,   4,   6,   5,    0,  -18 } }; // 0x2BC uni02BC  (#3)
 
 const GFXfont NotoSans_Regular_Okina_14pt16b PROGMEM = {
   (uint8_t  *)NotoSans_Regular_Okina_14pt16bBitmaps,
@@ -3439,7 +3442,7 @@ const GFXfont NotoSans_Regular_Okina_14pt16b PROGMEM = {
   44   //height
  };
 
-// Approx. 85 bytes
+// Approx. 89 bytes
 
 // /tmp/fontconvert_pinned -f /home/user/qmk_firmware/keyboards/polykybd/fonts/noto-sans/NotoSans-Regular.ttf -s 14 -H auto -v _LatinExtAdd_ -r 44 7680 7935 
 // Visualize your font via https://tchapi.github.io/Adafruit-GFX-Font-Customiser

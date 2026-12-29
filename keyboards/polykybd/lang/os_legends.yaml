@@ -9016,3 +9016,489 @@ ns-ZA:
     KC_SEMICOLON: {altgr: "ARMENIAN_2026"}
     KC_DOT: {altgr: ""}
     KC_SLASH: {altgr: "DEVISION_SIGN"}
+
+lj-SE:
+  linux:
+    KC_MINUS: {altgr: "±"}
+    KC_LBRC: {altgr: "DIAERESIS"}
+    KC_RBRC: {altgr: "~"}
+    KC_GRAVE: {base: "|", shift: "§", caps: "|", altgr: ""}
+    KC_A: {altgr: "LATIN_00E2"}
+    KC_B: {altgr: ""}
+    KC_C: {altgr: ""}
+    KC_D: {altgr: ""}
+    KC_F: {altgr: ""}
+    KC_H: {altgr: "LATIN_01E5"}
+    KC_N: {altgr: ""}
+    KC_Q: {altgr: "q"}
+    KC_S: {altgr: ""}
+    KC_T: {altgr: ""}
+    KC_V: {altgr: ""}
+    KC_Z: {altgr: "LATIN_0292"}
+    KC_1: {altgr: "PUNCT_2022"}
+    KC_6: {altgr: "^"}
+    KC_BACKSLASH: {altgr: "'"}
+    KC_COMMA: {altgr: "<"}
+    KC_DOT: {altgr: ">"}
+    KC_SLASH: {altgr: 'U"–"'}
+    KC_NONUS_BACKSLASH: {altgr: "LATIN_01EF"}
+    KC_EQUAL: {base: "BACKSLASH", caps: "BACKSLASH"}
+  macos:
+    KC_W: {base: "w", shift: "W", altgr: ""}
+    KC_X: {base: "x", shift: "X", altgr: ""}
+    KC_Y: {base: "y", shift: "Y", altgr: 'U"\f\f\f" MICRO_SIGN'}
+    KC_4: {shift: "EURO_SIGN"}
+    KC_BACKSLASH: {base: "'", shift: "*", caps: "'", altgr: ""}
+    KC_GRAVE: {shift: "DEGREE", altgr: "'"}
+    KC_NONUS_BACKSLASH: {base: "<", shift: ">", caps: "<", altgr: ""}
+    KC_A: {altgr: ""}
+    KC_G: {altgr: ""}
+    KC_H: {altgr: ""}
+    KC_I: {altgr: ""}
+    KC_K: {altgr: "~"}
+    KC_M: {altgr: ""}
+    KC_O: {altgr: ""}
+    KC_Z: {altgr: ""}
+    KC_5: {altgr: "^"}
+    KC_6: {altgr: 'U"\f\f\f" SECTION'}
+    KC_7: {altgr: "|"}
+    KC_0: {altgr: ""}
+    KC_MINUS: {altgr: 'U"\f\f\f" PLUS_MINUS'}
+    KC_LBRC: {altgr: ""}
+    KC_RBRC: {altgr: "DIAERESIS"}
+    KC_COMMA: {altgr: ""}
+    KC_DOT: {altgr: "ARMENIAN_2026"}
+    KC_SLASH: {altgr: 'U"–"'}
+
+nj-FI:
+  linux:
+    KC_MINUS: {altgr: "±"}
+    KC_LBRC: {altgr: "DIAERESIS"}
+    KC_RBRC: {altgr: "~"}
+    KC_GRAVE: {base: "|", shift: "§", caps: "|", altgr: ""}
+    KC_A: {altgr: "LATIN_00E2"}
+    KC_B: {altgr: ""}
+    KC_C: {altgr: "PUNCT_201C"}
+    KC_D: {altgr: ""}
+    KC_F: {altgr: ""}
+    KC_H: {altgr: "LATIN_01E5"}
+    KC_N: {altgr: "PUNCT_201D"}
+    KC_Q: {altgr: "q"}
+    KC_S: {altgr: ""}
+    KC_T: {altgr: ""}
+    KC_V: {altgr: ""}
+    KC_Z: {altgr: "LATIN_0292"}
+    KC_1: {altgr: "PUNCT_2022"}
+    KC_6: {altgr: "^"}
+    KC_BACKSLASH: {altgr: "'"}
+    KC_COMMA: {altgr: "<"}
+    KC_DOT: {altgr: ">"}
+    KC_SLASH: {altgr: 'U"–"'}
+    KC_NONUS_BACKSLASH: {altgr: "LATIN_01EF"}
+    KC_EQUAL: {base: "BACKSLASH", caps: "BACKSLASH"}
+  macos:
+    KC_Y: {base: "y", shift: "Y", altgr: ""}
+    KC_4: {shift: "EURO_SIGN"}
+    KC_LBRC: {base: "LATIN_00E2", shift: "LATIN_00C2", altgr: ""}
+    KC_BACKSLASH: {base: "'", shift: "*", caps: "'", altgr: ""}
+    KC_SEMICOLON: {base: "LATIN_0111", shift: "LATIN_0110", altgr: ""}
+    KC_GRAVE: {shift: "DEGREE", altgr: "'"}
+    KC_A: {altgr: ""}
+    KC_G: {altgr: ""}
+    KC_H: {altgr: ""}
+    KC_I: {altgr: ""}
+    KC_K: {altgr: "~"}
+    KC_M: {altgr: "PUNCT_2019"}
+    KC_N: {altgr: "PUNCT_2018"}
+    KC_O: {altgr: "LATIN_00F8"}
+    KC_Z: {altgr: ""}
+    KC_5: {altgr: "^"}
+    KC_6: {altgr: 'U"\f\f\f" SECTION'}
+    KC_7: {altgr: "|"}
+    KC_0: {altgr: ""}
+    KC_MINUS: {altgr: 'U"\f\f\f" PLUS_MINUS'}
+    KC_RBRC: {altgr: "DIAERESIS"}
+    KC_COMMA: {altgr: ""}
+    KC_DOT: {altgr: "ARMENIAN_2026"}
+    KC_SLASH: {altgr: 'U"–"'}
+    KC_NONUS_BACKSLASH: {altgr: "<"}
+
+tj-FI:
+  linux:
+    KC_MINUS: {altgr: "±"}
+    KC_LBRC: {altgr: "DIAERESIS"}
+    KC_RBRC: {altgr: "~"}
+    KC_GRAVE: {base: "|", shift: "§", caps: "|", altgr: ""}
+    KC_A: {altgr: "LATIN_00E2"}
+    KC_B: {altgr: ""}
+    KC_C: {altgr: ""}
+    KC_D: {altgr: ""}
+    KC_F: {altgr: ""}
+    KC_H: {altgr: "LATIN_01E5"}
+    KC_N: {altgr: ""}
+    KC_Q: {altgr: "q"}
+    KC_S: {altgr: ""}
+    KC_T: {altgr: ""}
+    KC_V: {altgr: ""}
+    KC_Z: {altgr: "LATIN_0292"}
+    KC_1: {altgr: "PUNCT_2022"}
+    KC_6: {altgr: "^"}
+    KC_BACKSLASH: {altgr: "'"}
+    KC_COMMA: {altgr: "<"}
+    KC_DOT: {altgr: ">"}
+    KC_SLASH: {altgr: 'U"–"'}
+    KC_NONUS_BACKSLASH: {altgr: "LATIN_01EF"}
+    KC_EQUAL: {base: "BACKSLASH", caps: "BACKSLASH"}
+  macos:
+    KC_Q: {base: "LATIN_00E2", shift: "LATIN_00C2"}
+    KC_Y: {base: "y", shift: "Y", altgr: ""}
+    KC_1: {base: "DK_TILDE", caps: "DK_TILDE", altgr: "1"}
+    KC_2: {base: "@", caps: "@", altgr: "2"}
+    KC_3: {base: "LATIN_01E9", shift: "Ǩ", caps: "", altgr: "3"}
+    KC_4: {base: "LATIN_01E5", shift: "Ǥ", caps: "", altgr: "4"}
+    KC_5: {base: "LATIN_01E7", shift: "LATIN_01E6", caps: "", altgr: "5"}
+    KC_6: {base: "LATIN_014B", shift: "LATIN_014A", caps: "", altgr: "6"}
+    KC_7: {base: "LATIN_0111", shift: "LATIN_0110", caps: "", altgr: "7"}
+    KC_8: {base: "[", caps: "[", altgr: "8"}
+    KC_9: {base: "]", caps: "]", altgr: "9"}
+    KC_0: {base: "|", caps: "|", altgr: "0"}
+    KC_EQUAL: {base: "LATIN_0292", shift: "Ʒ", caps: ""}
+    KC_RBRC: {base: "LATIN_01EF", shift: "Ǯ", altgr: "DIAERESIS"}
+    KC_BACKSLASH: {base: "ʹ", shift: "PUNCT_2019", caps: "ʹ", altgr: "@"}
+    KC_SEMICOLON: {base: 'U"\f\f" LATIN_00F5', shift: "LATIN_00D5", altgr: ""}
+    KC_GRAVE: {shift: "DEGREE", altgr: "'"}
+    KC_A: {altgr: ""}
+    KC_I: {altgr: ""}
+    KC_J: {altgr: "~"}
+    KC_M: {altgr: ""}
+    KC_O: {altgr: "LATIN_00F8"}
+    KC_Z: {altgr: ""}
+    KC_MINUS: {altgr: 'U"\f\f\f" PLUS_MINUS'}
+    KC_LBRC: {altgr: ""}
+    KC_COMMA: {altgr: ""}
+    KC_DOT: {altgr: "ARMENIAN_2026"}
+    KC_SLASH: {altgr: 'U"–"'}
+    KC_NONUS_BACKSLASH: {altgr: "<"}
+
+sa-IN:
+  linux:
+    KC_1: {base: "DEVANAGARI_0967", caps: "DEVANAGARI_0967", altgr: "1"}
+    KC_2: {base: "DEVANAGARI_0968", caps: "DEVANAGARI_0968", altgr: "2"}
+    KC_3: {base: "DEVANAGARI_0969", shift: "#", caps: "DEVANAGARI_0969", altgr: "3"}
+    KC_4: {base: "DEVANAGARI_096A", shift: "$", caps: "DEVANAGARI_096A", altgr: "4"}
+    KC_5: {base: "DEVANAGARI_096B", shift: "%", caps: "DEVANAGARI_096B", altgr: "5"}
+    KC_6: {base: "DEVANAGARI_096C", shift: "^", caps: "DEVANAGARI_096C", altgr: "6"}
+    KC_7: {base: "DEVANAGARI_096D", shift: "&", caps: "DEVANAGARI_096D", altgr: "7"}
+    KC_8: {base: "DEVANAGARI_096E", shift: "*", caps: "DEVANAGARI_096E", altgr: "8"}
+    KC_9: {base: "DEVANAGARI_096F", caps: "DEVANAGARI_096F", altgr: "9"}
+    KC_0: {base: "DEVANAGARI_0966", caps: "DEVANAGARI_0966", altgr: "0"}
+    KC_BACKSLASH: {altgr: "BACKSLASH"}
+    KC_GRAVE: {altgr: "GRAVE_ACCENT"}
+    KC_SLASH: {altgr: "/"}
+    KC_NONUS_BACKSLASH: {base: "", shift: "", caps: "", altgr: "|"}
+  macos:
+    KC_B: {shift: "", caps: ""}
+    KC_J: {shift: "", caps: ""}
+    KC_V: {shift: "", caps: ""}
+    KC_Z: {base: 'U" "', shift: "", caps: "", altgr: ""}
+    KC_1: {base: "DEVANAGARI_0967", shift: "", altgr: ""}
+    KC_2: {base: "DEVANAGARI_0968", altgr: ""}
+    KC_3: {base: "DEVANAGARI_0969", altgr: ""}
+    KC_4: {base: "DEVANAGARI_096A", altgr: ""}
+    KC_5: {base: "DEVANAGARI_096B", altgr: ""}
+    KC_6: {base: "DEVANAGARI_096C", altgr: ""}
+    KC_7: {base: "DEVANAGARI_096D", altgr: ""}
+    KC_8: {base: "DEVANAGARI_096E", altgr: ""}
+    KC_9: {base: "DEVANAGARI_096F", altgr: "{"}
+    KC_0: {base: "DEVANAGARI_0966", altgr: "}"}
+    KC_BACKSLASH: {base: "BACKSLASH", shift: "|", caps: "BACKSLASH"}
+    KC_GRAVE: {base: "₹", shift: "", caps: 'U" "'}
+    KC_SLASH: {shift: "?", altgr: "/"}
+    KC_NONUS_BACKSLASH: {base: 'U"\f\f\f" SECTION', shift: 'U"\f\f\f" PLUS_MINUS', caps: 'U"\f\f\f" SECTION'}
+    KC_C: {altgr: ""}
+    KC_I: {altgr: ""}
+    KC_K: {altgr: ""}
+    KC_P: {altgr: ""}
+    KC_X: {altgr: "DEVANAGARI_0950"}
+    KC_LBRC: {altgr: ""}
+    KC_RBRC: {altgr: "EQUALS"}
+    KC_SEMICOLON: {altgr: ";"}
+    KC_QUOTE: {altgr: "'"}
+    KC_COMMA: {altgr: "<"}
+
+kq-IN:
+  linux:
+    KC_1: {base: "DEVANAGARI_0967", caps: "DEVANAGARI_0967", altgr: "1"}
+    KC_2: {base: "DEVANAGARI_0968", caps: "DEVANAGARI_0968", altgr: "2"}
+    KC_3: {base: "DEVANAGARI_0969", shift: "#", caps: "DEVANAGARI_0969", altgr: "3"}
+    KC_4: {base: "DEVANAGARI_096A", shift: "$", caps: "DEVANAGARI_096A", altgr: "4"}
+    KC_5: {base: "DEVANAGARI_096B", shift: "%", caps: "DEVANAGARI_096B", altgr: "5"}
+    KC_6: {base: "DEVANAGARI_096C", shift: "^", caps: "DEVANAGARI_096C", altgr: "6"}
+    KC_7: {base: "DEVANAGARI_096D", shift: "&", caps: "DEVANAGARI_096D", altgr: "7"}
+    KC_8: {base: "DEVANAGARI_096E", shift: "*", caps: "DEVANAGARI_096E", altgr: "8"}
+    KC_9: {base: "DEVANAGARI_096F", caps: "DEVANAGARI_096F", altgr: "9"}
+    KC_0: {base: "DEVANAGARI_0966", caps: "DEVANAGARI_0966", altgr: "0"}
+    KC_BACKSLASH: {altgr: "BACKSLASH"}
+    KC_GRAVE: {altgr: "GRAVE_ACCENT"}
+    KC_SLASH: {altgr: "/"}
+    KC_NONUS_BACKSLASH: {base: "", shift: "", caps: "", altgr: "|"}
+  macos:
+    KC_B: {shift: "", caps: ""}
+    KC_V: {shift: "", caps: ""}
+    KC_Z: {base: 'U" "', shift: "", caps: "", altgr: ""}
+    KC_1: {base: "DEVANAGARI_0967", shift: "DEVANAGARI_0972", altgr: ""}
+    KC_2: {base: "DEVANAGARI_0968", altgr: ""}
+    KC_3: {base: "DEVANAGARI_0969", altgr: ""}
+    KC_4: {base: "DEVANAGARI_096A", altgr: ""}
+    KC_5: {base: "DEVANAGARI_096B", altgr: ""}
+    KC_6: {base: "DEVANAGARI_096C", altgr: ""}
+    KC_7: {base: "DEVANAGARI_096D", altgr: ""}
+    KC_8: {base: "DEVANAGARI_096E", altgr: ""}
+    KC_9: {base: "DEVANAGARI_096F", altgr: "{"}
+    KC_0: {base: "DEVANAGARI_0966", altgr: "}"}
+    KC_GRAVE: {base: "₹", shift: "", caps: 'U" "'}
+    KC_SLASH: {shift: "?", altgr: "/"}
+    KC_NONUS_BACKSLASH: {base: 'U"\f\f\f" SECTION', shift: 'U"\f\f\f" PLUS_MINUS', caps: 'U"\f\f\f" SECTION'}
+    KC_C: {altgr: ""}
+    KC_I: {altgr: ""}
+    KC_K: {altgr: ""}
+    KC_M: {altgr: "<"}
+    KC_P: {altgr: ""}
+    KC_X: {altgr: "DEVANAGARI_0950"}
+    KC_LBRC: {altgr: ""}
+    KC_RBRC: {altgr: "EQUALS"}
+    KC_BACKSLASH: {altgr: "BACKSLASH"}
+    KC_SEMICOLON: {altgr: ";"}
+    KC_QUOTE: {altgr: "'"}
+
+bx-IN:
+  linux:
+    KC_1: {base: "DEVANAGARI_0967", caps: "DEVANAGARI_0967", altgr: "1"}
+    KC_2: {base: "DEVANAGARI_0968", caps: "DEVANAGARI_0968", altgr: "2"}
+    KC_3: {base: "DEVANAGARI_0969", shift: "#", caps: "DEVANAGARI_0969", altgr: "3"}
+    KC_4: {base: "DEVANAGARI_096A", shift: "$", caps: "DEVANAGARI_096A", altgr: "4"}
+    KC_5: {base: "DEVANAGARI_096B", shift: "%", caps: "DEVANAGARI_096B", altgr: "5"}
+    KC_6: {base: "DEVANAGARI_096C", shift: "^", caps: "DEVANAGARI_096C", altgr: "6"}
+    KC_7: {base: "DEVANAGARI_096D", shift: "&", caps: "DEVANAGARI_096D", altgr: "7"}
+    KC_8: {base: "DEVANAGARI_096E", shift: "*", caps: "DEVANAGARI_096E", altgr: "8"}
+    KC_9: {base: "DEVANAGARI_096F", caps: "DEVANAGARI_096F", altgr: "9"}
+    KC_0: {base: "DEVANAGARI_0966", caps: "DEVANAGARI_0966", altgr: "0"}
+    KC_BACKSLASH: {altgr: "BACKSLASH"}
+    KC_GRAVE: {altgr: "GRAVE_ACCENT"}
+    KC_SLASH: {altgr: "/"}
+    KC_NONUS_BACKSLASH: {base: "", shift: "", caps: "", altgr: "|"}
+  macos:
+    KC_A: {caps: "a"}
+    KC_B: {shift: "", caps: "b"}
+    KC_C: {caps: "c", altgr: ""}
+    KC_D: {caps: "d"}
+    KC_E: {caps: "e"}
+    KC_F: {caps: "f"}
+    KC_G: {caps: "g"}
+    KC_H: {caps: "h"}
+    KC_I: {caps: "i", altgr: ""}
+    KC_J: {caps: "j"}
+    KC_K: {caps: "k", altgr: ""}
+    KC_L: {caps: "l"}
+    KC_M: {caps: "m", altgr: "<"}
+    KC_N: {shift: "", caps: "n"}
+    KC_O: {caps: "o"}
+    KC_P: {caps: "p", altgr: ""}
+    KC_Q: {caps: "q"}
+    KC_R: {caps: "r"}
+    KC_S: {caps: "s"}
+    KC_T: {caps: "t"}
+    KC_U: {caps: "u"}
+    KC_V: {shift: "", caps: "v"}
+    KC_W: {caps: "w"}
+    KC_X: {caps: "x"}
+    KC_Y: {caps: "y"}
+    KC_Z: {base: "ʼ", shift: "", caps: "z", altgr: ""}
+    KC_1: {base: "DEVANAGARI_0967", shift: "!", altgr: ""}
+    KC_2: {base: "DEVANAGARI_0968", shift: "@", altgr: ""}
+    KC_3: {base: "DEVANAGARI_0969", altgr: ""}
+    KC_4: {base: "DEVANAGARI_096A", altgr: ""}
+    KC_5: {base: "DEVANAGARI_096B", altgr: ""}
+    KC_6: {base: "DEVANAGARI_096C", altgr: ""}
+    KC_7: {base: "DEVANAGARI_096D", altgr: ""}
+    KC_8: {base: "DEVANAGARI_096E", altgr: ""}
+    KC_9: {base: "DEVANAGARI_096F", altgr: "{"}
+    KC_0: {base: "DEVANAGARI_0966", altgr: "}"}
+    KC_EQUAL: {caps: "EQUALS"}
+    KC_LBRC: {caps: "[", altgr: ""}
+    KC_RBRC: {caps: "]", altgr: "EQUALS"}
+    KC_BACKSLASH: {base: 'U" "', shift: "", caps: "BACKSLASH", altgr: "BACKSLASH"}
+    KC_SEMICOLON: {caps: ";", altgr: ";"}
+    KC_QUOTE: {caps: "'", altgr: "'"}
+    KC_GRAVE: {base: "₹", shift: "~", caps: "GRAVE_ACCENT"}
+    KC_SLASH: {shift: "?", caps: "/", altgr: "/"}
+    KC_NONUS_BACKSLASH: {base: 'U"\f\f\f" SECTION', shift: 'U"\f\f\f" PLUS_MINUS', caps: 'U"\f\f\f" SECTION'}
+
+dg-IN:
+  linux:
+    KC_1: {base: "DEVANAGARI_0967", caps: "DEVANAGARI_0967", altgr: "1"}
+    KC_2: {base: "DEVANAGARI_0968", caps: "DEVANAGARI_0968", altgr: "2"}
+    KC_3: {base: "DEVANAGARI_0969", shift: "#", caps: "DEVANAGARI_0969", altgr: "3"}
+    KC_4: {base: "DEVANAGARI_096A", shift: "$", caps: "DEVANAGARI_096A", altgr: "4"}
+    KC_5: {base: "DEVANAGARI_096B", shift: "%", caps: "DEVANAGARI_096B", altgr: "5"}
+    KC_6: {base: "DEVANAGARI_096C", shift: "^", caps: "DEVANAGARI_096C", altgr: "6"}
+    KC_7: {base: "DEVANAGARI_096D", shift: "&", caps: "DEVANAGARI_096D", altgr: "7"}
+    KC_8: {base: "DEVANAGARI_096E", shift: "*", caps: "DEVANAGARI_096E", altgr: "8"}
+    KC_9: {base: "DEVANAGARI_096F", caps: "DEVANAGARI_096F", altgr: "9"}
+    KC_0: {base: "DEVANAGARI_0966", caps: "DEVANAGARI_0966", altgr: "0"}
+    KC_BACKSLASH: {altgr: "BACKSLASH"}
+    KC_GRAVE: {altgr: "GRAVE_ACCENT"}
+    KC_SLASH: {altgr: "/"}
+    KC_NONUS_BACKSLASH: {base: "", shift: "", caps: "", altgr: "|"}
+  macos:
+    KC_A: {caps: "a"}
+    KC_B: {shift: "", caps: "b"}
+    KC_C: {caps: "c", altgr: ""}
+    KC_D: {caps: "d"}
+    KC_E: {caps: "e"}
+    KC_F: {caps: "f"}
+    KC_G: {caps: "g"}
+    KC_H: {caps: "h"}
+    KC_I: {caps: "i", altgr: ""}
+    KC_J: {caps: "j"}
+    KC_K: {caps: "k", altgr: ""}
+    KC_L: {caps: "l"}
+    KC_M: {caps: "m"}
+    KC_N: {shift: "", caps: "n"}
+    KC_O: {caps: "o"}
+    KC_P: {caps: "p"}
+    KC_Q: {caps: "q"}
+    KC_R: {caps: "r"}
+    KC_S: {caps: "s"}
+    KC_T: {caps: "t"}
+    KC_U: {caps: "u"}
+    KC_V: {shift: "", caps: "v"}
+    KC_W: {caps: "w"}
+    KC_X: {shift: "", caps: "x", altgr: "DEVANAGARI_0950"}
+    KC_Y: {caps: "y"}
+    KC_Z: {base: "ʼ", shift: "", caps: "z", altgr: ""}
+    KC_1: {base: "DEVANAGARI_0967", shift: "!", altgr: ""}
+    KC_2: {base: "DEVANAGARI_0968", shift: "@", altgr: ""}
+    KC_3: {base: "DEVANAGARI_0969", altgr: ""}
+    KC_4: {base: "DEVANAGARI_096A", altgr: ""}
+    KC_5: {base: "DEVANAGARI_096B", altgr: ""}
+    KC_6: {base: "DEVANAGARI_096C", altgr: ""}
+    KC_7: {base: "DEVANAGARI_096D", altgr: ""}
+    KC_8: {base: "DEVANAGARI_096E", altgr: ""}
+    KC_9: {base: "DEVANAGARI_096F", altgr: "{"}
+    KC_0: {base: "DEVANAGARI_0966", altgr: "}"}
+    KC_EQUAL: {caps: "EQUALS"}
+    KC_LBRC: {caps: "["}
+    KC_RBRC: {caps: "]", altgr: "EQUALS"}
+    KC_BACKSLASH: {base: "BACKSLASH", shift: "|", caps: "BACKSLASH"}
+    KC_SEMICOLON: {caps: ";", altgr: ";"}
+    KC_QUOTE: {caps: "'", altgr: "'"}
+    KC_GRAVE: {base: "₹", shift: "~", caps: "GRAVE_ACCENT"}
+    KC_SLASH: {shift: "?", caps: "/", altgr: "/"}
+    KC_NONUS_BACKSLASH: {base: 'U"\f\f\f" SECTION', shift: 'U"\f\f\f" PLUS_MINUS', caps: 'U"\f\f\f" SECTION'}
+    KC_COMMA: {altgr: "<"}
+
+mq-IN:
+  linux:
+    KC_1: {base: "DEVANAGARI_0967", caps: "DEVANAGARI_0967", altgr: "1"}
+    KC_2: {base: "DEVANAGARI_0968", caps: "DEVANAGARI_0968", altgr: "2"}
+    KC_3: {base: "DEVANAGARI_0969", shift: "#", caps: "DEVANAGARI_0969", altgr: "3"}
+    KC_4: {base: "DEVANAGARI_096A", shift: "$", caps: "DEVANAGARI_096A", altgr: "4"}
+    KC_5: {base: "DEVANAGARI_096B", shift: "%", caps: "DEVANAGARI_096B", altgr: "5"}
+    KC_6: {base: "DEVANAGARI_096C", shift: "^", caps: "DEVANAGARI_096C", altgr: "6"}
+    KC_7: {base: "DEVANAGARI_096D", shift: "&", caps: "DEVANAGARI_096D", altgr: "7"}
+    KC_8: {base: "DEVANAGARI_096E", shift: "*", caps: "DEVANAGARI_096E", altgr: "8"}
+    KC_9: {base: "DEVANAGARI_096F", caps: "DEVANAGARI_096F", altgr: "9"}
+    KC_0: {base: "DEVANAGARI_0966", caps: "DEVANAGARI_0966", altgr: "0"}
+    KC_BACKSLASH: {altgr: "BACKSLASH"}
+    KC_GRAVE: {altgr: "GRAVE_ACCENT"}
+    KC_SLASH: {altgr: "/"}
+    KC_NONUS_BACKSLASH: {base: "", shift: "", caps: "", altgr: "|"}
+  macos:
+    KC_B: {shift: "", caps: ""}
+    KC_J: {shift: "", caps: ""}
+    KC_N: {shift: "", caps: ""}
+    KC_V: {shift: "", caps: ""}
+    KC_Z: {base: "ʼ", shift: "", caps: 'U" "', altgr: ""}
+    KC_1: {base: "DEVANAGARI_0967", shift: "!", altgr: ""}
+    KC_2: {base: "DEVANAGARI_0968", shift: "@", altgr: ""}
+    KC_3: {base: "DEVANAGARI_0969", altgr: ""}
+    KC_4: {base: "DEVANAGARI_096A", altgr: ""}
+    KC_5: {base: "DEVANAGARI_096B", altgr: ""}
+    KC_6: {base: "DEVANAGARI_096C", altgr: ""}
+    KC_7: {base: "DEVANAGARI_096D", altgr: ""}
+    KC_8: {base: "DEVANAGARI_096E", altgr: ""}
+    KC_9: {base: "DEVANAGARI_096F", altgr: "{"}
+    KC_0: {base: "DEVANAGARI_0966", altgr: "}"}
+    KC_BACKSLASH: {base: 'U" "', shift: "", caps: "", altgr: "BACKSLASH"}
+    KC_GRAVE: {base: "₹", shift: "~", caps: 'U" "'}
+    KC_SLASH: {shift: "?", altgr: "/"}
+    KC_NONUS_BACKSLASH: {base: 'U"\f\f\f" SECTION', shift: 'U"\f\f\f" PLUS_MINUS', caps: 'U"\f\f\f" SECTION'}
+    KC_C: {altgr: ""}
+    KC_I: {altgr: ""}
+    KC_K: {altgr: ""}
+    KC_P: {altgr: ""}
+    KC_RBRC: {altgr: "EQUALS"}
+    KC_SEMICOLON: {altgr: ";"}
+    KC_QUOTE: {altgr: "'"}
+    KC_COMMA: {altgr: "<"}
+
+aj-SE:
+  linux:
+    KC_Q: {base: "LATIN_00E1", shift: "LATIN_00C1", altgr: "q"}
+    KC_W: {base: "LATIN_0161", shift: "LATIN_0160", altgr: "w"}
+    KC_X: {base: "LATIN_010D", shift: "LATIN_010C", altgr: "x"}
+    KC_Y: {base: "LATIN_0167", shift: "LATIN_0166", altgr: "y"}
+    KC_EQUAL: {base: "BACKSLASH", caps: "BACKSLASH"}
+    KC_RBRC: {base: "LATIN_014B", shift: "LATIN_014A", caps: ""}
+    KC_BACKSLASH: {base: "LATIN_0111", shift: "LATIN_0110", caps: "", altgr: "'"}
+    KC_GRAVE: {base: "|", shift: 'U"\f\f\f" SECTION', caps: "|"}
+    KC_NONUS_BACKSLASH: {base: "LATIN_017E", shift: "LATIN_017D", caps: "", altgr: "LATIN_01EF"}
+    KC_A: {altgr: "LATIN_00E2"}
+    KC_B: {altgr: ""}
+    KC_C: {altgr: ""}
+    KC_D: {altgr: ""}
+    KC_F: {altgr: ""}
+    KC_H: {altgr: "LATIN_01E5"}
+    KC_N: {altgr: ""}
+    KC_S: {altgr: ""}
+    KC_T: {altgr: ""}
+    KC_V: {altgr: ""}
+    KC_Z: {altgr: "LATIN_0292"}
+    KC_1: {altgr: "PUNCT_2022"}
+    KC_6: {altgr: "^"}
+    KC_MINUS: {altgr: 'U"\f\f\f" PLUS_MINUS'}
+    KC_COMMA: {altgr: "<"}
+    KC_DOT: {altgr: ">"}
+    KC_SLASH: {altgr: 'U"–"'}
+  macos:
+    KC_4: {shift: "EURO_SIGN"}
+    KC_RBRC: {base: "LATIN_00EF", shift: "LATIN_00CF", caps: "", altgr: ""}
+    KC_QUOTE: {base: "LETTER_AE_SMALL", shift: "LATIN_00C6", altgr: "UMLAUT_A_SMALL"}
+    KC_GRAVE: {shift: "DEGREE"}
+    KC_A: {altgr: ""}
+    KC_B: {altgr: ""}
+    KC_C: {altgr: ""}
+    KC_D: {altgr: ""}
+    KC_F: {altgr: ""}
+    KC_G: {altgr: ""}
+    KC_H: {altgr: ""}
+    KC_I: {altgr: ""}
+    KC_K: {altgr: "~"}
+    KC_M: {altgr: ""}
+    KC_N: {altgr: ""}
+    KC_O: {altgr: ""}
+    KC_Q: {altgr: ""}
+    KC_S: {altgr: ""}
+    KC_T: {altgr: ""}
+    KC_V: {altgr: ""}
+    KC_Y: {altgr: 'U"\f\f\f" MICRO_SIGN'}
+    KC_Z: {altgr: ""}
+    KC_5: {altgr: "^"}
+    KC_6: {altgr: 'U"\f\f\f" SECTION'}
+    KC_7: {altgr: "|"}
+    KC_0: {altgr: ""}
+    KC_MINUS: {altgr: 'U"\f\f\f" PLUS_MINUS'}
+    KC_DOT: {altgr: "ARMENIAN_2026"}
+    KC_SLASH: {altgr: 'U"–"'}
+    KC_NONUS_BACKSLASH: {altgr: ""}

@@ -2854,11 +2854,11 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  aj-SE    */  NULL,                         NULL,                         NULL,                         NULL,
     /*  nj-FI    */  NULL,                         NULL,                         NULL,                         NULL,
     /*  tj-FI    */  NULL,                         NULL,                         NULL,                         NULL,
-    /*  sa-IN    */  DEVANAGARI_0930,              DEVANAGARI_0931,              DEVANAGARI_0930,              NULL,
-    /*  kq-IN    */  DEVANAGARI_0930,              DEVANAGARI_0931,              DEVANAGARI_0930,              NULL,
-    /*  bx-IN    */  DEVANAGARI_0930,              DEVANAGARI_0931,              DEVANAGARI_0930,              NULL,
-    /*  dg-IN    */  DEVANAGARI_0930,              DEVANAGARI_0931,              DEVANAGARI_0930,              NULL,
-    /*  mq-IN    */  DEVANAGARI_0930,              DEVANAGARI_0931,              DEVANAGARI_0930,              NULL
+    /*  sa-IN    */  DEVANAGARI_0930,              U"\x19" DEVANAGARI_0931,      DEVANAGARI_0930,              NULL,
+    /*  kq-IN    */  DEVANAGARI_0930,              U"\x19" DEVANAGARI_0931,      DEVANAGARI_0930,              NULL,
+    /*  bx-IN    */  DEVANAGARI_0930,              U"\x19" DEVANAGARI_0931,      DEVANAGARI_0930,              NULL,
+    /*  dg-IN    */  DEVANAGARI_0930,              U"\x19" DEVANAGARI_0931,      DEVANAGARI_0930,              NULL,
+    /*  mq-IN    */  DEVANAGARI_0930,              U"\x19" DEVANAGARI_0931,      DEVANAGARI_0930,              NULL
     },
     {/* KC_K: */
     /*  en-US    */  U"k",                         U"K",                         NULL,                         NULL,
@@ -6166,11 +6166,11 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  aj-SE    */  NULL,                         NULL,                         NULL,                         LATIN_01EF,
     /*  nj-FI    */  NULL,                         NULL,                         NULL,                         NULL,
     /*  tj-FI    */  NULL,                         NULL,                         NULL,                         NULL,
-    /*  sa-IN    */  DEVANAGARI_0928,              DEVANAGARI_0929,              DEVANAGARI_0928,              NULL,
-    /*  kq-IN    */  DEVANAGARI_0928,              DEVANAGARI_0929,              DEVANAGARI_0928,              NULL,
-    /*  bx-IN    */  DEVANAGARI_0928,              DEVANAGARI_0929,              DEVANAGARI_0928,              NULL,
-    /*  dg-IN    */  DEVANAGARI_0928,              DEVANAGARI_0929,              DEVANAGARI_0928,              NULL,
-    /*  mq-IN    */  DEVANAGARI_0928,              DEVANAGARI_0929,              DEVANAGARI_0928,              NULL
+    /*  sa-IN    */  DEVANAGARI_0928,              U"\x19" DEVANAGARI_0929,      DEVANAGARI_0928,              NULL,
+    /*  kq-IN    */  DEVANAGARI_0928,              U"\x19" DEVANAGARI_0929,      DEVANAGARI_0928,              NULL,
+    /*  bx-IN    */  DEVANAGARI_0928,              U"\x19" DEVANAGARI_0929,      DEVANAGARI_0928,              NULL,
+    /*  dg-IN    */  DEVANAGARI_0928,              U"\x19" DEVANAGARI_0929,      DEVANAGARI_0928,              NULL,
+    /*  mq-IN    */  DEVANAGARI_0928,              U"\x19" DEVANAGARI_0929,      DEVANAGARI_0928,              NULL
     },
     {/* KC_W: */
     /*  en-US    */  U"w",                         U"W",                         NULL,                         NULL,
@@ -14722,11 +14722,11 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  aj-SE    */  U"-",                         U"_",                         U"-",                         NULL,
     /*  nj-FI    */  U"-",                         U"_",                         U"-",                         NULL,
     /*  tj-FI    */  U"-",                         U"_",                         U"-",                         NULL,
-    /*  sa-IN    */  DEVANAGARI_092F,              DEVANAGARI_095F,              DEVANAGARI_092F,              NULL,
-    /*  kq-IN    */  DEVANAGARI_092F,              DEVANAGARI_095F,              DEVANAGARI_092F,              NULL,
-    /*  bx-IN    */  DEVANAGARI_092F,              DEVANAGARI_095F,              DEVANAGARI_092F,              NULL,
-    /*  dg-IN    */  DEVANAGARI_092F,              DEVANAGARI_095F,              DEVANAGARI_092F,              NULL,
-    /*  mq-IN    */  DEVANAGARI_092F,              DEVANAGARI_095F,              DEVANAGARI_092F,              NULL
+    /*  sa-IN    */  DEVANAGARI_092F,              U"\x19" DEVANAGARI_095F,      DEVANAGARI_092F,              NULL,
+    /*  kq-IN    */  DEVANAGARI_092F,              U"\x19" DEVANAGARI_095F,      DEVANAGARI_092F,              NULL,
+    /*  bx-IN    */  DEVANAGARI_092F,              U"\x19" DEVANAGARI_095F,      DEVANAGARI_092F,              NULL,
+    /*  dg-IN    */  DEVANAGARI_092F,              U"\x19" DEVANAGARI_095F,      DEVANAGARI_092F,              NULL,
+    /*  mq-IN    */  DEVANAGARI_092F,              U"\x19" DEVANAGARI_095F,      DEVANAGARI_092F,              NULL
     },
     {/* KC_NONUS_BACKSLASH: */
     /*  en-US    */  BACKSLASH,                    U"|",                         BACKSLASH,                    NULL,

@@ -28,6 +28,11 @@ LAYOUTS = {
     "dg-IN": ("hi-IN", "hi-IN"), "mq-IN": ("hi-IN", "hi-IN"),
 }
 
+# The Shift letter is the letter of the key with a dot below: it shows only while Shift is held
+# (\\x19 in the cell), as the half letters of Nepali do. न ऩ, र ऱ and य य़ share 86 % or more of their
+# pixels; the next pair, प फ, shares 65 %.
+LOOKS_THE_SAME = ("KC_V", "KC_J", "KC_SLASH")
+
 
 def main():
     names, layouts = lut_edit._key_lut()
@@ -37,6 +42,9 @@ def main():
         if tag in have:
             sys.exit(f"{tag} is already in key_lut; delete its file first")
         cells = {k: list(v) for k, v in have[column].items()} | {"header": [tag, None, None, None]}
+        if column == "hi-IN":
+            for row in LOOKS_THE_SAME:
+                cells[row][1] = 'U"\\x19" ' + cells[row][1]
         layouts.append((os.path.join(lut_edit.LUT, "key_lut", f"{len(layouts):03d}-{tag.lower()}.yaml"), cells))
         if linux and "linux" in over.get(linux, {}):
             over[tag] = {"linux": over[linux]["linux"]}

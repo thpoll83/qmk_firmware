@@ -143,15 +143,28 @@ void raw_hid_send_before_reset(uint8_t *data, uint8_t length) {
 // VIA's RGB matrix channel, ported from quantum/via.c (VIA_ENABLE is off). Report:
 // data[0] id_custom_set_value / id_custom_get_value, data[1] the channel
 // (id_qmk_rgb_matrix_channel, 3), data[2] the value id, data[3..] the value. Effect 0
-// switches the matrix off. RAM only (id_custom_save is a PolyKybd command); the slave
-// follows through SPLIT_TRANSPORT_MIRROR. Unknown ids: data[0] = id_unhandled (0xFF).
+// switches the matrix off. RAM only; value id 5 (ours, v57) stores the current lights,
+// because VIA's id_custom_save is a PolyKybd command. The slave follows through
+// SPLIT_TRANSPORT_MIRROR. Unknown ids: data[0] = id_unhandled (0xFF).
 enum {
     POLY_VIA_RGB_MATRIX_CHANNEL    = 3,   // via.h id_qmk_rgb_matrix_channel
     POLY_VIA_RGB_MATRIX_BRIGHTNESS = 1,   // id_qmk_rgb_matrix_brightness
     POLY_VIA_RGB_MATRIX_EFFECT     = 2,   // id_qmk_rgb_matrix_effect
     POLY_VIA_RGB_MATRIX_SPEED      = 3,   // id_qmk_rgb_matrix_effect_speed
     POLY_VIA_RGB_MATRIX_COLOR      = 4,   // id_qmk_rgb_matrix_color
+    POLY_VIA_RGB_MATRIX_SAVE       = 5,   // not VIA's: set only, enum poly_rgb_save
 };
+
+#if defined(RGB_MATRIX_ENABLE)
+// QMK drops a colour or brightness change while the matrix is off, which it also is while
+// the displays are dark. Switched on for the call only: no frame is drawn in between.
+static void via_rgb_set_hsv(uint8_t h, uint8_t s, uint8_t v) {
+    const bool was_on = rgb_matrix_is_enabled();
+    if (!was_on) rgb_matrix_enable_noeeprom();
+    rgb_matrix_sethsv_noeeprom(h, s, v);   // clamps v to RGB_MATRIX_MAXIMUM_BRIGHTNESS
+    if (!was_on) rgb_matrix_disable_noeeprom();
+}
+#endif
 
 static bool via_rgb_matrix_value(bool set, uint8_t *value_id_and_data) {
 #if defined(RGB_MATRIX_ENABLE)
@@ -161,7 +174,7 @@ static bool via_rgb_matrix_value(bool set, uint8_t *value_id_and_data) {
             if (set) {
                 // VIA's scale8(v, MAX): lib8tion's (v * (1 + MAX)) >> 8, written out.
                 const uint8_t val = (uint8_t)(((uint16_t)value_data[0] * (RGB_MATRIX_MAXIMUM_BRIGHTNESS + 1)) >> 8);
-                rgb_matrix_sethsv_noeeprom(rgb_matrix_get_hue(), rgb_matrix_get_sat(), val);
+                via_rgb_set_hsv(rgb_matrix_get_hue(), rgb_matrix_get_sat(), val);
             } else {
                 // Rounded up, not VIA's floor, so a set of a value a get returned
                 // restores the stored level exactly.
@@ -191,12 +204,14 @@ static bool via_rgb_matrix_value(bool set, uint8_t *value_id_and_data) {
             return true;
         case POLY_VIA_RGB_MATRIX_COLOR:
             if (set) {
-                rgb_matrix_sethsv_noeeprom(value_data[0], value_data[1], rgb_matrix_get_val());
+                via_rgb_set_hsv(value_data[0], value_data[1], rgb_matrix_get_val());
             } else {
                 value_data[0] = rgb_matrix_get_hue();
                 value_data[1] = rgb_matrix_get_sat();
             }
             return true;
+        case POLY_VIA_RGB_MATRIX_SAVE:
+            return set && rgb_save_settings(value_data[0]);
         default:
             return false;
     }

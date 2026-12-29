@@ -1342,6 +1342,10 @@ static void doom_rgb_task(void) {
     }
 }
 
+bool doom_rgb_override(void) {
+    return s_rgb_forced_on;
+}
+
 bool doom_rgb_indicators(void) {
     // Restart local fade clocks when the synced pulse counter moves, so re-fires re-arm.
     static uint8_t  s_last_fire, s_last_world;

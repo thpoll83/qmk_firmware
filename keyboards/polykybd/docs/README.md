@@ -70,6 +70,7 @@ Research notes for new keyboard languages.
 
 - [`ancient-scripts.md`](lang/ancient-scripts.md): Runes (fk-SE), Gothic (gt-UA) and Ogham (og-IE)
 - [`language-set-10.md`](lang/language-set-10.md): Set 10: Uzbek, Azerbaijani and Bosnian in Cyrillic, Syriac, Santali, Dari, Sakha, Osage, Manipuri, Jawi and Sesotho sa Leboa
+- [`language-set-11.md`](lang/language-set-11.md): Set 11: Lule, Southern, Inari and Skolt Sámi, Sanskrit, Konkani, Bodo, Dogri and Maithili
 - [`mongolian-javanese-adlam.md`](lang/mongolian-javanese-adlam.md): Mongolian script (mn-CN), Javanese script (jw-ID) and Adlam (ff-GN)
 - [`cuneiform.md`](lang/cuneiform.md): Cuneiform: Ugaritic (ut-SY) and Old Persian (op-IR)
 - [`future-languages.md`](lang/future-languages.md): Future keyboard-layout languages — research notes

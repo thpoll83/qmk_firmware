@@ -30,6 +30,8 @@ Developers run these by hand, mostly while adding languages (the
   cy-GB, ga-IE, mt-MT, lb-LU, se-NO, gn-PY, qu-PE, ay-BO, nv-US, nh-MX). Reads
   `lang/lut/` and writes `/tmp/euam_cols.json` and `/tmp/euam_named.json` for
   `lut_edit.py add-layouts` and `add-glyphs`.
+- `_gen_set11_cols.py`: the 9 layouts of language set 11, from the columns of Hindi, Swedish and
+  Northern Sámi.
 - `_gen_set10_cols.py`: the 11 layouts of language set 10. Writes the files in `lang/lut/key_lut/`
   itself, and with `--own` corrects their cells in `os_legends.yaml`.
 - `_gen_world_cols.py`: the 2026-06 "world" batch (en-AU, mi-NZ, af-ZA, am-ET, ku-IQ

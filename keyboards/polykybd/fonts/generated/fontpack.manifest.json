@@ -1,7 +1,7 @@
 {
   "abi_version": 4,
-  "font_count": 256,
-  "total_size": 991584,
+  "font_count": 258,
+  "total_size": 992564,
   "fonts": [
     {
       "all_fonts_index": 2,
@@ -1385,21 +1385,21 @@
     },
     {
       "all_fonts_index": 254,
-      "symbol": "NotoSansMongolian_Regular_MongolianCtrl_16pt16b",
+      "symbol": "PolyKybd_MongolianCtrl_21px",
       "first": 6155,
       "last": 6158
     },
     {
       "all_fonts_index": 255,
       "symbol": "NotoSansMongolian_Regular_MongolianSym_16pt16b",
-      "first": 8239,
+      "first": 8264,
       "last": 8265
     },
     {
       "all_fonts_index": 256,
-      "symbol": "unifont_InvisibleBox_32px16b",
+      "symbol": "PolyKybd_InvisibleBox_21px",
       "first": 8203,
-      "last": 8205
+      "last": 8239
     },
     {
       "all_fonts_index": 257,
@@ -1529,12 +1529,24 @@
     },
     {
       "all_fonts_index": 278,
+      "symbol": "PolyKybd_InvisibleHint_21px",
+      "first": 860171,
+      "last": 860207
+    },
+    {
+      "all_fonts_index": 279,
+      "symbol": "PolyKybd_InvisibleNbsp_21px",
+      "first": 9085,
+      "last": 9085
+    },
+    {
+      "all_fonts_index": 280,
       "symbol": "NotoColorEmoji_Regular_LangFlags_20pt7b",
       "first": 57344,
       "last": 57534
     },
     {
-      "all_fonts_index": 279,
+      "all_fonts_index": 281,
       "symbol": "PolyHintIcons",
       "first": 1048832,
       "last": 1048898

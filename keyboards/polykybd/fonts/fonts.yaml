@@ -831,9 +831,11 @@ fonts:
   # Mongolian is written in columns from top to bottom. The font has the letters lying on their
   # side, as in a line of Latin text; -R turns them back.
   - {category: mongolian, size: 14, variant: _Mongolian_, extra_args: ['-R'], ranges: [[0x1800, 0x180a], [0x1810, 0x1842]], note: 'Punctuation, digits and the letters of mn-CN, turned upright. Size 14, so that ᠦ fits the 40 px of the display.'}
-  - {category: mongolian, variant: _MongolianCtrl_, ranges: [[0x180b, 0x180e]], note: 'The dashed boxes of FVS1, FVS2, FVS3 and MVS, which choose the form of a letter and have no shape of their own.'}
-  - {category: mongolian, variant: _MongolianSym_, ranges: [[0x202f, 0x202f], [0x2048, 0x2049]], note: 'The dashed box of the narrow no-break space, and ⁈ ⁉.'}
-  - {category: mongolian, source: unifont, size: null, pixel_size: 32, variant: _InvisibleBox_, ranges: [[0x200b, 0x200d]], note: 'The dashed boxes of ZWSP, ZWNJ and ZWJ: the 16 px glyphs doubled, so a half-size hint is the original.'}
+  # The boxes of the characters that cannot be seen are drawn in invisible_signs.py, for all
+  # languages.
+  - {category: mongolian, variant: _MongolianCtrl_, synth: invisible, ranges: [[0x180b, 0x180e]], note: 'FVS1, FVS2, FVS3 and MVS, which choose the form of a letter.'}
+  - {category: mongolian, variant: _MongolianSym_, ranges: [[0x2048, 0x2049]], note: '⁈ ⁉.'}
+  - {category: mongolian, variant: _InvisibleBox_, synth: invisible, ranges: [[0x200b, 0x202f]], note: 'ZWSP, ZWNJ, ZWJ, LRM, RLM and NNBSP.'}
   - {category: mongolian, source: noto-sans-tc, weight: 500, xshift: -14, variant: _VerticalForms_, ranges: [[0xfe14, 0xfe16], [0xfe31, 0xfe31]], note: '︔ ︕ ︖ ︱, the punctuation for columns, 14 px to the left: the font has it at the right edge of its box.'}
   # A vowel sign or a consonant below the line is drawn on a dotted circle U+25CC.
   - {category: javanese, variant: _Javanese_, ranges: [[0xa984, 0xa9b2], [0xa9c1, 0xa9cd], [0xa9cf, 0xa9d9], [0xa9de, 0xa9df]], note: 'Letters, punctuation and digits for jw-ID.'}
@@ -860,3 +862,6 @@ fonts:
   - {category: meetei, variant: _MeeteiMatra_, extra_args: ['-F0xE590', '-C'], sequence: '25CC ABE3, 25CC ABE4, 25CC ABE5, 25CC ABE6, 25CC ABE7, 25CC ABE8, 25CC ABE9, 25CC ABEA, 25CC ABEC, 25CC ABED', note: 'The vowel signs and marks of mm-IN.'}
   - {category: arabic, variant: _Jawi_, ranges: [[0x6a0, 0x6a0], [0x6a8, 0x6a8], [0x6ac, 0x6ac], [0x6bd, 0x6bd], [0x6cf, 0x6cf], [0x6d1, 0x6d1]], note: 'ڠ ڨ ڬ ڽ ۏ ۑ of mj-MY.'}
   - {category: arabic, variant: _JawiGaf_, ranges: [[0x762, 0x762]], note: 'ݢ of mj-MY.'}
+  # A half-size hint takes the box from the hint face (KDISP_HINT_FACE_BASE), so no hint scales it.
+  - {category: mongolian, variant: _InvisibleHint_, synth: invisible, offset: 0xD0000, ranges: [[0x200b, 0x202f]]}
+  - {category: mongolian, variant: _InvisibleNbsp_, synth: invisible, ranges: [[0x237d, 0x237d]], note: 'NBSP at the code point of its sign, because a text draws U+00A0 as a space.'}

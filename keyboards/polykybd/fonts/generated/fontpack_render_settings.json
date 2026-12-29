@@ -2363,12 +2363,12 @@
       "source_file": "NotoSansMongolian-Regular.ttf"
     },
     "256": {
-      "pixel_size": 32,
+      "size": 16,
       "hinting": "auto",
       "variant": "_InvisibleBox_",
       "render_height": 40,
-      "source": "unifont",
-      "source_file": "unifont.otf"
+      "source": "noto-sans-mongolian",
+      "source_file": "NotoSansMongolian-Regular.ttf"
     },
     "257": {
       "size": 16,
@@ -2583,6 +2583,23 @@
       "render_height": 40,
       "source": "noto-sans-arabic",
       "source_file": "NotoSansArabic-Regular.ttf"
+    },
+    "278": {
+      "size": 16,
+      "hinting": "auto",
+      "variant": "_InvisibleHint_",
+      "render_height": 40,
+      "offset": 851968,
+      "source": "noto-sans-mongolian",
+      "source_file": "NotoSansMongolian-Regular.ttf"
+    },
+    "279": {
+      "size": 16,
+      "hinting": "auto",
+      "variant": "_InvisibleNbsp_",
+      "render_height": 40,
+      "source": "noto-sans-mongolian",
+      "source_file": "NotoSansMongolian-Regular.ttf"
     }
   }
 }

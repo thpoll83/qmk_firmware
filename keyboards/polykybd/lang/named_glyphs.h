@@ -3305,7 +3305,7 @@
 #define ADLM_DC_1E948               	U"\xE3A4"
 #define ADLM_DC_1E949               	U"\xE3A5"
 #define ADLM_DC_1E94A               	U"\xE3A6"
-#define MONGOLIAN_202F              	U"\x202F"
+#define BOX_NNBSP                   	U"\x202F"
 #define BOX_ZWSP                    	U"\x200B"
 #define BOX_ZWNJ                    	U"\x200C"
 #define BOX_ZWJ                     	U"\x200D"
@@ -3364,6 +3364,9 @@
 #define OSGE_DC_0304                	U"\xE5A1"
 #define OSGE_DC_030B                	U"\xE5A2"
 #define OSGE_DC_0301                	U"\xE5A3"
+#define BOX_LRM                     	U"\x200E"
+#define BOX_RLM                     	U"\x200F"
+#define BOX_NBSP                    	U"\x237D"
 //[[[end]]]
 
 // The two layer-key marks, resident in IconsFont beside ICON_LAYER. Defined here

@@ -33,6 +33,7 @@ except ImportError:
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import fontpack  # noqa: E402  (sibling module: PlyF font-pack serializer/validator)
+import invisible_signs  # noqa: E402
 
 # Committed structural manifest for the external-flash font pack (the build
 # artifact that ships to the host). The manifest pins the pack's font order and
@@ -184,6 +185,34 @@ def synth_braille(e: dict) -> str:
     return "\n".join(out) + "\n"
 
 
+def synth_invisible(e: dict) -> str:
+    """The boxes of the characters that cannot be seen, drawn in invisible_signs.py. Emits the
+    header text fontconvert would, with skip entries for the gaps of the range. `offset` moves
+    the code points, as for a font that fontconvert renders."""
+    signs = sorted(cp for lo, hi in e["ranges"] for cp in invisible_signs.SIGNS if lo <= cp <= hi)
+    first, last, shift, size = signs[0], signs[-1], int(e.get("offset") or 0), invisible_signs.SIZE
+    name, cb = f"PolyKybd{e['variant']}{size}px", (size + 7) >> 3
+    bitmaps, glyphs = [], []
+    for cp in range(first, last + 1):
+        if cp not in signs:
+            glyphs.append((0, 0, 0, 0, 0, 0, f"0x{cp + shift:X} (skip)"))
+            continue
+        ink = invisible_signs.pixels(cp)
+        glyphs.append((len(bitmaps), size, size, size + 2, 1, -22, f"0x{cp + shift:X} {invisible_signs.SIGNS[cp][0]}"))
+        bitmaps += [sum(1 << k for k in range(8) if (x, pg * 8 + k) in ink) for x in range(size) for pg in range(cb)]
+    rows = [", ".join(f"0x{v:02X}" for v in bitmaps[i:i + 12]) for i in range(0, len(bitmaps), 12)]
+    out = ["// drawn by generate_fonts.py synth_invisible from fonts/invisible_signs.py", "", f"const uint8_t {name}Bitmaps[] PROGMEM = {{"]
+    out += [f"  {r_}," for r_ in rows[:-1]] + [f"  {rows[-1]} }};", "", f"const GFXglyph {name}Glyphs[] PROGMEM = {{", "// bmpOff,   w,   h,xAdv, xOff, yOff"]
+    for i, (*g, note) in enumerate(glyphs):
+        end = " };" if i == len(glyphs) - 1 else ","
+        out.append("  {{ {:5d}, {:3d}, {:3d}, {:3d}, {:4d}, {:4d} }}".format(*g) + f"{end}   // {note}")
+    out += [
+        "", f"const GFXfont {name} PROGMEM = {{", f"  (uint8_t  *){name}Bitmaps,", f"  (GFXglyph *){name}Glyphs,", f"  0x{first + shift:X}, // first", f"  0x{last + shift:X}, // last", f"  {int(e.get("yadvance") or e["render_height"])}   //height", " };", "",
+        f"// Approx. {len(bitmaps) + 7 * len(glyphs) + 7} bytes"
+    ]
+    return "\n".join(out) + "\n"
+
+
 def render(fc: str, entries, sources, categories, root: Path, quiet: bool):
     """Run fontconvert for each entry. Returns (cat_blocks, ordered_symbols)."""
     if not (shutil.which(fc) or Path(fc).exists()):
@@ -196,6 +225,8 @@ def render(fc: str, entries, sources, categories, root: Path, quiet: bool):
         e = resolve(entry, categories)
         if e.get("synth") == "braille":
             out = synth_braille(e)
+        elif e.get("synth") == "invisible":
+            out = synth_invisible(e)
         else:
             argv = build_argv(fc, e, sources, root)
             res = subprocess.run(argv, capture_output=True, text=True)

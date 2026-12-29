@@ -23,7 +23,7 @@ import lut_edit  # noqa: E402
 BLANK = 'U" "'         # the key types nothing without a modifier
 LAYOUTS = (("mn-CN", "00010850"), ("jw-ID", "00110c00"), ("ff-GN", "00140c00"))
 # Characters that a cell cannot have as plain text
-NAMES = {"=": "EQUALS", "\\": "BACKSLASH", '"': "QUOTE", ",": "COMMA", "0": "ZERO", "\u202f": "MONGOLIAN_202F"}
+NAMES = {"=": "EQUALS", "\\": "BACKSLASH", '"': "QUOTE", ",": "COMMA", "0": "ZERO", "\u202f": "BOX_NNBSP"}
 # Zero-width characters are the dashed boxes of Unifont
 BOXES = {"\u200b": "BOX_ZWSP", "\u200c": "BOX_ZWNJ", "\u200d": "BOX_ZWJ"}
 

@@ -135,7 +135,7 @@ def assigned(value):
 
 def typed_text(value):
     """What a level types, or None for nothing: a control character or only spaces. A character
-    without a shape (ZWNJ) counts: the keycap names it (check_legends_os.INVISIBLE)."""
+    without a shape (ZWNJ) counts: the keycap has a sign for it (check_legends_os.INVISIBLE)."""
     if not value or not value.strip(" ") or any(unicodedata.category(c) == "Cc" for c in value):
         return None
     return value

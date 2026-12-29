@@ -254,9 +254,9 @@
     "NotoSansGothic_Regular_GothicJoined_16pt7b",
     "NotoSansOgham_Regular_Ogham_20pt16b",
     "NotoSansMongolian_Regular_Mongolian_14pt16b",
-    "NotoSansMongolian_Regular_MongolianCtrl_16pt16b",
+    "PolyKybd_MongolianCtrl_21px",
     "NotoSansMongolian_Regular_MongolianSym_16pt16b",
-    "unifont_InvisibleBox_32px16b",
+    "PolyKybd_InvisibleBox_21px",
     "NotoSansTC_Regular_VerticalForms_16pt16b",
     "NotoSansJavanese_Regular_Javanese_12pt16b",
     "NotoSansJavanese_Regular_JavaneseMatra_12pt7b",
@@ -278,6 +278,8 @@
     "NotoSansMeeteiMayek_Regular_MeeteiMatra_16pt7b",
     "NotoSansArabic_Regular_Jawi_16pt16b",
     "NotoSansArabic_Regular_JawiGaf_16pt16b",
+    "PolyKybd_InvisibleHint_21px",
+    "PolyKybd_InvisibleNbsp_21px",
     "NotoColorEmoji_Regular_LangFlags_20pt7b",
     "PolyHintIcons"
   ]

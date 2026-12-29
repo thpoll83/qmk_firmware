@@ -325,7 +325,7 @@ new flags: AL MD TM SO RW).
 | Language keycodes: `0xA000 + enum lang` (protocol v47) | 290 | 8192 (0xA000..0xBFFF, above `UM(0x1FFF)`) | more than the language numbers allow |
 | Language numbers: 16 bits, `NUM_LANG <= 8176`, 16 user languages fixed at 8176..8191 (protocol v51) | 290 | 8176 | 7886. No step at 256: the stored language and the language recents are 16-bit numbers (`dev/tools/tests/mru_lang_numbers_test.py`) |
 | Fonts: pack (`FONTPACK_MAX_FONTS`) and resident (`FONTPACK_MAX_RESIDENT`), counted apart since 2026-12-25 | 258 pack, 24 resident | 384 pack, 32 resident | 126 pack, 8 resident. Each place costs 4 bytes of RAM, also an empty one (`dev/tools/tests/fontpack_capacity_test.py`) |
-| Firmware image (split72, text + data) | 696 KB, with the compact legend tables | 2 MB partition | about 1.3 MB; one Latin column costs about 1 KB, one Indic column about 1.5 KB |
+| Firmware image (split72, text + data) | 700 KB, with the compact legend tables | 2 MB partition | about 1.3 MB; one Latin column costs about 1 KB, one Indic column about 1.5 KB |
 | Flags font: the glyph bitmap offset is 32 bits (pack ABI 4) | last flag starts at 61,446 B | 4 GB | no limit of its own |
 | `flags` bundle slot | 81,432 B | 131,072 B | about 120 new flags (399 B bitmap + 12 B record each) |
 | `asia` bundle slot (Indic and Southeast Asian fonts, layout v6) | 231,568 B | 262,144 B | 30 KB |

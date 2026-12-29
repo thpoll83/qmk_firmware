@@ -284,8 +284,9 @@ bool user_lang_type_record(uint16_t keycode, keyrecord_t* record) {
         } else if (outputs) {
             a = uout_resolve(section, legends, row, m, s_typing);
         } else {
-            const lang_dead_t level = !m.altgr ? LANG_DEAD_SHIFT : m.shift ? LANG_DEAD_SHIFT_ALTGR : LANG_DEAD_ALTGR;
-            const bool        dead  = (m.altgr || m.shift) && lang_dead_level(lang, row, level);
+            const lang_dead_t level = m.altgr ? (m.shift ? LANG_DEAD_SHIFT_ALTGR : LANG_DEAD_ALTGR)
+                                              : (m.shift ? LANG_DEAD_SHIFT : LANG_DEAD_BASE);
+            const bool        dead  = lang_dead_level(lang, row, level);
             a = ltype_resolve(legend, translate_keycode(lang, kc, false, false), kc, m, s_typing, dead, lang_mark_text);
         }
         if (s_dead.n && a.what != UOUT_DO_DEAD) {

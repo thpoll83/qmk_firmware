@@ -5,7 +5,8 @@
 
 A dead key arms a combining mark, and the next key gets it: ´ then e types é. The pairs
 come from the Unicode character database (Python's unicodedata): every letter that is one
-letter plus one combining mark. One table serves every language. It is the data-only
+letter plus one combining mark. The dead vowels of the Ethiopic layout of Linux have no
+combining mark: ETHIOPIC has their pairs. One table serves every language. It is the data-only
 font-pack bundle `compose` (id 10, an 8 KB slot), read by base/compose_table.c.
 
     python3 compose_table.py build --revision 1 -o compose.plyc
@@ -21,7 +22,7 @@ Bundle layout (little-endian)::
                         font_count 0, font_table_off 32, total_size, crc32 over everything
                         after the header, load_addr 0
     table header, 12 B  "Cmps", format u16, mark count u16, pair count u16, 0 u16
-    marks               u16[3] each: the combining mark, its first pair, its pair count
+    marks               u16[3] each: the combining mark or vowel, its first pair, its pair count
     pairs               u16[2] each: letter, character; sorted by letter within a mark
 """
 import argparse
@@ -41,8 +42,19 @@ SLOT_SIZE = 8 * 1024
 RANGES = ((0x00C0, 0x0530), (0x1E00, 0x2000))
 
 
+# The dead vowels of xkb `et` (base/compose.h, compose_vowels[]): the vowel's letter, the step
+# from a consonant's letter to the syllable, and the consonants. The Unicode block has the
+# syllables of a consonant in the order of the vowels. These are the pairs that the Compose
+# file of libX11 for am_ET has.
+CONSONANTS = "ሀለሐመሠረሰሸቀቐበቨተቸኀነኘአከኸወዐዘዠየደዸጀገጘጠጨጰጸፀፈፐ"
+WITH_W = "ቀቐከኸገ"               # these have a w before every vowel, the others only before a
+ETHIOPIC = [(vowel, step, CONSONANTS) for step, vowel in enumerate("ኡኢኣኤእኦ", 1)] + [
+    ("ኳ", 7, "ለሐመሠረሰሸበቨተቸነኘአዘዠደዸጀጠጨጰጸፈፐ"), ("ኳ", 11, "ቀቐኀከኸገ"),
+    ("ኰ", 8, WITH_W), ("ኲ", 10, WITH_W), ("ኴ", 12, WITH_W), ("ኵ", 13, WITH_W)]
+
+
 def pairs():
-    """{mark: {letter: character}} of the canonical compositions in RANGES."""
+    """{mark: {letter: character}} of the canonical compositions in RANGES and of ETHIOPIC."""
     out = {}
     for lo, hi in RANGES:
         for cp in range(lo, hi):
@@ -53,6 +65,8 @@ def pairs():
             if not 0x300 <= mark <= 0x36F or unicodedata.normalize("NFC", chr(letter) + chr(mark)) != chr(cp):
                 continue
             out.setdefault(mark, {})[letter] = cp
+    for vowel, step, consonants in ETHIOPIC:
+        out.setdefault(ord(vowel), {}).update((ord(c), ord(c) + step) for c in consonants)
     return out
 
 

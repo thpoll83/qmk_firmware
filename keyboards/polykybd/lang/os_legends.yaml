@@ -3442,10 +3442,10 @@ gp-GR:
     KC_MINUS: {base: "-", shift: "_", caps: "-"}
     KC_EQUAL: {base: "EQUALS", shift: "+", caps: "EQUALS", altgr: ""}
     KC_LBRC: {shift: "DIAERESIS", altgr: ""}
-    KC_RBRC: {base: 'U" "', shift: "", caps: "", altgr: ""}
+    KC_RBRC: {base: "DK_YPOGEGRAMMENI", shift: "", caps: "", altgr: ""}
     KC_BACKSLASH: {base: "BACKSLASH", shift: "|", caps: "BACKSLASH", altgr: "NOT_SIGN"}
-    KC_SEMICOLON: {shift: "", caps: "", altgr: ""}
-    KC_QUOTE: {base: "DK_GRAVE", shift: "", caps: "", altgr: "'"}
+    KC_SEMICOLON: {shift: 'U"\x19" DK_PSILI', altgr: ""}
+    KC_QUOTE: {base: "DK_GRAVE", shift: 'U"\x19" DK_DASIA', caps: "DK_GRAVE", altgr: "'"}
     KC_COMMA: {altgr: "DBL_ANGLE_QMARK_L"}
     KC_DOT: {altgr: "DBL_ANGLE_QMARK_R"}
     KC_SLASH: {base: "/", shift: "?", caps: "/", altgr: ""}
@@ -6054,16 +6054,17 @@ am-ET:
     KC_8: {base: "ETHIOPIC_1370", shift: "፹", caps: "ETHIOPIC_1370", altgr: "8"}
     KC_9: {base: "ETHIOPIC_1371", shift: "፺", caps: "ETHIOPIC_1371", altgr: "9"}
     KC_0: {base: "ETHIOPIC_137B", shift: "፼", caps: "ETHIOPIC_137B", altgr: "0"}
-    KC_A: {base: 'U" "', caps: ""}
-    KC_E: {base: 'U" "', caps: ""}
-    KC_I: {base: 'U" "', caps: ""}
-    KC_O: {base: 'U" "', caps: ""}
-    KC_U: {base: 'U" "', caps: ""}
+    KC_A: {base: "ኣ", shift: "ኳ", caps: "ኣ"}
+    KC_E: {shift: "ኴ"}
+    KC_I: {shift: "ኲ"}
+    KC_O: {shift: "ኰ"}
+    KC_U: {shift: "ኵ"}
     KC_LBRC: {base: "ETHIOPIC_1340", shift: "ETHIOPIC_1338", caps: "ETHIOPIC_1340"}
     KC_RBRC: {base: "ETHIOPIC_1328", shift: "ETHIOPIC_1280", caps: "ETHIOPIC_1328"}
     KC_BACKSLASH: {base: 'U" "', shift: "-", caps: 'U" "'}
     KC_GRAVE: {base: 'U" "'}
     KC_NONUS_BACKSLASH: {altgr: "|"}
+    KC_C: {shift: "እ"}
 
 en-NG:
   linux:
@@ -8163,16 +8164,17 @@ ti-ER:
     KC_8: {base: "ETHIOPIC_1370", shift: "፹", caps: "ETHIOPIC_1370", altgr: "8"}
     KC_9: {base: "ETHIOPIC_1371", shift: "፺", caps: "ETHIOPIC_1371", altgr: "9"}
     KC_0: {base: "ETHIOPIC_137B", shift: "፼", caps: "ETHIOPIC_137B", altgr: "0"}
-    KC_A: {base: 'U" "', caps: ""}
-    KC_E: {base: 'U" "', caps: ""}
-    KC_I: {base: 'U" "', caps: ""}
-    KC_O: {base: 'U" "', caps: ""}
-    KC_U: {base: 'U" "', caps: ""}
+    KC_A: {base: "ኣ", shift: "ኳ", caps: "ኣ"}
+    KC_E: {shift: "ኴ"}
+    KC_I: {shift: "ኲ"}
+    KC_O: {shift: "ኰ"}
+    KC_U: {shift: "ኵ"}
     KC_LBRC: {base: "ETHIOPIC_1340", shift: "ETHIOPIC_1338", caps: "ETHIOPIC_1340"}
     KC_RBRC: {base: "ETHIOPIC_1328", shift: "ETHIOPIC_1280", caps: "ETHIOPIC_1328"}
     KC_BACKSLASH: {base: 'U" "', shift: "-", caps: 'U" "'}
     KC_GRAVE: {base: 'U" "'}
     KC_NONUS_BACKSLASH: {altgr: "|"}
+    KC_C: {shift: "እ"}
   macos:
     KC_B: {base: "ብ", caps: ""}
     KC_C: {base: "ች", shift: "ጭ", caps: "ች"}
@@ -8225,16 +8227,17 @@ ti-ET:
     KC_8: {base: "ETHIOPIC_1370", shift: "፹", caps: "ETHIOPIC_1370", altgr: "8"}
     KC_9: {base: "ETHIOPIC_1371", shift: "፺", caps: "ETHIOPIC_1371", altgr: "9"}
     KC_0: {base: "ETHIOPIC_137B", shift: "፼", caps: "ETHIOPIC_137B", altgr: "0"}
-    KC_A: {base: 'U" "', caps: ""}
-    KC_E: {base: 'U" "', caps: ""}
-    KC_I: {base: 'U" "', caps: ""}
-    KC_O: {base: 'U" "', caps: ""}
-    KC_U: {base: 'U" "', caps: ""}
+    KC_A: {base: "ኣ", shift: "ኳ", caps: "ኣ"}
+    KC_E: {shift: "ኴ"}
+    KC_I: {shift: "ኲ"}
+    KC_O: {shift: "ኰ"}
+    KC_U: {shift: "ኵ"}
     KC_LBRC: {base: "ETHIOPIC_1340", shift: "ETHIOPIC_1338", caps: "ETHIOPIC_1340"}
     KC_RBRC: {base: "ETHIOPIC_1328", shift: "ETHIOPIC_1280", caps: "ETHIOPIC_1328"}
     KC_BACKSLASH: {base: 'U" "', shift: "-", caps: 'U" "'}
     KC_GRAVE: {base: 'U" "'}
     KC_NONUS_BACKSLASH: {altgr: "|"}
+    KC_C: {shift: "እ"}
   macos:
     KC_B: {base: "ብ", caps: ""}
     KC_C: {base: "ች", shift: "ጭ", caps: "ች"}
@@ -8529,26 +8532,6 @@ og-IE:
     KC_DOT: {base: "᚛"}
     KC_SLASH: {base: "OGHAM_1680"}
     KC_NONUS_BACKSLASH: {base: "᚛", shift: 'U"\x19" U"᚜"', caps: "᚛"}
-  macos:                                      # no system layout: the empty keys are as in en-US
-    KC_1: {base: "1", shift: "!", caps: "1", altgr: ""}
-    KC_2: {base: "2", shift: "@", caps: "2", altgr: ""}
-    KC_3: {base: "3", shift: "#", caps: "3", altgr: ""}
-    KC_4: {base: "4", shift: "$", caps: "4", altgr: ""}
-    KC_5: {base: "5", shift: "%", caps: "5", altgr: ""}
-    KC_6: {base: "6", shift: "^", caps: "6", altgr: ""}
-    KC_7: {base: "7", shift: "&", caps: "7", altgr: ""}
-    KC_8: {base: "8", shift: "*", caps: "8", altgr: ""}
-    KC_9: {base: "9", shift: "(", caps: "9", altgr: ""}
-    KC_0: {base: "ZERO", shift: ")", caps: "ZERO", altgr: ""}
-    KC_GRAVE: {base: "`", shift: "~", caps: "`"}
-    KC_MINUS: {base: "-", shift: "_", caps: "-"}
-    KC_EQUAL: {base: "EQUALS", shift: "+", caps: "EQUALS"}
-    KC_LBRC: {base: "[", shift: "{", caps: "["}
-    KC_RBRC: {base: "]", shift: "}", caps: "]"}
-    KC_SEMICOLON: {base: ";", shift: ":", caps: ";"}
-    KC_COMMA: {base: "COMMA", shift: "<", caps: "COMMA"}
-    KC_DOT: {base: ".", shift: ">", caps: "."}
-    KC_SLASH: {base: "/", shift: "?", caps: "/"}
 
 mn-CN:
   linux:

@@ -123,11 +123,16 @@ static inline uint8_t ltype_text(const uint32_t *legend, bool altgr, bool shift,
     return typed;
 }
 
-// The mark a legend's accent arms (base/compose.h), or 0. The accent is the first glyph.
-static inline uint32_t ltype_dead_mark(const uint32_t *legend) {
+// The first glyph of a legend, after the drawing codes and spaces.
+static inline uint32_t ltype_first(const uint32_t *legend) {
     if (!legend) return 0;
     while (*legend && *legend <= 0x20u) legend++;
-    return compose_mark(*legend);
+    return *legend;
+}
+
+// The mark a legend's accent arms (base/compose.h), or 0. The accent is the first glyph.
+static inline uint32_t ltype_dead_mark(const uint32_t *legend) {
+    return compose_mark(ltype_first(legend));
 }
 
 // What one press does. `legend` is the one the keycap shows with these modifiers, `plain`
@@ -135,7 +140,7 @@ static inline uint32_t ltype_dead_mark(const uint32_t *legend) {
 //   UOUT_TYPE_LEGENDS_US   the computer's layout is US English: ASCII as its US key, which
 //                          repeats and works in every program, the rest as Unicode
 //   UOUT_TYPE_LEGENDS      any other layout: everything as Unicode
-// `dead`: this Shift, AltGr or Shift + AltGr legend is a dead key (lang_dead_level()). A
+// `dead`: this legend is a dead key on the active OS (lang_dead_level()). A
 // DK_* legend always is one. A legend without an accent is typed: the keycaps of another OS
 // can show another character there.
 static inline uout_action_t ltype_resolve(const uint32_t *legend, const uint32_t *plain, uint8_t keycode, uout_mods_t m,
@@ -156,7 +161,8 @@ static inline uout_action_t ltype_resolve(const uint32_t *legend, const uint32_t
         a.mods    = m.shift ? UOUT_MOD_SHIFT : 0u;
         return a;
     }
-    if (legend && (dead || (legend[0] >= LTYPE_DEAD_FIRST && legend[0] <= LTYPE_DEAD_LAST))) {
+    const uint32_t first = ltype_first(legend);
+    if (dead || (first >= LTYPE_DEAD_FIRST && first <= LTYPE_DEAD_LAST)) {
         a.text[0] = ltype_dead_mark(legend);
         if (a.text[0]) {
             a.n    = 1;

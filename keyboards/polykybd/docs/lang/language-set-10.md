@@ -40,7 +40,7 @@ All are *Default*, chosen without a decision of the maintainer.
 | Key labels uzc-UZ, azc-AZ, bsc-BA and msj-MY for the second scripts, else the language tag | as `jvj-ID` for Javanese: the tag has the script in the middle and is too long for the key |
 | Capitals show only while Shift is held | the rule for Latin and Cyrillic, also for Osage |
 | Marks that follow a letter are drawn with a dotted circle | the rule for all scripts with such marks |
-| A key that types nothing is empty | for example Q, W, R and T of the Windows layout of Ol Chiki |
+| A key that types nothing shows the US character with every other line dark | the rule for all layouts ([`os-legends.md`](os-legends.md) → *Unused keys*), for example Q, W, R and T of the Windows layout of Ol Chiki |
 | `"ᱥ"` and `"ꯃ"` on the flag of India | the other Indian languages have a letter there too |
 
 ### Layouts that we chose or changed
@@ -77,7 +77,7 @@ All are *Default*, chosen without a decision of the maintainer.
 |---|---|---|
 | Noto Sans Syriac, and ڠ ڨ ڬ ڽ ۏ ݢ for Jawi | `mideast` | 66,084 → 73,916 B of 81,920 |
 | Noto Sans Osage | `syllabic` | 68,692 → 73,904 B of 98,304 |
-| Noto Sans Ol Chiki, Noto Sans Meetei Mayek | `asia` | 223,280 → 230,588 B of 262,144 |
+| Noto Sans Ol Chiki, Noto Sans Meetei Mayek | `asia` | 223,280 → 231,568 B of 262,144 |
 
 ҋ ӄ ӈ of the Linux layout of Sakha are in the resident Cyrillic font.
 

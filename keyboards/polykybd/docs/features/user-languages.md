@@ -220,7 +220,7 @@ Chinese, which need an input method, and for a user language without outputs. Th
   `lang_mark_text()` has the table, generated from the glyph names (`DEVA_DC_093E`).
 - **A dead key** waits for the next letter: *Dead keys*. Which keys are dead keys comes from
   the `DK_*` legends and, for Shift, AltGr and Shift + AltGr, from `lang/dead_levels.yaml`
-  (`lang_dead_level()`).
+  (`lang_dead_level()`). The Ethiopic vowels of Linux are there too.
 - Some legends are drawn with other characters than the key types: `ZWNJ`, `ZWJ`, `ZWSP`,
   `,,` („), `´´` (“), `--` (—), `. . .` (…) and `⍽` (the no-break space). The list is in
   `ltype_text()`.
@@ -243,6 +243,8 @@ a built-in one. The rule is `base/compose.h` (pure, `make test:polykybd_compose`
 - One or two dead keys can wait. A third one types the first two.
 - A Greek polytonic dead key can have two accents: `῎` `α` types `ἄ`, and `῎` `ͺ` `α` types
   `ᾄ`.
+- The dead vowels of am-ET, ti-ER and ti-ET on Linux come before the consonant: `ኣ` `ለ` types
+  `ላ`. Two vowels do not combine: `ኣ` `ኡ` `ለ` types `ኣሉ`.
 - Shift, AltGr, layer and mouse keys leave the accent waiting. A shortcut, another language
   and another typing mode drop it. Every other key types the accent and then acts.
 - The letter is the character that the key types. A key that sends a keycode (a remap, or a
@@ -250,8 +252,9 @@ a built-in one. The rule is `base/compose.h` (pure, `make test:polykybd_compose`
 - An accent without a character of its own is typed as a no-break space with the combining
   mark.
 - **The table** is the font-pack bundle `compose` (id 10): 781 pairs of accent and letter for
-  29 accents, from the Unicode character database (`features/compose/compose_table.py`,
-  loader `base/compose_table.c`). PolyKybdHost flashes it like a font bundle. Without it the
+  29 accents, from the Unicode character database, and 273 pairs of vowel and consonant for
+  the 11 Ethiopic vowels, the same as in the Compose file of Linux
+  (`features/compose/compose_table.py`, loader `base/compose_table.c`). PolyKybdHost flashes it like a font bundle. Without it the
   keyboard types the accent and then the letter.
 - In typing mode 1, and in mode 0, a dead key sends the physical key.
 

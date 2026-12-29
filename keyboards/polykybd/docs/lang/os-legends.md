@@ -42,6 +42,29 @@ and Linux, and “ on macOS, because Option+2 types “ there.
   letter keys have a letter of such a script. `base/bidi_mirror.h` has the pairs, and
   `kdisp_set_mirror_brackets()` mirrors every glyph lookup while a legend is measured and drawn.
 
+## Unused keys
+
+A key that types nothing shows the US character with every other line dark. Example: Q in Ol
+Chiki on Windows shows a striped `q`. The key works, and the layout has nothing on it
+(maintainer, 2026-12-29).
+
+- The legend in the tables is `U" "`, as before, and the key types nothing. `render_unused_key()`
+  in `keys_com/render_key.c` draws the US character at the position it has in English (US). The
+  first line of its ink is lit.
+- Unused means: no character alone, with Shift, with AltGr or with both. A key that has only
+  a Shift or an AltGr character shows that one, and no US character.
+- A key that types something only with Caps Lock is unused while Caps Lock is off. macOS has
+  seven, for example Z in Hindi.
+- The picture is the same while Shift or AltGr is held.
+- The bracket is not mirrored in a right-to-left language: it is the one of the US key.
+- A custom language follows the same rule for a key whose legend is a space.
+- PolyKybdHost draws the same in `tools/oled_preview.py` (`key_is_unused()`) and in the keycap
+  tuner (`isUnused()`).
+
+⚠️ Before you call a key unused, check that the layout has no dead key there. The key A of
+Amharic on Linux looked empty, because the reader of the layouts did not know the dead vowels
+([`dead-keys.md`](dead-keys.md) → *Ethiopic vowels*).
+
 ## The checks
 
 | Check | What it finds | Runs |

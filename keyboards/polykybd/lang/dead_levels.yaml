@@ -27,6 +27,7 @@ de-CH: {KC_EQUAL: [shift, altgr, shift_altgr], KC_MINUS: [altgr], KC_LBRC: [shif
 fr-BE: {KC_LBRC: [shift, shift_altgr], KC_BACKSLASH: [altgr, shift_altgr], KC_QUOTE: [altgr, shift_altgr], KC_SLASH: [altgr, shift_altgr], KC_RBRC: [shift_altgr]}
 fr-CA: {KC_LBRC: [shift], KC_RBRC: [shift], KC_QUOTE: [shift], KC_SLASH: [altgr]}
 is-IS: {KC_GRAVE: [shift], KC_QUOTE: [shift, altgr, shift_altgr], KC_RBRC: [shift_altgr], KC_BACKSLASH: [shift_altgr]}
+am-ET: {linux: {KC_E: [base, shift], KC_U: [base, shift], KC_I: [base, shift], KC_O: [base, shift], KC_A: [base, shift], KC_C: [shift]}}
 es-AR: {KC_LBRC: [shift], KC_BACKSLASH: [altgr], KC_QUOTE: [altgr], KC_RBRC: [shift_altgr]}
 ty-PF: {KC_LBRC: [shift], KC_EQUAL: [shift_altgr], KC_RBRC: [shift_altgr]}
 es-CO: {KC_LBRC: [shift], KC_BACKSLASH: [altgr], KC_QUOTE: [altgr], KC_RBRC: [shift_altgr]}
@@ -76,6 +77,8 @@ ro-MD: {KC_MINUS: [altgr], KC_EQUAL: [altgr], KC_1: [altgr], KC_2: [altgr], KC_3
 nb-NO: {KC_EQUAL: [shift, altgr], KC_RBRC: [shift, altgr, shift_altgr]}
 ku-TR: {KC_RBRC: [shift_altgr], KC_BACKSLASH: [shift_altgr], KC_SEMICOLON: [shift_altgr]}
 wo-SN: {KC_7: [altgr]}
+ti-ER: {linux: {KC_E: [base, shift], KC_U: [base, shift], KC_I: [base, shift], KC_O: [base, shift], KC_A: [base, shift], KC_C: [shift]}}
+ti-ET: {linux: {KC_E: [base, shift], KC_U: [base, shift], KC_I: [base, shift], KC_O: [base, shift], KC_A: [base, shift], KC_C: [shift]}}
 kl-GL: {KC_EQUAL: [shift], KC_RBRC: [shift, altgr, shift_altgr]}
 se-SE: {KC_EQUAL: [shift], KC_LBRC: [altgr, shift_altgr], KC_RBRC: [altgr, shift_altgr]}
 se-FI: {KC_EQUAL: [shift], KC_LBRC: [altgr, shift_altgr], KC_RBRC: [altgr, shift_altgr]}

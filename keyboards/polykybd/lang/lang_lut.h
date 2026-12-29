@@ -340,9 +340,10 @@ uint8_t lang_mark_text(uint32_t glyph, uint32_t out[UOUT_PRESS_TEXT]);
 // such a script.
 bool lang_is_rtl(poly_lang_t lang);
 
-typedef enum { LANG_DEAD_SHIFT, LANG_DEAD_ALTGR, LANG_DEAD_SHIFT_ALTGR } lang_dead_t;
+typedef enum { LANG_DEAD_BASE, LANG_DEAD_SHIFT, LANG_DEAD_ALTGR, LANG_DEAD_SHIFT_ALTGR } lang_dead_t;
 
-// The Shift, AltGr or Shift + AltGr legend of a key is a dead key (lang/dead_levels.yaml).
+// The legend of a key at this level is a dead key on the active OS (lang/dead_levels.yaml).
+// LANG_DEAD_BASE has only the keys whose legend is no DK_* glyph (the Ethiopic vowels).
 // `key` is the row: KC_A..KC_SLASH from 0, then KC_NONUS_BACKSLASH. False for a user language.
 bool lang_dead_level(poly_lang_t lang, uint8_t key, lang_dead_t level);
 

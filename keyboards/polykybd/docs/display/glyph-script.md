@@ -95,6 +95,9 @@ GLYPH_IBMVGA=6, GLYPH_C64=7, GLYPH_AMIGA=8, GLYPH_APL=9, GLYPH_BRAILLE=10`, then
 
 ## Braille is synthesized, not rendered (hardware round 45)
 
+(The boxes of the characters that cannot be seen are the other font that `generate_fonts.py`
+draws: `synth: invisible`, from `fonts/invisible_signs.py`.)
+
 DejaVu Sans grid-fitted at this size drew the dots as 6x6 squares. Every Braille cell
 is the same six-dot grid, so `generate_fonts.py` draws the font itself
 (`synth_braille`, selected by `synth: braille` in `fonts.yaml`): 8 px round dots on a

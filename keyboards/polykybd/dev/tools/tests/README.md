@@ -15,6 +15,9 @@ python3 -m unittest discover -v -s keyboards/polykybd/dev/tools/tests -p '*_test
   glyphs, glyph arguments are resolved), a comma inside a legend, and that a 0x0 gap
   record is not coverage. `RealTreeTest` then runs the check on the committed
   `lang/lang_lut.c` and fonts.
+- `invisible_signs_test.py`: tests `fonts/invisible_signs.py`. Every second pixel of a box's
+  edge is set and every corner, the committed font has these pixels, and no legend scales a
+  box.
 - `emoji_dict_test.py`: tests `features/emoji/emoji_dict.py`. Builds the committed
   `en` and `de` sources and checks the bundle layout, the 128 KB slot limit,
   `MAX_CPS` against `EMJDICT_MAX_CPS` in `base/emoji_dict.h`, the fold and

@@ -16,6 +16,11 @@ Adding a language therefore = three things:
 
 ---
 
+## 2026-12 language set 10: uc-UZ sy-SY ol-IN fa-AF yk-RU ac-AZ oz-US mm-IN mj-MY bc-BA ns-ZA — IMPLEMENTED
+
+Language set 10 (254 → 265): layouts that Windows, Linux or macOS have and we had not. The
+decisions and what was tested are in [`language-set-10.md`](language-set-10.md).
+
 ## 2026-12 Mongolian, Javanese and Adlam scripts: mn-CN jw-ID ff-GN — IMPLEMENTED
 
 Language set 9 (251 → 254). Each has the layout of Windows. The decisions and what was tested
@@ -295,24 +300,24 @@ new flags: AL MD TM SO RW).
   the 214 table is pz-PL (tag `pol-PL`), which the host switches to Windows 00010415,
   xkb `pl(qwertz)` and the macOS Polish layout.
 
-### Room left for languages (measured 2026-12-28, with set 9)
+### Room left for languages (measured 2026-12-29, with set 10)
 
 | Limit | Used | Max | Left |
 |---|---|---|---|
-| Language keycodes: `0xA000 + enum lang` (protocol v47) | 254 | 8192 (0xA000..0xBFFF, above `UM(0x1FFF)`) | more than the language numbers allow |
-| Language numbers: 16 bits, `NUM_LANG <= 8176`, 16 user languages fixed at 8176..8191 (protocol v51) | 254 | 8176 | 7922. No step at 256: the stored language and the language recents are 16-bit numbers (`dev/tools/tests/mru_lang_numbers_test.py`) |
-| Fonts: pack (`FONTPACK_MAX_FONTS`) and resident (`FONTPACK_MAX_RESIDENT`), counted apart since 2026-12-25 | 245 pack, 24 resident | 384 pack, 32 resident | 139 pack, 8 resident. Each place costs 4 bytes of RAM, also an empty one (`dev/tools/tests/fontpack_capacity_test.py`) |
+| Language keycodes: `0xA000 + enum lang` (protocol v47) | 265 | 8192 (0xA000..0xBFFF, above `UM(0x1FFF)`) | more than the language numbers allow |
+| Language numbers: 16 bits, `NUM_LANG <= 8176`, 16 user languages fixed at 8176..8191 (protocol v51) | 265 | 8176 | 7911. No step at 256: the stored language and the language recents are 16-bit numbers (`dev/tools/tests/mru_lang_numbers_test.py`) |
+| Fonts: pack (`FONTPACK_MAX_FONTS`) and resident (`FONTPACK_MAX_RESIDENT`), counted apart since 2026-12-25 | 258 pack, 24 resident | 384 pack, 32 resident | 126 pack, 8 resident. Each place costs 4 bytes of RAM, also an empty one (`dev/tools/tests/fontpack_capacity_test.py`) |
 | Firmware image (split72, text + data) | 680 KB, with the compact legend tables | 2 MB partition | about 1.3 MB; one Latin column costs about 1 KB, one Indic column about 1.5 KB |
 | Flags font: the glyph bitmap offset is 32 bits (pack ABI 4) | last flag starts at 61,446 B | 4 GB | no limit of its own |
 | `flags` bundle slot | 78,556 B | 131,072 B | about 127 new flags (399 B bitmap + 12 B record each) |
-| `asia` bundle slot (Indic and Southeast Asian fonts, layout v6) | 223,280 B | 262,144 B | 38 KB |
-| `mideast` bundle slot (layout v6) | 66,084 B | 81,920 B | 15 KB |
-| `syllabic` bundle slot (also the ancient scripts and Adlam) | 68,692 B | 98,304 B | 28 KB |
+| `asia` bundle slot (Indic and Southeast Asian fonts, layout v6) | 231,568 B | 262,144 B | 30 KB |
+| `mideast` bundle slot (layout v6) | 73,916 B | 81,920 B | 8 KB |
+| `syllabic` bundle slot (also the ancient scripts, Adlam and Osage) | 73,904 B | 98,304 B | 24 KB |
 | `symbol` bundle slot (layout v6) | 98,892 B | 114,688 B | 15 KB |
 
-A new script needs one to five of the 139 free font places, and room in its bundle slot:
+A new script needs one to five of the 126 free font places, and room in its bundle slot:
 Adlam took 6 KB, Mongolian and Javanese together 17 KB. The `flags` slot holds about 127 more flags. The
-language number (16 bits since v49) leaves room for 7922 more languages (16 user
+language number (16 bits since v49) leaves room for 7911 more languages (16 user
 languages since v51); the recents row holds every language number since v51.
 
 ## 2026-10 Japanese: romaji first, and ja-US for the 101-key OS layout — IMPLEMENTED

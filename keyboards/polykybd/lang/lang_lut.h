@@ -298,6 +298,17 @@ enum lang_layer {
     LANG_MNCN,
     LANG_JWID,
     LANG_FFGN,
+    LANG_UCUZ,
+    LANG_SYSY,
+    LANG_OLIN,
+    LANG_FAAF,
+    LANG_YKRU,
+    LANG_ACAZ,
+    LANG_OZUS,
+    LANG_MMIN,
+    LANG_MJMY,
+    LANG_BCBA,
+    LANG_NSZA,
     //[[[end]]]
     NUM_LANG };
 

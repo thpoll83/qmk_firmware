@@ -91,6 +91,7 @@ static inline uint8_t ltype_text(const uint32_t *legend, bool altgr, bool shift,
         text[n++] = *legend;
     }
     if (n == 0u) return 0;
+    if (n == 1u && text[0] == 0x237Du) text[0] = 0xA0u;      // the sign of the no-break space
     for (uint8_t i = 0; i < sizeof(names) / sizeof(names[0]); i++) {
         if (ltype_is(text, n, names[i].drawn)) {
             out[0] = names[i].text;

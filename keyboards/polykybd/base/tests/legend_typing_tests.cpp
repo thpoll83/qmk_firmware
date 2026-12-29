@@ -155,6 +155,7 @@ TEST(LegendTyping, BracketsAreTypedAsStored) {
 TEST(LegendTyping, TheSpaceBarTypesItsSign) {
     EXPECT_EQ(press(U"\u0F0B", SPACE, "", UOUT_TYPE_LEGENDS), "text 0F0B");
     EXPECT_EQ(press(U"ZWNJ", SPACE, "S", UOUT_TYPE_LEGENDS), "text 200C");
+    EXPECT_EQ(press(U"\x237D", SPACE, "S", UOUT_TYPE_LEGENDS), "text 00A0");     // the sign of NBSP
     EXPECT_EQ(press(U"\x10ZWSP", SPACE), "text 200B");
     EXPECT_EQ(press(U"NBSP", SPACE, "S"), "text 00A0");
     EXPECT_EQ(press(U"\U0010000A", SPACE), "key");                        // the space icon

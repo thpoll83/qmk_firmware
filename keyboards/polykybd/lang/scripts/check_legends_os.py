@@ -25,7 +25,7 @@ repeats a base or Shift difference is not listed. An empty base cell takes base,
 Caps from en-US, as translate_keycode() does. Every language is compared unless
 os_layouts.yaml says `none` (without `same_as` or `caps_lock`) or `not_compared`.
 
-The same legend: a character without a shape is its name (ZWNJ, see INVISIBLE); cursor
+The same legend: a character without a shape is its sign (ZWNJ, see INVISIBLE); cursor
 codes and the dotted circle are dropped, a combined vowel-sign
 glyph counts as its sign, a DK_* glyph as its accent, a spacing accent as the combining
 one, ~/˜ ^/ˆ °/˚ are equal (docs/lang/dead-keys.md), and right-to-left languages show
@@ -61,9 +61,10 @@ ACCEPT = os.path.join(LANG, "legend_os_accept.yaml")
 # Characters that look the same on a keycap. ʼ (U+02BC) has no glyph and is drawn as ’.
 SAME = str.maketrans({"˜": "~", "ˆ": "^", "˚": "°", "ˉ": "¯", "μ": "µ", "ʼ": "’", "‐": "-", "−": "-",
                       "․": ".", "ˍ": "_"})
-# Characters without a shape: the keycap names them.
+# Characters without a shape: the keycap shows their sign in a box (fonts/invisible_signs.py),
+# NBSP at U+237D.
 INVISIBLE = {"\u200b": "ZWSP", "\u200c": "ZWNJ", "\u200d": "ZWJ", "\u200e": "LRM", "\u200f": "RLM",
-             "\u00a0": "NBSP", "\u202f": "NNBSP", "\u00ad": "SHY", "\u2060": "WJ", "\u061c": "ALM",
+             "\u00a0": "NBSP", "\u237d": "NBSP", "\u202f": "NNBSP", "\u00ad": "SHY", "\u2060": "WJ", "\u061c": "ALM",
              "\u202a": "LRE", "\u202b": "RLE", "\u202c": "PDF", "\u202d": "LRO", "\u202e": "RLO",
              "\u2066": "LRI", "\u2067": "RLI", "\u2068": "FSI", "\u2069": "PDI"}
 # Presentation forms, radicals and compatibility jamo are the plain letter drawn another

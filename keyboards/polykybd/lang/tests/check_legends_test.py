@@ -105,7 +105,7 @@ class LegendCheckTest(unittest.TestCase):
 
     def test_the_right_to_left_languages(self):
         rtl = check.right_to_left()
-        self.assertEqual({tag[:2] for tag in rtl} - {"ku"}, {"ar", "dv", "fa", "ff", "he", "ks", "nq", "ps", "sd", "ug", "ur", "yi"})
+        self.assertEqual({tag[:2] for tag in rtl} - {"ku"}, {"ar", "dv", "fa", "ff", "he", "ks", "mj", "nq", "ps", "sd", "sy", "ug", "ur", "yi"})
         self.assertEqual({tag for tag in rtl if tag[:2] == "ku"}, {"ku-IQ"})        # ku-TR is Latin
         with open(os.path.join(LANG, "lang_lut.c"), encoding="utf-8") as f:
             cases = f.read().split("bool lang_is_rtl(", 1)[1].split("return true;", 1)[0]

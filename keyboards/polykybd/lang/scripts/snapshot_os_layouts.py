@@ -111,11 +111,20 @@ def one_key_compose():
     return out
 
 
-def adlam(value):
-    """The Windows layout ADLaM types some characters as private code points, U+EF00 to U+EF5F,
-    which only Microsoft's own font draws: U+EF44 is U+1E944. The keycap shows the character
-    that Unicode has for it."""
-    return "".join(chr(0x1E900 + ord(c) - 0xEF00) if "\uef00" <= c <= "\uef5f" else c for c in value)
+# Two Windows layouts type characters as private code points, which only Microsoft's own font
+# draws: the keycap shows the character that Unicode has for them. U+EF44 of ADLaM is U+1E944,
+# U+EFE0 of Osage is U+104E0. Osage has two more on the J key (U+EEDB, U+EEB3) that no source
+# explains: they are left out. {KLID: (first, last, character of the first)}
+PRIVATE = {"00140c00": (0xEF00, 0xEF5F, 0x1E900), "00150c00": (0xEFB0, 0xEFFB, 0x104B0)}
+
+
+def unicode_of(klid, value):
+    """The text of a level of a Windows layout, without private code points (PRIVATE)."""
+    if klid not in PRIVATE or not value:
+        return value
+    first, last, start = PRIVATE[klid]
+    value = "".join(chr(start + ord(c) - first) if first <= ord(c) <= last else c for c in value)
+    return None if any("\ue000" <= c <= "\uf8ff" for c in value) else value
 
 
 def assigned(value):
@@ -126,7 +135,7 @@ def assigned(value):
 
 def typed_text(value):
     """What a level types, or None for nothing: a control character or only spaces. A character
-    without a shape (ZWNJ) counts: the keycap names it (check_legends_os.INVISIBLE)."""
+    without a shape (ZWNJ) counts: the keycap has a sign for it (check_legends_os.INVISIBLE)."""
     if not value or not value.strip(" ") or any(unicodedata.category(c) == "Cc" for c in value):
         return None
     return value
@@ -249,8 +258,7 @@ def main():
                           f"{klid} without a `why`")
         if klid in windows:
             entry_keys = windows[klid]["keys"]
-            if klid == "00140c00":
-                entry_keys = {iso: {lv: adlam(c) if c else c for lv, c in row.items()} for iso, row in entry_keys.items()}
+            entry_keys = {iso: {lv: unicode_of(klid, c) for lv, c in row.items()} for iso, row in entry_keys.items()}
             lay, on = from_dump(entry_keys, gal.LEVELS)
             typed["windows"][klid] = {"name": windows[klid]["name"], "keys": quads(lay), "caps": caps(lay, on)}
         mac = entry.get("macos") or {}

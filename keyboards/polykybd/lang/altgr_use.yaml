@@ -71,3 +71,12 @@ jw-ID:
   why: >-
     The long vowel signs ꦵ ꦷ ꦹ ꦻ are on Shift+AltGr only (Windows). CLDR has no alphabet of
     Javanese in its own script.
+mm-IN:
+  letters: all
+  why: >-
+    The closing consonants ꯛ ꯜ ꯝ ꯞ ꯟ ꯠ ꯡ ꯢ are on Option only (macOS). CLDR has no alphabet of
+    Manipuri in its own script.
+mj-MY:
+  letters: all
+  why: >-
+    پ and ڤ are on AltGr only (Linux). CLDR has no alphabet of Malay in Arabic script.

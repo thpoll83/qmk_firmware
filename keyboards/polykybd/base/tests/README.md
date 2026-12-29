@@ -52,6 +52,8 @@ Suites (run with `make test:<suite>` from the repo root):
   (`legend_plan.c`).
 - `polykybd_font_bbox`: glyph lookup and the display-list bounding box
   (`font_lookup.c`) on synthetic in-memory fonts.
+- `polykybd_disp_draw`: the drawing functions of `lib/drivers/disp_array.c`, compared with the
+  measured box. `disp_array_mock/` replaces the QMK headers.
 - `polykybd_macro_record`: the on-keyboard macro encoder and splice (`macro_record.c`).
   Links `macro_decode.c` too, because `poly_macro_rec_finish()` reads back what it wrote.
 - `polykybd_hand_stamp`: the handedness ordering `poly_hand_decide()`. The flash I/O in

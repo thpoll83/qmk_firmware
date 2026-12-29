@@ -1037,3 +1037,47 @@ languages:
     windows: {klid: "00140c00", why: "not on Microsoft's list; the Windows layout for Adlam"}  # ADLaM
     linux: {none: "no xkb layout types Adlam"}
     macos: {source: Adlam-QWERTY}
+  uc-UZ:
+    windows: {klid: "00000843"}  # Uzbek Cyrillic
+    linux: {xkb: "uz"}
+    macos: {source: Uzbek-Cyrillic}
+  sy-SY:
+    windows: {klid: "0000045a"}  # Syriac
+    linux: {xkb: "sy(syc)"}
+    macos: {source: Syriac-Arabic}
+  ol-IN:
+    windows: {klid: "000d0c00", why: "not on Microsoft's list; the Windows layout for Ol Chiki"}  # Ol Chiki
+    linux: {xkb: "in(sat)"}
+    macos: {source: Santali-OlChiki}
+  fa-AF:
+    windows: {klid: "00050429"}  # Persian (Standard)
+    linux: {xkb: "af"}
+    macos: {source: AfghanDari}
+  yk-RU:
+    windows: {klid: "00000485"}  # Sakha
+    linux: {xkb: "ru(sah)"}
+    macos: {none: "no Apple layout types its letters", offer: RussianWin}
+  ac-AZ:
+    windows: {klid: "0000082c"}  # Azerbaijani Cyrillic
+    linux: {xkb: "az(cyrillic)"}
+    macos: {none: "no Apple layout types its letters", offer: RussianWin}
+  oz-US:
+    windows: {klid: "00150c00", why: "not on Microsoft's list; the Windows layout for Osage"}  # Osage
+    linux: {none: "no xkb layout types Osage"}
+    macos: {source: Osage-QWERTY}
+  mm-IN:
+    windows: {none: "Microsoft installs English (India); no Windows layout types Meetei Mayek"}
+    linux: {xkb: "in(mni)"}
+    macos: {source: Manipuri-MeeteiMayek}
+  mj-MY:
+    windows: {none: "no Windows layout types its letters", offer: "00000401"}  # Arabic (101)
+    linux: {xkb: "my"}
+    macos: {source: Jawi-QWERTY}
+  bc-BA:
+    windows: {klid: "0000201a"}  # Bosnian (Cyrillic)
+    linux: {xkb: "rs"}
+    macos: {source: Serbian}
+  ns-ZA:
+    windows: {klid: "0000046c"}  # Sesotho sa Leboa
+    linux: {xkb: "za"}
+    macos: {source: US}

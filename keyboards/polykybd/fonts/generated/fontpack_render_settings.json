@@ -2363,12 +2363,12 @@
       "source_file": "NotoSansMongolian-Regular.ttf"
     },
     "256": {
-      "pixel_size": 32,
+      "size": 16,
       "hinting": "auto",
       "variant": "_InvisibleBox_",
       "render_height": 40,
-      "source": "unifont",
-      "source_file": "unifont.otf"
+      "source": "noto-sans-mongolian",
+      "source_file": "NotoSansMongolian-Regular.ttf"
     },
     "257": {
       "size": 16,
@@ -2478,6 +2478,128 @@
       "weight": 500,
       "source": "noto-sans-adlam",
       "source_file": "NotoSansAdlam-Regular.ttf"
+    },
+    "267": {
+      "size": 16,
+      "hinting": "auto",
+      "variant": "_Syriac_",
+      "render_height": 40,
+      "weight": 500,
+      "source": "noto-sans-syriac",
+      "source_file": "NotoSansSyriac-Regular.ttf"
+    },
+    "268": {
+      "size": 16,
+      "hinting": "auto",
+      "variant": "_SyriacMatra_",
+      "render_height": 40,
+      "weight": 500,
+      "source": "noto-sans-syriac",
+      "sequence": "25CC 0711, 25CC 0730, 25CC 0731, 25CC 0732, 25CC 0733, 25CC 0734, 25CC 0735, 25CC 0736, 25CC 0737, 25CC 0738, 25CC 0739, 25CC 073A, 25CC 073B, 25CC 073C, 25CC 073D, 25CC 073E, 25CC 073F, 25CC 0740, 25CC 0741, 25CC 0742, 25CC 0743, 25CC 0744, 25CC 0745, 25CC 0746, 25CC 0747, 25CC 0748, 25CC 0749, 25CC 074A, 25CC 0303, 25CC 0304, 25CC 0307, 25CC 0308, 25CC 030A, 25CC 0323, 25CC 0324, 25CC 0325, 25CC 032D, 25CC 032E, 25CC 0330, 25CC 0331, 0716 0308",
+      "composite": true,
+      "seq_first": 58688,
+      "source_file": "NotoSansSyriac-Regular.ttf"
+    },
+    "269": {
+      "size": 16,
+      "hinting": "auto",
+      "variant": "_SyriacCross_",
+      "render_height": 40,
+      "weight": 500,
+      "source": "noto-sans-symbols",
+      "source_file": "NotoSansSymbols-Regular.ttf"
+    },
+    "270": {
+      "size": 16,
+      "hinting": "auto",
+      "variant": "_SyriacCorner_",
+      "render_height": 40,
+      "weight": 500,
+      "source": "noto-sans-math",
+      "source_file": "NotoSansMath-Regular.ttf"
+    },
+    "271": {
+      "size": 16,
+      "hinting": "auto",
+      "variant": "_OlChiki_",
+      "render_height": 40,
+      "weight": 500,
+      "source": "noto-sans-ol-chiki",
+      "source_file": "NotoSansOlChiki-Regular.ttf"
+    },
+    "272": {
+      "size": 16,
+      "hinting": "auto",
+      "variant": "_Osage_",
+      "render_height": 40,
+      "bits": 32,
+      "source": "noto-sans-osage",
+      "source_file": "NotoSansOsage-Regular.ttf"
+    },
+    "273": {
+      "size": 16,
+      "hinting": "auto",
+      "variant": "_OsageMatra_",
+      "render_height": 40,
+      "source": "noto-sans-osage",
+      "sequence": "25CC 0358, 25CC 0304, 25CC 030B, 25CC 0301",
+      "composite": true,
+      "seq_first": 58784,
+      "source_file": "NotoSansOsage-Regular.ttf"
+    },
+    "274": {
+      "size": 16,
+      "hinting": "auto",
+      "variant": "_Meetei_",
+      "render_height": 40,
+      "weight": 500,
+      "source": "noto-sans-meetei-mayek",
+      "source_file": "NotoSansMeeteiMayek-Regular.ttf"
+    },
+    "275": {
+      "size": 16,
+      "hinting": "auto",
+      "variant": "_MeeteiMatra_",
+      "render_height": 40,
+      "weight": 500,
+      "source": "noto-sans-meetei-mayek",
+      "sequence": "25CC ABE3, 25CC ABE4, 25CC ABE5, 25CC ABE6, 25CC ABE7, 25CC ABE8, 25CC ABE9, 25CC ABEA, 25CC ABEC, 25CC ABED",
+      "composite": true,
+      "seq_first": 58768,
+      "source_file": "NotoSansMeeteiMayek-Regular.ttf"
+    },
+    "276": {
+      "size": 16,
+      "hinting": "auto",
+      "variant": "_Jawi_",
+      "render_height": 40,
+      "source": "noto-sans-arabic",
+      "source_file": "NotoSansArabic-Regular.ttf"
+    },
+    "277": {
+      "size": 16,
+      "hinting": "auto",
+      "variant": "_JawiGaf_",
+      "render_height": 40,
+      "source": "noto-sans-arabic",
+      "source_file": "NotoSansArabic-Regular.ttf"
+    },
+    "278": {
+      "size": 16,
+      "hinting": "auto",
+      "variant": "_InvisibleHint_",
+      "render_height": 40,
+      "offset": 851968,
+      "source": "noto-sans-mongolian",
+      "source_file": "NotoSansMongolian-Regular.ttf"
+    },
+    "279": {
+      "size": 16,
+      "hinting": "auto",
+      "variant": "_InvisibleNbsp_",
+      "render_height": 40,
+      "source": "noto-sans-mongolian",
+      "source_file": "NotoSansMongolian-Regular.ttf"
     }
   }
 }

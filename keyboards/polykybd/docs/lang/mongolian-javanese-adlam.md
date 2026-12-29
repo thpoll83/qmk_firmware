@@ -35,7 +35,7 @@ All are *Default*, chosen without a decision of the maintainer, unless a row say
 |---|---|
 | The letters stand upright, as in a column of text | the Noto font has them lying on the side, because a program turns the whole line. `fontconvert -R` turns each glyph by 90 degrees |
 | Letters in the form they have alone | each key types a letter, and the program joins the letters |
-| FVS1, FVS2, FVS3, MVS and the narrow no-break space show the dashed box of the font | *Maintainer*, 2026-12-28. The characters have no shape. FVS1 to FVS3 choose between forms of the letter before them, MVS and the space separate a suffix |
+| FVS1, FVS2, FVS3, MVS and the narrow no-break space show a sign in a dotted box: 1, 2, 3, the hook that Noto Sans Mongolian draws for MVS, and a narrow `⍽` | *Maintainer*, 2026-12-29. The characters have no shape. FVS1 to FVS3 choose between forms of the letter before them, MVS and the space separate a suffix |
 | ᠣ and ᠤ look the same, and so do ᠥ and ᠦ in most fonts | they are different characters with the same form alone. The Windows layout has the same problem |
 | 14 pt for the letters, not 16 | ᠦ is 45 px high at 16 pt, and the display has 40 px |
 | ︔ ︕ ︖ ︱ from Noto Sans TC | the Mongolian font has no punctuation for columns |
@@ -63,8 +63,7 @@ All are *Default*, chosen without a decision of the maintainer, unless a row say
 
 | Decision | Reason |
 |---|---|
-| ZWSP, ZWNJ and ZWJ are dashed boxes with the short name, from Unifont | *Maintainer*, 2026-12-28. Unifont draws them on 16 by 16 pixels. The keycap font has them doubled, so a half-size hint shows the original pixels |
-| Older languages keep the names as text (km-KH, ku-IQ, ur-PK) | not decided yet |
+| The characters that cannot be seen are signs in a dotted box, drawn in [`fonts/invisible_signs.py`](../../fonts/invisible_signs.py), in all languages | *Maintainer*, 2026-12-29. A sign is easier to read than a short name of 5 pixels per letter |
 | Fonts: Mongolian and Javanese in the `asia` font pack, Adlam in `syllabic` | the bundles of the neighbouring scripts, with room left |
 
 ## Tested

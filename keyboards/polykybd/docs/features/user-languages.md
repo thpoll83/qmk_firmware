@@ -222,7 +222,8 @@ Chinese, which need an input method, and for a user language without outputs. Th
   the `DK_*` legends and, for Shift, AltGr and Shift + AltGr, from `lang/dead_levels.yaml`
   (`lang_dead_level()`).
 - Some legends are drawn with other characters than the key types: `ZWNJ`, `ZWJ`, `ZWSP`,
-  `,,` („), `´´` (“), `--` (—) and `. . .` (…). The list is in `ltype_text()`.
+  `,,` („), `´´` (“), `--` (—), `. . .` (…) and `⍽` (the no-break space). The list is in
+  `ltype_text()`.
 - An empty legend sends the physical key.
 
 ### Dead keys

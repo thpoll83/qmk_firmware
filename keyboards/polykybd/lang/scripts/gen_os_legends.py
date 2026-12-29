@@ -91,7 +91,7 @@ class Cells:
         """The cell, or None when no font has the character."""
         char, kind = legends.norm(char), "shift" if level == "shift" else "base"
         if char in legends.INVISIBLE.values():
-            return f'U"{char}"' if level == "shift" else f'U"\\x10" U"{char}"'
+            return f"BOX_{char}" if f"BOX_{char}" in self.names else None
         other = "base" if kind == "shift" else "shift"
         for seen in (self.own[tag, kind, char], self.all[kind, char]):
             if seen:

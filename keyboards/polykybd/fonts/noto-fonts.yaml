@@ -125,6 +125,18 @@ fonts:
   - name: Noto Sans Adlam
     url: https://raw.githubusercontent.com/google/fonts/main/ofl/notosansadlam/NotoSansAdlam%5Bwght%5D.ttf
     dest: noto-sans-adlam/NotoSansAdlam-Regular.ttf
+  - name: Noto Sans Syriac
+    url: https://raw.githubusercontent.com/google/fonts/main/ofl/notosanssyriac/NotoSansSyriac%5Bwght%5D.ttf
+    dest: noto-sans-syriac/NotoSansSyriac-Regular.ttf
+  - name: Noto Sans Ol Chiki
+    url: https://raw.githubusercontent.com/google/fonts/main/ofl/notosansolchiki/NotoSansOlChiki%5Bwght%5D.ttf
+    dest: noto-sans-ol-chiki/NotoSansOlChiki-Regular.ttf
+  - name: Noto Sans Osage
+    url: https://raw.githubusercontent.com/google/fonts/main/ofl/notosansosage/NotoSansOsage-Regular.ttf
+    dest: noto-sans-osage/NotoSansOsage-Regular.ttf
+  - name: Noto Sans Meetei Mayek
+    url: https://raw.githubusercontent.com/google/fonts/main/ofl/notosansmeeteimayek/NotoSansMeeteiMayek%5Bwght%5D.ttf
+    dest: noto-sans-meetei-mayek/NotoSansMeeteiMayek-Regular.ttf
   - name: Noto Emoji (monochrome)
     url: https://raw.githubusercontent.com/google/fonts/main/ofl/notoemoji/NotoEmoji%5Bwght%5D.ttf
     dest: Noto_Emoji/static/NotoEmoji-Medium.ttf

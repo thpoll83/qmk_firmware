@@ -412,6 +412,7 @@ int8_t kdisp_write_gfx_char(const GFXfont *const *fonts, font_count_t num_fonts,
     const GFXfont * currentFont = 0;
     uint32_t first = 0;
     uint32_t last = 0;
+    ch = kdisp_drawn_char(ch);
 
     // The first font whose [first,last] contains `ch`; order is precedence. A small
     // MRU cache skips the scan, but only for fonts that overlap no other font, so

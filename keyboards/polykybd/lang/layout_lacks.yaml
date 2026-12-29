@@ -119,6 +119,8 @@ no-layout:
 cldr-spelling:
   why: >-
     CLDR lists the Uyghur vowel ە with its hamza as ئه, with the letter U+0647. The
-    layouts type the ە U+06D5 of the standard.
+    layouts type the ە U+06D5 of the standard. CLDR lists й for Azerbaijani in Cyrillic
+    script; the alphabet of 1958 has ј instead, and the layouts follow it.
   lacks:
+    ac-AZ: {windows linux: "й"}
     ug-CN: {windows linux: "ئه"}

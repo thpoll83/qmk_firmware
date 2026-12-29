@@ -180,7 +180,7 @@ void poly_arm_tutorial_after_intro(void);
 // poly_rgb_save (base/rgb_save.h). False when refused.
 bool rgb_save_settings(uint8_t op);
 
-// True once after a save that changed RGB_ON. The display sync then applies the switch
+// True once while a stored RGB_ON waits for the display sync. The display sync then applies the switch
 // without a second EEPROM write: that write comes later and would store lights which the
 // host changed after the save.
 bool rgb_take_switch_stored(void);

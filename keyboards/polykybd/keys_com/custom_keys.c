@@ -22,6 +22,7 @@
 #include "lang_layer.h"
 #include "mru.h"
 #include "user_lang.h"
+#include "poly_keymap.h"           // rgb_take_switch_stored()
 #include "poly_keymap_internal.h"
 
 // Pick language `li` from the language layer and close it. `push_mru` puts it on the
@@ -62,6 +63,9 @@ static bool settings_flag_key(uint16_t keycode, bool act) {
         case KC_RGB_TOG:
             if (!act) break;
             local_state->flags = toggle_flag(local_state->flags, RGB_ON);
+#ifdef RGB_MATRIX_ENABLE
+            rgb_take_switch_stored();   // the sync stores the key's change
+#endif
             break;
         case KC_DEADKEY:
             if (!act) break;

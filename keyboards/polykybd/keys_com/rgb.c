@@ -161,7 +161,7 @@ void rgb_adjust_key_up(void) {
     eeconfig_update_rgb_matrix(&rgb_matrix_config);
 }
 
-// rgb_save_settings() changed RGB_ON and has stored the switch already.
+// A save has stored an RGB_ON that the display sync has not applied yet.
 static bool s_switch_stored = false;
 
 // Store the current lights as the user's setting (protocol v57). `op`: enum poly_rgb_save.
@@ -179,7 +179,8 @@ bool rgb_save_settings(uint8_t op) {
     eeconfig_update_rgb_matrix(&stored);
     // The wake path and the toggle key read RGB_ON: without this, lights switched off
     // by the host come back when the displays wake.
-    s_switch_stored    = on != test_flag(local_state->flags, RGB_ON);
+    // Against the last synced state: a second save before the sync keeps the mark.
+    s_switch_stored    = on != test_flag(get_global_state()->flags, RGB_ON);
     local_state->flags = set_flag(local_state->flags, RGB_ON, on);
     return true;
 }

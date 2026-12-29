@@ -51,6 +51,11 @@ letter of a language is on no key.
 New letters in the resident font `_Cyrillic_`: Ҽҽ Ҿҿ Ԥԥ Ӷӷ Ӹӹ Ӵӵ and Ӏӏ. The large sizes
 (`latinbig`) do not have them. The five flags are in the `flags` pack, version 11.
 
+The ™ of all languages is drawn pixel by pixel in `fonts/drawn_glyphs.py` (maintainer,
+2026-12-29). The rendered one had a T with 1 px strokes and an M with 2 px, and as AltGr hint it
+stood directly beside the @ or % of 16 legends. Now both letters have 2 px, and the glyph is 2 px
+further right and 1 px lower.
+
 ## Tested
 
 - The keycaps of all eight languages on Windows, Linux and macOS in `oled_preview.py`. No legend

@@ -203,10 +203,14 @@ extern volatile uint32_t doom_shim_snd_fire, doom_shim_snd_world;
 // Sound->RGB render hook (doom_mode.c) for rgb_matrix_indicators_kb: false = the
 // cue owns this frame's LEDs, true = normal indicators. Inline pass-through
 // without an RGB matrix.
+// doom_rgb_override: the session switched on a matrix that the user has off. Still true
+// after the exit clears doom_ctl, until the next doom_tick() switches it off again.
 #ifdef RGB_MATRIX_ENABLE
 bool doom_rgb_indicators(void);
+bool doom_rgb_override(void);
 #else
 static inline bool doom_rgb_indicators(void) { return true; }
+static inline bool doom_rgb_override(void) { return false; }
 #endif
 
 #ifdef POLYKYBD_DOOM_PACK
@@ -337,5 +341,6 @@ static inline void doom_render_esc_key(void) {}
 static inline int  doom_status_face_render(uint8_t *buf1024) { (void)buf1024; return 0; }
 static inline bool doom_status_scroll(void) { return true; }
 static inline bool doom_rgb_indicators(void) { return true; }
+static inline bool doom_rgb_override(void) { return false; }
 
 #endif

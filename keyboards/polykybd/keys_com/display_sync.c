@@ -289,11 +289,12 @@ static void apply_state_diff(uint8_t local_flags, uint8_t global_flags) {
     }
 
 #ifdef RGB_MATRIX_ENABLE
+    const bool switch_stored = rgb_take_switch_stored();
     if(has_flag_changed(local_flags, global_flags, RGB_ON)) {
         if (test_flag(local_flags, RGB_ON)) {
-            rgb_matrix_enable();
+            switch_stored ? rgb_matrix_enable_noeeprom() : rgb_matrix_enable();
         } else {
-            rgb_matrix_disable();
+            switch_stored ? rgb_matrix_disable_noeeprom() : rgb_matrix_disable();
         }
     }
 #endif

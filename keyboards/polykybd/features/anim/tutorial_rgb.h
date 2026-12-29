@@ -17,3 +17,5 @@ void tutorial_rgb_tick(void);
 // From rgb_matrix_indicators_kb(): paint this frame. False when it does not own the
 // matrix, so the caller carries on.
 bool tutorial_rgb_paint(void);
+// True while the show or the lesson has the matrix: its settings are not the user's then.
+bool tutorial_rgb_owns(void);

@@ -139,6 +139,14 @@ polykybd_idle_timeout_INC := \
 	$(POLY_BASE_PATH) \
 	keyboards/polykybd
 
+# rgb_save.h is header-only and pure: the on/off state a save of the key lighting
+# stores (protocol v57).
+polykybd_rgb_save_SRC := \
+	$(POLY_BASE_PATH)/tests/rgb_save_tests.cpp
+
+polykybd_rgb_save_INC := \
+	$(POLY_BASE_PATH)
+
 # turn_off.h is header-only and pure, like idle_timeout.h: the turn-off presets
 # (cmd 40 v44), their EEPROM encoding, the wire range and the deadline rule.
 polykybd_turn_off_SRC := \

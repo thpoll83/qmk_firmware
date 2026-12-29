@@ -97,9 +97,9 @@ unsigned char poly_unicode_key_mac(void);
 //######################################
 //#          PolyKybd specific         #
 //######################################
-#define FW_VERSION "1.30.1"
+#define FW_VERSION "1.30.3"
 // Each version's wire change: docs/protocol/protocol-history.md.
-#define PROTOCOL_VERSION 56
+#define PROTOCOL_VERSION 57
 #define POLY_ANIM_NONE  0
 #define POLY_ANIM_INTRO 1
 #define POLY_ANIM_IDLE  2

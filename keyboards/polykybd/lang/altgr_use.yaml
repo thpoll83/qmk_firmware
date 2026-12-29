@@ -37,6 +37,21 @@ hi-IN:
 mr-IN:
   also: ड़ ढ़ ज़ फ़ क़ ख़ ग़
   why: Marathi has the Hindi layout on Windows.
+sa-IN:
+  also: ऽ ॐ
+  why: Sanskrit writes ऽ (avagraha, सोऽहम्) and ॐ in ordinary text.
+kq-IN:
+  also: ड़ ढ़ ज़ फ़ क़ ख़ ग़
+  why: Konkani has the Hindi layout on Windows and Linux.
+bx-IN:
+  also: ड़ ढ़ ज़ फ़ क़ ख़ ग़
+  why: Bodo has the Hindi layout on Windows and Linux.
+dg-IN:
+  also: ड़ ढ़ ज़ फ़ क़ ख़ ग़
+  why: Dogri has the Hindi layout on Windows and Linux.
+mq-IN:
+  also: ड़ ढ़ ज़ फ़ क़ ख़ ग़
+  why: Maithili has the Hindi layout on Windows and Linux.
 iu-CA:
   letters: all
   why: The syllables with a long vowel (ᐋ ᑖ ᓈ) are on AltGr only. CLDR has no Inuktitut alphabet.
@@ -80,3 +95,12 @@ mj-MY:
   letters: all
   why: >-
     پ and ڤ are on AltGr only (Linux). CLDR has no alphabet of Malay in Arabic script.
+lj-SE:
+  also: á ä å æ ń ŋ ö ø
+  why: The Lule Sámi alphabet of Sweden and Norway. CLDR has none.
+aj-SE:
+  also: å ä æ ï ö ø
+  why: The Southern Sámi alphabet of Sweden and Norway. CLDR has none.
+tj-FI:
+  also: â č ʒ ǯ đ ǧ ǥ ǩ ŋ õ š ž å ä ʹ
+  why: The Skolt Sámi alphabet. CLDR has none.

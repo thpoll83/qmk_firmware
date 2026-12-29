@@ -76,7 +76,8 @@ no-layout:
   why: >-
     No layout of the language on this system has these letters. They are rare (Kazakh and
     Bashkir ё, Arabic superscript alef, Thai yamakkan, Bangla and Kannada vocalic
-    letters), or the language has no layout of its own (Kashmiri, Tongan, Javanese,
+    letters, vowels of English words and Vedic accents in Indian layouts), or the language
+    has no layout of its own (Kashmiri, Tongan, Javanese,
     Sundanese, Luganda, Lingala, Manx).
   lacks:
     ar-SA: {windows: "ٰ"}
@@ -100,6 +101,10 @@ no-layout:
     kk-KZ: {windows: "ё"}
     ba-RU: {windows: "ё"}
     hi-IN: {macos: "ळ"}
+    sa-IN: {macos: "॑ ॒"}
+    kq-IN: {macos: "ऍ"}
+    bx-IN: {macos: "ऍ ऑ ॅ ॉ"}
+    dg-IN: {macos: "ँ ळ ॑ ॒"}
     ne-NP: {macos: "ऌ ऍ ऑ ळ ़ ऽ ॅ ॉ ॐ"}
     th-TH: {windows macos: "๎"}
     bn-IN: {windows: "ঌ ঽ ৄ ৠ ৡ ৢ ৣ"}

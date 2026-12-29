@@ -42,7 +42,7 @@ flags:
   - {id: tatarstan,           bit: 19, set: 4, langs: [tt-RU]}
   - {id: bashkortostan,       bit: 20, set: 4, langs: [ba-RU]}
   - {id: chuvashia,           bit: 21, set: 4, langs: [cv-RU]}
-  - {id: sami,                bit: 22, set: 4, langs: [se-NO, se-SE, se-FI]}
+  - {id: sami,                bit: 22, set: 4, langs: [se-NO, se-SE, se-FI, lj-SE, aj-SE, nj-FI, tj-FI]}
   - {id: hawaii,              bit: 23, set: 4, langs: [hw-US]}
   - {id: navajo,              bit: 24, set: 4, langs: [nv-US]}
   - {id: nunavut,             bit: 25, set: 4, langs: [iu-CA, il-CA]}
@@ -90,6 +90,11 @@ badges:
   ks-IN: {text: "ک"}
   ol-IN: {text: "ᱥ"}
   mm-IN: {text: "ꯃ"}
+  sa-IN: {text: "सं"}
+  kq-IN: {text: "को"}
+  bx-IN: {text: "ब"}
+  dg-IN: {text: "डो"}
+  mq-IN: {text: "मै"}
   en-IN: {text: "En"}
   bo-CN: {text: "ཀ"}
   ug-CN: {text: "ئ"}

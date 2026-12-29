@@ -309,6 +309,15 @@ enum lang_layer {
     LANG_MJMY,
     LANG_BCBA,
     LANG_NSZA,
+    LANG_LJSE,
+    LANG_AJSE,
+    LANG_NJFI,
+    LANG_TJFI,
+    LANG_SAIN,
+    LANG_KQIN,
+    LANG_BXIN,
+    LANG_DGIN,
+    LANG_MQIN,
     //[[[end]]]
     NUM_LANG };
 

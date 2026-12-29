@@ -1081,3 +1081,39 @@ languages:
     windows: {klid: "0000046c"}  # Sesotho sa Leboa
     linux: {xkb: "za"}
     macos: {source: US}
+  lj-SE:
+    windows: {klid: "0002083b", why: "Microsoft installs the national layout with the Sámi letters on AltGr; this one types them without it, as Linux and macOS do"}  # Sami Extended Finland-Sweden
+    linux: {xkb: "se(smi)"}
+    macos: {source: JulevSami}
+  aj-SE:
+    windows: {klid: "0000083b"}  # Swedish with Sami
+    linux: {xkb: "se(smi)"}
+    macos: {source: SouthernSami}
+  nj-FI:
+    windows: {klid: "0002083b", why: "Microsoft installs the national layout with the Sámi letters on AltGr; this one types them without it, as Linux and macOS do"}  # Sami Extended Finland-Sweden
+    linux: {xkb: "fi(smi)"}
+    macos: {source: InariSami}
+  tj-FI:
+    windows: {klid: "0002083b", why: "Microsoft installs the national layout with the Sámi letters on AltGr; this one types them without it, as Linux and macOS do"}  # Sami Extended Finland-Sweden
+    linux: {xkb: "fi(smi)"}
+    macos: {source: SkoltSami}
+  sa-IN:
+    windows: {klid: "00000439"}  # Devanagari - INSCRIPT
+    linux: {xkb: "in"}
+    macos: {source: Sanskrit}
+  kq-IN:
+    windows: {klid: "00000439"}  # Devanagari - INSCRIPT
+    linux: {xkb: "in"}
+    macos: {source: Konkani}
+  bx-IN:
+    windows: {klid: "00000439"}  # Devanagari - INSCRIPT
+    linux: {xkb: "in"}
+    macos: {source: Bodo}
+  dg-IN:
+    windows: {klid: "00000439", why: "not on Microsoft's list; the Windows layout for this script, as for Hindi"}  # Devanagari - INSCRIPT
+    linux: {xkb: "in"}
+    macos: {source: Dogri}
+  mq-IN:
+    windows: {klid: "00000439", why: "not on Microsoft's list; the Windows layout for this script, as for Hindi"}  # Devanagari - INSCRIPT
+    linux: {xkb: "in"}
+    macos: {source: Maithili}

@@ -305,7 +305,11 @@
         "langs": [
           "se-NO",
           "se-SE",
-          "se-FI"
+          "se-FI",
+          "lj-SE",
+          "aj-SE",
+          "nj-FI",
+          "tj-FI"
         ],
         "block": []
       },
@@ -512,6 +516,26 @@
       },
       "mm-IN": {
         "text": "ꯃ",
+        "flag": true
+      },
+      "sa-IN": {
+        "text": "सं",
+        "flag": true
+      },
+      "kq-IN": {
+        "text": "को",
+        "flag": true
+      },
+      "bx-IN": {
+        "text": "ब",
+        "flag": true
+      },
+      "dg-IN": {
+        "text": "डो",
+        "flag": true
+      },
+      "mq-IN": {
+        "text": "मै",
         "flag": true
       }
     }

@@ -909,6 +909,14 @@ const uint32_t* to_static_text(uint16_t keycode, led_t state) {
                 U"brx-IN",
                 U"doi-IN",
                 U"mai-IN",
+                U"kv-RU",
+                U"chm-RU",
+                U"xal-RU",
+                U"udm-RU",
+                U"inh-RU",
+                U"ab-GE",
+                U"az-IR",
+                U"ht-HT",
                 //[[[end]]]
             };
             return lang_code[keycode - KCL_ENUS];

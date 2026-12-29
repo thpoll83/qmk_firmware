@@ -665,6 +665,32 @@
     "mai-IN"
    ],
    "tag_crc32": "0x16efcbc8"
+  },
+  {
+   "version": 12,
+   "count": 282,
+   "crc32": "0x0aca0a28",
+   "add": [
+    "kvRU",
+    "maRU",
+    "xlRU",
+    "umRU",
+    "ihRU",
+    "abGE",
+    "azIR",
+    "htHT"
+   ],
+   "tags": [
+    "kv-RU",
+    "chm-RU",
+    "xal-RU",
+    "udm-RU",
+    "inh-RU",
+    "ab-GE",
+    "az-Arab-IR",
+    "ht-HT"
+   ],
+   "tag_crc32": "0xcbebf47e"
   }
  ]
 }

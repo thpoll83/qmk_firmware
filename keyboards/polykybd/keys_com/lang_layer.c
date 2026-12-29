@@ -24,34 +24,35 @@
 // stable sort).
 
 static const uint16_t REGION_OFFSET[NUM_LANG_REGIONS + 1] = {
-    0, 32, 117, 143, 194, 255, 274,
+    0, 33, 123, 151, 202, 263, 282,
 };
 
 static const uint16_t REGION_LANGS[NUM_LANG] = {
-    // Americas (32): es-AR es-BO ay-BO pt-BR fr-CA en-CA iu-CA cr-CA il-CA es-CL es-CO es-CR
-    //                es-DO es-EC kl-GL es-GT es-HN es-MX nh-MX es-NI es-PA es-PE qu-PE es-PY
-    //                gn-PY es-SV en-US nv-US ck-US oz-US es-UY es-VE
+    // Americas (33): es-AR es-BO ay-BO pt-BR fr-CA en-CA iu-CA cr-CA il-CA es-CL es-CO es-CR
+    //                es-DO es-EC kl-GL es-GT es-HN ht-HT es-MX nh-MX es-NI es-PA es-PE qu-PE
+    //                es-PY gn-PY es-SV en-US nv-US ck-US oz-US es-UY es-VE
      78,  88, 153,  32,  45,  77, 157, 158, 245,  84,  81,  90,  87,  85, 199,  86,
-     92,  42, 155,  95,  93,  82, 152,  89, 151,  91,   0, 154, 159, 260,  94,  83,
-    // Europe (85): sq-AL de-AT bs-BA bc-BA fr-BE nl-BE wa-BE bg-BG bp-BG be-BY de-CH fr-CH
+     92, 281,  42, 155,  95,  93,  82, 152,  89, 151,  91,   0, 154, 159, 260,  94,
+     83,
+    // Europe (90): sq-AL de-AT bs-BA bc-BA fr-BE nl-BE wa-BE bg-BG bp-BG be-BY de-CH fr-CH
     //              rm-CH cs-CZ de-DE ds-DE da-DK et-EE es-ES ca-ES eu-ES gl-ES at-ES fi-FI
     //              se-FI nj-FI tj-FI fo-FO fr-FR br-FR oc-FR co-FR en-GB cy-GB gd-GB kw-GB
     //              el-GR gp-GR hr-HR hu-HU en-IE ga-IE og-IE gv-IM is-IS it-IT fu-IT sx-IT
     //              sc-IT lt-LT lb-LU lv-LV ro-MD cg-ME mk-MK mt-MT nl-NL fy-NL nn-NO se-NO
     //              nb-NO pl-PL cb-PL sz-PL pz-PL pt-PT ro-RO sr-RS rl-RS ru-RU tt-RU ba-RU
-    //              cv-RU os-RU yk-RU sv-SE se-SE fk-SE lj-SE aj-SE sl-SI sk-SK uk-UA ct-UA
-    //              gt-UA
+    //              cv-RU os-RU yk-RU kv-RU ma-RU xl-RU um-RU ih-RU sv-SE se-SE fk-SE lj-SE
+    //              aj-SE sl-SI sk-SK uk-UA ct-UA gt-UA
     161,  96, 100, 263,  44,  97, 237,  15, 243,  13,  43, 101, 145,  26,   1, 225,
      24,  31,   3,  98, 143, 144, 228,  22, 202, 267, 268, 103,   2, 162, 224, 235,
      41, 146, 200, 238,  10, 244,  27,  25,  99, 147, 250, 239,  55,   5, 229, 230,
     236,  29, 149,  30, 163, 223,  34, 148,  19, 234,  23, 150, 164,  16, 226, 227,
-    240,   4,  17,  33, 241,  12, 166, 167, 232, 233, 258,  21, 201, 248, 265, 266,
-    102,  28,  11, 231, 249,
-    // Middle East & Caucasus (26): ar-AE hy-AM az-AZ ac-AZ ar-BH ka-GE he-IL yi-IL ar-IQ ku-IQ
-    //                              fa-IR op-IR ar-JO ar-KW ar-LB ar-OM ar-PS ar-QA ar-SA ar-SY
-    //                              ut-SY sy-SY tr-TR ku-TR tf-TR ar-YE
-    104,  52,  54, 259, 113,  51,  20, 186,  73,  74,  35, 247, 106, 109, 107, 110,
-    111, 112,   9, 105, 246, 255,   6, 168, 242, 108,
+    240,   4,  17,  33, 241,  12, 166, 167, 232, 233, 258, 274, 275, 276, 277, 278,
+     21, 201, 248, 265, 266, 102,  28,  11, 231, 249,
+    // Middle East & Caucasus (28): ar-AE hy-AM az-AZ ac-AZ ar-BH ka-GE ab-GE he-IL yi-IL ar-IQ
+    //                              ku-IQ fa-IR op-IR az-IR ar-JO ar-KW ar-LB ar-OM ar-PS ar-QA
+    //                              ar-SA ar-SY ut-SY sy-SY tr-TR ku-TR tf-TR ar-YE
+    104,  52,  54, 259, 113,  51, 279,  20, 186,  73,  74,  35, 247, 280, 106, 109,
+    107, 110, 111, 112,   9, 105, 246, 255,   6, 168, 242, 108,
     // Africa (51): pt-AO rn-BI tn-BW fr-CD ln-CD fr-CI fr-CM ar-DZ kb-DZ ar-EG ti-ER am-ET
     //              ti-ET om-ET en-GH ak-GH ee-GH ff-GH nq-GN ff-GN sw-KE ki-KE st-LS ar-LY
     //              ar-MA zg-MA fr-MG mg-MG bm-ML ny-MW pt-MZ yo-NG en-NG ha-NG ig-NG rw-RW

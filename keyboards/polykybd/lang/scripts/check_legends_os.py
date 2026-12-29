@@ -219,11 +219,11 @@ def as_typed(tag, os_name, typed, contract):
     left of 1. That key is never the empty one of the two. The legends have no say in it:
     a wrong legend would confirm itself.
 
-    Two kinds of `none` have measured characters too, those of a Windows layout: `same_as`,
-    and `caps_lock` (with_caps_lock())."""
+    Two kinds of `none` have measured characters too: `same_as`, those of the layout of another
+    system, and `caps_lock`, those of a Windows layout (with_caps_lock())."""
     ref = (contract.get(tag) or {}).get(os_name) or {}
-    if ref.get("same_as") == "windows":
-        return typed["windows"][contract[tag]["windows"]["klid"]]
+    if ref.get("same_as"):
+        return as_typed(tag, ref["same_as"], typed, contract)
     if ref.get("caps_lock"):
         return with_caps_lock(typed["windows"][ref["caps_lock"]])
     data = None if ref.get("none") or ref.get("not_compared") else typed[os_name].get(ref.get(REF[os_name]))

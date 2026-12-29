@@ -30,6 +30,10 @@ fr-SN:
 
 kk-KZ: {all: [rarely, "Ё appears only in Russian loanwords and names."]}
 ba-RU: {all: [rarely, "Ё appears only in Russian loanwords and names."]}
+kv-RU: {all: [sometimes, "Capital Ӧ and І start sentences and names."]}
+ma-RU: {all: [sometimes, "Capital Ӱ Ӧ Ӓ start sentences and names."]}
+xl-RU: {all: [rarely, "Ё appears only in Russian loanwords and names."]}
+ab-GE: {all: [often, "Capital Ҭ Ҳ Қ Ҷ Ӡ Ҵ Ԥ Ӷ start sentences and names (Ҭҟәарчал)."]}
 tt-RU: {all: [rarely, "Capitals of the Russian loanword letters Ц Щ Ь Ё Ъ Ж; their lower case is on AltGr."]}
 ky-KG: {all: [sometimes, "Capital Ү Ң Ө start sentences and names (Өзбекстан, Үй)."]}
 

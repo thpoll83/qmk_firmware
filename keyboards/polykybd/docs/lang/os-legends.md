@@ -11,8 +11,9 @@ and Linux, and “ on macOS, because Option+2 types “ there.
 - The reference layout is the one that the system installs for the language, or the one that
   the host app selects on Linux. `lang/os_layouts.yaml` names it.
 - A language without a layout on a system has `none` there: the host app offers to install the
-  layout of the keycaps, or the keyboard types Unicode. Its legends are still compared where a
-  Windows layout types the same characters (`caps_lock`, `same_as` in `lang/os_layouts.yaml`).
+  layout of the keycaps, or the keyboard types Unicode. Its legends are still compared where
+  they come from a layout of another system (`same_as` in `lang/os_layouts.yaml`) or from what a
+  Windows layout types while Caps Lock is on (`caps_lock`).
   Inuktitut (iu-CA) on Windows shows what Naqittaut types while Caps Lock is on.
 - When versions of a system differ, the newest one decides (maintainer, 2026-12-25). A legend
   that an older version does not type does little harm. AltGr+Y types the Khmer letter ឲ on

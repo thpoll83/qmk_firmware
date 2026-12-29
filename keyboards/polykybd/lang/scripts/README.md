@@ -30,6 +30,8 @@ Developers run these by hand, mostly while adding languages (the
   cy-GB, ga-IE, mt-MT, lb-LU, se-NO, gn-PY, qu-PE, ay-BO, nv-US, nh-MX). Reads
   `lang/lut/` and writes `/tmp/euam_cols.json` and `/tmp/euam_named.json` for
   `lut_edit.py add-layouts` and `add-glyphs`.
+- `_gen_set12_cols.py`: the 8 layouts of language set 12, from the characters of the one system that
+  has the layout. `--altgr` moves the AltGr hints from `os_legends.yaml` to the columns.
 - `_gen_set11_cols.py`: the 9 layouts of language set 11, from the columns of Hindi, Swedish and
   Northern Sámi.
 - `_gen_set10_cols.py`: the 11 layouts of language set 10. Writes the files in `lang/lut/key_lut/`

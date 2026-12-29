@@ -105,8 +105,9 @@ class LegendCheckTest(unittest.TestCase):
 
     def test_the_right_to_left_languages(self):
         rtl = check.right_to_left()
-        self.assertEqual({tag[:2] for tag in rtl} - {"ku"}, {"ar", "dv", "fa", "ff", "he", "ks", "mj", "nq", "ps", "sd", "sy", "ug", "ur", "yi"})
-        self.assertEqual({tag for tag in rtl if tag[:2] == "ku"}, {"ku-IQ"})        # ku-TR is Latin
+        self.assertEqual({tag[:2] for tag in rtl} - {"az", "ku"}, {"ar", "dv", "fa", "ff", "he", "ks", "mj", "nq", "ps", "sd", "sy", "ug", "ur", "yi"})
+        # az-AZ and ku-TR are Latin, ac-AZ is Cyrillic
+        self.assertEqual({tag for tag in rtl if tag[:2] in ("az", "ku")}, {"az-IR", "ku-IQ"})
         with open(os.path.join(LANG, "lang_lut.c"), encoding="utf-8") as f:
             cases = f.read().split("bool lang_is_rtl(", 1)[1].split("return true;", 1)[0]
         self.assertEqual({f"{c[:2].lower()}-{c[2:]}" for c in re.findall(r"^case LANG_(\w+):$", cases, re.M)}, rtl)

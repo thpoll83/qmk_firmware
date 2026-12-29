@@ -179,4 +179,9 @@ void poly_arm_tutorial_after_intro(void);
 // Stores the current lights in EEPROM for the host (protocol v57). `op` is enum
 // poly_rgb_save (base/rgb_save.h). False when refused.
 bool rgb_save_settings(uint8_t op);
+
+// True once after a save that changed RGB_ON. The display sync then applies the switch
+// without a second EEPROM write: that write comes later and would store lights which the
+// host changed after the save.
+bool rgb_take_switch_stored(void);
 #endif

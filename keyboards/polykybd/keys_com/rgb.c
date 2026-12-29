@@ -161,12 +161,15 @@ void rgb_adjust_key_up(void) {
     eeconfig_update_rgb_matrix(&rgb_matrix_config);
 }
 
+// rgb_save_settings() changed RGB_ON and has stored the switch already.
+static bool s_switch_stored = false;
+
 // Store the current lights as the user's setting (protocol v57). `op`: enum poly_rgb_save.
 // Refused while something else has the matrix (the flash cue, the tutorial, Doom): its
 // values would be stored as the user's.
 bool rgb_save_settings(uint8_t op) {
     if (op >= RGB_SAVE_COUNT) return false;
-    if (s_flash_rgb_active || tutorial_rgb_owns() || get_local_state()->doom_ctl != 0) return false;
+    if (s_flash_rgb_active || tutorial_rgb_owns() || get_local_state()->doom_ctl != 0 || doom_rgb_override()) return false;
     poly_sync_t* local_state = access_local_state();
     const bool on = rgb_save_enabled(op, rgb_matrix_is_enabled(),
                                      test_flag(local_state->flags, STATUS_DISP_ON),
@@ -176,7 +179,14 @@ bool rgb_save_settings(uint8_t op) {
     eeconfig_update_rgb_matrix(&stored);
     // The wake path and the toggle key read RGB_ON: without this, lights switched off
     // by the host come back when the displays wake.
+    s_switch_stored    = on != test_flag(local_state->flags, RGB_ON);
     local_state->flags = set_flag(local_state->flags, RGB_ON, on);
     return true;
+}
+
+bool rgb_take_switch_stored(void) {
+    const bool stored = s_switch_stored;
+    s_switch_stored   = false;
+    return stored;
 }
 #endif

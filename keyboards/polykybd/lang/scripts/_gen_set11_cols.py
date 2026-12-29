@@ -7,7 +7,8 @@ Konkani, Bodo, Dogri and Maithili.
 
 On Windows and Linux these languages share a layout with a language that we have, so they get its
 column and its Linux legends. Only macOS has a layout for each of them: gen_os_legends.py --write
-adds what it types instead, and gen_altgr_hints.py --write the AltGr characters.
+adds what it types instead. For the AltGr characters, run gen_altgr_hints.py > hints.txt and
+<PolyKybdHost>/tools/apply_tuner.py hints.txt --qmk <qmk_firmware>, until the first prints nothing.
 Southern Sami is different: Windows gives it the Swedish layout with the Sami letters on AltGr.
 
 docs/lang/language-set-11.md has the decisions and the reasons.
@@ -39,7 +40,7 @@ def main():
         cells = {k: list(v) for k, v in have[column].items()} | {"header": [tag, None, None, None]}
         layouts.append((os.path.join(lut_edit.LUT, "key_lut", f"{len(layouts):03d}-{tag.lower()}.yaml"), cells))
         if linux and "linux" in over.get(linux, {}):
-            over[tag] = {"linux": over[linux]["linux"]}
+            over.setdefault(tag, {})["linux"] = over[linux]["linux"]
     lut_edit._save_key_lut(names, layouts)
     with open(gen_os_legends.OVERRIDES, encoding="utf-8") as f:
         text = f.read()

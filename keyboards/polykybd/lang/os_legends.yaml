@@ -8530,7 +8530,6 @@ og-IE:
     KC_SLASH: {base: "OGHAM_1680"}
     KC_NONUS_BACKSLASH: {base: "᚛", shift: 'U"\x19" U"᚜"', caps: "᚛"}
   macos:                                      # no system layout: the empty keys are as in en-US
-  macos:
     KC_1: {base: "1", shift: "!", caps: "1", altgr: ""}
     KC_2: {base: "2", shift: "@", caps: "2", altgr: ""}
     KC_3: {base: "3", shift: "#", caps: "3", altgr: ""}

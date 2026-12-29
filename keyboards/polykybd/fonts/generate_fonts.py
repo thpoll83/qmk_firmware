@@ -207,7 +207,7 @@ def synth_invisible(e: dict) -> str:
         end = " };" if i == len(glyphs) - 1 else ","
         out.append("  {{ {:5d}, {:3d}, {:3d}, {:3d}, {:4d}, {:4d} }}".format(*g) + f"{end}   // {note}")
     out += [
-        "", f"const GFXfont {name} PROGMEM = {{", f"  (uint8_t  *){name}Bitmaps,", f"  (GFXglyph *){name}Glyphs,", f"  0x{first + shift:X}, // first", f"  0x{last + shift:X}, // last", f"  {int(e.get("yadvance") or e["render_height"])}   //height", " };", "",
+        "", f"const GFXfont {name} PROGMEM = {{", f"  (uint8_t  *){name}Bitmaps,", f"  (GFXglyph *){name}Glyphs,", f"  0x{first + shift:X}, // first", f"  0x{last + shift:X}, // last", f"  {int(e.get('yadvance') or e['render_height'])}   //height", " };", "",
         f"// Approx. {len(bitmaps) + 7 * len(glyphs) + 7} bytes"
     ]
     return "\n".join(out) + "\n"

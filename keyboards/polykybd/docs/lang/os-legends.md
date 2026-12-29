@@ -29,7 +29,8 @@ and Linux, and “ on macOS, because Option+2 types “ there.
 - An invisible character shows its sign in a dotted box, always at full size: ZWNJ, ZWJ,
   ZWSP, NBSP, NNBSP, LRM, RLM and the Mongolian FVS1 to FVS3 and MVS. The drawings are in
   [`fonts/invisible_signs.py`](../../fonts/invisible_signs.py), the names are `BOX_ZWNJ` and so
-  on. An AltGr hint does not show one.
+  on. FVS1 to FVS3 and MVS have no name: their cells in `mn-CN` have the character itself. An
+  AltGr hint does not show one of these signs.
 - The space bar shows its sign where the layout types something else than a space: Persian on
   Linux types ZWNJ with Shift. The keyboard types that sign too when it sends the characters
   itself.

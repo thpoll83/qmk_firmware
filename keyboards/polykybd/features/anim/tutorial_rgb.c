@@ -142,6 +142,8 @@ void tutorial_rgb_tick(void) {
     }
 }
 
+bool tutorial_rgb_owns(void) { return s_owned; }
+
 static void build_map(void) {
     for (uint8_t i = 0; i < RGB_MATRIX_LED_COUNT; ++i) {
         s_led_slot[i] = TUT_SLOT_NONE;
@@ -295,5 +297,6 @@ bool tutorial_rgb_paint(void) {
 
 void tutorial_rgb_tick(void) {}
 bool tutorial_rgb_paint(void) { return false; }
+bool tutorial_rgb_owns(void) { return false; }
 
 #endif

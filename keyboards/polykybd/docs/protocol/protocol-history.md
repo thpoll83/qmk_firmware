@@ -926,6 +926,18 @@ reading before you change either one.
   - A firmware before v56 refuses the bits (status 6), so a host never believes a direction
     was stored when it was not.
 
+  **v57** stores the key lighting that the host set. New value id `5` on the RGB matrix
+  channel (v39, legacy id `0x07`): `data[3]` is `0` (store the lights as off), `1` (as on)
+  or `2` (the host did not change the switch). It writes the current effect, brightness,
+  speed and colour to EEPROM. The setters of v39 stay RAM only.
+  - It also updates the synced `RGB_ON` flag. The wake from dark displays reads that flag,
+    so lights switched off without a save come back at the next wake.
+  - With `2` while the displays are dark, the stored state is `RGB_ON`, because dark
+    displays switch the matrix off (`base/rgb_save.h`).
+  - Refused with `id_unhandled` (`0xFF`) for another `data[3]`, for a get, and while the
+    flash cue, the tutorial or Doom has the matrix.
+  - A firmware before v57 answers `id_unhandled`, as for every unknown value id.
+
 ## HID protocol (host → firmware)
 - 64-byte raw HID reports; byte 0 = Report ID, byte 1 = Command ID, byte 2+ = payload
 - All responses are prefixed `"P\xNN."` (ACK) or `"P\xNN!"` (NACK)

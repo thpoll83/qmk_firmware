@@ -4,7 +4,8 @@
 // The key-matrix LEDs: rgb_matrix_indicators_kb() picks what the LEDs show each frame
 // (flash cue, Doom cue, the slave's display-off state, tutorial and AI mode; a
 // bootloader entry keeps the running effect), flash_rgb_tick() drives the flash cue,
-// and the RM_* adjust keys repeat while held. Only with RGB_MATRIX_ENABLE.
+// the RM_* adjust keys repeat while held, and rgb_save_settings() stores the lights for
+// the host. Only with RGB_MATRIX_ENABLE.
 
 #include QMK_KEYBOARD_H
 
@@ -12,6 +13,7 @@
 #include "lib/system/state.h"                // get_local_state()
 #include "lib/drivers/fw_staging.h"          // fw_staging_commit_pending(), fw_staging_fw_up_active()
 #include "base/com.h"                        // STATUS_DISP_ON
+#include "base/rgb_save.h"                   // rgb_save_enabled()
 #include "features/anim/tutorial_rgb.h"      // tutorial_rgb_paint()
 #include "features/modes/ai_mode.h"          // ai_rgb_paint()
 #include "doom/doom_mode.h"                  // doom_rgb_indicators()
@@ -157,5 +159,24 @@ void rgb_adjust_key_up(void) {
     cancel_deferred_exec(rgb_repeat_token);
     rgb_repeat_token = INVALID_DEFERRED_TOKEN;
     eeconfig_update_rgb_matrix(&rgb_matrix_config);
+}
+
+// Store the current lights as the user's setting (protocol v57). `op`: enum poly_rgb_save.
+// Refused while something else has the matrix (the flash cue, the tutorial, Doom): its
+// values would be stored as the user's.
+bool rgb_save_settings(uint8_t op) {
+    if (op >= RGB_SAVE_COUNT) return false;
+    if (s_flash_rgb_active || tutorial_rgb_owns() || get_local_state()->doom_ctl != 0) return false;
+    poly_sync_t* local_state = access_local_state();
+    const bool on = rgb_save_enabled(op, rgb_matrix_is_enabled(),
+                                     test_flag(local_state->flags, STATUS_DISP_ON),
+                                     test_flag(local_state->flags, RGB_ON));
+    rgb_config_t stored = rgb_matrix_config;
+    stored.enable       = on;
+    eeconfig_update_rgb_matrix(&stored);
+    // The wake path and the toggle key read RGB_ON: without this, lights switched off
+    // by the host come back when the displays wake.
+    local_state->flags = set_flag(local_state->flags, RGB_ON, on);
+    return true;
 }
 #endif

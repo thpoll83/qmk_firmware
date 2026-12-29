@@ -143,14 +143,16 @@ void raw_hid_send_before_reset(uint8_t *data, uint8_t length) {
 // VIA's RGB matrix channel, ported from quantum/via.c (VIA_ENABLE is off). Report:
 // data[0] id_custom_set_value / id_custom_get_value, data[1] the channel
 // (id_qmk_rgb_matrix_channel, 3), data[2] the value id, data[3..] the value. Effect 0
-// switches the matrix off. RAM only (id_custom_save is a PolyKybd command); the slave
-// follows through SPLIT_TRANSPORT_MIRROR. Unknown ids: data[0] = id_unhandled (0xFF).
+// switches the matrix off. RAM only; value id 5 (ours, v57) stores the current lights,
+// because VIA's id_custom_save is a PolyKybd command. The slave follows through
+// SPLIT_TRANSPORT_MIRROR. Unknown ids: data[0] = id_unhandled (0xFF).
 enum {
     POLY_VIA_RGB_MATRIX_CHANNEL    = 3,   // via.h id_qmk_rgb_matrix_channel
     POLY_VIA_RGB_MATRIX_BRIGHTNESS = 1,   // id_qmk_rgb_matrix_brightness
     POLY_VIA_RGB_MATRIX_EFFECT     = 2,   // id_qmk_rgb_matrix_effect
     POLY_VIA_RGB_MATRIX_SPEED      = 3,   // id_qmk_rgb_matrix_effect_speed
     POLY_VIA_RGB_MATRIX_COLOR      = 4,   // id_qmk_rgb_matrix_color
+    POLY_VIA_RGB_MATRIX_SAVE       = 5,   // not VIA's: set only, enum poly_rgb_save
 };
 
 static bool via_rgb_matrix_value(bool set, uint8_t *value_id_and_data) {
@@ -197,6 +199,8 @@ static bool via_rgb_matrix_value(bool set, uint8_t *value_id_and_data) {
                 value_data[1] = rgb_matrix_get_sat();
             }
             return true;
+        case POLY_VIA_RGB_MATRIX_SAVE:
+            return set && rgb_save_settings(value_data[0]);
         default:
             return false;
     }

@@ -54,6 +54,10 @@ sources:
   noto-sans-mongolian: fonts/noto-sans-mongolian/NotoSansMongolian-Regular.ttf
   noto-sans-javanese:  fonts/noto-sans-javanese/NotoSansJavanese-Regular.ttf
   noto-sans-adlam:     fonts/noto-sans-adlam/NotoSansAdlam-Regular.ttf
+  noto-sans-syriac:    fonts/noto-sans-syriac/NotoSansSyriac-Regular.ttf
+  noto-sans-ol-chiki:  fonts/noto-sans-ol-chiki/NotoSansOlChiki-Regular.ttf
+  noto-sans-osage:     fonts/noto-sans-osage/NotoSansOsage-Regular.ttf
+  noto-sans-meetei-mayek: fonts/noto-sans-meetei-mayek/NotoSansMeeteiMayek-Regular.ttf
   # Alcarin Tengwar (OFL 1.1) — the "fantasy" glyph-script bundle (no Noto Tengwar exists).
   alcarin-tengwar:     fonts/tengwar/AlcarinTengwar-Regular.otf
   # 2026-07 glyph-script expansion — all in the "fantasy" bundle (HID cmd 30).
@@ -155,8 +159,8 @@ bundles:
     # Layout v6 (pack ABI 4, 12-byte glyph records): symbol 96 -> 112 KB, mideast
     # 96 -> 80 KB. mideast ends where it did, so no later slot moves.
     - {id: symbol,   slot_kb: 112,  categories: [symbols], pack_extra: [PolyHintIcons]}
-    - {id: mideast,  slot_kb: 80,   categories: [arabic, hebrew, ethiopic, tifinagh, nko, cuneiform]}
-    - {id: syllabic, slot_kb: 96,   categories: [canadian, cherokee, ancient, adlam]}
+    - {id: mideast,  slot_kb: 80,   categories: [arabic, hebrew, ethiopic, tifinagh, nko, cuneiform, syriac]}
+    - {id: syllabic, slot_kb: 96,   categories: [canadian, cherokee, ancient, adlam, osage]}
     # Layout v5: asia 128 -> 256 KB for the tier 3 Indic and Southeast Asian
     # scripts (about 99 KB). flags, emoji, emojidict, fantasy and latinbig each
     # start 128 KB later, so a keyboard re-flashes them once; latinbig gives the
@@ -167,7 +171,8 @@ bundles:
                                                  gujarati, gurmukhi, kannada,
                                                  malayalam, oriya, sinhala,
                                                  khmer, lao, myanmar, tibetan,
-                                                 thaana, mongolian, javanese]}
+                                                 thaana, mongolian, javanese,
+                                                 olchiki, meetei]}
     - {id: flags,    slot_kb: 128,  pack_extra: [NotoColorEmoji_Regular_LangFlags_20pt7b]}
     # emoji was the trailing `rest` bundle; the append-only `fantasy` bundle now
     # takes the tail, so emoji gets a fixed, generous slot (768 KB ≈ 3.4× its
@@ -362,6 +367,18 @@ categories:
   adlam:
     output: adlam_fonts.h
     defaults: {source: noto-sans-adlam, size: 16, weight: 500, render_height: 40, hinting: auto}
+  syriac:
+    output: syriac_fonts.h
+    defaults: {source: noto-sans-syriac, size: 16, weight: 500, render_height: 40, hinting: auto}
+  olchiki:
+    output: olchiki_fonts.h
+    defaults: {source: noto-sans-ol-chiki, size: 16, weight: 500, render_height: 40, hinting: auto}
+  osage:
+    output: osage_fonts.h
+    defaults: {source: noto-sans-osage, size: 16, render_height: 40, hinting: auto}
+  meetei:
+    output: meetei_fonts.h
+    defaults: {source: noto-sans-meetei-mayek, size: 16, weight: 500, render_height: 40, hinting: auto}
   tengwar:
     # Glyph-script OVERRIDE (not a language): Tengwar letters/digits for the
     # "fantasy" bundle. The font entry uses sequence -F to relocate the CSUR
@@ -562,7 +579,7 @@ fonts:
   - {category: jp, variant: _Punct_, ranges: [[0x3001, 0x3002], [0x3008, 0x3011]]}
   - {category: hebrew, variant: _HebrewDots_, ranges: [[0x59c, 0x59c], [0x59e, 0x59e], [0x5ab, 0x5ab], [0x5b0, 0x5c7]]}
   - {category: hebrew, variant: _Hebrew_, size: 16, ranges: [[0x5d0, 0x5ea], [0x5f0, 0x5f4]]}
-  - {category: latin, variant: _Cyrillic_, size: 16, ranges: [[0x400, 0x46b], [0x46d, 0x46d], [0x490, 0x4bb], [0x4d0, 0x4f3]]}
+  - {category: latin, variant: _Cyrillic_, size: 16, ranges: [[0x400, 0x46b], [0x46d, 0x46d], [0x48a, 0x48b], [0x490, 0x4bb], [0x4c3, 0x4c4], [0x4c7, 0x4c8], [0x4d0, 0x4f3]], note: 'ҋ ӄ ӈ are for yk-RU (Sakha) on Linux.'}
   - {category: latin, variant: _Greek_, ranges: [[0x384, 0x385], [0x391, 0x3a1], [0x3a3, 0x3c9], [0x3d9, 0x3db], [0x3dd, 0x3de], [0x3e0, 0x3e1]], note: 'The archaic letters ϙ Ϛ ϛ ϝ Ϟ Ϡ ϡ are for gp-GR (Greek polytonic).'}
   - {category: latin, variant: _LetterMod_, ranges: [[0x2c6, 0x2dd]]}
   - {category: latin, variant: _SZ_, render_height: 44, ranges: [[0x1e9e, 0x1e9e]]}
@@ -830,3 +847,16 @@ fonts:
   - {category: adlam, variant: _AdlamMatra_, extra_args: ['-F0xE3A0', '-C'], sequence: '25CC 1E944, 25CC 1E945, 25CC 1E946, 25CC 1E947, 25CC 1E948, 25CC 1E949, 25CC 1E94A', note: 'The signs of ff-GN.'}
   - {category: adlam, variant: _AdlamPunct_, ranges: [[0x2e28, 0x2e29], [0x2e41, 0x2e41]], note: '⸨ ⸩ and the reversed comma ⹁.'}
   - {category: adlam, variant: _AdlamSemicolon_, ranges: [[0x204f, 0x204f]], note: 'The reversed semicolon ⁏.'}
+  # Syriac (sy-SY), Santali in Ol Chiki (ol-IN), Osage (oz-US), Manipuri in Meetei Mayek (mm-IN)
+  # and Malay in Arabic script (mj-MY): docs/lang/language-set-10.md.
+  - {category: syriac, variant: _Syriac_, ranges: [[0x700, 0x70d], [0x70f, 0x710], [0x712, 0x72f], [0x74d, 0x74f]], note: 'Punctuation and letters of sy-SY, in the form they have alone.'}
+  - {category: syriac, variant: _SyriacMatra_, extra_args: ['-F0xE540', '-C'], sequence: '25CC 0711, 25CC 0730, 25CC 0731, 25CC 0732, 25CC 0733, 25CC 0734, 25CC 0735, 25CC 0736, 25CC 0737, 25CC 0738, 25CC 0739, 25CC 073A, 25CC 073B, 25CC 073C, 25CC 073D, 25CC 073E, 25CC 073F, 25CC 0740, 25CC 0741, 25CC 0742, 25CC 0743, 25CC 0744, 25CC 0745, 25CC 0746, 25CC 0747, 25CC 0748, 25CC 0749, 25CC 074A, 25CC 0303, 25CC 0304, 25CC 0307, 25CC 0308, 25CC 030A, 25CC 0323, 25CC 0324, 25CC 0325, 25CC 032D, 25CC 032E, 25CC 0330, 25CC 0331, 0716 0308', note: 'The vowel points and other marks of sy-SY on a dotted circle, and the key that types ܖ with two dots.'}
+  - {category: syriac, source: noto-sans-symbols, variant: _SyriacCross_, ranges: [[0x2670, 0x2671]], note: '♰ ♱, on 5 and 6 of sy-SY. In this category so that the symbol bundle stays unchanged.'}
+  - {category: syriac, source: noto-sans-math, variant: _SyriacCorner_, ranges: [[0x250c, 0x250c], [0x2510, 0x2510]], note: '┌ ┐, AltGr on - and = of sy-SY.'}
+  - {category: olchiki, variant: _OlChiki_, ranges: [[0x1c50, 0x1c7f]], note: 'Ol Chiki block for ol-IN.'}
+  - {category: osage, variant: _Osage_, bits: 32, ranges: [[0x104b0, 0x104d3], [0x104d8, 0x104fb]], note: 'Capital and small letters of oz-US.'}
+  - {category: osage, variant: _OsageMatra_, extra_args: ['-F0xE5A0', '-C'], sequence: '25CC 0358, 25CC 0304, 25CC 030B, 25CC 0301', note: 'The marks of oz-US.'}
+  - {category: meetei, variant: _Meetei_, ranges: [[0xabc0, 0xabe2], [0xabeb, 0xabeb], [0xabf0, 0xabf9]], note: 'Letters, digits and the full stop of mm-IN.'}
+  - {category: meetei, variant: _MeeteiMatra_, extra_args: ['-F0xE590', '-C'], sequence: '25CC ABE3, 25CC ABE4, 25CC ABE5, 25CC ABE6, 25CC ABE7, 25CC ABE8, 25CC ABE9, 25CC ABEA, 25CC ABEC, 25CC ABED', note: 'The vowel signs and marks of mm-IN.'}
+  - {category: arabic, variant: _Jawi_, ranges: [[0x6a0, 0x6a0], [0x6a8, 0x6a8], [0x6ac, 0x6ac], [0x6bd, 0x6bd], [0x6cf, 0x6cf], [0x6d1, 0x6d1]], note: 'ڠ ڨ ڬ ڽ ۏ ۑ of mj-MY.'}
+  - {category: arabic, variant: _JawiGaf_, ranges: [[0x762, 0x762]], note: 'ݢ of mj-MY.'}

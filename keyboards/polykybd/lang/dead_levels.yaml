@@ -98,3 +98,5 @@ pz-PL: {KC_GRAVE: [shift], KC_MINUS: [altgr], KC_EQUAL: [altgr, shift_altgr], KC
 rl-RS: {KC_MINUS: [altgr], KC_EQUAL: [altgr], KC_1: [altgr], KC_2: [altgr], KC_3: [altgr], KC_4: [altgr], KC_5: [altgr], KC_6: [altgr], KC_7: [altgr], KC_8: [altgr], KC_9: [altgr], KC_0: [altgr], KC_LBRC: [shift_altgr], KC_RBRC: [shift_altgr], KC_BACKSLASH: [shift_altgr], KC_QUOTE: [shift_altgr]}
 tf-TR: {KC_LBRC: [altgr, shift_altgr], KC_RBRC: [shift_altgr], KC_BACKSLASH: [shift_altgr], KC_SEMICOLON: [shift_altgr], KC_DOT: [shift_altgr]}
 gp-GR: {KC_LBRC: [shift]}
+fa-AF: {KC_GRAVE: [altgr]}
+bc-BA: {KC_3: [altgr]}

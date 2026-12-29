@@ -605,6 +605,38 @@
     "ff-Adlm-GN"
    ],
    "tag_crc32": "0x13408b36"
+  },
+  {
+   "version": 10,
+   "count": 265,
+   "crc32": "0x1799b5e3",
+   "add": [
+    "ucUZ",
+    "sySY",
+    "olIN",
+    "faAF",
+    "ykRU",
+    "acAZ",
+    "ozUS",
+    "mmIN",
+    "mjMY",
+    "bcBA",
+    "nsZA"
+   ],
+   "tags": [
+    "uz-Cyrl-UZ",
+    "syr-SY",
+    "sat-IN",
+    "fa-AF",
+    "sah-RU",
+    "az-Cyrl-AZ",
+    "osa-US",
+    "mni-Mtei-IN",
+    "ms-Arab-MY",
+    "bs-Cyrl-BA",
+    "nso-ZA"
+   ],
+   "tag_crc32": "0x451057b5"
   }
  ]
 }

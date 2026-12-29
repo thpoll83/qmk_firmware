@@ -54,11 +54,13 @@ PRIVATE_TAG_LANGS = {
     "cg": "cnr", "ds": "dsb", "cb": "csb", "sz": "szl", "at": "ast", "fu": "fur",
     "sx": "scn", "ct": "crh", "pz": "pol", "ut": "uga", "op": "peo",
     "fk": "gem", "gt": "got", "og": "sga",
+    "sy": "syr", "ol": "sat", "yk": "sah", "oz": "osa", "ns": "nso",
 }
 
 # A second layout of a language that is already built in, whose tag keeps the language's
-# own 2-letter code: private code -> (language, middle part). Serbian, Inuktitut and Javanese
-# have a real script code. The other middle parts are private: no ISO 15924 script has these names.
+# own 2-letter code: private code -> (language, middle part). The middle part is the script
+# code. Three are private, for a second layout in the same script: no ISO 15924 script is called
+# Fkey, Phon or Poly.
 PRIVATE_TAG_VARIANTS = {
     "rl": ("sr", "Latn"),   # Serbian in Latin script
     "tf": ("tr", "Fkey"),   # Turkish F
@@ -66,6 +68,11 @@ PRIVATE_TAG_VARIANTS = {
     "gp": ("el", "Poly"),   # Greek polytonic
     "il": ("iu", "Latn"),   # Inuktitut in Latin script
     "jw": ("jv", "Java"),   # Javanese in Javanese script
+    "uc": ("uz", "Cyrl"),   # Uzbek in Cyrillic script
+    "ac": ("az", "Cyrl"),   # Azerbaijani in Cyrillic script
+    "bc": ("bs", "Cyrl"),   # Bosnian in Cyrillic script
+    "mj": ("ms", "Arab"),   # Malay in Arabic script (Jawi)
+    "mm": ("mni", "Mtei"),  # Manipuri in Meetei Mayek script
 }
 
 # What the language key of such a layout shows instead of the tag without its middle
@@ -73,7 +80,8 @@ PRIVATE_TAG_VARIANTS = {
 # languages show no country: none of today is theirs.
 KEY_LABELS = {"rlRS": "srl-RS", "tfTR": "trf-TR", "bpBG": "bgp-BG", "gpGR": "elp-GR",
               "ilCA": "iul-CA", "utSY": "uga", "opIR": "peo",
-              "fkSE": "gem", "gtUA": "got", "ogIE": "sga", "jwID": "jvj-ID"}
+              "fkSE": "gem", "gtUA": "got", "ogIE": "sga", "jwID": "jvj-ID",
+              "ucUZ": "uzc-UZ", "acAZ": "azc-AZ", "bcBA": "bsc-BA", "mjMY": "msj-MY"}
 
 
 def key_label(code, tag):

@@ -56,7 +56,7 @@ static const lang_regional_t LANG_REGIONAL[40] = {
     { 245, 180, 25 },   // il-CA
 };
 // Sorted by lang.
-static const lang_badge_t LANG_BADGE[18] = {
+static const lang_badge_t LANG_BADGE[20] = {
     {  36, 14, 41,  0,  0, { 0x0939, 0 } },   // hi-IN
     {  37, 14, 41,  0,  0, { 0x092E, 0 } },   // mr-IN
     {  40, 20, 47,  0,  0, { 0x0627, 0x064F, 0 } },   // ur-PK
@@ -75,4 +75,6 @@ static const lang_badge_t LANG_BADGE[18] = {
     { 188, 14, 41,  0,  0, { 0x0D2E, 0 } },   // ml-IN
     { 189, 14, 41,  0,  0, { 0x0B13, 0 } },   // or-IN
     { 194,  0, 29,  0,  0, { 0x0F40, 0 } },   // bo-CN
+    { 256, 14, 41,  0,  0, { 0x1C65, 0 } },   // ol-IN
+    { 261, 14, 41,  0,  0, { 0xABC3, 0 } },   // mm-IN
 };

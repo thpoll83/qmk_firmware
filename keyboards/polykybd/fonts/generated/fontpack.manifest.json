@@ -1,7 +1,7 @@
 {
   "abi_version": 4,
-  "font_count": 245,
-  "total_size": 971232,
+  "font_count": 256,
+  "total_size": 991584,
   "fonts": [
     {
       "all_fonts_index": 2,
@@ -1463,12 +1463,78 @@
     },
     {
       "all_fonts_index": 267,
+      "symbol": "NotoSansSyriac_Regular_Syriac_16pt16b",
+      "first": 1792,
+      "last": 1871
+    },
+    {
+      "all_fonts_index": 268,
+      "symbol": "NotoSansSyriac_Regular_SyriacMatra_16pt7b",
+      "first": 58688,
+      "last": 58728
+    },
+    {
+      "all_fonts_index": 269,
+      "symbol": "NotoSansSymbols_Regular_SyriacCross_16pt16b",
+      "first": 9840,
+      "last": 9841
+    },
+    {
+      "all_fonts_index": 270,
+      "symbol": "NotoSansMath_Regular_SyriacCorner_16pt16b",
+      "first": 9484,
+      "last": 9488
+    },
+    {
+      "all_fonts_index": 271,
+      "symbol": "NotoSansOlChiki_Regular_OlChiki_16pt16b",
+      "first": 7248,
+      "last": 7295
+    },
+    {
+      "all_fonts_index": 272,
+      "symbol": "NotoSansOsage_Regular_Osage_16pt16b",
+      "first": 66736,
+      "last": 66811
+    },
+    {
+      "all_fonts_index": 273,
+      "symbol": "NotoSansOsage_Regular_OsageMatra_16pt7b",
+      "first": 58784,
+      "last": 58787
+    },
+    {
+      "all_fonts_index": 274,
+      "symbol": "NotoSansMeeteiMayek_Regular_Meetei_16pt16b",
+      "first": 43968,
+      "last": 44025
+    },
+    {
+      "all_fonts_index": 275,
+      "symbol": "NotoSansMeeteiMayek_Regular_MeeteiMatra_16pt7b",
+      "first": 58768,
+      "last": 58777
+    },
+    {
+      "all_fonts_index": 276,
+      "symbol": "NotoSansArabic_Regular_Jawi_16pt16b",
+      "first": 1696,
+      "last": 1745
+    },
+    {
+      "all_fonts_index": 277,
+      "symbol": "NotoSansArabic_Regular_JawiGaf_16pt16b",
+      "first": 1890,
+      "last": 1890
+    },
+    {
+      "all_fonts_index": 278,
       "symbol": "NotoColorEmoji_Regular_LangFlags_20pt7b",
       "first": 57344,
       "last": 57534
     },
     {
-      "all_fonts_index": 268,
+      "all_fonts_index": 279,
       "symbol": "PolyHintIcons",
       "first": 1048832,
       "last": 1048898

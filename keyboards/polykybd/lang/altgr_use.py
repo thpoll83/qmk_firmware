@@ -42,8 +42,8 @@ sys.path[:0] = [os.path.join(HERE, "scripts")]
 import check_legends_os as legends  # noqa: E402
 
 SYSTEMS = ("windows", "linux", "macos")
-# US-International and Setswana, a copy of it with š
-US_INTERNATIONAL = ("00020409", "00000432")
+# US-International, and Setswana and Sesotho sa Leboa, copies of it with š
+US_INTERNATIONAL = ("00020409", "00000432", "0000046c")
 ASCII_SIGNS = set(string.punctuation)
 EVERYDAY = set("£¢¥§°•™–—…±×÷")      # on the digit and symbol keys only
 

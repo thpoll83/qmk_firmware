@@ -267,6 +267,17 @@
     "NotoSansAdlam_Regular_AdlamMatra_16pt7b",
     "NotoSansAdlam_Regular_AdlamPunct_16pt16b",
     "NotoSansAdlam_Regular_AdlamSemicolon_16pt16b",
+    "NotoSansSyriac_Regular_Syriac_16pt16b",
+    "NotoSansSyriac_Regular_SyriacMatra_16pt7b",
+    "NotoSansSymbols_Regular_SyriacCross_16pt16b",
+    "NotoSansMath_Regular_SyriacCorner_16pt16b",
+    "NotoSansOlChiki_Regular_OlChiki_16pt16b",
+    "NotoSansOsage_Regular_Osage_16pt16b",
+    "NotoSansOsage_Regular_OsageMatra_16pt7b",
+    "NotoSansMeeteiMayek_Regular_Meetei_16pt16b",
+    "NotoSansMeeteiMayek_Regular_MeeteiMatra_16pt7b",
+    "NotoSansArabic_Regular_Jawi_16pt16b",
+    "NotoSansArabic_Regular_JawiGaf_16pt16b",
     "NotoColorEmoji_Regular_LangFlags_20pt7b",
     "PolyHintIcons"
   ]

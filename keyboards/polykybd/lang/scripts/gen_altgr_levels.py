@@ -57,8 +57,8 @@ DEAD = {"acute": "´", "grave": "`", "circumflex": "^", "tilde": "~", "diaeresis
         "iota": "ͺ", "abovecomma": "᾿", "abovereversedcomma": "῾"}
 # The dead vowels of xkb et: dead_a, then ለ, types ላ. The key shows the letter that the vowel
 # makes of አ, and with Shift, for the vowels after a w, the one that it makes of ከ (ኳ).
-ETHIOPIC_DEAD = {"u": "ኡ", "i": "ኢ", "a": "ኣ", "e": "ኤ", "SCHWA": "እ", "o": "ኦ",
-                 "U": "ኵ", "I": "ኲ", "A": "ኳ", "E": "ኴ", "O": "ኰ"}
+ETHIOPIC_DEAD = {"u": "ኡ", "i": "ኢ", "a": "ኣ", "e": "ኤ", "SCHWA": "እ", "capital_schwa": "እ",
+                 "o": "ኦ", "U": "ኵ", "I": "ኲ", "A": "ኳ", "E": "ኴ", "O": "ኰ"}
 DEAD |= ETHIOPIC_DEAD
 
 

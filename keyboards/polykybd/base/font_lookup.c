@@ -25,9 +25,13 @@ static uint32_t mirrored(uint32_t ch) {
     return bidi_mirror(ch);
 }
 
+uint32_t kdisp_drawn_char(uint32_t ch) {
+    return s_mirror_brackets ? mirrored(ch) : ch;
+}
+
 const GFXglyph *kdisp_gfx_glyph_font(const GFXfont *const *fonts, font_count_t num_fonts, uint32_t ch,
                                      const GFXfont **out_font) {
-    if (s_mirror_brackets) ch = mirrored(ch);
+    ch = kdisp_drawn_char(ch);
     for (font_count_t idx = 0; idx < num_fonts; ++idx) {
         const GFXfont *f = fonts[idx];
         uint32_t first = pgm_read_dword(&f->first);

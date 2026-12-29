@@ -102,6 +102,10 @@ enum poly_confirm_kind {
     POLY_CONFIRM_DOOM_PACK = 2, // FW-9: an unsigned .plyx engine pack at a deliberate game entry
 };
 
+// poly_sync_t.typing_flags. TYPING_LATIN: the language is Korean, the keyboard composes it
+// and KC_IME switched to Latin letters, so the keycaps show en-US (poly_legend_lang()).
+#define TYPING_LATIN 0x01u
+
 typedef struct _poly_sync_t {
     uint32_t crc32;
     // FW-9: image_crc of the unsigned DOOM pack the master accepted this boot (0 =
@@ -202,11 +206,13 @@ typedef struct _poly_sync_t {
     uint8_t  ai_page;
     uint8_t  ai_pages;
     uint8_t  ai_done_seq;
-    uint8_t  ai_pad[1];      // keeps the struct a multiple of 4, padding-free (1 since v51)
+    // TYPING_LATIN, from the master. Was ai_pad (unused) before v58. The last member: the
+    // struct is a multiple of 4 without padding.
+    uint8_t  typing_flags;
 } poly_sync_t;
 // The split CRC runs over every byte from offset 4: no padding inside or at the end.
-_Static_assert(sizeof(poly_sync_t) == offsetof(poly_sync_t, ai_pad) + 1u,
-               "poly_sync_t has tail padding: resize ai_pad");
+_Static_assert(sizeof(poly_sync_t) == offsetof(poly_sync_t, typing_flags) + 1u,
+               "poly_sync_t has tail padding");
 _Static_assert(offsetof(poly_sync_t, ai_slot) == offsetof(poly_sync_t, ai_mode) + 1u &&
                offsetof(poly_sync_t, user_lang_mask) == offsetof(poly_sync_t, lang) + 2u &&
                offsetof(poly_sync_t, emj_search) == offsetof(poly_sync_t, user_lang_mask) + 2u,

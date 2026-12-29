@@ -12,6 +12,7 @@
 #include "base/caps_word_letter.h"
 #include "base/tap_terms.h"
 #include "poly_combos.h"
+#include "poly_keymap_internal.h"          // poly_legend_lang()
 
 // ---- Tap-hold timing (HID cmd 44, base/tap_terms.h) --------------------------
 // QMK asks these hooks for every tap-hold decision, so a value set over HID applies at
@@ -27,7 +28,7 @@ _Static_assert(TAPPING_TERM == POLY_DEFAULT_TAPPING_TERM_MS,
 // becomes underscore only where Shift+Minus types "_". Digits, Backspace, Delete and
 // underscore continue the word without Shift; any other key ends it.
 bool caps_word_press_user(uint16_t keycode) {
-    const poly_lang_t lang = get_local_state()->lang;
+    const poly_lang_t lang = poly_legend_lang();
     if ((keycode >= KC_A && keycode <= KC_SLASH) || keycode == KC_NONUS_BACKSLASH) {
         const uint32_t* plain   = translate_keycode(lang, keycode, false, false);
         const uint32_t* shifted = translate_keycode(lang, keycode, true, false);

@@ -33,6 +33,9 @@ import sys
 from PIL import Image, ImageDraw
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import jamo_small  # noqa: E402  (the path is set above)
+
 FONTDIR = os.path.normpath(os.path.join(HERE, "..", "..", "fonts"))
 
 P_W, P_H = 32, 128  # logical portrait (= physical 128x32 rotated 90°)
@@ -169,7 +172,7 @@ def draw_brightness(setpix, contrast, bottom_y):
 WPM_BMP = [0x1f, 0x00, 0x71, 0xc0, 0x43, 0x40, 0xc2, 0x60, 0x86, 0x20, 0x8e, 0x20]
 
 
-def build(side, nano, tiny, icons, world, contrast=35, layout_name=SHORT_NAMES[0], lang='en-US', wpm=0):
+def build(side, nano, tiny, icons, world, contrast=35, layout_name=SHORT_NAMES[0], lang='en-US', wpm=0, syllable=None):
     """side 'L' (USB host, brightness+WPM) or 'R' (Link bridge, locks)."""
     pts = set()
 
@@ -188,15 +191,20 @@ def build(side, nano, tiny, icons, world, contrast=35, layout_name=SHORT_NAMES[0
     if side == 'L':
         draw_glyph(setp, icons, 0, 41, 0x100005)  # ICON_LAYER
         draw_text(setp, tiny, 18, 38, '0')
-        draw_text_center(setp, nano, LAYOUT_NAME_BASE, layout_name)
-        draw_brightness(setp, contrast, 82)
+        if syllable is not None:
+            jamo_small.draw(setp, 4, 47, syllable, per_line=2)
+        else:
+            draw_text_center(setp, nano, LAYOUT_NAME_BASE, layout_name)
+            draw_brightness(setp, contrast, 82)
         draw_bitmap(setp, WPM_BMP, (P_W - 11) // 2, 93, 11, 6)
         draw_text_center(setp, tiny, 110, str(wpm))
     else:
         draw_glyph_center(setp, icons, 36, 0x100011)  # NumLock off
         draw_glyph_center(setp, icons, 60, 0x100013)  # CapsLock off
-        gh = draw_glyph_half(setp, world, (P_W - 20) // 2, 68, 0x1F310)
-        for half in range(2):
+        if syllable is not None:
+            jamo_small.draw(setp, 4, 70, syllable, per_line=2)
+        gh = 0 if syllable is not None else draw_glyph_half(setp, world, (P_W - 20) // 2, 68, 0x1F310)
+        for half in range(2 if syllable is None else 0):
             # ulang_code_part(): split at the hyphen ("haw-US" -> "haw" / "US").
             parts = lang.split('-')
             draw_text_center(setp, tiny, 68 + gh + 12 + half * 12, parts[half][:3] if half < len(parts) else '')
@@ -243,11 +251,13 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('--diag', action='store_true', help='clipping diagnostic (gutter + red out-of-bounds)')
     ap.add_argument('-o', '--out', help='output PNG (default: /tmp/status_oled42[_diag].png)')
+    ap.add_argument('--syllable', metavar='KEYS', help='the keys of a Korean syllable that waits, e.g. ㅎㅏㄴ; drawn on both sides, '
+                    'as each looks when it has the USB cable')
     args = ap.parse_args()
 
     nano, tiny, icons, world = load()
-    L = build('L', nano, tiny, icons, world)
-    R = build('R', nano, tiny, icons, world)
+    L = build('L', nano, tiny, icons, world, syllable=args.syllable)
+    R = build('R', nano, tiny, icons, world, syllable=args.syllable)
 
     if args.diag:
         # Exercise EVERY short layout name — glyph widths differ, so a clip specific

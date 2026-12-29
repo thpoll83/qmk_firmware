@@ -457,6 +457,7 @@ static void ime_key_record(keyrecord_t* record) {
         ime_slots_release(&s_ime_held, record->event.key.row, record->event.key.col, &s_ime_io);
         return;
     }
+    if (user_lang_type_ime_key()) return;   // the keyboard types Korean itself
     // Pending one-shot Shift counts as Shift: send_keyboard_report() adds it to this
     // stroke's report.
     const uint8_t shift_mods = (uint8_t)((get_mods() | get_oneshot_mods()) & MOD_MASK_SHIFT);

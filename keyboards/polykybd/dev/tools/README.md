@@ -17,6 +17,8 @@ block it writes. Edit the tool, not the generated block.
 - `ai_key_icon.py`: draws the AI key legend (`ICON_AI_KEY`, IconsFont U+100029) as a
   full 72x40 glyph. `--c` prints the `IconsBitmaps` block and glyph row; `--png`
   writes a preview from the same drawing.
+- `jamo_small.py`: has the drawings of the 11x11 px jamo on the status display and writes
+  `lib/display/jamo_small.h`. `--check` runs in `polykybd-unit-test.yml`.
 - `midi_glyphs.py`: draws the MIDI keycap symbols and writes them into IconsFont in
   `fonts/gfx_icons.h` (between BEGIN/END markers) and their macros into
   `lang/named_glyphs.h`. `--check` exits 1 if a block is stale; `--sheet` writes a

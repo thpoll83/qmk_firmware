@@ -248,7 +248,7 @@ bool render_key(uint16_t keycode, led_t state, uint8_t mods) {
     // too; without the same unwrap here RSFT_T(KC_A) drew only the mod-tap badge.
     keycode = poly_mt_tap(keycode);
     // ⚠️ Static flag: off again after the key, or the texts of other keys get it.
-    kdisp_set_mirror_brackets(is_lang_key(keycode) && lang_is_rtl(get_local_state()->lang));
+    kdisp_set_mirror_brackets(is_lang_key(keycode) && lang_is_rtl(poly_legend_lang()));
     const bool drawn = render_tap_key(keycode, state, mods);
     kdisp_set_mirror_brackets(false);
     return drawn;
@@ -287,7 +287,7 @@ static bool render_tap_key(uint16_t keycode, led_t state, uint8_t mods) {
             const uint32_t* variation = latin_variation(keycode, shift || state.caps_lock);
             if(variation == NULL) {
                 // An unmapped punctuation key draws its own symbol.
-                variation = translate_keycode(get_local_state()->lang, keycode,
+                variation = translate_keycode(poly_legend_lang(), keycode,
                                               shift, state.caps_lock);
             }
             drawn = (variation != NULL);
@@ -300,7 +300,7 @@ static bool render_tap_key(uint16_t keycode, led_t state, uint8_t mods) {
             drawn = true;
         } else {
             // Only a picked punctuation target gets here; draw its own symbol.
-            const uint32_t* sym = translate_keycode(get_local_state()->lang, keycode,
+            const uint32_t* sym = translate_keycode(poly_legend_lang(), keycode,
                                                     shift, state.caps_lock);
             drawn = (sym != NULL);
             if(drawn) {
@@ -410,12 +410,12 @@ static bool render_tap_key(uint16_t keycode, led_t state, uint8_t mods) {
         return true;
     }
 
-    if (is_lang_key(keycode) && key_is_unused(local_state->lang, keycode, state.caps_lock)) {
+    if (is_lang_key(keycode) && key_is_unused(poly_legend_lang(), keycode, state.caps_lock)) {
         return render_unused_key(keycode);
     }
 
     if (mods & MOD_RALT) {
-        const uint32_t* raw_altgr = translate_keycode_altgr_hint(local_state->lang, keycode, shift);
+        const uint32_t* raw_altgr = translate_keycode_altgr_hint(poly_legend_lang(), keycode, shift);
         const bool held_keep_top = cell_keeps_top(raw_altgr);
         // 24 code points with the terminator (maintainer's limit, 2026-12-19); the
         // longest cell in lang_lut.c is 22. A longer stacked cell is drawn as stored.
@@ -443,14 +443,14 @@ static bool render_tap_key(uint16_t keycode, led_t state, uint8_t mods) {
                 held_h_set = is_num ? SETTING_NUM_HELDHOFFSET  : SETTING_SYM_HELDHOFFSET;
             }
             // HIDE on either axis falls through to the resting legend.
-            int8_t v_off = get_setting(v_set, local_state->lang, VAR_ALTGR);
-            int8_t h_off = get_setting(h_set, local_state->lang, VAR_ALTGR);
+            int8_t v_off = get_setting(v_set, poly_legend_lang(), VAR_ALTGR);
+            int8_t h_off = get_setting(h_set, poly_legend_lang(), VAR_ALTGR);
             if(v_off!=HIDE_KEY && h_off!=HIDE_KEY) {
                 // A bare combining mark is invisible alone: compose it onto the base
                 // consonant (क + ़ = क़) so the held view shows the real output.
                 uint32_t composed[10];
                 if (altgr_is_bare_combining(letter)) {
-                    const uint32_t* base = translate_keycode(local_state->lang, keycode, false, false);
+                    const uint32_t* base = translate_keycode(poly_legend_lang(), keycode, false, false);
                     if (base != NULL) {
                         uint8_t ci = 0;
                         for (const uint32_t* p = base;   *p && ci < 8; ++p) composed[ci++] = *p;
@@ -465,8 +465,8 @@ static bool render_tap_key(uint16_t keycode, led_t state, uint8_t mods) {
                 // delta from the hint position (default 0), because the held view has
                 // the panel to itself.
                 // ⚠️ HIDE_KEY counts as 0 here, not -128.
-                int8_t held_h = get_setting(held_h_set, local_state->lang, VAR_ALTGR);
-                int8_t held_v = get_setting(held_v_set, local_state->lang, VAR_ALTGR);
+                int8_t held_h = get_setting(held_h_set, poly_legend_lang(), VAR_ALTGR);
+                int8_t held_v = get_setting(held_v_set, poly_legend_lang(), VAR_ALTGR);
                 if (held_h == HIDE_KEY) held_h = 0;
                 if (held_v == HIDE_KEY) held_v = 0;
 
@@ -485,11 +485,11 @@ static bool render_tap_key(uint16_t keycode, led_t state, uint8_t mods) {
     }
 
     //translate to current language
-    const uint32_t* letter = translate_keycode(local_state->lang, keycode, shift, state.caps_lock);
+    const uint32_t* letter = translate_keycode(poly_legend_lang(), keycode, shift, state.caps_lock);
     // Shift held, or Caps Lock on a key with no caps cell: the legend is the Shift
     // cell, so drop its preview-only prefix (skip_preview_prefix).
     if (letter != NULL && (shift || state.caps_lock)
-        && letter != translate_keycode(local_state->lang, keycode, false, false)) {
+        && letter != translate_keycode(poly_legend_lang(), keycode, false, false)) {
         letter = skip_preview_prefix(letter);
     }
     if (letter != NULL) {
@@ -512,8 +512,8 @@ static bool render_tap_key(uint16_t keycode, led_t state, uint8_t mods) {
                 half_set = SETTING_SYM_ALTGRHALF;
             }
         }
-        int8_t v_small = get_setting(v_set, local_state->lang, VAR_SMALL);
-        int8_t h_small = get_setting(h_set, local_state->lang, VAR_SMALL);
+        int8_t v_small = get_setting(v_set, poly_legend_lang(), VAR_SMALL);
+        int8_t h_small = get_setting(h_set, poly_legend_lang(), VAR_SMALL);
         int8_t base_x = 28+h_small;
         int8_t base_v = v_small;
 
@@ -534,18 +534,18 @@ static bool render_tap_key(uint16_t keycode, led_t state, uint8_t mods) {
         int8_t preview_x = 0, preview_y = 0;
         int8_t pmin = 0, pmax = 0, pymin = 0, pymax = 0;
         if(!shift && !state.caps_lock) {
-            int8_t v_pv = get_setting(v_set, local_state->lang, VAR_SHIFT);
-            int8_t h_pv = get_setting(h_set, local_state->lang, VAR_SHIFT);
+            int8_t v_pv = get_setting(v_set, poly_legend_lang(), VAR_SHIFT);
+            int8_t h_pv = get_setting(h_set, poly_legend_lang(), VAR_SHIFT);
             // Layouts hide the letter Shift preview because it repeats the capital, and
             // translate_keycode_only_shift() already drops those (shift_preview_redundant).
             // A remaining Shift legend (AZERTY M, Greek Q, Georgian) takes the symbol
             // keys' preview position instead.
             if(is_letter && (v_pv==HIDE_KEY || h_pv==HIDE_KEY)) {
-                v_pv = get_setting(SETTING_SYM_VOFFSET, local_state->lang, VAR_SHIFT);
-                h_pv = get_setting(SETTING_SYM_HOFFSET, local_state->lang, VAR_SHIFT);
+                v_pv = get_setting(SETTING_SYM_VOFFSET, poly_legend_lang(), VAR_SHIFT);
+                h_pv = get_setting(SETTING_SYM_HOFFSET, poly_legend_lang(), VAR_SHIFT);
             }
             if(v_pv!=HIDE_KEY && h_pv!=HIDE_KEY) {
-                shift_letter = translate_keycode_only_shift(local_state->lang, keycode);
+                shift_letter = translate_keycode_only_shift(poly_legend_lang(), keycode);
                 if (cell_is_held_only(shift_letter)) shift_letter = NULL;  // no preview
                 shift_keep_top = cell_keeps_top(shift_letter);
                 if (shift_letter != NULL) {
@@ -578,14 +578,14 @@ static bool render_tap_key(uint16_t keycode, led_t state, uint8_t mods) {
         uint32_t alt_scratch[ALTGR_HALF_MAX_LEN + 3];   // HINT_SMALL, HINT_CUT, the cell, NUL
         // While Shift is held the hint shows the Shift+AltGr character. A held-only cell
         // (HINT_HELD) has no hint with Shift either.
-        letter = translate_keycode_only_altgr(local_state->lang, keycode);
-        letter = cell_is_held_only(letter) ? NULL : translate_keycode_altgr_hint(local_state->lang, keycode, shift);
+        letter = translate_keycode_only_altgr(poly_legend_lang(), keycode);
+        letter = cell_is_held_only(letter) ? NULL : translate_keycode_altgr_hint(poly_legend_lang(), keycode, shift);
         // No AltGr hint: the Shift+AltGr character, with every other line dark.
-        const bool alt_dim = !shift && letter == NULL && (letter = translate_keycode_rest_hint(local_state->lang, keycode)) != NULL;
+        const bool alt_dim = !shift && letter == NULL && (letter = translate_keycode_rest_hint(poly_legend_lang(), keycode)) != NULL;
         const bool alt_keep_top = cell_keeps_top(letter);  // before ½ prepends \x10
         if (letter != NULL) {
-            int8_t v_off = get_setting(v_set, local_state->lang, VAR_ALTGR);
-            int8_t h_off = get_setting(h_set, local_state->lang, VAR_ALTGR);
+            int8_t v_off = get_setting(v_set, poly_legend_lang(), VAR_ALTGR);
+            int8_t h_off = get_setting(h_set, poly_legend_lang(), VAR_ALTGR);
             if(v_off!=HIDE_KEY && h_off!=HIDE_KEY) {
                 int8_t amin, amax;
                 kdisp_gfx_text_bbox(g_all_fonts, g_all_font_count, letter, &amin, &amax, &aymin, &aymax);
@@ -599,7 +599,7 @@ static bool render_tap_key(uint16_t keycode, led_t state, uint8_t mods) {
                 // ⚠️ Glyphs up to 8 px ink (marks: nikud, diaeresis, shadda) stay full
                 // size; halving destroys them. On the layouts that halve, no hint is 9 or
                 // 10 px tall, except the degree sign of ps-AF (docs/display/legend-layout.md).
-                const int8_t half = get_setting(half_set, local_state->lang, VAR_ALTGR);
+                const int8_t half = get_setting(half_set, poly_legend_lang(), VAR_ALTGR);
                 if (half != 0
                     && aymax - aymin + 1 > ALTGR_HALF_MIN_INK_H && letter[0] != U'\x10') {
                     uint8_t n = 0;

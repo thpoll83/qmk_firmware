@@ -940,6 +940,14 @@ reading before you change either one.
     flash cue, the tutorial or Doom has the matrix.
   - A firmware before v57 answers `id_unhandled`, as for every unknown value id.
 
+  **v58** types Korean in the keyboard. No command changes. With the typing modes 3 and 4 of
+  cmd `51` op 10 a ko-KR keyboard sends whole syllables as Unicode, and `KC_IME` switches
+  between Hangul and Latin letters without a key for the computer
+  ([`docs/features/user-languages.md`](../features/user-languages.md) → *Korean syllables*).
+  - The last byte of `poly_sync_t` was unused and now has `typing_flags`. The size is the same.
+  - A firmware before v58 takes modes 3 and 4 too, and for ko-KR sends the physical keys in
+    them. So the host checks the version before it chooses such a mode for Korean.
+
 ## HID protocol (host → firmware)
 - 64-byte raw HID reports; byte 0 = Report ID, byte 1 = Command ID, byte 2+ = payload
 - All responses are prefixed `"P\xNN."` (ACK) or `"P\xNN!"` (NACK)

@@ -28,6 +28,7 @@ on:
     paths:
       - 'keyboards/polykybd/**'
       - 'modules/polykybd/**'
+      - 'tests/polykybd_*/**'
       # The harness registrations themselves: a suite can be silently
       # de-registered by editing only these.
       - 'builddefs/testlist.mk'
@@ -81,6 +82,7 @@ jobs:
           python3 dev/tools/check_disp_index.py
           python3 dev/tools/check_icon_slots.py
           python3 dev/tools/check_glyph_coverage.py
+          python3 dev/tools/jamo_small.py --check
           python3 lang/scripts/gen_compact_lang.py --check
 
       # Every legend against the reference layout of its language (lang/os_layouts.yaml).
@@ -138,6 +140,8 @@ jobs:
             echo "::error::Found polykybd testlist.mk files but no TEST_LIST entries in them."
             exit 1
           fi
+          # The suites that need QMK's own event handling are full tests in tests/.
+          names="$names $(ls -d tests/polykybd_*/ | xargs -n1 basename)"
           echo "Suites:"; echo "$names" | sed 's/^/  /'
           # Guard against a green board that ran nothing — the failure mode this
           # whole workflow exists to remove.

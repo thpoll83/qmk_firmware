@@ -81,6 +81,7 @@ include $(QUANTUM_PATH)/wear_leveling/tests/rules.mk
 include modules/polykybd/polymod_cirque_gestures/tests/rules.mk
 include modules/polykybd/polymod_core1/tests/rules.mk
 include modules/polykybd/polymod_crc32/tests/rules.mk
+include modules/polykybd/polymod_hangul/tests/rules.mk
 include modules/polykybd/polymod_ltr559/tests/rules.mk
 include modules/polykybd/polymod_monocypher/tests/rules.mk
 include modules/polykybd/polymod_oled_i2c_diag/tests/rules.mk

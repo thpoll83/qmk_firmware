@@ -13,6 +13,7 @@
 #include "keys_com/poly_os.h"                // POLY_OS_AUTO_FLAG
 #include "keys_com/poly_macro_record.h"      // the on-keyboard macro recorder
 #include "keys_com/poly_keymap_internal.h"   // poly_apply_draw_script()
+#include "keys_com/user_lang_type.h"         // user_lang_type_latin()
 #include "lib/system/state.h"                // poly_sync_t and the settings getters
 #include "lib/split_link/bridge_helper.h"    // is_usb_host_side()
 #include "lib/drivers/fw_staging.h"          // the unsigned-image confirmation
@@ -221,6 +222,11 @@ void master_state_sync_tick(void) {
         if (access_local_state()->active_os != os) {
             access_local_state()->active_os = os;
             request_disp_refresh();   // OS or auto/pin mode changed -> re-render legends + icon
+        }
+        const uint8_t typing = user_lang_type_latin() ? TYPING_LATIN : 0u;
+        if (access_local_state()->typing_flags != typing) {
+            access_local_state()->typing_flags = typing;
+            request_disp_refresh();   // Hangul or Latin letters on the keycaps
         }
         // Master-authoritative glyph script; the slave re-renders on the diff. During
         // the tutorial's chapter 3 the preview's script is used instead

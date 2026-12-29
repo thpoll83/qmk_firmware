@@ -31,6 +31,8 @@ extern const GFXfont NotoSans_Regular_Nano_10px7b;
 #include "lib/drivers/fw_staging.h"  // fw_staging_active_target/image_size/next_offset, FW_TARGET_*
 #include "keys_com/poly_keymap.h"
 #include "base/user_lang_store.h"   // ulang_code_part(): "haw-US" over two lines
+#include "keys_com/user_lang_type.h" // the Korean syllable that waits
+#include "lib/display/jamo_small.h"
 
 // Role icons are shared with split72 (oled_helper.c).
 
@@ -136,6 +138,18 @@ static void pdraw_bitmap(const uint8_t* pgm, int ox, int oy, int w, int h, uint8
                 pset(buf, ox + gx, oy + gy);
 }
 
+// The jamo of the Korean syllable that waits (user_lang_type_syllable), two in a line. Five
+// of them are 35 px high.
+static void pdraw_syllable(int top_y, const uint32_t* t, uint8_t* buf) {
+    for (int i = 0; t[i]; i++) {
+        const uint8_t* bitmap = jamo_small(t[i]);
+        if (bitmap) {
+            pdraw_bitmap(bitmap, 4 + i % 2 * (JAMO_SMALL_SIZE + 2), top_y + i / 2 * (JAMO_SMALL_SIZE + 1),
+                         JAMO_SMALL_SIZE, JAMO_SMALL_SIZE, buf);
+        }
+    }
+}
+
 // 10-segment brightness gauge (contrast 0..FULL_BRIGHT), left-aligned staircase like
 // split72's at half the pitch. Unlit segments keep a 1px foot.
 #define P42_GAUGE_MIN_H 2
@@ -166,14 +180,22 @@ void oled_update_buffer(void) {
     // At 32px there is no room to repeat panels: the layout half shows layer, layout,
     // brightness and speed; the lock half shows the locks and the language slot.
     const bool locks_side = (!side_is_undecided() && !is_left_side());
+    // Only on the half with the USB cable: the other one does not know the syllable. It takes
+    // the place of the layout name and the brightness, or of the language slot.
+    uint32_t   syllable[HANGUL_MAX_KEYS + 1];
+    const bool hangul = user_lang_type_syllable(syllable);
     if (!locks_side) {
         // Layer icon + number
         pdraw_glyph(g_all_fonts, g_all_font_count, 0, 41, ICON_LAYER[0], buf);
         hex_to_u32_string(nbuf, sizeof(nbuf), get_highest_layer(gl->layer));
         pdraw_text(tinyFont, 1, 18, 38, nbuf, buf);
-        // Layout name, native size, centred.
-        pdraw_text_center(nanoFont, 1, LAYOUT_NAME_BASE, poly_layout_name_short(get_local_layer()->def_layer), buf);
-        pdraw_brightness(ls->contrast, 82, buf);
+        if (hangul) {
+            pdraw_syllable(47, syllable, buf);
+        } else {
+            // Layout name, native size, centred.
+            pdraw_text_center(nanoFont, 1, LAYOUT_NAME_BASE, poly_layout_name_short(get_local_layer()->def_layer), buf);
+            pdraw_brightness(ls->contrast, 82, buf);
+        }
         // Typing speed: dial over the value
         pdraw_bitmap(wpm_gauge_bitmap, (P_W - WPM_ICON_W) / 2, 93, WPM_ICON_W, WPM_ICON_H, buf);
         num_to_u32_string(nbuf, sizeof(nbuf), get_current_wpm());
@@ -181,11 +203,14 @@ void oled_update_buffer(void) {
     } else {
         pdraw_glyph_center(g_all_fonts, g_all_font_count, 36, gl->led_state.num_lock  ? ICON_NUMLOCK_ON[0] : ICON_NUMLOCK_OFF[0], buf);
         pdraw_glyph_center(g_all_fonts, g_all_font_count, 60, gl->led_state.caps_lock ? ICON_CAPSLOCK_ON[0] : ICON_CAPSLOCK_OFF[0], buf);
+        if (hangul) {
+            pdraw_syllable(70, syllable, buf);
+        }
         // Globe (half-scale) with "xx-YY" stacked under it: one line does not fit
         // ("mn-MN" is 40px at 6pt).
-        const int gh = pdraw_glyph_half(g_all_fonts, g_all_font_count, (P_W - 20) / 2, 68, 0x1F310 /*🌐*/, buf);
+        const int gh = hangul ? 0 : pdraw_glyph_half(g_all_fonts, g_all_font_count, (P_W - 20) / 2, 68, 0x1F310 /*🌐*/, buf);
         const uint32_t* code = poly_lang_code(ls->lang);
-        for(uint8_t half = 0; half < 2 && code[0]; ++half) {
+        for(uint8_t half = 0; half < 2 && code[0] && !hangul; ++half) {
             ulang_code_part(code, half, nbuf);   // "haw-US" (a user slot) splits as "haw" / "US"
             pdraw_text_center(tinyFont, 1, 68 + gh + 12 + half * 12, nbuf, buf);
         }

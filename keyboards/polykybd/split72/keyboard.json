@@ -14,6 +14,7 @@
         "polykybd/polymod_cirque_gestures",
         "polykybd/polymod_core1",
         "polykybd/polymod_crc32",
+        "polykybd/polymod_hangul",
         "polykybd/polymod_ltr559",
         "polykybd/polymod_monocypher",
         "polykybd/polymod_oled_i2c_diag",

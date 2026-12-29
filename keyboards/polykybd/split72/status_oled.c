@@ -32,6 +32,8 @@ extern const GFXfont NotoSans_Regular_Nano_10px7b;
 #include "features/emoji/emoji_layer.h"
 #include "keys_com/layers.h"
 #include "base/user_lang_store.h"   // ulang_code_part(): "haw-US" over two lines
+#include "keys_com/user_lang_type.h" // the Korean syllable that waits
+#include "lib/display/jamo_small.h"
 
 // Top-row role icons are shared with split42 (oled_helper.c).
 
@@ -246,6 +248,15 @@ static void draw_lang_column(const GFXfont* const* font, int8_t x, poly_lang_t l
         // "TW" is 1px wider than the column; clamp so it grows into the gutter.
         if(nx < x) nx = x;
         kdisp_write_gfx_text(font, 1, nx, half ? OFF_CODE2_BASE : OFF_CODE1_BASE, line);
+    }
+}
+
+// The jamo of the Korean syllable that waits (user_lang_type_syllable), in place of the text
+// with this baseline. Five of them are 63 px wide.
+static void draw_syllable(int8_t x, int8_t baseline, const uint32_t* text) {
+    for(; *text; ++text, x += JAMO_SMALL_SIZE + 2) {
+        const uint8_t* bitmap = jamo_small(*text);
+        if(bitmap) kdisp_draw_bitmap(x, (int8_t)(baseline - JAMO_SMALL_SIZE + 1), bitmap, JAMO_SMALL_SIZE, JAMO_SMALL_SIZE);
     }
 }
 
@@ -464,30 +475,43 @@ void oled_update_buffer(void) {
         kdisp_write_gfx_text(smallFont, 1, (int8_t)(COL_X + 5), SIDE_MARKER_BASE, U"R");
     }
 
+    // Only on the half with the USB cable: the other one does not know the syllable. The
+    // row stays free between two words, so the name does not flash there at every space.
+    uint32_t   syllable[HANGUL_MAX_KEYS + 1];
+    const bool hangul = user_lang_type_syllable(syllable);
+
     if(is_right_side()) {
         if(!rgb_on) {
             // Off state: this panel also shows the speed and the language slot.
             // WPM is valid here (SPLIT_WPM_ENABLE).
             const poly_sync_t* local_state = get_local_state();
-            kdisp_write_gfx_text(smallFont, 1, TEXT_X, RGB_OFF_ROW_B, U"RGB");
-            kdisp_write_gfx_text(smallFont, 1, (int8_t)(TEXT_X + 34), RGB_OFF_ROW_B, U"Off");
+            if(hangul) {
+                draw_syllable(TEXT_X, RGB_OFF_ROW_B, syllable);
+            } else {
+                kdisp_write_gfx_text(smallFont, 1, TEXT_X, RGB_OFF_ROW_B, U"RGB");
+                kdisp_write_gfx_text(smallFont, 1, (int8_t)(TEXT_X + 34), RGB_OFF_ROW_B, U"Off");
+            }
             kdisp_draw_bitmap(TEXT_X, (int8_t)(RGB_OFF_ROW_C - 8), wpm_gauge_bitmap, WPM_ICON_W, WPM_ICON_H);
             num_to_u32_string(buffer, sizeof(buffer), get_current_wpm());
             kdisp_write_gfx_text(smallFont, 1, (int8_t)(TEXT_X + 15), RGB_OFF_ROW_C, buffer);
             draw_lang_column(tinyFont, COL_X, local_state->lang);
         } else {
             // Effect: index + name, from TEXT_X+22 to TEXT_R.
-            const uint8_t mode = rgb_matrix_get_mode();
-            const uint32_t* mode_name = get_led_matrix_text(mode);
-            num_to_u32_string(buffer, sizeof(buffer), mode);
-            kdisp_write_gfx_text(smallFont, 1, TEXT_X, RGB_ROW_B, buffer);
-            const int8_t name_x = (int8_t)(TEXT_X + 22);
-            kdisp_write_gfx_text(smallFont, 1, name_x, RGB_ROW_B, mode_name);
-            if(led_matrix_text_superscript2(mode)) {
-                // "Splash²": the superscript goes right after the measured name.
-                int8_t lo = 0, hi = 0;
-                kdisp_gfx_text_bounds(smallFont, 1, mode_name, &lo, &hi);
-                kdisp_draw_bitmap((int8_t)(name_x + hi + 2), 18, superscript2_bitmap, SUPER2_W, SUPER2_H);
+            if(hangul) {
+                draw_syllable(TEXT_X, RGB_ROW_B, syllable);
+            } else {
+                const uint8_t mode = rgb_matrix_get_mode();
+                const uint32_t* mode_name = get_led_matrix_text(mode);
+                num_to_u32_string(buffer, sizeof(buffer), mode);
+                kdisp_write_gfx_text(smallFont, 1, TEXT_X, RGB_ROW_B, buffer);
+                const int8_t name_x = (int8_t)(TEXT_X + 22);
+                kdisp_write_gfx_text(smallFont, 1, name_x, RGB_ROW_B, mode_name);
+                if(led_matrix_text_superscript2(mode)) {
+                    // "Splash²": the superscript goes right after the measured name.
+                    int8_t lo = 0, hi = 0;
+                    kdisp_gfx_text_bounds(smallFont, 1, mode_name, &lo, &hi);
+                    kdisp_draw_bitmap((int8_t)(name_x + hi + 2), 18, superscript2_bitmap, SUPER2_W, SUPER2_H);
+                }
             }
             draw_speed_gauge(COL_X, rgb_matrix_get_speed());
 
@@ -515,7 +539,12 @@ void oled_update_buffer(void) {
     } else {
         const poly_sync_t* local_state = get_local_state();
         // With RGB off two groups move to the other panel; the remaining rows spread out.
-        oled_draw_layout_name(smallFont, 0, rgb_on ? LOCK_ROW_B : OFF_ROW_B, get_local_layer()->def_layer);
+        const int8_t row_b = rgb_on ? LOCK_ROW_B : OFF_ROW_B;
+        if(hangul) {
+            draw_syllable(0, row_b, syllable);
+        } else {
+            oled_draw_layout_name(smallFont, 0, row_b, get_local_layer()->def_layer);
+        }
 
         if(rgb_on) {
             // Speed row: WPM dial + rate, then the language code in 6pt to fit 105px.

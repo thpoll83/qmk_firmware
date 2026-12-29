@@ -8,8 +8,6 @@ import re
 import sys
 import unittest
 
-import yaml
-
 HERE = os.path.dirname(os.path.abspath(__file__))
 PK = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
 sys.path[:0] = [os.path.join(PK, "fonts")]
@@ -61,8 +59,9 @@ class InvisibleSignsTest(unittest.TestCase):
 
     def test_no_legend_scales_a_box(self):
         lut = os.path.join(PK, "lang", "lut")
-        with open(os.path.join(lut, "named_glyphs.yaml"), encoding="utf-8") as f:
-            names = {n for n, h in yaml.safe_load(f)["glyphs"] if int(str(h), 16) in signs.SIGNS}
+        with open(os.path.join(PK, "lang", "named_glyphs.h"), encoding="utf-8") as f:
+            named = re.findall(r'#define\s+(\w+)\s+U"\\[xuU]([0-9A-Fa-f]+)"', f.read())
+        names = {n for n, h in named if int(h, 16) in signs.SIGNS}
         self.assertTrue({"BOX_ZWNJ", "BOX_NBSP", "BOX_NNBSP"} <= names, names)
         box = "|".join(sorted(names)) + "|" + "|".join(map(chr, signs.SIGNS))
         # HINT_HALF, HINT_SMALL, HINT_THIN, HINT_3Q

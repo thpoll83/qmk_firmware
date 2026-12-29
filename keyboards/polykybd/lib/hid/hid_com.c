@@ -155,6 +155,17 @@ enum {
     POLY_VIA_RGB_MATRIX_SAVE       = 5,   // not VIA's: set only, enum poly_rgb_save
 };
 
+#if defined(RGB_MATRIX_ENABLE)
+// QMK drops a colour or brightness change while the matrix is off, which it also is while
+// the displays are dark. Switched on for the call only: no frame is drawn in between.
+static void via_rgb_set_hsv(uint8_t h, uint8_t s, uint8_t v) {
+    const bool was_on = rgb_matrix_is_enabled();
+    if (!was_on) rgb_matrix_enable_noeeprom();
+    rgb_matrix_sethsv_noeeprom(h, s, v);   // clamps v to RGB_MATRIX_MAXIMUM_BRIGHTNESS
+    if (!was_on) rgb_matrix_disable_noeeprom();
+}
+#endif
+
 static bool via_rgb_matrix_value(bool set, uint8_t *value_id_and_data) {
 #if defined(RGB_MATRIX_ENABLE)
     uint8_t *value_data = &value_id_and_data[1];
@@ -163,7 +174,7 @@ static bool via_rgb_matrix_value(bool set, uint8_t *value_id_and_data) {
             if (set) {
                 // VIA's scale8(v, MAX): lib8tion's (v * (1 + MAX)) >> 8, written out.
                 const uint8_t val = (uint8_t)(((uint16_t)value_data[0] * (RGB_MATRIX_MAXIMUM_BRIGHTNESS + 1)) >> 8);
-                rgb_matrix_sethsv_noeeprom(rgb_matrix_get_hue(), rgb_matrix_get_sat(), val);
+                via_rgb_set_hsv(rgb_matrix_get_hue(), rgb_matrix_get_sat(), val);
             } else {
                 // Rounded up, not VIA's floor, so a set of a value a get returned
                 // restores the stored level exactly.
@@ -193,7 +204,7 @@ static bool via_rgb_matrix_value(bool set, uint8_t *value_id_and_data) {
             return true;
         case POLY_VIA_RGB_MATRIX_COLOR:
             if (set) {
-                rgb_matrix_sethsv_noeeprom(value_data[0], value_data[1], rgb_matrix_get_val());
+                via_rgb_set_hsv(value_data[0], value_data[1], rgb_matrix_get_val());
             } else {
                 value_data[0] = rgb_matrix_get_hue();
                 value_data[1] = rgb_matrix_get_sat();

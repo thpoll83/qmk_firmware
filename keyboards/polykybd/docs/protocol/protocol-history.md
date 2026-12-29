@@ -934,6 +934,8 @@ reading before you change either one.
     so lights switched off without a save come back at the next wake.
   - With `2` while the displays are dark, the stored state is `RGB_ON`, because dark
     displays switch the matrix off (`base/rgb_save.h`).
+  - Since v57 brightness and colour are also taken while the matrix is off. Before, QMK's
+    setter dropped them and the reply still said ok.
   - Refused with `id_unhandled` (`0xFF`) for another `data[3]`, for a get, and while the
     flash cue, the tutorial or Doom has the matrix.
   - A firmware before v57 answers `id_unhandled`, as for every unknown value id.

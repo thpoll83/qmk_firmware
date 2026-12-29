@@ -117,7 +117,8 @@ def entries():
                 text = both if show else ""
                 one = drawn_as.get(_nfd(text))
                 cps = [one] if one else [ord(c) for c in unicodedata.normalize("NFC", text)]
-                if any(cover.font_for(fonts, c) is None for c in cps):
+                # A joiner inside a text (ଓ‍ଁ on macOS) has a glyph, the box of ZWJ, but the text has not
+                if any(cover.font_for(fonts, c) is None or chr(c) in legends.INVISIBLE for c in cps):
                     cps = []
                 ops = []
                 for c in resolve_cell(own, glyph) or []:

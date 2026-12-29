@@ -51,6 +51,9 @@ sources:
   noto-sans-old-persian: fonts/noto-sans-old-persian/NotoSansOldPersian-Regular.ttf
   noto-sans-gothic:    fonts/noto-sans-gothic/NotoSansGothic-Regular.ttf
   noto-sans-ogham:     fonts/noto-sans-ogham/NotoSansOgham-Regular.ttf
+  noto-sans-mongolian: fonts/noto-sans-mongolian/NotoSansMongolian-Regular.ttf
+  noto-sans-javanese:  fonts/noto-sans-javanese/NotoSansJavanese-Regular.ttf
+  noto-sans-adlam:     fonts/noto-sans-adlam/NotoSansAdlam-Regular.ttf
   # Alcarin Tengwar (OFL 1.1) — the "fantasy" glyph-script bundle (no Noto Tengwar exists).
   alcarin-tengwar:     fonts/tengwar/AlcarinTengwar-Regular.otf
   # 2026-07 glyph-script expansion — all in the "fantasy" bundle (HID cmd 30).
@@ -153,7 +156,7 @@ bundles:
     # 96 -> 80 KB. mideast ends where it did, so no later slot moves.
     - {id: symbol,   slot_kb: 112,  categories: [symbols], pack_extra: [PolyHintIcons]}
     - {id: mideast,  slot_kb: 80,   categories: [arabic, hebrew, ethiopic, tifinagh, nko, cuneiform]}
-    - {id: syllabic, slot_kb: 96,   categories: [canadian, cherokee, ancient]}
+    - {id: syllabic, slot_kb: 96,   categories: [canadian, cherokee, ancient, adlam]}
     # Layout v5: asia 128 -> 256 KB for the tier 3 Indic and Southeast Asian
     # scripts (about 99 KB). flags, emoji, emojidict, fantasy and latinbig each
     # start 128 KB later, so a keyboard re-flashes them once; latinbig gives the
@@ -164,7 +167,7 @@ bundles:
                                                  gujarati, gurmukhi, kannada,
                                                  malayalam, oriya, sinhala,
                                                  khmer, lao, myanmar, tibetan,
-                                                 thaana]}
+                                                 thaana, mongolian, javanese]}
     - {id: flags,    slot_kb: 128,  pack_extra: [NotoColorEmoji_Regular_LangFlags_20pt7b]}
     # emoji was the trailing `rest` bundle; the append-only `fantasy` bundle now
     # takes the tail, so emoji gets a fixed, generous slot (768 KB ≈ 3.4× its
@@ -350,6 +353,15 @@ categories:
   ancient:
     output: ancient_fonts.h
     defaults: {size: 16, render_height: 40, hinting: auto}
+  mongolian:
+    output: mongolian_fonts.h
+    defaults: {source: noto-sans-mongolian, size: 16, render_height: 40, hinting: auto}
+  javanese:
+    output: javanese_fonts.h
+    defaults: {source: noto-sans-javanese, size: 12, weight: 400, render_height: 40, hinting: auto}
+  adlam:
+    output: adlam_fonts.h
+    defaults: {source: noto-sans-adlam, size: 16, weight: 500, render_height: 40, hinting: auto}
   tengwar:
     # Glyph-script OVERRIDE (not a language): Tengwar letters/digits for the
     # "fantasy" bundle. The font entry uses sequence -F to relocate the CSUR
@@ -798,3 +810,23 @@ fonts:
   - {category: ancient, variant: _Gothic_, source: noto-sans-gothic, bits: 32, ranges: [[0x10330, 0x1034a]], note: 'Gothic block for gt-UA.'}
   - {category: ancient, variant: _GothicJoined_, source: noto-sans-gothic, extra_args: ['-F0xE4F8', '-C'], sequence: '10339 0308, 25CC 0331 0304, 25CC 0305', note: 'Three keys of gt-UA on Windows: 𐌹̈ on Y, the two lines of a number on ` and the overline on the backslash key.'}
   - {category: ancient, variant: _Ogham_, source: noto-sans-ogham, size: 20, ranges: [[0x1680, 0x169c]], note: 'Ogham block for og-IE. Larger, because the letters differ only in the number of strokes.'}
+  # Mongolian (mn-CN), Javanese (jw-ID) and Adlam (ff-GN): docs/lang/mongolian-javanese-adlam.md.
+  # Mongolian is written in columns from top to bottom. The font has the letters lying on their
+  # side, as in a line of Latin text; -R turns them back.
+  - {category: mongolian, size: 14, variant: _Mongolian_, extra_args: ['-R'], ranges: [[0x1800, 0x180a], [0x1810, 0x1842]], note: 'Punctuation, digits and the letters of mn-CN, turned upright. Size 14, so that ᠦ fits the 40 px of the display.'}
+  - {category: mongolian, variant: _MongolianCtrl_, ranges: [[0x180b, 0x180e]], note: 'The dashed boxes of FVS1, FVS2, FVS3 and MVS, which choose the form of a letter and have no shape of their own.'}
+  - {category: mongolian, variant: _MongolianSym_, ranges: [[0x202f, 0x202f], [0x2048, 0x2049]], note: 'The dashed box of the narrow no-break space, and ⁈ ⁉.'}
+  - {category: mongolian, source: unifont, size: null, pixel_size: 32, variant: _InvisibleBox_, ranges: [[0x200b, 0x200d]], note: 'The dashed boxes of ZWSP, ZWNJ and ZWJ: the 16 px glyphs doubled, so a half-size hint is the original.'}
+  - {category: mongolian, source: noto-sans-tc, weight: 500, xshift: -14, variant: _VerticalForms_, ranges: [[0xfe14, 0xfe16], [0xfe31, 0xfe31]], note: '︔ ︕ ︖ ︱, the punctuation for columns, 14 px to the left: the font has it at the right edge of its box.'}
+  # A vowel sign or a consonant below the line is drawn on a dotted circle U+25CC.
+  - {category: javanese, variant: _Javanese_, ranges: [[0xa984, 0xa9b2], [0xa9c1, 0xa9cd], [0xa9cf, 0xa9d9], [0xa9de, 0xa9df]], note: 'Letters, punctuation and digits for jw-ID.'}
+  - {category: javanese, variant: _JavaneseMatra_, extra_args: ['-F0xE380', '-C'], sequence: '25CC A980, 25CC A981, 25CC A982, 25CC A983, 25CC A9B3, 25CC A9B4, 25CC A9B5, 25CC A9B6, 25CC A9B7, 25CC A9B8, 25CC A9B9, 25CC A9BA, 25CC A9BC, 25CC A9BD, 25CC A9BE, 25CC A9BF, 25CC A9C0, A984 A9BC, A984 A9B4, 25CC A9C0 A9AD, 25CC A9C0 A9AE, 25CC A9BA A9B4', note: 'The signs of jw-ID, and the keys that type two characters.'}
+  - {category: javanese, size: 11, variant: _JavaneseTall_, extra_args: ['-F0xE396', '-C'], sequence: '25CC A9BB', note: 'ꦻ is 45 px high at size 13, more than the display.'}
+  # Shift and AltGr are drawn small beside a Javanese letter (KDISP_HINT_FACE_BASE), because two
+  # letters at full size fill the keycap.
+  - {category: javanese, size: null, pixel_size: 17, yadvance: 40, bits: 32, variant: _JavaneseHint_, offset: 0xD0000, ranges: [[0xa984, 0xa9b2], [0xa9c1, 0xa9cd], [0xa9cf, 0xa9cf], [0xa9de, 0xa9df]]}
+  - {category: javanese, size: null, pixel_size: 17, yadvance: 40, bits: 32, variant: _JavaneseHintMatra_, extra_args: ['-F0xDE380', '-C'], sequence: '25CC A980, 25CC A981, 25CC A982, 25CC A983, 25CC A9B3, 25CC A9B4, 25CC A9B5, 25CC A9B6, 25CC A9B7, 25CC A9B8, 25CC A9B9, 25CC A9BA, 25CC A9BC, 25CC A9BD, 25CC A9BE, 25CC A9BF, 25CC A9C0, A984 A9BC, A984 A9B4, 25CC A9C0 A9AD, 25CC A9C0 A9AE, 25CC A9BA A9B4, 25CC A9BB'}
+  - {category: adlam, variant: _Adlam_, bits: 32, ranges: [[0x1e900, 0x1e943], [0x1e94b, 0x1e94b], [0x1e950, 0x1e959], [0x1e95e, 0x1e95f]], note: 'Capital and small letters, digits and punctuation of ff-GN.'}
+  - {category: adlam, variant: _AdlamMatra_, extra_args: ['-F0xE3A0', '-C'], sequence: '25CC 1E944, 25CC 1E945, 25CC 1E946, 25CC 1E947, 25CC 1E948, 25CC 1E949, 25CC 1E94A', note: 'The signs of ff-GN.'}
+  - {category: adlam, variant: _AdlamPunct_, ranges: [[0x2e28, 0x2e29], [0x2e41, 0x2e41]], note: '⸨ ⸩ and the reversed comma ⹁.'}
+  - {category: adlam, variant: _AdlamSemicolon_, ranges: [[0x204f, 0x204f]], note: 'The reversed semicolon ⁏.'}

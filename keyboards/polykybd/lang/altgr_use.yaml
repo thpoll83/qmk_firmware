@@ -66,3 +66,8 @@ ja:
 ck-US:
   keep: true
   why: The hint is the Latin letter of the key, for orientation.
+jw-ID:
+  letters: all
+  why: >-
+    The long vowel signs ꦵ ꦷ ꦹ ꦻ are on Shift+AltGr only (Windows). CLDR has no alphabet of
+    Javanese in its own script.

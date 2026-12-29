@@ -69,6 +69,7 @@ Keyboard features: keycodes, layers, macros, MIDI, trackpad, tutorial.
 Research notes for new keyboard languages.
 
 - [`ancient-scripts.md`](lang/ancient-scripts.md): Runes (fk-SE), Gothic (gt-UA) and Ogham (og-IE)
+- [`mongolian-javanese-adlam.md`](lang/mongolian-javanese-adlam.md): Mongolian script (mn-CN), Javanese script (jw-ID) and Adlam (ff-GN)
 - [`cuneiform.md`](lang/cuneiform.md): Cuneiform: Ugaritic (ut-SY) and Old Persian (op-IR)
 - [`future-languages.md`](lang/future-languages.md): Future keyboard-layout languages — research notes
 - [`dead-keys.md`](lang/dead-keys.md): Dead-key legends — which accent form a dead key shows, the `DK_*` glyphs, finding dead keys, CLDR import

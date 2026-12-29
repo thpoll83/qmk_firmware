@@ -886,6 +886,9 @@ const uint32_t* to_static_text(uint16_t keycode, led_t state) {
                 U"gem",
                 U"got",
                 U"sga",
+                U"mn-CN",
+                U"jvj-ID",
+                U"ff-GN",
                 //[[[end]]]
             };
             return lang_code[keycode - KCL_ENUS];

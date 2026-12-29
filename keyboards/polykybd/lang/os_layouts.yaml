@@ -1025,3 +1025,15 @@ languages:
     windows: {klid: "00040c00", why: "not on Microsoft's list; the Windows layout for Ogham"}  # Ogham
     linux: {xkb: "ie(ogam)"}
     macos: {none: "no Apple layout types Ogham"}
+  mn-CN:
+    windows: {klid: "00010850"}  # Traditional Mongolian (Standard)
+    linux: {xkb: "cn(mon_trad)"}
+    macos: {none: "no Apple layout types the Mongolian script"}
+  jw-ID:
+    windows: {klid: "00110c00"}  # Javanese
+    linux: {xkb: "id(javanese)"}
+    macos: {none: "no Apple layout types the Javanese script"}
+  ff-GN:
+    windows: {klid: "00140c00", why: "not on Microsoft's list; the Windows layout for Adlam"}  # ADLaM
+    linux: {none: "no xkb layout types Adlam"}
+    macos: {source: Adlam-QWERTY}

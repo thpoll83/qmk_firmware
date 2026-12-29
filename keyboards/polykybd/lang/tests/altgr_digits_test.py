@@ -24,6 +24,8 @@ EXPECTED = {
     ("ck-US", "linux"): ("4567890", ""),
     ("fk-SE", "windows"): ("123456789", ""),
     ("gt-UA", "linux"): (ALL, ""),
+    ("jw-ID", "linux"): (ALL, ""),
+    ("ff-GN", "windows"): (ALL, "190"),
     **{("og-IE", o): (ALL, "") for o in ("windows", "linux")},
 }
 

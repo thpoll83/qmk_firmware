@@ -552,14 +552,15 @@ TEST(BidiMirror, EveryPairAndNothingElse) {
         EXPECT_EQ(bidi_mirror(bidi_mirror(cp)), cp);
         pairs += bidi_mirror(cp) != cp;
     }
-    EXPECT_EQ(pairs, 14);
+    EXPECT_EQ(pairs, 16);
     EXPECT_EQ(bidi_mirror('['), (uint32_t)']');
     EXPECT_EQ(bidi_mirror(0x27E9), 0x27E8u);
+    EXPECT_EQ(bidi_mirror(0x2E28), 0x2E29u);
 }
 
 TEST(BidiMirror, LettersOfRightToLeftScripts) {
-    for (uint32_t cp : {0x05D0u, 0x0627u, 0x0780u, 0x07CAu, 0xFEFBu}) EXPECT_TRUE(bidi_rtl_letter(cp)) << std::hex << cp;
-    for (uint32_t cp : {(uint32_t)'a', 0x0905u, 0x10D0u, 0xFEFFu}) EXPECT_FALSE(bidi_rtl_letter(cp)) << std::hex << cp;
+    for (uint32_t cp : {0x05D0u, 0x0627u, 0x0780u, 0x07CAu, 0xFEFBu, 0x1E922u}) EXPECT_TRUE(bidi_rtl_letter(cp)) << std::hex << cp;
+    for (uint32_t cp : {(uint32_t)'a', 0x0905u, 0x10D0u, 0xFEFFu, 0x1E960u}) EXPECT_FALSE(bidi_rtl_letter(cp)) << std::hex << cp;
 }
 
 // ---------------------------------------------------------------------------

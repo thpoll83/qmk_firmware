@@ -589,6 +589,22 @@
     "sga-IE"
    ],
    "tag_crc32": "0xc290d4c9"
+  },
+  {
+   "version": 9,
+   "count": 254,
+   "crc32": "0xcba5b910",
+   "add": [
+    "mnCN",
+    "jwID",
+    "ffGN"
+   ],
+   "tags": [
+    "mn-Mong-CN",
+    "jv-Java-ID",
+    "ff-Adlm-GN"
+   ],
+   "tag_crc32": "0x13408b36"
   }
  ]
 }

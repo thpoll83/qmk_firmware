@@ -69,6 +69,10 @@ static inline const GFXglyph *kdisp_gfx_glyph(const GFXfont *const *fonts, font_
 // so the bounding box and the pixels agree.
 void kdisp_set_mirror_brackets(bool on);
 
+// The character that is drawn for `ch`: another one only for a mirrored bracket. ⚠️ A function
+// that searches the fonts itself, as kdisp_write_gfx_char() does, must call it.
+uint32_t kdisp_drawn_char(uint32_t ch);
+
 // The hint face: a glyph drawn at the size of a HINT_SMALL run, stored at
 // KDISP_HINT_FACE_BASE + ch (fonts/fonts.yaml, the _*Hint_ fonts). Returns the glyph a
 // SMALL run draws for `ch`. *out_native is true for a hint-face glyph, which is drawn

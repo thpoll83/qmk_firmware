@@ -51,11 +51,11 @@ def glyphs():
     return out
 
 
-def cell(char, known, hint=False):
+def cell(char, known):
     if char in known:
         return known[char]
     if char in BOXES:
-        return ('U"\\x10" ' if hint else "") + BOXES[char]
+        return BOXES[char]              # always at full size
     return int(char) if char in tuple("123456789") else NAMES.get(char, char)
 
 
@@ -76,7 +76,7 @@ def main():
         for row in rows:
             base, shift = ((layout["keys"].get(row) or []) + [None] * 2)[:2]
             caps = layout.get("caps", {}).get(row, base)
-            quad = [cell(base, known) if base else BLANK, cell(shift, known, True) if shift else None, None, None]
+            quad = [cell(base, known) if base else BLANK, cell(shift, known) if shift else None, None, None]
             # An empty Caps cell shows the Shift legend, so the base legend is there twice
             if shift and caps == base:
                 quad[2] = quad[0]

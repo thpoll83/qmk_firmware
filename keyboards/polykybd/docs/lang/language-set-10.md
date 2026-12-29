@@ -25,8 +25,10 @@ Example, the K key of Meetei Mayek:
 | Linux | ꯀ | ꯛ | none |
 
 `lang/scripts/_gen_set10_cols.py` writes the columns from the measured layouts.
-`lang/tests/set10_test.py` types every legend through `base/legend_typing.h` and fails when a
-letter is on no key.
+`lang/tests/set10_test.py` fails when a letter is on no key. It types the base, Shift and
+AltGr legends through `base/legend_typing.h`, and takes the characters of Shift+AltGr from the
+table of the keycaps. `lang/tests/typed_legends_test.py` types those. The letters that a system's
+layout does not have are named in the test, for example U+070B of Syriac on macOS.
 
 ## Decisions
 

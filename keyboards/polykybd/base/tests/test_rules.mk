@@ -266,6 +266,18 @@ polykybd_font_bbox_INC := \
 	$(POLY_BASE_PATH) \
 	keyboards/polykybd
 
+# The drawing functions of disp_array.c, into the buffer. disp_array_mock/ replaces the QMK
+# headers, and the test has empty SPI and shift register functions.
+polykybd_disp_draw_SRC := \
+	$(POLY_BASE_PATH)/font_lookup.c \
+	$(POLY_BASE_PATH)/../lib/drivers/disp_array.c \
+	$(POLY_BASE_PATH)/tests/disp_draw_tests.cpp
+
+polykybd_disp_draw_INC := \
+	$(POLY_BASE_PATH)/tests/disp_array_mock \
+	$(POLY_BASE_PATH) \
+	keyboards/polykybd
+
 # The recorder is pure for the same reason the decoder is -- a byte reader/writer
 # callback and a caller-supplied clock, so the encoder and the splice link against a
 # RAM buffer with no EEPROM and no timer. macro_decode.c comes along deliberately:

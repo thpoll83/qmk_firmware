@@ -119,3 +119,9 @@ aj-SE:
 tj-FI:
   also: â č ʒ ǯ đ ǧ ǥ ǩ ŋ õ š ž å ä ʹ
   why: The Skolt Sámi alphabet. CLDR has none.
+ci-US:
+  also: á í ó
+  why: Chickasaw writes a high tone with these letters. CLDR has no alphabet of it.
+ap-US:
+  also: á é í ó ú
+  why: Western Apache writes a high tone with these letters. CLDR has no alphabet of it.

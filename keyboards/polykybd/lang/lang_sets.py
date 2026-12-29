@@ -58,6 +58,8 @@ PRIVATE_TAG_LANGS = {
     "lj": "smj", "aj": "sma", "nj": "smn", "tj": "sms",
     "kq": "kok", "bx": "brx", "dg": "doi", "mq": "mai",
     "ma": "chm", "xl": "xal", "um": "udm", "ih": "inh",
+    "cw": "cho", "ci": "cic", "mu": "mus", "ap": "apw",
+    "np": "nez", "ls": "lut", "mc": "mic", "pq": "pqm",
 }
 
 # A second layout of a language that is already built in, whose tag keeps the language's

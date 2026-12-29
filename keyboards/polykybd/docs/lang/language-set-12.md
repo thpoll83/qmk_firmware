@@ -29,7 +29,7 @@ host app offers to install the layout of the keycaps, or the keyboard types Unic
 letters come from there too: the Ҵ of Abkhaz, for example.
 
 `lang/scripts/_gen_set12_cols.py` writes the columns. `lang/tests/set12_test.py` fails when a
-letter of a language is on no key.
+letter of a language is on no key. For Haitian Creole it checks ò è q x: the keys that differ from US.
 
 ## Decisions
 

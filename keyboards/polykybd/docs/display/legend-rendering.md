@@ -788,7 +788,7 @@ like the glyph script:
 ## Dead-key accents (`dev/tools/accent_glyphs.py`, `DK_*`)
 
 A key whose base legend is only an accent (`´ ` ¨ ^ ~ ° ˇ ˘ ˝ ˛ ¸ ˙ ¯`, the dead keys)
-draws one of 25 resident `IconsFont` glyphs, U+10004E..U+100066, named `DK_ACUTE` and so
+draws one of 31 resident `IconsFont` glyphs, U+10004E..U+10006C, named `DK_ACUTE` and so
 on. The names are rows of `lang/lut/named_glyphs.yaml`, which the generator keeps in step;
 `dev/scripts/run_cog.sh` writes the macros into `lang/named_glyphs.h`. In the 27 px latin
 face these accents are 3 to 5 px tall.
@@ -798,6 +798,9 @@ face these accents are 3 to 5 px tall.
   300. Each accent gets the smallest em at which the longer side of its ink is 14 px.
   The dot above is capped at a 60 px em. Each glyph is centred in rows 0 to 23 above the
   baseline, ink from x offset 0, xAdvance = width + 2.
+- The line below (`DK_LINE_BELOW`) is drawn as 14×2 px and stands on the baseline: in the centre it
+  would read as a macron or a minus. Five glyphs have an accent above another one
+  (`DK_LINE_BELOW_ACUTE`, `DK_OGONEK_ACUTE`, …), each 9 px with 4 rows between them.
 - ⚠️ A `key_lut` cell can only name a glyph that is a row of `named_glyphs.yaml`. Any other
   bare name would be emitted as the string `U"DK_ACUTE"` and draw its letters (it did, in the
   first commit of PR #555). The `lang_lut.c` generator now stops on such a cell.

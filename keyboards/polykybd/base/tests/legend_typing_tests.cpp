@@ -117,8 +117,9 @@ TEST(LegendTyping, DeadKeys) {
     EXPECT_EQ(dead(U"\u00D8", "GS"), "text 00D8");          // the keycap of another OS: no accent
     EXPECT_EQ(dead(U"", "S"), "key");
     EXPECT_EQ(press(U"\U0010005B", EQUAL), "dead 0342");    // Greek perispomeni
-    EXPECT_EQ(press(U"\U00100066", EQUAL), "dead 1FED");    // dialytika and varia, the last
-    EXPECT_EQ(press(U"\U00100067", EQUAL), "key");          // not a dead-key glyph
+    EXPECT_EQ(press(U"\U00100066", EQUAL), "dead 1FED");    // dialytika and varia
+    EXPECT_EQ(press(U"\U0010006C", EQUAL), "dead E005");    // ogonek and macron, the last
+    EXPECT_EQ(press(U"\U0010006D", EQUAL), "key");          // not a dead-key glyph
     EXPECT_EQ(press(U"\x19\U0010005D", EQUAL, "S"), "dead 0313");   // shown only while Shift is held
     EXPECT_EQ(press(U"\u12A3", EQUAL, "", UOUT_TYPE_LEGENDS_US, U"", true), "dead 12A3");    // an Ethiopic vowel of Linux
     EXPECT_EQ(press(U"\u12A3", EQUAL), "text 12A3");        // the same letter elsewhere

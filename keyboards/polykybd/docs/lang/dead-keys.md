@@ -43,6 +43,22 @@ and `DK_DIALYTIKA_VARIA`. Its Shift cells use them too: at 27 px the two breathi
 3 px wide and cannot be told apart. On Linux gp-GR has three of them on other keys: `ͺ` on `]`,
 `᾿` on Shift+`;` and `῾` on Shift+`'`. The two breathings show only while Shift is held.
 
+### The line below and two accents
+
+Six more glyphs are for languages of North America, whose layouts only macOS has (set 13).
+
+| Glyph | Drawn | On |
+|---|---|---|
+| `DK_LINE_BELOW` | a line on the baseline, `_` | cw-US, ci-US |
+| `DK_LINE_BELOW_ACUTE`, `DK_LINE_BELOW_CIRCUMFLEX` | the accent above the line | ci-US |
+| `DK_OGONEK_ACUTE`, `DK_OGONEK_GRAVE`, `DK_OGONEK_MACRON` | the accent above the ogonek | ap-US |
+
+- The two accents stand above each other, as they do on the letter.
+- Their Shift cells use `DK_*` glyphs too. `lang/dead_levels.yaml` reads the dead keys from xkb,
+  which has no layout for these languages, so the glyph is what tells the firmware that the key
+  is dead.
+- `os_typed.yaml` writes the line below as `_`, or `ˍ` where macOS has the combining mark.
+
 ### Ethiopic vowels
 
 The Linux layout of am-ET, ti-ER and ti-ET has the vowels as dead keys, before the consonant:

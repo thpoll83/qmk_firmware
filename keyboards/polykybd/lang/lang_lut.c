@@ -382,7 +382,15 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  ih-RU    */  CYRILLIC_SM_EF,               CYRILLIC_EF,                  NULL,                         NULL,
     /*  ab-GE    */  CYRILLIC_SM_EF,               CYRILLIC_EF,                  NULL,                         NULL,
     /*  az-IR    */  ARABIC_SHEEN,                 U"\x19" ARABIC_WAW_HAMZA_A,   ARABIC_SHEEN,                 NULL,
-    /*  ht-HT    */  NULL,                         NULL,                         NULL,                         NULL
+    /*  ht-HT    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  cw-US    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  ci-US    */  NULL,                         NULL,                         NULL,                         LATIN_00E1,
+    /*  mu-US    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  ap-US    */  NULL,                         NULL,                         NULL,                         LATIN_00E1,
+    /*  np-US    */  U"a",                         LATIN_00E1,                   U"a",                         NULL,
+    /*  ls-US    */  U"a",                         NULL,                         NULL,                         NULL,
+    /*  mc-CA    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  pq-CA    */  NULL,                         NULL,                         NULL,                         NULL
     },
     {/* KC_B: */
     /*  en-US    */  U"b",                         U"B",                         NULL,                         NULL,
@@ -666,7 +674,15 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  ih-RU    */  CYRILLIC_SM_I,                CYRILLIC_I,                   NULL,                         NULL,
     /*  ab-GE    */  CYRILLIC_SM_I,                CYRILLIC_I,                   NULL,                         NULL,
     /*  az-IR    */  ARABIC_THAL,                  U"\x19" U"\v" ARABIC_DAMMATAN,ARABIC_THAL,                  NULL,
-    /*  ht-HT    */  NULL,                         NULL,                         NULL,                         NULL
+    /*  ht-HT    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  cw-US    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  ci-US    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  mu-US    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  ap-US    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  np-US    */  U"b",                         NULL,                         NULL,                         NULL,
+    /*  ls-US    */  U"b",                         NULL,                         NULL,                         NULL,
+    /*  mc-CA    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  pq-CA    */  NULL,                         NULL,                         NULL,                         NULL
     },
     {/* KC_C: */
     /*  en-US    */  U"c",                         U"C",                         NULL,                         NULL,
@@ -950,7 +966,15 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  ih-RU    */  CYRILLIC_SM_ES,               CYRILLIC_ES,                  NULL,                         NULL,
     /*  ab-GE    */  CYRILLIC_SM_ES,               CYRILLIC_ES,                  NULL,                         NULL,
     /*  az-IR    */  ARABIC_ZAIN,                  ARABIC_JEH,                   ARABIC_ZAIN,                  NULL,
-    /*  ht-HT    */  NULL,                         NULL,                         NULL,                         NULL
+    /*  ht-HT    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  cw-US    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  ci-US    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  mu-US    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  ap-US    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  np-US    */  U"c",                         NULL,                         NULL,                         NULL,
+    /*  ls-US    */  U"c",                         LATN_CJ_0063_0313,            U"c",                         NULL,
+    /*  mc-CA    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  pq-CA    */  NULL,                         NULL,                         NULL,                         NULL
     },
     {/* KC_D: */
     /*  en-US    */  U"d",                         U"D",                         NULL,                         NULL,
@@ -1234,7 +1258,15 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  ih-RU    */  CYRILLIC_SM_VE,               CYRILLIC_VE,                  NULL,                         NULL,
     /*  ab-GE    */  CYRILLIC_SM_VE,               CYRILLIC_VE,                  NULL,                         NULL,
     /*  az-IR    */  ARABIC_FARSI_YEH,             ARABIC_FARSI_YEH_INV_V,       ARABIC_FARSI_YEH,             NULL,
-    /*  ht-HT    */  NULL,                         NULL,                         NULL,                         NULL
+    /*  ht-HT    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  cw-US    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  ci-US    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  mu-US    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  ap-US    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  np-US    */  U"d",                         NULL,                         NULL,                         NULL,
+    /*  ls-US    */  U"d",                         LATN_CJ_0064_1DBB,            U"d",                         NULL,
+    /*  mc-CA    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  pq-CA    */  NULL,                         NULL,                         NULL,                         NULL
     },
     {/* KC_E: */
     /*  en-US    */  U"e",                         U"E",                         NULL,                         NULL,
@@ -1518,7 +1550,15 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  ih-RU    */  CYRILLIC_SM_U,                CYRILLIC_U,                   NULL,                         NULL,
     /*  ab-GE    */  CYRILLIC_SM_U,                CYRILLIC_U,                   NULL,                         NULL,
     /*  az-IR    */  ARABIC_THEH,                  U"\x19" ARABIC_KASRATAN,      ARABIC_THEH,                  EURO_SIGN,
-    /*  ht-HT    */  NULL,                         NULL,                         NULL,                         NULL
+    /*  ht-HT    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  cw-US    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  ci-US    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  mu-US    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  ap-US    */  NULL,                         NULL,                         NULL,                         E_WITH_ACUTE_SMALL,
+    /*  np-US    */  U"e",                         U"\f\f" E_WITH_ACUTE_SMALL,   U"e",                         NULL,
+    /*  ls-US    */  LATIN_0259,                   NULL,                         NULL,                         U"e",
+    /*  mc-CA    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  pq-CA    */  NULL,                         NULL,                         NULL,                         NULL
     },
     {/* KC_F: */
     /*  en-US    */  U"f",                         U"F",                         NULL,                         NULL,
@@ -1802,7 +1842,15 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  ih-RU    */  CYRILLIC_SM_A,                CYRILLIC_A,                   NULL,                         NULL,
     /*  ab-GE    */  CYRILLIC_SM_A,                CYRILLIC_A,                   NULL,                         NULL,
     /*  az-IR    */  ARABIC_BEH,                   U"\x19" ARABIC_ALEF_HAMZA_B,  ARABIC_BEH,                   NULL,
-    /*  ht-HT    */  NULL,                         NULL,                         NULL,                         NULL
+    /*  ht-HT    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  cw-US    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  ci-US    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  mu-US    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  ap-US    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  np-US    */  U"f",                         NULL,                         NULL,                         NULL,
+    /*  ls-US    */  LATIN_0294,                   NULL,                         NULL,                         U"f",
+    /*  mc-CA    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  pq-CA    */  NULL,                         NULL,                         NULL,                         NULL
     },
     {/* KC_G: */
     /*  en-US    */  U"g",                         U"G",                         NULL,                         NULL,
@@ -2086,7 +2134,15 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  ih-RU    */  CYRILLIC_SM_PE,               CYRILLIC_PE,                  NULL,                         NULL,
     /*  ab-GE    */  CYRILLIC_SM_PE,               CYRILLIC_PE,                  NULL,                         U"ԥ",
     /*  az-IR    */  ARABIC_LAM,                   U"\x19" ARABIC_ALEF_HAMZA_A,  ARABIC_LAM,                   NULL,
-    /*  ht-HT    */  NULL,                         NULL,                         NULL,                         NULL
+    /*  ht-HT    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  cw-US    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  ci-US    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  mu-US    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  ap-US    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  np-US    */  U"g",                         NULL,                         NULL,                         NULL,
+    /*  ls-US    */  U"g",                         NULL,                         NULL,                         NULL,
+    /*  mc-CA    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  pq-CA    */  NULL,                         NULL,                         NULL,                         NULL
     },
     {/* KC_H: */
     /*  en-US    */  U"h",                         U"H",                         NULL,                         NULL,
@@ -2370,7 +2426,15 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  ih-RU    */  CYRILLIC_SM_ER,               CYRILLIC_ER,                  NULL,                         RUBLE_SIGN,
     /*  ab-GE    */  CYRILLIC_SM_ER,               CYRILLIC_ER,                  NULL,                         NULL,
     /*  az-IR    */  ARABIC_ALEF,                  ARABIC_ALEF_MADDA_A,          ARABIC_ALEF,                  NULL,
-    /*  ht-HT    */  NULL,                         NULL,                         NULL,                         NULL
+    /*  ht-HT    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  cw-US    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  ci-US    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  mu-US    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  ap-US    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  np-US    */  U"h",                         NULL,                         NULL,                         NULL,
+    /*  ls-US    */  U"h",                         NULL,                         NULL,                         NULL,
+    /*  mc-CA    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  pq-CA    */  NULL,                         NULL,                         NULL,                         NULL
     },
     {/* KC_I: */
     /*  en-US    */  U"i",                         U"I",                         NULL,                         NULL,
@@ -2654,7 +2718,15 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  ih-RU    */  CYRILLIC_SM_SHA,              CYRILLIC_SHA,                 NULL,                         CYRILLIC_SM_SHCHA,
     /*  ab-GE    */  CYRILLIC_SM_SHA,              CYRILLIC_SHA,                 NULL,                         NULL,
     /*  az-IR    */  ARABIC_HEH,                   U"\x19" U"\v" ARABIC_SHADDA,  ARABIC_HEH,                   NULL,
-    /*  ht-HT    */  NULL,                         NULL,                         NULL,                         NULL
+    /*  ht-HT    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  cw-US    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  ci-US    */  NULL,                         NULL,                         NULL,                         I_WITH_ACUTE_SMALL,
+    /*  mu-US    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  ap-US    */  NULL,                         NULL,                         NULL,                         I_WITH_ACUTE_SMALL,
+    /*  np-US    */  U"i",                         I_WITH_ACUTE_SMALL,           U"i",                         NULL,
+    /*  ls-US    */  U"i",                         NULL,                         NULL,                         NULL,
+    /*  mc-CA    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  pq-CA    */  NULL,                         NULL,                         NULL,                         NULL
     },
     {/* KC_J: */
     /*  en-US    */  U"j",                         U"J",                         NULL,                         NULL,
@@ -2938,7 +3010,15 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  ih-RU    */  CYRILLIC_SM_O,                CYRILLIC_O,                   NULL,                         NULL,
     /*  ab-GE    */  CYRILLIC_SM_O,                CYRILLIC_O,                   NULL,                         NULL,
     /*  az-IR    */  ARABIC_TEH,                   U"\x19" ARABIC_TEH_MARBUTA,   ARABIC_TEH,                   NULL,
-    /*  ht-HT    */  NULL,                         NULL,                         NULL,                         NULL
+    /*  ht-HT    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  cw-US    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  ci-US    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  mu-US    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  ap-US    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  np-US    */  U"j",                         NULL,                         NULL,                         NULL,
+    /*  ls-US    */  U"ǰ",                         NULL,                         NULL,                         U"j",
+    /*  mc-CA    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  pq-CA    */  NULL,                         NULL,                         NULL,                         NULL
     },
     {/* KC_K: */
     /*  en-US    */  U"k",                         U"K",                         NULL,                         NULL,
@@ -3222,7 +3302,15 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  ih-RU    */  CYRILLIC_SM_EL,               CYRILLIC_EL,                  NULL,                         NULL,
     /*  ab-GE    */  CYRILLIC_SM_EL,               CYRILLIC_EL,                  NULL,                         NULL,
     /*  az-IR    */  ARABIC_NOON,                  DBL_ANGLE_QMARK_R,            ARABIC_NOON,                  NULL,
-    /*  ht-HT    */  NULL,                         NULL,                         NULL,                         NULL
+    /*  ht-HT    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  cw-US    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  ci-US    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  mu-US    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  ap-US    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  np-US    */  U"k",                         NULL,                         NULL,                         NULL,
+    /*  ls-US    */  U"k",                         LATN_CJ_006B_0313,            U"k",                         NULL,
+    /*  mc-CA    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  pq-CA    */  NULL,                         NULL,                         NULL,                         NULL
     },
     {/* KC_L: */
     /*  en-US    */  U"l",                         U"L",                         NULL,                         NULL,
@@ -3506,7 +3594,15 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  ih-RU    */  CYRILLIC_SM_DE,               CYRILLIC_DE,                  NULL,                         NULL,
     /*  ab-GE    */  CYRILLIC_SM_DE,               CYRILLIC_DE,                  NULL,                         NULL,
     /*  az-IR    */  ARABIC_MEEM,                  DBL_ANGLE_QMARK_L,            ARABIC_MEEM,                  NULL,
-    /*  ht-HT    */  NULL,                         NULL,                         NULL,                         NULL
+    /*  ht-HT    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  cw-US    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  ci-US    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  mu-US    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  ap-US    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  np-US    */  U"l",                         LATIN_0142,                   U"l",                         NULL,
+    /*  ls-US    */  U"l",                         LATN_CJ_006C_0313,            U"l",                         NULL,
+    /*  mc-CA    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  pq-CA    */  NULL,                         NULL,                         NULL,                         NULL
     },
     {/* KC_M: */
     /*  en-US    */  U"m",                         U"M",                         NULL,                         NULL,
@@ -3790,7 +3886,15 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  ih-RU    */  CYRILLIC_SM_SOFT_SIGN,        CYRILLIC_SOFT_SIGN,           NULL,                         U"~",
     /*  ab-GE    */  CYRILLIC_SM_SOFT_SIGN,        CYRILLIC_SOFT_SIGN,           NULL,                         NULL,
     /*  az-IR    */  ARABIC_PEH,                   U"\x19" ARABIC_HAMZA,         ARABIC_PEH,                   NULL,
-    /*  ht-HT    */  NULL,                         NULL,                         NULL,                         NULL
+    /*  ht-HT    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  cw-US    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  ci-US    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  mu-US    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  ap-US    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  np-US    */  U"m",                         NULL,                         NULL,                         NULL,
+    /*  ls-US    */  U"m",                         NULL,                         NULL,                         NULL,
+    /*  mc-CA    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  pq-CA    */  NULL,                         NULL,                         NULL,                         NULL
     },
     {/* KC_N: */
     /*  en-US    */  U"n",                         U"N",                         NULL,                         NULL,
@@ -4074,7 +4178,15 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  ih-RU    */  CYRILLIC_SM_TE,               CYRILLIC_TE,                  NULL,                         NULL,
     /*  ab-GE    */  CYRILLIC_SM_TE,               CYRILLIC_TE,                  NULL,                         U"ҭ",
     /*  az-IR    */  ARABIC_DAL,                   U"\x19" U"ٔ",                 ARABIC_DAL,                   NULL,
-    /*  ht-HT    */  NULL,                         NULL,                         NULL,                         NULL
+    /*  ht-HT    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  cw-US    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  ci-US    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  mu-US    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  ap-US    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  np-US    */  U"n",                         NULL,                         NULL,                         NULL,
+    /*  ls-US    */  U"n",                         NULL,                         NULL,                         NULL,
+    /*  mc-CA    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  pq-CA    */  NULL,                         NULL,                         NULL,                         NULL
     },
     {/* KC_O: */
     /*  en-US    */  U"o",                         U"O",                         NULL,                         NULL,
@@ -4358,7 +4470,15 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  ih-RU    */  U"Ӏ",                         NULL,                         NULL,                         NULL,
     /*  ab-GE    */  CYRILLIC_SM_SCHWA,            CYRILLIC_SCHWA,               NULL,                         NULL,
     /*  az-IR    */  ARABIC_KHAH,                  U"]",                         ARABIC_KHAH,                  NULL,
-    /*  ht-HT    */  NULL,                         NULL,                         NULL,                         NULL
+    /*  ht-HT    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  cw-US    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  ci-US    */  NULL,                         NULL,                         NULL,                         O_WITH_ACUTE_SMALL,
+    /*  mu-US    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  ap-US    */  NULL,                         NULL,                         NULL,                         O_WITH_ACUTE_SMALL,
+    /*  np-US    */  U"o",                         O_WITH_ACUTE_SMALL,           U"o",                         NULL,
+    /*  ls-US    */  MOD_SMALL_W,                  NULL,                         NULL,                         U"o",
+    /*  mc-CA    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  pq-CA    */  NULL,                         NULL,                         NULL,                         NULL
     },
     {/* KC_P: */
     /*  en-US    */  U"p",                         U"P",                         NULL,                         NULL,
@@ -4642,7 +4762,15 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  ih-RU    */  CYRILLIC_SM_ZE,               CYRILLIC_ZE,                  NULL,                         NULL,
     /*  ab-GE    */  CYRILLIC_SM_ZE,               CYRILLIC_ZE,                  NULL,                         U"ӡ",
     /*  az-IR    */  ARABIC_HAH,                   U"[",                         ARABIC_HAH,                   NULL,
-    /*  ht-HT    */  NULL,                         NULL,                         NULL,                         NULL
+    /*  ht-HT    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  cw-US    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  ci-US    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  mu-US    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  ap-US    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  np-US    */  U"p",                         NULL,                         NULL,                         NULL,
+    /*  ls-US    */  U"p",                         LATN_CJ_0070_0313,            U"p",                         NULL,
+    /*  mc-CA    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  pq-CA    */  NULL,                         NULL,                         NULL,                         NULL
     },
     {/* KC_Q: */
     /*  en-US    */  U"q",                         U"Q",                         NULL,                         NULL,
@@ -4926,7 +5054,15 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  ih-RU    */  CYRILLIC_SM_SHORT_I,          CYRILLIC_SHORT_I,             NULL,                         NULL,
     /*  ab-GE    */  U"ҟ",                         U"Ҟ",                         NULL,                         NULL,
     /*  az-IR    */  ARABIC_DAD,                   ARABIC_06C7,                  ARABIC_DAD,                   NULL,
-    /*  ht-HT    */  O_WITH_GRAVE_SMALL,           O_WITH_GRAVE,                 NULL,                         U"q"
+    /*  ht-HT    */  O_WITH_GRAVE_SMALL,           O_WITH_GRAVE,                 NULL,                         U"q",
+    /*  cw-US    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  ci-US    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  mu-US    */  LATIN_0113,                   LATIN_0112,                   NULL,                         U"q",
+    /*  ap-US    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  np-US    */  U"q",                         NULL,                         NULL,                         NULL,
+    /*  ls-US    */  U"q",                         LATN_CJ_0071_0313,            U"q",                         NULL,
+    /*  mc-CA    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  pq-CA    */  NULL,                         NULL,                         NULL,                         NULL
     },
     {/* KC_R: */
     /*  en-US    */  U"r",                         U"R",                         NULL,                         NULL,
@@ -5210,7 +5346,15 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  ih-RU    */  CYRILLIC_SM_KA,               CYRILLIC_KA,                  NULL,                         NULL,
     /*  ab-GE    */  CYRILLIC_SM_KA,               CYRILLIC_KA,                  NULL,                         CYRILLIC_SM_KA_W_DESC,
     /*  az-IR    */  ARABIC_QAF,                   U"\x19" U"\v" ARABIC_FATHATAN,ARABIC_QAF,                   NULL,
-    /*  ht-HT    */  NULL,                         NULL,                         NULL,                         NULL
+    /*  ht-HT    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  cw-US    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  ci-US    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  mu-US    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  ap-US    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  np-US    */  U"r",                         NULL,                         NULL,                         NULL,
+    /*  ls-US    */  LATIN_0161,                   NULL,                         NULL,                         U"r",
+    /*  mc-CA    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  pq-CA    */  NULL,                         NULL,                         NULL,                         NULL
     },
     {/* KC_S: */
     /*  en-US    */  U"s",                         U"S",                         NULL,                         NULL,
@@ -5494,7 +5638,15 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  ih-RU    */  CYRILLIC_SM_YERU,             CYRILLIC_YERU,                NULL,                         NULL,
     /*  ab-GE    */  CYRILLIC_SM_YERU,             CYRILLIC_YERU,                NULL,                         NULL,
     /*  az-IR    */  ARABIC_SEEN,                  ARABIC_YEH_HAMZA_A,           ARABIC_SEEN,                  NULL,
-    /*  ht-HT    */  NULL,                         NULL,                         NULL,                         NULL
+    /*  ht-HT    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  cw-US    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  ci-US    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  mu-US    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  ap-US    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  np-US    */  U"s",                         NULL,                         NULL,                         NULL,
+    /*  ls-US    */  U"s",                         NULL,                         NULL,                         NULL,
+    /*  mc-CA    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  pq-CA    */  NULL,                         NULL,                         NULL,                         NULL
     },
     {/* KC_T: */
     /*  en-US    */  U"t",                         U"T",                         NULL,                         NULL,
@@ -5778,7 +5930,15 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  ih-RU    */  CYRILLIC_SM_IE,               CYRILLIC_IE,                  NULL,                         NULL,
     /*  ab-GE    */  CYRILLIC_SM_IE,               CYRILLIC_IE,                  NULL,                         NULL,
     /*  az-IR    */  ARABIC_FEH,                   U"\x19" U"\v" ARABIC_DAMMA,   ARABIC_FEH,                   NULL,
-    /*  ht-HT    */  NULL,                         NULL,                         NULL,                         NULL
+    /*  ht-HT    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  cw-US    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  ci-US    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  mu-US    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  ap-US    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  np-US    */  U"t",                         NULL,                         NULL,                         NULL,
+    /*  ls-US    */  U"t",                         LATN_CJ_0074_0313,            U"t",                         NULL,
+    /*  mc-CA    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  pq-CA    */  NULL,                         NULL,                         NULL,                         NULL
     },
     {/* KC_U: */
     /*  en-US    */  U"u",                         U"U",                         NULL,                         NULL,
@@ -6062,7 +6222,15 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  ih-RU    */  CYRILLIC_SM_GHE,              CYRILLIC_GHE,                 NULL,                         NULL,
     /*  ab-GE    */  CYRILLIC_SM_GHE,              CYRILLIC_GHE,                 NULL,                         U"ӷ",
     /*  az-IR    */  ARABIC_AIN,                   U"\x19" U"\v" ARABIC_FATHA,   ARABIC_AIN,                   NULL,
-    /*  ht-HT    */  NULL,                         NULL,                         NULL,                         NULL
+    /*  ht-HT    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  cw-US    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  ci-US    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  mu-US    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  ap-US    */  NULL,                         NULL,                         NULL,                         U_WITH_ACUTE_SMALL,
+    /*  np-US    */  U"u",                         U_WITH_ACUTE_SMALL,           U"u",                         NULL,
+    /*  ls-US    */  U"u",                         NULL,                         NULL,                         NULL,
+    /*  mc-CA    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  pq-CA    */  NULL,                         NULL,                         NULL,                         NULL
     },
     {/* KC_V: */
     /*  en-US    */  U"v",                         U"V",                         NULL,                         NULL,
@@ -6346,7 +6514,15 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  ih-RU    */  CYRILLIC_SM_EM,               CYRILLIC_EM,                  NULL,                         NULL,
     /*  ab-GE    */  CYRILLIC_SM_EM,               CYRILLIC_EM,                  NULL,                         NULL,
     /*  az-IR    */  ARABIC_REH,                   U"\x19" U"\v" ARABIC_0670,    ARABIC_REH,                   NULL,
-    /*  ht-HT    */  NULL,                         NULL,                         NULL,                         NULL
+    /*  ht-HT    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  cw-US    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  ci-US    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  mu-US    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  ap-US    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  np-US    */  U"v",                         NULL,                         NULL,                         NULL,
+    /*  ls-US    */  LATIN_010D,                   LATN_CJ_010D_0313,            LATIN_010D,                   U"v",
+    /*  mc-CA    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  pq-CA    */  NULL,                         NULL,                         NULL,                         NULL
     },
     {/* KC_W: */
     /*  en-US    */  U"w",                         U"W",                         NULL,                         NULL,
@@ -6630,7 +6806,15 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  ih-RU    */  CYRILLIC_SM_TSE,              CYRILLIC_TSE,                 NULL,                         NULL,
     /*  ab-GE    */  CYRILLIC_SM_TSE,              CYRILLIC_TSE,                 NULL,                         U"ҵ",
     /*  az-IR    */  ARABIC_SAD,                   ARABIC_OE,                    ARABIC_SAD,                   NULL,
-    /*  ht-HT    */  NULL,                         NULL,                         NULL,                         NULL
+    /*  ht-HT    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  cw-US    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  ci-US    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  mu-US    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  ap-US    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  np-US    */  U"w",                         NULL,                         NULL,                         NULL,
+    /*  ls-US    */  U"w",                         LATN_CJ_0077_0313,            U"w",                         NULL,
+    /*  mc-CA    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  pq-CA    */  NULL,                         NULL,                         NULL,                         NULL
     },
     {/* KC_X: */
     /*  en-US    */  U"x",                         U"X",                         NULL,                         NULL,
@@ -6914,7 +7098,15 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  ih-RU    */  CYRILLIC_SM_CHE,              CYRILLIC_CHE,                 NULL,                         NULL,
     /*  ab-GE    */  CYRILLIC_SM_CHE,              CYRILLIC_CHE,                 NULL,                         U"ҷ",
     /*  az-IR    */  ARABIC_TAH,                   U"\x19" U"ٓ",                 ARABIC_TAH,                   NULL,
-    /*  ht-HT    */  U"\f\f" E_WITH_GRAVE_SMALL,   E_WITH_GRAVE,                 NULL,                         U"x"
+    /*  ht-HT    */  U"\f\f" E_WITH_GRAVE_SMALL,   E_WITH_GRAVE,                 NULL,                         U"x",
+    /*  cw-US    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  ci-US    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  mu-US    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  ap-US    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  np-US    */  U"x",                         LATN_CJ_0078_0323,            U"x",                         NULL,
+    /*  ls-US    */  U"x",                         NULL,                         NULL,                         NULL,
+    /*  mc-CA    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  pq-CA    */  NULL,                         NULL,                         NULL,                         NULL
     },
     {/* KC_Y: */
     /*  en-US    */  U"y",                         U"Y",                         NULL,                         NULL,
@@ -7198,7 +7390,15 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  ih-RU    */  CYRILLIC_SM_EN,               CYRILLIC_EN,                  NULL,                         NULL,
     /*  ab-GE    */  CYRILLIC_SM_EN,               CYRILLIC_EN,                  NULL,                         NULL,
     /*  az-IR    */  ARABIC_GHAIN,                 U"\x19" ARABIC_KASRA,         ARABIC_GHAIN,                 NULL,
-    /*  ht-HT    */  NULL,                         NULL,                         NULL,                         NULL
+    /*  ht-HT    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  cw-US    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  ci-US    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  mu-US    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  ap-US    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  np-US    */  U"y",                         NULL,                         NULL,                         NULL,
+    /*  ls-US    */  U"y",                         LATN_CJ_0079_0313,            U"y",                         NULL,
+    /*  mc-CA    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  pq-CA    */  NULL,                         NULL,                         NULL,                         NULL
     },
     {/* KC_Z: */
     /*  en-US    */  U"z",                         U"Z",                         NULL,                         NULL,
@@ -7482,7 +7682,15 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  ih-RU    */  CYRILLIC_SM_YA,               CYRILLIC_YA,                  NULL,                         NULL,
     /*  ab-GE    */  CYRILLIC_SM_DZHE,             CYRILLIC_DZHE,                NULL,                         NULL,
     /*  az-IR    */  ARABIC_ZAH,                   U"\x19" U"\v" ARABIC_SUKUN,   ARABIC_ZAH,                   NULL,
-    /*  ht-HT    */  NULL,                         NULL,                         NULL,                         NULL
+    /*  ht-HT    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  cw-US    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  ci-US    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  mu-US    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  ap-US    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  np-US    */  U"z",                         NULL,                         NULL,                         NULL,
+    /*  ls-US    */  LATN_CJ_0078_030C,            NULL,                         NULL,                         U"z",
+    /*  mc-CA    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  pq-CA    */  NULL,                         NULL,                         NULL,                         NULL
     },
     {/* KC_1: */
     /*  en-US    */  U"1",                         U"!",                         U"1",                         NULL,
@@ -7766,7 +7974,15 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  ih-RU    */  U"1",                         U"!",                         U"1",                         NULL,
     /*  ab-GE    */  U"1",                         U"!",                         U"1",                         DBL_ANGLE_QMARK_L,
     /*  az-IR    */  ARABIC_EXT_INDIC_1,           U"!",                         ARABIC_EXT_INDIC_1,           GRAVE_ACCENT,
-    /*  ht-HT    */  NULL,                         NULL,                         NULL,                         NULL
+    /*  ht-HT    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  cw-US    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  ci-US    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  mu-US    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  ap-US    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  np-US    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  ls-US    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  mc-CA    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  pq-CA    */  NULL,                         NULL,                         NULL,                         NULL
     },
     {/* KC_2: */
     /*  en-US    */  U"2",                         U"@",                         U"2",                         NULL,
@@ -8050,7 +8266,15 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  ih-RU    */  U"2",                         QUOTE,                        U"2",                         U"@",
     /*  ab-GE    */  U"2",                         U"@",                         U"2",                         QUOTE,
     /*  az-IR    */  ARABIC_EXT_INDIC_2,           U"٬",                         ARABIC_EXT_INDIC_2,           U"@",
-    /*  ht-HT    */  NULL,                         NULL,                         NULL,                         U"™"
+    /*  ht-HT    */  NULL,                         NULL,                         NULL,                         U"™",
+    /*  cw-US    */  NULL,                         NULL,                         NULL,                         U"™",
+    /*  ci-US    */  NULL,                         NULL,                         NULL,                         U"™",
+    /*  mu-US    */  NULL,                         NULL,                         NULL,                         U"™",
+    /*  ap-US    */  NULL,                         NULL,                         NULL,                         U"™",
+    /*  np-US    */  NULL,                         NULL,                         NULL,                         U"™",
+    /*  ls-US    */  NULL,                         NULL,                         NULL,                         U"™",
+    /*  mc-CA    */  NULL,                         NULL,                         NULL,                         U"™",
+    /*  pq-CA    */  NULL,                         NULL,                         NULL,                         U"™"
     },
     {/* KC_3: */
     /*  en-US    */  U"3",                         U"#",                         U"3",                         NULL,
@@ -8334,7 +8558,15 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  ih-RU    */  U"3",                         NUMERO_SIGN,                  U"3",                         U"#",
     /*  ab-GE    */  U"3",                         U"#",                         U"3",                         NULL,
     /*  az-IR    */  ARABIC_EXT_INDIC_3,           U"٫",                         ARABIC_EXT_INDIC_3,           U"#",
-    /*  ht-HT    */  NULL,                         NULL,                         NULL,                         U"\f\f\f" POUND_SIGN
+    /*  ht-HT    */  NULL,                         NULL,                         NULL,                         U"\f\f\f" POUND_SIGN,
+    /*  cw-US    */  NULL,                         NULL,                         NULL,                         U"\f\f\f" POUND_SIGN,
+    /*  ci-US    */  NULL,                         NULL,                         NULL,                         U"\f\f\f" POUND_SIGN,
+    /*  mu-US    */  NULL,                         NULL,                         NULL,                         U"\f\f\f" POUND_SIGN,
+    /*  ap-US    */  NULL,                         NULL,                         NULL,                         U"\f\f\f" POUND_SIGN,
+    /*  np-US    */  NULL,                         NULL,                         NULL,                         U"\f\f\f" POUND_SIGN,
+    /*  ls-US    */  NULL,                         NULL,                         NULL,                         U"\f\f\f" POUND_SIGN,
+    /*  mc-CA    */  NULL,                         NULL,                         NULL,                         U"\f\f\f" POUND_SIGN,
+    /*  pq-CA    */  NULL,                         NULL,                         NULL,                         U"\f\f\f" POUND_SIGN
     },
     {/* KC_4: */
     /*  en-US    */  U"4",                         U"$",                         U"4",                         NULL,
@@ -8618,7 +8850,15 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  ih-RU    */  U"4",                         U"%",                         U"4",                         U"$",
     /*  ab-GE    */  U"4",                         U"$",                         U"4",                         U";",
     /*  az-IR    */  ARABIC_EXT_INDIC_4,           ARABIC_FDFC,                  ARABIC_EXT_INDIC_4,           U"\x06\x06$",
-    /*  ht-HT    */  NULL,                         NULL,                         NULL,                         CENT_SIGN
+    /*  ht-HT    */  NULL,                         NULL,                         NULL,                         CENT_SIGN,
+    /*  cw-US    */  NULL,                         NULL,                         NULL,                         CENT_SIGN,
+    /*  ci-US    */  NULL,                         NULL,                         NULL,                         CENT_SIGN,
+    /*  mu-US    */  NULL,                         NULL,                         NULL,                         CENT_SIGN,
+    /*  ap-US    */  NULL,                         NULL,                         NULL,                         CENT_SIGN,
+    /*  np-US    */  NULL,                         NULL,                         NULL,                         CENT_SIGN,
+    /*  ls-US    */  NULL,                         NULL,                         NULL,                         CENT_SIGN,
+    /*  mc-CA    */  NULL,                         NULL,                         NULL,                         CENT_SIGN,
+    /*  pq-CA    */  NULL,                         NULL,                         NULL,                         CENT_SIGN
     },
     {/* KC_5: */
     /*  en-US    */  U"5",                         U"%",                         U"5",                         NULL,
@@ -8902,7 +9142,15 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  ih-RU    */  U"5",                         U":",                         U"5",                         NULL,
     /*  ab-GE    */  U"5",                         U"%",                         U"5",                         NULL,
     /*  az-IR    */  ARABIC_EXT_INDIC_5,           U"٪",                         ARABIC_EXT_INDIC_5,           U"%",
-    /*  ht-HT    */  NULL,                         NULL,                         NULL,                         U"\f\f\f" SECTION
+    /*  ht-HT    */  NULL,                         NULL,                         NULL,                         U"\f\f\f" SECTION,
+    /*  cw-US    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  ci-US    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  mu-US    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  ap-US    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  np-US    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  ls-US    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  mc-CA    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  pq-CA    */  NULL,                         NULL,                         NULL,                         NULL
     },
     {/* KC_6: */
     /*  en-US    */  U"6",                         U"^",                         U"6",                         NULL,
@@ -9186,7 +9434,15 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  ih-RU    */  U"6",                         COMMA,                        U"6",                         U"^",
     /*  ab-GE    */  U"6",                         U"^",                         U"6",                         U":",
     /*  az-IR    */  ARABIC_EXT_INDIC_6,           MUL_SIGN,                     ARABIC_EXT_INDIC_6,           U"^",
-    /*  ht-HT    */  NULL,                         NULL,                         NULL,                         NULL
+    /*  ht-HT    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  cw-US    */  NULL,                         NULL,                         NULL,                         U"\f\f\f" SECTION,
+    /*  ci-US    */  NULL,                         NULL,                         NULL,                         U"\f\f\f" SECTION,
+    /*  mu-US    */  NULL,                         NULL,                         NULL,                         U"\f\f\f" SECTION,
+    /*  ap-US    */  NULL,                         NULL,                         NULL,                         U"\f\f\f" SECTION,
+    /*  np-US    */  NULL,                         NULL,                         NULL,                         U"\f\f\f" SECTION,
+    /*  ls-US    */  NULL,                         NULL,                         NULL,                         U"\f\f\f" SECTION,
+    /*  mc-CA    */  NULL,                         NULL,                         NULL,                         U"\f\f\f" SECTION,
+    /*  pq-CA    */  NULL,                         NULL,                         NULL,                         U"\f\f\f" SECTION
     },
     {/* KC_7: */
     /*  en-US    */  U"7",                         U"&",                         U"7",                         NULL,
@@ -9470,7 +9726,15 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  ih-RU    */  U"7",                         U".",                         U"7",                         U"&",
     /*  ab-GE    */  U"7",                         U"&",                         U"7",                         NULL,
     /*  az-IR    */  ARABIC_EXT_INDIC_7,           ARABIC_COMMA,                 ARABIC_EXT_INDIC_7,           U"&",
-    /*  ht-HT    */  NULL,                         NULL,                         NULL,                         NULL
+    /*  ht-HT    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  cw-US    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  ci-US    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  mu-US    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  ap-US    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  np-US    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  ls-US    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  mc-CA    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  pq-CA    */  NULL,                         NULL,                         NULL,                         NULL
     },
     {/* KC_8: */
     /*  en-US    */  U"8",                         U"*",                         U"8",                         NULL,
@@ -9754,7 +10018,15 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  ih-RU    */  U"8",                         U";",                         U"8",                         U"*",
     /*  ab-GE    */  U"8",                         U"*",                         U"8",                         NULL,
     /*  az-IR    */  ARABIC_EXT_INDIC_8,           U"*",                         ARABIC_EXT_INDIC_8,           PUNCT_2022,
-    /*  ht-HT    */  NULL,                         NULL,                         NULL,                         PUNCT_2022
+    /*  ht-HT    */  NULL,                         NULL,                         NULL,                         PUNCT_2022,
+    /*  cw-US    */  NULL,                         NULL,                         NULL,                         PUNCT_2022,
+    /*  ci-US    */  NULL,                         NULL,                         NULL,                         PUNCT_2022,
+    /*  mu-US    */  NULL,                         NULL,                         NULL,                         PUNCT_2022,
+    /*  ap-US    */  NULL,                         NULL,                         NULL,                         PUNCT_2022,
+    /*  np-US    */  NULL,                         NULL,                         NULL,                         PUNCT_2022,
+    /*  ls-US    */  NULL,                         NULL,                         NULL,                         PUNCT_2022,
+    /*  mc-CA    */  NULL,                         NULL,                         NULL,                         PUNCT_2022,
+    /*  pq-CA    */  NULL,                         NULL,                         NULL,                         PUNCT_2022
     },
     {/* KC_9: */
     /*  en-US    */  U"9",                         U"(",                         U"9",                         NULL,
@@ -10038,7 +10310,15 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  ih-RU    */  U"9",                         U"(",                         U"9",                         U"{",
     /*  ab-GE    */  U"9",                         U"(",                         U"9",                         U"[",
     /*  az-IR    */  ARABIC_EXT_INDIC_9,           U")",                         ARABIC_EXT_INDIC_9,           NULL,
-    /*  ht-HT    */  NULL,                         NULL,                         NULL,                         NULL
+    /*  ht-HT    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  cw-US    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  ci-US    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  mu-US    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  ap-US    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  np-US    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  ls-US    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  mc-CA    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  pq-CA    */  NULL,                         NULL,                         NULL,                         NULL
     },
     {/* KC_0: */
     /*  en-US    */  ZERO,                         U")",                         ZERO,                         NULL,
@@ -10322,7 +10602,15 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  ih-RU    */  ZERO,                         U")",                         ZERO,                         U"}",
     /*  ab-GE    */  ZERO,                         U")",                         ZERO,                         U"]",
     /*  az-IR    */  ARABIC_EXT_INDIC_0,           U"(",                         ARABIC_EXT_INDIC_0,           NULL,
-    /*  ht-HT    */  NULL,                         NULL,                         NULL,                         NULL
+    /*  ht-HT    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  cw-US    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  ci-US    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  mu-US    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  ap-US    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  np-US    */  NULL,                         NULL,                         NULL,                         DEGREE,
+    /*  ls-US    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  mc-CA    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  pq-CA    */  NULL,                         NULL,                         NULL,                         NULL
     },
     {/* KC_ENTER: */
     /*  en-US    */  ARROWS_RETURN,                NULL,                         NULL,                         NULL,
@@ -10606,7 +10894,15 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  ih-RU    */  NULL,                         NULL,                         NULL,                         NULL,
     /*  ab-GE    */  NULL,                         NULL,                         NULL,                         NULL,
     /*  az-IR    */  NULL,                         NULL,                         NULL,                         NULL,
-    /*  ht-HT    */  NULL,                         NULL,                         NULL,                         NULL
+    /*  ht-HT    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  cw-US    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  ci-US    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  mu-US    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  ap-US    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  np-US    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  ls-US    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  mc-CA    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  pq-CA    */  NULL,                         NULL,                         NULL,                         NULL
     },
     {/* KC_ESCAPE: */
     /*  en-US    */  U"Esc",                       NULL,                         NULL,                         NULL,
@@ -10890,7 +11186,15 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  ih-RU    */  NULL,                         NULL,                         NULL,                         NULL,
     /*  ab-GE    */  NULL,                         NULL,                         NULL,                         NULL,
     /*  az-IR    */  NULL,                         NULL,                         NULL,                         NULL,
-    /*  ht-HT    */  NULL,                         NULL,                         NULL,                         NULL
+    /*  ht-HT    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  cw-US    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  ci-US    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  mu-US    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  ap-US    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  np-US    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  ls-US    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  mc-CA    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  pq-CA    */  NULL,                         NULL,                         NULL,                         NULL
     },
     {/* KC_BACKSPACE: */
     /*  en-US    */  TECHNICAL_ERASELEFT,          NULL,                         NULL,                         NULL,
@@ -11174,7 +11478,15 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  ih-RU    */  NULL,                         NULL,                         NULL,                         NULL,
     /*  ab-GE    */  NULL,                         NULL,                         NULL,                         NULL,
     /*  az-IR    */  NULL,                         NULL,                         NULL,                         NULL,
-    /*  ht-HT    */  NULL,                         NULL,                         NULL,                         NULL
+    /*  ht-HT    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  cw-US    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  ci-US    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  mu-US    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  ap-US    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  np-US    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  ls-US    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  mc-CA    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  pq-CA    */  NULL,                         NULL,                         NULL,                         NULL
     },
     {/* KC_TAB: */
     /*  en-US    */  ARROWS_TAB,                   NULL,                         NULL,                         NULL,
@@ -11458,7 +11770,15 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  ih-RU    */  NULL,                         NULL,                         NULL,                         NULL,
     /*  ab-GE    */  NULL,                         NULL,                         NULL,                         NULL,
     /*  az-IR    */  NULL,                         NULL,                         NULL,                         NULL,
-    /*  ht-HT    */  NULL,                         NULL,                         NULL,                         NULL
+    /*  ht-HT    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  cw-US    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  ci-US    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  mu-US    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  ap-US    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  np-US    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  ls-US    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  mc-CA    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  pq-CA    */  NULL,                         NULL,                         NULL,                         NULL
     },
     {/* KC_SPACE: */
     /*  en-US    */  ICON_SPACE,                   NULL,                         NULL,                         NULL,
@@ -11742,7 +12062,15 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  ih-RU    */  NULL,                         NULL,                         NULL,                         NULL,
     /*  ab-GE    */  NULL,                         NULL,                         NULL,                         NULL,
     /*  az-IR    */  ICON_SPACE,                   BOX_ZWNJ,                     ICON_SPACE,                   NULL,
-    /*  ht-HT    */  NULL,                         NULL,                         NULL,                         NULL
+    /*  ht-HT    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  cw-US    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  ci-US    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  mu-US    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  ap-US    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  np-US    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  ls-US    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  mc-CA    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  pq-CA    */  NULL,                         NULL,                         NULL,                         NULL
     },
     {/* KC_MINUS: */
     /*  en-US    */  U"-",                         U"_",                         U"-",                         NULL,
@@ -12026,7 +12354,15 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  ih-RU    */  U"-",                         U"_",                         U"-",                         U"–",
     /*  ab-GE    */  U"-",                         U"_",                         U"-",                         U"–",
     /*  az-IR    */  U"-",                         ARABIC_TATWEEL,               U"-",                         U"_",
-    /*  ht-HT    */  NULL,                         NULL,                         NULL,                         U"–"
+    /*  ht-HT    */  NULL,                         NULL,                         NULL,                         U"–",
+    /*  cw-US    */  NULL,                         NULL,                         NULL,                         U"–",
+    /*  ci-US    */  NULL,                         NULL,                         NULL,                         U"–",
+    /*  mu-US    */  NULL,                         NULL,                         NULL,                         U"–",
+    /*  ap-US    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  np-US    */  NULL,                         NULL,                         NULL,                         U"–",
+    /*  ls-US    */  NULL,                         NULL,                         NULL,                         U"–",
+    /*  mc-CA    */  NULL,                         NULL,                         NULL,                         U"–",
+    /*  pq-CA    */  NULL,                         NULL,                         NULL,                         U"–"
     },
     {/* KC_EQUAL: */
     /*  en-US    */  EQUALS,                       U"+",                         EQUALS,                       NULL,
@@ -12310,7 +12646,15 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  ih-RU    */  EQUALS,                       U"+",                         EQUALS,                       NULL,
     /*  ab-GE    */  EQUALS,                       U"+",                         EQUALS,                       NULL,
     /*  az-IR    */  EQUALS,                       U"+",                         EQUALS,                       NULL,
-    /*  ht-HT    */  NULL,                         NULL,                         NULL,                         NULL
+    /*  ht-HT    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  cw-US    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  ci-US    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  mu-US    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  ap-US    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  np-US    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  ls-US    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  mc-CA    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  pq-CA    */  NULL,                         NULL,                         NULL,                         NULL
     },
     {/* KC_LBRC: */
     /*  en-US    */  U"[",                         U"{",                         U"[",                         NULL,
@@ -12594,7 +12938,15 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  ih-RU    */  U"\f\f" CYRILLIC_SM_HA,       CYRILLIC_HA,                  NULL,                         NULL,
     /*  ab-GE    */  U"\f\f" CYRILLIC_SM_HA,       CYRILLIC_HA,                  NULL,                         U"ҳ",
     /*  az-IR    */  ARABIC_JEEM,                  U"}",                         ARABIC_JEEM,                  NULL,
-    /*  ht-HT    */  NULL,                         NULL,                         NULL,                         NULL
+    /*  ht-HT    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  cw-US    */  LATIN_028B,                   LATIN_01B2,                   NULL,                         U"[",
+    /*  ci-US    */  DK_ACUTE,                     DK_LINE_BELOW_ACUTE,          DK_ACUTE,                     U"[",
+    /*  mu-US    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  ap-US    */  DK_OGONEK,                    DK_OGONEK_MACRON,             DK_OGONEK,                    U"[",
+    /*  np-US    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  ls-US    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  mc-CA    */  LATIN_0268,                   U"Ɨ",                         NULL,                         U"[",
+    /*  pq-CA    */  LATIN_0129,                   LATIN_0128,                   NULL,                         U"["
     },
     {/* KC_RBRC: */
     /*  en-US    */  U"]",                         U"}",                         U"]",                         NULL,
@@ -12878,7 +13230,15 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  ih-RU    */  U"\f\f" CYRILLIC_SM_HARD_SIGN,CYRILLIC_HARD_SIGN,           NULL,                         NULL,
     /*  ab-GE    */  U"ҿ",                         U"Ҿ",                         NULL,                         NULL,
     /*  az-IR    */  ARABIC_TCHEH,                 U"{",                         ARABIC_TCHEH,                 NULL,
-    /*  ht-HT    */  NULL,                         NULL,                         NULL,                         NULL
+    /*  ht-HT    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  cw-US    */  DK_LINE_BELOW,                NULL,                         NULL,                         U"]",
+    /*  ci-US    */  DK_CIRCUMFLEX,                DK_LINE_BELOW_CIRCUMFLEX,     DK_CIRCUMFLEX,                U"]",
+    /*  mu-US    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  ap-US    */  DK_OGONEK_ACUTE,              DK_OGONEK_GRAVE,              DK_OGONEK_ACUTE,              U"]",
+    /*  np-US    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  ls-US    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  mc-CA    */  LATIN_00F4,                   LATIN_00D4,                   NULL,                         U"]",
+    /*  pq-CA    */  LATIN_00F4,                   LATIN_00D4,                   NULL,                         U"]"
     },
     {/* KC_BACKSLASH: */
     /*  en-US    */  BACKSLASH,                    U"|",                         BACKSLASH,                    NULL,
@@ -13162,7 +13522,15 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  ih-RU    */  U"\f\f" CYRILLIC_SM_IO,       CYRILLIC_IO,                  NULL,                         NULL,
     /*  ab-GE    */  BACKSLASH,                    U"|",                         BACKSLASH,                    NULL,
     /*  az-IR    */  BACKSLASH,                    U"|",                         BACKSLASH,                    NULL,
-    /*  ht-HT    */  NULL,                         NULL,                         NULL,                         NULL
+    /*  ht-HT    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  cw-US    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  ci-US    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  mu-US    */  DK_CIRCUMFLEX,                DK_OGONEK,                    DK_CIRCUMFLEX,                NULL,
+    /*  ap-US    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  np-US    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  ls-US    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  mc-CA    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  pq-CA    */  NULL,                         NULL,                         NULL,                         NULL
     },
     {/* KC_NONUS_HASH: */
     /*  en-US    */  NULL,                         NULL,                         NULL,                         NULL,
@@ -13446,7 +13814,15 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  ih-RU    */  NULL,                         NULL,                         NULL,                         NULL,
     /*  ab-GE    */  NULL,                         NULL,                         NULL,                         NULL,
     /*  az-IR    */  NULL,                         NULL,                         NULL,                         NULL,
-    /*  ht-HT    */  NULL,                         NULL,                         NULL,                         NULL
+    /*  ht-HT    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  cw-US    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  ci-US    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  mu-US    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  ap-US    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  np-US    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  ls-US    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  mc-CA    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  pq-CA    */  NULL,                         NULL,                         NULL,                         NULL
     },
     {/* KC_SEMICOLON: */
     /*  en-US    */  U";",                         U":",                         U";",                         NULL,
@@ -13730,7 +14106,15 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  ih-RU    */  U"\f\f" CYRILLIC_SM_ZHE,      CYRILLIC_ZHE,                 NULL,                         ARMENIAN_2026,
     /*  ab-GE    */  U"\f\f" CYRILLIC_SM_ZHE,      CYRILLIC_ZHE,                 NULL,                         NULL,
     /*  az-IR    */  ARABIC_KEHEH,                 U":",                         ARABIC_KEHEH,                 U"\x06\x06\x06;",
-    /*  ht-HT    */  NULL,                         NULL,                         NULL,                         ARMENIAN_2026
+    /*  ht-HT    */  NULL,                         NULL,                         NULL,                         ARMENIAN_2026,
+    /*  cw-US    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  ci-US    */  DK_LINE_BELOW,                NULL,                         NULL,                         NULL,
+    /*  mu-US    */  NULL,                         NULL,                         NULL,                         ARMENIAN_2026,
+    /*  ap-US    */  LATIN_0142,                   LATIN_0141,                   NULL,                         NULL,
+    /*  np-US    */  NULL,                         NULL,                         NULL,                         ARMENIAN_2026,
+    /*  ls-US    */  LATIN_026C,                   LATN_CJ_019B_0313,            LATIN_026C,                   U";",
+    /*  mc-CA    */  DK_BREVE,                     U":",                         U";",                         NULL,
+    /*  pq-CA    */  LATIN_0259,                   LATIN_018F,                   NULL,                         U";"
     },
     {/* KC_QUOTE: */
     /*  en-US    */  U"'",                         QUOTE,                        U"'",                         NULL,
@@ -14014,7 +14398,15 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  ih-RU    */  U"\f\f" CYRILLIC_SM_E,        CYRILLIC_E,                   NULL,                         NULL,
     /*  ab-GE    */  U"ҽ",                         U"Ҽ",                         NULL,                         U"'",
     /*  az-IR    */  ARABIC_GAF,                   ARABIC_SEMICOLON,             ARABIC_GAF,                   U"\x06\x06\x06\"",
-    /*  ht-HT    */  NULL,                         NULL,                         NULL,                         NULL
+    /*  ht-HT    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  cw-US    */  U"ʼ",                         NULL,                         NULL,                         U"'",
+    /*  ci-US    */  U"ʼ",                         NULL,                         NULL,                         U"'",
+    /*  mu-US    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  ap-US    */  U"ʼ",                         NULL,                         NULL,                         U"'",
+    /*  np-US    */  U"ʼ",                         QUOTE,                        U"ʼ",                         U"'",
+    /*  ls-US    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  mc-CA    */  U"ʼ",                         NULL,                         NULL,                         U"'",
+    /*  pq-CA    */  NULL,                         NULL,                         NULL,                         NULL
     },
     {/* KC_GRAVE: */
     /*  en-US    */  GRAVE_ACCENT,                 U"~",                         GRAVE_ACCENT,                 NULL,
@@ -14298,7 +14690,15 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  ih-RU    */  U"]",                         U"[",                         U"]",                         NULL,
     /*  ab-GE    */  DK_ACUTE,                     U"~",                         DK_ACUTE,                     NULL,
     /*  az-IR    */  BOX_ZWJ,                      DEVISION_SIGN,                BOX_ZWJ,                      U"~",
-    /*  ht-HT    */  NULL,                         NULL,                         NULL,                         NULL
+    /*  ht-HT    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  cw-US    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  ci-US    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  mu-US    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  ap-US    */  DK_GRAVE,                     DK_TILDE,                     DK_GRAVE,                     NULL,
+    /*  np-US    */  U"\f\f" MIDDLE_DOT,           U"~",                         U"\f\f" MIDDLE_DOT,           GRAVE_ACCENT,
+    /*  ls-US    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  mc-CA    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  pq-CA    */  NULL,                         NULL,                         NULL,                         NULL
     },
     {/* KC_COMMA: */
     /*  en-US    */  COMMA,                        U"<",                         COMMA,                        NULL,
@@ -14582,7 +14982,15 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  ih-RU    */  CYRILLIC_SM_BE,               CYRILLIC_BE,                  NULL,                         NULL,
     /*  ab-GE    */  CYRILLIC_SM_BE,               CYRILLIC_BE,                  NULL,                         COMMA,
     /*  az-IR    */  ARABIC_WAW,                   U">",                         ARABIC_WAW,                   COMMA,
-    /*  ht-HT    */  NULL,                         NULL,                         NULL,                         NULL
+    /*  ht-HT    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  cw-US    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  ci-US    */  COMMA,                        U";",                         COMMA,                        U"<",
+    /*  mu-US    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  ap-US    */  COMMA,                        U";",                         COMMA,                        U"<",
+    /*  np-US    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  ls-US    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  mc-CA    */  COMMA,                        U";",                         COMMA,                        U"<",
+    /*  pq-CA    */  NULL,                         NULL,                         NULL,                         NULL
     },
     {/* KC_DOT: */
     /*  en-US    */  U".",                         U">",                         U".",                         NULL,
@@ -14866,7 +15274,15 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  ih-RU    */  U"\f\f" CYRILLIC_SM_YU,       CYRILLIC_YU,                  NULL,                         NULL,
     /*  ab-GE    */  U"ҩ",                         U"Ҩ",                         NULL,                         U"\f\f\f\b\b\b" U".",
     /*  az-IR    */  U".",                         U"<",                         U".",                         U"'",
-    /*  ht-HT    */  NULL,                         NULL,                         NULL,                         NULL
+    /*  ht-HT    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  cw-US    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  ci-US    */  U".",                         U":",                         U".",                         U">",
+    /*  mu-US    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  ap-US    */  U".",                         U":",                         U".",                         U">",
+    /*  np-US    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  ls-US    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  mc-CA    */  U".",                         U":",                         U".",                         U">",
+    /*  pq-CA    */  NULL,                         NULL,                         NULL,                         NULL
     },
     {/* KC_SLASH: */
     /*  en-US    */  U"/",                         U"?",                         U"/",                         NULL,
@@ -15150,7 +15566,15 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  ih-RU    */  U"/",                         U"?",                         U"/",                         NULL,
     /*  ab-GE    */  U"/",                         U"?",                         U"/",                         NULL,
     /*  az-IR    */  U"/",                         ARABIC_QMARK,                 U"/",                         U"?",
-    /*  ht-HT    */  NULL,                         NULL,                         NULL,                         DEVISION_SIGN
+    /*  ht-HT    */  NULL,                         NULL,                         NULL,                         DEVISION_SIGN,
+    /*  cw-US    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  ci-US    */  NULL,                         NULL,                         NULL,                         NULL,
+    /*  mu-US    */  NULL,                         NULL,                         NULL,                         DEVISION_SIGN,
+    /*  ap-US    */  DK_ACUTE,                     U"?",                         DK_ACUTE,                     U"/",
+    /*  np-US    */  NULL,                         NULL,                         NULL,                         DEVISION_SIGN,
+    /*  ls-US    */  NULL,                         NULL,                         NULL,                         DEVISION_SIGN,
+    /*  mc-CA    */  DK_MACRON,                    U"?",                         U"/",                         U"/",
+    /*  pq-CA    */  NULL,                         NULL,                         NULL,                         DEVISION_SIGN
     },
     {/* KC_NONUS_BACKSLASH: */
     /*  en-US    */  BACKSLASH,                    U"|",                         BACKSLASH,                    NULL,
@@ -15434,7 +15858,15 @@ static const uint32_t* lang_plane [ALPHA + NUM + ADDITIONAL][NUM_LANG * 4] = {
     /*  ih-RU    */  U">",                         U"<",                         U">",                         U"\f\f\f" SECTION,
     /*  ab-GE    */  U"/",                         U"|",                         U"/",                         NULL,
     /*  az-IR    */  U"<",                         U">",                         U"<",                         NULL,
-    /*  ht-HT    */  U"\f\f\f" SECTION,            U"\f\f\f" PLUS_MINUS,         U"\f\f\f" SECTION,            NULL
+    /*  ht-HT    */  U"\f\f\f" SECTION,            U"\f\f\f" PLUS_MINUS,         U"\f\f\f" SECTION,            NULL,
+    /*  cw-US    */  U"\f\f\f" SECTION,            U"\f\f\f" PLUS_MINUS,         U"\f\f\f" SECTION,            NULL,
+    /*  ci-US    */  U"\f\f\f" SECTION,            U"\f\f\f" PLUS_MINUS,         U"\f\f\f" SECTION,            NULL,
+    /*  mu-US    */  U"\f\f\f" SECTION,            U"\f\f\f" PLUS_MINUS,         U"\f\f\f" SECTION,            NULL,
+    /*  ap-US    */  U"\f\f\f" SECTION,            U"\f\f\f" PLUS_MINUS,         U"\f\f\f" SECTION,            NULL,
+    /*  np-US    */  U"\f\f\f" SECTION,            U"\f\f\f" PLUS_MINUS,         U"\f\f\f" SECTION,            NULL,
+    /*  ls-US    */  U"\f\f\f" SECTION,            U"\f\f\f" PLUS_MINUS,         U"\f\f\f" SECTION,            NULL,
+    /*  mc-CA    */  U"\f\f\f" SECTION,            U"\f\f\f" PLUS_MINUS,         U"\f\f\f" SECTION,            NULL,
+    /*  pq-CA    */  U"\f\f\f" SECTION,            U"\f\f\f" PLUS_MINUS,         U"\f\f\f" SECTION,            NULL
     },
     //[[[end]]]
 };
@@ -15767,7 +16199,15 @@ static const int8_t poly_settings [SETTINGS_NUM][NUM_LANG * 4] = {
 		/*  ih-RU*/  0,-128,0,50,
 		/*  ab-GE*/  0,-128,0,50,
 		/*  az-IR*/  0,42,0,52,
-		/*  ht-HT*/  0,-128,0,50
+		/*  ht-HT*/  0,-128,0,50,
+		/*  cw-US*/  0,-128,0,50,
+		/*  ci-US*/  0,-128,0,50,
+		/*  mu-US*/  0,-128,0,50,
+		/*  ap-US*/  0,-128,0,50,
+		/*  np-US*/  0,28,0,50,
+		/*  ls-US*/  0,28,0,50,
+		/*  mc-CA*/  0,-128,0,50,
+		/*  pq-CA*/  0,-128,0,50
 	},
 	// {letter.voffset}
 	{
@@ -16052,7 +16492,15 @@ static const int8_t poly_settings [SETTINGS_NUM][NUM_LANG * 4] = {
 		/*  ih-RU*/  0,-128,0,12,
 		/*  ab-GE*/  0,-128,0,12,
 		/*  az-IR*/  0,0,0,12,
-		/*  ht-HT*/  0,-128,0,9
+		/*  ht-HT*/  0,-128,0,9,
+		/*  cw-US*/  0,-128,0,9,
+		/*  ci-US*/  0,-128,0,9,
+		/*  mu-US*/  0,-128,0,9,
+		/*  ap-US*/  0,-128,0,9,
+		/*  np-US*/  0,0,0,9,
+		/*  ls-US*/  0,0,0,9,
+		/*  mc-CA*/  0,-128,0,9,
+		/*  pq-CA*/  0,-128,0,9
 	},
 	// {num.hoffset}
 	{
@@ -16337,7 +16785,15 @@ static const int8_t poly_settings [SETTINGS_NUM][NUM_LANG * 4] = {
 		/*  ih-RU*/  0,30,0,55,
 		/*  ab-GE*/  0,30,0,55,
 		/*  az-IR*/  0,27,0,52,
-		/*  ht-HT*/  0,28,0,50
+		/*  ht-HT*/  0,28,0,50,
+		/*  cw-US*/  0,28,0,50,
+		/*  ci-US*/  0,28,0,50,
+		/*  mu-US*/  0,28,0,50,
+		/*  ap-US*/  0,28,0,50,
+		/*  np-US*/  0,28,0,50,
+		/*  ls-US*/  0,28,0,50,
+		/*  mc-CA*/  0,28,0,50,
+		/*  pq-CA*/  0,28,0,50
 	},
 	// {num.voffset}
 	{
@@ -16622,7 +17078,15 @@ static const int8_t poly_settings [SETTINGS_NUM][NUM_LANG * 4] = {
 		/*  ih-RU*/  0,0,0,15,
 		/*  ab-GE*/  0,0,0,15,
 		/*  az-IR*/  0,0,0,12,
-		/*  ht-HT*/  0,0,0,12
+		/*  ht-HT*/  0,0,0,12,
+		/*  cw-US*/  0,0,0,12,
+		/*  ci-US*/  0,0,0,12,
+		/*  mu-US*/  0,0,0,12,
+		/*  ap-US*/  0,0,0,12,
+		/*  np-US*/  0,0,0,12,
+		/*  ls-US*/  0,0,0,12,
+		/*  mc-CA*/  0,0,0,12,
+		/*  pq-CA*/  0,0,0,12
 	},
 	// {sym.hoffset}
 	{
@@ -16907,7 +17371,15 @@ static const int8_t poly_settings [SETTINGS_NUM][NUM_LANG * 4] = {
 		/*  ih-RU*/  0,30,0,50,
 		/*  ab-GE*/  0,30,0,50,
 		/*  az-IR*/  0,42,0,52,
-		/*  ht-HT*/  0,28,0,50
+		/*  ht-HT*/  0,28,0,50,
+		/*  cw-US*/  0,28,0,50,
+		/*  ci-US*/  0,28,0,50,
+		/*  mu-US*/  0,28,0,50,
+		/*  ap-US*/  0,28,0,50,
+		/*  np-US*/  0,28,0,50,
+		/*  ls-US*/  0,28,0,50,
+		/*  mc-CA*/  0,28,0,50,
+		/*  pq-CA*/  0,28,0,50
 	},
 	// {sym.voffset}
 	{
@@ -17192,7 +17664,15 @@ static const int8_t poly_settings [SETTINGS_NUM][NUM_LANG * 4] = {
 		/*  ih-RU*/  0,0,0,12,
 		/*  ab-GE*/  0,0,0,12,
 		/*  az-IR*/  0,0,0,12,
-		/*  ht-HT*/  0,0,0,12
+		/*  ht-HT*/  0,0,0,12,
+		/*  cw-US*/  0,0,0,12,
+		/*  ci-US*/  0,0,0,12,
+		/*  mu-US*/  0,0,0,12,
+		/*  ap-US*/  0,0,0,12,
+		/*  np-US*/  0,0,0,12,
+		/*  ls-US*/  0,0,0,12,
+		/*  mc-CA*/  0,0,0,12,
+		/*  pq-CA*/  0,0,0,12
 	},
 	// {letter.altgrhalf}
 	{
@@ -17477,7 +17957,15 @@ static const int8_t poly_settings [SETTINGS_NUM][NUM_LANG * 4] = {
 		/*  ih-RU*/  0,0,0,0,
 		/*  ab-GE*/  0,0,0,0,
 		/*  az-IR*/  0,0,0,1,
-		/*  ht-HT*/  0,0,0,0
+		/*  ht-HT*/  0,0,0,0,
+		/*  cw-US*/  0,0,0,0,
+		/*  ci-US*/  0,0,0,0,
+		/*  mu-US*/  0,0,0,0,
+		/*  ap-US*/  0,0,0,0,
+		/*  np-US*/  0,0,0,0,
+		/*  ls-US*/  0,0,0,0,
+		/*  mc-CA*/  0,0,0,0,
+		/*  pq-CA*/  0,0,0,0
 	},
 	// {num.altgrhalf}
 	{
@@ -17762,7 +18250,15 @@ static const int8_t poly_settings [SETTINGS_NUM][NUM_LANG * 4] = {
 		/*  ih-RU*/  0,0,0,0,
 		/*  ab-GE*/  0,0,0,0,
 		/*  az-IR*/  0,0,0,0,
-		/*  ht-HT*/  0,0,0,0
+		/*  ht-HT*/  0,0,0,0,
+		/*  cw-US*/  0,0,0,0,
+		/*  ci-US*/  0,0,0,0,
+		/*  mu-US*/  0,0,0,0,
+		/*  ap-US*/  0,0,0,0,
+		/*  np-US*/  0,0,0,0,
+		/*  ls-US*/  0,0,0,0,
+		/*  mc-CA*/  0,0,0,0,
+		/*  pq-CA*/  0,0,0,0
 	},
 	// {sym.altgrhalf}
 	{
@@ -18047,7 +18543,15 @@ static const int8_t poly_settings [SETTINGS_NUM][NUM_LANG * 4] = {
 		/*  ih-RU*/  0,0,0,0,
 		/*  ab-GE*/  0,0,0,0,
 		/*  az-IR*/  0,0,0,0,
-		/*  ht-HT*/  0,0,0,0
+		/*  ht-HT*/  0,0,0,0,
+		/*  cw-US*/  0,0,0,0,
+		/*  ci-US*/  0,0,0,0,
+		/*  mu-US*/  0,0,0,0,
+		/*  ap-US*/  0,0,0,0,
+		/*  np-US*/  0,0,0,0,
+		/*  ls-US*/  0,0,0,0,
+		/*  mc-CA*/  0,0,0,0,
+		/*  pq-CA*/  0,0,0,0
 	},
 	// {letter.heldhoffset}
 	{
@@ -18332,7 +18836,15 @@ static const int8_t poly_settings [SETTINGS_NUM][NUM_LANG * 4] = {
 		/*  ih-RU*/  0,0,0,-56,
 		/*  ab-GE*/  0,0,0,-56,
 		/*  az-IR*/  0,0,0,-56,
-		/*  ht-HT*/  0,0,0,-56
+		/*  ht-HT*/  0,0,0,-56,
+		/*  cw-US*/  0,0,0,-56,
+		/*  ci-US*/  0,0,0,-56,
+		/*  mu-US*/  0,0,0,-56,
+		/*  ap-US*/  0,0,0,-56,
+		/*  np-US*/  0,0,0,-56,
+		/*  ls-US*/  0,0,0,-56,
+		/*  mc-CA*/  0,0,0,-56,
+		/*  pq-CA*/  0,0,0,-56
 	},
 	// {letter.heldvoffset}
 	{
@@ -18617,7 +19129,15 @@ static const int8_t poly_settings [SETTINGS_NUM][NUM_LANG * 4] = {
 		/*  ih-RU*/  0,0,0,-15,
 		/*  ab-GE*/  0,0,0,-15,
 		/*  az-IR*/  0,0,0,-15,
-		/*  ht-HT*/  0,0,0,-15
+		/*  ht-HT*/  0,0,0,-15,
+		/*  cw-US*/  0,0,0,-15,
+		/*  ci-US*/  0,0,0,-15,
+		/*  mu-US*/  0,0,0,-15,
+		/*  ap-US*/  0,0,0,-15,
+		/*  np-US*/  0,0,0,-15,
+		/*  ls-US*/  0,0,0,-15,
+		/*  mc-CA*/  0,0,0,-15,
+		/*  pq-CA*/  0,0,0,-15
 	},
 	// {num.heldhoffset}
 	{
@@ -18902,7 +19422,15 @@ static const int8_t poly_settings [SETTINGS_NUM][NUM_LANG * 4] = {
 		/*  ih-RU*/  0,0,0,-56,
 		/*  ab-GE*/  0,0,0,-56,
 		/*  az-IR*/  0,0,0,-56,
-		/*  ht-HT*/  0,0,0,-56
+		/*  ht-HT*/  0,0,0,-56,
+		/*  cw-US*/  0,0,0,-56,
+		/*  ci-US*/  0,0,0,-56,
+		/*  mu-US*/  0,0,0,-56,
+		/*  ap-US*/  0,0,0,-56,
+		/*  np-US*/  0,0,0,-56,
+		/*  ls-US*/  0,0,0,-56,
+		/*  mc-CA*/  0,0,0,-56,
+		/*  pq-CA*/  0,0,0,-56
 	},
 	// {num.heldvoffset}
 	{
@@ -19187,7 +19715,15 @@ static const int8_t poly_settings [SETTINGS_NUM][NUM_LANG * 4] = {
 		/*  ih-RU*/  0,0,0,-13,
 		/*  ab-GE*/  0,0,0,-13,
 		/*  az-IR*/  0,0,0,-13,
-		/*  ht-HT*/  0,0,0,-13
+		/*  ht-HT*/  0,0,0,-13,
+		/*  cw-US*/  0,0,0,-13,
+		/*  ci-US*/  0,0,0,-13,
+		/*  mu-US*/  0,0,0,-13,
+		/*  ap-US*/  0,0,0,-13,
+		/*  np-US*/  0,0,0,-13,
+		/*  ls-US*/  0,0,0,-13,
+		/*  mc-CA*/  0,0,0,-13,
+		/*  pq-CA*/  0,0,0,-13
 	},
 	// {sym.heldhoffset}
 	{
@@ -19472,7 +20008,15 @@ static const int8_t poly_settings [SETTINGS_NUM][NUM_LANG * 4] = {
 		/*  ih-RU*/  0,0,0,-56,
 		/*  ab-GE*/  0,0,0,-56,
 		/*  az-IR*/  0,0,0,-56,
-		/*  ht-HT*/  0,0,0,-56
+		/*  ht-HT*/  0,0,0,-56,
+		/*  cw-US*/  0,0,0,-56,
+		/*  ci-US*/  0,0,0,-56,
+		/*  mu-US*/  0,0,0,-56,
+		/*  ap-US*/  0,0,0,-56,
+		/*  np-US*/  0,0,0,-56,
+		/*  ls-US*/  0,0,0,-56,
+		/*  mc-CA*/  0,0,0,-56,
+		/*  pq-CA*/  0,0,0,-56
 	},
 	// {sym.heldvoffset}
 	{
@@ -19757,7 +20301,15 @@ static const int8_t poly_settings [SETTINGS_NUM][NUM_LANG * 4] = {
 		/*  ih-RU*/  0,0,0,-15,
 		/*  ab-GE*/  0,0,0,-15,
 		/*  az-IR*/  0,0,0,-15,
-		/*  ht-HT*/  0,0,0,-15
+		/*  ht-HT*/  0,0,0,-15,
+		/*  cw-US*/  0,0,0,-15,
+		/*  ci-US*/  0,0,0,-15,
+		/*  mu-US*/  0,0,0,-15,
+		/*  ap-US*/  0,0,0,-15,
+		/*  np-US*/  0,0,0,-15,
+		/*  ls-US*/  0,0,0,-15,
+		/*  mc-CA*/  0,0,0,-15,
+		/*  pq-CA*/  0,0,0,-15
 	}
 //[[[end]]]
 };
@@ -20151,6 +20703,14 @@ static const uint8_t shift_preview_redundant[NUM_LANG][7] = {
     {0xFF, 0xFF, 0xFF, 0x03, 0x00, 0x98, 0x0D},  /* ab-GE */
     {0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00},  /* az-IR */
     {0xFF, 0xFF, 0xFF, 0x03, 0x00, 0x00, 0x00},  /* ht-HT */
+    {0xFF, 0xFF, 0xFF, 0x03, 0x00, 0x08, 0x00},  /* cw-US */
+    {0xFF, 0xFF, 0xFF, 0x03, 0x00, 0x00, 0x00},  /* ci-US */
+    {0xFF, 0xFF, 0xFF, 0x03, 0x00, 0x00, 0x00},  /* mu-US */
+    {0xFF, 0xFF, 0xFF, 0x03, 0x00, 0x80, 0x00},  /* ap-US */
+    {0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00},  /* np-US */
+    {0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00},  /* ls-US */
+    {0xFF, 0xFF, 0xFF, 0x03, 0x00, 0x18, 0x00},  /* mc-CA */
+    {0xFF, 0xFF, 0xFF, 0x03, 0x00, 0x98, 0x00},  /* pq-CA */
 };
 //[[[end]]]
 
@@ -33132,7 +33692,8 @@ static const uint16_t os_legend_start[NUM_LANG + 1] = {
     10244, 10298, 10340, 10341, 10345, 10362, 10372, 10388, 10400, 10437, 10440, 10531, 10580, 10612, 10621, 10649,
     10678, 10770, 10825, 10864, 10907, 11003, 11003, 11003, 11003, 11039, 11103, 11114, 11123, 11216, 11231, 11252,
     11387, 11539, 11593, 11642, 11651, 11681, 11797, 11937, 11978, 12011, 12077, 12157, 12220, 12315, 12410, 12501,
-    12625, 12748, 12845, 12845, 12845, 12845, 12845, 12845, 12845, 12845, 12848,
+    12625, 12748, 12845, 12845, 12845, 12845, 12845, 12845, 12845, 12845, 12848, 12848, 12848, 12848, 12848, 12848,
+    12848, 12848, 12848,
 };
 //[[[end]]]
 #endif // POLYKYBD_FULL_LANG_TABLES
@@ -34965,7 +35526,7 @@ static const shift_altgr_t shift_altgr[] = {
     {LANG_AZAZ, OS_LEGEND_MACOS, 47, U":"},  /* KC_SEMICOLON */
     {LANG_AZAZ, OS_LEGEND_MACOS, 48, U"\""},  /* KC_QUOTE */
     {LANG_AZAZ, OS_LEGEND_MACOS, 50, U"\U0000201E"},  /* KC_COMMA */
-    {LANG_AZAZ, OS_LEGEND_MACOS, 51, NULL},  /* KC_DOT */
+    {LANG_AZAZ, OS_LEGEND_MACOS, 51, U"\U00000294"},  /* KC_DOT */
     {LANG_AZAZ, OS_LEGEND_MACOS, 52, U"\U000000BF"},  /* KC_SLASH */
     {LANG_AZAZ, OS_LEGEND_LINUX, 53, U"\U000000A6"},  /* KC_NONUS_BACKSLASH */
     {LANG_ISIS, OS_LEGEND_LINUX, 1, U"\U00002018"},  /* KC_B */
@@ -40752,6 +41313,101 @@ static const shift_altgr_t shift_altgr[] = {
     {LANG_HTHT, OS_LEGEND_WINDOWS | OS_LEGEND_LINUX | OS_LEGEND_MACOS, 41, U"\U00002014"},  /* KC_MINUS */
     {LANG_HTHT, OS_LEGEND_WINDOWS | OS_LEGEND_LINUX | OS_LEGEND_MACOS, 47, U"\U00002116"},  /* KC_SEMICOLON */
     {LANG_HTHT, OS_LEGEND_WINDOWS | OS_LEGEND_LINUX | OS_LEGEND_MACOS, 52, U"\U000000BF"},  /* KC_SLASH */
+    {LANG_CWUS, OS_LEGEND_WINDOWS | OS_LEGEND_LINUX | OS_LEGEND_MACOS, 27, U"\U000020AC"},  /* KC_2 */
+    {LANG_CWUS, OS_LEGEND_WINDOWS | OS_LEGEND_LINUX | OS_LEGEND_MACOS, 28, NULL},  /* KC_3 */
+    {LANG_CWUS, OS_LEGEND_WINDOWS | OS_LEGEND_LINUX | OS_LEGEND_MACOS, 29, NULL},  /* KC_4 */
+    {LANG_CWUS, OS_LEGEND_WINDOWS | OS_LEGEND_LINUX | OS_LEGEND_MACOS, 31, NULL},  /* KC_6 */
+    {LANG_CWUS, OS_LEGEND_WINDOWS | OS_LEGEND_LINUX | OS_LEGEND_MACOS, 33, NULL},  /* KC_8 */
+    {LANG_CWUS, OS_LEGEND_WINDOWS | OS_LEGEND_LINUX | OS_LEGEND_MACOS, 41, U"\U00002014"},  /* KC_MINUS */
+    {LANG_CWUS, OS_LEGEND_WINDOWS | OS_LEGEND_LINUX | OS_LEGEND_MACOS, 43, U"{"},  /* KC_LBRC */
+    {LANG_CWUS, OS_LEGEND_WINDOWS | OS_LEGEND_LINUX | OS_LEGEND_MACOS, 44, U"}"},  /* KC_RBRC */
+    {LANG_CWUS, OS_LEGEND_WINDOWS | OS_LEGEND_LINUX | OS_LEGEND_MACOS, 48, U"\""},  /* KC_QUOTE */
+    {LANG_CIUS, OS_LEGEND_WINDOWS | OS_LEGEND_LINUX | OS_LEGEND_MACOS, 0, U"\U000000C1"},  /* KC_A */
+    {LANG_CIUS, OS_LEGEND_WINDOWS | OS_LEGEND_LINUX | OS_LEGEND_MACOS, 8, U"\U000000CD"},  /* KC_I */
+    {LANG_CIUS, OS_LEGEND_WINDOWS | OS_LEGEND_LINUX | OS_LEGEND_MACOS, 14, U"\U000000D3"},  /* KC_O */
+    {LANG_CIUS, OS_LEGEND_WINDOWS | OS_LEGEND_LINUX | OS_LEGEND_MACOS, 27, U"\U000020AC"},  /* KC_2 */
+    {LANG_CIUS, OS_LEGEND_WINDOWS | OS_LEGEND_LINUX | OS_LEGEND_MACOS, 28, NULL},  /* KC_3 */
+    {LANG_CIUS, OS_LEGEND_WINDOWS | OS_LEGEND_LINUX | OS_LEGEND_MACOS, 29, NULL},  /* KC_4 */
+    {LANG_CIUS, OS_LEGEND_WINDOWS | OS_LEGEND_LINUX | OS_LEGEND_MACOS, 31, NULL},  /* KC_6 */
+    {LANG_CIUS, OS_LEGEND_WINDOWS | OS_LEGEND_LINUX | OS_LEGEND_MACOS, 33, NULL},  /* KC_8 */
+    {LANG_CIUS, OS_LEGEND_WINDOWS | OS_LEGEND_LINUX | OS_LEGEND_MACOS, 41, U"\U00002014"},  /* KC_MINUS */
+    {LANG_CIUS, OS_LEGEND_WINDOWS | OS_LEGEND_LINUX | OS_LEGEND_MACOS, 43, U"{"},  /* KC_LBRC */
+    {LANG_CIUS, OS_LEGEND_WINDOWS | OS_LEGEND_LINUX | OS_LEGEND_MACOS, 44, U"}"},  /* KC_RBRC */
+    {LANG_CIUS, OS_LEGEND_WINDOWS | OS_LEGEND_LINUX | OS_LEGEND_MACOS, 48, U"\""},  /* KC_QUOTE */
+    {LANG_CIUS, OS_LEGEND_WINDOWS | OS_LEGEND_LINUX | OS_LEGEND_MACOS, 50, NULL},  /* KC_COMMA */
+    {LANG_CIUS, OS_LEGEND_WINDOWS | OS_LEGEND_LINUX | OS_LEGEND_MACOS, 51, NULL},  /* KC_DOT */
+    {LANG_MUUS, OS_LEGEND_WINDOWS | OS_LEGEND_LINUX | OS_LEGEND_MACOS, 16, U"Q"},  /* KC_Q */
+    {LANG_MUUS, OS_LEGEND_WINDOWS | OS_LEGEND_LINUX | OS_LEGEND_MACOS, 27, U"\U000020AC"},  /* KC_2 */
+    {LANG_MUUS, OS_LEGEND_WINDOWS | OS_LEGEND_LINUX | OS_LEGEND_MACOS, 28, U"\U00002039"},  /* KC_3 */
+    {LANG_MUUS, OS_LEGEND_WINDOWS | OS_LEGEND_LINUX | OS_LEGEND_MACOS, 29, U"\U0000203A"},  /* KC_4 */
+    {LANG_MUUS, OS_LEGEND_WINDOWS | OS_LEGEND_LINUX | OS_LEGEND_MACOS, 31, NULL},  /* KC_6 */
+    {LANG_MUUS, OS_LEGEND_WINDOWS | OS_LEGEND_LINUX | OS_LEGEND_MACOS, 33, U"\U000000B0"},  /* KC_8 */
+    {LANG_MUUS, OS_LEGEND_WINDOWS | OS_LEGEND_LINUX | OS_LEGEND_MACOS, 41, U"\U00002014"},  /* KC_MINUS */
+    {LANG_MUUS, OS_LEGEND_WINDOWS | OS_LEGEND_LINUX | OS_LEGEND_MACOS, 47, U"\U000000DA"},  /* KC_SEMICOLON */
+    {LANG_MUUS, OS_LEGEND_WINDOWS | OS_LEGEND_LINUX | OS_LEGEND_MACOS, 52, U"\U000000BF"},  /* KC_SLASH */
+    {LANG_APUS, OS_LEGEND_WINDOWS | OS_LEGEND_LINUX | OS_LEGEND_MACOS, 0, U"\U000000C1"},  /* KC_A */
+    {LANG_APUS, OS_LEGEND_WINDOWS | OS_LEGEND_LINUX | OS_LEGEND_MACOS, 4, U"\U000000C9"},  /* KC_E */
+    {LANG_APUS, OS_LEGEND_WINDOWS | OS_LEGEND_LINUX | OS_LEGEND_MACOS, 8, U"\U000000CD"},  /* KC_I */
+    {LANG_APUS, OS_LEGEND_WINDOWS | OS_LEGEND_LINUX | OS_LEGEND_MACOS, 14, U"\U000000D3"},  /* KC_O */
+    {LANG_APUS, OS_LEGEND_WINDOWS | OS_LEGEND_LINUX | OS_LEGEND_MACOS, 20, U"\U000000DA"},  /* KC_U */
+    {LANG_APUS, OS_LEGEND_WINDOWS | OS_LEGEND_LINUX | OS_LEGEND_MACOS, 27, U"\U000020AC"},  /* KC_2 */
+    {LANG_APUS, OS_LEGEND_WINDOWS | OS_LEGEND_LINUX | OS_LEGEND_MACOS, 28, NULL},  /* KC_3 */
+    {LANG_APUS, OS_LEGEND_WINDOWS | OS_LEGEND_LINUX | OS_LEGEND_MACOS, 29, NULL},  /* KC_4 */
+    {LANG_APUS, OS_LEGEND_WINDOWS | OS_LEGEND_LINUX | OS_LEGEND_MACOS, 31, NULL},  /* KC_6 */
+    {LANG_APUS, OS_LEGEND_WINDOWS | OS_LEGEND_LINUX | OS_LEGEND_MACOS, 33, NULL},  /* KC_8 */
+    {LANG_APUS, OS_LEGEND_WINDOWS | OS_LEGEND_LINUX | OS_LEGEND_MACOS, 43, U"{"},  /* KC_LBRC */
+    {LANG_APUS, OS_LEGEND_WINDOWS | OS_LEGEND_LINUX | OS_LEGEND_MACOS, 44, U"}"},  /* KC_RBRC */
+    {LANG_APUS, OS_LEGEND_WINDOWS | OS_LEGEND_LINUX | OS_LEGEND_MACOS, 48, U"\""},  /* KC_QUOTE */
+    {LANG_APUS, OS_LEGEND_WINDOWS | OS_LEGEND_LINUX | OS_LEGEND_MACOS, 50, NULL},  /* KC_COMMA */
+    {LANG_APUS, OS_LEGEND_WINDOWS | OS_LEGEND_LINUX | OS_LEGEND_MACOS, 51, NULL},  /* KC_DOT */
+    {LANG_APUS, OS_LEGEND_WINDOWS | OS_LEGEND_LINUX | OS_LEGEND_MACOS, 52, U"\U00100068"},  /* KC_SLASH */
+    {LANG_NPUS, OS_LEGEND_WINDOWS | OS_LEGEND_LINUX | OS_LEGEND_MACOS, 27, U"\U000020AC"},  /* KC_2 */
+    {LANG_NPUS, OS_LEGEND_WINDOWS | OS_LEGEND_LINUX | OS_LEGEND_MACOS, 28, U"\U00002039"},  /* KC_3 */
+    {LANG_NPUS, OS_LEGEND_WINDOWS | OS_LEGEND_LINUX | OS_LEGEND_MACOS, 29, U"\U0000203A"},  /* KC_4 */
+    {LANG_NPUS, OS_LEGEND_WINDOWS | OS_LEGEND_LINUX | OS_LEGEND_MACOS, 31, NULL},  /* KC_6 */
+    {LANG_NPUS, OS_LEGEND_WINDOWS | OS_LEGEND_LINUX | OS_LEGEND_MACOS, 33, U"\U000000B0"},  /* KC_8 */
+    {LANG_NPUS, OS_LEGEND_WINDOWS | OS_LEGEND_LINUX | OS_LEGEND_MACOS, 35, U"\U0000201A"},  /* KC_0 */
+    {LANG_NPUS, OS_LEGEND_WINDOWS | OS_LEGEND_LINUX | OS_LEGEND_MACOS, 41, U"\U00002014"},  /* KC_MINUS */
+    {LANG_NPUS, OS_LEGEND_WINDOWS | OS_LEGEND_LINUX | OS_LEGEND_MACOS, 47, NULL},  /* KC_SEMICOLON */
+    {LANG_NPUS, OS_LEGEND_WINDOWS | OS_LEGEND_LINUX | OS_LEGEND_MACOS, 48, NULL},  /* KC_QUOTE */
+    {LANG_NPUS, OS_LEGEND_WINDOWS | OS_LEGEND_LINUX | OS_LEGEND_MACOS, 52, U"\U000000BF"},  /* KC_SLASH */
+    {LANG_LSUS, OS_LEGEND_WINDOWS | OS_LEGEND_LINUX | OS_LEGEND_MACOS, 4, U"E"},  /* KC_E */
+    {LANG_LSUS, OS_LEGEND_WINDOWS | OS_LEGEND_LINUX | OS_LEGEND_MACOS, 5, U"F"},  /* KC_F */
+    {LANG_LSUS, OS_LEGEND_WINDOWS | OS_LEGEND_LINUX | OS_LEGEND_MACOS, 9, U"J"},  /* KC_J */
+    {LANG_LSUS, OS_LEGEND_WINDOWS | OS_LEGEND_LINUX | OS_LEGEND_MACOS, 14, U"O"},  /* KC_O */
+    {LANG_LSUS, OS_LEGEND_WINDOWS | OS_LEGEND_LINUX | OS_LEGEND_MACOS, 17, U"R"},  /* KC_R */
+    {LANG_LSUS, OS_LEGEND_WINDOWS | OS_LEGEND_LINUX | OS_LEGEND_MACOS, 21, U"V"},  /* KC_V */
+    {LANG_LSUS, OS_LEGEND_WINDOWS | OS_LEGEND_LINUX | OS_LEGEND_MACOS, 25, U"Z"},  /* KC_Z */
+    {LANG_LSUS, OS_LEGEND_WINDOWS | OS_LEGEND_LINUX | OS_LEGEND_MACOS, 27, U"\U000020AC"},  /* KC_2 */
+    {LANG_LSUS, OS_LEGEND_WINDOWS | OS_LEGEND_LINUX | OS_LEGEND_MACOS, 28, U"\U00002039"},  /* KC_3 */
+    {LANG_LSUS, OS_LEGEND_WINDOWS | OS_LEGEND_LINUX | OS_LEGEND_MACOS, 29, U"\U0000203A"},  /* KC_4 */
+    {LANG_LSUS, OS_LEGEND_WINDOWS | OS_LEGEND_LINUX | OS_LEGEND_MACOS, 31, NULL},  /* KC_6 */
+    {LANG_LSUS, OS_LEGEND_WINDOWS | OS_LEGEND_LINUX | OS_LEGEND_MACOS, 33, U"\U000000B0"},  /* KC_8 */
+    {LANG_LSUS, OS_LEGEND_WINDOWS | OS_LEGEND_LINUX | OS_LEGEND_MACOS, 41, U"\U00002014"},  /* KC_MINUS */
+    {LANG_LSUS, OS_LEGEND_WINDOWS | OS_LEGEND_LINUX | OS_LEGEND_MACOS, 47, U":"},  /* KC_SEMICOLON */
+    {LANG_LSUS, OS_LEGEND_WINDOWS | OS_LEGEND_LINUX | OS_LEGEND_MACOS, 52, U"\U000000BF"},  /* KC_SLASH */
+    {LANG_MCCA, OS_LEGEND_WINDOWS | OS_LEGEND_LINUX | OS_LEGEND_MACOS, 27, U"\U000020AC"},  /* KC_2 */
+    {LANG_MCCA, OS_LEGEND_WINDOWS | OS_LEGEND_LINUX | OS_LEGEND_MACOS, 28, NULL},  /* KC_3 */
+    {LANG_MCCA, OS_LEGEND_WINDOWS | OS_LEGEND_LINUX | OS_LEGEND_MACOS, 29, NULL},  /* KC_4 */
+    {LANG_MCCA, OS_LEGEND_WINDOWS | OS_LEGEND_LINUX | OS_LEGEND_MACOS, 31, NULL},  /* KC_6 */
+    {LANG_MCCA, OS_LEGEND_WINDOWS | OS_LEGEND_LINUX | OS_LEGEND_MACOS, 33, NULL},  /* KC_8 */
+    {LANG_MCCA, OS_LEGEND_WINDOWS | OS_LEGEND_LINUX | OS_LEGEND_MACOS, 41, U"\U00002014"},  /* KC_MINUS */
+    {LANG_MCCA, OS_LEGEND_WINDOWS | OS_LEGEND_LINUX | OS_LEGEND_MACOS, 43, U"{"},  /* KC_LBRC */
+    {LANG_MCCA, OS_LEGEND_WINDOWS | OS_LEGEND_LINUX | OS_LEGEND_MACOS, 44, U"}"},  /* KC_RBRC */
+    {LANG_MCCA, OS_LEGEND_WINDOWS | OS_LEGEND_LINUX | OS_LEGEND_MACOS, 48, U"\""},  /* KC_QUOTE */
+    {LANG_MCCA, OS_LEGEND_WINDOWS | OS_LEGEND_LINUX | OS_LEGEND_MACOS, 50, NULL},  /* KC_COMMA */
+    {LANG_MCCA, OS_LEGEND_WINDOWS | OS_LEGEND_LINUX | OS_LEGEND_MACOS, 51, NULL},  /* KC_DOT */
+    {LANG_MCCA, OS_LEGEND_WINDOWS | OS_LEGEND_LINUX | OS_LEGEND_MACOS, 52, U"\U000000BF"},  /* KC_SLASH */
+    {LANG_PQCA, OS_LEGEND_WINDOWS | OS_LEGEND_LINUX | OS_LEGEND_MACOS, 27, U"\U000020AC"},  /* KC_2 */
+    {LANG_PQCA, OS_LEGEND_WINDOWS | OS_LEGEND_LINUX | OS_LEGEND_MACOS, 28, U"\U00002039"},  /* KC_3 */
+    {LANG_PQCA, OS_LEGEND_WINDOWS | OS_LEGEND_LINUX | OS_LEGEND_MACOS, 29, U"\U0000203A"},  /* KC_4 */
+    {LANG_PQCA, OS_LEGEND_WINDOWS | OS_LEGEND_LINUX | OS_LEGEND_MACOS, 31, NULL},  /* KC_6 */
+    {LANG_PQCA, OS_LEGEND_WINDOWS | OS_LEGEND_LINUX | OS_LEGEND_MACOS, 33, U"\U000000B0"},  /* KC_8 */
+    {LANG_PQCA, OS_LEGEND_WINDOWS | OS_LEGEND_LINUX | OS_LEGEND_MACOS, 41, U"\U00002014"},  /* KC_MINUS */
+    {LANG_PQCA, OS_LEGEND_WINDOWS | OS_LEGEND_LINUX | OS_LEGEND_MACOS, 43, U"{"},  /* KC_LBRC */
+    {LANG_PQCA, OS_LEGEND_WINDOWS | OS_LEGEND_LINUX | OS_LEGEND_MACOS, 44, U"}"},  /* KC_RBRC */
+    {LANG_PQCA, OS_LEGEND_WINDOWS | OS_LEGEND_LINUX | OS_LEGEND_MACOS, 47, U":"},  /* KC_SEMICOLON */
+    {LANG_PQCA, OS_LEGEND_WINDOWS | OS_LEGEND_LINUX | OS_LEGEND_MACOS, 52, U"\U000000BF"},  /* KC_SLASH */
 };
 static const uint16_t shift_altgr_start[NUM_LANG + 1] = {
     0, 10, 51, 99, 135, 165, 194, 252, 253, 253, 274, 309, 335, 352, 365, 395,
@@ -40771,7 +41427,8 @@ static const uint16_t shift_altgr_start[NUM_LANG + 1] = {
     6029, 6064, 6100, 6113, 6127, 6144, 6160, 6176, 6190, 6209, 6211, 6244, 6284, 6313, 6325, 6349,
     6374, 6448, 6512, 6561, 6576, 6614, 6650, 6650, 6650, 6659, 6669, 6679, 6680, 6716, 6755, 6773,
     6825, 6855, 6873, 6889, 6895, 6910, 6945, 6969, 7003, 7026, 7079, 7143, 7201, 7258, 7306, 7354,
-    7398, 7444, 7487, 7490, 7496, 7514, 7514, 7526, 7544, 7562, 7572,
+    7398, 7444, 7487, 7490, 7496, 7514, 7514, 7526, 7544, 7562, 7572, 7581, 7595, 7604, 7620, 7630,
+    7645, 7657, 7667,
 };
 //[[[end]]]
 #else
@@ -41494,6 +42151,14 @@ static uint32_t lang_uint32 [] = {
     LANGSTR_TO_UI32("abGE"),
     LANGSTR_TO_UI32("azIR"),
     LANGSTR_TO_UI32("htHT"),
+    LANGSTR_TO_UI32("cwUS"),
+    LANGSTR_TO_UI32("ciUS"),
+    LANGSTR_TO_UI32("muUS"),
+    LANGSTR_TO_UI32("apUS"),
+    LANGSTR_TO_UI32("npUS"),
+    LANGSTR_TO_UI32("lsUS"),
+    LANGSTR_TO_UI32("mcCA"),
+    LANGSTR_TO_UI32("pqCA"),
     //[[[end]]]
 };
 
@@ -41734,6 +42399,20 @@ static const uint32_t joined_text[][1 + UOUT_PRESS_TEXT] = {
 {0xE52E, 0x0067, 0x0303}, // g̃
 {0xE52F, 0x006C, 0x0325}, // l̥
 {0xE530, 0x0072, 0x0325}, // r̥
+{0xE531, 0x0078, 0x030C}, // x̌
+{0xE532, 0x0078, 0x0323}, // x̣
+{0xE533, 0x0078, 0x0302}, // x̂
+{0xE534, 0x0071, 0x0313}, // q̓
+{0xE535, 0x0077, 0x0313}, // w̓
+{0xE536, 0x0074, 0x0313}, // t̓
+{0xE537, 0x0079, 0x0313}, // y̓
+{0xE538, 0x0070, 0x0313}, // p̓
+{0xE539, 0x006B, 0x0313}, // k̓
+{0xE53A, 0x006C, 0x0313}, // l̓
+{0xE53B, 0x019B, 0x0313}, // ƛ̓
+{0xE53C, 0x0063, 0x0313}, // c̓
+{0xE53D, 0x010D, 0x0313}, // č̓
+{0xE53E, 0x0064, 0x1DBB}, // dᶻ
 {0xE568, 0x0716, 0x0308}, // ܖ̈
 {0xFEF5, 0x0644, 0x0622}, // لآ
 {0xFEF7, 0x0644, 0x0623}, // لأ

@@ -757,6 +757,14 @@ static const char k_lang_codes[] =
     "abGE"
     "azIR"
     "htHT"
+    "cwUS"
+    "ciUS"
+    "muUS"
+    "apUS"
+    "npUS"
+    "lsUS"
+    "mcCA"
+    "pqCA"
     //[[[end]]]
     ;
 _Static_assert(sizeof(k_lang_codes) == NUM_LANG * 4u + 1u,
@@ -773,8 +781,8 @@ _ver, _crc = lang_sets.check(languages)
 cog.outl(f"#define LANG_SET_VERSION {_ver}u")
 cog.outl(f"#define LANG_SET_CRC32   0x{_crc:08x}u")
 ]]]*/
-#define LANG_SET_VERSION 12u
-#define LANG_SET_CRC32   0x0aca0a28u
+#define LANG_SET_VERSION 13u
+#define LANG_SET_CRC32   0xea34ec20u
 //[[[end]]]
 
 // The language tag of each built-in language (protocol v47), 9 bytes each, indexed by
@@ -1076,8 +1084,16 @@ static const char k_lang_tags[] =
     "ab\0\0\0\0\0GE"  // ab-GE
     "az\0ArabIR"  // az-Arab-IR
     "ht\0\0\0\0\0HT"  // ht-HT
+    "cho\0\0\0\0US"  // cho-US
+    "cic\0\0\0\0US"  // cic-US
+    "mus\0\0\0\0US"  // mus-US
+    "apw\0\0\0\0US"  // apw-US
+    "nez\0\0\0\0US"  // nez-US
+    "lut\0\0\0\0US"  // lut-US
+    "mic\0\0\0\0CA"  // mic-CA
+    "pqm\0\0\0\0CA"  // pqm-CA
     ;
-#define LANG_SET_TAG_CRC32 0xcbebf47eu
+#define LANG_SET_TAG_CRC32 0x65b01f8cu
 //[[[end]]]
 _Static_assert(sizeof(k_lang_tags) == NUM_LANG * LANG_TAG_BYTES + 1u,
                "k_lang_tags must have one 9-byte entry per enum lang value");
@@ -1931,6 +1947,14 @@ static const uint8_t k_lang_pairs[NUM_LANG * 2u] = {
         0x01, 0x4e,  // abGE
         0x0b, 0x6b,  // azIR
         0x3c, 0x62,  // htHT
+        0xed, 0xe8,  // cwUS
+        0xee, 0xe8,  // ciUS
+        0xef, 0xe8,  // muUS
+        0xf0, 0xe8,  // apUS
+        0xf1, 0xe8,  // npUS
+        0xf2, 0xe8,  // lsUS
+        0xf3, 0x25,  // mcCA
+        0xf4, 0x25,  // pqCA
         //[[[end]]]
     };
 
@@ -1959,7 +1983,8 @@ static const char k_iso_lang[] =
         "slsmsnsosqsrssstsusvswtatetgthtitktltntotrtstttw"
         "tyugukuruzvevivowawoxhyiyozazhzuhwnhckzgnqkbtprr"
         "qaqbqccgdscbszatfusxctpzrltfbpgpilutopfkgtogjwuc"
-        "syolykacozmmmjbcnsljajnjtjkqbxdgmqmaxlumih"
+        "syolykacozmmmjbcnsljajnjtjkqbxdgmqmaxlumihcwcimu"
+        "apnplsmcpq"
         ;
     static const char k_iso_country[] =
         "ADAEAFAGAIALAMAOAQARASATAUAWAXAZBABBBDBEBFBGBHBI"

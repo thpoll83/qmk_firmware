@@ -9502,3 +9502,7 @@ aj-SE:
     KC_DOT: {altgr: "ARMENIAN_2026"}
     KC_SLASH: {altgr: 'U"–"'}
     KC_NONUS_BACKSLASH: {altgr: ""}
+
+ht-HT:
+  macos:
+    KC_NONUS_BACKSLASH: {base: "", shift: "", caps: ""}

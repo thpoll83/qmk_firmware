@@ -61,6 +61,21 @@ il-CA:
 ps-AF:
   letters: all
   why: AltGr types the letters of Urdu and Arabic that Pashto texts quote.
+kv-RU:
+  also: ӧ і
+  why: The two letters that Komi has and Russian has not. CLDR has no Komi.
+ma-RU:
+  also: ӓ ӧ ӱ ӹ ҥ
+  why: The letters of Meadow and Hill Mari that Russian has not. CLDR has no Mari.
+xl-RU:
+  also: ё
+  why: Russian names in Kalmyk text have ё, and no key types it without AltGr. CLDR has no Kalmyk.
+ih-RU:
+  also: щ
+  why: The key of щ has Ӏ, the letter that Ingush uses more. CLDR has no Ingush.
+ab-GE:
+  also: ҵ қ ӷ ӡ ҳ ԥ ҷ ҭ « »
+  why: Eight letters of the Abkhaz alphabet are on AltGr only, and so are the quotation marks. CLDR has no Abkhaz.
 se:
   also: â ǧ ǥ ǩ ʒ ǯ õ ö ä å æ ø ï
   why: The letters of the other Sámi languages (Lule, South, Skolt, Inari).

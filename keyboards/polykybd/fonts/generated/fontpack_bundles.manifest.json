@@ -909,14 +909,14 @@
       "index": 4,
       "slot_offset": 561152,
       "slot_size": 131072,
-      "total_size": 78556,
+      "total_size": 81020,
       "font_count": 1,
       "fonts": [
         {
           "all_fonts_index": 61440,
           "symbol": "NotoColorEmoji_Regular_LangFlags_20pt7b",
           "first": 57344,
-          "last": 57534
+          "last": 57540
         }
       ]
     },

@@ -85,7 +85,8 @@ class Use:
 
     def national(self, tag):
         """{row: AltGr character} of the national Windows layout, {} without one."""
-        if (self.contract[tag].get("windows") or {}).get("klid") in US_INTERNATIONAL:
+        windows = self.contract[tag].get("windows") or {}
+        if windows.get("klid") in US_INTERNATIONAL or windows.get("same_as"):
             return {}
         return {row: a for row, (a, _) in (self.typed.get(tag, {}).get("windows") or {}).items() if a}
 

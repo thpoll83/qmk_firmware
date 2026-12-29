@@ -15,8 +15,8 @@
 # linux    xkb           the layout the host app selects; none / not_compared as above
 # macos    source        the Apple input source (com.apple.keylayout.<source>), the PC
 #                        variant where Apple has one; none / offer / not_compared as above
-# linux, macos  same_as  with none, only "windows": the keycaps and the installed layout have
-#                        what the Windows layout of the language types
+# all           same_as  with none, a system that has a layout for the language: the keycaps and
+#                        the installed layout have what that one types
 #
 # After an edit run lang/scripts/snapshot_os_layouts.py: it checks this file against
 # Microsoft's list and the host app, and rewrites os_typed.yaml.
@@ -1117,3 +1117,35 @@ languages:
     windows: {klid: "00000439", why: "not on Microsoft's list; the Windows layout for this script, as for Hindi"}  # Devanagari - INSCRIPT
     linux: {xkb: "in"}
     macos: {source: Maithili}
+  kv-RU:
+    windows: {none: "no Windows layout types its letters", offer: "00000419", same_as: linux}  # Russian
+    linux: {xkb: "ru(kom)"}
+    macos: {none: "no Apple layout types its letters", offer: RussianWin, same_as: linux}
+  ma-RU:
+    windows: {none: "no Windows layout types its letters", offer: "00000419", same_as: linux}  # Russian
+    linux: {xkb: "ru(chm)"}
+    macos: {none: "no Apple layout types its letters", offer: RussianWin, same_as: linux}
+  xl-RU:
+    windows: {none: "no Windows layout types its letters", offer: "00000419", same_as: linux}  # Russian
+    linux: {xkb: "ru(xal)"}
+    macos: {none: "no Apple layout types its letters", offer: RussianWin, same_as: linux}
+  um-RU:
+    windows: {none: "no Windows layout types its letters", offer: "00000419", same_as: linux}  # Russian
+    linux: {xkb: "ru(udm)"}
+    macos: {none: "no Apple layout types its letters", offer: RussianWin, same_as: linux}
+  ih-RU:
+    windows: {none: "no Windows layout types its letters", offer: "00000419", same_as: macos}  # Russian
+    linux: {none: "no xkb layout types its letters", offer: "ru", same_as: macos}
+    macos: {source: Ingush}
+  ab-GE:
+    windows: {none: "no Windows layout types its letters", offer: "00000419", same_as: linux}  # Russian
+    linux: {xkb: "ru(ab)"}
+    macos: {none: "no Apple layout types its letters", offer: RussianWin, same_as: linux}
+  az-IR:
+    windows: {none: "no Windows layout types its letters", offer: "00000429", same_as: linux}  # Persian
+    linux: {xkb: "ir(azb)"}
+    macos: {none: "no Apple layout types its letters", offer: Persian, same_as: linux}
+  ht-HT:
+    windows: {none: "Windows has no layout for Haitian Creole", offer: "00000409", same_as: macos}  # US
+    linux: {none: "xkb has no layout for Haitian Creole", offer: "us", same_as: macos}
+    macos: {source: Haitian-Creole}

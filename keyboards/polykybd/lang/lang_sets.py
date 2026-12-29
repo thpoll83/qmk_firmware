@@ -57,6 +57,7 @@ PRIVATE_TAG_LANGS = {
     "sy": "syr", "ol": "sat", "yk": "sah", "oz": "osa", "ns": "nso",
     "lj": "smj", "aj": "sma", "nj": "smn", "tj": "sms",
     "kq": "kok", "bx": "brx", "dg": "doi", "mq": "mai",
+    "ma": "chm", "xl": "xal", "um": "udm", "ih": "inh",
 }
 
 # A second layout of a language that is already built in, whose tag keeps the language's

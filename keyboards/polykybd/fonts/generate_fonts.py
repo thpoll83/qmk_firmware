@@ -33,6 +33,7 @@ except ImportError:
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import fontpack  # noqa: E402  (sibling module: PlyF font-pack serializer/validator)
+import drawn_glyphs  # noqa: E402
 import invisible_signs  # noqa: E402
 
 # Committed structural manifest for the external-flash font pack (the build
@@ -234,6 +235,9 @@ def render(fc: str, entries, sources, categories, root: Path, quiet: bool):
                 sys.exit(f"fontconvert failed for entry {i} ({e.get('variant')}):\n"
                          f"  cmd: {' '.join(argv)}\n{res.stderr}")
             out = res.stdout
+            if not e.get("offset") and not e.get("sequence"):       # else the code points are other ones
+                cps = [cp for pair in e.get("ranges", []) for cp in (pair if isinstance(pair, (list, tuple)) else [pair])]
+                out = drawn_glyphs.patch(out, min(cps), max(cps))
         m = GFXFONT_RE.search(out)
         if not m:
             sys.exit(f"no GFXfont symbol in fontconvert output for entry {i} "

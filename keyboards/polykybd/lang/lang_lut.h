@@ -318,6 +318,14 @@ enum lang_layer {
     LANG_BXIN,
     LANG_DGIN,
     LANG_MQIN,
+    LANG_KVRU,
+    LANG_MARU,
+    LANG_XLRU,
+    LANG_UMRU,
+    LANG_IHRU,
+    LANG_ABGE,
+    LANG_AZIR,
+    LANG_HTHT,
     //[[[end]]]
     NUM_LANG };
 

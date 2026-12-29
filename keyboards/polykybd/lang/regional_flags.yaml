@@ -54,6 +54,11 @@ flags:
   - {id: crimean-tatar,       bit: 31, set: 4, langs: [ct-UA], block: [RU, UA-43, UA-40]}
   - {id: north-ossetia,       bit: 32, set: 4, langs: [os-RU], block: [GE]}
   - {id: taiwan,              bit: 33, glyph: TW,       langs: [zh-TW], block: [CN, HK, MO]}
+  - {id: komi,                bit: 34, set: 12, langs: [kv-RU]}
+  - {id: mari-el,             bit: 35, set: 12, langs: [ma-RU]}
+  - {id: kalmykia,            bit: 36, set: 12, langs: [xl-RU]}
+  - {id: udmurtia,            bit: 37, set: 12, langs: [um-RU]}
+  - {id: ingushetia,          bit: 38, set: 12, langs: [ih-RU]}
 
 # The flag a language shows while its regional flag is off, when that is not the
 # flag of the country in its code (or of FLAG_ALIAS / CUSTOM_FLAG in
@@ -100,4 +105,6 @@ badges:
   ug-CN: {text: "ئ"}
   ur-PK: {text: "اُ"}
   sd-PK: {text: "ڄ"}
+  ab-GE: {text: "Ҩ"}
+  az-IR: {text: "آ"}
   zh-TW: {text: "ㄅ", flag: false}

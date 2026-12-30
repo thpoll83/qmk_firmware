@@ -2,8 +2,10 @@
 """Count the answers that a computer loses from a PolyKybd.
 
 It sends one request, waits for the answer, then sends the next. Both requests only read:
-"which language is active" and a retired command that the keyboard refuses. Nothing on the
-keyboard changes. It runs with any released firmware.
+"which language is active" and a retired command that the keyboard refuses. Every 20 s it
+also tells the keyboard to stay awake: an idle keyboard answers slowly, and slow answers
+were never lost on the rig (run 52845152881). No setting changes. It runs with any released
+firmware.
 
 On a computer: quit PolyKybdHost, then run this file with PolyKybdHost's Python, from the
 PolyKybdHost folder::
@@ -26,6 +28,19 @@ VID, PIDS = 0x2021, (0x2007, 0x2008)
 USAGE_PAGE, USAGE = 0xFF61, 0x62
 CMDS = (7, 8)               # GET_LANG, and the retired GET_LANG_LIST
 WAIT_MS = 100               # no answer after this time: lost
+AWAKE = 15                  # IDLE_STATE, with 0: not idle
+AWAKE_S = 20
+QUICK_MS = 1.5              # an answer this fast was collected in the next USB cycle
+
+
+def stay_awake(dev):
+    """Sent between two counted requests. Its own answer is not counted."""
+    dev.write(bytes([0, 0x50, AWAKE, 0]) + bytes(61))
+    end = time.perf_counter() + 0.5
+    while time.perf_counter() < end:
+        r = bytes(dev.read(64, timeout=100) or b"")
+        if r[:2] == bytes([0x50, AWAKE]):
+            return
 
 
 def count(dev, requests, log):
@@ -36,8 +51,12 @@ def count(dev, requests, log):
     runs = collections.Counter()        # how many answers were lost in a row
     late = other = done = lost_now = lost = 0
     t0 = shown = time.perf_counter()
+    awake = 0.0
     try:
         while done < requests:
+            if not lost_now and time.perf_counter() - awake > AWAKE_S:
+                stay_awake(dev)
+                awake = time.perf_counter()
             cmd = CMDS[done % 2]
             dev.write(bytes([0, 0x50, cmd]) + bytes(62))
             t = time.perf_counter()
@@ -80,6 +99,8 @@ def count(dev, requests, log):
         f"lost in a row: {dict(sorted(runs.items()))}")
     log("answer time after the request: " + ", ".join(
         f"{'4 ms or more' if c == 4 else f'{c}-{c + 1} ms'}: {100 * cycles[c] / n:.1f}%" for c in sorted(cycles)))
+    quick = sum(c for step, c in times.items() if step < QUICK_MS * 4)
+    log(f"quick answers (under {QUICK_MS} ms), only these start a loss: {quick}")
     log("in 0.25 ms steps: " + " ".join(f"{s / 4:g}:{times[s]}" for s in sorted(times)))
     log(f"late answers: {late}   answers to another program: {other}")
     if other:

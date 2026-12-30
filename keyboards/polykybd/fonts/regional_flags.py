@@ -592,6 +592,43 @@ def shields(gold, star, black, red, collar):
 
 D |= shields('W', 'K', 'W', 'K', 'K')
 
+# The flag of Mon State (8 June 2018), language set 15: red, a standing golden hamsa that looks to
+# the hoist, with a raised tail of flames.
+HAMSA = """
+.......................#...
+......................##...
+.....................###...
+....................####.#.
+.......#...........#######.
+.....###..........########.
+....####..........#######..
+...######.........########.
+########..........##.######
+...######.........##.#####.
+.....####.........###.####.
+.....####........####.#####
+....#####........####.#####
+...#######......####.#####.
+..##########..######.####..
+..####.############.#####..
+..####..##########.#####...
+..#####..########.####.....
+...#####...#####.####......
+....#####......#######.....
+.....##########..######....
+.......########....#####...
+.........##.##........###..
+.........##.##.............
+.......####.####...........
+"""
+
+
+def hamsa(gold):
+    return {'mon': over(field('R'), mask(HAMSA, FW // 2, FH // 2, gold, 'K' if gold == 'W' else '', scale=1))}
+
+
+D |= hamsa('W')
+
 # ICONS: every drawn flag as a colour design, for the host's icons (PolyKybdHost draws
 # its icons from a copy of this file). yi and amazigh are drawn for the keyboard by
 # custom_flags.py, so they are not in D, which custom_flags.py registers as glyphs.
@@ -614,7 +651,7 @@ YAZ = """
 ##.....##.....##
 ##.....##.....##
 """
-ICONS = dict(D) | emblem(None) | shields('Y', 'G', 'K', 'D', 'W')
+ICONS = dict(D) | emblem(None) | shields('Y', 'G', 'K', 'D', 'W') | hamsa('Y')
 ICONS['amazigh'] = over(hstripes('B', 'G', 'Y'), mask(YAZ, FW // 2, FH // 2, 'R', '', scale=1))
 
 

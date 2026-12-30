@@ -933,6 +933,12 @@ const uint32_t* to_static_text(uint16_t keycode, led_t state) {
                 U"rsk-RS",
                 U"sgs-LT",
                 U"eo-001",
+                U"sje-SE",
+                U"sju-SE",
+                U"sjd-RU",
+                U"uz-AF",
+                U"mnw-MM",
+                U"rhg-MM",
                 //[[[end]]]
             };
             return lang_code[keycode - KCL_ENUS];

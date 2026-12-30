@@ -2674,6 +2674,137 @@
       "composite": true,
       "seq_first": 909600,
       "source_file": "NotoSansBengali-Regular.ttf"
+    },
+    "286": {
+      "size": 16,
+      "hinting": "auto",
+      "variant": "_CyrillicJoined_",
+      "render_height": 40,
+      "source": "noto-sans",
+      "sequence": "0430 0304, 0410 0304, 044F 0304, 042F 0304, 044E 0304, 042E 0304, 0435 0304, 0415 0304, 043E 0304, 041E 0304, 044D 0304, 042D 0304",
+      "composite": true,
+      "seq_first": 58816,
+      "source_file": "NotoSans-Regular.ttf"
+    },
+    "287": {
+      "size": 12,
+      "hinting": "auto",
+      "variant": "_MonMatra_",
+      "render_height": 40,
+      "source": "noto-sans-myanmar",
+      "sequence": "25CC 1033, 25CC 1034, 25CC 1035, 25CC 105E, 25CC 105F, 25CC 1060",
+      "composite": true,
+      "seq_first": 58832,
+      "source_file": "NotoSansMyanmar-Regular.ttf"
+    },
+    "288": {
+      "size": 16,
+      "hinting": "auto",
+      "variant": "_Rohingya_",
+      "render_height": 40,
+      "weight": 500,
+      "bits": 32,
+      "source": "noto-sans-hanifi-rohingya",
+      "source_file": "NotoSansHanifiRohingya-Regular.ttf"
+    },
+    "289": {
+      "size": 16,
+      "hinting": "auto",
+      "variant": "_RohingyaMatra_",
+      "render_height": 40,
+      "weight": 500,
+      "source": "noto-sans-hanifi-rohingya",
+      "sequence": "25CC 10D24, 25CC 10D25, 25CC 10D26, 25CC 10D27",
+      "composite": true,
+      "seq_first": 58840,
+      "source_file": "NotoSansHanifiRohingya-Regular.ttf"
+    },
+    "290": {
+      "pixel_size": 20,
+      "hinting": "auto",
+      "variant": "_MyanmarHint_",
+      "render_height": 40,
+      "yadvance": 40,
+      "offset": 851968,
+      "bits": 32,
+      "source": "noto-sans-myanmar",
+      "source_file": "NotoSansMyanmar-Regular.ttf"
+    },
+    "291": {
+      "pixel_size": 20,
+      "hinting": "auto",
+      "variant": "_MyanmarHintMatra_",
+      "render_height": 40,
+      "yadvance": 40,
+      "bits": 32,
+      "source": "noto-sans-myanmar",
+      "sequence": "25CC 102B, 25CC 102C, 25CC 102D, 25CC 102E, 25CC 102F, 25CC 1030, 25CC 1031, 25CC 1032, 25CC 1036, 25CC 1037, 25CC 1038, 25CC 1039, 25CC 103A, 25CC 103B, 25CC 103C, 25CC 103D, 25CC 103E",
+      "composite": true,
+      "seq_first": 910016,
+      "source_file": "NotoSansMyanmar-Regular.ttf"
+    },
+    "292": {
+      "pixel_size": 20,
+      "hinting": "auto",
+      "variant": "_MonHintMatra_",
+      "render_height": 40,
+      "yadvance": 40,
+      "bits": 32,
+      "source": "noto-sans-myanmar",
+      "sequence": "25CC 1033, 25CC 1034, 25CC 1035, 25CC 105E, 25CC 105F, 25CC 1060",
+      "composite": true,
+      "seq_first": 910800,
+      "source_file": "NotoSansMyanmar-Regular.ttf"
+    },
+    "293": {
+      "pixel_size": 17,
+      "hinting": "auto",
+      "variant": "_LatinHint_",
+      "yadvance": 40,
+      "offset": 851968,
+      "bits": 32,
+      "source": "noto-sans",
+      "source_file": "NotoSans-Regular.ttf"
+    },
+    "294": {
+      "pixel_size": 17,
+      "hinting": "auto",
+      "variant": "_LatinSupHint_",
+      "yadvance": 40,
+      "offset": 851968,
+      "bits": 32,
+      "source": "noto-sans",
+      "source_file": "NotoSans-Regular.ttf"
+    },
+    "295": {
+      "pixel_size": 17,
+      "hinting": "auto",
+      "variant": "_LatinExtBHint_",
+      "yadvance": 40,
+      "offset": 851968,
+      "bits": 32,
+      "source": "noto-sans",
+      "source_file": "NotoSans-Regular.ttf"
+    },
+    "296": {
+      "pixel_size": 17,
+      "hinting": "auto",
+      "variant": "_LatinEzhHint_",
+      "yadvance": 40,
+      "offset": 851968,
+      "bits": 32,
+      "source": "noto-sans",
+      "source_file": "NotoSans-Regular.ttf"
+    },
+    "297": {
+      "pixel_size": 17,
+      "hinting": "auto",
+      "variant": "_CyrillicHint_",
+      "yadvance": 40,
+      "offset": 851968,
+      "bits": 32,
+      "source": "noto-sans",
+      "source_file": "NotoSans-Regular.ttf"
     }
   }
 }

@@ -72,6 +72,9 @@ Rule of thumb: **identical keymap → fold; different keymap → its own column.
 - **Protocol codes are fixed 2+2 chars.** ISO-639-2/3 languages need a 2-char
   **pseudo-code** stored verbatim (Hawaiian `hw`, Nahuatl `nh`, Cherokee `ck`,
   Sorani `ku-IQ`). Country = ISO 3166-1 alpha-2.
+  ⚠️ Since language set 15 (2026-12-30) all 256 language codes of the packed list are in use, so
+  a new private code does not fit (`PK/docs/lang/future-languages.md` → *Room left for languages*).
+  Ask the maintainer before you start with a language that needs one.
 
 ## 3. Write the column generator
 

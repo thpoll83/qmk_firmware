@@ -1,6 +1,6 @@
 #pragma once
 
-// /tmp/fontconvert_pinned -f /home/user/qmk_firmware/keyboards/polykybd/fonts/noto-sans/NotoSans-Regular.ttf -p 33 -H auto -v _BaseM_ -Y 40 -o 983040 -b 32 32 126 
+// /tmp/fontconvert_pinned -f /home/user/wt-s14-qmk/keyboards/polykybd/fonts/noto-sans/NotoSans-Regular.ttf -p 33 -H auto -v _BaseM_ -Y 40 -o 983040 -b 32 32 126 
 // Visualize your font via https://tchapi.github.io/Adafruit-GFX-Font-Customiser
 
 /* num ranges: 1 */
@@ -461,7 +461,7 @@ const GFXfont NotoSans_Regular_BaseM_33px7b PROGMEM = {
 
 // Approx. 4824 bytes
 
-// /tmp/fontconvert_pinned -f /home/user/qmk_firmware/keyboards/polykybd/fonts/noto-sans/NotoSans-Regular.ttf -p 33 -H auto -v _LatinExtBM_ -Y 40 -o 983040 -b 32 384 591 
+// /tmp/fontconvert_pinned -f /home/user/wt-s14-qmk/keyboards/polykybd/fonts/noto-sans/NotoSans-Regular.ttf -p 33 -H auto -v _LatinExtBM_ -Y 40 -o 983040 -b 32 384 591 
 // Visualize your font via https://tchapi.github.io/Adafruit-GFX-Font-Customiser
 
 /* num ranges: 1 */
@@ -1876,7 +1876,7 @@ const GFXfont NotoSans_Regular_LatinExtBM_33px16b PROGMEM = {
 
 // Approx. 15706 bytes
 
-// /tmp/fontconvert_pinned -f /home/user/qmk_firmware/keyboards/polykybd/fonts/noto-sans/NotoSans-Regular.ttf -p 33 -H auto -v _SchwaM_ -Y 40 -o 983040 -b 32 595 595 599 599 601 601 608 608 626 626 648 648 651 651 
+// /tmp/fontconvert_pinned -f /home/user/wt-s14-qmk/keyboards/polykybd/fonts/noto-sans/NotoSans-Regular.ttf -p 33 -H auto -v _SchwaM_ -Y 40 -o 983040 -b 32 595 595 599 599 601 601 608 608 626 626 648 648 651 651 
 // Visualize your font via https://tchapi.github.io/Adafruit-GFX-Font-Customiser
 
 /* num ranges: 7 */
@@ -2003,7 +2003,7 @@ const GFXfont NotoSans_Regular_SchwaM_33px16b PROGMEM = {
 
 // Approx. 851 bytes
 
-// /tmp/fontconvert_pinned -f /home/user/qmk_firmware/keyboards/polykybd/fonts/noto-sans/NotoSans-Regular.ttf -p 33 -H auto -v _SupAndExtAM_ -Y 40 -o 983040 -b 32 161 382 
+// /tmp/fontconvert_pinned -f /home/user/wt-s14-qmk/keyboards/polykybd/fonts/noto-sans/NotoSans-Regular.ttf -p 33 -H auto -v _SupAndExtAM_ -Y 40 -o 983040 -b 32 161 382 
 // Visualize your font via https://tchapi.github.io/Adafruit-GFX-Font-Customiser
 
 /* num ranges: 1 */
@@ -3309,7 +3309,7 @@ const GFXfont NotoSans_Regular_SupAndExtAM_33px16b PROGMEM = {
 
 // Approx. 14324 bytes
 
-// /tmp/fontconvert_pinned -f /home/user/qmk_firmware/keyboards/polykybd/fonts/noto-sans/NotoSans-Regular.ttf -p 33 -H auto -v _CurrencySignsM_ -Y 40 -o 983040 -b 32 8362 8364 8369 8369 8372 8372 8380 8381 8470 8470 
+// /tmp/fontconvert_pinned -f /home/user/wt-s14-qmk/keyboards/polykybd/fonts/noto-sans/NotoSans-Regular.ttf -p 33 -H auto -v _CurrencySignsM_ -Y 40 -o 983040 -b 32 8362 8364 8369 8369 8372 8372 8380 8381 8470 8470 
 // Visualize your font via https://tchapi.github.io/Adafruit-GFX-Font-Customiser
 
 /* num ranges: 5 */
@@ -3488,7 +3488,7 @@ const GFXfont NotoSans_Regular_CurrencySignsM_33px16b PROGMEM = {
 
 // Approx. 1274 bytes
 
-// /tmp/fontconvert_pinned -f /home/user/qmk_firmware/keyboards/polykybd/fonts/noto-sans/NotoSans-Regular.ttf -p 33 -H auto -v _OkinaM_ -Y 40 -o 983040 -b 32 699 699 
+// /tmp/fontconvert_pinned -f /home/user/wt-s14-qmk/keyboards/polykybd/fonts/noto-sans/NotoSans-Regular.ttf -p 33 -H auto -v _OkinaM_ -Y 40 -o 983040 -b 32 699 699 
 // Visualize your font via https://tchapi.github.io/Adafruit-GFX-Font-Customiser
 
 /* num ranges: 1 */
@@ -3510,7 +3510,7 @@ const GFXfont NotoSans_Regular_OkinaM_33px16b PROGMEM = {
 
 // Approx. 19 bytes
 
-// /tmp/fontconvert_pinned -f /home/user/qmk_firmware/keyboards/polykybd/fonts/noto-sans/NotoSans-Regular.ttf -p 31 -H auto -v _LatinExtAddM_ -Y 40 -o 983040 -b 32 7680 7935 
+// /tmp/fontconvert_pinned -f /home/user/wt-s14-qmk/keyboards/polykybd/fonts/noto-sans/NotoSans-Regular.ttf -p 31 -H auto -v _LatinExtAddM_ -Y 40 -o 983040 -b 32 7680 7935 
 // Visualize your font via https://tchapi.github.io/Adafruit-GFX-Font-Customiser
 
 /* num ranges: 1 */
@@ -5122,7 +5122,7 @@ const GFXfont NotoSans_Regular_LatinExtAddM_31px16b PROGMEM = {
 
 // Approx. 17822 bytes
 
-// /tmp/fontconvert_pinned -f /home/user/qmk_firmware/keyboards/polykybd/fonts/noto-sans/NotoSans-Regular.ttf -p 33 -H auto -v _NairaM_ -Y 40 -o 983040 -b 32 8358 8358 
+// /tmp/fontconvert_pinned -f /home/user/wt-s14-qmk/keyboards/polykybd/fonts/noto-sans/NotoSans-Regular.ttf -p 33 -H auto -v _NairaM_ -Y 40 -o 983040 -b 32 8358 8358 
 // Visualize your font via https://tchapi.github.io/Adafruit-GFX-Font-Customiser
 
 /* num ranges: 1 */
@@ -5148,7 +5148,7 @@ const GFXfont NotoSans_Regular_NairaM_33px16b PROGMEM = {
 
 // Approx. 68 bytes
 
-// /tmp/fontconvert_pinned -f /home/user/qmk_firmware/keyboards/polykybd/fonts/noto-sans/NotoSans-Regular.ttf -p 35 -H auto -v _CyrillicM_ -Y 40 -o 983040 -b 32 1025 1131 1168 1211 1232 1267 
+// /tmp/fontconvert_pinned -f /home/user/wt-s14-qmk/keyboards/polykybd/fonts/noto-sans/NotoSans-Regular.ttf -p 35 -H auto -v _CyrillicM_ -Y 40 -o 983040 -b 32 1025 1131 1168 1211 1232 1267 
 // Visualize your font via https://tchapi.github.io/Adafruit-GFX-Font-Customiser
 
 /* num ranges: 3 */
@@ -6562,7 +6562,7 @@ const GFXfont NotoSans_Regular_CyrillicM_35px16b PROGMEM = {
 
 // Approx. 15466 bytes
 
-// /tmp/fontconvert_pinned -f /home/user/qmk_firmware/keyboards/polykybd/fonts/noto-sans/NotoSans-Regular.ttf -p 33 -H auto -v _GreekM_ -Y 40 -o 983040 -b 32 900 901 913 929 931 969 
+// /tmp/fontconvert_pinned -f /home/user/wt-s14-qmk/keyboards/polykybd/fonts/noto-sans/NotoSans-Regular.ttf -p 33 -H auto -v _GreekM_ -Y 40 -o 983040 -b 32 900 901 913 929 931 969 
 // Visualize your font via https://tchapi.github.io/Adafruit-GFX-Font-Customiser
 
 /* num ranges: 3 */
@@ -6924,7 +6924,7 @@ const GFXfont NotoSans_Regular_GreekM_33px16b PROGMEM = {
 
 // Approx. 3712 bytes
 
-// /tmp/fontconvert_pinned -f /home/user/qmk_firmware/keyboards/polykybd/fonts/noto-sans/NotoSans-Regular.ttf -p 33 -H auto -v _LetterModM_ -Y 40 -o 983040 -b 32 710 733 
+// /tmp/fontconvert_pinned -f /home/user/wt-s14-qmk/keyboards/polykybd/fonts/noto-sans/NotoSans-Regular.ttf -p 33 -H auto -v _LetterModM_ -Y 40 -o 983040 -b 32 710 733 
 // Visualize your font via https://tchapi.github.io/Adafruit-GFX-Font-Customiser
 
 /* num ranges: 1 */
@@ -6984,7 +6984,7 @@ const GFXfont NotoSans_Regular_LetterModM_33px16b PROGMEM = {
 
 // Approx. 362 bytes
 
-// /tmp/fontconvert_pinned -f /home/user/qmk_firmware/keyboards/polykybd/fonts/noto-sans/NotoSans-Regular.ttf -p 33 -H auto -v _SZM_ -Y 40 -o 983040 -b 32 7838 7838 
+// /tmp/fontconvert_pinned -f /home/user/wt-s14-qmk/keyboards/polykybd/fonts/noto-sans/NotoSans-Regular.ttf -p 33 -H auto -v _SZM_ -Y 40 -o 983040 -b 32 7838 7838 
 // Visualize your font via https://tchapi.github.io/Adafruit-GFX-Font-Customiser
 
 /* num ranges: 1 */
@@ -7010,7 +7010,7 @@ const GFXfont NotoSans_Regular_SZM_33px16b PROGMEM = {
 
 // Approx. 71 bytes
 
-// /tmp/fontconvert_pinned -f /home/user/qmk_firmware/keyboards/polykybd/fonts/noto-sans/NotoSans-Regular.ttf -p 39 -H auto -v _BaseL_ -Y 40 -o 995328 -b 32 32 126 
+// /tmp/fontconvert_pinned -f /home/user/wt-s14-qmk/keyboards/polykybd/fonts/noto-sans/NotoSans-Regular.ttf -p 39 -H auto -v _BaseL_ -Y 40 -o 995328 -b 32 32 126 
 // Visualize your font via https://tchapi.github.io/Adafruit-GFX-Font-Customiser
 
 /* num ranges: 1 */
@@ -7624,7 +7624,7 @@ const GFXfont NotoSans_Regular_BaseL_39px7b PROGMEM = {
 
 // Approx. 6656 bytes
 
-// /tmp/fontconvert_pinned -f /home/user/qmk_firmware/keyboards/polykybd/fonts/noto-sans/NotoSans-Regular.ttf -p 37 -H auto -v _LatinExtBL_ -Y 40 -o 995328 -b 32 384 591 
+// /tmp/fontconvert_pinned -f /home/user/wt-s14-qmk/keyboards/polykybd/fonts/noto-sans/NotoSans-Regular.ttf -p 37 -H auto -v _LatinExtBL_ -Y 40 -o 995328 -b 32 384 591 
 // Visualize your font via https://tchapi.github.io/Adafruit-GFX-Font-Customiser
 
 /* num ranges: 1 */
@@ -9341,7 +9341,7 @@ const GFXfont NotoSans_Regular_LatinExtBL_37px16b PROGMEM = {
 
 // Approx. 19320 bytes
 
-// /tmp/fontconvert_pinned -f /home/user/qmk_firmware/keyboards/polykybd/fonts/noto-sans/NotoSans-Regular.ttf -p 39 -H auto -v _SchwaL_ -Y 40 -o 995328 -b 32 595 595 599 599 601 601 608 608 626 626 648 648 651 651 
+// /tmp/fontconvert_pinned -f /home/user/wt-s14-qmk/keyboards/polykybd/fonts/noto-sans/NotoSans-Regular.ttf -p 39 -H auto -v _SchwaL_ -Y 40 -o 995328 -b 32 595 595 599 599 601 601 608 608 626 626 648 648 651 651 
 // Visualize your font via https://tchapi.github.io/Adafruit-GFX-Font-Customiser
 
 /* num ranges: 7 */
@@ -9476,7 +9476,7 @@ const GFXfont NotoSans_Regular_SchwaL_39px16b PROGMEM = {
 
 // Approx. 954 bytes
 
-// /tmp/fontconvert_pinned -f /home/user/qmk_firmware/keyboards/polykybd/fonts/noto-sans/NotoSans-Regular.ttf -p 35 -H auto -v _SupAndExtAL_ -Y 40 -o 995328 -b 32 161 382 
+// /tmp/fontconvert_pinned -f /home/user/wt-s14-qmk/keyboards/polykybd/fonts/noto-sans/NotoSans-Regular.ttf -p 35 -H auto -v _SupAndExtAL_ -Y 40 -o 995328 -b 32 161 382 
 // Visualize your font via https://tchapi.github.io/Adafruit-GFX-Font-Customiser
 
 /* num ranges: 1 */
@@ -10964,7 +10964,7 @@ const GFXfont NotoSans_Regular_SupAndExtAL_35px16b PROGMEM = {
 
 // Approx. 16510 bytes
 
-// /tmp/fontconvert_pinned -f /home/user/qmk_firmware/keyboards/polykybd/fonts/noto-sans/NotoSans-Regular.ttf -p 39 -H auto -v _CurrencySignsL_ -Y 40 -o 995328 -b 32 8362 8364 8369 8369 8372 8372 8380 8381 8470 8470 
+// /tmp/fontconvert_pinned -f /home/user/wt-s14-qmk/keyboards/polykybd/fonts/noto-sans/NotoSans-Regular.ttf -p 39 -H auto -v _CurrencySignsL_ -Y 40 -o 995328 -b 32 8362 8364 8369 8369 8372 8372 8380 8381 8470 8470 
 // Visualize your font via https://tchapi.github.io/Adafruit-GFX-Font-Customiser
 
 /* num ranges: 5 */
@@ -11168,7 +11168,7 @@ const GFXfont NotoSans_Regular_CurrencySignsL_39px16b PROGMEM = {
 
 // Approx. 1564 bytes
 
-// /tmp/fontconvert_pinned -f /home/user/qmk_firmware/keyboards/polykybd/fonts/noto-sans/NotoSans-Regular.ttf -p 39 -H auto -v _OkinaL_ -Y 40 -o 995328 -b 32 699 699 
+// /tmp/fontconvert_pinned -f /home/user/wt-s14-qmk/keyboards/polykybd/fonts/noto-sans/NotoSans-Regular.ttf -p 39 -H auto -v _OkinaL_ -Y 40 -o 995328 -b 32 699 699 
 // Visualize your font via https://tchapi.github.io/Adafruit-GFX-Font-Customiser
 
 /* num ranges: 1 */
@@ -11190,7 +11190,7 @@ const GFXfont NotoSans_Regular_OkinaL_39px16b PROGMEM = {
 
 // Approx. 26 bytes
 
-// /tmp/fontconvert_pinned -f /home/user/qmk_firmware/keyboards/polykybd/fonts/noto-sans/NotoSans-Regular.ttf -p 33 -H auto -v _LatinExtAddL_ -Y 40 -o 995328 -b 32 7680 7935 
+// /tmp/fontconvert_pinned -f /home/user/wt-s14-qmk/keyboards/polykybd/fonts/noto-sans/NotoSans-Regular.ttf -p 33 -H auto -v _LatinExtAddL_ -Y 40 -o 995328 -b 32 7680 7935 
 // Visualize your font via https://tchapi.github.io/Adafruit-GFX-Font-Customiser
 
 /* num ranges: 1 */
@@ -12966,7 +12966,7 @@ const GFXfont NotoSans_Regular_LatinExtAddL_33px16b PROGMEM = {
 
 // Approx. 19788 bytes
 
-// /tmp/fontconvert_pinned -f /home/user/qmk_firmware/keyboards/polykybd/fonts/noto-sans/NotoSans-Regular.ttf -p 39 -H auto -v _NairaL_ -Y 40 -o 995328 -b 32 8358 8358 
+// /tmp/fontconvert_pinned -f /home/user/wt-s14-qmk/keyboards/polykybd/fonts/noto-sans/NotoSans-Regular.ttf -p 39 -H auto -v _NairaL_ -Y 40 -o 995328 -b 32 8358 8358 
 // Visualize your font via https://tchapi.github.io/Adafruit-GFX-Font-Customiser
 
 /* num ranges: 1 */
@@ -12995,7 +12995,7 @@ const GFXfont NotoSans_Regular_NairaL_39px16b PROGMEM = {
 
 // Approx. 102 bytes
 
-// /tmp/fontconvert_pinned -f /home/user/qmk_firmware/keyboards/polykybd/fonts/noto-sans/NotoSans-Regular.ttf -p 39 -H auto -v _CyrillicL_ -Y 40 -o 995328 -b 32 1025 1131 1168 1211 1232 1267 
+// /tmp/fontconvert_pinned -f /home/user/wt-s14-qmk/keyboards/polykybd/fonts/noto-sans/NotoSans-Regular.ttf -p 39 -H auto -v _CyrillicL_ -Y 40 -o 995328 -b 32 1025 1131 1168 1211 1232 1267 
 // Visualize your font via https://tchapi.github.io/Adafruit-GFX-Font-Customiser
 
 /* num ranges: 3 */
@@ -14629,7 +14629,7 @@ const GFXfont NotoSans_Regular_CyrillicL_39px16b PROGMEM = {
 
 // Approx. 18104 bytes
 
-// /tmp/fontconvert_pinned -f /home/user/qmk_firmware/keyboards/polykybd/fonts/noto-sans/NotoSans-Regular.ttf -p 39 -H auto -v _GreekL_ -Y 40 -o 995328 -b 32 900 901 913 929 931 969 
+// /tmp/fontconvert_pinned -f /home/user/wt-s14-qmk/keyboards/polykybd/fonts/noto-sans/NotoSans-Regular.ttf -p 39 -H auto -v _GreekL_ -Y 40 -o 995328 -b 32 900 901 913 929 931 969 
 // Visualize your font via https://tchapi.github.io/Adafruit-GFX-Font-Customiser
 
 /* num ranges: 3 */
@@ -15093,7 +15093,7 @@ const GFXfont NotoSans_Regular_GreekL_39px16b PROGMEM = {
 
 // Approx. 4932 bytes
 
-// /tmp/fontconvert_pinned -f /home/user/qmk_firmware/keyboards/polykybd/fonts/noto-sans/NotoSans-Regular.ttf -p 39 -H auto -v _LetterModL_ -Y 40 -o 995328 -b 32 710 733 
+// /tmp/fontconvert_pinned -f /home/user/wt-s14-qmk/keyboards/polykybd/fonts/noto-sans/NotoSans-Regular.ttf -p 39 -H auto -v _LetterModL_ -Y 40 -o 995328 -b 32 710 733 
 // Visualize your font via https://tchapi.github.io/Adafruit-GFX-Font-Customiser
 
 /* num ranges: 1 */
@@ -15156,7 +15156,7 @@ const GFXfont NotoSans_Regular_LetterModL_39px16b PROGMEM = {
 
 // Approx. 402 bytes
 
-// /tmp/fontconvert_pinned -f /home/user/qmk_firmware/keyboards/polykybd/fonts/noto-sans/NotoSans-Regular.ttf -p 39 -H auto -v _SZL_ -Y 40 -o 995328 -b 32 7838 7838 
+// /tmp/fontconvert_pinned -f /home/user/wt-s14-qmk/keyboards/polykybd/fonts/noto-sans/NotoSans-Regular.ttf -p 39 -H auto -v _SZL_ -Y 40 -o 995328 -b 32 7838 7838 
 // Visualize your font via https://tchapi.github.io/Adafruit-GFX-Font-Customiser
 
 /* num ranges: 1 */
@@ -15184,3 +15184,835 @@ const GFXfont NotoSans_Regular_SZL_39px16b PROGMEM = {
  };
 
 // Approx. 106 bytes
+
+// /tmp/fontconvert_pinned -f /home/user/wt-s14-qmk/keyboards/polykybd/fonts/noto-sans/NotoSans-Regular.ttf -p 17 -H auto -v _LatinHint_ -Y 40 -o 851968 -b 32 81 81 87 90 113 113 119 122 
+// Visualize your font via https://tchapi.github.io/Adafruit-GFX-Font-Customiser
+
+/* num ranges: 4 */
+const uint8_t NotoSans_Regular_LatinHint_17px7bBitmaps[] PROGMEM = {
+  /* range 0 (0x51 - 0x51): */  0xF8, 0x01, 0xFC, 0x07, 0x06, 0x06, 0x03, 0x0C, 0x01, 0x08, 0x01, 0x08,
+  0x01, 0x18, 0x03, 0x3C, 0x06, 0x66, 0xFC, 0x43, 0xF8, 0x01
+  /* range 1 (0x57 - 0x5a): */  , 0x01, 0x00,
+  0x1F, 0x00, 0xF8, 0x01, 0x80, 0x0F, 0x00, 0x0E, 0xE0, 0x03, 0x7C, 0x00,
+  0x07, 0x00, 0x0F, 0x00, 0xF8, 0x00, 0xC0, 0x07, 0x00, 0x0C, 0xC0, 0x0F,
+  0xFC, 0x00, 0x0F, 0x00, 0x00, 0x00, 0x00, 0x08, 0x03, 0x0C, 0x06, 0x07,
+  0x9C, 0x01, 0xF0, 0x00, 0xF0, 0x00, 0x9C, 0x01, 0x06, 0x07, 0x03, 0x0C,
+  0x00, 0x08, 0x01, 0x00, 0x07, 0x00, 0x1E, 0x00, 0x78, 0x00, 0xE0, 0x0F,
+  0xE0, 0x0F, 0x38, 0x00, 0x1E, 0x00, 0x07, 0x00, 0x01, 0x00, 0x01, 0x0C,
+  0x01, 0x0E, 0x81, 0x0B, 0xE1, 0x08, 0x71, 0x08, 0x1D, 0x08, 0x07, 0x08,
+  0x03, 0x08
+  /* range 2 (0x71 - 0x71): */  , 0x7C, 0x00, 0xFE, 0x00, 0x83, 0x01, 0x01, 0x01, 0x01, 0x01,
+  0x82, 0x00, 0xFF, 0x1F, 0xFF, 0x1F
+  /* range 3 (0x77 - 0x7a): */  , 0x01, 0x00, 0x1F, 0x00, 0xF8, 0x00,
+  0x80, 0x01, 0xF0, 0x01, 0x3E, 0x00, 0x03, 0x00, 0x0F, 0x00, 0xF8, 0x00,
+  0x80, 0x01, 0xF0, 0x01, 0x3F, 0x00, 0x03, 0x00, 0x00, 0x00, 0x81, 0x01,
+  0xC7, 0x00, 0x6C, 0x00, 0x18, 0x00, 0x6C, 0x00, 0xC7, 0x00, 0x81, 0x01,
+  0x00, 0x00, 0x03, 0x10, 0x0F, 0x10, 0x78, 0x18, 0xE0, 0x0F, 0x80, 0x03,
+  0xF0, 0x00, 0x1E, 0x00, 0x07, 0x00, 0x81, 0x01, 0xC1, 0x01, 0x31, 0x01,
+  0x1D, 0x01, 0x07, 0x01, 0x03, 0x01
+ };
+
+const GFXglyph NotoSans_Regular_LatinHint_17px7bGlyphs[] PROGMEM = {
+// bmpOff,   w,   h,xAdv, xOff, yOff      range 0 (0x51 - 0x51)
+  {     0,  11,  15,  13,    1,  -11 },   // 0x51 Q  'Q' (#0)
+  {     0,   0,   0,   0,    0,    0 },   // 0x52 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x53 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x54 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x55 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x56 (skip)
+// bmpOff,   w,   h,xAdv, xOff, yOff      range 1 (0x57 - 0x5a)
+  {    22,  16,  12,  16,    0,  -11 },   // 0x57 W  'W' (#1)
+  {    54,  10,  12,  10,    0,  -11 },   // 0x58 X  'X' (#2)
+  {    74,  10,  12,  10,    0,  -11 },   // 0x59 Y  'Y' (#3)
+  {    94,   8,  12,  10,    1,  -11 },   // 0x5A Z  'Z' (#4)
+  {     0,   0,   0,   0,    0,    0 },   // 0x5B (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x5C (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x5D (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x5E (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x5F (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x60 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x61 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x62 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x63 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x64 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x65 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x66 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x67 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x68 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x69 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x6A (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x6B (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x6C (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x6D (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x6E (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x6F (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x70 (skip)
+// bmpOff,   w,   h,xAdv, xOff, yOff      range 2 (0x71 - 0x71)
+  {   110,   8,  13,  10,    1,   -8 },   // 0x71 q  'q' (#5)
+  {     0,   0,   0,   0,    0,    0 },   // 0x72 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x73 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x74 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x75 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x76 (skip)
+// bmpOff,   w,   h,xAdv, xOff, yOff      range 3 (0x77 - 0x7a)
+  {   126,  13,   9,  13,    0,   -8 },   // 0x77 w  'w' (#6)
+  {   152,   9,   9,   9,    0,   -8 },   // 0x78 x  'x' (#7)
+  {   170,   8,  13,   9,    0,   -8 },   // 0x79 y  'y' (#8)
+  {   186,   6,   9,   8,    1,   -8 } }; // 0x7A z  'z' (#9)
+
+const GFXfont NotoSans_Regular_LatinHint_17px7b PROGMEM = {
+  (uint8_t  *)NotoSans_Regular_LatinHint_17px7bBitmaps,
+  (GFXglyph *)NotoSans_Regular_LatinHint_17px7bGlyphs,
+  0xD0051, // first
+  0xD007A, // last
+  40   //height
+ };
+
+// Approx. 499 bytes
+
+// /tmp/fontconvert_pinned -f /home/user/wt-s14-qmk/keyboards/polykybd/fonts/noto-sans/NotoSans-Regular.ttf -p 17 -H auto -v _LatinSupHint_ -Y 40 -o 851968 -b 32 181 182 186 186 193 194 196 196 198 198 207 207 213 214 216 216 220 220 225 226 228 228 230 230 239 239 245 246 248 248 252 252 268 269 272 273 330 331 352 353 358 359 381 382 
+// Visualize your font via https://tchapi.github.io/Adafruit-GFX-Font-Customiser
+
+/* num ranges: 22 */
+const uint8_t NotoSans_Regular_LatinSupHint_17px16bBitmaps[] PROGMEM = {
+  /* range 0 (0xb5 - 0xb6): */  0xFF, 0x1F, 0xFF, 0x1F, 0x00, 0x01, 0x00, 0x01, 0x00, 0x01, 0x80, 0x00,
+  0xFF, 0x01, 0xFF, 0x01, 0x10, 0x00, 0x7E, 0x00, 0xFF, 0x00, 0xFF, 0x00,
+  0xFF, 0x00, 0xFF, 0x7F, 0x01, 0x00, 0x01, 0x00, 0xFF, 0x7F
+  /* range 1 (0xba - 0xba): */  , 0x1E, 0x21,
+  0x21, 0x21, 0x1E
+  /* range 2 (0xc1 - 0xc2): */  , 0x00, 0x80, 0x00, 0xF0, 0x00, 0x1C, 0x80, 0x0F, 0xE0,
+  0x08, 0x36, 0x08, 0xE3, 0x09, 0x81, 0x0F, 0x00, 0x3C, 0x00, 0xE0, 0x00,
+  0x80, 0x00, 0x80, 0x00, 0xF0, 0x00, 0x1C, 0x84, 0x0F, 0xE2, 0x08, 0x33,
+  0x08, 0xE6, 0x09, 0x84, 0x0F, 0x00, 0x3C, 0x00, 0xE0, 0x00, 0x80
+  /* range 3 (0xc4 - 0xc4): */  , 0x00,
+  0x40, 0x00, 0x78, 0x00, 0x0E, 0x81, 0x07, 0xF1, 0x04, 0x18, 0x04, 0xF1,
+  0x04, 0x81, 0x07, 0x00, 0x0E, 0x00, 0x78, 0x00, 0x40
+  /* range 4 (0xc6 - 0xc6): */  , 0x00, 0x00, 0x00,
+  0x0C, 0x80, 0x07, 0xE0, 0x01, 0xF8, 0x00, 0x8E, 0x00, 0x83, 0x00, 0x81,
+  0x00, 0xFF, 0x0F, 0xFF, 0x0F, 0x21, 0x08, 0x21, 0x08, 0x21, 0x08, 0x21,
+  0x08, 0x01, 0x08
+  /* range 5 (0xcf - 0xcf): */  , 0x09, 0x40, 0x09, 0x40, 0xF8, 0x7F, 0x09, 0x40, 0x09,
+  0x40
+  /* range 6 (0xd5 - 0xd6): */  , 0xC0, 0x0F, 0xE0, 0x3F, 0x30, 0x30, 0x1B, 0x60, 0x09, 0x40, 0x0B,
+  0x40, 0x0A, 0x40, 0x1B, 0x60, 0x30, 0x30, 0xE0, 0x1F, 0xC0, 0x0F, 0xC0,
+  0x0F, 0xE0, 0x3F, 0x30, 0x30, 0x19, 0x60, 0x09, 0x40, 0x08, 0x40, 0x09,
+  0x40, 0x19, 0x60, 0x30, 0x30, 0xE0, 0x1F, 0xC0, 0x0F
+  /* range 7 (0xd8 - 0xd8): */  , 0xF8, 0x01, 0xFE,
+  0x0B, 0x06, 0x0E, 0x03, 0x0F, 0xC1, 0x09, 0x61, 0x08, 0x19, 0x08, 0x0F,
+  0x0C, 0x07, 0x06, 0xFD, 0x03, 0xF8, 0x01
+  /* range 8 (0xdc - 0xdc): */  , 0xF8, 0x1F, 0xF8, 0x3F, 0x01,
+  0x60, 0x01, 0x40, 0x00, 0x40, 0x01, 0x40, 0x01, 0x40, 0x00, 0x60, 0xF8,
+  0x3F, 0xF8, 0x1F
+  /* range 9 (0xe1 - 0xe2): */  , 0x00, 0x07, 0x80, 0x0F, 0x98, 0x09, 0x88, 0x08, 0x8A,
+  0x08, 0x89, 0x04, 0xF8, 0x0F, 0xF0, 0x0F, 0x00, 0x07, 0x80, 0x0F, 0x9A,
+  0x09, 0x8B, 0x08, 0x89, 0x08, 0x8A, 0x04, 0xFA, 0x0F, 0xF0, 0x0F
+  /* range 10 (0xe4 - 0xe4): */  , 0x00,
+  0x07, 0x80, 0x0F, 0x99, 0x09, 0x88, 0x08, 0x88, 0x08, 0x89, 0x04, 0xF9,
+  0x07, 0xF0, 0x0F
+  /* range 11 (0xe6 - 0xe6): */  , 0xE0, 0x00, 0xF3, 0x01, 0x11, 0x01, 0x11, 0x01, 0x91,
+  0x01, 0xFF, 0x00, 0xFE, 0x00, 0x93, 0x01, 0x11, 0x01, 0x13, 0x01, 0x1E,
+  0x01, 0x1C, 0x00
+  /* range 12 (0xef - 0xef): */  , 0x01, 0x00, 0x01, 0x00, 0xF8, 0x0F, 0x00, 0x00, 0x01,
+  0x00, 0x01, 0x00
+  /* range 13 (0xf5 - 0xf6): */  , 0xE0, 0x03, 0xF2, 0x07, 0x1B, 0x0C, 0x09, 0x08, 0x0B,
+  0x08, 0x0A, 0x08, 0x1B, 0x0C, 0xF0, 0x07, 0xE0, 0x03, 0xE0, 0x03, 0xF0,
+  0x07, 0x19, 0x0C, 0x09, 0x08, 0x08, 0x08, 0x09, 0x08, 0x19, 0x0C, 0xF0,
+  0x07, 0xE0, 0x03
+  /* range 14 (0xf8 - 0xf8): */  , 0x7C, 0x00, 0xFE, 0x01, 0xC3, 0x01, 0x61, 0x01, 0x39,
+  0x01, 0x0D, 0x01, 0x87, 0x01, 0xFF, 0x00, 0x7C, 0x00
+  /* range 15 (0xfc - 0xfc): */  , 0xF8, 0x07, 0xF8,
+  0x0F, 0x01, 0x08, 0x00, 0x08, 0x00, 0x08, 0x01, 0x0C, 0xF9, 0x07, 0xF8,
+  0x0F
+  /* range 16 (0x10c - 0x10d): */  , 0x80, 0x1F, 0xC0, 0x7F, 0x60, 0x60, 0x31, 0xC0, 0x16, 0x80, 0x14,
+  0x80, 0x12, 0x80, 0x11, 0x80, 0x10, 0x80, 0xE0, 0x03, 0xF0, 0x07, 0x19,
+  0x0C, 0x0A, 0x08, 0x0A, 0x08, 0x09, 0x08, 0x08, 0x0C
+  /* range 17 (0x110 - 0x111): */  , 0x40, 0x00, 0xFF,
+  0x0F, 0xFF, 0x0F, 0x41, 0x08, 0x41, 0x08, 0x41, 0x08, 0x01, 0x08, 0x03,
+  0x04, 0x06, 0x06, 0xFC, 0x03, 0xF8, 0x01, 0xE0, 0x03, 0xF0, 0x07, 0x18,
+  0x0C, 0x0A, 0x08, 0x0A, 0x08, 0x12, 0x04, 0xFF, 0x0F, 0xFF, 0x0F, 0x02,
+  0x00
+  /* range 18 (0x14a - 0x14b): */  , 0xFF, 0x0F, 0xFF, 0x0F, 0x07, 0x00, 0x1C, 0x00, 0x30, 0x00, 0xE0,
+  0x40, 0x80, 0x43, 0x00, 0x46, 0xFF, 0x7F, 0xFF, 0x3F, 0xFF, 0x01, 0xFF,
+  0x01, 0x02, 0x00, 0x01, 0x00, 0x01, 0x10, 0x01, 0x10, 0xFF, 0x1F, 0xFE,
+  0x0F
+  /* range 19 (0x160 - 0x161): */  , 0xE0, 0xC1, 0xE1, 0x83, 0x32, 0x83, 0x16, 0x86, 0x16, 0x86, 0x12,
+  0xCE, 0x11, 0x7C, 0x10, 0x38, 0x70, 0x0C, 0x79, 0x08, 0xCB, 0x08, 0xCA,
+  0x08, 0x8B, 0x09, 0x89, 0x0F, 0x08, 0x07
+  /* range 20 (0x166 - 0x167): */  , 0x01, 0x00, 0x41, 0x00, 0x41,
+  0x00, 0x41, 0x00, 0xFF, 0x0F, 0xFF, 0x0F, 0x41, 0x00, 0x41, 0x00, 0x01,
+  0x00, 0x24, 0x00, 0xFE, 0x03, 0xFF, 0x07, 0x24, 0x04, 0x24, 0x04
+  /* range 21 (0x17d - 0x17e): */  , 0x10,
+  0xC0, 0x11, 0xE0, 0x12, 0xB8, 0x16, 0x8E, 0x14, 0x87, 0xD2, 0x81, 0x71,
+  0x80, 0x30, 0x80, 0x09, 0x0C, 0x09, 0x0E, 0x8A, 0x09, 0xEA, 0x08, 0x39,
+  0x08, 0x18, 0x08
+ };
+
+const GFXglyph NotoSans_Regular_LatinSupHint_17px16bGlyphs[] PROGMEM = {
+// bmpOff,   w,   h,xAdv, xOff, yOff      range 0 (0xb5 - 0xb6)
+  {     0,   8,  13,  10,    1,   -8 },   // 0xB5 uni00B5  (#0)
+  {    16,   9,  15,  11,    0,  -11 },   // 0xB6 paragraph  (#1)
+  {     0,   0,   0,   0,    0,    0 },   // 0xB7 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0xB8 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0xB9 (skip)
+// bmpOff,   w,   h,xAdv, xOff, yOff      range 1 (0xba - 0xba)
+  {    34,   5,   6,   7,    1,  -12 },   // 0xBA ordmasculine  (#2)
+  {     0,   0,   0,   0,    0,    0 },   // 0xBB (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0xBC (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0xBD (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0xBE (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0xBF (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0xC0 (skip)
+// bmpOff,   w,   h,xAdv, xOff, yOff      range 2 (0xc1 - 0xc2)
+  {    39,  11,  16,  11,    0,  -15 },   // 0xC1 Aacute  (#3)
+  {    61,  11,  16,  11,    0,  -15 },   // 0xC2 Acircumflex  (#4)
+  {     0,   0,   0,   0,    0,    0 },   // 0xC3 (skip)
+// bmpOff,   w,   h,xAdv, xOff, yOff      range 3 (0xc4 - 0xc4)
+  {    83,  11,  15,  11,    0,  -14 },   // 0xC4 Adieresis  (#5)
+  {     0,   0,   0,   0,    0,    0 },   // 0xC5 (skip)
+// bmpOff,   w,   h,xAdv, xOff, yOff      range 4 (0xc6 - 0xc6)
+  {   105,  15,  12,  16,    0,  -11 },   // 0xC6 AE  (#6)
+  {     0,   0,   0,   0,    0,    0 },   // 0xC7 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0xC8 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0xC9 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0xCA (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0xCB (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0xCC (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0xCD (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0xCE (skip)
+// bmpOff,   w,   h,xAdv, xOff, yOff      range 5 (0xcf - 0xcf)
+  {   135,   5,  15,   7,    1,  -14 },   // 0xCF Idieresis  (#7)
+  {     0,   0,   0,   0,    0,    0 },   // 0xD0 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0xD1 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0xD2 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0xD3 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0xD4 (skip)
+// bmpOff,   w,   h,xAdv, xOff, yOff      range 6 (0xd5 - 0xd6)
+  {   145,  11,  15,  13,    1,  -14 },   // 0xD5 Otilde  (#8)
+  {   167,  11,  15,  13,    1,  -14 },   // 0xD6 Odieresis  (#9)
+  {     0,   0,   0,   0,    0,    0 },   // 0xD7 (skip)
+// bmpOff,   w,   h,xAdv, xOff, yOff      range 7 (0xd8 - 0xd8)
+  {   189,  11,  12,  13,    1,  -11 },   // 0xD8 Oslash  (#10)
+  {     0,   0,   0,   0,    0,    0 },   // 0xD9 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0xDA (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0xDB (skip)
+// bmpOff,   w,   h,xAdv, xOff, yOff      range 8 (0xdc - 0xdc)
+  {   211,  10,  15,  14,    2,  -14 },   // 0xDC Udieresis  (#11)
+  {     0,   0,   0,   0,    0,    0 },   // 0xDD (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0xDE (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0xDF (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0xE0 (skip)
+// bmpOff,   w,   h,xAdv, xOff, yOff      range 9 (0xe1 - 0xe2)
+  {   231,   8,  12,  10,    1,  -11 },   // 0xE1 aacute  (#12)
+  {   247,   8,  12,  10,    1,  -11 },   // 0xE2 acircumflex  (#13)
+  {     0,   0,   0,   0,    0,    0 },   // 0xE3 (skip)
+// bmpOff,   w,   h,xAdv, xOff, yOff      range 10 (0xe4 - 0xe4)
+  {   263,   8,  12,  10,    1,  -11 },   // 0xE4 adieresis  (#14)
+  {     0,   0,   0,   0,    0,    0 },   // 0xE5 (skip)
+// bmpOff,   w,   h,xAdv, xOff, yOff      range 11 (0xe6 - 0xe6)
+  {   279,  12,   9,  14,    1,   -8 },   // 0xE6 ae  (#15)
+  {     0,   0,   0,   0,    0,    0 },   // 0xE7 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0xE8 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0xE9 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0xEA (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0xEB (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0xEC (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0xED (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0xEE (skip)
+// bmpOff,   w,   h,xAdv, xOff, yOff      range 12 (0xef - 0xef)
+  {   303,   6,  12,   6,    0,  -11 },   // 0xEF idieresis  (#16)
+  {     0,   0,   0,   0,    0,    0 },   // 0xF0 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0xF1 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0xF2 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0xF3 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0xF4 (skip)
+// bmpOff,   w,   h,xAdv, xOff, yOff      range 13 (0xf5 - 0xf6)
+  {   315,   9,  12,  11,    1,  -11 },   // 0xF5 otilde  (#17)
+  {   333,   9,  12,  11,    1,  -11 },   // 0xF6 odieresis  (#18)
+  {     0,   0,   0,   0,    0,    0 },   // 0xF7 (skip)
+// bmpOff,   w,   h,xAdv, xOff, yOff      range 14 (0xf8 - 0xf8)
+  {   351,   9,   9,  11,    1,   -8 },   // 0xF8 oslash  (#19)
+  {     0,   0,   0,   0,    0,    0 },   // 0xF9 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0xFA (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0xFB (skip)
+// bmpOff,   w,   h,xAdv, xOff, yOff      range 15 (0xfc - 0xfc)
+  {   369,   8,  12,  10,    1,  -11 },   // 0xFC udieresis  (#20)
+  {     0,   0,   0,   0,    0,    0 },   // 0xFD (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0xFE (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0xFF (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x100 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x101 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x102 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x103 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x104 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x105 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x106 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x107 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x108 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x109 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x10A (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x10B (skip)
+// bmpOff,   w,   h,xAdv, xOff, yOff      range 16 (0x10c - 0x10d)
+  {   385,   9,  16,  11,    1,  -15 },   // 0x10C Ccaron  (#21)
+  {   403,   7,  12,   8,    1,  -11 },   // 0x10D ccaron  (#22)
+  {     0,   0,   0,   0,    0,    0 },   // 0x10E (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x10F (skip)
+// bmpOff,   w,   h,xAdv, xOff, yOff      range 17 (0x110 - 0x111)
+  {   417,  11,  12,  13,    1,  -11 },   // 0x110 Dcroat  (#23)
+  {   439,   9,  12,  11,    1,  -11 },   // 0x111 dcroat  (#24)
+  {     0,   0,   0,   0,    0,    0 },   // 0x112 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x113 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x114 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x115 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x116 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x117 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x118 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x119 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x11A (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x11B (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x11C (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x11D (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x11E (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x11F (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x120 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x121 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x122 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x123 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x124 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x125 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x126 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x127 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x128 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x129 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x12A (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x12B (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x12C (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x12D (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x12E (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x12F (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x130 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x131 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x132 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x133 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x134 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x135 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x136 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x137 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x138 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x139 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x13A (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x13B (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x13C (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x13D (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x13E (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x13F (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x140 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x141 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x142 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x143 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x144 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x145 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x146 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x147 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x148 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x149 (skip)
+// bmpOff,   w,   h,xAdv, xOff, yOff      range 18 (0x14a - 0x14b)
+  {   457,  10,  15,  14,    2,  -11 },   // 0x14A Eng  (#25)
+  {   477,   8,  13,  10,    1,   -8 },   // 0x14B eng  (#26)
+  {     0,   0,   0,   0,    0,    0 },   // 0x14C (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x14D (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x14E (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x14F (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x150 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x151 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x152 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x153 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x154 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x155 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x156 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x157 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x158 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x159 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x15A (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x15B (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x15C (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x15D (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x15E (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x15F (skip)
+// bmpOff,   w,   h,xAdv, xOff, yOff      range 19 (0x160 - 0x161)
+  {   493,   8,  16,  10,    1,  -15 },   // 0x160 Scaron  (#27)
+  {   509,   7,  12,   9,    1,  -11 },   // 0x161 scaron  (#28)
+  {     0,   0,   0,   0,    0,    0 },   // 0x162 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x163 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x164 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x165 (skip)
+// bmpOff,   w,   h,xAdv, xOff, yOff      range 20 (0x166 - 0x167)
+  {   523,   9,  12,  11,    1,  -11 },   // 0x166 Tbar  (#29)
+  {   541,   5,  11,   7,    1,  -10 },   // 0x167 tbar  (#30)
+  {     0,   0,   0,   0,    0,    0 },   // 0x168 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x169 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x16A (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x16B (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x16C (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x16D (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x16E (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x16F (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x170 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x171 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x172 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x173 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x174 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x175 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x176 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x177 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x178 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x179 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x17A (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x17B (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x17C (skip)
+// bmpOff,   w,   h,xAdv, xOff, yOff      range 21 (0x17d - 0x17e)
+  {   551,   8,  16,  10,    1,  -15 },   // 0x17D Zcaron  (#31)
+  {   567,   6,  12,   8,    1,  -11 } }; // 0x17E zcaron  (#32)
+
+const GFXfont NotoSans_Regular_LatinSupHint_17px16b PROGMEM = {
+  (uint8_t  *)NotoSans_Regular_LatinSupHint_17px16bBitmaps,
+  (GFXglyph *)NotoSans_Regular_LatinSupHint_17px16bGlyphs,
+  0xD00B5, // first
+  0xD017E, // last
+  40   //height
+ };
+
+// Approx. 2000 bytes
+
+// /tmp/fontconvert_pinned -f /home/user/wt-s14-qmk/keyboards/polykybd/fonts/noto-sans/NotoSans-Regular.ttf -p 17 -H auto -v _LatinExtBHint_ -Y 40 -o 851968 -b 32 439 439 484 489 494 495 542 543 
+// Visualize your font via https://tchapi.github.io/Adafruit-GFX-Font-Customiser
+
+/* num ranges: 4 */
+const uint8_t NotoSans_Regular_LatinExtBHint_17px16bBitmaps[] PROGMEM = {
+  /* range 0 (0x1b7 - 0x1b7): */  0x00, 0x04, 0x01, 0x08, 0x21, 0x08, 0x31, 0x08, 0x39, 0x08, 0x2D, 0x08,
+  0x67, 0x0C, 0xC3, 0x07, 0x81, 0x03
+  /* range 1 (0x1e4 - 0x1e9): */  , 0xF8, 0x01, 0xFC, 0x03, 0x06, 0x06,
+  0x03, 0x0C, 0x01, 0x08, 0x01, 0x08, 0x41, 0x09, 0x41, 0x09, 0xC3, 0x0F,
+  0xC1, 0x0F, 0x00, 0x01, 0x7C, 0x00, 0xFE, 0x10, 0x83, 0x11, 0x01, 0x11,
+  0x01, 0x15, 0x82, 0x1C, 0xFF, 0x1F, 0xFF, 0x0F, 0x00, 0x04, 0x80, 0x1F,
+  0xC0, 0x3F, 0x60, 0x60, 0x31, 0xC0, 0x12, 0x80, 0x14, 0x80, 0x16, 0x84,
+  0x11, 0x84, 0x30, 0xFC, 0x10, 0xFC, 0xE0, 0x03, 0xF0, 0x87, 0x19, 0x8C,
+  0x0A, 0x88, 0x0A, 0x88, 0x11, 0xC4, 0xF8, 0x7F, 0xF8, 0x3F, 0xF0, 0xFF,
+  0xF0, 0xFF, 0x03, 0x06, 0x06, 0x07, 0x84, 0x0F, 0xC6, 0x18, 0x63, 0x70,
+  0x30, 0xE0, 0x10, 0x80, 0x03, 0x00, 0x00, 0x06, 0x00, 0x00, 0xEC, 0xFF,
+  0x01, 0xEC, 0xFF, 0x01, 0x06, 0x10, 0x00, 0x03, 0x18, 0x00, 0x00, 0x74,
+  0x00, 0x00, 0xC2, 0x00, 0x00, 0x81, 0x01, 0x00, 0x00, 0x01
+  /* range 2 (0x1ee - 0x1ef): */  , 0x00, 0x40,
+  0x10, 0x80, 0x11, 0x82, 0x16, 0x83, 0x94, 0x83, 0xD6, 0x82, 0x71, 0xC6,
+  0x30, 0x7C, 0x10, 0x38, 0x08, 0xC0, 0x09, 0x80, 0x8B, 0x81, 0xCA, 0x81,
+  0x6A, 0x81, 0x39, 0xC3, 0x08, 0x7E, 0x00, 0x3C
+  /* range 3 (0x21e - 0x21f): */  , 0xF0, 0xFF, 0xF0, 0xFF,
+  0x01, 0x02, 0x02, 0x02, 0x06, 0x02, 0x06, 0x02, 0x02, 0x02, 0x01, 0x02,
+  0xF0, 0xFF, 0xF0, 0xFF, 0x01, 0x00, 0x00, 0x06, 0x00, 0x00, 0xEC, 0xFF,
+  0x01, 0xEC, 0xFF, 0x01, 0x06, 0x02, 0x00, 0x01, 0x01, 0x00, 0x00, 0x01,
+  0x00, 0x00, 0x01, 0x00, 0x00, 0xFF, 0x01, 0x00, 0xFE, 0x01
+ };
+
+const GFXglyph NotoSans_Regular_LatinExtBHint_17px16bGlyphs[] PROGMEM = {
+// bmpOff,   w,   h,xAdv, xOff, yOff      range 0 (0x1b7 - 0x1b7)
+  {     0,   9,  12,  10,    0,  -11 },   // 0x1B7 uni01B7  (#0)
+  {     0,   0,   0,   0,    0,    0 },   // 0x1B8 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x1B9 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x1BA (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x1BB (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x1BC (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x1BD (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x1BE (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x1BF (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x1C0 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x1C1 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x1C2 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x1C3 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x1C4 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x1C5 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x1C6 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x1C7 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x1C8 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x1C9 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x1CA (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x1CB (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x1CC (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x1CD (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x1CE (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x1CF (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x1D0 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x1D1 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x1D2 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x1D3 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x1D4 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x1D5 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x1D6 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x1D7 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x1D8 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x1D9 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x1DA (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x1DB (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x1DC (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x1DD (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x1DE (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x1DF (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x1E0 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x1E1 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x1E2 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x1E3 (skip)
+// bmpOff,   w,   h,xAdv, xOff, yOff      range 1 (0x1e4 - 0x1e9)
+  {    18,  11,  12,  13,    1,  -11 },   // 0x1E4 uni01E4  (#1)
+  {    40,   9,  13,  11,    1,   -8 },   // 0x1E5 uni01E5  (#2)
+  {    58,  10,  16,  12,    1,  -15 },   // 0x1E6 Gcaron  (#3)
+  {    78,   8,  16,  10,    1,  -11 },   // 0x1E7 gcaron  (#4)
+  {    94,   9,  16,  11,    2,  -15 },   // 0x1E8 uni01E8  (#5)
+  {   112,  10,  17,   9,   -1,  -16 },   // 0x1E9 uni01E9  (#6)
+  {     0,   0,   0,   0,    0,    0 },   // 0x1EA (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x1EB (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x1EC (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x1ED (skip)
+// bmpOff,   w,   h,xAdv, xOff, yOff      range 2 (0x1ee - 0x1ef)
+  {   142,   9,  16,  10,    0,  -15 },   // 0x1EE uni01EE  (#7)
+  {   160,   8,  16,  10,    1,  -11 },   // 0x1EF uni01EF  (#8)
+  {     0,   0,   0,   0,    0,    0 },   // 0x1F0 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x1F1 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x1F2 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x1F3 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x1F4 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x1F5 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x1F6 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x1F7 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x1F8 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x1F9 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x1FA (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x1FB (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x1FC (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x1FD (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x1FE (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x1FF (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x200 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x201 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x202 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x203 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x204 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x205 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x206 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x207 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x208 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x209 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x20A (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x20B (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x20C (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x20D (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x20E (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x20F (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x210 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x211 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x212 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x213 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x214 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x215 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x216 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x217 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x218 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x219 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x21A (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x21B (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x21C (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x21D (skip)
+// bmpOff,   w,   h,xAdv, xOff, yOff      range 3 (0x21e - 0x21f)
+  {   176,  10,  16,  14,    2,  -15 },   // 0x21E uni021E  (#9)
+  {   196,  10,  17,  10,   -1,  -16 } }; // 0x21F uni021F  (#10)
+
+const GFXfont NotoSans_Regular_LatinExtBHint_17px16b PROGMEM = {
+  (uint8_t  *)NotoSans_Regular_LatinExtBHint_17px16bBitmaps,
+  (GFXglyph *)NotoSans_Regular_LatinExtBHint_17px16bGlyphs,
+  0xD01B7, // first
+  0xD021F, // last
+  40   //height
+ };
+
+// Approx. 968 bytes
+
+// /tmp/fontconvert_pinned -f /home/user/wt-s14-qmk/keyboards/polykybd/fonts/noto-sans/NotoSans-Regular.ttf -p 17 -H auto -v _LatinEzhHint_ -Y 40 -o 851968 -b 32 658 658 
+// Visualize your font via https://tchapi.github.io/Adafruit-GFX-Font-Customiser
+
+/* num ranges: 1 */
+const uint8_t NotoSans_Regular_LatinEzhHint_17px16bBitmaps[] PROGMEM = {
+  /* range 0 (0x292 - 0x292): */  0x01, 0x18, 0x01, 0x10, 0x31, 0x10, 0x39, 0x10, 0x2D, 0x10, 0x67, 0x18,
+  0xC1, 0x0F, 0x80, 0x07
+ };
+
+const GFXglyph NotoSans_Regular_LatinEzhHint_17px16bGlyphs[] PROGMEM = {
+// bmpOff,   w,   h,xAdv, xOff, yOff      range 0 (0x292 - 0x292)
+  {     0,   8,  13,  10,    1,   -8 } }; // 0x292 uni0292  (#0)
+
+const GFXfont NotoSans_Regular_LatinEzhHint_17px16b PROGMEM = {
+  (uint8_t  *)NotoSans_Regular_LatinEzhHint_17px16bBitmaps,
+  (GFXglyph *)NotoSans_Regular_LatinEzhHint_17px16bGlyphs,
+  0xD0292, // first
+  0xD0292, // last
+  40   //height
+ };
+
+// Approx. 30 bytes
+
+// /tmp/fontconvert_pinned -f /home/user/wt-s14-qmk/keyboards/polykybd/fonts/noto-sans/NotoSans-Regular.ttf -p 17 -H auto -v _CyrillicHint_ -Y 40 -o 851968 -b 32 1032 1032 1036 1036 1112 1112 1162 1163 1166 1167 1210 1211 1221 1222 1225 1226 1229 1230 
+// Visualize your font via https://tchapi.github.io/Adafruit-GFX-Font-Customiser
+
+/* num ranges: 9 */
+const uint8_t NotoSans_Regular_CyrillicHint_17px16bBitmaps[] PROGMEM = {
+  /* range 0 (0x408 - 0x408): */  0x00, 0x40, 0x00, 0x40, 0x00, 0x40, 0xFF, 0x7F, 0xFF, 0x3F
+  /* range 1 (0x40c - 0x40c): */  , 0xF0, 0xFF,
+  0xF0, 0xFF, 0x00, 0x02, 0x04, 0x02, 0x86, 0x0F, 0xC3, 0x38, 0x71, 0x70,
+  0x10, 0xC0, 0x00, 0x80
+  /* range 2 (0x458 - 0x458): */  , 0x00, 0x80, 0x00, 0x80, 0x00, 0x80, 0xFB, 0xFF,
+  0xFB, 0x7F
+  /* range 3 (0x48a - 0x48b): */  , 0xF8, 0x7F, 0x00, 0xF8, 0x7F, 0x00, 0x01, 0x70, 0x00, 0x03,
+  0x18, 0x00, 0x02, 0x06, 0x00, 0x82, 0x03, 0x00, 0xE3, 0x00, 0x00, 0x39,
+  0x00, 0x00, 0xF8, 0x7F, 0x02, 0xF8, 0x7F, 0x03, 0x00, 0xC0, 0x03, 0x00,
+  0x40, 0x00, 0xF0, 0x1F, 0xF1, 0x1F, 0x07, 0x18, 0x04, 0x07, 0xC4, 0x01,
+  0x77, 0x00, 0xF3, 0x1F, 0xF0, 0xDF, 0x00, 0xF0, 0x00, 0x00
+  /* range 4 (0x48e - 0x48f): */  , 0xFF, 0x0F,
+  0xFF, 0x0F, 0x41, 0x00, 0x41, 0x00, 0x71, 0x00, 0xE3, 0x00, 0xBE, 0x00,
+  0x1C, 0x00, 0xFF, 0x1F, 0xFF, 0x1F, 0x82, 0x00, 0x01, 0x01, 0xC1, 0x01,
+  0x83, 0x01, 0xFE, 0x02, 0x7C, 0x00
+  /* range 5 (0x4ba - 0x4bb): */  , 0xFF, 0x0F, 0xFF, 0x0F, 0x30, 0x00,
+  0x10, 0x00, 0x10, 0x00, 0x10, 0x00, 0x10, 0x00, 0xF0, 0x0F, 0xE0, 0x0F,
+  0xFF, 0x0F, 0xFF, 0x0F, 0x10, 0x00, 0x08, 0x00, 0x08, 0x00, 0x08, 0x00,
+  0xF8, 0x0F, 0xF0, 0x0F
+  /* range 6 (0x4c5 - 0x4c6): */  , 0x00, 0x08, 0x00, 0x08, 0x00, 0x0E, 0xFC, 0x03,
+  0x1F, 0x00, 0x01, 0x00, 0x01, 0x00, 0x01, 0x00, 0x01, 0x00, 0xFF, 0x0F,
+  0xFF, 0x6F, 0x00, 0x78, 0x00, 0x08, 0x00, 0x01, 0x00, 0x01, 0xE0, 0x01,
+  0x7F, 0x00, 0x01, 0x00, 0x01, 0x00, 0x01, 0x00, 0xFF, 0x01, 0xFF, 0x0D,
+  0x00, 0x0F, 0x00, 0x00
+  /* range 7 (0x4c9 - 0x4ca): */  , 0xFF, 0x0F, 0xFF, 0x0F, 0x20, 0x00, 0x20, 0x00,
+  0x20, 0x00, 0x20, 0x00, 0x20, 0x00, 0x20, 0x00, 0xFF, 0x0F, 0xFF, 0x6F,
+  0x00, 0x78, 0x00, 0x08, 0xFF, 0x01, 0xFF, 0x01, 0x10, 0x00, 0x10, 0x00,
+  0x10, 0x00, 0x10, 0x00, 0xFF, 0x01, 0xFF, 0x0D, 0x00, 0x0F, 0x00, 0x00
+  /* range 8 (0x4cd - 0x4ce): */  ,
+  0xFF, 0x0F, 0xFF, 0x0F, 0x07, 0x00, 0x3C, 0x00, 0xE0, 0x01, 0x00, 0x0E,
+  0x00, 0x0E, 0xC0, 0x01, 0x38, 0x00, 0x07, 0x00, 0xFF, 0x4F, 0xFF, 0x6F,
+  0x00, 0x78, 0x00, 0x08, 0xFF, 0x01, 0xFF, 0x01, 0x07, 0x00, 0x38, 0x00,
+  0xC0, 0x01, 0xC0, 0x01, 0x38, 0x00, 0x07, 0x00, 0xFF, 0x01, 0xFF, 0x0D,
+  0x00, 0x0F, 0x00, 0x00
+ };
+
+const GFXglyph NotoSans_Regular_CyrillicHint_17px16bGlyphs[] PROGMEM = {
+// bmpOff,   w,   h,xAdv, xOff, yOff      range 0 (0x408 - 0x408)
+  {     0,   5,  15,   6,   -1,  -11 },   // 0x408 uni0408  (#0)
+  {     0,   0,   0,   0,    0,    0 },   // 0x409 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x40A (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x40B (skip)
+// bmpOff,   w,   h,xAdv, xOff, yOff      range 1 (0x40c - 0x40c)
+  {    10,   9,  16,  11,    2,  -15 },   // 0x40C uni040C  (#1)
+  {     0,   0,   0,   0,    0,    0 },   // 0x40D (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x40E (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x40F (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x410 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x411 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x412 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x413 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x414 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x415 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x416 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x417 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x418 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x419 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x41A (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x41B (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x41C (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x41D (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x41E (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x41F (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x420 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x421 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x422 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x423 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x424 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x425 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x426 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x427 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x428 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x429 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x42A (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x42B (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x42C (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x42D (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x42E (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x42F (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x430 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x431 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x432 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x433 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x434 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x435 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x436 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x437 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x438 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x439 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x43A (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x43B (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x43C (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x43D (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x43E (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x43F (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x440 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x441 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x442 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x443 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x444 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x445 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x446 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x447 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x448 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x449 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x44A (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x44B (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x44C (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x44D (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x44E (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x44F (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x450 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x451 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x452 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x453 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x454 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x455 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x456 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x457 (skip)
+// bmpOff,   w,   h,xAdv, xOff, yOff      range 2 (0x458 - 0x458)
+  {    28,   5,  16,   5,   -1,  -11 },   // 0x458 uni0458  (#2)
+  {     0,   0,   0,   0,    0,    0 },   // 0x459 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x45A (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x45B (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x45C (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x45D (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x45E (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x45F (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x460 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x461 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x462 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x463 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x464 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x465 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x466 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x467 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x468 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x469 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x46A (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x46B (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x46C (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x46D (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x46E (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x46F (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x470 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x471 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x472 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x473 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x474 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x475 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x476 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x477 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x478 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x479 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x47A (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x47B (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x47C (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x47D (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x47E (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x47F (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x480 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x481 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x482 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x483 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x484 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x485 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x486 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x487 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x488 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x489 (skip)
+// bmpOff,   w,   h,xAdv, xOff, yOff      range 3 (0x48a - 0x48b)
+  {    38,  12,  18,  14,    2,  -14 },   // 0x48A uni048A  (#3)
+  {    74,  10,  16,  11,    1,  -12 },   // 0x48B uni048B  (#4)
+  {     0,   0,   0,   0,    0,    0 },   // 0x48C (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x48D (skip)
+// bmpOff,   w,   h,xAdv, xOff, yOff      range 4 (0x48e - 0x48f)
+  {    94,   8,  12,  11,    2,  -11 },   // 0x48E uni048E  (#5)
+  {   110,   8,  13,  10,    1,   -8 },   // 0x48F uni048F  (#6)
+  {     0,   0,   0,   0,    0,    0 },   // 0x490 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x491 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x492 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x493 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x494 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x495 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x496 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x497 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x498 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x499 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x49A (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x49B (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x49C (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x49D (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x49E (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x49F (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x4A0 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x4A1 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x4A2 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x4A3 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x4A4 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x4A5 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x4A6 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x4A7 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x4A8 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x4A9 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x4AA (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x4AB (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x4AC (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x4AD (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x4AE (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x4AF (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x4B0 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x4B1 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x4B2 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x4B3 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x4B4 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x4B5 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x4B6 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x4B7 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x4B8 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x4B9 (skip)
+// bmpOff,   w,   h,xAdv, xOff, yOff      range 5 (0x4ba - 0x4bb)
+  {   126,   9,  12,  12,    2,  -11 },   // 0x4BA uni04BA  (#7)
+  {   144,   8,  12,  10,    1,  -11 },   // 0x4BB uni04BB  (#8)
+  {     0,   0,   0,   0,    0,    0 },   // 0x4BC (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x4BD (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x4BE (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x4BF (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x4C0 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x4C1 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x4C2 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x4C3 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x4C4 (skip)
+// bmpOff,   w,   h,xAdv, xOff, yOff      range 6 (0x4c5 - 0x4c6)
+  {   160,  13,  15,  14,    1,  -11 },   // 0x4C5 uni04C5  (#9)
+  {   186,  11,  12,  11,    0,   -8 },   // 0x4C6 uni04C6  (#10)
+  {     0,   0,   0,   0,    0,    0 },   // 0x4C7 (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x4C8 (skip)
+// bmpOff,   w,   h,xAdv, xOff, yOff      range 7 (0x4c9 - 0x4ca)
+  {   208,  12,  15,  14,    2,  -11 },   // 0x4C9 uni04C9  (#11)
+  {   232,  10,  12,  11,    1,   -8 },   // 0x4CA uni04CA  (#12)
+  {     0,   0,   0,   0,    0,    0 },   // 0x4CB (skip)
+  {     0,   0,   0,   0,    0,    0 },   // 0x4CC (skip)
+// bmpOff,   w,   h,xAdv, xOff, yOff      range 8 (0x4cd - 0x4ce)
+  {   252,  14,  15,  16,    2,  -11 },   // 0x4CD uni04CD  (#13)
+  {   280,  12,  12,  13,    1,   -8 } }; // 0x4CE uni04CE  (#14)
+
+const GFXfont NotoSans_Regular_CyrillicHint_17px16b PROGMEM = {
+  (uint8_t  *)NotoSans_Regular_CyrillicHint_17px16bBitmaps,
+  (GFXglyph *)NotoSans_Regular_CyrillicHint_17px16bGlyphs,
+  0xD0408, // first
+  0xD04CE, // last
+  40   //height
+ };
+
+// Approx. 1704 bytes

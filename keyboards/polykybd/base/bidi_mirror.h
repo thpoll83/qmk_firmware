@@ -22,8 +22,8 @@ static inline uint32_t bidi_mirror(uint32_t cp) {
     return cp;
 }
 
-// A letter of Hebrew, Arabic, Syriac, Thaana, N'Ko or Adlam, also as a presentation form.
+// A letter of Hebrew, Arabic, Syriac, Thaana, N'Ko, Rohingya or Adlam, also as a presentation form.
 static inline bool bidi_rtl_letter(uint32_t cp) {
     return (cp >= 0x0590u && cp <= 0x08FFu) || (cp >= 0xFB1Du && cp <= 0xFDFFu) || (cp >= 0xFE70u && cp <= 0xFEFEu) ||
-           (cp >= 0x1E900u && cp <= 0x1E95Fu);
+           (cp >= 0x10D00u && cp <= 0x10D3Fu) || (cp >= 0x1E900u && cp <= 0x1E95Fu);
 }

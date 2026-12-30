@@ -61,6 +61,7 @@ PRIVATE_TAG_LANGS = {
     "cw": "cho", "ci": "cic", "mu": "mus", "ap": "apw",
     "np": "nez", "ls": "lut", "mc": "mic", "pq": "pqm",
     "gz": "gag", "ry": "rsk", "zm": "sgs",
+    "pj": "sje", "uj": "sju", "dj": "sjd", "mw": "mnw", "rh": "rhg",
 }
 
 # A second layout of a language that is already built in, whose tag keeps the language's

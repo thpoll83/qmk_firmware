@@ -90,7 +90,7 @@ firmware v41..v47 (header version 1) reads as empty; a version 2 slot (v48) stil
 - **Writing direction** (v56, begin flag bit 2 left to right, bit 3 right to left): the keycaps
   of a right-to-left language draw their brackets mirrored, as the text on the screen shows them.
   Without a choice the letters of the A to Z keys decide (`lang_is_rtl()`): more Hebrew, Arabic,
-  Syriac, Thaana or N'Ko letters than others mean right to left. Example: a layout with Arabic
+  Syriac, Thaana, N'Ko, Rohingya or Adlam letters than others mean right to left. Example: a layout with Arabic
   letters on Shift only counts as left to right, so its author chooses right to left. Both bits
   together are refused (`ULANG_ERR_CODE`). It is stored after the chosen flag in page 0
   (`ulang_dir_t`), outside the header CRC, so firmware before v56 still reads the slot. The

@@ -618,7 +618,7 @@ syllabics-hint:
         KC_Y:
           altgr: [y, ᔭ]
 private-code:
-  why: xkb af and af(ps) type the Afghani sign as U+E60B, a private code of old Pashto fonts; the keycap shows the sign
+  why: xkb af, af(ps) and af(uz) type the Afghani sign as U+E60B, a private code of old Pashto fonts; the keycap shows the sign
     itself, U+060B
   confirmed: '2026-12-25'
   cells:
@@ -627,6 +627,10 @@ private-code:
         KC_4:
           shift: [null, ؋]
     fa-AF:
+      linux:
+        KC_4:
+          shift: [null, ؋]
+    uz-AF:
       linux:
         KC_4:
           shift: [null, ؋]

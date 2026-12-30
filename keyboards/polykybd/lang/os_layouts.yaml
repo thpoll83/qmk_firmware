@@ -1213,3 +1213,27 @@ languages:
     windows: {none: "no Windows layout types its letters", offer: "00000409", same_as: linux}  # US
     linux: {xkb: "epo"}
     macos: {none: "no Apple layout types its letters", offer: US, same_as: linux}
+  pj-SE:
+    windows: {klid: "0002083b", why: "not on Microsoft's list; the Windows layout for the Sámi letters, as for Lule Sámi"}  # Sami Extended Finland-Sweden
+    linux: {xkb: "se(smi)"}
+    macos: {source: PiteSami}
+  uj-SE:
+    windows: {klid: "0002083b", why: "not on Microsoft's list; the Windows layout for the Sámi letters, as for Lule Sámi"}  # Sami Extended Finland-Sweden
+    linux: {xkb: "se(smi)"}
+    macos: {source: UmeSami}
+  dj-RU:
+    windows: {none: "no Windows layout types its letters", offer: "00000419", same_as: macos}  # Russian
+    linux: {none: "no xkb layout types its letters", offer: "ru", same_as: macos}
+    macos: {source: KildinSami}
+  uz-AF:
+    windows: {klid: "00000463"}  # Pashto (Afghanistan)
+    linux: {xkb: "af(uz)"}
+    macos: {source: AfghanUzbek}
+  mw-MM:
+    windows: {none: "the Myanmar layouts do not type all letters of Mon", offer: "00130c00", same_as: linux}  # Myanmar (Visual order)
+    linux: {xkb: "mm(mnw)"}
+    macos: {none: "the Myanmar layouts do not type all letters of Mon", offer: Myanmar, same_as: linux}
+  rh-MM:
+    windows: {none: "no Windows layout types the Rohingya script", same_as: macos}
+    linux: {none: "no xkb layout types the Rohingya script", same_as: macos}
+    macos: {source: Hanifi-Rohingya-QWERTY}

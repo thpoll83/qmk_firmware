@@ -3399,6 +3399,28 @@
 #define BENGALI_09DD                	U"\x09DD"
 #define DEVANAGARI_0959             	U"\x0959"
 #define DEVANAGARI_095D             	U"\x095D"
+#define CYRL_CJ_0430_0304           	U"\xE5C0"
+#define CYRL_CJ_0410_0304           	U"\xE5C1"
+#define CYRL_CJ_044F_0304           	U"\xE5C2"
+#define CYRL_CJ_042F_0304           	U"\xE5C3"
+#define CYRL_CJ_044E_0304           	U"\xE5C4"
+#define CYRL_CJ_042E_0304           	U"\xE5C5"
+#define CYRL_CJ_0435_0304           	U"\xE5C6"
+#define CYRL_CJ_0415_0304           	U"\xE5C7"
+#define CYRL_CJ_043E_0304           	U"\xE5C8"
+#define CYRL_CJ_041E_0304           	U"\xE5C9"
+#define CYRL_CJ_044D_0304           	U"\xE5CA"
+#define CYRL_CJ_042D_0304           	U"\xE5CB"
+#define MYMR_DC_1033                	U"\xE5D0"
+#define MYMR_DC_1034                	U"\xE5D1"
+#define MYMR_DC_1035                	U"\xE5D2"
+#define MYMR_DC_105E                	U"\xE5D3"
+#define MYMR_DC_105F                	U"\xE5D4"
+#define MYMR_DC_1060                	U"\xE5D5"
+#define ROHG_DC_10D24               	U"\xE5D8"
+#define ROHG_DC_10D25               	U"\xE5D9"
+#define ROHG_DC_10D26               	U"\xE5DA"
+#define ROHG_DC_10D27               	U"\xE5DB"
 //[[[end]]]
 
 // The two layer-key marks, resident in IconsFont beside ICON_LAYER. Defined here
@@ -3453,7 +3475,10 @@
 // HINT_MOVE/HINT_FRAME take a packed position macro (two bytes = x,y or w,h).
 // Keep the op bytes in sync with the \x0E–\x12 cases in kdisp_write_gfx_text_cy().
 #define HINT_MOVE(pos)   U"\x0E" pos   // move cursor to buffer (x,y) = pos
-#define HINT_SMALL       U"\x10"      // draw the REST of the string half-scale (text, advances)
+#define HINT_SMALL       U"\x10\x1C"  // draw the REST of the string half-scale (text, advances). With
+                                    //   HINT_CUT, so that a label has one size: the hint face has only
+                                    //   some Latin letters (fonts.yaml, _LatinHint_). A LUT cell
+                                    //   writes \x10 alone, which takes the hint face.
 #define HINT_HELD        U"\x19"      // first in a Shift/AltGr LUT cell: no preview at rest, the
                                     //   legend only while the modifier is held (render_key.c)
 #define HINT_3Q          U"\x1B"      // draw the REST of the string at 3/4 scale (text, advances).

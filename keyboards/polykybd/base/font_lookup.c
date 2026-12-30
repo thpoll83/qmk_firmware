@@ -52,9 +52,7 @@ const GFXglyph *kdisp_gfx_glyph_font(const GFXfont *const *fonts, font_count_t n
 
 const GFXglyph *kdisp_gfx_small_glyph(const GFXfont *const *fonts, font_count_t num_fonts, uint32_t ch,
                                       bool cut, const GFXfont **out_font, bool *out_native) {
-    // Only scripts from Arabic (U+0600) up have a hint face; the other characters skip
-    // the extra table scan.
-    if (!cut && ch >= 0x600u && ch <= 0xFFFFu) {
+    if (!cut && ch > U' ' && ch <= 0xFFFFu) {
         const GFXglyph *g = kdisp_gfx_glyph_font(fonts, num_fonts, KDISP_HINT_FACE_BASE + ch, out_font);
         if (g != NULL) {
             *out_native = true;

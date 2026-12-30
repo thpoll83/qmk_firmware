@@ -40,6 +40,7 @@
 #include "generated/olchiki_fonts.h"
 #include "generated/osage_fonts.h"
 #include "generated/meetei_fonts.h"
+#include "generated/rohingya_fonts.h"
 #include "generated/tengwar_fonts.h"
 #include "generated/gscript_fonts.h"
 #include "generated/symbol_fonts.h"

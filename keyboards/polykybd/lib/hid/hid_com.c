@@ -773,6 +773,12 @@ static const char k_lang_codes[] =
     "ryRS"
     "zmLT"
     "eoXW"
+    "pjSE"
+    "ujSE"
+    "djRU"
+    "uzAF"
+    "mwMM"
+    "rhMM"
     //[[[end]]]
     ;
 _Static_assert(sizeof(k_lang_codes) == NUM_LANG * 4u + 1u,
@@ -789,8 +795,8 @@ _ver, _crc = lang_sets.check(languages)
 cog.outl(f"#define LANG_SET_VERSION {_ver}u")
 cog.outl(f"#define LANG_SET_CRC32   0x{_crc:08x}u")
 ]]]*/
-#define LANG_SET_VERSION 14u
-#define LANG_SET_CRC32   0x6e0a0989u
+#define LANG_SET_VERSION 15u
+#define LANG_SET_CRC32   0x97457efau
 //[[[end]]]
 
 // The language tag of each built-in language (protocol v47), 9 bytes each, indexed by
@@ -1108,8 +1114,14 @@ static const char k_lang_tags[] =
     "rsk\0\0\0\0RS"  // rsk-RS
     "sgs\0\0\0\0LT"  // sgs-LT
     "eo\0\0\0\0\0XW"  // eo-XW
+    "sje\0\0\0\0SE"  // sje-SE
+    "sju\0\0\0\0SE"  // sju-SE
+    "sjd\0\0\0\0RU"  // sjd-RU
+    "uz\0ArabAF"  // uz-Arab-AF
+    "mnw\0\0\0\0MM"  // mnw-MM
+    "rhg\0\0\0\0MM"  // rhg-MM
     ;
-#define LANG_SET_TAG_CRC32 0x2faf65b3u
+#define LANG_SET_TAG_CRC32 0xcee028b3u
 //[[[end]]]
 _Static_assert(sizeof(k_lang_tags) == NUM_LANG * LANG_TAG_BYTES + 1u,
                "k_lang_tags must have one 9-byte entry per enum lang value");
@@ -1979,6 +1991,12 @@ static const uint8_t k_lang_pairs[NUM_LANG * 2u] = {
         0xf9, 0xbd,  // ryRS
         0xfa, 0x84,  // zmLT
         0x26, 0xfa,  // eoXW
+        0xfb, 0xc4,  // pjSE
+        0xfc, 0xc4,  // ujSE
+        0xfd, 0xbe,  // djRU
+        0xac, 0x02,  // uzAF
+        0xfe, 0x91,  // mwMM
+        0xff, 0x91,  // rhMM
         //[[[end]]]
     };
 
@@ -2008,7 +2026,7 @@ static const char k_iso_lang[] =
         "tyugukuruzvevivowawoxhyiyozazhzuhwnhckzgnqkbtprr"
         "qaqbqccgdscbszatfusxctpzrltfbpgpilutopfkgtogjwuc"
         "syolykacozmmmjbcnsljajnjtjkqbxdgmqmaxlumihcwcimu"
-        "apnplsmcpqjhjkmbgzryzm"
+        "apnplsmcpqjhjkmbgzryzmpjujdjmwrh"
         ;
     static const char k_iso_country[] =
         "ADAEAFAGAIALAMAOAQARASATAUAWAXAZBABBBDBEBFBGBHBI"

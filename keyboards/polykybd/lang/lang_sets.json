@@ -743,6 +743,28 @@
     "eo-XW"
    ],
    "tag_crc32": "0x2faf65b3"
+  },
+  {
+   "version": 15,
+   "count": 304,
+   "crc32": "0x97457efa",
+   "add": [
+    "pjSE",
+    "ujSE",
+    "djRU",
+    "uzAF",
+    "mwMM",
+    "rhMM"
+   ],
+   "tags": [
+    "sje-SE",
+    "sju-SE",
+    "sjd-RU",
+    "uz-Arab-AF",
+    "mnw-MM",
+    "rhg-MM"
+   ],
+   "tag_crc32": "0xcee028b3"
   }
  ]
 }

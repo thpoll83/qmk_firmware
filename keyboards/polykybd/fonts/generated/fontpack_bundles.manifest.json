@@ -331,8 +331,8 @@
       "index": 2,
       "slot_offset": 200704,
       "slot_size": 98304,
-      "total_size": 73904,
-      "font_count": 13,
+      "total_size": 77148,
+      "font_count": 15,
       "fonts": [
         {
           "all_fonts_index": 128,
@@ -411,6 +411,18 @@
           "symbol": "NotoSansOsage_Regular_OsageMatra_16pt7b",
           "first": 58784,
           "last": 58787
+        },
+        {
+          "all_fonts_index": 288,
+          "symbol": "NotoSansHanifiRohingya_Regular_Rohingya_16pt16b",
+          "first": 68864,
+          "last": 68921
+        },
+        {
+          "all_fonts_index": 289,
+          "symbol": "NotoSansHanifiRohingya_Regular_RohingyaMatra_16pt7b",
+          "first": 58840,
+          "last": 58843
         }
       ]
     },
@@ -419,8 +431,8 @@
       "index": 3,
       "slot_offset": 299008,
       "slot_size": 262144,
-      "total_size": 240596,
-      "font_count": 86,
+      "total_size": 241796,
+      "font_count": 88,
       "fonts": [
         {
           "all_fonts_index": 52,
@@ -937,6 +949,18 @@
           "symbol": "NotoSansBengali_Regular_BengaliHintMatra_20px7b",
           "first": 909600,
           "last": 909617
+        },
+        {
+          "all_fonts_index": 286,
+          "symbol": "NotoSans_Regular_CyrillicJoined_16pt7b",
+          "first": 58816,
+          "last": 58827
+        },
+        {
+          "all_fonts_index": 287,
+          "symbol": "NotoSansMyanmar_Regular_MonMatra_12pt7b",
+          "first": 58832,
+          "last": 58837
         }
       ]
     },
@@ -945,14 +969,14 @@
       "index": 4,
       "slot_offset": 561152,
       "slot_size": 131072,
-      "total_size": 83076,
+      "total_size": 83488,
       "font_count": 1,
       "fonts": [
         {
           "all_fonts_index": 61440,
           "symbol": "NotoColorEmoji_Regular_LangFlags_20pt7b",
           "first": 57344,
-          "last": 57545
+          "last": 57546
         }
       ]
     },

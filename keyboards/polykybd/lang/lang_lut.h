@@ -342,6 +342,12 @@ enum lang_layer {
     LANG_RYRS,
     LANG_ZMLT,
     LANG_EOXW,
+    LANG_PJSE,
+    LANG_UJSE,
+    LANG_DJRU,
+    LANG_UZAF,
+    LANG_MWMM,
+    LANG_RHMM,
     //[[[end]]]
     NUM_LANG };
 

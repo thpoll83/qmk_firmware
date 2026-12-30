@@ -58,6 +58,7 @@ sources:
   noto-sans-ol-chiki:  fonts/noto-sans-ol-chiki/NotoSansOlChiki-Regular.ttf
   noto-sans-osage:     fonts/noto-sans-osage/NotoSansOsage-Regular.ttf
   noto-sans-meetei-mayek: fonts/noto-sans-meetei-mayek/NotoSansMeeteiMayek-Regular.ttf
+  noto-sans-hanifi-rohingya: fonts/noto-sans-hanifi-rohingya/NotoSansHanifiRohingya-Regular.ttf
   # Alcarin Tengwar (OFL 1.1) — the "fantasy" glyph-script bundle (no Noto Tengwar exists).
   alcarin-tengwar:     fonts/tengwar/AlcarinTengwar-Regular.otf
   # 2026-07 glyph-script expansion — all in the "fantasy" bundle (HID cmd 30).
@@ -160,7 +161,7 @@ bundles:
     # 96 -> 80 KB. mideast ends where it did, so no later slot moves.
     - {id: symbol,   slot_kb: 112,  categories: [symbols], pack_extra: [PolyHintIcons]}
     - {id: mideast,  slot_kb: 80,   categories: [arabic, hebrew, ethiopic, tifinagh, nko, cuneiform, syriac]}
-    - {id: syllabic, slot_kb: 96,   categories: [canadian, cherokee, ancient, adlam, osage]}
+    - {id: syllabic, slot_kb: 96,   categories: [canadian, cherokee, ancient, adlam, osage, rohingya]}
     # Layout v5: asia 128 -> 256 KB for the tier 3 Indic and Southeast Asian
     # scripts (about 99 KB). flags, emoji, emojidict, fantasy and latinbig each
     # start 128 KB later, so a keyboard re-flashes them once; latinbig gives the
@@ -379,6 +380,9 @@ categories:
   meetei:
     output: meetei_fonts.h
     defaults: {source: noto-sans-meetei-mayek, size: 16, weight: 500, render_height: 40, hinting: auto}
+  rohingya:
+    output: rohingya_fonts.h
+    defaults: {source: noto-sans-hanifi-rohingya, size: 16, weight: 500, render_height: 40, hinting: auto}
   tengwar:
     # Glyph-script OVERRIDE (not a language): Tengwar letters/digits for the
     # "fantasy" bundle. The font entry uses sequence -F to relocate the CSUR
@@ -579,7 +583,7 @@ fonts:
   - {category: jp, variant: _Punct_, ranges: [[0x3001, 0x3002], [0x3008, 0x3011]]}
   - {category: hebrew, variant: _HebrewDots_, ranges: [[0x59c, 0x59c], [0x59e, 0x59e], [0x5ab, 0x5ab], [0x5b0, 0x5c7]]}
   - {category: hebrew, variant: _Hebrew_, size: 16, ranges: [[0x5d0, 0x5ea], [0x5f0, 0x5f4]]}
-  - {category: latin, variant: _Cyrillic_, size: 16, ranges: [[0x400, 0x46b], [0x46d, 0x46d], [0x48a, 0x48b], [0x490, 0x4c0], [0x4c3, 0x4c4], [0x4c7, 0x4c8], [0x4cf, 0x4f9], [0x524, 0x525]], note: 'ҋ ӄ ӈ are for yk-RU (Sakha) on Linux, ҽ ҿ ӷ ԥ for ab-GE (Abkhaz), Ӏ for ih-RU (Ingush), ӵ for um-RU (Udmurt), ӹ for ma-RU (Mari).'}
+  - {category: latin, variant: _Cyrillic_, size: 16, ranges: [[0x400, 0x46b], [0x46d, 0x46d], [0x48a, 0x4c0], [0x4c3, 0x4ca], [0x4cd, 0x4f9], [0x524, 0x525]], note: 'ҋ ӄ ӈ are for yk-RU (Sakha) on Linux, ҽ ҿ ӷ ԥ for ab-GE (Abkhaz), Ӏ for ih-RU (Ingush), ӵ for um-RU (Udmurt), ӹ for ma-RU (Mari), ҍ ҏ ӆ ӊ ӎ for dj-RU (Kildin Sámi).'}
   - {category: latin, variant: _Greek_, ranges: [[0x384, 0x385], [0x391, 0x3a1], [0x3a3, 0x3c9], [0x3d9, 0x3db], [0x3dd, 0x3de], [0x3e0, 0x3e1]], note: 'The archaic letters ϙ Ϛ ϛ ϝ Ϟ Ϡ ϡ are for gp-GR (Greek polytonic).'}
   - {category: latin, variant: _LetterMod_, ranges: [[0x2c6, 0x2dd]]}
   - {category: latin, variant: _SZ_, render_height: 44, ranges: [[0x1e9e, 0x1e9e]]}
@@ -872,3 +876,8 @@ fonts:
   - {category: devanagari, size: null, pixel_size: 20, yadvance: 40, bits: 32, variant: _DevaHintJoined_, extra_args: ['-F0xDE401', '-C'], sequence: '0915 094D 0937, 0916 094D, 0917 094D, 091A 094D, 091C 094D, 091C 094D 091E'}
   - {category: devanagari, size: null, pixel_size: 20, yadvance: 40, bits: 32, variant: _KashmiriHintMatra_, extra_args: ['-F0xDE5B0', '-C'], sequence: '25CC 093A, 25CC 093B, 25CC 094F, 25CC 0956, 25CC 0957'}
   - {category: bengali, size: null, pixel_size: 20, yadvance: 40, bits: 32, variant: _BengaliHintMatra_, extra_args: ['-F0xDE120', '-C'], sequence: '25CC 0981, 25CC 0982, 25CC 0983, 25CC 09BC, 25CC 09BE, 25CC 09BF, 25CC 09C0, 25CC 09C1, 25CC 09C2, 25CC 09C3, 25CC 09C7, 25CC 09C8, 25CC 09CB, 25CC 09CC, 25CC 09CD, 0985 09CD 09AF 09BE, 0995 09CD 09B0, 0995 09CD 09B7'}
+  # Kildin Sámi (dj-RU), Mon (mw-MM) and Rohingya (rh-MM): docs/lang/language-set-15.md.
+  - {category: vietnamese, source: noto-sans, variant: _CyrillicJoined_, extra_args: ['-F0xE5C0', '-C'], sequence: '0430 0304, 0410 0304, 044F 0304, 042F 0304, 044E 0304, 042E 0304, 0435 0304, 0415 0304, 043E 0304, 041E 0304, 044D 0304, 042D 0304', note: 'The long vowels of dj-RU that Unicode has no character for.'}
+  - {category: myanmar, variant: _MonMatra_, extra_args: ['-F0xE5D0', '-C'], sequence: '25CC 1033, 25CC 1034, 25CC 1035, 25CC 105E, 25CC 105F, 25CC 1060', note: 'The signs of mw-MM that my-MM does not have, on a dotted circle.'}
+  - {category: rohingya, variant: _Rohingya_, bits: 32, ranges: [[0x10d00, 0x10d23], [0x10d30, 0x10d39]], note: 'Letters and digits of rh-MM.'}
+  - {category: rohingya, variant: _RohingyaMatra_, extra_args: ['-F0xE5D8', '-C'], sequence: '25CC 10D24, 25CC 10D25, 25CC 10D26, 25CC 10D27', note: 'The marks of rh-MM.'}

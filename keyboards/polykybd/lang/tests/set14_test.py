@@ -3,6 +3,7 @@ keyboard types them when it types Unicode (docs/lang/language-set-14.md).
 
 Run: python3 -m unittest discover -s keyboards/polykybd/lang/tests -p "*_test.py"
 """
+import unicodedata
 import unittest
 
 import set10_test
@@ -59,8 +60,7 @@ class Set14Test(unittest.TestCase):
             for row, cells in legends.tables()[tag].items():
                 for cell in cells if row.startswith("KC_") else ():
                     with self.subTest(tag=tag, row=row):
-                        self.assertFalse(any(0x0900 <= ord(c) <= 0x0903 or 0x093A <= ord(c) <= 0x094F and c != "ऽ"
-                                             or 0x0951 <= ord(c) <= 0x0957 for c in str(cell or "")))
+                        self.assertFalse([c for c in str(cell or "") if unicodedata.category(c).startswith("M")])
 
 
 if __name__ == "__main__":

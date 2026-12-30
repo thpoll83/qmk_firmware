@@ -345,7 +345,7 @@ static bool lang_key(uint16_t keycode, bool act) {
         }
         // Direct per-language selectors: KCL_ENUS + LANG index.
         case KCL_ENUS ... KCL_END - 1:
-            if (act) poly_select_lang(local_state, (uint8_t)(keycode - KCL_ENUS), false);
+            if (act) poly_select_lang(local_state, (poly_lang_t)(keycode - KCL_ENUS), false);
             break;
         default:
             return false;

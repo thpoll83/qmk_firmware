@@ -84,33 +84,33 @@ WORD = [
         "50295351c6acb760d812ea0cc740f042e11e91ab0c22645f0f4255d38c9bb23d5c59490a58196601345d00778fa4202227bbebefcf3f5532bd7c3db48d14",
     ],
     [
-        "501254257d0b3a2030600070006060c000600067fff1fffff061830300006003fe060000d800c00c0001b8018001fff0307ffc0000c030c608000300098c1000",
+        "501264257d0b3a2030600070006060c000600067fff1fffff061830300006003fe060000d800c00c0001b8018001fff0307ffc0000c030c608000300098c1000",
         "50130c0013ffe000300040300000c0008060000180011fff1fffffc60180000600080300000c0011fffc001800600f0000300080360000600300c70000c00607",
         "501307800f801c3c03801e0000",
-        "50125525780d38000360000000006e000000000cc038000ffffe060081803000c01837f60018098600cc030180dfd98060181b1b200c0003633c0180006c6700",
+        "50126525780d38000360000000006e000000000cc038000ffffe060081803000c01837f60018098600cc030180dfd98060181b1b200c0003633c0180006c6700",
         "501330000dfce0060001b1bcc0c000701ed818000c010f03000718c0e06000531c0c0c006361c201800ccc106030033980360300c6300640306003ff8003f000",
-        "50125625780d3c0c0100003000180300006000300603fffff7fe1e00018000c02c00fffc0180cc0106081fe30c020c10204c0e07ffe040b00c003000ff5fe000",
+        "5012e025780d3c0c0100003000180300006000300603fffff7fe1e00018000c02c00fffc0180cc0106081fe30c020c10204c0e07ffe040b00c003000ff5fe000",
         "50136001020600ffff82040c00018307f8180003060180301fffffc30fff000c18061ffe001830ffc1803fffe018030000600030060000c000600c00018000c0",
         "501318001f00018030003c0000",
-        "501257257d0d3c7ff300003000cc0400006001981803fffff3303fe0018007fe4000fffc0c0d80010608181a00020c10303d8007ffe07fe180003000c6018000",
+        "5012e1257d0d3c7ff300003000cc0400006001981803fffff3303fe0018007fe4000fffc0c0d80010608181a00020c10303d8007ffe07fe180003000c6018000",
         "501360018c0180ffff83180380018307ff020003060000001fffffc00000000c180ffff0001830188c603fffe03118c000600062318000c000c4630001800188",
         "5013c6001f001fffffc03c0000",
-        "501258257c0d3c00400000000001c000400600018000e00c07ffffc0e0300c000180e0c018000300018c30000620061c0fffc0e0181c000000e0601c00000071",
+        "5012e2257c0d3c00400000000001c000400600018000e00c07ffffc0e0300c000180e0c018000300018c30000620061c0fffc0e0181c000000e0601c00000071",
         "5013fff80000001b801800000020000fffff804000003180018fff0043000218060186000c300c030c0018601804180060c030183010c180603060618300c1c0",
         "5013c0c607ff9f01819c0c033801fe08180600",
-        "50125925800d3c007000000000006000400603fffff0e00c060c1060e0300c1820c0e0c01bfffd80018c00608020061c00c100e0181c0fffc0e0601c10008071",
+        "5012e325800d3c007000000000006000400603fffff0e00c060c1060e0300c1820c0e0c01bfffd80018c00608020061c00c100e0181c0fffc0e0601c10008071",
         "5013fff82001001b80187ffe002000008004004000010008018fff03fff00218060400200c300c0800401860181fff8060c030031800c180600e30318300c038",
         "5013606607ff81e0c09c0c033f00ff081806180000000000",
-        "50125a157b0b3a030100000000060200fffffffffff804630018080038c7c0321003c181c00e000e0300800c000fffff3ffffe184d1660000c3edf6cc000186f",
+        "5012e4157b0b3a030100000000060200fffffffffff804630018080038c7c0321003c181c00e000e0300800c000fffff3ffffe184d1660000c3edf6cc000186f",
         "50133799800030ce67307ffe01bedf60000003cdf2c000000703019fffff0d369b0063001b6df600c6003399cc018c006733d8061800db6db0083011e2f16060",
         "501360638180c380c0c6030f9c00ff0c060e00",
-        "50125b257c0d3aff87fc08000604306060003fe1ff060001810c1830000c0860c3ff7fffc3fe19830f0000318c187860618c60c3c3860cc3061e0470601830f1",
+        "5012e5257c0d3aff87fc08000604306060003fe1ff060001810c1830000c0860c3ff7fffc3fe19830f0000318c187860618c60c3c3860cc3061e0470601830f1",
         "5013ffe33ffd87804018060c3c0200c03061e7ffe601830f01a0301e18780d8180d8c3c0c70c06e61e1c1c60633ff7c073060d87980018704c3c0000cf0061e0",
         "5013001e20030f0000c0000000",
-        "50125c25780d3a000360080000001b8060000000cc0600003ffff8300001803003ff7f8dfd8019830c600cc18c18637f660c60c31b1b20c30618d8cf001830c6",
+        "5012e625780d3a000360080000001b8060000000cc0600003ffff8300001803003ff7f8dfd8019830c600cc18c18637f660c60c31b1b20c30618d8cf001830c6",
         "5013c6703ffd8637f380060c31b1bcc030619c07b601830cc010f01e187c630380d8c3531c0c06e618d87080633fccc106060d86e600d8704c3630064f006180",
         "5013ffe020030c",
-        "50125d25800d3c000000000400203000200c0040c00040180081fc008030010618010660020c30020cc13f30c004199e09fff87f33ec11c030107e18219a6021",
+        "5012e725800d3c000000000400203000200c0040c00040180081fc008030010618010660020c30020cc13f30c004199e09fff87f33ec11c030107e18219a6021",
         "5013ec304376c04f9860a6c5809330c18f0f0106619e1ece020cc334318c0499860803000e337c13fffc3866f2200e01c0cc0c40360301981880cc0403003103",
         "50130e000600621c07000c00dce007000fff300000000000",
     ],
@@ -178,6 +178,39 @@ def probe(raw, log):
         log(f"[probe] {name:7s} gaps of the first 3 runs (end ms, length ms): "
             + "; ".join(", ".join(f"{e:.0f}/{d:.0f}" for e, d in r[3]) or "none" for r in rows[:3]))
 
+    def crash_records():
+        for half in (0, 1):
+            reply, _ = link.xfer_cmd(bytes([H.POLY_CHANNEL, H.CMD_CRASH_RECORD, half]), 2000)
+            log(f"[probe] crash record of half {half}: {reply.hex() if reply else reply!r}")
+
+    def recover():
+        """Wait up to 20 s for an answer, then read both crash records."""
+        t = time.perf_counter()
+        while time.perf_counter() - t < 20.0:
+            if not link.is_open() and not link.open(timeout_s=1.0):
+                continue
+            reply, _ = link.xfer_cmd(get_id, 1000)
+            if reply:
+                log(f"[probe] answers again {time.perf_counter() - t:.1f} s later: {reply[:32]!r}")
+                crash_records()
+                return True
+        log("[probe] no answer within 20 s")
+        return False
+
+    def step(reports):
+        """The same reports one at a time: which one stops the keyboard?"""
+        for i, r in enumerate(reports):
+            link._dev.write(_frame(r))
+            t = time.perf_counter()
+            reply, _ = link.xfer_cmd(get_id, 3000)
+            ms = (time.perf_counter() - t) * 1000.0
+            if reply is None or ms > 50:
+                log(f"[probe] report {i} (cmd {r[1]}): {ms:.0f} ms, answered: {reply is not None}")
+                if reply is None:
+                    recover()
+                    return
+        log(f"[probe] all {len(reports)} reports answered one at a time")
+
     ok = False
     try:
         # Awake, and past the first render after the wake.
@@ -197,11 +230,10 @@ def probe(raw, log):
             s = n % 2
             sets = {"single": [bytes.fromhex(x) for x in SINGLE[s]] + [mapping(SLOT0 + 10 * s)],
                     "clear": [clear],
-                    "warm": [mapping(SLOT0 + 10 * s)],
-                    "word": [bytes.fromhex(x) for x in WORD[s]] + [mapping(SLOT0 + 20 + 10 * s)]}
-            for name in ("single", "clear", "warm", "word"):
+                    "warm": [mapping(SLOT0 + 10 * s)]}
+            for name in ("single", "clear", "warm"):
                 rows[name].append(run(sets[name]))
-        for name in ("single", "word", "warm", "clear"):
+        for name in ("single", "warm", "clear"):
             show(name, rows[name])
         # One image at a time: what a report costs the keyboard, without a redraw.
         one = []
@@ -215,7 +247,26 @@ def probe(raw, log):
         ok = all(r[2] is not None for r in rows["single"])
         if not ok:
             log("  a run showed no long gap: the redraw was not seen, do not use its numbers")
+        # Words. Run 1 of this probe lost the keyboard here for at least 4 s.
+        words = {s: [bytes.fromhex(x) for x in WORD[s]] for s in (0, 1)}
+        try:
+            for n in range(REPEATS):
+                s = (n + 1) % 2          # set 1 first: region images only
+                if n % 5 == 0:
+                    link.xfer_cmd(bytes([H.POLY_CHANNEL, H.CMD_IDLE_STATE, 0]), 2000)
+                    time.sleep(1.0)
+                at = f"word set {s}, round {n}"
+                rows["word"].append(run(words[s] + [mapping(SLOT0 + 20 + 10 * s)]))
+        except RuntimeError:
+            log(f"[probe] no GET_ID reply for 2 s after {at}; handle open: {link.is_open()}")
+            back = recover()
+            if back:
+                step(words[s])
+        if rows["word"]:
+            show("word", rows["word"])
     finally:
+        if not link.is_open():
+            link.open(timeout_s=10.0)
         done = flags(RESET_BITS | 0x20) and flags(H.DISPLAY_OVERLAYS_BIT | H.MIRROR_OVERLAYS_BIT, on=False)
         log(f"[probe] pool, mapping and flags reset: {'ok' if done else 'FAILED'}")
         link.close()

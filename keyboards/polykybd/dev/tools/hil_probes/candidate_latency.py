@@ -30,6 +30,7 @@ MIN_PROTOCOL = 25
 
 REPEATS = 20
 GAP_MS = 15.0
+ASK_MS = 400         # longer than a redraw of one half
 WATCH_S = 0.6
 SLOT0 = 500
 KEY_1 = 26          # display position of KC_1: 0x1E - KC_A
@@ -136,16 +137,24 @@ def probe(raw, log):
                 + H._pack_mapping_values([v for p in pairs for v in p], H.OVERLAY_MAP_W_BYTES, 10))
 
     def ask():
+        """One round trip. The master can lose a reply after an image burst
+        (HIL_SUITE_NOTES, GET_ID stress), so ask again after ASK_MS and count it."""
         t = time.perf_counter()
-        reply, _ = link.xfer_cmd(get_id, 2000)
-        now = time.perf_counter()
-        if reply is None:
-            raise RuntimeError("GET_ID was not answered")
-        return now, (now - t) * 1000.0
+        while True:
+            reply, _ = link.xfer_cmd(get_id, ASK_MS)
+            now = time.perf_counter()
+            if reply is not None:
+                return now, (now - t) * 1000.0
+            lost[0] += 1
+            if not link.is_open() or now - t > 6.0:
+                raise RuntimeError("GET_ID was not answered")
+
+    lost = [0]
 
     def run(reports):
         """(ready ms, drawn ms, long gaps) after writing `reports` back to back."""
         link.drain()
+        before = lost[0]
         t0 = time.perf_counter()
         for r in reports:
             link._dev.write(_frame(r))
@@ -157,7 +166,7 @@ def probe(raw, log):
             now, rtt = ask()
             if rtt >= GAP_MS:
                 gaps.append(((now - t0) * 1000.0, rtt))
-        return written, ready, (gaps[-1][0] if gaps else None), gaps
+        return written, ready, (gaps[-1][0] if gaps else None), gaps, lost[0] - before
 
     def flags(bits, on=True):
         reply, _ = link.xfer_cmd(bytes([H.POLY_CHANNEL, H.CMD_OVERLAY_FLAGS_ON if on
@@ -168,6 +177,11 @@ def probe(raw, log):
         + H._pack_mapping_values([809, SLOT0 + 99] * 24, H.OVERLAY_MAP_W_BYTES, 10)
 
     def show(name, rows):
+        for r in rows:
+            if r[4]:
+                log(f"[probe] {name:7s} round with {r[4]} lost replies, left out: ready {r[1]:.0f} ms, gaps "
+                    + ", ".join(f"{e:.0f}/{d:.0f}" for e, d in r[3]))
+        rows = [r for r in rows if not r[4]]
         for label, col in (("written", 0), ("ready", 1), ("drawn", 2)):
             v = sorted(r[col] for r in rows if r[col] is not None)
             if not v:
@@ -212,6 +226,7 @@ def probe(raw, log):
         log(f"[probe] all {len(reports)} reports answered one at a time")
 
     ok = False
+    rows = {k: [] for k in ("single", "warm", "word", "clear")}
     try:
         # Awake, and past the first render after the wake.
         link.xfer_cmd(bytes([H.POLY_CHANNEL, H.CMD_IDLE_STATE, 0]), 2000)
@@ -222,7 +237,6 @@ def probe(raw, log):
         for _ in range(3):
             quiet = run([])
             log(f"[probe] control, nothing sent: long gaps {[(round(e), round(d)) for e, d in quiet[3]]}")
-        rows = {k: [] for k in ("single", "warm", "word", "clear")}
         for n in range(REPEATS):
             if n % 5 == 0:   # the default idle timeout is 60 s
                 link.xfer_cmd(bytes([H.POLY_CHANNEL, H.CMD_IDLE_STATE, 0]), 2000)
@@ -244,10 +258,11 @@ def probe(raw, log):
             one.append((time.perf_counter() - t) * 1000.0)
             time.sleep(0.05)
         log(f"[probe] one kanji report + GET_ID: median {statistics.median(one):.1f} ms  max {max(one):.1f}")
-        ok = all(r[2] is not None for r in rows["single"])
+        clean = [r for r in rows["single"] if not r[4]]
+        ok = len(clean) >= REPEATS // 2 and all(r[2] is not None for r in clean)
         if not ok:
             log("  a run showed no long gap: the redraw was not seen, do not use its numbers")
-        # Words. Run 1 of this probe lost the keyboard here for at least 4 s.
+        # Words. Separate, so a stop here keeps the numbers above.
         words = {s: [bytes.fromhex(x) for x in WORD[s]] for s in (0, 1)}
         try:
             for n in range(REPEATS):
@@ -258,15 +273,20 @@ def probe(raw, log):
                 at = f"word set {s}, round {n}"
                 rows["word"].append(run(words[s] + [mapping(SLOT0 + 20 + 10 * s)]))
         except RuntimeError:
-            log(f"[probe] no GET_ID reply for 2 s after {at}; handle open: {link.is_open()}")
+            log(f"[probe] no GET_ID reply for 6 s after {at}; handle open: {link.is_open()}")
             back = recover()
             if back:
                 step(words[s])
         if rows["word"]:
             show("word", rows["word"])
+    except RuntimeError as exc:
+        log(f"[probe] stopped: {exc}; rounds done: { {k: len(v) for k, v in rows.items()} }; handle open: {link.is_open()}")
+        recover()
     finally:
         if not link.is_open():
             link.open(timeout_s=10.0)
+        time.sleep(0.5)
+        log(f"[probe] lost GET_ID replies in total: {lost[0]}")
         done = flags(RESET_BITS | 0x20) and flags(H.DISPLAY_OVERLAYS_BIT | H.MIRROR_OVERLAYS_BIT, on=False)
         log(f"[probe] pool, mapping and flags reset: {'ok' if done else 'FAILED'}")
         link.close()

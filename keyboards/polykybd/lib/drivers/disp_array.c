@@ -826,10 +826,11 @@ void kdisp_write_gfx_vtext(const GFXfont *font, int8_t col_x, const uint32_t *te
 
     // First pass: total advance (column length) and the left (baseline) extent.
     int16_t total = 0;
-    int8_t  min_x = 127;
+    int8_t  min_x = 127, first_xo = 0;
     for (const uint32_t *p = text; *p; ++p) {
         if (*p < first || *p > last) continue;
         const GFXglyph *g = pgm_read_glyph_ptr(font, *p - first);
+        if (total == 0) first_xo = pgm_read_byte(&g->xOffset);
         int8_t yo = pgm_read_byte(&g->yOffset);
         if (col_x + yo < min_x) min_x = (int8_t)(col_x + yo);
         total += pgm_read_byte(&g->xAdvance);
@@ -837,8 +838,8 @@ void kdisp_write_gfx_vtext(const GFXfont *font, int8_t col_x, const uint32_t *te
     if (total <= 0) return;
 
     int8_t top_y = (int8_t)((SCREEN_HEIGHT - total) / 2);
-    // A column longer than the screen: keep the first glyph visible.
-    if (top_y + total > SCREEN_HEIGHT - 1) top_y = (int8_t)(SCREEN_HEIGHT - 1 - total);
+    // A column as long as the screen or longer: the ink of the first glyph is in the last row.
+    if (top_y + total > SCREEN_HEIGHT - 1) top_y = (int8_t)(SCREEN_HEIGHT - 1 - total + first_xo);
     if (selected) {
         // Full-height bar: from 3 px left of the text to the last visible column
         // (the vertical label sits against the keycap's right edge).

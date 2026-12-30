@@ -334,6 +334,14 @@ enum lang_layer {
     LANG_LSUS,
     LANG_MCCA,
     LANG_PQCA,
+    LANG_JHIN,
+    LANG_JKIN,
+    LANG_SDIN,
+    LANG_MBIN,
+    LANG_GZMD,
+    LANG_RYRS,
+    LANG_ZMLT,
+    LANG_EOXW,
     //[[[end]]]
     NUM_LANG };
 

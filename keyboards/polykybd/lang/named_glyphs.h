@@ -3390,6 +3390,15 @@
 #define DK_OGONEK_ACUTE             	U"\x10006A"
 #define DK_OGONEK_GRAVE             	U"\x10006B"
 #define DK_OGONEK_MACRON            	U"\x10006C"
+#define DEVA_DC_093A                	U"\xE5B0"
+#define DEVA_DC_093B                	U"\xE5B1"
+#define DEVA_DC_094F                	U"\xE5B2"
+#define DEVA_DC_0956                	U"\xE5B3"
+#define DEVA_DC_0957                	U"\xE5B4"
+#define BENGALI_09DC                	U"\x09DC"
+#define BENGALI_09DD                	U"\x09DD"
+#define DEVANAGARI_0959             	U"\x0959"
+#define DEVANAGARI_095D             	U"\x095D"
 //[[[end]]]
 
 // The two layer-key marks, resident in IconsFont beside ICON_LAYER. Defined here

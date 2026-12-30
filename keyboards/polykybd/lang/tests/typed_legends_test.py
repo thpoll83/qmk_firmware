@@ -107,9 +107,11 @@ class TypedLegendsTest(unittest.TestCase):
         self.assertGreater(len(shown), 1000)
         self.assertEqual(len(typed), len(shown))
         levels, wrong = sa.typed_levels(), []
-        for (tag, os_name, row, _), got in zip(shown, typed):
+        names = sa.legends.names_to_cp()
+        accent = {text: names[n] for n, text in sa.DK_SPACING.items()}
+        for (tag, os_name, row, cps), got in zip(shown, typed):
             want = levels[tag][os_name][row][1]
-            if got == DEAD and want in sa.DK_SPACING.values():
+            if got == DEAD and accent.get(want) in cps:
                 continue                # Shift+Option+/ of ap-US: a dead key with two accents
             if unicodedata.normalize("NFC", got) != unicodedata.normalize("NFC", want):
                 wrong.append(f"{tag} {os_name} {row}: types {got!r}, the layout has {want!r}")

@@ -9506,3 +9506,51 @@ aj-SE:
 ht-HT:
   macos:
     KC_NONUS_BACKSLASH: {base: "", shift: "", caps: ""}
+
+jh-IN:
+  linux:
+    KC_1: {base: "DEVANAGARI_0967", caps: "DEVANAGARI_0967", altgr: "1"}
+    KC_2: {base: "DEVANAGARI_0968", caps: "DEVANAGARI_0968", altgr: "2"}
+    KC_3: {base: "DEVANAGARI_0969", shift: "#", caps: "DEVANAGARI_0969", altgr: "3"}
+    KC_4: {base: "DEVANAGARI_096A", shift: "$", caps: "DEVANAGARI_096A", altgr: "4"}
+    KC_5: {base: "DEVANAGARI_096B", shift: "%", caps: "DEVANAGARI_096B", altgr: "5"}
+    KC_6: {base: "DEVANAGARI_096C", shift: "^", caps: "DEVANAGARI_096C", altgr: "6"}
+    KC_7: {base: "DEVANAGARI_096D", shift: "&", caps: "DEVANAGARI_096D", altgr: "7"}
+    KC_8: {base: "DEVANAGARI_096E", shift: "*", caps: "DEVANAGARI_096E", altgr: "8"}
+    KC_9: {base: "DEVANAGARI_096F", caps: "DEVANAGARI_096F", altgr: "9"}
+    KC_0: {base: "DEVANAGARI_0966", caps: "DEVANAGARI_0966", altgr: "0"}
+    KC_BACKSLASH: {altgr: "BACKSLASH"}
+    KC_GRAVE: {altgr: "GRAVE_ACCENT"}
+    KC_SLASH: {altgr: "/"}
+    KC_NONUS_BACKSLASH: {base: "", shift: "", caps: "", altgr: "|"}
+  macos:
+    KC_B: {shift: "", caps: ""}
+    KC_J: {shift: "", caps: ""}
+    KC_M: {shift: "", caps: "", altgr: "<"}
+    KC_V: {shift: "", caps: ""}
+    KC_Z: {base: 'U" "', shift: "", caps: "", altgr: ""}
+    KC_1: {base: "DEVANAGARI_0967", shift: "!", altgr: ""}
+    KC_2: {base: "DEVANAGARI_0968", shift: "@", altgr: ""}
+    KC_3: {base: "DEVANAGARI_0969", altgr: ""}
+    KC_4: {base: "DEVANAGARI_096A", altgr: ""}
+    KC_5: {base: "DEVANAGARI_096B", altgr: ""}
+    KC_6: {base: "DEVANAGARI_096C", altgr: ""}
+    KC_7: {base: "DEVANAGARI_096D", altgr: ""}
+    KC_8: {base: "DEVANAGARI_096E", altgr: ""}
+    KC_9: {base: "DEVANAGARI_096F", altgr: "{"}
+    KC_0: {base: "DEVANAGARI_0966", altgr: "}"}
+    KC_EQUAL: {base: "EQUALS", shift: "+", caps: "EQUALS", altgr: ""}
+    KC_BACKSLASH: {base: "BACKSLASH", shift: "|", caps: "BACKSLASH"}
+    KC_GRAVE: {base: "₹", shift: "~", caps: 'U" "'}
+    KC_COMMA: {shift: "", caps: ""}
+    KC_SLASH: {shift: "?", altgr: "/"}
+    KC_NONUS_BACKSLASH: {base: 'U"\f\f\f" SECTION', shift: 'U"\f\f\f" PLUS_MINUS', caps: 'U"\f\f\f" SECTION'}
+    KC_C: {altgr: ""}
+    KC_F: {altgr: ""}
+    KC_I: {altgr: ""}
+    KC_K: {altgr: ""}
+    KC_P: {altgr: ""}
+    KC_R: {altgr: ""}
+    KC_LBRC: {altgr: ""}
+    KC_SEMICOLON: {altgr: ";"}
+    KC_QUOTE: {altgr: "'"}

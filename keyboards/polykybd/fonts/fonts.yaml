@@ -865,3 +865,4 @@ fonts:
   # A half-size hint takes the box from the hint face (KDISP_HINT_FACE_BASE), so no hint scales it.
   - {category: mongolian, variant: _InvisibleHint_, synth: invisible, offset: 0xD0000, ranges: [[0x200b, 0x202f]]}
   - {category: mongolian, variant: _InvisibleNbsp_, synth: invisible, ranges: [[0x237d, 0x237d]], note: 'NBSP at the code point of its sign, because a text draws U+00A0 as a space.'}
+  - {category: devanagari, variant: _KashmiriMatra_, extra_args: ['-F0xE5B0', '-C'], sequence: '25CC 093A, 25CC 093B, 25CC 094F, 25CC 0956, 25CC 0957', note: 'The vowel signs of jk-IN that the other languages do not have, on a dotted circle.'}

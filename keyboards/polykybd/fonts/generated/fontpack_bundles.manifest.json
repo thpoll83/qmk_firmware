@@ -419,8 +419,8 @@
       "index": 3,
       "slot_offset": 299008,
       "slot_size": 262144,
-      "total_size": 232608,
-      "font_count": 80,
+      "total_size": 233004,
+      "font_count": 81,
       "fonts": [
         {
           "all_fonts_index": 52,
@@ -901,6 +901,12 @@
           "symbol": "PolyKybd_InvisibleNbsp_21px",
           "first": 9085,
           "last": 9085
+        },
+        {
+          "all_fonts_index": 280,
+          "symbol": "NotoSansDevanagari_Regular_KashmiriMatra_16pt7b",
+          "first": 58800,
+          "last": 58804
         }
       ]
     },
@@ -909,14 +915,14 @@
       "index": 4,
       "slot_offset": 561152,
       "slot_size": 131072,
-      "total_size": 81432,
+      "total_size": 83076,
       "font_count": 1,
       "fonts": [
         {
           "all_fonts_index": 61440,
           "symbol": "NotoColorEmoji_Regular_LangFlags_20pt7b",
           "first": 57344,
-          "last": 57541
+          "last": 57545
         }
       ]
     },

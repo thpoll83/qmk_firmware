@@ -60,6 +60,7 @@ PRIVATE_TAG_LANGS = {
     "ma": "chm", "xl": "xal", "um": "udm", "ih": "inh",
     "cw": "cho", "ci": "cic", "mu": "mus", "ap": "apw",
     "np": "nez", "ls": "lut", "mc": "mic", "pq": "pqm",
+    "gz": "gag", "ry": "rsk", "zm": "sgs",
 }
 
 # A second layout of a language that is already built in, whose tag keeps the language's
@@ -78,15 +79,20 @@ PRIVATE_TAG_VARIANTS = {
     "bc": ("bs", "Cyrl"),   # Bosnian in Cyrillic script
     "mj": ("ms", "Arab"),   # Malay in Arabic script (Jawi)
     "mm": ("mni", "Mtei"),  # Manipuri in Meetei Mayek script
+    "mb": ("mni", "Beng"),  # Manipuri in Bengali script
+    "jh": ("sat", "Deva"),  # Santali in Devanagari script
+    "jk": ("ks", "Deva"),   # Kashmiri in Devanagari script
 }
 
 # What the language key of such a layout shows instead of the tag without its middle
 # part, which would be the label of the language's first layout ("sr-RS"). The ancient
-# languages show no country: none of today is theirs.
+# languages show no country: none of today is theirs. Esperanto shows 001, the code of the
+# world; the tag itself has two letters for the country, so it has XW.
 KEY_LABELS = {"rlRS": "srl-RS", "tfTR": "trf-TR", "bpBG": "bgp-BG", "gpGR": "elp-GR",
               "ilCA": "iul-CA", "utSY": "uga", "opIR": "peo",
               "fkSE": "gem", "gtUA": "got", "ogIE": "sga", "jwID": "jvj-ID",
-              "ucUZ": "uzc-UZ", "acAZ": "azc-AZ", "bcBA": "bsc-BA", "mjMY": "msj-MY"}
+              "ucUZ": "uzc-UZ", "acAZ": "azc-AZ", "bcBA": "bsc-BA", "mjMY": "msj-MY",
+              "jhIN": "sad-IN", "jkIN": "ksd-IN", "mbIN": "mnb-IN", "eoXW": "eo-001"}
 
 
 def key_label(code, tag):

@@ -2229,7 +2229,7 @@
       "variant": "_LatinJoined_",
       "render_height": 40,
       "source": "noto-sans",
-      "sequence": "1EB9 0301, 1EB9 0300, 1ECD 0301, 1ECD 0300, 1ECD 0304, 1ECB 0301, 1ECB 0300, 1ECB 0304, 1EE5 0301, 1EE5 0300, 1EE5 0304, 006D 0300, 006D 0304, 006E 0304, 0067 0303, 006C 0325, 0072 0325",
+      "sequence": "1EB9 0301, 1EB9 0300, 1ECD 0301, 1ECD 0300, 1ECD 0304, 1ECB 0301, 1ECB 0300, 1ECB 0304, 1EE5 0301, 1EE5 0300, 1EE5 0304, 006D 0300, 006D 0304, 006E 0304, 0067 0303, 006C 0325, 0072 0325, 0078 030C, 0078 0323, 0078 0302, 0071 0313, 0077 0313, 0074 0313, 0079 0313, 0070 0313, 006B 0313, 006C 0313, 019B 0313, 0063 0313, 010D 0313, 0064 1DBB",
       "composite": true,
       "seq_first": 58656,
       "source_file": "NotoSans-Regular.ttf"
@@ -2600,6 +2600,17 @@
       "render_height": 40,
       "source": "noto-sans-mongolian",
       "source_file": "NotoSansMongolian-Regular.ttf"
+    },
+    "280": {
+      "size": 16,
+      "hinting": "auto",
+      "variant": "_KashmiriMatra_",
+      "render_height": 40,
+      "source": "noto-sans-devanagari",
+      "sequence": "25CC 093A, 25CC 093B, 25CC 094F, 25CC 0956, 25CC 0957",
+      "composite": true,
+      "seq_first": 58800,
+      "source_file": "NotoSansDevanagari-Regular.ttf"
     }
   }
 }

@@ -1181,3 +1181,35 @@ languages:
     windows: {none: "Windows has no layout for Wolastoqey", offer: "00000409", same_as: macos}  # US
     linux: {none: "xkb has no layout for Wolastoqey", offer: "us", same_as: macos}
     macos: {source: Wolastoqey}
+  jh-IN:
+    windows: {klid: "00000439", why: "not on Microsoft's list; the Windows layout for this script, as for Hindi"}  # Devanagari - INSCRIPT
+    linux: {xkb: "in"}
+    macos: {source: Santali-Devanagari}
+  jk-IN:
+    windows: {none: "no Windows layout types its letters; Microsoft installs Hindi Traditional", offer: "00000439", same_as: macos}  # Devanagari - INSCRIPT
+    linux: {none: "no xkb layout types its letters", offer: "in", same_as: macos}
+    macos: {source: Kashmiri-Devanagari}
+  sd-IN:
+    windows: {none: "no Windows layout types its letters; Microsoft installs Hindi Traditional", offer: "00000439", same_as: macos}  # Devanagari - INSCRIPT
+    linux: {none: "no xkb layout types its letters", offer: "in", same_as: macos}
+    macos: {source: Sindhi-Devanagari}
+  mb-IN:
+    windows: {none: "Microsoft installs English (India); the Bengali layouts have no ৱ, or only with Shift+AltGr", offer: "00020445", same_as: macos}  # Bangla - INSCRIPT
+    linux: {none: "no xkb layout types ৱ", offer: "in(ben)", same_as: macos}
+    macos: {source: Manipuri-Bengali}
+  gz-MD:
+    windows: {none: "no Windows layout types its letters", offer: "0000041f", same_as: linux}  # Turkish Q
+    linux: {xkb: "md(gag)"}
+    macos: {none: "no Apple layout types its letters", offer: Turkish-QWERTY-PC, same_as: linux}
+  ry-RS:
+    windows: {none: "Windows has no layout for Pannonian Rusyn; Ukrainian has its letters on other keys", offer: "00020422", same_as: linux}  # Ukrainian (Enhanced)
+    linux: {xkb: "rs(rue)"}
+    macos: {none: "Apple has no layout for Pannonian Rusyn; Ukrainian has its letters on other keys", offer: Ukrainian-PC, same_as: linux}
+  zm-LT:
+    windows: {none: "Windows has no layout for Samogitian", offer: "00010427", same_as: linux}  # Lithuanian
+    linux: {xkb: "lt(sgs)"}
+    macos: {none: "Apple has no layout for Samogitian", offer: Lithuanian, same_as: linux}
+  eo-XW:
+    windows: {none: "no Windows layout types its letters", offer: "00000409", same_as: linux}  # US
+    linux: {xkb: "epo"}
+    macos: {none: "no Apple layout types its letters", offer: US, same_as: linux}

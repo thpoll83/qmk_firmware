@@ -129,3 +129,10 @@ cldr-spelling:
   lacks:
     ac-AZ: {windows linux: "й"}
     ug-CN: {windows linux: "ئه"}
+
+apple-sindhi:
+  why: >-
+    CLDR lists ॅ and ॉ for Sindhi in Devanagari, for the o of English words. Apple's
+    Sindhi layout has them on no key, and no other layout has ॻ ॼ ॾ ॿ.
+  lacks:
+    sd-IN: {macos: "ॅ ॉ"}

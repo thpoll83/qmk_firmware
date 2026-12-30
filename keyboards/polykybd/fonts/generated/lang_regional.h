@@ -13,7 +13,7 @@ typedef struct { uint16_t lang; uint16_t glyph; uint8_t bit; } lang_regional_t;
 // column flag_to, drawn as the cut edge; edge_bottom 0: no edge.
 typedef struct { uint16_t lang; uint8_t flag_from, flag_to, edge_top, edge_bottom; uint32_t text[LANG_BADGE_TEXT_MAX + 1]; } lang_badge_t;
 // Sorted by lang.
-static const lang_regional_t LANG_REGIONAL[50] = {
+static const lang_regional_t LANG_REGIONAL[53] = {
     {  50,  46, 33 },   // zh-TW
     {  60, 182, 27 },   // mi-NZ
     {  64, 178, 23 },   // hw-US
@@ -64,9 +64,12 @@ static const lang_regional_t LANG_REGIONAL[50] = {
     { 277, 195, 37 },   // um-RU
     { 278, 196, 38 },   // ih-RU
     { 288, 197, 39 },   // mc-CA
+    { 294, 199, 40 },   // gz-MD
+    { 295, 200, 41 },   // ry-RS
+    { 296, 201, 42 },   // zm-LT
 };
 // Sorted by lang.
-static const lang_badge_t LANG_BADGE[34] = {
+static const lang_badge_t LANG_BADGE[38] = {
     {  36, 14, 41,  0,  0, { 0x0939, 0 } },   // hi-IN
     {  37, 14, 41,  0,  0, { 0x092E, 0 } },   // mr-IN
     {  40, 20, 47,  0,  0, { 0x0627, 0x064F, 0 } },   // ur-PK
@@ -101,4 +104,8 @@ static const lang_badge_t LANG_BADGE[34] = {
     { 286,  0, 24,  8, 44, { 0x004E, 0 } },   // np-US
     { 287,  0, 24,  8, 44, { 0x0259, 0 } },   // ls-US
     { 289,  0, 24,  8, 44, { 0x0057, 0 } },   // pq-CA
+    { 290, 14, 41,  0,  0, { 0x0938, 0 } },   // jh-IN
+    { 291, 14, 41,  0,  0, { 0x0972, 0 } },   // jk-IN
+    { 292, 14, 41,  0,  0, { 0x097B, 0 } },   // sd-IN
+    { 293, 14, 41,  0,  0, { 0x09F1, 0 } },   // mb-IN
 };

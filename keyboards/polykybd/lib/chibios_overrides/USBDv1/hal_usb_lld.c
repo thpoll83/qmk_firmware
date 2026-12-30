@@ -154,11 +154,16 @@ static void reset_ep0(USBDriver *usbp) {
 volatile uint8_t  poly_usb_two_step;                    /* 0: one write, 1: AVAILABLE last */
 volatile uint8_t  poly_usb_flip_in, poly_usb_flip_out;  /* endpoint that gets one wrong PID */
 volatile uint32_t poly_usb_in_done[16], poly_usb_out_done[16];
-/* When each IN packet of poly_usb_trace_ep was armed and done, in us after the last SOF.
-   Slot = packet number % 8. 0xFFFF: SOF and packet were pending in the same interrupt. */
-volatile uint8_t  poly_usb_trace_ep;
-volatile uint16_t poly_usb_arm_us[8], poly_usb_done_us[8];
-static volatile uint32_t poly_usb_sof_at, poly_usb_irq_at;
+/* One record for each IN packet of poly_usb_trace_ep, slot = packet number % 4.
+   arm, done: us after the last SOF (done 0xFFFF: SOF and packet in the same interrupt).
+   wait: us from the request to arm. others: IN packets of the other endpoints since the
+   packet before. pid: bit 0 the mark written, bit 1 the mark in the register when done. */
+typedef struct { uint16_t arm, done, wait; uint8_t others, pid; } poly_usb_rec_t;
+volatile uint8_t  poly_usb_trace_ep, poly_usb_trace_out;
+volatile poly_usb_rec_t poly_usb_rec[4];
+volatile uint32_t poly_usb_sof_at;
+static volatile uint32_t poly_usb_irq_at, poly_usb_out_at;
+static volatile uint8_t  poly_usb_others;
 static volatile bool     poly_usb_sof_mixed;
 #define POLY_USB_NOW_US() (*(volatile uint32_t *)0x40054028U) /* TIMERAWL */
 #endif
@@ -330,7 +335,11 @@ static void usb_prepare_in_ep(USBDriver *usbp, usbep_t ep) {
     buf_ctrl ^= USB_BUFFER_BUFFER0_DATA_PID;
   }
   if (ep != 0 && poly_usb_trace_ep == ep) {
-    poly_usb_arm_us[(poly_usb_in_done[ep] + 1U) & 7U] = (uint16_t)(POLY_USB_NOW_US() - poly_usb_sof_at);
+    volatile poly_usb_rec_t *rec = &poly_usb_rec[(poly_usb_in_done[ep] + 1U) & 3U];
+    const uint32_t now = POLY_USB_NOW_US(), wait = now - poly_usb_out_at;
+    rec->arm  = (uint16_t)(now - poly_usb_sof_at);
+    rec->wait = wait > 0xFFFFU ? 0xFFFFU : (uint16_t)wait;
+    rec->pid  = (buf_ctrl & USB_BUFFER_BUFFER0_DATA_PID) ? 1U : 0U;
   }
 #endif
   usb_write_buf_ctrl(&BUF_CTRL(ep).IN, buf_ctrl);
@@ -349,10 +358,19 @@ static void usb_serve_endpoint(USBDriver *usbp, usbep_t ep, bool is_in) {
   if (is_in) {
     const uint32_t nr = ++poly_usb_in_done[ep & 15U];
     if (ep != 0 && poly_usb_trace_ep == ep) {
-      poly_usb_done_us[nr & 7U] = poly_usb_sof_mixed ? 0xFFFFU : (uint16_t)(poly_usb_irq_at - poly_usb_sof_at);
+      volatile poly_usb_rec_t *rec = &poly_usb_rec[nr & 3U];
+      rec->done   = poly_usb_sof_mixed ? 0xFFFFU : (uint16_t)(poly_usb_irq_at - poly_usb_sof_at);
+      rec->others = poly_usb_others;
+      rec->pid |= (BUF_CTRL(ep).IN & USB_BUFFER_BUFFER0_DATA_PID) ? 2U : 0U;
+      poly_usb_others = 0;
+    } else {
+      poly_usb_others++;
     }
   } else {
     poly_usb_out_done[ep & 15U]++;
+    if (ep != 0 && poly_usb_trace_out == ep) {
+      poly_usb_out_at = poly_usb_irq_at;
+    }
   }
 #endif
 

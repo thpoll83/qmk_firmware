@@ -1,11 +1,10 @@
 # SPDX-License-Identifier: GPL-2.0-only
-"""Probe: where in the 1 ms USB frame are the lost raw HID replies sent?
+"""Probe: does the moment a raw HID reply gets ready decide whether it is lost?
 
-usb_pid_race (run 52821427140) showed that every loss is two replies in a row that the
-keyboard counted as delivered, with either way of writing the buffer control register.
-Two causes give that picture: the keyboard sends one wrong DATA0/DATA1 mark, or the hub in
-front of the keyboard takes a packet and the host never fetches it. Only the second one
-depends on the position in the frame.
+Run 52832395960: 29 losses in 63705 requests, and none of the lost replies was armed
+350..700 us after SOF, where 52 % of the delivered ones were. The host fetches replies
+about 380 us after SOF. This probe has the keyboard hold each reply until a set moment, and
+records other USB traffic, so a connection can be told from a cause.
 
 Run it with::
 
@@ -18,8 +17,9 @@ import struct
 import time
 
 NAME = "probe: frame position of lost raw HID replies"
-RUN_S = 240.0
+RUN_S = 300.0
 READ_MS = 60
+HOLD = (0, 10, 25, 50, 60, 80, 95)      # x 10 us after SOF. 0: no hold
 
 
 def usb_path(log):
@@ -41,11 +41,6 @@ def usb_path(log):
             p = os.path.dirname(p)
 
 
-def hist(values, step=50):
-    c = collections.Counter("mixed" if v == 0xFFFF else min(v, 1999) // step * step for v in values)
-    return " ".join(f"{k}:{c[k]}" for k in sorted(c, key=lambda k: (isinstance(k, str), k)))
-
-
 def probe(raw, log):
     from station import hil_tests as H
     from station.fw_update import _FwLink
@@ -57,10 +52,10 @@ def probe(raw, log):
         log(f"  cannot open the raw HID interface: {link.last_error}")
         return False
     dev = link._dev
-    seq = 0
+    seq, odd = 0, collections.Counter()
 
     def exchange(op=0, val=0):
-        """(sequence, packets done before this reply, [(arm, done)] of the last 8)."""
+        """(sequence, packets done before this reply, records of the last 4) or None."""
         nonlocal seq
         seq += 1
         dev.write(_frame(bytes([H.POLY_CHANNEL, 0x7E, op, val]) + struct.pack("<I", seq)))
@@ -69,8 +64,9 @@ def probe(raw, log):
             if not r:
                 return None
             if len(r) >= 52 and r[1] == 0x7E and struct.unpack_from("<I", r, 4)[0] == seq:
-                v = struct.unpack_from("<16H", r, 20)
-                return seq, struct.unpack_from("<I", r, 8)[0], list(zip(v[::2], v[1::2]))
+                return (seq, struct.unpack_from("<I", r, 8)[0],
+                        [struct.unpack_from("<HHHBB", r, 20 + i * 8) for i in range(4)])
+            odd[(len(r), r[:3].hex(), seq - struct.unpack_from("<I", r.ljust(8, b"\0"), 4)[0])] += 1
 
     while dev.read(64, timeout=30):
         pass
@@ -80,36 +76,42 @@ def probe(raw, log):
     for _ in range(10):
         exchange()
 
-    pos, first, second, runs = {}, [], [], collections.Counter()
-    last, t0, n, wake = None, time.perf_counter(), 0, 0.0
+    stat = {h: [0, 0, collections.Counter(), collections.Counter()] for h in HOLD}
+    lost, runs, marks = [], collections.Counter(), collections.Counter()
+    t0, i, wake = time.perf_counter(), 0, 0.0
     while time.perf_counter() - t0 < RUN_S:
         if time.perf_counter() - wake > 20:
             wake = time.perf_counter()
             link.xfer_cmd(bytes([H.POLY_CHANNEL, H.CMD_IDLE_STATE, 0]), 1000)
-            last = None
-        n += 1
-        r = exchange()
-        if r is None:
-            continue
-        # This reply is packet done + 1. The keyboard sends one packet for each request.
-        for i, p in enumerate(r[2]):
-            pos[r[1] - 7 + i] = p
-        if last and r[0] - last[0] > 1:
-            lost = r[0] - last[0] - 1
-            runs[(lost, r[1] - last[1])] += 1
-            first.append(last[1] + 2)
-            second += range(last[1] + 3, last[1] + 2 + lost)
-        last = r
+        hold, last = HOLD[i % len(HOLD)], None
+        i += 1
+        st = stat[hold]
+        for _ in range(100):
+            st[0] += 1
+            r = exchange(5 if hold else 0, hold)
+            if r is None:
+                continue
+            if last and r[0] - last[0] == 1:
+                rec = r[2][3]                      # the reply before this one, delivered
+                st[2][min(rec[0], 1999) // 100 * 100] += 1
+                st[3][rec[3]] += 1
+                marks[(rec[4], (r[2][2][4] ^ rec[4]) & 1)] += 1
+            elif last:
+                n = r[0] - last[0] - 1
+                runs[(n, r[1] - last[1])] += 1
+                st[1] += 1
+                lost.append((hold * 10, r[2]))
+            last = r
     exchange(4, 0)
     link.close()
 
-    gone = set(first) | set(second)
-    good = [p for k, p in pos.items() if k not in gone]
-    log(f"[probe] {n} requests, (replies lost, packets done): count {dict(runs)}")
-    for name, group in (("delivered", good), ("first lost", [pos[k] for k in first if k in pos]),
-                        ("second lost", [pos[k] for k in second if k in pos])):
-        log(f"[probe] {name}: {len(group)} packets")
-        log(f"[probe]   done, us after SOF:  {hist([p[1] for p in group])}")
-        log(f"[probe]   armed, us after SOF: {hist([p[0] for p in group])}")
-    log("[probe] first lost, (armed, done): " + " ".join(str(pos[k]) for k in first if k in pos))
-    return bool(good)
+    log(f"[probe] (replies lost, packets done): count {dict(runs)}; other reads {dict(odd)}")
+    log(f"[probe] delivered, (mark written + 2 x mark in register, mark changed): {dict(marks)}")
+    for h, (n, k, arm, others) in stat.items():
+        log(f"[probe] hold {h * 10 if h else 'none'}: {n} requests, {k} losses; armed {dict(sorted(arm.items()))}; "
+            f"other IN packets {dict(sorted(others.items()))}")
+    log("[probe] each loss: hold, then (armed, done, us since request, other packets, marks) "
+        "of: 2 before, 1 before (delivered), lost, lost")
+    for h, recs in lost[:80]:
+        log(f"[probe]   {h}: " + " ".join(str(x) for x in recs))
+    return True

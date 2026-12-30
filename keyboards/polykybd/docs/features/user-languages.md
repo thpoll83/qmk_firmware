@@ -288,12 +288,12 @@ complete, then types it as one character.
   they replace the layout name (left half) or the RGB effect (right half), on split42 the
   layout name and brightness (left) or the language (right). `dev/tools/jamo_small.py` has
   the drawings.
-- **The frame** on split72, at the right end of the same row, has the jamo of the syllable
-  that was typed last: ㅇㅏㄴ in the frame and ㄴㅕ on the left after `안녀`. It appears with the
-  key that completes the syllable and stays until the next syllable is typed. A key that goes
-  to the computer when nothing waits removes it, because the text before the cursor can be
-  another one then. When both have no room (4 and 4 jamo, or 5 and 3), only the frame is
-  left out.
+- **The frame**, on split72 at the right end of the same row and on split42 below, has the
+  jamo of the syllable that was typed last: ㅇㅏㄴ in the frame and ㄴㅕ waiting after `안녀`.
+  It appears with the key that completes the syllable and stays until the next syllable is
+  typed. A key that goes to the computer when nothing waits removes it, because the text
+  before the cursor can be another one then. When both have no room, only the frame is left
+  out: on split72 with 4 and 4 jamo or 5 and 3, on split42 with 5 in either (괞).
 - A held jamo key or a held Backspace that takes back a jamo does not repeat.
 - ⚠️ The keyboard does not see a click with another mouse. A syllable that waits is then
   typed at the new place, with the next key.

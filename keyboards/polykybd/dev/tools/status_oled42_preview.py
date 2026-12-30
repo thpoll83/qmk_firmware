@@ -172,7 +172,28 @@ def draw_brightness(setpix, contrast, bottom_y):
 WPM_BMP = [0x1f, 0x00, 0x71, 0xc0, 0x43, 0x40, 0xc2, 0x60, 0x86, 0x20, 0x8e, 0x20]
 
 
-def build(side, nano, tiny, icons, world, contrast=35, layout_name=SHORT_NAMES[0], lang='en-US', wpm=0, syllable=None):
+def draw_syllables(setpix, top_y, waits, done):
+    """Mirror of pdraw_syllables() in split42/status_oled.c: the jamo that wait, and below in
+    a frame those of the syllable that was typed last, if both have at most 4."""
+    size = jamo_small.SIZE
+    jamo_small.draw(setpix, 4, top_y, waits, per_line=2)
+    if not done or len(done) > 4 or len(waits) > 4:
+        return
+    x, y, w, h = 2, top_y + 24, size + 4 if len(done) == 1 else 2 * size + 6, (len(done) + 1) // 2 * (size + 1) + 3
+    x1, y1 = x + w - 1, y + h - 1
+    for i in range(x + 2, x1 - 1):
+        setpix(i, y)
+        setpix(i, y1)
+    for i in range(y + 2, y1 - 1):
+        setpix(x, i)
+        setpix(x1, i)
+    for cx in (x + 1, x1 - 1):
+        for cy in (y + 1, y1 - 1):
+            setpix(cx, cy)
+    jamo_small.draw(setpix, 4, top_y + 26, done, per_line=2)
+
+
+def build(side, nano, tiny, icons, world, contrast=35, layout_name=SHORT_NAMES[0], lang='en-US', wpm=0, syllable=None, done=''):
     """side 'L' (USB host, brightness+WPM) or 'R' (Link bridge, locks)."""
     pts = set()
 
@@ -192,17 +213,18 @@ def build(side, nano, tiny, icons, world, contrast=35, layout_name=SHORT_NAMES[0
         draw_glyph(setp, icons, 0, 41, 0x100005)  # ICON_LAYER
         draw_text(setp, tiny, 18, 38, '0')
         if syllable is not None:
-            jamo_small.draw(setp, 4, 47, syllable, per_line=2)
+            draw_syllables(setp, 43, syllable, done)
         else:
             draw_text_center(setp, nano, LAYOUT_NAME_BASE, layout_name)
             draw_brightness(setp, contrast, 82)
-        draw_bitmap(setp, WPM_BMP, (P_W - 11) // 2, 93, 11, 6)
-        draw_text_center(setp, tiny, 110, str(wpm))
+        dy = 2 if syllable is not None else 0  # below the frame
+        draw_bitmap(setp, WPM_BMP, (P_W - 11) // 2, 93 + dy, 11, 6)
+        draw_text_center(setp, tiny, 110 + dy, str(wpm))
     else:
         draw_glyph_center(setp, icons, 36, 0x100011)  # NumLock off
         draw_glyph_center(setp, icons, 60, 0x100013)  # CapsLock off
         if syllable is not None:
-            jamo_small.draw(setp, 4, 70, syllable, per_line=2)
+            draw_syllables(setp, 64, syllable, done)
         gh = 0 if syllable is not None else draw_glyph_half(setp, world, (P_W - 20) // 2, 68, 0x1F310)
         for half in range(2 if syllable is None else 0):
             # ulang_code_part(): split at the hyphen ("haw-US" -> "haw" / "US").
@@ -253,11 +275,12 @@ def main():
     ap.add_argument('-o', '--out', help='output PNG (default: /tmp/status_oled42[_diag].png)')
     ap.add_argument('--syllable', metavar='KEYS', help='the keys of a Korean syllable that waits, e.g. ㅎㅏㄴ; drawn on both sides, '
                     'as each looks when it has the USB cable')
+    ap.add_argument('--done', metavar='KEYS', default='', help='with --syllable: the keys of the syllable that was typed last, in the frame')
     args = ap.parse_args()
 
     nano, tiny, icons, world = load()
-    L = build('L', nano, tiny, icons, world, syllable=args.syllable)
-    R = build('R', nano, tiny, icons, world, syllable=args.syllable)
+    L = build('L', nano, tiny, icons, world, syllable=args.syllable, done=args.done)
+    R = build('R', nano, tiny, icons, world, syllable=args.syllable, done=args.done)
 
     if args.diag:
         # Exercise EVERY short layout name — glyph widths differ, so a clip specific

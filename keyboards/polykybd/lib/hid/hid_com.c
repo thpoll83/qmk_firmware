@@ -3022,48 +3022,10 @@ static const hid_cmd_t s_hid_cmds[] = {
     [54] = {hid_cmd_54, 0},
 };
 
-#ifdef POLYKYBD_HIL
-#include "hardware/structs/timer.h"
-// TEST ONLY, see dev/tools/hil_probes/usb_pid_race.py. Echo with the driver's counters.
-extern volatile uint8_t  poly_usb_two_step, poly_usb_flip_in, poly_usb_flip_out;
-extern volatile uint32_t poly_usb_in_done[16], poly_usb_out_done[16];
-extern volatile uint8_t  poly_usb_trace_ep, poly_usb_trace_out;
-extern volatile uint32_t poly_usb_sof_at;
-extern volatile uint8_t  poly_usb_rec[4][8];
-static bool usb_pid_test(uint8_t *data, uint8_t length) {
-    if (data[0] != 'P' || data[1] != 0x7E) return false;
-    if (data[2] == 1) poly_usb_two_step = data[3];
-    if (data[2] == 2) poly_usb_flip_in = RAW_IN_EPNUM;
-    if (data[2] == 3) poly_usb_flip_out = RAW_OUT_EPNUM;
-    const uint32_t in = poly_usb_in_done[RAW_IN_EPNUM], out = poly_usb_out_done[RAW_OUT_EPNUM];
-    memcpy(&data[8], &in, 4);
-    memcpy(&data[12], &out, 4);
-    data[16] = poly_usb_two_step;
-    if (data[2] == 4) {
-        poly_usb_trace_out = data[3] ? RAW_OUT_EPNUM : 0;
-        poly_usb_trace_ep  = data[3] ? RAW_IN_EPNUM : 0;
-    }
-    if (length >= 52) {
-        // The last 4 packets that are done: numbers in-3 .. in.
-        for (uint8_t i = 0; i < 32; i++) data[20 + i] = poly_usb_rec[(in - 3 + i / 8) & 3][i % 8];
-    }
-    // Op 5: hold the reply until data[3] * 10 us after SOF.
-    if (data[2] == 5 && poly_usb_trace_ep) {
-        const uint32_t t0 = timer_hw->timerawl, at = data[3] * 10u;
-        while (timer_hw->timerawl - t0 < 3000 && timer_hw->timerawl - poly_usb_sof_at - at >= 10) {}
-    }
-    raw_hid_send(data, length);   // bytes 4..7 are the host's sequence number
-    return true;
-}
-#endif
-
 void raw_hid_receive(uint8_t *data, uint8_t length) {
     if (length<1) {
         return;
     }
-#ifdef POLYKYBD_HIL
-    if (usb_pid_test(data, length)) return;
-#endif
 #ifdef USE_CORE1
     // A host report means a host is attached and reading the console, so this is
     // where a core1 stall found while nobody was listening gets reported.

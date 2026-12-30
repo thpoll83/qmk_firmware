@@ -870,7 +870,7 @@ se-SE:
     KC_COMMA: {altgr: "<"}
     KC_DOT: {altgr: ">"}
     KC_SLASH: {altgr: 'U"–"'}
-    KC_NONUS_BACKSLASH: {altgr: "LATIN_01EF"}
+    KC_NONUS_BACKSLASH: {altgr: 'U"\x10" LATIN_01EF'}
     KC_EQUAL: {base: "BACKSLASH", caps: "BACKSLASH"}
   macos:
     KC_A: {altgr: "LATIN_00E2"}
@@ -891,10 +891,10 @@ se-SE:
     KC_GRAVE: {base: "'", shift: "§", caps: "'", altgr: ""}
     KC_COMMA: {altgr: "<"}
     KC_DOT: {altgr: "ARMENIAN_2026"}
-    KC_NONUS_BACKSLASH: {altgr: "LATIN_01EF"}
+    KC_NONUS_BACKSLASH: {altgr: 'U"\x10" LATIN_01EF'}
     KC_4: {shift: "$", altgr: "EURO_SIGN"}
-    KC_SEMICOLON: {base: "LATIN_00F8", shift: "LATIN_00D8", altgr: "UMLAUT_O_SMALL"}
-    KC_QUOTE: {base: "LETTER_AE_SMALL", shift: "LATIN_00C6", altgr: "UMLAUT_A_SMALL"}
+    KC_SEMICOLON: {base: "LATIN_00F8", shift: "LATIN_00D8", altgr: 'U"\x10" UMLAUT_O_SMALL'}
+    KC_QUOTE: {base: "LETTER_AE_SMALL", shift: "LATIN_00C6", altgr: 'U"\x10" UMLAUT_A_SMALL'}
     KC_M: {altgr: "PUNCT_2019"}
     KC_2: {altgr: "™"}
     KC_5: {altgr: "^"}
@@ -929,7 +929,7 @@ se-FI:
     KC_COMMA: {altgr: "<"}
     KC_DOT: {altgr: ">"}
     KC_SLASH: {altgr: 'U"–"'}
-    KC_NONUS_BACKSLASH: {altgr: "LATIN_01EF"}
+    KC_NONUS_BACKSLASH: {altgr: 'U"\x10" LATIN_01EF'}
     KC_EQUAL: {base: "BACKSLASH", caps: "BACKSLASH"}
   macos:
     KC_A: {altgr: "LATIN_00E2"}
@@ -950,10 +950,10 @@ se-FI:
     KC_GRAVE: {base: "'", shift: "§", caps: "'", altgr: ""}
     KC_COMMA: {altgr: "<"}
     KC_DOT: {altgr: "ARMENIAN_2026"}
-    KC_NONUS_BACKSLASH: {altgr: "LATIN_01EF"}
+    KC_NONUS_BACKSLASH: {altgr: 'U"\x10" LATIN_01EF'}
     KC_4: {shift: "$", altgr: "EURO_SIGN"}
-    KC_SEMICOLON: {base: "LATIN_00F8", shift: "LATIN_00D8", altgr: "UMLAUT_O_SMALL"}
-    KC_QUOTE: {base: "LETTER_AE_SMALL", shift: "LATIN_00C6", altgr: "UMLAUT_A_SMALL"}
+    KC_SEMICOLON: {base: "LATIN_00F8", shift: "LATIN_00D8", altgr: 'U"\x10" UMLAUT_O_SMALL'}
+    KC_QUOTE: {base: "LETTER_AE_SMALL", shift: "LATIN_00C6", altgr: 'U"\x10" UMLAUT_A_SMALL'}
     KC_M: {altgr: "PUNCT_2019"}
     KC_2: {altgr: "™"}
     KC_5: {altgr: "^"}
@@ -7012,7 +7012,7 @@ se-NO:
     KC_MINUS: {altgr: 'U"\f\f\f" PLUS_MINUS'}
     KC_BACKSLASH: {altgr: "'"}
     KC_SLASH: {altgr: 'U"–"'}
-    KC_NONUS_BACKSLASH: {altgr: 'U"\f\f\f\f" LATIN_01EF'}
+    KC_NONUS_BACKSLASH: {altgr: 'U"\x10" LATIN_01EF'}
     KC_6: {altgr: "^"}
   macos:
     KC_A: {altgr: ""}
@@ -9041,7 +9041,7 @@ lj-SE:
     KC_COMMA: {altgr: "<"}
     KC_DOT: {altgr: ">"}
     KC_SLASH: {altgr: 'U"–"'}
-    KC_NONUS_BACKSLASH: {altgr: "LATIN_01EF"}
+    KC_NONUS_BACKSLASH: {altgr: 'U"\x10" LATIN_01EF'}
     KC_EQUAL: {base: "BACKSLASH", caps: "BACKSLASH"}
   macos:
     KC_W: {base: "w", shift: "W", altgr: ""}
@@ -9094,7 +9094,7 @@ nj-FI:
     KC_COMMA: {altgr: "<"}
     KC_DOT: {altgr: ">"}
     KC_SLASH: {altgr: 'U"–"'}
-    KC_NONUS_BACKSLASH: {altgr: "LATIN_01EF"}
+    KC_NONUS_BACKSLASH: {altgr: 'U"\x10" LATIN_01EF'}
     KC_EQUAL: {base: "BACKSLASH", caps: "BACKSLASH"}
   macos:
     KC_Y: {base: "y", shift: "Y", altgr: ""}
@@ -9147,7 +9147,7 @@ tj-FI:
     KC_COMMA: {altgr: "<"}
     KC_DOT: {altgr: ">"}
     KC_SLASH: {altgr: 'U"–"'}
-    KC_NONUS_BACKSLASH: {altgr: "LATIN_01EF"}
+    KC_NONUS_BACKSLASH: {altgr: 'U"\x10" LATIN_01EF'}
     KC_EQUAL: {base: "BACKSLASH", caps: "BACKSLASH"}
   macos:
     KC_Q: {base: "LATIN_00E2", shift: "LATIN_00C2"}
@@ -9453,7 +9453,7 @@ aj-SE:
     KC_RBRC: {base: "LATIN_014B", shift: "LATIN_014A", caps: ""}
     KC_BACKSLASH: {base: "LATIN_0111", shift: "LATIN_0110", caps: "", altgr: "'"}
     KC_GRAVE: {base: "|", shift: 'U"\f\f\f" SECTION', caps: "|"}
-    KC_NONUS_BACKSLASH: {base: "LATIN_017E", shift: "LATIN_017D", caps: "", altgr: "LATIN_01EF"}
+    KC_NONUS_BACKSLASH: {base: "LATIN_017E", shift: "LATIN_017D", caps: "", altgr: 'U"\x10" LATIN_01EF'}
     KC_A: {altgr: "LATIN_00E2"}
     KC_B: {altgr: ""}
     KC_C: {altgr: ""}
@@ -9474,7 +9474,7 @@ aj-SE:
   macos:
     KC_4: {shift: "EURO_SIGN"}
     KC_RBRC: {base: "LATIN_00EF", shift: "LATIN_00CF", caps: "", altgr: ""}
-    KC_QUOTE: {base: "LETTER_AE_SMALL", shift: "LATIN_00C6", altgr: "UMLAUT_A_SMALL"}
+    KC_QUOTE: {base: "LETTER_AE_SMALL", shift: "LATIN_00C6", altgr: 'U"\x10" UMLAUT_A_SMALL'}
     KC_GRAVE: {shift: "DEGREE"}
     KC_A: {altgr: ""}
     KC_B: {altgr: ""}
@@ -9579,7 +9579,7 @@ pj-SE:
     KC_COMMA: {altgr: "<"}
     KC_DOT: {altgr: ">"}
     KC_SLASH: {altgr: 'U"–"'}
-    KC_NONUS_BACKSLASH: {altgr: "LATIN_01EF"}
+    KC_NONUS_BACKSLASH: {altgr: 'U"\x10" LATIN_01EF'}
     KC_EQUAL: {base: "BACKSLASH", caps: "BACKSLASH"}
   macos:
     KC_W: {base: "w", shift: "W", altgr: ""}
@@ -9627,7 +9627,7 @@ uj-SE:
     KC_COMMA: {altgr: "<"}
     KC_DOT: {altgr: ">"}
     KC_SLASH: {altgr: 'U"–"'}
-    KC_NONUS_BACKSLASH: {altgr: "LATIN_01EF"}
+    KC_NONUS_BACKSLASH: {altgr: 'U"\x10" LATIN_01EF'}
     KC_EQUAL: {base: "BACKSLASH", caps: "BACKSLASH"}
     KC_U: {altgr: "UMLAUT_U_SMALL"}
   macos:

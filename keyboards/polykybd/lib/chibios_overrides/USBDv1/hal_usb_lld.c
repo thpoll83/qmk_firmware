@@ -154,6 +154,13 @@ static void reset_ep0(USBDriver *usbp) {
 volatile uint8_t  poly_usb_two_step;                    /* 0: one write, 1: AVAILABLE last */
 volatile uint8_t  poly_usb_flip_in, poly_usb_flip_out;  /* endpoint that gets one wrong PID */
 volatile uint32_t poly_usb_in_done[16], poly_usb_out_done[16];
+/* When each IN packet of poly_usb_trace_ep was armed and done, in us after the last SOF.
+   Slot = packet number % 8. 0xFFFF: SOF and packet were pending in the same interrupt. */
+volatile uint8_t  poly_usb_trace_ep;
+volatile uint16_t poly_usb_arm_us[8], poly_usb_done_us[8];
+static volatile uint32_t poly_usb_sof_at, poly_usb_irq_at;
+static volatile bool     poly_usb_sof_mixed;
+#define POLY_USB_NOW_US() (*(volatile uint32_t *)0x40054028U) /* TIMERAWL */
 #endif
 
 /**
@@ -322,6 +329,9 @@ static void usb_prepare_in_ep(USBDriver *usbp, usbep_t ep) {
     poly_usb_flip_in = 0;
     buf_ctrl ^= USB_BUFFER_BUFFER0_DATA_PID;
   }
+  if (ep != 0 && poly_usb_trace_ep == ep) {
+    poly_usb_arm_us[(poly_usb_in_done[ep] + 1U) & 7U] = (uint16_t)(POLY_USB_NOW_US() - poly_usb_sof_at);
+  }
 #endif
   usb_write_buf_ctrl(&BUF_CTRL(ep).IN, buf_ctrl);
 }
@@ -337,7 +347,10 @@ static void usb_serve_endpoint(USBDriver *usbp, usbep_t ep, bool is_in) {
 
 #if defined(POLYKYBD_HIL)
   if (is_in) {
-    poly_usb_in_done[ep & 15U]++;
+    const uint32_t nr = ++poly_usb_in_done[ep & 15U];
+    if (ep != 0 && poly_usb_trace_ep == ep) {
+      poly_usb_done_us[nr & 7U] = poly_usb_sof_mixed ? 0xFFFFU : (uint16_t)(poly_usb_irq_at - poly_usb_sof_at);
+    }
   } else {
     poly_usb_out_done[ep & 15U]++;
   }
@@ -514,6 +527,17 @@ OSAL_IRQ_HANDLER(RP_USBCTRL_IRQ_HANDLER) {
   USBDriver *usbp = &USBD1;
   uint32_t ints = USB->INTS;
 
+#if defined(POLYKYBD_HIL)
+  poly_usb_irq_at    = POLY_USB_NOW_US();
+  poly_usb_sof_mixed = (ints & USB_INTS_DEV_SOF) && (ints & USB_INTS_BUFF_STATUS);
+  if (ints & USB_INTS_DEV_SOF) {
+    poly_usb_sof_at = poly_usb_irq_at;
+  }
+  if (poly_usb_trace_ep) {
+    USB->INTE |= USB_INTE_DEV_SOF;
+  }
+#endif
+
 #if defined(POLYKYBD_POWER_DIAG)
   poly_power_diag_count(ints);
 #endif
@@ -574,7 +598,11 @@ OSAL_IRQ_HANDLER(RP_USBCTRL_IRQ_HANDLER) {
   if (ints & USB_INTS_DEV_SOF) {
     /* SOF interrupt was used to detect resume of the USB bus after issuing a
      * remote wake up of the host, therefore we disable it again. */
+#if defined(POLYKYBD_HIL)
+    if (usbp->config->sof_cb == NULL && !poly_usb_trace_ep) {
+#else
     if (usbp->config->sof_cb == NULL) {
+#endif
       USB->INTE &= ~USB_INTE_DEV_SOF;
     }
     if (usbp->state == USB_SUSPENDED) {

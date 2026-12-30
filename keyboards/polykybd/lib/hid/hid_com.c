@@ -3026,6 +3026,8 @@ static const hid_cmd_t s_hid_cmds[] = {
 // TEST ONLY, see dev/tools/hil_probes/usb_pid_race.py. Echo with the driver's counters.
 extern volatile uint8_t  poly_usb_two_step, poly_usb_flip_in, poly_usb_flip_out;
 extern volatile uint32_t poly_usb_in_done[16], poly_usb_out_done[16];
+extern volatile uint8_t  poly_usb_trace_ep;
+extern volatile uint16_t poly_usb_arm_us[8], poly_usb_done_us[8];
 static bool usb_pid_test(uint8_t *data, uint8_t length) {
     if (data[0] != 'P' || data[1] != 0x7E) return false;
     if (data[2] == 1) poly_usb_two_step = data[3];
@@ -3035,6 +3037,15 @@ static bool usb_pid_test(uint8_t *data, uint8_t length) {
     memcpy(&data[8], &in, 4);
     memcpy(&data[12], &out, 4);
     data[16] = poly_usb_two_step;
+    if (data[2] == 4) poly_usb_trace_ep = data[3] ? RAW_IN_EPNUM : 0;
+    if (length >= 52) {
+        // The last 8 packets that are done: numbers in-7 .. in.
+        for (uint8_t i = 0; i < 8; i++) {
+            const uint16_t arm = poly_usb_arm_us[(in - 7 + i) & 7], done = poly_usb_done_us[(in - 7 + i) & 7];
+            memcpy(&data[20 + i * 4], &arm, 2);
+            memcpy(&data[22 + i * 4], &done, 2);
+        }
+    }
     raw_hid_send(data, length);   // bytes 4..7 are the host's sequence number
     return true;
 }

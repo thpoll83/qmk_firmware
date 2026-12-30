@@ -717,6 +717,32 @@
     "pqm-CA"
    ],
    "tag_crc32": "0x65b01f8c"
+  },
+  {
+   "version": 14,
+   "count": 298,
+   "crc32": "0x6e0a0989",
+   "add": [
+    "jhIN",
+    "jkIN",
+    "sdIN",
+    "mbIN",
+    "gzMD",
+    "ryRS",
+    "zmLT",
+    "eoXW"
+   ],
+   "tags": [
+    "sat-Deva-IN",
+    "ks-Deva-IN",
+    "sd-Deva-IN",
+    "mni-Beng-IN",
+    "gag-MD",
+    "rsk-RS",
+    "sgs-LT",
+    "eo-XW"
+   ],
+   "tag_crc32": "0x2faf65b3"
   }
  ]
 }

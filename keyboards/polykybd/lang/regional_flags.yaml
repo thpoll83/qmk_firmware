@@ -60,6 +60,9 @@ flags:
   - {id: udmurtia,            bit: 37, set: 12, langs: [um-RU]}
   - {id: ingushetia,          bit: 38, set: 12, langs: [ih-RU]}
   - {id: mikmaq,              bit: 39, set: 13, langs: [mc-CA]}
+  - {id: gagauzia,            bit: 40, set: 14, langs: [gz-MD]}
+  - {id: pannonian-rusyns,    bit: 41, set: 14, langs: [ry-RS]}
+  - {id: samogitia,           bit: 42, set: 14, langs: [zm-LT]}
 
 # The flag a language shows while its regional flag is off, when that is not the
 # flag of the country in its code (or of FLAG_ALIAS / CUSTOM_FLAG in
@@ -115,4 +118,8 @@ badges:
   np-US: {text: "N"}
   ls-US: {text: "ə"}
   pq-CA: {text: "W"}
+  jh-IN: {text: "स"}
+  jk-IN: {text: "ॲ"}
+  sd-IN: {text: "ॻ"}
+  mb-IN: {text: "ৱ"}
   zh-TW: {text: "ㄅ", flag: false}

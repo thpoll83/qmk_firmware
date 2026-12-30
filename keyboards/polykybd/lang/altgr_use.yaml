@@ -52,6 +52,18 @@ dg-IN:
 mq-IN:
   also: ड़ ढ़ ज़ फ़ क़ ख़ ग़
   why: Maithili has the Hindi layout on Windows and Linux.
+jh-IN:
+  also: ड़ ढ़
+  why: Santali in Devanagari has ड़ as a letter and the Hindi layout on Windows and Linux. CLDR has only the Ol Chiki script.
+jk-IN:
+  also: ॏ ऺ ऻ ॖ ॗ ज़
+  why: The vowel signs that Kashmiri has and Hindi has not. CLDR lists an older spelling.
+sd-IN:
+  also: ड़ ढ़ ज़ फ़ क़ ख़ ग़
+  why: Sindhi has ड़ and ढ़ as letters, the others are in words from Persian and Arabic.
+mb-IN:
+  also: ৎ
+  why: Manipuri words end in ৎ. CLDR lists the letters without it.
 iu-CA:
   letters: all
   why: The syllables with a long vowel (ᐋ ᑖ ᓈ) are on AltGr only. CLDR has no Inuktitut alphabet.

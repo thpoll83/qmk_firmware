@@ -63,6 +63,10 @@ kq-IN: {all: [rarely, "ऌ and ऽ are for Sanskrit; ॐ appears in religious te
 bx-IN: {all: [rarely, "ऌ and ऽ are for Sanskrit; ॐ appears in religious text."]}
 dg-IN: {all: [rarely, "ऌ and ऽ are for Sanskrit; ॐ appears in religious text."]}
 mq-IN: {all: [rarely, "ऌ and ऽ are for Sanskrit; ॐ appears in religious text."]}
+jh-IN: {all: [rarely, "ऌ and ऽ are for Sanskrit; ॐ appears in religious text."]}
+jk-IN: {all: [often, "The vowel letters ॳ ॴ ॶ ॷ start Kashmiri words."]}
+sd-IN: {all: [rarely, "ॠ and ऽ are for Sanskrit; ॐ appears in religious text."]}
+mb-IN: {all: [rarely, "ৠ ৡ ঌ ঽ are for Sanskrit."]}
 gu-IN: {all: [rarely, "ૠ and ઽ are for Sanskrit; ૐ appears in religious text."]}
 pa-IN: {all: [rarely, "ੴ appears in religious text; the bare vowel carriers ੲ ੳ are not used alone."]}
 kn-IN: {all: [rarely, "ೡ ಌ ೠ are vowels used only in Sanskrit."]}

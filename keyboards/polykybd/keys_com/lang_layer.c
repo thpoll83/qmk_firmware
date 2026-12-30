@@ -24,7 +24,7 @@
 // stable sort).
 
 static const uint16_t REGION_OFFSET[NUM_LANG_REGIONS + 1] = {
-    0, 41, 131, 159, 210, 271, 290,
+    0, 41, 135, 163, 214, 279, 298,
 };
 
 static const uint16_t REGION_LANGS[NUM_LANG] = {
@@ -35,20 +35,20 @@ static const uint16_t REGION_LANGS[NUM_LANG] = {
      78,  88, 153,  32,  45,  77, 157, 158, 245, 288, 289,  84,  81,  90,  87,  85,
     199,  86,  92, 281,  42, 155,  95,  93,  82, 152,  89, 151,  91,   0, 154, 159,
     260, 282, 283, 284, 285, 286, 287,  94,  83,
-    // Europe (90): sq-AL de-AT bs-BA bc-BA fr-BE nl-BE wa-BE bg-BG bp-BG be-BY de-CH fr-CH
+    // Europe (94): sq-AL de-AT bs-BA bc-BA fr-BE nl-BE wa-BE bg-BG bp-BG be-BY de-CH fr-CH
     //              rm-CH cs-CZ de-DE ds-DE da-DK et-EE es-ES ca-ES eu-ES gl-ES at-ES fi-FI
     //              se-FI nj-FI tj-FI fo-FO fr-FR br-FR oc-FR co-FR en-GB cy-GB gd-GB kw-GB
     //              el-GR gp-GR hr-HR hu-HU en-IE ga-IE og-IE gv-IM is-IS it-IT fu-IT sx-IT
-    //              sc-IT lt-LT lb-LU lv-LV ro-MD cg-ME mk-MK mt-MT nl-NL fy-NL nn-NO se-NO
-    //              nb-NO pl-PL cb-PL sz-PL pz-PL pt-PT ro-RO sr-RS rl-RS ru-RU tt-RU ba-RU
-    //              cv-RU os-RU yk-RU kv-RU ma-RU xl-RU um-RU ih-RU sv-SE se-SE fk-SE lj-SE
-    //              aj-SE sl-SI sk-SK uk-UA ct-UA gt-UA
+    //              sc-IT lt-LT zm-LT lb-LU lv-LV ro-MD gz-MD cg-ME mk-MK mt-MT nl-NL fy-NL
+    //              nn-NO se-NO nb-NO pl-PL cb-PL sz-PL pz-PL pt-PT ro-RO sr-RS rl-RS ry-RS
+    //              ru-RU tt-RU ba-RU cv-RU os-RU yk-RU kv-RU ma-RU xl-RU um-RU ih-RU sv-SE
+    //              se-SE fk-SE lj-SE aj-SE sl-SI sk-SK uk-UA ct-UA gt-UA eo-XW
     161,  96, 100, 263,  44,  97, 237,  15, 243,  13,  43, 101, 145,  26,   1, 225,
      24,  31,   3,  98, 143, 144, 228,  22, 202, 267, 268, 103,   2, 162, 224, 235,
      41, 146, 200, 238,  10, 244,  27,  25,  99, 147, 250, 239,  55,   5, 229, 230,
-    236,  29, 149,  30, 163, 223,  34, 148,  19, 234,  23, 150, 164,  16, 226, 227,
-    240,   4,  17,  33, 241,  12, 166, 167, 232, 233, 258, 274, 275, 276, 277, 278,
-     21, 201, 248, 265, 266, 102,  28,  11, 231, 249,
+    236,  29, 296, 149,  30, 163, 294, 223,  34, 148,  19, 234,  23, 150, 164,  16,
+    226, 227, 240,   4,  17,  33, 241, 295,  12, 166, 167, 232, 233, 258, 274, 275,
+    276, 277, 278,  21, 201, 248, 265, 266, 102,  28,  11, 231, 249, 297,
     // Middle East & Caucasus (28): ar-AE hy-AM az-AZ ac-AZ ar-BH ka-GE ab-GE he-IL yi-IL ar-IQ
     //                              ku-IQ fa-IR op-IR az-IR ar-JO ar-KW ar-LB ar-OM ar-PS ar-QA
     //                              ar-SA ar-SY ut-SY sy-SY tr-TR ku-TR tf-TR ar-YE
@@ -63,15 +63,16 @@ static const uint16_t REGION_LANGS[NUM_LANG] = {
     204, 205, 198, 253,  68, 206, 215, 117,  72, 197, 122, 211, 208, 212, 128,  70,
      71, 169, 170, 175, 115, 121, 174, 173, 116, 126, 124, 216,  65,  66, 171, 172,
     264, 125, 213,
-    // Asia (61): ps-AF fa-AF bn-BD dz-BT zh-CN ug-CN bo-CN mn-CN zh-HK id-ID jv-ID su-ID jw-ID
+    // Asia (65): ps-AF fa-AF bn-BD dz-BT zh-CN ug-CN bo-CN mn-CN zh-HK id-ID jv-ID su-ID jw-ID
     //            hi-IN mr-IN bn-IN te-IN ta-IN en-IN gu-IN pa-IN as-IN ks-IN kn-IN ml-IN or-IN
-    //            ol-IN mm-IN sa-IN kq-IN bx-IN dg-IN mq-IN ja-JP ja-US ky-KG km-KH ko-KR kk-KZ
-    //            lo-LA en-LK si-LK my-MM mn-MN dv-MV ms-MY mj-MY ne-NP tl-PH en-PH ur-PK en-PK
-    //            sd-PK en-SG th-TH tg-TJ tk-TM zh-TW uz-UZ uc-UZ vi-VN
+    //            ol-IN mm-IN sa-IN kq-IN bx-IN dg-IN mq-IN jh-IN jk-IN sd-IN mb-IN ja-JP ja-US
+    //            ky-KG km-KH ko-KR kk-KZ lo-LA en-LK si-LK my-MM mn-MN dv-MV ms-MY mj-MY ne-NP
+    //            tl-PH en-PH ur-PK en-PK sd-PK en-SG th-TH tg-TJ tk-TM zh-TW uz-UZ uc-UZ vi-VN
     156, 257, 129, 195,  18, 184, 194, 251,  57,  53, 176, 177, 252,  36,  37,  47,
      48,  49, 130, 178, 179, 180, 185, 187, 188, 189, 256, 261, 269, 270, 271, 272,
-    273,   8, 160, 135, 191,   7,  14, 192, 134, 190, 193,  39, 196,  75, 262,  38,
-     63, 132,  40, 131, 183, 133,  46, 136, 165,  50,  76, 254,  56,
+    273, 290, 291, 292, 293,   8, 160, 135, 191,   7,  14, 192, 134, 190, 193,  39,
+    196,  75, 262,  38,  63, 132,  40, 131, 183, 133,  46, 136, 165,  50,  76, 254,
+     56,
     // Oceania (19): en-AU rr-CK fj-FJ en-FM en-GU ch-GU mh-MH fr-NC en-NZ mi-NZ ty-PF en-PG
     //               tp-PG en-SB to-TO hw-US en-VU bi-VU sm-WS
      58, 222,  62, 140, 137, 220, 221, 141,  59,  60,  80,  79, 218, 138, 142,  64,

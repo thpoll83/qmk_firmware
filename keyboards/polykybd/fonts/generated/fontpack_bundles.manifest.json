@@ -419,8 +419,8 @@
       "index": 3,
       "slot_offset": 299008,
       "slot_size": 262144,
-      "total_size": 232608,
-      "font_count": 80,
+      "total_size": 240596,
+      "font_count": 86,
       "fonts": [
         {
           "all_fonts_index": 52,
@@ -700,9 +700,9 @@
         },
         {
           "all_fonts_index": 219,
-          "symbol": "NotoSansBengali_Regular_BengaliHint_17px16b",
-          "first": 854406,
-          "last": 854478
+          "symbol": "NotoSansBengali_Regular_BengaliHint_20px16b",
+          "first": 854405,
+          "last": 854522
         },
         {
           "all_fonts_index": 220,
@@ -901,6 +901,42 @@
           "symbol": "PolyKybd_InvisibleNbsp_21px",
           "first": 9085,
           "last": 9085
+        },
+        {
+          "all_fonts_index": 280,
+          "symbol": "NotoSansDevanagari_Regular_KashmiriMatra_16pt7b",
+          "first": 58800,
+          "last": 58804
+        },
+        {
+          "all_fonts_index": 281,
+          "symbol": "NotoSansDevanagari_Regular_DevaHint_20px16b",
+          "first": 854277,
+          "last": 854399
+        },
+        {
+          "all_fonts_index": 282,
+          "symbol": "NotoSansDevanagari_Regular_DevaHintMatra_20px7b",
+          "first": 909568,
+          "last": 909587
+        },
+        {
+          "all_fonts_index": 283,
+          "symbol": "NotoSansDevanagari_Regular_DevaHintJoined_20px7b",
+          "first": 910337,
+          "last": 910342
+        },
+        {
+          "all_fonts_index": 284,
+          "symbol": "NotoSansDevanagari_Regular_KashmiriHintMatra_20px7b",
+          "first": 910768,
+          "last": 910772
+        },
+        {
+          "all_fonts_index": 285,
+          "symbol": "NotoSansBengali_Regular_BengaliHintMatra_20px7b",
+          "first": 909600,
+          "last": 909617
         }
       ]
     },
@@ -909,14 +945,14 @@
       "index": 4,
       "slot_offset": 561152,
       "slot_size": 131072,
-      "total_size": 81432,
+      "total_size": 83076,
       "font_count": 1,
       "fonts": [
         {
           "all_fonts_index": 61440,
           "symbol": "NotoColorEmoji_Regular_LangFlags_20pt7b",
           "first": 57344,
-          "last": 57541
+          "last": 57545
         }
       ]
     },

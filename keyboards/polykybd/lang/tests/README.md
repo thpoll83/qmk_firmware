@@ -47,3 +47,6 @@ The 6-bit Latin pick packing has its own unit test suite in CI:
 - [`../README.md`](../README.md)
 - [`../../docs/display/legend-layout.md`](../../docs/display/legend-layout.md)
 - [`../../docs/features/intl-layer.md`](../../docs/features/intl-layer.md)
+
+- `indic_small_test.py`: every Shift letter of the Devanagari and Bengali layouts is marked as
+  small, and every small letter has a glyph made for that size (`../../docs/lang/indic-hints.md`).

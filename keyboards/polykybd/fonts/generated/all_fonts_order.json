@@ -219,7 +219,7 @@
     "NotoSansNKo_Regular_NKoMatra_16pt7b",
     "NotoSansCherokee_Regular_CherokeeSmall_20px7b",
     "NotoSansArabic_Regular_ArabicHint_17px16b",
-    "NotoSansBengali_Regular_BengaliHint_17px16b",
+    "NotoSansBengali_Regular_BengaliHint_20px16b",
     "NotoSansSinhala_Regular_SinhalaHint_17px16b",
     "NotoSansSinhala_Regular_SinhalaHintMatra_17px7b",
     "NotoSansOriya_Regular_OriyaHint_17px16b",
@@ -280,6 +280,12 @@
     "NotoSansArabic_Regular_JawiGaf_16pt16b",
     "PolyKybd_InvisibleHint_21px",
     "PolyKybd_InvisibleNbsp_21px",
+    "NotoSansDevanagari_Regular_KashmiriMatra_16pt7b",
+    "NotoSansDevanagari_Regular_DevaHint_20px16b",
+    "NotoSansDevanagari_Regular_DevaHintMatra_20px7b",
+    "NotoSansDevanagari_Regular_DevaHintJoined_20px7b",
+    "NotoSansDevanagari_Regular_KashmiriHintMatra_20px7b",
+    "NotoSansBengali_Regular_BengaliHintMatra_20px7b",
     "NotoColorEmoji_Regular_LangFlags_20pt7b",
     "PolyHintIcons"
   ]

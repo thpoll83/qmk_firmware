@@ -37,6 +37,14 @@ def _c_array(src, name):
 
 
 class LangLayerTablesTest(unittest.TestCase):
+    def test_no_language_keycode_becomes_a_one_byte_number(self):
+        # The list has more than 256 languages: (uint8_t)(KCL_EOXW - KCL_ENUS) is en-GB
+        narrow = re.compile(r"\(\s*uint8_t\s*\)\s*\(\s*\w+\s*-\s*KCL_ENUS\s*\)")
+        self.assertTrue(narrow.search("(uint8_t)(keycode - KCL_ENUS)"))
+        found = [str(f.relative_to(PK)) for ext in ("c", "h") for f in (PK / "keys_com").rglob("*." + ext)
+                 if narrow.search(f.read_text(encoding="utf-8"))]
+        self.assertEqual(found, [])
+
 
     @classmethod
     def setUpClass(cls):

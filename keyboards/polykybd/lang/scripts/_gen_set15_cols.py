@@ -35,8 +35,10 @@ HELD = {("dj-RU", f"KC_{n}") for n in range(10)}
 LATIN = {f"KC_{c.upper()}": c for c in "abcdefghijklmnopqrstuvwxyz"} | {f"KC_{n}": str(n) for n in range(10)} | {
     "KC_LBRC": "[", "KC_RBRC": "]", "KC_BACKSLASH": "BACKSLASH", "KC_SEMICOLON": ";", "KC_GRAVE": "GRAVE_ACCENT",
     "KC_COMMA": "COMMA", "KC_DOT": ".", "KC_SLASH": "/"}
-# The AltGr letters at half size (maintainer, 2026-12-30), also ø æ ǯ on the symbol keys
-HALF = ("pj-SE", "uj-SE", "dj-RU", "mw-MM")
+# The AltGr letters at rest (maintainer, 2026-12-30): 1 = the small font, also for ø æ ǯ on the symbol
+# keys of Sami; 2 = cut to half, for the Latin letters of Mon. The small Shift letters of Mon are not in
+# this script (docs/lang/burmese-mon-hints.md)
+HALF = {"pj-SE": 1, "uj-SE": 1, "dj-RU": 1, "mw-MM": 2}
 HALF_SIGNS = ("LATIN_00F8", "LETTER_AE_SMALL", "LATIN_01EF")
 # Rohingya has one case, so the letter that Shift types stands beside the other one at rest
 SETTINGS = {"rh-MM": {"{letter.hoffset}": [None, 38, None, 50], "{letter.voffset}": [None, 0, None, 12]}}
@@ -64,7 +66,7 @@ def main():
         for row, text in LATIN.items() if tag == "mw-MM" else ():
             cells[row][3] = text
         if tag in HALF:
-            cells["{letter.altgrhalf}"] = [None, None, None, 1]
+            cells["{letter.altgrhalf}"] = [None, None, None, HALF[tag]]
             for row in ("KC_SEMICOLON", "KC_QUOTE", "KC_NONUS_BACKSLASH"):
                 if cells[row][3] in HALF_SIGNS:
                     cells[row][3] = rf'U"\x10" {cells[row][3]}'

@@ -2718,6 +2718,93 @@
       "composite": true,
       "seq_first": 58840,
       "source_file": "NotoSansHanifiRohingya-Regular.ttf"
+    },
+    "290": {
+      "pixel_size": 20,
+      "hinting": "auto",
+      "variant": "_MyanmarHint_",
+      "render_height": 40,
+      "yadvance": 40,
+      "offset": 851968,
+      "bits": 32,
+      "source": "noto-sans-myanmar",
+      "source_file": "NotoSansMyanmar-Regular.ttf"
+    },
+    "291": {
+      "pixel_size": 20,
+      "hinting": "auto",
+      "variant": "_MyanmarHintMatra_",
+      "render_height": 40,
+      "yadvance": 40,
+      "bits": 32,
+      "source": "noto-sans-myanmar",
+      "sequence": "25CC 102B, 25CC 102C, 25CC 102D, 25CC 102E, 25CC 102F, 25CC 1030, 25CC 1031, 25CC 1032, 25CC 1036, 25CC 1037, 25CC 1038, 25CC 1039, 25CC 103A, 25CC 103B, 25CC 103C, 25CC 103D, 25CC 103E",
+      "composite": true,
+      "seq_first": 910016,
+      "source_file": "NotoSansMyanmar-Regular.ttf"
+    },
+    "292": {
+      "pixel_size": 20,
+      "hinting": "auto",
+      "variant": "_MonHintMatra_",
+      "render_height": 40,
+      "yadvance": 40,
+      "bits": 32,
+      "source": "noto-sans-myanmar",
+      "sequence": "25CC 1033, 25CC 1034, 25CC 1035, 25CC 105E, 25CC 105F, 25CC 1060",
+      "composite": true,
+      "seq_first": 910800,
+      "source_file": "NotoSansMyanmar-Regular.ttf"
+    },
+    "293": {
+      "pixel_size": 17,
+      "hinting": "auto",
+      "variant": "_LatinHint_",
+      "yadvance": 40,
+      "offset": 851968,
+      "bits": 32,
+      "source": "noto-sans",
+      "source_file": "NotoSans-Regular.ttf"
+    },
+    "294": {
+      "pixel_size": 17,
+      "hinting": "auto",
+      "variant": "_LatinSupHint_",
+      "yadvance": 40,
+      "offset": 851968,
+      "bits": 32,
+      "source": "noto-sans",
+      "source_file": "NotoSans-Regular.ttf"
+    },
+    "295": {
+      "pixel_size": 17,
+      "hinting": "auto",
+      "variant": "_LatinExtBHint_",
+      "yadvance": 40,
+      "offset": 851968,
+      "bits": 32,
+      "source": "noto-sans",
+      "source_file": "NotoSans-Regular.ttf"
+    },
+    "296": {
+      "pixel_size": 17,
+      "hinting": "auto",
+      "variant": "_LatinEzhHint_",
+      "yadvance": 40,
+      "offset": 851968,
+      "bits": 32,
+      "source": "noto-sans",
+      "source_file": "NotoSans-Regular.ttf"
+    },
+    "297": {
+      "pixel_size": 17,
+      "hinting": "auto",
+      "variant": "_CyrillicHint_",
+      "yadvance": 40,
+      "offset": 851968,
+      "bits": 32,
+      "source": "noto-sans",
+      "source_file": "NotoSans-Regular.ttf"
     }
   }
 }

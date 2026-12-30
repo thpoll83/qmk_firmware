@@ -39,7 +39,8 @@ Where the table does not name the maintainer, the row is a default that nobody h
 | A capital on a number key waits for Shift (Kildin Sámi) | as in Kalmyk and Udmurt. The digit on Option is the hint |
 | Latin hints on Mon | as on my-MM: they show which Latin letter AltGr types |
 | The tone marks of Rohingya on a dotted circle, 4 px lower | they type a combining mark. At the usual height they touch the upper edge of the keycap |
-| AltGr letters at half size at rest on Mon and on all ten Sámi layouts (`se-NO` `se-SE` `se-FI` `lj-SE` `aj-SE` `nj-FI` `tj-FI` and the three new ones) | *Maintainer*, 2026-12-30, for Sámi and Mon. ø, æ and ǯ on the symbol keys follow |
+| Small AltGr letters at rest on all ten Sámi layouts (`se-NO` `se-SE` `se-FI` `lj-SE` `aj-SE` `nj-FI` `tj-FI` and the three new ones), from a font of 17 px | *Maintainer*, 2026-12-30. Cut to half, õ looked like ð and ǩ like k with a bar. ø, æ and ǯ on the symbol keys follow. The signs `$` `%` `&` `*` `@` `^` of dj-RU are cut to half |
+| Small Shift letters and half-size AltGr letters on Mon | *Maintainer*, 2026-12-30, with Burmese: [`burmese-mon-hints.md`](burmese-mon-hints.md) |
 | AltGr letters of Uzbek on `[` `]` `'` `,` at the small size | the other AltGr letters are half size, and ځ at full size touches the bracket |
 | The Sámi flag for Pite, Ume and Kildin Sámi | the flag of all Sámi |
 | The flag of Mon State for Mon | adopted 2018-06-08: red, a standing golden hamsa that looks to the hoist |

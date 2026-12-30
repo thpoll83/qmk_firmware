@@ -431,8 +431,8 @@
       "index": 3,
       "slot_offset": 299008,
       "slot_size": 262144,
-      "total_size": 241796,
-      "font_count": 88,
+      "total_size": 245164,
+      "font_count": 91,
       "fonts": [
         {
           "all_fonts_index": 52,
@@ -961,6 +961,24 @@
           "symbol": "NotoSansMyanmar_Regular_MonMatra_12pt7b",
           "first": 58832,
           "last": 58837
+        },
+        {
+          "all_fonts_index": 290,
+          "symbol": "NotoSansMyanmar_Regular_MyanmarHint_20px16b",
+          "first": 856066,
+          "last": 856155
+        },
+        {
+          "all_fonts_index": 291,
+          "symbol": "NotoSansMyanmar_Regular_MyanmarHintMatra_20px7b",
+          "first": 910016,
+          "last": 910032
+        },
+        {
+          "all_fonts_index": 292,
+          "symbol": "NotoSansMyanmar_Regular_MonHintMatra_20px7b",
+          "first": 910800,
+          "last": 910805
         }
       ]
     },
@@ -1545,8 +1563,8 @@
       "index": 7,
       "slot_offset": 1347584,
       "slot_size": 225280,
-      "total_size": 176208,
-      "font_count": 24,
+      "total_size": 184224,
+      "font_count": 29,
       "fonts": [
         {
           "all_fonts_index": 157,
@@ -1691,6 +1709,36 @@
           "symbol": "NotoSans_Regular_SZL_39px16b",
           "first": 1003166,
           "last": 1003166
+        },
+        {
+          "all_fonts_index": 293,
+          "symbol": "NotoSans_Regular_LatinHint_17px7b",
+          "first": 852049,
+          "last": 852090
+        },
+        {
+          "all_fonts_index": 294,
+          "symbol": "NotoSans_Regular_LatinSupHint_17px16b",
+          "first": 852149,
+          "last": 852350
+        },
+        {
+          "all_fonts_index": 295,
+          "symbol": "NotoSans_Regular_LatinExtBHint_17px16b",
+          "first": 852407,
+          "last": 852511
+        },
+        {
+          "all_fonts_index": 296,
+          "symbol": "NotoSans_Regular_LatinEzhHint_17px16b",
+          "first": 852626,
+          "last": 852626
+        },
+        {
+          "all_fonts_index": 297,
+          "symbol": "NotoSans_Regular_CyrillicHint_17px16b",
+          "first": 853000,
+          "last": 853198
         }
       ]
     }

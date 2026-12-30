@@ -419,7 +419,7 @@ has to be synthesised at draw time.
 **The hint face: a `HINT_SMALL` run draws a glyph made for that size where one exists.**
 Cutting a full glyph to half fills the gaps of Indic and Tibetan letters. The `_*Hint_`
 fonts in `fonts/fonts.yaml` hold the same characters rendered at 17 px (Tibetan,
-Dzongkha, Devanagari and Bengali: 20 px), at `KDISP_HINT_FACE_BASE + cp` (`0xD0000`).
+Dzongkha, Devanagari, Bengali and Myanmar: 20 px), at `KDISP_HINT_FACE_BASE + cp` (`0xD0000`).
 - `kdisp_gfx_small_glyph()` (`base/font_lookup.c`) returns the hint-face glyph, which is
   drawn pixel for pixel, or the full-size glyph, which is cut to half. The draw and the
   bounding box both use it. `HINT_3Q` has no effect in a small run.
@@ -430,12 +430,17 @@ Dzongkha, Devanagari and Bengali: 20 px), at `KDISP_HINT_FACE_BASE + cp` (`0xD00
 - One AltGr hint keeps the original size in a category with `altgrhalf` when its cell
   starts with `HINT_BASE` (`\x17`), e.g. `U"\x17" BENGALI_09BD`: it undoes the `\x10`
   that `render_key()` puts first.
-- A character with no hint-face glyph is still cut to half: Latin letters and signs, and
-  the one Burmese hint (`]` of my-MM), which is too wide at 17 px.
+- A character with no hint-face glyph is still cut to half: signs and most Latin letters.
+- The Latin and Cyrillic hint fonts (`_LatinHint_` and four more, in the `latinbig` bundle) have only
+  the letters of the ten Sámi layouts. ⚠️ A layout that shows other Latin letters at this size sets
+  `altgrhalf` to 2, as my-MM and mw-MM do, or its letters get two stroke widths.
+- `HINT_SMALL` in C code is `\x10\x1C`, so that a label on a settings key has one size. A cell in
+  `lang/lut/` writes `\x10` alone.
 - An older font pack has no hint face. Its hints look as before.
 - ⚠️ A new or changed AltGr legend on a layout with `altgrhalf` needs its character added
   to the `_*Hint_` font of the script. `lang/tests/indic_small_test.py` checks the Devanagari
-  and Bengali layouts, no check reports a missing one elsewhere.
+  and Bengali layouts and `small_letters_test.py` the Sámi, Burmese and Mon ones. No check
+  reports a missing one elsewhere.
 
 **`HINT_MID` (`\x16`) is the other direction, and the only size BETWEEN the two.**
 `HINT_SMALL` synthesises a smaller face by halving; `HINT_MID` reaches the real

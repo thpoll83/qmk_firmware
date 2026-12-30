@@ -3475,7 +3475,10 @@
 // HINT_MOVE/HINT_FRAME take a packed position macro (two bytes = x,y or w,h).
 // Keep the op bytes in sync with the \x0E–\x12 cases in kdisp_write_gfx_text_cy().
 #define HINT_MOVE(pos)   U"\x0E" pos   // move cursor to buffer (x,y) = pos
-#define HINT_SMALL       U"\x10"      // draw the REST of the string half-scale (text, advances)
+#define HINT_SMALL       U"\x10\x1C"  // draw the REST of the string half-scale (text, advances). With
+                                    //   HINT_CUT, so that a label has one size: the hint face has only
+                                    //   some Latin letters (fonts.yaml, _LatinHint_). A LUT cell
+                                    //   writes \x10 alone, which takes the hint face.
 #define HINT_HELD        U"\x19"      // first in a Shift/AltGr LUT cell: no preview at rest, the
                                     //   legend only while the modifier is held (render_key.c)
 #define HINT_3Q          U"\x1B"      // draw the REST of the string at 3/4 scale (text, advances).

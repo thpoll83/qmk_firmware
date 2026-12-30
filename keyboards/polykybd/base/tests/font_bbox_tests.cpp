@@ -365,6 +365,12 @@ TEST_F(FontBboxTest, SmallDrawsTheHintFaceGlyphAsItIs) {
     EXPECT_EQ(box(3, {0x1C, 0x10, 0xF00}), (Box{1, 10, -14, 0}));
     EXPECT_EQ(box(3, {0x1C, 0xF00}), box(3, {0xF00}));
     EXPECT_EQ(box(3, {0x10, 0x1C, 0x17, 0x10, 0xF00}), box(3, {0x10, 0xF00}));   // BASE ends it
+    // A Latin letter takes the hint glyph too; a label (\x10\x1C) halves it
+    TestFont latin(KDISP_HINT_FACE_BASE + 'a', KDISP_HINT_FACE_BASE + 'a', 40);
+    latin.set(KDISP_HINT_FACE_BASE + 'a', 9, 15, 11, 1, -13);
+    pool[1] = &latin.font;
+    EXPECT_EQ(box(2, {0x10, 'a'}), (Box{1, 9, -13, 1}));
+    EXPECT_EQ(box(2, {0x10, 0x1C, 'a'}), measure({0x10, 'a'}));
 }
 
 // ---------------------------------------------------------------------------

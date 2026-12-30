@@ -290,6 +290,14 @@
     "NotoSansMyanmar_Regular_MonMatra_12pt7b",
     "NotoSansHanifiRohingya_Regular_Rohingya_16pt16b",
     "NotoSansHanifiRohingya_Regular_RohingyaMatra_16pt7b",
+    "NotoSansMyanmar_Regular_MyanmarHint_20px16b",
+    "NotoSansMyanmar_Regular_MyanmarHintMatra_20px7b",
+    "NotoSansMyanmar_Regular_MonHintMatra_20px7b",
+    "NotoSans_Regular_LatinHint_17px7b",
+    "NotoSans_Regular_LatinSupHint_17px16b",
+    "NotoSans_Regular_LatinExtBHint_17px16b",
+    "NotoSans_Regular_LatinEzhHint_17px16b",
+    "NotoSans_Regular_CyrillicHint_17px16b",
     "NotoColorEmoji_Regular_LangFlags_20pt7b",
     "PolyHintIcons"
   ]

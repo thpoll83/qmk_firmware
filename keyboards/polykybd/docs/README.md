@@ -76,6 +76,7 @@ Research notes for new keyboard languages.
 - [`language-set-15.md`](lang/language-set-15.md): Set 15: Pite, Ume and Kildin Sámi, Uzbek in Arabic script, Mon and Rohingya
 - [`language-set-14.md`](lang/language-set-14.md): Set 14: Santali, Kashmiri and Sindhi in Devanagari, Manipuri in Bengali script, Gagauz, Pannonian Rusyn, Samogitian and Esperanto
 - [`indic-hints.md`](lang/indic-hints.md): The small Shift and AltGr letters on Devanagari and Bengali keycaps
+- [`burmese-mon-hints.md`](lang/burmese-mon-hints.md): The small Shift letters and the half-size Latin letters on Burmese and Mon keycaps
 - [`mongolian-javanese-adlam.md`](lang/mongolian-javanese-adlam.md): Mongolian script (mn-CN), Javanese script (jw-ID) and Adlam (ff-GN)
 - [`cuneiform.md`](lang/cuneiform.md): Cuneiform: Ugaritic (ut-SY) and Old Persian (op-IR)
 - [`future-languages.md`](lang/future-languages.md): Future keyboard-layout languages — research notes

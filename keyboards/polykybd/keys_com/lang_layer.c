@@ -24,16 +24,17 @@
 // stable sort).
 
 static const uint16_t REGION_OFFSET[NUM_LANG_REGIONS + 1] = {
-    0, 33, 123, 151, 202, 263, 282,
+    0, 41, 131, 159, 210, 271, 290,
 };
 
 static const uint16_t REGION_LANGS[NUM_LANG] = {
-    // Americas (33): es-AR es-BO ay-BO pt-BR fr-CA en-CA iu-CA cr-CA il-CA es-CL es-CO es-CR
-    //                es-DO es-EC kl-GL es-GT es-HN ht-HT es-MX nh-MX es-NI es-PA es-PE qu-PE
-    //                es-PY gn-PY es-SV en-US nv-US ck-US oz-US es-UY es-VE
-     78,  88, 153,  32,  45,  77, 157, 158, 245,  84,  81,  90,  87,  85, 199,  86,
-     92, 281,  42, 155,  95,  93,  82, 152,  89, 151,  91,   0, 154, 159, 260,  94,
-     83,
+    // Americas (41): es-AR es-BO ay-BO pt-BR fr-CA en-CA iu-CA cr-CA il-CA mc-CA pq-CA es-CL
+    //                es-CO es-CR es-DO es-EC kl-GL es-GT es-HN ht-HT es-MX nh-MX es-NI es-PA
+    //                es-PE qu-PE es-PY gn-PY es-SV en-US nv-US ck-US oz-US cw-US ci-US mu-US
+    //                ap-US np-US ls-US es-UY es-VE
+     78,  88, 153,  32,  45,  77, 157, 158, 245, 288, 289,  84,  81,  90,  87,  85,
+    199,  86,  92, 281,  42, 155,  95,  93,  82, 152,  89, 151,  91,   0, 154, 159,
+    260, 282, 283, 284, 285, 286, 287,  94,  83,
     // Europe (90): sq-AL de-AT bs-BA bc-BA fr-BE nl-BE wa-BE bg-BG bp-BG be-BY de-CH fr-CH
     //              rm-CH cs-CZ de-DE ds-DE da-DK et-EE es-ES ca-ES eu-ES gl-ES at-ES fi-FI
     //              se-FI nj-FI tj-FI fo-FO fr-FR br-FR oc-FR co-FR en-GB cy-GB gd-GB kw-GB

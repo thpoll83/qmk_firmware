@@ -1,7 +1,7 @@
 {
   "abi_version": 4,
   "font_count": 258,
-  "total_size": 995028,
+  "total_size": 996480,
   "fonts": [
     {
       "all_fonts_index": 2,
@@ -1303,7 +1303,7 @@
       "all_fonts_index": 240,
       "symbol": "NotoSans_Regular_LatinJoined_16pt7b",
       "first": 58656,
-      "last": 58672
+      "last": 58686
     },
     {
       "all_fonts_index": 241,
@@ -1543,7 +1543,7 @@
       "all_fonts_index": 280,
       "symbol": "NotoColorEmoji_Regular_LangFlags_20pt7b",
       "first": 57344,
-      "last": 57540
+      "last": 57541
     },
     {
       "all_fonts_index": 281,

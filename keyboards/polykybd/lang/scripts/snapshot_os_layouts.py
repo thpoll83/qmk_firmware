@@ -97,6 +97,8 @@ def default_klid(head, tag, defaults):
 # reports as a combining mark, and the stand-ins of Windows for ˙ and of Greek for ´
 SPACING = {"\u0300": "`", "\u0301": "´", "\u0302": "^", "\u0303": "~", "\u0304": "¯", "\u0306": "˘",
            "\u0307": "˙", "\u0308": "¨", "\u030c": "ˇ", "\u0327": "¸", "\u0331": "ˍ", "·": "˙", "΄": "´"}
+# Dead keys of Chickasaw that add a line below and an accent above: _´ and _^
+TWO_MARKS = ("\u0331\u0301", "\u0331\u0302")
 
 
 def one_key_compose():
@@ -150,7 +152,7 @@ def clean(value):
         return None
     if dead:
         value = value.strip("\u00a0\u0f0b\u200d ")
-        if unicodedata.category(value[-1:] or " ") != "Mn" or value[0] in ".˛" or value in SPACING:
+        if unicodedata.category(value[-1:] or " ") != "Mn" or value[0] in "._˛" or value in SPACING or value in TWO_MARKS:
             value = "".join(SPACING.get(c, c) for c in value)
     return gal.nfc(value.strip(" ")) or None
 

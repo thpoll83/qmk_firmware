@@ -152,9 +152,9 @@ class DeadKeyGlyphTest(unittest.TestCase):
         import re
         src = open(os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(
             os.path.abspath(__file__)))), 'dev', 'tools', 'accent_glyphs.py'), encoding='utf-8').read()
-        accents = {n: chr(int(h, 16)) for n, h in
-                   re.findall(r'\("(DK_\w+)", "\\u([0-9A-Fa-f]{4})"', src)}
-        self.assertEqual(len(accents), 25)
+        accents = {n: re.sub(r"\\u([0-9A-Fa-f]{4})", lambda m: chr(int(m[1], 16)), text)
+                   for n, text in re.findall(r'\("(DK_\w+)", "([^"]+)"', src)}
+        self.assertEqual(len(accents), 31)
         self.assertEqual(sp.DK_SPACING, accents)
 
 

@@ -326,6 +326,14 @@ enum lang_layer {
     LANG_ABGE,
     LANG_AZIR,
     LANG_HTHT,
+    LANG_CWUS,
+    LANG_CIUS,
+    LANG_MUUS,
+    LANG_APUS,
+    LANG_NPUS,
+    LANG_LSUS,
+    LANG_MCCA,
+    LANG_PQCA,
     //[[[end]]]
     NUM_LANG };
 

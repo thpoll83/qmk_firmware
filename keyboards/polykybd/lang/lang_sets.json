@@ -691,6 +691,32 @@
     "ht-HT"
    ],
    "tag_crc32": "0xcbebf47e"
+  },
+  {
+   "version": 13,
+   "count": 290,
+   "crc32": "0xea34ec20",
+   "add": [
+    "cwUS",
+    "ciUS",
+    "muUS",
+    "apUS",
+    "npUS",
+    "lsUS",
+    "mcCA",
+    "pqCA"
+   ],
+   "tags": [
+    "cho-US",
+    "cic-US",
+    "mus-US",
+    "apw-US",
+    "nez-US",
+    "lut-US",
+    "mic-CA",
+    "pqm-CA"
+   ],
+   "tag_crc32": "0x65b01f8c"
   }
  ]
 }

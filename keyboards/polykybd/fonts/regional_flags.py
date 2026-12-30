@@ -366,7 +366,7 @@ D['kurdistan'] = over(hstripes('R', 'W', 'G'), kurd)
 D['crimean-tatar'] = over(field('B'), mask(TAMGA, 11, 10, 'W'))
 D['north-ossetia'] = hstripes('W', 'R', 'Y')
 D['komi'] = hstripes('B', 'G', 'W')
-# The emblems of the next four are red or have blue gaps. On the keyboard they are solid black:
+# The emblems of the next five are red or have blue gaps. On the keyboard they are solid black:
 # the dots of the red and blue patterns would break up lines this thin.
 MARI_BAND = """
 ...######...
@@ -450,8 +450,39 @@ SOLAR_SIGN = """
 ...##..##..........
 ....####...........
 """
+# The star and the crescent of the Mi'kmaq Grand Council flag, between the arms of its cross
+FIVE_STAR = """
+.....###.....
+.....###.....
+....#####....
+#############
+.###########.
+..#########..
+...#######...
+...#######...
+..#########..
+..####.####..
+.###.....###.
+.##.......##.
+"""
+CRESCENT = """
+.....#####.
+...#####...
+..####.....
+.####......
+.####......
+.####......
+.####......
+.####......
+.####......
+..####.....
+...#####...
+.....#####.
+"""
+
+
 def emblem(ink):
-    """{id: design} of the four, with the emblem in `ink`, or in its own colours (None)."""
+    """{id: design} of the five, with the emblem in `ink`, or in its own colours (None)."""
     red, blue = ink or 'D', ink or 'B'
     band = [r.ljust(12, '.') for r in MARI_BAND.strip('\n').split('\n')]
     return {
@@ -461,6 +492,9 @@ def emblem(ink):
         'udmurtia': over(lambda i, j: 'KWD'[i * 3 // FW], mask(SOLAR_CROSS, FW // 2 + 1, FH // 2, red, '', scale=1)),
         'ingushetia': over(lambda i, j: 'G' if j < FH // 6 or j >= FH - FH // 6 else 'W',
                            mask(SOLAR_SIGN, FW // 2, FH // 2, red, '', scale=1)),
+        # The cross is wide enough for the dots of the red pattern
+        'mikmaq': over(field('W'), lambda i, j: 'D' if 16 <= i <= 22 or 14 <= j <= 20 else None,
+                       mask(FIVE_STAR, 7, 7, red, '', scale=1), mask(CRESCENT, 7, 27, red, '', scale=1)),
     }
 D |= emblem('K')
 

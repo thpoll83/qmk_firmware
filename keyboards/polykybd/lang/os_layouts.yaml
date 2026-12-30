@@ -1149,3 +1149,35 @@ languages:
     windows: {none: "Windows has no layout for Haitian Creole", offer: "00000409", same_as: macos}  # US
     linux: {none: "xkb has no layout for Haitian Creole", offer: "us", same_as: macos}
     macos: {source: Haitian-Creole}
+  cw-US:
+    windows: {none: "Windows has no layout for Choctaw", offer: "00000409", same_as: macos}  # US
+    linux: {none: "xkb has no layout for Choctaw", offer: "us", same_as: macos}
+    macos: {source: Choctaw}
+  ci-US:
+    windows: {none: "Windows has no layout for Chickasaw", offer: "00000409", same_as: macos}  # US
+    linux: {none: "xkb has no layout for Chickasaw", offer: "us", same_as: macos}
+    macos: {source: Chickasaw}
+  mu-US:
+    windows: {none: "Windows has no layout for Mvskoke", offer: "00000409", same_as: macos}  # US
+    linux: {none: "xkb has no layout for Mvskoke", offer: "us", same_as: macos}
+    macos: {source: Mvskoke}
+  ap-US:
+    windows: {none: "Windows has no layout for Western Apache", offer: "00000409", same_as: macos}  # US
+    linux: {none: "xkb has no layout for Western Apache", offer: "us", same_as: macos}
+    macos: {source: Apache}
+  np-US:
+    windows: {none: "Windows has no layout for Nez Perce", offer: "00000409", same_as: macos}  # US
+    linux: {none: "xkb has no layout for Nez Perce", offer: "us", same_as: macos}
+    macos: {source: NezPerce}
+  ls-US:
+    windows: {none: "Windows has no layout for Lushootseed", offer: "00000409", same_as: macos}  # US
+    linux: {none: "xkb has no layout for Lushootseed", offer: "us", same_as: macos}
+    macos: {source: Lushootseed}
+  mc-CA:
+    windows: {none: "Windows has no layout for Mi'kmaw", offer: "00000409", same_as: macos}  # US
+    linux: {none: "xkb has no layout for Mi'kmaw", offer: "us", same_as: macos}
+    macos: {source: Mikmaw}
+  pq-CA:
+    windows: {none: "Windows has no layout for Wolastoqey", offer: "00000409", same_as: macos}  # US
+    linux: {none: "xkb has no layout for Wolastoqey", offer: "us", same_as: macos}
+    macos: {source: Wolastoqey}

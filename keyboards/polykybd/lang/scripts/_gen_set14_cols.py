@@ -11,6 +11,9 @@ one system only, macOS for the Indian languages and Linux for the European ones 
 column has that one, and the keyboard types the same characters as Unicode on the other systems.
 The AltGr cells come in the same way as in _gen_set12_cols.py, which has the steps.
 
+The marks for the small Shift and AltGr letters of the four Indian layouts came in afterwards, in
+the YAML files (docs/lang/indic-hints.md). A new run of this script removes them.
+
 docs/lang/language-set-14.md has the decisions and the reasons.
 """
 import os

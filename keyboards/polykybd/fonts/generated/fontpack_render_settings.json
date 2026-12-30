@@ -1999,7 +1999,7 @@
       "source_file": "NotoSansArabic-Regular.ttf"
     },
     "219": {
-      "pixel_size": 17,
+      "pixel_size": 20,
       "hinting": "auto",
       "variant": "_BengaliHint_",
       "render_height": 40,
@@ -2611,6 +2611,69 @@
       "composite": true,
       "seq_first": 58800,
       "source_file": "NotoSansDevanagari-Regular.ttf"
+    },
+    "281": {
+      "pixel_size": 20,
+      "hinting": "auto",
+      "variant": "_DevaHint_",
+      "render_height": 40,
+      "yadvance": 40,
+      "offset": 851968,
+      "bits": 32,
+      "source": "noto-sans-devanagari",
+      "source_file": "NotoSansDevanagari-Regular.ttf"
+    },
+    "282": {
+      "pixel_size": 20,
+      "hinting": "auto",
+      "variant": "_DevaHintMatra_",
+      "render_height": 40,
+      "yadvance": 40,
+      "bits": 32,
+      "source": "noto-sans-devanagari",
+      "sequence": "25CC 0901, 25CC 0902, 25CC 0903, 25CC 093C, 25CC 093E, 25CC 093F, 25CC 0940, 25CC 0941, 25CC 0942, 25CC 0943, 25CC 0944, 25CC 0945, 25CC 0946, 25CC 0947, 25CC 0948, 25CC 0949, 25CC 094A, 25CC 094B, 25CC 094C, 25CC 094D",
+      "composite": true,
+      "seq_first": 909568,
+      "source_file": "NotoSansDevanagari-Regular.ttf"
+    },
+    "283": {
+      "pixel_size": 20,
+      "hinting": "auto",
+      "variant": "_DevaHintJoined_",
+      "render_height": 40,
+      "yadvance": 40,
+      "bits": 32,
+      "source": "noto-sans-devanagari",
+      "sequence": "0915 094D 0937, 0916 094D, 0917 094D, 091A 094D, 091C 094D, 091C 094D 091E",
+      "composite": true,
+      "seq_first": 910337,
+      "source_file": "NotoSansDevanagari-Regular.ttf"
+    },
+    "284": {
+      "pixel_size": 20,
+      "hinting": "auto",
+      "variant": "_KashmiriHintMatra_",
+      "render_height": 40,
+      "yadvance": 40,
+      "bits": 32,
+      "source": "noto-sans-devanagari",
+      "sequence": "25CC 093A, 25CC 093B, 25CC 094F, 25CC 0956, 25CC 0957",
+      "composite": true,
+      "seq_first": 910768,
+      "source_file": "NotoSansDevanagari-Regular.ttf"
+    },
+    "285": {
+      "pixel_size": 20,
+      "hinting": "auto",
+      "variant": "_BengaliHintMatra_",
+      "render_height": 40,
+      "yadvance": 40,
+      "bits": 32,
+      "source": "noto-sans-bengali",
+      "sequence": "25CC 0981, 25CC 0982, 25CC 0983, 25CC 09BC, 25CC 09BE, 25CC 09BF, 25CC 09C0, 25CC 09C1, 25CC 09C2, 25CC 09C3, 25CC 09C7, 25CC 09C8, 25CC 09CB, 25CC 09CC, 25CC 09CD, 0985 09CD 09AF 09BE, 0995 09CD 09B0, 0995 09CD 09B7",
+      "composite": true,
+      "seq_first": 909600,
+      "source_file": "NotoSansBengali-Regular.ttf"
     }
   }
 }

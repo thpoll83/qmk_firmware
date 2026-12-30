@@ -1,7 +1,7 @@
 {
   "abi_version": 4,
-  "font_count": 259,
-  "total_size": 998520,
+  "font_count": 264,
+  "total_size": 1006112,
   "fonts": [
     {
       "all_fonts_index": 2,
@@ -1175,9 +1175,9 @@
     },
     {
       "all_fonts_index": 219,
-      "symbol": "NotoSansBengali_Regular_BengaliHint_17px16b",
-      "first": 854406,
-      "last": 854478
+      "symbol": "NotoSansBengali_Regular_BengaliHint_20px16b",
+      "first": 854405,
+      "last": 854522
     },
     {
       "all_fonts_index": 220,
@@ -1547,12 +1547,42 @@
     },
     {
       "all_fonts_index": 281,
+      "symbol": "NotoSansDevanagari_Regular_DevaHint_20px16b",
+      "first": 854277,
+      "last": 854399
+    },
+    {
+      "all_fonts_index": 282,
+      "symbol": "NotoSansDevanagari_Regular_DevaHintMatra_20px7b",
+      "first": 909568,
+      "last": 909587
+    },
+    {
+      "all_fonts_index": 283,
+      "symbol": "NotoSansDevanagari_Regular_DevaHintJoined_20px7b",
+      "first": 910337,
+      "last": 910342
+    },
+    {
+      "all_fonts_index": 284,
+      "symbol": "NotoSansDevanagari_Regular_KashmiriHintMatra_20px7b",
+      "first": 910768,
+      "last": 910772
+    },
+    {
+      "all_fonts_index": 285,
+      "symbol": "NotoSansBengali_Regular_BengaliHintMatra_20px7b",
+      "first": 909600,
+      "last": 909617
+    },
+    {
+      "all_fonts_index": 286,
       "symbol": "NotoColorEmoji_Regular_LangFlags_20pt7b",
       "first": 57344,
       "last": 57545
     },
     {
-      "all_fonts_index": 282,
+      "all_fonts_index": 287,
       "symbol": "PolyHintIcons",
       "first": 1048832,
       "last": 1048898

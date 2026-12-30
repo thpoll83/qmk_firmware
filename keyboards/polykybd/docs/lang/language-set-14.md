@@ -41,7 +41,8 @@ letter is missing.
 | `XW` instead of `001` on the wire | *Default* | a country code has two letters in the protocol. XW is in the range that ISO 3166 keeps for private use. The key shows eo-001 |
 | Esperanto is in the Europe tab of the language layer | *Default* | it was first published in Warsaw, and the layer has no tab for the world |
 | The macron of Samogitian on a dotted circle | *Default* | Linux types it after the letter, so it is no dead key |
-| Hints for the letters of the language on AltGr (ज़, ड़, ৎ and the Kashmiri signs) | *Default* | they are in everyday words. ॏ and ऻ are at 3/4 size, because three signs fill the key |
+| Hints for the letters of the language on AltGr (ज़, ड़, ৎ and the Kashmiri signs) | *Default* | they are in everyday words. |
+| Small Shift and AltGr letters on the four Indian layouts, 20 px | *Maintainer*, 2026-12-30 | the keycaps looked crowded ([`indic-hints.md`](indic-hints.md)) |
 | Badges स ॲ ॻ ৱ beside the Indian flag | *Default* | one letter that the related languages do not have, or the first letter of the name. Two letters touch the label |
 | Flags of Gagauzia, of the Pannonian Rusyns, of Samogitia and of Esperanto | *Default* | the first two are in official use. The Samogitian flag is in common use only. The keycap has the shapes in black and white, the app in colour |
 

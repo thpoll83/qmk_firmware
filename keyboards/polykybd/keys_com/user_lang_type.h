@@ -32,6 +32,8 @@ bool    user_lang_type_latin(void);
 bool    user_lang_type_syllable(uint32_t text[HANGUL_MAX_KEYS + 1]);
 // The jamo of the syllable that was typed last. Empty when a key went to the computer since.
 void    user_lang_type_done(uint32_t text[HANGUL_MAX_KEYS + 1]);
+// The jamo that wait blink: true while they are on. Each key starts with them on.
+bool    user_lang_type_blink_on(void);
 #else
 static inline void    user_lang_type_early(uint16_t keycode, const keyrecord_t* record) { (void)keycode; (void)record; }
 static inline bool    user_lang_type_record(uint16_t keycode, keyrecord_t* record) { (void)keycode; (void)record; return false; }
@@ -40,4 +42,5 @@ static inline bool    user_lang_type_ime_key(void) { return false; }
 static inline bool    user_lang_type_latin(void) { return false; }
 static inline bool    user_lang_type_syllable(uint32_t text[HANGUL_MAX_KEYS + 1]) { (void)text; return false; }
 static inline void    user_lang_type_done(uint32_t text[HANGUL_MAX_KEYS + 1]) { text[0] = 0; }
+static inline bool    user_lang_type_blink_on(void) { return true; }
 #endif

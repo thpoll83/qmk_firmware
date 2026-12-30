@@ -56,6 +56,10 @@ static bool     s_hangul_latin;
 // The syllable that was typed last, for the status display. Empty after a key that went to
 // the computer: the text before the cursor can be another one then.
 static hangul_t s_hangul_done;
+// When a key last changed the waiting syllable, and how long its jamo are on and off: the
+// rate of the cursor on the idle screens (SI_BLINK_MS).
+#define HANGUL_BLINK_MS 530u
+static uint32_t s_hangul_time;
 
 static bool in_matrix(uint8_t row, uint8_t col) {
     return row < MATRIX_ROWS && col < MATRIX_COLS;
@@ -156,6 +160,10 @@ bool user_lang_type_syllable(uint32_t text[HANGUL_MAX_KEYS + 1]) {
 
 void user_lang_type_done(uint32_t text[HANGUL_MAX_KEYS + 1]) {
     text[hangul_keys(&s_hangul_done, text)] = 0;
+}
+
+bool user_lang_type_blink_on(void) {
+    return ((timer_elapsed32(s_hangul_time) / HANGUL_BLINK_MS) & 1u) == 0u;
 }
 
 // A tap-hold key that was tapped counts as its tap key.
@@ -363,6 +371,7 @@ bool user_lang_type_record(uint16_t keycode, keyrecord_t* record) {
             const uint32_t       jamo = a.what == UOUT_DO_TEXT && a.n == 1u ? a.text[0] : 0u;
             const hangul_press_t p    = hangul_press(&s_hangul, jamo, tapped == KC_BACKSPACE, m.command);
             if (p.done) {
+                s_hangul_time = timer_read32();
 #ifdef AUTO_SHIFT_ENABLE
                 process_auto_shift(KC_NO, record);   // as below: the key before this one goes first
 #endif

@@ -252,29 +252,32 @@ static void draw_lang_column(const GFXfont* const* font, int8_t x, poly_lang_t l
 }
 
 // The row of the Korean syllables, in place of the text of that row: on the left the jamo
-// that wait (user_lang_type_syllable), against `right` in a frame those of the syllable that
-// was typed last. The frame is left out when it has no room.
+// that wait (user_lang_type_syllable), which blink, and against `right` in a frame those of
+// the syllable that was typed last. The frame is left out when it has no room.
 #define JAMO_PITCH (JAMO_SMALL_SIZE + 2)
 
-static uint8_t draw_jamo(int8_t x, int8_t baseline, const uint32_t* text) {
+static uint8_t count_jamo(const uint32_t* text) {
     uint8_t n = 0;
-    for(; text[n]; ++n, x += JAMO_PITCH) {
-        const uint8_t* bitmap = jamo_small(text[n]);
-        if(bitmap) kdisp_draw_bitmap(x, (int8_t)(baseline - JAMO_SMALL_SIZE + 1), bitmap, JAMO_SMALL_SIZE, JAMO_SMALL_SIZE);
-    }
+    while(text[n]) ++n;
     return n;
 }
 
+static void draw_jamo(int8_t x, int8_t baseline, const uint32_t* text) {
+    for(; *text; ++text, x += JAMO_PITCH) {
+        const uint8_t* bitmap = jamo_small(*text);
+        if(bitmap) kdisp_draw_bitmap(x, (int8_t)(baseline - JAMO_SMALL_SIZE + 1), bitmap, JAMO_SMALL_SIZE, JAMO_SMALL_SIZE);
+    }
+}
+
 static void draw_syllables(int8_t left, int8_t right, int8_t baseline, const uint32_t* waits) {
-    const uint8_t waiting = draw_jamo(left, baseline, waits);
+    if(user_lang_type_blink_on()) draw_jamo(left, baseline, waits);
     uint32_t done[HANGUL_MAX_KEYS + 1];
     user_lang_type_done(done);
-    uint8_t n = 0;
-    while(done[n]) ++n;
+    const uint8_t n = count_jamo(done);
     // 1 px of frame and 1 px of space around the jamo; 3 px between the two syllables.
     const int16_t width = n * JAMO_PITCH + 2;
     const int16_t x     = right - width;
-    if(n == 0 || x < left + waiting * JAMO_PITCH + 1) return;
+    if(n == 0 || x < left + count_jamo(waits) * JAMO_PITCH + 1) return;
     kdisp_draw_round_rect((int8_t)x, (int8_t)(baseline - JAMO_SMALL_SIZE - 1), (int8_t)width, JAMO_SMALL_SIZE + 4, 3);
     draw_jamo((int8_t)(x + 2), baseline, done);
 }

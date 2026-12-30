@@ -284,7 +284,9 @@ complete, then types it as one character.
 - **한/영 (`KC_IME`)** switches between Hangul and Latin letters in the keyboard and sends
   nothing to the computer. The keycaps then show the en-US legends (`poly_legend_lang()`,
   synced as `TYPING_LATIN`). The keyboard starts in Hangul after each power-on.
-- **The status display** of the half with the USB cable shows the jamo that wait. On split72
+- **The status display** of the half with the USB cable shows the jamo that wait. They blink,
+  530 ms on and 530 ms off, and each key starts with them on, so they stay on while keys
+  come faster than that. On split72
   they replace the layout name (left half) or the RGB effect (right half), on split42 the
   layout name and brightness (left) or the language (right). `dev/tools/jamo_small.py` has
   the drawings.

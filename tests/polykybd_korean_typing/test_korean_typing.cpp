@@ -409,3 +409,22 @@ TEST_F(KoreanTyping, NoFrameIsLeftFromBeforeLatinMode) {
     tap(MOCK_IME);
     EXPECT_EQ(framed(), U"");
 }
+
+TEST_F(KoreanTyping, TheWaitingJamoBlinkFromTheLastKey) {
+    type("r");
+    EXPECT_TRUE(user_lang_type_blink_on());
+    idle_for(500);
+    EXPECT_TRUE(user_lang_type_blink_on());
+    idle_for(100);
+    EXPECT_FALSE(user_lang_type_blink_on());
+    idle_for(530);
+    EXPECT_TRUE(user_lang_type_blink_on());
+    idle_for(530);
+    ASSERT_FALSE(user_lang_type_blink_on());
+    type("k");
+    EXPECT_TRUE(user_lang_type_blink_on()) << "a new jamo is visible at once";
+    idle_for(600);
+    ASSERT_FALSE(user_lang_type_blink_on());
+    tap(KC_BACKSPACE);
+    EXPECT_TRUE(user_lang_type_blink_on());
+}

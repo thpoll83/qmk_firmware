@@ -149,6 +149,29 @@ static void reset_ep0(USBDriver *usbp) {
   usbp->epc[0]->in_state->next_pid = 1U;
 }
 
+#if defined(POLYKYBD_HIL)
+/* TEST ONLY (hil_probes/usb_pid_race.py): switch the write order while running. */
+volatile uint8_t  poly_usb_two_step;                    /* 0: one write, 1: AVAILABLE last */
+volatile uint8_t  poly_usb_flip_in, poly_usb_flip_out;  /* endpoint that gets one wrong PID */
+volatile uint32_t poly_usb_in_done[16], poly_usb_out_done[16];
+#endif
+
+/**
+ * @brief   PolyKybd: write a buffer control register, AVAILABLE last.
+ */
+static void usb_write_buf_ctrl(volatile uint32_t *reg, uint32_t value) {
+#if defined(POLYKYBD_HIL)
+  if (!poly_usb_two_step) {
+    *reg = value;
+    return;
+  }
+#endif
+  const uint32_t avail = USB_BUFFER_BUFFER0_AVAILABLE | USB_BUFFER_BUFFER1_AVAILABLE;
+  *reg = value & ~avail;
+  __asm volatile("nop\n nop\n nop\n nop\n nop\n nop\n nop\n nop\n nop\n nop\n nop\n nop\n");
+  *reg = value;
+}
+
 /**
  * @brief   Prepare buffer for receiving data.
  */
@@ -204,7 +227,13 @@ static void usb_prepare_out_ep(USBDriver *usbp, usbep_t ep) {
     EP_CTRL(ep).OUT = ep_ctrl;
   }
 
-  BUF_CTRL(ep).OUT = buf_ctrl;
+#if defined(POLYKYBD_HIL)
+  if (ep != 0 && poly_usb_flip_out == ep) {
+    poly_usb_flip_out = 0;
+    buf_ctrl ^= USB_BUFFER_BUFFER0_DATA_PID;
+  }
+#endif
+  usb_write_buf_ctrl(&BUF_CTRL(ep).OUT, buf_ctrl);
 }
 
 /**
@@ -288,7 +317,13 @@ static void usb_prepare_in_ep(USBDriver *usbp, usbep_t ep) {
     EP_CTRL(ep).IN = ep_ctrl;
   }
 
-  BUF_CTRL(ep).IN = buf_ctrl;
+#if defined(POLYKYBD_HIL)
+  if (ep != 0 && poly_usb_flip_in == ep) {
+    poly_usb_flip_in = 0;
+    buf_ctrl ^= USB_BUFFER_BUFFER0_DATA_PID;
+  }
+#endif
+  usb_write_buf_ctrl(&BUF_CTRL(ep).IN, buf_ctrl);
 }
 
 /**
@@ -299,6 +334,14 @@ static void usb_serve_endpoint(USBDriver *usbp, usbep_t ep, bool is_in) {
   USBOutEndpointState *oesp;
   USBInEndpointState *iesp;
   uint16_t n;
+
+#if defined(POLYKYBD_HIL)
+  if (is_in) {
+    poly_usb_in_done[ep & 15U]++;
+  } else {
+    poly_usb_out_done[ep & 15U]++;
+  }
+#endif
 
   if (is_in) {
     /* IN endpoint */

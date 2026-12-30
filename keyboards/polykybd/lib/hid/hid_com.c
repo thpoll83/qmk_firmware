@@ -3022,10 +3022,31 @@ static const hid_cmd_t s_hid_cmds[] = {
     [54] = {hid_cmd_54, 0},
 };
 
+#ifdef POLYKYBD_HIL
+// TEST ONLY, see dev/tools/hil_probes/usb_pid_race.py. Echo with the driver's counters.
+extern volatile uint8_t  poly_usb_two_step, poly_usb_flip_in, poly_usb_flip_out;
+extern volatile uint32_t poly_usb_in_done[16], poly_usb_out_done[16];
+static bool usb_pid_test(uint8_t *data, uint8_t length) {
+    if (data[0] != 'P' || data[1] != 0x7E) return false;
+    if (data[2] == 1) poly_usb_two_step = data[3];
+    if (data[2] == 2) poly_usb_flip_in = RAW_IN_EPNUM;
+    if (data[2] == 3) poly_usb_flip_out = RAW_OUT_EPNUM;
+    const uint32_t in = poly_usb_in_done[RAW_IN_EPNUM], out = poly_usb_out_done[RAW_OUT_EPNUM];
+    memcpy(&data[8], &in, 4);
+    memcpy(&data[12], &out, 4);
+    data[16] = poly_usb_two_step;
+    raw_hid_send(data, length);   // bytes 4..7 are the host's sequence number
+    return true;
+}
+#endif
+
 void raw_hid_receive(uint8_t *data, uint8_t length) {
     if (length<1) {
         return;
     }
+#ifdef POLYKYBD_HIL
+    if (usb_pid_test(data, length)) return;
+#endif
 #ifdef USE_CORE1
     // A host report means a host is attached and reading the console, so this is
     // where a core1 stall found while nobody was listening gets reported.

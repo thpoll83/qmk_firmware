@@ -2,7 +2,7 @@
 
 The unit-test suite `polymod_hangul`.
 
-- `hangul_tests.cpp`: 20 cases. `Typist` is a text field: it adds what the module returns and
+- `hangul_tests.cpp`: 21 cases. `Typist` is a text field: it adds what the module returns and
   deletes on a Backspace that the module does not use. `keys_of()` takes a syllable apart into
   its keys with its own tables, so the tests do not repeat the tables of the module.
 - The cases cover all 11,172 syllables, the boundaries between two syllables, random text,

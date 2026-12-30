@@ -30,6 +30,8 @@ bool    user_lang_type_latin(void);
 // The jamo of the syllable that waits, for the status display; empty when none waits.
 // False: the keyboard does not compose Hangul now.
 bool    user_lang_type_syllable(uint32_t text[HANGUL_MAX_KEYS + 1]);
+// The jamo of the syllable that was typed last. Empty when a key went to the computer since.
+void    user_lang_type_done(uint32_t text[HANGUL_MAX_KEYS + 1]);
 #else
 static inline void    user_lang_type_early(uint16_t keycode, const keyrecord_t* record) { (void)keycode; (void)record; }
 static inline bool    user_lang_type_record(uint16_t keycode, keyrecord_t* record) { (void)keycode; (void)record; return false; }
@@ -37,4 +39,5 @@ static inline uint8_t user_lang_type_display_mods(void) { return 0; }
 static inline bool    user_lang_type_ime_key(void) { return false; }
 static inline bool    user_lang_type_latin(void) { return false; }
 static inline bool    user_lang_type_syllable(uint32_t text[HANGUL_MAX_KEYS + 1]) { (void)text; return false; }
+static inline void    user_lang_type_done(uint32_t text[HANGUL_MAX_KEYS + 1]) { text[0] = 0; }
 #endif

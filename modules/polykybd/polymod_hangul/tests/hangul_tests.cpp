@@ -324,6 +324,27 @@ TEST(Hangul, AnythingElseTypesNothing) {
     EXPECT_TRUE(same(h, before));
 }
 
+TEST(Hangul, ATypedCharacterSplitsIntoTheKeysThatMadeIt) {
+    auto split = [](char32_t c) {
+        const hangul_t h = hangul_split(c);
+        uint32_t       out[HANGUL_MAX_KEYS];
+        const uint8_t  n = hangul_keys(&h, out);
+        return std::u32string(out, out + n);
+    };
+    auto conjoined = [](std::u32string keys) {
+        for (char32_t &k : keys) k = conjoining(k);
+        return keys;
+    };
+    for (char32_t c = 0xAC00; c <= 0xD7A3; c++) {
+        ASSERT_EQ(split(c), conjoined(keys_of(std::u32string(1, c)))) << std::hex << (uint32_t)c;
+        const hangul_t h = hangul_split(c);
+        ASSERT_EQ(hangul_char(&h), (uint32_t)c);
+    }
+    EXPECT_EQ(split(U'ㅋ'), conjoined(U"ㅋ"));
+    EXPECT_EQ(split(U'ㅘ'), conjoined(U"ㅗㅏ"));
+    for (char32_t c : {0x0, 0x20, 0x41, 0xABFF, 0xD7A4, 0x1F600}) EXPECT_EQ(split(c), U"") << std::hex << (uint32_t)c;
+}
+
 TEST(Hangul, TheKeysOfTheWaitingSyllable) {
     for (char32_t c : all_syllables()) {
         const std::u32string keys = keys_of(std::u32string(1, c));

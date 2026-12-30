@@ -53,6 +53,9 @@ static poly_lang_t s_dead_lang;
 // Korean in modes 3 and 4: the syllable that is not typed yet, and what KC_IME chose.
 static hangul_t s_hangul;
 static bool     s_hangul_latin;
+// The syllable that was typed last, for the status display. Empty after a key that went to
+// the computer: the text before the cursor can be another one then.
+static hangul_t s_hangul_done;
 
 static bool in_matrix(uint8_t row, uint8_t col) {
     return row < MATRIX_ROWS && col < MATRIX_COLS;
@@ -107,6 +110,7 @@ static void type_text(const uint32_t* text, uint8_t n) {
 // A syllable that ends because of another key: a one-shot Shift is for that key. (QMK asks
 // Caps Word for its Shift again after this handler.)
 static void type_syllable(uint32_t cp) {
+    s_hangul_done = hangul_split(cp);
     if (!cp) return;
     const uint8_t oneshot = get_oneshot_mods();
     type_text(&cp, 1);
@@ -150,6 +154,10 @@ bool user_lang_type_syllable(uint32_t text[HANGUL_MAX_KEYS + 1]) {
     return true;
 }
 
+void user_lang_type_done(uint32_t text[HANGUL_MAX_KEYS + 1]) {
+    text[hangul_keys(&s_hangul_done, text)] = 0;
+}
+
 // A tap-hold key that was tapped counts as its tap key.
 static uint16_t tapped_keycode(uint16_t keycode, const keyrecord_t* record) {
     if (record->tap.count > 0) {
@@ -187,7 +195,7 @@ void user_lang_type_early(uint16_t keycode, const keyrecord_t* record) {
         if (in_matrix(row, col)) s_typed[row] &= (matrix_row_t) ~((matrix_row_t)1 << col);
         // Before Ctrl, Alt or GUI goes out, and before an emoji or a macro types: each would
         // come before the syllable, and GUI released for it alone opens the start menu.
-        if (hangul_waiting(&s_hangul) && !(keeps_syllable(keycode, record) && types_korean(get_local_state()->lang))) {
+        if (!(keeps_syllable(keycode, record) && types_korean(get_local_state()->lang))) {
             type_syllable(hangul_flush(&s_hangul));
         }
     } else if (keycode == KC_RIGHT_ALT) {
@@ -358,7 +366,10 @@ bool user_lang_type_record(uint16_t keycode, keyrecord_t* record) {
 #ifdef AUTO_SHIFT_ENABLE
                 process_auto_shift(KC_NO, record);   // as below: the key before this one goes first
 #endif
-                if (p.text) type_text(&p.text, 1);
+                if (p.text) {
+                    s_hangul_done = hangul_split(p.text);
+                    type_text(&p.text, 1);
+                }
                 clear_oneshot_mods();
                 // Caps Word has sent its Shift for this key: release it.
                 clear_weak_mods();

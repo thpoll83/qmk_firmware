@@ -251,13 +251,32 @@ static void draw_lang_column(const GFXfont* const* font, int8_t x, poly_lang_t l
     }
 }
 
-// The jamo of the Korean syllable that waits (user_lang_type_syllable), in place of the text
-// with this baseline. Five of them are 63 px wide.
-static void draw_syllable(int8_t x, int8_t baseline, const uint32_t* text) {
-    for(; *text; ++text, x += JAMO_SMALL_SIZE + 2) {
-        const uint8_t* bitmap = jamo_small(*text);
+// The row of the Korean syllables, in place of the text of that row: on the left the jamo
+// that wait (user_lang_type_syllable), against `right` in a frame those of the syllable that
+// was typed last. The frame is left out when it has no room.
+#define JAMO_PITCH (JAMO_SMALL_SIZE + 2)
+
+static uint8_t draw_jamo(int8_t x, int8_t baseline, const uint32_t* text) {
+    uint8_t n = 0;
+    for(; text[n]; ++n, x += JAMO_PITCH) {
+        const uint8_t* bitmap = jamo_small(text[n]);
         if(bitmap) kdisp_draw_bitmap(x, (int8_t)(baseline - JAMO_SMALL_SIZE + 1), bitmap, JAMO_SMALL_SIZE, JAMO_SMALL_SIZE);
     }
+    return n;
+}
+
+static void draw_syllables(int8_t left, int8_t right, int8_t baseline, const uint32_t* waits) {
+    const uint8_t waiting = draw_jamo(left, baseline, waits);
+    uint32_t done[HANGUL_MAX_KEYS + 1];
+    user_lang_type_done(done);
+    uint8_t n = 0;
+    while(done[n]) ++n;
+    // 1 px of frame and 1 px of space around the jamo; 3 px between the two syllables.
+    const int16_t width = n * JAMO_PITCH + 2;
+    const int16_t x     = right - width;
+    if(n == 0 || x < left + waiting * JAMO_PITCH + 1) return;
+    kdisp_draw_round_rect((int8_t)x, (int8_t)(baseline - JAMO_SMALL_SIZE - 1), (int8_t)width, JAMO_SMALL_SIZE + 4, 3);
+    draw_jamo((int8_t)(x + 2), baseline, done);
 }
 
 // Renders status screen with layer, lock states, RGB settings, display brightness, WPM, and language on OLED.
@@ -486,7 +505,7 @@ void oled_update_buffer(void) {
             // WPM is valid here (SPLIT_WPM_ENABLE).
             const poly_sync_t* local_state = get_local_state();
             if(hangul) {
-                draw_syllable(TEXT_X, RGB_OFF_ROW_B, syllable);
+                draw_syllables(TEXT_X, TEXT_R, RGB_OFF_ROW_B, syllable);
             } else {
                 kdisp_write_gfx_text(smallFont, 1, TEXT_X, RGB_OFF_ROW_B, U"RGB");
                 kdisp_write_gfx_text(smallFont, 1, (int8_t)(TEXT_X + 34), RGB_OFF_ROW_B, U"Off");
@@ -498,7 +517,7 @@ void oled_update_buffer(void) {
         } else {
             // Effect: index + name, from TEXT_X+22 to TEXT_R.
             if(hangul) {
-                draw_syllable(TEXT_X, RGB_ROW_B, syllable);
+                draw_syllables(TEXT_X, TEXT_R, RGB_ROW_B, syllable);
             } else {
                 const uint8_t mode = rgb_matrix_get_mode();
                 const uint32_t* mode_name = get_led_matrix_text(mode);
@@ -541,7 +560,7 @@ void oled_update_buffer(void) {
         // With RGB off two groups move to the other panel; the remaining rows spread out.
         const int8_t row_b = rgb_on ? LOCK_ROW_B : OFF_ROW_B;
         if(hangul) {
-            draw_syllable(0, row_b, syllable);
+            draw_syllables(TEXT_X, TEXT_R, row_b, syllable);
         } else {
             oled_draw_layout_name(smallFont, 0, row_b, get_local_layer()->def_layer);
         }

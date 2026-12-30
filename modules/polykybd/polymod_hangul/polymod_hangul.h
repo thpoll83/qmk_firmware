@@ -39,6 +39,10 @@ bool hangul_waiting(const hangul_t *h);
 // The character that waits: a syllable, or a single jamo as U+31xx. 0 for none.
 uint32_t hangul_char(const hangul_t *h);
 
+// The reverse of hangul_char(): the parts of a character that was typed, for
+// hangul_keys(). All zeros for a character that is not Korean.
+hangul_t hangul_split(uint32_t cp);
+
 // Any key press, in one call:
 //   `jamo`      the character that the key types; only a jamo joins the syllable, 0 is none
 //   `backspace` the key is Backspace: it takes back one key of the waiting syllable

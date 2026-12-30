@@ -349,3 +349,63 @@ TEST_F(KoreanTyping, TheStatusDisplayGetsTheWaitingKeys) {
     EXPECT_FALSE(user_lang_type_syllable(text));
     EXPECT_EQ(sent(), "과");
 }
+
+// The jamo in the frame of the status display.
+static std::u32string framed() {
+    uint32_t text[HANGUL_MAX_KEYS + 1];
+    user_lang_type_done(text);
+    std::u32string out;
+    for (int i = 0; text[i]; i++) out += (char32_t)text[i];
+    return out;
+}
+
+TEST_F(KoreanTyping, TheStatusDisplayFramesTheSyllableThatWasTyped) {
+    const std::u32string ga = {0x1100, 0x1161}, ro = {0x1105, 0x1169};
+    type("rk");
+    EXPECT_EQ(framed(), U"") << "가 can still get a final";
+    type("fh");
+    EXPECT_EQ(sent(), "가");
+    EXPECT_EQ(framed(), ga) << "without the ㄹ that moved to 로";
+    type(" ");
+    EXPECT_EQ(sent(), "로 ");
+    EXPECT_EQ(framed(), ro) << "the key that ended the syllable";
+    type("r");
+    EXPECT_EQ(framed(), ro) << "until the next one is typed";
+}
+
+TEST_F(KoreanTyping, TheFrameGoesWhenAKeyReachesTheComputer) {
+    const std::u32string ga = {0x1100, 0x1161};
+    auto typed_ga = [&]() {
+        type("rk ");
+        ASSERT_EQ(framed(), ga);
+    };
+    typed_ga();
+    type("r");
+    tap(KC_BACKSPACE);
+    EXPECT_EQ(framed(), ga) << "Backspace took the waiting jamo";
+    tap(KC_BACKSPACE);
+    EXPECT_EQ(framed(), U"") << "Backspace went to the computer";
+    typed_ga();
+    type(" ");
+    EXPECT_EQ(framed(), U"");
+    typed_ga();
+    tap(KC_ESCAPE);
+    EXPECT_EQ(framed(), U"");
+    typed_ga();
+    tap(KC_LEFT_CTRL);
+    EXPECT_EQ(framed(), U"");
+    typed_ga();
+    tap(MOCK_EMOJI);
+    EXPECT_EQ(framed(), U"");
+    typed_ga();
+    tap(KC_LEFT_SHIFT);
+    EXPECT_EQ(framed(), ga);
+}
+
+TEST_F(KoreanTyping, NoFrameIsLeftFromBeforeLatinMode) {
+    type("rk");
+    tap(MOCK_IME);
+    type("rk");
+    tap(MOCK_IME);
+    EXPECT_EQ(framed(), U"");
+}

@@ -92,6 +92,16 @@ uint32_t hangul_char(const hangul_t *h) {
     return h->vowel ? COMPAT_V_BASE + h->vowel - 1u : 0u;
 }
 
+hangul_t hangul_split(uint32_t cp) {
+    const uint32_t i = cp - S_BASE;     // below 가 it wraps to a large number
+    if (i >= L_COUNT * V_COUNT * T_COUNT) return (hangul_t){as_initial(cp), as_vowel(cp), 0};
+    return (hangul_t){
+        .initial = (uint8_t)(i / (V_COUNT * T_COUNT) + 1u),
+        .vowel   = (uint8_t)(i / T_COUNT % V_COUNT + 1u),
+        .final   = (uint8_t)(i % T_COUNT),
+    };
+}
+
 uint32_t hangul_flush(hangul_t *h) {
     const uint32_t cp = hangul_char(h);
     *h = (hangul_t){0, 0, 0};

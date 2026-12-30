@@ -25,7 +25,8 @@ if (p.done) return false;   // the key has done its work
 - `jamo` is the character of the key, 0 for a key without one. Conjoining jamo (U+1100, as on
   the ko-KR keycaps) and compatibility jamo (U+3131) mean the same key.
 - The syllable that waits is three bytes (`hangul_t`).
-- `hangul_keys()` gives the jamo that wait, one per key, for a display.
+- `hangul_keys()` gives the jamo that wait, one per key, for a display. With
+  `hangul_split()` it gives those of a character that was typed.
 - `hangul_flush()` ends the syllable, for example before another key acts.
 
 ## Rules

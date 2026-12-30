@@ -13,6 +13,7 @@ docs/lang/language-set-13.md has the decisions and the reasons.
 """
 import os
 import sys
+import unicodedata
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [HERE, os.path.dirname(HERE)]
@@ -24,9 +25,9 @@ import lut_edit  # noqa: E402
 BLANK = gen_os_legends.BLANK
 LAYOUTS = {tag: ("macos", "hw-US") for tag in
            ("cw-US", "ci-US", "mu-US", "ap-US", "np-US", "ls-US", "mc-CA", "pq-CA")}
-# Shift types another letter there and no capital, so the Shift letters show at rest. The rule
-# of shift_preview.py still hides a capital beside its small letter.
-SHIFT_LETTERS = {"np-US", "ls-US"}
+# Shift types another letter there and no capital. The keycap shows it only while Shift is held
+# (maintainer, 2026-12-30).
+HELD = {"np-US", "ls-US"}
 # The dead keys: what the layout types, and the glyph of the key (docs/lang/dead-keys.md). A
 # glyph with one of these names is always a dead key when the keyboard types the language.
 DEAD = {"´": "DK_ACUTE", "`": "DK_GRAVE", "^": "DK_CIRCUMFLEX", "~": "DK_TILDE", "˘": "DK_BREVE",
@@ -76,11 +77,10 @@ def main():
             # An empty Caps cell shows the Shift legend, so another one is there twice
             if quad[1] and caps != shift:
                 quad[2] = quad[0] if caps == base else cell(row, "caps", caps) or BLANK
+            if tag in HELD and quad[1] and unicodedata.category(shift[0]) == "Ll":
+                quad[1] = 'U"\\x19" ' + quad[1]
             cells[row] = [set12.value(c) for c in quad]
         cells |= {k: list(v) for k, v in have[like].items() if k.startswith("{")}
-        if tag in SHIFT_LETTERS:
-            cells["{letter.hoffset}"][1] = cells["{num.hoffset}"][1]
-            cells["{letter.voffset}"][1] = cells["{num.voffset}"][1]
         layouts.append((os.path.join(lut_edit.LUT, "key_lut", f"{len(layouts):03d}-{tag.lower()}.yaml"), cells))
     lut_edit._save_key_lut(names, layouts)
 

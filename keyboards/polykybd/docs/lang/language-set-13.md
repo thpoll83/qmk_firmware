@@ -14,7 +14,7 @@ layouts of the three systems. 282 → 290 languages. Only macOS has layouts for 
 | mc-CA | `mic-CA` | Mi'kmaw | Mi'kmaw | ɨ on `[`, ô on `]`, ˘ on `;`, ¯ on `/`, ʼ on `'` |
 | pq-CA | `pqm-CA` | Wolastoqey | Wolastoqey | ĩ on `[`, ô on `]`, ə on `;` |
 
-Example, the L key of Nez Perce at rest: `l`, and `ł` for Shift.
+Example, the L key of Nez Perce. It shows `l`, and `ł` while Shift is held.
 
 | Active layout | L types | Shift + L types |
 |---|---|---|
@@ -36,7 +36,7 @@ letter or a dead key is missing.
 | The eight languages | *Maintainer*, 2026-12-29 | |
 | Two-letter codes `cw` `ci` `mu` `ap` `np` `ls` `mc` `pq` | *Default* | the languages have no ISO 639-1 code. The key shows the language tag (cho-US, mic-CA) |
 | `apw`, Western Apache, for Apple's "Apache" | *Default* | the layout has the letters of Western Apache (ł, ogonek with acute) |
-| The Shift letters of Nez Perce and Lushootseed show at rest | *Default* | Shift types another letter there and no capital, and no other key has it |
+| The Shift letters of Nez Perce and Lushootseed show only while Shift is held | *Maintainer*, 2026-12-30 | the keycaps stay calm at rest, as in the other languages |
 | Hints for á é í ó ú on Option (ci-US, ap-US), none for š ž ɣ ṉ, ɬ (mu-US) and ʷ š ƛ x̂ (np-US) | *Default* | the first are in everyday words. No source shows the others in the everyday spelling. They show while Option is held |
 | Flag of the Mi'kmaq Grand Council for mc-CA, upright cross with the star near the pole | *Default* | sources show it in both orientations. Its star and crescent are solid black, as on the flags of set 12 |
 | Badges for the others: part of the national flag and Ʋ C M Ą N ə W | *Default* | their flags have seals or pictures that cannot be read at 51×34 px, or the language belongs to several nations. Two letters would run into the language tag |

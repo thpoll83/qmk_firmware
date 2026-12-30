@@ -55,10 +55,10 @@ class Set13Test(unittest.TestCase):
             shown = {row: [c for c in cells[:2] if str(c).startswith("DK_")] for row, cells in rows.items()}
             self.assertEqual({row: cells for row, cells in shown.items() if cells}, DEAD.get(tag, {}), tag)
 
-    def test_shift_letters_show_at_rest_where_shift_types_no_capital(self):
-        for tag in LETTERS:
-            hidden = legends.tables()[tag]["{letter.hoffset}"][1] == "HIDE"
-            self.assertEqual(hidden, tag not in ("np-US", "ls-US"), tag)
+    def test_the_shift_letters_show_only_while_shift_is_held(self):
+        for tag, keys in (("np-US", "A E I O U L X"), ("ls-US", "Q W T Y P D K L SEMICOLON C V")):
+            held = {row for row, cells in legends.tables()[tag].items() if "\\x19" in str(cells[1])}
+            self.assertEqual(held, {"KC_" + key for key in keys.split()}, tag)
 
 
 if __name__ == "__main__":

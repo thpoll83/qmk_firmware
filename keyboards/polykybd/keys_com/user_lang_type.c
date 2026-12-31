@@ -19,6 +19,7 @@
 #include "lib/system/state.h"       // get_local_state()
 
 _Static_assert(UOUT_MOD_SHIFT == MOD_BIT_LSHIFT && UOUT_MOD_ALTGR == MOD_BIT_RALT, "the stored bits are QMK's");
+_Static_assert(COMPOSE_STACK_MAX <= UOUT_PRESS_TEXT, "one press types a letter with its marks");
 _Static_assert(KC_A == 4 && KC_SLASH - KC_A == ULANG_KEYS - 2, "a slot has KC_A..KC_SLASH, then KC_NONUS_BACKSLASH");
 
 static uint8_t s_typing = UOUT_TYPE_KEYS;
@@ -401,6 +402,9 @@ bool user_lang_type_record(uint16_t keycode, keyrecord_t* record) {
                 a.what    = UOUT_DO_TEXT;
                 a.n       = 1;
                 a.text[0] = cp;
+            } else if (n == 1u && !m.command && (n = compose_stack(&s_dead, letter, compose_pair, a.text)) != 0u) {
+                a.what = UOUT_DO_TEXT;
+                a.n    = n;
             } else {
                 end_dead(kc, m.command);
             }

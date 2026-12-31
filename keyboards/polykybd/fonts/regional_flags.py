@@ -365,6 +365,269 @@ def kurd(i, j):
 D['kurdistan'] = over(hstripes('R', 'W', 'G'), kurd)
 D['crimean-tatar'] = over(field('B'), mask(TAMGA, 11, 10, 'W'))
 D['north-ossetia'] = hstripes('W', 'R', 'Y')
+D['komi'] = hstripes('B', 'G', 'W')
+# The emblems of the next five are red or have blue gaps. On the keyboard they are solid black:
+# the dots of the red and blue patterns would break up lines this thin.
+MARI_BAND = """
+...######...
+..##....##..
+.##..##..##.
+##..####..##
+.##..##..##.
+..##....##..
+...######...
+.....##.....
+"""
+BEAR = """
+...##...##....
+...########...
+..##.####.##..
+..##########..
+..###....###..
+...########...
+.############.
+####.####.####
+###..####..###
+.....####.....
+....######....
+...###..###...
+..####..####..
+..............
+##############
+##############
+.############.
+...########...
+.....####.....
+"""
+LOTUS = """
+.......#.......
+......###......
+.#....###....#.
+.##...###...##.
+.###.#####.###.
+..##.#####.##..
+#.###.###.###.#
+##.##.###.##.##
+###.##.#.##.###
+.###.#.#.#.###.
+..####...####..
+....#######....
+"""
+SOLAR_CROSS = """
+....#....#....
+....##..##....
+....######....
+.....####.....
+###..####..###
+.############.
+..##########..
+..##########..
+.############.
+###..####..###
+.....####.....
+....######....
+....##..##....
+....#....#....
+"""
+SOLAR_SIGN = """
+.....#####.........
+....##...##........
+....#.....#........
+....##.............
+.....##............
+......##...........
+......#####........
+.....#######.......
+....###...###...##.
+....##.....#######.
+....##.....##..####
+....###...###....##
+.....#######.....##
+....#######.....##.
+...##...........#..
+..##...............
+..##....#..........
+...##..##..........
+....####...........
+"""
+# The star and the crescent of the Mi'kmaq Grand Council flag, between the arms of its cross
+FIVE_STAR = """
+.....###.....
+.....###.....
+....#####....
+#############
+.###########.
+..#########..
+...#######...
+...#######...
+..#########..
+..####.####..
+.###.....###.
+.##.......##.
+"""
+CRESCENT = """
+.....#####.
+...#####...
+..####.....
+.####......
+.####......
+.####......
+.####......
+.####......
+.####......
+..####.....
+...#####...
+.....#####.
+"""
+
+
+def emblem(ink):
+    """{id: design} of the five, with the emblem in `ink`, or in its own colours (None)."""
+    red, blue = ink or 'D', ink or 'B'
+    band = [r.ljust(12, '.') for r in MARI_BAND.strip('\n').split('\n')]
+    return {
+        'mari-el': over(field('W'), lambda i, j: red if 1 <= i <= 12 and band[j % 8][i - 1] == '#' else None,
+                        mask(BEAR, 32, FH // 2, red, '', scale=1)),
+        'kalmykia': over(field('Y'), disc(FW // 2, FH // 2, 12, blue), mask(LOTUS, FW // 2, FH // 2, 'W', '', scale=1)),
+        'udmurtia': over(lambda i, j: 'KWD'[i * 3 // FW], mask(SOLAR_CROSS, FW // 2 + 1, FH // 2, red, '', scale=1)),
+        'ingushetia': over(lambda i, j: 'G' if j < FH // 6 or j >= FH - FH // 6 else 'W',
+                           mask(SOLAR_SIGN, FW // 2, FH // 2, red, '', scale=1)),
+        # The cross is wide enough for the dots of the red pattern
+        'mikmaq': over(field('W'), lambda i, j: 'D' if 16 <= i <= 22 or 14 <= j <= 20 else None,
+                       mask(FIVE_STAR, 7, 7, red, '', scale=1), mask(CRESCENT, 7, 27, red, '', scale=1)),
+    }
+D |= emblem('K')
+
+# The flags of language set 14. Gagauzia (law of 1995): blue 60 %, white 20 %, red 20 %, and
+# three upright yellow stars, two of them one above the other near the hoist.
+STAR_9 = """
+....#....
+...###...
+...###...
+#########
+.#######.
+..#####..
+..#####..
+.###.###.
+.##...##.
+"""
+
+# Two shields with a standing bear. The Rusyns of Serbia and Croatia (National Council, 2007):
+# red, blue and white, on the shield blue and gold bars and a red bear. Samogitia: a white
+# swallowtail, on the red shield a black bear with a white collar.
+BEAR_7 = """
+..##...
+.####..
+####.#.
+.######
+..#####
+#######
+.######
+#..####
+.######
+..#####
+..#####
+.######
+.######
+.##..##
+.##..##
+###.###
+"""
+BEAR_13 = """
+....##.......
+...#####.....
+..#######....
+########.....
+..#######....
+##..+++++....
+####.######..
+..#########..
+....#######..
+###.########.
+.###########.
+....########.
+....########.
+....########.
+...#########.
+...##########
+..#####.#####
+..####...####
+...###....###
+...###....###
+..####..####.
+.####..#####.
+"""
+
+
+def shield(i0, j0, w, h, inside, edge):
+    """A shield with a round foot; `inside` gets the position in it."""
+    def f(i, j):
+        r, c = j - j0, i - i0
+        cut = max(0, r - (h - 5)) ** 2 // 4             # rows at the foot are narrower
+        if not (0 <= r < h and cut <= c < w - cut):
+            return None
+        last = r == h - 1 or not max(0, r + 1 - (h - 5)) ** 2 // 4 <= c < w - max(0, r + 1 - (h - 5)) ** 2 // 4
+        return edge(r) if r == 0 or last or c in (cut, w - cut - 1) else inside(c, r)
+    return f
+
+
+def shields(gold, star, black, red, collar):
+    """{id: design} of the four. The keyboard has no colours: gold and the bear on
+    red are white there, the other bear and the star of Esperanto black."""
+    return {
+        'gagauzia': over(lambda i, j: 'B' if j < 20 else ('W' if j < 27 else 'R'),
+                         *(mask(STAR_9, i, j, gold, '', scale=1) for i, j in ((9, 5), (9, 14), (19, 9)))),
+        'pannonian-rusyns': over(hstripes('R', 'B', 'W'),
+                                 shield(16, 5, 19, 25, lambda c, r: ('B' + gold)[(r - 1) // 3 % 2] if c < 9 else 'W',
+                                        lambda r: red if gold == 'Y' or r > 18 else 'W'),
+                                 mask(BEAR_7, 29, 16, red, '', scale=1)),
+        'samogitia': over(lambda i, j: 'W' if i < 28 + abs(j - FH // 2) * 23 // (FH // 2) else 'K',
+                          shield(4, 3, 19, 29, lambda c, r: 'R' if gold == 'Y' else 'K', lambda r: 'K'), mask(BEAR_13, 14, 16, black, collar, scale=1)),
+        # The flag of 1905: green, a white square of half the height with an upright green star.
+        # Not in lang/regional_flags.yaml: the language has no country, so its key always has it.
+        'esperanto': over(field('G'), lambda i, j: 'W' if i < 17 and j < 17 else None,
+                          mask(FIVE_STAR, 8, 8, star, '', scale=1)),
+    }
+
+
+D |= shields('W', 'K', 'W', 'K', 'K')
+
+# The flag of Mon State (8 June 2018), language set 15: red, a standing golden hamsa that looks to
+# the hoist, with a raised tail of flames.
+HAMSA = """
+.......................#...
+......................##...
+.....................###...
+....................####.#.
+.......#...........#######.
+.....###..........########.
+....####..........#######..
+...######.........########.
+########..........##.######
+...######.........##.#####.
+.....####.........###.####.
+.....####........####.#####
+....#####........####.#####
+...#######......####.#####.
+..##########..######.####..
+..####.############.#####..
+..####..##########.#####...
+..#####..########.####.....
+...#####...#####.####......
+....#####......#######.....
+.....##########..######....
+.......########....#####...
+.........##.##........###..
+.........##.##.............
+.......####.####...........
+"""
+
+
+def hamsa(gold):
+    return {'mon': over(field('R'), mask(HAMSA, FW // 2, FH // 2, gold, 'K' if gold == 'W' else '', scale=1))}
+
+
+D |= hamsa('W')
 
 # ICONS: every drawn flag as a colour design, for the host's icons (PolyKybdHost draws
 # its icons from a copy of this file). yi and amazigh are drawn for the keyboard by
@@ -388,7 +651,7 @@ YAZ = """
 ##.....##.....##
 ##.....##.....##
 """
-ICONS = dict(D)
+ICONS = dict(D) | emblem(None) | shields('Y', 'G', 'K', 'D', 'W') | hamsa('Y')
 ICONS['amazigh'] = over(hstripes('B', 'G', 'Y'), mask(YAZ, FW // 2, FH // 2, 'R', '', scale=1))
 
 
@@ -406,6 +669,7 @@ def menorah(i, j):
     if (j == top + 14 and abs(i - cx) <= 2) or (j == top + 15 and abs(i - cx) <= 4):
         return 'B'
     return None
+
 ICONS['yi'] = over(lambda i, j: 'B' if 3 <= j <= 6 or 27 <= j <= 30 else 'W', menorah)
 
 # The ancient languages belong to no state of today: a white sign on a black flag, the first

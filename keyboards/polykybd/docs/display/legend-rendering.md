@@ -418,8 +418,8 @@ has to be synthesised at draw time.
 
 **The hint face: a `HINT_SMALL` run draws a glyph made for that size where one exists.**
 Cutting a full glyph to half fills the gaps of Indic and Tibetan letters. The `_*Hint_`
-fonts in `fonts/fonts.yaml` hold the same characters rendered at 17 px (Tibetan and
-Dzongkha: 20 px), at `KDISP_HINT_FACE_BASE + cp` (`0xD0000`).
+fonts in `fonts/fonts.yaml` hold the same characters rendered at 17 px (Tibetan,
+Dzongkha, Devanagari, Bengali and Myanmar: 20 px), at `KDISP_HINT_FACE_BASE + cp` (`0xD0000`).
 - `kdisp_gfx_small_glyph()` (`base/font_lookup.c`) returns the hint-face glyph, which is
   drawn pixel for pixel, or the full-size glyph, which is cut to half. The draw and the
   bounding box both use it. `HINT_3Q` has no effect in a small run.
@@ -430,11 +430,17 @@ Dzongkha: 20 px), at `KDISP_HINT_FACE_BASE + cp` (`0xD0000`).
 - One AltGr hint keeps the original size in a category with `altgrhalf` when its cell
   starts with `HINT_BASE` (`\x17`), e.g. `U"\x17" BENGALI_09BD`: it undoes the `\x10`
   that `render_key()` puts first.
-- A character with no hint-face glyph is still cut to half: Latin letters and signs, and
-  the one Burmese hint (`]` of my-MM), which is too wide at 17 px.
+- A character with no hint-face glyph is still cut to half: signs and most Latin letters.
+- The Latin and Cyrillic hint fonts (`_LatinHint_` and four more, in the `latinbig` bundle) have only
+  the letters of the ten Sámi layouts. ⚠️ A layout that shows other Latin letters at this size sets
+  `altgrhalf` to 2, as my-MM and mw-MM do, or its letters get two stroke widths.
+- `HINT_SMALL` in C code is `\x10\x1C`, so that a label on a settings key has one size. A cell in
+  `lang/lut/` writes `\x10` alone.
 - An older font pack has no hint face. Its hints look as before.
 - ⚠️ A new or changed AltGr legend on a layout with `altgrhalf` needs its character added
-  to the `_*Hint_` font of the script. No check reports a missing one.
+  to the `_*Hint_` font of the script. `lang/tests/indic_small_test.py` checks the Devanagari
+  and Bengali layouts and `small_letters_test.py` the Sámi, Burmese and Mon ones. No check
+  reports a missing one elsewhere.
 
 **`HINT_MID` (`\x16`) is the other direction, and the only size BETWEEN the two.**
 `HINT_SMALL` synthesises a smaller face by halving; `HINT_MID` reaches the real
@@ -788,7 +794,7 @@ like the glyph script:
 ## Dead-key accents (`dev/tools/accent_glyphs.py`, `DK_*`)
 
 A key whose base legend is only an accent (`´ ` ¨ ^ ~ ° ˇ ˘ ˝ ˛ ¸ ˙ ¯`, the dead keys)
-draws one of 25 resident `IconsFont` glyphs, U+10004E..U+100066, named `DK_ACUTE` and so
+draws one of 31 resident `IconsFont` glyphs, U+10004E..U+10006C, named `DK_ACUTE` and so
 on. The names are rows of `lang/lut/named_glyphs.yaml`, which the generator keeps in step;
 `dev/scripts/run_cog.sh` writes the macros into `lang/named_glyphs.h`. In the 27 px latin
 face these accents are 3 to 5 px tall.
@@ -798,6 +804,9 @@ face these accents are 3 to 5 px tall.
   300. Each accent gets the smallest em at which the longer side of its ink is 14 px.
   The dot above is capped at a 60 px em. Each glyph is centred in rows 0 to 23 above the
   baseline, ink from x offset 0, xAdvance = width + 2.
+- The line below (`DK_LINE_BELOW`) is drawn as 14×2 px and stands on the baseline: in the centre it
+  would read as a macron or a minus. Five glyphs have an accent above another one
+  (`DK_LINE_BELOW_ACUTE`, `DK_OGONEK_ACUTE`, …), each 9 px with 4 rows between them.
 - ⚠️ A `key_lut` cell can only name a glyph that is a row of `named_glyphs.yaml`. Any other
   bare name would be emitted as the string `U"DK_ACUTE"` and draw its letters (it did, in the
   first commit of PR #555). The `lang_lut.c` generator now stops on such a cell.

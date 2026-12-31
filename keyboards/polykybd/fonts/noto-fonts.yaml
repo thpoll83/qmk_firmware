@@ -137,6 +137,9 @@ fonts:
   - name: Noto Sans Meetei Mayek
     url: https://raw.githubusercontent.com/google/fonts/main/ofl/notosansmeeteimayek/NotoSansMeeteiMayek%5Bwght%5D.ttf
     dest: noto-sans-meetei-mayek/NotoSansMeeteiMayek-Regular.ttf
+  - name: Noto Sans Hanifi Rohingya
+    url: https://raw.githubusercontent.com/google/fonts/main/ofl/notosanshanifirohingya/NotoSansHanifiRohingya%5Bwght%5D.ttf
+    dest: noto-sans-hanifi-rohingya/NotoSansHanifiRohingya-Regular.ttf
   - name: Noto Emoji (monochrome)
     url: https://raw.githubusercontent.com/google/fonts/main/ofl/notoemoji/NotoEmoji%5Bwght%5D.ttf
     dest: Noto_Emoji/static/NotoEmoji-Medium.ttf

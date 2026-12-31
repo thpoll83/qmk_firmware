@@ -26,7 +26,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [os.path.join(HERE, "scripts"), os.path.join(os.path.dirname(HERE), "dev", "tools")]
 import check_glyph_coverage as cover  # noqa: E402
 import check_legends_os as legends  # noqa: E402
-from shift_preview import resolve_cell  # noqa: E402
+from shift_preview import DK_SPACING, resolve_cell  # noqa: E402
 
 SYSTEMS = ("windows", "linux", "macos")
 # The ops of a cell that choose its size or its anchor. The Shift character takes them over
@@ -94,6 +94,8 @@ def entries():
     drawn_as = {_nfd(chr(names[n])): cp for n, cp in glyph.items()
                 if "_DC_" in n or len(_nfd(chr(names[n]))) > 1}
     drawn_as.update({_nfd(text): cp for cp, text in legends.joined_glyphs().items()})
+    # A dead key with two accents: one glyph has both
+    drawn_as.update({text: names[n] for n, text in DK_SPACING.items() if len(text) == 2})
     fonts = cover.load_font_table()
     import altgr_use                    # imports this module
     use = altgr_use.Use()

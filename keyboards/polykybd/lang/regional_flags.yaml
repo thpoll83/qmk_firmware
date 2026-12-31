@@ -42,7 +42,7 @@ flags:
   - {id: tatarstan,           bit: 19, set: 4, langs: [tt-RU]}
   - {id: bashkortostan,       bit: 20, set: 4, langs: [ba-RU]}
   - {id: chuvashia,           bit: 21, set: 4, langs: [cv-RU]}
-  - {id: sami,                bit: 22, set: 4, langs: [se-NO, se-SE, se-FI, lj-SE, aj-SE, nj-FI, tj-FI]}
+  - {id: sami,                bit: 22, set: 4, langs: [se-NO, se-SE, se-FI, lj-SE, aj-SE, nj-FI, tj-FI, pj-SE, uj-SE, dj-RU]}
   - {id: hawaii,              bit: 23, set: 4, langs: [hw-US]}
   - {id: navajo,              bit: 24, set: 4, langs: [nv-US]}
   - {id: nunavut,             bit: 25, set: 4, langs: [iu-CA, il-CA]}
@@ -54,6 +54,16 @@ flags:
   - {id: crimean-tatar,       bit: 31, set: 4, langs: [ct-UA], block: [RU, UA-43, UA-40]}
   - {id: north-ossetia,       bit: 32, set: 4, langs: [os-RU], block: [GE]}
   - {id: taiwan,              bit: 33, glyph: TW,       langs: [zh-TW], block: [CN, HK, MO]}
+  - {id: komi,                bit: 34, set: 12, langs: [kv-RU]}
+  - {id: mari-el,             bit: 35, set: 12, langs: [ma-RU]}
+  - {id: kalmykia,            bit: 36, set: 12, langs: [xl-RU]}
+  - {id: udmurtia,            bit: 37, set: 12, langs: [um-RU]}
+  - {id: ingushetia,          bit: 38, set: 12, langs: [ih-RU]}
+  - {id: mikmaq,              bit: 39, set: 13, langs: [mc-CA]}
+  - {id: gagauzia,            bit: 40, set: 14, langs: [gz-MD]}
+  - {id: pannonian-rusyns,    bit: 41, set: 14, langs: [ry-RS]}
+  - {id: samogitia,           bit: 42, set: 14, langs: [zm-LT]}
+  - {id: mon,                 bit: 43, set: 15, langs: [mw-MM]}
 
 # The flag a language shows while its regional flag is off, when that is not the
 # flag of the country in its code (or of FLAG_ALIAS / CUSTOM_FLAG in
@@ -100,4 +110,19 @@ badges:
   ug-CN: {text: "ئ"}
   ur-PK: {text: "اُ"}
   sd-PK: {text: "ڄ"}
+  ab-GE: {text: "Ҩ"}
+  az-IR: {text: "آ"}
+  cw-US: {text: "Ʋ"}
+  ci-US: {text: "C"}
+  mu-US: {text: "M"}
+  ap-US: {text: "Ą"}
+  np-US: {text: "N"}
+  ls-US: {text: "ə"}
+  pq-CA: {text: "W"}
+  jh-IN: {text: "स"}
+  jk-IN: {text: "ॲ"}
+  sd-IN: {text: "ॻ"}
+  mb-IN: {text: "ৱ"}
+  uz-AF: {text: "ۉ"}
+  rh-MM: {text: "𐴌"}
   zh-TW: {text: "ㄅ", flag: false}

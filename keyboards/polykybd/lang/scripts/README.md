@@ -30,6 +30,13 @@ Developers run these by hand, mostly while adding languages (the
   cy-GB, ga-IE, mt-MT, lb-LU, se-NO, gn-PY, qu-PE, ay-BO, nv-US, nh-MX). Reads
   `lang/lut/` and writes `/tmp/euam_cols.json` and `/tmp/euam_named.json` for
   `lut_edit.py add-layouts` and `add-glyphs`.
+- `_gen_set12_cols.py`: the 8 layouts of language set 12, from the characters of the one system that
+  has the layout. `--altgr` moves the AltGr hints from `os_legends.yaml` to the columns.
+- `_gen_set15_cols.py`: the 6 layouts of language set 15, from the reference layout of each. `--altgr`
+  as in `_gen_set12_cols.py`.
+- `_gen_set14_cols.py`: the 8 layouts of language set 14, from the one system that has the layout, or
+  the column of Hindi for Santali. `--altgr` as in `_gen_set12_cols.py`.
+- `_gen_set13_cols.py`: the 8 layouts of language set 13, from the macOS layouts, dead keys included.
 - `_gen_set11_cols.py`: the 9 layouts of language set 11, from the columns of Hindi, Swedish and
   Northern Sámi.
 - `_gen_set10_cols.py`: the 11 layouts of language set 10. Writes the files in `lang/lut/key_lut/`

@@ -52,6 +52,18 @@ dg-IN:
 mq-IN:
   also: ड़ ढ़ ज़ फ़ क़ ख़ ग़
   why: Maithili has the Hindi layout on Windows and Linux.
+jh-IN:
+  also: ड़ ढ़
+  why: Santali in Devanagari has ड़ as a letter and the Hindi layout on Windows and Linux. CLDR has only the Ol Chiki script.
+jk-IN:
+  also: ॏ ऺ ऻ ॖ ॗ ज़
+  why: The vowel signs that Kashmiri has and Hindi has not. CLDR lists an older spelling.
+sd-IN:
+  also: ड़ ढ़ ज़ फ़ क़ ख़ ग़
+  why: Sindhi has ड़ and ढ़ as letters, the others are in words from Persian and Arabic.
+mb-IN:
+  also: ৎ
+  why: Manipuri words end in ৎ. CLDR lists the letters without it.
 iu-CA:
   letters: all
   why: The syllables with a long vowel (ᐋ ᑖ ᓈ) are on AltGr only. CLDR has no Inuktitut alphabet.
@@ -61,6 +73,21 @@ il-CA:
 ps-AF:
   letters: all
   why: AltGr types the letters of Urdu and Arabic that Pashto texts quote.
+kv-RU:
+  also: ӧ і
+  why: The two letters that Komi has and Russian has not. CLDR has no Komi.
+ma-RU:
+  also: ӓ ӧ ӱ ӹ ҥ
+  why: The letters of Meadow and Hill Mari that Russian has not. CLDR has no Mari.
+xl-RU:
+  also: ё
+  why: Russian names in Kalmyk text have ё, and no key types it without AltGr. CLDR has no Kalmyk.
+ih-RU:
+  also: щ
+  why: The key of щ has Ӏ, the letter that Ingush uses more. CLDR has no Ingush.
+ab-GE:
+  also: ҵ қ ӷ ӡ ҳ ԥ ҷ ҭ « »
+  why: Eight letters of the Abkhaz alphabet are on AltGr only, and so are the quotation marks. CLDR has no Abkhaz.
 se:
   also: â ǧ ǥ ǩ ʒ ǯ õ ö ä å æ ø ï
   why: The letters of the other Sámi languages (Lule, South, Skolt, Inari).
@@ -101,6 +128,27 @@ lj-SE:
 aj-SE:
   also: å ä æ ï ö ø
   why: The Southern Sámi alphabet of Sweden and Norway. CLDR has none.
+pj-SE:
+  also: á å ä đ ŋ ŧ ö
+  why: The Pite Sámi alphabet. CLDR has none.
+uj-SE:
+  also: á đ ï ŋ ŧ ü å ä ö
+  why: The Ume Sámi alphabet. CLDR has none.
+dj-RU:
+  also: ҋ ј ҍ ҏ ӆ ӊ ӎ ӈ һ
+  why: The letters that Kildin Sámi has and Russian has not. CLDR has no Kildin Sámi.
+uz-AF:
+  letters: all
+  why: AltGr types the letters of Pashto, Urdu and Arabic, as on ps-AF. ۇ and ۉ are on AltGr only on Windows.
+mw-MM:
+  keep: true
+  why: AltGr types the Latin layer; the hints show which letter is where, as on my-MM.
 tj-FI:
   also: â č ʒ ǯ đ ǧ ǥ ǩ ŋ õ š ž å ä ʹ
   why: The Skolt Sámi alphabet. CLDR has none.
+ci-US:
+  also: á í ó
+  why: Chickasaw writes a high tone with these letters. CLDR has no alphabet of it.
+ap-US:
+  also: á é í ó ú
+  why: Western Apache writes a high tone with these letters. CLDR has no alphabet of it.

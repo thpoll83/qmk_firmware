@@ -54,7 +54,7 @@ sheet = lang_table.load_workbook()["key_lut"]
 FLAG_ALIAS = {"ja-US": "ja-JP"}
 # A language whose flag is no country's flag draws a flag from fonts/custom_flags.py.
 # Printed as "*<id>"; the id must be a key of FLAGS there. Mirrored by the host.
-CUSTOM_FLAG = {"yi-IL": "yi", "zg-MA": "amazigh",
+CUSTOM_FLAG = {"yi-IL": "yi", "zg-MA": "amazigh", "eo-XW": "esperanto",
                "ut-SY": "ugaritic", "op-IR": "old-persian",
                "fk-SE": "futhark", "gt-UA": "gothic", "og-IE": "ogham"}
 i = 0

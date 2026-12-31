@@ -28,6 +28,7 @@ extern "C" {
 namespace {
 
 constexpr uint32_t ACUTE = 0x301, GRAVE = 0x300, CIRC = 0x302, DIAER = 0x308, HOOK = 0x309, PERISPOMENI = 0x342;
+constexpr uint32_t OGONEK_ACUTE = 0xE003;       // two marks (compose_two[])
 const char*        kTool = "python3 keyboards/polykybd/features/compose/compose_table.py ";
 constexpr uint32_t SLOT  = 0x2000;
 
@@ -108,8 +109,12 @@ TEST(Compose, MarksOfTheLegends) {
     EXPECT_EQ(compose_mark(0x10005A), 0x304u);     // DK_MACRON
     EXPECT_EQ(compose_mark(0x10005B), PERISPOMENI);
     EXPECT_EQ(compose_mark(0x100060), 0x1FCEu);    // DK_PSILI_OXIA
-    EXPECT_EQ(compose_mark(0x100066), 0x1FEDu);    // DK_DIALYTIKA_VARIA, the last
-    EXPECT_EQ(compose_mark(0x100067), 0u);
+    EXPECT_EQ(compose_mark(0x100066), 0x1FEDu);    // DK_DIALYTIKA_VARIA
+    EXPECT_EQ(compose_mark(0x100067), 0x331u);     // DK_LINE_BELOW
+    EXPECT_EQ(compose_mark(0x10006A), OGONEK_ACUTE);
+    EXPECT_EQ(compose_mark(0x10006C), 0xE005u);    // DK_OGONEK_MACRON, the last
+    EXPECT_EQ(compose_mark(0x10006D), 0u);
+    EXPECT_EQ(compose_mark(OGONEK_ACUTE), 0u);     // a mark is no legend
     EXPECT_EQ(compose_mark('^'), CIRC);
     EXPECT_EQ(compose_mark(0xA8), DIAER);
     for (uint32_t vowel : {0x12A1, 0x12A3, 0x12A5, 0x12A6, 0x12B0, 0x12B2, 0x12B5}) EXPECT_EQ(compose_mark(vowel), vowel);
@@ -127,12 +132,18 @@ std::vector<uint32_t> types(std::vector<uint32_t> presses, bool flush = false) {
     for (uint32_t p : presses) {
         const bool two = p == 0x385 || p == 0x1FED || (p >= 0x1FCD && p <= 0x1FCF) || (p >= 0x1FDD && p <= 0x1FDF);
         const bool vowel = p >= 0x12A1 && p <= 0x12B5 && p != 0x12A7 && p != 0x12A8;
-        if (two || vowel || (p >= 0x300 && p <= 0x36F)) {
+        if (two || vowel || (p >= 0xE001 && p <= 0xE005) || (p >= 0x300 && p <= 0x36F)) {
             const uint8_t n = compose_dead(&c, p, out);
             typed.insert(typed.end(), out, out + n);
             continue;
         }
         const uint32_t cp = compose_letter(&c, p, compose_pair);
+        uint32_t       stack[COMPOSE_STACK_MAX];
+        if (const uint8_t n = cp ? 0 : compose_stack(&c, p, compose_pair, stack)) {
+            typed.insert(typed.end(), stack, stack + n);
+            EXPECT_EQ(c.n, 0);
+            continue;
+        }
         if (!cp) {
             const uint8_t n = compose_flush(&c, out);
             typed.insert(typed.end(), out, out + n);
@@ -182,6 +193,33 @@ TEST(Compose, GreekPolytonic) {
     EXPECT_EQ(types({PSILI_OXIA}, true), V{0x1FCE});                // Space: the two in one
     EXPECT_EQ(types({PSILI_OXIA, PSILI_OXIA}), (V{0x1FCE, 0x1FCE}));
     EXPECT_EQ(types({PSILI_OXIA, 'x'}), (V{0x1FCE, 'x'}));
+}
+
+// Choctaw, Chickasaw, Western Apache and Mvskoke: vowels that have no character of their own.
+TEST(Compose, LineBelowAndOgonek) {
+    constexpr uint32_t LINE = 0x331, LINE_ACUTE = 0xE001, LINE_CIRC = 0xE002, OGONEK = 0x328, OGONEK_GRAVE = 0xE004, OGONEK_MACRON = 0xE005, MACRON = 0x304;
+    EXPECT_EQ(types({LINE, 'a', 'a'}), (V{'a', LINE, 'a'}));
+    EXPECT_EQ(types({LINE, 'O'}), (V{'O', LINE}));
+    EXPECT_EQ(types({LINE_ACUTE, 'i'}), (V{0xED, LINE}));       // í and the line, not i with two marks
+    EXPECT_EQ(types({LINE, ACUTE, 'i'}), (V{0xED, LINE}));      // the two dead keys one after the other
+    EXPECT_EQ(types({LINE_CIRC, 'A'}), (V{0xC2, LINE}));
+    EXPECT_EQ(types({OGONEK, 'a'}), V{0x105});
+    EXPECT_EQ(types({OGONEK_ACUTE, 'a'}), (V{0x105, ACUTE}));   // ą́
+    EXPECT_EQ(types({OGONEK_GRAVE, 'e'}), (V{0x119, GRAVE}));
+    EXPECT_EQ(types({OGONEK_MACRON, 'o'}), V{0x1ED});           // ǭ has a character
+    EXPECT_EQ(types({OGONEK_MACRON, 'u'}), (V{0x173, MACRON}));
+    EXPECT_EQ(types({OGONEK, 0x113}), (V{0x113, OGONEK}));      // ē of Mvskoke
+    EXPECT_EQ(types({CIRC, 0x112}), (V{0x112, CIRC}));
+    EXPECT_EQ(types({ACUTE, 0x113}), V{0x1E17});
+    EXPECT_EQ(types({DIAER, 0x113}), (V{0xA8, 0x113}));
+    EXPECT_EQ(types({LINE, 'n'}), V{0x1E49});                   // ṉ
+    EXPECT_EQ(types({LINE, 'x'}), (V{'_', 'x'}));
+    EXPECT_EQ(types({LINE_ACUTE, 'x'}), (V{'_', 0xB4, 'x'}));
+    EXPECT_EQ(types({OGONEK_ACUTE, 0xE001, 'y'}), (V{0x2DB, 0xB4, '_', 0xB4, 'y'}));
+    EXPECT_EQ(types({OGONEK_MACRON, LINE_CIRC, 0x113}), (V{0x2DB, 0xAF, '_', '^', 0x113}));    // more than one press types
+    EXPECT_EQ(types({LINE}, true), V{'_'});                     // Space
+    EXPECT_EQ(types({OGONEK_ACUTE}, true), (V{0x2DB, 0xB4}));
+    EXPECT_EQ(types({OGONEK_ACUTE, LINE_ACUTE, OGONEK_GRAVE, 'x'}), (V{0x2DB, 0xB4, '_', 0xB4, 0x2DB, '`', 'x'}));
 }
 
 // The Ethiopic layout of Linux: the vowel comes first.

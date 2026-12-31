@@ -149,21 +149,23 @@ DK_SPACING = {"DK_ACUTE": "\u00B4", "DK_GRAVE": "\u0060", "DK_DIAERESIS": "\u00A
               "DK_PSILI_VARIA": "\u1FCD", "DK_PSILI_OXIA": "\u1FCE",
               "DK_PSILI_PERISPOMENI": "\u1FCF", "DK_DASIA_VARIA": "\u1FDD",
               "DK_DASIA_OXIA": "\u1FDE", "DK_DASIA_PERISPOMENI": "\u1FDF",
-              "DK_DIALYTIKA_TONOS": "\u0385", "DK_DIALYTIKA_VARIA": "\u1FED"}
+              "DK_DIALYTIKA_TONOS": "\u0385", "DK_DIALYTIKA_VARIA": "\u1FED",
+              "DK_LINE_BELOW": "_", "DK_LINE_BELOW_ACUTE": "_\u00B4", "DK_LINE_BELOW_CIRCUMFLEX": "_^",
+              "DK_OGONEK_ACUTE": "\u02DB\u00B4", "DK_OGONEK_GRAVE": "\u02DB`", "DK_OGONEK_MACRON": "\u02DB\u00AF"}
 
 
 def _fold_dead_keys(cps, name_to_cp):
-    """`cps` with every DK_* glyph replaced by the accent it draws."""
+    """`cps` with every DK_* glyph replaced by the accent it draws, or by its two accents."""
     if not cps:
         return cps
     fold = {}
     for name, ch in DK_SPACING.items():
         cp = name_to_cp.get(name)
         if isinstance(cp, int):
-            fold[cp] = ord(ch)
+            fold[cp] = ch
         elif cp:                       # a macro body: a sequence of codepoints
-            fold[cp[-1]] = ord(ch)
-    return [fold.get(c, c) for c in cps]
+            fold[cp[-1]] = ch
+    return [ord(x) for c in cps for x in fold.get(c, chr(c))]
 
 
 def preview_is_redundant(base_cell, shift_cell, name_to_cp):

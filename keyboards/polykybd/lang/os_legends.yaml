@@ -144,12 +144,12 @@ yo-NG:
 
 as-IN:
   linux:
-    KC_J: {base: "BENGALI_09B0", shift: "\u09DD", caps: "BENGALI_09B0"}
+    KC_J: {base: "BENGALI_09B0", shift: 'U"\x10" U"ঢ়"', caps: "BENGALI_09B0"}
     KC_B: {base: "BENGALI_09AC", caps: "BENGALI_09AC"}
     KC_Z: {base: ""}
     KC_1: {shift: ""}
     KC_2: {shift: ""}
-    KC_EQUAL: {base: "BENGALI_098B", shift: "BENG_DC_09C3", caps: "BENGALI_098B"}
+    KC_EQUAL: {base: "BENGALI_098B", shift: 'U"\x10\x06\f\f\f" BENG_DC_09C3', caps: "BENGALI_098B"}
     KC_BACKSLASH: {base: ""}
     KC_GRAVE: {base: 'U" "'}
     KC_NONUS_BACKSLASH: {base: ""}
@@ -174,10 +174,10 @@ as-IN:
     KC_Z: {base: "PUNCT_2019"}
     KC_BACKSLASH: {base: "/", shift: "?", caps: 'U" "', altgr: "BACKSLASH"}
     KC_GRAVE: {base: "₹", shift: "~", caps: 'U" "'}
-    KC_SLASH: {base: "BENGALI_09AF", shift: "BENGALI_09DF", caps: "BENGALI_09AF"}
+    KC_SLASH: {base: "BENGALI_09AF", shift: 'U"\x10\x06\f\f\f" BENGALI_09DF', caps: "BENGALI_09AF"}
     KC_NONUS_BACKSLASH: {base: 'U"\f\f\f" SECTION', shift: 'U"\f\f\f" PLUS_MINUS', caps: 'U" "'}
-    KC_LBRC: {altgr: "ড়"}
-    KC_RBRC: {altgr: "EQUALS"}
+    KC_LBRC: {altgr: 'U"\x10\b\b\b\b" BENGALI_09DC'}
+    KC_RBRC: {altgr: 'U"\x05\x05\x05" EQUALS'}
     KC_SEMICOLON: {altgr: ";"}
     KC_QUOTE: {altgr: "'"}
 
@@ -870,7 +870,7 @@ se-SE:
     KC_COMMA: {altgr: "<"}
     KC_DOT: {altgr: ">"}
     KC_SLASH: {altgr: 'U"–"'}
-    KC_NONUS_BACKSLASH: {altgr: "LATIN_01EF"}
+    KC_NONUS_BACKSLASH: {altgr: 'U"\x10" LATIN_01EF'}
     KC_EQUAL: {base: "BACKSLASH", caps: "BACKSLASH"}
   macos:
     KC_A: {altgr: "LATIN_00E2"}
@@ -891,10 +891,10 @@ se-SE:
     KC_GRAVE: {base: "'", shift: "§", caps: "'", altgr: ""}
     KC_COMMA: {altgr: "<"}
     KC_DOT: {altgr: "ARMENIAN_2026"}
-    KC_NONUS_BACKSLASH: {altgr: "LATIN_01EF"}
+    KC_NONUS_BACKSLASH: {altgr: 'U"\x10" LATIN_01EF'}
     KC_4: {shift: "$", altgr: "EURO_SIGN"}
-    KC_SEMICOLON: {base: "LATIN_00F8", shift: "LATIN_00D8", altgr: "UMLAUT_O_SMALL"}
-    KC_QUOTE: {base: "LETTER_AE_SMALL", shift: "LATIN_00C6", altgr: "UMLAUT_A_SMALL"}
+    KC_SEMICOLON: {base: "LATIN_00F8", shift: "LATIN_00D8", altgr: 'U"\x10" UMLAUT_O_SMALL'}
+    KC_QUOTE: {base: "LETTER_AE_SMALL", shift: "LATIN_00C6", altgr: 'U"\x10" UMLAUT_A_SMALL'}
     KC_M: {altgr: "PUNCT_2019"}
     KC_2: {altgr: "™"}
     KC_5: {altgr: "^"}
@@ -929,7 +929,7 @@ se-FI:
     KC_COMMA: {altgr: "<"}
     KC_DOT: {altgr: ">"}
     KC_SLASH: {altgr: 'U"–"'}
-    KC_NONUS_BACKSLASH: {altgr: "LATIN_01EF"}
+    KC_NONUS_BACKSLASH: {altgr: 'U"\x10" LATIN_01EF'}
     KC_EQUAL: {base: "BACKSLASH", caps: "BACKSLASH"}
   macos:
     KC_A: {altgr: "LATIN_00E2"}
@@ -950,10 +950,10 @@ se-FI:
     KC_GRAVE: {base: "'", shift: "§", caps: "'", altgr: ""}
     KC_COMMA: {altgr: "<"}
     KC_DOT: {altgr: "ARMENIAN_2026"}
-    KC_NONUS_BACKSLASH: {altgr: "LATIN_01EF"}
+    KC_NONUS_BACKSLASH: {altgr: 'U"\x10" LATIN_01EF'}
     KC_4: {shift: "$", altgr: "EURO_SIGN"}
-    KC_SEMICOLON: {base: "LATIN_00F8", shift: "LATIN_00D8", altgr: "UMLAUT_O_SMALL"}
-    KC_QUOTE: {base: "LETTER_AE_SMALL", shift: "LATIN_00C6", altgr: "UMLAUT_A_SMALL"}
+    KC_SEMICOLON: {base: "LATIN_00F8", shift: "LATIN_00D8", altgr: 'U"\x10" UMLAUT_O_SMALL'}
+    KC_QUOTE: {base: "LETTER_AE_SMALL", shift: "LATIN_00C6", altgr: 'U"\x10" UMLAUT_A_SMALL'}
     KC_M: {altgr: "PUNCT_2019"}
     KC_2: {altgr: "™"}
     KC_5: {altgr: "^"}
@@ -3051,24 +3051,24 @@ mr-IN:
   linux:
     KC_B: {shift: "DEVANAGARI_A8FB", caps: "DEVANAGARI_0935"}
     KC_I: {altgr: "DEVANAGARI_095A"}
-    KC_K: {altgr: 'U"\x05\x1B" DEVANAGARI_0958'}
+    KC_K: {altgr: 'DEVANAGARI_0958'}
     KC_P: {altgr: "DEVANAGARI_095B"}
     KC_EQUAL: {altgr: ""}
-    KC_LBRC: {altgr: "DEVANAGARI_095C"}
+    KC_LBRC: {altgr: 'U"\x10\b\b\b\b\b\b\b\x05\x05" DEVANAGARI_095C'}
     KC_RBRC: {altgr: ""}
     KC_SEMICOLON: {altgr: ""}
     KC_QUOTE: {altgr: ""}
     KC_NONUS_BACKSLASH: {base: "", shift: "", caps: "", altgr: "|"}
     KC_V: {shift: "QUOTE", caps: "DEVANAGARI_0928"}
-    KC_Z: {base: "'", shift: "DEVANAGARI_0972", caps: "'"}
+    KC_Z: {base: "'", shift: 'U"\x10" DEVANAGARI_0972', caps: "'"}
     KC_1: {shift: "!"}
-    KC_3: {shift: "ऽ"}
+    KC_3: {shift: 'U"\x10\x06\x06\x06\x06\x06\x06\x06\f\f\f" U"ऽ"'}
     KC_4: {shift: "₹"}
     KC_5: {shift: "%"}
     KC_6: {shift: "^"}
-    KC_7: {shift: "॰"}
-    KC_8: {shift: "DEVANAGARI_0950"}
-    KC_GRAVE: {base: "ॢ", shift: "ऌ", caps: "ॢ"}
+    KC_7: {shift: 'U"\x10\x06\x06\x06\x06\x06\x06\x06\f\f\f" U"॰"'}
+    KC_8: {shift: 'U"\x10\x06\x06\x06\x06\x06\x06\x06\f\f\f" DEVANAGARI_0950'}
+    KC_GRAVE: {base: "ॢ", shift: 'U"\x10\x06\f\f\f" U"ऌ"', caps: "ॢ"}
     KC_SLASH: {shift: "?"}
   macos:
     KC_H: {altgr: ""}
@@ -3076,7 +3076,7 @@ mr-IN:
     KC_K: {altgr: ""}
     KC_P: {altgr: ""}
     KC_X: {altgr: "DEVANAGARI_0950"}
-    KC_1: {shift: "DEVANAGARI_0972", caps: "1", altgr: ""}
+    KC_1: {shift: 'U"\x10\x06\x06\x06\x06\x06\x06\x06\f\f\f" DEVANAGARI_0972', caps: "1", altgr: ""}
     KC_2: {caps: "2", altgr: ""}
     KC_3: {caps: "3", altgr: ""}
     KC_4: {caps: "4", altgr: ""}
@@ -3088,11 +3088,11 @@ mr-IN:
     KC_0: {caps: "ZERO", altgr: "}"}
     KC_EQUAL: {altgr: ""}
     KC_LBRC: {altgr: ""}
-    KC_RBRC: {altgr: "EQUALS"}
+    KC_RBRC: {altgr: 'U"\x05\x05\x05" EQUALS'}
     KC_GRAVE: {base: "₹", caps: 'U" "', altgr: ""}
     KC_SLASH: {shift: "?", altgr: "/"}
     KC_NONUS_BACKSLASH: {base: "", shift: "", caps: ""}
-    KC_M: {altgr: "<"}
+    KC_M: {altgr: 'U"\x17\x06\x06\x05\x05\x05" U"<"'}
 
 fr-CH:
   linux:
@@ -4504,12 +4504,12 @@ th-TH:
 
 bn-IN:
   linux:
-    KC_B: {shift: "ব"}
-    KC_J: {shift: "ঢ়"}
+    KC_B: {shift: 'U"\x10" U"ব"'}
+    KC_J: {shift: 'U"\x10" U"ঢ়"'}
     KC_Z: {base: ""}
     KC_1: {shift: ""}
     KC_2: {shift: ""}
-    KC_EQUAL: {base: "BENGALI_098B", shift: "BENG_DC_09C3", caps: "BENGALI_098B"}
+    KC_EQUAL: {base: "BENGALI_098B", shift: 'U"\x10\x06\f\f\f" BENG_DC_09C3', caps: "BENGALI_098B"}
     KC_BACKSLASH: {base: ""}
     KC_GRAVE: {base: 'U" "', shift: "", caps: ""}
     KC_NONUS_BACKSLASH: {base: ""}
@@ -4520,15 +4520,15 @@ bn-IN:
     KC_7: {shift: "", caps: ""}
     KC_8: {shift: "", caps: ""}
   macos:
-    KC_SLASH: {base: "BENGALI_09AF", shift: "BENGALI_09DF", caps: "BENGALI_09AF"}
-    KC_F: {altgr: "ৢ"}
-    KC_R: {altgr: "ৣ"}
+    KC_SLASH: {base: "BENGALI_09AF", shift: 'U"\x10\x06\f\f\f" BENGALI_09DF', caps: "BENGALI_09AF"}
+    KC_F: {altgr: 'U"\x17" U"ৢ"'}
+    KC_R: {altgr: 'U"\x17" U"ৣ"'}
     KC_4: {caps: "4", altgr: ""}
     KC_9: {caps: "9", altgr: "{"}
     KC_0: {caps: "ZERO", altgr: "}"}
     KC_EQUAL: {altgr: "ৄ"}
-    KC_LBRC: {altgr: "ড়"}
-    KC_RBRC: {altgr: "EQUALS"}
+    KC_LBRC: {altgr: 'U"\x10\b\b\b\b" BENGALI_09DC'}
+    KC_RBRC: {altgr: 'U"\x05\x05\x05" EQUALS'}
     KC_SEMICOLON: {altgr: ";"}
     KC_QUOTE: {altgr: "'"}
     KC_1: {shift: 'U"\x19" BENG_CJ_0985_09CD_09AF_09BE', caps: "1", altgr: ""}
@@ -4545,7 +4545,7 @@ bn-IN:
     KC_GRAVE: {base: "₹", shift: "~", caps: 'U" "'}
     KC_NONUS_BACKSLASH: {base: ""}
     KC_L: {altgr: "BENGALI_09CE"}
-    KC_M: {altgr: "<"}
+    KC_M: {altgr: 'U"\x17\x06\x06\x05\x05\x05" U"<"'}
 
 en-GH:
   linux:
@@ -5266,11 +5266,11 @@ hi-IN:
     KC_I: {caps: "i", altgr: "DEVANAGARI_095A"}
     KC_X: {caps: "x", altgr: "DEVANAGARI_0950"}
     KC_Z: {base: 'U" "', shift: "", caps: "z", altgr: ""}
-    KC_RBRC: {caps: "]", altgr: "EQUALS"}
+    KC_RBRC: {caps: "]", altgr: 'U"\x05\x05\x05" EQUALS'}
     KC_BACKSLASH: {caps: "BACKSLASH", altgr: "BACKSLASH"}
     KC_SEMICOLON: {caps: ";", altgr: ";"}
     KC_QUOTE: {caps: "'", altgr: "'"}
-    KC_COMMA: {altgr: "॰"}
+    KC_COMMA: {altgr: 'U"\x10\b\b\b\b\b\b\b\x05\x05" U"॰"'}
     KC_A: {caps: "a"}
     KC_B: {shift: "", caps: "b"}
     KC_D: {caps: "d"}
@@ -5281,7 +5281,7 @@ hi-IN:
     KC_J: {caps: "j"}
     KC_K: {caps: "k"}
     KC_L: {caps: "l"}
-    KC_M: {caps: "m", altgr: "<"}
+    KC_M: {caps: "m", altgr: 'U"\x17\x06\x06\x05\x05\x05" U"<"'}
     KC_N: {shift: "", caps: "n"}
     KC_O: {caps: "o"}
     KC_P: {caps: "p"}
@@ -5301,35 +5301,35 @@ hi-IN:
 
 ne-NP:
   linux:
-    KC_C: {base: "DEVANAGARI_091A", shift: "DEVANAGARI_091B", caps: "DEVANAGARI_091A", altgr: ""}
-    KC_P: {base: "DEVANAGARI_092A", shift: "DEVANAGARI_092B", caps: "DEVANAGARI_092A", altgr: ""}
+    KC_C: {base: "DEVANAGARI_091A", shift: 'U"\x10" DEVANAGARI_091B', caps: "DEVANAGARI_091A", altgr: ""}
+    KC_P: {base: "DEVANAGARI_092A", shift: 'U"\x10" DEVANAGARI_092B', caps: "DEVANAGARI_092A", altgr: ""}
     KC_EQUAL: {base: "BOX_ZWJ", shift: 'U"\x19" BOX_ZWNJ', caps: "BOX_ZWJ", altgr: ""}
-    KC_RBRC: {base: "DEVANAGARI_090F", shift: "DEVANAGARI_0910", caps: "DEVANAGARI_090F", altgr: ""}
+    KC_RBRC: {base: "DEVANAGARI_090F", shift: 'U"\x10\x06\f\f\f" DEVANAGARI_0910', caps: "DEVANAGARI_090F", altgr: ""}
     KC_NONUS_BACKSLASH: {base: "", altgr: "|"}
-    KC_A: {base: "DEVA_DC_093E", shift: "DEVANAGARI_0906", caps: "DEVA_DC_093E"}
-    KC_B: {base: "DEVANAGARI_092C", shift: "DEVANAGARI_092D", caps: "DEVANAGARI_092C"}
-    KC_D: {base: "DEVANAGARI_0926", shift: "DEVANAGARI_0927", caps: "DEVANAGARI_0926"}
-    KC_E: {base: "DEVA_DC_0947", shift: "DEVA_DC_0948", caps: "DEVA_DC_0947"}
-    KC_F: {base: "DEVANAGARI_0909", shift: "DEVANAGARI_090A", caps: "DEVANAGARI_0909"}
-    KC_G: {base: "DEVANAGARI_0917", shift: "DEVANAGARI_0918", caps: "DEVANAGARI_0917"}
-    KC_H: {base: "DEVANAGARI_0939", shift: "DEVANAGARI_0905", caps: "DEVANAGARI_0939"}
-    KC_I: {base: "DEVA_DC_093F", shift: "DEVA_DC_0940", caps: "DEVA_DC_093F"}
-    KC_J: {base: "DEVANAGARI_091C", shift: "DEVANAGARI_091D", caps: "DEVANAGARI_091C"}
-    KC_K: {base: "DEVANAGARI_0915", shift: "DEVANAGARI_0916", caps: "DEVANAGARI_0915"}
+    KC_A: {base: "DEVA_DC_093E", shift: 'U"\x10" DEVANAGARI_0906', caps: "DEVA_DC_093E"}
+    KC_B: {base: "DEVANAGARI_092C", shift: 'U"\x10" DEVANAGARI_092D', caps: "DEVANAGARI_092C"}
+    KC_D: {base: "DEVANAGARI_0926", shift: 'U"\x10" DEVANAGARI_0927', caps: "DEVANAGARI_0926"}
+    KC_E: {base: "DEVA_DC_0947", shift: 'U"\x10" DEVA_DC_0948', caps: "DEVA_DC_0947"}
+    KC_F: {base: "DEVANAGARI_0909", shift: 'U"\x10" DEVANAGARI_090A', caps: "DEVANAGARI_0909"}
+    KC_G: {base: "DEVANAGARI_0917", shift: 'U"\x10" DEVANAGARI_0918', caps: "DEVANAGARI_0917"}
+    KC_H: {base: "DEVANAGARI_0939", shift: 'U"\x10" DEVANAGARI_0905', caps: "DEVANAGARI_0939"}
+    KC_I: {base: "DEVA_DC_093F", shift: 'U"\x10" DEVA_DC_0940', caps: "DEVA_DC_093F"}
+    KC_J: {base: "DEVANAGARI_091C", shift: 'U"\x10" DEVANAGARI_091D', caps: "DEVANAGARI_091C"}
+    KC_K: {base: "DEVANAGARI_0915", shift: 'U"\x10" DEVANAGARI_0916', caps: "DEVANAGARI_0915"}
     KC_L: {base: "DEVANAGARI_0932", shift: "DEVANAGARI_0965", caps: "DEVANAGARI_0932"}
-    KC_M: {base: "DEVANAGARI_092E", shift: "DEVA_DC_0902", caps: "DEVANAGARI_092E"}
-    KC_N: {base: "DEVANAGARI_0928", shift: "DEVANAGARI_0923", caps: "DEVANAGARI_0928"}
-    KC_O: {base: "DEVA_DC_094B", shift: "DEVANAGARI_0913", caps: "DEVA_DC_094B"}
-    KC_Q: {base: "DEVANAGARI_091F", shift: "DEVANAGARI_0920", caps: "DEVANAGARI_091F"}
-    KC_R: {base: "DEVANAGARI_0930", shift: "DEVA_DC_0943", caps: "DEVANAGARI_0930"}
-    KC_S: {base: "DEVANAGARI_0938", shift: "DEVANAGARI_0936", caps: "DEVANAGARI_0938"}
-    KC_T: {shift: "DEVANAGARI_0925"}
-    KC_U: {base: "DEVA_DC_0941", shift: "DEVA_DC_0942", caps: "DEVA_DC_0941"}
-    KC_V: {base: "DEVANAGARI_0935", shift: "DEVA_DC_0901", caps: "DEVANAGARI_0935"}
-    KC_W: {base: "DEVA_DC_094C", shift: "DEVANAGARI_0914", caps: "DEVA_DC_094C"}
-    KC_X: {base: "DEVANAGARI_0921", shift: "DEVANAGARI_0922", caps: "DEVANAGARI_0921"}
-    KC_Y: {base: "DEVANAGARI_092F", shift: "DEVANAGARI_091E", caps: "DEVANAGARI_092F"}
-    KC_Z: {base: "DEVANAGARI_0937", shift: "DEVANAGARI_090B", caps: "DEVANAGARI_0937"}
+    KC_M: {base: "DEVANAGARI_092E", shift: 'U"\x10" DEVA_DC_0902', caps: "DEVANAGARI_092E"}
+    KC_N: {base: "DEVANAGARI_0928", shift: 'U"\x10" DEVANAGARI_0923', caps: "DEVANAGARI_0928"}
+    KC_O: {base: "DEVA_DC_094B", shift: 'U"\x10" DEVANAGARI_0913', caps: "DEVA_DC_094B"}
+    KC_Q: {base: "DEVANAGARI_091F", shift: 'U"\x10" DEVANAGARI_0920', caps: "DEVANAGARI_091F"}
+    KC_R: {base: "DEVANAGARI_0930", shift: 'U"\x10" DEVA_DC_0943', caps: "DEVANAGARI_0930"}
+    KC_S: {base: "DEVANAGARI_0938", shift: 'U"\x10" DEVANAGARI_0936', caps: "DEVANAGARI_0938"}
+    KC_T: {shift: 'U"\x10" DEVANAGARI_0925'}
+    KC_U: {base: "DEVA_DC_0941", shift: 'U"\x10" DEVA_DC_0942', caps: "DEVA_DC_0941"}
+    KC_V: {base: "DEVANAGARI_0935", shift: 'U"\x10" DEVA_DC_0901', caps: "DEVANAGARI_0935"}
+    KC_W: {base: "DEVA_DC_094C", shift: 'U"\x10" DEVANAGARI_0914', caps: "DEVA_DC_094C"}
+    KC_X: {base: "DEVANAGARI_0921", shift: 'U"\x10" DEVANAGARI_0922', caps: "DEVANAGARI_0921"}
+    KC_Y: {base: "DEVANAGARI_092F", shift: 'U"\x10" DEVANAGARI_091E', caps: "DEVANAGARI_092F"}
+    KC_Z: {base: "DEVANAGARI_0937", shift: 'U"\x10" DEVANAGARI_090B', caps: "DEVANAGARI_0937"}
     KC_1: {base: "DEVANAGARI_0967", shift: "!", caps: "DEVANAGARI_0967"}
     KC_2: {base: "DEVANAGARI_0968", shift: "@", caps: "DEVANAGARI_0968"}
     KC_3: {base: "DEVANAGARI_0969", shift: "#", caps: "DEVANAGARI_0969"}
@@ -5341,12 +5341,12 @@ ne-NP:
     KC_9: {base: "DEVANAGARI_096F", shift: "(", caps: "DEVANAGARI_096F"}
     KC_0: {base: "DEVANAGARI_0966", shift: ")", caps: "DEVANAGARI_0966"}
     KC_MINUS: {base: "-", shift: "॒", caps: "-"}
-    KC_LBRC: {base: "DEVANAGARI_0907", shift: "DEVANAGARI_0908", caps: "DEVANAGARI_0907"}
-    KC_BACKSLASH: {base: "DEVANAGARI_0950", shift: "DEVA_DC_0903", caps: "DEVANAGARI_0950"}
+    KC_LBRC: {base: "DEVANAGARI_0907", shift: 'U"\x10\x06\f\f\f" DEVANAGARI_0908', caps: "DEVANAGARI_0907"}
+    KC_BACKSLASH: {base: "DEVANAGARI_0950", shift: 'U"\x10\x06\f\f\f" DEVA_DC_0903', caps: "DEVANAGARI_0950"}
     KC_SEMICOLON: {base: ";", shift: ":", caps: ";"}
     KC_QUOTE: {base: "'", shift: "QUOTE", caps: "'"}
-    KC_GRAVE: {base: "ऽ", shift: "DEVA_DC_093C", caps: "ऽ"}
-    KC_COMMA: {shift: "DEVANAGARI_0919"}
+    KC_GRAVE: {base: "ऽ", shift: 'U"\x10\x06\f\f\f" DEVA_DC_093C', caps: "ऽ"}
+    KC_COMMA: {shift: 'U"\x10\x06\f\f\f" DEVANAGARI_0919'}
     KC_DOT: {shift: "."}
     KC_SLASH: {base: "DEVA_DC_094D", shift: "?", caps: "DEVA_DC_094D"}
   macos:
@@ -5355,32 +5355,32 @@ ne-NP:
     KC_EQUAL: {base: "DEVANAGARI_0919", caps: "EQUALS", altgr: "EQUALS"}
     KC_LBRC: {shift: "", caps: "DEVANAGARI_0921", altgr: "["}
     KC_RBRC: {caps: "DEVA_DC_093C", altgr: "]"}
-    KC_BACKSLASH: {base: "DEVA_DC_094D", shift: "DEVANAGARI_091D", caps: "DEVA_DC_0949", altgr: 'U"\x06\x06\x06" BACKSLASH'}
+    KC_BACKSLASH: {base: "DEVA_DC_094D", shift: 'U"\x10\x06\f\f\f" DEVANAGARI_091D', caps: "DEVA_DC_0949", altgr: 'U"\x06\x06\x06" BACKSLASH'}
     KC_SEMICOLON: {caps: "DEVANAGARI_091A", altgr: ";"}
     KC_QUOTE: {caps: "DEVANAGARI_091F", altgr: "'"}
     KC_GRAVE: {base: "DEVANAGARI_0936", shift: "", caps: "DEVA_DC_094A", altgr: 'U"\x06\x06" GRAVE_ACCENT'}
     KC_A: {shift: 'U"\x19" DEVA_CJ_0926_094D_0935', caps: "DEVA_DC_093E"}
     KC_B: {base: "DEVANAGARI_0932", shift: 'U"\x19" DEVA_CJ_0932_094D', caps: "DEVANAGARI_092C"}
-    KC_D: {shift: "DEVA_DC_0901", caps: "DEVANAGARI_0926"}
+    KC_D: {shift: 'U"\x10" DEVA_DC_0901', caps: "DEVANAGARI_0926"}
     KC_E: {caps: "DEVA_DC_0947"}
-    KC_F: {shift: "DEVANAGARI_0906", caps: "DEVA_DC_094D"}
+    KC_F: {shift: 'U"\x10" DEVANAGARI_0906', caps: "DEVA_DC_094D"}
     KC_G: {caps: "DEVANAGARI_0917"}
     KC_H: {caps: "DEVANAGARI_0939"}
     KC_I: {caps: "DEVA_DC_093F"}
     KC_J: {caps: "DEVANAGARI_091C"}
-    KC_K: {shift: "DEVANAGARI_0908", caps: "DEVANAGARI_0915"}
+    KC_K: {shift: 'U"\x10" DEVANAGARI_0908', caps: "DEVANAGARI_0915"}
     KC_L: {caps: "DEVANAGARI_0932"}
-    KC_M: {base: "DEVA_DC_094B", shift: "DEVA_DC_094C", caps: "DEVANAGARI_092E"}
-    KC_N: {base: "DEVANAGARI_092B", shift: "DEVA_DC_0903", caps: "DEVANAGARI_0928"}
+    KC_M: {base: "DEVA_DC_094B", shift: 'U"\x10" DEVA_DC_094C', caps: "DEVANAGARI_092E"}
+    KC_N: {base: "DEVANAGARI_092B", shift: 'U"\x10" DEVA_DC_0903', caps: "DEVANAGARI_0928"}
     KC_O: {caps: "DEVA_DC_094B"}
-    KC_Q: {base: "DEVANAGARI_090A", shift: "DEVANAGARI_0910", caps: "DEVA_DC_094C"}
+    KC_Q: {base: "DEVANAGARI_090A", shift: 'U"\x10" DEVANAGARI_0910', caps: "DEVA_DC_094C"}
     KC_R: {caps: "DEVANAGARI_0930"}
     KC_S: {caps: "DEVANAGARI_0938"}
     KC_U: {caps: "DEVA_DC_0941"}
     KC_V: {base: "DEVANAGARI_0926", shift: 'U"\x19" DEVA_CJ_0926_094D_092F', caps: "DEVANAGARI_0935"}
     KC_W: {caps: "DEVA_DC_0948"}
-    KC_X: {base: "DEVANAGARI_0905", shift: "DEVANAGARI_090B", caps: "DEVA_DC_0902"}
-    KC_Y: {shift: "DEVANAGARI_091E", caps: "DEVANAGARI_092F"}
+    KC_X: {base: "DEVANAGARI_0905", shift: 'U"\x10" DEVANAGARI_090B', caps: "DEVA_DC_0902"}
+    KC_Y: {shift: 'U"\x10" DEVANAGARI_091E', caps: "DEVANAGARI_092F"}
     KC_Z: {base: "DEVANAGARI_0939", shift: 'U"\x19" DEVA_CJ_0939_094D_092E', caps: "DEVA_DC_0946"}
     KC_1: {caps: "1"}
     KC_2: {base: "DEVA_CJ_0926_094D_0926", caps: "2"}
@@ -5394,8 +5394,8 @@ ne-NP:
     KC_0: {caps: "ZERO"}
     KC_MINUS: {caps: "-", altgr: "-"}
     KC_COMMA: {base: "DEVANAGARI_0964", shift: 'U"\x19" DEVA_CJ_0936_094D_0930', altgr: "<"}
-    KC_DOT: {base: "DEVANAGARI_0930", shift: "DEVANAGARI_0913", caps: ".", altgr: ">"}
-    KC_SLASH: {base: "/", shift: "DEVANAGARI_0914", caps: "DEVANAGARI_0964"}
+    KC_DOT: {base: "DEVANAGARI_0930", shift: 'U"\x10\x06\f\f\f" DEVANAGARI_0913', caps: ".", altgr: ">"}
+    KC_SLASH: {base: "/", shift: 'U"\x10\x06\f\f\f" DEVANAGARI_0914', caps: "DEVANAGARI_0964"}
 
 en-GB:
   linux:
@@ -6693,10 +6693,10 @@ bn-BD:
     KC_B: {shift: 'U"\x19" BENGALI_09AC'}
     KC_N: {shift: 'U"\x19" BENGALI_09B2'}
     KC_V: {shift: 'U"\x19" BENGALI_09A8'}
-    KC_J: {altgr: "", shift: "\u09DD"}
+    KC_J: {altgr: "", shift: 'U"\x10" U"ঢ়"'}
     KC_DOT: {shift: "।"}
-    KC_EQUAL: {base: "BENGALI_098B", shift: "BENG_DC_09C3", caps: "BENGALI_098B", altgr: ""}
-    KC_SLASH: {base: "BENGALI_09DF", shift: "BENGALI_09AF", caps: "BENGALI_09DF"}
+    KC_EQUAL: {base: "BENGALI_098B", shift: 'U"\x10\x06\f\f\f" BENG_DC_09C3', caps: "BENGALI_098B", altgr: ""}
+    KC_SLASH: {base: "BENGALI_09DF", shift: 'U"\x10\x06\f\f\f" BENGALI_09AF', caps: "BENGALI_09DF"}
     KC_Z: {base: ""}
     KC_BACKSLASH: {base: ""}
     KC_NONUS_BACKSLASH: {base: ""}
@@ -6707,14 +6707,14 @@ bn-BD:
     KC_4: {base: "BENGALI_09EA", altgr: ""}
     KC_5: {base: "BENGALI_09EB", shift: 'U"\x19" BENG_CJ_099C_09CD_099E', altgr: ""}
     KC_6: {base: "BENGALI_09EC", shift: 'U"\x19" BENG_CJ_09A4_09CD_09B0', altgr: ""}
-    KC_7: {base: "BENGALI_09ED", shift: "BENG_CJ_0995_09CD_09B7", altgr: ""}
+    KC_7: {base: "BENGALI_09ED", shift: 'U"\x10\x06\x06\x06\x06\x06\x06\x06\f\f\f" BENG_CJ_0995_09CD_09B7', altgr: ""}
     KC_8: {base: "BENGALI_09EE", altgr: ""}
     KC_9: {base: "BENGALI_09EF", altgr: "{"}
     KC_0: {base: "BENGALI_09E6", altgr: "}"}
     KC_A: {altgr: ""}
     KC_C: {altgr: ""}
     KC_D: {altgr: ""}
-    KC_F: {altgr: "ৢ"}
+    KC_F: {altgr: 'U"\x17" U"ৢ"'}
     KC_H: {altgr: ""}
     KC_I: {altgr: ""}
     KC_J: {altgr: ""}
@@ -6723,10 +6723,10 @@ bn-BD:
     KC_S: {altgr: ""}
     KC_X: {altgr: "৺"}
     KC_EQUAL: {altgr: "ৄ"}
-    KC_RBRC: {altgr: "EQUALS"}
+    KC_RBRC: {altgr: 'U"\x05\x05\x05" EQUALS'}
     KC_SEMICOLON: {altgr: ";"}
     KC_QUOTE: {altgr: "'"}
-    KC_COMMA: {altgr: "BENGALI_09F3"}
+    KC_COMMA: {altgr: 'U"\x10\b\b\b\b" BENGALI_09F3'}
     KC_B: {base: 'U" "', caps: ""}
     KC_Z: {base: "PUNCT_2019", shift: 'U"\x19" U"৽"', caps: "PUNCT_2019"}
     KC_BACKSLASH: {base: "/", shift: "?", caps: "/", altgr: "BACKSLASH"}
@@ -6734,7 +6734,7 @@ bn-BD:
     KC_DOT: {shift: 'U"\x19" U"।"'}
     KC_NONUS_BACKSLASH: {base: ""}
     KC_L: {altgr: "BENGALI_09CE"}
-    KC_M: {altgr: "<"}
+    KC_M: {altgr: 'U"\x17\x06\x06\x05\x05\x05" U"<"'}
 
 en-PK:
   macos:
@@ -7012,7 +7012,7 @@ se-NO:
     KC_MINUS: {altgr: 'U"\f\f\f" PLUS_MINUS'}
     KC_BACKSLASH: {altgr: "'"}
     KC_SLASH: {altgr: 'U"–"'}
-    KC_NONUS_BACKSLASH: {altgr: 'U"\f\f\f\f" LATIN_01EF'}
+    KC_NONUS_BACKSLASH: {altgr: 'U"\x10" LATIN_01EF'}
     KC_6: {altgr: "^"}
   macos:
     KC_A: {altgr: ""}
@@ -9041,7 +9041,7 @@ lj-SE:
     KC_COMMA: {altgr: "<"}
     KC_DOT: {altgr: ">"}
     KC_SLASH: {altgr: 'U"–"'}
-    KC_NONUS_BACKSLASH: {altgr: "LATIN_01EF"}
+    KC_NONUS_BACKSLASH: {altgr: 'U"\x10" LATIN_01EF'}
     KC_EQUAL: {base: "BACKSLASH", caps: "BACKSLASH"}
   macos:
     KC_W: {base: "w", shift: "W", altgr: ""}
@@ -9094,7 +9094,7 @@ nj-FI:
     KC_COMMA: {altgr: "<"}
     KC_DOT: {altgr: ">"}
     KC_SLASH: {altgr: 'U"–"'}
-    KC_NONUS_BACKSLASH: {altgr: "LATIN_01EF"}
+    KC_NONUS_BACKSLASH: {altgr: 'U"\x10" LATIN_01EF'}
     KC_EQUAL: {base: "BACKSLASH", caps: "BACKSLASH"}
   macos:
     KC_Y: {base: "y", shift: "Y", altgr: ""}
@@ -9147,7 +9147,7 @@ tj-FI:
     KC_COMMA: {altgr: "<"}
     KC_DOT: {altgr: ">"}
     KC_SLASH: {altgr: 'U"–"'}
-    KC_NONUS_BACKSLASH: {altgr: "LATIN_01EF"}
+    KC_NONUS_BACKSLASH: {altgr: 'U"\x10" LATIN_01EF'}
     KC_EQUAL: {base: "BACKSLASH", caps: "BACKSLASH"}
   macos:
     KC_Q: {base: "LATIN_00E2", shift: "LATIN_00C2"}
@@ -9221,7 +9221,7 @@ sa-IN:
     KC_P: {altgr: ""}
     KC_X: {altgr: "DEVANAGARI_0950"}
     KC_LBRC: {altgr: ""}
-    KC_RBRC: {altgr: "EQUALS"}
+    KC_RBRC: {altgr: 'U"\x05\x05\x05" EQUALS'}
     KC_SEMICOLON: {altgr: ";"}
     KC_QUOTE: {altgr: "'"}
     KC_COMMA: {altgr: "<"}
@@ -9246,7 +9246,7 @@ kq-IN:
     KC_B: {shift: "", caps: ""}
     KC_V: {shift: "", caps: ""}
     KC_Z: {base: 'U" "', shift: "", caps: "", altgr: ""}
-    KC_1: {base: "DEVANAGARI_0967", shift: "DEVANAGARI_0972", altgr: ""}
+    KC_1: {base: "DEVANAGARI_0967", shift: 'U"\x10\x06\x06\x06\x06\x06\x06\x06\f\f\f" DEVANAGARI_0972', altgr: ""}
     KC_2: {base: "DEVANAGARI_0968", altgr: ""}
     KC_3: {base: "DEVANAGARI_0969", altgr: ""}
     KC_4: {base: "DEVANAGARI_096A", altgr: ""}
@@ -9262,11 +9262,11 @@ kq-IN:
     KC_C: {altgr: ""}
     KC_I: {altgr: ""}
     KC_K: {altgr: ""}
-    KC_M: {altgr: "<"}
+    KC_M: {altgr: 'U"\x17\x06\x06\x05\x05\x05" U"<"'}
     KC_P: {altgr: ""}
     KC_X: {altgr: "DEVANAGARI_0950"}
     KC_LBRC: {altgr: ""}
-    KC_RBRC: {altgr: "EQUALS"}
+    KC_RBRC: {altgr: 'U"\x05\x05\x05" EQUALS'}
     KC_BACKSLASH: {altgr: "BACKSLASH"}
     KC_SEMICOLON: {altgr: ";"}
     KC_QUOTE: {altgr: "'"}
@@ -9300,7 +9300,7 @@ bx-IN:
     KC_J: {caps: "j"}
     KC_K: {caps: "k", altgr: ""}
     KC_L: {caps: "l"}
-    KC_M: {caps: "m", altgr: "<"}
+    KC_M: {caps: "m", altgr: 'U"\x17\x06\x06\x05\x05\x05" U"<"'}
     KC_N: {shift: "", caps: "n"}
     KC_O: {caps: "o"}
     KC_P: {caps: "p", altgr: ""}
@@ -9326,7 +9326,7 @@ bx-IN:
     KC_0: {base: "DEVANAGARI_0966", altgr: "}"}
     KC_EQUAL: {caps: "EQUALS"}
     KC_LBRC: {caps: "[", altgr: ""}
-    KC_RBRC: {caps: "]", altgr: "EQUALS"}
+    KC_RBRC: {caps: "]", altgr: 'U"\x05\x05\x05" EQUALS'}
     KC_BACKSLASH: {base: 'U" "', shift: "", caps: "BACKSLASH", altgr: "BACKSLASH"}
     KC_SEMICOLON: {caps: ";", altgr: ";"}
     KC_QUOTE: {caps: "'", altgr: "'"}
@@ -9389,7 +9389,7 @@ dg-IN:
     KC_0: {base: "DEVANAGARI_0966", altgr: "}"}
     KC_EQUAL: {caps: "EQUALS"}
     KC_LBRC: {caps: "["}
-    KC_RBRC: {caps: "]", altgr: "EQUALS"}
+    KC_RBRC: {caps: "]", altgr: 'U"\x05\x05\x05" EQUALS'}
     KC_BACKSLASH: {base: "BACKSLASH", shift: "|", caps: "BACKSLASH"}
     KC_SEMICOLON: {caps: ";", altgr: ";"}
     KC_QUOTE: {caps: "'", altgr: "'"}
@@ -9438,7 +9438,7 @@ mq-IN:
     KC_I: {altgr: ""}
     KC_K: {altgr: ""}
     KC_P: {altgr: ""}
-    KC_RBRC: {altgr: "EQUALS"}
+    KC_RBRC: {altgr: 'U"\x05\x05\x05" EQUALS'}
     KC_SEMICOLON: {altgr: ";"}
     KC_QUOTE: {altgr: "'"}
     KC_COMMA: {altgr: "<"}
@@ -9453,7 +9453,7 @@ aj-SE:
     KC_RBRC: {base: "LATIN_014B", shift: "LATIN_014A", caps: ""}
     KC_BACKSLASH: {base: "LATIN_0111", shift: "LATIN_0110", caps: "", altgr: "'"}
     KC_GRAVE: {base: "|", shift: 'U"\f\f\f" SECTION', caps: "|"}
-    KC_NONUS_BACKSLASH: {base: "LATIN_017E", shift: "LATIN_017D", caps: "", altgr: "LATIN_01EF"}
+    KC_NONUS_BACKSLASH: {base: "LATIN_017E", shift: "LATIN_017D", caps: "", altgr: 'U"\x10" LATIN_01EF'}
     KC_A: {altgr: "LATIN_00E2"}
     KC_B: {altgr: ""}
     KC_C: {altgr: ""}
@@ -9474,7 +9474,7 @@ aj-SE:
   macos:
     KC_4: {shift: "EURO_SIGN"}
     KC_RBRC: {base: "LATIN_00EF", shift: "LATIN_00CF", caps: "", altgr: ""}
-    KC_QUOTE: {base: "LETTER_AE_SMALL", shift: "LATIN_00C6", altgr: "UMLAUT_A_SMALL"}
+    KC_QUOTE: {base: "LETTER_AE_SMALL", shift: "LATIN_00C6", altgr: 'U"\x10" UMLAUT_A_SMALL'}
     KC_GRAVE: {shift: "DEGREE"}
     KC_A: {altgr: ""}
     KC_B: {altgr: ""}
@@ -9502,3 +9502,234 @@ aj-SE:
     KC_DOT: {altgr: "ARMENIAN_2026"}
     KC_SLASH: {altgr: 'U"–"'}
     KC_NONUS_BACKSLASH: {altgr: ""}
+
+ht-HT:
+  macos:
+    KC_NONUS_BACKSLASH: {base: "", shift: "", caps: ""}
+
+jh-IN:
+  linux:
+    KC_1: {base: "DEVANAGARI_0967", caps: "DEVANAGARI_0967", altgr: "1"}
+    KC_2: {base: "DEVANAGARI_0968", caps: "DEVANAGARI_0968", altgr: "2"}
+    KC_3: {base: "DEVANAGARI_0969", shift: "#", caps: "DEVANAGARI_0969", altgr: "3"}
+    KC_4: {base: "DEVANAGARI_096A", shift: "$", caps: "DEVANAGARI_096A", altgr: "4"}
+    KC_5: {base: "DEVANAGARI_096B", shift: "%", caps: "DEVANAGARI_096B", altgr: "5"}
+    KC_6: {base: "DEVANAGARI_096C", shift: "^", caps: "DEVANAGARI_096C", altgr: "6"}
+    KC_7: {base: "DEVANAGARI_096D", shift: "&", caps: "DEVANAGARI_096D", altgr: "7"}
+    KC_8: {base: "DEVANAGARI_096E", shift: "*", caps: "DEVANAGARI_096E", altgr: "8"}
+    KC_9: {base: "DEVANAGARI_096F", caps: "DEVANAGARI_096F", altgr: "9"}
+    KC_0: {base: "DEVANAGARI_0966", caps: "DEVANAGARI_0966", altgr: "0"}
+    KC_BACKSLASH: {altgr: "BACKSLASH"}
+    KC_GRAVE: {altgr: "GRAVE_ACCENT"}
+    KC_SLASH: {altgr: "/"}
+    KC_NONUS_BACKSLASH: {base: "", shift: "", caps: "", altgr: "|"}
+  macos:
+    KC_B: {shift: "", caps: ""}
+    KC_J: {shift: "", caps: ""}
+    KC_M: {shift: "", caps: "", altgr: 'U"\x17\x06\x06\x05\x05\x05" U"<"'}
+    KC_V: {shift: "", caps: ""}
+    KC_Z: {base: 'U" "', shift: "", caps: "", altgr: ""}
+    KC_1: {base: "DEVANAGARI_0967", shift: "!", altgr: ""}
+    KC_2: {base: "DEVANAGARI_0968", shift: "@", altgr: ""}
+    KC_3: {base: "DEVANAGARI_0969", altgr: ""}
+    KC_4: {base: "DEVANAGARI_096A", altgr: ""}
+    KC_5: {base: "DEVANAGARI_096B", altgr: ""}
+    KC_6: {base: "DEVANAGARI_096C", altgr: ""}
+    KC_7: {base: "DEVANAGARI_096D", altgr: ""}
+    KC_8: {base: "DEVANAGARI_096E", altgr: ""}
+    KC_9: {base: "DEVANAGARI_096F", altgr: "{"}
+    KC_0: {base: "DEVANAGARI_0966", altgr: "}"}
+    KC_EQUAL: {base: "EQUALS", shift: "+", caps: "EQUALS", altgr: ""}
+    KC_BACKSLASH: {base: "BACKSLASH", shift: "|", caps: "BACKSLASH"}
+    KC_GRAVE: {base: "₹", shift: "~", caps: 'U" "'}
+    KC_COMMA: {shift: "", caps: ""}
+    KC_SLASH: {shift: "?", altgr: "/"}
+    KC_NONUS_BACKSLASH: {base: 'U"\f\f\f" SECTION', shift: 'U"\f\f\f" PLUS_MINUS', caps: 'U"\f\f\f" SECTION'}
+    KC_C: {altgr: ""}
+    KC_F: {altgr: ""}
+    KC_I: {altgr: ""}
+    KC_K: {altgr: ""}
+    KC_P: {altgr: ""}
+    KC_R: {altgr: ""}
+    KC_LBRC: {altgr: ""}
+    KC_SEMICOLON: {altgr: ";"}
+    KC_QUOTE: {altgr: "'"}
+
+pj-SE:
+  linux:
+    KC_MINUS: {altgr: "±"}
+    KC_LBRC: {altgr: "DIAERESIS"}
+    KC_RBRC: {altgr: "~"}
+    KC_GRAVE: {base: "|", shift: "§", caps: "|", altgr: ""}
+    KC_A: {altgr: "LATIN_00E2"}
+    KC_B: {altgr: ""}
+    KC_C: {altgr: ""}
+    KC_D: {altgr: ""}
+    KC_F: {altgr: ""}
+    KC_H: {altgr: "LATIN_01E5"}
+    KC_N: {altgr: ""}
+    KC_Q: {altgr: "q"}
+    KC_S: {altgr: ""}
+    KC_T: {altgr: ""}
+    KC_V: {altgr: ""}
+    KC_Z: {altgr: "LATIN_0292"}
+    KC_1: {altgr: "PUNCT_2022"}
+    KC_6: {altgr: "^"}
+    KC_BACKSLASH: {altgr: "'"}
+    KC_COMMA: {altgr: "<"}
+    KC_DOT: {altgr: ">"}
+    KC_SLASH: {altgr: 'U"–"'}
+    KC_NONUS_BACKSLASH: {altgr: 'U"\x10" LATIN_01EF'}
+    KC_EQUAL: {base: "BACKSLASH", caps: "BACKSLASH"}
+  macos:
+    KC_W: {base: "w", shift: "W", altgr: ""}
+    KC_X: {base: "x", shift: "X", altgr: "LATIN_0292"}
+    KC_Y: {base: "y", shift: "Y", altgr: ""}
+    KC_4: {shift: "EURO_SIGN"}
+    KC_BACKSLASH: {base: "'", shift: "*", caps: "'", altgr: "™"}
+    KC_GRAVE: {shift: "DEGREE", altgr: ""}
+    KC_NONUS_BACKSLASH: {base: "<", shift: ">", caps: "<"}
+    KC_D: {altgr: "LATIN_0111"}
+    KC_M: {altgr: ""}
+    KC_T: {altgr: "LATIN_0167"}
+    KC_Z: {altgr: ""}
+    KC_5: {altgr: ""}
+    KC_6: {altgr: 'U"\f\f\f" SECTION'}
+    KC_7: {altgr: "|"}
+    KC_0: {altgr: ""}
+    KC_MINUS: {altgr: 'U"\f\f\f" PLUS_MINUS'}
+    KC_LBRC: {altgr: ""}
+    KC_COMMA: {altgr: ""}
+    KC_DOT: {altgr: "ARMENIAN_2026"}
+    KC_SLASH: {altgr: 'U"–"'}
+
+uj-SE:
+  linux:
+    KC_MINUS: {altgr: "±"}
+    KC_LBRC: {altgr: "DIAERESIS"}
+    KC_RBRC: {altgr: "~"}
+    KC_GRAVE: {base: "|", shift: "§", caps: "|", altgr: ""}
+    KC_A: {altgr: "LATIN_00E2"}
+    KC_B: {altgr: ""}
+    KC_C: {altgr: ""}
+    KC_D: {altgr: ""}
+    KC_F: {altgr: ""}
+    KC_H: {altgr: "LATIN_01E5"}
+    KC_N: {altgr: ""}
+    KC_Q: {altgr: "q"}
+    KC_S: {altgr: ""}
+    KC_T: {altgr: ""}
+    KC_V: {altgr: ""}
+    KC_Z: {altgr: "LATIN_0292"}
+    KC_1: {altgr: "PUNCT_2022"}
+    KC_6: {altgr: "^"}
+    KC_BACKSLASH: {altgr: "'"}
+    KC_COMMA: {altgr: "<"}
+    KC_DOT: {altgr: ">"}
+    KC_SLASH: {altgr: 'U"–"'}
+    KC_NONUS_BACKSLASH: {altgr: 'U"\x10" LATIN_01EF'}
+    KC_EQUAL: {base: "BACKSLASH", caps: "BACKSLASH"}
+    KC_U: {altgr: "UMLAUT_U_SMALL"}
+  macos:
+    KC_W: {base: "UMLAUT_U_SMALL", shift: "UMLAUT_U"}
+    KC_X: {base: "LATIN_00EF", shift: "LATIN_00CF"}
+    KC_Y: {base: "y", shift: "Y", altgr: 'U"\f\f\f" MICRO_SIGN'}
+    KC_Z: {base: "LATIN_0167", shift: "LATIN_0166", altgr: "z"}
+    KC_4: {shift: "EURO_SIGN"}
+    KC_GRAVE: {shift: "DEGREE", altgr: ""}
+    KC_NONUS_BACKSLASH: {base: "<", shift: ">", caps: "<", altgr: ""}
+    KC_D: {altgr: "LATIN_0292"}
+    KC_F: {altgr: "LATIN_01EF"}
+    KC_I: {altgr: ""}
+    KC_M: {altgr: ""}
+    KC_5: {altgr: ""}
+    KC_6: {altgr: 'U"\f\f\f" SECTION'}
+    KC_7: {altgr: "|"}
+    KC_0: {altgr: ""}
+    KC_MINUS: {altgr: 'U"\f\f\f" PLUS_MINUS'}
+    KC_LBRC: {altgr: ""}
+    KC_BACKSLASH: {altgr: "™"}
+    KC_COMMA: {altgr: ""}
+    KC_DOT: {altgr: "ARMENIAN_2026"}
+    KC_SLASH: {altgr: 'U"–"'}
+
+uz-AF:
+  linux:
+    KC_B: {altgr: "ARABIC_DDAL"}
+    KC_C: {altgr: "ARABIC_0696"}
+    KC_D: {altgr: "ARABIC_ALEF_MAKSURA"}
+    KC_E: {altgr: "EURO_SIGN"}
+    KC_H: {altgr: "ARABIC_0671"}
+    KC_Q: {altgr: "DEGREE"}
+    KC_S: {shift: 'U"\f\f\x06\x06" ARABIC_YEH_HAMZA_A', altgr: "ARABIC_06CD"}
+    KC_U: {altgr: ""}
+    KC_V: {shift: "ARABIC_ALEF_HAMZA_B", altgr: "ARABIC_0693"}
+    KC_W: {altgr: "ٓ"}
+    KC_Y: {altgr: ""}
+    KC_1: {altgr: "`"}
+    KC_8: {shift: "*", altgr: "PUNCT_2022"}
+    KC_9: {altgr: ""}
+    KC_0: {altgr: ""}
+    KC_EQUAL: {altgr: ""}
+    KC_Z: {base: "ARABIC_ZAH", shift: "ARABIC_06C9", caps: "ARABIC_ZAH", altgr: "ARABIC_YEH_BARREE"}
+    KC_GRAVE: {shift: "DEVISION_SIGN", altgr: "~"}
+    KC_NONUS_BACKSLASH: {base: "<", shift: ">", caps: "<", altgr: "|"}
+    KC_SPACE: {base: "ICON_SPACE", shift: "BOX_ZWNJ", caps: "ICON_SPACE"}
+    KC_A: {shift: "ARABIC_WAW_HAMZA_A", altgr: "ARABIC_069A"}
+    KC_F: {shift: "ARABIC_06D0", altgr: "ARABIC_0643"}
+    KC_J: {shift: "ARABIC_TEH_MARBUTA", altgr: "ARABIC_067C"}
+    KC_K: {shift: "DBL_ANGLE_QMARK_R", altgr: "ARABIC_06BC"}
+    KC_L: {shift: "DBL_ANGLE_QMARK_L", altgr: "ARABIC_NOON_GHUNNA"}
+    KC_M: {base: "ARABIC_PEH", shift: "ARABIC_0621", caps: "ARABIC_PEH", altgr: "ARABIC_TTEH"}
+    KC_N: {shift: "ٔ", altgr: "ARABIC_0689"}
+    KC_O: {shift: "]"}
+    KC_P: {shift: "["}
+    KC_X: {base: "ARABIC_TAH", shift: "ARABIC_06C7", caps: "ARABIC_TAH", altgr: "ARABIC_RREH"}
+    KC_7: {shift: "ARABIC_060C"}
+    KC_LBRC: {shift: "}", altgr: 'U"\x10" ARABIC_0681'}
+    KC_RBRC: {shift: "{", altgr: 'U"\x10" ARABIC_0685'}
+    KC_BACKSLASH: {shift: "|", altgr: "?"}
+    KC_QUOTE: {base: "ARABIC_GAF", caps: "ARABIC_GAF", altgr: 'U"\x10" ARABIC_06AB'}
+    KC_COMMA: {shift: ">"}
+    KC_DOT: {base: ".", shift: "<", caps: ".", altgr: ""}
+    KC_SEMICOLON: {altgr: ";"}
+    KC_SLASH: {altgr: "ٕ"}
+  macos:
+    KC_A: {shift: "ARABIC_WAW_HAMZA_A", altgr: "ARABIC_069A"}
+    KC_F: {shift: "ARABIC_06D0", altgr: "ARABIC_0643"}
+    KC_J: {shift: "ARABIC_TEH_MARBUTA", altgr: "ARABIC_067C"}
+    KC_K: {shift: "DBL_ANGLE_QMARK_L", altgr: "ARABIC_06BC"}
+    KC_L: {shift: "DBL_ANGLE_QMARK_R", altgr: "ARABIC_NOON_GHUNNA"}
+    KC_M: {base: "ARABIC_PEH", shift: "ARABIC_0621", caps: "ARABIC_PEH", altgr: "ARABIC_TTEH"}
+    KC_N: {shift: "ٔ", altgr: "ARABIC_0689"}
+    KC_O: {shift: "]"}
+    KC_P: {shift: "["}
+    KC_S: {shift: 'U"\f\f\x06\x06" ARABIC_YEH_HAMZA_A', altgr: "ARABIC_06CD"}
+    KC_V: {shift: "ARABIC_ALEF_HAMZA_B", altgr: "ARABIC_0693"}
+    KC_X: {base: "ARABIC_TAH", shift: "ARABIC_06C7", caps: "ARABIC_TAH", altgr: "ARABIC_RREH"}
+    KC_Z: {base: "ARABIC_ZAH", shift: "ARABIC_06C9", caps: "ARABIC_ZAH", altgr: "ARABIC_YEH_BARREE"}
+    KC_7: {shift: "ARABIC_060C"}
+    KC_8: {shift: "*", altgr: "PUNCT_2022"}
+    KC_SPACE: {base: "ICON_SPACE", shift: "BOX_ZWNJ", caps: "ICON_SPACE"}
+    KC_LBRC: {shift: "}", altgr: 'U"\x10" ARABIC_0681'}
+    KC_RBRC: {shift: "{", altgr: 'U"\x10" ARABIC_0685'}
+    KC_BACKSLASH: {shift: "|", altgr: "?"}
+    KC_QUOTE: {base: "ARABIC_GAF", caps: "ARABIC_GAF", altgr: 'U"\x10" ARABIC_06AD'}
+    KC_GRAVE: {shift: "DEVISION_SIGN"}
+    KC_COMMA: {shift: "<", altgr: 'U"\x10" ARABIC_06CB'}
+    KC_DOT: {base: ".", shift: ">", caps: ".", altgr: "ARMENIAN_2026"}
+    KC_NONUS_BACKSLASH: {base: "BOX_ZWJ", shift: 'U"\x19" DEVISION_SIGN', caps: "BOX_ZWJ", altgr: "~"}
+    KC_B: {altgr: "ARABIC_DDAL"}
+    KC_C: {altgr: "ARABIC_0696"}
+    KC_D: {altgr: "ARABIC_ALEF_MAKSURA"}
+    KC_E: {altgr: "EURO_SIGN"}
+    KC_H: {altgr: "ARABIC_0671"}
+    KC_Q: {altgr: "DEGREE"}
+    KC_W: {altgr: "ٓ"}
+    KC_Y: {altgr: "ٖ"}
+    KC_1: {altgr: ""}
+    KC_9: {altgr: ""}
+    KC_0: {altgr: ""}
+    KC_EQUAL: {altgr: "ARMENIAN_2014"}
+    KC_SEMICOLON: {altgr: ";"}
+    KC_SLASH: {altgr: "ٕ"}

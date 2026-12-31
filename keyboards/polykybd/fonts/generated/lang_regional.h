@@ -13,7 +13,7 @@ typedef struct { uint16_t lang; uint16_t glyph; uint8_t bit; } lang_regional_t;
 // column flag_to, drawn as the cut edge; edge_bottom 0: no edge.
 typedef struct { uint16_t lang; uint8_t flag_from, flag_to, edge_top, edge_bottom; uint32_t text[LANG_BADGE_TEXT_MAX + 1]; } lang_badge_t;
 // Sorted by lang.
-static const lang_regional_t LANG_REGIONAL[44] = {
+static const lang_regional_t LANG_REGIONAL[57] = {
     {  50,  46, 33 },   // zh-TW
     {  60, 182, 27 },   // mi-NZ
     {  64, 178, 23 },   // hw-US
@@ -58,9 +58,22 @@ static const lang_regional_t LANG_REGIONAL[44] = {
     { 266, 177, 22 },   // aj-SE
     { 267, 177, 22 },   // nj-FI
     { 268, 177, 22 },   // tj-FI
+    { 274, 192, 34 },   // kv-RU
+    { 275, 193, 35 },   // ma-RU
+    { 276, 194, 36 },   // xl-RU
+    { 277, 195, 37 },   // um-RU
+    { 278, 196, 38 },   // ih-RU
+    { 288, 197, 39 },   // mc-CA
+    { 294, 199, 40 },   // gz-MD
+    { 295, 200, 41 },   // ry-RS
+    { 296, 201, 42 },   // zm-LT
+    { 298, 177, 22 },   // pj-SE
+    { 299, 177, 22 },   // uj-SE
+    { 300, 177, 22 },   // dj-RU
+    { 302, 202, 43 },   // mw-MM
 };
 // Sorted by lang.
-static const lang_badge_t LANG_BADGE[25] = {
+static const lang_badge_t LANG_BADGE[40] = {
     {  36, 14, 41,  0,  0, { 0x0939, 0 } },   // hi-IN
     {  37, 14, 41,  0,  0, { 0x092E, 0 } },   // mr-IN
     {  40, 20, 47,  0,  0, { 0x0627, 0x064F, 0 } },   // ur-PK
@@ -86,4 +99,19 @@ static const lang_badge_t LANG_BADGE[25] = {
     { 271, 14, 41,  0,  0, { 0x092C, 0 } },   // bx-IN
     { 272, 14, 41,  0,  0, { 0x0921, 0x094B, 0 } },   // dg-IN
     { 273, 14, 41,  0,  0, { 0x092E, 0x0948, 0 } },   // mq-IN
+    { 279,  0, 24,  8, 44, { 0x04A8, 0 } },   // ab-GE
+    { 280,  0, 24,  8, 44, { 0x0622, 0 } },   // az-IR
+    { 282,  0, 24,  8, 44, { 0x01B2, 0 } },   // cw-US
+    { 283,  0, 24,  8, 44, { 0x0043, 0 } },   // ci-US
+    { 284,  0, 24,  8, 44, { 0x004D, 0 } },   // mu-US
+    { 285,  0, 24,  8, 44, { 0x0104, 0 } },   // ap-US
+    { 286,  0, 24,  8, 44, { 0x004E, 0 } },   // np-US
+    { 287,  0, 24,  8, 44, { 0x0259, 0 } },   // ls-US
+    { 289,  0, 24,  8, 44, { 0x0057, 0 } },   // pq-CA
+    { 290, 14, 41,  0,  0, { 0x0938, 0 } },   // jh-IN
+    { 291, 14, 41,  0,  0, { 0x0972, 0 } },   // jk-IN
+    { 292, 14, 41,  0,  0, { 0x097B, 0 } },   // sd-IN
+    { 293, 14, 41,  0,  0, { 0x09F1, 0 } },   // mb-IN
+    { 301,  0, 24,  8, 44, { 0x06C9, 0 } },   // uz-AF
+    { 303,  0, 24,  8, 44, { 0x10D0C, 0 } },   // rh-MM
 };

@@ -274,3 +274,33 @@ kq-IN: {letters: "ँ ं ः अ आ इ ई उ ऊ ऋ ऌ ऍ ए ऐ ऑ �
 bx-IN: {letters: "ँ ं अ आ इ ई उ ऊ ऍ ए ऐ ऑ ओ औ क ख ग घ च छ ज झ ञ ट ठ ड ड़ ढ ण त थ द ध न प फ ब भ म य र ल ळ व श ष स ह ़ ा ि ी ु ू ृ ॅ े ै ॉ ो ौ ्", quotes: "“”‘’", currency: "₹"}
 dg-IN: {letters: "ँ ं ः अ आ इ ई उ ऊ ऋ ऌ ए ऐ ओ औ क क्ष ख ग घ ङ च छ ज झ ञ ट ठ ड ड़ ढ ढ़ ण त थ द ध न प फ ब भ म य र ल ळ व श ष स ह ़ ऽ ा ि ी ु ू ृ ॄ े ै ो ौ ् ॐ ॑ ॒ ॠ ॡ ॢ ॣ", quotes: "“”‘’", currency: "₹"}
 mq-IN: {letters: "ं ः क क्ष ख ग घ च छ ज ज्ञ झ ञ ट ठ ड डं ढ ण त त्र थ द ध न प फ ब भ म य र ल व श श्र ष स ह ़ ा ि ी ु ू े ै ो ौ", quotes: "“”‘’", currency: "₹"}
+kv-RU: {currency: "₽"}
+ma-RU: {currency: "₽"}
+xl-RU: {currency: "₽"}
+um-RU: {currency: "₽"}
+ih-RU: {currency: "₽"}
+ab-GE: {currency: "₾"}
+az-IR: {currency: "﷼"}
+ht-HT: {}
+cw-US: {}
+ci-US: {}
+mu-US: {}
+ap-US: {}
+np-US: {}
+ls-US: {}
+mc-CA: {}
+pq-CA: {}
+jh-IN: {currency: "₹"}
+jk-IN: {letters: "ँ ं अ आ इ ई उ ऊ ए ऑ ओ क ख ग च च़ छ छ़ ज ट ठ ड त थ द न प फ ब म य र ल व श स ह ़ ा ि ी ु ू ृ ॄ ॅ े ै ॉ ो ौ ्", quotes: "“”‘’", currency: "₹"}
+sd-IN: {letters: "ं अ आ इ ई उ ऊ ए ऐ ओ औ क ख ग घ ङ च छ ज झ ञ ट ठ ड ढ ण त थ द ध न प फ ब भ म य र ल व श ष स ह ़ ा ि ी ु ू ृ ॄ ॅ े ै ॉ ो ौ ् ॻ ॼ ॾ ॿ", quotes: "“”‘’", currency: "₹"}
+mb-IN: {letters: "ঁ ং ঃ অ আ ই ঈ উ ঊ ঋ এ ঐ ও ঔ ক খ গ ঘ ঙ চ ছ জ ঝ ঞ ট ঠ ড ড় ঢ ঢ় ণ ত থ দ ধ ন প ফ ব ভ ম য য় র ল শ ষ স হ ় া ি ী ু ূ ৃ ে ৈ ো ৌ ্ ৱ", quotes: "“”‘’", currency: "₹"}
+gz-MD: {}
+ry-RS: {}
+zm-LT: {currency: "€"}
+eo-XW: {letters: "ĉ ĝ ĥ ĵ ŝ ŭ", quotes: "“”«»"}
+pj-SE: {}
+uj-SE: {}
+dj-RU: {currency: "₽"}
+uz-AF: {letters: "ء آ أ ؤ ئ ا ب ة ت ث ج ح خ د ذ ر ز س ش ص ض ط ظ ع غ ف ق ل م ن ه و ً ٌ ٍ َ ُ ِ ّ ْ ٔ ٰ پ چ ژ ک گ ۇ ۉ ی", quotes: "“”‘’"}
+mw-MM: {}
+rh-MM: {}

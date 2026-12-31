@@ -749,6 +749,36 @@ static const char k_lang_codes[] =
     "bxIN"
     "dgIN"
     "mqIN"
+    "kvRU"
+    "maRU"
+    "xlRU"
+    "umRU"
+    "ihRU"
+    "abGE"
+    "azIR"
+    "htHT"
+    "cwUS"
+    "ciUS"
+    "muUS"
+    "apUS"
+    "npUS"
+    "lsUS"
+    "mcCA"
+    "pqCA"
+    "jhIN"
+    "jkIN"
+    "sdIN"
+    "mbIN"
+    "gzMD"
+    "ryRS"
+    "zmLT"
+    "eoXW"
+    "pjSE"
+    "ujSE"
+    "djRU"
+    "uzAF"
+    "mwMM"
+    "rhMM"
     //[[[end]]]
     ;
 _Static_assert(sizeof(k_lang_codes) == NUM_LANG * 4u + 1u,
@@ -765,8 +795,8 @@ _ver, _crc = lang_sets.check(languages)
 cog.outl(f"#define LANG_SET_VERSION {_ver}u")
 cog.outl(f"#define LANG_SET_CRC32   0x{_crc:08x}u")
 ]]]*/
-#define LANG_SET_VERSION 11u
-#define LANG_SET_CRC32   0xe2fdcf07u
+#define LANG_SET_VERSION 15u
+#define LANG_SET_CRC32   0x97457efau
 //[[[end]]]
 
 // The language tag of each built-in language (protocol v47), 9 bytes each, indexed by
@@ -1060,8 +1090,38 @@ static const char k_lang_tags[] =
     "brx\0\0\0\0IN"  // brx-IN
     "doi\0\0\0\0IN"  // doi-IN
     "mai\0\0\0\0IN"  // mai-IN
+    "kv\0\0\0\0\0RU"  // kv-RU
+    "chm\0\0\0\0RU"  // chm-RU
+    "xal\0\0\0\0RU"  // xal-RU
+    "udm\0\0\0\0RU"  // udm-RU
+    "inh\0\0\0\0RU"  // inh-RU
+    "ab\0\0\0\0\0GE"  // ab-GE
+    "az\0ArabIR"  // az-Arab-IR
+    "ht\0\0\0\0\0HT"  // ht-HT
+    "cho\0\0\0\0US"  // cho-US
+    "cic\0\0\0\0US"  // cic-US
+    "mus\0\0\0\0US"  // mus-US
+    "apw\0\0\0\0US"  // apw-US
+    "nez\0\0\0\0US"  // nez-US
+    "lut\0\0\0\0US"  // lut-US
+    "mic\0\0\0\0CA"  // mic-CA
+    "pqm\0\0\0\0CA"  // pqm-CA
+    "satDevaIN"  // sat-Deva-IN
+    "ks\0DevaIN"  // ks-Deva-IN
+    "sd\0DevaIN"  // sd-Deva-IN
+    "mniBengIN"  // mni-Beng-IN
+    "gag\0\0\0\0MD"  // gag-MD
+    "rsk\0\0\0\0RS"  // rsk-RS
+    "sgs\0\0\0\0LT"  // sgs-LT
+    "eo\0\0\0\0\0XW"  // eo-XW
+    "sje\0\0\0\0SE"  // sje-SE
+    "sju\0\0\0\0SE"  // sju-SE
+    "sjd\0\0\0\0RU"  // sjd-RU
+    "uz\0ArabAF"  // uz-Arab-AF
+    "mnw\0\0\0\0MM"  // mnw-MM
+    "rhg\0\0\0\0MM"  // rhg-MM
     ;
-#define LANG_SET_TAG_CRC32 0x16efcbc8u
+#define LANG_SET_TAG_CRC32 0xcee028b3u
 //[[[end]]]
 _Static_assert(sizeof(k_lang_tags) == NUM_LANG * LANG_TAG_BYTES + 1u,
                "k_lang_tags must have one 9-byte entry per enum lang value");
@@ -1907,6 +1967,36 @@ static const uint8_t k_lang_pairs[NUM_LANG * 2u] = {
         0xe6, 0x68,  // bxIN
         0xe7, 0x68,  // dgIN
         0xe8, 0x68,  // mqIN
+        0x58, 0xbe,  // kvRU
+        0xe9, 0xbe,  // maRU
+        0xea, 0xbe,  // xlRU
+        0xeb, 0xbe,  // umRU
+        0xec, 0xbe,  // ihRU
+        0x01, 0x4e,  // abGE
+        0x0b, 0x6b,  // azIR
+        0x3c, 0x62,  // htHT
+        0xed, 0xe8,  // cwUS
+        0xee, 0xe8,  // ciUS
+        0xef, 0xe8,  // muUS
+        0xf0, 0xe8,  // apUS
+        0xf1, 0xe8,  // npUS
+        0xf2, 0xe8,  // lsUS
+        0xf3, 0x25,  // mcCA
+        0xf4, 0x25,  // pqCA
+        0xf5, 0x68,  // jhIN
+        0xf6, 0x68,  // jkIN
+        0x8b, 0x68,  // sdIN
+        0xf7, 0x68,  // mbIN
+        0xf8, 0x8a,  // gzMD
+        0xf9, 0xbd,  // ryRS
+        0xfa, 0x84,  // zmLT
+        0x26, 0xfa,  // eoXW
+        0xfb, 0xc4,  // pjSE
+        0xfc, 0xc4,  // ujSE
+        0xfd, 0xbe,  // djRU
+        0xac, 0x02,  // uzAF
+        0xfe, 0x91,  // mwMM
+        0xff, 0x91,  // rhMM
         //[[[end]]]
     };
 
@@ -1935,7 +2025,8 @@ static const char k_iso_lang[] =
         "slsmsnsosqsrssstsusvswtatetgthtitktltntotrtstttw"
         "tyugukuruzvevivowawoxhyiyozazhzuhwnhckzgnqkbtprr"
         "qaqbqccgdscbszatfusxctpzrltfbpgpilutopfkgtogjwuc"
-        "syolykacozmmmjbcnsljajnjtjkqbxdgmq"
+        "syolykacozmmmjbcnsljajnjtjkqbxdgmqmaxlumihcwcimu"
+        "apnplsmcpqjhjkmbgzryzmpjujdjmwrh"
         ;
     static const char k_iso_country[] =
         "ADAEAFAGAIALAMAOAQARASATAUAWAXAZBABBBDBEBFBGBHBI"
@@ -1948,7 +2039,7 @@ static const char k_iso_lang[] =
         "NRNUNZOMPAPEPFPGPHPKPLPMPNPRPSPTPWPYQARERORSRURW"
         "SASBSCSDSESGSHSISJSKSLSMSNSOSRSSSTSVSXSYSZTCTDTF"
         "TGTHTJTKTLTMTNTOTRTTTVTWTZUAUGUMUSUYUZVAVCVEVGVI"
-        "VNVUWFWSYEYTZAZMZWZZ"
+        "VNVUWFWSYEYTZAZMZWZZXW"
         ;
     //[[[end]]]
 

@@ -58,6 +58,7 @@ sources:
   noto-sans-ol-chiki:  fonts/noto-sans-ol-chiki/NotoSansOlChiki-Regular.ttf
   noto-sans-osage:     fonts/noto-sans-osage/NotoSansOsage-Regular.ttf
   noto-sans-meetei-mayek: fonts/noto-sans-meetei-mayek/NotoSansMeeteiMayek-Regular.ttf
+  noto-sans-hanifi-rohingya: fonts/noto-sans-hanifi-rohingya/NotoSansHanifiRohingya-Regular.ttf
   # Alcarin Tengwar (OFL 1.1) — the "fantasy" glyph-script bundle (no Noto Tengwar exists).
   alcarin-tengwar:     fonts/tengwar/AlcarinTengwar-Regular.otf
   # 2026-07 glyph-script expansion — all in the "fantasy" bundle (HID cmd 30).
@@ -160,7 +161,7 @@ bundles:
     # 96 -> 80 KB. mideast ends where it did, so no later slot moves.
     - {id: symbol,   slot_kb: 112,  categories: [symbols], pack_extra: [PolyHintIcons]}
     - {id: mideast,  slot_kb: 80,   categories: [arabic, hebrew, ethiopic, tifinagh, nko, cuneiform, syriac]}
-    - {id: syllabic, slot_kb: 96,   categories: [canadian, cherokee, ancient, adlam, osage]}
+    - {id: syllabic, slot_kb: 96,   categories: [canadian, cherokee, ancient, adlam, osage, rohingya]}
     # Layout v5: asia 128 -> 256 KB for the tier 3 Indic and Southeast Asian
     # scripts (about 99 KB). flags, emoji, emojidict, fantasy and latinbig each
     # start 128 KB later, so a keyboard re-flashes them once; latinbig gives the
@@ -379,6 +380,9 @@ categories:
   meetei:
     output: meetei_fonts.h
     defaults: {source: noto-sans-meetei-mayek, size: 16, weight: 500, render_height: 40, hinting: auto}
+  rohingya:
+    output: rohingya_fonts.h
+    defaults: {source: noto-sans-hanifi-rohingya, size: 16, weight: 500, render_height: 40, hinting: auto}
   tengwar:
     # Glyph-script OVERRIDE (not a language): Tengwar letters/digits for the
     # "fantasy" bundle. The font entry uses sequence -F to relocate the CSUR
@@ -464,7 +468,7 @@ fonts:
   - {category: emoji, variant: _Zodiac_, ranges: [[0x2648, 0x2653]], note: 'Cat 6 addition: zodiac signs ♈-♓ (BMP 0x2648-0x2653, NotoEmoji). Stays separate (NotoEmoji); the Symbols2 ranges _SymBmp1_/_SymBmp2_ are split around this island.'}
   - {category: emoji, variant: _EmjLayer_, bits: 32, ranges: [[0x1f600, 0x1f600]], note: 'Grinning face 😀 (U+1F600) — the emoji-layer indicator on the default layer (TO(_EMJ) in keycode_helper.c). Kept resident (index.resident_fonts) so it renders with no pack; also present in _Emojis0_ but resident wins.'}
   - {category: latin, variant: _LatinExtB_, render_height: 44, ranges: [[0x180, 0x24f]], note: 'Latin Extended-B (0x0180-0x024F) — emoji-layer "Latin" tab (cat 11). Latin Extended-A (0x0100-0x017E) is already covered by _SupAndExtA_ above.'}
-  - {category: latin, variant: _Schwa_, render_height: 44, ranges: [[0x253, 0x254], [0x256, 0x257], [0x259, 0x259], [0x25b, 0x25b], [0x260, 0x260], [0x263, 0x263], [0x272, 0x272], [0x288, 0x288], [0x28b, 0x28b], [0x292, 0x292]], note: 'IPA Extensions pick-ups. Latin small letter schwa (U+0259) for Azerbaijani az-AZ (capital schwa Ə U+018F is already in _LatinExtB_), plus the six LOWERCASE African-reference hook letters ɓ ɗ ɠ ɲ ʈ ʋ. Those six are the only hooks not already resident: their capitals and the rest of the pairs sit in _LatinExtB_ (0x180-0x24F), but Unicode put these lowercase forms in IPA Extensions instead, so without them the picker could offer a hook in one case only. Discrete ranges rather than the whole 0x250-0x2AF block: the rest of IPA is not a variation of any ASCII letter, so it would be pure weight. The span 0x253..0x28B still costs its 57 contiguous records. ʒ (U+0292, ezh) is the AltGr+Z legend of the Sami Extended layouts (se-SE, se-FI); it costs 7 more records and is not mirrored into _SchwaM_/_SchwaL_, so latinbig is not reshipped (as for the currency signs). ɔ ɖ ɛ ɣ (U+0254 U+0256 U+025B U+0263) are the base and AltGr letters of Akan, Ewe, Bambara and Kabyle (ak-GH, ee-GH, bm-ML, kb-DZ); they are inside the span, so they add no records, and are not mirrored either.'}
+  - {category: latin, variant: _Schwa_, render_height: 44, ranges: [[0x253, 0x254], [0x256, 0x257], [0x259, 0x259], [0x25b, 0x25b], [0x260, 0x260], [0x263, 0x263], [0x268, 0x268], [0x26c, 0x26c], [0x272, 0x272], [0x288, 0x288], [0x28b, 0x28b], [0x292, 0x292], [0x294, 0x294]], note: 'IPA Extensions pick-ups. ɨ is for mc-CA (Mi''kmaw), ɬ for mu-US (Mvskoke) and ls-US (Lushootseed), ʔ for ls-US. Latin small letter schwa (U+0259) for Azerbaijani az-AZ (capital schwa Ə U+018F is already in _LatinExtB_), plus the six LOWERCASE African-reference hook letters ɓ ɗ ɠ ɲ ʈ ʋ. Those six are the only hooks not already resident: their capitals and the rest of the pairs sit in _LatinExtB_ (0x180-0x24F), but Unicode put these lowercase forms in IPA Extensions instead, so without them the picker could offer a hook in one case only. Discrete ranges rather than the whole 0x250-0x2AF block: the rest of IPA is not a variation of any ASCII letter, so it would be pure weight. The span 0x253..0x28B still costs its 57 contiguous records. ʒ (U+0292, ezh) is the AltGr+Z legend of the Sami Extended layouts (se-SE, se-FI); it costs 7 more records and is not mirrored into _SchwaM_/_SchwaL_, so latinbig is not reshipped (as for the currency signs). ɔ ɖ ɛ ɣ (U+0254 U+0256 U+025B U+0263) are the base and AltGr letters of Akan, Ewe, Bambara and Kabyle (ak-GH, ee-GH, bm-ML, kb-DZ); they are inside the span, so they add no records, and are not mirrored either.'}
   - {category: latin, variant: _SupAndExtA_, render_height: 44, ranges: [[0xa1, 0x17e]]}
   - {category: emoji, variant: _EmjTravelBMP_, ranges: [[0x2708, 0x2708]], note: 'Cat 8: travel — BMP 0x2708 + SMP 0x1F680-0x1F6C5 (extended to include shower/bath/transit)'}
   - {category: latin, variant: _CurrencySigns_, ranges: [[0x2013, 0x2014], [0x2018, 0x201a], [0x201c, 0x201e], [0x2020, 0x2022], [0x2024, 0x2024], [0x2026, 0x2026], [0x2030, 0x2030], [0x2032, 0x2033], [0x2039, 0x203a], [0x2044, 0x2044], [0x2070, 0x2071], [0x2074, 0x208e], [0x20a0, 0x20a5], [0x20a7, 0x20c0], [0x2103, 0x2103], [0x2109, 0x2109], [0x2113, 0x2113], [0x2116, 0x2117], [0x2120, 0x2120], [0x2122, 0x2122], [0x212e, 0x212e], [0x2150, 0x215f], [0x2189, 0x2189]], note: 'Emoji picker Symbols tab (cat 10, 2026-10-30): – ‘ ‚ “ ” „ † ‡ • ‰ ′ ″ ‹ › superscripts ⁰ⁱ⁴-⁹⁺⁻⁼⁽⁾ⁿ, subscripts ₀-₉₊₋₌₍₎, every currency sign in U+20A0-20C0 but ₦ (in _Naira_), ℃ ℉ ℓ ℗ ℠ ™ ℮, the fraction slash ⁄ and every vulgar fraction ⅐-⅟ ↉. No pack font covers any of them, so they change no bundle. The span grew from 0x2116 to 0x2189 (115 more records). Earlier: Added ₱ peso (20B1, en-PH/tl-PH), ₼ manat (20BC, az-AZ), ₽ ruble (20BD, ru-RU). Also carries four General Punctuation legends no other font had: — em dash (2014, hy-AM Shift), ’ right quote (2019, ro-RO AltGr), ․ one-dot leader (2024, hy-AM Caps), … ellipsis (2026, hy-AM Shift). A missing legend glyph HardFaulted the board before the fallback fix (2026-10-01); dev/tools/check_glyph_coverage.py now fails on any such gap. They live here, not in a new variant, because a new resident font shifts the font-pack indices. Cost: the span now starts at 0x2014, about 150 more gap records. Deliberately NOT mirrored into the latinbig _CurrencySignsM_/_CurrencySignsL_ entries: glyph_size_remap() is all-or-nothing, so a legend holding one of them draws at the 27 px face, and mirroring would reship latinbig.plyf for four punctuation marks.'}
@@ -579,7 +583,7 @@ fonts:
   - {category: jp, variant: _Punct_, ranges: [[0x3001, 0x3002], [0x3008, 0x3011]]}
   - {category: hebrew, variant: _HebrewDots_, ranges: [[0x59c, 0x59c], [0x59e, 0x59e], [0x5ab, 0x5ab], [0x5b0, 0x5c7]]}
   - {category: hebrew, variant: _Hebrew_, size: 16, ranges: [[0x5d0, 0x5ea], [0x5f0, 0x5f4]]}
-  - {category: latin, variant: _Cyrillic_, size: 16, ranges: [[0x400, 0x46b], [0x46d, 0x46d], [0x48a, 0x48b], [0x490, 0x4bb], [0x4c3, 0x4c4], [0x4c7, 0x4c8], [0x4d0, 0x4f3]], note: 'ҋ ӄ ӈ are for yk-RU (Sakha) on Linux.'}
+  - {category: latin, variant: _Cyrillic_, size: 16, ranges: [[0x400, 0x46b], [0x46d, 0x46d], [0x48a, 0x4c0], [0x4c3, 0x4ca], [0x4cd, 0x4f9], [0x524, 0x525]], note: 'ҋ ӄ ӈ are for yk-RU (Sakha) on Linux, ҽ ҿ ӷ ԥ for ab-GE (Abkhaz), Ӏ for ih-RU (Ingush), ӵ for um-RU (Udmurt), ӹ for ma-RU (Mari), ҍ ҏ ӆ ӊ ӎ for dj-RU (Kildin Sámi).'}
   - {category: latin, variant: _Greek_, ranges: [[0x384, 0x385], [0x391, 0x3a1], [0x3a3, 0x3c9], [0x3d9, 0x3db], [0x3dd, 0x3de], [0x3e0, 0x3e1]], note: 'The archaic letters ϙ Ϛ ϛ ϝ Ϟ Ϡ ϡ are for gp-GR (Greek polytonic).'}
   - {category: latin, variant: _LetterMod_, ranges: [[0x2c6, 0x2dd]]}
   - {category: latin, variant: _SZ_, render_height: 44, ranges: [[0x1e9e, 0x1e9e]]}
@@ -780,10 +784,10 @@ fonts:
   - {category: cherokee, variant: _CherokeeSmall_, size: null, pixel_size: 20, extra_args: ['-F0xE360'], sequence: '13A3, 13A9, 13B3, 13CF, 13D9, 13E3, 13E9, 13F2'}
   # AltGr hints drawn at their own size instead of a full glyph cut to half (HINT_SMALL, \x10):
   # the character is at HINT_FACE_BASE + cp (0xD0000, base/font_lookup.h), in the order of the
-  # font it copies. 17 px, Tibetan 20 px. A character with no glyph here is still cut to half,
+  # font it copies. 17 px, Tibetan, Bengali and Devanagari 20 px. A character with no glyph here is still cut to half,
   # e.g. Burmese, whose one hint does not fit at 17 px.
   - {category: arabic, size: null, pixel_size: 17, yadvance: 40, bits: 32, variant: _ArabicHint_, offset: 0xD0000, ranges: [[0x609, 0x609], [0x624, 0x625], [0x629, 0x629], [0x649, 0x649], [0x66a, 0x66a], [0x66d, 0x66d], [0x671, 0x671], [0x67e, 0x67e], [0x686, 0x686], [0x688, 0x688], [0x691, 0x691], [0x698, 0x698], [0x6a4, 0x6a4], [0x6af, 0x6af], [0x6b7, 0x6b7], [0x6c1, 0x6c1], [0x6d2, 0x6d2]]}
-  - {category: bengali, size: null, pixel_size: 17, yadvance: 40, bits: 32, variant: _BengaliHint_, offset: 0xD0000, ranges: [[0x986, 0x987], [0x989, 0x989], [0x98f, 0x98f], [0x993, 0x993], [0x9bd, 0x9bd], [0x9ce, 0x9ce]]}
+  - {category: bengali, size: null, pixel_size: 20, yadvance: 40, bits: 32, variant: _BengaliHint_, offset: 0xD0000, ranges: [[0x985, 0x98b], [0x98f, 0x990], [0x993, 0x994], [0x996, 0x996], [0x998, 0x999], [0x99b, 0x99b], [0x99d, 0x99e], [0x9a0, 0x9a0], [0x9a2, 0x9a3], [0x9a5, 0x9a5], [0x9a7, 0x9a7], [0x9ab, 0x9ad], [0x9af, 0x9af], [0x9b6, 0x9b7], [0x9bd, 0x9bd], [0x9ce, 0x9ce], [0x9d7, 0x9d7], [0x9dc, 0x9dd], [0x9df, 0x9df], [0x9e6, 0x9fa]]}
   - {category: sinhala, size: null, pixel_size: 17, yadvance: 40, bits: 32, variant: _SinhalaHint_, offset: 0xD0000, ranges: [[0xd86, 0xd88], [0xd8c, 0xd8c], [0xd8e, 0xd90], [0xd92, 0xd93], [0xd95, 0xd96], [0xd9e, 0xd9f], [0xda5, 0xda7], [0xda9, 0xda9], [0xdac, 0xdac], [0xdb3, 0xdb3], [0xdc2, 0xdc2], [0xdf4, 0xdf4]]}
   - {category: sinhala, size: null, pixel_size: 17, yadvance: 40, bits: 32, variant: _SinhalaHintMatra_, extra_args: ['-F0xDE261', '-C'], sequence: '25CC 0D82, 25CC 0D83, 25CC 0DCA, 25CC 0DCF, 25CC 0DD0, 25CC 0DD1, 25CC 0DD2, 25CC 0DD3, 25CC 0DD4, 25CC 0DD6, 25CC 0DD8, 25CC 0DD9, 25CC 0DDA, 25CC 0DDB, 25CC 0DDC, 25CC 0DDD, 25CC 0DDE, 25CC 0DDF, 25CC 0DF2, 25CC 0DF3'}
   - {category: oriya, size: null, pixel_size: 17, yadvance: 40, bits: 32, variant: _OriyaHint_, offset: 0xD0000, ranges: [[0xb14, 0xb14], [0xb35, 0xb35], [0xb70, 0xb70]]}
@@ -811,7 +815,7 @@ fonts:
   - {category: khmer, variant: _KhmerJoined_, extra_args: ['-F0xE4F0', '-C'], sequence: '25CC 17B6 17C6, 25CC 17BB 17C6, 25CC 17BB 17C7, 25CC 17C1 17C7, 25CC 17C4 17C7'}
   - {category: tifinagh, variant: _TifinaghJoined_, extra_args: ['-F0xE500', '-C'], sequence: '2D33 2D6F, 2D3D 2D6F'}
   - {category: arabic, variant: _ArabicJoined_, extra_args: ['-F0xE510', '-C'], sequence: '25CC 0614'}
-  - {category: vietnamese, source: noto-sans, variant: _LatinJoined_, extra_args: ['-F0xE520', '-C'], sequence: '1EB9 0301, 1EB9 0300, 1ECD 0301, 1ECD 0300, 1ECD 0304, 1ECB 0301, 1ECB 0300, 1ECB 0304, 1EE5 0301, 1EE5 0300, 1EE5 0304, 006D 0300, 006D 0304, 006E 0304, 0067 0303, 006C 0325, 0072 0325'}
+  - {category: vietnamese, source: noto-sans, variant: _LatinJoined_, extra_args: ['-F0xE520', '-C'], sequence: '1EB9 0301, 1EB9 0300, 1ECD 0301, 1ECD 0300, 1ECD 0304, 1ECB 0301, 1ECB 0300, 1ECB 0304, 1EE5 0301, 1EE5 0300, 1EE5 0304, 006D 0300, 006D 0304, 006E 0304, 0067 0303, 006C 0325, 0072 0325, 0078 030C, 0078 0323, 0078 0302, 0071 0313, 0077 0313, 0074 0313, 0079 0313, 0070 0313, 006B 0313, 006C 0313, 019B 0313, 0063 0313, 010D 0313, 0064 1DBB'}
   - {category: ethiopic, variant: _EthiopicExt_, ranges: [[0x2d93, 0x2d93]], note: 'ⶓ on Shift+G of am-ET, ti-ER and ti-ET on macOS.'}
   - {category: nko, variant: _NKoParen_, ranges: [[0xfd3e, 0xfd3f]], note: 'The ornate brackets ﴾ ﴿ on Shift+G and Shift+H of nq-GN.'}
   - {category: arabic, size: null, pixel_size: 46, yadvance: 40, variant: _ArabSallah_, ranges: [[0xfdfa, 0xfdfa]], note: 'ﷺ with Shift+Option on ur-PK (S) and dv-MV (-) on macOS, which types the whole phrase. Larger, so that the words can be read.'}
@@ -865,3 +869,26 @@ fonts:
   # A half-size hint takes the box from the hint face (KDISP_HINT_FACE_BASE), so no hint scales it.
   - {category: mongolian, variant: _InvisibleHint_, synth: invisible, offset: 0xD0000, ranges: [[0x200b, 0x202f]]}
   - {category: mongolian, variant: _InvisibleNbsp_, synth: invisible, ranges: [[0x237d, 0x237d]], note: 'NBSP at the code point of its sign, because a text draws U+00A0 as a space.'}
+  - {category: devanagari, variant: _KashmiriMatra_, extra_args: ['-F0xE5B0', '-C'], sequence: '25CC 093A, 25CC 093B, 25CC 094F, 25CC 0956, 25CC 0957', note: 'The vowel signs of jk-IN that the other languages do not have, on a dotted circle.'}
+  # The small Shift and AltGr letters of the Devanagari and Bengali layouts (docs/lang/indic-hints.md).
+  - {category: devanagari, size: null, pixel_size: 20, yadvance: 40, bits: 32, variant: _DevaHint_, offset: 0xD0000, ranges: [[0x905, 0x914], [0x916, 0x916], [0x918, 0x919], [0x91b, 0x91b], [0x91d, 0x91e], [0x920, 0x920], [0x922, 0x923], [0x925, 0x925], [0x927, 0x927], [0x92b, 0x92b], [0x92d, 0x92d], [0x933, 0x934], [0x936, 0x937], [0x93d, 0x93d], [0x950, 0x950], [0x958, 0x95e], [0x960, 0x960], [0x966, 0x970], [0x972, 0x977], [0x979, 0x979], [0x97b, 0x97c], [0x97e, 0x97f]]}
+  - {category: devanagari, size: null, pixel_size: 20, yadvance: 40, bits: 32, variant: _DevaHintMatra_, extra_args: ['-F0xDE100', '-C'], sequence: '25CC 0901, 25CC 0902, 25CC 0903, 25CC 093C, 25CC 093E, 25CC 093F, 25CC 0940, 25CC 0941, 25CC 0942, 25CC 0943, 25CC 0944, 25CC 0945, 25CC 0946, 25CC 0947, 25CC 0948, 25CC 0949, 25CC 094A, 25CC 094B, 25CC 094C, 25CC 094D'}
+  - {category: devanagari, size: null, pixel_size: 20, yadvance: 40, bits: 32, variant: _DevaHintJoined_, extra_args: ['-F0xDE401', '-C'], sequence: '0915 094D 0937, 0916 094D, 0917 094D, 091A 094D, 091C 094D, 091C 094D 091E'}
+  - {category: devanagari, size: null, pixel_size: 20, yadvance: 40, bits: 32, variant: _KashmiriHintMatra_, extra_args: ['-F0xDE5B0', '-C'], sequence: '25CC 093A, 25CC 093B, 25CC 094F, 25CC 0956, 25CC 0957'}
+  - {category: bengali, size: null, pixel_size: 20, yadvance: 40, bits: 32, variant: _BengaliHintMatra_, extra_args: ['-F0xDE120', '-C'], sequence: '25CC 0981, 25CC 0982, 25CC 0983, 25CC 09BC, 25CC 09BE, 25CC 09BF, 25CC 09C0, 25CC 09C1, 25CC 09C2, 25CC 09C3, 25CC 09C7, 25CC 09C8, 25CC 09CB, 25CC 09CC, 25CC 09CD, 0985 09CD 09AF 09BE, 0995 09CD 09B0, 0995 09CD 09B7'}
+  # Kildin Sámi (dj-RU), Mon (mw-MM) and Rohingya (rh-MM): docs/lang/language-set-15.md.
+  - {category: vietnamese, source: noto-sans, variant: _CyrillicJoined_, extra_args: ['-F0xE5C0', '-C'], sequence: '0430 0304, 0410 0304, 044F 0304, 042F 0304, 044E 0304, 042E 0304, 0435 0304, 0415 0304, 043E 0304, 041E 0304, 044D 0304, 042D 0304', note: 'The long vowels of dj-RU that Unicode has no character for.'}
+  - {category: myanmar, variant: _MonMatra_, extra_args: ['-F0xE5D0', '-C'], sequence: '25CC 1033, 25CC 1034, 25CC 1035, 25CC 105E, 25CC 105F, 25CC 1060', note: 'The signs of mw-MM that my-MM does not have, on a dotted circle.'}
+  - {category: rohingya, variant: _Rohingya_, bits: 32, ranges: [[0x10d00, 0x10d23], [0x10d30, 0x10d39]], note: 'Letters and digits of rh-MM.'}
+  - {category: rohingya, variant: _RohingyaMatra_, extra_args: ['-F0xE5D8', '-C'], sequence: '25CC 10D24, 25CC 10D25, 25CC 10D26, 25CC 10D27', note: 'The marks of rh-MM.'}
+  # The small Shift letters of my-MM and mw-MM (docs/lang/burmese-mon-hints.md).
+  - {category: myanmar, size: null, pixel_size: 20, yadvance: 40, bits: 32, variant: _MyanmarHint_, offset: 0xD0000, ranges: [[0x1002, 0x1003], [0x1007, 0x1009], [0x100b, 0x100f], [0x1012, 0x1013], [0x1017, 0x1017], [0x101a, 0x101b], [0x101d, 0x101d], [0x1020, 0x1020], [0x1023, 0x1028], [0x103f, 0x103f], [0x104c, 0x104e], [0x1050, 0x1055], [0x105b, 0x105b]]}
+  - {category: myanmar, size: null, pixel_size: 20, yadvance: 40, bits: 32, variant: _MyanmarHintMatra_, extra_args: ['-F0xDE2C0', '-C'], sequence: '25CC 102B, 25CC 102C, 25CC 102D, 25CC 102E, 25CC 102F, 25CC 1030, 25CC 1031, 25CC 1032, 25CC 1036, 25CC 1037, 25CC 1038, 25CC 1039, 25CC 103A, 25CC 103B, 25CC 103C, 25CC 103D, 25CC 103E'}
+  - {category: myanmar, size: null, pixel_size: 20, yadvance: 40, bits: 32, variant: _MonHintMatra_, extra_args: ['-F0xDE5D0', '-C'], sequence: '25CC 1033, 25CC 1034, 25CC 1035, 25CC 105E, 25CC 105F, 25CC 1060'}
+  # The small AltGr letters of the Sámi layouts (docs/lang/language-set-15.md), in five fonts to keep the
+  # gaps short. ⚠️ No sign that another layout shows at hint size (lang/tests/small_letters_test.py).
+  - {category: latinbig, size: null, pixel_size: 17, yadvance: 40, bits: 32, variant: _LatinHint_, offset: 0xD0000, ranges: [[0x51, 0x51], [0x57, 0x5a], [0x71, 0x71], [0x77, 0x7a]]}
+  - {category: latinbig, size: null, pixel_size: 17, yadvance: 40, bits: 32, variant: _LatinSupHint_, offset: 0xD0000, ranges: [[0xb5, 0xb6], [0xba, 0xba], [0xc1, 0xc2], [0xc4, 0xc4], [0xc6, 0xc6], [0xcf, 0xcf], [0xd5, 0xd6], [0xd8, 0xd8], [0xdc, 0xdc], [0xe1, 0xe2], [0xe4, 0xe4], [0xe6, 0xe6], [0xef, 0xef], [0xf5, 0xf6], [0xf8, 0xf8], [0xfc, 0xfc], [0x10c, 0x10d], [0x110, 0x111], [0x14a, 0x14b], [0x160, 0x161], [0x166, 0x167], [0x17d, 0x17e]]}
+  - {category: latinbig, size: null, pixel_size: 17, yadvance: 40, bits: 32, variant: _LatinExtBHint_, offset: 0xD0000, ranges: [[0x1b7, 0x1b7], [0x1e4, 0x1e9], [0x1ee, 0x1ef], [0x21e, 0x21f]]}
+  - {category: latinbig, size: null, pixel_size: 17, yadvance: 40, bits: 32, variant: _LatinEzhHint_, offset: 0xD0000, ranges: [[0x292, 0x292]]}
+  - {category: latinbig, size: null, pixel_size: 17, yadvance: 40, bits: 32, variant: _CyrillicHint_, offset: 0xD0000, ranges: [[0x408, 0x408], [0x40c, 0x40c], [0x458, 0x458], [0x48a, 0x48b], [0x48e, 0x48f], [0x4ba, 0x4bb], [0x4c5, 0x4c6], [0x4c9, 0x4ca], [0x4cd, 0x4ce]]}

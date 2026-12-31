@@ -28,8 +28,8 @@ SIGNS = {"EUR": "€", "GBP": "£", "INR": "₹", "RUB": "₽", "UAH": "₴", "T
          "PHP": "₱", "BDT": "৳", "KHR": "៛", "LAK": "₭", "MNT": "₮", "IRR": "﷼"}
 # Ancient languages: the country in the tag is where they were written, its money is not theirs
 ANCIENT = ("ut-SY", "op-IR", "fk-SE", "gt-UA", "og-IE")
-# Without a CLDR locale of its own the language has no entry: jv, mn and mni are in another script
-OWN_SCRIPT = ("Mong", "Java", "Adlm", "Mtei")
+# Without a CLDR locale of its own the language has no entry: jv, mn, mni and sat are in another script
+OWN_SCRIPT = ("Mong", "Java", "Adlm", "Mtei", "Deva")
 
 
 def tags():
@@ -66,7 +66,8 @@ def main():
         lang, country = "ckb" if code == "ku-IQ" else tag[0], tag[-1]
         locs = [f"{lang}-{country}", lang]
         if len(tag) == 3 and len(tag[1]) == 4 and tag[1].istitle():
-            locs = [f"{lang}-{tag[1]}-{country}", f"{lang}-{tag[1]}"] + (locs if tag[1] not in OWN_SCRIPT else [])
+            other = tag[1] in OWN_SCRIPT or tag[:2] == ["az", "Arab"]      # CLDR has az in Latin and Cyrillic
+            locs = [f"{lang}-{tag[1]}-{country}", f"{lang}-{tag[1]}"] + ([] if other else locs)
         loc = next((x for x in locs if (x, "characters.json") in files), None)
         entry = {}
         if loc:

@@ -665,6 +665,106 @@
     "mai-IN"
    ],
    "tag_crc32": "0x16efcbc8"
+  },
+  {
+   "version": 12,
+   "count": 282,
+   "crc32": "0x0aca0a28",
+   "add": [
+    "kvRU",
+    "maRU",
+    "xlRU",
+    "umRU",
+    "ihRU",
+    "abGE",
+    "azIR",
+    "htHT"
+   ],
+   "tags": [
+    "kv-RU",
+    "chm-RU",
+    "xal-RU",
+    "udm-RU",
+    "inh-RU",
+    "ab-GE",
+    "az-Arab-IR",
+    "ht-HT"
+   ],
+   "tag_crc32": "0xcbebf47e"
+  },
+  {
+   "version": 13,
+   "count": 290,
+   "crc32": "0xea34ec20",
+   "add": [
+    "cwUS",
+    "ciUS",
+    "muUS",
+    "apUS",
+    "npUS",
+    "lsUS",
+    "mcCA",
+    "pqCA"
+   ],
+   "tags": [
+    "cho-US",
+    "cic-US",
+    "mus-US",
+    "apw-US",
+    "nez-US",
+    "lut-US",
+    "mic-CA",
+    "pqm-CA"
+   ],
+   "tag_crc32": "0x65b01f8c"
+  },
+  {
+   "version": 14,
+   "count": 298,
+   "crc32": "0x6e0a0989",
+   "add": [
+    "jhIN",
+    "jkIN",
+    "sdIN",
+    "mbIN",
+    "gzMD",
+    "ryRS",
+    "zmLT",
+    "eoXW"
+   ],
+   "tags": [
+    "sat-Deva-IN",
+    "ks-Deva-IN",
+    "sd-Deva-IN",
+    "mni-Beng-IN",
+    "gag-MD",
+    "rsk-RS",
+    "sgs-LT",
+    "eo-XW"
+   ],
+   "tag_crc32": "0x2faf65b3"
+  },
+  {
+   "version": 15,
+   "count": 304,
+   "crc32": "0x97457efa",
+   "add": [
+    "pjSE",
+    "ujSE",
+    "djRU",
+    "uzAF",
+    "mwMM",
+    "rhMM"
+   ],
+   "tags": [
+    "sje-SE",
+    "sju-SE",
+    "sjd-RU",
+    "uz-Arab-AF",
+    "mnw-MM",
+    "rhg-MM"
+   ],
+   "tag_crc32": "0xcee028b3"
   }
  ]
 }

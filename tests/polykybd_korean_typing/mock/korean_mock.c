@@ -1,0 +1,66 @@
+// Copyright 2026 Thomas Pollak
+// SPDX-License-Identifier: GPL-2.0-or-later
+//
+// What user_lang_type.c asks the rest of the firmware for: the active language, the legends
+// of ko-KR and en-US, and no user language.
+
+#include "korean_mock.h"
+#include "keys_com/user_lang.h"
+#include "keys_com/keycode_helper.h"
+#include "base/ime_key_plan.h"
+#include "base/update.h"
+#include "lang/lang_lut.h"
+
+poly_sync_t mock_state;
+
+const poly_sync_t* get_local_state(void) {
+    return &mock_state;
+}
+
+// lang/lut/key_lut/007-ko-kr.yaml, KC_A..KC_Z.
+static const uint32_t ko[26][2]       = {{0x1106}, {0x1172}, {0x110E}, {0x110B}, {0x1103}, {0x1105}, {0x1112}, {0x1169}, {0x1163}, {0x1165}, {0x1161}, {0x1175}, {0x1173}, {0x116E}, {0x1162}, {0x1166}, {0x1107}, {0x1100}, {0x1102}, {0x1109}, {0x1167}, {0x1111}, {0x110C}, {0x1110}, {0x116D}, {0x110F}};
+static const uint32_t ko_shift[26][2] = {[KC_E - KC_A] = {0x1104}, [KC_O - KC_A] = {0x1164}, [KC_P - KC_A] = {0x1168}, [KC_Q - KC_A] = {0x1108}, [KC_R - KC_A] = {0x1101}, [KC_T - KC_A] = {0x110A}, [KC_W - KC_A] = {0x110D}};
+
+const uint32_t* translate_keycode(poly_lang_t lang, uint16_t kc, bool shift, bool caps_lock) {
+    static uint32_t   texts[2][2]; // the caller compares the legends with and without Shift
+    static const char digits[] = "1234567890", signs[] = "!@#$%^&*()";
+    uint32_t*         us = texts[shift];
+    if (kc >= KC_A && kc <= KC_Z) {
+        const uint8_t i = (uint8_t)(kc - KC_A);
+        if (lang == LANG_KOKR) return (shift != caps_lock) && ko_shift[i][0] ? ko_shift[i] : ko[i];
+        us[0] = (uint32_t)((shift != caps_lock ? 'A' : 'a') + i);
+        return us;
+    }
+    if (kc >= KC_1 && kc <= KC_0) {
+        us[0] = (uint32_t)(shift ? signs[kc - KC_1] : digits[kc - KC_1]);
+        return us;
+    }
+    if (kc == KC_DOT) return shift ? U">" : U".";
+    return NULL;
+}
+
+const uint32_t* translate_keycode_altgr_hint(poly_lang_t lang, uint16_t kc, bool shift) {
+    return lang == LANG_KOKR && kc == KC_1 && !shift ? U"\u1102" : NULL; // as on a user language
+}
+altgr_digits_t lang_altgr_digits(poly_lang_t lang) {
+    return (altgr_digits_t){0, 0};
+}
+uint8_t lang_mark_text(uint32_t glyph, uint32_t out[UOUT_PRESS_TEXT]) {
+    return 0;
+}
+bool lang_dead_level(poly_lang_t lang, uint8_t key, lang_dead_t level) {
+    return false;
+}
+
+bool user_lang_outputs(poly_lang_t lang, const uint8_t** section, const uint32_t** legends) {
+    return false;
+}
+poly_lang_t user_lang_base(poly_lang_t lang) {
+    return LANG_NONE;
+}
+
+uint8_t poly_ime_family(poly_lang_t lang) {
+    return lang == LANG_KOKR ? IME_FAMILY_KOREAN : 0xFF;
+}
+void update_performed(void) {}
+void request_disp_refresh(void) {}

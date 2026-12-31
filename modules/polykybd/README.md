@@ -12,7 +12,7 @@ modules never include files from there, except `polymod_os_actions/tests`, which
   `keyboard.json` (`keyboards/polykybd/split72/keyboard.json`,
   `keyboards/polykybd/split42/keyboard.json`). This fork uses the keyboard-level array,
   not `keymap.json`, so a module is part of every keymap of that board. split72 lists all
-  nine modules. split42 lists eight: it has no `polymod_cirque_gestures`.
+  ten modules. split42 lists nine: it has no `polymod_cirque_gestures`.
 - Listing a module is the whole enable. The build defines
   `COMMUNITY_MODULE_<NAME>_ENABLE` (the upper-cased folder name, for example
   `COMMUNITY_MODULE_POLYMOD_LTR559_ENABLE`) and `COMMUNITY_MODULES_ENABLE`. Consumer code
@@ -27,7 +27,7 @@ modules never include files from there, except `polymod_os_actions/tests`, which
   generates three weak functions per listed module (`<api>_<module>()`,
   `<api>_<module>_kb()`, `<api>_<module>_user()`) and one call per module in
   `<api>_modules()`. So every listed module costs flash, also a library module that
-  defines no hook (`polymod_crc32`, `polymod_rle`). Measured for `polymod_oled_i2c_diag`
+  defines no hook (`polymod_crc32`, `polymod_hangul`, `polymod_rle`). Measured for `polymod_oled_i2c_diag`
   (qmk_firmware#453): 456 B on split72 (16 hooks) and 368 B on split42 (14 hooks), no
   RAM.
 - This fork is on module API 1.1.3. The available hooks are in
@@ -41,6 +41,8 @@ modules never include files from there, except `polymod_os_actions/tests`, which
   owner (`core1_hold()` / `core1_release()`).
 - [`polymod_crc32/`](polymod_crc32/): table-driven CRC-32 (`crc32_1byte()`,
   `crc32_large()`).
+- [`polymod_hangul/`](polymod_hangul/): Korean syllables from the jamo of a two-set
+  keyboard (`hangul_press()`).
 - [`polymod_ltr559/`](polymod_ltr559/): the optional LTR-559 light and
   proximity sensor driver.
 - [`polymod_monocypher/`](polymod_monocypher/): vendored Monocypher, used for

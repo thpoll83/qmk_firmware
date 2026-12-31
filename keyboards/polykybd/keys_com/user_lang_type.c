@@ -7,6 +7,8 @@
 
 #include "user_lang_type.h"
 #include "user_lang.h"
+#include "keycode_helper.h"         // poly_ime_family()
+#include "base/ime_key_plan.h"      // IME_FAMILY_KOREAN
 #include "base/user_lang_output.h"
 #include "base/legend_typing.h"
 #include "base/altgr_digit.h"
@@ -49,6 +51,17 @@ static bool     s_outside_typed;
 static compose_t   s_dead;
 static poly_lang_t s_dead_lang;
 
+// Korean in modes 3 and 4: the syllable that is not typed yet, and what KC_IME chose.
+static hangul_t s_hangul;
+static bool     s_hangul_latin;
+// The syllable that was typed last, for the status display. Empty after a key that went to
+// the computer: the text before the cursor can be another one then.
+static hangul_t s_hangul_done;
+// When a key last changed the waiting syllable, and how long its jamo are on and off: the
+// rate of the cursor on the idle screens (SI_BLINK_MS).
+#define HANGUL_BLINK_MS 530u
+static uint32_t s_hangul_time;
+
 static bool in_matrix(uint8_t row, uint8_t col) {
     return row < MATRIX_ROWS && col < MATRIX_COLS;
 }
@@ -82,8 +95,43 @@ static void send_waiting_altgr(void) {
     }
 }
 
+// Report the held modifiers, for the mouse and the next key. With WinCompose a right Alt that
+// was sent before (a tap-hold key) goes out with the next key only: it would start a sequence.
+static void report_held(uint8_t held) {
+    set_mods(get_unicode_input_mode() == UNICODE_MODE_WINCOMPOSE ? held & (uint8_t)~MOD_BIT_RALT : held);
+    send_keyboard_report();
+    set_mods(held);
+}
+
+static void type_text(const uint32_t* text, uint8_t n) {
+    const uint8_t held = get_mods();
+    // The computer sees the modifiers released before the Unicode sequence starts:
+    // clear_mods() alone sends nothing.
+    clear_mods();
+    clear_weak_mods();
+    clear_oneshot_mods();
+    send_keyboard_report();
+    for (uint8_t i = 0; i < n; i++) register_unicode(text[i]);
+    report_held(held);
+}
+
+// A syllable that ends because of another key: a one-shot Shift is for that key. (QMK asks
+// Caps Word for its Shift again after this handler.)
+static void type_syllable(uint32_t cp) {
+    s_hangul_done = hangul_split(cp);
+    if (!cp) return;
+    const uint8_t oneshot = get_oneshot_mods();
+    type_text(&cp, 1);
+    if (oneshot) set_oneshot_mods(oneshot);
+}
+
+void user_lang_type_end_syllable(void) {
+    type_syllable(hangul_flush(&s_hangul));
+}
+
 bool user_lang_set_typing(uint8_t typing) {
     if (typing > UOUT_TYPE_LEGENDS) return false;
+    if (typing != s_typing) user_lang_type_end_syllable();
     if (typing < UOUT_TYPE_ALL) {   // the modes with Unicode kept these back
         send_waiting_altgr();
         s_dead.n = 0;
@@ -92,18 +140,42 @@ bool user_lang_set_typing(uint8_t typing) {
     return true;
 }
 
-void user_lang_type_early(uint16_t keycode, const keyrecord_t* record) {
-    const uint8_t row = record->event.key.row, col = record->event.key.col;
-    ime_slots_forget_cleared(&s_held, &s_held_io);
-    if (record->event.pressed) {
-        // A slot or a mark at this position is left from a release that was swallowed.
-        ime_slots_release(&s_held, row, col, &s_held_io);
-        if (in_matrix(row, col)) s_typed[row] &= (matrix_row_t) ~((matrix_row_t)1 << col);
-    } else if (keycode == KC_RIGHT_ALT) {
-        if (s_altgr_waiting && s_altgr_alone) tap_code(KC_RIGHT_ALT);
-        s_altgr_waiting = false;           // QMK's own release then changes nothing
-    }
-    if (keycode == KC_RIGHT_ALT) s_altgr_key = record->event.pressed;
+// The keyboard types this language and makes the syllables, in Hangul or in Latin mode. A
+// user language with outputs of its own types those.
+static bool types_korean(poly_lang_t lang) {
+    const uint8_t*  section;
+    const uint32_t* legends;
+    return s_typing >= UOUT_TYPE_LEGENDS_US && poly_ime_family(lang) == IME_FAMILY_KOREAN &&
+           !user_lang_outputs(lang, &section, &legends);
+}
+
+void user_lang_type_task(void) {
+    if (hangul_waiting(&s_hangul) && !types_korean(get_local_state()->lang)) user_lang_type_end_syllable();
+}
+
+bool user_lang_type_latin(void) {
+    return s_hangul_latin && types_korean(get_local_state()->lang);
+}
+
+bool user_lang_type_ime_key(void) {
+    if (!types_korean(get_local_state()->lang)) return false;
+    s_hangul_latin = !s_hangul_latin;
+    return true;
+}
+
+bool user_lang_type_syllable(uint32_t text[HANGUL_MAX_KEYS + 1]) {
+    text[0] = 0;
+    if (s_hangul_latin || !types_korean(get_local_state()->lang)) return false;
+    text[hangul_keys(&s_hangul, text)] = 0;
+    return true;
+}
+
+void user_lang_type_done(uint32_t text[HANGUL_MAX_KEYS + 1]) {
+    text[hangul_keys(&s_hangul_done, text)] = 0;
+}
+
+bool user_lang_type_blink_on(void) {
+    return ((timer_elapsed32(s_hangul_time) / HANGUL_BLINK_MS) & 1u) == 0u;
 }
 
 // A tap-hold key that was tapped counts as its tap key.
@@ -121,36 +193,58 @@ static uint8_t key_row(uint16_t keycode) {
     return keycode == KC_NONUS_BACKSLASH ? ULANG_KEYS - 1u : ULANG_KEYS;
 }
 
+// A press that does not end the waiting syllable by itself: Shift, a layer key, and a key
+// with a legend or Backspace, which user_lang_type_record() decides.
+static bool keeps_syllable(uint16_t keycode, const keyrecord_t* record) {
+    const uint16_t tapped = tapped_keycode(keycode, record);
+    if (key_row(tapped) < ULANG_KEYS) return true;
+    if (IS_MODIFIER_KEYCODE(tapped)) return (MOD_BIT(tapped) & MOD_MASK_SHIFT) != 0;
+    // The five bits of a tap-hold key: 0x10 is the right side, the rest as in the report.
+    if (IS_QK_MOD_TAP(tapped)) return (QK_MOD_TAP_GET_MODS(tapped) & 0x0Fu) == MOD_LSFT;
+    if (IS_QK_ONE_SHOT_MOD(tapped)) return (QK_ONE_SHOT_MOD_GET_MODS(tapped) & 0x0Fu) == MOD_LSFT;
+    if (IS_QK_LAYER_MOD(tapped)) return (QK_LAYER_MOD_GET_MODS(tapped) & 0x0Fu) == MOD_LSFT;
+    return IS_QK_LAYER_TAP(tapped) || IS_QK_TO(tapped) || IS_QK_MOMENTARY(tapped) || IS_QK_DEF_LAYER(tapped) ||
+           IS_QK_TOGGLE_LAYER(tapped) || IS_QK_ONE_SHOT_LAYER(tapped) || IS_QK_LAYER_TAP_TOGGLE(tapped);
+}
+
+// The keys that process_record_user() drops when the press only wakes the board. The others,
+// an emoji for example, act before that decision.
+static bool dropped_on_wake(uint16_t keycode) {
+    return IS_QK_BASIC(keycode) || IS_QK_MODS(keycode) || IS_QK_MOD_TAP(keycode);
+}
+
+void user_lang_type_early(uint16_t keycode, const keyrecord_t* record, bool only_wakes) {
+    const uint8_t row = record->event.key.row, col = record->event.key.col;
+    ime_slots_forget_cleared(&s_held, &s_held_io);
+    if (record->event.pressed) {
+        // A slot or a mark at this position is left from a release that was swallowed.
+        ime_slots_release(&s_held, row, col, &s_held_io);
+        if (in_matrix(row, col)) s_typed[row] &= (matrix_row_t) ~((matrix_row_t)1 << col);
+        // Before Ctrl, Alt or GUI goes out, and before an emoji or a macro types: each would
+        // come before the syllable, and GUI released for it alone opens the start menu.
+        if (!(keeps_syllable(keycode, record) && types_korean(get_local_state()->lang)) && !(only_wakes && dropped_on_wake(keycode))) {
+            user_lang_type_end_syllable();
+        }
+    } else if (keycode == KC_RIGHT_ALT) {
+        if (s_altgr_waiting && s_altgr_alone) tap_code(KC_RIGHT_ALT);
+        s_altgr_waiting = false;           // QMK's own release then changes nothing
+    }
+    if (keycode == KC_RIGHT_ALT) s_altgr_key = record->event.pressed;
+}
+
 // Languages the keycaps cannot type: the computer turns what is typed into the text. A
-// user language behaves like the built-in one it overrides.
+// user language behaves like the built-in one it overrides. Korean is not one of them: its
+// syllables follow from the keys alone (polymod_hangul).
 static bool needs_input_method(poly_lang_t lang) {
     if (user_lang_is_slot(lang)) lang = user_lang_base(lang);
     switch (lang) {
         case LANG_JAJP:
         case LANG_JAUS:
-        case LANG_KOKR:
         case LANG_ZHCN:
         case LANG_ZHHK:
         case LANG_ZHTW: return true;
         default:        return false;
     }
-}
-
-static void type_text(const uint32_t* text, uint8_t n) {
-    const uint8_t held = get_mods();
-    // The computer sees the modifiers released before the Unicode sequence starts:
-    // clear_mods() alone sends nothing.
-    clear_mods();
-    clear_weak_mods();
-    clear_oneshot_mods();
-    send_keyboard_report();
-    for (uint8_t i = 0; i < n; i++) register_unicode(text[i]);
-    // The modifiers are down again for the mouse and the next key. With WinCompose a right
-    // Alt that was sent before (a tap-hold key) goes out with the next key only: it would
-    // start a sequence.
-    set_mods(get_unicode_input_mode() == UNICODE_MODE_WINCOMPOSE ? held & (uint8_t)~MOD_BIT_RALT : held);
-    send_keyboard_report();
-    set_mods(held);
 }
 
 static void type_remap(const uout_action_t* a, uint8_t mods, keypos_t pos) {
@@ -240,7 +334,9 @@ bool user_lang_type_record(uint16_t keycode, keyrecord_t* record) {
     }
     const uint8_t*  section;
     const uint32_t* legends;
-    const poly_lang_t lang    = get_local_state()->lang;
+    const poly_lang_t shown   = get_local_state()->lang;
+    const bool        korean  = types_korean(shown);
+    const poly_lang_t lang    = korean && s_hangul_latin ? LANG_ENUS : shown;   // the legends of the keycaps
     const bool        outputs = s_typing != UOUT_TYPE_KEYS && user_lang_outputs(lang, &section, &legends);
     const bool        active  = outputs || (s_typing >= UOUT_TYPE_LEGENDS_US && !needs_input_method(lang));
     // The computer's layout types this language: the digits it does not have.
@@ -289,6 +385,27 @@ bool user_lang_type_record(uint16_t keycode, keyrecord_t* record) {
                                               : (m.shift ? LANG_DEAD_SHIFT : LANG_DEAD_BASE);
             const bool        dead  = lang_dead_level(lang, row, level);
             a = ltype_resolve(legend, translate_keycode(lang, kc, false, false), kc, m, s_typing, dead, lang_mark_text);
+        }
+        if (korean && !s_hangul_latin) {
+            const uint32_t       jamo = a.what == UOUT_DO_TEXT && a.n == 1u ? a.text[0] : 0u;
+            const hangul_press_t p    = hangul_press(&s_hangul, jamo, tapped == KC_BACKSPACE, m.command);
+            if (p.done) {
+                s_hangul_time = timer_read32();
+#ifdef AUTO_SHIFT_ENABLE
+                process_auto_shift(KC_NO, record);   // as below: the key before this one goes first
+#endif
+                clear_oneshot_mods();
+                // Caps Word has sent its Shift for this key: release it.
+                clear_weak_mods();
+                if (p.text) {
+                    s_hangul_done = hangul_split(p.text);
+                    type_text(&p.text, 1);
+                } else {
+                    report_held(get_mods());
+                }
+                return typed_here(record);
+            }
+            type_syllable(p.text);
         }
         if (s_dead.n && a.what != UOUT_DO_DEAD) {
             // The letter is what the key types as Unicode, else what the keycap shows: the

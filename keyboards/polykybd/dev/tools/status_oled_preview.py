@@ -32,6 +32,9 @@ import sys
 from PIL import Image, ImageDraw
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import jamo_small  # noqa: E402  (the path is set above)
+
 FONTDIR = os.path.normpath(os.path.join(HERE, "..", "..", "fonts"))
 
 P_W, P_H = 128, 64  # split72 status OLED
@@ -648,7 +651,23 @@ def build_pad_panel(small, px=448, py=448, down=True, tapping=False):
     return pts
 
 
-def build_panel(side, disp, small, icons, tiny, globe, brightness=50, rgb=(128, 255, 100, 80, 5, 'Rainbow'), lang='en-US', wpm=0, layout='Qwerty'):
+JAMO_PITCH = jamo_small.SIZE + 2
+
+
+def draw_syllables(setpix, left, right, baseline, waits, done):
+    """Mirror of draw_syllables() in split72/status_oled.c: the jamo that wait at `left`, in a
+    frame against `right` those of the syllable that was typed last, if there is room."""
+    top = baseline - jamo_small.SIZE + 1
+    jamo_small.draw(setpix, left, top, waits)
+    width = len(done) * JAMO_PITCH + 2
+    x = right - width
+    if not done or x < left + len(waits) * JAMO_PITCH + 1:
+        return
+    round_rect(setpix, x, top - 2, width, jamo_small.SIZE + 4, 3)
+    jamo_small.draw(setpix, x + 2, top, done)
+
+
+def build_panel(side, disp, small, icons, tiny, globe, brightness=50, rgb=(128, 255, 100, 80, 5, 'Rainbow'), lang='en-US', wpm=0, layout='Qwerty', syllable=None, done=''):
     """side: 'L' (USB host, layout panel) or 'R' (bridge, RGB panel). The role word
     (USB/Link) follows is_usb_host_side() on hardware; here 'L' models the USB half.
     rgb=None models RGB being switched off, which re-flows BOTH panels.
@@ -683,7 +702,11 @@ def build_panel(side, disp, small, icons, tiny, globe, brightness=50, rgb=(128, 
     else:
         draw(setp, small, COL_X + 5, SIDE_MARKER_BASE, s('R'))
     if lock_panel:
-        draw(setp, small, TEXT_X, LOCK_ROW_B if rgb_on else OFF_ROW_B, s(layout))
+        row_b = LOCK_ROW_B if rgb_on else OFF_ROW_B
+        if syllable is not None:
+            draw_syllables(setp, TEXT_X, TEXT_R, row_b, syllable, done)
+        else:
+            draw(setp, small, TEXT_X, row_b, s(layout))
         if rgb_on:
             # Speed (+ the language slot sharing its row) sits under the layout name and
             # brightness takes the bottom row -- the ~98px meter needs a row to itself.
@@ -697,19 +720,25 @@ def build_panel(side, disp, small, icons, tiny, globe, brightness=50, rgb=(128, 
             # what migrates to the near-empty RGB panel.
             draw_brightness_row(setp, small, 0, OFF_ROW_C, brightness)
     elif not rgb_on:
-        draw(setp, small, TEXT_X, RGB_OFF_ROW_B, s('RGB'))
-        draw(setp, small, TEXT_X + 34, RGB_OFF_ROW_B, s('Off'))
+        if syllable is not None:
+            draw_syllables(setp, TEXT_X, TEXT_R, RGB_OFF_ROW_B, syllable, done)
+        else:
+            draw(setp, small, TEXT_X, RGB_OFF_ROW_B, s('RGB'))
+            draw(setp, small, TEXT_X + 34, RGB_OFF_ROW_B, s('Off'))
         draw_bitmap(setp, WPM_BMP, TEXT_X, RGB_OFF_ROW_C - 8, WPM_ICON_W, WPM_ICON_H)
         draw(setp, small, TEXT_X + 15, RGB_OFF_ROW_C, s(str(wpm)))
         draw_lang_column(setp, tiny, globe, COL_X, lang)
     else:
         hue, sat, val, speed, mode, name = rgb
-        draw(setp, small, TEXT_X, RGB_ROW_B, s(str(mode)))
-        name_x = TEXT_X + 22
-        draw(setp, small, name_x, RGB_ROW_B, s(name.rstrip('2')))
-        if name.endswith('2'):  # "Splash2" in the fixture -> "Splash" + superscript
-            hi = measure_width(small, s(name.rstrip('2')))
-            draw_bitmap(setp, SUPER2_BMP, name_x + hi + 2, 18, SUPER2_W, SUPER2_H)
+        if syllable is not None:
+            draw_syllables(setp, TEXT_X, TEXT_R, RGB_ROW_B, syllable, done)
+        else:
+            draw(setp, small, TEXT_X, RGB_ROW_B, s(str(mode)))
+            name_x = TEXT_X + 22
+            draw(setp, small, name_x, RGB_ROW_B, s(name.rstrip('2')))
+            if name.endswith('2'):  # "Splash2" in the fixture -> "Splash" + superscript
+                hi = measure_width(small, s(name.rstrip('2')))
+                draw_bitmap(setp, SUPER2_BMP, name_x + hi + 2, 18, SUPER2_W, SUPER2_H)
         draw_speed_gauge(setp, COL_X, speed)
         draw(setp, small, TEXT_X, RGB_ROW_C, s(hue_name(hue, sat)))
         draw_right(setp, small, TEXT_R - 4, RGB_ROW_C, s(str(hue_to_degrees(hue))))
@@ -772,6 +801,8 @@ def main():
     ap.add_argument('--wpm', type=int, default=0, help='WPM value shown')
     ap.add_argument('--layout', default='Qwerty', help="base-layout name on the layout panel, as oled_helper.c names it "
                     "(Qwerty, 'Qwerty Stag!', 'Colemak DH', Neo, Workman)")
+    ap.add_argument('--syllable', metavar='KEYS', help='the keys of a Korean syllable that waits, e.g. ㅎㅏㄴ (left half has the USB cable)')
+    ap.add_argument('--done', metavar='KEYS', default='', help='with --syllable: the keys of the syllable that was typed last, in the frame')
     ap.add_argument('--rgb-off', action='store_true', help='preview the RGB-off layout (both panels re-flow to three rows)')
     ap.add_argument('--boot', type=int, choices=range(2, 9), metavar='STEP', help='preview the boot-progress screen at splash milestone 2..8')
     ap.add_argument('--boot-note', metavar='TEXT', default=None, help='with --boot-sub: the note line that displaces the label '
@@ -838,7 +869,7 @@ def main():
         R = build_telemetry_panel(False, small, uptime=args.uptime, link=args.link)
     else:
         rgb = None if args.rgb_off else (128, 255, 100, 80, 5, 'Rainbow')
-        L = build_panel('L', disp, small, icons, tiny, globe, args.brightness, rgb, args.lang, args.wpm, args.layout)
+        L = build_panel('L', disp, small, icons, tiny, globe, args.brightness, rgb, args.lang, args.wpm, args.layout, args.syllable, args.done)
         R = build_panel('R', disp, small, icons, tiny, globe, args.brightness, rgb, args.lang, args.wpm, args.layout)
 
     if args.diag:

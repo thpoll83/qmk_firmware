@@ -585,6 +585,11 @@ uint16_t keymap_key_to_keycode(uint8_t layer, keypos_t key) {
     return poly_keycode_at(layer, key.row, key.col);
 }
 
+poly_lang_t poly_legend_lang(void) {
+    const poly_sync_t* st = get_local_state();
+    return (st->typing_flags & TYPING_LATIN) != 0 ? LANG_ENUS : st->lang;
+}
+
 // The keycode whose legend a physical key shows: active layer stack plus def_layer,
 // with a one-level transparent fallback. Used by the awake render and the idle
 // relocation, so a moved legend matches the awake one.
@@ -652,14 +657,13 @@ static void roll_idle_offset(const uint32_t* text, int8_t ox, int8_t oy, uint32_
 // false without touching the buffer when the key has no plain-text legend (flag,
 // emoji, tab, MRU control), so that frame stays in place.
 bool render_idle_key(uint16_t keycode, led_t state, uint32_t seed) {
-    const poly_sync_t* local_state = get_local_state();
     uint32_t unimap[2] = {0, 0};
     const uint32_t* text = to_static_text(keycode, state);
     bool mirror = false;   // a language legend: brackets as the text shows them
     if (text == NULL) {
         // letter / symbol legends come from the language table (unshifted, no AltGr)
-        text   = translate_keycode(local_state->lang, keycode, false, state.caps_lock);
-        mirror = lang_is_rtl(local_state->lang);
+        text   = translate_keycode(poly_legend_lang(), keycode, false, state.caps_lock);
+        mirror = lang_is_rtl(poly_legend_lang());
     }
     if (text == NULL && (keycode & QK_UNICODEMAP_PAIR) == QK_UNICODEMAP_PAIR) {
         uint16_t chr = state.caps_lock ? QK_UNICODEMAP_PAIR_GET_SHIFTED_INDEX(keycode)
@@ -707,14 +711,13 @@ bool eden_idle_erase_legend(uint8_t disp_idx) {
     uint16_t keycode = display_keycode_at(local_layer, mr, mc);
     if (keycode == KC_NO || keycode == KC_TRNS) return false;
 
-    const poly_sync_t* local_state = get_local_state();
     led_t state = local_layer->led_state;
     uint32_t unimap[2] = {0, 0};
     const uint32_t* text = to_static_text(keycode, state);
     bool mirror = false;   // as in render_idle_key()
     if (text == NULL) {
-        text   = translate_keycode(local_state->lang, keycode, false, state.caps_lock);
-        mirror = lang_is_rtl(local_state->lang);
+        text   = translate_keycode(poly_legend_lang(), keycode, false, state.caps_lock);
+        mirror = lang_is_rtl(poly_legend_lang());
     }
     if (text == NULL && (keycode & QK_UNICODEMAP_PAIR) == QK_UNICODEMAP_PAIR) {
         uint16_t chr = state.caps_lock ? QK_UNICODEMAP_PAIR_GET_SHIFTED_INDEX(keycode)

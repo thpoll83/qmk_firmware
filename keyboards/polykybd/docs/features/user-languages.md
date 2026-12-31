@@ -198,9 +198,10 @@ sector of the legends has no room for it, so its legends are in the section too:
 ### Typing from the legends
 
 In typing modes 3 and 4 the keyboard types what the keycap shows, for a computer without a
-layout for the language. This works for every built-in language except Japanese, Korean and
+layout for the language. This works for every built-in language except Japanese and
 Chinese, which need an input method, and for a user language without outputs. The rule is
-`base/legend_typing.h` (pure, `make test:polykybd_legend_typing`).
+`base/legend_typing.h` (pure, `make test:polykybd_legend_typing`). Korean needs one more step:
+*Korean syllables*.
 
 - **Mode 3**: the computer's layout is US English. A legend that is one ASCII character is
   sent as its US key, which repeats while held and works in every program. Every other
@@ -262,6 +263,55 @@ a built-in one. The rule is `base/compose.h` (pure, `make test:polykybd_compose`
   (`features/compose/compose_table.py`, loader `base/compose_table.c`). PolyKybdHost flashes it like a font bundle. Without it the
   keyboard types the accent and then the letter.
 - In typing mode 1, and in mode 0, a dead key sends the physical key.
+
+### Korean syllables
+
+Since protocol v58 the keyboard types ko-KR in typing modes 3 and 4 without an input method
+on the computer. It keeps the jamo of a syllable back until a key shows that the syllable is
+complete, then types it as one character.
+
+| press | typed so far | waits |
+|---|---|---|
+| `ㅎ` `ㅏ` `ㄴ` | | 한 |
+| `ㄱ` | 한 | ㄱ |
+| `ㅡ` `ㄹ` | 한 | 글 |
+| Space | 한글 and the space | |
+
+- **A final moves on**: after 한 the key `ㅏ` types 하, and 나 waits. Of a double final only
+  the second consonant moves: 값 and `ㅣ` give 갑 and 시.
+- **Two keys for one jamo**: `ㅗ` `ㅏ` is ㅘ and `ㄱ` `ㅅ` is the final ㄳ. ㄲ ㄸ ㅃ ㅆ ㅉ are Shift
+  and the key, never two presses.
+- **Backspace** takes back one key of the syllable that waits. When none waits, it goes to
+  the computer.
+- **Every other key** types the syllable and then acts: Space, Enter, Esc, an arrow, an
+  emoji. Ctrl, Alt, AltGr and GUI type it when they go down, before the computer sees them.
+  Shift, the layer keys and a layer key with Shift leave it waiting. Another language or
+  typing mode types it at once. A press that only wakes the board leaves it waiting.
+- **한/영 (`KC_IME`)** switches between Hangul and Latin letters in the keyboard and sends
+  nothing to the computer. The keycaps then show the en-US legends (`poly_legend_lang()`,
+  synced as `TYPING_LATIN`). The keyboard starts in Hangul after each power-on.
+- **The status display** of the half with the USB cable shows the jamo that wait. They blink,
+  530 ms on and 530 ms off, and each key starts with them on, so they stay on while keys
+  come faster than that. On split72
+  they replace the layout name (left half) or the RGB effect (right half), on split42 the
+  layout name and brightness (left) or the language (right). `dev/tools/jamo_small.py` has
+  the drawings.
+- **The frame**, on split72 at the right end of the same row and on split42 below, has the
+  jamo of the syllable that was typed last: ㅇㅏㄴ in the frame and ㄴㅕ waiting after `안녀`.
+  It appears with the key that completes the syllable and stays until the next syllable is
+  typed. A key that goes to the computer when nothing waits removes it, because the text
+  before the cursor can be another one then. When both have no room, only the frame is left
+  out: on split72 with 4 and 4 jamo or 5 and 3, on split42 with 5 in either (괞).
+- A held jamo key or a held Backspace that takes back a jamo does not repeat.
+- ⚠️ The keyboard does not see a click with another mouse. A syllable that waits is then
+  typed at the new place, with the next key.
+- A user language that overrides ko-KR and has no outputs behaves the same. One with outputs
+  types its outputs.
+
+The syllable rule is the module `modules/polykybd/polymod_hangul` (pure,
+`make test:polymod_hangul`). `keys_com/user_lang_type.c` connects it to the keys;
+`make test:polykybd_korean_typing` runs that file under QMK's event handling and checks the
+order of what the computer receives.
 
 ## The host's upload
 

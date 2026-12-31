@@ -117,6 +117,8 @@ void user_sync_poly_data_handler(uint8_t in_len, const void* in_data, uint8_t ou
     // Legend size changed: re-render now, not a housekeeping pass later.
     bool glyph_size_changed = incoming->glyph_size != current->glyph_size ||
                               incoming->glyph_place != current->glyph_place;
+    // Hangul or Latin letters on the keycaps (KC_IME while the keyboard types Korean).
+    bool typing_changed = incoming->typing_flags != current->typing_flags;
     // A move in the idle-screen mine sweeper -> redraw this half's cells.
     bool mines_changed = memcmp(&incoming->mines, &current->mines, sizeof(incoming->mines)) != 0;
     // AI mode, cards, states or flags changed: redraw the number row, ESC, '-' and '+'
@@ -127,7 +129,7 @@ void user_sync_poly_data_handler(uint8_t in_len, const void* in_data, uint8_t ou
                         memcmp(incoming->ai_state, current->ai_state, sizeof(incoming->ai_state)) != 0 ||
                         memcmp(incoming->ai_slot, current->ai_slot, sizeof(incoming->ai_slot)) != 0));
     copy_local_state(incoming);
-    if (doom_ctl_changed || fw_confirm_changed || glyph_size_changed || mines_changed || ai_changed) {
+    if (doom_ctl_changed || fw_confirm_changed || glyph_size_changed || typing_changed || mines_changed || ai_changed) {
         request_disp_refresh();
     }
     // ⚠️ Record, never start, here: this runs on the split-protocol thread, and

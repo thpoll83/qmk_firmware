@@ -457,6 +457,7 @@ static void ime_key_record(keyrecord_t* record) {
         ime_slots_release(&s_ime_held, record->event.key.row, record->event.key.col, &s_ime_io);
         return;
     }
+    if (user_lang_type_ime_key()) return;   // the keyboard types Korean itself
     // Pending one-shot Shift counts as Shift: send_keyboard_report() adds it to this
     // stroke's report.
     const uint8_t shift_mods = (uint8_t)((get_mods() | get_oneshot_mods()) & MOD_MASK_SHIFT);
@@ -495,7 +496,7 @@ bool process_record_user(uint16_t keycode, keyrecord_t* record) {
     // Before anything below can swallow this event: drop KC_IME holds that a
     // clear_keyboard() has already released (see ime_slots_forget_cleared).
     ime_slots_forget_cleared(&s_ime_held, &s_ime_io);
-    user_lang_type_early(keycode, record);
+    user_lang_type_early(keycode, record, wake_press_is_dead());
 
     bool ret;
     if (record_board_modes(keycode, record, &ret)) {

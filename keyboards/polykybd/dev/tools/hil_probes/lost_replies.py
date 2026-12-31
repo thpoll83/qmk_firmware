@@ -144,6 +144,8 @@ def main():
     try:
         requests = int(sys.argv[1]) if len(sys.argv) > 1 else 50000
     except ValueError:
+        requests = 0
+    if requests < 1:
         sys.exit("The option must be a number of requests, for example 50000.")
     hid = load_hid()
     found = [d for d in hid.enumerate(VID, 0) if d["product_id"] in PIDS and d["usage_page"] == USAGE_PAGE and d["usage"] == USAGE]

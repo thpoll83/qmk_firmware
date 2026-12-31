@@ -4,7 +4,7 @@ Runs the real `keyboards/polykybd/keys_com/user_lang_type.c` and `polymod_hangul
 event handling (`TestFixture`) and checks what the computer receives, in order: the characters
 of the Unicode sequences and every other key press.
 
-- `test_korean_typing.cpp`: 20 cases. `ComputerLog` turns the keyboard reports into text, for
+- `test_korean_typing.cpp`: the cases. `ComputerLog` turns the keyboard reports into text, for
   example `가<Ctrl>s`.
 - `mock/`: replaces the active language (`state.h`), the keycap legends (ko-KR and en-US from
   `lang/lut/`) and the user languages (none).

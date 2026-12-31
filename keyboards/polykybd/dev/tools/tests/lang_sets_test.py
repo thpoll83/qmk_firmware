@@ -154,8 +154,22 @@ class RealTreeTest(unittest.TestCase):
         self.assertTrue(slots <= set(iso_lang_country.PRIVATE_LANGS))
         # A second layout of a built-in language has its tag in PRIVATE_TAG_VARIANTS.
         self.assertFalse(set(lang_sets.PRIVATE_TAG_LANGS) & set(lang_sets.PRIVATE_TAG_VARIANTS))
-        self.assertEqual(sorted([*lang_sets.PRIVATE_TAG_LANGS, *lang_sets.PRIVATE_TAG_VARIANTS]),
-                         sorted(set(iso_lang_country.PRIVATE_LANGS) - slots))
+        ours = {*lang_sets.PRIVATE_TAG_LANGS, *lang_sets.PRIVATE_TAG_VARIANTS}
+        self.assertLessEqual(set(iso_lang_country.PRIVATE_LANGS) - slots, ours)
+
+    def test_a_private_code_is_no_other_language(self):
+        """The frozen table takes no new code, so nothing else compares a stand-in with ISO
+        639-1 (Shan as "ho" would name Hiri Motu) or with the user languages "qa".."qp"."""
+        import iso_lang_country
+        ours = {*lang_sets.PRIVATE_TAG_LANGS, *lang_sets.PRIVATE_TAG_VARIANTS}
+        self.assertFalse(ours & set(iso_lang_country._LANG))
+        self.assertFalse(ours & {"q" + chr(ord("a") + i) for i in range(16)})
+
+    def test_a_host_knows_every_country(self):
+        """A host drops the whole cmd 53 list when one country is not in its table."""
+        import iso_lang_country
+        codes = lang_sets.codes_of(lang_sets.load(), lang_sets.load()[-1][0])
+        self.assertLessEqual({c[2:] for c in codes}, set(iso_lang_country.COUNTRY_CODES) - {"ZZ"})
 
     def test_every_language_key_has_its_own_label(self):
         """trTR and tfTR would both read "tr-TR" without KEY_LABELS."""

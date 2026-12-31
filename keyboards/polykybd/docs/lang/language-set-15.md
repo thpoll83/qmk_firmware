@@ -57,9 +57,8 @@ Where the table does not name the maintainer, the row is a default that nobody h
 
 ## Limits found
 
-- ⚠️ No private two-letter code is free after this set. The packed language list (cmd 27) has one
-  byte for the language code, and 256 codes are in use. A new language with an ISO 639-1 code, or
-  with a code that is in the list, is still possible
+- This set used the last places of the frozen code table (256 codes, cmd 27). Protocol v59
+  removed cmd 27, so a later set needs no place in it
   ([`future-languages.md`](future-languages.md) → *Room left for languages*).
 - The Pashto layout of Windows has no ۋ and ڭ. Apple's Afghan Uzbek layout has them on Option.
 - Linux types the Afghani sign as U+E60B, a private code of old fonts. The keycap shows ؋

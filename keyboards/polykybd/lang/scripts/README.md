@@ -131,8 +131,8 @@ Developers run these by hand, mostly while adding languages (the
   `lut_edit.py add-glyphs` and `add-layouts` write them into `lang/lut/`, then
   `dev/scripts/run_cog.sh` regenerates the C sources.
 - Language codes are limited to 2+2 characters by the protocol. A code with no
-  ISO-639-1 entry goes into `PRIVATE_LANGS` in `lang/iso_lang_country.py`, which is
-  mirrored in the host and the rig.
+  ISO-639-1 entry goes into `PRIVATE_TAG_LANGS` or `PRIVATE_TAG_VARIANTS` in
+  `lang/lang_sets.py`, with its ISO 639-3 language.
 
 ## Important
 
@@ -145,8 +145,8 @@ Developers run these by hand, mostly while adding languages (the
 - ⚠️ `_gen_region_tables.py` imports the host module from the fixed path
   `polyhost/services` of the PolyKybdHost checkout: `POLYKYBD_HOST_DIR`, or the
   `PolyKybdHost` directory next to this repo when that is not set.
-- ⚠️ `iso_lang_country.py` is frozen and append-only, with byte-identical copies in
-  the host and the rig. Change all three.
+- ⚠️ `iso_lang_country.py` is frozen, with byte-identical copies in the host and the rig.
+  A new language does not change it.
 
 ## Related
 

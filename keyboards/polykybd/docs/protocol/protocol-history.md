@@ -16,10 +16,10 @@ reading before you change either one.
   features. **v2** added `GET_LANG_LIST_PACKED` (cmd `27` / `0x1b`): the language
   list as a count byte + one `(ISO 639-1 idx, ISO 3166-1 alpha-2 idx)` **2-byte
   pair per language** instead of the 4 ASCII chars of cmd `0x08` — it halves the
-  emitted bytes/lang and the report count. As of the **P2-only cleanup**, cmd `27`
-  is the **only** language-list command: the legacy ASCII cmd `0x08` has been
+  emitted bytes/lang and the report count. As of the **P2-only cleanup** (until v46, which
+  added cmd `53`), cmd `27` was the only language-list command: the legacy ASCII cmd `0x08` has been
   **retired and now NACKs** (`P\x08!`), dropping its ~570 B `.rodata` table. The
-  host (protocol ≥ 2) uses cmd `27` exclusively with **no ASCII fallback**, and
+  host has **no ASCII fallback**, and
   firmware older than v2 is unsupported; the rig asserts cmd `0x08` NACKs. The
   index↔code tables are the **frozen, append-only** `lang/iso_lang_country.py`
   (see "Language list encoding" below). **v3** made `SEND_OVERLAY_MAPPING`
@@ -948,6 +948,16 @@ reading before you change either one.
   - A firmware before v58 takes modes 3 and 4 too, and for ko-KR sends the physical keys in
     them. So the host checks the version before it chooses such a mode for Korean.
 
+  **v59** retires `GET_LANG_LIST_PACKED` (cmd `27`): it NACKs (`P\x1b!`), like cmd `8` since
+  v2. Its one byte for the language code can name 256 codes, and all 256 are in use, so it
+  could not list another language with a private code. cmd `53` (v46) sends the codes as text.
+  - A host from v46 reads cmd `53` and is not affected. It asked cmd `27` only after cmd `53`
+    failed; that second way is gone.
+  - A host before v46 gets no language list. It already misread the list of a v49 or newer
+    firmware: it takes the low byte of the 2-byte count as the count, and every pair after
+    it is shifted by one byte.
+  - A host still needs cmd `27` and the frozen table for firmware v2..v45.
+
 ## HID protocol (host → firmware)
 - 64-byte raw HID reports; byte 0 = Report ID, byte 1 = Command ID, byte 2+ = payload
 - All responses are prefixed `"P\xNN."` (ACK) or `"P\xNN!"` (NACK)
@@ -981,8 +991,9 @@ reading before you change either one.
   | 34 | `47` op 2 GUIDE | the ripple follows a path of layer keys to a target layer |
   | 37 | `50` HW_ID | flash unique IDs of both halves; always ACKs, flag bits say which are valid |
   | 38 | `20` SET_UNICODE_MODE | value `6` MacCompose: macOS mode with F20 held instead of Option; RAM only |
-  | 46 | `53` LANG_SET | language set version + CRC32 (op 0), built-in codes 14 per report (op 1); cmd `27` stays for older hosts |
+  | 46 | `53` LANG_SET | language set version + CRC32 (op 0), built-in codes 14 per report (op 1) |
   | 47 | `53` ops 2, 3 | 9-byte language tags, 6 per report (op 2), tag CRC32 + slot tags (op 3); language keycodes at `0xA000` |
+  | 59 | `27` GET_LANG_LIST_PACKED | RETIRED and NACKs; `53` is the only language list |
 
   ⚠️ **v13's CLOSED range is the deliberate OPPOSITE of v10's open one, one command
   over.** An unknown SCRIPT falls through to the normal legend, so accepting it costs

@@ -109,6 +109,12 @@ Developers run these by hand, mostly while adding languages (the
   `keys_com/lang_layer.c`, from the `key_lut` language order and the host's
   `lang_regions.py`. Paste the output into `lang_layer.c`.
 
+### Checks
+
+- `check_all.sh [PolyKybdHost checkout]`: runs all nine checks of the language tables at the same
+  time (about 15 seconds), prints one line per check, and the output of the ones that fail. Needs
+  PyYAML, and libxkbcommon with the xkb files for the dead levels.
+
 ### Downloads
 
 - `dl-layouts.sh`: downloads CLDR release-42 keyboard XML files into `lang/layouts/`

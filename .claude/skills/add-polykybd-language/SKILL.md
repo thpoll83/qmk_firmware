@@ -191,6 +191,36 @@ To re-run a generator from scratch, delete the batch's layout files first
 (`git checkout -- lut/` restores the committed state; `git clean -n lut/` lists the
 new files). `git diff lut/` shows every changed cell.
 
+## 5b. What each system types, AltGr hints, dead keys
+
+A keycap shows what the reference layout of its language types on Windows, Linux and macOS. The
+column in `key_lut` is only the default; the data files below hold the rest. Sets 10 to 15
+(2026-12, 53 languages) used this order. Run everything from `PK/`:
+
+1. **`lang/cldr_writing.yaml`**: the letters, quotation marks and currency of the language. Add
+   the entry before you run cog. `gen_cldr_writing.py` writes it when CLDR has the language.
+2. **`lang/os_layouts.yaml`**: the reference layout per system (Windows KLID, xkb layout, Apple
+   source). A system without one gets `none: <reason>`, and when the characters of another system
+   are to be shown there, `same_as: <system>`. Then run `snapshot_os_layouts.py` for `os_typed.yaml`.
+3. `gen_os_legends.py --missing` lists the characters without a glyph: add the fonts and named
+   glyphs first (§4). Then `gen_os_legends.py --write` writes `os_legends.yaml`.
+4. **AltGr hints**: `gen_altgr_hints.py > /tmp/hints.txt`, then
+   `<host>/.venv/bin/python <host>/tools/apply_tuner.py /tmp/hints.txt --qmk <this repo>`. Repeat
+   until `gen_altgr_hints.py` prints nothing. An exception goes in `altgr_use.yaml` with its reason.
+5. **Dead keys**: `gen_dead_levels.py --host <host>` writes `dead_levels.yaml`.
+6. `dev/scripts/run_cog.sh`, also after a change of a legend or a named glyph: it writes
+   `lang_compact.h`, the tables that the firmware compiles.
+7. **`lang/scripts/check_all.sh <host>`** runs the nine checks in about 15 seconds. All must be ok.
+   A legend that differs on purpose: `check_legends_os.py --accept <reason> --only <language>
+   --why "<text>"`, after the maintainer agreed.
+8. Render all keys on the three systems, at rest, with Shift and with AltGr held, and **show the
+   pictures to the maintainer before the pull requests**. The maintainer corrected crowded keycaps
+   in sets 14 and 15. The rules that came out of it (two letters at rest at most, small second
+   letters, when a Shift letter is shown) are in `polykybd-claude/docs/glyph-decisions.md`. Follow
+   a pattern that other layouts already have, and ask before you change one.
+
+A key that types nothing has the legend `U" "`, not an empty cell: an empty one shows the US key.
+
 ## 6. Re-cog the generated files
 
 `lang/lut/` feeds the cog files below — re-cog **all** or the language is
@@ -257,6 +287,20 @@ If only cell *values* changed (not the language list/order), `keycode_helper.h`,
   **byte-identical across 3 repos** — edit one, `cp` to
   `PolyKybdHost/polyhost/services/` and `polykybd-ctnd/station/`, `cmp` to verify.
 
+- **Host data files.** After the font packs, copy or build these in the host checkout, and commit
+  them in the host PR:
+  1. Changed font packs: the `reship-fontpack-bundle` skill. A version increases once per
+     PUBLISHED host release, not per set.
+  2. Copies: `lang_sets.json`, `iso_lang_country.py`, `os_layouts.yaml`, `noto-fonts.yaml`,
+     `fontpack_render_settings.json`, `lang_flags.json`, `regional_flags.py`. Where each one goes:
+     the table in `polykybd-claude/CLAUDE.md`; `check_mirrors.sh` compares them.
+  3. `scripts/build_language_names.py`, `scripts/gen_os_layouts.py --qmk <qmk>`,
+     `scripts/build_flag_icons.py`, `scripts/gen_layout_letters.py` (needs the measured Windows and
+     macOS layouts and the CLDR files, see its docstring), and last
+     `scripts/export_preview_data.py --firmware <PK>`.
+- **Order of the pull requests**: rig, then host, then firmware, then rules. The HIL run of the
+  firmware PR uses the rig's `main`, and fails while the rig does not know a new private code.
+
 ## 8. Build
 
 ```bash
@@ -306,9 +350,10 @@ GET_LANG_LIST packets of 15 (a full packet means the next code opens a new
 ## 10. Commit (per-repo branch rules)
 
 Commit firmware (qmk), host (PolyKybdHost), and rig (polykybd-ctnd) separately on
-their branches. Document the batch in `PK/docs/lang/future-languages.md` (a STATUS
-section) and bump the `NUM_LANG`/packet note in the top `CLAUDE.md`. Don't push
-unless asked.
+their branches. Document the batch in its own page, `PK/docs/lang/language-set-<N>.md` (the
+languages, the decisions with their reason, fonts, what was tested and what was not), link it in
+`PK/docs/README.md`, and update the numbers in `PK/docs/lang/future-languages.md`. Add
+`lang/tests/set<N>_test.py`, which fails when a letter is missing. Don't push unless asked.
 
 ## Pitfalls (all hit this session)
 - ⚠️ **Right-to-left layouts show the on-screen bracket, not the typed one.** Arabic,

@@ -103,14 +103,17 @@ void poly_wake_from_idle(void) {
     update_performed();
 }
 
+bool wake_press_is_dead(void) {
+    const poly_sync_t* state = get_local_state();
+    return state->contrast == DISP_OFF && (state->flags & DEAD_KEY_ON_WAKEUP) != 0 && get_time_since_last_update() > get_turn_off_deadline_ms();
+}
+
 // Disables keypress if displays are turned off/in idle mode; restores brightness on wakeup.
 bool display_wakeup(keyrecord_t* record) {
     poly_sync_t* local_state = access_local_state();
     bool accept_keypress = true;
     if ((local_state->contrast==DISP_OFF || (local_state->flags & DISP_IDLE)!=0) && record->event.pressed) {
-        if(local_state->contrast==DISP_OFF && (local_state->flags&DEAD_KEY_ON_WAKEUP)!=0) {
-            accept_keypress = get_time_since_last_update() <= get_turn_off_deadline_ms();
-        }
+        accept_keypress = !wake_press_is_dead();
         // Stop the looping Eden idle screensaver immediately so update_displays() (no
         // longer blocked by startup_anim_active()) can repaint the woken legends.
         startup_anim_stop();

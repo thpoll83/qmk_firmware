@@ -447,7 +447,7 @@ def table(name, keys, first):
                 data[y * 2 + (x >> 3)] |= 0x80 >> (x & 7)
             body = ', '.join(f'0x{b:02x}' for b in data)
         else:
-            body = '0'     # two keys: never asked for
+            body = '0'  # two keys: never asked for
         out.append(f'    {{{body}}},  // U+{first + i:04X} {key}')
     return out + ['};']
 
@@ -489,8 +489,7 @@ def sheet(path):
         for y in range(SIZE):
             for x in range(SIZE):
                 box = [(ox + x) * scale, (oy + y) * scale]
-                im.paste((235, 245, 255) if (x, y) in ink else (0, 0, 0),
-                         (box[0], box[1], box[0] + scale - 1, box[1] + scale - 1))
+                im.paste((235, 245, 255) if (x, y) in ink else (0, 0, 0), (box[0], box[1], box[0] + scale - 1, box[1] + scale - 1))
     im.save(path)
 
 

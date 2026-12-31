@@ -17,8 +17,10 @@ extern "C" {
 
 enum { MOCK_IME = SAFE_RANGE, MOCK_EMOJI };
 
+static bool only_wakes; // wake_press_is_dead()
+
 bool process_record_user(uint16_t keycode, keyrecord_t* record) {
-    user_lang_type_early(keycode, record);
+    user_lang_type_early(keycode, record, only_wakes);
     if (keycode == MOCK_IME) {
         if (record->event.pressed && !user_lang_type_ime_key()) tap_code(KC_LANGUAGE_1);
         return false;
@@ -27,6 +29,7 @@ bool process_record_user(uint16_t keycode, keyrecord_t* record) {
         if (record->event.pressed) register_unicode(0x1F600);
         return false;
     }
+    if (only_wakes && record->event.pressed) return false;
     return !user_lang_type_record(keycode, record);
 }
 }
@@ -67,13 +70,20 @@ class ComputerLog {
                 if (text.size() >= 13 && text.compare(text.size() - 13, 13, "<Ctrl><Shift>") == 0) text.resize(text.size() - 13);
             } else {
                 text += name(static_cast<uint8_t>(k));
+                key_mods = mods;
             }
         }
     }
 
     std::string text;
+    uint8_t     key_mods = 0; // the modifiers in the report of the last key
 
-    bool nothing_held() const { return mods_ == 0 && keys_.empty() && hex_ < 0; }
+    uint8_t mods() const {
+        return mods_;
+    }
+    bool nothing_held() const {
+        return mods_ == 0 && keys_.empty() && hex_ < 0;
+    }
 
    private:
     void hex_key(uint8_t k) {
@@ -103,8 +113,7 @@ class ComputerLog {
         text += static_cast<char>(0x80 | (c & 0x3F));
     }
     static std::string name(uint8_t k) {
-        static const std::map<uint8_t, std::string> names = {{KC_ENTER, "<Enter>"}, {KC_ESCAPE, "<Esc>"}, {KC_BACKSPACE, "<Bspc>"}, {KC_SPACE, " "},
-                                                             {KC_LEFT, "<Left>"},   {KC_DOT, "."},        {KC_MINUS, "-"},        {KC_LANGUAGE_1, "<Lang1>"}};
+        static const std::map<uint8_t, std::string> names = {{KC_ENTER, "<Enter>"}, {KC_ESCAPE, "<Esc>"}, {KC_BACKSPACE, "<Bspc>"}, {KC_SPACE, " "}, {KC_LEFT, "<Left>"}, {KC_DOT, "."}, {KC_MINUS, "-"}, {KC_LANGUAGE_1, "<Lang1>"}};
         if (names.count(k)) return names.at(k);
         if (k >= KC_A && k <= KC_Z) return std::string(1, static_cast<char>('a' + k - KC_A));
         return std::string(1, "1234567890"[k - KC_1]);
@@ -127,10 +136,11 @@ class KoreanTyping : public TestFixture {
 
         uint8_t col = 0;
         for (uint16_t kc = KC_A; kc <= KC_Z; kc++) {
-            if (kc != KC_B && kc != KC_V && kc != KC_X && kc != KC_Z && kc != KC_C) add(kc, col % 10, col / 10), col++;
+            if (std::string("bcinpqvwxyz").find(static_cast<char>('a' + kc - KC_A)) == std::string::npos) add(kc, col % 10, col / 10), col++;
         }
-        const uint16_t others[] = {KC_SPACE, KC_ENTER, KC_BACKSPACE, KC_ESCAPE, KC_LEFT, KC_1, KC_DOT, KC_MINUS, KC_LEFT_CTRL, KC_LEFT_SHIFT, KC_LEFT_GUI, MOCK_IME, MOCK_EMOJI, MO(1), LSFT_T(KC_ESCAPE), RCTL_T(KC_ENTER), OSM(MOD_LSFT)};
-        for (uint16_t kc : others) add(kc, col % 10, col / 10), col++;
+        const uint16_t others[] = {KC_SPACE, KC_ENTER, KC_BACKSPACE, KC_ESCAPE, KC_LEFT, KC_1, KC_DOT, KC_MINUS, KC_LEFT_CTRL, KC_LEFT_SHIFT, KC_LEFT_GUI, MOCK_IME, MOCK_EMOJI, MO(1), LSFT_T(KC_ESCAPE), RCTL_T(KC_ENTER), RALT_T(KC_LEFT), OSM(MOD_LSFT), LM(1, MOD_LSFT), LM(1, MOD_LCTL)};
+        for (uint16_t kc : others)
+            add(kc, col % 10, col / 10), col++;
         ASSERT_LE(col, MATRIX_ROWS * MATRIX_COLS);
         set_keymap_keys();
     }
@@ -141,9 +151,18 @@ class KoreanTyping : public TestFixture {
         testing::Mock::VerifyAndClearExpectations(&driver);
     }
 
-    void press(uint16_t kc) { keys_.at(kc).press(); run_one_scan_loop(); }
-    void release(uint16_t kc) { keys_.at(kc).release(); run_one_scan_loop(); }
-    void tap(uint16_t kc) { press(kc); release(kc); }
+    void press(uint16_t kc) {
+        keys_.at(kc).press();
+        run_one_scan_loop();
+    }
+    void release(uint16_t kc) {
+        keys_.at(kc).release();
+        run_one_scan_loop();
+    }
+    void tap(uint16_t kc) {
+        press(kc);
+        release(kc);
+    }
     // Lower case: the key. Upper case: with Shift.
     void type(const std::string& s) {
         for (char c : s) {
@@ -163,7 +182,9 @@ class KoreanTyping : public TestFixture {
     ComputerLog log;
 
    private:
-    void add(uint16_t kc, uint8_t c, uint8_t r) { keys_.emplace(kc, KeymapKey(0, c, r, kc)); }
+    void add(uint16_t kc, uint8_t c, uint8_t r) {
+        keys_.emplace(kc, KeymapKey(0, c, r, kc));
+    }
     void set_keymap_keys() {
         for (auto& k : keys_) {
             add_key(k.second);
@@ -235,6 +256,7 @@ TEST_F(KoreanTyping, ASyllableGoesOutBeforeCtrlAndGui) {
     tap(KC_S);
     release(KC_LEFT_CTRL);
     EXPECT_EQ(sent(), "s") << "a shortcut, not ㄴ";
+    EXPECT_EQ(log.key_mods, MOD_BIT_LCTRL);
     type("sk");
     tap(KC_LEFT_GUI);
     EXPECT_EQ(sent(), "나<Gui>");
@@ -286,8 +308,79 @@ TEST_F(KoreanTyping, NoSyllableIsLostWhenTheModeOrTheLanguageChanges) {
     EXPECT_EQ(sent(), "나a");
 }
 
+TEST_F(KoreanTyping, OnlyAnotherModeEndsTheSyllable) {
+    type("r");
+    user_lang_set_typing(UOUT_TYPE_LEGENDS);
+    EXPECT_EQ(sent(), "") << "the same mode";
+    user_lang_set_typing(UOUT_TYPE_LEGENDS_US);
+    EXPECT_EQ(sent(), "ㄱ");
+    type("k");
+    user_lang_set_typing(UOUT_TYPE_LEGENDS);
+    EXPECT_EQ(sent(), "ㅏ");
+}
+
+TEST_F(KoreanTyping, AnotherLanguageEndsTheSyllableWithoutAKey) {
+    type("r");
+    user_lang_type_task();
+    EXPECT_EQ(sent(), "");
+    mock_state.lang = LANG_ENUS;
+    user_lang_type_task();
+    EXPECT_EQ(sent(), "ㄱ");
+    mock_state.lang = LANG_KOKR;
+    type("k ");
+    EXPECT_EQ(sent(), "ㅏ ");
+}
+
+TEST_F(KoreanTyping, APressThatOnlyWakesTheBoardKeepsTheSyllable) {
+    type("rk");
+    only_wakes = true;
+    tap(KC_LEFT);
+    tap(KC_LEFT_CTRL);
+    tap(KC_S);
+    EXPECT_EQ(sent(), "");
+    tap(MOCK_EMOJI);
+    EXPECT_EQ(sent(), "가😀") << "this one acts, so the syllable goes first";
+    only_wakes = false;
+    type("rk");
+    only_wakes = true;
+    tap(KC_LEFT);
+    only_wakes = false;
+    type("s ");
+    EXPECT_EQ(sent(), "간 ");
+}
+
+TEST_F(KoreanTyping, AnIntlLetterEndsTheSyllableFirst) {
+    type("rk");
+    user_lang_type_end_syllable(); // what latin_picker.c calls
+    register_unicode(0xE4);
+    type("s ");
+    EXPECT_EQ(sent(), "가äㄴ ");
+}
+
+TEST_F(KoreanTyping, ALayerKeyWithShiftKeepsTheSyllable) {
+    type("r");
+    press(LM(1, MOD_LSFT));
+    release(LM(1, MOD_LSFT));
+    type("k");
+    press(LM(1, MOD_LCTL));
+    EXPECT_EQ(sent(), "<Shift>가<Ctrl>");
+    release(LM(1, MOD_LCTL));
+}
+
+TEST_F(KoreanTyping, WinComposeGetsNoRightAltAfterASyllable) {
+    set_unicode_input_mode(UNICODE_MODE_WINCOMPOSE);
+    press(RALT_T(KC_LEFT));
+    idle_for(TAPPING_TERM + 1);
+    tap(KC_1); // ㄴ on AltGr
+    tap(KC_1);
+    EXPECT_NE(sent(), "") << "the first ㄴ was typed";
+    EXPECT_EQ(log.mods(), 0) << "right Alt goes out with the next key";
+    release(RALT_T(KC_LEFT));
+    tap(KC_ESCAPE);
+}
+
 TEST_F(KoreanTyping, AutoShiftKeepsTheOrder) {
-    user_lang_set_typing(UOUT_TYPE_LEGENDS_US);   // 1 is a key press here, not Unicode
+    user_lang_set_typing(UOUT_TYPE_LEGENDS_US); // 1 is a key press here, not Unicode
     autoshift_enable();
     press(KC_1);
     type("rksk");
@@ -355,7 +448,8 @@ static std::u32string framed() {
     uint32_t text[HANGUL_MAX_KEYS + 1];
     user_lang_type_done(text);
     std::u32string out;
-    for (int i = 0; text[i]; i++) out += (char32_t)text[i];
+    for (int i = 0; text[i]; i++)
+        out += (char32_t)text[i];
     return out;
 }
 
@@ -374,8 +468,8 @@ TEST_F(KoreanTyping, TheStatusDisplayFramesTheSyllableThatWasTyped) {
 }
 
 TEST_F(KoreanTyping, TheFrameGoesWhenAKeyReachesTheComputer) {
-    const std::u32string ga = {0x1100, 0x1161};
-    auto typed_ga = [&]() {
+    const std::u32string ga       = {0x1100, 0x1161};
+    auto                 typed_ga = [&]() {
         type("rk ");
         ASSERT_EQ(framed(), ga);
     };

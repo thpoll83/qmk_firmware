@@ -126,6 +126,8 @@ void poly_forget_suspended_overlays(void);
 // Wakes the displays on real user activity. Returns true if this call performed the
 // wake (so the caller can swallow the keypress that caused it).
 bool display_wakeup(keyrecord_t* record);
+// A press now only wakes the board: DEAD_KEY_ON_WAKEUP, and the displays are off long enough.
+bool wake_press_is_dead(void);
 // Wake from idle without a keypress (HID cmd 15 "stop idle", the demo's idle segment).
 void poly_wake_from_idle(void);
 

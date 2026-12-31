@@ -19,14 +19,12 @@ namespace {
 
 // The keys of each part of a syllable, in Unicode order. One character is one key; ㄲ ㄸ ㅃ
 // ㅆ ㅉ ㅒ ㅖ are one key with Shift.
-const std::u32string INITIALS = U"ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ";
-const std::vector<std::u32string> VOWELS = {
-    U"ㅏ", U"ㅐ", U"ㅑ", U"ㅒ", U"ㅓ", U"ㅔ", U"ㅕ", U"ㅖ", U"ㅗ", U"ㅗㅏ", U"ㅗㅐ",
-    U"ㅗㅣ", U"ㅛ", U"ㅜ", U"ㅜㅓ", U"ㅜㅔ", U"ㅜㅣ", U"ㅠ", U"ㅡ", U"ㅡㅣ", U"ㅣ",
+const std::u32string              INITIALS = U"ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ";
+const std::vector<std::u32string> VOWELS   = {
+    U"ㅏ", U"ㅐ", U"ㅑ", U"ㅒ", U"ㅓ", U"ㅔ", U"ㅕ", U"ㅖ", U"ㅗ", U"ㅗㅏ", U"ㅗㅐ", U"ㅗㅣ", U"ㅛ", U"ㅜ", U"ㅜㅓ", U"ㅜㅔ", U"ㅜㅣ", U"ㅠ", U"ㅡ", U"ㅡㅣ", U"ㅣ",
 };
 const std::vector<std::u32string> FINALS = {
-    U"", U"ㄱ", U"ㄲ", U"ㄱㅅ", U"ㄴ", U"ㄴㅈ", U"ㄴㅎ", U"ㄷ", U"ㄹ", U"ㄹㄱ", U"ㄹㅁ", U"ㄹㅂ", U"ㄹㅅ", U"ㄹㅌ",
-    U"ㄹㅍ", U"ㄹㅎ", U"ㅁ", U"ㅂ", U"ㅂㅅ", U"ㅅ", U"ㅆ", U"ㅇ", U"ㅈ", U"ㅊ", U"ㅋ", U"ㅌ", U"ㅍ", U"ㅎ",
+    U"", U"ㄱ", U"ㄲ", U"ㄱㅅ", U"ㄴ", U"ㄴㅈ", U"ㄴㅎ", U"ㄷ", U"ㄹ", U"ㄹㄱ", U"ㄹㅁ", U"ㄹㅂ", U"ㄹㅅ", U"ㄹㅌ", U"ㄹㅍ", U"ㄹㅎ", U"ㅁ", U"ㅂ", U"ㅂㅅ", U"ㅅ", U"ㅆ", U"ㅇ", U"ㅈ", U"ㅊ", U"ㅋ", U"ㅌ", U"ㅍ", U"ㅎ",
 };
 // Every key of the two-set layout: 26 keys, 7 of them with a second jamo on Shift.
 const std::u32string KEYS = U"ㅂㅈㄷㄱㅅㅛㅕㅑㅐㅔㅁㄴㅇㄹㅎㅗㅓㅏㅣㅋㅌㅊㅍㅠㅜㅡㅃㅉㄸㄲㅆㅒㅖ";
@@ -76,7 +74,8 @@ struct Typist {
         }
     }
     std::u32string type(const std::u32string &keys) {
-        for (char32_t k : keys) press(k);
+        for (char32_t k : keys)
+            press(k);
         press(U'\n');
         return field;
     }
@@ -92,7 +91,8 @@ bool same(const hangul_t &a, const hangul_t &b) {
 
 std::vector<char32_t> all_syllables() {
     std::vector<char32_t> v;
-    for (char32_t c = 0xAC00; c <= 0xD7A3; c++) v.push_back(c);
+    for (char32_t c = 0xAC00; c <= 0xD7A3; c++)
+        v.push_back(c);
     return v;
 }
 
@@ -128,9 +128,9 @@ TEST(Hangul, Words) {
     EXPECT_EQ(typed(U"ㅎㅏㄴㄱㅜㄱㅇㅓ"), U"한국어");
     EXPECT_EQ(typed(U"ㅇㅏㄴㄴㅕㅇㅎㅏㅅㅔㅇㅛ"), U"안녕하세요");
     EXPECT_EQ(typed(U"ㄱㅏㅁㅅㅏㅎㅏㅂㄴㅣㄷㅏ"), U"감사합니다");
-    EXPECT_EQ(typed(U"ㄱㅏㅂㅅㅇㅣ"), U"값이");          // a pair stays before ㅇ
-    EXPECT_EQ(typed(U"ㄱㅏㅂㅅㅣ"), U"갑시");            // and is split before a vowel
-    EXPECT_EQ(typed(U"ㅇㅓㅄㅓ"), U"어ㅄㅓ");             // ㅄ is no key: it ends the syllable
+    EXPECT_EQ(typed(U"ㄱㅏㅂㅅㅇㅣ"), U"값이"); // a pair stays before ㅇ
+    EXPECT_EQ(typed(U"ㄱㅏㅂㅅㅣ"), U"갑시");   // and is split before a vowel
+    EXPECT_EQ(typed(U"ㅇㅓㅄㅓ"), U"어ㅄㅓ");   // ㅄ is no key: it ends the syllable
     EXPECT_EQ(typed(U"ㅇㅓㅂㅅㅇㅓㅇㅛ"), U"없어요");
     EXPECT_EQ(typed(U"ㅇㅣㄹㄱㅇㅓ"), U"읽어");
     EXPECT_EQ(typed(U"ㅇㅣㄹㄱㅓ"), U"일거");
@@ -139,7 +139,7 @@ TEST(Hangul, Words) {
     EXPECT_EQ(typed(U"ㅇㅡㅣㅅㅏ"), U"의사");
     EXPECT_EQ(typed(U"ㅃㅏㄹㄹㅣ"), U"빨리");
     EXPECT_EQ(typed(U"ㅇㅣㅆㅇㅓㅆㅇㅓ"), U"있었어");
-    EXPECT_EQ(typed(U"ㅇㅣㅆㅓㅆㅇㅓ"), U"이썼어");        // ㅆ is one key and moves whole
+    EXPECT_EQ(typed(U"ㅇㅣㅆㅓㅆㅇㅓ"), U"이썼어"); // ㅆ is one key and moves whole
     EXPECT_EQ(typed(U"ㅂㅏㄲㅏㅌ"), U"바깥");
     EXPECT_EQ(typed(U"ㅂㅏㄲㄱㅗㅏ"), U"밖과");
 }
@@ -148,8 +148,8 @@ TEST(Hangul, JamoThatFormNoSyllable) {
     EXPECT_EQ(typed(U"ㅋㅋㅋ"), U"ㅋㅋㅋ");
     EXPECT_EQ(typed(U"ㅠㅠ"), U"ㅠㅠ");
     EXPECT_EQ(typed(U"ㅗㅏ"), U"ㅘ");
-    EXPECT_EQ(typed(U"ㄱㅅ"), U"ㄱㅅ");                  // two initials do not become ㄳ
-    EXPECT_EQ(typed(U"ㅏㄱㅏ"), U"ㅏ가");                // a vowel alone takes no final
+    EXPECT_EQ(typed(U"ㄱㅅ"), U"ㄱㅅ");   // two initials do not become ㄳ
+    EXPECT_EQ(typed(U"ㅏㄱㅏ"), U"ㅏ가"); // a vowel alone takes no final
     EXPECT_EQ(typed(U"ㄱㅏㅏ"), U"가ㅏ");
     EXPECT_EQ(typed(U"ㄱㅗㅓ"), U"고ㅓ");
 }
@@ -203,7 +203,8 @@ TEST(Hangul, NoKeyIsLostOrAdded) {
     std::uniform_int_distribution<size_t> key(0, KEYS.size() - 1);
     for (int round = 0; round < 50000; round++) {
         std::u32string keys;
-        for (int i = 0; i < 12; i++) keys += KEYS[key(rng)];
+        for (int i = 0; i < 12; i++)
+            keys += KEYS[key(rng)];
         std::u32string back;
         for (char32_t c : keys_of(typed(keys))) {
             // Vowel pairs without an initial are one character: ㅗ ㅏ is ㅘ.
@@ -294,13 +295,15 @@ TEST(Hangul, ConjoiningAndCompatibilityJamoAreTheSameKeys) {
         EXPECT_TRUE(same(a, b)) << std::hex << (uint32_t)k;
     }
     std::u32string keys;
-    for (char32_t k : keys_of(U"괁뷁")) keys += conjoining(k);
+    for (char32_t k : keys_of(U"괁뷁"))
+        keys += conjoining(k);
     EXPECT_EQ(typed(keys), U"괁뷁");
 }
 
 TEST(Hangul, OnlyKeysAreJamo) {
     size_t n = 0;
-    for (uint32_t c = 0; c < 0x11000; c++) n += hangul_is_jamo(c);
+    for (uint32_t c = 0; c < 0x11000; c++)
+        n += hangul_is_jamo(c);
     EXPECT_EQ(n, 2u * (19u + 21u));
     for (uint32_t c : {0x0u, 0x61u, 0x10FFu, 0x1113u, 0x1160u, 0x1176u, 0x11A8u, 0x3130u, 0x3133u /* ㄳ */, 0x3164u, 0xAC00u, 0x110001u}) {
         EXPECT_FALSE(hangul_is_jamo(c)) << std::hex << c;
@@ -332,7 +335,8 @@ TEST(Hangul, ATypedCharacterSplitsIntoTheKeysThatMadeIt) {
         return std::u32string(out, out + n);
     };
     auto conjoined = [](std::u32string keys) {
-        for (char32_t &k : keys) k = conjoining(k);
+        for (char32_t &k : keys)
+            k = conjoining(k);
         return keys;
     };
     for (char32_t c = 0xAC00; c <= 0xD7A3; c++) {
@@ -342,18 +346,21 @@ TEST(Hangul, ATypedCharacterSplitsIntoTheKeysThatMadeIt) {
     }
     EXPECT_EQ(split(U'ㅋ'), conjoined(U"ㅋ"));
     EXPECT_EQ(split(U'ㅘ'), conjoined(U"ㅗㅏ"));
-    for (char32_t c : {0x0, 0x20, 0x41, 0xABFF, 0xD7A4, 0x1F600}) EXPECT_EQ(split(c), U"") << std::hex << (uint32_t)c;
+    for (char32_t c : {0x0, 0x20, 0x41, 0xABFF, 0xD7A4, 0x1F600})
+        EXPECT_EQ(split(c), U"") << std::hex << (uint32_t)c;
 }
 
 TEST(Hangul, TheKeysOfTheWaitingSyllable) {
     for (char32_t c : all_syllables()) {
         const std::u32string keys = keys_of(std::u32string(1, c));
         hangul_t             h    = {0, 0, 0};
-        for (char32_t k : keys) hangul_type(&h, k);
+        for (char32_t k : keys)
+            hangul_type(&h, k);
         uint32_t      out[HANGUL_MAX_KEYS];
         const uint8_t n = hangul_keys(&h, out);
         ASSERT_EQ(n, keys.size());
         ASSERT_LE(n, HANGUL_MAX_KEYS);
-        for (uint8_t i = 0; i < n; i++) ASSERT_EQ(out[i], (uint32_t)conjoining(keys[i])) << std::hex << (uint32_t)c;
+        for (uint8_t i = 0; i < n; i++)
+            ASSERT_EQ(out[i], (uint32_t)conjoining(keys[i])) << std::hex << (uint32_t)c;
     }
 }

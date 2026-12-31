@@ -285,7 +285,8 @@ complete, then types it as one character.
   the computer.
 - **Every other key** types the syllable and then acts: Space, Enter, Esc, an arrow, an
   emoji. Ctrl, Alt, AltGr and GUI type it when they go down, before the computer sees them.
-  Shift and the layer keys leave it waiting. Another language or typing mode types it.
+  Shift, the layer keys and a layer key with Shift leave it waiting. Another language or
+  typing mode types it at once. A press that only wakes the board leaves it waiting.
 - **한/영 (`KC_IME`)** switches between Hangul and Latin letters in the keyboard and sends
   nothing to the computer. The keycaps then show the en-US legends (`poly_legend_lang()`,
   synced as `TYPING_LATIN`). The keyboard starts in Hangul after each power-on.

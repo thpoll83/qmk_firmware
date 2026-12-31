@@ -223,6 +223,7 @@ void master_state_sync_tick(void) {
             access_local_state()->active_os = os;
             request_disp_refresh();   // OS or auto/pin mode changed -> re-render legends + icon
         }
+        user_lang_type_task();
         const uint8_t typing = user_lang_type_latin() ? TYPING_LATIN : 0u;
         if (access_local_state()->typing_flags != typing) {
             access_local_state()->typing_flags = typing;

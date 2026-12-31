@@ -26,11 +26,11 @@ import time
 NAME = "probe: count lost raw HID replies"
 VID, PIDS = 0x2021, (0x2007, 0x2008)
 USAGE_PAGE, USAGE = 0xFF61, 0x62
-CMDS = (7, 8)               # GET_LANG, and the retired GET_LANG_LIST
-WAIT_MS = 100               # no answer after this time: lost
-AWAKE = 15                  # IDLE_STATE, with 0: not idle
+CMDS = (7, 8)  # GET_LANG, and the retired GET_LANG_LIST
+WAIT_MS = 100  # no answer after this time: lost
+AWAKE = 15  # IDLE_STATE, with 0: not idle
 AWAKE_S = 20
-QUICK_MS = 1.5              # an answer this fast was collected in the next USB cycle
+QUICK_MS = 1.5  # an answer this fast was collected in the next USB cycle
 
 
 def stay_awake(dev):
@@ -47,9 +47,9 @@ def count(dev, requests, log):
     """Send the requests and log the result. Returns the number of losses."""
     while dev.read(64, timeout=50):
         pass
-    times = collections.Counter()       # answer time in 0.25 ms steps
-    runs = collections.Counter()        # how many answers were lost in a row
-    late = other = done = lost_now = lost = 0
+    times = collections.Counter()  # answer time in 0.25 ms steps
+    runs = collections.Counter()  # how many answers were lost in a row
+    unsure = late = other = done = lost_now = lost = 0
     t0 = shown = time.perf_counter()
     awake = 0.0
     try:
@@ -67,14 +67,18 @@ def count(dev, requests, log):
                 if not r or (r[0] == 0x50 and r[1] == cmd):
                     break
                 if r[0] == 0x50 and r[1] in CMDS:
-                    late += 1           # the answer to an earlier request
+                    late += 1  # the answer to an earlier request
                 else:
-                    other += 1          # an answer to another program
+                    other += 1  # an answer to another program
             if not r:
                 lost += 1
                 lost_now += 1
             else:
-                times[min(int((time.perf_counter() - t) * 4000), 40)] += 1
+                # After two losses this can be the late answer to the same command before.
+                if lost_now >= len(CMDS):
+                    unsure += 1
+                else:
+                    times[min(int((time.perf_counter() - t) * 4000), 40)] += 1
                 if lost_now:
                     runs[lost_now] += 1
                     lost_now = 0
@@ -97,11 +101,11 @@ def count(dev, requests, log):
         f"{done} requests in {time.perf_counter() - t0:.0f} s")
     log(f"losses: {sum(runs.values())}   answers lost: {lost}   "
         f"lost in a row: {dict(sorted(runs.items()))}")
-    log("answer time after the request: " + ", ".join(
-        f"{'4 ms or more' if c == 4 else f'{c}-{c + 1} ms'}: {100 * cycles[c] / n:.1f}%" for c in sorted(cycles)))
+    log("answer time after the request: " + ", ".join(f"{'4 ms or more' if c == 4 else f'{c}-{c + 1} ms'}: {100 * cycles[c] / n:.1f}%" for c in sorted(cycles)))
     quick = sum(c for step, c in times.items() if step < QUICK_MS * 4)
     log(f"quick answers (under {QUICK_MS} ms), only these start a loss: {quick}")
     log("in 0.25 ms steps: " + " ".join(f"{s / 4:g}:{times[s]}" for s in sorted(times)))
+    log(f"answers after two or more losses, not in the times above: {unsure}")
     log(f"late answers: {late}   answers to another program: {other}")
     if other:
         log("Another program is using the keyboard. Quit PolyKybdHost and run this again.")
@@ -115,15 +119,16 @@ def probe(raw, log):
     if not link.open(timeout_s=10.0):
         log(f"  cannot open the raw HID interface: {link.last_error}")
         return False
-    count(link._dev, 50000, lambda s: log(f"[probe] {s}"))
-    link.close()
+    try:
+        count(link._dev, 50000, lambda s: log(f"[probe] {s}"))
+    finally:
+        link.close()
     return True
 
 
 def load_hid():
     """The hid package, with the hidapi library that PolyKybdHost brings."""
-    for folder in (os.getcwd(), os.path.dirname(os.path.abspath(__file__)),
-                   os.path.join(os.environ.get("LOCALAPPDATA", ""), "PolyKybdHost")):
+    for folder in (os.getcwd(), os.path.dirname(os.path.abspath(__file__)), os.path.join(os.environ.get("LOCALAPPDATA", ""), "PolyKybdHost")):
         if os.path.isfile(os.path.join(folder, "polyhost", "device", "hid_helper.py")):
             sys.path.insert(0, folder)
             from polyhost.device import hid_helper
@@ -141,8 +146,7 @@ def main():
     except ValueError:
         sys.exit("The option must be a number of requests, for example 50000.")
     hid = load_hid()
-    found = [d for d in hid.enumerate(VID, 0) if d["product_id"] in PIDS
-             and d["usage_page"] == USAGE_PAGE and d["usage"] == USAGE]
+    found = [d for d in hid.enumerate(VID, 0) if d["product_id"] in PIDS and d["usage_page"] == USAGE_PAGE and d["usage"] == USAGE]
     if not found:
         sys.exit("No PolyKybd found. Is it plugged in?")
     dev = hid.Device(path=found[0]["path"])

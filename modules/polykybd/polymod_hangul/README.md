@@ -36,7 +36,8 @@ if (p.done) return false;   // the key has done its work
 - A vowel after a final takes the final, or the second half of a double final, as its initial.
 - Seven vowels and eleven finals are two keys. ㄲ ㄸ ㅃ ㅆ ㅉ ㅒ ㅖ are keys of their own (Shift).
 - ㄸ ㅃ ㅉ are never a final. They start a new syllable.
-- Backspace takes back one key, not one jamo: 과 becomes 고.
+- Backspace takes back one key, not one jamo: 과 becomes 고. The module does not know if one of
+  the seven vowels came from one key, as on some three-set layouts: it counts as two.
 - Jamo that form no syllable are given as compatibility jamo (ㅋㅋ).
 
 `keyboards/polykybd/keys_com/user_lang_type.c` uses the module. What the keyboard does with

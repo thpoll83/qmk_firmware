@@ -19,15 +19,15 @@
 // The syllable that waits. Every number counts from 1 in Unicode order, 0 is none. All
 // zeros: nothing waits.
 typedef struct {
-    uint8_t initial;            // 1..19: ㄱ ㄲ ㄴ .. ㅎ
-    uint8_t vowel;              // 1..21: ㅏ ㅐ ㅑ .. ㅣ
-    uint8_t final;              // 1..27: ㄱ ㄲ ㄳ .. ㅎ; only after an initial and a vowel
+    uint8_t initial; // 1..19: ㄱ ㄲ ㄴ .. ㅎ
+    uint8_t vowel;   // 1..21: ㅏ ㅐ ㅑ .. ㅣ
+    uint8_t final;   // 1..27: ㄱ ㄲ ㄳ .. ㅎ; only after an initial and a vowel
 } hangul_t;
 
 // What one key press does.
 typedef struct {
-    uint32_t text;              // the character to send first, 0 for none
-    bool     done;              // the press is used up. false: the key then does its own job
+    uint32_t text; // the character to send first, 0 for none
+    bool     done; // the press is used up. false: the key then does its own job
 } hangul_press_t;
 
 // Does this code point name a jamo that a key can type?

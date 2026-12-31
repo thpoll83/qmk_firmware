@@ -106,7 +106,8 @@ class KanaTyping : public TestFixture {
     }
     // Everything that is on its way.
     std::string all_sent() {
-        for (int i = 0; i < KANA_MAX * 15; i++) run_one_scan_loop();
+        for (int i = 0; i < KANA_MAX * 15; i++)
+            run_one_scan_loop();
         return sent();
     }
     uint8_t waits() {
@@ -151,7 +152,8 @@ TEST_F(KanaTyping, TheKeysAreReadBetweenTwoCharacters) {
     press(KC_ENTER);
     EXPECT_EQ(sent(), "あ");
     // The debounce sees a key in one pass and takes it in one at least 5 ms later.
-    for (int i = 0; i < 9; i++) run_one_scan_loop();
+    for (int i = 0; i < 9; i++)
+        run_one_scan_loop();
     EXPECT_EQ(sent(), "");
     run_one_scan_loop();
     EXPECT_EQ(sent(), "い");
@@ -290,6 +292,18 @@ TEST_F(KanaTyping, NothingIsLostWhenTheModeOrTheLanguageChanges) {
     mock_state.lang = LANG_ENUS;
     type("a");
     EXPECT_EQ(sent(), "あいうa") << "the text that had ended, too";
+}
+
+TEST_F(KanaTyping, TextOnItsWayComesBeforeKoreanTyping) {
+    mock_state.lang = LANG_KOKR;
+    tap(MOCK_IME); // Korean types Latin letters
+    mock_state.lang = LANG_JAJP;
+    type("aiueo\n");
+    mock_state.lang = LANG_KOKR; // the host changes the language
+    run_one_scan_loop();
+    type("a");
+    EXPECT_EQ(all_sent(), "あいうえおa");
+    tap(MOCK_IME); // back to Hangul
 }
 
 TEST_F(KanaTyping, APressThatOnlyWakesTheBoardKeepsTheText) {

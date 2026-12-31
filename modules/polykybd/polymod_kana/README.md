@@ -40,8 +40,8 @@ if (cp) register_unicode(cp);
 - Letters that make no kana stay as they are.
 - The spellings include those of libkkc's default table, except `z` with a sign or h j k l.
   `tha` is てゃ, not てぁ.
-- The signs `- , . [ ] / ~ ! ?` become ー 、 。 「 」 ・ 〜 ！ ？. The other signs, digits and
-  capitals stay.
+- The signs `, . [ ] / ~ ! ?` become 、 。 「 」 ・ 〜 ！ ？. `-` becomes ー only while text waits.
+  The other signs, digits and capitals stay.
 
 `keyboards/polykybd/keys_com/user_lang_type.c` uses the module. What the keyboard does with
 it: `keyboards/polykybd/docs/features/user-languages.md` → *Japanese kana*.

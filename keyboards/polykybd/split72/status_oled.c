@@ -295,7 +295,8 @@ static void draw_kana(int8_t left, int8_t right, int8_t baseline, const uint32_t
     }
     if(!user_lang_type_blink_on()) n -= open;
     for(int8_t x = left; first < n; ++first, x += width) {
-        kdisp_draw_bitmap(x, (int8_t)(baseline - 9), kana_small(text[first], &width), (int8_t)width, KANA_SMALL_SIZE);
+        const uint8_t* bitmap = kana_small(text[first], &width);   // sets width: before the call
+        kdisp_draw_bitmap(x, (int8_t)(baseline - 9), bitmap, (int8_t)width, KANA_SMALL_SIZE);
     }
 }
 

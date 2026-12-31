@@ -35,6 +35,7 @@ static const struct {
 // The letters before the vowel, then two characters for each of a i u e o. A space is no
 // character: for the second one the kana is alone, for the first one there is no kana.
 #define ONSET_MAX 3
+// clang-format off
 static const struct {
     char     onset[ONSET_MAX + 1];
     uint16_t kana[11];
@@ -56,6 +57,7 @@ static const struct {
     {"xts", u"    っ     "},     {"lts", u"    っ     "},     {"xw", u"ゎ ゐ   ゑ   "},   {"lw", u"ゎ ゐ   ゑ   "},
     {"xk", u"ヵ     ヶ   "},     {"lk", u"ヵ     ヶ   "},
 };
+// clang-format on
 #define ROWS (sizeof(rows) / sizeof(rows[0]))
 
 static bool is_letter(uint32_t c) {
@@ -66,7 +68,8 @@ static bool is_letter(uint32_t c) {
 static uint8_t vowel_of(uint32_t c) {
     static const char vowels[] = "aiueo";
     uint8_t           v        = 0;
-    while (v < 5u && (uint32_t)(uint8_t)vowels[v] != c) v++;
+    while (v < 5u && (uint32_t)(uint8_t)vowels[v] != c)
+        v++;
     return v;
 }
 
@@ -93,7 +96,8 @@ static uint32_t japanese_sign(uint32_t cp) {
 
 static uint8_t onset_length(const char *onset) {
     uint8_t n = 0;
-    while (onset[n]) n++;
+    while (onset[n])
+        n++;
     return n;
 }
 
@@ -105,7 +109,8 @@ static void type_vowel(kana_t *k, uint8_t vowel) {
         const uint8_t length = onset_length(rows[r].onset);
         if (length <= best_length || length > k->n - k->sends || rows[r].kana[2 * vowel] == ' ') continue;
         uint8_t i = 0;
-        while (i < length && k->text[k->n - length + i] == (uint8_t)rows[r].onset[i]) i++;
+        while (i < length && k->text[k->n - length + i] == (uint8_t)rows[r].onset[i])
+            i++;
         if (i == length) {
             best        = r;
             best_length = length;
@@ -154,7 +159,8 @@ uint32_t kana_next(kana_t *k) {
     const uint32_t cp = to_char(k->text[0]);
     k->sends--;
     k->n--;
-    for (uint8_t i = 0; i < k->n; i++) k->text[i] = k->text[i + 1u];
+    for (uint8_t i = 0; i < k->n; i++)
+        k->text[i] = k->text[i + 1u];
     return cp;
 }
 

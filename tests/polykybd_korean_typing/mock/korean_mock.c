@@ -42,7 +42,7 @@ const uint32_t* translate_keycode(poly_lang_t lang, uint16_t kc, bool shift, boo
 }
 
 const uint32_t* translate_keycode_altgr_hint(poly_lang_t lang, uint16_t kc, bool shift) {
-    if (lang == LANG_JAJP && kc == KC_A && !shift) return U"\u3061"; // the kana of the key
+    if (lang == LANG_JAJP && kc == KC_A && !shift) return U"\u3061";     // the kana of the key
     return lang == LANG_KOKR && kc == KC_1 && !shift ? U"\u1102" : NULL; // as on a user language
 }
 altgr_digits_t lang_altgr_digits(poly_lang_t lang) {

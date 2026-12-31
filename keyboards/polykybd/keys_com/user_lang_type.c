@@ -177,7 +177,8 @@ static makes_t makes(poly_lang_t lang) {
 
 void user_lang_type_task(void) {
     const makes_t now = makes(get_local_state()->lang);
-    if ((hangul_waiting(&s_hangul) && now != MAKES_HANGUL) || (kana_waiting(&s_kana) && now != MAKES_KANA)) {
+    // Kana that Enter ended counts too: kana_waiting() is false for it.
+    if ((hangul_waiting(&s_hangul) && now != MAKES_HANGUL) || (s_kana.n != 0u && now != MAKES_KANA)) {
         user_lang_type_end_text();
     }
     if (s_sent_passes) s_sent_passes--;

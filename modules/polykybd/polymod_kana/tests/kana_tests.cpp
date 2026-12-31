@@ -39,7 +39,8 @@ class Typist {
     std::u32string field;
 
     void send_all() {
-        while (uint32_t c = kana_next(&k)) field += (char32_t)c;
+        while (uint32_t c = kana_next(&k))
+            field += (char32_t)c;
     }
     Typist &type(const std::string &keys, bool send = true) {
         for (char c : keys) {
@@ -88,11 +89,14 @@ TEST(Kana, TheTextWaitsUntilEnter) {
 
 TEST(Kana, TheFiftySounds) {
     const std::vector<std::pair<std::string, std::string>> lines = {
+        // clang-format off
         {"aiueo", "あいうえお"},     {"kakikukeko", "かきくけこ"}, {"sasisuseso", "さしすせそ"}, {"tatituteto", "たちつてと"}, {"naninuneno", "なにぬねの"},
         {"hahihuheho", "はひふへほ"}, {"mamimumemo", "まみむめも"}, {"yayuyo", "やゆよ"},         {"rarirurero", "らりるれろ"}, {"wawonn", "わをん"},
         {"gagigugego", "がぎぐげご"}, {"zazizuzezo", "ざじずぜぞ"}, {"dadidudedo", "だぢづでど"}, {"babibubebo", "ばびぶべぼ"}, {"papipupepo", "ぱぴぷぺぽ"},
+        // clang-format on
     };
-    for (const auto &line : lines) EXPECT_EQ(typed(line.first), line.second);
+    for (const auto &line : lines)
+        EXPECT_EQ(typed(line.first), line.second);
 }
 
 TEST(Kana, BothSpellingsOfASound) {
@@ -207,7 +211,8 @@ TEST(Kana, ALettersOfTheSentTextIsNotPartOfTheNextOne) {
 TEST(Kana, ALongTextLosesNothing) {
     Typist      t;
     std::string all;
-    for (int i = 0; i < KANA_MAX; i++) all += "か", t.type("ka", false);
+    for (int i = 0; i < KANA_MAX; i++)
+        all += "か", t.type("ka", false);
     EXPECT_EQ(t.sent(), "") << "the most that waits";
     EXPECT_EQ(t.waits(), all);
     t.type("n", false);

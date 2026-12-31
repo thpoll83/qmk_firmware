@@ -277,21 +277,40 @@ TEST_F(KanaTyping, WithoutTheModeTheComputersInputMethodGetsTheKeys) {
     EXPECT_EQ(all_sent(), "ka ");
 }
 
-TEST_F(KanaTyping, NothingIsLostWhenTheModeOrTheLanguageChanges) {
-    type("ka");
+TEST_F(KanaTyping, TextThatHasNotEndedIsGoneWhenUnicodeTypingIsTurnedOff) {
+    type("aiu\nkaky");
     user_lang_set_typing(UOUT_TYPE_KEYS);
-    EXPECT_EQ(sent(), "か");
+    EXPECT_EQ(all_sent(), "あいう") << "Enter ended this part";
     user_lang_set_typing(UOUT_TYPE_LEGENDS);
+    EXPECT_EQ(waits(), 0);
+}
+
+TEST_F(KanaTyping, TheTwoLegendsModesKeepTheText) {
+    type("ky");
+    user_lang_set_typing(UOUT_TYPE_LEGENDS_US);
+    EXPECT_EQ(all_sent(), "");
+    type("a");
+    user_lang_set_typing(UOUT_TYPE_LEGENDS);
+    type("\n");
+    EXPECT_EQ(all_sent(), "きゃ");
+}
+
+TEST_F(KanaTyping, TextThatHasNotEndedIsGoneInAnotherLanguage) {
     type("kan");
     mock_state.lang = LANG_ENUS;
     run_one_scan_loop();
-    EXPECT_EQ(sent(), "かん");
+    mock_state.lang = LANG_JAJP;
+    EXPECT_EQ(waits(), 0);
+    type("ka");
+    mock_state.lang = LANG_JAUS;
+    run_one_scan_loop();
+    EXPECT_EQ(waits(), 0) << "the other Japanese layout is another language too";
     mock_state.lang = LANG_JAJP;
     stopped         = true;
-    type("aiu\n");
+    type("aiu\nka");
     mock_state.lang = LANG_ENUS;
     type("a");
-    EXPECT_EQ(sent(), "あいうa") << "the text that had ended, too";
+    EXPECT_EQ(sent(), "あいうa") << "the text that had ended comes first";
 }
 
 TEST_F(KanaTyping, TextOnItsWayComesBeforeKoreanTyping) {

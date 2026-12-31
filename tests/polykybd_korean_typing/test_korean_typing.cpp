@@ -14,6 +14,7 @@ extern "C" {
 #include "korean_mock.h"
 #include "lang/lang_lut.h"
 #include "base/user_lang_output.h"
+#include "keys_com/keycode_helper.h"
 #include "keys_com/user_lang_type.h"
 
 enum { MOCK_IME = SAFE_RANGE, MOCK_EMOJI };
@@ -212,38 +213,51 @@ TEST_F(KoreanTyping, WithoutTheModeTheComputersInputMethodGetsTheKeys) {
     EXPECT_EQ(sent(), "gks<Lang1>");
 }
 
-TEST_F(KoreanTyping, NoSyllableIsLostWhenTheModeOrTheLanguageChanges) {
-    type("rk");
+TEST_F(KoreanTyping, TheSyllableIsGoneWhenUnicodeTypingIsTurnedOff) {
+    type("gksrm"); // 한 is sent, 그 waits
     user_lang_set_typing(UOUT_TYPE_KEYS);
-    EXPECT_EQ(sent(), "가");
     user_lang_set_typing(UOUT_TYPE_LEGENDS);
-    type("sk");
-    mock_state.lang = LANG_ENUS;
-    type("a");
-    EXPECT_EQ(sent(), "나a");
+    type("sk ");
+    EXPECT_EQ(sent(), "한나 ");
 }
 
-TEST_F(KoreanTyping, OnlyAnotherModeEndsTheSyllable) {
+TEST_F(KoreanTyping, TheTwoLegendsModesKeepTheSyllable) {
     type("r");
-    user_lang_set_typing(UOUT_TYPE_LEGENDS);
-    EXPECT_EQ(sent(), "") << "the same mode";
     user_lang_set_typing(UOUT_TYPE_LEGENDS_US);
-    EXPECT_EQ(sent(), "ㄱ");
     type("k");
     user_lang_set_typing(UOUT_TYPE_LEGENDS);
-    EXPECT_EQ(sent(), "ㅏ");
+    type("s ");
+    EXPECT_EQ(sent(), "간 ");
 }
 
-TEST_F(KoreanTyping, AnotherLanguageEndsTheSyllableWithoutAKey) {
+TEST_F(KoreanTyping, TheSyllableIsGoneInAnotherLanguage) {
+    type("gksrm");
+    mock_state.lang = LANG_ENUS;
+    type("a"); // no pass of the main loop in between
+    EXPECT_EQ(sent(), "한a");
+    mock_state.lang = LANG_KOKR;
     type("r");
-    user_lang_type_task();
-    EXPECT_EQ(sent(), "");
     mock_state.lang = LANG_ENUS;
     user_lang_type_task();
-    EXPECT_EQ(sent(), "ㄱ");
     mock_state.lang = LANG_KOKR;
     type("k ");
     EXPECT_EQ(sent(), "ㅏ ");
+}
+
+TEST_F(KoreanTyping, ALanguageKeyEndsTheSyllableOnlyWithAnotherLanguage) {
+    for (uint16_t kc : {(uint16_t)KC_LANG, (uint16_t)KC_LANG_CAT_BASE, (uint16_t)LSLOT(0), (uint16_t)(KC_LANG_END - 1), (uint16_t)KCL_ENUS, (uint16_t)(KCL_END - 1)}) {
+        keyrecord_t record   = {};
+        record.event.pressed = true;
+        type("r");
+        user_lang_type_early(kc, &record, false);
+        type("k ");
+        EXPECT_EQ(sent(), "가 ") << kc;
+    }
+    keyrecord_t record   = {};
+    record.event.pressed = true;
+    type("r");
+    user_lang_type_early(KC_LANG_CAT_BASE - 1, &record, false);
+    EXPECT_EQ(sent(), "ㄱ") << "the keycode before them is another key";
 }
 
 TEST_F(KoreanTyping, APressThatOnlyWakesTheBoardKeepsTheSyllable) {
@@ -380,6 +394,18 @@ TEST_F(KoreanTyping, TheStatusDisplayFramesTheSyllableThatWasTyped) {
     EXPECT_EQ(framed(), ro) << "the key that ended the syllable";
     type("r");
     EXPECT_EQ(framed(), ro) << "until the next one is typed";
+}
+
+TEST_F(KoreanTyping, TheFrameGoesWithAnotherLanguage) {
+    type("rks");
+    mock_state.lang = LANG_ENUS;
+    user_lang_type_task();
+    mock_state.lang = LANG_KOKR;
+    type("rk ");
+    EXPECT_NE(framed(), U"");
+    mock_state.lang = LANG_ENUS;
+    user_lang_type_task();
+    EXPECT_EQ(framed(), U"");
 }
 
 TEST_F(KoreanTyping, TheFrameGoesWhenAKeyReachesTheComputer) {

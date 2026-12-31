@@ -42,6 +42,9 @@ kana_press_t kana_press(kana_t *k, kana_key_t key, uint32_t cp);
 // End the text: all of it goes to the computer. An n at the end becomes ん.
 void kana_end(kana_t *k);
 
+// Forget the text that waits. What has ended is still on its way.
+void kana_drop(kana_t *k);
+
 // The next character for the computer, 0 when none is on its way.
 uint32_t kana_next(kana_t *k);
 

@@ -57,6 +57,8 @@ static hangul_t s_hangul;
 static bool     s_hangul_latin;
 static kana_t   s_kana;
 static bool     s_kana_latin;
+// The language the text that waits was typed in.
+static poly_lang_t s_text_lang;
 // The syllable that was typed last, for the status display. Empty after a key that went to
 // the computer: the text before the cursor can be another one then.
 static hangul_t s_hangul_done;
@@ -149,17 +151,6 @@ void user_lang_type_end_text(void) {
     type_kana();
 }
 
-bool user_lang_set_typing(uint8_t typing) {
-    if (typing > UOUT_TYPE_LEGENDS) return false;
-    if (typing != s_typing) user_lang_type_end_text();
-    if (typing < UOUT_TYPE_ALL) {   // the modes with Unicode kept these back
-        send_waiting_altgr();
-        s_dead.n = 0;
-    }
-    s_typing = typing;
-    return true;
-}
-
 // Does the keyboard make the text of this language itself, whatever KC_IME chose? A user
 // language with outputs of its own types those.
 typedef enum { MAKES_NONE, MAKES_HANGUL, MAKES_KANA } makes_t;
@@ -175,12 +166,33 @@ static makes_t makes(poly_lang_t lang) {
     }
 }
 
-void user_lang_type_task(void) {
-    const makes_t now = makes(get_local_state()->lang);
-    // Kana that Enter ended counts too: kana_waiting() is false for it.
-    if ((hangul_waiting(&s_hangul) && now != MAKES_HANGUL) || (s_kana.n != 0u && now != MAKES_KANA)) {
-        user_lang_type_end_text();
+// Another language, or a typing mode in which the keyboard does not make the text: what waits
+// is forgotten (maintainer's rule, 2026-12-31). Text that has ended still goes out.
+static void drop_after_switch(void) {
+    const poly_lang_t lang  = get_local_state()->lang;
+    const makes_t     now   = makes(lang);
+    const bool        other = lang != s_text_lang;
+    s_text_lang             = lang;
+    if (other || now != MAKES_HANGUL) {
+        hangul_flush(&s_hangul);
+        s_hangul_done = (hangul_t){0};
     }
+    if (other || now != MAKES_KANA) kana_drop(&s_kana);
+}
+
+bool user_lang_set_typing(uint8_t typing) {
+    if (typing > UOUT_TYPE_LEGENDS) return false;
+    if (typing < UOUT_TYPE_ALL) {   // the modes with Unicode kept these back
+        send_waiting_altgr();
+        s_dead.n = 0;
+    }
+    s_typing = typing;
+    drop_after_switch();
+    return true;
+}
+
+void user_lang_type_task(void) {
+    drop_after_switch();
     if (s_sent_passes) s_sent_passes--;
     if (s_sent_passes || timer_elapsed32(s_sent_time) < SEND_PAUSE_MS) return;
     const uint32_t cp = kana_next(&s_kana);
@@ -243,10 +255,17 @@ static uint8_t key_row(uint16_t keycode) {
     return keycode == KC_NONUS_BACKSLASH ? ULANG_KEYS - 1u : ULANG_KEYS;
 }
 
-// A press that does not end the waiting text by itself: Shift, a layer key, and a key with a
-// legend or Enter, Esc, Backspace, Space, which user_lang_type_record() decides.
+// The keys that open the language layer, turn its pages and choose a language.
+static bool language_key(uint16_t keycode) {
+    return keycode == KC_LANG || (keycode >= KC_LANG_CAT_BASE && keycode < KC_LANG_END) || (keycode >= KCL_ENUS && keycode < KCL_END);
+}
+
+// A press that does not end the waiting text by itself: Shift, a layer key, a language key
+// (drop_after_switch() follows when it chose another one), and a key with a legend or Enter,
+// Esc, Backspace, Space, which user_lang_type_record() decides.
 static bool keeps_text(uint16_t keycode, const keyrecord_t* record) {
     const uint16_t tapped = tapped_keycode(keycode, record);
+    if (language_key(tapped)) return true;
     if (key_row(tapped) < ULANG_KEYS) return true;
     if (IS_MODIFIER_KEYCODE(tapped)) return (MOD_BIT(tapped) & MOD_MASK_SHIFT) != 0;
     // The five bits of a tap-hold key: 0x10 is the right side, the rest as in the report.
@@ -266,14 +285,20 @@ static bool dropped_on_wake(uint16_t keycode) {
 void user_lang_type_early(uint16_t keycode, const keyrecord_t* record, bool only_wakes) {
     const uint8_t row = record->event.key.row, col = record->event.key.col;
     ime_slots_forget_cleared(&s_held, &s_held_io);
+    drop_after_switch();
     if (record->event.pressed) {
         // A slot or a mark at this position is left from a release that was swallowed.
         ime_slots_release(&s_held, row, col, &s_held_io);
         if (in_matrix(row, col)) s_typed[row] &= (matrix_row_t) ~((matrix_row_t)1 << col);
         // Before Ctrl, Alt or GUI goes out, and before an emoji or a macro types: each would
         // come before the text, and GUI released for it alone opens the start menu.
-        if (!(keeps_text(keycode, record) && user_lang_type_makes_text()) && !(only_wakes && dropped_on_wake(keycode))) {
-            user_lang_type_end_text();
+        const makes_t now = makes(get_local_state()->lang);
+        if (!(only_wakes && dropped_on_wake(keycode))) {
+            if (now == MAKES_NONE || !keeps_text(keycode, record)) {
+                user_lang_type_end_text();
+            } else if (now != MAKES_KANA) {
+                type_kana();               // still on its way from before the language changed
+            }
         }
     } else if (keycode == KC_RIGHT_ALT) {
         if (s_altgr_waiting && s_altgr_alone) tap_code(KC_RIGHT_ALT);

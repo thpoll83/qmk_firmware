@@ -87,6 +87,15 @@ TEST(Kana, TheTextWaitsUntilEnter) {
     EXPECT_EQ(t.type("\n").sent(), "\n") << "nothing waits: Enter goes to the computer";
 }
 
+TEST(Kana, DropForgetsOnlyWhatHasNotEnded) {
+    Typist t;
+    t.type("ka\nky", false);
+    kana_drop(&t.k);
+    EXPECT_FALSE(kana_waiting(&t.k));
+    EXPECT_EQ(kana_next(&t.k), U'か');
+    EXPECT_EQ(kana_next(&t.k), 0u);
+}
+
 TEST(Kana, TheFiftySounds) {
     const std::vector<std::pair<std::string, std::string>> lines = {
         // clang-format off

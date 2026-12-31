@@ -20,7 +20,8 @@ bool    user_lang_type_record(uint16_t keycode, keyrecord_t* record);
 void    user_lang_type_early(uint16_t keycode, const keyrecord_t* record, bool only_wakes);
 // Modifiers that are held on the board but not sent yet: the keycaps show them.
 uint8_t user_lang_type_display_mods(void);
-// UOUT_TYPE_*; RAM only. The setter refuses an unknown value.
+// UOUT_TYPE_*; RAM only. The setter refuses an unknown value. Below UOUT_TYPE_LEGENDS_US it
+// forgets the text that waits.
 uint8_t user_lang_typing(void);
 bool    user_lang_set_typing(uint8_t typing);
 // Korean and Japanese typed by the keyboard itself (modes 3 and 4, polymod_hangul and
@@ -35,7 +36,7 @@ bool    user_lang_type_latin(void);
 // keycodes, so user_lang_type_early() cannot tell them from a letter key.
 void    user_lang_type_end_text(void);
 // Every pass on the master: sends the next character of a Japanese text that has ended. Another
-// language ends the text that waits, also when the host set it.
+// language forgets the text that waits, also when the host set it.
 void    user_lang_type_task(void);
 // The jamo of the syllable that waits, for the status display; empty when none waits.
 // False: the keyboard does not compose Hangul now.

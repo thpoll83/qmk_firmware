@@ -154,6 +154,10 @@ void kana_end(kana_t *k) {
     k->sends = k->n;
 }
 
+void kana_drop(kana_t *k) {
+    k->n = k->sends;
+}
+
 uint32_t kana_next(kana_t *k) {
     if (k->sends == 0u) return 0;
     const uint32_t cp = to_char(k->text[0]);
@@ -184,7 +188,7 @@ kana_press_t kana_press(kana_t *k, kana_key_t key, uint32_t cp) {
         k->n--;
         return p;
     } else if (waiting && key == KANA_KEY_DROP) {
-        k->n = k->sends;
+        kana_drop(k);
         return p;
     } else if (waiting && key == KANA_KEY_END) {
         kana_end(k);

@@ -284,8 +284,12 @@ complete, then types it as one character.
   the computer.
 - **Every other key** types the syllable and then acts: Space, Enter, Esc, an arrow, an
   emoji. Ctrl, Alt, AltGr and GUI type it when they go down, before the computer sees them.
-  Shift, the layer keys and a layer key with Shift leave it waiting. Another language or
-  typing mode types it at once. A press that only wakes the board leaves it waiting.
+  Shift, the layer keys and a layer key with Shift leave it waiting. A press that only wakes
+  the board leaves it waiting.
+- **A switch forgets it** (maintainer, 2026-12-31): another language, chosen with a key or set
+  by the host, or a typing mode below 3. After `안녀` and a switch the computer has 안. The
+  keys that open and page the language layer leave it waiting, and so does a change between
+  the modes 3 and 4: the host sends that by itself just after a language change.
 - **한/영 (`KC_IME`)** switches between Hangul and Latin letters in the keyboard and sends
   nothing to the computer. The keycaps then show the en-US legends (`poly_legend_lang()`,
   synced as `TYPING_LATIN`). The keyboard starts in Hangul after each power-on.
@@ -344,6 +348,13 @@ typist ends it.
   sends one and then pauses for 10 ms and at least 3 passes of the main loop. Without the pause
   the debounce sees a key only once per character and misses short taps. A key for the computer
   sends the rest of the text first, without pauses.
+- **A switch forgets the text that waits**, as for Korean. Text that Enter or Space ended is
+  still sent.
+- ⚠️ **Known limit: the text goes to the window that has the focus at that moment.** After
+  Enter one character takes about 60 ms (calculated, not measured): 0.6 s for 10 kana, about
+  4 s for 64. When the user clicks another window in that time, the rest is typed there. The
+  keyboard does not know which window has the focus. This is not only for Japanese: every
+  text that the keyboard types has it.
 - **The status display** shows the end of the text in the same place as for Korean: 8 kana on
   both keyboards. The letters that are no kana yet blink. `lib/display/kana_small.h` has the
   glyphs.

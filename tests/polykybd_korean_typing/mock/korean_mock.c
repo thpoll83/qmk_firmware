@@ -63,7 +63,7 @@ poly_lang_t user_lang_base(poly_lang_t lang) {
 }
 
 uint8_t poly_ime_family(poly_lang_t lang) {
-    return lang == LANG_KOKR ? IME_FAMILY_KOREAN : lang == LANG_JAJP ? IME_FAMILY_JAPANESE_JIS : 0xFF;
+    return lang == LANG_KOKR ? IME_FAMILY_KOREAN : lang == LANG_JAJP ? IME_FAMILY_JAPANESE_JIS : lang == LANG_JAUS ? IME_FAMILY_JAPANESE : 0xFF;
 }
 void update_performed(void) {}
 void request_disp_refresh(void) {}

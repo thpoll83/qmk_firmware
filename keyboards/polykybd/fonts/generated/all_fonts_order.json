@@ -318,6 +318,16 @@
     "NotoSansNewTaiLue_Regular_NewTaiLueHint_17px16b",
     "NotoSansPahawhHmong_Regular_HmongHint_20px16b",
     "NotoSansWancho_Regular_WanchoHint_20px16b",
+    "NotoSansBuginese_Regular_Buginese_16pt16b",
+    "NotoSansBuginese_Regular_BugineseMarks_16pt7b",
+    "NotoSansRejang_Regular_Rejang_16pt16b",
+    "NotoSansRejang_Regular_RejangMarks_16pt7b",
+    "NotoSansTagalog_Regular_Baybayin_16pt16b",
+    "NotoSansTagalog_Regular_BaybayinMarks_16pt7b",
+    "NotoSansMandaic_Regular_Mandaic_16pt16b",
+    "NotoSansMandaic_Regular_MandaicMarks_16pt7b",
+    "NotoSansOsmanya_Regular_Osmanya_16pt16b",
+    "NotoSansMongolian_Regular_MongolianExt_14pt16b",
     "NotoColorEmoji_Regular_LangFlags_20pt7b",
     "PolyHintIcons"
   ]

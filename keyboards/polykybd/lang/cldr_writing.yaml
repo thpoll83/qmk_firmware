@@ -312,3 +312,11 @@ sb-IN: {currency: "₹"}
 hm-US: {currency: "$"}
 wn-IN: {currency: "₹"}
 lj-NO: {}
+bu-ID: {currency: "Rp"}
+rj-ID: {currency: "Rp"}
+fb-PH: {currency: "₱"}
+md-IQ: {}
+oy-SO: {}
+mz-CN: {currency: "¥"}
+xb-CN: {currency: "¥"}
+oi-CN: {currency: "¥"}

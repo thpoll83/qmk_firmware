@@ -791,6 +791,32 @@
     "smj-NO"
    ],
    "tag_crc32": "0xd45a2186"
+  },
+  {
+   "version": 17,
+   "count": 320,
+   "crc32": "0xe02ed070",
+   "add": [
+    "buID",
+    "rjID",
+    "fbPH",
+    "mdIQ",
+    "oySO",
+    "mzCN",
+    "xbCN",
+    "oiCN"
+   ],
+   "tags": [
+    "bug-ID",
+    "rej-ID",
+    "fil-Tglg-PH",
+    "mid-IQ",
+    "so-Osma-SO",
+    "mnc-CN",
+    "sjo-CN",
+    "xal-Mong-CN"
+   ],
+   "tag_crc32": "0x6d73a3b8"
   }
  ]
 }

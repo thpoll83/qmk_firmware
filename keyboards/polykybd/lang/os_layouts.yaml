@@ -1269,3 +1269,35 @@ languages:
     windows: {klid: "0001043b", why: "Microsoft installs the national layout with the Sámi letters on AltGr; this one types them without it, as Linux and macOS do"}  # Sami Extended Norway
     linux: {xkb: "no(smi)"}
     macos: {source: JulevSami-Norway}
+  bu-ID:
+    windows: {klid: "000b0c00", why: "not on Microsoft's list; the Windows layout for the script"}  # Buginese
+    linux: {none: "no xkb layout types the Buginese script", same_as: windows}
+    macos: {none: "no macOS layout types the Buginese script", same_as: windows}
+  rj-ID:
+    windows: {none: "no Windows layout types the Rejang script", same_as: macos}
+    linux: {none: "no xkb layout types the Rejang script", same_as: macos}
+    macos: {source: Rejang-QWERTY}
+  fb-PH:
+    windows: {none: "no Windows layout types the Baybayin script", same_as: linux}
+    linux: {xkb: "ph(qwerty-bay)"}
+    macos: {none: "no macOS layout types the Baybayin script", same_as: linux}
+  md-IQ:
+    windows: {none: "no Windows layout types the Mandaic script", same_as: macos}
+    linux: {none: "no xkb layout types the Mandaic script", same_as: macos}
+    macos: {source: Mandaic-Arabic}
+  oy-SO:
+    windows: {klid: "000e0c00", why: "not on Microsoft's list; the Windows layout for the script"}  # Osmanya
+    linux: {none: "no xkb layout types the Osmanya script", same_as: windows}
+    macos: {none: "no macOS layout types the Osmanya script", same_as: windows}
+  mz-CN:
+    windows: {none: "no Windows layout types the Manchu letters", same_as: linux}
+    linux: {xkb: "cn(mon_trad_manchu)"}
+    macos: {none: "no macOS layout types the Manchu letters", same_as: linux}
+  xb-CN:
+    windows: {none: "no Windows layout types the Xibe letters", same_as: linux}
+    linux: {xkb: "cn(mon_trad_xibe)"}
+    macos: {none: "no macOS layout types the Xibe letters", same_as: linux}
+  oi-CN:
+    windows: {none: "no Windows layout types the Todo letters", same_as: linux}
+    linux: {xkb: "cn(mon_trad_todo)"}
+    macos: {none: "no macOS layout types the Todo letters", same_as: linux}

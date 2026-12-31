@@ -31,7 +31,8 @@ EXPECTED = {
     ("fa-AF", "windows"): (ALL, ""),
     ("yk-RU", "windows"): (ALL, "8"),
     ("mm-IN", "linux"): (ALL, ""),
-    **{(t, "windows"): (ALL, "") for t in ("td-CN", "tu-CN", "sb-IN")},
+    **{(t, "windows"): (ALL, "") for t in ("td-CN", "tu-CN", "sb-IN", "oy-SO")},
+    ("fb-PH", "linux"): (ALL, ""),
     **{("og-IE", o): (ALL, "") for o in ("windows", "linux")},
 }
 

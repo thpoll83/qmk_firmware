@@ -356,6 +356,14 @@ enum lang_layer {
     LANG_HMUS,
     LANG_WNIN,
     LANG_LJNO,
+    LANG_BUID,
+    LANG_RJID,
+    LANG_FBPH,
+    LANG_MDIQ,
+    LANG_OYSO,
+    LANG_MZCN,
+    LANG_XBCN,
+    LANG_OICN,
     //[[[end]]]
     NUM_LANG };
 

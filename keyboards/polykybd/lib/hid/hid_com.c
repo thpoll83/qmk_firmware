@@ -787,6 +787,14 @@ static const char k_lang_codes[] =
     "hmUS"
     "wnIN"
     "ljNO"
+    "buID"
+    "rjID"
+    "fbPH"
+    "mdIQ"
+    "oySO"
+    "mzCN"
+    "xbCN"
+    "oiCN"
     //[[[end]]]
     ;
 _Static_assert(sizeof(k_lang_codes) == NUM_LANG * 4u + 1u,
@@ -803,8 +811,8 @@ _ver, _crc = lang_sets.check(languages)
 cog.outl(f"#define LANG_SET_VERSION {_ver}u")
 cog.outl(f"#define LANG_SET_CRC32   0x{_crc:08x}u")
 ]]]*/
-#define LANG_SET_VERSION 16u
-#define LANG_SET_CRC32   0x3d3044d1u
+#define LANG_SET_VERSION 17u
+#define LANG_SET_CRC32   0xe02ed070u
 //[[[end]]]
 
 // The language tag of each built-in language (protocol v47), 9 bytes each, indexed by
@@ -1136,8 +1144,16 @@ static const char k_lang_tags[] =
     "hmnHmngUS"  // hmn-Hmng-US
     "nnp\0\0\0\0IN"  // nnp-IN
     "smj\0\0\0\0NO"  // smj-NO
+    "bug\0\0\0\0ID"  // bug-ID
+    "rej\0\0\0\0ID"  // rej-ID
+    "filTglgPH"  // fil-Tglg-PH
+    "mid\0\0\0\0IQ"  // mid-IQ
+    "so\0OsmaSO"  // so-Osma-SO
+    "mnc\0\0\0\0CN"  // mnc-CN
+    "sjo\0\0\0\0CN"  // sjo-CN
+    "xalMongCN"  // xal-Mong-CN
     ;
-#define LANG_SET_TAG_CRC32 0xd45a2186u
+#define LANG_SET_TAG_CRC32 0x6d73a3b8u
 //[[[end]]]
 _Static_assert(sizeof(k_lang_tags) == NUM_LANG * LANG_TAG_BYTES + 1u,
                "k_lang_tags must have one 9-byte entry per enum lang value");

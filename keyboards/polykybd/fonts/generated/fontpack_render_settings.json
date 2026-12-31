@@ -3011,6 +3011,99 @@
       "bits": 32,
       "source": "noto-sans-wancho",
       "source_file": "NotoSansWancho-Regular.ttf"
+    },
+    "318": {
+      "size": 16,
+      "hinting": "auto",
+      "variant": "_Buginese_",
+      "render_height": 40,
+      "source": "noto-sans-buginese",
+      "source_file": "NotoSansBuginese-Regular.ttf"
+    },
+    "319": {
+      "size": 16,
+      "hinting": "auto",
+      "variant": "_BugineseMarks_",
+      "render_height": 40,
+      "source": "noto-sans-buginese",
+      "sequence": "25CC 1A17, 25CC 1A18, 25CC 1A19, 25CC 1A1A, 25CC 1A1B, 1A15 1A17 200D 1A10",
+      "composite": true,
+      "seq_first": 58865,
+      "source_file": "NotoSansBuginese-Regular.ttf"
+    },
+    "320": {
+      "size": 16,
+      "hinting": "auto",
+      "variant": "_Rejang_",
+      "render_height": 40,
+      "source": "noto-sans-rejang",
+      "source_file": "NotoSansRejang-Regular.ttf"
+    },
+    "321": {
+      "size": 16,
+      "hinting": "auto",
+      "variant": "_RejangMarks_",
+      "render_height": 40,
+      "source": "noto-sans-rejang",
+      "sequence": "25CC A947, 25CC A948, 25CC A949, 25CC A94A, 25CC A94B, 25CC A94C, 25CC A94D, 25CC A94E, 25CC A94F, 25CC A950, 25CC A951, 25CC A952, 25CC A953",
+      "composite": true,
+      "seq_first": 58871,
+      "source_file": "NotoSansRejang-Regular.ttf"
+    },
+    "322": {
+      "size": 16,
+      "hinting": "auto",
+      "variant": "_Baybayin_",
+      "render_height": 40,
+      "source": "noto-sans-tagalog",
+      "source_file": "NotoSansTagalog-Regular.ttf"
+    },
+    "323": {
+      "size": 16,
+      "hinting": "auto",
+      "variant": "_BaybayinMarks_",
+      "render_height": 40,
+      "source": "noto-sans-tagalog",
+      "sequence": "25CC 1712, 25CC 1713, 25CC 1714",
+      "composite": true,
+      "seq_first": 58884,
+      "source_file": "NotoSansTagalog-Regular.ttf"
+    },
+    "324": {
+      "size": 16,
+      "hinting": "auto",
+      "variant": "_Mandaic_",
+      "render_height": 40,
+      "source": "noto-sans-mandaic",
+      "source_file": "NotoSansMandaic-Regular.ttf"
+    },
+    "325": {
+      "size": 16,
+      "hinting": "auto",
+      "variant": "_MandaicMarks_",
+      "render_height": 40,
+      "source": "noto-sans-mandaic",
+      "sequence": "25CC 0859, 25CC 085A, 25CC 085B",
+      "composite": true,
+      "seq_first": 58887,
+      "source_file": "NotoSansMandaic-Regular.ttf"
+    },
+    "326": {
+      "size": 16,
+      "hinting": "auto",
+      "variant": "_Osmanya_",
+      "render_height": 40,
+      "bits": 32,
+      "source": "noto-sans-osmanya",
+      "source_file": "NotoSansOsmanya-Regular.ttf"
+    },
+    "327": {
+      "size": 14,
+      "hinting": "auto",
+      "variant": "_MongolianExt_",
+      "render_height": 40,
+      "source": "noto-sans-mongolian",
+      "source_file": "NotoSansMongolian-Regular.ttf"
     }
   }
 }

@@ -748,6 +748,38 @@
       "wn-IN": {
         "text": "𞋒",
         "flag": true
+      },
+      "bu-ID": {
+        "text": "ᨕ",
+        "flag": true
+      },
+      "rj-ID": {
+        "text": "ꤽ",
+        "flag": true
+      },
+      "fb-PH": {
+        "text": "ᜉ",
+        "flag": true
+      },
+      "md-IQ": {
+        "text": "ࡌ",
+        "flag": true
+      },
+      "oy-SO": {
+        "text": "𐒈",
+        "flag": true
+      },
+      "mz-CN": {
+        "text": "ᠮ",
+        "flag": true
+      },
+      "xb-CN": {
+        "text": "ᠰ",
+        "flag": true
+      },
+      "oi-CN": {
+        "text": "ᡆ",
+        "flag": true
       }
     }
   }

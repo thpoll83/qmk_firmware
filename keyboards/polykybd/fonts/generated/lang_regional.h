@@ -75,7 +75,7 @@ static const lang_regional_t LANG_REGIONAL[59] = {
     { 311, 177, 22 },   // lj-NO
 };
 // Sorted by lang.
-static const lang_badge_t LANG_BADGE[46] = {
+static const lang_badge_t LANG_BADGE[54] = {
     {  36, 14, 41,  0,  0, { 0x0939, 0 } },   // hi-IN
     {  37, 14, 41,  0,  0, { 0x092E, 0 } },   // mr-IN
     {  40, 20, 47,  0,  0, { 0x0627, 0x064F, 0 } },   // ur-PK
@@ -122,4 +122,12 @@ static const lang_badge_t LANG_BADGE[46] = {
     { 308, 14, 41,  0,  0, { 0x110D0, 0 } },   // sb-IN
     { 309,  0, 24,  8, 44, { 0x16B0C, 0 } },   // hm-US
     { 310, 14, 41,  0,  0, { 0x1E2D2, 0 } },   // wn-IN
+    { 312,  0, 24,  8, 44, { 0x1A15, 0 } },   // bu-ID
+    { 313,  0, 24,  8, 44, { 0xA93D, 0 } },   // rj-ID
+    { 314,  0, 24,  8, 44, { 0x1709, 0 } },   // fb-PH
+    { 315,  0, 24,  8, 44, { 0x084C, 0 } },   // md-IQ
+    { 316,  0, 24,  8, 44, { 0x10488, 0 } },   // oy-SO
+    { 317,  0, 29,  0,  0, { 0x182E, 0 } },   // mz-CN
+    { 318,  0, 29,  0,  0, { 0x1830, 0 } },   // xb-CN
+    { 319,  0, 29,  0,  0, { 0x1846, 0 } },   // oi-CN
 };

@@ -65,6 +65,7 @@ PRIVATE_TAG_LANGS = {
     "gz": "gag", "ry": "rsk", "zm": "sgs",
     "pj": "sje", "uj": "sju", "dj": "sjd", "mw": "mnw", "rh": "rhg",
     "hn": "shn", "lz": "lis", "td": "tdd", "tu": "khb", "sb": "srb", "wn": "nnp",
+    "bu": "bug", "rj": "rej", "md": "mid", "mz": "mnc", "xb": "sjo",
 }
 
 # A second layout of a language that is already built in, whose tag keeps the language's
@@ -87,6 +88,9 @@ PRIVATE_TAG_VARIANTS = {
     "jh": ("sat", "Deva"),  # Santali in Devanagari script
     "jk": ("ks", "Deva"),   # Kashmiri in Devanagari script
     "hm": ("hmn", "Hmng"),  # Hmong in Pahawh script; most Hmong is written in Latin letters
+    "fb": ("fil", "Tglg"),  # Filipino in Baybayin
+    "oy": ("so", "Osma"),   # Somali in Osmanya script
+    "oi": ("xal", "Mong"),  # Oirat in the Todo script; xal-RU, Kalmyk, is the same language in Cyrillic
 }
 
 # What the language key of such a layout shows instead of the tag without its middle
@@ -97,7 +101,8 @@ KEY_LABELS = {"rlRS": "srl-RS", "tfTR": "trf-TR", "bpBG": "bgp-BG", "gpGR": "elp
               "ilCA": "iul-CA", "utSY": "uga", "opIR": "peo",
               "fkSE": "gem", "gtUA": "got", "ogIE": "sga", "jwID": "jvj-ID",
               "ucUZ": "uzc-UZ", "acAZ": "azc-AZ", "bcBA": "bsc-BA", "mjMY": "msj-MY",
-              "jhIN": "sad-IN", "jkIN": "ksd-IN", "mbIN": "mnb-IN", "eoXW": "eo-001"}
+              "jhIN": "sad-IN", "jkIN": "ksd-IN", "mbIN": "mnb-IN", "eoXW": "eo-001",
+              "oySO": "som-SO"}
 
 
 def key_label(code, tag):

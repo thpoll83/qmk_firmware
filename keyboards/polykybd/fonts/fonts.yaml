@@ -65,6 +65,11 @@ sources:
   noto-sans-sora-sompeng: fonts/noto-sans-sora-sompeng/NotoSansSoraSompeng-Regular.ttf
   noto-sans-pahawh-hmong: fonts/noto-sans-pahawh-hmong/NotoSansPahawhHmong-Regular.ttf
   noto-sans-wancho: fonts/noto-sans-wancho/NotoSansWancho-Regular.ttf
+  noto-sans-buginese: fonts/noto-sans-buginese/NotoSansBuginese-Regular.ttf
+  noto-sans-rejang: fonts/noto-sans-rejang/NotoSansRejang-Regular.ttf
+  noto-sans-tagalog: fonts/noto-sans-tagalog/NotoSansTagalog-Regular.ttf
+  noto-sans-mandaic: fonts/noto-sans-mandaic/NotoSansMandaic-Regular.ttf
+  noto-sans-osmanya: fonts/noto-sans-osmanya/NotoSansOsmanya-Regular.ttf
   # Alcarin Tengwar (OFL 1.1) — the "fantasy" glyph-script bundle (no Noto Tengwar exists).
   alcarin-tengwar:     fonts/tengwar/AlcarinTengwar-Regular.otf
   # 2026-07 glyph-script expansion — all in the "fantasy" bundle (HID cmd 30).
@@ -169,7 +174,8 @@ bundles:
   list:
     - {id: symbol,   slot_kb: 112,  categories: [symbols, invisible], pack_extra: [PolyHintIcons]}
     # The Middle East and Africa.
-    - {id: mideast,  slot_kb: 88,   categories: [arabic, hebrew, syriac, ethiopic, tifinagh, nko, adlam]}
+    - {id: mideast,  slot_kb: 88,   categories: [arabic, hebrew, syriac, ethiopic, tifinagh, nko, adlam,
+                                                 mandaic, osmanya]}
     # The Americas.
     - {id: syllabic, slot_kb: 72,   categories: [canadian, cherokee, osage, mayan]}
     # Asia. Its reserve holds the `ancient` slot (id 11) after it.
@@ -182,7 +188,8 @@ bundles:
                                                  khmer, lao, myanmar, tibetan,
                                                  thaana, mongolian, javanese,
                                                  olchiki, meetei, taile, newtailue,
-                                                 rohingya, lisu, sora, hmong, wancho]}
+                                                 rohingya, lisu, sora, hmong, wancho,
+                                                 buginese, rejang, tagalog]}
     # Inside emoji's 512 KB reserve, behind the emoji slot.
     - {id: flags,    slot_kb: 128, offset_kb: 932, pack_extra: [NotoColorEmoji_Regular_LangFlags_20pt7b]}
     # Slot 256 KB (the bundle is 220 KB). It advances 512 KB: `flags` and `emojidict`
@@ -419,6 +426,21 @@ categories:
   wancho:
     output: wancho_fonts.h
     defaults: {source: noto-sans-wancho, size: 16, render_height: 40, hinting: auto}
+  buginese:
+    output: buginese_fonts.h
+    defaults: {source: noto-sans-buginese, size: 16, render_height: 40, hinting: auto}
+  rejang:
+    output: rejang_fonts.h
+    defaults: {source: noto-sans-rejang, size: 16, render_height: 40, hinting: auto}
+  tagalog:
+    output: tagalog_fonts.h
+    defaults: {source: noto-sans-tagalog, size: 16, render_height: 40, hinting: auto}
+  mandaic:
+    output: mandaic_fonts.h
+    defaults: {source: noto-sans-mandaic, size: 16, render_height: 40, hinting: auto}
+  osmanya:
+    output: osmanya_fonts.h
+    defaults: {source: noto-sans-osmanya, size: 16, render_height: 40, hinting: auto}
   tengwar:
     # Glyph-script OVERRIDE (not a language): Tengwar letters/digits for the
     # "fantasy" bundle. The font entry uses sequence -F to relocate the CSUR
@@ -949,3 +971,15 @@ fonts:
   - {category: newtailue, size: null, pixel_size: 17, yadvance: 40, bits: 32, variant: _NewTaiLueHint_, offset: 0xD0000, ranges: [[0x1980, 0x19ab], [0x19b0, 0x19c9], [0x19de, 0x19df]]}
   - {category: hmong, size: null, pixel_size: 20, yadvance: 40, bits: 32, variant: _HmongHint_, offset: 0xD0000, ranges: [[0x16b01, 0x16b01], [0x16b03, 0x16b03], [0x16b05, 0x16b05], [0x16b07, 0x16b07], [0x16b09, 0x16b09], [0x16b0b, 0x16b0b], [0x16b0d, 0x16b0d], [0x16b0f, 0x16b0f], [0x16b11, 0x16b11], [0x16b13, 0x16b13], [0x16b15, 0x16b15], [0x16b17, 0x16b17], [0x16b19, 0x16b19], [0x16b26, 0x16b2f], [0x16b37, 0x16b38], [0x16b3a, 0x16b3c], [0x16b3e, 0x16b3e], [0x16b40, 0x16b40]]}
   - {category: wancho, size: null, pixel_size: 20, yadvance: 40, bits: 32, variant: _WanchoHint_, offset: 0xD0000, ranges: [[0x1e2c1, 0x1e2c1], [0x1e2c7, 0x1e2c7], [0x1e2cc, 0x1e2cc], [0x1e2cf, 0x1e2cf], [0x1e2d1, 0x1e2d1], [0x1e2d6, 0x1e2d6], [0x1e2d9, 0x1e2d9], [0x1e2dd, 0x1e2dd], [0x1e2df, 0x1e2e2], [0x1e2e4, 0x1e2ea], [0x1e2ff, 0x1e2ff]]}
+  # Buginese (bu-ID), Rejang (rj-ID), Filipino in Baybayin (fb-PH), Mandaic (md-IQ), Somali in Osmanya
+  # (oy-SO), Manchu (mz-CN), Xibe (xb-CN) and Oirat (oi-CN): docs/lang/language-set-17.md.
+  - {category: buginese, variant: _Buginese_, ranges: [[0x1a00, 0x1a16], [0x1a1e, 0x1a1f]], note: 'Letters and punctuation of bu-ID.'}
+  - {category: buginese, variant: _BugineseMarks_, extra_args: ['-F0xE5F1', '-C'], sequence: '25CC 1A17, 25CC 1A18, 25CC 1A19, 25CC 1A1A, 25CC 1A1B, 1A15 1A17 200D 1A10', note: 'The vowel signs of bu-ID on a dotted circle, and iyya, which Shift+A types.'}
+  - {category: rejang, variant: _Rejang_, ranges: [[0xa930, 0xa946], [0xa95f, 0xa95f]], note: 'Letters and the section mark of rj-ID.'}
+  - {category: rejang, variant: _RejangMarks_, extra_args: ['-F0xE5F7', '-C'], sequence: '25CC A947, 25CC A948, 25CC A949, 25CC A94A, 25CC A94B, 25CC A94C, 25CC A94D, 25CC A94E, 25CC A94F, 25CC A950, 25CC A951, 25CC A952, 25CC A953', note: 'The signs of rj-ID on a dotted circle.'}
+  - {category: tagalog, variant: _Baybayin_, ranges: [[0x1700, 0x1711], [0x1735, 0x1736]], note: 'Letters and punctuation of fb-PH.'}
+  - {category: tagalog, variant: _BaybayinMarks_, extra_args: ['-F0xE604', '-C'], sequence: '25CC 1712, 25CC 1713, 25CC 1714', note: 'The signs of fb-PH on a dotted circle.'}
+  - {category: mandaic, variant: _Mandaic_, ranges: [[0x840, 0x858], [0x85e, 0x85e]], note: 'Letters of md-IQ in the form they have alone, and the punctuation mark.'}
+  - {category: mandaic, variant: _MandaicMarks_, extra_args: ['-F0xE607', '-C'], sequence: '25CC 0859, 25CC 085A, 25CC 085B', note: 'The signs of md-IQ on a dotted circle.'}
+  - {category: osmanya, variant: _Osmanya_, bits: 32, ranges: [[0x10480, 0x1049d], [0x104a0, 0x104a9]], note: 'Osmanya block for oy-SO.'}
+  - {category: mongolian, size: 14, variant: _MongolianExt_, extra_args: ['-R'], ranges: [[0x1843, 0x1877]], note: 'The letters of oi-CN, xb-CN and mz-CN, turned upright as _Mongolian_.'}

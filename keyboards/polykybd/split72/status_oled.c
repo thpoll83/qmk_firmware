@@ -32,8 +32,9 @@ extern const GFXfont NotoSans_Regular_Nano_10px7b;
 #include "features/emoji/emoji_layer.h"
 #include "keys_com/layers.h"
 #include "base/user_lang_store.h"   // ulang_code_part(): "haw-US" over two lines
-#include "keys_com/user_lang_type.h" // the Korean syllable that waits
+#include "keys_com/user_lang_type.h" // the Korean or Japanese text that waits
 #include "lib/display/jamo_small.h"
+#include "lib/display/kana_small.h"
 
 // Top-row role icons are shared with split42 (oled_helper.c).
 
@@ -282,6 +283,37 @@ static void draw_syllables(int8_t left, int8_t right, int8_t baseline, const uin
     draw_jamo((int8_t)(x + 2), baseline, done);
 }
 
+// The Japanese text that waits, in the same row: as many of its last characters as fit. The
+// letters at the end that are no kana yet blink.
+#define KANA_ROW_MAX 18
+static void draw_kana(int8_t left, int8_t right, int8_t baseline, const uint32_t* text, uint8_t n, uint8_t open) {
+    uint8_t first = n, width;
+    int16_t room  = right - left + 1;
+    while(first > 0 && kana_small(text[first - 1], &width) && width <= room) {
+        room -= width;
+        --first;
+    }
+    if(!user_lang_type_blink_on()) n -= open;
+    for(int8_t x = left; first < n; ++first, x += width) {
+        const uint8_t* bitmap = kana_small(text[first], &width);   // sets width: before the call
+        kdisp_draw_bitmap(x, (int8_t)(baseline - 9), bitmap, (int8_t)width, KANA_SMALL_SIZE);
+    }
+}
+
+// The row of the text that the keyboard makes itself. False: it makes none now.
+static bool draw_waiting_text(int8_t left, int8_t right, int8_t baseline) {
+    uint32_t text[KANA_ROW_MAX];
+    uint8_t  n, open;
+    _Static_assert(KANA_ROW_MAX > HANGUL_MAX_KEYS, "text[] is for both languages");
+    if(user_lang_type_syllable(text)) {
+        draw_syllables(left, right, baseline, text);
+        return true;
+    }
+    if(!user_lang_type_kana(text, KANA_ROW_MAX, &n, &open)) return false;
+    draw_kana(left, right, baseline, text, n, open);
+    return true;
+}
+
 // Renders status screen with layer, lock states, RGB settings, display brightness, WPM, and language on OLED.
 // The pad view needs POLYMOD_CIRQUE_GESTURES_ACTIVE (Cirque Pinnacle in absolute mode).
 #ifdef COMMUNITY_MODULE_POLYMOD_CIRQUE_GESTURES_ENABLE
@@ -497,19 +529,15 @@ void oled_update_buffer(void) {
         kdisp_write_gfx_text(smallFont, 1, (int8_t)(COL_X + 5), SIDE_MARKER_BASE, U"R");
     }
 
-    // Only on the half with the USB cable: the other one does not know the syllable. The
-    // row stays free between two words, so the name does not flash there at every space.
-    uint32_t   syllable[HANGUL_MAX_KEYS + 1];
-    const bool hangul = user_lang_type_syllable(syllable);
+    // draw_waiting_text(): only on the half with the USB cable, the other one does not know the
+    // text. The row stays free between two words, so the name does not flash there at every space.
 
     if(is_right_side()) {
         if(!rgb_on) {
             // Off state: this panel also shows the speed and the language slot.
             // WPM is valid here (SPLIT_WPM_ENABLE).
             const poly_sync_t* local_state = get_local_state();
-            if(hangul) {
-                draw_syllables(TEXT_X, TEXT_R, RGB_OFF_ROW_B, syllable);
-            } else {
+            if(!draw_waiting_text(TEXT_X, TEXT_R, RGB_OFF_ROW_B)) {
                 kdisp_write_gfx_text(smallFont, 1, TEXT_X, RGB_OFF_ROW_B, U"RGB");
                 kdisp_write_gfx_text(smallFont, 1, (int8_t)(TEXT_X + 34), RGB_OFF_ROW_B, U"Off");
             }
@@ -519,9 +547,7 @@ void oled_update_buffer(void) {
             draw_lang_column(tinyFont, COL_X, local_state->lang);
         } else {
             // Effect: index + name, from TEXT_X+22 to TEXT_R.
-            if(hangul) {
-                draw_syllables(TEXT_X, TEXT_R, RGB_ROW_B, syllable);
-            } else {
+            if(!draw_waiting_text(TEXT_X, TEXT_R, RGB_ROW_B)) {
                 const uint8_t mode = rgb_matrix_get_mode();
                 const uint32_t* mode_name = get_led_matrix_text(mode);
                 num_to_u32_string(buffer, sizeof(buffer), mode);
@@ -562,9 +588,7 @@ void oled_update_buffer(void) {
         const poly_sync_t* local_state = get_local_state();
         // With RGB off two groups move to the other panel; the remaining rows spread out.
         const int8_t row_b = rgb_on ? LOCK_ROW_B : OFF_ROW_B;
-        if(hangul) {
-            draw_syllables(TEXT_X, TEXT_R, row_b, syllable);
-        } else {
+        if(!draw_waiting_text(TEXT_X, TEXT_R, row_b)) {
             oled_draw_layout_name(smallFont, 0, row_b, get_local_layer()->def_layer);
         }
 

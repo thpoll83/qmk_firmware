@@ -104,7 +104,10 @@ enum poly_confirm_kind {
 
 // poly_sync_t.typing_flags. TYPING_LATIN: the language is Korean, the keyboard composes it
 // and KC_IME switched to Latin letters, so the keycaps show en-US (poly_legend_lang()).
-#define TYPING_LATIN 0x01u
+// TYPING_MAKES_TEXT: the keyboard makes the Korean or Japanese text itself, so KC_IME is its
+// switch and stands in for no other key.
+#define TYPING_LATIN      0x01u
+#define TYPING_MAKES_TEXT 0x02u
 
 typedef struct _poly_sync_t {
     uint32_t crc32;
@@ -206,7 +209,7 @@ typedef struct _poly_sync_t {
     uint8_t  ai_page;
     uint8_t  ai_pages;
     uint8_t  ai_done_seq;
-    // TYPING_LATIN, from the master. Was ai_pad (unused) before v58. The last member: the
+    // TYPING_*, from the master. Was ai_pad (unused) before v58. The last member: the
     // struct is a multiple of 4 without padding.
     uint8_t  typing_flags;
 } poly_sync_t;

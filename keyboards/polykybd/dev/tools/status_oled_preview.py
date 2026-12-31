@@ -667,7 +667,36 @@ def draw_syllables(setpix, left, right, baseline, waits, done):
     jamo_small.draw(setpix, x + 2, top, done)
 
 
-def build_panel(side, disp, small, icons, tiny, globe, brightness=50, rgb=(128, 255, 100, 80, 5, 'Rainbow'), lang='en-US', wpm=0, layout='Qwerty', syllable=None, done=''):
+def kana_small():
+    """{character: (width, 12 rows of bits)} of lib/display/kana_small.h."""
+    with open(os.path.join(HERE, '..', '..', 'lib', 'display', 'kana_small.h'), encoding='utf-8') as fh:
+        found = re.findall(r'\{(0x[^}]*)\},  // U\+([0-9A-F]{4})', fh.read())
+    out = {}
+    for data, cp in found:
+        b = [int(v, 16) for v in data.split(',')]
+        rows = [(b[2 * y] << 8 | b[2 * y + 1]) >> 4 for y in range(12)] if len(b) == 24 else [v >> 2 for v in b]
+        out[chr(int(cp, 16))] = (12 if len(b) == 24 else 6, rows)
+    return out
+
+
+def draw_kana(setpix, left, right, baseline, text, blink_on=True):
+    """Mirror of draw_kana() in split72/status_oled.c: the end of the Japanese text that waits."""
+    glyphs, room, first = kana_small(), right - left + 1, len(text)
+    while first > 0 and glyphs[text[first - 1]][0] <= room:
+        first -= 1
+        room -= glyphs[text[first]][0]
+    shown = text[first:] if blink_on else text[first:].rstrip('abcdefghijklmnopqrstuvwxyz')
+    x = left
+    for ch in shown:
+        width, rows = glyphs[ch]
+        for y, row in enumerate(rows):
+            for col in range(width):
+                if row >> (width - 1 - col) & 1:
+                    setpix(x + col, baseline - 9 + y)
+        x += width
+
+
+def build_panel(side, disp, small, icons, tiny, globe, brightness=50, rgb=(128, 255, 100, 80, 5, 'Rainbow'), lang='en-US', wpm=0, layout='Qwerty', syllable=None, done='', kana=None, blink_on=True):
     """side: 'L' (USB host, layout panel) or 'R' (bridge, RGB panel). The role word
     (USB/Link) follows is_usb_host_side() on hardware; here 'L' models the USB half.
     rgb=None models RGB being switched off, which re-flows BOTH panels.
@@ -705,6 +734,8 @@ def build_panel(side, disp, small, icons, tiny, globe, brightness=50, rgb=(128, 
         row_b = LOCK_ROW_B if rgb_on else OFF_ROW_B
         if syllable is not None:
             draw_syllables(setp, TEXT_X, TEXT_R, row_b, syllable, done)
+        elif kana is not None:
+            draw_kana(setp, TEXT_X, TEXT_R, row_b, kana, blink_on)
         else:
             draw(setp, small, TEXT_X, row_b, s(layout))
         if rgb_on:
@@ -803,6 +834,7 @@ def main():
                     "(Qwerty, 'Qwerty Stag!', 'Colemak DH', Neo, Workman)")
     ap.add_argument('--syllable', metavar='KEYS', help='the keys of a Korean syllable that waits, e.g. ㅎㅏㄴ (left half has the USB cable)')
     ap.add_argument('--done', metavar='KEYS', default='', help='with --syllable: the keys of the syllable that was typed last, in the frame')
+    ap.add_argument('--kana', metavar='TEXT', help='the Japanese text that waits, e.g. かんj (left half has the USB cable)')
     ap.add_argument('--rgb-off', action='store_true', help='preview the RGB-off layout (both panels re-flow to three rows)')
     ap.add_argument('--boot', type=int, choices=range(2, 9), metavar='STEP', help='preview the boot-progress screen at splash milestone 2..8')
     ap.add_argument('--boot-note', metavar='TEXT', default=None, help='with --boot-sub: the note line that displaces the label '
@@ -869,7 +901,7 @@ def main():
         R = build_telemetry_panel(False, small, uptime=args.uptime, link=args.link)
     else:
         rgb = None if args.rgb_off else (128, 255, 100, 80, 5, 'Rainbow')
-        L = build_panel('L', disp, small, icons, tiny, globe, args.brightness, rgb, args.lang, args.wpm, args.layout, args.syllable, args.done)
+        L = build_panel('L', disp, small, icons, tiny, globe, args.brightness, rgb, args.lang, args.wpm, args.layout, args.syllable, args.done, args.kana)
         R = build_panel('R', disp, small, icons, tiny, globe, args.brightness, rgb, args.lang, args.wpm, args.layout)
 
     if args.diag:

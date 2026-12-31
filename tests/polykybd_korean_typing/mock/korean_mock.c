@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 //
 // What user_lang_type.c asks the rest of the firmware for: the active language, the legends
-// of ko-KR and en-US, and no user language.
+// of ko-KR, ja-JP and en-US, and no user language.
 
 #include "korean_mock.h"
 #include "keys_com/user_lang.h"
@@ -36,10 +36,13 @@ const uint32_t* translate_keycode(poly_lang_t lang, uint16_t kc, bool shift, boo
         return us;
     }
     if (kc == KC_DOT) return shift ? U">" : U".";
+    if (kc == KC_MINUS && lang == LANG_JAJP) return shift ? U"=" : U"-";
+    if (kc == KC_RIGHT_BRACKET && lang == LANG_JAJP) return shift ? U"{" : U"[";
     return NULL;
 }
 
 const uint32_t* translate_keycode_altgr_hint(poly_lang_t lang, uint16_t kc, bool shift) {
+    if (lang == LANG_JAJP && kc == KC_A && !shift) return U"\u3061";     // the kana of the key
     return lang == LANG_KOKR && kc == KC_1 && !shift ? U"\u1102" : NULL; // as on a user language
 }
 altgr_digits_t lang_altgr_digits(poly_lang_t lang) {
@@ -60,7 +63,7 @@ poly_lang_t user_lang_base(poly_lang_t lang) {
 }
 
 uint8_t poly_ime_family(poly_lang_t lang) {
-    return lang == LANG_KOKR ? IME_FAMILY_KOREAN : 0xFF;
+    return lang == LANG_KOKR ? IME_FAMILY_KOREAN : lang == LANG_JAJP ? IME_FAMILY_JAPANESE_JIS : lang == LANG_JAUS ? IME_FAMILY_JAPANESE : 0xFF;
 }
 void update_performed(void) {}
 void request_disp_refresh(void) {}

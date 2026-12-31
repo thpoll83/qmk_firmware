@@ -976,6 +976,12 @@ reading before you change either one.
   - After a downgrade below v60, the scripts of `syllabic` and `asia` and the flags are missing
     until the firmware is updated again.
 
+  **v61** types Japanese kana in the keyboard. No command changes. With the typing modes 3 and 4
+  a ja-JP or ja-US keyboard makes hiragana from Latin letters and sends the text with Enter
+  ([`docs/features/user-languages.md`](../features/user-languages.md) → *Japanese kana*).
+  - `typing_flags` has a second bit, `TYPING_MAKES_TEXT`: `KC_IME` is the keyboard's own switch.
+  - The keyboard makes no kanji. The host says so in the window that offers the mode.
+
 ## HID protocol (host → firmware)
 - 64-byte raw HID reports; byte 0 = Report ID, byte 1 = Command ID, byte 2+ = payload
 - All responses are prefixed `"P\xNN."` (ACK) or `"P\xNN!"` (NACK)

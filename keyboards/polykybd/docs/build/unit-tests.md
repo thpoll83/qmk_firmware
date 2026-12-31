@@ -25,7 +25,9 @@ backing store the way a driver test should mock its bus.
 git submodule update --init --depth 1 --no-recommend-shallow lib/googletest  # needs add_repo qmk/googletest first
 export QMK_HOME=$PWD && export PATH="/root/.qmk_venv/bin:$PATH"
 make test:polymod_hangul          # ~1 s, 20 tests — Korean syllables from jamo keys
+make test:polymod_kana            # ~1 s — Japanese kana from Latin letters
 make test:polykybd_korean_typing  # ~10 s, 16 tests — user_lang_type.c under QMK's event handling (tests/)
+make test:polykybd_kana_typing    # ~10 s — the same for Japanese
 make test:polymod_ltr559          # ~1 s, 19 tests — the LTR-559 driver vs a mock I2C bus
 make test:fw_up_verdict           # ~1 s, 27 tests — the flash-staging COMMIT decision layer
 ```

@@ -14,7 +14,7 @@
 #include "base/font_lookup.h"       // kdisp_gfx_glyph()
 #include "base/fontpack.h"          // g_all_fonts / g_all_font_count
 #include "lang/lang_lut_ext.h"      // latin_ex_map, LATIN_EX_VARIATIONS
-#include "user_lang_type.h"         // user_lang_type_end_syllable()
+#include "user_lang_type.h"         // user_lang_type_end_text()
 
 // ── Intl latin-variation picker: slots and pages ─────────────────────────────
 // The picker row shows LATIN_PICKER_SLOTS variations at a time (12 on split72, 10 on
@@ -315,7 +315,7 @@ bool latin_picker_record_pressed(uint16_t keycode, bool addlang, bool *ret) {
                 const bool upper_case = lshift || rshift || global_layer->led_state.caps_lock;
                 const uint32_t* variation = latin_variation(keycode, upper_case);
                 if(variation!=NULL) {
-                    user_lang_type_end_syllable();
+                    user_lang_type_end_text();
                     //this is a work-around (at least for I-Bus on Linux we need to remove the shift, otherwise the Unicode sequence will not be recognized!)
                     if(lshift) unregister_code16(KC_LEFT_SHIFT);
                     if(rshift) unregister_code16(KC_RIGHT_SHIFT);

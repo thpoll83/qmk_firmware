@@ -10,6 +10,7 @@
 #include <stdint.h>
 #include "quantum.h"
 #include "polymod_hangul.h"
+#include "polymod_kana.h"
 
 #ifdef POLY_USER_LANG
 // From process_record_user(). True: the event is done, nothing else may handle it.
@@ -19,29 +20,40 @@ bool    user_lang_type_record(uint16_t keycode, keyrecord_t* record);
 void    user_lang_type_early(uint16_t keycode, const keyrecord_t* record, bool only_wakes);
 // Modifiers that are held on the board but not sent yet: the keycaps show them.
 uint8_t user_lang_type_display_mods(void);
-// UOUT_TYPE_*; RAM only. The setter refuses an unknown value.
+// UOUT_TYPE_*; RAM only. The setter refuses an unknown value. Below UOUT_TYPE_LEGENDS_US it
+// forgets the text that waits.
 uint8_t user_lang_typing(void);
 bool    user_lang_set_typing(uint8_t typing);
-// Korean typed by the keyboard itself (modes 3 and 4, polymod_hangul):
-// KC_IME was pressed, after user_lang_type_early(). True: it switched between Hangul and Latin here, send nothing.
+// Korean and Japanese typed by the keyboard itself (modes 3 and 4, polymod_hangul and
+// polymod_kana). True: it does so for the language that is shown.
+bool    user_lang_type_makes_text(void);
+// KC_IME was pressed, after user_lang_type_early(). True: it switched between Hangul or kana
+// and Latin letters here, send nothing.
 bool    user_lang_type_ime_key(void);
-// The keys type Latin letters now, and the keycaps show them.
+// The keys of a Korean keyboard type Latin letters now, and the keycaps show en-US.
 bool    user_lang_type_latin(void);
-// Type the syllable that waits, before something else types: the Intl letters have plain
-// keycodes, so user_lang_type_early() cannot tell them from a jamo key.
-void    user_lang_type_end_syllable(void);
-// Every pass on the master: another language ends the syllable, also when the host set it.
+// Type the text that waits, before something else types: the Intl letters have plain
+// keycodes, so user_lang_type_early() cannot tell them from a letter key.
+void    user_lang_type_end_text(void);
+// Every pass on the master: sends the next character of a Japanese text that has ended. Another
+// language forgets the text that waits, also when the host set it.
 void    user_lang_type_task(void);
 // The jamo of the syllable that waits, for the status display; empty when none waits.
 // False: the keyboard does not compose Hangul now.
 bool    user_lang_type_syllable(uint32_t text[HANGUL_MAX_KEYS + 1]);
 // The jamo of the syllable that was typed last. Empty when a key went to the computer since.
 void    user_lang_type_done(uint32_t text[HANGUL_MAX_KEYS + 1]);
-// The jamo that wait blink: true while they are on. Each key starts with them on.
+// The last `max` characters of the Japanese text that waits, for the status display. `open`
+// letters at the end can still become a kana. False: the keyboard does not make kana now.
+bool    user_lang_type_kana(uint32_t* text, uint8_t max, uint8_t* n, uint8_t* open);
+// The jamo that wait and the open letters blink: true while they are on. Each key starts with
+// them on.
 bool    user_lang_type_blink_on(void);
 #else
 static inline void    user_lang_type_early(uint16_t keycode, const keyrecord_t* record, bool only_wakes) { (void)keycode; (void)record; (void)only_wakes; }
-static inline void    user_lang_type_end_syllable(void) {}
+static inline void    user_lang_type_end_text(void) {}
+static inline bool    user_lang_type_makes_text(void) { return false; }
+static inline bool    user_lang_type_kana(uint32_t* text, uint8_t max, uint8_t* n, uint8_t* open) { (void)text; (void)max; *n = *open = 0; return false; }
 static inline void    user_lang_type_task(void) {}
 static inline bool    user_lang_type_record(uint16_t keycode, keyrecord_t* record) { (void)keycode; (void)record; return false; }
 static inline uint8_t user_lang_type_display_mods(void) { return 0; }

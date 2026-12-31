@@ -587,11 +587,13 @@ const uint32_t* to_static_text(uint16_t keycode, led_t state) {
         // keycode_to_static_text(): Shift must come from the synced poly_layer_t.mods,
         // or the slave never shows カナ.
         case KC_IME:
-            // Only reached when ime_key_stand_in() gave no plain key: ja-US, and
-            // ja-JP on macOS. Elsewhere ja-JP draws as Caps Lock.
+            // Only reached when ime_key_stand_in() gave no plain key: ja-US, ja-JP on macOS,
+            // and both when the keyboard makes the kana (TYPING_MAKES_TEXT), which has no
+            // katakana. Elsewhere ja-JP draws as Caps Lock.
             if (poly_ime_family(local_state->lang) == IME_FAMILY_JAPANESE ||
                 poly_ime_family(local_state->lang) == IME_FAMILY_JAPANESE_JIS) {
-                return (local_layer->mods & MOD_MASK_SHIFT) != 0 ? ICON_KATAKANA : ICON_EISU_KANA;
+                const bool katakana = (local_layer->mods & MOD_MASK_SHIFT) != 0 && (local_state->typing_flags & TYPING_MAKES_TEXT) == 0;
+                return katakana ? ICON_KATAKANA : ICON_EISU_KANA;
             }
             return ICON_HAN_YEONG;
 

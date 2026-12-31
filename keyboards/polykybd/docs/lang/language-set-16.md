@@ -53,11 +53,11 @@ has confirmed.
 
 ## Fonts
 
-- `syllabic` pack, version 8: Noto Sans Lisu, Sora Sompeng, Pahawh Hmong and Wancho (new). The marks of
+- `asia` pack, version 11: Noto Sans Lisu, Sora Sompeng, Pahawh Hmong and Wancho (new). The marks of
   Pahawh Hmong and Wancho are on a dotted circle, `HMNG_DC_16B30` to `WCHO_DC_1E2EF`. The small letters
   are `_HmongHint_` and `_WanchoHint_`. ⚠️ A new Shift letter needs its character there:
   `small_letters_test.py` fails when one is missing.
-- `asia` pack, version 11: Noto Sans Tai Le and New Tai Lue (new, with `_NewTaiLueHint_`), and the letters and signs of Shan that
+- Also there: Noto Sans Tai Le and New Tai Lue (new, with `_NewTaiLueHint_`), and the letters and signs of Shan that
   Burmese does not have (`_Shan*_`, `MYMR_DC_1062` to `MYMR_DC_108A`).
 
 ## Limits found
@@ -72,8 +72,6 @@ has confirmed.
   types one character, so `ꓹꓼ` and `ꓸꓼ` of Lisu and the pairs of quotation marks are missing. On Windows
   Caps Lock does not type the Latin letters of Hmong and Wancho. The keyboard types all of them as
   Unicode.
-- The `asia` and `syllabic` font slots are almost full
-  ([`future-languages.md`](future-languages.md) → *Room left for languages*).
 
 ## Tested
 

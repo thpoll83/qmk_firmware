@@ -958,6 +958,24 @@ reading before you change either one.
     it is shifted by one byte.
   - A host still needs cmd `27` and the frozen table for firmware v2..v45.
 
+  **v60** marks **font-pack layout v8** (`fonts/fonts.yaml`): each script is in the bundle of
+  its region. No command changes.
+  - New bundle `ancient` (id 11): runes, Gothic, Ogham and cuneiform. Adlam moved from
+    `syllabic` to `mideast`; Hanifi Rohingya, Lisu, Sora Sompeng, Pahawh Hmong and Wancho moved
+    from `syllabic` to `asia`. The joined Latin, Greek and Cyrillic letters moved from `asia` to
+    `latinbig`, the signs of the invisible characters from `asia` to `symbol`, and the Mayan digits
+    from `symbol` to `syllabic`.
+  - `syllabic`, `asia` and `flags` have a new start. Their old bundles are not at an address
+    that the firmware reads, so they read as absent and the host flashes them once. `symbol`,
+    `mideast` and `latinbig` keep their start: the old bundles stay valid until the host flashes
+    the new versions. `emoji` keeps its start and has a slot of 256 KB. All other slots are
+    unchanged.
+  - The host sends `symbol`, `mideast`, `syllabic`, `asia`, `flags`, `latinbig` and `ancient`
+    only to v60 or later.
+    Older firmware keeps the bundles that it has: it reads the slots of layout v7.
+  - After a downgrade below v60, the scripts of `syllabic` and `asia` and the flags are missing
+    until the firmware is updated again.
+
 ## HID protocol (host → firmware)
 - 64-byte raw HID reports; byte 0 = Report ID, byte 1 = Command ID, byte 2+ = payload
 - All responses are prefixed `"P\xNN."` (ACK) or `"P\xNN!"` (NACK)
@@ -994,6 +1012,7 @@ reading before you change either one.
   | 46 | `53` LANG_SET | language set version + CRC32 (op 0), built-in codes 14 per report (op 1) |
   | 47 | `53` ops 2, 3 | 9-byte language tags, 6 per report (op 2), tag CRC32 + slot tags (op 3); language keycodes at `0xA000` |
   | 59 | `27` GET_LANG_LIST_PACKED | RETIRED and NACKs; `53` is the only language list |
+  | 60 | — | font-pack layout v8: scripts by region, new bundle `ancient` (id 11); no command changes |
 
   ⚠️ **v13's CLOSED range is the deliberate OPPOSITE of v10's open one, one command
   over.** An unknown SCRIPT falls through to the normal legend, so accepting it costs

@@ -156,39 +156,38 @@ index:
 # pack_extra symbol for the standalone flags); generate_fonts.py fails the build
 # if a bundle overflows its slot. Slot sizes are KB, multiples of 4 (sector).
 bundles:
-  layout_version: 7
+  layout_version: 8
   region_kb: 2048          # 2 MB fontpack window (FW_RESOURCE_OFFSET .. +2 MB)
   dir_sectors: 1           # 4 KB directory sector at the region base
   # NB: the `latin` category is resident: true (compiled into the firmware, the
   # functional minimum so the keyboard renders ASCII/Cyrillic/Greek with NO pack),
   # so it is NOT a bundle here — only non-resident pack fonts get bundles.
+  # Layout v8: a script is in the bundle of the region where it is used, and the
+  # historical scripts have their own bundle. ⚠️ Put a new script where it belongs. When
+  # its bundle is full, change the slots (a new layout_version and PROTOCOL_VERSION);
+  # do not use another bundle because it has room.
   list:
-    # Layout v6 (pack ABI 4, 12-byte glyph records): symbol 96 -> 112 KB, mideast
-    # 96 -> 80 KB. mideast ends where it did, so no later slot moves.
-    - {id: symbol,   slot_kb: 112,  categories: [symbols], pack_extra: [PolyHintIcons]}
-    - {id: mideast,  slot_kb: 80,   categories: [arabic, hebrew, ethiopic, tifinagh, nko, cuneiform, syriac]}
-    - {id: syllabic, slot_kb: 96,   categories: [canadian, cherokee, ancient, adlam, osage, rohingya, lisu, sora, hmong, wancho]}
-    # Layout v5: asia 128 -> 256 KB for the tier 3 Indic and Southeast Asian
-    # scripts (about 99 KB). flags, emoji, emojidict, fantasy and latinbig each
-    # start 128 KB later, so a keyboard re-flashes them once; latinbig gives the
-    # 128 KB (348 -> 220 KB), so icons does not move.
-    - {id: asia,     slot_kb: 256,  categories: [jp, kr, bopomofo, devanagari,
+    - {id: symbol,   slot_kb: 112,  categories: [symbols, invisible], pack_extra: [PolyHintIcons]}
+    # The Middle East and Africa.
+    - {id: mideast,  slot_kb: 88,   categories: [arabic, hebrew, syriac, ethiopic, tifinagh, nko, adlam]}
+    # The Americas.
+    - {id: syllabic, slot_kb: 72,   categories: [canadian, cherokee, osage, mayan]}
+    # Asia. Its reserve holds the `ancient` slot (id 11) after it.
+    - {id: asia,     slot_kb: 336, reserve_kb: 400, categories: [
+                                                 jp, kr, bopomofo, devanagari,
                                                  bengali, telugu, tamil, thai,
                                                  vietnamese, georgian, armenian,
                                                  gujarati, gurmukhi, kannada,
                                                  malayalam, oriya, sinhala,
                                                  khmer, lao, myanmar, tibetan,
                                                  thaana, mongolian, javanese,
-                                                 olchiki, meetei, taile, newtailue]}
-    - {id: flags,    slot_kb: 128,  pack_extra: [NotoColorEmoji_Regular_LangFlags_20pt7b]}
-    # emoji was the trailing `rest` bundle; the append-only `fantasy` bundle now
-    # takes the tail, so emoji gets a fixed, generous slot (768 KB ≈ 3.4× its
-    # current ~222 KB — ample headroom) and its slot_offset is unchanged, so a
-    # deployed emoji.plyf stays valid and is NOT reshipped (content unchanged).
-    # Layout v4: the emoji slot is 384 KB (the bundle is ~220 KB) but still
-    # advances 512 KB, so no later slot moves; emojidict (id 9) uses the 128 KB
-    # between them.
-    - {id: emoji,    slot_kb: 384,  reserve_kb: 512, categories: [emoji, emoji_fig]}
+                                                 olchiki, meetei, taile, newtailue,
+                                                 rohingya, lisu, sora, hmong, wancho]}
+    # Inside emoji's 512 KB reserve, behind the emoji slot.
+    - {id: flags,    slot_kb: 128, offset_kb: 932, pack_extra: [NotoColorEmoji_Regular_LangFlags_20pt7b]}
+    # Slot 256 KB (the bundle is 220 KB). It advances 512 KB: `flags` and `emojidict`
+    # (id 9) use the two 128 KB parts behind it.
+    - {id: emoji,    slot_kb: 256,  reserve_kb: 512, categories: [emoji, emoji_fig]}
     # "fantasy" glyph-script bundle (Tengwar + the 2026-07 expansion of 9 more
     # scripts; HID cmd 30). content_version bumped when the gscript fonts were
     # added. It used to be the trailing `rest` bundle; `latinbig` now takes the
@@ -207,7 +206,7 @@ bundles:
     # further size is ever added. Layout v2 shrank it from the tail (604 KB) to
     # 348 KB, still ~2.2x its ~159 KB, so the icon library could take the tail;
     # its OFFSET is unchanged, so a deployed latinbig.plyf stays valid.
-    - {id: latinbig, slot_kb: 220,  categories: [latinbig]}
+    - {id: latinbig, slot_kb: 220,  categories: [latinbig, latin_extra]}
     # Overlay icon library (HID cmd 42, protocol v20; docs/design/overlay-icon-library.md).
     # kind: icons = a PlyI bundle the HOST builds from its overlay templates. It
     # carries no fonts, so this build emits no .plyf for it: the entry only
@@ -220,6 +219,8 @@ bundles:
     # itself (features/compose/compose_table.py): a data-only PlyF of 3 KB. Placed inside
     # fantasy's 128 KB reserve.
     - {id: compose,  slot_kb: 8, offset_kb: 1308, kind: compose}
+    # Scripts of the past: runes, Gothic, Ogham, cuneiform. Inside asia's reserve.
+    - {id: ancient,  slot_kb: 64, offset_kb: 612, categories: [ancient, cuneiform]}
 
 # Each category -> one generated header, with defaults inherited by its fonts.
 categories:
@@ -350,6 +351,17 @@ categories:
   vietnamese:
     output: vietnamese_fonts.h
     defaults: {source: noto-sans, size: 16, render_height: 40, hinting: auto}
+  # Letters with a mark that Unicode has no single character for, and rare characters.
+  latin_extra:
+    output: latin_extra_fonts.h
+    defaults: {source: noto-sans, size: 16, render_height: 40, hinting: auto}
+  # The boxes of the characters that cannot be seen (invisible_signs.py), for all scripts.
+  invisible:
+    output: invisible_fonts.h
+    defaults: {source: noto-sans-mongolian, size: 16, render_height: 40, hinting: auto}
+  mayan:
+    output: mayan_fonts.h
+    defaults: {source: noto-sans-mayan, size: 20, render_height: 50, hinting: auto}
   ethiopic:
     output: ethiopic_fonts.h
     defaults: {source: noto-sans-ethiopic, size: 16, render_height: 40, hinting: auto}
@@ -718,8 +730,7 @@ fonts:
   # bundle up by one, which would have forced a second .plyf reship for a font nothing
   # else moved. The category decides which BUNDLE an entry lands in; position in this
   # list decides its global index, and the two are independent.
-  # Bumps the symbol bundle content_version.
-  - {category: symbols, variant: _Mayan_, source: noto-sans-mayan, bits: 32, ranges: [[0x1d2e0, 0x1d2f3]]}
+  - {category: mayan, variant: _Mayan_, bits: 32, ranges: [[0x1d2e0, 0x1d2f3]]}
 
   # C64 KEYCAP lettering (glyph script 11, GLYPH_C64KEYS): the narrow capitals printed
   # on the physical C64 keys, as opposed to _C64_ above, which is the screen ROM font.
@@ -839,12 +850,12 @@ fonts:
   - {category: khmer, variant: _KhmerJoined_, extra_args: ['-F0xE4F0', '-C'], sequence: '25CC 17B6 17C6, 25CC 17BB 17C6, 25CC 17BB 17C7, 25CC 17C1 17C7, 25CC 17C4 17C7'}
   - {category: tifinagh, variant: _TifinaghJoined_, extra_args: ['-F0xE500', '-C'], sequence: '2D33 2D6F, 2D3D 2D6F'}
   - {category: arabic, variant: _ArabicJoined_, extra_args: ['-F0xE510', '-C'], sequence: '25CC 0614'}
-  - {category: vietnamese, source: noto-sans, variant: _LatinJoined_, extra_args: ['-F0xE520', '-C'], sequence: '1EB9 0301, 1EB9 0300, 1ECD 0301, 1ECD 0300, 1ECD 0304, 1ECB 0301, 1ECB 0300, 1ECB 0304, 1EE5 0301, 1EE5 0300, 1EE5 0304, 006D 0300, 006D 0304, 006E 0304, 0067 0303, 006C 0325, 0072 0325, 0078 030C, 0078 0323, 0078 0302, 0071 0313, 0077 0313, 0074 0313, 0079 0313, 0070 0313, 006B 0313, 006C 0313, 019B 0313, 0063 0313, 010D 0313, 0064 1DBB'}
+  - {category: latin_extra, variant: _LatinJoined_, extra_args: ['-F0xE520', '-C'], sequence: '1EB9 0301, 1EB9 0300, 1ECD 0301, 1ECD 0300, 1ECD 0304, 1ECB 0301, 1ECB 0300, 1ECB 0304, 1EE5 0301, 1EE5 0300, 1EE5 0304, 006D 0300, 006D 0304, 006E 0304, 0067 0303, 006C 0325, 0072 0325, 0078 030C, 0078 0323, 0078 0302, 0071 0313, 0077 0313, 0074 0313, 0079 0313, 0070 0313, 006B 0313, 006C 0313, 019B 0313, 0063 0313, 010D 0313, 0064 1DBB'}
   - {category: ethiopic, variant: _EthiopicExt_, ranges: [[0x2d93, 0x2d93]], note: 'ⶓ on Shift+G of am-ET, ti-ER and ti-ET on macOS.'}
   - {category: nko, variant: _NKoParen_, ranges: [[0xfd3e, 0xfd3f]], note: 'The ornate brackets ﴾ ﴿ on Shift+G and Shift+H of nq-GN.'}
   - {category: arabic, size: null, pixel_size: 46, yadvance: 40, variant: _ArabSallah_, ranges: [[0xfdfa, 0xfdfa]], note: 'ﷺ with Shift+Option on ur-PK (S) and dv-MV (-) on macOS, which types the whole phrase. Larger, so that the words can be read.'}
-  - {category: vietnamese, source: noto-sans, variant: _LatinRare_, ranges: [[0x204a, 0x204a]], note: '⁊ on Shift+AltGr+7 of gd-GB on Windows.'}
-  - {category: vietnamese, source: noto-sans, variant: _GreekKoronis_, ranges: [[0x1fbd, 0x1fbd], [0x1fc1, 0x1fc1]], note: '᾽ and ῁ of gp-GR.'}
+  - {category: latin_extra, variant: _LatinRare_, ranges: [[0x204a, 0x204a]], note: '⁊ on Shift+AltGr+7 of gd-GB on Windows.'}
+  - {category: latin_extra, variant: _GreekKoronis_, ranges: [[0x1fbd, 0x1fbd], [0x1fc1, 0x1fc1]], note: '᾽ and ῁ of gp-GR.'}
   - {category: georgian, variant: _GeorgianMtavruli_, ranges: [[0x1c96, 0x1c96], [0x1ca0, 0x1ca2], [0x1caa, 0x1caa], [0x1cac, 0x1cac], [0x1caf, 0x1caf]], note: 'Capitals that Caps Lock types on seven keys of ka-GE on Linux (libxkbcommon 1.13).'}
   # The two cuneiform alphabets. Sumerian and Akkadian cuneiform (U+12000..) is not here.
   - {category: cuneiform, variant: _Ugaritic_, source: noto-sans-ugaritic, ranges: [[0x10380, 0x1039f]], note: 'Ugaritic block for ut-SY (xkb ancient(uga)).'}
@@ -863,7 +874,7 @@ fonts:
   # languages.
   - {category: mongolian, variant: _MongolianCtrl_, synth: invisible, ranges: [[0x180b, 0x180e]], note: 'FVS1, FVS2, FVS3 and MVS, which choose the form of a letter.'}
   - {category: mongolian, variant: _MongolianSym_, ranges: [[0x2048, 0x2049]], note: '⁈ ⁉.'}
-  - {category: mongolian, variant: _InvisibleBox_, synth: invisible, ranges: [[0x200b, 0x202f]], note: 'ZWSP, ZWNJ, ZWJ, LRM, RLM and NNBSP.'}
+  - {category: invisible, variant: _InvisibleBox_, synth: invisible, ranges: [[0x200b, 0x202f]], note: 'ZWSP, ZWNJ, ZWJ, LRM, RLM and NNBSP.'}
   - {category: mongolian, source: noto-sans-tc, weight: 500, xshift: -14, variant: _VerticalForms_, ranges: [[0xfe14, 0xfe16], [0xfe31, 0xfe31]], note: '︔ ︕ ︖ ︱, the punctuation for columns, 14 px to the left: the font has it at the right edge of its box.'}
   # A vowel sign or a consonant below the line is drawn on a dotted circle U+25CC.
   - {category: javanese, variant: _Javanese_, ranges: [[0xa984, 0xa9b2], [0xa9c1, 0xa9cd], [0xa9cf, 0xa9d9], [0xa9de, 0xa9df]], note: 'Letters, punctuation and digits for jw-ID.'}
@@ -891,8 +902,8 @@ fonts:
   - {category: arabic, variant: _Jawi_, ranges: [[0x6a0, 0x6a0], [0x6a8, 0x6a8], [0x6ac, 0x6ac], [0x6bd, 0x6bd], [0x6cf, 0x6cf], [0x6d1, 0x6d1]], note: 'ڠ ڨ ڬ ڽ ۏ ۑ of mj-MY.'}
   - {category: arabic, variant: _JawiGaf_, ranges: [[0x762, 0x762]], note: 'ݢ of mj-MY.'}
   # A half-size hint takes the box from the hint face (KDISP_HINT_FACE_BASE), so no hint scales it.
-  - {category: mongolian, variant: _InvisibleHint_, synth: invisible, offset: 0xD0000, ranges: [[0x200b, 0x202f]]}
-  - {category: mongolian, variant: _InvisibleNbsp_, synth: invisible, ranges: [[0x237d, 0x237d]], note: 'NBSP at the code point of its sign, because a text draws U+00A0 as a space.'}
+  - {category: invisible, variant: _InvisibleHint_, synth: invisible, offset: 0xD0000, ranges: [[0x200b, 0x202f]]}
+  - {category: invisible, variant: _InvisibleNbsp_, synth: invisible, ranges: [[0x237d, 0x237d]], note: 'NBSP at the code point of its sign, because a text draws U+00A0 as a space.'}
   - {category: devanagari, variant: _KashmiriMatra_, extra_args: ['-F0xE5B0', '-C'], sequence: '25CC 093A, 25CC 093B, 25CC 094F, 25CC 0956, 25CC 0957', note: 'The vowel signs of jk-IN that the other languages do not have, on a dotted circle.'}
   # The small Shift and AltGr letters of the Devanagari and Bengali layouts (docs/lang/indic-hints.md).
   - {category: devanagari, size: null, pixel_size: 20, yadvance: 40, bits: 32, variant: _DevaHint_, offset: 0xD0000, ranges: [[0x905, 0x914], [0x916, 0x916], [0x918, 0x919], [0x91b, 0x91b], [0x91d, 0x91e], [0x920, 0x920], [0x922, 0x923], [0x925, 0x925], [0x927, 0x927], [0x92b, 0x92b], [0x92d, 0x92d], [0x933, 0x934], [0x936, 0x937], [0x93d, 0x93d], [0x950, 0x950], [0x958, 0x95e], [0x960, 0x960], [0x966, 0x970], [0x972, 0x977], [0x979, 0x979], [0x97b, 0x97c], [0x97e, 0x97f]]}
@@ -901,7 +912,7 @@ fonts:
   - {category: devanagari, size: null, pixel_size: 20, yadvance: 40, bits: 32, variant: _KashmiriHintMatra_, extra_args: ['-F0xDE5B0', '-C'], sequence: '25CC 093A, 25CC 093B, 25CC 094F, 25CC 0956, 25CC 0957'}
   - {category: bengali, size: null, pixel_size: 20, yadvance: 40, bits: 32, variant: _BengaliHintMatra_, extra_args: ['-F0xDE120', '-C'], sequence: '25CC 0981, 25CC 0982, 25CC 0983, 25CC 09BC, 25CC 09BE, 25CC 09BF, 25CC 09C0, 25CC 09C1, 25CC 09C2, 25CC 09C3, 25CC 09C7, 25CC 09C8, 25CC 09CB, 25CC 09CC, 25CC 09CD, 0985 09CD 09AF 09BE, 0995 09CD 09B0, 0995 09CD 09B7'}
   # Kildin Sámi (dj-RU), Mon (mw-MM) and Rohingya (rh-MM): docs/lang/language-set-15.md.
-  - {category: vietnamese, source: noto-sans, variant: _CyrillicJoined_, extra_args: ['-F0xE5C0', '-C'], sequence: '0430 0304, 0410 0304, 044F 0304, 042F 0304, 044E 0304, 042E 0304, 0435 0304, 0415 0304, 043E 0304, 041E 0304, 044D 0304, 042D 0304', note: 'The long vowels of dj-RU that Unicode has no character for.'}
+  - {category: latin_extra, variant: _CyrillicJoined_, extra_args: ['-F0xE5C0', '-C'], sequence: '0430 0304, 0410 0304, 044F 0304, 042F 0304, 044E 0304, 042E 0304, 0435 0304, 0415 0304, 043E 0304, 041E 0304, 044D 0304, 042D 0304', note: 'The long vowels of dj-RU that Unicode has no character for.'}
   - {category: myanmar, variant: _MonMatra_, extra_args: ['-F0xE5D0', '-C'], sequence: '25CC 1033, 25CC 1034, 25CC 1035, 25CC 105E, 25CC 105F, 25CC 1060', note: 'The signs of mw-MM that my-MM does not have, on a dotted circle.'}
   - {category: rohingya, variant: _Rohingya_, bits: 32, ranges: [[0x10d00, 0x10d23], [0x10d30, 0x10d39]], note: 'Letters and digits of rh-MM.'}
   - {category: rohingya, variant: _RohingyaMatra_, extra_args: ['-F0xE5D8', '-C'], sequence: '25CC 10D24, 25CC 10D25, 25CC 10D26, 25CC 10D27', note: 'The marks of rh-MM.'}

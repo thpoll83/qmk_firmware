@@ -74,9 +74,9 @@ class SmallLettersTest(unittest.TestCase):
     def test_no_other_layout_mixes_the_small_latin_font_with_halved_letters(self):
         # The font has only the letters of Sami. Beside letters that are cut to half its strokes
         # look thinner, so a layout with other Latin letters sets altgrhalf to 2.
-        # Nattilik has only š ř ł ŋ beside the syllables, and š cut to half cannot be read.
+        # Inuktitut has only š ř ł ŋ beside the syllables, and š cut to half cannot be read.
         for lang in self.tables:
-            if lang not in SAMI and lang != "nt-CA":
+            if lang not in SAMI and lang not in ("nt-CA", "iu-CA"):
                 mixed = {cp for _s, _r, cp in self.small(lang, self.cells(lang, "shift", "altgr"))
                          if cp < 0x600 and self.has(cp)}
                 self.assertEqual(mixed, set(), lang)
@@ -109,6 +109,18 @@ class SmallLettersTest(unittest.TestCase):
             for system, row, level, cps in cells:   # every Shift letter is small (Tai Lue: not the digits)
                 if level == "shift" and first <= cps[-1] <= last and (lang != "tu-CN" or row[3:].isalpha() and len(row) == 4):
                     self.assertEqual(cps[0], SMALL, (lang, system, row))
+
+    def test_shift_hints_of_inuktitut_are_cut_to_half(self):
+        # A sign that is this low keeps its size; a held-only cell (\x19) is no hint at rest.
+        held, low = 0x19, set(map(ord, "_=:\"~'"))
+        for lang in ("nt-CA", "nk-CA", "iu-CA"):
+            found = 0
+            for system, row, _level, cps in self.cells(lang, "shift"):
+                if cps[0] == held or cps[-1] in low or cps[-1] <= 0x20:
+                    continue
+                found += 1
+                self.assertEqual(cps[:2], [SMALL, CUT], (lang, system, row))
+            self.assertGreater(found, 30, lang)
 
 
 if __name__ == "__main__":

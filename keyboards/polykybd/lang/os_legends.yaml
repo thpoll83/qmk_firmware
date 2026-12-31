@@ -7232,13 +7232,13 @@ iu-CA:
     KC_9: {altgr: ""}
     KC_0: {altgr: ""}
     KC_LBRC: {altgr: ""}
-    KC_RBRC: {base: "ZHUYIN_02D9", shift: "UCAS_141E", caps: "ZHUYIN_02D9", altgr: ""}
+    KC_RBRC: {base: "ZHUYIN_02D9", shift: 'U"\x10\x1C\f\f\f\f\x06\x06\x06\x06" UCAS_141E', caps: "ZHUYIN_02D9", altgr: ""}
     KC_SEMICOLON: {altgr: ""}
     KC_QUOTE: {altgr: ""}
     KC_SLASH: {altgr: ""}
-    KC_BACKSLASH: {base: "BACKSLASH", shift: "|", caps: "BACKSLASH"}
-    KC_GRAVE: {base: "UCAS_157B", shift: "UCAS_1575", caps: "UCAS_157B"}
-    KC_NONUS_BACKSLASH: {base: "UCAS_1579", shift: "UCAS_1577", caps: "UCAS_1579"}
+    KC_BACKSLASH: {base: "BACKSLASH", shift: 'U"\x10\x1C\f\f\f\f\x06\x06\x06\x06" U"|"', caps: "BACKSLASH"}
+    KC_GRAVE: {base: "UCAS_157B", shift: 'U"\x10\x1C\f\f\f\f\x06\x06\x06\x06" UCAS_1575', caps: "UCAS_157B"}
+    KC_NONUS_BACKSLASH: {base: "UCAS_1579", shift: 'U"\x10\x1C\f\f\f\f\x06\x06\x06\x06" UCAS_1577', caps: "UCAS_1579"}
     KC_1: {altgr: ""}
     KC_2: {altgr: ""}
     KC_3: {altgr: ""}
@@ -7250,7 +7250,7 @@ iu-CA:
     KC_G: {caps: "g", altgr: 'U"\x19" U"ᑑ"'}
     KC_H: {caps: "h", altgr: 'U"\x19" U"ᓲ"'}
     KC_P: {caps: "p", altgr: 'U"\x19" U"ᔩ"'}
-    KC_R: {shift: "UCAS_1595", caps: "r", altgr: 'U"\x19" U"ᑮ"'}
+    KC_R: {shift: 'U"\x10\x1C\f\f\f\f\x06\x06\x06\x06" UCAS_1595', caps: "r", altgr: 'U"\x19" U"ᑮ"'}
     KC_V: {caps: "v", altgr: 'U"\x19" U"ᑳ"'}
     KC_6: {caps: "", altgr: "%"}
     KC_8: {caps: "", altgr: "*"}
@@ -7286,8 +7286,8 @@ iu-CA:
     KC_4: {caps: "", altgr: "$"}
     KC_5: {caps: "", altgr: "^"}
     KC_7: {caps: "", altgr: "&"}
-    KC_EQUAL: {shift: "+", caps: "EQUALS", altgr: "EQUALS"}
-    KC_BACKSLASH: {base: "BACKSLASH", shift: "|", caps: "BACKSLASH", altgr: "PUNCT_2022"}
+    KC_EQUAL: {shift: 'U"\x10\x1C\f\f\f\f\x06\x06\x06\x06" U"+"', caps: "EQUALS", altgr: "EQUALS"}
+    KC_BACKSLASH: {base: "BACKSLASH", shift: 'U"\x10\x1C\f\f\f\f\x06\x06\x06\x06" U"|"', caps: "BACKSLASH", altgr: "PUNCT_2022"}
     KC_GRAVE: {base: 'U"\f\f\f" SECTION', shift: 'U"\x19" U"~"', caps: 'U"\f\f\f" SECTION'}
     KC_SLASH: {caps: "/"}
     KC_NONUS_BACKSLASH: {base: "ZHUYIN_02D9", shift: "", caps: "GRAVE_ACCENT"}

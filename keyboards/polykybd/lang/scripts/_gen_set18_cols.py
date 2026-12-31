@@ -16,6 +16,8 @@ as in _gen_set12_cols.py, which has the steps.
 The \\x19 (HINT_HELD) of the two Inuktitut layouts was put in by hand afterwards, on the letters that
 differ from the base letter only by a dot, a line or the small ng sign (docs/lang/language-set-18.md).
 
+The \\x10\\x1C of their Shift cells (hints at half size) was put in by hand too, there and in iu-CA.
+
 docs/lang/language-set-18.md has the decisions and the reasons.
 """
 import glob

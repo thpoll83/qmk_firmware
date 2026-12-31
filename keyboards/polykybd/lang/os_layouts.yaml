@@ -1237,3 +1237,35 @@ languages:
     windows: {none: "no Windows layout types the Rohingya script", same_as: macos}
     linux: {none: "no xkb layout types the Rohingya script", same_as: macos}
     macos: {source: Hanifi-Rohingya-QWERTY}
+  hn-MM:
+    windows: {none: "the Myanmar layouts do not type all letters of Shan", offer: "00130c00", same_as: linux}  # Myanmar (Visual order)
+    linux: {xkb: "mm(shn)"}
+    macos: {none: "the Myanmar layouts do not type all letters of Shan", offer: Myanmar, same_as: linux}
+  lz-CN:
+    windows: {klid: "00070c00", why: "not on Microsoft's list; Windows has two layouts for Lisu, and this one has the digits"}  # Lisu (Basic)
+    linux: {none: "no xkb layout types the Lisu script", same_as: windows}
+    macos: {none: "no macOS layout types the Lisu script", same_as: windows}
+  td-CN:
+    windows: {klid: "00030c00", why: "not on Microsoft's list; the Windows layout for the script"}  # Tai Le
+    linux: {none: "no xkb layout types the Tai Le script", same_as: windows}
+    macos: {none: "no macOS layout types the Tai Le script", same_as: windows}
+  tu-CN:
+    windows: {klid: "00020c00", why: "not on Microsoft's list; the Windows layout for the script"}  # New Tai Lue
+    linux: {none: "no xkb layout types the New Tai Lue script", same_as: windows}
+    macos: {none: "no macOS layout types the New Tai Lue script", same_as: windows}
+  sb-IN:
+    windows: {klid: "00100c00", why: "not on Microsoft's list; the Windows layout for the script"}  # Sora
+    linux: {none: "no xkb layout types the Sora Sompeng script", same_as: windows}
+    macos: {none: "no macOS layout types the Sora Sompeng script", same_as: windows}
+  hm-US:
+    windows: {none: "no Windows layout types the Pahawh Hmong script", same_as: macos}
+    linux: {none: "no xkb layout types the Pahawh Hmong script", same_as: macos}
+    macos: {source: Pahawh-Hmong}
+  wn-IN:
+    windows: {none: "no Windows layout types the Wancho script", same_as: macos}
+    linux: {none: "no xkb layout types the Wancho script", same_as: macos}
+    macos: {source: Wancho-QWERTY}
+  lj-NO:
+    windows: {klid: "0001043b", why: "Microsoft installs the national layout with the Sámi letters on AltGr; this one types them without it, as Linux and macOS do"}  # Sami Extended Norway
+    linux: {xkb: "no(smi)"}
+    macos: {source: JulevSami-Norway}

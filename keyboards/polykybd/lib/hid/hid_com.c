@@ -779,6 +779,14 @@ static const char k_lang_codes[] =
     "uzAF"
     "mwMM"
     "rhMM"
+    "hnMM"
+    "lzCN"
+    "tdCN"
+    "tuCN"
+    "sbIN"
+    "hmUS"
+    "wnIN"
+    "ljNO"
     //[[[end]]]
     ;
 _Static_assert(sizeof(k_lang_codes) == NUM_LANG * 4u + 1u,
@@ -795,8 +803,8 @@ _ver, _crc = lang_sets.check(languages)
 cog.outl(f"#define LANG_SET_VERSION {_ver}u")
 cog.outl(f"#define LANG_SET_CRC32   0x{_crc:08x}u")
 ]]]*/
-#define LANG_SET_VERSION 15u
-#define LANG_SET_CRC32   0x97457efau
+#define LANG_SET_VERSION 16u
+#define LANG_SET_CRC32   0x3d3044d1u
 //[[[end]]]
 
 // The language tag of each built-in language (protocol v47), 9 bytes each, indexed by
@@ -1120,8 +1128,16 @@ static const char k_lang_tags[] =
     "uz\0ArabAF"  // uz-Arab-AF
     "mnw\0\0\0\0MM"  // mnw-MM
     "rhg\0\0\0\0MM"  // rhg-MM
+    "shn\0\0\0\0MM"  // shn-MM
+    "lis\0\0\0\0CN"  // lis-CN
+    "tdd\0\0\0\0CN"  // tdd-CN
+    "khb\0\0\0\0CN"  // khb-CN
+    "srb\0\0\0\0IN"  // srb-IN
+    "hmnHmngUS"  // hmn-Hmng-US
+    "nnp\0\0\0\0IN"  // nnp-IN
+    "smj\0\0\0\0NO"  // smj-NO
     ;
-#define LANG_SET_TAG_CRC32 0xcee028b3u
+#define LANG_SET_TAG_CRC32 0xd45a2186u
 //[[[end]]]
 _Static_assert(sizeof(k_lang_tags) == NUM_LANG * LANG_TAG_BYTES + 1u,
                "k_lang_tags must have one 9-byte entry per enum lang value");
@@ -1146,7 +1162,7 @@ static void hid_cmd_7(uint8_t *data, uint8_t length, const poly_layer_t *local_l
 }
 
 static void hid_cmd_8(uint8_t *data, uint8_t length, const poly_layer_t *local_layer, poly_sync_t *local_state) { // GET_LANG_LIST (legacy ASCII list) — RETIRED in protocol v2.
-    // Replaced by cmd 27: NACK, so an old host fails clearly.
+    // Replaced by cmd 53: NACK, so an old host fails clearly.
     memset(data, 0, length);
     hid_reply(data, 0x08, false);
     raw_hid_send(data, length);
@@ -1682,375 +1698,7 @@ static void hid_cmd_26(uint8_t *data, uint8_t length, const poly_layer_t *local_
     return;
 }
 
-// One (ISO 639, ISO 3166) index pair per built-in language (lang/iso_lang_country.py),
-// for the cmd 27 list and the cmd 51 BEGIN check.
-static const uint8_t k_lang_pairs[NUM_LANG * 2u] = {
-        /*[[[cog
-        import sys
-        sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(cog.inFile)))), "lang"))
-        from iso_lang_country import encode_pair
-        for lang in languages:
-            a, b = encode_pair(lang)
-            cog.outl(f"0x{a:02x}, 0x{b:02x},  // {lang}")
-        ]]]*/
-        0x25, 0xe8,  // enUS
-        0x20, 0x38,  // deDE
-        0x2f, 0x4a,  // frFR
-        0x27, 0x43,  // esES
-        0x82, 0xb7,  // ptPT
-        0x48, 0x6d,  // itIT
-        0xa4, 0xe0,  // trTR
-        0x54, 0x79,  // koKR
-        0x4a, 0x71,  // jaJP
-        0x07, 0xc0,  // arSA
-        0x24, 0x58,  // elGR
-        0xaa, 0xe5,  // ukUA
-        0x87, 0xbe,  // ruRU
-        0x0d, 0x23,  // beBY
-        0x50, 0x7c,  // kkKZ
-        0x0e, 0x15,  // bgBG
-        0x80, 0xb2,  // plPL
-        0x86, 0xbc,  // roRO
-        0xb6, 0x2f,  // zhCN
-        0x73, 0xa5,  // nlNL
-        0x38, 0x66,  // heIL
-        0x99, 0xc4,  // svSE
-        0x2c, 0x45,  // fiFI
-        0x74, 0xa6,  // nnNO
-        0x1f, 0x3a,  // daDK
-        0x3d, 0x63,  // huHU
-        0x1b, 0x37,  // csCZ
-        0x3b, 0x61,  // hrHR
-        0x8f, 0xc9,  // skSK
-        0x61, 0x84,  // ltLT
-        0x63, 0x86,  // lvLV
-        0x28, 0x3f,  // etEE
-        0x82, 0x1e,  // ptBR
-        0x95, 0xbd,  // srRS
-        0x67, 0x8f,  // mkMK
-        0x2a, 0x6b,  // faIR
-        0x39, 0x68,  // hiIN
-        0x6a, 0x68,  // mrIN
-        0x71, 0xa7,  // neNP
-        0x69, 0x92,  // mnMN
-        0xab, 0xb1,  // urPK
-        0x25, 0x4c,  // enGB
-        0x27, 0x9c,  // esMX
-        0x20, 0x2a,  // deCH
-        0x2f, 0x13,  // frBE
-        0x2f, 0x25,  // frCA
-        0x9e, 0xd9,  // thTH
-        0x12, 0x68,  // bnIN
-        0x9c, 0x68,  // teIN
-        0x9b, 0x68,  // taIN
-        0xb6, 0xe3,  // zhTW
-        0x4c, 0x4e,  // kaGE
-        0x3e, 0x06,  // hyAM
-        0x41, 0x64,  // idID
-        0x0b, 0x0f,  // azAZ
-        0x47, 0x6c,  // isIS
-        0xae, 0xf0,  // viVN
-        0xb6, 0x5e,  // zhHK
-        0x25, 0x0c,  // enAU
-        0x25, 0xaa,  // enNZ
-        0x66, 0xaa,  // miNZ
-        0x91, 0xf3,  // smWS
-        0x2d, 0x46,  // fjFJ
-        0xa1, 0xb0,  // tlPH
-        0xb8, 0xe8,  // hwUS
-        0x25, 0xf6,  // enZA
-        0x03, 0xf6,  // afZA
-        0x07, 0x40,  // arEG
-        0x9a, 0x72,  // swKE
-        0x05, 0x44,  // amET
-        0xb4, 0xa3,  // yoNG
-        0x25, 0xa3,  // enNG
-        0x07, 0x88,  // arMA
-        0x07, 0x6a,  // arIQ
-        0x57, 0x6a,  // kuIQ
-        0x6b, 0x9d,  // msMY
-        0xac, 0xea,  // uzUZ
-        0x25, 0x25,  // enCA
-        0x27, 0x09,  // esAR
-        0x25, 0xaf,  // enPG
-        0xa8, 0xae,  // tyPF
-        0x27, 0x30,  // esCO
-        0x27, 0xad,  // esPE
-        0x27, 0xed,  // esVE
-        0x27, 0x2d,  // esCL
-        0x27, 0x3e,  // esEC
-        0x27, 0x5a,  // esGT
-        0x27, 0x3c,  // esDO
-        0x27, 0x1c,  // esBO
-        0x27, 0xb9,  // esPY
-        0x27, 0x31,  // esCR
-        0x27, 0xd1,  // esSV
-        0x27, 0x60,  // esHN
-        0x27, 0xac,  // esPA
-        0x27, 0xe9,  // esUY
-        0x27, 0xa4,  // esNI
-        0x20, 0x0b,  // deAT
-        0x73, 0x13,  // nlBE
-        0x16, 0x43,  // caES
-        0x25, 0x65,  // enIE
-        0x15, 0x10,  // bsBA
-        0x2f, 0x2a,  // frCH
-        0x90, 0xc7,  // slSI
-        0x2e, 0x49,  // foFO
-        0x07, 0x01,  // arAE
-        0x07, 0xd3,  // arSY
-        0x07, 0x70,  // arJO
-        0x07, 0x7e,  // arLB
-        0x07, 0xf4,  // arYE
-        0x07, 0x7a,  // arKW
-        0x07, 0xab,  // arOM
-        0x07, 0xb6,  // arPS
-        0x07, 0xba,  // arQA
-        0x07, 0x16,  // arBH
-        0x07, 0x3d,  // arDZ
-        0x07, 0xc3,  // arSD
-        0x07, 0xde,  // arTN
-        0x07, 0x87,  // arLY
-        0x2f, 0x27,  // frCD
-        0x2f, 0x2b,  // frCI
-        0x2f, 0x2e,  // frCM
-        0x2f, 0xcc,  // frSN
-        0x2f, 0x8d,  // frMG
-        0x25, 0x51,  // enGH
-        0x25, 0xe6,  // enUG
-        0x25, 0xf7,  // enZM
-        0x9a, 0xe4,  // swTZ
-        0x82, 0x07,  // ptAO
-        0x82, 0x9e,  // ptMZ
-        0x12, 0x12,  // bnBD
-        0x25, 0x68,  // enIN
-        0x25, 0xb1,  // enPK
-        0x25, 0xb0,  // enPH
-        0x25, 0xc5,  // enSG
-        0x25, 0x81,  // enLK
-        0x5a, 0x73,  // kyKG
-        0x9d, 0xda,  // tgTJ
-        0x25, 0x5b,  // enGU
-        0x25, 0xc1,  // enSB
-        0x25, 0xf1,  // enVU
-        0x25, 0x48,  // enFM
-        0x2f, 0xa0,  // frNC
-        0xa3, 0xdf,  // toTO
-        0x29, 0x43,  // euES
-        0x33, 0x43,  // glES
-        0x84, 0x2a,  // rmCH
-        0x1e, 0x4c,  // cyGB
-        0x31, 0x65,  // gaIE
-        0x6c, 0x98,  // mtMT
-        0x5c, 0x85,  // lbLU
-        0x8c, 0xa6,  // seNO
-        0x34, 0xb9,  // gnPY
-        0x83, 0xad,  // quPE
-        0x0a, 0x1c,  // ayBO
-        0x77, 0xe8,  // nvUS
-        0xb9, 0x9c,  // nhMX
-        0x81, 0x02,  // psAF
-        0x49, 0x25,  // iuCA
-        0x1a, 0x25,  // crCA
-        0xba, 0xe8,  // ckUS
-        0x4a, 0xe8,  // jaUS
-        0x94, 0x05,  // sqAL
-        0x14, 0x4a,  // brFR
-        0x86, 0x8a,  // roMD
-        0x6f, 0xa6,  // nbNO
-        0xa0, 0xdd,  // tkTM
-        0xa6, 0xbe,  // ttRU
-        0x0c, 0xbe,  // baRU
-        0x57, 0xe0,  // kuTR
-        0x37, 0xa3,  // haNG
-        0x43, 0xa3,  // igNG
-        0xb7, 0xf6,  // zuZA
-        0xb2, 0xf6,  // xhZA
-        0x93, 0xcd,  // soSO
-        0xb1, 0xcc,  // woSN
-        0x88, 0xbf,  // rwRW
-        0x4b, 0x64,  // jvID
-        0x98, 0x64,  // suID
-        0x35, 0x68,  // guIN
-        0x7e, 0x68,  // paIN
-        0x08, 0x68,  // asIN
-        0x9f, 0x42,  // tiER
-        0x9f, 0x44,  // tiET
-        0x8b, 0xb1,  // sdPK
-        0xa9, 0x2f,  // ugCN
-        0x56, 0x68,  // ksIN
-        0xb3, 0x66,  // yiIL
-        0x53, 0x68,  // knIN
-        0x68, 0x68,  // mlIN
-        0x7c, 0x68,  // orIN
-        0x8e, 0x81,  // siLK
-        0x52, 0x74,  // kmKH
-        0x60, 0x7d,  // loLA
-        0x6d, 0x91,  // myMM
-        0x13, 0x2f,  // boCN
-        0x22, 0x20,  // dzBT
-        0x21, 0x9a,  // dvMV
-        0xbb, 0x88,  // zgMA
-        0xbc, 0x55,  // nqGN
-        0x51, 0x53,  // klGL
-        0x32, 0x4c,  // gdGB
-        0x8c, 0xc4,  // seSE
-        0x8c, 0x45,  // seFI
-        0x04, 0x51,  // akGH
-        0x23, 0x51,  // eeGH
-        0x2b, 0x51,  // ffGH
-        0x4e, 0x72,  // kiKE
-        0xa2, 0x22,  // tnBW
-        0x11, 0x90,  // bmML
-        0xbd, 0x3d,  // kbDZ
-        0x7b, 0x44,  // omET
-        0x64, 0x8d,  // mgMG
-        0x78, 0x9b,  // nyMW
-        0x92, 0xf8,  // snZW
-        0x85, 0x17,  // rnBI
-        0x97, 0x83,  // stLS
-        0x5d, 0xe6,  // lgUG
-        0x5f, 0x27,  // lnCD
-        0xbe, 0xaf,  // tpPG
-        0x10, 0xf1,  // biVU
-        0x18, 0x5b,  // chGU
-        0x65, 0x8e,  // mhMH
-        0xbf, 0x2c,  // rrCK
-        0xc3, 0x8b,  // cgME
-        0x79, 0x4a,  // ocFR
-        0xc4, 0x38,  // dsDE
-        0xc5, 0xb2,  // cbPL
-        0xc6, 0xb2,  // szPL
-        0xc7, 0x43,  // atES
-        0xc8, 0x6d,  // fuIT
-        0xc9, 0x6d,  // sxIT
-        0xca, 0xe5,  // ctUA
-        0x1d, 0xbe,  // cvRU
-        0x7d, 0xbe,  // osRU
-        0x30, 0xa5,  // fyNL
-        0x19, 0x4a,  // coFR
-        0x8a, 0x6d,  // scIT
-        0xb0, 0x13,  // waBE
-        0x59, 0x4c,  // kwGB
-        0x36, 0x67,  // gvIM
-        0xcb, 0xb2,  // pzPL
-        0xcc, 0xbd,  // rlRS
-        0xcd, 0xe0,  // tfTR
-        0xce, 0x15,  // bpBG
-        0xcf, 0x58,  // gpGR
-        0xd0, 0x25,  // ilCA
-        0xd1, 0xd3,  // utSY
-        0xd2, 0x6b,  // opIR
-        0xd3, 0xc4,  // fkSE
-        0xd4, 0xe5,  // gtUA
-        0xd5, 0x65,  // ogIE
-        0x69, 0x2f,  // mnCN
-        0xd6, 0x64,  // jwID
-        0x2b, 0x55,  // ffGN
-        0xd7, 0xea,  // ucUZ
-        0xd8, 0xd3,  // sySY
-        0xd9, 0x68,  // olIN
-        0x2a, 0x02,  // faAF
-        0xda, 0xbe,  // ykRU
-        0xdb, 0x0f,  // acAZ
-        0xdc, 0xe8,  // ozUS
-        0xdd, 0x68,  // mmIN
-        0xde, 0x9d,  // mjMY
-        0xdf, 0x10,  // bcBA
-        0xe0, 0xf6,  // nsZA
-        0xe1, 0xc4,  // ljSE
-        0xe2, 0xc4,  // ajSE
-        0xe3, 0x45,  // njFI
-        0xe4, 0x45,  // tjFI
-        0x89, 0x68,  // saIN
-        0xe5, 0x68,  // kqIN
-        0xe6, 0x68,  // bxIN
-        0xe7, 0x68,  // dgIN
-        0xe8, 0x68,  // mqIN
-        0x58, 0xbe,  // kvRU
-        0xe9, 0xbe,  // maRU
-        0xea, 0xbe,  // xlRU
-        0xeb, 0xbe,  // umRU
-        0xec, 0xbe,  // ihRU
-        0x01, 0x4e,  // abGE
-        0x0b, 0x6b,  // azIR
-        0x3c, 0x62,  // htHT
-        0xed, 0xe8,  // cwUS
-        0xee, 0xe8,  // ciUS
-        0xef, 0xe8,  // muUS
-        0xf0, 0xe8,  // apUS
-        0xf1, 0xe8,  // npUS
-        0xf2, 0xe8,  // lsUS
-        0xf3, 0x25,  // mcCA
-        0xf4, 0x25,  // pqCA
-        0xf5, 0x68,  // jhIN
-        0xf6, 0x68,  // jkIN
-        0x8b, 0x68,  // sdIN
-        0xf7, 0x68,  // mbIN
-        0xf8, 0x8a,  // gzMD
-        0xf9, 0xbd,  // ryRS
-        0xfa, 0x84,  // zmLT
-        0x26, 0xfa,  // eoXW
-        0xfb, 0xc4,  // pjSE
-        0xfc, 0xc4,  // ujSE
-        0xfd, 0xbe,  // djRU
-        0xac, 0x02,  // uzAF
-        0xfe, 0x91,  // mwMM
-        0xff, 0x91,  // rhMM
-        //[[[end]]]
-    };
-
 #ifdef POLY_USER_LANG
-// The frozen ISO 639 and ISO 3166 code lists (lang/iso_lang_country.py), two letters
-// per index, for the cmd 27 entries of the user slots ("qaZZ", user_lang_store.h).
-static const char k_iso_lang[] =
-    /*[[[cog
-    import sys
-    sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(cog.inFile)))), "lang"))
-    from iso_lang_country import LANG_CODES, COUNTRY_CODES
-    for i in range(0, len(LANG_CODES), 24):
-        cog.outl('    "' + "".join(LANG_CODES[i:i + 24]) + '"')
-    cog.outl("    ;")
-    cog.outl("static const char k_iso_country[] =")
-    for i in range(0, len(COUNTRY_CODES), 24):
-        cog.outl('    "' + "".join(COUNTRY_CODES[i:i + 24]) + '"')
-    cog.outl("    ;")
-    ]]]*/
-        "aaabaeafakamanarasavayazbabebgbhbibmbnbobrbscace"
-        "chcocrcscucvcydadedvdzeeeleneoeseteufafffifjfofr"
-        "fygagdglgngugvhahehihohrhthuhyhziaidieigiiikiois"
-        "itiujajvkakgkikjkkklkmknkokrkskukvkwkylalblgliln"
-        "loltlulvmgmhmimkmlmnmrmsmtmynanbndnengnlnnnonrnv"
-        "nyocojomorospapiplpsptqurmrnrorurwsascsdsesgsisk"
-        "slsmsnsosqsrssstsusvswtatetgthtitktltntotrtstttw"
-        "tyugukuruzvevivowawoxhyiyozazhzuhwnhckzgnqkbtprr"
-        "qaqbqccgdscbszatfusxctpzrltfbpgpilutopfkgtogjwuc"
-        "syolykacozmmmjbcnsljajnjtjkqbxdgmqmaxlumihcwcimu"
-        "apnplsmcpqjhjkmbgzryzmpjujdjmwrh"
-        ;
-    static const char k_iso_country[] =
-        "ADAEAFAGAIALAMAOAQARASATAUAWAXAZBABBBDBEBFBGBHBI"
-        "BJBLBMBNBOBQBRBSBTBVBWBYBZCACCCDCFCGCHCICKCLCMCN"
-        "COCRCUCVCWCXCYCZDEDJDKDMDODZECEEEGEHERESETFIFJFK"
-        "FMFOFRGAGBGDGEGFGGGHGIGLGMGNGPGQGRGSGTGUGWGYHKHM"
-        "HNHRHTHUIDIEILIMINIOIQIRISITJEJMJOJPKEKGKHKIKMKN"
-        "KPKRKWKYKZLALBLCLILKLRLSLTLULVLYMAMCMDMEMFMGMHMK"
-        "MLMMMNMOMPMQMRMSMTMUMVMWMXMYMZNANCNENFNGNINLNONP"
-        "NRNUNZOMPAPEPFPGPHPKPLPMPNPRPSPTPWPYQARERORSRURW"
-        "SASBSCSDSESGSHSISJSKSLSMSNSOSRSSSTSVSXSYSZTCTDTF"
-        "TGTHTJTKTLTMTNTOTRTTTVTWTZUAUGUMUSUYUZVAVCVEVGVI"
-        "VNVUWFWSYEYTZAZMZWZZXW"
-        ;
-    //[[[end]]]
-
-// The index of a two-letter code in one of the frozen ISO lists above, else 0xFF.
-static uint8_t iso_index(const char *table, size_t len, const char two[2]) {
-    for (size_t i = 0; i + 2u <= len; i += 2u) {
-        if (table[i] == two[0] && table[i + 1u] == two[1]) return (uint8_t)(i / 2u);
-    }
-    return 0xFF;
-}
-
 _Static_assert(LANG_TAG_BYTES == ULANG_TAG_BYTES, "a slot's tag has the cmd 53 tag format");
 
 // The built-in language with this 9-byte tag (cmd 51 BEGIN), else LANG_NONE.
@@ -2062,52 +1710,11 @@ static poly_lang_t builtin_with_tag(const uint8_t tag[LANG_TAG_BYTES]) {
 }
 #endif
 
-static void hid_cmd_27(uint8_t *data, uint8_t length, const poly_layer_t *local_layer, poly_sync_t *local_state) { //packed lang list: 2 count bytes LE (v49; 1 byte before) + (ISO 639-1 idx, ISO 3166-1 idx) per lang
-    // One (ISO 639, ISO 3166) index pair per built-in language
-    // (lang/iso_lang_country.py), then one per user language with a new language whose
-    // code the table has ("qaZZ".."qcZZ": indices 0..2). An override adds no entry.
-    uint8_t slot_pairs[ULANG_LIST_V49 * 2u];
-    uint8_t slots = 0;
-#ifdef POLY_USER_LANG
-    {
-        char codes[ULANG_LIST_V49 * 4u];
-        const uint8_t n = user_lang_list_codes(codes, ULANG_LIST_V49);
-        for (uint8_t i = 0; i < n; i++) {
-            const uint8_t a = iso_index(k_iso_lang, sizeof(k_iso_lang) - 1u, &codes[i * 4u]);
-            const uint8_t b = iso_index(k_iso_country, sizeof(k_iso_country) - 1u, &codes[i * 4u + 2u]);
-            if (a == 0xFF || b == 0xFF) continue;   // not reached: iso_lang_country.py has them
-            slot_pairs[slots * 2u]      = a;
-            slot_pairs[slots * 2u + 1u] = b;
-            slots++;
-        }
-    }
-#endif
-    // The count is 16 bits little-endian since v49 (one byte before), so the list can
-    // hold more than 255 languages.
-    const uint16_t count = (uint16_t)(NUM_LANG + slots);
-    const uint16_t total = (uint16_t)(2u + NUM_LANG * 2u + slots * 2u);   // count + pairs
-    // 61 payload bytes per report after the 3-byte "P\x1b." header.
-    const uint8_t chunk = (uint8_t)(RAW_EPSIZE - 3u);
-    for (uint16_t off = 0; off < total; off = (uint16_t)(off + chunk)) {
-        memset(data, 0, length);
-        hid_reply(data, 0x1b, true);
-        const uint16_t n = (uint16_t)((total - off) < chunk ? (total - off) : chunk);
-        for (uint16_t i = 0; i < n; i++) {
-            const uint16_t pos = (uint16_t)(off + i);
-            uint8_t b;
-            if (pos == 0u) {
-                b = (uint8_t)(count & 0xFFu);
-            } else if (pos == 1u) {
-                b = (uint8_t)(count >> 8);
-            } else if (pos < 2u + NUM_LANG * 2u) {
-                b = k_lang_pairs[pos - 2u];
-            } else {
-                b = slot_pairs[pos - 2u - NUM_LANG * 2u];
-            }
-            data[3u + i] = b;
-        }
-        raw_hid_send(data, length);
-    }
+static void hid_cmd_27(uint8_t *data, uint8_t length, const poly_layer_t *local_layer, poly_sync_t *local_state) { // GET_LANG_LIST_PACKED: RETIRED in protocol v59.
+    // Its one-byte index has no room for another language code. Replaced by cmd 53.
+    memset(data, 0, length);
+    hid_reply(data, 0x1b, false);
+    raw_hid_send(data, length);
     return;
 }
 
@@ -2928,7 +2535,7 @@ static void hid_cmd_52(uint8_t *data, uint8_t length, const poly_layer_t *local_
 }
 
 // Language set: a host that knows this set version and CRC (lang_sets.json) needs
-// only the user slots; otherwise it pages the codes with op 1. cmd 27 remains.
+// only the user slots; otherwise it pages the codes with op 1.
 //   op 0 (info)  reply: [3..4] set version, [5..8] CRC32 of the built-in codes,
 //                [9..10] NUM_LANG, [11] count of slot codes, then 4 bytes per slot code
 //                (filled slots with a new code; an override has its built-in's code)
@@ -2938,8 +2545,8 @@ static void hid_cmd_52(uint8_t *data, uint8_t length, const poly_layer_t *local_
 //                then n 9-byte language tags (k_lang_tags), n <= LANG_SET_TAGS_PER_REPORT
 //   op 3 (info, v47) reply: as op 0, with [5..8] the CRC32 of the tags
 //                (LANG_SET_TAG_CRC32) and 9 bytes per slot tag after [11]
-//   ⚠️ op 0 and op 3 list user languages 0..2 only (ULANG_LIST_V49), like cmd 27:
-//                the frozen table has codes for those only. op 4 lists every one.
+//   ⚠️ op 0 and op 3 list user languages 0..2 only (ULANG_LIST_V49), for hosts before
+//                v51. op 4 lists every one.
 //   op 4 (user languages, v51) request: [3..4] first index. reply: [3] first index,
 //                [4] number of user languages (ULANG_SLOTS), [5] count n, then n entries
 //                of LANG_SET_SLOT_BYTES: [0] flags (bit 0 filled, bit 1 override), [1..4]

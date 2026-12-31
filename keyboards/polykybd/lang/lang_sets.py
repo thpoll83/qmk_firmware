@@ -45,8 +45,10 @@ def load_tags(path=PATH):
     return [(s["version"], list(s.get("tags") or []), s.get("tag_crc32")) for s in data["sets"]]
 
 
-# The ISO 639-3 language of each private 2-letter stand-in in the 4-character codes
-# (iso_lang_country.py PRIVATE_LANGS). A tag with a 3-letter language is accepted only
+# The ISO 639-3 language of each private 2-letter stand-in in the 4-character codes. The
+# stand-ins up to set 15 are also in the frozen iso_lang_country.py (PRIVATE_LANGS); a later
+# one is only here. Take a pair that ISO 639-1 does not have and that is not "qa".."qp" (the
+# user languages). A tag with a 3-letter language is accepted only
 # for a code whose first two letters map to it here. Append when a pseudo-code is added.
 PRIVATE_TAG_LANGS = {
     "hw": "haw", "nh": "nah", "ck": "chr", "zg": "zgh",
@@ -62,6 +64,7 @@ PRIVATE_TAG_LANGS = {
     "np": "nez", "ls": "lut", "mc": "mic", "pq": "pqm",
     "gz": "gag", "ry": "rsk", "zm": "sgs",
     "pj": "sje", "uj": "sju", "dj": "sjd", "mw": "mnw", "rh": "rhg",
+    "hn": "shn", "lz": "lis", "td": "tdd", "tu": "khb", "sb": "srb", "wn": "nnp",
 }
 
 # A second layout of a language that is already built in, whose tag keeps the language's
@@ -83,6 +86,7 @@ PRIVATE_TAG_VARIANTS = {
     "mb": ("mni", "Beng"),  # Manipuri in Bengali script
     "jh": ("sat", "Deva"),  # Santali in Devanagari script
     "jk": ("ks", "Deva"),   # Kashmiri in Devanagari script
+    "hm": ("hmn", "Hmng"),  # Hmong in Pahawh script; most Hmong is written in Latin letters
 }
 
 # What the language key of such a layout shows instead of the tag without its middle

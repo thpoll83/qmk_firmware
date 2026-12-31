@@ -32,6 +32,8 @@ Developers run these by hand, mostly while adding languages (the
   `lut_edit.py add-layouts` and `add-glyphs`.
 - `_gen_set12_cols.py`: the 8 layouts of language set 12, from the characters of the one system that
   has the layout. `--altgr` moves the AltGr hints from `os_legends.yaml` to the columns.
+- `_gen_set16_cols.py`: the 8 layouts of language set 16, from the one system that has the layout, and
+  Lule Sámi in Norway from Northern Sámi. `--altgr` as in `_gen_set12_cols.py`.
 - `_gen_set15_cols.py`: the 6 layouts of language set 15, from the reference layout of each. `--altgr`
   as in `_gen_set12_cols.py`.
 - `_gen_set14_cols.py`: the 8 layouts of language set 14, from the one system that has the layout, or
@@ -131,8 +133,8 @@ Developers run these by hand, mostly while adding languages (the
   `lut_edit.py add-glyphs` and `add-layouts` write them into `lang/lut/`, then
   `dev/scripts/run_cog.sh` regenerates the C sources.
 - Language codes are limited to 2+2 characters by the protocol. A code with no
-  ISO-639-1 entry goes into `PRIVATE_LANGS` in `lang/iso_lang_country.py`, which is
-  mirrored in the host and the rig.
+  ISO-639-1 entry goes into `PRIVATE_TAG_LANGS` or `PRIVATE_TAG_VARIANTS` in
+  `lang/lang_sets.py`, with its ISO 639-3 language.
 
 ## Important
 
@@ -145,8 +147,8 @@ Developers run these by hand, mostly while adding languages (the
 - ⚠️ `_gen_region_tables.py` imports the host module from the fixed path
   `polyhost/services` of the PolyKybdHost checkout: `POLYKYBD_HOST_DIR`, or the
   `PolyKybdHost` directory next to this repo when that is not set.
-- ⚠️ `iso_lang_country.py` is frozen and append-only, with byte-identical copies in
-  the host and the rig. Change all three.
+- ⚠️ `iso_lang_country.py` is frozen, with byte-identical copies in the host and the rig.
+  A new language does not change it.
 
 ## Related
 

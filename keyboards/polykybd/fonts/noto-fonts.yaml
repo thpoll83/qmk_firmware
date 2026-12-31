@@ -140,6 +140,24 @@ fonts:
   - name: Noto Sans Hanifi Rohingya
     url: https://raw.githubusercontent.com/google/fonts/main/ofl/notosanshanifirohingya/NotoSansHanifiRohingya%5Bwght%5D.ttf
     dest: noto-sans-hanifi-rohingya/NotoSansHanifiRohingya-Regular.ttf
+  - name: Noto Sans Lisu
+    url: https://raw.githubusercontent.com/google/fonts/main/ofl/notosanslisu/NotoSansLisu%5Bwght%5D.ttf
+    dest: noto-sans-lisu/NotoSansLisu-Regular.ttf
+  - name: Noto Sans Tai Le
+    url: https://raw.githubusercontent.com/google/fonts/main/ofl/notosanstaile/NotoSansTaiLe-Regular.ttf
+    dest: noto-sans-tai-le/NotoSansTaiLe-Regular.ttf
+  - name: Noto Sans New Tai Lue
+    url: https://raw.githubusercontent.com/google/fonts/main/ofl/notosansnewtailue/NotoSansNewTaiLue%5Bwght%5D.ttf
+    dest: noto-sans-new-tai-lue/NotoSansNewTaiLue-Regular.ttf
+  - name: Noto Sans Sora Sompeng
+    url: https://raw.githubusercontent.com/google/fonts/main/ofl/notosanssorasompeng/NotoSansSoraSompeng%5Bwght%5D.ttf
+    dest: noto-sans-sora-sompeng/NotoSansSoraSompeng-Regular.ttf
+  - name: Noto Sans Pahawh Hmong
+    url: https://raw.githubusercontent.com/google/fonts/main/ofl/notosanspahawhhmong/NotoSansPahawhHmong-Regular.ttf
+    dest: noto-sans-pahawh-hmong/NotoSansPahawhHmong-Regular.ttf
+  - name: Noto Sans Wancho
+    url: https://raw.githubusercontent.com/google/fonts/main/ofl/notosanswancho/NotoSansWancho-Regular.ttf
+    dest: noto-sans-wancho/NotoSansWancho-Regular.ttf
   - name: Noto Emoji (monochrome)
     url: https://raw.githubusercontent.com/google/fonts/main/ofl/notoemoji/NotoEmoji%5Bwght%5D.ttf
     dest: Noto_Emoji/static/NotoEmoji-Medium.ttf

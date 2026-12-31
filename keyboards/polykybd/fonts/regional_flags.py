@@ -629,6 +629,9 @@ def hamsa(gold):
 
 D |= hamsa('W')
 
+# The flag of Shan State (12 February 1947), language set 16: yellow, green, red, a large white moon.
+D['shan'] = over(hstripes('Y', 'G', 'R'), disc(FW // 2, FH // 2, 9, 'W', 'K'))
+
 # ICONS: every drawn flag as a colour design, for the host's icons (PolyKybdHost draws
 # its icons from a copy of this file). yi and amazigh are drawn for the keyboard by
 # custom_flags.py, so they are not in D, which custom_flags.py registers as glyphs.

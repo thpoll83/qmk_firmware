@@ -419,7 +419,8 @@ has to be synthesised at draw time.
 **The hint face: a `HINT_SMALL` run draws a glyph made for that size where one exists.**
 Cutting a full glyph to half fills the gaps of Indic and Tibetan letters. The `_*Hint_`
 fonts in `fonts/fonts.yaml` hold the same characters rendered at 17 px (Tibetan,
-Dzongkha, Devanagari, Bengali and Myanmar: 20 px), at `KDISP_HINT_FACE_BASE + cp` (`0xD0000`).
+Dzongkha, Devanagari, Bengali, Myanmar, Pahawh Hmong and Wancho: 20 px), at `KDISP_HINT_FACE_BASE + cp`
+(`0xD0000`). A character up to U+1FFFF can have one.
 - `kdisp_gfx_small_glyph()` (`base/font_lookup.c`) returns the hint-face glyph, which is
   drawn pixel for pixel, or the full-size glyph, which is cut to half. The draw and the
   bounding box both use it. `HINT_3Q` has no effect in a small run.
@@ -439,7 +440,7 @@ Dzongkha, Devanagari, Bengali and Myanmar: 20 px), at `KDISP_HINT_FACE_BASE + cp
 - An older font pack has no hint face. Its hints look as before.
 - ⚠️ A new or changed AltGr legend on a layout with `altgrhalf` needs its character added
   to the `_*Hint_` font of the script. `lang/tests/indic_small_test.py` checks the Devanagari
-  and Bengali layouts and `small_letters_test.py` the Sámi, Burmese and Mon ones. No check
+  and Bengali layouts and `small_letters_test.py` the Sámi, Burmese, Mon, Shan, Tai Lü, Hmong and Wancho ones. No check
   reports a missing one elsewhere.
 
 **`HINT_MID` (`\x16`) is the other direction, and the only size BETWEEN the two.**

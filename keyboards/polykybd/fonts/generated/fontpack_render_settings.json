@@ -2805,6 +2805,212 @@
       "bits": 32,
       "source": "noto-sans",
       "source_file": "NotoSans-Regular.ttf"
+    },
+    "298": {
+      "size": 12,
+      "hinting": "auto",
+      "variant": "_ShanB_",
+      "render_height": 40,
+      "source": "noto-sans-myanmar",
+      "source_file": "NotoSansMyanmar-Regular.ttf"
+    },
+    "299": {
+      "size": 12,
+      "hinting": "auto",
+      "variant": "_ShanA_",
+      "render_height": 40,
+      "source": "noto-sans-myanmar",
+      "source_file": "NotoSansMyanmar-Regular.ttf"
+    },
+    "300": {
+      "size": 12,
+      "hinting": "auto",
+      "variant": "_ShanMatra_",
+      "render_height": 40,
+      "source": "noto-sans-myanmar",
+      "sequence": "25CC 1062, 25CC 1082, 25CC 1083, 25CC 1084, 25CC 1085, 25CC 1086, 25CC 1087, 25CC 1088, 25CC 1089, 25CC 108A",
+      "composite": true,
+      "seq_first": 58844,
+      "source_file": "NotoSansMyanmar-Regular.ttf"
+    },
+    "301": {
+      "size": 16,
+      "hinting": "auto",
+      "variant": "_Lisu_",
+      "render_height": 40,
+      "weight": 500,
+      "source": "noto-sans-lisu",
+      "source_file": "NotoSansLisu-Regular.ttf"
+    },
+    "302": {
+      "size": 16,
+      "hinting": "auto",
+      "variant": "_TaiLe_",
+      "render_height": 40,
+      "source": "noto-sans-tai-le",
+      "source_file": "NotoSansTaiLe-Regular.ttf"
+    },
+    "303": {
+      "pixel_size": 26,
+      "hinting": "auto",
+      "variant": "_NewTaiLue_",
+      "render_height": 40,
+      "yadvance": 40,
+      "weight": 500,
+      "source": "noto-sans-new-tai-lue",
+      "source_file": "NotoSansNewTaiLue-Regular.ttf"
+    },
+    "304": {
+      "size": 16,
+      "hinting": "auto",
+      "variant": "_Sora_",
+      "render_height": 40,
+      "weight": 500,
+      "bits": 32,
+      "source": "noto-sans-sora-sompeng",
+      "source_file": "NotoSansSoraSompeng-Regular.ttf"
+    },
+    "305": {
+      "size": 16,
+      "hinting": "auto",
+      "variant": "_PahawhHmong_",
+      "render_height": 40,
+      "bits": 32,
+      "source": "noto-sans-pahawh-hmong",
+      "source_file": "NotoSansPahawhHmong-Regular.ttf"
+    },
+    "306": {
+      "size": 16,
+      "hinting": "auto",
+      "variant": "_HmongMarks_",
+      "render_height": 40,
+      "source": "noto-sans-pahawh-hmong",
+      "sequence": "25CC 16B30, 25CC 16B31, 25CC 16B32, 25CC 16B33, 25CC 16B34, 25CC 16B35, 25CC 16B36",
+      "composite": true,
+      "seq_first": 58854,
+      "source_file": "NotoSansPahawhHmong-Regular.ttf"
+    },
+    "307": {
+      "size": 16,
+      "hinting": "auto",
+      "variant": "_Wancho_",
+      "render_height": 40,
+      "bits": 32,
+      "source": "noto-sans-wancho",
+      "source_file": "NotoSansWancho-Regular.ttf"
+    },
+    "308": {
+      "size": 16,
+      "hinting": "auto",
+      "variant": "_WanchoMarks_",
+      "render_height": 40,
+      "source": "noto-sans-wancho",
+      "sequence": "25CC 1E2EC, 25CC 1E2ED, 25CC 1E2EE, 25CC 1E2EF",
+      "composite": true,
+      "seq_first": 58861,
+      "source_file": "NotoSansWancho-Regular.ttf"
+    },
+    "309": {
+      "pixel_size": 20,
+      "hinting": "auto",
+      "variant": "_ShanHint_",
+      "render_height": 40,
+      "yadvance": 40,
+      "offset": 851968,
+      "bits": 32,
+      "source": "noto-sans-myanmar",
+      "source_file": "NotoSansMyanmar-Regular.ttf"
+    },
+    "310": {
+      "pixel_size": 20,
+      "hinting": "auto",
+      "variant": "_ShanHintC_",
+      "render_height": 40,
+      "yadvance": 40,
+      "offset": 851968,
+      "bits": 32,
+      "source": "noto-sans-myanmar",
+      "source_file": "NotoSansMyanmar-Regular.ttf"
+    },
+    "311": {
+      "pixel_size": 20,
+      "hinting": "auto",
+      "variant": "_ShanHintD_",
+      "render_height": 40,
+      "yadvance": 40,
+      "offset": 851968,
+      "bits": 32,
+      "source": "noto-sans-myanmar",
+      "source_file": "NotoSansMyanmar-Regular.ttf"
+    },
+    "312": {
+      "pixel_size": 20,
+      "hinting": "auto",
+      "variant": "_ShanHintB_",
+      "render_height": 40,
+      "yadvance": 40,
+      "offset": 851968,
+      "bits": 32,
+      "source": "noto-sans-myanmar",
+      "source_file": "NotoSansMyanmar-Regular.ttf"
+    },
+    "313": {
+      "pixel_size": 20,
+      "hinting": "auto",
+      "variant": "_ShanHintA_",
+      "render_height": 40,
+      "yadvance": 40,
+      "offset": 851968,
+      "bits": 32,
+      "source": "noto-sans-myanmar",
+      "source_file": "NotoSansMyanmar-Regular.ttf"
+    },
+    "314": {
+      "pixel_size": 20,
+      "hinting": "auto",
+      "variant": "_ShanHintMatra_",
+      "render_height": 40,
+      "yadvance": 40,
+      "bits": 32,
+      "source": "noto-sans-myanmar",
+      "sequence": "25CC 1062, 25CC 1082, 25CC 1083, 25CC 1084, 25CC 1085, 25CC 1086, 25CC 1087, 25CC 1088, 25CC 1089, 25CC 108A",
+      "composite": true,
+      "seq_first": 910812,
+      "source_file": "NotoSansMyanmar-Regular.ttf"
+    },
+    "315": {
+      "pixel_size": 17,
+      "hinting": "auto",
+      "variant": "_NewTaiLueHint_",
+      "render_height": 40,
+      "yadvance": 40,
+      "weight": 500,
+      "offset": 851968,
+      "bits": 32,
+      "source": "noto-sans-new-tai-lue",
+      "source_file": "NotoSansNewTaiLue-Regular.ttf"
+    },
+    "316": {
+      "pixel_size": 20,
+      "hinting": "auto",
+      "variant": "_HmongHint_",
+      "render_height": 40,
+      "yadvance": 40,
+      "offset": 851968,
+      "bits": 32,
+      "source": "noto-sans-pahawh-hmong",
+      "source_file": "NotoSansPahawhHmong-Regular.ttf"
+    },
+    "317": {
+      "pixel_size": 20,
+      "hinting": "auto",
+      "variant": "_WanchoHint_",
+      "render_height": 40,
+      "yadvance": 40,
+      "offset": 851968,
+      "bits": 32,
+      "source": "noto-sans-wancho",
+      "source_file": "NotoSansWancho-Regular.ttf"
     }
   }
 }

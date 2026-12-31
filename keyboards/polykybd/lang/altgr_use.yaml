@@ -143,6 +143,15 @@ uz-AF:
 mw-MM:
   keep: true
   why: AltGr types the Latin layer; the hints show which letter is where, as on my-MM.
+hn-MM:
+  keep: true
+  why: AltGr types the Latin layer; the hints show which letter is where, as on my-MM.
+hm-US:
+  also: 𖬚 𖬛
+  why: Two vowel letters of the Pahawh Hmong script that only Option types.
+lj-NO:
+  also: å ä æ ï ń ŋ ñ ö ø
+  why: The Lule Sámi alphabet of Norway and Sweden. CLDR has none.
 tj-FI:
   also: â č ʒ ǯ đ ǧ ǥ ǩ ŋ õ š ž å ä ʹ
   why: The Skolt Sámi alphabet. CLDR has none.

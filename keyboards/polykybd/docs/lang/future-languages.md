@@ -16,15 +16,23 @@ Adding a language therefore = three things:
 
 ---
 
+## 2026-12 language set 16: hn-MM lz-CN td-CN tu-CN sb-IN hm-US wn-IN lj-NO — IMPLEMENTED
+
+Language set 16 (304 → 312): Shan, Lisu, Tai Nüa, Tai Lü, Sora, Hmong in Pahawh script, Wancho, and
+Lule Sámi in Norway. The decisions and what was tested are in
+[`language-set-16.md`](language-set-16.md).
+
+⚠️ The `asia` and `syllabic` font slots are almost full. The next script needs more room first
+(*Room left for languages*).
+
 ## 2026-12 language set 15: pj-SE uj-SE dj-RU uz-AF mw-MM rh-MM — IMPLEMENTED
 
 Language set 15 (298 → 304): Pite, Ume and Kildin Sámi, Uzbek in Arabic script, Mon, and Rohingya
 in the Hanifi script. The decisions and what was tested are in
 [`language-set-15.md`](language-set-15.md).
 
-⚠️ The five new codes were the last free ones. Pahawh Hmong, Wancho, Rejang and Mandaic have a
-layout on macOS or Linux and no ISO 639-1 code, so they need a decision about the codes first
-(*Room left for languages*).
+The five new codes took the last places of the frozen code table. Since protocol v59 a language
+code needs no place there (*Room left for languages*).
 
 ## 2026-12 language set 14: jh-IN jk-IN sd-IN mb-IN gz-MD ry-RS zm-LT eo-XW — IMPLEMENTED
 
@@ -334,25 +342,26 @@ new flags: AL MD TM SO RW).
   the 214 table is pz-PL (tag `pol-PL`), which the host switches to Windows 00010415,
   xkb `pl(qwertz)` and the macOS Polish layout.
 
-### Room left for languages (measured 2026-12-30, with set 15)
+### Room left for languages (measured 2026-12-31, with set 16)
 
 | Limit | Used | Max | Left |
 |---|---|---|---|
-| Language keycodes: `0xA000 + enum lang` (protocol v47) | 304 | 8192 (0xA000..0xBFFF, above `UM(0x1FFF)`) | more than the language numbers allow |
-| Language numbers: 16 bits, `NUM_LANG <= 8176`, 16 user languages fixed at 8176..8191 (protocol v51) | 304 | 8176 | 7872. No step at 256: the stored language and the language recents are 16-bit numbers (`dev/tools/tests/mru_lang_numbers_test.py`) |
-| Fonts: pack (`FONTPACK_MAX_FONTS`) and resident (`FONTPACK_MAX_RESIDENT`), counted apart since 2026-12-25 | 276 pack, 24 resident | 384 pack, 32 resident | 108 pack, 8 resident. Each place costs 4 bytes of RAM, also an empty one (`dev/tools/tests/fontpack_capacity_test.py`) |
+| Language keycodes: `0xA000 + enum lang` (protocol v47) | 312 | 8192 (0xA000..0xBFFF, above `UM(0x1FFF)`) | more than the language numbers allow |
+| Language numbers: 16 bits, `NUM_LANG <= 8176`, 16 user languages fixed at 8176..8191 (protocol v51) | 312 | 8176 | 7864. No step at 256: the stored language and the language recents are 16-bit numbers (`dev/tools/tests/mru_lang_numbers_test.py`) |
+| Fonts: pack (`FONTPACK_MAX_FONTS`) and resident (`FONTPACK_MAX_RESIDENT`), counted apart since 2026-12-25 | 296 pack, 24 resident | 384 pack, 32 resident | 88 pack, 8 resident. Each place costs 4 bytes of RAM, also an empty one (`dev/tools/tests/fontpack_capacity_test.py`) |
 | Firmware image (split72, text + data) | 730 KB, with the compact legend tables | 2 MB partition | about 1.3 MB; one Latin column costs about 1 KB, one Indic column about 1.5 KB |
-| Packed language list (cmd 27): one byte for the language code and one for the country code (`lang/iso_lang_country.py`) | 256 language codes, 251 country codes | 256 each | ⚠️ no new two-letter code that ISO 639-1 does not have, 5 private country codes. A code of ISO 639-1, or one that is in the list, still works |
+| Language codes: two letters (cmd 53). A private code is any pair that ISO 639-1 does not have and that is not `qa`..`qp` (user languages) | 256 in `lang/iso_lang_country.py` | 676 pairs | about 400. The table of 256 is frozen: only cmd 27 (protocol v2..v58) and the emoji search dictionaries use it, so a language with a code outside it cannot have a dictionary yet |
+| Country codes: the host refuses a list with a country that is not in its `iso_lang_country.py` | 251 | 256 | 5 private country codes; a new one needs a host release first |
 | Flags font: the glyph bitmap offset is 32 bits (pack ABI 4) | last flag starts at 61,446 B | 4 GB | no limit of its own |
-| `flags` bundle slot | 83,488 B | 131,072 B | about 115 new flags (399 B bitmap + 12 B record each) |
-| `asia` bundle slot (Indic and Southeast Asian fonts, layout v6) | 245,164 B | 262,144 B | 17 KB |
+| `flags` bundle slot | 83,896 B | 131,072 B | about 115 new flags (399 B bitmap + 12 B record each) |
+| `asia` bundle slot (Indic and Southeast Asian fonts, layout v6) | 259,560 B | 262,144 B | ⚠️ 2.5 KB |
 | `mideast` bundle slot (layout v6) | 73,916 B | 81,920 B | 8 KB |
-| `syllabic` bundle slot (also the ancient scripts, Adlam and Osage) | 77,148 B | 98,304 B | 21 KB |
+| `syllabic` bundle slot (also the ancient scripts, Adlam and Osage) | 97,760 B | 98,304 B | ⚠️ 0.5 KB |
 | `symbol` bundle slot (layout v6) | 98,892 B | 114,688 B | 15 KB |
 
-A new script needs one to five of the 108 free font places, and room in its bundle slot:
+A new script needs one to five of the 88 free font places, and room in its bundle slot:
 Adlam took 6 KB, Mongolian and Javanese together 17 KB. The `flags` slot holds about 115 more flags. The
-language number (16 bits since v49) leaves room for 7872 more languages (16 user
+language number (16 bits since v49) leaves room for 7864 more languages (16 user
 languages since v51); the recents row holds every language number since v51.
 
 ## 2026-10 Japanese: romaji first, and ja-US for the 101-key OS layout — IMPLEMENTED
@@ -992,20 +1001,23 @@ Adding a language requires: (1) a new `LANG_*` entry in `lang/lang_lut.c` (code-
 
 _Moved verbatim from `CLAUDE.md` on 2026-10-10. CLAUDE.md keeps a short pointer._
 
-The packed list (cmd `27`) maps each 4-char code to two 1-byte indices: the
+⚠️ The table is frozen since protocol v59: a new language adds nothing to it. Its private code
+goes into `lang/lang_sets.py` (`PRIVATE_TAG_LANGS` or `PRIVATE_TAG_VARIANTS`) only. The host
+still needs the table for firmware v2..v45, and the emoji dictionaries store the language as
+an index in it.
+
+The packed list (cmd `27`, protocol v2..v58) mapped each 4-char code to two 1-byte indices: the
 language's position in the ISO 639-1 table and the country's in ISO 3166-1
-alpha-2. `lang/iso_lang_country.py` is the **frozen, append-only** index table —
+alpha-2. `lang/iso_lang_country.py` is the **frozen** index table —
 generated once from the `iso-codes` package then frozen (indices never reorder;
 new ISO codes append at the next free slot; private pseudo-codes with no ISO
-639-1 entry, e.g. `hw`, live in a reserved block above the standard codes). The
-`hid_com.c` case-27 cog imports it and emits the index bytes, so the table is a
-**build-time artifact only** — it is *not* compiled into the firmware.
+639-1 entry, e.g. `hw`, live in a reserved block above the standard codes). The firmware
+does not contain it.
 - ⚠️ **Single source of truth across three repos**: this file is byte-identical
   to `PolyKybdHost/polyhost/services/iso_lang_country.py` and
   `polykybd-ctnd/station/iso_lang_country.py`. When it changes, copy it to all
   three (verify with `cmp`); a mismatch silently decodes wrong languages on the
-  host/rig. Adding a standard ISO language needs no table change (the code is
-  already present); only a new private pseudo-code requires appending an entry.
-- Re-run `cog -r lib/hid/hid_com.c` (from `keyboards/polykybd/`) after any change to the list or the table (needs
+  host/rig.
+- Re-run `cog -r lib/hid/hid_com.c` (from `keyboards/polykybd/`) after any change to the language list (needs
   `cogapp` + `pyyaml`).
 

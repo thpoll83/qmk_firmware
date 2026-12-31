@@ -10,6 +10,10 @@ code is APPEND-ONLY: never reorder, never delete; new ISO codes get appended at
 the next free index. The host decoder and the firmware encoder must agree on
 these exact indices, so this file is the shared source both are generated from.
 
+The language list is full (256 codes). Since protocol v59 the firmware has no packed list
+(cmd 53 sends the codes as text), so a new language is NOT added here. The host reads it for
+firmware v2..v45, and the emoji search dictionaries store an index of it.
+
 Initial assignment (2026-06-10): alphabetical, for determinism only.
 ISO 639-1: 184 codes (idx 0..183); private langs start at 184.
 ISO 3166-1 alpha-2: 249 codes (idx 0..248).

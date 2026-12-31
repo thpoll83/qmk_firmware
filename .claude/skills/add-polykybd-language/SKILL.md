@@ -72,9 +72,9 @@ Rule of thumb: **identical keymap → fold; different keymap → its own column.
 - **Protocol codes are fixed 2+2 chars.** ISO-639-2/3 languages need a 2-char
   **pseudo-code** stored verbatim (Hawaiian `hw`, Nahuatl `nh`, Cherokee `ck`,
   Sorani `ku-IQ`). Country = ISO 3166-1 alpha-2.
-  ⚠️ Since language set 15 (2026-12-30) all 256 language codes of the packed list are in use, so
-  a new private code does not fit (`PK/docs/lang/future-languages.md` → *Room left for languages*).
-  Ask the maintainer before you start with a language that needs one.
+  About 400 letter pairs are free (`PK/docs/lang/future-languages.md` → *Room left for
+  languages*). The country must be in `COUNTRY_CODES` of `lang/iso_lang_country.py`: a host drops
+  the whole list when it does not know one country.
 
 ## 3. Write the column generator
 
@@ -274,7 +274,7 @@ If only cell *values* changed (not the language list/order), `keycode_helper.h`,
 - **A second layout of a language that is already built in** (pz-PL, Polish 214, next
   to pl-PL): a tag has only language, script and country, with no field for a variant,
   and tags must be unique (`lang_sets.check`). Give it a private 2-letter code and the
-  ISO 639-2/3 tag (`pz` → `pol-PL`; `PRIVATE_TAG_LANGS` and the frozen table). The
+  ISO 639-2/3 tag (`pz` → `pol-PL`; `PRIVATE_TAG_LANGS`). The
   keycap label shows the tag (`pol-PL`). The host needs a `pz-pl=` line in all three
   `forced_country_match_*.txt`, an `XKB_VARIANTS` entry, and on Windows a KLID in
   `win_helper._KLID_OVERRIDE`, because the LCID gives the default layout.
@@ -282,16 +282,15 @@ If only cell *values* changed (not the language list/order), `keycode_helper.h`,
   only when the country has no native xkb layout (e.g. `lu=ch`); most resolve via
   the country code or existing folds. `lang_regions.py` already maps every ISO
   country.
-- **Frozen index table** `iso_lang_country.py` (cmd-27 packed list): only a
-  **pseudo-code** (non-639-1 lang) needs appending to `PRIVATE_LANGS`. It is
-  **byte-identical across 3 repos** — edit one, `cp` to
-  `PolyKybdHost/polyhost/services/` and `polykybd-ctnd/station/`, `cmp` to verify.
+- **Private 2-letter code** (a language ISO 639-1 does not have): add it to
+  `PRIVATE_TAG_LANGS` in `lang/lang_sets.py`. Take a pair that is not in ISO 639-1 and not
+  `qa`..`qp`. `iso_lang_country.py` is frozen since protocol v59 and gets no new code.
 
 - **Host data files.** After the font packs, copy or build these in the host checkout, and commit
   them in the host PR:
   1. Changed font packs: the `reship-fontpack-bundle` skill. A version increases once per
      PUBLISHED host release, not per set.
-  2. Copies: `lang_sets.json`, `iso_lang_country.py`, `os_layouts.yaml`, `noto-fonts.yaml`,
+  2. Copies: `lang_sets.json`, `os_layouts.yaml`, `noto-fonts.yaml`,
      `fontpack_render_settings.json`, `lang_flags.json`, `regional_flags.py`. Where each one goes:
      the table in `polykybd-claude/CLAUDE.md`; `check_mirrors.sh` compares them.
   3. `scripts/build_language_names.py`, `scripts/gen_os_layouts.py --qmk <qmk>`,

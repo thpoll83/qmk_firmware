@@ -38,14 +38,13 @@ firmware v41..v47 (header version 1) reads as empty; a version 2 slot (v48) stil
 - No 4-character code of its own. On cmd 7 and 9 an override has its built-in's code,
   and a user language with a new language the fixed code of its index: "qaZZ" ..
   "qpZZ" (`ulang_slot_code`; ISO 639 keeps "qaa".."qtz" for local use, ISO 3166 keeps
-  "ZZ"). The frozen table `lang/iso_lang_country.py` has only "qa".."qc", so cmd 27
-  and cmd 53 op 0 and op 3 list user languages 0..2 only. A v51 host reads all of them
+  "ZZ"). cmd 53 op 0 and op 3 list user languages 0..2 only. A v51 host reads all of them
   with cmd 53 op 4 (code, tag and flags, four per report).
 
 ## New language or override
 
 - **New language**: no built-in language may have the tag. The slot is appended to the
-  cmd 27 list with its fixed code. It shows the flag of a built-in from the same country, or the one the user chose
+  language list with its fixed code. It shows the flag of a built-in from the same country, or the one the user chose
   (below). With none, the
   key shows an outline flag with the wave of the flag glyphs and the number 1..16
   (index + 1, one or two digits) in bold italic, and the tag beside it, also without a
@@ -315,7 +314,7 @@ order of what the computer receives.
 
 ### Japanese kana
 
-Since protocol v59 the keyboard makes hiragana from Latin letters on ja-JP and ja-US in typing
+Since protocol v60 the keyboard makes hiragana from Latin letters on ja-JP and ja-US in typing
 modes 3 and 4. It makes no kanji and no katakana. The text waits in the keyboard until the
 typist ends it.
 

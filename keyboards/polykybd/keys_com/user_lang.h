@@ -49,8 +49,8 @@ poly_lang_t user_lang_find_code(uint32_t code);         // the filled slot langu
 const uint8_t* user_lang_tag(poly_lang_t lang);         // the 9-byte tag of a filled slot, else NULL
 poly_lang_t user_lang_find_tag(const uint8_t tag[ULANG_TAG_BYTES]);   // the filled slot with this tag, else LANG_NONE
 // The fixed codes of the filled user languages below index `slots` with a new language
-// (not overrides), back to back. cmd 27 and cmd 53 op 0/3 pass ULANG_LIST_V49: the frozen
-// table has codes for "qa".."qc" only, so they list indices 0..2. Returns how many.
+// (not overrides), back to back. cmd 53 op 0/3 pass ULANG_LIST_V49, so they list indices
+// 0..2. Returns how many.
 uint8_t user_lang_list_codes(char* out, uint8_t slots);
 
 // HID cmd 51 (master only); hid_com.c parses the report. Each returns ULANG_OK or a

@@ -15,6 +15,8 @@ extern "C" {
 #include "base/user_lang_output.h"
 #include "keys_com/user_lang_type.h"
 
+void advance_time(uint32_t ms);
+
 enum { MOCK_IME = SAFE_RANGE, MOCK_EMOJI };
 
 static bool only_wakes; // wake_press_is_dead()
@@ -104,7 +106,7 @@ class KanaTyping : public TestFixture {
     }
     // Everything that is on its way.
     std::string all_sent() {
-        for (int i = 0; i < 2 * KANA_MAX; i++) run_one_scan_loop();
+        for (int i = 0; i < KANA_MAX * 15; i++) run_one_scan_loop();
         return sent();
     }
     uint8_t waits() {
@@ -144,15 +146,24 @@ TEST_F(KanaTyping, TheLettersAreNoKeyPressesInTheUsLegendsMode) {
     EXPECT_EQ(all_sent(), "<Shift>かんじT。");
 }
 
-TEST_F(KanaTyping, EachPassSendsOneCharacter) {
+TEST_F(KanaTyping, TheKeysAreReadBetweenTwoCharacters) {
     type("aiueo");
     press(KC_ENTER);
-    EXPECT_EQ(sent(), "あ") << "the keys are read again before the next one";
+    EXPECT_EQ(sent(), "あ");
+    // The debounce sees a key in one pass and takes it in one at least 5 ms later.
+    for (int i = 0; i < 9; i++) run_one_scan_loop();
+    EXPECT_EQ(sent(), "");
     run_one_scan_loop();
     EXPECT_EQ(sent(), "い");
+    advance_time(100); // slow passes
+    run_one_scan_loop();
+    run_one_scan_loop();
+    EXPECT_EQ(sent(), "") << "the time alone is not enough";
+    run_one_scan_loop();
+    EXPECT_EQ(sent(), "う");
     release(KC_ENTER);
     type("k");
-    EXPECT_EQ(all_sent(), "うえお") << "typing goes on in between";
+    EXPECT_EQ(all_sent(), "えお") << "typing goes on in between";
     type("a\n");
     EXPECT_EQ(all_sent(), "か");
 }

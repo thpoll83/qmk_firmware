@@ -64,6 +64,13 @@ static hangul_t s_hangul_done;
 // rate of the cursor on the idle screens (SI_BLINK_MS).
 #define WAIT_BLINK_MS 530u
 static uint32_t s_wait_time;
+// The pause after each character of a Japanese text that is sent. One takes about 50 ms, in
+// which no key is read. The debounce then has to see a key twice, 5 ms apart: without
+// the pause it misses a tap that is shorter than two characters.
+#define SEND_PAUSE_MS     10u
+#define SEND_PAUSE_PASSES 3u
+static uint32_t s_sent_time;
+static uint8_t  s_sent_passes;
 
 static bool in_matrix(uint8_t row, uint8_t col) {
     return row < MATRIX_ROWS && col < MATRIX_COLS;
@@ -173,9 +180,13 @@ void user_lang_type_task(void) {
     if ((hangul_waiting(&s_hangul) && now != MAKES_HANGUL) || (kana_waiting(&s_kana) && now != MAKES_KANA)) {
         user_lang_type_end_text();
     }
-    // One character in each pass: it takes tens of milliseconds, and the keys must be read in
-    // between.
-    type_waiting(kana_next(&s_kana));
+    if (s_sent_passes) s_sent_passes--;
+    if (s_sent_passes || timer_elapsed32(s_sent_time) < SEND_PAUSE_MS) return;
+    const uint32_t cp = kana_next(&s_kana);
+    if (!cp) return;
+    type_waiting(cp);
+    s_sent_time   = timer_read32();
+    s_sent_passes = SEND_PAUSE_PASSES;
 }
 
 bool user_lang_type_latin(void) {

@@ -342,8 +342,9 @@ typist ends it.
 - **`KC_IME`** switches between kana and Latin letters in the keyboard. The keycaps stay ja-JP.
   Its legend is 英数/かな, also on Windows and Linux, where the key is Caps Lock without this mode.
 - **Sending**: one character of Unicode input takes tens of milliseconds. `user_lang_type_task()`
-  sends one in each pass of the main loop, so keys pressed meanwhile are read. A key for the
-  computer sends the rest of the text first.
+  sends one and then pauses for 10 ms and at least 3 passes of the main loop. Without the pause
+  the debounce sees a key only once per character and misses short taps. A key for the computer
+  sends the rest of the text first, without pauses.
 - **The status display** shows the end of the text in the same place as for Korean: 8 kana on
   both keyboards. The letters that are no kana yet blink. `lib/display/kana_small.h` has the
   glyphs.

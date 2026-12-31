@@ -40,7 +40,7 @@ All are *Default*, chosen without a decision of the maintainer, unless a row say
 | Digits that a layout lacks are on AltGr. In fk-SE the keys 7, 8 and 9 have a rune, and 0 is a digit | the rule of [`altgr_digits.py`](../../lang/altgr_digits.py), as for Thai |
 | Flag: white on a black flag. ᚠ for the runes, 𐌲 for Gothic, the word ᚑᚌᚐᚋ (*ogam*) for Ogham | *Maintainer* for the design, 2026-12-26 (Ugaritic and Old Persian). One Ogham letter is a line with strokes and says little. The flags are PolyKybd's own design, not historical ones |
 | The language keys read `gem`, `got` and `sga`, without a country | as for the cuneiform alphabets |
-| Fonts Noto Sans Runic and Noto Sans Gothic at 16 pt, Noto Sans Ogham at 20 pt, in the `syllabic` font pack | at 16 pt the strokes of Ogham are too close together |
+| Fonts Noto Sans Runic and Noto Sans Gothic at 16 pt, Noto Sans Ogham at 20 pt, in the `ancient` font pack | at 16 pt the strokes of Ogham are too close together |
 
 All three are written from left to right here, so no bracket is mirrored.
 

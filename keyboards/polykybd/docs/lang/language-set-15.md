@@ -48,10 +48,10 @@ Where the table does not name the maintainer, the row is a default that nobody h
 
 ## Fonts
 
-- `rohingya_fonts.h` (Noto Sans Hanifi Rohingya, new) in the `syllabic` pack, version 7: letters,
+- `rohingya_fonts.h` (Noto Sans Hanifi Rohingya, new) in the `asia` pack: letters,
   digits and four marks, `ROHG_DC_10D24` to `ROHG_DC_10D27`.
 - `_MonMatra_` in the `asia` pack, version 10: six signs, `MYMR_DC_1033` to `MYMR_DC_1060`.
-- `_CyrillicJoined_`, also in the `asia` pack: the 12 long vowels that Unicode writes as a letter and a
+- `_CyrillicJoined_`, in the `latinbig` pack: the 12 long vowels that Unicode writes as a letter and a
   macron, `CYRL_CJ_0430_0304` to `CYRL_CJ_042D_0304`. `_Cyrillic_`, in the
   firmware, has ҍ ҏ ӆ ӊ ӎ now.
 

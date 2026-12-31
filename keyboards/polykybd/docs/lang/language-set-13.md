@@ -44,7 +44,7 @@ letter or a dead key is missing.
 ## Fonts and dead keys
 
 - New letters: ɨ ɬ ʔ in the resident font `_Schwa_`, and 14 letters with a mark that Unicode has no
-  character for (x̌ x̣ x̂ q̓ w̓ t̓ y̓ p̓ k̓ l̓ ƛ̓ c̓ č̓ dᶻ) in `_LatinJoined_` of the `asia` pack, version 10.
+  character for (x̌ x̣ x̂ q̓ w̓ t̓ y̓ p̓ k̓ l̓ ƛ̓ c̓ č̓ dᶻ) in `_LatinJoined_` of the `latinbig` pack.
 - Six dead-key glyphs: [`dead-keys.md`](dead-keys.md) → *The line below and two accents*.
 - The keyboard composes a̱ á̱ ą́ ę̄ and the like when it types Unicode
   ([`user-languages.md`](../features/user-languages.md) → *Dead keys*).

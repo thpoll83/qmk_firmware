@@ -314,7 +314,7 @@ order of what the computer receives.
 
 ### Japanese kana
 
-Since protocol v60 the keyboard makes hiragana from Latin letters on ja-JP and ja-US in typing
+Since protocol v61 the keyboard makes hiragana from Latin letters on ja-JP and ja-US in typing
 modes 3 and 4. It makes no kanji and no katakana. The text waits in the keyboard until the
 typist ends it.
 

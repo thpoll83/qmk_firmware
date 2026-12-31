@@ -37,9 +37,9 @@ flashes all stale bundles, `flash <id>` force-flashes one).
 
 - **Split pack (protocol 6+): the pack is N independently-versioned BUNDLES, not
   one blob.** `fonts/fonts.yaml` `bundles:` groups the non-resident categories into
-  ordered bundles (currently 8: `symbol`, `mideast`, `syllabic`, `asia`, `flags`,
-  `emoji`, `fantasy`, `latinbig` — the last carrying the bigger keycap-legend faces,
-  see "Keycap legend size" above), each a standalone `PlyF` flashed to its **own fixed sector-aligned slot**
+  ordered bundles (9 with fonts: `symbol`, `mideast`, `syllabic`, `asia`, `flags`,
+  `emoji`, `fantasy`, `latinbig` with the bigger keycap-legend faces,
+  see "Keycap legend size" above, and `ancient`), each a standalone `PlyF` flashed to its **own fixed sector-aligned slot**
   in a **2 MB** window at `FW_RESOURCE_OFFSET` (`fontpack_layout.h`, generated). The
   set of valid slot headers **is** the directory — there is **no separate directory
   sector** (avoids a consistency class of bug). Each bundle's per-font record carries
@@ -72,6 +72,24 @@ flashes all stale bundles, `flash <id>` force-flashes one).
     ends where it did, so no later slot moved. The same rule as ABI 3 applies:
     release the host first; an ABI 3 keyboard keeps its bundles until its firmware
     is updated.
+  - **Layout v8 (protocol 60): a script is in the bundle of its region.**
+
+    | bundle | scripts | start | slot | used |
+    |---|---|---|---|---|
+    | `mideast` | Arabic, Hebrew, Syriac, Ethiopic, Tifinagh, N'Ko, Adlam | `0x1D000` | 88 KB | 70 KB |
+    | `symbol` | symbols, the hint icons, the signs of the invisible characters | `0x1000` | 112 KB | 97 KB |
+    | `syllabic` | Canadian syllabics, Cherokee, Osage, Mayan digits | `0x33000` | 72 KB | 59 KB |
+    | `asia` | the scripts of Asia, Georgian and Armenian included | `0x45000` | 336 KB | 272 KB |
+    | `ancient` | runes, Gothic, Ogham, cuneiform | `0x99000` | 64 KB | 17 KB |
+    | `emoji` | | `0xA9000` | 256 KB | 220 KB |
+    | `flags` | | `0xE9000` | 128 KB | 82 KB |
+    | `latinbig` | Latin, Greek and Cyrillic: the bigger sizes, and letters joined with a mark | `0x149000` | 220 KB | 183 KB |
+
+    ⚠️ Put a new script where it belongs (maintainer's rule, 2026-12-31). When that bundle is
+    full, change the slots: a new `layout_version`, a new `PROTOCOL_VERSION`, and a gate in the
+    host (`PolyCore._bundle_fits_device`). Do not use another bundle because it has room.
+    ⚠️ The `GET_ID` report has room for these 12 bundle versions and for no more
+    (`_Static_assert` in `lib/hid/hid_com.c`).
   - **Auto on connect:** the firmware reports every bundle's `content_version` in the
     `GET_ID` v6 block; the host (`fontpack_bundle.py` + `PolyCore._fontpack_autocheck_job`)
     flashes only the bundles the device is missing/behind on, each to its slot. The

@@ -22,9 +22,6 @@ Language set 16 (304 → 312): Shan, Lisu, Tai Nüa, Tai Lü, Sora, Hmong in Pah
 Lule Sámi in Norway. The decisions and what was tested are in
 [`language-set-16.md`](language-set-16.md).
 
-⚠️ The `asia` and `syllabic` font slots are almost full. The next script needs more room first
-(*Room left for languages*).
-
 ## 2026-12 language set 15: pj-SE uj-SE dj-RU uz-AF mw-MM rh-MM — IMPLEMENTED
 
 Language set 15 (298 → 304): Pite, Ume and Kildin Sámi, Uzbek in Arabic script, Mon, and Rohingya
@@ -354,12 +351,14 @@ new flags: AL MD TM SO RW).
 | Country codes: the host refuses a list with a country that is not in its `iso_lang_country.py` | 251 | 256 | 5 private country codes; a new one needs a host release first |
 | Flags font: the glyph bitmap offset is 32 bits (pack ABI 4) | last flag starts at 61,446 B | 4 GB | no limit of its own |
 | `flags` bundle slot | 83,896 B | 131,072 B | about 115 new flags (399 B bitmap + 12 B record each) |
-| `asia` bundle slot (Indic and Southeast Asian fonts, layout v6) | 259,560 B | 262,144 B | ⚠️ 2.5 KB |
-| `mideast` bundle slot (layout v6) | 73,916 B | 81,920 B | 8 KB |
-| `syllabic` bundle slot (also the ancient scripts, Adlam and Osage) | 97,760 B | 98,304 B | ⚠️ 0.5 KB |
-| `symbol` bundle slot (layout v6) | 98,892 B | 114,688 B | 15 KB |
+| `asia` bundle slot (font-pack layout v8, as the next four) | 278,428 B | 344,064 B | 64 KB |
+| `mideast` bundle slot | 71,856 B | 90,112 B | 17 KB |
+| `syllabic` bundle slot (the Americas) | 60,748 B | 73,728 B | 12 KB |
+| `ancient` bundle slot | 17,104 B | 65,536 B | 47 KB |
+| `symbol` bundle slot | 98,820 B | 114,688 B | 15 KB |
 
-A new script needs one to five of the 88 free font places, and room in its bundle slot:
+A new script goes into the bundle of its region ([`font-pack.md`](../display/font-pack.md) → *Layout v8*).
+It needs one to five of the 88 free font places, and room in its bundle slot:
 Adlam took 6 KB, Mongolian and Javanese together 17 KB. The `flags` slot holds about 115 more flags. The
 language number (16 bits since v49) leaves room for 7864 more languages (16 user
 languages since v51); the recents row holds every language number since v51.

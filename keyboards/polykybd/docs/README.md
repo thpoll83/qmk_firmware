@@ -73,6 +73,7 @@ Research notes for new keyboard languages.
 - [`language-set-11.md`](lang/language-set-11.md): Set 11: Lule, Southern, Inari and Skolt Sámi, Sanskrit, Konkani, Bodo, Dogri and Maithili
 - [`language-set-12.md`](lang/language-set-12.md): Set 12: Komi, Mari, Kalmyk, Udmurt, Ingush, Abkhaz, Azerbaijani in Arabic script and Haitian Creole
 - [`language-set-13.md`](lang/language-set-13.md): Set 13: Choctaw, Chickasaw, Mvskoke, Western Apache, Nez Perce, Lushootseed, Mi'kmaw and Wolastoqey
+- [`language-set-16.md`](lang/language-set-16.md): Set 16: Shan, Lisu, Tai Nüa, Tai Lü, Sora, Hmong (Pahawh), Wancho and Lule Sámi in Norway
 - [`language-set-15.md`](lang/language-set-15.md): Set 15: Pite, Ume and Kildin Sámi, Uzbek in Arabic script, Mon and Rohingya
 - [`language-set-14.md`](lang/language-set-14.md): Set 14: Santali, Kashmiri and Sindhi in Devanagari, Manipuri in Bengali script, Gagauz, Pannonian Rusyn, Samogitian and Esperanto
 - [`indic-hints.md`](lang/indic-hints.md): The small Shift and AltGr letters on Devanagari and Bengali keycaps

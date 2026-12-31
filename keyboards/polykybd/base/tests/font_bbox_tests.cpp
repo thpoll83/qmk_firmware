@@ -371,6 +371,14 @@ TEST_F(FontBboxTest, SmallDrawsTheHintFaceGlyphAsItIs) {
     pool[1] = &latin.font;
     EXPECT_EQ(box(2, {0x10, 'a'}), (Box{1, 9, -13, 1}));
     EXPECT_EQ(box(2, {0x10, 0x1C, 'a'}), measure({0x10, 'a'}));
+    // A character above U+FFFF (Pahawh Hmong, Wancho) takes it too
+    TestFont hmong(0x16B26, 0x16B26, 40), hmong_hint(KDISP_HINT_FACE_BASE + 0x16B26, KDISP_HINT_FACE_BASE + 0x16B26, 40);
+    hmong.set(0x16B26, 20, 30, 22, 2, -28);
+    hmong_hint.set(KDISP_HINT_FACE_BASE + 0x16B26, 9, 15, 11, 1, -13);
+    pool[1] = &hmong.font;
+    pool[2] = &hmong_hint.font;
+    EXPECT_EQ(box(3, {0x10, 0x16B26}), (Box{1, 9, -13, 1}));
+    EXPECT_EQ(box(2, {0x10, 0x16B26}), (Box{1, 10, -14, 0}));
 }
 
 // ---------------------------------------------------------------------------

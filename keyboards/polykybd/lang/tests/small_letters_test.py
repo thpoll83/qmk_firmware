@@ -1,5 +1,5 @@
-"""The small letters of the Sami, Burmese and Mon layouts: the glyphs made for that size
-(docs/lang/burmese-mon-hints.md, docs/lang/language-set-15.md).
+"""The small letters of the Sami, Burmese, Mon and set 16 layouts: the glyphs made for that size
+(docs/lang/burmese-mon-hints.md, docs/lang/language-set-15.md, docs/lang/language-set-16.md).
 
 Run: python3 -m unittest discover -s keyboards/polykybd/lang/tests -p "*_test.py"
 """
@@ -12,9 +12,10 @@ import indic_small_test as indic
 
 legends, cover, resolve_cell = indic.legends, indic.cover, indic.resolve_cell
 SMALL, FULL, CUT, HINT_FACE = 0x10, 0x17, 0x1C, 0xD0000
-SAMI = "se-NO se-SE se-FI lj-SE aj-SE nj-FI tj-FI pj-SE uj-SE dj-RU".split()
-BURMESE = ("my-MM", "mw-MM")
+SAMI = "se-NO se-SE se-FI lj-SE lj-NO aj-SE nj-FI tj-FI pj-SE uj-SE dj-RU".split()
+BURMESE = ("my-MM", "mw-MM", "hn-MM")
 SIGNS = set(map(ord, "$%&*@^"))     # of dj-RU: Indian layouts show them at half size too
+SHAN = (0xA9E0, 0xA9E3, 0xAA61, 0xAA6A, 0xAA6E)     # letters of hn-MM outside the Myanmar block
 TOO_WIDE = 0x102A                   # ] of my-MM, cut to half
 
 
@@ -83,18 +84,30 @@ class SmallLettersTest(unittest.TestCase):
         with open(os.path.join(legends.LANG, "named_glyphs.h"), encoding="utf-8") as f:
             self.assertIn('#define HINT_SMALL       U"\\x10\\x1C"', f.read())
 
-    def test_shift_letters_of_burmese_and_mon_are_small_with_their_own_glyph(self):
+    def test_shift_letters_of_burmese_mon_and_shan_are_small_with_their_own_glyph(self):
         for lang in BURMESE:
             found = 0
             for system, row, _level, cps in self.cells(lang, "shift"):
                 letters = [c for c in cps if 0x1000 <= c <= 0x109F and c not in (0x104A, 0x104B)
-                           or 0xE2C0 <= c <= 0xE2D0 or 0xE5D0 <= c <= 0xE5D5]
+                           or 0xE2C0 <= c <= 0xE2D0 or 0xE5D0 <= c <= 0xE5D5
+                           or 0xE5DC <= c <= 0xE5E5 or c in SHAN]
                 for cp in letters:
                     found += 1
                     self.assertEqual(cps[0], SMALL, (lang, system, row))
                     self.assertEqual(self.has(cp), cp != TOO_WIDE, (lang, system, row, hex(cp)))
                     self.assertEqual(CUT in cps, cp == TOO_WIDE, (lang, system, row))
-            self.assertGreater(found, 35, lang)
+            self.assertGreater(found, 25, lang)
+
+    def test_small_letters_of_tai_lue_hmong_and_wancho_have_their_own_glyph(self):
+        for lang, first, last in (("tu-CN", 0x1980, 0x19DF), ("hm-US", 0x16B00, 0x16B8F), ("wn-IN", 0x1E2C0, 0x1E2FF)):
+            cells = list(self.cells(lang, "shift", "altgr"))
+            script = [c for c in self.small(lang, cells) if first <= c[2] <= last]
+            self.assertGreater(len(script), 15, lang)
+            for system, row, cp in script:
+                self.assertTrue(self.has(cp), (lang, system, row, hex(cp)))
+            for system, row, level, cps in cells:   # every Shift letter is small (Tai Lue: not the digits)
+                if level == "shift" and first <= cps[-1] <= last and (lang != "tu-CN" or row[3:].isalpha() and len(row) == 4):
+                    self.assertEqual(cps[0], SMALL, (lang, system, row))
 
 
 if __name__ == "__main__":

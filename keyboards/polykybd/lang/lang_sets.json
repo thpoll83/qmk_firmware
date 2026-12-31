@@ -765,6 +765,32 @@
     "rhg-MM"
    ],
    "tag_crc32": "0xcee028b3"
+  },
+  {
+   "version": 16,
+   "count": 312,
+   "crc32": "0x3d3044d1",
+   "add": [
+    "hnMM",
+    "lzCN",
+    "tdCN",
+    "tuCN",
+    "sbIN",
+    "hmUS",
+    "wnIN",
+    "ljNO"
+   ],
+   "tags": [
+    "shn-MM",
+    "lis-CN",
+    "tdd-CN",
+    "khb-CN",
+    "srb-IN",
+    "hmn-Hmng-US",
+    "nnp-IN",
+    "smj-NO"
+   ],
+   "tag_crc32": "0xd45a2186"
   }
  ]
 }

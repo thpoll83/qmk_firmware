@@ -6,7 +6,8 @@ of the Unicode sequences and every other key press.
 
 - `test_korean_typing.cpp`: the cases. `ComputerLog` turns the keyboard reports into text, for
   example `가<Ctrl>s`.
-- `mock/`: replaces the active language (`state.h`), the keycap legends (ko-KR and en-US from
+- `computer_log.hpp`: `ComputerLog`, also used by `tests/polykybd_kana_typing/`.
+- `mock/`: replaces the active language (`state.h`), the keycap legends (ko-KR, ja-JP and en-US from
   `lang/lut/`) and the user languages (none).
 - It is in `tests/` because only a test there gets QMK's event handling (`FULL_TESTS` in
   `builddefs/testlist.mk`). `polykybd-unit-test.yml` runs every `tests/polykybd_*`.

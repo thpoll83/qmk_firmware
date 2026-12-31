@@ -27,7 +27,7 @@ modules never include files from there, except `polymod_os_actions/tests`, which
   generates three weak functions per listed module (`<api>_<module>()`,
   `<api>_<module>_kb()`, `<api>_<module>_user()`) and one call per module in
   `<api>_modules()`. So every listed module costs flash, also a library module that
-  defines no hook (`polymod_crc32`, `polymod_hangul`, `polymod_rle`). Measured for `polymod_oled_i2c_diag`
+  defines no hook (`polymod_crc32`, `polymod_hangul`, `polymod_kana`, `polymod_rle`). Measured for `polymod_oled_i2c_diag`
   (qmk_firmware#453): 456 B on split72 (16 hooks) and 368 B on split42 (14 hooks), no
   RAM.
 - This fork is on module API 1.1.3. The available hooks are in
@@ -43,6 +43,7 @@ modules never include files from there, except `polymod_os_actions/tests`, which
   `crc32_large()`).
 - [`polymod_hangul/`](polymod_hangul/): Korean syllables from the jamo of a two-set
   keyboard (`hangul_press()`).
+- [`polymod_kana/`](polymod_kana/): Japanese kana from Latin letters (`kana_press()`).
 - [`polymod_ltr559/`](polymod_ltr559/): the optional LTR-559 light and
   proximity sensor driver.
 - [`polymod_monocypher/`](polymod_monocypher/): vendored Monocypher, used for

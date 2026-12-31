@@ -35,6 +35,7 @@ from PIL import Image, ImageDraw
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import jamo_small  # noqa: E402  (the path is set above)
+from status_oled_preview import kana_small  # noqa: E402
 
 FONTDIR = os.path.normpath(os.path.join(HERE, "..", "..", "fonts"))
 
@@ -193,8 +194,36 @@ def draw_syllables(setpix, top_y, waits, done):
     jamo_small.draw(setpix, 4, top_y + 26, done, per_line=2)
 
 
-def build(side, nano, tiny, icons, world, contrast=35, layout_name=SHORT_NAMES[0], lang='en-US', wpm=0, syllable=None, done=''):
+def draw_kana(setpix, top_y, text, blink_on=True):
+    """Mirror of pdraw_kana() in split42/status_oled.c: the end of the Japanese text that waits,
+    in four lines as wide as two kana."""
+    glyphs = kana_small()
+
+    def places(chars):
+        x, line, out = 0, 0, []
+        for ch in chars:
+            width = glyphs[ch][0]
+            if x + width > 24:
+                x, line = 0, line + 1
+            out.append((x, line, ch))
+            x += width
+        return out
+
+    while text and places(text)[-1][1] >= 4:
+        text = text[1:]
+    if not blink_on:
+        text = text.rstrip('abcdefghijklmnopqrstuvwxyz')
+    for x, line, ch in places(text):
+        width, rows = glyphs[ch]
+        for y, row in enumerate(rows):
+            for col in range(width):
+                if row >> (width - 1 - col) & 1:
+                    setpix(4 + x + col, top_y + line * 12 + y)
+
+
+def build(side, nano, tiny, icons, world, contrast=35, layout_name=SHORT_NAMES[0], lang='en-US', wpm=0, syllable=None, done='', kana=None):
     """side 'L' (USB host, brightness+WPM) or 'R' (Link bridge, locks)."""
+    waits = syllable is not None or kana is not None
     pts = set()
 
     def setp(px, py):
@@ -214,10 +243,12 @@ def build(side, nano, tiny, icons, world, contrast=35, layout_name=SHORT_NAMES[0
         draw_text(setp, tiny, 18, 38, '0')
         if syllable is not None:
             draw_syllables(setp, 43, syllable, done)
+        elif kana is not None:
+            draw_kana(setp, 43, kana)
         else:
             draw_text_center(setp, nano, LAYOUT_NAME_BASE, layout_name)
             draw_brightness(setp, contrast, 82)
-        dy = 2 if syllable is not None else 0  # below the frame
+        dy = 2 if waits else 0  # below the frame
         draw_bitmap(setp, WPM_BMP, (P_W - 11) // 2, 93 + dy, 11, 6)
         draw_text_center(setp, tiny, 110 + dy, str(wpm))
     else:
@@ -225,8 +256,10 @@ def build(side, nano, tiny, icons, world, contrast=35, layout_name=SHORT_NAMES[0
         draw_glyph_center(setp, icons, 60, 0x100013)  # CapsLock off
         if syllable is not None:
             draw_syllables(setp, 64, syllable, done)
-        gh = 0 if syllable is not None else draw_glyph_half(setp, world, (P_W - 20) // 2, 68, 0x1F310)
-        for half in range(2 if syllable is None else 0):
+        elif kana is not None:
+            draw_kana(setp, 64, kana)
+        gh = 0 if waits else draw_glyph_half(setp, world, (P_W - 20) // 2, 68, 0x1F310)
+        for half in range(0 if waits else 2):
             # ulang_code_part(): split at the hyphen ("haw-US" -> "haw" / "US").
             parts = lang.split('-')
             draw_text_center(setp, tiny, 68 + gh + 12 + half * 12, parts[half][:3] if half < len(parts) else '')
@@ -275,12 +308,13 @@ def main():
     ap.add_argument('-o', '--out', help='output PNG (default: /tmp/status_oled42[_diag].png)')
     ap.add_argument('--syllable', metavar='KEYS', help='the keys of a Korean syllable that waits, e.g. ㅎㅏㄴ; drawn on both sides, '
                     'as each looks when it has the USB cable')
+    ap.add_argument('--kana', metavar='TEXT', help='the Japanese text that waits, e.g. かんj; drawn on both sides like --syllable')
     ap.add_argument('--done', metavar='KEYS', default='', help='with --syllable: the keys of the syllable that was typed last, in the frame')
     args = ap.parse_args()
 
     nano, tiny, icons, world = load()
-    L = build('L', nano, tiny, icons, world, syllable=args.syllable, done=args.done)
-    R = build('R', nano, tiny, icons, world, syllable=args.syllable, done=args.done)
+    L = build('L', nano, tiny, icons, world, syllable=args.syllable, done=args.done, kana=args.kana)
+    R = build('R', nano, tiny, icons, world, syllable=args.syllable, done=args.done, kana=args.kana)
 
     if args.diag:
         # Exercise EVERY short layout name — glyph widths differ, so a clip specific

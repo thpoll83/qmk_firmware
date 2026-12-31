@@ -198,10 +198,10 @@ sector of the legends has no room for it, so its legends are in the section too:
 ### Typing from the legends
 
 In typing modes 3 and 4 the keyboard types what the keycap shows, for a computer without a
-layout for the language. This works for every built-in language except Japanese and
-Chinese, which need an input method, and for a user language without outputs. The rule is
-`base/legend_typing.h` (pure, `make test:polykybd_legend_typing`). Korean needs one more step:
-*Korean syllables*.
+layout for the language. This works for every built-in language except Chinese, which needs
+an input method, and for a user language without outputs. The rule is
+`base/legend_typing.h` (pure, `make test:polykybd_legend_typing`). Korean and Japanese need one
+more step: *Korean syllables*, *Japanese kana*.
 
 - **Mode 3**: the computer's layout is US English. A legend that is one ASCII character is
   sent as its US key, which repeats while held and works in every program. Every other
@@ -312,6 +312,44 @@ The syllable rule is the module `modules/polykybd/polymod_hangul` (pure,
 `make test:polymod_hangul`). `keys_com/user_lang_type.c` connects it to the keys;
 `make test:polykybd_korean_typing` runs that file under QMK's event handling and checks the
 order of what the computer receives.
+
+### Japanese kana
+
+Since protocol v59 the keyboard makes hiragana from Latin letters on ja-JP and ja-US in typing
+modes 3 and 4. It makes no kanji and no katakana. The text waits in the keyboard until the
+typist ends it.
+
+| press | typed so far | waits |
+|---|---|---|
+| `k` | | k |
+| `a` | | か |
+| `n` `j` `i` | | かんじ |
+| Enter | かんじ | |
+
+- **Enter and Space** type the text and do nothing else. When nothing waits, they go to the
+  computer.
+- **ん** comes from `nn`, `n'`, `xn`, from `n` before a consonant, and from `n` at the end.
+  こんにちは needs three: `konnnichiha`, as with other Japanese input methods.
+- **Small っ** comes from a double consonant (`kitte`) and from `tch`. `ww` stays Latin.
+- **Backspace** takes back one character of the text: きゃ becomes き. **Esc** drops the text.
+- **Signs**: `-` `,` `.` `[` `]` `/` `~` `!` `?` type ー 、 。 「 」 ・ 〜 ！ ？. When nothing waits
+  they are typed at once, and `-` stays `-`. Digits and capitals join a text that waits and are
+  typed at once otherwise.
+- **Every other key** types the text and then acts, as for Korean.
+- **AltGr** and a key types the kana of the keycap directly.
+- **At most 64 characters wait** (`KANA_MAX`, maintainer, 2026-12-31). The next one sends the
+  first one.
+- **`KC_IME`** switches between kana and Latin letters in the keyboard. The keycaps stay ja-JP.
+  Its legend is 英数/かな, also on Windows and Linux, where the key is Caps Lock without this mode.
+- **Sending**: one character of Unicode input takes tens of milliseconds. `user_lang_type_task()`
+  sends one in each pass of the main loop, so keys pressed meanwhile are read. A key for the
+  computer sends the rest of the text first.
+- **The status display** shows the end of the text in the same place as for Korean: 8 kana on
+  both keyboards. The letters that are no kana yet blink. `lib/display/kana_small.h` has the
+  glyphs.
+
+The rule is the module `modules/polykybd/polymod_kana` (pure, `make test:polymod_kana`).
+`make test:polykybd_kana_typing` checks what the computer receives.
 
 ## The host's upload
 

@@ -606,7 +606,7 @@ uint16_t display_keycode_at(const poly_layer_t* lyr, uint8_t row, uint8_t col) {
         const poly_sync_t* st = get_local_state();
         const uint8_t stand_in = ime_key_stand_in(poly_ime_family(st->lang),
                                                   st->active_os & POLY_OS_VALUE_MASK);
-        if (stand_in) {
+        if (stand_in && (st->typing_flags & TYPING_MAKES_TEXT) == 0) {
             kc = stand_in;
         }
     }

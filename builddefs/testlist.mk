@@ -13,6 +13,7 @@ include modules/polykybd/polymod_cirque_gestures/tests/testlist.mk
 include modules/polykybd/polymod_core1/tests/testlist.mk
 include modules/polykybd/polymod_crc32/tests/testlist.mk
 include modules/polykybd/polymod_hangul/tests/testlist.mk
+include modules/polykybd/polymod_kana/tests/testlist.mk
 include modules/polykybd/polymod_ltr559/tests/testlist.mk
 include modules/polykybd/polymod_monocypher/tests/testlist.mk
 include modules/polykybd/polymod_oled_i2c_diag/tests/testlist.mk

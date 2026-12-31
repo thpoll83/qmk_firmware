@@ -69,6 +69,8 @@ void show_splash_screen(void);
 // has nothing to draw. Honours the glyph-script override, the Intl latin-variation
 // layer, and the shift/AltGr preview.
 bool render_key(uint16_t keycode, led_t state, uint8_t mods);
+// The same without the hints of the other levels and without the glyph script.
+bool render_key_main_only(uint16_t keycode, led_t state, uint8_t mods);
 
 // The plain text legend for a keycode under `state` (lock LEDs), or NULL. This is
 // the cog-generated language table's entry point.

@@ -19,6 +19,13 @@ uint8_t receive_prc_overlay_report(const uint8_t* data, uint8_t avail);
 // False, slot untouched, if the box does not fit the frame.
 bool prc_overlay_apply(uint16_t slot, uint8_t top, uint8_t left, uint8_t height, uint8_t width,
                        const uint8_t* payload, uint8_t len);
+// One strip of a picture (cmd 55) straight into pool slot `slot`, not through the active mapping:
+// full rows top..top+height-1 are replaced, `first` clears the whole slot before. _apply: this
+// half. _store: the master, both halves; false when the strip is bad or the slave has not got it.
+bool prc_strip_apply(uint16_t slot, bool first, uint8_t top, uint8_t left, uint8_t height, uint8_t width,
+                     const uint8_t* payload, uint8_t len);
+bool prc_strip_store(uint16_t slot, bool first, uint8_t top, uint8_t left, uint8_t height, uint8_t width,
+                     const uint8_t* payload, uint8_t len);
 
 // Unpacks `width`-wide mapping pairs into display_to_pool (cmd 21 and cmd 33 differ
 // in `bytes`/`width`). True if any pair maps a displayed position; else the caller

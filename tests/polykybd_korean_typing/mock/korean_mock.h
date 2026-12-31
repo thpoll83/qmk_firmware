@@ -6,3 +6,5 @@
 #include "lib/system/state.h"
 
 extern poly_sync_t mock_state;
+// Every key of the first row picks a candidate, as with Intl held.
+extern bool mock_candidates;

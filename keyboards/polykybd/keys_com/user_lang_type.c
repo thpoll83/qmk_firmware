@@ -6,7 +6,10 @@
 // computer's layout does not have (base/altgr_digit.h). API: user_lang_type.h.
 
 #include "user_lang_type.h"
+#include <string.h>
 #include "user_lang.h"
+#include "ime_candidates.h"
+#include "ime_convert.h"
 #include "keycode_helper.h"         // poly_ime_family()
 #include "base/ime_key_plan.h"      // IME_FAMILY_*
 #include "base/user_lang_output.h"
@@ -57,6 +60,13 @@ static hangul_t s_hangul;
 static bool     s_hangul_latin;
 static kana_t   s_kana;
 static bool     s_kana_latin;
+// Kanji that go out before the kana above, in UTF-16.
+static uint16_t s_out[IME_TEXT_MAX];
+static uint8_t  s_out_n, s_out_sent;
+// Another number after each change of the kana that wait.
+static uint8_t  s_text_serial;
+// How many characters the last Space ended.
+static uint8_t  s_space_n;
 // The language the text that waits was typed in.
 static poly_lang_t s_text_lang;
 // The syllable that was typed last, for the status display. Empty after a key that went to
@@ -141,14 +151,70 @@ static void type_syllable(uint32_t cp) {
     type_waiting(cp);
 }
 
+// The next character of s_out, 0 when it is empty.
+static uint32_t out_next(void) {
+    if (s_out_sent >= s_out_n) return 0;
+    const uint32_t unit = s_out[s_out_sent++];
+    if ((unit & 0xFC00u) != 0xD800u || s_out_sent >= s_out_n) return unit;
+    return 0x10000u + ((unit & 0x3FFu) << 10) + (s_out[s_out_sent++] & 0x3FFu);
+}
+
+// A Space or an Enter that was pressed while the host converted is in the text (kana_put()).
+static void type_ended(uint32_t cp) {
+    if (cp == ' ' || cp == '\r') {
+        tap_code(cp == ' ' ? KC_SPACE : KC_ENTER);
+    } else {
+        type_waiting(cp);
+    }
+}
+
+static void type_out(void) {
+    for (uint32_t cp; (cp = out_next()) != 0u;) type_waiting(cp);
+}
+
+// Everything that has ended, now. The host's answer for it would come too late.
 static void type_kana(void) {
-    for (uint32_t cp; (cp = kana_next(&s_kana)) != 0u;) type_waiting(cp);
+    type_out();
+    if (ime_convert_holds_text()) ime_convert_cancel();
+    for (uint32_t cp; (cp = kana_next(&s_kana)) != 0u;) type_ended(cp);
 }
 
 void user_lang_type_end_text(void) {
     type_syllable(hangul_flush(&s_hangul));
+    if (kana_waiting(&s_kana)) s_text_serial++;
     kana_end(&s_kana);
     type_kana();
+}
+
+uint8_t user_lang_type_text_serial(void) {
+    return s_text_serial;
+}
+
+uint8_t user_lang_type_text(uint8_t first, uint16_t* out, uint8_t max, uint8_t* n) {
+    // The text of a Space has ended; what was typed since is behind it.
+    const bool    ended = ime_convert_holds_text();
+    const uint8_t start = ended ? 0u : s_kana.sends;
+    const uint8_t total = ended ? s_space_n : (uint8_t)(s_kana.n - s_kana.sends);
+    *n                  = 0;
+    while (*n < max && first + *n < total) {
+        out[*n] = (uint16_t)kana_char_at(&s_kana, (uint8_t)(start + first + *n));
+        (*n)++;
+    }
+    return total;
+}
+
+void user_lang_type_converted(bool space, uint8_t used, const uint16_t* text, uint8_t n) {
+    if (!space) {
+        type_kana();             // an Enter before these kana
+    } else if (used > s_space_n) {
+        used = s_space_n;
+    }
+    kana_skip(&s_kana, used);
+    type_out();                  // the answer before this one
+    memcpy(s_out, text, n * sizeof(s_out[0]));
+    s_out_n    = n;
+    s_out_sent = 0;
+    s_text_serial++;
 }
 
 // Does the keyboard make the text of this language itself, whatever KC_IME chose? A user
@@ -177,7 +243,11 @@ static void drop_after_switch(void) {
         hangul_flush(&s_hangul);
         s_hangul_done = (hangul_t){0};
     }
-    if (other || now != MAKES_KANA) kana_drop(&s_kana);
+    if (other || now != MAKES_KANA) {
+        if (kana_waiting(&s_kana)) s_text_serial++;
+        kana_drop(&s_kana);
+        ime_convert_cancel();
+    }
 }
 
 bool user_lang_set_typing(uint8_t typing) {
@@ -193,11 +263,16 @@ bool user_lang_set_typing(uint8_t typing) {
 
 void user_lang_type_task(void) {
     drop_after_switch();
+    ime_convert_task();
     if (s_sent_passes) s_sent_passes--;
     if (s_sent_passes || timer_elapsed32(s_sent_time) < SEND_PAUSE_MS) return;
-    const uint32_t cp = kana_next(&s_kana);
-    if (!cp) return;
-    type_waiting(cp);
+    uint32_t cp = out_next();
+    if (cp) {
+        type_waiting(cp);
+    } else {
+        if (ime_convert_holds_text() || !(cp = kana_next(&s_kana))) return;
+        type_ended(cp);
+    }
     s_sent_time   = timer_read32();
     s_sent_passes = SEND_PAUSE_PASSES;
 }
@@ -260,12 +335,12 @@ static bool language_key(uint16_t keycode) {
     return keycode == KC_LANG || (keycode >= KC_LANG_CAT_BASE && keycode < KC_LANG_END) || (keycode >= KCL_ENUS && keycode < KCL_END);
 }
 
-// A press that does not end the waiting text by itself: Shift, a layer key, a language key
+// A press that does not end the waiting text by itself: Shift, a layer key, a candidate, a language key
 // (drop_after_switch() follows when it chose another one), and a key with a legend or Enter,
 // Esc, Backspace, Space, which user_lang_type_record() decides.
 static bool keeps_text(uint16_t keycode, const keyrecord_t* record) {
     const uint16_t tapped = tapped_keycode(keycode, record);
-    if (language_key(tapped)) return true;
+    if (language_key(tapped) || ime_candidate_key(record->event.key.row, record->event.key.col) >= 0) return true;
     if (key_row(tapped) < ULANG_KEYS) return true;
     if (IS_MODIFIER_KEYCODE(tapped)) return (MOD_BIT(tapped) & MOD_MASK_SHIFT) != 0;
     // The five bits of a tap-hold key: 0x10 is the right side, the rest as in the report.
@@ -479,10 +554,33 @@ bool user_lang_type_record(uint16_t keycode, keyrecord_t* record) {
             // What the keycap shows, not the action: a letter can be a key press in mode 3.
             uint32_t           text[UOUT_PRESS_TEXT] = {0};
             const uint8_t      n = key == KANA_KEY_CHAR ? ltype_text(legend, false, m.shift, lang_mark_text, text) : 0u;
+            if (key == KANA_KEY_END && tapped == KC_SPACE && kana_waiting(&s_kana) && ime_convert_host_there()) {
+                if (s_kana.sends) type_kana();        // an Enter just before
+                kana_end(&s_kana);
+                s_space_n = s_kana.n;
+                ime_convert_ask(IME_ASK_SPACE, 0);
+                s_text_serial++;
+                keep_press(record);
+                report_held(get_mods());
+                return typed_here(record);
+            }
+            // The host still converts the text before this key, so the key joins the text.
+            if (ime_convert_holds_text() && !kana_waiting(&s_kana)) {
+                const uint32_t cp = key == KANA_KEY_END ? (tapped == KC_SPACE ? ' ' : '\r')
+                                    : key == KANA_KEY_CHAR && n == 1u && text[0] > ' ' && text[0] <= '~' && !(text[0] >= 'a' && text[0] <= 'z') ? text[0]
+                                                                                                                                              : 0u;
+                if (cp && kana_put(&s_kana, cp)) {
+                    keep_press(record);
+                    report_held(get_mods());
+                    return typed_here(record);
+                }
+            }
             const kana_press_t p = kana_press(&s_kana, key, n == 1u ? text[0] : 0u);
             if (p.done) {
+                s_text_serial++;
                 keep_press(record);
                 if (p.text) {
+                    type_out();
                     type_text(&p.text, 1);
                 } else {
                     report_held(get_mods());

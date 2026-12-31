@@ -5,6 +5,7 @@
 #include "features/anim/tutorial.h"
 #include "features/anim/host_tutorial.h"   // cmd 49 reports forwarded to this half (v35)
 #include "keys_com/regional_flags.h"        // cmd 54 reports forwarded to this half (v50)
+#include "keys_com/ime_candidates.h"
 
 #include "quantum.h"
 
@@ -245,6 +246,13 @@ void user_sync_compressed_overlay_data_handler(uint8_t in_len, const void* in_da
         while (core1_is_busy()) {
         }
 #endif
+        if (ov->adj_idx & PRC_BRIDGE_STRIP) {
+            const bool ok = prc_strip_apply(ov->adj_idx & 0x3FFFu, (ov->adj_idx & PRC_BRIDGE_STRIP_FIRST) != 0,
+                                            ov->compressed[0], ov->compressed[1], ov->compressed[2],
+                                            ov->compressed[3], &ov->compressed[4], (uint8_t)(n - 4));
+            ((poly_sync_reply_t*)out_data)->ack = ok ? SYNC_ACK : SYNC_NACK_REFUSED;
+            return;
+        }
         if (!prc_overlay_apply(ov->adj_idx, ov->compressed[0], ov->compressed[1], ov->compressed[2],
                                ov->compressed[3], &ov->compressed[4], (uint8_t)(n - 4))) {
             ((poly_sync_reply_t*)out_data)->ack = SYNC_NACK_REFUSED;
@@ -535,6 +543,10 @@ void user_sync_dynamic_keymap_data_handler(uint8_t in_len, const void* in_data, 
                     } else if (command_data[0] == REGIONAL_CMD) {
                         // Cmd 54, forwarded whole; applied in regional_flags_tick().
                         refused = !regional_flags_slave_receive(data->commands,
+                                                                (uint8_t)(in_len - sizeof(uint32_t)));
+                    } else if (command_data[0] == IME_CMD) {
+                        // Cmd 55, the candidate list; applied in ime_candidates_tick().
+                        refused = !ime_candidates_slave_receive(data->commands,
                                                                 (uint8_t)(in_len - sizeof(uint32_t)));
                     } else if(command_data[0]==14) {
                         uint16_t keycode = ((uint16_t)command_data[2])<<8 | command_data[3];

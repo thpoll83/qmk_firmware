@@ -158,13 +158,29 @@ void kana_drop(kana_t *k) {
     k->n = k->sends;
 }
 
+bool kana_put(kana_t *k, uint32_t cp) {
+    if (kana_waiting(k) || k->n >= KANA_MAX) return false;
+    k->text[k->n++] = to_byte(cp);
+    k->sends        = k->n;
+    return true;
+}
+
+void kana_skip(kana_t *k, uint8_t count) {
+    if (count > k->n) count = k->n;
+    k->n     = (uint8_t)(k->n - count);
+    k->sends = k->sends > count ? (uint8_t)(k->sends - count) : 0u;
+    for (uint8_t i = 0; i < k->n; i++)
+        k->text[i] = k->text[i + count];
+}
+
+uint32_t kana_char_at(const kana_t *k, uint8_t index) {
+    return index < k->n ? to_char(k->text[index]) : 0u;
+}
+
 uint32_t kana_next(kana_t *k) {
     if (k->sends == 0u) return 0;
     const uint32_t cp = to_char(k->text[0]);
-    k->sends--;
-    k->n--;
-    for (uint8_t i = 0; i < k->n; i++)
-        k->text[i] = k->text[i + 1u];
+    kana_skip(k, 1);
     return cp;
 }
 

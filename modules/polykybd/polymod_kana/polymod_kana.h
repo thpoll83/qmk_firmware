@@ -48,6 +48,16 @@ void kana_drop(kana_t *k);
 // The next character for the computer, 0 when none is on its way.
 uint32_t kana_next(kana_t *k);
 
+// One more character behind the text that has ended, as it is: ASCII, a kana or a Japanese sign.
+// Only while no text waits. False: no room, or text waits.
+bool kana_put(kana_t *k, uint32_t cp);
+
+// Forget the first `count` characters, ended or not: something else was typed for them.
+void kana_skip(kana_t *k, uint8_t count);
+
+// Character `index` of the whole text, 0 behind its end.
+uint32_t kana_char_at(const kana_t *k, uint8_t index);
+
 // Does text wait that has not ended?
 bool kana_waiting(const kana_t *k);
 

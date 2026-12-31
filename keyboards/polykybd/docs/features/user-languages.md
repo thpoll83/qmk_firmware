@@ -319,7 +319,7 @@ order of what the computer receives.
 ### Japanese kana
 
 Since protocol v61 the keyboard makes hiragana from Latin letters on ja-JP and ja-US in typing
-modes 3 and 4. It makes no kanji and no katakana. The text waits in the keyboard until the
+modes 3 and 4. It makes no katakana. Kanji come from the host: *Kanji* below. The text waits in the keyboard until the
 typist ends it.
 
 | press | typed so far | waits |
@@ -361,6 +361,37 @@ typist ends it.
 
 The rule is the module `modules/polykybd/polymod_kana` (pure, `make test:polymod_kana`).
 `make test:polykybd_kana_typing` checks what the computer receives.
+
+### Kanji
+
+The host app turns the waiting kana into kanji (cmd 55, protocol v62). The keyboard keeps the text,
+draws the candidates on the keys 1 to 0 and types the answer. Example, with はしでたべる waiting:
+
+| Press | The computer gets | Still waiting |
+|---|---|---|
+| Space | 橋で食べる, the host's first candidate | nothing |
+| Intl + 2 | 箸で食べる, candidate 2 | nothing |
+| Intl + 4 | 箸, a candidate for the first word only | でたべる, with new candidates |
+| Enter | はしでたべる | nothing |
+
+- **The keyboard stores no candidate texts.** It reports the request (`ime_convert_ask()`), and the
+  host answers with the text and with the number of kana that it replaces. The host learns from the
+  picks.
+- **No host, no change.** When the host has not read for 1 s, or answers that it has nothing, Space
+  types the kana. A request that stays open for 1 s is dropped the same way.
+- **Keys during a Space conversion** join the text behind it, Space and Enter included. A key for
+  the computer (an arrow, Ctrl) sends the kana at once and drops the request.
+- **The candidate keys** are the ones with 1 to 0 on the default layer, also after a remap. While
+  typing they show the digit and a small picture and type the digit. With Intl held they show the
+  large picture and pick. The page arrows of the Intl layer turn the page when there is more than
+  one. Intl with the variation-picker modifier still opens the variation picker.
+- **The pictures** are in the overlay pool, in slots that the host takes from its cache. They go
+  there with op 1 and not with cmd 41, which writes through the mapping of the active app.
+- **What the host can read**: the unfinished text, only in the typing modes 3 and 4 with ja-JP.
+- split42 has no Intl key on its base layer, so there only Space and the small pictures work.
+
+`keys_com/ime_convert.c` has the request and the answer, `keys_com/ime_candidates.c` the command,
+the relay to the other half and the drawing.
 
 ## The host's upload
 

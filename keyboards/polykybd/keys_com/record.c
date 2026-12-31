@@ -35,6 +35,7 @@
 #include "keys_com/layers.h"
 #include "keycode_helper.h"
 #include "latin_picker.h"
+#include "ime_candidates.h"
 #include "user_lang_type.h"           // what a user language's keys type (cmd 51 v52)
 #include "poly_keymap_internal.h"
 
@@ -540,6 +541,11 @@ bool process_record_user(uint16_t keycode, keyrecord_t* record) {
     }
 
     const bool addlang = get_highest_layer(get_local_layer()->layer)==_ADDLANG1;
+
+    // Before the Intl picker, whose keys the candidates use.
+    if (ime_candidates_record(record)) {
+        return false;
+    }
 
     // The Intl remap prompt, the remap key and the picker latch's release
     // (latin_picker.c). Before the settings gate, as when this code was inline here.

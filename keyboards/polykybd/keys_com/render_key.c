@@ -254,6 +254,15 @@ bool render_key(uint16_t keycode, led_t state, uint8_t mods) {
     return drawn;
 }
 
+// Only what the key types now: no hints of its other levels and no glyph script.
+static bool s_main_only;
+bool render_key_main_only(uint16_t keycode, led_t state, uint8_t mods) {
+    s_main_only      = true;
+    const bool drawn = render_key(keycode, state, mods);
+    s_main_only      = false;
+    return drawn;
+}
+
 static bool render_tap_key(uint16_t keycode, led_t state, uint8_t mods) {
     const poly_layer_t* local_layer = get_local_layer();
 
@@ -371,7 +380,7 @@ static bool render_tap_key(uint16_t keycode, led_t state, uint8_t mods) {
     // replaced by the selected script, centred. Falls through when the script has no
     // glyph for the key or its font-pack bundle is missing. Not while AltGr is held:
     // the AltGr output is a different character.
-    if (local_state->glyph_script != GLYPH_STD && !add_lang && !(mods & MOD_RALT)) {
+    if (!s_main_only && local_state->glyph_script != GLYPH_STD && !add_lang && !(mods & MOD_RALT)) {
         const uint8_t place = local_state->glyph_place;
         if (local_state->glyph_script == GLYPH_C64KEYS && render_c64_keycap(keycode, place)) {
             return true;
@@ -533,7 +542,7 @@ static bool render_tap_key(uint16_t keycode, led_t state, uint8_t mods) {
         bool shift_keep_top = false;
         int8_t preview_x = 0, preview_y = 0;
         int8_t pmin = 0, pmax = 0, pymin = 0, pymax = 0;
-        if(!shift && !state.caps_lock) {
+        if(!shift && !state.caps_lock && !s_main_only) {
             int8_t v_pv = get_setting(v_set, poly_legend_lang(), VAR_SHIFT);
             int8_t h_pv = get_setting(h_set, poly_legend_lang(), VAR_SHIFT);
             // Layouts hide the letter Shift preview because it repeats the capital, and
@@ -583,7 +592,7 @@ static bool render_tap_key(uint16_t keycode, led_t state, uint8_t mods) {
         // No AltGr hint: the Shift+AltGr character, with every other line dark.
         const bool alt_dim = !shift && letter == NULL && (letter = translate_keycode_rest_hint(poly_legend_lang(), keycode)) != NULL;
         const bool alt_keep_top = cell_keeps_top(letter);  // before ½ prepends \x10
-        if (letter != NULL) {
+        if (letter != NULL && !s_main_only) {
             int8_t v_off = get_setting(v_set, poly_legend_lang(), VAR_ALTGR);
             int8_t h_off = get_setting(h_set, poly_legend_lang(), VAR_ALTGR);
             if(v_off!=HIDE_KEY && h_off!=HIDE_KEY) {

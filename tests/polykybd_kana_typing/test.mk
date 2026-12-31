@@ -10,6 +10,7 @@ VPATH += $(TOP_DIR)/tests/polykybd_korean_typing $(TOP_DIR)/tests/polykybd_korea
 OPT_DEFS += -DPOLY_USER_LANG
 SRC += \
 	$(POLYKYBD_PATH)/keys_com/user_lang_type.c \
+	$(POLYKYBD_PATH)/keys_com/ime_convert.c \
 	$(POLYKYBD_PATH)/base/compose_table.c \
 	$(POLYKYBD_PATH)/base/ime_held_slots.c \
 	modules/polykybd/polymod_hangul/polymod_hangul.c \

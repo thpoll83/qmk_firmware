@@ -63,6 +63,7 @@
 #include "features/anim/screen_fx.h"       // cmd 52 (protocol v42)
 #include "features/anim/host_tutorial.h"   // cmd 49 (protocol v35)
 #include "keys_com/regional_flags.h"        // cmd 54 (protocol v50)
+#include "keys_com/ime_candidates.h"
 
 
 /*[[[cog
@@ -2664,6 +2665,12 @@ static void hid_cmd_54(uint8_t *data, uint8_t length, const poly_layer_t *local_
     raw_hid_send(data, length);
 }
 
+static void hid_cmd_55(uint8_t *data, uint8_t length, const poly_layer_t *local_layer, poly_sync_t *local_state) { //text conversion by the host (protocol v62+)
+    (void)local_layer;
+    (void)local_state;
+    ime_candidates_hid(data, length);
+}
+
 static const hid_cmd_t s_hid_cmds[] = {
     [6] = {hid_cmd_6, 0},
     [7] = {hid_cmd_7, 0},
@@ -2718,6 +2725,7 @@ static const hid_cmd_t s_hid_cmds[] = {
     [52] = {hid_cmd_52, 0},
     [53] = {hid_cmd_53, 0},
     [54] = {hid_cmd_54, 0},
+    [55] = {hid_cmd_55, 0},
 };
 
 void raw_hid_receive(uint8_t *data, uint8_t length) {

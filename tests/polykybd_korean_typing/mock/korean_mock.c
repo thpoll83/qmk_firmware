@@ -7,11 +7,13 @@
 #include "korean_mock.h"
 #include "keys_com/user_lang.h"
 #include "keys_com/keycode_helper.h"
+#include "keys_com/ime_candidates.h"
 #include "base/ime_key_plan.h"
 #include "base/update.h"
 #include "lang/lang_lut.h"
 
 poly_sync_t mock_state;
+bool        mock_candidates;
 
 const poly_sync_t* get_local_state(void) {
     return &mock_state;
@@ -64,6 +66,9 @@ poly_lang_t user_lang_base(poly_lang_t lang) {
 
 uint8_t poly_ime_family(poly_lang_t lang) {
     return lang == LANG_KOKR ? IME_FAMILY_KOREAN : lang == LANG_JAJP ? IME_FAMILY_JAPANESE_JIS : lang == LANG_JAUS ? IME_FAMILY_JAPANESE : 0xFF;
+}
+int8_t ime_candidate_key(uint8_t row, uint8_t col) {
+    return mock_candidates && col < IME_CANDIDATES && row == 0 ? (int8_t)col : -1;
 }
 void update_performed(void) {}
 void request_disp_refresh(void) {}

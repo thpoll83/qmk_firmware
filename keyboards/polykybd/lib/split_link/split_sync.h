@@ -29,6 +29,10 @@ typedef struct _overlay_sync_t {
 // PRC_BRIDGE_FLAG it is a whole PRC image (cmd 41): compressed[] = top, left,
 // height, width, then (len & 0x7F) - 4 payload bytes. Saves a transaction id.
 #define PRC_BRIDGE_FLAG 0x80
+// With PRC_BRIDGE_FLAG, in adj_idx: a strip of a picture for pool slot adj_idx & 0x3FFF
+// (cmd 55, prc_strip_apply()). No display position is marked and nothing is drawn yet.
+#define PRC_BRIDGE_STRIP       0x8000u
+#define PRC_BRIDGE_STRIP_FIRST 0x4000u
 typedef struct _compressed_overlay_sync_t {
     uint32_t crc32;
     uint16_t adj_idx;

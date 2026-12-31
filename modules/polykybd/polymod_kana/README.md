@@ -31,6 +31,8 @@ if (cp) register_unicode(cp);
   it (Esc) or is another key.
 - `kana_t` is 67 bytes: one per character, for 64 that wait and one more.
 - `kana_tail()` gives the end of the text for a display.
+- `kana_char_at()`, `kana_skip()` and `kana_put()` are for a converter: read the text, remove the
+  part that was replaced, and add a key that came while it converted.
 
 ## Rules
 

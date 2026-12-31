@@ -982,6 +982,22 @@ reading before you change either one.
   - `typing_flags` has a second bit, `TYPING_MAKES_TEXT`: `KC_IME` is the keyboard's own switch.
   - The keyboard makes no kanji. The host says so in the window that offers the mode.
 
+  **v62** adds cmd 55, the text conversion by the host: Japanese kana become kanji. `data[2]`
+  is the op, the reply is `P`, 55, `.` or `!`. All numbers are little-endian.
+
+  | op | request, from `data[3]` | reply, from `data[3]` |
+  |---|---|---|
+  | 0 read | offset, 1 = the host converts | flags (1: the keyboard makes kana now, 2: Intl held), serial of the text, request (0 none, 1 Space, 2 pick, 3 next page, 4 previous page), its id, its argument, serial of the list shown, length of the text, offset, up to 26 characters UTF-16 |
+  | 1 picture | strips back to back: pool slot (u16, bit 15 clears the slot first), top, left, height, width, length, PRC payload | |
+  | 2 show | serial, count (0..10), page `<< 4` \| pages, 10 slots of the small and 10 of the large pictures (0xFFFF: none) | |
+  | 3 answer | id of the request, characters used, length of the answer, offset, units in this report, UTF-16 | |
+
+  The host polls with op 0. A host that has not read for 1 s does not convert
+  (`IME_HOST_TIMEOUT_MS`), and Space types the kana as before v62. Op 2 is refused when nothing
+  waits, op 3 when the id is not that of the open request. A build without user languages (the
+  DOOM monolith) refuses every op. The feature:
+  [`docs/features/user-languages.md`](../features/user-languages.md) → *Kanji*.
+
 ## HID protocol (host → firmware)
 - 64-byte raw HID reports; byte 0 = Report ID, byte 1 = Command ID, byte 2+ = payload
 - All responses are prefixed `"P\xNN."` (ACK) or `"P\xNN!"` (NACK)

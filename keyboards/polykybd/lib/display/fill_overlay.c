@@ -8,6 +8,7 @@
 #include "print.h"
 
 #include "lib/system/state.h"
+#include "lib/drivers/disp_array.h"  // SCREEN_WIDTH, SCREEN_HEIGHT
 #include "lib/split_link/side.h"
 #include "lib/split_link/split_sync.h"
 #include "keys_com/matrix_helper.h"
@@ -246,6 +247,35 @@ _Static_assert(4 + HID_DATA_MAX - PRC_RECORD_HDR <= COMPRESSED_MAX,
 bool prc_overlay_apply(uint16_t slot, uint8_t top, uint8_t left, uint8_t height, uint8_t width,
                        const uint8_t* payload, uint8_t len) {
     return prc_decode_roi(get_overlay(slot), top, left, height, width, payload, len, prc_table_v1);
+}
+
+bool prc_strip_apply(uint16_t slot, bool first, uint8_t top, uint8_t left, uint8_t height, uint8_t width,
+                     const uint8_t* payload, uint8_t len) {
+    if (slot >= NUM_OVERLAY_SLOTS || height == 0 || width == 0 || top + height > SCREEN_HEIGHT || left + width > SCREEN_WIDTH) {
+        return false;
+    }
+    uint8_t* image = get_overlay(slot);
+    if (first) memset(image, 0, SCREEN_WIDTH * SCREEN_HEIGHT / 8);
+    // A row is whole bytes, so the strip is a frame of its own inside the image.
+    return prc_decode_roi_in(image + (uint16_t)top * (SCREEN_WIDTH / 8), SCREEN_WIDTH, height, 0, left, height, width,
+                             payload, len, prc_table_v1);
+}
+
+bool prc_strip_store(uint16_t slot, bool first, uint8_t top, uint8_t left, uint8_t height, uint8_t width,
+                     const uint8_t* payload, uint8_t len) {
+    if (len > COMPRESSED_MAX - 4 || !prc_strip_apply(slot, first, top, left, height, width, payload, len)) {
+        return false;
+    }
+    compressed_overlay_sync_t transfer;
+    memset(&transfer, 0, sizeof(transfer));
+    transfer.adj_idx       = slot | PRC_BRIDGE_STRIP | (first ? PRC_BRIDGE_STRIP_FIRST : 0);
+    transfer.len           = PRC_BRIDGE_FLAG | (uint8_t)(4 + len);
+    transfer.compressed[0] = top;
+    transfer.compressed[1] = left;
+    transfer.compressed[2] = height;
+    transfer.compressed[3] = width;
+    memcpy(&transfer.compressed[4], payload, len);
+    return sync_succeeded(send_to_bridge(USER_SYNC_COMPRESSED_DATA, (void*)&transfer, sizeof(transfer), 10));
 }
 
 // PRC images (cmd 41): whole-image records back to back (base/prc_record.h).

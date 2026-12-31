@@ -13,6 +13,7 @@ extern "C" {
 #include "korean_mock.h"
 #include "lang/lang_lut.h"
 #include "base/user_lang_output.h"
+#include "keys_com/ime_convert.h"
 #include "keys_com/user_lang_type.h"
 
 void advance_time(uint32_t ms);
@@ -33,6 +34,10 @@ bool process_record_user(uint16_t keycode, keyrecord_t* record) {
         return false;
     }
     if (only_wakes && record->event.pressed) return false;
+    if (mock_candidates && record->event.pressed && record->event.key.row == 0) { // ime_candidates_record()
+        ime_convert_ask(IME_ASK_PICK, record->event.key.col);
+        return false;
+    }
     return !user_lang_type_record(keycode, record);
 }
 
@@ -56,7 +61,7 @@ class KanaTyping : public TestFixture {
         user_lang_set_typing(UOUT_TYPE_LEGENDS);
 
         uint8_t        n      = 0;
-        const uint16_t keys[] = {KC_A, KC_B, KC_E, KC_H, KC_I, KC_J, KC_K, KC_N, KC_O, KC_S, KC_T, KC_U, KC_Y, KC_1, KC_DOT, KC_MINUS, KC_RIGHT_BRACKET, KC_SPACE, KC_ENTER, KC_BACKSPACE, KC_ESCAPE, KC_LEFT, KC_LEFT_CTRL, KC_LEFT_SHIFT, KC_RIGHT_ALT, MOCK_IME, MOCK_EMOJI, MO(1), LSFT_T(KC_ENTER), OSM(MOD_LSFT)};
+        const uint16_t keys[] = {KC_A, KC_B, KC_E, KC_H, KC_I, KC_J, KC_K, KC_N, KC_O, KC_S, KC_T, KC_U, KC_Y, KC_1, KC_DOT, KC_MINUS, KC_RIGHT_BRACKET, KC_SPACE, KC_ENTER, KC_BACKSPACE, KC_ESCAPE, KC_LEFT, KC_LEFT_CTRL, KC_LEFT_SHIFT, KC_RIGHT_ALT, MOCK_IME, MOCK_EMOJI, MO(1), LSFT_T(KC_ENTER), OSM(MOD_LSFT), KC_D, KC_R};
         for (uint16_t kc : keys) {
             keys_.emplace(kc, KeymapKey(0, n % 10, n / 10, kc));
             n++;
@@ -67,8 +72,9 @@ class KanaTyping : public TestFixture {
         }
     }
     void TearDown() override {
-        stopped = only_wakes = false;
-        mock_state.lang      = LANG_JAJP;
+        stopped = only_wakes = mock_candidates = false;
+        ime_convert_host_read(false);
+        mock_state.lang = LANG_JAJP;
         user_lang_set_typing(UOUT_TYPE_LEGENDS);
         uint32_t text[1];
         uint8_t  count, open;
@@ -109,6 +115,34 @@ class KanaTyping : public TestFixture {
         for (int i = 0; i < KANA_MAX * 15; i++)
             run_one_scan_loop();
         return sent();
+    }
+    // The text that the host reads, in steps of 5 characters.
+    std::u16string host_text() {
+        ime_convert_host_read(true);
+        std::u16string s;
+        uint16_t       part[5];
+        uint8_t        n, total;
+        do {
+            total = user_lang_type_text((uint8_t)s.size(), part, 5, &n);
+            s.append(part, part + n);
+        } while (n);
+        EXPECT_EQ(s.size(), total);
+        return s;
+    }
+    // The host's answer to the open request, in parts of `step` units.
+    bool answer(uint8_t used, const std::u16string& text, uint8_t step = 28) {
+        const uint8_t id = ime_convert_request().id;
+        bool          ok = true;
+        for (size_t at = 0; at == 0 || at < text.size(); at += step) {
+            const std::u16string part = text.substr(at, step);
+            std::string          bytes;
+            for (char16_t c : part) {
+                bytes += (char)(c & 0xFF);
+                bytes += (char)(c >> 8);
+            }
+            ok = ime_convert_answer(id, used, (uint8_t)text.size(), (uint8_t)at, (const uint8_t*)bytes.data(), (uint8_t)part.size()) && ok;
+        }
+        return ok;
     }
     uint8_t waits() {
         uint32_t text[KANA_MAX];
@@ -366,4 +400,156 @@ TEST_F(KanaTyping, AutoShiftKeepsTheOrder) {
     type("ka\n");
     release(KC_1);
     EXPECT_EQ(all_sent(), "1か") << "1 was pressed first";
+}
+
+TEST_F(KanaTyping, WithoutAHostSpaceTypesKana) {
+    type("hon");
+    EXPECT_FALSE(ime_convert_ask(IME_ASK_SPACE, 0));
+    type(" ");
+    EXPECT_EQ(all_sent(), "ほん");
+}
+
+TEST_F(KanaTyping, SpaceTypesTheFirstCandidate) {
+    type("hashidetaberu");
+    EXPECT_EQ(host_text(), u"はしでたべる");
+    type(" ");
+    EXPECT_EQ(ime_convert_request().kind, IME_ASK_SPACE);
+    EXPECT_EQ(host_text(), u"はしでたべる") << "the text that Space ended";
+    for (int i = 0; i < 100; i++)
+        run_one_scan_loop();
+    EXPECT_EQ(sent(), "") << "it waits for the host";
+    EXPECT_TRUE(answer(6, u"橋で食べる"));
+    EXPECT_EQ(all_sent(), "橋で食べる");
+    EXPECT_EQ(waits(), 0);
+    type(" ");
+    EXPECT_EQ(all_sent(), " ") << "nothing waits";
+}
+
+TEST_F(KanaTyping, EnterStillTypesKana) {
+    type("hashi");
+    host_text();
+    type("\n");
+    EXPECT_EQ(all_sent(), "はし");
+}
+
+TEST_F(KanaTyping, APickLeavesTheRest) {
+    type("hashidetaberu");
+    host_text();
+    mock_candidates = true;
+    tap(KC_E);
+    mock_candidates = false;
+    EXPECT_EQ(ime_convert_request().kind, IME_ASK_PICK);
+    EXPECT_EQ(ime_convert_request().arg, 2);
+    EXPECT_TRUE(answer(2, u"箸"));
+    EXPECT_EQ(all_sent(), "箸");
+    EXPECT_EQ(host_text(), u"でたべる");
+    type(" ");
+    EXPECT_TRUE(answer(4, u"で食べる"));
+    EXPECT_EQ(all_sent(), "で食べる");
+}
+
+TEST_F(KanaTyping, KeysWhileTheHostConverts) {
+    type("hon");
+    host_text();
+    type(" ");
+    type(" 1\nka");
+    EXPECT_EQ(all_sent(), "") << "all behind the text";
+    host_text();
+    EXPECT_TRUE(answer(2, u"本"));
+    EXPECT_EQ(all_sent(), "本 1<Enter>");
+    EXPECT_EQ(waits(), 1) << "か";
+}
+
+TEST_F(KanaTyping, AKeyForTheComputerDoesNotWaitForTheHost) {
+    type("hon");
+    host_text();
+    type(" ");
+    tap(KC_LEFT);
+    EXPECT_EQ(all_sent(), "ほん<Left>");
+    EXPECT_EQ(ime_convert_request().kind, IME_ASK_NOTHING);
+    EXPECT_FALSE(answer(2, u"本")) << "too late";
+    EXPECT_EQ(all_sent(), "");
+}
+
+TEST_F(KanaTyping, TheHostStops) {
+    type("hon");
+    host_text();
+    type(" ");
+    advance_time(IME_HOST_TIMEOUT_MS);
+    EXPECT_EQ(all_sent(), "ほん");
+    type("hon ");
+    EXPECT_EQ(all_sent(), "ほん") << "at once: no host";
+    type("hon");
+    host_text();
+    type(" ");
+    ime_convert_host_read(false);
+    EXPECT_EQ(all_sent(), "ほん") << "the dictionary was unloaded";
+}
+
+TEST_F(KanaTyping, TheHostHasNothing) {
+    type("hon");
+    host_text();
+    type(" ");
+    EXPECT_TRUE(answer(0, u""));
+    EXPECT_EQ(all_sent(), "ほん");
+}
+
+TEST_F(KanaTyping, AnAnswerInParts) {
+    type("hon");
+    host_text();
+    type(" ");
+    const uint8_t id    = ime_convert_request().id;
+    const uint8_t two[] = {0x2C, 0x67, 0x2C, 0x67};
+    EXPECT_FALSE(ime_convert_answer(id, 2, 4, 2, two, 2)) << "the first part is missing";
+    EXPECT_TRUE(ime_convert_answer(id, 2, 4, 0, two, 2));
+    EXPECT_FALSE(ime_convert_answer(id, 2, 4, 2, two, 3)) << "longer than it says";
+    EXPECT_FALSE(ime_convert_answer(id, 2, 4, 2, two, 0));
+    EXPECT_FALSE(ime_convert_answer((uint8_t)(id + 1), 2, 4, 2, two, 2)) << "another request";
+    EXPECT_FALSE(ime_convert_answer(id, 2, IME_TEXT_MAX + 1, 0, two, 2)) << "too long";
+    advance_time(IME_HOST_TIMEOUT_MS);
+    EXPECT_EQ(all_sent(), "ほん") << "after the time-out the kana go out";
+    type("hon");
+    host_text();
+    type(" ");
+    EXPECT_TRUE(answer(2, u"本と本と本", 2));
+    EXPECT_EQ(all_sent(), "本と本と本");
+    type("ka");
+    host_text();
+    type(" ");
+    EXPECT_TRUE(answer(1, u"\xD842\xDFB7\xD842\xDFB7", 1)) << "outside the BMP, cut between the two units";
+    EXPECT_EQ(all_sent(), "𠮷𠮷");
+}
+
+TEST_F(KanaTyping, AnotherLanguageDropsTheRequest) {
+    type("hon");
+    host_text();
+    type(" ");
+    mock_state.lang = LANG_ENUS;
+    run_one_scan_loop();
+    EXPECT_EQ(ime_convert_request().kind, IME_ASK_NOTHING);
+    EXPECT_EQ(all_sent(), "ほん") << "Space had ended it";
+}
+
+TEST_F(KanaTyping, TheSerialFollowsTheText) {
+    uint8_t    before = user_lang_type_text_serial();
+    const auto moved  = [&] {
+        const bool m = user_lang_type_text_serial() != before;
+        before       = user_lang_type_text_serial();
+        return m;
+    };
+    type("ka");
+    EXPECT_TRUE(moved());
+    type("<");
+    EXPECT_TRUE(moved());
+    run_one_scan_loop();
+    EXPECT_FALSE(moved());
+    type("ka");
+    before = user_lang_type_text_serial();
+    tap(KC_ESCAPE);
+    EXPECT_TRUE(moved());
+    type("ka");
+    before          = user_lang_type_text_serial();
+    mock_state.lang = LANG_ENUS;
+    run_one_scan_loop();
+    EXPECT_TRUE(moved());
 }

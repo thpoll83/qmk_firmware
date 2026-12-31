@@ -38,6 +38,7 @@
 #include "features/anim/key_attention.h"            // cmd 47: the focus ripple on a key
 #include "features/anim/host_tutorial.h"            // cmd 49: the host tutorial (text, spotlight, events)
 #include "keys_com/regional_flags.h"                // cmd 54: regional flags, housekeeping
+#include "ime_candidates.h"
 #include "features/anim/focus_ring.h"                 // the reusable "point at this key" ripple
 #include "features/anim/screen_fx.h"                  // screen_fx_overlay(): particles over the legends
 #include "features/anim/menu_cascade.h"             // menu_cascade_hidden()
@@ -394,6 +395,8 @@ void housekeeping_task_user(void) {
         // Regional flags (cmd 54): the slave applies a mask the master sent, the
         // master sends its mask after a change and every 30 s.
         regional_flags_tick();
+        // The candidates of the host's text conversion (cmd 55): the relay and their end.
+        ime_candidates_tick();
         // The host's key attention request (cmd 47) first, then an agent that waits
         // (ai_mode.h): both run the focus ripple, one at a time.
         key_attention_tick();
@@ -1197,6 +1200,15 @@ void update_displays(enum refresh_mode mode) {
                     } else if (menu_cascade_hidden((uint8_t)(r + offset), c)) {
                         // Menu rows cascade in (features/anim/menu_cascade.h), per half.
                         kdisp_set_buffer(0x00);
+                        kdisp_send_window();
+                        doom_handled = true;
+                    } else if (ime_candidates_render((uint8_t)(r + offset), c, keycode, state, mods)) {
+                        // A candidate of the host's text conversion, alone or beside the digit.
+                        if (poly_focus_active()) {
+                            const sa_geom_t fg = startup_anim_key_geom(!is_left_side(), disp_idx);
+                            poly_focus_overlay(disp_idx, &fg);
+                        }
+                        screen_fx_overlay(disp_idx);
                         kdisp_send_window();
                         doom_handled = true;
                     } else if (local_state->rec_state == POLY_REC_PICKING) {

@@ -246,6 +246,27 @@ TEST(Kana, TheDisplayGetsTheEnd) {
     EXPECT_EQ(open, 0);
 }
 
+TEST(Kana, PutSkipAndRead) {
+    Typist t;
+    t.type("ka");
+    EXPECT_FALSE(kana_put(&t.k, ' ')) << "text waits";
+    kana_end(&t.k);
+    EXPECT_TRUE(kana_put(&t.k, ' '));
+    EXPECT_TRUE(kana_put(&t.k, 0x3002));
+    EXPECT_FALSE(kana_waiting(&t.k)) << "they have ended too";
+    EXPECT_EQ(kana_char_at(&t.k, 0), 0x304Bu);
+    EXPECT_EQ(kana_char_at(&t.k, 2), 0x3002u);
+    EXPECT_EQ(kana_char_at(&t.k, 3), 0u);
+    kana_skip(&t.k, 1);
+    EXPECT_EQ(kana_next(&t.k), (uint32_t)' ');
+    kana_skip(&t.k, 9);
+    EXPECT_EQ(t.k.n, 0);
+    EXPECT_EQ(t.k.sends, 0);
+    while (kana_put(&t.k, 'A')) {
+    }
+    EXPECT_EQ(t.k.n, KANA_MAX);
+}
+
 // Any keys: the field and what waits only have characters that a key can make, the text stays
 // within its size, and sending late gives the same as sending at once.
 TEST(Kana, RandomKeys) {

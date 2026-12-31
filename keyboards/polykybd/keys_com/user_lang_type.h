@@ -46,6 +46,13 @@ void    user_lang_type_done(uint32_t text[HANGUL_MAX_KEYS + 1]);
 // The last `max` characters of the Japanese text that waits, for the status display. `open`
 // letters at the end can still become a kana. False: the keyboard does not make kana now.
 bool    user_lang_type_kana(uint32_t* text, uint8_t max, uint8_t* n, uint8_t* open);
+// For the host that converts the text (ime_convert.h). The kana that wait, or the text that the
+// last Space ended, from character `first`: `*n` UTF-16 units, at most `max`. Returns the length
+// of the whole text. The serial is another number after each change.
+uint8_t user_lang_type_text_serial(void);
+uint8_t user_lang_type_text(uint8_t first, uint16_t* out, uint8_t max, uint8_t* n);
+// The host's answer: `text` replaces the first `used` characters. `space`: of the ended text.
+void    user_lang_type_converted(bool space, uint8_t used, const uint16_t* text, uint8_t n);
 // The jamo that wait and the open letters blink: true while they are on. Each key starts with
 // them on.
 bool    user_lang_type_blink_on(void);

@@ -16,7 +16,8 @@ firmware includes the font headers through `fonts/gfx_used_fonts.h`.
   `latin_big_fonts.h` (category `latinbig`), `hebrew_fonts.h`, `jp_fonts.h`,
   `kr_fonts.h`, `arabic_fonts.h`, `devanagari_fonts.h`, `bengali_fonts.h`,
   `telugu_fonts.h`, `tamil_fonts.h`, `thai_fonts.h`, `georgian_fonts.h`,
-  `armenian_fonts.h`, `bopomofo_fonts.h`, `vietnamese_fonts.h`,
+  `armenian_fonts.h`, `bopomofo_fonts.h`, `vietnamese_fonts.h`, `latin_extra_fonts.h`,
+  `invisible_fonts.h`, `mayan_fonts.h`,
   `ethiopic_fonts.h`, `canadian_fonts.h`, `cherokee_fonts.h`, `tengwar_fonts.h`,
   `gscript_fonts.h`, `symbol_fonts.h` (category `symbols`), `emoji_fonts.h`,
   `emoji_fig_fonts.h`.

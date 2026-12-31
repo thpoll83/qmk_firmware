@@ -23,8 +23,8 @@ python3 -m unittest discover -v -s keyboards/polykybd/dev/tools/tests -p '*_test
   `MAX_CPS` against `EMJDICT_MAX_CPS` in `base/emoji_dict.h`, the fold and
   romanisation rules, and search results for typical queries.
 - `fontpack_layout_test.py`: tests `compute_bundle_layout()` in `fonts/fontpack.py`.
-  Pins the layout v3 slots, the `emojidict` slot inside the `emoji` reserve, and
-  that an overlap or a reserve smaller than its slot is refused. Skipped when PyYAML
+  Pins the layout v8 slots, that they fill the region without a gap, the slots inside
+  the reserve of `emoji`, and that an overlap or a reserve smaller than its slot is refused. Skipped when PyYAML
   is not installed.
 - `make_hand_uf2_test.py`: tests `../make_hand_uf2.py` against the RP2040 bootrom's
   acceptance rules, written out again here (`bootrom_accepts()`). Pins

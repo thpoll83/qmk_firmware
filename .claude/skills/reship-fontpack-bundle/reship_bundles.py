@@ -156,6 +156,9 @@ def main():
             continue
         data = b["data"]
         (fp_dir / f"{bid}.plyf").write_bytes(data)
+        if not any(e["id"] == bid for e in bj["bundles"]):      # a bundle new in this layout
+            bj["bundles"].append({"id": bid, "index": b["index"], "file": f"{bid}.plyf"})
+            bj["bundle_count"] = len(bj["bundles"])
         for e in bj["bundles"]:
             if e["id"] == bid:
                 e["content_version"] = b["content_version"]

@@ -64,7 +64,7 @@ All are *Default*, chosen without a decision of the maintainer, unless a row say
 | Decision | Reason |
 |---|---|
 | The characters that cannot be seen are signs in a dotted box, drawn in [`fonts/invisible_signs.py`](../../fonts/invisible_signs.py), in all languages | *Maintainer*, 2026-12-29. A sign is easier to read than a short name of 5 pixels per letter |
-| Fonts: Mongolian and Javanese in the `asia` font pack, Adlam in `syllabic` | the bundles of the neighbouring scripts, with room left |
+| Fonts: Mongolian and Javanese in the `asia` font pack, Adlam in `mideast` (with the scripts of Africa) | the bundles of the neighbouring scripts |
 
 ## Tested
 

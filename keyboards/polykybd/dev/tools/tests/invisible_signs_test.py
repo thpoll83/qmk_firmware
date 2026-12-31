@@ -18,9 +18,11 @@ HINT_FACE = 0xD0000
 
 
 def drawn():
-    """{code point: set pixels} of the committed header."""
-    with open(os.path.join(PK, "fonts", "generated", "mongolian_fonts.h"), encoding="utf-8") as f:
-        fonts = fontpack.parse_gfx_header(f.read())
+    """{code point: set pixels} of the committed headers."""
+    fonts = {}
+    for header in ("invisible_fonts.h", "mongolian_fonts.h"):
+        with open(os.path.join(PK, "fonts", "generated", header), encoding="utf-8") as f:
+            fonts.update(fontpack.parse_gfx_header(f.read()))
     out = {}
     for name, font in fonts.items():
         if "_Invisible" not in name and "MongolianCtrl" not in name:

@@ -6,7 +6,7 @@ description: Regenerate PolyKybd font-pack bundles from the committed firmware h
 # Reship a font-pack bundle to the host
 
 The external-flash font pack ships as N per-family bundles (`symbol`, `mideast`,
-`syllabic`, `asia`, `flags`, `emoji`, `fantasy`). Each is a `.plyf` shipped to
+`syllabic`, `asia`, `flags`, `emoji`, `fantasy`, `latinbig`, `ancient`). Each is a `.plyf` shipped to
 **both** the firmware (as the committed `fontpack_bundles.manifest.json` ABI
 contract) and the host (`PolyKybdHost/polyhost/res/fontpack/<id>.plyf` +
 `bundles.json`, which the host flashes on connect). There is **no ship script** —

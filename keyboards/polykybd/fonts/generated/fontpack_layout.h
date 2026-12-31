@@ -2,12 +2,12 @@
 // Font-pack bundle flash layout (slots are relative to FW_RESOURCE_OFFSET).
 #pragma once
 
-#define FONTPACK_LAYOUT_VERSION 7u
+#define FONTPACK_LAYOUT_VERSION 8u
 #define FONTPACK_REGION_SIZE    0x200000UL
 #define FONTPACK_DIR_OFFSET     0x0UL
 #define FONTPACK_DIR_SIZE       0x1000UL
 #define FONTPACK_SECTOR_SIZE    0x1000UL
-#define FONTPACK_BUNDLE_COUNT   11u
+#define FONTPACK_BUNDLE_COUNT   12u
 
 // The PlyI overlay icon library (HID cmd 42): validated by its own loader,
 // never by the font loader.
@@ -24,14 +24,15 @@
 // X(id, index, slot_offset, slot_size)
 #define FONTPACK_BUNDLE_LIST \
     X(symbol, 0, 0x1000UL, 0x1C000UL) \
-    X(mideast, 1, 0x1D000UL, 0x14000UL) \
-    X(syllabic, 2, 0x31000UL, 0x18000UL) \
-    X(asia, 3, 0x49000UL, 0x40000UL) \
-    X(flags, 4, 0x89000UL, 0x20000UL) \
-    X(emoji, 5, 0xA9000UL, 0x60000UL) \
+    X(mideast, 1, 0x1D000UL, 0x16000UL) \
+    X(syllabic, 2, 0x33000UL, 0x12000UL) \
+    X(asia, 3, 0x45000UL, 0x54000UL) \
+    X(flags, 4, 0xE9000UL, 0x20000UL) \
+    X(emoji, 5, 0xA9000UL, 0x40000UL) \
     X(fantasy, 6, 0x129000UL, 0x1E000UL) \
     X(latinbig, 7, 0x149000UL, 0x37000UL) \
     X(icons, 8, 0x180000UL, 0x80000UL) \
     X(emojidict, 9, 0x109000UL, 0x20000UL) \
-    X(compose, 10, 0x147000UL, 0x2000UL)
+    X(compose, 10, 0x147000UL, 0x2000UL) \
+    X(ancient, 11, 0x99000UL, 0x10000UL)
 

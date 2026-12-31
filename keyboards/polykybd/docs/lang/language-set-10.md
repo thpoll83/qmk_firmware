@@ -75,9 +75,9 @@ All are *Default*, chosen without a decision of the maintainer.
 
 | Font | Bundle | Size of the bundle before → after |
 |---|---|---|
-| Noto Sans Syriac, and ڠ ڨ ڬ ڽ ۏ ݢ for Jawi | `mideast` | 66,084 → 73,916 B of 81,920 |
-| Noto Sans Osage | `syllabic` | 68,692 → 73,904 B of 98,304 |
-| Noto Sans Ol Chiki, Noto Sans Meetei Mayek | `asia` | 223,280 → 231,568 B of 262,144 |
+| Noto Sans Syriac, and ڠ ڨ ڬ ڽ ۏ ݢ for Jawi | `mideast` | 7,832 B |
+| Noto Sans Osage | `syllabic` | 5,212 B |
+| Noto Sans Ol Chiki, Noto Sans Meetei Mayek | `asia` | 8,288 B |
 
 ҋ ӄ ӈ of the Linux layout of Sakha are in the resident Cyrillic font.
 

@@ -6,20 +6,22 @@
 #
 # Needs PyYAML in `python3` (set PYTHON for another one). Prints one line per check, and the
 # output of the ones that fail. Exit code 1 when one fails.
-cd "$(dirname "$0")/../.." || exit 2          # keyboards/polykybd
 PY=${PYTHON:-python3}
-HOST=${1:-${POLYKYBD_HOST_DIR:-$(cd ../../.. && pwd)/PolyKybdHost}}
+KB=$(cd "$(dirname "$0")/../.." && pwd) || exit 2          # keyboards/polykybd
+HOST=${1:-${POLYKYBD_HOST_DIR:-$KB/../../../PolyKybdHost}}
 [ -d "$HOST/polyhost" ] || { echo "no PolyKybdHost checkout in $HOST"; exit 2; }
+HOST=$(cd "$HOST" && pwd)          # a relative path is relative to the caller, so before the cd
+cd "$KB" || exit 2
 export POLYKYBD_HOST_DIR=$HOST
 LOG=$(mktemp -d) || exit 2
 trap 'rm -rf "$LOG"' EXIT
 
+# Each check leaves NAME (its output), and NAME.end when it passed. A check without .end failed.
 # check NAME COMMAND...: the exit code decides.
 check() { local n=$1; shift; "$@" > "$LOG/$n" 2>&1 && echo ok > "$LOG/$n.end"; }
 # quiet NAME COMMAND...: the script lists what is wrong, so it must also print nothing.
 quiet() { local n=$1; shift; "$@" > "$LOG/$n" 2>&1 && ! [ -s "$LOG/$n" ] && echo ok > "$LOG/$n.end"; }
 
-NAMES="legends layout-log altgr-hints os-legends dead-levels glyphs regions letters compact"
 ( check legends     "$PY" lang/scripts/check_legends_os.py
   check layout-log  "$PY" lang/scripts/check_layout_log.py ) &
 ( quiet altgr-hints "$PY" lang/scripts/gen_altgr_hints.py
@@ -32,7 +34,9 @@ NAMES="legends layout-log altgr-hints os-legends dead-levels glyphs regions lett
 wait
 
 bad=0
-for n in $NAMES; do
+for f in "$LOG"/*; do
+    n=${f##*/}
+    case $n in *.end) continue;; esac
     if [ -e "$LOG/$n.end" ]; then echo "ok    $n"
     else bad=1; echo "FAIL  $n"; tail -n 20 "$LOG/$n" | sed 's/^/      /'; fi
 done

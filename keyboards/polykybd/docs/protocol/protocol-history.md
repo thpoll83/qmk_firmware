@@ -952,8 +952,7 @@ reading before you change either one.
   a ja-JP or ja-US keyboard makes hiragana from Latin letters and sends the text with Enter
   ([`docs/features/user-languages.md`](../features/user-languages.md) → *Japanese kana*).
   - `typing_flags` has a second bit, `TYPING_MAKES_TEXT`: `KC_IME` is the keyboard's own switch.
-  - The keyboard makes no kanji, so the host does not offer the mode for Japanese. It uses it
-    only for a language in its setting `type_as_unicode`.
+  - The keyboard makes no kanji. The host says so in the window that offers the mode.
 
 ## HID protocol (host → firmware)
 - 64-byte raw HID reports; byte 0 = Report ID, byte 1 = Command ID, byte 2+ = payload

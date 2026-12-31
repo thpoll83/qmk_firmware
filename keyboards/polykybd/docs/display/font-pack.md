@@ -76,10 +76,10 @@ flashes all stale bundles, `flash <id>` force-flashes one).
 
     | bundle | scripts | start | slot | used |
     |---|---|---|---|---|
-    | `mideast` | Arabic, Hebrew, Syriac, Ethiopic, Tifinagh, N'Ko, Adlam | `0x1D000` | 88 KB | 70 KB |
+    | `mideast` | Arabic, Hebrew, Syriac, Ethiopic, Tifinagh, N'Ko, Adlam, Mandaic, Osmanya | `0x1D000` | 88 KB | 74 KB |
     | `symbol` | symbols, the hint icons, the signs of the invisible characters | `0x1000` | 112 KB | 97 KB |
     | `syllabic` | Canadian syllabics, Cherokee, Osage, Mayan digits | `0x33000` | 72 KB | 59 KB |
-    | `asia` | the scripts of Asia, Georgian and Armenian included | `0x45000` | 336 KB | 272 KB |
+    | `asia` | the scripts of Asia, Georgian and Armenian included | `0x45000` | 336 KB | 283 KB |
     | `ancient` | runes, Gothic, Ogham, cuneiform | `0x99000` | 64 KB | 17 KB |
     | `emoji` | | `0xA9000` | 256 KB | 220 KB |
     | `flags` | | `0xE9000` | 128 KB | 82 KB |

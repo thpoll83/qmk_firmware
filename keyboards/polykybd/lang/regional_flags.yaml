@@ -132,4 +132,12 @@ badges:
   sb-IN: {text: "𑃐"}
   hm-US: {text: "𖬌"}
   wn-IN: {text: "𞋒"}
+  bu-ID: {text: "ᨕ"}
+  rj-ID: {text: "ꤽ"}
+  fb-PH: {text: "ᜉ"}
+  md-IQ: {text: "ࡌ"}
+  oy-SO: {text: "𐒈"}
+  mz-CN: {text: "ᠮ"}
+  xb-CN: {text: "ᠰ"}
+  oi-CN: {text: "ᡆ"}
   zh-TW: {text: "ㄅ", flag: false}

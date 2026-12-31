@@ -147,8 +147,8 @@
       "index": 1,
       "slot_offset": 118784,
       "slot_size": 90112,
-      "total_size": 71856,
-      "font_count": 33,
+      "total_size": 76088,
+      "font_count": 36,
       "fonts": [
         {
           "all_fonts_index": 106,
@@ -347,6 +347,24 @@
           "symbol": "NotoSansArabic_Regular_JawiGaf_16pt16b",
           "first": 1890,
           "last": 1890
+        },
+        {
+          "all_fonts_index": 324,
+          "symbol": "NotoSansMandaic_Regular_Mandaic_16pt16b",
+          "first": 2112,
+          "last": 2142
+        },
+        {
+          "all_fonts_index": 325,
+          "symbol": "NotoSansMandaic_Regular_MandaicMarks_16pt7b",
+          "first": 58887,
+          "last": 58889
+        },
+        {
+          "all_fonts_index": 326,
+          "symbol": "NotoSansOsmanya_Regular_Osmanya_16pt16b",
+          "first": 66688,
+          "last": 66729
         }
       ]
     },
@@ -401,8 +419,8 @@
       "index": 3,
       "slot_offset": 282624,
       "slot_size": 344064,
-      "total_size": 278428,
-      "font_count": 106,
+      "total_size": 289484,
+      "font_count": 113,
       "fonts": [
         {
           "all_fonts_index": 52,
@@ -1039,6 +1057,48 @@
           "symbol": "NotoSansWancho_Regular_WanchoHint_20px16b",
           "first": 975553,
           "last": 975615
+        },
+        {
+          "all_fonts_index": 318,
+          "symbol": "NotoSansBuginese_Regular_Buginese_16pt16b",
+          "first": 6656,
+          "last": 6687
+        },
+        {
+          "all_fonts_index": 319,
+          "symbol": "NotoSansBuginese_Regular_BugineseMarks_16pt7b",
+          "first": 58865,
+          "last": 58870
+        },
+        {
+          "all_fonts_index": 320,
+          "symbol": "NotoSansRejang_Regular_Rejang_16pt16b",
+          "first": 43312,
+          "last": 43359
+        },
+        {
+          "all_fonts_index": 321,
+          "symbol": "NotoSansRejang_Regular_RejangMarks_16pt7b",
+          "first": 58871,
+          "last": 58883
+        },
+        {
+          "all_fonts_index": 322,
+          "symbol": "NotoSansTagalog_Regular_Baybayin_16pt16b",
+          "first": 5888,
+          "last": 5942
+        },
+        {
+          "all_fonts_index": 323,
+          "symbol": "NotoSansTagalog_Regular_BaybayinMarks_16pt7b",
+          "first": 58884,
+          "last": 58886
+        },
+        {
+          "all_fonts_index": 327,
+          "symbol": "NotoSansMongolian_Regular_MongolianExt_14pt16b",
+          "first": 6211,
+          "last": 6263
         }
       ]
     },

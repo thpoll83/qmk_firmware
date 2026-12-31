@@ -73,7 +73,7 @@ All are *Default*, chosen without a decision of the maintainer.
 
 ## Fonts
 
-| Font | Bundle | Size of the bundle before → after |
+| Font | Bundle | Size added to the bundle |
 |---|---|---|
 | Noto Sans Syriac, and ڠ ڨ ڬ ڽ ۏ ݢ for Jawi | `mideast` | 7,832 B |
 | Noto Sans Osage | `syllabic` | 5,212 B |

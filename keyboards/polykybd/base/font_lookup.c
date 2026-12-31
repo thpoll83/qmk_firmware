@@ -52,7 +52,7 @@ const GFXglyph *kdisp_gfx_glyph_font(const GFXfont *const *fonts, font_count_t n
 
 const GFXglyph *kdisp_gfx_small_glyph(const GFXfont *const *fonts, font_count_t num_fonts, uint32_t ch,
                                       bool cut, const GFXfont **out_font, bool *out_native) {
-    if (!cut && ch > U' ' && ch <= 0xFFFFu) {
+    if (!cut && ch > U' ' && ch <= 0x1FFFFu) {
         const GFXglyph *g = kdisp_gfx_glyph_font(fonts, num_fonts, KDISP_HINT_FACE_BASE + ch, out_font);
         if (g != NULL) {
             *out_native = true;

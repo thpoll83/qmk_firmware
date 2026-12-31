@@ -304,3 +304,11 @@ dj-RU: {currency: "₽"}
 uz-AF: {letters: "ء آ أ ؤ ئ ا ب ة ت ث ج ح خ د ذ ر ز س ش ص ض ط ظ ع غ ف ق ل م ن ه و ً ٌ ٍ َ ُ ِ ّ ْ ٔ ٰ پ چ ژ ک گ ۇ ۉ ی", quotes: "“”‘’"}
 mw-MM: {}
 rh-MM: {}
+hn-MM: {}
+lz-CN: {currency: "¥"}
+td-CN: {currency: "¥"}
+tu-CN: {currency: "¥"}
+sb-IN: {currency: "₹"}
+hm-US: {currency: "$"}
+wn-IN: {currency: "₹"}
+lj-NO: {}

@@ -42,7 +42,7 @@ flags:
   - {id: tatarstan,           bit: 19, set: 4, langs: [tt-RU]}
   - {id: bashkortostan,       bit: 20, set: 4, langs: [ba-RU]}
   - {id: chuvashia,           bit: 21, set: 4, langs: [cv-RU]}
-  - {id: sami,                bit: 22, set: 4, langs: [se-NO, se-SE, se-FI, lj-SE, aj-SE, nj-FI, tj-FI, pj-SE, uj-SE, dj-RU]}
+  - {id: sami,                bit: 22, set: 4, langs: [se-NO, se-SE, se-FI, lj-SE, aj-SE, nj-FI, tj-FI, pj-SE, uj-SE, dj-RU, lj-NO]}
   - {id: hawaii,              bit: 23, set: 4, langs: [hw-US]}
   - {id: navajo,              bit: 24, set: 4, langs: [nv-US]}
   - {id: nunavut,             bit: 25, set: 4, langs: [iu-CA, il-CA]}
@@ -64,6 +64,7 @@ flags:
   - {id: pannonian-rusyns,    bit: 41, set: 14, langs: [ry-RS]}
   - {id: samogitia,           bit: 42, set: 14, langs: [zm-LT]}
   - {id: mon,                 bit: 43, set: 15, langs: [mw-MM]}
+  - {id: shan,                bit: 44, set: 16, langs: [hn-MM]}
 
 # The flag a language shows while its regional flag is off, when that is not the
 # flag of the country in its code (or of FLAG_ALIAS / CUSTOM_FLAG in
@@ -125,4 +126,10 @@ badges:
   mb-IN: {text: "ৱ"}
   uz-AF: {text: "ۉ"}
   rh-MM: {text: "𐴌"}
+  lz-CN: {text: "ꓡ"}
+  td-CN: {text: "ᥖ"}
+  tu-CN: {text: "ᦑ"}
+  sb-IN: {text: "𑃐"}
+  hm-US: {text: "𖬌"}
+  wn-IN: {text: "𞋒"}
   zh-TW: {text: "ㄅ", flag: false}

@@ -64,6 +64,7 @@ PRIVATE_TAG_LANGS = {
     "np": "nez", "ls": "lut", "mc": "mic", "pq": "pqm",
     "gz": "gag", "ry": "rsk", "zm": "sgs",
     "pj": "sje", "uj": "sju", "dj": "sjd", "mw": "mnw", "rh": "rhg",
+    "hn": "shn", "lz": "lis", "td": "tdd", "tu": "khb", "sb": "srb", "wn": "nnp",
 }
 
 # A second layout of a language that is already built in, whose tag keeps the language's
@@ -85,6 +86,7 @@ PRIVATE_TAG_VARIANTS = {
     "mb": ("mni", "Beng"),  # Manipuri in Bengali script
     "jh": ("sat", "Deva"),  # Santali in Devanagari script
     "jk": ("ks", "Deva"),   # Kashmiri in Devanagari script
+    "hm": ("hmn", "Hmng"),  # Hmong in Pahawh script; most Hmong is written in Latin letters
 }
 
 # What the language key of such a layout shows instead of the tag without its middle

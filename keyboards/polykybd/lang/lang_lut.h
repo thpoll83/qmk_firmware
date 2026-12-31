@@ -348,6 +348,14 @@ enum lang_layer {
     LANG_UZAF,
     LANG_MWMM,
     LANG_RHMM,
+    LANG_HNMM,
+    LANG_LZCN,
+    LANG_TDCN,
+    LANG_TUCN,
+    LANG_SBIN,
+    LANG_HMUS,
+    LANG_WNIN,
+    LANG_LJNO,
     //[[[end]]]
     NUM_LANG };
 

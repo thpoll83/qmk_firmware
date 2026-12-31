@@ -67,9 +67,9 @@ INVISIBLE = {"\u200b": "ZWSP", "\u200c": "ZWNJ", "\u200d": "ZWJ", "\u200e": "LRM
              "\u00a0": "NBSP", "\u237d": "NBSP", "\u202f": "NNBSP", "\u00ad": "SHY", "\u2060": "WJ", "\u061c": "ALM",
              "\u202a": "LRE", "\u202b": "RLE", "\u202c": "PDF", "\u202d": "LRO", "\u202e": "RLO",
              "\u2066": "LRI", "\u2067": "RLI", "\u2068": "FSI", "\u2069": "PDI"}
-# Presentation forms, radicals and compatibility jamo are the plain letter drawn another
-# way. The rest of NFKC is not used: it would make ² equal 2 and º equal o.
-FORMS = re.compile("[\uFB50-\uFDFF\uFE70-\uFEFF\u2F00-\u2FDF\u3130-\u318F]")
+# Presentation forms, radicals, compatibility jamo and full-width signs are the plain letter
+# drawn another way. The rest of NFKC is not used: it would make ² equal 2 and º equal o.
+FORMS = re.compile("[\uFB50-\uFDFF\uFE70-\uFEFF\u2F00-\u2FDF\u3130-\u318F\uFF01-\uFF5E]")
 ACCENTS = "´`¨¸¯˘˙˝˛ˇ"
 SPACE = "␣"                 # a space, for the space bar of the few layouts that type a sign with it
 # Rows that are no character keys, and the ISO key beside Enter: it has the key code of the

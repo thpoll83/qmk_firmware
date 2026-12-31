@@ -59,6 +59,12 @@ sources:
   noto-sans-osage:     fonts/noto-sans-osage/NotoSansOsage-Regular.ttf
   noto-sans-meetei-mayek: fonts/noto-sans-meetei-mayek/NotoSansMeeteiMayek-Regular.ttf
   noto-sans-hanifi-rohingya: fonts/noto-sans-hanifi-rohingya/NotoSansHanifiRohingya-Regular.ttf
+  noto-sans-lisu: fonts/noto-sans-lisu/NotoSansLisu-Regular.ttf
+  noto-sans-tai-le: fonts/noto-sans-tai-le/NotoSansTaiLe-Regular.ttf
+  noto-sans-new-tai-lue: fonts/noto-sans-new-tai-lue/NotoSansNewTaiLue-Regular.ttf
+  noto-sans-sora-sompeng: fonts/noto-sans-sora-sompeng/NotoSansSoraSompeng-Regular.ttf
+  noto-sans-pahawh-hmong: fonts/noto-sans-pahawh-hmong/NotoSansPahawhHmong-Regular.ttf
+  noto-sans-wancho: fonts/noto-sans-wancho/NotoSansWancho-Regular.ttf
   # Alcarin Tengwar (OFL 1.1) — the "fantasy" glyph-script bundle (no Noto Tengwar exists).
   alcarin-tengwar:     fonts/tengwar/AlcarinTengwar-Regular.otf
   # 2026-07 glyph-script expansion — all in the "fantasy" bundle (HID cmd 30).
@@ -161,7 +167,7 @@ bundles:
     # 96 -> 80 KB. mideast ends where it did, so no later slot moves.
     - {id: symbol,   slot_kb: 112,  categories: [symbols], pack_extra: [PolyHintIcons]}
     - {id: mideast,  slot_kb: 80,   categories: [arabic, hebrew, ethiopic, tifinagh, nko, cuneiform, syriac]}
-    - {id: syllabic, slot_kb: 96,   categories: [canadian, cherokee, ancient, adlam, osage, rohingya]}
+    - {id: syllabic, slot_kb: 96,   categories: [canadian, cherokee, ancient, adlam, osage, rohingya, lisu, sora, hmong, wancho]}
     # Layout v5: asia 128 -> 256 KB for the tier 3 Indic and Southeast Asian
     # scripts (about 99 KB). flags, emoji, emojidict, fantasy and latinbig each
     # start 128 KB later, so a keyboard re-flashes them once; latinbig gives the
@@ -173,7 +179,7 @@ bundles:
                                                  malayalam, oriya, sinhala,
                                                  khmer, lao, myanmar, tibetan,
                                                  thaana, mongolian, javanese,
-                                                 olchiki, meetei]}
+                                                 olchiki, meetei, taile, newtailue]}
     - {id: flags,    slot_kb: 128,  pack_extra: [NotoColorEmoji_Regular_LangFlags_20pt7b]}
     # emoji was the trailing `rest` bundle; the append-only `fantasy` bundle now
     # takes the tail, so emoji gets a fixed, generous slot (768 KB ≈ 3.4× its
@@ -383,6 +389,24 @@ categories:
   rohingya:
     output: rohingya_fonts.h
     defaults: {source: noto-sans-hanifi-rohingya, size: 16, weight: 500, render_height: 40, hinting: auto}
+  lisu:
+    output: lisu_fonts.h
+    defaults: {source: noto-sans-lisu, size: 16, weight: 500, render_height: 40, hinting: auto}
+  taile:
+    output: taile_fonts.h
+    defaults: {source: noto-sans-tai-le, size: 16, render_height: 40, hinting: auto}
+  newtailue:
+    output: newtailue_fonts.h
+    defaults: {source: noto-sans-new-tai-lue, size: 16, weight: 500, render_height: 40, hinting: auto}
+  sora:
+    output: sora_fonts.h
+    defaults: {source: noto-sans-sora-sompeng, size: 16, weight: 500, render_height: 40, hinting: auto}
+  hmong:
+    output: hmong_fonts.h
+    defaults: {source: noto-sans-pahawh-hmong, size: 16, render_height: 40, hinting: auto}
+  wancho:
+    output: wancho_fonts.h
+    defaults: {source: noto-sans-wancho, size: 16, render_height: 40, hinting: auto}
   tengwar:
     # Glyph-script OVERRIDE (not a language): Tengwar letters/digits for the
     # "fantasy" bundle. The font entry uses sequence -F to relocate the CSUR
@@ -892,3 +916,25 @@ fonts:
   - {category: latinbig, size: null, pixel_size: 17, yadvance: 40, bits: 32, variant: _LatinExtBHint_, offset: 0xD0000, ranges: [[0x1b7, 0x1b7], [0x1e4, 0x1e9], [0x1ee, 0x1ef], [0x21e, 0x21f]]}
   - {category: latinbig, size: null, pixel_size: 17, yadvance: 40, bits: 32, variant: _LatinEzhHint_, offset: 0xD0000, ranges: [[0x292, 0x292]]}
   - {category: latinbig, size: null, pixel_size: 17, yadvance: 40, bits: 32, variant: _CyrillicHint_, offset: 0xD0000, ranges: [[0x408, 0x408], [0x40c, 0x40c], [0x458, 0x458], [0x48a, 0x48b], [0x48e, 0x48f], [0x4ba, 0x4bb], [0x4c5, 0x4c6], [0x4c9, 0x4ca], [0x4cd, 0x4ce]]}
+  # Shan (hn-MM), Lisu (lz-CN), Tai Nüa (td-CN), Tai Lü (tu-CN), Sora (sb-IN), Hmong (hm-US) and
+  # Wancho (wn-IN): docs/lang/language-set-16.md.
+  - {category: myanmar, variant: _ShanB_, ranges: [[0xa9e0, 0xa9e0], [0xa9e3, 0xa9e3]], note: 'Letters of hn-MM that are not in the Myanmar block.'}
+  - {category: myanmar, variant: _ShanA_, ranges: [[0xaa61, 0xaa61], [0xaa6a, 0xaa6a], [0xaa6e, 0xaa6e]]}
+  - {category: myanmar, variant: _ShanMatra_, extra_args: ['-F0xE5DC', '-C'], sequence: '25CC 1062, 25CC 1082, 25CC 1083, 25CC 1084, 25CC 1085, 25CC 1086, 25CC 1087, 25CC 1088, 25CC 1089, 25CC 108A', note: 'The signs of hn-MM that my-MM does not have, on a dotted circle.'}
+  - {category: lisu, variant: _Lisu_, ranges: [[0xa4d0, 0xa4ff]], note: 'Lisu block for lz-CN.'}
+  - {category: taile, variant: _TaiLe_, ranges: [[0x1950, 0x196d], [0x1970, 0x1974]], note: 'Tai Le block for td-CN.'}
+  - {category: newtailue, size: null, pixel_size: 26, yadvance: 40, variant: _NewTaiLue_, ranges: [[0x1980, 0x19ab], [0x19b0, 0x19c9], [0x19d0, 0x19da], [0x19de, 0x19df]], note: 'New Tai Lue block for tu-CN.'}
+  - {category: sora, variant: _Sora_, bits: 32, ranges: [[0x110d0, 0x110e8], [0x110f0, 0x110f9]], note: 'Sora Sompeng block for sb-IN.'}
+  - {category: hmong, variant: _PahawhHmong_, bits: 32, ranges: [[0x16b00, 0x16b2f], [0x16b37, 0x16b45], [0x16b50, 0x16b59], [0x16b5b, 0x16b61], [0x16b63, 0x16b77], [0x16b7d, 0x16b8f]], note: 'Pahawh Hmong block for hm-US, without the marks.'}
+  - {category: hmong, variant: _HmongMarks_, extra_args: ['-F0xE5E6', '-C'], sequence: '25CC 16B30, 25CC 16B31, 25CC 16B32, 25CC 16B33, 25CC 16B34, 25CC 16B35, 25CC 16B36', note: 'The marks of hm-US, on a dotted circle.'}
+  - {category: wancho, variant: _Wancho_, bits: 32, ranges: [[0x1e2c0, 0x1e2eb], [0x1e2f0, 0x1e2f9], [0x1e2ff, 0x1e2ff]], note: 'Wancho block for wn-IN, without the marks.'}
+  - {category: wancho, variant: _WanchoMarks_, extra_args: ['-F0xE5ED', '-C'], sequence: '25CC 1E2EC, 25CC 1E2ED, 25CC 1E2EE, 25CC 1E2EF', note: 'The tone marks of wn-IN, on a dotted circle.'}
+  - {category: myanmar, size: null, pixel_size: 20, yadvance: 40, bits: 32, variant: _ShanHint_, offset: 0xD0000, ranges: [[0x101e, 0x101e]]}
+  - {category: myanmar, size: null, pixel_size: 20, yadvance: 40, bits: 32, variant: _ShanHintC_, offset: 0xD0000, ranges: [[0x1077, 0x1077], [0x107b, 0x107b], [0x107e, 0x1080]]}
+  - {category: myanmar, size: null, pixel_size: 20, yadvance: 40, bits: 32, variant: _ShanHintD_, offset: 0xD0000, ranges: [[0x109e, 0x109f]]}
+  - {category: myanmar, size: null, pixel_size: 20, yadvance: 40, bits: 32, variant: _ShanHintB_, offset: 0xD0000, ranges: [[0xa9e0, 0xa9e0], [0xa9e3, 0xa9e3]]}
+  - {category: myanmar, size: null, pixel_size: 20, yadvance: 40, bits: 32, variant: _ShanHintA_, offset: 0xD0000, ranges: [[0xaa61, 0xaa61], [0xaa6a, 0xaa6a], [0xaa6e, 0xaa6e]]}
+  - {category: myanmar, size: null, pixel_size: 20, yadvance: 40, bits: 32, variant: _ShanHintMatra_, extra_args: ['-F0xDE5DC', '-C'], sequence: '25CC 1062, 25CC 1082, 25CC 1083, 25CC 1084, 25CC 1085, 25CC 1086, 25CC 1087, 25CC 1088, 25CC 1089, 25CC 108A'}
+  - {category: newtailue, size: null, pixel_size: 17, yadvance: 40, bits: 32, variant: _NewTaiLueHint_, offset: 0xD0000, ranges: [[0x1980, 0x19ab], [0x19b0, 0x19c9], [0x19de, 0x19df]]}
+  - {category: hmong, size: null, pixel_size: 20, yadvance: 40, bits: 32, variant: _HmongHint_, offset: 0xD0000, ranges: [[0x16b01, 0x16b01], [0x16b03, 0x16b03], [0x16b05, 0x16b05], [0x16b07, 0x16b07], [0x16b09, 0x16b09], [0x16b0b, 0x16b0b], [0x16b0d, 0x16b0d], [0x16b0f, 0x16b0f], [0x16b11, 0x16b11], [0x16b13, 0x16b13], [0x16b15, 0x16b15], [0x16b17, 0x16b17], [0x16b19, 0x16b19], [0x16b26, 0x16b2f], [0x16b37, 0x16b38], [0x16b3a, 0x16b3c], [0x16b3e, 0x16b3e], [0x16b40, 0x16b40]]}
+  - {category: wancho, size: null, pixel_size: 20, yadvance: 40, bits: 32, variant: _WanchoHint_, offset: 0xD0000, ranges: [[0x1e2c1, 0x1e2c1], [0x1e2c7, 0x1e2c7], [0x1e2cc, 0x1e2cc], [0x1e2cf, 0x1e2cf], [0x1e2d1, 0x1e2d1], [0x1e2d6, 0x1e2d6], [0x1e2d9, 0x1e2d9], [0x1e2dd, 0x1e2dd], [0x1e2df, 0x1e2e2], [0x1e2e4, 0x1e2ea], [0x1e2ff, 0x1e2ff]]}

@@ -74,8 +74,9 @@ class SmallLettersTest(unittest.TestCase):
     def test_no_other_layout_mixes_the_small_latin_font_with_halved_letters(self):
         # The font has only the letters of Sami. Beside letters that are cut to half its strokes
         # look thinner, so a layout with other Latin letters sets altgrhalf to 2.
+        # Nattilik has only š ř ł ŋ beside the syllables, and š cut to half cannot be read.
         for lang in self.tables:
-            if lang not in SAMI:
+            if lang not in SAMI and lang != "nt-CA":
                 mixed = {cp for _s, _r, cp in self.small(lang, self.cells(lang, "shift", "altgr"))
                          if cp < 0x600 and self.has(cp)}
                 self.assertEqual(mixed, set(), lang)

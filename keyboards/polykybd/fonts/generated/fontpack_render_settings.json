@@ -3104,6 +3104,34 @@
       "render_height": 40,
       "source": "noto-sans-mongolian",
       "source_file": "NotoSansMongolian-Regular.ttf"
+    },
+    "328": {
+      "size": 16,
+      "hinting": "auto",
+      "variant": "_CanNattilik_",
+      "render_height": 40,
+      "bits": 32,
+      "source": "noto-sans-canadian-aboriginal",
+      "source_file": "NotoSansCanadianAboriginal-Regular.ttf"
+    },
+    "329": {
+      "size": 16,
+      "hinting": "auto",
+      "variant": "_LatinMarks_",
+      "render_height": 40,
+      "source": "noto-sans",
+      "sequence": "0074 0324, 0054 0324, 25CC 0313, 25CC 0315, 25CC 0328, 25CC 030D",
+      "composite": true,
+      "seq_first": 58890,
+      "source_file": "NotoSans-Regular.ttf"
+    },
+    "330": {
+      "size": 16,
+      "hinting": "auto",
+      "variant": "_LatinSuper_",
+      "render_height": 40,
+      "source": "noto-sans",
+      "source_file": "NotoSans-Regular.ttf"
     }
   }
 }

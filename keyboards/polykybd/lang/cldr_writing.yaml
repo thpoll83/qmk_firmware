@@ -320,3 +320,21 @@ oy-SO: {}
 mz-CN: {currency: "¥"}
 xb-CN: {currency: "¥"}
 oi-CN: {currency: "¥"}
+me-ME: {letters: "а б в г д е ж з и к л м н о п р с т у ф х ц ч ш ђ ј љ њ ћ џ", quotes: "„”’", currency: "€"}
+nt-CA: {}
+nk-CA: {}
+kt-CA: {}
+sp-CA: {}
+cd-US: {}
+ax-US: {}
+oh-US: {}
+wx-MX: {}
+ld-IT: {letters: "à á â è é ê ë í î ó ô ö ú ü ć", quotes: "”“’‘", currency: "€"}
+ov-SE: {}
+ct-RO: {}
+fx-TW: {}
+xs-TW: {}
+cx-RU: {currency: "₽"}
+bl-BY: {}
+pe-ID: {quotes: "«»"}
+gc-IE: {letters: "á é í ó ú", quotes: "“”‘’", currency: "€"}

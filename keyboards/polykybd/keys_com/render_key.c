@@ -576,10 +576,10 @@ static bool render_tap_key(uint16_t keycode, led_t state, uint8_t mods) {
         const uint32_t* alt_letter = NULL;
         int8_t alt_x = 0, alt_y = 0, aymin = 0, aymax = 0;
         uint32_t alt_scratch[ALTGR_HALF_MAX_LEN + 3];   // HINT_SMALL, HINT_CUT, the cell, NUL
-        // While Shift is held the hint shows the Shift+AltGr character. A held-only cell
-        // (HINT_HELD) has no hint with Shift either.
-        letter = translate_keycode_only_altgr(poly_legend_lang(), keycode);
-        letter = cell_is_held_only(letter) ? NULL : translate_keycode_altgr_hint(poly_legend_lang(), keycode, shift);
+        // While Shift is held the hint shows the Shift+AltGr character. A held-only cell or
+        // Shift+AltGr entry (HINT_HELD) is no hint (lang/shift_altgr.py).
+        letter = translate_keycode_altgr_hint(poly_legend_lang(), keycode, shift);
+        if (cell_is_held_only(letter)) letter = NULL;
         // No AltGr hint: the Shift+AltGr character, with every other line dark.
         const bool alt_dim = !shift && letter == NULL && (letter = translate_keycode_rest_hint(poly_legend_lang(), keycode)) != NULL;
         const bool alt_keep_top = cell_keeps_top(letter);  // before ½ prepends \x10

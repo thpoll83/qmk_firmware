@@ -817,6 +817,52 @@
     "xal-Mong-CN"
    ],
    "tag_crc32": "0x6d73a3b8"
+  },
+  {
+   "version": 18,
+   "count": 338,
+   "crc32": "0xff0672bf",
+   "add": [
+    "meME",
+    "ntCA",
+    "nkCA",
+    "ktCA",
+    "spCA",
+    "cdUS",
+    "axUS",
+    "ohUS",
+    "wxMX",
+    "ldIT",
+    "ovSE",
+    "ctRO",
+    "fxTW",
+    "xsTW",
+    "cxRU",
+    "blBY",
+    "peID",
+    "gcIE"
+   ],
+   "tags": [
+    "cnr-Cyrl-ME",
+    "iu-Natt-CA",
+    "iu-Nvik-CA",
+    "kut-CA",
+    "shs-CA",
+    "crd-US",
+    "ats-US",
+    "cst-US",
+    "hch-MX",
+    "lld-IT",
+    "ovd-SE",
+    "crh-RO",
+    "fox-TW",
+    "xsy-TW",
+    "cv-Latn-RU",
+    "be-Latn-BY",
+    "id-Arab-ID",
+    "ga-Latg-IE"
+   ],
+   "tag_crc32": "0xc2baf1a6"
   }
  ]
 }

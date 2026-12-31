@@ -340,17 +340,17 @@ new flags: AL MD TM SO RW).
 |---|---|---|---|
 | Language keycodes: `0xA000 + enum lang` (protocol v47) | 304 | 8192 (0xA000..0xBFFF, above `UM(0x1FFF)`) | more than the language numbers allow |
 | Language numbers: 16 bits, `NUM_LANG <= 8176`, 16 user languages fixed at 8176..8191 (protocol v51) | 304 | 8176 | 7872. No step at 256: the stored language and the language recents are 16-bit numbers (`dev/tools/tests/mru_lang_numbers_test.py`) |
-| Fonts: pack (`FONTPACK_MAX_FONTS`) and resident (`FONTPACK_MAX_RESIDENT`), counted apart since 2026-12-25 | 268 pack, 24 resident | 384 pack, 32 resident | 116 pack, 8 resident. Each place costs 4 bytes of RAM, also an empty one (`dev/tools/tests/fontpack_capacity_test.py`) |
-| Firmware image (split72, text + data) | 700 KB, with the compact legend tables | 2 MB partition | about 1.3 MB; one Latin column costs about 1 KB, one Indic column about 1.5 KB |
+| Fonts: pack (`FONTPACK_MAX_FONTS`) and resident (`FONTPACK_MAX_RESIDENT`), counted apart since 2026-12-25 | 276 pack, 24 resident | 384 pack, 32 resident | 108 pack, 8 resident. Each place costs 4 bytes of RAM, also an empty one (`dev/tools/tests/fontpack_capacity_test.py`) |
+| Firmware image (split72, text + data) | 730 KB, with the compact legend tables | 2 MB partition | about 1.3 MB; one Latin column costs about 1 KB, one Indic column about 1.5 KB |
 | Packed language list (cmd 27): one byte for the language code and one for the country code (`lang/iso_lang_country.py`) | 256 language codes, 251 country codes | 256 each | ⚠️ no new two-letter code that ISO 639-1 does not have, 5 private country codes. A code of ISO 639-1, or one that is in the list, still works |
 | Flags font: the glyph bitmap offset is 32 bits (pack ABI 4) | last flag starts at 61,446 B | 4 GB | no limit of its own |
 | `flags` bundle slot | 83,488 B | 131,072 B | about 115 new flags (399 B bitmap + 12 B record each) |
-| `asia` bundle slot (Indic and Southeast Asian fonts, layout v6) | 241,796 B | 262,144 B | 20 KB |
+| `asia` bundle slot (Indic and Southeast Asian fonts, layout v6) | 245,164 B | 262,144 B | 17 KB |
 | `mideast` bundle slot (layout v6) | 73,916 B | 81,920 B | 8 KB |
 | `syllabic` bundle slot (also the ancient scripts, Adlam and Osage) | 77,148 B | 98,304 B | 21 KB |
 | `symbol` bundle slot (layout v6) | 98,892 B | 114,688 B | 15 KB |
 
-A new script needs one to five of the 116 free font places, and room in its bundle slot:
+A new script needs one to five of the 108 free font places, and room in its bundle slot:
 Adlam took 6 KB, Mongolian and Javanese together 17 KB. The `flags` slot holds about 115 more flags. The
 language number (16 bits since v49) leaves room for 7872 more languages (16 user
 languages since v51); the recents row holds every language number since v51.

@@ -598,7 +598,10 @@ const uint32_t* to_static_text(uint16_t keycode, led_t state) {
                 const bool katakana = (local_layer->mods & MOD_MASK_SHIFT) != 0 && (local_state->typing_flags & TYPING_MAKES_TEXT) == 0;
                 return katakana ? ICON_KATAKANA : ICON_EISU_KANA;
             }
-            return poly_ime_family(local_state->lang) == IME_FAMILY_KOREAN ? ICON_HAN_YEONG : ICON_ZHONG_YING;
+            if (poly_ime_family(local_state->lang) != IME_FAMILY_KOREAN) {
+                return ICON_ZHONG_YING;     // the keyboard makes Chinese
+            }
+            return ICON_HAN_YEONG;          // last: the host's tools/lang_demo.py reads it here
 
         // The legend-size key shows the increase/decrease icon and the current tier.
         // Shift reverses the step (poly_custom_key_action reads the same modifier).

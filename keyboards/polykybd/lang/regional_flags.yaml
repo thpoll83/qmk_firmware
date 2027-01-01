@@ -140,4 +140,22 @@ badges:
   mz-CN: {text: "ᠮ"}
   xb-CN: {text: "ᠰ"}
   oi-CN: {text: "ᡆ"}
+  me-ME: {text: "Ц"}
+  nt-CA: {text: "ᓇ"}
+  nk-CA: {text: "ᓄ"}
+  kt-CA: {text: "K"}
+  sp-CA: {text: "S"}
+  cd-US: {text: "ɫ"}
+  ax-US: {text: "A"}
+  oh-US: {text: "Č"}
+  wx-MX: {text: "Ɨ"}
+  ld-IT: {text: "Ë"}
+  ov-SE: {text: "Ą"}
+  ct-RO: {text: "Ñ"}
+  fx-TW: {text: "ʉ"}
+  xs-TW: {text: "S"}
+  cx-RU: {text: "Ĕ"}
+  bl-BY: {text: "Ł"}
+  pe-ID: {text: "ڮ"}
+  gc-IE: {text: "Ġ"}
   zh-TW: {text: "ㄅ", flag: false}

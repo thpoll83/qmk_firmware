@@ -113,3 +113,11 @@ pj-SE: {KC_EQUAL: [shift], KC_LBRC: [altgr, shift_altgr], KC_RBRC: [altgr, shift
 uj-SE: {KC_EQUAL: [shift], KC_LBRC: [altgr, shift_altgr], KC_RBRC: [altgr, shift_altgr]}
 uz-AF: {KC_GRAVE: [altgr]}
 lj-NO: {KC_EQUAL: [shift, altgr], KC_LBRC: [altgr, shift_altgr], KC_RBRC: [altgr, shift_altgr]}
+me-ME: {KC_3: [altgr]}
+wx-MX: {KC_QUOTE: [altgr]}
+ld-IT: {KC_SEMICOLON: [shift_altgr], KC_QUOTE: [shift_altgr], KC_0: [shift_altgr]}
+ov-SE: {KC_EQUAL: [shift], KC_RBRC: [shift, altgr, shift_altgr]}
+ct-RO: {KC_RBRC: [shift_altgr], KC_BACKSLASH: [shift_altgr]}
+fx-TW: {KC_QUOTE: [shift_altgr]}
+xs-TW: {KC_SEMICOLON: [shift_altgr], KC_QUOTE: [shift_altgr]}
+cx-RU: {KC_GRAVE: [shift], KC_QUOTE: [shift], KC_6: [shift]}

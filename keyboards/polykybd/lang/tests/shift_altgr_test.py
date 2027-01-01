@@ -63,6 +63,28 @@ class EntriesTest(unittest.TestCase):
             if os_name == "macos":
                 self.assertIn(row, layouts.quads(tag, "macos"))
 
+    def test_a_held_only_cell_has_a_held_only_entry(self):
+        self.assertIn("\\x19", sa.legends.tables()["te-IN"]["KC_EQUAL"][3])
+        self.assertEqual(self.table["te-IN", "windows", "KC_EQUAL"][0], sa.HELD)
+        self.assertEqual(self.table["en-IN", "windows", "KC_A"][:1], [0x100])
+
+    def test_inuktitut_does_not_repeat_a_letter_with_a_dot(self):
+        """ᒌ is ᒋ with a dot: no hint, not at rest and not with Shift. Another character is one."""
+        layouts = sa.Layouts()
+        for tag in ("iu-CA", "nt-CA", "nk-CA"):
+            for os_name in sa.SYSTEMS:
+                for row, cell in layouts.drawn(tag, os_name).items():
+                    with self.subTest(tag=tag, os_name=os_name, row=row):
+                        own = layouts.overrides[tag].get(os_name, {}).get(row, {}) if tag in layouts.overrides else {}
+                        altgr = str(own.get("altgr", (list(layouts.tabs[tag].get(row) or []) + [None] * 4)[3]))
+                        if sa.repeats(cell["base"], cell["altgr"]):
+                            self.assertIn("\\x19", altgr)
+                        cps = self.table.get((tag, os_name, row)) or []
+                        if cps:
+                            self.assertEqual(cps[0] == sa.HELD, sa.repeats(cell["shift"], chr(cps[-1])))
+        self.assertEqual(self.table["nk-CA", "macos", "KC_F"][-1], ord("#"))
+        self.assertEqual(self.table["iu-CA", "windows", "KC_Q"], [sa.HELD, 0x148C])
+
     def test_the_c_table_is_this_table(self):
         with open(os.path.join(LANG, "lang_lut.c"), encoding="utf-8") as f:
             src = f.read()

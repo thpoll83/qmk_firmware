@@ -17,6 +17,11 @@ side by side. Every other hint stays as it is while Shift is held:
   - a cell that already shows the Shift+AltGr character.
 
 A character no font has gives no hint, like a key that types nothing.
+
+An entry that starts with \\x19 (HINT_HELD) is no hint: it shows only while AltGr is held too.
+That is every entry of a held-only AltGr cell. In a language with `repeats: held` in
+altgr_use.yaml it is a character that only adds a dot to the Shift letter beside it (repeats()),
+and the other characters are hints while Shift is held, also on a key with a held-only cell.
 """
 import os
 import sys
@@ -31,6 +36,7 @@ from shift_preview import DK_SPACING, resolve_cell  # noqa: E402
 SYSTEMS = ("windows", "linux", "macos")
 # The ops of a cell that choose its size or its anchor. The Shift character takes them over
 # from the AltGr cell; the nudges of that cell belong to its own glyph.
+HELD = 0x19
 KEEP_OPS = (0x10, 0x16, 0x17, 0x1A, 0x1B, 0x1C)
 
 
@@ -83,6 +89,12 @@ def hint(drawn, altgr, both):
     return both or ""
 
 
+def repeats(char, longer):
+    """Is `longer` the syllable `char` with the dot of a long vowel (ᒋ gi, ᒌ gii)?"""
+    a, b = (unicodedata.name(c, "") if c and len(c) == 1 else "" for c in (char, longer))
+    return a.startswith("CANADIAN SYLLABICS") and a[-1] in "AIO" and b == a + a[-1]
+
+
 def entries():
     """[(language tag, OS, key_lut row, codepoints)], codepoints [] for no hint."""
     layouts = Layouts()
@@ -101,6 +113,7 @@ def entries():
     use = altgr_use.Use()
     out = []
     for tag, cells in tabs.items():
+        hold_repeats = use.decision(tag).get("repeats") == "held"
         for os_name in SYSTEMS:
             keys = layouts.levels(tag, os_name)
             mine = layouts.drawn(tag, os_name) if keys else {}
@@ -122,8 +135,10 @@ def entries():
                 # A joiner inside a text (ଓ‍ଁ on macOS) has a glyph, the box of ZWJ, but the text has not
                 if any(cover.font_for(fonts, c) is None or chr(c) in legends.INVISIBLE for c in cps):
                     cps = []
-                ops = []
-                for c in resolve_cell(own, glyph) or []:
+                ops, cell = [], list(resolve_cell(own, glyph) or [])
+                if repeats(mine[row]["shift"], both) if hold_repeats else cell[:1] == [HELD]:
+                    ops.append(HELD)
+                for c in cell:
                     if c >= 0x20:
                         break
                     if c in KEEP_OPS:

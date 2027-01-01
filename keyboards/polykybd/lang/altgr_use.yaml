@@ -5,6 +5,8 @@
 #   letters  all: every letter and combining mark that AltGr types is used
 #   keep     true, or a list of systems: the hints are a decision of their own; the rule does
 #            not touch them
+#   repeats  held: a letter that only adds a dot to the letter beside it shows while AltGr is held,
+#            not as a hint (the cells have \x19 HINT_HELD; shift_altgr.repeats())
 ar:
   also: پ چ ژ ڤ گ
   why: Arabic writes foreign names with these letters; Iraq uses them every day.
@@ -66,6 +68,7 @@ mb-IN:
   why: Manipuri words end in ৎ. CLDR lists the letters without it.
 iu-CA:
   letters: all
+  repeats: held
   why: The syllables with a long vowel (ᐋ ᑖ ᓈ) are on AltGr only. CLDR has no Inuktitut alphabet.
 il-CA:
   letters: all
@@ -161,3 +164,50 @@ ci-US:
 ap-US:
   also: á é í ó ú
   why: Western Apache writes a high tone with these letters. CLDR has no alphabet of it.
+nt-CA:
+  letters: all
+  repeats: held
+  why: "The syllables with a long vowel (ᐋ ᑖ ᓈ) are on AltGr only. CLDR has no Inuktitut alphabet."
+nk-CA:
+  letters: all
+  repeats: held
+  why: "The syllables with a long vowel (ᐋ ᑖ ᓈ) and those of the e row (ᐁ ᑌ ᓀ) are on Option only. CLDR has no Inuktitut alphabet."
+kt-CA:
+  also: á é í ó ú ǂ ʔ ʾ · ¢ ̓ ̕
+  why: "The letters and marks that the layout has for Kutenai. CLDR has no Kutenai."
+sp-CA:
+  also: á é í ó ú ̓
+  why: "The letters and the mark that the layout has for Secwepemctsín. CLDR has none."
+cd-US:
+  also: ʷ ʔ √ ə ɫ ɛ ɪ ǰ ʕ š č ɔ ̣
+  why: "The letters and marks that the layout has for Coeur d'Alene. CLDR has none."
+ax-US:
+  also: á é í ó ú θ č ɔ ʔ ̓
+  why: "The letters and the mark that the layout has for Atsina. CLDR has none."
+oh-US:
+  also: á é í ó ú š č ñ t̤
+  why: "The letters that the layout has for Chochenyo. CLDR has none."
+wx-MX:
+  also: ñ
+  why: "The name of the country and Spanish words. ɨ ʔ ˀ of Wixárika are on keys of their own."
+ov-SE:
+  also: ð ł ŋ
+  why: "Letters of the Elfdalian alphabet that no other key has. CLDR has no Elfdalian."
+ct-RO:
+  also: â j
+  why: "Letters of the Tatar of Dobruja that no key types without AltGr. CLDR has none."
+fx-TW:
+  also: é ʉ ɨ ḻ ʼ
+  why: "Letters in the official spelling of the languages of Taiwan. CLDR has only Taroko, which needs none of them."
+cx-RU:
+  also: ă ĕ ĭ ş š ü ö ç ğ ı
+  why: "The letters that the layout has for Chuvash in Latin script. CLDR has only the Cyrillic one."
+bl-BY:
+  also: ć č ł ń ś š ŭ ź ž
+  why: "The letters of the Belarusian Latin alphabet. CLDR has only the Cyrillic one."
+pe-ID:
+  letters: all
+  why: "ص ض ط ظ غ of Arabic words are on AltGr only. CLDR has no alphabet of Indonesian in Arabic script."
+gc-IE:
+  also: ḃ ċ ḋ ḟ ġ ṁ ṗ ṡ ṫ
+  why: "The letters with a dot, which the Gaelic type has in place of bh, ch, dh …"

@@ -66,7 +66,9 @@ def main():
         lang, country = "ckb" if code == "ku-IQ" else tag[0], tag[-1]
         locs = [f"{lang}-{country}", lang]
         if len(tag) == 3 and len(tag[1]) == 4 and tag[1].istitle():
-            other = tag[1] in OWN_SCRIPT or tag[:2] == ["az", "Arab"]      # CLDR has az in Latin and Cyrillic
+            # CLDR has az, id, be and cv, but not in this script
+            other = tag[1] in OWN_SCRIPT or tuple(tag[:2]) in (
+                ("az", "Arab"), ("id", "Arab"), ("be", "Latn"), ("cv", "Latn"))
             locs = [f"{lang}-{tag[1]}-{country}", f"{lang}-{tag[1]}"] + ([] if other else locs)
         loc = next((x for x in locs if (x, "characters.json") in files), None)
         entry = {}

@@ -59,6 +59,8 @@ uint16_t display_keycode_at(const poly_layer_t* lyr, uint8_t row, uint8_t col);
 // The language whose legends the keycaps show: the active one, or en-US while a Korean
 // keyboard types Latin letters itself (TYPING_LATIN).
 poly_lang_t poly_legend_lang(void);
+// `legend`, or the Chinese sign the key types instead while the keyboard makes Chinese.
+const uint32_t* poly_sign_legend(const uint32_t* legend);
 void     draw_legend_cx_cy(const uint32_t* text, int8_t y, int8_t cy_radius);
 void     render_fw_confirm_key(bool accept);
 bool     overlay_present(uint16_t keycode, uint8_t mods);

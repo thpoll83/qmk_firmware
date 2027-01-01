@@ -24,6 +24,7 @@
 #include "features/hints/os_hints.h"        // os_hint_for_keycode()
 #include "lang/lang_lut.h"                  // translate_keycode(), LANG_*
 #include "keys_com/user_lang.h"             // user language slots: flags, lang_resolve()
+#include "keys_com/user_lang_type.h"        // user_lang_type_script()
 #include "keys_com/regional_flags.h"        // regional flags and script badges (cmd 54)
 
 // The resident label fonts, defined by the font headers that poly_keymap.c includes.
@@ -590,6 +591,11 @@ poly_lang_t poly_legend_lang(void) {
     return (st->typing_flags & TYPING_LATIN) != 0 ? LANG_ENUS : st->lang;
 }
 
+const uint32_t* poly_sign_legend(const uint32_t* legend) {
+    const bool chinese = (get_local_state()->typing_flags & (TYPING_MAKES_TEXT | TYPING_LATIN)) == TYPING_MAKES_TEXT;
+    return chinese ? chinese_sign_legend(user_lang_type_script(), legend) : legend;
+}
+
 // The keycode whose legend a physical key shows: active layer stack plus def_layer,
 // with a one-level transparent fallback. Used by the awake render and the idle
 // relocation, so a moved legend matches the awake one.
@@ -662,7 +668,7 @@ bool render_idle_key(uint16_t keycode, led_t state, uint32_t seed) {
     bool mirror = false;   // a language legend: brackets as the text shows them
     if (text == NULL) {
         // letter / symbol legends come from the language table (unshifted, no AltGr)
-        text   = translate_keycode(poly_legend_lang(), keycode, false, state.caps_lock);
+        text   = poly_sign_legend(translate_keycode(poly_legend_lang(), keycode, false, state.caps_lock));
         mirror = lang_is_rtl(poly_legend_lang());
     }
     if (text == NULL && (keycode & QK_UNICODEMAP_PAIR) == QK_UNICODEMAP_PAIR) {
@@ -716,7 +722,7 @@ bool eden_idle_erase_legend(uint8_t disp_idx) {
     const uint32_t* text = to_static_text(keycode, state);
     bool mirror = false;   // as in render_idle_key()
     if (text == NULL) {
-        text   = translate_keycode(poly_legend_lang(), keycode, false, state.caps_lock);
+        text   = poly_sign_legend(translate_keycode(poly_legend_lang(), keycode, false, state.caps_lock));
         mirror = lang_is_rtl(poly_legend_lang());
     }
     if (text == NULL && (keycode & QK_UNICODEMAP_PAIR) == QK_UNICODEMAP_PAIR) {

@@ -126,7 +126,7 @@ class ChineseTyping : public TestFixture {
             } else if (c == '<') {
                 tap(KC_BACKSPACE);
             } else {
-                tap_other(c == '\n' ? KC_ENTER : c == '\033' ? KC_ESCAPE : c == '\'' ? KC_QUOTE : c == ',' ? KC_COMMA : KC_LEFT);
+                tap_other(c == '\n' ? KC_ENTER : c == '\033' ? KC_ESCAPE : c == '\'' ? KC_QUOTE : c == ',' ? KC_COMMA : c == '.' ? KC_DOT : KC_LEFT);
             }
         }
     }
@@ -226,9 +226,30 @@ TEST_F(ChineseTyping, ASignConvertsAndFollows) {
     EXPECT_EQ(all_sent(), "");
     type(",A");
     EXPECT_TRUE(answer(5, u"你好"));
-    EXPECT_EQ(all_sent(), "<Shift>你好,,A");
+    EXPECT_EQ(all_sent(), "<Shift>你好，，A");
     type(",1");
-    EXPECT_EQ(all_sent(), ",1");
+    EXPECT_EQ(all_sent(), "，1") << "also when nothing waits";
+}
+
+TEST_F(ChineseTyping, TheKeyboardTypesChineseSigns) {
+    const std::map<uint32_t, uint32_t> signs = {{',', 0xFF0C}, {'.', 0x3002}, {'?', 0xFF1F}, {'!', 0xFF01}, {':', 0xFF1A}, {';', 0xFF1B}, {'(', 0xFF08}, {')', 0xFF09}, {'\\', 0x3001}, {'<', 0x300A}, {'>', 0x300B}, {'[', 0x3010}, {']', 0x3011}};
+    for (uint32_t cp = 1; cp < 0x3200; cp++) {
+        const auto     sign     = signs.find(cp);
+        const uint32_t want     = sign == signs.end() ? 0 : sign->second;
+        const uint32_t plain[2] = {cp, 0};
+        EXPECT_EQ(chinese_sign(IME_SCRIPT_PINYIN, cp), want);
+        EXPECT_EQ(chinese_sign(IME_SCRIPT_CANGJIE, cp), cp == '[' || cp == ']' ? 0u : want) << "they are on Shift there";
+        EXPECT_EQ(chinese_sign(IME_SCRIPT_ZHUYIN, cp), 0u);
+        EXPECT_EQ(chinese_sign_legend(IME_SCRIPT_PINYIN, plain)[0], want && want < 0xFF00 ? want : cp);
+        EXPECT_EQ(chinese_sign_legend(IME_SCRIPT_KANA, plain), plain);
+    }
+    EXPECT_EQ(chinese_sign_legend(IME_SCRIPT_PINYIN, nullptr), nullptr);
+    user_lang_set_typing(UOUT_TYPE_LEGENDS_US);
+    type(".,");
+    EXPECT_EQ(all_sent(), "。，") << "not the keys of the US layout";
+    tap(MOCK_IME);
+    type(".,");
+    EXPECT_EQ(all_sent(), ".,");
 }
 
 TEST_F(ChineseTyping, AnApostropheSeparatesSyllables) {

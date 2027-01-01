@@ -57,6 +57,41 @@ static inline bool chinese_digits_pick(ime_script_t script) {
     return script == IME_SCRIPT_PINYIN || script == IME_SCRIPT_CANGJIE;
 }
 
+// The Chinese sign that the keyboard types where the keycap shows `cp`, or 0. Only Pinyin and
+// Cangjie: in Zhuyin the keys of the signs are letters.
+static inline uint32_t chinese_sign(ime_script_t script, uint32_t cp) {
+    if (!chinese_digits_pick(script)) return 0;
+    switch (cp) {
+        case ',':  return 0xFF0Cu;
+        case '.':  return 0x3002u;
+        case '?':  return 0xFF1Fu;
+        case '!':  return 0xFF01u;
+        case ':':  return 0xFF1Au;
+        case ';':  return 0xFF1Bu;
+        case '(':  return 0xFF08u;
+        case ')':  return 0xFF09u;
+        case '\\': return 0x3001u;
+        case '<':  return 0x300Au;
+        case '>':  return 0x300Bu;
+        // zh-HK has 【 】 on Shift of these two keys.
+        case '[':  return script == IME_SCRIPT_PINYIN ? 0x3010u : 0u;
+        case ']':  return script == IME_SCRIPT_PINYIN ? 0x3011u : 0u;
+        default:   return 0;
+    }
+}
+
+// The legend while the keyboard types these signs: `legend`, or the Chinese sign where it looks
+// different. The others are the same shape with more space (U+FF00 to U+FF5E).
+static inline const uint32_t *chinese_sign_legend(ime_script_t script, const uint32_t *legend) {
+    static const uint32_t signs[][2] = {{0x3001u, 0}, {0x3002u, 0}, {0x300Au, 0}, {0x300Bu, 0}, {0x3010u, 0}, {0x3011u, 0}};
+    if (!legend || !legend[0] || legend[1]) return legend;
+    const uint32_t cp = chinese_sign(script, legend[0]);
+    for (uint8_t i = 0; cp && i < sizeof(signs) / sizeof(signs[0]); i++) {
+        if (signs[i][0] == cp) return signs[i];
+    }
+    return legend;
+}
+
 // How many of the last characters can still change: the syllable without a tone, or all letters
 // of the other two. These blink.
 static inline uint8_t chinese_open(const uint32_t *text, uint8_t n) {

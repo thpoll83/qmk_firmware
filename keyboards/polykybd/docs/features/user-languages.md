@@ -412,6 +412,11 @@ letters nihao, Esc forgets them.
   letters wait, they stay, and the next Space or Enter types them as letters.
 - **What a candidate does not cover waits again**, also after Space.
 - **A sign, a capital letter or a Shift + digit** types candidate 1 and then itself.
+- **zh-CN and zh-HK type Chinese signs**, also when nothing waits: `, . ? ! : ; ( ) \ < >` become
+  ，。？！：；（）、《》. On zh-CN `[ ]` become 【】, which zh-HK has on Shift. The keycap shows the
+  sign where it looks different (。、《》【】). Quotes, `$`, `^` and `_` stay as they are. In English
+  (`KC_IME`) and without the host the keys type and show what they did before. The list is
+  `chinese_sign()` in `base/chinese_typing.h`.
 - **The digits on zh-CN and zh-HK** pick also before the candidates are drawn. A digit without a
   candidate does nothing while letters wait.
 - **At most 64 letters wait**, as for Japanese. A further letter does nothing.

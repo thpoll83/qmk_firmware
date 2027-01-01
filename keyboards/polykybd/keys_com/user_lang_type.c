@@ -568,6 +568,15 @@ bool user_lang_type_record(uint16_t keycode, keyrecord_t* record) {
         const uint8_t   kc     = row == ULANG_KEYS - 1u ? KC_NONUS_BACKSLASH : (uint8_t)(KC_A + row);
         // What the keycap shows with these modifiers.
         const uint32_t* legend = m.altgr ? translate_keycode_altgr_hint(lang, kc, m.shift) : translate_keycode(lang, kc, m.shift, m.caps_lock);
+        const bool      chinese                          = made == MAKES_CHINESE && !s_chinese_latin;
+        uint32_t        sign_legend[UOUT_PRESS_TEXT + 1] = {0};
+        if (chinese && !m.command && ltype_text(legend, m.altgr, m.shift, lang_mark_text, sign_legend) == 1u) {
+            const uint32_t cp = chinese_sign(user_lang_type_script(), sign_legend[0]);
+            if (cp) {
+                sign_legend[0] = cp;
+                legend         = sign_legend;
+            }
+        }
         uout_action_t   a;
         if (!active) {
             a = altgr_digit_resolve(digits, kc, m);
@@ -579,7 +588,6 @@ bool user_lang_type_record(uint16_t keycode, keyrecord_t* record) {
             const bool        dead  = lang_dead_level(lang, row, level);
             a = ltype_resolve(legend, translate_keycode(lang, kc, false, false), kc, m, s_typing, dead, lang_mark_text);
         }
-        const bool chinese = made == MAKES_CHINESE && !s_chinese_latin;
         if (chinese || (made == MAKES_KANA && !s_kana_latin)) {
             const kana_key_t key = m.command || m.altgr ? KANA_KEY_OTHER
                                    : tapped == KC_BACKSPACE ? KANA_KEY_BACKSPACE

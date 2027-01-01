@@ -501,6 +501,7 @@ static bool render_tap_key(uint16_t keycode, led_t state, uint8_t mods) {
         && letter != translate_keycode(poly_legend_lang(), keycode, false, false)) {
         letter = skip_preview_prefix(letter);
     }
+    letter = poly_sign_legend(letter);
     if (letter != NULL) {
         int8_t v_set;
         int8_t h_set;
@@ -554,7 +555,7 @@ static bool render_tap_key(uint16_t keycode, led_t state, uint8_t mods) {
                 h_pv = get_setting(SETTING_SYM_HOFFSET, poly_legend_lang(), VAR_SHIFT);
             }
             if(v_pv!=HIDE_KEY && h_pv!=HIDE_KEY) {
-                shift_letter = translate_keycode_only_shift(poly_legend_lang(), keycode);
+                shift_letter = poly_sign_legend(translate_keycode_only_shift(poly_legend_lang(), keycode));
                 if (cell_is_held_only(shift_letter)) shift_letter = NULL;  // no preview
                 shift_keep_top = cell_keeps_top(shift_letter);
                 if (shift_letter != NULL) {

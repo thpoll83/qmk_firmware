@@ -65,6 +65,11 @@ sources:
   noto-sans-sora-sompeng: fonts/noto-sans-sora-sompeng/NotoSansSoraSompeng-Regular.ttf
   noto-sans-pahawh-hmong: fonts/noto-sans-pahawh-hmong/NotoSansPahawhHmong-Regular.ttf
   noto-sans-wancho: fonts/noto-sans-wancho/NotoSansWancho-Regular.ttf
+  noto-sans-buginese: fonts/noto-sans-buginese/NotoSansBuginese-Regular.ttf
+  noto-sans-rejang: fonts/noto-sans-rejang/NotoSansRejang-Regular.ttf
+  noto-sans-tagalog: fonts/noto-sans-tagalog/NotoSansTagalog-Regular.ttf
+  noto-sans-mandaic: fonts/noto-sans-mandaic/NotoSansMandaic-Regular.ttf
+  noto-sans-osmanya: fonts/noto-sans-osmanya/NotoSansOsmanya-Regular.ttf
   # Alcarin Tengwar (OFL 1.1) — the "fantasy" glyph-script bundle (no Noto Tengwar exists).
   alcarin-tengwar:     fonts/tengwar/AlcarinTengwar-Regular.otf
   # 2026-07 glyph-script expansion — all in the "fantasy" bundle (HID cmd 30).
@@ -169,7 +174,8 @@ bundles:
   list:
     - {id: symbol,   slot_kb: 112,  categories: [symbols, invisible], pack_extra: [PolyHintIcons]}
     # The Middle East and Africa.
-    - {id: mideast,  slot_kb: 88,   categories: [arabic, hebrew, syriac, ethiopic, tifinagh, nko, adlam]}
+    - {id: mideast,  slot_kb: 88,   categories: [arabic, hebrew, syriac, ethiopic, tifinagh, nko, adlam,
+                                                 mandaic, osmanya]}
     # The Americas.
     - {id: syllabic, slot_kb: 72,   categories: [canadian, cherokee, osage, mayan]}
     # Asia. Its reserve holds the `ancient` slot (id 11) after it.
@@ -182,7 +188,8 @@ bundles:
                                                  khmer, lao, myanmar, tibetan,
                                                  thaana, mongolian, javanese,
                                                  olchiki, meetei, taile, newtailue,
-                                                 rohingya, lisu, sora, hmong, wancho]}
+                                                 rohingya, lisu, sora, hmong, wancho,
+                                                 buginese, rejang, tagalog]}
     # Inside emoji's 512 KB reserve, behind the emoji slot.
     - {id: flags,    slot_kb: 128, offset_kb: 932, pack_extra: [NotoColorEmoji_Regular_LangFlags_20pt7b]}
     # Slot 256 KB (the bundle is 220 KB). It advances 512 KB: `flags` and `emojidict`
@@ -419,6 +426,21 @@ categories:
   wancho:
     output: wancho_fonts.h
     defaults: {source: noto-sans-wancho, size: 16, render_height: 40, hinting: auto}
+  buginese:
+    output: buginese_fonts.h
+    defaults: {source: noto-sans-buginese, size: 16, render_height: 40, hinting: auto}
+  rejang:
+    output: rejang_fonts.h
+    defaults: {source: noto-sans-rejang, size: 16, render_height: 40, hinting: auto}
+  tagalog:
+    output: tagalog_fonts.h
+    defaults: {source: noto-sans-tagalog, size: 16, render_height: 40, hinting: auto}
+  mandaic:
+    output: mandaic_fonts.h
+    defaults: {source: noto-sans-mandaic, size: 16, render_height: 40, hinting: auto}
+  osmanya:
+    output: osmanya_fonts.h
+    defaults: {source: noto-sans-osmanya, size: 16, render_height: 40, hinting: auto}
   tengwar:
     # Glyph-script OVERRIDE (not a language): Tengwar letters/digits for the
     # "fantasy" bundle. The font entry uses sequence -F to relocate the CSUR
@@ -504,8 +526,8 @@ fonts:
   - {category: emoji, variant: _Zodiac_, ranges: [[0x2648, 0x2653]], note: 'Cat 6 addition: zodiac signs ♈-♓ (BMP 0x2648-0x2653, NotoEmoji). Stays separate (NotoEmoji); the Symbols2 ranges _SymBmp1_/_SymBmp2_ are split around this island.'}
   - {category: emoji, variant: _EmjLayer_, bits: 32, ranges: [[0x1f600, 0x1f600]], note: 'Grinning face 😀 (U+1F600) — the emoji-layer indicator on the default layer (TO(_EMJ) in keycode_helper.c). Kept resident (index.resident_fonts) so it renders with no pack; also present in _Emojis0_ but resident wins.'}
   - {category: latin, variant: _LatinExtB_, render_height: 44, ranges: [[0x180, 0x24f]], note: 'Latin Extended-B (0x0180-0x024F) — emoji-layer "Latin" tab (cat 11). Latin Extended-A (0x0100-0x017E) is already covered by _SupAndExtA_ above.'}
-  - {category: latin, variant: _Schwa_, render_height: 44, ranges: [[0x253, 0x254], [0x256, 0x257], [0x259, 0x259], [0x25b, 0x25b], [0x260, 0x260], [0x263, 0x263], [0x268, 0x268], [0x26c, 0x26c], [0x272, 0x272], [0x288, 0x288], [0x28b, 0x28b], [0x292, 0x292], [0x294, 0x294]], note: 'IPA Extensions pick-ups. ɨ is for mc-CA (Mi''kmaw), ɬ for mu-US (Mvskoke) and ls-US (Lushootseed), ʔ for ls-US. Latin small letter schwa (U+0259) for Azerbaijani az-AZ (capital schwa Ə U+018F is already in _LatinExtB_), plus the six LOWERCASE African-reference hook letters ɓ ɗ ɠ ɲ ʈ ʋ. Those six are the only hooks not already resident: their capitals and the rest of the pairs sit in _LatinExtB_ (0x180-0x24F), but Unicode put these lowercase forms in IPA Extensions instead, so without them the picker could offer a hook in one case only. Discrete ranges rather than the whole 0x250-0x2AF block: the rest of IPA is not a variation of any ASCII letter, so it would be pure weight. The span 0x253..0x28B still costs its 57 contiguous records. ʒ (U+0292, ezh) is the AltGr+Z legend of the Sami Extended layouts (se-SE, se-FI); it costs 7 more records and is not mirrored into _SchwaM_/_SchwaL_, so latinbig is not reshipped (as for the currency signs). ɔ ɖ ɛ ɣ (U+0254 U+0256 U+025B U+0263) are the base and AltGr letters of Akan, Ewe, Bambara and Kabyle (ak-GH, ee-GH, bm-ML, kb-DZ); they are inside the span, so they add no records, and are not mirrored either.'}
-  - {category: latin, variant: _SupAndExtA_, render_height: 44, ranges: [[0xa1, 0x17e]]}
+  - {category: latin, variant: _Schwa_, render_height: 44, ranges: [[0x253, 0x254], [0x256, 0x257], [0x259, 0x259], [0x25b, 0x25b], [0x260, 0x260], [0x263, 0x263], [0x268, 0x268], [0x26a, 0x26c], [0x272, 0x272], [0x27c, 0x27c], [0x288, 0x289], [0x28b, 0x28b], [0x292, 0x292], [0x294, 0x295]], note: 'IPA Extensions pick-ups. ɪ ɫ ʕ are for cd-US (Coeur d''Alene), ʉ for fx-TW (languages of Taiwan), ɼ for gc-IE (Irish in the Gaelic type). ɨ is for mc-CA (Mi''kmaw), ɬ for mu-US (Mvskoke) and ls-US (Lushootseed), ʔ for ls-US. Latin small letter schwa (U+0259) for Azerbaijani az-AZ (capital schwa Ə U+018F is already in _LatinExtB_), plus the six LOWERCASE African-reference hook letters ɓ ɗ ɠ ɲ ʈ ʋ. Those six are the only hooks not already resident: their capitals and the rest of the pairs sit in _LatinExtB_ (0x180-0x24F), but Unicode put these lowercase forms in IPA Extensions instead, so without them the picker could offer a hook in one case only. Discrete ranges rather than the whole 0x250-0x2AF block: the rest of IPA is not a variation of any ASCII letter, so it would be pure weight. The span 0x253..0x28B still costs its 57 contiguous records. ʒ (U+0292, ezh) is the AltGr+Z legend of the Sami Extended layouts (se-SE, se-FI); it costs 7 more records and is not mirrored into _SchwaM_/_SchwaL_, so latinbig is not reshipped (as for the currency signs). ɔ ɖ ɛ ɣ (U+0254 U+0256 U+025B U+0263) are the base and AltGr letters of Akan, Ewe, Bambara and Kabyle (ak-GH, ee-GH, bm-ML, kb-DZ); they are inside the span, so they add no records, and are not mirrored either.'}
+  - {category: latin, variant: _SupAndExtA_, render_height: 44, ranges: [[0xa1, 0x17f]]}
   - {category: emoji, variant: _EmjTravelBMP_, ranges: [[0x2708, 0x2708]], note: 'Cat 8: travel — BMP 0x2708 + SMP 0x1F680-0x1F6C5 (extended to include shower/bath/transit)'}
   - {category: latin, variant: _CurrencySigns_, ranges: [[0x2013, 0x2014], [0x2018, 0x201a], [0x201c, 0x201e], [0x2020, 0x2022], [0x2024, 0x2024], [0x2026, 0x2026], [0x2030, 0x2030], [0x2032, 0x2033], [0x2039, 0x203a], [0x2044, 0x2044], [0x2070, 0x2071], [0x2074, 0x208e], [0x20a0, 0x20a5], [0x20a7, 0x20c0], [0x2103, 0x2103], [0x2109, 0x2109], [0x2113, 0x2113], [0x2116, 0x2117], [0x2120, 0x2120], [0x2122, 0x2122], [0x212e, 0x212e], [0x2150, 0x215f], [0x2189, 0x2189]], note: 'Emoji picker Symbols tab (cat 10, 2026-10-30): – ‘ ‚ “ ” „ † ‡ • ‰ ′ ″ ‹ › superscripts ⁰ⁱ⁴-⁹⁺⁻⁼⁽⁾ⁿ, subscripts ₀-₉₊₋₌₍₎, every currency sign in U+20A0-20C0 but ₦ (in _Naira_), ℃ ℉ ℓ ℗ ℠ ™ ℮, the fraction slash ⁄ and every vulgar fraction ⅐-⅟ ↉. No pack font covers any of them, so they change no bundle. The span grew from 0x2116 to 0x2189 (115 more records). Earlier: Added ₱ peso (20B1, en-PH/tl-PH), ₼ manat (20BC, az-AZ), ₽ ruble (20BD, ru-RU). Also carries four General Punctuation legends no other font had: — em dash (2014, hy-AM Shift), ’ right quote (2019, ro-RO AltGr), ․ one-dot leader (2024, hy-AM Caps), … ellipsis (2026, hy-AM Shift). A missing legend glyph HardFaulted the board before the fallback fix (2026-10-01); dev/tools/check_glyph_coverage.py now fails on any such gap. They live here, not in a new variant, because a new resident font shifts the font-pack indices. Cost: the span now starts at 0x2014, about 150 more gap records. Deliberately NOT mirrored into the latinbig _CurrencySignsM_/_CurrencySignsL_ entries: glyph_size_remap() is all-or-nothing, so a legend holding one of them draws at the 27 px face, and mirroring would reship latinbig.plyf for four punctuation marks.'}
   - {category: emoji, variant: _Hyper_, size: 18, bits: 32, ranges: [[0x1f4ab, 0x1f4ab]]}
@@ -590,7 +612,7 @@ fonts:
   - {category: emoji, variant: _EmjTravelBMP2_, ranges: [[0x26f0, 0x26f5]], note: 'Cat 8 addition: BMP travel places/sports ⛰⛱⛲⛳⛴ (0x26F0-0x26F5 selective) Indices 9962-9981: clean gap between EmjWeatherBMP2 end (0x26C8=9928) and DiamondCut start (0x2702=9986)'}
   - {category: emoji, variant: _Emojis1_, bits: 32, ranges: [[0x1f440, 0x1f453], [0x1f47b, 0x1f496], [0x1f4a1, 0x1f4b1]]}
   - {category: arabic, variant: _FormsB_, ranges: [[0xfef5, 0xfef5], [0xfef7, 0xfef7], [0xfef9, 0xfef9], [0xfefb, 0xfefb]]}
-  - {category: arabic, variant: _Isolated_, ranges: [[0x600, 0x600], [0x609, 0x609], [0x60b, 0x60c], [0x60e, 0x60e], [0x61b, 0x61b], [0x61f, 0x669]]}
+  - {category: arabic, variant: _Isolated_, ranges: [[0x600, 0x600], [0x609, 0x609], [0x60b, 0x60e], [0x61b, 0x61b], [0x61f, 0x669]]}
   - {category: arabic, variant: _PerArab_, ranges: [[0x679, 0x679], [0x67e, 0x67e], [0x686, 0x686], [0x688, 0x688], [0x691, 0x691], [0x698, 0x698], [0x6a9, 0x6a9], [0x6af, 0x6af], [0x6ba, 0x6ba], [0x6be, 0x6be], [0x6c0, 0x6c3], [0x6cc, 0x6cc], [0x6d2, 0x6d4], [0x6f0, 0x6f9]], note: 'Perso-Arabic letters for Persian/Urdu + Extended Arabic-Indic digits (06F0-06F9).'}
   - {category: devanagari, variant: _Deva_, ranges: [[0x900, 0x97f]], note: 'Devanagari block for Hindi/Marathi/Nepali InScript (consonants, vowel signs/matras, independent vowels, virama, anusvara, digits).'}
   - {category: devanagari, variant: _DevaMatra_, extra_args: ['-F0xE100', '-C'], sequence: '25CC 0901, 25CC 0902, 25CC 0903, 25CC 093C, 25CC 093E, 25CC 093F, 25CC 0940, 25CC 0941, 25CC 0942, 25CC 0943, 25CC 0944, 25CC 0945, 25CC 0946, 25CC 0947, 25CC 0948, 25CC 0949, 25CC 094A, 25CC 094B, 25CC 094C, 25CC 094D', note: 'Devanagari combining marks (matras / anusvara / candrabindu / visarga / nukta / virama) each composited ONTO a dotted circle U+25CC via HarfBuzz GPOS (fontconvert -C), one glyph per mark at PUA 0xE100.. in Unicode block order (0xE100=U+0901 … 0xE113=U+094D). Bare combining marks render invisibly/ambiguously with no base; the dotted-circle form is how InScript keycaps and the Unicode charts show isolated matras. Addressed via the DEVA_DC_* named glyphs by hi-IN/mr-IN/ne-NP. Keep this sequence order in sync with the DEVA_DC_* rows in lang/lang_lut.xlsx (named_glyphs).'}
@@ -606,12 +628,12 @@ fonts:
   - {category: armenian, variant: _Armenian_, ranges: [[0x530, 0x58f]], note: 'Armenian block (letters + punctuation + dram sign) for hy-AM, transcribed from xkb symbols/am basic. Bicameral, no combining marks.'}
   - {category: bopomofo, variant: _Bopomofo_, ranges: [[0x3105, 0x312f]], note: 'Bopomofo/Zhuyin symbols for zh-TW (standard 大千 layout). Tone marks (U+02C7/02CA/02CB/02D9) are already covered by the latin _LetterMod_ font. No combining marks.'}
   - {category: ethiopic, variant: _Ethiopic_, ranges: [[0x1200, 0x137c]], note: 'Ethiopic block (Geez syllabograms, punctuation, numerals) for am-ET, transcribed from xkb symbols/et olpc. Unassigned codepoints inside the block are skipped by fontconvert. The OS-side phonetic IME composes the vowel orders; keycaps show the base (first-order) syllabograms.'}
-  - {category: latin, variant: _Okina_, render_height: 44, ranges: [[0x2b7, 0x2b7], [0x2b9, 0x2b9], [0x2bb, 0x2bc]], note: 'ʹ MODIFIER LETTER PRIME marks palatalisation in Skolt Sámi (tj-FI). ʻ MODIFIER LETTER TURNED COMMA — Hawaiian okina (hw-US), Samoan koma liliu (sm-WS) and the Uzbek-Latin tutuq belgisi (uz-UZ). ʼ MODIFIER LETTER APOSTROPHE is on M of ut-SY.'}
+  - {category: latin, variant: _Okina_, render_height: 44, ranges: [[0x2b7, 0x2b7], [0x2b9, 0x2b9], [0x2bb, 0x2bc], [0x2be, 0x2be], [0x2c0, 0x2c0]], note: 'ʾ is for kt-CA (Kutenai) and ˀ for wx-MX (Wixárika). ʹ MODIFIER LETTER PRIME marks palatalisation in Skolt Sámi (tj-FI). ʻ MODIFIER LETTER TURNED COMMA — Hawaiian okina (hw-US), Samoan koma liliu (sm-WS) and the Uzbek-Latin tutuq belgisi (uz-UZ). ʼ MODIFIER LETTER APOSTROPHE is on M of ut-SY.'}
   - {category: latin, variant: _LatinExtAdd_, render_height: 44, ranges: [[0x1e00, 0x1eff]], note: 'Latin Extended Additional, the WHOLE block. This is the accent picker''s bulk supply: every base letter + combining mark form Unicode precomposes lives here or in Latin-1/Ext-A/Ext-B, so covering it outright is what lets the picker offer the complete set for a letter (Yoruba yo-NG dot-below, Guarani gn-PY tilde, Welsh cy-GB, Irish ga-IE seimhiu, the Vietnamese double-diacritics, and the line-below/ring-above transliteration forms). It grew from 13 sparse sub-ranges: the span was ALREADY 0x1E02..0x1EF9 (248 of 256 records) because a fontconvert font is one contiguous first..last table, so widening to the block costs 8 more records -- the real cost is the ~256 glyph bitmaps (~32 KB), paid once, in the firmware image because `latin` is resident.'}
   - {category: latin, variant: _Naira_, ranges: [[0x20a6, 0x20a6]], note: '₦ NAIRA SIGN for en-NG / yo-NG (xkb ng: Shift+4).'}
   - {category: arabic, variant: _Sorani_, ranges: [[0x695, 0x695], [0x6a4, 0x6a4], [0x6b5, 0x6b5], [0x6c6, 0x6c6], [0x6ce, 0x6ce], [0x6d5, 0x6d5]], note: 'Sorani Kurdish extras for ku-IQ beyond the fa-IR Perso-Arabic set: ڕ ڤ ڵ ۆ ێ ە.'}
   - {category: arabic, variant: _Pashto_, ranges: [[0x66a, 0x66d], [0x671, 0x671], [0x67c, 0x67c], [0x681, 0x681], [0x685, 0x685], [0x689, 0x689], [0x693, 0x693], [0x696, 0x696], [0x69a, 0x69a], [0x6ab, 0x6ab], [0x6b7, 0x6b7], [0x6bc, 0x6bc], [0x6c7, 0x6c7], [0x6c9, 0x6c9], [0x6cd, 0x6cd], [0x6d0, 0x6d0]], note: 'Pashto extras for ps-AF beyond Perso-Arabic/Sorani (xkb af(ps)): ټ ځ څ ډ ړ ږ ښ ګ ڼ ۇ ۉ ۍ ې + ٪٫٬ ٱ. (Ornate Quranic parens ﴾﴿ U+FD3E/F dropped — far from this range, they would balloon the contiguous glyph table.)'}
-  - {category: canadian, variant: _CanAborig_, ranges: [[0x1401, 0x1675]], note: 'Unified Canadian Aboriginal Syllabics for Inuktitut iu-CA (xkb ca(ike)) + the Cree cr-CA AltGr citation-syllabic hints (down to e=0x1401). Sparse but the span is small vs the 2 MB budget.'}
+  - {category: canadian, variant: _CanAborig_, ranges: [[0x1401, 0x1676]], note: 'Unified Canadian Aboriginal Syllabics for Inuktitut iu-CA (xkb ca(ike)) + the Cree cr-CA AltGr citation-syllabic hints (down to e=0x1401). Sparse but the span is small vs the 2 MB budget.'}
   - {category: cherokee, variant: _Cherokee_, ranges: [[0x13a0, 0x13f4]], note: 'Cherokee syllabary for ck-US (the Cherokee Nation direct layout, CLDR windows chr).'}
   - {category: vietnamese, variant: _VietTones_, extra_args: ['-F0xE1A0', '-C'], sequence: '25CC 0300, 25CC 0301, 25CC 0303, 25CC 0309, 25CC 0323', note: 'Vietnamese (TCVN) combining tone marks - grave/acute/tilde/hook-above/dot-below - composited onto a dotted circle U+25CC (fontconvert -C), PUA 0xE1A0.. in codepoint order. Addressed via the VIET_DC_* named glyphs by vi-VN. The precomposed Vietnamese letters (ă â ê ô đ ư ơ ₫) are covered by the existing latin / currency ranges.'}
   - {category: jp, variant: _Hiragana_, ranges: [[0x3041, 0x3096], [0x3099, 0x309f]]}
@@ -899,7 +921,7 @@ fonts:
   - {category: osage, variant: _OsageMatra_, extra_args: ['-F0xE5A0', '-C'], sequence: '25CC 0358, 25CC 0304, 25CC 030B, 25CC 0301', note: 'The marks of oz-US.'}
   - {category: meetei, variant: _Meetei_, ranges: [[0xabc0, 0xabe2], [0xabeb, 0xabeb], [0xabf0, 0xabf9]], note: 'Letters, digits and the full stop of mm-IN.'}
   - {category: meetei, variant: _MeeteiMatra_, extra_args: ['-F0xE590', '-C'], sequence: '25CC ABE3, 25CC ABE4, 25CC ABE5, 25CC ABE6, 25CC ABE7, 25CC ABE8, 25CC ABE9, 25CC ABEA, 25CC ABEC, 25CC ABED', note: 'The vowel signs and marks of mm-IN.'}
-  - {category: arabic, variant: _Jawi_, ranges: [[0x6a0, 0x6a0], [0x6a8, 0x6a8], [0x6ac, 0x6ac], [0x6bd, 0x6bd], [0x6cf, 0x6cf], [0x6d1, 0x6d1]], note: 'ڠ ڨ ڬ ڽ ۏ ۑ of mj-MY.'}
+  - {category: arabic, variant: _Jawi_, ranges: [[0x68e, 0x68e], [0x69f, 0x69f], [0x6a0, 0x6a0], [0x6a8, 0x6a8], [0x6ac, 0x6ac], [0x6ae, 0x6ae], [0x6bd, 0x6bd], [0x6cf, 0x6cf], [0x6d1, 0x6d1]], note: 'ڠ ڨ ڬ ڽ ۏ ۑ of mj-MY, ڎ ڟ ڮ of pe-ID.'}
   - {category: arabic, variant: _JawiGaf_, ranges: [[0x762, 0x762]], note: 'ݢ of mj-MY.'}
   # A half-size hint takes the box from the hint face (KDISP_HINT_FACE_BASE), so no hint scales it.
   - {category: invisible, variant: _InvisibleHint_, synth: invisible, offset: 0xD0000, ranges: [[0x200b, 0x202f]]}
@@ -949,3 +971,18 @@ fonts:
   - {category: newtailue, size: null, pixel_size: 17, yadvance: 40, bits: 32, variant: _NewTaiLueHint_, offset: 0xD0000, ranges: [[0x1980, 0x19ab], [0x19b0, 0x19c9], [0x19de, 0x19df]]}
   - {category: hmong, size: null, pixel_size: 20, yadvance: 40, bits: 32, variant: _HmongHint_, offset: 0xD0000, ranges: [[0x16b01, 0x16b01], [0x16b03, 0x16b03], [0x16b05, 0x16b05], [0x16b07, 0x16b07], [0x16b09, 0x16b09], [0x16b0b, 0x16b0b], [0x16b0d, 0x16b0d], [0x16b0f, 0x16b0f], [0x16b11, 0x16b11], [0x16b13, 0x16b13], [0x16b15, 0x16b15], [0x16b17, 0x16b17], [0x16b19, 0x16b19], [0x16b26, 0x16b2f], [0x16b37, 0x16b38], [0x16b3a, 0x16b3c], [0x16b3e, 0x16b3e], [0x16b40, 0x16b40]]}
   - {category: wancho, size: null, pixel_size: 20, yadvance: 40, bits: 32, variant: _WanchoHint_, offset: 0xD0000, ranges: [[0x1e2c1, 0x1e2c1], [0x1e2c7, 0x1e2c7], [0x1e2cc, 0x1e2cc], [0x1e2cf, 0x1e2cf], [0x1e2d1, 0x1e2d1], [0x1e2d6, 0x1e2d6], [0x1e2d9, 0x1e2d9], [0x1e2dd, 0x1e2dd], [0x1e2df, 0x1e2e2], [0x1e2e4, 0x1e2ea], [0x1e2ff, 0x1e2ff]]}
+  # Buginese (bu-ID), Rejang (rj-ID), Filipino in Baybayin (fb-PH), Mandaic (md-IQ), Somali in Osmanya
+  # (oy-SO), Manchu (mz-CN), Xibe (xb-CN) and Oirat (oi-CN): docs/lang/language-set-17.md.
+  - {category: buginese, variant: _Buginese_, ranges: [[0x1a00, 0x1a16], [0x1a1e, 0x1a1f]], note: 'Letters and punctuation of bu-ID.'}
+  - {category: buginese, variant: _BugineseMarks_, extra_args: ['-F0xE5F1', '-C'], sequence: '25CC 1A17, 25CC 1A18, 25CC 1A19, 25CC 1A1A, 25CC 1A1B, 1A15 1A17 200D 1A10', note: 'The vowel signs of bu-ID on a dotted circle, and iyya, which Shift+A types.'}
+  - {category: rejang, variant: _Rejang_, ranges: [[0xa930, 0xa946], [0xa95f, 0xa95f]], note: 'Letters and the section mark of rj-ID.'}
+  - {category: rejang, variant: _RejangMarks_, extra_args: ['-F0xE5F7', '-C'], sequence: '25CC A947, 25CC A948, 25CC A949, 25CC A94A, 25CC A94B, 25CC A94C, 25CC A94D, 25CC A94E, 25CC A94F, 25CC A950, 25CC A951, 25CC A952, 25CC A953', note: 'The signs of rj-ID on a dotted circle.'}
+  - {category: tagalog, variant: _Baybayin_, ranges: [[0x1700, 0x1711], [0x1735, 0x1736]], note: 'Letters and punctuation of fb-PH.'}
+  - {category: tagalog, variant: _BaybayinMarks_, extra_args: ['-F0xE604', '-C'], sequence: '25CC 1712, 25CC 1713, 25CC 1714', note: 'The signs of fb-PH on a dotted circle.'}
+  - {category: mandaic, variant: _Mandaic_, ranges: [[0x840, 0x858], [0x85e, 0x85e]], note: 'Letters of md-IQ in the form they have alone, and the punctuation mark.'}
+  - {category: mandaic, variant: _MandaicMarks_, extra_args: ['-F0xE607', '-C'], sequence: '25CC 0859, 25CC 085A, 25CC 085B', note: 'The signs of md-IQ on a dotted circle.'}
+  - {category: osmanya, variant: _Osmanya_, bits: 32, ranges: [[0x10480, 0x1049d], [0x104a0, 0x104a9]], note: 'Osmanya block for oy-SO.'}
+  - {category: mongolian, size: 14, variant: _MongolianExt_, extra_args: ['-R'], ranges: [[0x1843, 0x1877]], note: 'The letters of oi-CN, xb-CN and mz-CN, turned upright as _Mongolian_.'}
+  - {category: canadian, variant: _CanNattilik_, bits: 32, ranges: [[0x11ab0, 0x11abb]], note: 'The syllables of Nattilik that Unicode has in a block of their own, for nt-CA.'}
+  - {category: latin_extra, variant: _LatinMarks_, extra_args: ['-F0xE60A', '-C'], sequence: '0074 0324, 0054 0324, 25CC 0313, 25CC 0315, 25CC 0328, 25CC 030D', note: 't̤ T̤ of oh-US, and the marks of kt-CA, sp-CA, ax-US, ov-SE and fx-TW on a dotted circle.'}
+  - {category: latin_extra, variant: _LatinSuper_, ranges: [[0x1d3a, 0x1d3a]], note: 'ᴺ of fx-TW and xs-TW.'}

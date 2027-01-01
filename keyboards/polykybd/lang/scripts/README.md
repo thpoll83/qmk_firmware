@@ -32,6 +32,9 @@ Developers run these by hand, mostly while adding languages (the
   `lut_edit.py add-layouts` and `add-glyphs`.
 - `_gen_set12_cols.py`: the 8 layouts of language set 12, from the characters of the one system that
   has the layout. `--altgr` moves the AltGr hints from `os_legends.yaml` to the columns.
+- `_gen_set17_cols.py`: the 8 layouts of language set 17, from the one system that has the layout.
+  `--altgr` as in `_gen_set12_cols.py`.
+- `_gen_set18_cols.py`: the 18 layouts of language set 18, as set 17. me-ME is a copy of sr-RS.
 - `_gen_set16_cols.py`: the 8 layouts of language set 16, from the one system that has the layout, and
   Lule Sámi in Norway from Northern Sámi. `--altgr` as in `_gen_set12_cols.py`.
 - `_gen_set15_cols.py`: the 6 layouts of language set 15, from the reference layout of each. `--altgr`

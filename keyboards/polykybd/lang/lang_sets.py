@@ -65,12 +65,15 @@ PRIVATE_TAG_LANGS = {
     "gz": "gag", "ry": "rsk", "zm": "sgs",
     "pj": "sje", "uj": "sju", "dj": "sjd", "mw": "mnw", "rh": "rhg",
     "hn": "shn", "lz": "lis", "td": "tdd", "tu": "khb", "sb": "srb", "wn": "nnp",
+    "bu": "bug", "rj": "rej", "md": "mid", "mz": "mnc", "xb": "sjo",
+    "kt": "kut", "sp": "shs", "cd": "crd", "ax": "ats", "oh": "cst", "wx": "hch",
+    "ld": "lld", "ov": "ovd", "fx": "fox", "xs": "xsy",
 }
 
 # A second layout of a language that is already built in, whose tag keeps the language's
 # own 2-letter code: private code -> (language, middle part). The middle part is the script
-# code. Three are private, for a second layout in the same script: no ISO 15924 script is called
-# Fkey, Phon or Poly.
+# code. Five are private, for another layout in the same script: no ISO 15924 script is called
+# Fkey, Phon, Poly, Natt or Nvik.
 PRIVATE_TAG_VARIANTS = {
     "rl": ("sr", "Latn"),   # Serbian in Latin script
     "tf": ("tr", "Fkey"),   # Turkish F
@@ -87,6 +90,16 @@ PRIVATE_TAG_VARIANTS = {
     "jh": ("sat", "Deva"),  # Santali in Devanagari script
     "jk": ("ks", "Deva"),   # Kashmiri in Devanagari script
     "hm": ("hmn", "Hmng"),  # Hmong in Pahawh script; most Hmong is written in Latin letters
+    "fb": ("fil", "Tglg"),  # Filipino in Baybayin
+    "oy": ("so", "Osma"),   # Somali in Osmanya script
+    "oi": ("xal", "Mong"),  # Oirat in the Todo script; xal-RU, Kalmyk, is the same language in Cyrillic
+    "nt": ("iu", "Natt"),   # Inuktitut of the Netsilik (Nattilik), with letters of its own
+    "nk": ("iu", "Nvik"),   # Inuktitut of Nunavik
+    "me": ("cnr", "Cyrl"),  # Montenegrin in Cyrillic script
+    "cx": ("cv", "Latn"),   # Chuvash in Latin script
+    "bl": ("be", "Latn"),   # Belarusian in Latin script
+    "pe": ("id", "Arab"),   # Indonesian in Arabic script (Pegon)
+    "gc": ("ga", "Latg"),   # Irish in the Gaelic type
 }
 
 # What the language key of such a layout shows instead of the tag without its middle
@@ -97,7 +110,9 @@ KEY_LABELS = {"rlRS": "srl-RS", "tfTR": "trf-TR", "bpBG": "bgp-BG", "gpGR": "elp
               "ilCA": "iul-CA", "utSY": "uga", "opIR": "peo",
               "fkSE": "gem", "gtUA": "got", "ogIE": "sga", "jwID": "jvj-ID",
               "ucUZ": "uzc-UZ", "acAZ": "azc-AZ", "bcBA": "bsc-BA", "mjMY": "msj-MY",
-              "jhIN": "sad-IN", "jkIN": "ksd-IN", "mbIN": "mnb-IN", "eoXW": "eo-001"}
+              "jhIN": "sad-IN", "jkIN": "ksd-IN", "mbIN": "mnb-IN", "eoXW": "eo-001",
+              "oySO": "som-SO", "ntCA": "iut-CA", "nkCA": "iuk-CA", "meME": "cnc-ME",
+              "cxRU": "cvl-RU", "blBY": "bel-BY", "peID": "idp-ID", "gcIE": "gac-IE"}
 
 
 def key_label(code, tag):

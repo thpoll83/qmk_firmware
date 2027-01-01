@@ -788,6 +788,32 @@ static const char k_lang_codes[] =
     "hmUS"
     "wnIN"
     "ljNO"
+    "buID"
+    "rjID"
+    "fbPH"
+    "mdIQ"
+    "oySO"
+    "mzCN"
+    "xbCN"
+    "oiCN"
+    "meME"
+    "ntCA"
+    "nkCA"
+    "ktCA"
+    "spCA"
+    "cdUS"
+    "axUS"
+    "ohUS"
+    "wxMX"
+    "ldIT"
+    "ovSE"
+    "ctRO"
+    "fxTW"
+    "xsTW"
+    "cxRU"
+    "blBY"
+    "peID"
+    "gcIE"
     //[[[end]]]
     ;
 _Static_assert(sizeof(k_lang_codes) == NUM_LANG * 4u + 1u,
@@ -804,8 +830,8 @@ _ver, _crc = lang_sets.check(languages)
 cog.outl(f"#define LANG_SET_VERSION {_ver}u")
 cog.outl(f"#define LANG_SET_CRC32   0x{_crc:08x}u")
 ]]]*/
-#define LANG_SET_VERSION 16u
-#define LANG_SET_CRC32   0x3d3044d1u
+#define LANG_SET_VERSION 18u
+#define LANG_SET_CRC32   0xff0672bfu
 //[[[end]]]
 
 // The language tag of each built-in language (protocol v47), 9 bytes each, indexed by
@@ -1137,8 +1163,34 @@ static const char k_lang_tags[] =
     "hmnHmngUS"  // hmn-Hmng-US
     "nnp\0\0\0\0IN"  // nnp-IN
     "smj\0\0\0\0NO"  // smj-NO
+    "bug\0\0\0\0ID"  // bug-ID
+    "rej\0\0\0\0ID"  // rej-ID
+    "filTglgPH"  // fil-Tglg-PH
+    "mid\0\0\0\0IQ"  // mid-IQ
+    "so\0OsmaSO"  // so-Osma-SO
+    "mnc\0\0\0\0CN"  // mnc-CN
+    "sjo\0\0\0\0CN"  // sjo-CN
+    "xalMongCN"  // xal-Mong-CN
+    "cnrCyrlME"  // cnr-Cyrl-ME
+    "iu\0NattCA"  // iu-Natt-CA
+    "iu\0NvikCA"  // iu-Nvik-CA
+    "kut\0\0\0\0CA"  // kut-CA
+    "shs\0\0\0\0CA"  // shs-CA
+    "crd\0\0\0\0US"  // crd-US
+    "ats\0\0\0\0US"  // ats-US
+    "cst\0\0\0\0US"  // cst-US
+    "hch\0\0\0\0MX"  // hch-MX
+    "lld\0\0\0\0IT"  // lld-IT
+    "ovd\0\0\0\0SE"  // ovd-SE
+    "crh\0\0\0\0RO"  // crh-RO
+    "fox\0\0\0\0TW"  // fox-TW
+    "xsy\0\0\0\0TW"  // xsy-TW
+    "cv\0LatnRU"  // cv-Latn-RU
+    "be\0LatnBY"  // be-Latn-BY
+    "id\0ArabID"  // id-Arab-ID
+    "ga\0LatgIE"  // ga-Latg-IE
     ;
-#define LANG_SET_TAG_CRC32 0xd45a2186u
+#define LANG_SET_TAG_CRC32 0xc2baf1a6u
 //[[[end]]]
 _Static_assert(sizeof(k_lang_tags) == NUM_LANG * LANG_TAG_BYTES + 1u,
                "k_lang_tags must have one 9-byte entry per enum lang value");

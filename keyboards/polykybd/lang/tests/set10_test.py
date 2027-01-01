@@ -13,6 +13,8 @@ import cuneiform_test as cuneiform
 chars = cuneiform.chars
 legends = cuneiform.sa.legends
 SYSTEMS = ("windows", "linux", "macos")
+# The tests of the later sets use it too. It takes half a minute, so one run builds it once.
+ENTRIES = functools.cache(cuneiform.sa.entries)
 
 
 class Set10Test(unittest.TestCase):
@@ -28,7 +30,7 @@ class Set10Test(unittest.TestCase):
         glyph = dict(legends.joined_glyphs())
         glyph |= {int(str(h), 16): chr(names[n]) for n, h in legends.load("lut/named_glyphs.yaml")["glyphs"] if "_DC_" in n}
         cls.shift_altgr = {}
-        for tag, os_name, _row, cps in cuneiform.sa.entries():
+        for tag, os_name, _row, cps in ENTRIES():
             cls.shift_altgr.setdefault((tag, os_name), set()).update(c for cp in cps for c in glyph.get(cp, chr(cp)))
 
     def typed(self, tag, os_name):

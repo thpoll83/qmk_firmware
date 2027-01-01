@@ -1,7 +1,7 @@
 {
   "abi_version": 4,
-  "font_count": 296,
-  "total_size": 1057768,
+  "font_count": 309,
+  "total_size": 1075040,
   "fonts": [
     {
       "all_fonts_index": 2,
@@ -655,7 +655,7 @@
       "all_fonts_index": 128,
       "symbol": "NotoSansCanadianAboriginal_Regular_CanAborig_16pt16b",
       "first": 5121,
-      "last": 5749
+      "last": 5750
     },
     {
       "all_fonts_index": 129,
@@ -1518,7 +1518,7 @@
     {
       "all_fonts_index": 276,
       "symbol": "NotoSansArabic_Regular_Jawi_16pt16b",
-      "first": 1696,
+      "first": 1678,
       "last": 1745
     },
     {
@@ -1769,12 +1769,90 @@
     },
     {
       "all_fonts_index": 318,
+      "symbol": "NotoSansBuginese_Regular_Buginese_16pt16b",
+      "first": 6656,
+      "last": 6687
+    },
+    {
+      "all_fonts_index": 319,
+      "symbol": "NotoSansBuginese_Regular_BugineseMarks_16pt7b",
+      "first": 58865,
+      "last": 58870
+    },
+    {
+      "all_fonts_index": 320,
+      "symbol": "NotoSansRejang_Regular_Rejang_16pt16b",
+      "first": 43312,
+      "last": 43359
+    },
+    {
+      "all_fonts_index": 321,
+      "symbol": "NotoSansRejang_Regular_RejangMarks_16pt7b",
+      "first": 58871,
+      "last": 58883
+    },
+    {
+      "all_fonts_index": 322,
+      "symbol": "NotoSansTagalog_Regular_Baybayin_16pt16b",
+      "first": 5888,
+      "last": 5942
+    },
+    {
+      "all_fonts_index": 323,
+      "symbol": "NotoSansTagalog_Regular_BaybayinMarks_16pt7b",
+      "first": 58884,
+      "last": 58886
+    },
+    {
+      "all_fonts_index": 324,
+      "symbol": "NotoSansMandaic_Regular_Mandaic_16pt16b",
+      "first": 2112,
+      "last": 2142
+    },
+    {
+      "all_fonts_index": 325,
+      "symbol": "NotoSansMandaic_Regular_MandaicMarks_16pt7b",
+      "first": 58887,
+      "last": 58889
+    },
+    {
+      "all_fonts_index": 326,
+      "symbol": "NotoSansOsmanya_Regular_Osmanya_16pt16b",
+      "first": 66688,
+      "last": 66729
+    },
+    {
+      "all_fonts_index": 327,
+      "symbol": "NotoSansMongolian_Regular_MongolianExt_14pt16b",
+      "first": 6211,
+      "last": 6263
+    },
+    {
+      "all_fonts_index": 328,
+      "symbol": "NotoSansCanadianAboriginal_Regular_CanNattilik_16pt16b",
+      "first": 72368,
+      "last": 72379
+    },
+    {
+      "all_fonts_index": 329,
+      "symbol": "NotoSans_Regular_LatinMarks_16pt7b",
+      "first": 58890,
+      "last": 58895
+    },
+    {
+      "all_fonts_index": 330,
+      "symbol": "NotoSans_Regular_LatinSuper_16pt16b",
+      "first": 7482,
+      "last": 7482
+    },
+    {
+      "all_fonts_index": 331,
       "symbol": "NotoColorEmoji_Regular_LangFlags_20pt7b",
       "first": 57344,
       "last": 57547
     },
     {
-      "all_fonts_index": 319,
+      "all_fonts_index": 332,
       "symbol": "PolyHintIcons",
       "first": 1048832,
       "last": 1048898

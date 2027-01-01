@@ -158,6 +158,21 @@ fonts:
   - name: Noto Sans Wancho
     url: https://raw.githubusercontent.com/google/fonts/main/ofl/notosanswancho/NotoSansWancho-Regular.ttf
     dest: noto-sans-wancho/NotoSansWancho-Regular.ttf
+  - name: Noto Sans Buginese
+    url: https://raw.githubusercontent.com/google/fonts/main/ofl/notosansbuginese/NotoSansBuginese-Regular.ttf
+    dest: noto-sans-buginese/NotoSansBuginese-Regular.ttf
+  - name: Noto Sans Rejang
+    url: https://raw.githubusercontent.com/google/fonts/main/ofl/notosansrejang/NotoSansRejang-Regular.ttf
+    dest: noto-sans-rejang/NotoSansRejang-Regular.ttf
+  - name: Noto Sans Tagalog
+    url: https://raw.githubusercontent.com/google/fonts/main/ofl/notosanstagalog/NotoSansTagalog-Regular.ttf
+    dest: noto-sans-tagalog/NotoSansTagalog-Regular.ttf
+  - name: Noto Sans Mandaic
+    url: https://raw.githubusercontent.com/google/fonts/main/ofl/notosansmandaic/NotoSansMandaic-Regular.ttf
+    dest: noto-sans-mandaic/NotoSansMandaic-Regular.ttf
+  - name: Noto Sans Osmanya
+    url: https://raw.githubusercontent.com/google/fonts/main/ofl/notosansosmanya/NotoSansOsmanya-Regular.ttf
+    dest: noto-sans-osmanya/NotoSansOsmanya-Regular.ttf
   - name: Noto Emoji (monochrome)
     url: https://raw.githubusercontent.com/google/fonts/main/ofl/notoemoji/NotoEmoji%5Bwght%5D.ttf
     dest: Noto_Emoji/static/NotoEmoji-Medium.ttf

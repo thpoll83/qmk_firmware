@@ -1269,3 +1269,107 @@ languages:
     windows: {klid: "0001043b", why: "Microsoft installs the national layout with the Sámi letters on AltGr; this one types them without it, as Linux and macOS do"}  # Sami Extended Norway
     linux: {xkb: "no(smi)"}
     macos: {source: JulevSami-Norway}
+  bu-ID:
+    windows: {klid: "000b0c00", why: "not on Microsoft's list; the Windows layout for the script"}  # Buginese
+    linux: {none: "no xkb layout types the Buginese script", same_as: windows}
+    macos: {none: "no macOS layout types the Buginese script", same_as: windows}
+  rj-ID:
+    windows: {none: "no Windows layout types the Rejang script", same_as: macos}
+    linux: {none: "no xkb layout types the Rejang script", same_as: macos}
+    macos: {source: Rejang-QWERTY}
+  fb-PH:
+    windows: {none: "no Windows layout types the Baybayin script", same_as: linux}
+    linux: {xkb: "ph(qwerty-bay)"}
+    macos: {none: "no macOS layout types the Baybayin script", same_as: linux}
+  md-IQ:
+    windows: {none: "no Windows layout types the Mandaic script", same_as: macos}
+    linux: {none: "no xkb layout types the Mandaic script", same_as: macos}
+    macos: {source: Mandaic-Arabic}
+  oy-SO:
+    windows: {klid: "000e0c00", why: "not on Microsoft's list; the Windows layout for the script"}  # Osmanya
+    linux: {none: "no xkb layout types the Osmanya script", same_as: windows}
+    macos: {none: "no macOS layout types the Osmanya script", same_as: windows}
+  mz-CN:
+    windows: {none: "no Windows layout types the Manchu letters", same_as: linux}
+    linux: {xkb: "cn(mon_trad_manchu)"}
+    macos: {none: "no macOS layout types the Manchu letters", same_as: linux}
+  xb-CN:
+    windows: {none: "no Windows layout types the Xibe letters", same_as: linux}
+    linux: {xkb: "cn(mon_trad_xibe)"}
+    macos: {none: "no macOS layout types the Xibe letters", same_as: linux}
+  oi-CN:
+    windows: {none: "no Windows layout types the Todo letters", same_as: linux}
+    linux: {xkb: "cn(mon_trad_todo)"}
+    macos: {none: "no macOS layout types the Todo letters", same_as: linux}
+  me-ME:
+    windows: {klid: "00000c1a"}  # Serbian (Cyrillic)
+    linux: {xkb: "me(cyrillic)"}
+    macos: {source: Serbian}
+  nt-CA:
+    windows: {klid: "0002045d", why: "not on Microsoft's list; the Windows layout for Nattilik"}  # Inuktitut - Nattilik
+    linux: {none: "xkb has no layout for Nattilik", offer: "ca(ike)", same_as: macos}
+    macos: {source: Inuktitut-Nattilik}
+  nk-CA:
+    windows: {none: "Windows has no layout for the Inuktitut of Nunavik", offer: "0002045d", same_as: macos}  # Inuktitut - Nattilik
+    linux: {none: "xkb has no layout for the Inuktitut of Nunavik", offer: "ca(ike)", same_as: macos}
+    macos: {source: InuttitutNunavik}
+  kt-CA:
+    windows: {none: "Windows has no layout for Kutenai", offer: "00000409", same_as: linux}  # US
+    linux: {xkb: "ca(kut)"}
+    macos: {none: "Apple has no layout for Kutenai", offer: US, same_as: linux}
+  sp-CA:
+    windows: {none: "Windows has no layout for Secwepemctsín", offer: "00000409", same_as: linux}  # US
+    linux: {xkb: "ca(shs)"}
+    macos: {none: "Apple has no layout for Secwepemctsín", offer: US, same_as: linux}
+  cd-US:
+    windows: {none: "Windows has no layout for Coeur d'Alene", offer: "00000409", same_as: linux}  # US
+    linux: {xkb: "us(crd)"}
+    macos: {none: "Apple has no layout for Coeur d'Alene", offer: US, same_as: linux}
+  ax-US:
+    windows: {none: "Windows has no layout for Atsina", offer: "00000409", same_as: linux}  # US
+    linux: {xkb: "us(ats)"}
+    macos: {none: "Apple has no layout for Atsina", offer: US, same_as: linux}
+  oh-US:
+    windows: {none: "Windows has no layout for Chochenyo", offer: "00000409", same_as: macos}  # US
+    linux: {none: "xkb has no layout for Chochenyo", offer: "us", same_as: macos}
+    macos: {source: Chochenyo}
+  wx-MX:
+    windows: {none: "Windows has no layout for Wixárika", offer: "0000080a", same_as: macos}  # Latin American
+    linux: {none: "xkb has no layout for Wixárika", offer: "latam", same_as: macos}
+    macos: {source: Wixarika}
+  ld-IT:
+    windows: {none: "Windows has no layout for Ladin", offer: "00000410", same_as: linux}  # Italian
+    linux: {xkb: "it(lld)"}
+    macos: {none: "Apple has no layout for Ladin", offer: Italian-Pro, same_as: linux}
+  ov-SE:
+    windows: {none: "Windows has no layout for Elfdalian", offer: "0000041d", same_as: linux}  # Swedish
+    linux: {xkb: "se(ovd)"}
+    macos: {none: "Apple has no layout for Elfdalian", offer: Swedish, same_as: linux}
+  ct-RO:
+    windows: {none: "Windows has no layout for the Crimean Tatar of Dobruja", offer: "0000041f", same_as: linux}  # Turkish Q
+    linux: {xkb: "ro(crh_dobruja)"}
+    macos: {none: "Apple has no layout for the Crimean Tatar of Dobruja", offer: Turkish-QWERTY-PC, same_as: linux}
+  fx-TW:
+    windows: {none: "Windows has no layout for the indigenous languages of Taiwan", offer: "00000409", same_as: linux}  # US
+    linux: {xkb: "tw(indigenous)"}
+    macos: {none: "Apple has no layout for the indigenous languages of Taiwan", offer: US, same_as: linux}
+  xs-TW:
+    windows: {none: "Windows has no layout for Saisiyat", offer: "00000409", same_as: linux}  # US
+    linux: {xkb: "tw(saisiyat)"}
+    macos: {none: "Apple has no layout for Saisiyat", offer: US, same_as: linux}
+  cx-RU:
+    windows: {none: "Windows has no layout for Chuvash in Latin script", offer: "00020409", same_as: linux}  # United States-International
+    linux: {xkb: "ru(cv_latin)"}
+    macos: {none: "Apple has no layout for Chuvash in Latin script", offer: USInternational-PC, same_as: linux}
+  bl-BY:
+    windows: {none: "Windows has no layout for Belarusian in Latin script", offer: "00000415", same_as: linux}  # Polish (Programmers)
+    linux: {xkb: "by(latin)"}
+    macos: {none: "Apple has no layout for Belarusian in Latin script", offer: PolishPro, same_as: linux}
+  pe-ID:
+    windows: {none: "Windows has no layout for Indonesian in Arabic script", same_as: linux}
+    linux: {xkb: "id(pegon-phonetic)"}
+    macos: {none: "Apple has no layout for Indonesian in Arabic script", offer: Jawi-QWERTY, same_as: linux}
+  gc-IE:
+    windows: {none: "Windows has no layout for Irish in the Gaelic type", offer: "00001809", same_as: linux}  # Irish
+    linux: {xkb: "ie(CloGaelach)"}
+    macos: {none: "Apple has no layout for Irish in the Gaelic type", offer: IrishExtended, same_as: linux}

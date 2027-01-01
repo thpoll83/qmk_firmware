@@ -748,6 +748,110 @@
       "wn-IN": {
         "text": "𞋒",
         "flag": true
+      },
+      "bu-ID": {
+        "text": "ᨕ",
+        "flag": true
+      },
+      "rj-ID": {
+        "text": "ꤽ",
+        "flag": true
+      },
+      "fb-PH": {
+        "text": "ᜉ",
+        "flag": true
+      },
+      "md-IQ": {
+        "text": "ࡌ",
+        "flag": true
+      },
+      "oy-SO": {
+        "text": "𐒈",
+        "flag": true
+      },
+      "mz-CN": {
+        "text": "ᠮ",
+        "flag": true
+      },
+      "xb-CN": {
+        "text": "ᠰ",
+        "flag": true
+      },
+      "oi-CN": {
+        "text": "ᡆ",
+        "flag": true
+      },
+      "me-ME": {
+        "text": "Ц",
+        "flag": true
+      },
+      "nt-CA": {
+        "text": "ᓇ",
+        "flag": true
+      },
+      "nk-CA": {
+        "text": "ᓄ",
+        "flag": true
+      },
+      "kt-CA": {
+        "text": "K",
+        "flag": true
+      },
+      "sp-CA": {
+        "text": "S",
+        "flag": true
+      },
+      "cd-US": {
+        "text": "ɫ",
+        "flag": true
+      },
+      "ax-US": {
+        "text": "A",
+        "flag": true
+      },
+      "oh-US": {
+        "text": "Č",
+        "flag": true
+      },
+      "wx-MX": {
+        "text": "Ɨ",
+        "flag": true
+      },
+      "ld-IT": {
+        "text": "Ë",
+        "flag": true
+      },
+      "ov-SE": {
+        "text": "Ą",
+        "flag": true
+      },
+      "ct-RO": {
+        "text": "Ñ",
+        "flag": true
+      },
+      "fx-TW": {
+        "text": "ʉ",
+        "flag": true
+      },
+      "xs-TW": {
+        "text": "S",
+        "flag": true
+      },
+      "cx-RU": {
+        "text": "Ĕ",
+        "flag": true
+      },
+      "bl-BY": {
+        "text": "Ł",
+        "flag": true
+      },
+      "pe-ID": {
+        "text": "ڮ",
+        "flag": true
+      },
+      "gc-IE": {
+        "text": "Ġ",
+        "flag": true
       }
     }
   }

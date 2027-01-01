@@ -1421,3 +1421,32 @@ languages:
     windows: {none: "no Windows layout types the Vithkuqi script", same_as: linux}
     linux: {xkb: "al(veqilharxhi)"}
     macos: {none: "no Apple layout types the Vithkuqi script", same_as: linux}
+  gh-GH:
+    windows: {none: "Windows has no layout for Ga", offer: "00000409", same_as: linux}  # US
+    linux: {xkb: "gh(ga)"}
+    macos: {none: "Apple has no layout for Ga", offer: US, same_as: linux}
+  vn-GH:
+    windows: {none: "Windows has no layout for Avatime", offer: "00000409", same_as: linux}  # US
+    linux: {xkb: "gh(avn)"}
+    macos: {none: "Apple has no layout for Avatime", offer: US, same_as: linux}
+  rf-MA:
+    windows: {none: "Windows has no layout for Tarifit", offer: "00000409", same_as: linux}  # US
+    linux: {xkb: "ma(rif)"}
+    macos: {none: "Apple has no layout for Tarifit", offer: US, same_as: linux}
+  mx-CM:
+    windows: {none: "Windows has no layout for Mmuock", offer: "00000409", same_as: linux}  # US
+    linux: {xkb: "cm(mmuock)"}
+    macos: {none: "Apple has no layout for Mmuock", offer: US, same_as: linux}
+  ag-CM:
+    windows: {none: "Windows has no layout for the languages of Cameroon", offer: "00000409", same_as: linux}  # US
+    linux: {xkb: "cm(qwerty)"}
+    macos: {none: "Apple has no layout for the languages of Cameroon", offer: US, same_as: linux}
+  fr-TG:
+    windows: {klid: "0000040c"}  # French
+    linux: {xkb: "tg"}
+    macos: {source: French-PC}
+  tz-DZ:
+    # The Windows layout for the language, 0000085f, is the French one. It types none of ɛ ɣ ḍ ḥ ṛ ṣ ṭ ẓ.
+    windows: {none: "no Windows layout types its letters", offer: "0000085f"}  # Central Atlas Tamazight
+    linux: {xkb: "dz"}
+    macos: {source: Kabyle-AZERTY}

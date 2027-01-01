@@ -2,6 +2,7 @@
 # data. A key is a language tag, or a language for all its layouts (ar). `why` is required.
 #
 #   also     characters that count as used, although CLDR does not list them for the language
+#   again    characters that show as a hint although another key types them without AltGr
 #   letters  all: every letter and combining mark that AltGr types is used
 #   keep     true, or a list of systems: the hints are a decision of their own; the rule does
 #            not touch them
@@ -230,3 +231,23 @@ vq-AL:
   letters: all
   also: 𐕻 𐖢 𐖋 𐖲 𐖓 𐖺 𐖖 𐖽     # gj rr xh zh: Unicode has not assigned them yet
   why: "The letters of the double sounds (dh gj ll nj rr sh th xh zh) are on AltGr only. CLDR has none."
+fr-TG:
+  also: ǝ ɓ ɖ ƒ ɣ ɦ ɩ ɨ ŋ ɔ ɛ ɗ ʊ ʋ ʒ ƴ ɲ
+  why: "The Linux layout of Togo exists for its AltGr letters ɛ ɔ ɖ ŋ ʊ, which write Ewe and Kabiye. CLDR lists those of French only."
+vn-GH:
+  letters: all
+  why: "The letters ʊ ɩ ɖ ƒ and the tone marks of Avatime are on AltGr. CLDR has no Avatime."
+rf-MA:
+  letters: all
+  why: "The letters of Tarifit that Latin keyboards do not have (ɛ ɣ ḍ ḥ ṣ ṭ ẓ ʷ) are on AltGr only. CLDR has no alphabet of it."
+mx-CM:
+  letters: all
+  again: "\u0301 \u0304 \u0307"
+  why: "The tone marks of the numbers row and the letters ǝ ω ŋ are on AltGr only. CLDR has no Mmuock. AltGr types a tone mark on every key from 6 to = and from A to L, so the three that another key types too are shown as well."
+ag-CM:
+  letters: all
+  again: ʼ
+  why: "The layout is for all languages of Cameroon, and its letters (ɛ ɓ ŋ ə ɔ) are on AltGr only."
+tz-DZ:
+  also: č ǧ ẓ
+  why: "Letters of the Latin alphabet of Tamazight. CLDR lists only ɛ ɣ ḍ ḥ ṛ ṣ ṭ and the letters with ʷ."

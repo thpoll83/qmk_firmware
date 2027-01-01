@@ -106,7 +106,8 @@ class Use:
         if own.get("letters") == "all":
             for pair in (self.typed.get(tag, {}).get(os_name) or {}).values():
                 out |= {c for c in pair if c and unicodedata.category(c[0]) in ("Ll", "Lo", "Mn", "Mc")}
-        return {c for c in out if c not in plain or c in printed}
+        again = set(own.get("again", "").split())
+        return {c for c in out | again if c not in plain or c in printed | again}
 
     def wanted(self, tag, os_name):
         """{row: (character at rest, character while Shift is held)}, "" for no hint; only the

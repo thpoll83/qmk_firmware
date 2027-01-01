@@ -37,6 +37,8 @@ Developers run these by hand, mostly while adding languages (the
 - `_gen_set18_cols.py`: the 18 layouts of language set 18, as set 17. me-ME is a copy of sr-RS.
 - `_gen_set19_cols.py`: the 12 layouts of language set 19, scripts of the past, as set 17. It also makes the
   Shift and AltGr letters of five crowded scripts small.
+- `_gen_set20_cols.py`: the 7 layouts of language set 20, Africa, as set 14. It also puts the tone marks on the
+  dotted circle of the Latin fonts.
 - `_gen_set16_cols.py`: the 8 layouts of language set 16, from the one system that has the layout, and
   Lule Sámi in Norway from Northern Sámi. `--altgr` as in `_gen_set12_cols.py`.
 - `_gen_set15_cols.py`: the 6 layouts of language set 15, from the reference layout of each. `--altgr`

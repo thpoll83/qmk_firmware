@@ -9863,3 +9863,130 @@ nt-CA:
     KC_QUOTE: {altgr: "PUNCT_2018"}
     KC_COMMA: {altgr: ""}
     KC_DOT: {altgr: "LATIN_0142"}
+fr-TG:
+  linux:
+    KC_M: {caps: ","}
+    KC_1: {caps: "&"}
+    KC_2: {caps: "É"}
+    KC_3: {caps: "QUOTE"}
+    KC_4: {caps: "'"}
+    KC_5: {caps: "("}
+    KC_6: {caps: "-"}
+    KC_7: {caps: "È"}
+    KC_8: {caps: "_"}
+    KC_9: {caps: "Ç"}
+    KC_0: {caps: "À"}
+    KC_MINUS: {caps: ")"}
+    KC_EQUAL: {caps: "EQUALS"}
+    KC_LBRC: {caps: "^"}
+    KC_RBRC: {caps: "$"}
+    KC_BACKSLASH: {caps: "*"}
+    KC_QUOTE: {caps: "Ù"}
+    KC_COMMA: {caps: ";", altgr: ""}
+    KC_DOT: {caps: ":"}
+    KC_SLASH: {caps: "!"}
+    KC_Q: {altgr: ""}
+    KC_W: {altgr: "LATIN_0292"}
+    KC_X: {altgr: ""}
+    KC_GRAVE: {shift: "", caps: ""}
+    KC_A: {altgr: "LATIN_01DD"}
+    KC_B: {altgr: "LATIN_0253"}
+    KC_D: {altgr: "LATIN_0256"}
+    KC_F: {altgr: "LATIN_0192"}
+    KC_G: {altgr: "LATIN_0263"}
+    KC_H: {altgr: "ɦ"}
+    KC_I: {altgr: "ɩ"}
+    KC_J: {altgr: "LATIN_0268"}
+    KC_N: {altgr: "LATIN_014B"}
+    KC_O: {altgr: "LATIN_0254"}
+    KC_R: {altgr: "LATIN_025B"}
+    KC_T: {altgr: "LATIN_0257"}
+    KC_U: {altgr: "ʊ"}
+    KC_V: {altgr: "LATIN_028B"}
+    KC_Y: {altgr: "LATIN_01B4"}
+    KC_SEMICOLON: {altgr: "LATIN_0272"}
+  macos:
+    KC_M: {caps: ","}
+    KC_1: {caps: "&", altgr: "DBL_ANGLE_QMARK_R"}
+    KC_2: {caps: "É"}
+    KC_3: {caps: "QUOTE"}
+    KC_4: {caps: "'"}
+    KC_5: {caps: "("}
+    KC_6: {caps: "-"}
+    KC_7: {caps: "È"}
+    KC_8: {caps: "_"}
+    KC_9: {caps: "Ç"}
+    KC_0: {caps: "À"}
+    KC_MINUS: {caps: ")"}
+    KC_EQUAL: {caps: "EQUALS"}
+    KC_LBRC: {caps: "^", altgr: "LATIN_00F4"}
+    KC_RBRC: {caps: "$"}
+    KC_BACKSLASH: {caps: "*"}
+    KC_QUOTE: {caps: "Ù"}
+    KC_GRAVE: {shift: 'U"\x19" U">"'}
+    KC_COMMA: {caps: ";", altgr: "ARMENIAN_2026"}
+    KC_DOT: {caps: ":", altgr: "DEVISION_SIGN"}
+    KC_SLASH: {caps: "!"}
+    KC_F: {altgr: "LATIN_0192"}
+    KC_I: {altgr: "I_WITH_CIRCUMF_SMALL"}
+    KC_O: {altgr: "LATIN_0153"}
+    KC_NONUS_BACKSLASH: {altgr: "DBL_ANGLE_QMARK_L"}
+
+tz-DZ:
+  linux:
+    KC_M: {caps: ","}
+    KC_1: {caps: "&"}
+    KC_2: {caps: "É"}
+    KC_3: {caps: "QUOTE"}
+    KC_4: {caps: "'"}
+    KC_5: {caps: "("}
+    KC_6: {caps: "-"}
+    KC_7: {caps: "È"}
+    KC_8: {caps: "_"}
+    KC_9: {caps: "Ç", altgr: ""}
+    KC_0: {caps: "À"}
+    KC_MINUS: {caps: ")"}
+    KC_EQUAL: {caps: "EQUALS"}
+    KC_LBRC: {caps: "DK_CIRCUMFLEX"}
+    KC_RBRC: {caps: "$", altgr: ""}
+    KC_BACKSLASH: {caps: "*"}
+    KC_QUOTE: {caps: "Ù"}
+    KC_COMMA: {caps: ";", altgr: "MUL_SIGN"}
+    KC_DOT: {caps: ":", altgr: "DEVISION_SIGN"}
+    KC_SLASH: {caps: "!"}
+    KC_NONUS_BACKSLASH: {caps: "<", altgr: ""}
+    KC_X: {altgr: ""}
+    KC_Z: {altgr: ""}
+    KC_GRAVE: {shift: 'U"\x19" SUPER_SCRIPT_3'}
+    KC_F: {altgr: "PUNCT_2018"}
+  macos:
+    KC_M: {caps: ","}
+    KC_6: {base: 'U"\f\f\f" SECTION', altgr: ""}
+    KC_8: {base: "!", altgr: ""}
+    KC_MINUS: {base: "CEDILLA", shift: "_", caps: "CEDILLA", altgr: "-"}
+    KC_EQUAL: {base: "MOD_BREVE", shift: "ACUTE_ACCENT", caps: "MOD_BREVE", altgr: "EQUALS"}
+    KC_LBRC: {base: "LATIN_025B", shift: "LATIN_0190", altgr: "["}
+    KC_RBRC: {base: "VIET_DC_0323", shift: "", altgr: "]"}
+    KC_BACKSLASH: {base: "ˇ", shift: "^", caps: "ˇ", altgr: "BACKSLASH"}
+    KC_QUOTE: {base: "LATIN_0263", shift: "Ɣ"}
+    KC_GRAVE: {base: "MOD_SMALL_W", shift: 'U"\x19" DEGREE', caps: "MOD_SMALL_W", altgr: "GRAVE_ACCENT"}
+    KC_SLASH: {base: "LATIN_01DD", shift: "LATIN_018E"}
+    KC_NONUS_BACKSLASH: {base: 'U"\f\f\f" SECTION', shift: 'U"\f\f\f" PLUS_MINUS', caps: 'U"\f\f\f" SECTION', altgr: ""}
+    KC_C: {altgr: ""}
+    KC_D: {altgr: ""}
+    KC_E: {altgr: ""}
+    KC_G: {altgr: ""}
+    KC_H: {altgr: ""}
+    KC_O: {altgr: ""}
+    KC_R: {altgr: ""}
+    KC_S: {altgr: ""}
+    KC_T: {altgr: ""}
+    KC_V: {altgr: ""}
+    KC_W: {altgr: ""}
+    KC_2: {altgr: ""}
+    KC_3: {altgr: ""}
+    KC_4: {altgr: ""}
+    KC_5: {altgr: ""}
+    KC_7: {altgr: ""}
+    KC_9: {altgr: ""}
+    KC_0: {altgr: ""}

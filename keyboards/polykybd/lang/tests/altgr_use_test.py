@@ -20,7 +20,7 @@ class AltgrUseTest(unittest.TestCase):
     def test_decisions_name_a_layout_and_a_reason(self):
         for tag, d in self.use.decided.items():
             self.assertTrue(tag in self.use.tabs or any(t[:2] == tag for t in self.use.tabs), tag)
-            self.assertLessEqual(set(d), {"also", "letters", "keep", "repeats", "why"}, tag)
+            self.assertLessEqual(set(d), {"also", "again", "letters", "keep", "repeats", "why"}, tag)
             self.assertGreater(len(d["why"]), 20, tag)
             self.assertEqual(d.get("letters", "all"), "all", tag)
             self.assertEqual(d.get("repeats", "held"), "held", tag)

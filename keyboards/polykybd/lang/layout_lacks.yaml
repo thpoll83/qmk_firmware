@@ -33,6 +33,7 @@ system-default:
     fr-CD: {windows: "æ œ"}
     fr-CI: {windows: "æ œ"}
     fr-CM: {windows: "æ œ"}
+    fr-TG: {windows: "æ œ"}
     fr-SN: {windows: "æ œ"}
     fr-MG: {windows: "æ œ"}
     fr-NC: {windows: "æ œ"}
@@ -44,7 +45,8 @@ system-default:
 xkb-default:
   why: >-
     xkb has these letters only in another variant of the language (te-IN in(tel-sarala),
-    gu-IN in(guj-kagapa), or-IN in(ori-bolnagri), th-TH th(tis), fr-FR fr(oss)), in a
+    gu-IN in(guj-kagapa), or-IN in(ori-bolnagri), th-TH th(tis), fr-FR fr(oss), tz-DZ
+    dz(azerty-deadkeys)), in a
     phonetic layout (as-IN, bn-*), or in the layout of another language. The desktops
     select this one, and its keys match the other systems.
   lacks:
@@ -52,6 +54,7 @@ xkb-default:
     fr-CD: {linux: "œ"}
     fr-CI: {linux: "œ"}
     fr-CM: {linux: "œ"}
+    fr-TG: {linux: "æ œ"}
     fr-SN: {linux: "œ"}
     fr-MG: {linux: "œ"}
     fr-NC: {linux: "œ"}
@@ -71,6 +74,7 @@ xkb-default:
     ff-GH: {linux: "ŋ ɓ"}
     ln-CD: {linux: "ɔ ɔ́ ɔ̂ ɔ̌ ɛ ɛ́ ɛ̂ ɛ̌"}
     th-TH: {linux: "๎"}
+    tz-DZ: {linux: "gʷ kʷ"}
 
 no-layout:
   why: >-

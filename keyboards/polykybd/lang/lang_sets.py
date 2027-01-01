@@ -69,6 +69,7 @@ PRIVATE_TAG_LANGS = {
     "kt": "kut", "sp": "shs", "cd": "crd", "ax": "ats", "oh": "cst", "wx": "hch",
     "ld": "lld", "ov": "ovd", "fx": "fox", "xs": "xsy",
     "cp": "cop", "ot": "ota", "ok": "otk", "ec": "ett",
+    "gh": "gaa", "vn": "avn", "rf": "rif", "mx": "bai", "ag": "mul",
 }
 
 # A second layout of a language that is already built in, whose tag keeps the language's
@@ -107,6 +108,7 @@ PRIVATE_TAG_VARIANTS = {
     "pg": ("lzh", "Phag"),  # Phags-pa script; CLDR gives it Literary Chinese
     "mv": ("mr", "Modi"),   # Marathi in Modi script
     "vq": ("sq", "Vith"),   # Albanian in Vithkuqi script
+    "tz": ("tzm", "Latn"),  # Central Atlas Tamazight in Latin script, as Windows names it
 }
 
 # What the language key of such a layout shows instead of the tag without its middle

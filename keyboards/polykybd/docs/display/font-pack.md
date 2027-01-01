@@ -83,7 +83,7 @@ flashes all stale bundles, `flash <id>` force-flashes one).
     | `ancient` | runes, Gothic, Ogham, cuneiform, Glagolitic, Coptic, Avestan, Old Turkic, Old Hungarian, Old Italic, Phags-pa, Vithkuqi | `0x99000` | 64 KB | 61 KB |
     | `emoji` | | `0xA9000` | 256 KB | 220 KB |
     | `flags` | | `0xE9000` | 128 KB | 87 KB |
-    | `latinbig` | Latin, Greek and Cyrillic: the bigger sizes, and letters joined with a mark | `0x149000` | 220 KB | 191 KB |
+    | `latinbig` | Latin, Greek and Cyrillic: the bigger sizes, and letters joined with a mark | `0x149000` | 220 KB | 192 KB |
 
     ⚠️ Put a new script where it belongs (maintainer's rule, 2026-12-31). When that bundle is
     full, change the slots: a new `layout_version`, a new `PROTOCOL_VERSION`, and a gate in the

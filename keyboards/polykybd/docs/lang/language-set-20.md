@@ -16,12 +16,17 @@ layouts of the three systems. 350 → 357 languages. Linux (xkb) has a layout fo
 Example, the A key of ag-CM: a at rest, with the small ɛ of AltGr beside it. Shift shows A and Ɛ,
 AltGr shows ɛ large.
 
-Where a system has no layout, it shows the characters of the Linux layout (`same_as` in
-[`os_layouts.yaml`](../../lang/os_layouts.yaml)), and the keyboard types them as Unicode there. The
+The last five have only a Linux layout. On Windows and macOS they show the characters of the Linux layout
+(`same_as` in [`os_layouts.yaml`](../../lang/os_layouts.yaml)). The Windows column of tz-DZ has no
+`same_as`: it shows the keys of Kabyle (kb-DZ), because the Windows layout for the language, `0000085f`,
+types none of ɛ ɣ ḍ ḥ ṛ ṣ ṭ ẓ.
+
+Where the system has no layout, the keyboard types these characters as Unicode. That needs typing mode 3
+or 4 and a working Unicode input on the computer: [user-languages.md](../features/user-languages.md). The
 host offers the US layout for the last five.
 
-`lang/scripts/_gen_set20_cols.py` writes the columns. `lang/tests/set20_test.py` fails when a letter is
-missing.
+`lang/scripts/_gen_set20_cols.py` writes the columns. `lang/tests/set20_test.py` checks the special letters
+of the last five, and ǝ ɲ ʒ of fr-TG on Linux. It does not check every letter of fr-TG.
 
 ## Decisions
 

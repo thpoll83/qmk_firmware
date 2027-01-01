@@ -417,6 +417,11 @@ letters nihao, Esc forgets them.
   sign where it looks different (。、《》【】). Quotes, `$`, `^` and `_` stay as they are. In English
   (`KC_IME`) and without the host the keys type and show what they did before. The list is
   `chinese_sign()` in `base/chinese_typing.h`.
+- **`.` `,` `:` stay Latin directly after a digit**: `1.5`, `1,000`, `12:30`. Any other key than
+  Shift, a layer key or a digit ends that, so `1 .` gives `1 。`. A digit that picks a candidate does
+  not count, a keypad digit does (with Num Lock). On the half with the USB cable the status display
+  shows `1.5` in a frame meanwhile. The keycap changes from 。 to `.` when no other key follows
+  for 300 ms (`AFTER_DIGIT_SETTLED_MS`, `TYPING_AFTER_DIGIT`), because the change redraws all keycaps.
 - **The digits on zh-CN and zh-HK** pick also before the candidates are drawn. A digit without a
   candidate does nothing while letters wait.
 - **At most 64 letters wait**, as for Japanese. A further letter does nothing.

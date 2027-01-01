@@ -84,7 +84,7 @@ class ComputerLog {
         text += static_cast<char>(0x80 | (c & 0x3F));
     }
     static std::string name(uint8_t k) {
-        static const std::map<uint8_t, std::string> names = {{KC_ENTER, "<Enter>"}, {KC_ESCAPE, "<Esc>"}, {KC_BACKSPACE, "<Bspc>"}, {KC_SPACE, " "}, {KC_LEFT, "<Left>"}, {KC_DOT, "."}, {KC_COMMA, ","}, {KC_MINUS, "-"}, {KC_LANGUAGE_1, "<Lang1>"}};
+        static const std::map<uint8_t, std::string> names = {{KC_ENTER, "<Enter>"}, {KC_ESCAPE, "<Esc>"}, {KC_BACKSPACE, "<Bspc>"}, {KC_SPACE, " "}, {KC_LEFT, "<Left>"}, {KC_DOT, "."}, {KC_COMMA, ","}, {KC_SEMICOLON, ";"}, {KC_KP_1, "<Kp1>"}, {KC_MINUS, "-"}, {KC_LANGUAGE_1, "<Lang1>"}};
         if (names.count(k)) return names.at(k);
         if (k >= KC_A && k <= KC_Z) return std::string(1, static_cast<char>('a' + k - KC_A));
         return std::string(1, "1234567890"[k - KC_1]);

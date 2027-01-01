@@ -106,10 +106,18 @@ class ChineseTyping : public TestFixture {
         keys_.at(kc).release();
         run_one_scan_loop();
     }
-    // Each character is the key of a US keyboard. Upper case: with Shift.
+    // Each character is the key of a US keyboard. Upper case: with Shift, but K is the keypad's 1.
     void type(const std::string& s) {
         for (char c : s) {
-            if (c >= 'A' && c <= 'Z') {
+            if (c == 'K') {
+                tap_other(KC_KP_1);
+            } else if (c == ':') {
+                keys_.at(KC_LEFT_SHIFT).press();
+                run_one_scan_loop();
+                tap_other(KC_SEMICOLON);
+                keys_.at(KC_LEFT_SHIFT).release();
+                run_one_scan_loop();
+            } else if (c >= 'A' && c <= 'Z') {
                 keys_.at(KC_LEFT_SHIFT).press();
                 run_one_scan_loop();
                 tap(KC_A + (c - 'A'));
@@ -126,7 +134,7 @@ class ChineseTyping : public TestFixture {
             } else if (c == '<') {
                 tap(KC_BACKSPACE);
             } else {
-                tap_other(c == '\n' ? KC_ENTER : c == '\033' ? KC_ESCAPE : c == '\'' ? KC_QUOTE : c == ',' ? KC_COMMA : c == '.' ? KC_DOT : KC_LEFT);
+                tap_other(c == '\n' ? KC_ENTER : c == '\033' ? KC_ESCAPE : c == '\'' ? KC_QUOTE : c == ',' ? KC_COMMA : c == '.' ? KC_DOT : c == ';' ? KC_SEMICOLON : KC_LEFT);
             }
         }
     }
@@ -240,16 +248,102 @@ TEST_F(ChineseTyping, TheKeyboardTypesChineseSigns) {
         EXPECT_EQ(chinese_sign(IME_SCRIPT_PINYIN, cp), want);
         EXPECT_EQ(chinese_sign(IME_SCRIPT_CANGJIE, cp), cp == '[' || cp == ']' ? 0u : want) << "they are on Shift there";
         EXPECT_EQ(chinese_sign(IME_SCRIPT_ZHUYIN, cp), 0u);
-        EXPECT_EQ(chinese_sign_legend(IME_SCRIPT_PINYIN, plain)[0], want && want < 0xFF00 ? want : cp);
-        EXPECT_EQ(chinese_sign_legend(IME_SCRIPT_KANA, plain), plain);
+        EXPECT_EQ(chinese_sign_legend(IME_SCRIPT_PINYIN, plain, false)[0], want && want < 0xFF00 ? want : cp);
+        EXPECT_EQ(chinese_sign_legend(IME_SCRIPT_PINYIN, plain, true)[0], want && want < 0xFF00 && cp != '.' ? want : cp);
+        EXPECT_EQ(chinese_sign_in_number(cp), cp == '.' || cp == ',' || cp == ':');
+        EXPECT_EQ(chinese_sign_legend(IME_SCRIPT_KANA, plain, false), plain);
     }
-    EXPECT_EQ(chinese_sign_legend(IME_SCRIPT_PINYIN, nullptr), nullptr);
+    EXPECT_EQ(chinese_sign_legend(IME_SCRIPT_PINYIN, nullptr, false), nullptr);
     user_lang_set_typing(UOUT_TYPE_LEGENDS_US);
     type(".,");
     EXPECT_EQ(all_sent(), "。，") << "not the keys of the US layout";
     tap(MOCK_IME);
     type(".,");
     EXPECT_EQ(all_sent(), ".,");
+}
+
+TEST_F(ChineseTyping, SignsInANumberStayLatin) {
+    for (const poly_lang_t lang : {LANG_ZHCN, LANG_ZHHK}) {
+        mock_state.lang = lang;
+        run_one_scan_loop();
+        for (const uint8_t mode : {UOUT_TYPE_LEGENDS, UOUT_TYPE_LEGENDS_US}) {
+            user_lang_set_typing(mode);
+            type("1.5");
+            EXPECT_EQ(all_sent(), "1.5");
+            type("1,000.");
+            EXPECT_EQ(all_sent(), "1,000.");
+            EXPECT_FALSE(user_lang_type_after_digit(false)) << "only directly after the digit";
+            type(".");
+            EXPECT_EQ(all_sent(), "。");
+        }
+    }
+}
+
+// The second <Shift>: it is still held after a character that goes out without it.
+TEST_F(ChineseTyping, TheColonOfATimeStaysLatin) {
+    type("12:30");
+    EXPECT_EQ(all_sent(), "12<Shift>:<Shift>30") << "Shift does not end the number";
+    type(":");
+    EXPECT_EQ(all_sent(), "<Shift>:<Shift>");
+    type(":");
+    EXPECT_EQ(all_sent(), "<Shift>：<Shift>");
+    type("5;");
+    EXPECT_EQ(all_sent(), "5；") << "only . , :";
+}
+
+TEST_F(ChineseTyping, AnotherKeyEndsTheNumber) {
+    type("1 .1<.1\n.");
+    EXPECT_EQ(all_sent(), "1 。1<Bspc>。1<Enter>。");
+    type("1");
+    tap(MOCK_IME);
+    tap(MOCK_IME);
+    type(".");
+    EXPECT_EQ(all_sent(), "1。");
+    type("1");
+    mock_state.lang = LANG_ZHHK;
+    run_one_scan_loop();
+    type(".");
+    EXPECT_EQ(all_sent(), "1。") << "another language";
+}
+
+TEST_F(ChineseTyping, ADigitThatPicksIsNoNumber) {
+    type("nihao1");
+    EXPECT_FALSE(user_lang_type_after_digit(false));
+    EXPECT_TRUE(answer(5, u"你好"));
+    type(".");
+    EXPECT_EQ(all_sent(), "你好。");
+}
+
+TEST_F(ChineseTyping, ANumberBehindTextThatTheHostConverts) {
+    type("nihao ");
+    type("3.5");
+    EXPECT_TRUE(answer(5, u"你好"));
+    EXPECT_EQ(all_sent(), "你好3.5");
+}
+
+TEST_F(ChineseTyping, TheKeypadTypesNumbersToo) {
+    type("K.");
+    EXPECT_EQ(all_sent(), "<Kp1>。") << "without Num Lock it is the End key";
+    led_t led    = {};
+    led.num_lock = true;
+    driver.set_leds(led.raw);
+    type("K.");
+    EXPECT_EQ(all_sent(), "<Kp1>.");
+    driver.set_leds(0);
+}
+
+TEST_F(ChineseTyping, TheKeycapsChangeOnlyAfterAPause) {
+    type("1");
+    EXPECT_TRUE(user_lang_type_after_digit(false));
+    EXPECT_FALSE(user_lang_type_after_digit(true));
+    idle_for(300);
+    EXPECT_TRUE(user_lang_type_after_digit(true));
+    mock_state.lang = LANG_ZHTW;
+    EXPECT_FALSE(user_lang_type_after_digit(false)) << "its signs are not on these keys";
+    mock_state.lang = LANG_ZHCN;
+    type("a\033");
+    EXPECT_FALSE(user_lang_type_after_digit(true));
+    EXPECT_EQ(all_sent(), "1");
 }
 
 TEST_F(ChineseTyping, AnApostropheSeparatesSyllables) {

@@ -35,7 +35,7 @@ from PIL import Image, ImageDraw
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import jamo_small  # noqa: E402  (the path is set above)
-from status_oled_preview import kana_small  # noqa: E402
+from status_oled_preview import NUMBER_MARK, kana_small, round_rect  # noqa: E402
 
 FONTDIR = os.path.normpath(os.path.join(HERE, "..", "..", "fonts"))
 
@@ -221,7 +221,18 @@ def draw_kana(setpix, top_y, text, blink_on=True):
                     setpix(4 + x + col, top_y + line * 12 + y)
 
 
-def build(side, nano, tiny, icons, world, contrast=35, layout_name=SHORT_NAMES[0], lang='en-US', wpm=0, syllable=None, done='', kana=None):
+def draw_number_mark(setpix, top_y):
+    """Mirror of pdraw_number_mark() in split42/status_oled.c."""
+    round_rect(setpix, 5, top_y + 16, 22, 16, 3)
+    glyphs = kana_small()
+    for i, ch in enumerate(NUMBER_MARK):
+        for y, row in enumerate(glyphs[ch][1]):
+            for col in range(6):
+                if row >> (5 - col) & 1:
+                    setpix(7 + i * 6 + col, top_y + 18 + y)
+
+
+def build(side, nano, tiny, icons, world, contrast=35, layout_name=SHORT_NAMES[0], lang='en-US', wpm=0, syllable=None, done='', kana=None, after_digit=False):
     """side 'L' (USB host, brightness+WPM) or 'R' (Link bridge, locks)."""
     waits = syllable is not None or kana is not None
     pts = set()
@@ -245,6 +256,8 @@ def build(side, nano, tiny, icons, world, contrast=35, layout_name=SHORT_NAMES[0
             draw_syllables(setp, 43, syllable, done)
         elif kana is not None:
             draw_kana(setp, 43, kana)
+            if after_digit:
+                draw_number_mark(setp, 43)
         else:
             draw_text_center(setp, nano, LAYOUT_NAME_BASE, layout_name)
             draw_brightness(setp, contrast, 82)
@@ -258,6 +271,8 @@ def build(side, nano, tiny, icons, world, contrast=35, layout_name=SHORT_NAMES[0
             draw_syllables(setp, 64, syllable, done)
         elif kana is not None:
             draw_kana(setp, 64, kana)
+            if after_digit:
+                draw_number_mark(setp, 64)
         gh = 0 if waits else draw_glyph_half(setp, world, (P_W - 20) // 2, 68, 0x1F310)
         for half in range(0 if waits else 2):
             # ulang_code_part(): split at the hyphen ("haw-US" -> "haw" / "US").
@@ -310,11 +325,14 @@ def main():
                     'as each looks when it has the USB cable')
     ap.add_argument('--kana', metavar='TEXT', help='the Japanese text that waits, e.g. かんj; drawn on both sides like --syllable')
     ap.add_argument('--done', metavar='KEYS', default='', help='with --syllable: the keys of the syllable that was typed last, in the frame')
+    ap.add_argument('--after-digit', action='store_true', help='zh-CN and zh-HK: the last key was a digit, so . , : are Latin')
     args = ap.parse_args()
+    if args.after_digit:
+        args.kana = ''
 
     nano, tiny, icons, world = load()
-    L = build('L', nano, tiny, icons, world, syllable=args.syllable, done=args.done, kana=args.kana)
-    R = build('R', nano, tiny, icons, world, syllable=args.syllable, done=args.done, kana=args.kana)
+    L = build('L', nano, tiny, icons, world, syllable=args.syllable, done=args.done, kana=args.kana, after_digit=args.after_digit)
+    R = build('R', nano, tiny, icons, world, syllable=args.syllable, done=args.done, kana=args.kana, after_digit=args.after_digit)
 
     if args.diag:
         # Exercise EVERY short layout name — glyph widths differ, so a clip specific

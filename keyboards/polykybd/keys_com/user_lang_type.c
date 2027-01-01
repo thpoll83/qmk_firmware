@@ -77,6 +77,11 @@ static hangul_t s_hangul_done;
 // rate of the cursor on the idle screens (SI_BLINK_MS).
 #define WAIT_BLINK_MS 530u
 static uint32_t s_wait_time;
+// The last key typed a digit, and when; and the same before the key that is handled now. `settled`
+// for the keycaps: each change redraws all of them (50 to 107 ms).
+#define AFTER_DIGIT_SETTLED_MS 300u
+static bool     s_after_digit, s_was_after_digit;
+static uint32_t s_digit_time;
 // The pause after each character of a Japanese text that is sent. One takes about 50 ms, in
 // which no key is read. The debounce then has to see a key twice, 5 ms apart: without
 // the pause it misses a tap that is shorter than two characters.
@@ -263,6 +268,16 @@ bool user_lang_type_digits_pick(void) {
     return makes(get_local_state()->lang) == MAKES_CHINESE && !s_chinese_latin && kana_waiting(&s_kana) && chinese_digits_pick(user_lang_type_script());
 }
 
+bool user_lang_type_after_digit(bool settled) {
+    if (!s_after_digit || s_chinese_latin || makes(get_local_state()->lang) != MAKES_CHINESE || !chinese_digits_pick(user_lang_type_script())) return false;
+    return !settled || timer_elapsed32(s_digit_time) >= AFTER_DIGIT_SETTLED_MS;
+}
+
+static void typed_digit(void) {
+    s_after_digit = true;
+    s_digit_time  = timer_read32();
+}
+
 // Another language, or a typing mode in which the keyboard does not make the text: what waits
 // is forgotten (maintainer's rule, 2026-12-31). Text that has ended still goes out.
 static void drop_after_switch(void) {
@@ -270,6 +285,7 @@ static void drop_after_switch(void) {
     const makes_t     now   = makes(lang);
     const bool        other = lang != s_text_lang;
     s_text_lang             = lang;
+    if (other) s_after_digit = false;
     if (other || now != MAKES_HANGUL) {
         hangul_flush(&s_hangul);
         s_hangul_done = (hangul_t){0};
@@ -404,6 +420,9 @@ void user_lang_type_early(uint16_t keycode, const keyrecord_t* record, bool only
         // come before the text, and GUI released for it alone opens the start menu.
         const makes_t now = makes(get_local_state()->lang);
         if (!(only_wakes && dropped_on_wake(keycode))) {
+            s_was_after_digit = s_after_digit;
+            // Shift and the layer keys leave it: the colon is Shift + semicolon.
+            if (!keeps_text(keycode, record) || key_row(tapped_keycode(keycode, record)) < ULANG_KEYS) s_after_digit = false;
             if (now == MAKES_NONE || !keeps_text(keycode, record)) {
                 user_lang_type_end_text();
             } else if (!keeps_kana(now)) {
@@ -547,6 +566,7 @@ bool user_lang_type_record(uint16_t keycode, keyrecord_t* record) {
     s_dead_lang           = lang;
     const uint16_t tapped = tapped_keycode(keycode, record);
     const uint8_t  row    = key_row(tapped);
+    if (made == MAKES_CHINESE && tapped >= KC_KP_1 && tapped <= KC_KP_0 && host_keyboard_led_state().num_lock) typed_digit();
     if (s_dead.n && (row == ULANG_KEYS || (tapped >= KC_ENTER && tapped <= KC_SPACE))) {
         const uint8_t mods = get_mods() | get_oneshot_mods();
         if (end_dead(tapped, (mods & (MOD_MASK_CTRL | MOD_MASK_GUI | MOD_BIT_LALT)) != 0)) return typed_here(record);
@@ -571,7 +591,9 @@ bool user_lang_type_record(uint16_t keycode, keyrecord_t* record) {
         const bool      chinese                          = made == MAKES_CHINESE && !s_chinese_latin;
         uint32_t        sign_legend[UOUT_PRESS_TEXT + 1] = {0};
         if (chinese && !m.command && ltype_text(legend, m.altgr, m.shift, lang_mark_text, sign_legend) == 1u) {
-            const uint32_t cp = chinese_sign(user_lang_type_script(), sign_legend[0]);
+            const bool     in_number = s_was_after_digit && chinese_sign_in_number(sign_legend[0]);
+            const uint32_t cp        = in_number ? 0u : chinese_sign(user_lang_type_script(), sign_legend[0]);
+            if (sign_legend[0] >= '0' && sign_legend[0] <= '9') typed_digit();
             if (cp) {
                 sign_legend[0] = cp;
                 legend         = sign_legend;

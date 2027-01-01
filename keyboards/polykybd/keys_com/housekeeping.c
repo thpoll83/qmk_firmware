@@ -224,10 +224,11 @@ void master_state_sync_tick(void) {
             request_disp_refresh();   // OS or auto/pin mode changed -> re-render legends + icon
         }
         user_lang_type_task();
-        const uint8_t typing = (user_lang_type_latin() ? TYPING_LATIN : 0u) | (user_lang_type_makes_text() ? TYPING_MAKES_TEXT : 0u);
+        const uint8_t typing = (user_lang_type_latin() ? TYPING_LATIN : 0u) | (user_lang_type_makes_text() ? TYPING_MAKES_TEXT : 0u) |
+                               (user_lang_type_after_digit(true) ? TYPING_AFTER_DIGIT : 0u);
         if (access_local_state()->typing_flags != typing) {
             access_local_state()->typing_flags = typing;
-            request_disp_refresh();   // Hangul or Latin letters, or the legend of KC_IME
+            request_disp_refresh();   // Hangul or Latin letters, the legend of KC_IME or of the full stop
         }
         // Master-authoritative glyph script; the slave re-renders on the diff. During
         // the tutorial's chapter 3 the preview's script is used instead

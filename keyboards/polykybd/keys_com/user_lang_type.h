@@ -38,6 +38,9 @@ ime_script_t user_lang_type_script(void);
 bool    user_lang_type_digits_pick(void);
 // The keys of a Korean or Chinese keyboard type Latin letters now, and the keycaps show en-US.
 bool    user_lang_type_latin(void);
+// The last key typed a digit, and . , : after it stay Latin signs (zh-CN and zh-HK). `settled`:
+// for the keycaps, only when no other key followed soon, so that typing a number redraws nothing.
+bool    user_lang_type_after_digit(bool settled);
 // Type the text that waits, before something else types: the Intl letters have plain
 // keycodes, so user_lang_type_early() cannot tell them from a letter key.
 void    user_lang_type_end_text(void);
@@ -72,6 +75,7 @@ static inline bool    user_lang_type_record(uint16_t keycode, keyrecord_t* recor
 static inline uint8_t user_lang_type_display_mods(void) { return 0; }
 static inline bool    user_lang_type_ime_key(void) { return false; }
 static inline bool    user_lang_type_latin(void) { return false; }
+static inline bool    user_lang_type_after_digit(bool settled) { (void)settled; return false; }
 static inline bool    user_lang_type_syllable(uint32_t text[HANGUL_MAX_KEYS + 1]) { (void)text; return false; }
 static inline void    user_lang_type_done(uint32_t text[HANGUL_MAX_KEYS + 1]) { text[0] = 0; }
 static inline bool    user_lang_type_blink_on(void) { return true; }

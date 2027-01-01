@@ -300,6 +300,14 @@ static void draw_kana(int8_t left, int8_t right, int8_t baseline, const uint32_t
     }
 }
 
+// The signs . , : are Latin now, because a digit is before the cursor: in the same row and frame
+// as a Korean syllable that is done.
+static void draw_number_mark(int8_t right, int8_t baseline) {
+    const int8_t width = 3 * KANA_SMALL_LATIN + 4, x = (int8_t)(right - width);
+    kdisp_draw_round_rect(x, (int8_t)(baseline - KANA_SMALL_SIZE + 1), width, KANA_SMALL_SIZE + 4, 3);
+    draw_kana((int8_t)(x + 2), (int8_t)(right - 2), baseline, (const uint32_t*)CHINESE_NUMBER_MARK, 3, 0);
+}
+
 // The row of the text that the keyboard makes itself. False: it makes none now.
 static bool draw_waiting_text(int8_t left, int8_t right, int8_t baseline) {
     uint32_t text[KANA_ROW_MAX];
@@ -311,6 +319,7 @@ static bool draw_waiting_text(int8_t left, int8_t right, int8_t baseline) {
     }
     if(!user_lang_type_kana(text, KANA_ROW_MAX, &n, &open)) return false;
     draw_kana(left, right, baseline, text, n, open);
+    if (n == 0 && user_lang_type_after_digit(false)) draw_number_mark(right, baseline);
     return true;
 }
 

@@ -80,11 +80,19 @@ static inline uint32_t chinese_sign(ime_script_t script, uint32_t cp) {
     }
 }
 
+// The signs that stay Latin directly after a digit: 1.5, 1,000, 12:30.
+static inline bool chinese_sign_in_number(uint32_t cp) {
+    return cp == '.' || cp == ',' || cp == ':';
+}
+
+// On the status display, in a frame, while they do. Three characters of KANA_SMALL_LATIN.
+#define CHINESE_NUMBER_MARK U"1.5"
+
 // The legend while the keyboard types these signs: `legend`, or the Chinese sign where it looks
 // different. The others are the same shape with more space (U+FF00 to U+FF5E).
-static inline const uint32_t *chinese_sign_legend(ime_script_t script, const uint32_t *legend) {
+static inline const uint32_t *chinese_sign_legend(ime_script_t script, const uint32_t *legend, bool after_digit) {
     static const uint32_t signs[][2] = {{0x3001u, 0}, {0x3002u, 0}, {0x300Au, 0}, {0x300Bu, 0}, {0x3010u, 0}, {0x3011u, 0}};
-    if (!legend || !legend[0] || legend[1]) return legend;
+    if (!legend || !legend[0] || legend[1] || (after_digit && chinese_sign_in_number(legend[0]))) return legend;
     const uint32_t cp = chinese_sign(script, legend[0]);
     for (uint8_t i = 0; cp && i < sizeof(signs) / sizeof(signs[0]); i++) {
         if (signs[i][0] == cp) return signs[i];

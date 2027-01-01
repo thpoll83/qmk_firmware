@@ -200,6 +200,18 @@ static uint8_t pdraw_kana_lines(int top_y, const uint32_t* text, uint8_t n, uint
     return lines;
 }
 
+// The signs . , : are Latin now, because a digit is before the cursor. In the middle of the
+// place: 16 of the 48 px.
+static void pdraw_number_mark(int top_y, uint8_t* buf) {
+    const uint32_t* text = (const uint32_t*)CHINESE_NUMBER_MARK;
+    const int       x    = (P_W - 3 * KANA_SMALL_LATIN) / 2;
+    uint8_t         width;
+    pdraw_frame(x - 2, top_y + 16, 3 * KANA_SMALL_LATIN + 4, KANA_SMALL_SIZE + 4, buf);
+    for (uint8_t i = 0; i < 3; i++) {
+        pdraw_bitmap(kana_small(text[i], &width), x + i * KANA_SMALL_LATIN, top_y + 18, KANA_SMALL_LATIN, KANA_SMALL_SIZE, buf);
+    }
+}
+
 static void pdraw_kana(int top_y, const uint32_t* text, uint8_t n, uint8_t open, uint8_t* buf) {
     while (pdraw_kana_lines(top_y, text, n, NULL) > KANA_LINES) {
         text++;
@@ -219,6 +231,7 @@ static bool pdraw_waiting_text(int top_y, uint8_t* buf) {
     }
     if (!user_lang_type_kana(text, KANA_MAX_SHOWN, &n, &open)) return false;
     pdraw_kana(top_y, text, n, open, buf);
+    if (n == 0 && user_lang_type_after_digit(false)) pdraw_number_mark(top_y, buf);
     return true;
 }
 

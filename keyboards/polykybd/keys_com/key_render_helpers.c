@@ -592,8 +592,9 @@ poly_lang_t poly_legend_lang(void) {
 }
 
 const uint32_t* poly_sign_legend(const uint32_t* legend) {
-    const bool chinese = (get_local_state()->typing_flags & (TYPING_MAKES_TEXT | TYPING_LATIN)) == TYPING_MAKES_TEXT;
-    return chinese ? chinese_sign_legend(user_lang_type_script(), legend) : legend;
+    const uint8_t flags   = get_local_state()->typing_flags;
+    const bool    chinese = (flags & (TYPING_MAKES_TEXT | TYPING_LATIN)) == TYPING_MAKES_TEXT;
+    return chinese ? chinese_sign_legend(user_lang_type_script(), legend, (flags & TYPING_AFTER_DIGIT) != 0) : legend;
 }
 
 // The keycode whose legend a physical key shows: active layer stack plus def_layer,

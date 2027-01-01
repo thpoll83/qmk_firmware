@@ -998,6 +998,7 @@ reading before you change either one.
   waits, op 3 when the id is not that of the open request. A build without user languages (the
   DOOM monolith) refuses every op. The feature:
   [`docs/features/user-languages.md`](../features/user-languages.md) → *Kanji*, *Chinese*.
+  `typing_flags` has a third bit, `TYPING_AFTER_DIGIT`: the `.` keycap shows the Latin sign.
 
 ## HID protocol (host → firmware)
 - 64-byte raw HID reports; byte 0 = Report ID, byte 1 = Command ID, byte 2+ = payload

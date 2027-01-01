@@ -53,6 +53,7 @@ const uint32_t* translate_keycode(poly_lang_t lang, uint16_t kc, bool shift, boo
     if (kc == KC_QUOTE) return shift ? U"\"" : U"'";
     if (kc == KC_COMMA) return lang == LANG_ZHTW && !shift ? U"\u311D" : shift ? U"<" : U",";
     if (kc == KC_DOT) return shift ? U">" : U".";
+    if (kc == KC_SEMICOLON) return lang == LANG_KOKR || lang == LANG_JAJP ? NULL : shift ? U":" : U";";
     if (kc == KC_MINUS && lang == LANG_JAJP) return shift ? U"=" : U"-";
     if (kc == KC_RIGHT_BRACKET && lang == LANG_JAJP) return shift ? U"{" : U"[";
     return NULL;

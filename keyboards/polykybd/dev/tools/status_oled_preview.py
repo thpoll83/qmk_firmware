@@ -701,7 +701,17 @@ def draw_kana(setpix, left, right, baseline, text, blink_on=True):
         x += width
 
 
-def build_panel(side, disp, small, icons, tiny, globe, brightness=50, rgb=(128, 255, 100, 80, 5, 'Rainbow'), lang='en-US', wpm=0, layout='Qwerty', syllable=None, done='', kana=None, blink_on=True):
+NUMBER_MARK = '1.5'  # CHINESE_NUMBER_MARK
+
+
+def draw_number_mark(setpix, right, baseline):
+    """Mirror of draw_number_mark() in split72/status_oled.c: . , : are Latin after a digit."""
+    width = 3 * 6 + 4
+    round_rect(setpix, right - width, baseline - 11, width, 16, 3)
+    draw_kana(setpix, right - width + 2, right - 2, baseline, NUMBER_MARK)
+
+
+def build_panel(side, disp, small, icons, tiny, globe, brightness=50, rgb=(128, 255, 100, 80, 5, 'Rainbow'), lang='en-US', wpm=0, layout='Qwerty', syllable=None, done='', kana=None, blink_on=True, after_digit=False):
     """side: 'L' (USB host, layout panel) or 'R' (bridge, RGB panel). The role word
     (USB/Link) follows is_usb_host_side() on hardware; here 'L' models the USB half.
     rgb=None models RGB being switched off, which re-flows BOTH panels.
@@ -741,6 +751,8 @@ def build_panel(side, disp, small, icons, tiny, globe, brightness=50, rgb=(128, 
             draw_syllables(setp, TEXT_X, TEXT_R, row_b, syllable, done)
         elif kana is not None:
             draw_kana(setp, TEXT_X, TEXT_R, row_b, kana, blink_on)
+            if after_digit:
+                draw_number_mark(setp, TEXT_R, row_b)
         else:
             draw(setp, small, TEXT_X, row_b, s(layout))
         if rgb_on:
@@ -839,6 +851,7 @@ def main():
                     "(Qwerty, 'Qwerty Stag!', 'Colemak DH', Neo, Workman)")
     ap.add_argument('--syllable', metavar='KEYS', help='the keys of a Korean syllable that waits, e.g. ㅎㅏㄴ (left half has the USB cable)')
     ap.add_argument('--done', metavar='KEYS', default='', help='with --syllable: the keys of the syllable that was typed last, in the frame')
+    ap.add_argument('--after-digit', action='store_true', help='zh-CN and zh-HK: the last key was a digit, so . , : are Latin')
     ap.add_argument('--kana', metavar='TEXT', help='the Japanese or Chinese text that waits, e.g. かんj, ㄋㄧˇㄏㄠ (left half has the USB cable)')
     ap.add_argument('--rgb-off', action='store_true', help='preview the RGB-off layout (both panels re-flow to three rows)')
     ap.add_argument('--boot', type=int, choices=range(2, 9), metavar='STEP', help='preview the boot-progress screen at splash milestone 2..8')
@@ -906,7 +919,7 @@ def main():
         R = build_telemetry_panel(False, small, uptime=args.uptime, link=args.link)
     else:
         rgb = None if args.rgb_off else (128, 255, 100, 80, 5, 'Rainbow')
-        L = build_panel('L', disp, small, icons, tiny, globe, args.brightness, rgb, args.lang, args.wpm, args.layout, args.syllable, args.done, args.kana)
+        L = build_panel('L', disp, small, icons, tiny, globe, args.brightness, rgb, args.lang, args.wpm, args.layout, args.syllable, args.done, '' if args.after_digit else args.kana, after_digit=args.after_digit)
         R = build_panel('R', disp, small, icons, tiny, globe, args.brightness, rgb, args.lang, args.wpm, args.layout)
 
     if args.diag:

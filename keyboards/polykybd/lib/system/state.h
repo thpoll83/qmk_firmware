@@ -105,9 +105,11 @@ enum poly_confirm_kind {
 // poly_sync_t.typing_flags. TYPING_LATIN: the language is Korean or Chinese, the keyboard types it
 // and KC_IME switched to Latin letters, so the keycaps show en-US (poly_legend_lang()).
 // TYPING_MAKES_TEXT: the keyboard makes the Korean, Japanese or Chinese text itself, so KC_IME is its
-// switch and stands in for no other key.
-#define TYPING_LATIN      0x01u
-#define TYPING_MAKES_TEXT 0x02u
+// switch and stands in for no other key. TYPING_AFTER_DIGIT: the keys . , and : type these Latin
+// signs now, not the Chinese ones (chinese_sign_in_number()).
+#define TYPING_LATIN       0x01u
+#define TYPING_MAKES_TEXT  0x02u
+#define TYPING_AFTER_DIGIT 0x04u
 
 typedef struct _poly_sync_t {
     uint32_t crc32;

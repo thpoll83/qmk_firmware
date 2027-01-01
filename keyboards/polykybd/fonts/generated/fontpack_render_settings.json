@@ -3419,7 +3419,7 @@
       "variant": "_AvestanPairs_",
       "render_height": 40,
       "source": "noto-sans-avestan",
-      "sequence": "10B00 10B35, 10B31 10B00, 10B31 10B17, 10B31 10B19",
+      "sequence": "10B35 10B00, 10B00 10B31, 10B17 10B31, 10B19 10B31",
       "composite": true,
       "seq_first": 58946,
       "source_file": "NotoSansAvestan-Regular.ttf"
@@ -3432,7 +3432,7 @@
       "yadvance": 40,
       "bits": 32,
       "source": "noto-sans-avestan",
-      "sequence": "10B00 10B35, 10B31 10B00, 10B31 10B17, 10B31 10B19",
+      "sequence": "10B35 10B00, 10B00 10B31, 10B17 10B31, 10B19 10B31",
       "composite": true,
       "seq_first": 910914,
       "source_file": "NotoSansAvestan-Regular.ttf"

@@ -271,6 +271,10 @@ If only cell *values* changed (not the language list/order), `keycode_helper.h`,
   if only its path comment did.) ⚠️ Run it for every new language, also one that
   reuses a flag: it writes `lang_flag_glyph.h`, one entry per language, and the build
   stops on a static assert when that is stale.
+- **A drawn flag** (`fonts/custom_flags.py`, for a language without a country, such as the ancient
+  scripts) also needs its language in `CUSTOM_FLAG` of the host's `services/lang_regions.py`, then the
+  host's `scripts/build_flag_icons.py`. Without it the tray shows the flag of the country
+  (PolyKybdHost#1428, 12 languages). `lang_regions_test.py` of the host checks it.
 - **A second layout of a language that is already built in** (pz-PL, Polish 214, next
   to pl-PL): a tag has only language, script and country, with no field for a variant,
   and tags must be unique (`lang_sets.check`). Give it a private 2-letter code and the

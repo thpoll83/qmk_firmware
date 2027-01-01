@@ -35,6 +35,10 @@ versions:
     date: "2026-12-29"
     how: "the same package. snapshot_os_layouts.py knows the Ethiopic vowels and the Greek iota, psili and dasia now"
     changed: "am-ET, ti-ER, ti-ET: ኣ ኡ ኢ ኤ ኦ, with Shift ኳ ኵ ኲ ኴ ኰ, and Shift+C እ. gp-GR: ͺ on ], ᾿ on Shift+; and ῾ on Shift+'. These keys were empty. el-GR: the same three with AltGr"
+  - version: xkeyboard-config 2.46, meaning of private code points
+    date: "2027-01-01"
+    how: "the files of 2.46 again, with the table XKB_PRIVATE of snapshot_os_layouts.py, which names the source of each entry"
+    changed: "af, af(ps) and af(uz): U+E60B on Shift+4 is ؋, U+E656 on AltGr+Y is U+0656, U+E659 on AltGr+U is U+0659. in(kan): U+0CB4 on Shift+B is ೞ (U+0CDE). The layouts did not change, and these levels were empty before"
   macos:
   - version: macOS 15.8.3
     date: "2026-12-25"

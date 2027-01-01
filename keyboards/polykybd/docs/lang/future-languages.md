@@ -375,7 +375,7 @@ new flags: AL MD TM SO RW).
 | `symbol` bundle slot | 99,012 B | 114,688 B | 15 KB |
 
 A new script goes into the bundle of its region ([`font-pack.md`](../display/font-pack.md) → *Layout v8*).
-It needs one to five of the 45 free font places, and room in its bundle slot:
+It needs one to five of the 42 free font places, and room in its bundle slot:
 Adlam took 6 KB, Mongolian and Javanese together 17 KB. The `flags` slot holds about 100 more flags. The
 language number (16 bits since v49) leaves room for 7826 more languages (16 user
 languages since v51); the recents row holds every language number since v51.

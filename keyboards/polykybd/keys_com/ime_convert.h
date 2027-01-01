@@ -1,15 +1,17 @@
 // Copyright 2026 Thomas Pollak
 // SPDX-License-Identifier: GPL-2.0-or-later
 //
-// The text that waits on the keyboard (Japanese kana) and the host program that turns it
-// into kanji: what the keyboard asks for and what the host answers (HID cmd 55, protocol
+// The text that waits on the keyboard (Japanese kana, Chinese letters) and the host program that
+// turns it into kanji or hanzi: what the keyboard asks for and what the host answers (HID cmd 55, protocol
 // v62). Master only. The pictures of the candidates: ime_candidates.h.
-// Without a host that converts, nothing here is active and Space types the kana.
+// Without a host that converts, nothing here is active: Space types the kana, and Chinese keys go
+// to the computer, whose own input method can take them.
 
 #pragma once
 
 #include <stdbool.h>
 #include <stdint.h>
+#include "base/chinese_typing.h" // ime_script_t
 
 // What the typist asked for. The host reads it with the text (IME_OP_READ).
 typedef enum {
@@ -32,8 +34,9 @@ typedef struct {
 // The longest text for one request, in UTF-16 units: as many as kana can wait (KANA_MAX).
 #define IME_TEXT_MAX 64u
 
-// The host read the text and says whether it converts it.
-void          ime_convert_host_read(bool converts);
+// The host read the text and says what it converts: bits of ime_script_t.
+void          ime_convert_host_read(uint8_t scripts);
+// Does it convert the language that is shown?
 bool          ime_convert_host_there(void);
 // False: no host converts.
 bool          ime_convert_ask(ime_ask_t kind, uint8_t arg);

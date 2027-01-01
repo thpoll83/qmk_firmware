@@ -676,16 +676,21 @@ def kana_small():
         b = [int(v, 16) for v in data.split(',')]
         rows = [(b[2 * y] << 8 | b[2 * y + 1]) >> 4 for y in range(12)] if len(b) == 24 else [v >> 2 for v in b]
         out[chr(int(cp, 16))] = (12 if len(b) == 24 else 6, rows)
+    out[' '] = (6, [0] * 12)
     return out
 
 
 def draw_kana(setpix, left, right, baseline, text, blink_on=True):
-    """Mirror of draw_kana() in split72/status_oled.c: the end of the Japanese text that waits."""
+    """Mirror of draw_kana() in split72/status_oled.c: the end of the Japanese or Chinese text that
+    waits. Chinese letters that can still change blink too (chinese_open())."""
     glyphs, room, first = kana_small(), right - left + 1, len(text)
     while first > 0 and glyphs[text[first - 1]][0] <= room:
         first -= 1
         room -= glyphs[text[first]][0]
-    shown = text[first:] if blink_on else text[first:].rstrip('abcdefghijklmnopqrstuvwxyz')
+    still_open = r'[a-z]+$'
+    if re.search('[\u3105-\u3129日月金木水火土竹戈十大中一弓人心手口尸廿山女田難卜重]', text):
+        still_open = r'[^ ˇˊˋ˙]+$'
+    shown = text[first:] if blink_on else re.sub(still_open, '', text[first:])
     x = left
     for ch in shown:
         width, rows = glyphs[ch]
@@ -834,7 +839,7 @@ def main():
                     "(Qwerty, 'Qwerty Stag!', 'Colemak DH', Neo, Workman)")
     ap.add_argument('--syllable', metavar='KEYS', help='the keys of a Korean syllable that waits, e.g. ㅎㅏㄴ (left half has the USB cable)')
     ap.add_argument('--done', metavar='KEYS', default='', help='with --syllable: the keys of the syllable that was typed last, in the frame')
-    ap.add_argument('--kana', metavar='TEXT', help='the Japanese text that waits, e.g. かんj (left half has the USB cable)')
+    ap.add_argument('--kana', metavar='TEXT', help='the Japanese or Chinese text that waits, e.g. かんj, ㄋㄧˇㄏㄠ (left half has the USB cable)')
     ap.add_argument('--rgb-off', action='store_true', help='preview the RGB-off layout (both panels re-flow to three rows)')
     ap.add_argument('--boot', type=int, choices=range(2, 9), metavar='STEP', help='preview the boot-progress screen at splash milestone 2..8')
     ap.add_argument('--boot-note', metavar='TEXT', default=None, help='with --boot-sub: the note line that displaces the label '

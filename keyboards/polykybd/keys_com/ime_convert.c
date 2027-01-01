@@ -11,20 +11,20 @@
 static ime_request_t s_request;
 static uint32_t      s_asked;       // when
 static uint32_t      s_read;        // the host's last read
-static bool          s_converts;
+static uint8_t       s_scripts;     // what the host converts
 
 static uint16_t s_answer[IME_TEXT_MAX];
 static uint8_t  s_received;         // units of s_answer
 
 bool ime_convert_host_there(void) {
-    if (s_converts && timer_elapsed32(s_read) >= IME_HOST_TIMEOUT_MS) s_converts = false;
-    return s_converts;
+    if (s_scripts && timer_elapsed32(s_read) >= IME_HOST_TIMEOUT_MS) s_scripts = 0;
+    return (s_scripts & user_lang_type_script()) != 0u;
 }
 
-void ime_convert_host_read(bool converts) {
-    s_converts = converts;
-    s_read     = timer_read32();
-    if (!converts) ime_convert_cancel();
+void ime_convert_host_read(uint8_t scripts) {
+    s_scripts = scripts;
+    s_read    = timer_read32();
+    if (!ime_convert_host_there()) ime_convert_cancel();
 }
 
 bool ime_convert_ask(ime_ask_t kind, uint8_t arg) {

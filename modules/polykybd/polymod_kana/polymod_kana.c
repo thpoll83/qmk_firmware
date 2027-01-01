@@ -5,19 +5,14 @@
 
 #include "polymod_kana.h"
 
-// The bytes of kana_t.text: ASCII as it is, hiragana from U+3041 at 0x80, and `others`.
-#define KANA_FIRST 0x3041u
-#define KANA_LAST 0x3096u
-#define KANA_BYTE 0x80u
-#define OTHER_BYTE 0xE0u
-#define N_BYTE (KANA_BYTE + 0x3093u - KANA_FIRST)         // ん
-#define SMALL_TSU_BYTE (KANA_BYTE + 0x3063u - KANA_FIRST) // っ
+#define KANA_N 0x3093u         // ん
+#define KANA_SMALL_TSU 0x3063u // っ
 
-// The characters outside the hiragana, and the ASCII sign that types each (0: none does).
+// The Japanese signs, and the ASCII sign that types each.
 static const struct {
     uint16_t cp;
     char     sign;
-} others[] = {
+} signs[] = {
     {0x30FC, '-'}, // ー, only inside a text
     {0x3001, ','}, // 、
     {0x3002, '.'}, // 。
@@ -27,10 +22,8 @@ static const struct {
     {0x301C, '~'}, // 〜
     {0xFF01, '!'}, // ！
     {0xFF1F, '?'}, // ？
-    {0x30F5, 0},   // ヵ
-    {0x30F6, 0},   // ヶ
 };
-#define OTHERS (sizeof(others) / sizeof(others[0]))
+#define SIGNS (sizeof(signs) / sizeof(signs[0]))
 
 // The letters before the vowel, then two characters for each of a i u e o. A space is no
 // character: for the second one the kana is alone, for the first one there is no kana.
@@ -73,23 +66,10 @@ static uint8_t vowel_of(uint32_t c) {
     return v;
 }
 
-static uint8_t to_byte(uint32_t cp) {
-    if (cp >= KANA_FIRST && cp <= KANA_LAST) return (uint8_t)(cp - KANA_FIRST + KANA_BYTE);
-    for (uint8_t i = 0; i < OTHERS; i++) {
-        if (others[i].cp == cp) return (uint8_t)(OTHER_BYTE + i);
-    }
-    return (uint8_t)cp; // ASCII
-}
-
-static uint32_t to_char(uint8_t b) {
-    if (b >= OTHER_BYTE) return others[b - OTHER_BYTE].cp;
-    return b >= KANA_BYTE ? KANA_FIRST + b - KANA_BYTE : b;
-}
-
 // The Japanese sign for an ASCII one, or the same character.
 static uint32_t japanese_sign(uint32_t cp) {
-    for (uint8_t i = 0; i < OTHERS; i++) {
-        if (others[i].sign && (uint32_t)(uint8_t)others[i].sign == cp) return others[i].cp;
+    for (uint8_t i = 0; i < SIGNS; i++) {
+        if ((uint32_t)(uint8_t)signs[i].sign == cp) return signs[i].cp;
     }
     return cp;
 }
@@ -109,7 +89,7 @@ static void type_vowel(kana_t *k, uint8_t vowel) {
         const uint8_t length = onset_length(rows[r].onset);
         if (length <= best_length || length > k->n - k->sends || rows[r].kana[2 * vowel] == ' ') continue;
         uint8_t i = 0;
-        while (i < length && k->text[k->n - length + i] == (uint8_t)rows[r].onset[i])
+        while (i < length && k->text[k->n - length + i] == (uint16_t)(uint8_t)rows[r].onset[i])
             i++;
         if (i == length) {
             best        = r;
@@ -118,8 +98,8 @@ static void type_vowel(kana_t *k, uint8_t vowel) {
     }
     const uint16_t *kana = &rows[best].kana[2 * vowel];
     k->n                 = (uint8_t)(k->n - best_length);
-    k->text[k->n++]      = to_byte(kana[0]);
-    if (kana[1] != ' ') k->text[k->n++] = to_byte(kana[1]);
+    k->text[k->n++]      = kana[0];
+    if (kana[1] != ' ') k->text[k->n++] = kana[1];
 }
 
 // One character joins the text. There is room for it.
@@ -129,20 +109,20 @@ static void add(kana_t *k, uint32_t cp) {
         type_vowel(k, vowel);
         return;
     }
-    uint8_t *last = kana_waiting(k) ? &k->text[k->n - 1u] : (uint8_t *)0;
+    uint16_t *last = kana_waiting(k) ? &k->text[k->n - 1u] : (uint16_t *)0;
     if (last && *last == 'n') {
         if (cp == 'n' || cp == '\'') { // nn, n'
-            *last = N_BYTE;
+            *last = KANA_N;
             return;
         }
-        if (cp != 'y') *last = N_BYTE; // かnj is かんj
+        if (cp != 'y') *last = KANA_N; // かnj is かんj
     } else if (last && cp == 'n' && *last == 'x') {
-        *last = N_BYTE;
+        *last = KANA_N;
         return;
     } else if (last && is_letter(cp) && ((*last == cp && cp != 'w') || (*last == 't' && cp == 'c'))) {
-        *last = SMALL_TSU_BYTE; // kk, tch; www stays as it is
+        *last = KANA_SMALL_TSU; // kk, tch; www stays as it is
     }
-    k->text[k->n++] = to_byte(is_letter(cp) ? cp : japanese_sign(cp));
+    k->text[k->n++] = (uint16_t)(is_letter(cp) ? cp : japanese_sign(cp));
 }
 
 bool kana_waiting(const kana_t *k) {
@@ -150,7 +130,7 @@ bool kana_waiting(const kana_t *k) {
 }
 
 void kana_end(kana_t *k) {
-    if (kana_waiting(k) && k->text[k->n - 1u] == 'n') k->text[k->n - 1u] = N_BYTE;
+    if (kana_waiting(k) && k->text[k->n - 1u] == 'n') k->text[k->n - 1u] = KANA_N;
     k->sends = k->n;
 }
 
@@ -160,9 +140,19 @@ void kana_drop(kana_t *k) {
 
 bool kana_put(kana_t *k, uint32_t cp) {
     if (kana_waiting(k) || k->n >= KANA_MAX) return false;
-    k->text[k->n++] = to_byte(cp);
+    k->text[k->n++] = (uint16_t)cp;
     k->sends        = k->n;
     return true;
+}
+
+bool kana_join(kana_t *k, uint32_t cp) {
+    if (k->n >= KANA_MAX) return false;
+    k->text[k->n++] = (uint16_t)cp;
+    return true;
+}
+
+void kana_wait_again(kana_t *k) {
+    k->sends = 0;
 }
 
 void kana_skip(kana_t *k, uint8_t count) {
@@ -174,12 +164,12 @@ void kana_skip(kana_t *k, uint8_t count) {
 }
 
 uint32_t kana_char_at(const kana_t *k, uint8_t index) {
-    return index < k->n ? to_char(k->text[index]) : 0u;
+    return index < k->n ? k->text[index] : 0u;
 }
 
 uint32_t kana_next(kana_t *k) {
     if (k->sends == 0u) return 0;
-    const uint32_t cp = to_char(k->text[0]);
+    const uint32_t cp = k->text[0];
     kana_skip(k, 1);
     return cp;
 }
@@ -220,9 +210,8 @@ uint8_t kana_tail(const kana_t *k, uint32_t *out, uint8_t max, uint8_t *open) {
     const uint8_t count = waits < max ? waits : max;
     *open               = 0;
     for (uint8_t i = 0; i < count; i++) {
-        const uint8_t b = k->text[k->n - count + i];
-        out[i]          = to_char(b);
-        *open           = is_letter(b) ? (uint8_t)(*open + 1u) : 0u;
+        out[i] = k->text[k->n - count + i];
+        *open  = is_letter(out[i]) ? (uint8_t)(*open + 1u) : 0u;
     }
     return count;
 }

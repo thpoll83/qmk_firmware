@@ -54,13 +54,14 @@ static bool     s_outside_typed;
 static compose_t   s_dead;
 static poly_lang_t s_dead_lang;
 
-// Korean and Japanese in modes 3 and 4: the text that is not typed yet, and what KC_IME chose
-// for each of the two.
+// Korean, Japanese and Chinese in modes 3 and 4: the text that is not typed yet, and what KC_IME
+// chose for each of them. The letters of Chinese wait in s_kana too.
 static hangul_t s_hangul;
 static bool     s_hangul_latin;
 static kana_t   s_kana;
 static bool     s_kana_latin;
-// Kanji that go out before the kana above, in UTF-16.
+static bool     s_chinese_latin;
+// The converted text that goes out before the text above, in UTF-16.
 static uint16_t s_out[IME_TEXT_MAX];
 static uint8_t  s_out_n, s_out_sent;
 // Another number after each change of the kana that wait.
@@ -209,7 +210,11 @@ void user_lang_type_converted(bool space, uint8_t used, const uint16_t* text, ui
     } else if (used > s_space_n) {
         used = s_space_n;
     }
+    // Chinese: what the host did not convert waits for the next Space, unless a key was typed
+    // behind it that is not part of it.
+    const bool again = space && user_lang_type_script() != IME_SCRIPT_KANA && s_kana.sends == s_space_n;
     kana_skip(&s_kana, used);
+    if (again) kana_wait_again(&s_kana);
     type_out();                  // the answer before this one
     memcpy(s_out, text, n * sizeof(s_out[0]));
     s_out_n    = n;
@@ -219,7 +224,9 @@ void user_lang_type_converted(bool space, uint8_t used, const uint16_t* text, ui
 
 // Does the keyboard make the text of this language itself, whatever KC_IME chose? A user
 // language with outputs of its own types those.
-typedef enum { MAKES_NONE, MAKES_HANGUL, MAKES_KANA } makes_t;
+// Chinese needs the host: without it the keys go to the computer, for the input method there. A
+// text that waits keeps the keyboard in charge, so that it is not split between the two.
+typedef enum { MAKES_NONE, MAKES_HANGUL, MAKES_KANA, MAKES_CHINESE } makes_t;
 static makes_t makes(poly_lang_t lang) {
     const uint8_t*  section;
     const uint32_t* legends;
@@ -228,8 +235,32 @@ static makes_t makes(poly_lang_t lang) {
         case IME_FAMILY_KOREAN:       return MAKES_HANGUL;
         case IME_FAMILY_JAPANESE:
         case IME_FAMILY_JAPANESE_JIS: return MAKES_KANA;
-        default:                      return MAKES_NONE;
+        default:                      break;
     }
+    if (!(user_lang_type_script() & IME_SCRIPTS_CHINESE)) return MAKES_NONE;
+    return ime_convert_host_there() || ime_convert_holds_text() || kana_waiting(&s_kana) ? MAKES_CHINESE : MAKES_NONE;
+}
+
+// The two that keep their text in s_kana.
+static bool keeps_kana(makes_t made) {
+    return made == MAKES_KANA || made == MAKES_CHINESE;
+}
+
+ime_script_t user_lang_type_script(void) {
+    poly_lang_t lang = get_local_state()->lang;
+    if (user_lang_is_slot(lang)) lang = user_lang_base(lang);
+    switch (lang) {
+        case LANG_JAJP:
+        case LANG_JAUS: return IME_SCRIPT_KANA;
+        case LANG_ZHCN: return IME_SCRIPT_PINYIN;
+        case LANG_ZHTW: return IME_SCRIPT_ZHUYIN;
+        case LANG_ZHHK: return IME_SCRIPT_CANGJIE;
+        default:        return IME_SCRIPT_NONE;
+    }
+}
+
+bool user_lang_type_digits_pick(void) {
+    return makes(get_local_state()->lang) == MAKES_CHINESE && !s_chinese_latin && kana_waiting(&s_kana) && chinese_digits_pick(user_lang_type_script());
 }
 
 // Another language, or a typing mode in which the keyboard does not make the text: what waits
@@ -243,7 +274,7 @@ static void drop_after_switch(void) {
         hangul_flush(&s_hangul);
         s_hangul_done = (hangul_t){0};
     }
-    if (other || now != MAKES_KANA) {
+    if (other || !keeps_kana(now)) {
         if (kana_waiting(&s_kana)) s_text_serial++;
         kana_drop(&s_kana);
         ime_convert_cancel();
@@ -278,7 +309,8 @@ void user_lang_type_task(void) {
 }
 
 bool user_lang_type_latin(void) {
-    return s_hangul_latin && makes(get_local_state()->lang) == MAKES_HANGUL;
+    const makes_t made = makes(get_local_state()->lang);
+    return (s_hangul_latin && made == MAKES_HANGUL) || (s_chinese_latin && made == MAKES_CHINESE);
 }
 
 bool user_lang_type_makes_text(void) {
@@ -287,9 +319,10 @@ bool user_lang_type_makes_text(void) {
 
 bool user_lang_type_ime_key(void) {
     switch (makes(get_local_state()->lang)) {
-        case MAKES_HANGUL: s_hangul_latin = !s_hangul_latin; return true;
-        case MAKES_KANA:   s_kana_latin = !s_kana_latin; return true;
-        default:           return false;
+        case MAKES_HANGUL:  s_hangul_latin = !s_hangul_latin; return true;
+        case MAKES_KANA:    s_kana_latin = !s_kana_latin; return true;
+        case MAKES_CHINESE: s_chinese_latin = !s_chinese_latin; return true;
+        default:            return false;
     }
 }
 
@@ -306,8 +339,10 @@ void user_lang_type_done(uint32_t text[HANGUL_MAX_KEYS + 1]) {
 
 bool user_lang_type_kana(uint32_t* text, uint8_t max, uint8_t* n, uint8_t* open) {
     *n = *open = 0;
-    if (s_kana_latin || makes(get_local_state()->lang) != MAKES_KANA) return false;
+    const makes_t made = makes(get_local_state()->lang);
+    if (!keeps_kana(made) || (made == MAKES_KANA ? s_kana_latin : s_chinese_latin)) return false;
     *n = kana_tail(&s_kana, text, max, open);
+    if (made == MAKES_CHINESE) *open = chinese_open(text, *n);
     return true;
 }
 
@@ -371,7 +406,7 @@ void user_lang_type_early(uint16_t keycode, const keyrecord_t* record, bool only
         if (!(only_wakes && dropped_on_wake(keycode))) {
             if (now == MAKES_NONE || !keeps_text(keycode, record)) {
                 user_lang_type_end_text();
-            } else if (now != MAKES_KANA) {
+            } else if (!keeps_kana(now)) {
                 type_kana();               // still on its way from before the language changed
             }
         }
@@ -382,9 +417,9 @@ void user_lang_type_early(uint16_t keycode, const keyrecord_t* record, bool only
     if (keycode == KC_RIGHT_ALT) s_altgr_key = record->event.pressed;
 }
 
-// Languages the keycaps cannot type: the computer turns what is typed into the text. A
-// user language behaves like the built-in one it overrides. Korean syllables and Japanese kana
-// follow from the keys alone (polymod_hangul, polymod_kana).
+// Languages the keycaps cannot type: the computer turns what is typed into the text, when the
+// host does not (MAKES_CHINESE). A user language behaves like the built-in one it overrides.
+// Korean syllables and Japanese kana follow from the keys alone (polymod_hangul, polymod_kana).
 static bool needs_input_method(poly_lang_t lang) {
     if (user_lang_is_slot(lang)) lang = user_lang_base(lang);
     switch (lang) {
@@ -494,9 +529,9 @@ bool user_lang_type_record(uint16_t keycode, keyrecord_t* record) {
     const uint32_t* legends;
     const poly_lang_t shown   = get_local_state()->lang;
     const makes_t     made    = makes(shown);
-    const poly_lang_t lang    = made == MAKES_HANGUL && s_hangul_latin ? LANG_ENUS : shown;   // the legends of the keycaps
+    const poly_lang_t lang    = (made == MAKES_HANGUL && s_hangul_latin) || (made == MAKES_CHINESE && s_chinese_latin) ? LANG_ENUS : shown;   // the legends of the keycaps
     const bool        outputs = s_typing != UOUT_TYPE_KEYS && user_lang_outputs(lang, &section, &legends);
-    const bool        active  = outputs || (s_typing >= UOUT_TYPE_LEGENDS_US && !needs_input_method(lang));
+    const bool        active  = outputs || (s_typing >= UOUT_TYPE_LEGENDS_US && (made == MAKES_CHINESE || !needs_input_method(lang)));
     // The computer's layout types this language: the digits it does not have.
     const altgr_digits_t none = {0, 0}, digits = active || lang >= NUM_LANG ? none : lang_altgr_digits(lang);
     if (keycode == KC_RIGHT_ALT) {
@@ -544,7 +579,8 @@ bool user_lang_type_record(uint16_t keycode, keyrecord_t* record) {
             const bool        dead  = lang_dead_level(lang, row, level);
             a = ltype_resolve(legend, translate_keycode(lang, kc, false, false), kc, m, s_typing, dead, lang_mark_text);
         }
-        if (made == MAKES_KANA && !s_kana_latin) {
+        const bool chinese = made == MAKES_CHINESE && !s_chinese_latin;
+        if (chinese || (made == MAKES_KANA && !s_kana_latin)) {
             const kana_key_t key = m.command || m.altgr ? KANA_KEY_OTHER
                                    : tapped == KC_BACKSPACE ? KANA_KEY_BACKSPACE
                                    : tapped == KC_ESCAPE ? KANA_KEY_DROP
@@ -554,11 +590,26 @@ bool user_lang_type_record(uint16_t keycode, keyrecord_t* record) {
             // What the keycap shows, not the action: a letter can be a key press in mode 3.
             uint32_t           text[UOUT_PRESS_TEXT] = {0};
             const uint8_t      n = key == KANA_KEY_CHAR ? ltype_text(legend, false, m.shift, lang_mark_text, text) : 0u;
-            if (key == KANA_KEY_END && tapped == KC_SPACE && kana_waiting(&s_kana) && ime_convert_host_there()) {
+            const uint32_t     shown_cp = n == 1u ? text[0] : 0u;
+            if (chinese) {
+                const uint32_t last = kana_waiting(&s_kana) ? kana_char_at(&s_kana, (uint8_t)(s_kana.n - 1u)) : 0u;
+                const bool     in   = key == KANA_KEY_CHAR || (key == KANA_KEY_END && tapped == KC_SPACE);
+                const uint32_t cp   = in ? chinese_joins(user_lang_type_script(), m.shift ? 0xFFu : row, key == KANA_KEY_END ? ' ' : shown_cp, last) : 0u;
+                if (cp) {
+                    if (kana_join(&s_kana, cp)) s_text_serial++;   // a full text takes no more letters
+                    keep_press(record);
+                    report_held(get_mods());
+                    return typed_here(record);
+                }
+            }
+            // A sign behind Chinese text converts it, as Space does, and follows it.
+            const bool sign = chinese && shown_cp != 0u && shown_cp <= 0xFFFFu;
+            if (((key == KANA_KEY_END && tapped == KC_SPACE) || sign) && kana_waiting(&s_kana) && ime_convert_host_there()) {
                 if (s_kana.sends) type_kana();        // an Enter just before
                 kana_end(&s_kana);
                 s_space_n = s_kana.n;
                 ime_convert_ask(IME_ASK_SPACE, 0);
+                if (sign) kana_put(&s_kana, shown_cp);
                 s_text_serial++;
                 keep_press(record);
                 report_held(get_mods());
@@ -567,6 +618,7 @@ bool user_lang_type_record(uint16_t keycode, keyrecord_t* record) {
             // The host still converts the text before this key, so the key joins the text.
             if (ime_convert_holds_text() && !kana_waiting(&s_kana)) {
                 const uint32_t cp = key == KANA_KEY_END ? (tapped == KC_SPACE ? ' ' : '\r')
+                                    : sign ? shown_cp
                                     : key == KANA_KEY_CHAR && n == 1u && text[0] > ' ' && text[0] <= '~' && !(text[0] >= 'a' && text[0] <= 'z') ? text[0]
                                                                                                                                               : 0u;
                 if (cp && kana_put(&s_kana, cp)) {
@@ -575,7 +627,7 @@ bool user_lang_type_record(uint16_t keycode, keyrecord_t* record) {
                     return typed_here(record);
                 }
             }
-            const kana_press_t p = kana_press(&s_kana, key, n == 1u ? text[0] : 0u);
+            const kana_press_t p = kana_press(&s_kana, chinese && key == KANA_KEY_CHAR ? KANA_KEY_OTHER : key, shown_cp);
             if (p.done) {
                 s_text_serial++;
                 keep_press(record);

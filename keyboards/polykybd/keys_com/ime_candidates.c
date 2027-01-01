@@ -136,10 +136,15 @@ void ime_candidates_tick(void) {
 
 int8_t ime_candidate_key(uint8_t row, uint8_t col) {
     const poly_layer_t* layer = get_local_layer();
-    if (!s_list.count || row >= MATRIX_ROWS || col >= MATRIX_COLS || get_highest_layer(layer->layer) != _ADDLANG1 || layer->remap_mode != LATIN_REMAP_OFF ||
-        (layer->mods & LATIN_PICKER_MOD)) {
-        return -1;
+    if (row >= MATRIX_ROWS || col >= MATRIX_COLS) return -1;
+    if (get_highest_layer(layer->layer) != _ADDLANG1) {
+        // Only the master asks for these: the keycap is the same as while typing. Also before the
+        // list is there, because a fast typist does not wait for it: the host knows the candidates.
+        if (!user_lang_type_digits_pick() || (get_mods() | get_oneshot_mods())) return -1;
+        const uint16_t digit = display_keycode_at(layer, row, col);
+        return digit >= KC_1 && digit <= KC_0 ? (int8_t)(digit - KC_1) : -1;
     }
+    if (!s_list.count || layer->remap_mode != LATIN_REMAP_OFF || (layer->mods & LATIN_PICKER_MOD)) return -1;
     // The digit is on the layer below, wherever the user put it.
     const uint16_t kc = poly_keycode_at(layer->def_layer, row, col);
     if (kc >= KC_1 && kc <= KC_0) return kc - KC_1 < s_list.count ? (int8_t)(kc - KC_1) : -1;
@@ -188,22 +193,23 @@ bool ime_candidates_render(uint8_t row, uint8_t col, uint16_t keycode, led_t sta
     return true;
 }
 
-// data[3] offset in characters, [4] 1: the host converts this text (0 ends it).
-// Reply [3] flags (bit 0: the keyboard makes kana now, bit 1: Intl is held), [4] serial of the
-// text, [5] what the typist asked for (ime_ask_t), [6] id and [7] argument of that request,
-// [8] serial of the list that is shown, [9] length of the text, [10] offset, [11..] up to 26
-// characters, UTF-16LE. With IME_ASK_SPACE the text is the one that the Space ended.
+// data[3] offset in characters, [4] what the host converts, bits of ime_script_t (0 ends it).
+// Reply [3] flags (bit 0: the keyboard keeps text for it now, bit 1: Intl is held, bits 4 to 7:
+// the ime_script_t of the language), [4] serial of the text, [5] what the typist asked for
+// (ime_ask_t), [6] id and [7] argument of that request, [8] serial of the list that is shown,
+// [9] length of the text, [10] offset, [11..] up to 26 characters, UTF-16LE. With IME_ASK_SPACE
+// the text is the one that the Space ended.
 static bool op_read(uint8_t* data, uint8_t length) {
     uint8_t        n, open;
     const uint8_t  offset = data[3];
-    const bool     kana   = !doom_mode_active() && user_lang_type_kana(NULL, 0, &n, &open);
     uint16_t       text[(HID_REPORT_SIZE - READ_HDR) / 2u];
-    ime_convert_host_read(kana && data[4] == 1u);
+    ime_convert_host_read(doom_mode_active() ? 0u : data[4]);      // first: Chinese needs it
+    const bool     kana   = !doom_mode_active() && user_lang_type_kana(NULL, 0, &n, &open);
     const uint8_t       total   = kana ? user_lang_type_text(offset, text, sizeof text / sizeof text[0], &n) : 0u;
     const ime_request_t request = ime_convert_request();
     if (!kana) n = 0;
     memset(&data[3], 0, length - 3u);
-    data[3]  = (kana ? 0x01u : 0u) | (get_highest_layer(get_local_layer()->layer) == _ADDLANG1 ? 0x02u : 0u);
+    data[3]  = (kana ? 0x01u : 0u) | (get_highest_layer(get_local_layer()->layer) == _ADDLANG1 ? 0x02u : 0u) | (uint8_t)(user_lang_type_script() << 4);
     data[4]  = user_lang_type_text_serial();
     data[5]  = request.kind;
     data[6]  = request.id;

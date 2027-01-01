@@ -3886,6 +3886,8 @@
 #define ICON_EISU_KANA              	U"\x100027"
 // KC_IME's ja-JP legend while Shift is held: カナ, the katakana a Shift+tap selects.
 #define ICON_KATAKANA               	U"\x100028"
+// KC_IME's Chinese 中/英 legend while the keyboard types Chinese itself (TYPING_MAKES_TEXT).
+#define ICON_ZHONG_YING             	U"\x10006D"
 // The AI key (KC_AI) legend: the whole 72x40 keycap, five sigmoids, stars and a small drawn
 // "AI" (dev/tools/ai_key_icon.py generates the bitmap). Resident, so no pack is needed.
 #define ICON_AI_KEY                 	U"\x100029"

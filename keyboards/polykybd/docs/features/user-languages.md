@@ -199,8 +199,8 @@ sector of the legends has no room for it, so its legends are in the section too:
 In typing modes 3 and 4 the keyboard types what the keycap shows, for a computer without a
 layout for the language. This works for every built-in language except Chinese, which needs
 an input method, and for a user language without outputs. The rule is
-`base/legend_typing.h` (pure, `make test:polykybd_legend_typing`). Korean and Japanese need one
-more step: *Korean syllables*, *Japanese kana*.
+`base/legend_typing.h` (pure, `make test:polykybd_legend_typing`). Korean, Japanese and Chinese
+need one more step: *Korean syllables*, *Japanese kana*, *Chinese*.
 
 - **Mode 3**: the computer's layout is US English. A legend that is one ASCII character is
   sent as its US key, which repeats while held and works in every program. Every other
@@ -392,6 +392,36 @@ draws the candidates on the keys 1 to 0 and types the answer. Example, with は�
 
 `keys_com/ime_convert.c` has the request and the answer, `keys_com/ime_candidates.c` the command,
 the relay to the other half and the drawing.
+
+### Chinese
+
+In typing modes 3 and 4 the keyboard types Chinese with the host app, by the same command. The
+letters wait as they are, and the host turns them into Chinese characters.
+
+| layout | letters that wait | Space | pick a candidate |
+|---|---|---|---|
+| zh-CN | Pinyin: a to z, and `'` between two syllables | candidate 1 | 1 to 0, or Intl + 1 to 0 |
+| zh-TW | Zhuyin letters and tones | the first tone behind a letter, otherwise candidate 1 | Intl + 1 to 0 |
+| zh-HK | Cangjie: the 26 letters 日 to 重 | candidate 1 | 1 to 0, or Intl + 1 to 0 |
+
+Example on zh-CN: `n` `i` `h` `a` `o` wait, Space types 你好, `2` types candidate 2, Enter types the
+letters nihao, Esc forgets them.
+
+- **Without the host the keys go to the computer**, for the input method there. The keyboard types
+  Chinese only while the host reports that it converts this language. When the host stops while
+  letters wait, they stay, and the next Space or Enter types them as letters.
+- **What a candidate does not cover waits again**, also after Space.
+- **A sign, a capital letter or a Shift + digit** types candidate 1 and then itself.
+- **The digits on zh-CN and zh-HK** pick also before the candidates are drawn. A digit without a
+  candidate does nothing while letters wait.
+- **At most 64 letters wait**, as for Japanese. A further letter does nothing.
+- **`KC_IME`** switches to English and back. The keycaps then show en-US, as for Korean. Its legend is
+  中/英 (`ICON_ZHONG_YING`) while the keyboard types Chinese, otherwise the key is what it was.
+- **The status display** shows the end of the text. Letters that can still change blink: all of Pinyin
+  and Cangjie, and a Zhuyin syllable without a tone.
+
+The rule is `base/chinese_typing.h`. `make test:polykybd_chinese_typing` checks what the computer
+receives.
 
 ## The host's upload
 

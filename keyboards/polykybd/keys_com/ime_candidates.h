@@ -2,8 +2,8 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 //
 // Candidates of the host's text conversion on the keys 1 to 0 (HID cmd 55, protocol v62).
-// While text waits: a small picture beside the digit, and the key types its digit. With Intl
-// held: a large picture, and the key picks the candidate. The pictures are in the overlay
+// While text waits: a small picture beside the digit, and the key types its digit; for Pinyin and
+// Cangjie it picks the candidate. With Intl held: a large picture, and the key picks it. The pictures are in the overlay
 // pool, in slots the host chooses. Both halves draw; the master relays the list.
 
 #pragma once
@@ -31,7 +31,7 @@ enum {
 #define IME_NO_SLOT 0xFFFFu
 
 #ifdef POLY_USER_LANG
-// The candidate that this key picks now (Intl held): 0..9, IME_KEY_PAGE_*, or -1.
+// The candidate that this key picks now: 0..9, IME_KEY_PAGE_*, or -1.
 int8_t ime_candidate_key(uint8_t row, uint8_t col);
 // From process_record_user(). True: the press picked a candidate or turned the page.
 bool   ime_candidates_record(const keyrecord_t* record);

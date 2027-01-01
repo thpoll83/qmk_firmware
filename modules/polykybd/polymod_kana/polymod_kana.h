@@ -13,13 +13,13 @@
 // The most characters that wait. When one more comes, the first one is sent.
 #define KANA_MAX 64
 
-// The text, one byte per character (kana_char()). All zeros: nothing waits.
+// The text. All zeros: nothing waits.
 //   text[0 .. sends)  has ended and is on its way to the computer: kana_next()
 //   text[sends .. n)  waits; its last letters can still become a kana
 typedef struct {
-    uint8_t n;
-    uint8_t sends;
-    uint8_t text[KANA_MAX + 1]; // one more than waits: the character that pushes the first one out
+    uint8_t  n;
+    uint8_t  sends;
+    uint16_t text[KANA_MAX + 1]; // one more than waits: the character that pushes the first one out
 } kana_t;
 
 typedef enum {
@@ -48,9 +48,16 @@ void kana_drop(kana_t *k);
 // The next character for the computer, 0 when none is on its way.
 uint32_t kana_next(kana_t *k);
 
-// One more character behind the text that has ended, as it is: ASCII, a kana or a Japanese sign.
+// One more character behind the text that has ended, as it is.
 // Only while no text waits. False: no room, or text waits.
 bool kana_put(kana_t *k, uint32_t cp);
+
+// The same for a text that waits, for other input methods that keep their text here (Chinese).
+// False: no room.
+bool kana_join(kana_t *k, uint32_t cp);
+
+// What has ended and was not sent yet waits again.
+void kana_wait_again(kana_t *k);
 
 // Forget the first `count` characters, ended or not: something else was typed for them.
 void kana_skip(kana_t *k, uint8_t count);

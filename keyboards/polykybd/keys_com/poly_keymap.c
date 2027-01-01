@@ -584,9 +584,9 @@ const uint32_t* to_static_text(uint16_t keycode, led_t state) {
         // (doom_mode.c; always blank in non-doom builds via the stub).
         case KC_IDDQD:                      return doom_egg_armed() ? U"IDDQD" : U"";
 
-        // The input-method key in Korean / Japanese wording; only reached on ko-KR /
-        // ja-JP (elsewhere display_keycode_at() substitutes ime_key_stand_in()). On
-        // ja-JP it follows Shift (Shift+tap selects katakana). Here, not in
+        // The input-method key in Korean / Japanese / Chinese wording; only reached on ko-KR /
+        // ja-JP, and on the zh layouts while the keyboard types Chinese (elsewhere
+        // display_keycode_at() substitutes ime_key_stand_in()). On ja-JP it follows Shift (Shift+tap selects katakana). Here, not in
         // keycode_to_static_text(): Shift must come from the synced poly_layer_t.mods,
         // or the slave never shows カナ.
         case KC_IME:
@@ -598,7 +598,7 @@ const uint32_t* to_static_text(uint16_t keycode, led_t state) {
                 const bool katakana = (local_layer->mods & MOD_MASK_SHIFT) != 0 && (local_state->typing_flags & TYPING_MAKES_TEXT) == 0;
                 return katakana ? ICON_KATAKANA : ICON_EISU_KANA;
             }
-            return ICON_HAN_YEONG;
+            return poly_ime_family(local_state->lang) == IME_FAMILY_KOREAN ? ICON_HAN_YEONG : ICON_ZHONG_YING;
 
         // The legend-size key shows the increase/decrease icon and the current tier.
         // Shift reverses the step (poly_custom_key_action reads the same modifier).

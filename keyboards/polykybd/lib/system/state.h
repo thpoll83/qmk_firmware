@@ -102,9 +102,9 @@ enum poly_confirm_kind {
     POLY_CONFIRM_DOOM_PACK = 2, // FW-9: an unsigned .plyx engine pack at a deliberate game entry
 };
 
-// poly_sync_t.typing_flags. TYPING_LATIN: the language is Korean, the keyboard composes it
+// poly_sync_t.typing_flags. TYPING_LATIN: the language is Korean or Chinese, the keyboard types it
 // and KC_IME switched to Latin letters, so the keycaps show en-US (poly_legend_lang()).
-// TYPING_MAKES_TEXT: the keyboard makes the Korean or Japanese text itself, so KC_IME is its
+// TYPING_MAKES_TEXT: the keyboard makes the Korean, Japanese or Chinese text itself, so KC_IME is its
 // switch and stands in for no other key.
 #define TYPING_LATIN      0x01u
 #define TYPING_MAKES_TEXT 0x02u

@@ -267,6 +267,26 @@ TEST(Kana, PutSkipAndRead) {
     EXPECT_EQ(t.k.n, KANA_MAX);
 }
 
+// For input methods that keep their letters here as they are.
+TEST(Kana, JoinAndWaitAgain) {
+    Typist t;
+    for (char c : std::string("nihao"))
+        EXPECT_TRUE(kana_join(&t.k, (uint32_t)c));
+    EXPECT_TRUE(kana_waiting(&t.k));
+    EXPECT_EQ(t.k.n, 5) << "no kana";
+    kana_end(&t.k);
+    kana_skip(&t.k, 2);
+    EXPECT_FALSE(kana_waiting(&t.k));
+    kana_wait_again(&t.k);
+    EXPECT_TRUE(kana_waiting(&t.k));
+    EXPECT_EQ(kana_next(&t.k), 0u);
+    EXPECT_EQ(kana_char_at(&t.k, 0), (uint32_t)'h');
+    while (kana_join(&t.k, 0x3105)) {
+    }
+    EXPECT_EQ(t.k.n, KANA_MAX);
+    EXPECT_EQ(kana_char_at(&t.k, KANA_MAX - 1), 0x3105u);
+}
+
 // Any keys: the field and what waits only have characters that a key can make, the text stays
 // within its size, and sending late gives the same as sending at once.
 TEST(Kana, RandomKeys) {

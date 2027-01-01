@@ -29,10 +29,12 @@ if (cp) register_unicode(cp);
 
 - `key` says if the key types a character, is Backspace, ends the text (Enter, Space), drops
   it (Esc) or is another key.
-- `kana_t` is 67 bytes: one per character, for 64 that wait and one more.
+- `kana_t` is 132 bytes: two per character, for 64 that wait and one more.
 - `kana_tail()` gives the end of the text for a display.
 - `kana_char_at()`, `kana_skip()` and `kana_put()` are for a converter: read the text, remove the
   part that was replaced, and add a key that came while it converted.
+- `kana_join()` and `kana_wait_again()` are for other input methods that keep their letters here
+  (Chinese): add a character as it is, and let a text that had ended wait again.
 
 ## Rules
 

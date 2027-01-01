@@ -68,6 +68,7 @@ PRIVATE_TAG_LANGS = {
     "bu": "bug", "rj": "rej", "md": "mid", "mz": "mnc", "xb": "sjo",
     "kt": "kut", "sp": "shs", "cd": "crd", "ax": "ats", "oh": "cst", "wx": "hch",
     "ld": "lld", "ov": "ovd", "fx": "fox", "xs": "xsy",
+    "cp": "cop", "ot": "ota", "ok": "otk", "ec": "ett",
 }
 
 # A second layout of a language that is already built in, whose tag keeps the language's
@@ -100,6 +101,12 @@ PRIVATE_TAG_VARIANTS = {
     "bl": ("be", "Latn"),   # Belarusian in Latin script
     "pe": ("id", "Arab"),   # Indonesian in Arabic script (Pegon)
     "gc": ("ga", "Latg"),   # Irish in the Gaelic type
+    "cl": ("cu", "Glag"),   # Church Slavonic in Glagolitic script
+    "rv": ("hu", "Hung"),   # Hungarian in Old Hungarian script (rovás)
+    "gk": ("ka", "Geok"),   # Georgian in the old letters (Khutsuri)
+    "pg": ("lzh", "Phag"),  # Phags-pa script; CLDR gives it Literary Chinese
+    "mv": ("mr", "Modi"),   # Marathi in Modi script
+    "vq": ("sq", "Vith"),   # Albanian in Vithkuqi script
 }
 
 # What the language key of such a layout shows instead of the tag without its middle
@@ -112,7 +119,10 @@ KEY_LABELS = {"rlRS": "srl-RS", "tfTR": "trf-TR", "bpBG": "bgp-BG", "gpGR": "elp
               "ucUZ": "uzc-UZ", "acAZ": "azc-AZ", "bcBA": "bsc-BA", "mjMY": "msj-MY",
               "jhIN": "sad-IN", "jkIN": "ksd-IN", "mbIN": "mnb-IN", "eoXW": "eo-001",
               "oySO": "som-SO", "ntCA": "iut-CA", "nkCA": "iuk-CA", "meME": "cnc-ME",
-              "cxRU": "cvl-RU", "blBY": "bel-BY", "peID": "idp-ID", "gcIE": "gac-IE"}
+              "cxRU": "cvl-RU", "blBY": "bel-BY", "peID": "idp-ID", "gcIE": "gac-IE",
+              "cuRU": "chu", "clBG": "glag", "cpEG": "cop", "otTR": "ota", "aeIR": "ave",
+              "okMN": "otk", "rvHU": "hung", "ecIT": "ett", "gkGE": "geok", "pgCN": "phag",
+              "mvIN": "modi", "vqAL": "vith"}
 
 
 def key_label(code, tag):

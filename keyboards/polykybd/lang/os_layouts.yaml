@@ -1373,3 +1373,51 @@ languages:
     windows: {none: "Windows has no layout for Irish in the Gaelic type", offer: "00001809", same_as: linux}  # Irish
     linux: {xkb: "ie(CloGaelach)"}
     macos: {none: "Apple has no layout for Irish in the Gaelic type", offer: IrishExtended, same_as: linux}
+  cu-RU:
+    windows: {none: "no Windows layout types Church Slavonic", offer: "00000419", same_as: linux}  # Russian
+    linux: {xkb: "ru(chu)"}
+    macos: {none: "no Apple layout types Church Slavonic", offer: Russian, same_as: linux}
+  cl-BG:
+    windows: {none: "no Windows layout types the Glagolitic letters", same_as: linux}
+    linux: {xkb: "pl(glagolica)"}
+    macos: {none: "no Apple layout types the Glagolitic letters", same_as: linux}
+  cp-EG:
+    windows: {none: "no Windows layout types Coptic", same_as: linux}
+    linux: {xkb: "eg(cop)"}
+    macos: {none: "no Apple layout types Coptic", same_as: linux}
+  ot-TR:
+    windows: {none: "no Windows layout types Ottoman Turkish", same_as: linux}
+    linux: {xkb: "tr(ot)"}
+    macos: {none: "no Apple layout types Ottoman Turkish", same_as: linux}
+  ae-IR:
+    windows: {none: "no Windows layout types Avestan", same_as: linux}
+    linux: {xkb: "ancient(ave)"}
+    macos: {none: "no Apple layout types Avestan", same_as: linux}
+  ok-MN:
+    windows: {none: "no Windows layout types Old Turkic", same_as: linux}
+    linux: {xkb: "tr(otk)"}
+    macos: {none: "no Apple layout types Old Turkic", same_as: linux}
+  rv-HU:
+    windows: {none: "no Windows layout types the Old Hungarian letters", same_as: linux}
+    linux: {xkb: "hu(oldhunlig)"}
+    macos: {none: "no Apple layout types the Old Hungarian letters", same_as: linux}
+  ec-IT:
+    windows: {klid: "000f0c00", why: "not on Microsoft's list; the Windows layout for the Old Italic letters"}  # Old Italic
+    linux: {none: "no xkb layout types the Old Italic letters", same_as: windows}
+    macos: {none: "no Apple layout types the Old Italic letters", same_as: windows}
+  gk-GE:
+    windows: {klid: "00040437", why: "not on Microsoft's list; the Windows layout for the old Georgian letters"}  # Georgian (Old Alphabets)
+    linux: {none: "no xkb layout types the old Georgian letters", same_as: windows}
+    macos: {none: "no Apple layout types the old Georgian letters", same_as: windows}
+  pg-CN:
+    windows: {klid: "000a0c00", why: "not on Microsoft's list; the Windows layout for the Phags-pa script"}  # Phags-pa
+    linux: {none: "no xkb layout types the Phags-pa script", same_as: windows}
+    macos: {none: "no Apple layout types the Phags-pa script", same_as: windows}
+  mv-IN:
+    windows: {none: "no Windows layout types the Modi script", same_as: linux}
+    linux: {xkb: "in(modi-kagapa)"}
+    macos: {none: "no Apple layout types the Modi script", same_as: linux}
+  vq-AL:
+    windows: {none: "no Windows layout types the Vithkuqi script", same_as: linux}
+    linux: {xkb: "al(veqilharxhi)"}
+    macos: {none: "no Apple layout types the Vithkuqi script", same_as: linux}

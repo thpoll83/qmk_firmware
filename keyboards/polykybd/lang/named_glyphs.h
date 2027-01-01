@@ -3557,6 +3557,22 @@
 #define AVST_CJ_10B31_10B00         	U"\xE643"
 #define AVST_CJ_10B31_10B17         	U"\xE644"
 #define AVST_CJ_10B31_10B19         	U"\xE645"
+#define LATN_DC_0302                	U"\xE646"
+#define LATN_DC_0304                	U"\xE647"
+#define LATN_DC_0306                	U"\xE648"
+#define LATN_DC_0307                	U"\xE649"
+#define LATN_DC_0308                	U"\xE64A"
+#define LATN_DC_030A                	U"\xE64B"
+#define LATN_DC_030B                	U"\xE64C"
+#define LATN_DC_030C                	U"\xE64D"
+#define LATN_DC_030F                	U"\xE64E"
+#define LATN_DC_0311                	U"\xE64F"
+#define LATN_DC_0327                	U"\xE650"
+#define LATN_DC_0330                	U"\xE651"
+#define LATN_DC_1DC4                	U"\xE652"
+#define LATN_DC_1DC5                	U"\xE653"
+#define LATN_DC_1DC6                	U"\xE654"
+#define LATN_DC_1DC7                	U"\xE655"
 //[[[end]]]
 
 // The two layer-key marks, resident in IconsFont beside ICON_LAYER. Defined here

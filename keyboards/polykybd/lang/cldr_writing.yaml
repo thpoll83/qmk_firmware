@@ -350,3 +350,10 @@ gk-GE: {}
 pg-CN: {}
 mv-IN: {}
 vq-AL: {}
+fr-TG: {letters: "à â æ ç è é ê ë î ï ô ù û ü ÿ œ", quotes: "«»"}
+tz-DZ: {letters: "gʷ kʷ ɛ ɣ ḍ ḥ ṛ ṣ ṭ", quotes: "“”‘’"}
+gh-GH: {letters: "ŋ ɔ ɛ", quotes: "“”‘’", currency: "₵"}
+vn-GH: {currency: "₵"}
+rf-MA: {}
+mx-CM: {}
+ag-CM: {}

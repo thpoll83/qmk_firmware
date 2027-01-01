@@ -158,4 +158,10 @@ badges:
   bl-BY: {text: "Ł"}
   pe-ID: {text: "ڮ"}
   gc-IE: {text: "Ġ"}
+  gh-GH: {text: "Ŋ"}
+  vn-GH: {text: "Ʋ"}
+  rf-MA: {text: "Ɣ"}
+  mx-CM: {text: "Ǝ"}
+  ag-CM: {text: "Ɓ"}
+  tz-DZ: {text: "Ɛ"}
   zh-TW: {text: "ㄅ", flag: false}

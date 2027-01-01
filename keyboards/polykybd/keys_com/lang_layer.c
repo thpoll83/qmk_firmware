@@ -24,7 +24,7 @@
 // stable sort).
 
 static const uint16_t REGION_OFFSET[NUM_LANG_REGIONS + 1] = {
-    0, 50, 160, 192, 245, 331, 350,
+    0, 50, 160, 192, 252, 338, 357,
 };
 
 static const uint16_t REGION_LANGS[NUM_LANG] = {
@@ -60,15 +60,15 @@ static const uint16_t REGION_LANGS[NUM_LANG] = {
     //                              ot-TR ar-YE
     104,  52,  54, 259, 113,  51, 279, 346,  20, 186,  73,  74, 315,  35, 247, 280,
     342, 106, 109, 107, 110, 111, 112,   9, 105, 246, 255,   6, 168, 242, 341, 108,
-    // Africa (53): pt-AO rn-BI tn-BW fr-CD ln-CD fr-CI fr-CM ar-DZ kb-DZ ar-EG cp-EG ti-ER
-    //              am-ET ti-ET om-ET en-GH ak-GH ee-GH ff-GH nq-GN ff-GN sw-KE ki-KE st-LS
-    //              ar-LY ar-MA zg-MA fr-MG mg-MG bm-ML ny-MW pt-MZ yo-NG en-NG ha-NG ig-NG
-    //              rw-RW ar-SD fr-SN wo-SN so-SO oy-SO ar-TN sw-TZ en-UG lg-UG en-ZA af-ZA
-    //              zu-ZA xh-ZA ns-ZA en-ZM sn-ZW
-    127, 214, 207, 118, 217, 119, 120, 114, 209,  67, 340, 181,  69, 182, 210, 123,
-    203, 204, 205, 198, 253,  68, 206, 215, 117,  72, 197, 122, 211, 208, 212, 128,
-     70,  71, 169, 170, 175, 115, 121, 174, 173, 316, 116, 126, 124, 216,  65,  66,
-    171, 172, 264, 125, 213,
+    // Africa (60): pt-AO rn-BI tn-BW fr-CD ln-CD fr-CI fr-CM mx-CM ag-CM ar-DZ kb-DZ tz-DZ
+    //              ar-EG cp-EG ti-ER am-ET ti-ET om-ET en-GH ak-GH ee-GH ff-GH gh-GH vn-GH
+    //              nq-GN ff-GN sw-KE ki-KE st-LS ar-LY ar-MA zg-MA rf-MA fr-MG mg-MG bm-ML
+    //              ny-MW pt-MZ yo-NG en-NG ha-NG ig-NG rw-RW ar-SD fr-SN wo-SN so-SO oy-SO
+    //              fr-TG ar-TN sw-TZ en-UG lg-UG en-ZA af-ZA zu-ZA xh-ZA ns-ZA en-ZM sn-ZW
+    127, 214, 207, 118, 217, 119, 120, 355, 356, 114, 209, 351,  67, 340, 181,  69,
+    182, 210, 123, 203, 204, 205, 352, 353, 198, 253,  68, 206, 215, 117,  72, 197,
+    354, 122, 211, 208, 212, 128,  70,  71, 169, 170, 175, 115, 121, 174, 173, 316,
+    350, 116, 126, 124, 216,  65,  66, 171, 172, 264, 125, 213,
     // Asia (86): ps-AF fa-AF uz-AF bn-BD dz-BT zh-CN ug-CN bo-CN mn-CN lz-CN td-CN tu-CN mz-CN
     //            xb-CN oi-CN pg-CN zh-HK id-ID jv-ID su-ID jw-ID bu-ID rj-ID pe-ID hi-IN mr-IN
     //            bn-IN te-IN ta-IN en-IN gu-IN pa-IN as-IN ks-IN kn-IN ml-IN or-IN ol-IN mm-IN

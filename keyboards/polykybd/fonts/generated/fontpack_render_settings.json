@@ -3442,6 +3442,33 @@
       "hinting": "auto",
       "variant": "_VithkuqiNew_",
       "render_height": 40
+    },
+    "364": {
+      "size": 16,
+      "hinting": "auto",
+      "variant": "_LatinTones_",
+      "render_height": 40,
+      "source": "noto-sans",
+      "sequence": "25CC 0302, 25CC 0304, 25CC 0306, 25CC 0307, 25CC 0308, 25CC 030A, 25CC 030B, 25CC 030C, 25CC 030F, 25CC 0311, 25CC 0327, 25CC 0330, 25CC 1DC4, 25CC 1DC5, 25CC 1DC6, 25CC 1DC7",
+      "composite": true,
+      "seq_first": 58950,
+      "source_file": "NotoSans-Regular.ttf"
+    },
+    "365": {
+      "size": 16,
+      "hinting": "auto",
+      "variant": "_LatinAlphaCap_",
+      "render_height": 40,
+      "source": "noto-sans",
+      "source_file": "NotoSans-Regular.ttf"
+    },
+    "366": {
+      "size": 16,
+      "hinting": "auto",
+      "variant": "_LatinSaltillo_",
+      "render_height": 40,
+      "source": "noto-sans",
+      "source_file": "NotoSans-Regular.ttf"
     }
   }
 }

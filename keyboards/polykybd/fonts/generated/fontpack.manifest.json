@@ -1,7 +1,7 @@
 {
   "abi_version": 4,
-  "font_count": 342,
-  "total_size": 1145012,
+  "font_count": 345,
+  "total_size": 1146552,
   "fonts": [
     {
       "all_fonts_index": 2,
@@ -2045,12 +2045,30 @@
     },
     {
       "all_fonts_index": 364,
-      "symbol": "NotoColorEmoji_Regular_LangFlags_20pt7b",
-      "first": 57344,
-      "last": 57559
+      "symbol": "NotoSans_Regular_LatinTones_16pt7b",
+      "first": 58950,
+      "last": 58965
     },
     {
       "all_fonts_index": 365,
+      "symbol": "NotoSans_Regular_LatinAlphaCap_16pt16b",
+      "first": 11373,
+      "last": 11373
+    },
+    {
+      "all_fonts_index": 366,
+      "symbol": "NotoSans_Regular_LatinSaltillo_16pt16b",
+      "first": 42891,
+      "last": 42892
+    },
+    {
+      "all_fonts_index": 367,
+      "symbol": "NotoColorEmoji_Regular_LangFlags_20pt7b",
+      "first": 57344,
+      "last": 57560
+    },
+    {
+      "all_fonts_index": 368,
       "symbol": "PolyHintIcons",
       "first": 1048832,
       "last": 1048898

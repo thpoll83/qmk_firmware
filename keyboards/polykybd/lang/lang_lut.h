@@ -394,6 +394,13 @@ enum lang_layer {
     LANG_PGCN,
     LANG_MVIN,
     LANG_VQAL,
+    LANG_FRTG,
+    LANG_TZDZ,
+    LANG_GHGH,
+    LANG_VNGH,
+    LANG_RFMA,
+    LANG_MXCM,
+    LANG_AGCM,
     //[[[end]]]
     NUM_LANG };
 

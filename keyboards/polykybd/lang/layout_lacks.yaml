@@ -76,7 +76,8 @@ no-layout:
   why: >-
     No layout of the language on this system has these letters. They are rare (Kazakh and
     Bashkir ё, Arabic superscript alef, Thai yamakkan, Bangla and Kannada vocalic
-    letters, vowels of English words and Vedic accents in Indian layouts), or the language
+    letters, vowels of English words and Vedic accents in Indian layouts, Coptic ⲋ, which is
+    only the number 6), or the language
     has no layout of its own (Kashmiri, Tongan, Javanese,
     Sundanese, Luganda, Lingala, Manx).
   lacks:
@@ -120,6 +121,7 @@ no-layout:
     gv-IM: {windows: "ç"}
     ck-US: {linux macos: "ꮐ"}
     nq-GN: {linux: "߰ ߲"}
+    cp-EG: {linux: "ⲋ"}
 
 cldr-spelling:
   why: >-

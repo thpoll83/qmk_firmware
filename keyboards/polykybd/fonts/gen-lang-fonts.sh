@@ -56,7 +56,10 @@ FLAG_ALIAS = {"ja-US": "ja-JP"}
 # Printed as "*<id>"; the id must be a key of FLAGS there. Mirrored by the host.
 CUSTOM_FLAG = {"yi-IL": "yi", "zg-MA": "amazigh", "eo-XW": "esperanto",
                "ut-SY": "ugaritic", "op-IR": "old-persian",
-               "fk-SE": "futhark", "gt-UA": "gothic", "og-IE": "ogham"}
+               "fk-SE": "futhark", "gt-UA": "gothic", "og-IE": "ogham",
+               "cu-RU": "church-slavonic", "cl-BG": "glagolitic", "cp-EG": "coptic", "ot-TR": "ottoman",
+               "ae-IR": "avestan", "ok-MN": "old-turkic", "rv-HU": "old-hungarian", "ec-IT": "old-italic",
+               "gk-GE": "khutsuri", "pg-CN": "phags-pa", "mv-IN": "modi", "vq-AL": "vithkuqi"}
 i = 0
 while True:
     name = sheet.cell(row=1, column=2 + i * 4).value

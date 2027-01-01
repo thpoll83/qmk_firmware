@@ -27,9 +27,11 @@ SIGNS = {"EUR": "€", "GBP": "£", "INR": "₹", "RUB": "₽", "UAH": "₴", "T
          "NGN": "₦", "KZT": "₸", "GEL": "₾", "AMD": "֏", "AZN": "₼", "PYG": "₲", "GHS": "₵", "CRC": "₡",
          "PHP": "₱", "BDT": "৳", "KHR": "៛", "LAK": "₭", "MNT": "₮", "IRR": "﷼"}
 # Ancient languages: the country in the tag is where they were written, its money is not theirs
-ANCIENT = ("ut-SY", "op-IR", "fk-SE", "gt-UA", "og-IE")
-# Without a CLDR locale of its own the language has no entry: jv, mn, mni and sat are in another script
-OWN_SCRIPT = ("Mong", "Java", "Adlm", "Mtei", "Deva")
+ANCIENT = ("ut-SY", "op-IR", "fk-SE", "gt-UA", "og-IE", "cu-RU", "cl-BG", "cp-EG", "ot-TR", "ae-IR", "ok-MN",
+           "rv-HU", "ec-IT", "gk-GE", "pg-CN", "mv-IN", "vq-AL")
+# Without a CLDR locale of its own the language has no entry: jv, mn, mni, sat, cu, hu, ka, mr and sq are
+# in another script
+OWN_SCRIPT = ("Mong", "Java", "Adlm", "Mtei", "Deva", "Glag", "Hung", "Geok", "Modi", "Vith")
 
 
 def tags():

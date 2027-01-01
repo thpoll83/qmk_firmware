@@ -70,6 +70,16 @@ sources:
   noto-sans-tagalog: fonts/noto-sans-tagalog/NotoSansTagalog-Regular.ttf
   noto-sans-mandaic: fonts/noto-sans-mandaic/NotoSansMandaic-Regular.ttf
   noto-sans-osmanya: fonts/noto-sans-osmanya/NotoSansOsmanya-Regular.ttf
+  noto-sans-glagolitic: fonts/noto-sans-glagolitic/NotoSansGlagolitic-Regular.ttf
+  noto-sans-old-italic: fonts/noto-sans-old-italic/NotoSansOldItalic-Regular.ttf
+  noto-sans-old-hungarian: fonts/noto-sans-old-hungarian/NotoSansOldHungarian-Regular.ttf
+  noto-sans-old-turkic: fonts/noto-sans-old-turkic/NotoSansOldTurkic-Regular.ttf
+  noto-sans-avestan: fonts/noto-sans-avestan/NotoSansAvestan-Regular.ttf
+  noto-sans-inscriptional-pahlavi: fonts/noto-sans-inscriptional-pahlavi/NotoSansInscriptionalPahlavi-Regular.ttf
+  noto-sans-phags-pa: fonts/noto-sans-phags-pa/NotoSansPhagsPa-Regular.ttf
+  noto-sans-coptic: fonts/noto-sans-coptic/NotoSansCoptic-Regular.ttf
+  noto-sans-modi: fonts/noto-sans-modi/NotoSansModi-Regular.ttf
+  noto-sans-vithkuqi: fonts/noto-sans-vithkuqi/NotoSansVithkuqi-Regular.ttf
   # Alcarin Tengwar (OFL 1.1) — the "fantasy" glyph-script bundle (no Noto Tengwar exists).
   alcarin-tengwar:     fonts/tengwar/AlcarinTengwar-Regular.otf
   # 2026-07 glyph-script expansion — all in the "fantasy" bundle (HID cmd 30).
@@ -189,7 +199,7 @@ bundles:
                                                  thaana, mongolian, javanese,
                                                  olchiki, meetei, taile, newtailue,
                                                  rohingya, lisu, sora, hmong, wancho,
-                                                 buginese, rejang, tagalog]}
+                                                 buginese, rejang, tagalog, modi]}
     # Inside emoji's 512 KB reserve, behind the emoji slot.
     - {id: flags,    slot_kb: 128, offset_kb: 932, pack_extra: [NotoColorEmoji_Regular_LangFlags_20pt7b]}
     # Slot 256 KB (the bundle is 220 KB). It advances 512 KB: `flags` and `emojidict`
@@ -226,7 +236,8 @@ bundles:
     # itself (features/compose/compose_table.py): a data-only PlyF of 3 KB. Placed inside
     # fantasy's 128 KB reserve.
     - {id: compose,  slot_kb: 8, offset_kb: 1308, kind: compose}
-    # Scripts of the past: runes, Gothic, Ogham, cuneiform. Inside asia's reserve.
+    # Scripts of the past: runes, Gothic, Ogham, cuneiform, Glagolitic, Coptic, Avestan, Old Turkic,
+    # Old Hungarian, Old Italic, Phags-pa, Vithkuqi. Inside asia's reserve.
     - {id: ancient,  slot_kb: 64, offset_kb: 612, categories: [ancient, cuneiform]}
 
 # Each category -> one generated header, with defaults inherited by its fonts.
@@ -438,6 +449,9 @@ categories:
   mandaic:
     output: mandaic_fonts.h
     defaults: {source: noto-sans-mandaic, size: 16, render_height: 40, hinting: auto}
+  modi:
+    output: modi_fonts.h
+    defaults: {source: noto-sans-modi, size: 16, render_height: 40, hinting: auto}
   osmanya:
     output: osmanya_fonts.h
     defaults: {source: noto-sans-osmanya, size: 16, render_height: 40, hinting: auto}
@@ -986,3 +1000,40 @@ fonts:
   - {category: canadian, variant: _CanNattilik_, bits: 32, ranges: [[0x11ab0, 0x11abb]], note: 'The syllables of Nattilik that Unicode has in a block of their own, for nt-CA.'}
   - {category: latin_extra, variant: _LatinMarks_, extra_args: ['-F0xE60A', '-C'], sequence: '0074 0324, 0054 0324, 25CC 0313, 25CC 0315, 25CC 0328, 25CC 030D', note: 't̤ T̤ of oh-US, and the marks of kt-CA, sp-CA, ax-US, ov-SE and fx-TW on a dotted circle.'}
   - {category: latin_extra, variant: _LatinSuper_, ranges: [[0x1d3a, 0x1d3a]], note: 'ᴺ of fx-TW and xs-TW.'}
+  # Church Slavonic (cu-RU, and cl-BG in Glagolitic letters), Coptic (cp-EG), Avestan (ae-IR), Old
+  # Turkic (ok-MN), Old Hungarian (rv-HU), Old Italic (ec-IT), old Georgian (gk-GE), Phags-pa (pg-CN),
+  # Modi (mv-IN) and Vithkuqi (vq-AL): docs/lang/language-set-19.md.
+  - {category: latin_extra, variant: _Slavonic_, ranges: [[0x46c, 0x46c], [0x46e, 0x482]], note: 'Letters of cu-RU that _Cyrillic_ does not have.'}
+  - {category: latin_extra, variant: _SlavonicB_, ranges: [[0xa64a, 0xa657], [0xa67e, 0xa67e]]}
+  - {category: latin_extra, variant: _SlavonicMarks_, extra_args: ['-F0xE610', '-C'], sequence: '25CC 0483, 25CC 0484, 25CC 0486, 25CC 0487, 25CC 0488, 25CC 2DE0, 25CC 2DE1, 25CC 2DE2, 25CC 2DE3, 25CC 2DE4, 25CC 2DE5, 25CC 2DE6, 25CC 2DE7, 25CC 2DE8, 25CC 2DE9, 25CC 2DEA, 25CC 2DEB, 25CC 2DEC, 25CC 2DED, 25CC 2DEE, 25CC 2DEF, 25CC 2DF0, 25CC 2DF1, 25CC 2DF2, 25CC 2DF3, 25CC 2DF6, 25CC 2DF7, 25CC 2DF9, 25CC 2DFA, 25CC 2DFB, 25CC 2DFD, 25CC A67D', note: 'The marks and the letters above a letter of cu-RU, on a dotted circle.'}
+  - {category: latin_extra, variant: _EnclosingCircle_, source: noto-sans-symbols, size: 14, extra_args: ['-F0xE630', '-C'], sequence: '25CC 20DD'}
+  - {category: ancient, variant: _Glagolitic_, source: noto-sans-glagolitic, ranges: [[0x2c00, 0x2c2b], [0x2c41, 0x2c41]], note: 'Letters of cl-BG.'}
+  - {category: ancient, variant: _Coptic_, source: noto-sans-coptic, ranges: [[0x2c80, 0x2cb1], [0x2cc8, 0x2cc9]], note: 'Letters of cp-EG.'}
+  - {category: ancient, variant: _CopticDemotic_, source: noto-sans-coptic, ranges: [[0x3e2, 0x3ef]], note: 'The letters of cp-EG that come from Demotic.'}
+  - {category: ancient, variant: _Avestan_, source: noto-sans-avestan, bits: 32, ranges: [[0x10b00, 0x10b35], [0x10b39, 0x10b3f]], note: 'Avestan block for ae-IR.'}
+  - {category: ancient, variant: _PahlaviNumbers_, source: noto-sans-inscriptional-pahlavi, bits: 32, ranges: [[0x10b78, 0x10b7f]], note: 'The numbers on 1 to 8 of ae-IR.'}
+  - {category: ancient, variant: _OldTurkic_, source: noto-sans-old-turkic, bits: 32, ranges: [[0x10c00, 0x10c48]], note: 'Old Turkic block for ok-MN.'}
+  - {category: ancient, variant: _OldHungarian_, source: noto-sans-old-hungarian, bits: 32, ranges: [[0x10c80, 0x10cb2], [0x10cc0, 0x10cf2], [0x10cfa, 0x10cff]], note: 'Old Hungarian block for rv-HU.'}
+  - {category: ancient, variant: _OldItalic_, source: noto-sans-old-italic, bits: 32, ranges: [[0x10300, 0x10323]], note: 'Letters and numbers of ec-IT.'}
+  - {category: ancient, variant: _PhagsPa_, source: noto-sans-phags-pa, extra_args: ['-R'], ranges: [[0xa840, 0xa877]], note: 'Phags-pa block for pg-CN, turned upright as _Mongolian_.'}
+  - {category: modi, variant: _Modi_, bits: 32, ranges: [[0x11600, 0x1162f], [0x11650, 0x11659]], note: 'Letters and digits of mv-IN.'}
+  - {category: modi, variant: _ModiMarks_, extra_args: ['-F0xE631', '-C'], sequence: '25CC 11630, 25CC 11631, 25CC 11632, 25CC 11633, 25CC 11634, 25CC 11635, 25CC 11636, 25CC 11637, 25CC 11638, 25CC 11639, 25CC 1163A, 25CC 1163B, 25CC 1163C, 25CC 1163D, 25CC 1163E, 25CC 1163F, 25CC 11640', note: 'The signs of mv-IN on a dotted circle.'}
+  - {category: modi, variant: _ModiSign_, bits: 32, ranges: [[0x11641, 0x11644]]}
+  - {category: modi, size: null, pixel_size: 20, yadvance: 40, bits: 32, variant: _ModiHint_, offset: 0xD0000, ranges: [[0x11600, 0x1162f]], note: 'The small Shift and AltGr letters, as of the Devanagari layouts.'}
+  - {category: modi, size: null, pixel_size: 20, yadvance: 40, bits: 32, variant: _ModiHintMarks_, extra_args: ['-F0xDE631', '-C'], sequence: '25CC 11630, 25CC 11631, 25CC 11632, 25CC 11633, 25CC 11634, 25CC 11635, 25CC 11636, 25CC 11637, 25CC 11638, 25CC 11639, 25CC 1163A, 25CC 1163B, 25CC 1163C, 25CC 1163D, 25CC 1163E, 25CC 1163F, 25CC 11640'}
+  # The small Shift and AltGr letters of cl-BG, pg-CN, ae-IR and ok-MN.
+  - {category: ancient, source: noto-sans-glagolitic, size: null, pixel_size: 20, yadvance: 40, bits: 32, variant: _GlagoliticHint_, offset: 0xD0000, ranges: [[0x2c07, 0x2c07], [0x2c09, 0x2c0a], [0x2c19, 0x2c1a], [0x2c1d, 0x2c20], [0x2c23, 0x2c2b], [0x2c41, 0x2c41]]}
+  - {category: ancient, source: noto-sans-phags-pa, size: null, pixel_size: 20, yadvance: 40, bits: 32, variant: _PhagsPaHint_, offset: 0xD0000, extra_args: ['-R'], ranges: [[0xa841, 0xa841], [0xa845, 0xa845], [0xa847, 0xa847], [0xa849, 0xa849], [0xa84d, 0xa84d], [0xa850, 0xa852], [0xa854, 0xa854], [0xa85a, 0xa85a], [0xa85d, 0xa85d], [0xa865, 0xa873]]}
+  - {category: ancient, source: noto-sans-avestan, size: null, pixel_size: 20, yadvance: 40, bits: 32, variant: _AvestanHint_, offset: 0xD0000, ranges: [[0x10b01, 0x10b01], [0x10b03, 0x10b03], [0x10b05, 0x10b05], [0x10b07, 0x10b07], [0x10b09, 0x10b09], [0x10b0b, 0x10b0b], [0x10b0d, 0x10b0d], [0x10b0f, 0x10b0f], [0x10b12, 0x10b13], [0x10b15, 0x10b16], [0x10b1a, 0x10b1a], [0x10b1c, 0x10b1c], [0x10b21, 0x10b21], [0x10b23, 0x10b24], [0x10b26, 0x10b27], [0x10b29, 0x10b2a], [0x10b31, 0x10b32], [0x10b34, 0x10b34]]}
+  - {category: ancient, source: noto-sans-old-turkic, size: null, pixel_size: 20, yadvance: 40, bits: 32, variant: _OldTurkicHint_, offset: 0xD0000, ranges: [[0x10c01, 0x10c01], [0x10c04, 0x10c04], [0x10c08, 0x10c08], [0x10c0a, 0x10c0a], [0x10c0c, 0x10c0c], [0x10c0e, 0x10c0e], [0x10c10, 0x10c10], [0x10c12, 0x10c12], [0x10c15, 0x10c15], [0x10c17, 0x10c17], [0x10c19, 0x10c19], [0x10c1b, 0x10c1b], [0x10c1d, 0x10c1d], [0x10c1f, 0x10c1f], [0x10c25, 0x10c25], [0x10c27, 0x10c27], [0x10c29, 0x10c29], [0x10c2b, 0x10c2c], [0x10c2e, 0x10c2e], [0x10c30, 0x10c30], [0x10c33, 0x10c33], [0x10c35, 0x10c35], [0x10c37, 0x10c37], [0x10c39, 0x10c39], [0x10c3b, 0x10c3b], [0x10c40, 0x10c40], [0x10c42, 0x10c42], [0x10c44, 0x10c44], [0x10c46, 0x10c46]]}
+  - {category: ancient, variant: _Vithkuqi_, source: noto-sans-vithkuqi, weight: 500, bits: 32, ranges: [[0x10570, 0x105bc]], note: 'Vithkuqi block for vq-AL.'}
+  - {category: georgian, variant: _Nuskhuri_, ranges: [[0x2d00, 0x2d25]], note: 'The small letters of gk-GE.'}
+  - {category: latin_extra, variant: _OldPunctA_, ranges: [[0x201f, 0x201f], [0x203c, 0x203c], [0x205d, 0x205d]], note: 'Punctuation of rv-HU, ok-MN, cp-EG and ec-IT.'}
+  - {category: latin_extra, variant: _OldPunctB_, ranges: [[0x2e17, 0x2e17], [0x2e2e, 0x2e2e], [0x2e31, 0x2e31], [0x2e42, 0x2e42]]}
+  - {category: latin_extra, variant: _Copyleft_, source: noto-sans-symbols, bits: 32, ranges: [[0x1f12f, 0x1f12f]], note: '🄯 of rv-HU.'}
+  - {category: ancient, variant: _TortoiseShell_, source: noto-sans-tc, ranges: [[0x3014, 0x3015]], note: '〔 〕 of pg-CN.'}
+  - {category: invisible, variant: _InvisibleThin_, synth: invisible, ranges: [[0x2009, 0x2009]], note: 'The thin space of pg-CN.'}
+  - {category: invisible, variant: _InvisibleVS1_, synth: invisible, ranges: [[0xfe00, 0xfe00]], note: 'Variation selector 1 of pg-CN.'}
+  - {category: ancient, variant: _AvestanPairs_, source: noto-sans-avestan, extra_args: ['-F0xE642', '-C'], sequence: '10B35 10B00, 10B00 10B31, 10B17 10B31, 10B19 10B31', note: 'Joined letters of ae-IR: ah, sha, shc, sht. The second letter is first here: fontconvert shapes from left to right, and HarfBuzz turns the pair for this script.'}
+  - {category: ancient, source: noto-sans-avestan, size: null, pixel_size: 20, yadvance: 40, bits: 32, variant: _AvestanHintPairs_, extra_args: ['-F0xDE642', '-C'], sequence: '10B35 10B00, 10B00 10B31, 10B17 10B31, 10B19 10B31'}
+  - {category: ancient, variant: _VithkuqiNew_, synth: vithkuqi, ranges: [[0x1057b, 0x105bd]], note: 'gj, rr, xh and zh of vq-AL, which Unicode has not assigned yet.'}

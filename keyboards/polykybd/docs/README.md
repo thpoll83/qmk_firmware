@@ -74,6 +74,7 @@ Research notes for new keyboard languages.
 - [`language-set-12.md`](lang/language-set-12.md): Set 12: Komi, Mari, Kalmyk, Udmurt, Ingush, Abkhaz, Azerbaijani in Arabic script and Haitian Creole
 - [`language-set-13.md`](lang/language-set-13.md): Set 13: Choctaw, Chickasaw, Mvskoke, Western Apache, Nez Perce, Lushootseed, Mi'kmaw and Wolastoqey
 - [`language-set-17.md`](lang/language-set-17.md): Set 17: Buginese, Rejang, Filipino in Baybayin, Mandaic, Somali in Osmanya, Manchu, Xibe and Oirat
+- [`language-set-19.md`](lang/language-set-19.md): Set 19: 12 scripts of the past: Church Slavonic, Glagolitic, Coptic, Ottoman Turkish, Avestan, Old Turkic, Old Hungarian, Old Italic, old Georgian, Phags-pa, Modi and Vithkuqi
 - [`language-set-18.md`](lang/language-set-18.md): Set 18: Inuktitut of Nattilik and Nunavik, Kutenai, Secwepemctsín, Coeur d'Alene, Atsina, Chochenyo, Wixárika, Ladin, Elfdalian, Tatar of Dobruja, the languages of Taiwan, Saisiyat, and a second script of Montenegrin, Chuvash, Belarusian, Indonesian and Irish
 - [`language-set-16.md`](lang/language-set-16.md): Set 16: Shan, Lisu, Tai Nüa, Tai Lü, Sora, Hmong (Pahawh), Wancho and Lule Sámi in Norway
 - [`language-set-15.md`](lang/language-set-15.md): Set 15: Pite, Ume and Kildin Sámi, Uzbek in Arabic script, Mon and Rohingya

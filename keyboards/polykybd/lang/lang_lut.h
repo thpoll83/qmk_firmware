@@ -382,6 +382,18 @@ enum lang_layer {
     LANG_BLBY,
     LANG_PEID,
     LANG_GCIE,
+    LANG_CURU,
+    LANG_CLBG,
+    LANG_CPEG,
+    LANG_OTTR,
+    LANG_AEIR,
+    LANG_OKMN,
+    LANG_RVHU,
+    LANG_ECIT,
+    LANG_GKGE,
+    LANG_PGCN,
+    LANG_MVIN,
+    LANG_VQAL,
     //[[[end]]]
     NUM_LANG };
 

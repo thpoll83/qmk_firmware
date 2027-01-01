@@ -148,14 +148,14 @@ class TypedLegendsTest(unittest.TestCase):
         self.assertEqual(want, "\ufdf2")
 
     def test_the_afghani_sign_is_the_character_of_the_standard(self):
-        # xkb af(ps) types the private code U+E60B of old Pashto fonts (legend_os_accept.yaml,
-        # private-code). Decision of the maintainer, 2026-12-25: the keycap shows U+060B, and
+        # xkb af(ps) types the private code U+E60B of old Pashto fonts
+        # (snapshot_os_layouts.py XKB_PRIVATE). Decision of the maintainer, 2026-12-25: the keycap shows U+060B, and
         # the keyboard types it when it types Unicode.
         shown = {e[:3]: e for e in shown_and_typed("shift")}
-        for os_name, want in (("windows", "\u060b"), ("linux", "\ue60b"), ("macos", "\u060b")):
+        for os_name in ("windows", "linux", "macos"):
             _, _, _, _, cps, types = shown["ps-AF", os_name, "KC_4"]
             self.assertEqual(type_all([(cps, False)], shift=True, altgr=False), ["\u060b"], os_name)
-            self.assertIn(types, (want, None), os_name)
+            self.assertEqual(types, "\u060b", os_name)
 
     def test_inuktitut_types_syllables_and_the_latin_entry_letters(self):
         shown = {e[:3]: e for e in shown_and_typed("base")}

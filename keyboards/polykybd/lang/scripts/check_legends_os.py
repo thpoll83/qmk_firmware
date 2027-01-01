@@ -64,7 +64,8 @@ SAME = str.maketrans({"˜": "~", "ˆ": "^", "˚": "°", "ˉ": "¯", "μ": "µ", 
 # Characters without a shape: the keycap shows their sign in a box (fonts/invisible_signs.py),
 # NBSP at U+237D.
 INVISIBLE = {"\u200b": "ZWSP", "\u200c": "ZWNJ", "\u200d": "ZWJ", "\u200e": "LRM", "\u200f": "RLM",
-             "\u00a0": "NBSP", "\u237d": "NBSP", "\u202f": "NNBSP", "\u00ad": "SHY", "\u2060": "WJ", "\u061c": "ALM",
+             "\u00a0": "NBSP", "\u237d": "NBSP", "\u202f": "NNBSP", "\u2009": "THSP", "\ufe00": "VS1", "\u00ad": "SHY",
+             "\u2060": "WJ", "\u061c": "ALM",
              "\u202a": "LRE", "\u202b": "RLE", "\u202c": "PDF", "\u202d": "LRO", "\u202e": "RLO",
              "\u2066": "LRI", "\u2067": "RLI", "\u2068": "FSI", "\u2069": "PDI"}
 # Presentation forms, radicals, compatibility jamo and full-width signs are the plain letter

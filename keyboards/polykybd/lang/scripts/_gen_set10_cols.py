@@ -146,7 +146,7 @@ def own_legends():
                 for row, levels in keys.items():
                     if str(levels.get("shift") or "").startswith(gen_os_legends.HELD):
                         levels["shift"] = levels["shift"].removeprefix(gen_os_legends.HELD).strip()
-        if tag == "fa-AF":              # legend_os_accept.yaml, private-code
+        if tag == "fa-AF":              # snapshot_os_layouts.py, XKB_PRIVATE
             systems["linux"].setdefault("KC_4", {})["shift"] = "ARABIC_060B"
             systems["linux"]["KC_4"].pop("caps", None)
     with open(gen_os_legends.OVERRIDES, encoding="utf-8") as f:

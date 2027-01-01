@@ -217,7 +217,7 @@ kn-IN:
     KC_EQUAL: {altgr: ""}
     KC_W: {altgr: ""}
     KC_S: {altgr: ""}
-    KC_B: {caps: ""}
+    KC_B: {shift: 'U"\x19" U"ೞ"'}
     KC_RBRC: {base: "KNDA_DC_0CBC", caps: "KNDA_DC_0CBC"}
     KC_BACKSLASH: {base: ""}
     KC_NONUS_BACKSLASH: {base: ""}
@@ -7163,10 +7163,10 @@ ps-AF:
     KC_H: {altgr: "ARABIC_0671"}
     KC_Q: {altgr: "DEGREE"}
     KC_S: {shift: 'U"\f\f\x06\x06" ARABIC_YEH_HAMZA_A', altgr: "ARABIC_YEH_BARREE"}
-    KC_U: {altgr: ""}
+    KC_U: {altgr: "ٙ"}
     KC_V: {altgr: "ٔ"}
     KC_W: {altgr: "ٓ"}
-    KC_Y: {altgr: ""}
+    KC_Y: {altgr: "ARABIC_0656"}
     KC_1: {altgr: "`"}
     KC_8: {altgr: "PUNCT_2022"}
     KC_9: {altgr: ""}
@@ -9662,10 +9662,10 @@ uz-AF:
     KC_H: {altgr: "ARABIC_0671"}
     KC_Q: {altgr: "DEGREE"}
     KC_S: {shift: 'U"\f\f\x06\x06" ARABIC_YEH_HAMZA_A', altgr: "ARABIC_06CD"}
-    KC_U: {altgr: ""}
+    KC_U: {altgr: "ٙ"}
     KC_V: {shift: "ARABIC_ALEF_HAMZA_B", altgr: "ARABIC_0693"}
     KC_W: {altgr: "ٓ"}
-    KC_Y: {altgr: ""}
+    KC_Y: {altgr: "ARABIC_0656"}
     KC_1: {altgr: "`"}
     KC_8: {shift: "*", altgr: "PUNCT_2022"}
     KC_9: {altgr: ""}

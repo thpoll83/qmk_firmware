@@ -60,7 +60,7 @@ All are *Default*, chosen without a decision of the maintainer.
 | At most two Meetei Mayek letters at rest (F, H, K, L, U) | the maintainer's decision for Javanese, 2026-12-28 |
 | нь and дь of Sakha are one key each, with the capital only while Shift is held | the Windows layout types two characters there. Both pairs do not fit on one keycap |
 | All letters of AltGr show for mm-IN and mj-MY (`altgr_use.yaml`) | CLDR has no alphabet of these languages in this script |
-| ؋ on Shift+4 of Dari on Linux | xkb types U+E60B, as for Pashto (`legend_os_accept.yaml`, private-code) |
+| ؋ on Shift+4 of Dari on Linux | xkb types U+E60B, as for Pashto (`snapshot_os_layouts.py`, `XKB_PRIVATE`) |
 
 ## What the layouts cannot type
 

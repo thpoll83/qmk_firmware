@@ -173,6 +173,36 @@ fonts:
   - name: Noto Sans Osmanya
     url: https://raw.githubusercontent.com/google/fonts/main/ofl/notosansosmanya/NotoSansOsmanya-Regular.ttf
     dest: noto-sans-osmanya/NotoSansOsmanya-Regular.ttf
+  - name: Noto Sans Glagolitic
+    url: https://raw.githubusercontent.com/google/fonts/main/ofl/notosansglagolitic/NotoSansGlagolitic-Regular.ttf
+    dest: noto-sans-glagolitic/NotoSansGlagolitic-Regular.ttf
+  - name: Noto Sans Old Italic
+    url: https://raw.githubusercontent.com/google/fonts/main/ofl/notosansolditalic/NotoSansOldItalic-Regular.ttf
+    dest: noto-sans-old-italic/NotoSansOldItalic-Regular.ttf
+  - name: Noto Sans Old Hungarian
+    url: https://raw.githubusercontent.com/google/fonts/main/ofl/notosansoldhungarian/NotoSansOldHungarian-Regular.ttf
+    dest: noto-sans-old-hungarian/NotoSansOldHungarian-Regular.ttf
+  - name: Noto Sans Old Turkic
+    url: https://raw.githubusercontent.com/google/fonts/main/ofl/notosansoldturkic/NotoSansOldTurkic-Regular.ttf
+    dest: noto-sans-old-turkic/NotoSansOldTurkic-Regular.ttf
+  - name: Noto Sans Avestan
+    url: https://raw.githubusercontent.com/google/fonts/main/ofl/notosansavestan/NotoSansAvestan-Regular.ttf
+    dest: noto-sans-avestan/NotoSansAvestan-Regular.ttf
+  - name: Noto Sans Inscriptional Pahlavi
+    url: https://raw.githubusercontent.com/google/fonts/main/ofl/notosansinscriptionalpahlavi/NotoSansInscriptionalPahlavi-Regular.ttf
+    dest: noto-sans-inscriptional-pahlavi/NotoSansInscriptionalPahlavi-Regular.ttf
+  - name: Noto Sans PhagsPa
+    url: https://raw.githubusercontent.com/google/fonts/main/ofl/notosansphagspa/NotoSansPhagsPa-Regular.ttf
+    dest: noto-sans-phags-pa/NotoSansPhagsPa-Regular.ttf
+  - name: Noto Sans Coptic
+    url: https://raw.githubusercontent.com/google/fonts/main/ofl/notosanscoptic/NotoSansCoptic-Regular.ttf
+    dest: noto-sans-coptic/NotoSansCoptic-Regular.ttf
+  - name: Noto Sans Modi
+    url: https://raw.githubusercontent.com/google/fonts/main/ofl/notosansmodi/NotoSansModi-Regular.ttf
+    dest: noto-sans-modi/NotoSansModi-Regular.ttf
+  - name: Noto Sans Vithkuqi
+    url: https://raw.githubusercontent.com/google/fonts/main/ofl/notosansvithkuqi/NotoSansVithkuqi%5Bwght%5D.ttf
+    dest: noto-sans-vithkuqi/NotoSansVithkuqi-Regular.ttf
   - name: Noto Emoji (monochrome)
     url: https://raw.githubusercontent.com/google/fonts/main/ofl/notoemoji/NotoEmoji%5Bwght%5D.ttf
     dest: Noto_Emoji/static/NotoEmoji-Medium.ttf

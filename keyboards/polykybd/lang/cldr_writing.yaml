@@ -338,3 +338,15 @@ cx-RU: {currency: "₽"}
 bl-BY: {}
 pe-ID: {quotes: "«»"}
 gc-IE: {letters: "á é í ó ú", quotes: "“”‘’", currency: "€"}
+cu-RU: {}
+cl-BG: {}
+cp-EG: {letters: "ϣ ϥ ϧ ϩ ϫ ϭ ϯ ⲁ ⲃ ⲅ ⲇ ⲉ ⲋ ⲍ ⲏ ⲑ ⲓ ⲕ ⲗ ⲙ ⲛ ⲝ ⲟ ⲡ ⲣ ⲥ ⲧ ⲩ ⲫ ⲭ ⲯ ⲱ", quotes: "“”‘’"}
+ot-TR: {}
+ae-IR: {}
+ok-MN: {}
+rv-HU: {}
+ec-IT: {}
+gk-GE: {}
+pg-CN: {}
+mv-IN: {}
+vq-AL: {}

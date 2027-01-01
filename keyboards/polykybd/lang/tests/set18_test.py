@@ -3,7 +3,6 @@ system without a layout shows the one of the other system (docs/lang/language-se
 
 Run: python3 -m unittest discover -s keyboards/polykybd/lang/tests -p "*_test.py"
 """
-import unicodedata
 import unittest
 
 import set10_test
@@ -82,10 +81,8 @@ class Set18Test(unittest.TestCase):
     def test_the_marks_are_on_a_dotted_circle(self):
         # A combining mark alone has no width and is drawn over the letter beside it
         for tag in LETTERS:
-            for row, cells in legends.tables()[tag].items():
-                for cell in cells if row.startswith("KC_") else ():
-                    with self.subTest(tag=tag, row=row):
-                        self.assertFalse([c for c in str(cell or "") if unicodedata.category(c) == "Mn"])
+            with self.subTest(tag=tag):
+                self.assertEqual(set10_test.bare_marks(tag), [])
 
 
 if __name__ == "__main__":

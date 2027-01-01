@@ -3,7 +3,6 @@ keyboard types them when it types Unicode (docs/lang/language-set-17.md).
 
 Run: python3 -m unittest discover -s keyboards/polykybd/lang/tests -p "*_test.py"
 """
-import unicodedata
 import unittest
 
 import set10_test
@@ -66,11 +65,8 @@ class Set17Test(unittest.TestCase):
         # A combining mark alone has no width and is drawn over the letter beside it. The variation
         # selectors of Mongolian (U+180B to U+180D) have a sign in a box.
         for tag in OWN:
-            for row, cells in legends.tables()[tag].items():
-                for cell in cells if row.startswith("KC_") else ():
-                    with self.subTest(tag=tag, row=row):
-                        self.assertFalse([c for c in str(cell or "") if unicodedata.category(c) == "Mn"
-                                          and not "\u180b" <= c <= "\u180d"])
+            with self.subTest(tag=tag):
+                self.assertEqual(set10_test.bare_marks(tag, allowed=range(0x180B, 0x180E)), [])
 
 
 if __name__ == "__main__":

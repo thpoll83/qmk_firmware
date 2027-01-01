@@ -1,7 +1,7 @@
 {
   "abi_version": 4,
-  "font_count": 309,
-  "total_size": 1075040,
+  "font_count": 345,
+  "total_size": 1146552,
   "fonts": [
     {
       "all_fonts_index": 2,
@@ -1847,12 +1847,228 @@
     },
     {
       "all_fonts_index": 331,
-      "symbol": "NotoColorEmoji_Regular_LangFlags_20pt7b",
-      "first": 57344,
-      "last": 57547
+      "symbol": "NotoSans_Regular_Slavonic_16pt16b",
+      "first": 1132,
+      "last": 1154
     },
     {
       "all_fonts_index": 332,
+      "symbol": "NotoSans_Regular_SlavonicB_16pt16b",
+      "first": 42570,
+      "last": 42622
+    },
+    {
+      "all_fonts_index": 333,
+      "symbol": "NotoSans_Regular_SlavonicMarks_16pt7b",
+      "first": 58896,
+      "last": 58927
+    },
+    {
+      "all_fonts_index": 334,
+      "symbol": "NotoSansSymbols_Regular_EnclosingCircle_14pt7b",
+      "first": 58928,
+      "last": 58928
+    },
+    {
+      "all_fonts_index": 335,
+      "symbol": "NotoSansGlagolitic_Regular_Glagolitic_16pt16b",
+      "first": 11264,
+      "last": 11329
+    },
+    {
+      "all_fonts_index": 336,
+      "symbol": "NotoSansCoptic_Regular_Coptic_16pt16b",
+      "first": 11392,
+      "last": 11465
+    },
+    {
+      "all_fonts_index": 337,
+      "symbol": "NotoSansCoptic_Regular_CopticDemotic_16pt16b",
+      "first": 994,
+      "last": 1007
+    },
+    {
+      "all_fonts_index": 338,
+      "symbol": "NotoSansAvestan_Regular_Avestan_16pt16b",
+      "first": 68352,
+      "last": 68415
+    },
+    {
+      "all_fonts_index": 339,
+      "symbol": "NotoSansInscriptionalPahlavi_Regular_PahlaviNumbers_16pt16b",
+      "first": 68472,
+      "last": 68479
+    },
+    {
+      "all_fonts_index": 340,
+      "symbol": "NotoSansOldTurkic_Regular_OldTurkic_16pt16b",
+      "first": 68608,
+      "last": 68680
+    },
+    {
+      "all_fonts_index": 341,
+      "symbol": "NotoSansOldHungarian_Regular_OldHungarian_16pt16b",
+      "first": 68736,
+      "last": 68863
+    },
+    {
+      "all_fonts_index": 342,
+      "symbol": "NotoSansOldItalic_Regular_OldItalic_16pt16b",
+      "first": 66304,
+      "last": 66339
+    },
+    {
+      "all_fonts_index": 343,
+      "symbol": "NotoSansPhagsPa_Regular_PhagsPa_16pt16b",
+      "first": 43072,
+      "last": 43127
+    },
+    {
+      "all_fonts_index": 344,
+      "symbol": "NotoSansModi_Regular_Modi_16pt16b",
+      "first": 71168,
+      "last": 71257
+    },
+    {
+      "all_fonts_index": 345,
+      "symbol": "NotoSansModi_Regular_ModiMarks_16pt7b",
+      "first": 58929,
+      "last": 58945
+    },
+    {
+      "all_fonts_index": 346,
+      "symbol": "NotoSansModi_Regular_ModiSign_16pt16b",
+      "first": 71233,
+      "last": 71236
+    },
+    {
+      "all_fonts_index": 347,
+      "symbol": "NotoSansModi_Regular_ModiHint_20px16b",
+      "first": 923136,
+      "last": 923183
+    },
+    {
+      "all_fonts_index": 348,
+      "symbol": "NotoSansModi_Regular_ModiHintMarks_20px7b",
+      "first": 910897,
+      "last": 910913
+    },
+    {
+      "all_fonts_index": 349,
+      "symbol": "NotoSansGlagolitic_Regular_GlagoliticHint_20px16b",
+      "first": 863239,
+      "last": 863297
+    },
+    {
+      "all_fonts_index": 350,
+      "symbol": "NotoSansPhagsPa_Regular_PhagsPaHint_20px16b",
+      "first": 895041,
+      "last": 895091
+    },
+    {
+      "all_fonts_index": 351,
+      "symbol": "NotoSansAvestan_Regular_AvestanHint_20px16b",
+      "first": 920321,
+      "last": 920372
+    },
+    {
+      "all_fonts_index": 352,
+      "symbol": "NotoSansOldTurkic_Regular_OldTurkicHint_20px16b",
+      "first": 920577,
+      "last": 920646
+    },
+    {
+      "all_fonts_index": 353,
+      "symbol": "NotoSansVithkuqi_Regular_Vithkuqi_16pt16b",
+      "first": 66928,
+      "last": 67004
+    },
+    {
+      "all_fonts_index": 354,
+      "symbol": "NotoSansGeorgian_Regular_Nuskhuri_17pt16b",
+      "first": 11520,
+      "last": 11557
+    },
+    {
+      "all_fonts_index": 355,
+      "symbol": "NotoSans_Regular_OldPunctA_16pt16b",
+      "first": 8223,
+      "last": 8285
+    },
+    {
+      "all_fonts_index": 356,
+      "symbol": "NotoSans_Regular_OldPunctB_16pt16b",
+      "first": 11799,
+      "last": 11842
+    },
+    {
+      "all_fonts_index": 357,
+      "symbol": "NotoSansSymbols_Regular_Copyleft_16pt16b",
+      "first": 127279,
+      "last": 127279
+    },
+    {
+      "all_fonts_index": 358,
+      "symbol": "NotoSansTC_Regular_TortoiseShell_16pt16b",
+      "first": 12308,
+      "last": 12309
+    },
+    {
+      "all_fonts_index": 359,
+      "symbol": "PolyKybd_InvisibleThin_21px",
+      "first": 8201,
+      "last": 8201
+    },
+    {
+      "all_fonts_index": 360,
+      "symbol": "PolyKybd_InvisibleVS1_21px",
+      "first": 65024,
+      "last": 65024
+    },
+    {
+      "all_fonts_index": 361,
+      "symbol": "NotoSansAvestan_Regular_AvestanPairs_16pt7b",
+      "first": 58946,
+      "last": 58949
+    },
+    {
+      "all_fonts_index": 362,
+      "symbol": "NotoSansAvestan_Regular_AvestanHintPairs_20px7b",
+      "first": 910914,
+      "last": 910917
+    },
+    {
+      "all_fonts_index": 363,
+      "symbol": "PolyKybd_VithkuqiNew_16pt",
+      "first": 66939,
+      "last": 67005
+    },
+    {
+      "all_fonts_index": 364,
+      "symbol": "NotoSans_Regular_LatinTones_16pt7b",
+      "first": 58950,
+      "last": 58965
+    },
+    {
+      "all_fonts_index": 365,
+      "symbol": "NotoSans_Regular_LatinAlphaCap_16pt16b",
+      "first": 11373,
+      "last": 11373
+    },
+    {
+      "all_fonts_index": 366,
+      "symbol": "NotoSans_Regular_LatinSaltillo_16pt16b",
+      "first": 42891,
+      "last": 42892
+    },
+    {
+      "all_fonts_index": 367,
+      "symbol": "NotoColorEmoji_Regular_LangFlags_20pt7b",
+      "first": 57344,
+      "last": 57560
+    },
+    {
+      "all_fonts_index": 368,
       "symbol": "PolyHintIcons",
       "first": 1048832,
       "last": 1048898

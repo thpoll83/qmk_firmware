@@ -121,3 +121,6 @@ ct-RO: {KC_RBRC: [shift_altgr], KC_BACKSLASH: [shift_altgr]}
 fx-TW: {KC_QUOTE: [shift_altgr]}
 xs-TW: {KC_SEMICOLON: [shift_altgr], KC_QUOTE: [shift_altgr]}
 cx-RU: {KC_GRAVE: [shift], KC_QUOTE: [shift], KC_6: [shift]}
+fr-TG: {KC_LBRC: [shift]}
+tz-DZ: {KC_LBRC: [shift], KC_3: [shift_altgr]}
+mx-CM: {KC_GRAVE: [shift], KC_SLASH: [shift_altgr]}

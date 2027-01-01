@@ -573,7 +573,7 @@ TEST(BidiMirror, EveryPairAndNothingElse) {
 }
 
 TEST(BidiMirror, LettersOfRightToLeftScripts) {
-    for (uint32_t cp : {0x05D0u, 0x0627u, 0x0780u, 0x07CAu, 0xFEFBu, 0x10D00u, 0x1E922u}) EXPECT_TRUE(bidi_rtl_letter(cp)) << std::hex << cp;
+    for (uint32_t cp : {0x05D0u, 0x0627u, 0x0780u, 0x07CAu, 0xFEFBu, 0x10B00u, 0x10C00u, 0x10CF2u, 0x10D00u, 0x1E922u}) EXPECT_TRUE(bidi_rtl_letter(cp)) << std::hex << cp;
     for (uint32_t cp : {(uint32_t)'a', 0x0905u, 0x10D0u, 0xFEFFu, 0x10D40u, 0x1E960u}) EXPECT_FALSE(bidi_rtl_letter(cp)) << std::hex << cp;
 }
 

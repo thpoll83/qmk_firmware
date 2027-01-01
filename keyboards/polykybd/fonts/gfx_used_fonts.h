@@ -54,6 +54,7 @@
 #include "generated/rejang_fonts.h"
 #include "generated/tagalog_fonts.h"
 #include "generated/mandaic_fonts.h"
+#include "generated/modi_fonts.h"
 #include "generated/osmanya_fonts.h"
 #include "generated/tengwar_fonts.h"
 #include "generated/gscript_fonts.h"

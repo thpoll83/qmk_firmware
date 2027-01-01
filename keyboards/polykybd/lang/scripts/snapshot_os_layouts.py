@@ -129,10 +129,25 @@ def unicode_of(klid, value):
     return None if any("\ue000" <= c <= "\uf8ff" for c in value) else value
 
 
+# The Avestan layout of xkb is by Ernst Tremel, and so is the font Ahuramazda, which has four joined
+# letters at private code points (https://fontlibrary.org/font/ahuramazda): ah, sha, shc and sht
+XKB_PRIVATE = {"\ue100": "\U00010b00\U00010b35", "\ue101": "\U00010b31\U00010b00",
+               "\ue102": "\U00010b31\U00010b17", "\ue103": "\U00010b31\U00010b19",
+               # af, af(ps), af(uz): 06xx as E6xx. The Afghan locale document has U+E659 for zwarakay
+               # (https://www.evertype.com/standards/af/af-locales.pdf), and U+E60B is the afghani on Shift+4
+               "\ue60b": "\u060b", "\ue656": "\u0656", "\ue659": "\u0659",
+               # in(kan): the place of LLLA in the blocks of Tamil and Malayalam. Kannada has it at U+0CDE
+               "\u0cb4": "\u0cde"}
+# Characters that Python's tables do not have: U+20C1 is newer, and gj, rr, xh and zh of Vithkuqi are
+# only in the proposal of the script (Unicode L2/20-187R2, 6.1 to 6.4). Both have a shape
+NAMED = "\u20c1" + "\U0001057b\U0001058b\U00010593\U00010596\U000105a2\U000105b2\U000105ba\U000105bd"
+
+
 def assigned(value):
     """None for a code point that is no character: xkb has a few private and unassigned ones
-    (U+E656, U+0CB4). U+20C1 is newer than the Unicode tables of Python."""
-    return None if value and value != "\u20c1" and unicodedata.category(value[0]) in ("Co", "Cn") else value
+    (U+E656, U+0CB4) besides those of XKB_PRIVATE and NAMED."""
+    value = XKB_PRIVATE.get(value, value)
+    return None if value and value not in NAMED and unicodedata.category(value[0]) in ("Co", "Cn") else value
 
 
 def typed_text(value):

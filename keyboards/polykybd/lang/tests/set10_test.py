@@ -5,16 +5,32 @@ Run: python3 -m unittest discover -s keyboards/polykybd/lang/tests -p "*_test.py
 """
 import functools
 import re
+import unicodedata
 import unittest
 from unittest import mock
 
 import cuneiform_test as cuneiform
+from indic_small_test import resolve_cell
 
 chars = cuneiform.chars
 legends = cuneiform.sa.legends
 SYSTEMS = ("windows", "linux", "macos")
 # The tests of the later sets use it too. It takes half a minute, so one run builds it once.
 ENTRIES = functools.cache(cuneiform.sa.entries)
+
+
+def bare_marks(tag, allowed=()):
+    """[(key, code point)]: the combining marks that a legend of the language draws without a dotted
+    circle, also through a named glyph. Such a mark has no width and is drawn over the letter beside it."""
+    glyphs = {n: int(str(h), 16) for n, h in legends.load("lut/named_glyphs.yaml")["glyphs"]
+              if re.fullmatch("[0-9A-Fa-f]+", str(h))}
+    found = []
+    for row, cells in legends.tables()[tag].items():
+        for cell in cells if row.startswith("KC_") else ():
+            cps = resolve_cell(str(cell), glyphs) if cell not in (None, "") else []
+            found += [(row, cell)] if cps is None else [
+                (row, hex(c)) for c in cps if unicodedata.category(chr(c)) == "Mn" and c not in allowed]
+    return found
 
 
 class Set10Test(unittest.TestCase):

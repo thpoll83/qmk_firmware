@@ -79,11 +79,11 @@ flashes all stale bundles, `flash <id>` force-flashes one).
     | `mideast` | Arabic, Hebrew, Syriac, Ethiopic, Tifinagh, N'Ko, Adlam, Mandaic, Osmanya | `0x1D000` | 88 KB | 75 KB |
     | `symbol` | symbols, the hint icons, the signs of the invisible characters | `0x1000` | 112 KB | 97 KB |
     | `syllabic` | Canadian syllabics, Cherokee, Osage, Mayan digits | `0x33000` | 72 KB | 60 KB |
-    | `asia` | the scripts of Asia, Georgian and Armenian included | `0x45000` | 336 KB | 283 KB |
-    | `ancient` | runes, Gothic, Ogham, cuneiform | `0x99000` | 64 KB | 17 KB |
+    | `asia` | the scripts of Asia, Georgian and Armenian included | `0x45000` | 336 KB | 295 KB |
+    | `ancient` | runes, Gothic, Ogham, cuneiform, Glagolitic, Coptic, Avestan, Old Turkic, Old Hungarian, Old Italic, Phags-pa, Vithkuqi | `0x99000` | 64 KB | 61 KB |
     | `emoji` | | `0xA9000` | 256 KB | 220 KB |
-    | `flags` | | `0xE9000` | 128 KB | 82 KB |
-    | `latinbig` | Latin, Greek and Cyrillic: the bigger sizes, and letters joined with a mark | `0x149000` | 220 KB | 183 KB |
+    | `flags` | | `0xE9000` | 128 KB | 87 KB |
+    | `latinbig` | Latin, Greek and Cyrillic: the bigger sizes, and letters joined with a mark | `0x149000` | 220 KB | 192 KB |
 
     ⚠️ Put a new script where it belongs (maintainer's rule, 2026-12-31). When that bundle is
     full, change the slots: a new `layout_version`, a new `PROTOCOL_VERSION`, and a gate in the

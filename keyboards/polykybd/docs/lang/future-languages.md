@@ -16,6 +16,16 @@ Adding a language therefore = three things:
 
 ---
 
+## 2027-01 language set 20: fr-TG tz-DZ gh-GH vn-GH rf-MA mx-CM ag-CM — IMPLEMENTED
+
+Language set 20 (350 → 357): 7 layouts of Africa that Linux has. The decisions, the limits and what was
+tested are in [`language-set-20.md`](language-set-20.md).
+
+## 2027-01 language set 19: cu-RU cl-BG cp-EG ot-TR ae-IR ok-MN rv-HU ec-IT gk-GE pg-CN mv-IN vq-AL — IMPLEMENTED
+
+Language set 19 (338 → 350): 12 scripts of the past that one of the three systems has a layout for. The
+decisions, the limits and what was tested are in [`language-set-19.md`](language-set-19.md).
+
 ## 2026-12 language set 18: me-ME nt-CA nk-CA kt-CA sp-CA cd-US ax-US oh-US wx-MX ld-IT ov-SE ct-RO fx-TW xs-TW cx-RU bl-BY pe-ID gc-IE — IMPLEMENTED
 
 Language set 18 (320 → 338): 13 languages that one or two of the three systems have a layout for, and a
@@ -351,28 +361,28 @@ new flags: AL MD TM SO RW).
   the 214 table is pz-PL (tag `pol-PL`), which the host switches to Windows 00010415,
   xkb `pl(qwertz)` and the macOS Polish layout.
 
-### Room left for languages (measured 2026-12-31, with set 18)
+### Room left for languages (measured 2027-01-01, with set 20)
 
 | Limit | Used | Max | Left |
 |---|---|---|---|
-| Language keycodes: `0xA000 + enum lang` (protocol v47) | 338 | 8192 (0xA000..0xBFFF, above `UM(0x1FFF)`) | more than the language numbers allow |
-| Language numbers: 16 bits, `NUM_LANG <= 8176`, 16 user languages fixed at 8176..8191 (protocol v51) | 338 | 8176 | 7838. No step at 256: the stored language and the language recents are 16-bit numbers (`dev/tools/tests/mru_lang_numbers_test.py`) |
-| Fonts: pack (`FONTPACK_MAX_FONTS`) and resident (`FONTPACK_MAX_RESIDENT`), counted apart since 2026-12-25 | 309 pack, 24 resident | 384 pack, 32 resident | 75 pack, 8 resident. Each place costs 4 bytes of RAM, also an empty one (`dev/tools/tests/fontpack_capacity_test.py`) |
-| Firmware image (split72, text + data) | 730 KB, with the compact legend tables | 2 MB partition | about 1.3 MB; one Latin column costs about 1 KB, one Indic column about 1.5 KB |
+| Language keycodes: `0xA000 + enum lang` (protocol v47) | 357 | 8192 (0xA000..0xBFFF, above `UM(0x1FFF)`) | more than the language numbers allow |
+| Language numbers: 16 bits, `NUM_LANG <= 8176`, 16 user languages fixed at 8176..8191 (protocol v51) | 357 | 8176 | 7819. No step at 256: the stored language and the language recents are 16-bit numbers (`dev/tools/tests/mru_lang_numbers_test.py`) |
+| Fonts: pack (`FONTPACK_MAX_FONTS`) and resident (`FONTPACK_MAX_RESIDENT`), counted apart since 2026-12-25 | 345 pack, 24 resident | 384 pack, 32 resident | 39 pack, 8 resident. Each place costs 4 bytes of RAM, also an empty one (`dev/tools/tests/fontpack_capacity_test.py`) |
+| Firmware image (split72, text + data) | 770 KB, with the compact legend tables | 2 MB partition | about 1.3 MB; one Latin column costs about 1 KB, one Indic column about 1.5 KB |
 | Language codes: two letters (cmd 53). A private code is any pair that ISO 639-1 does not have and that is not `qa`..`qp` (user languages) | 256 in `lang/iso_lang_country.py` | 676 pairs | about 400. The table of 256 is frozen: only cmd 27 (protocol v2..v58) and the emoji search dictionaries use it, so a language with a code outside it cannot have a dictionary yet |
 | Country codes: the host refuses a list with a country that is not in its `iso_lang_country.py` | 251 | 256 | 5 private country codes; a new one needs a host release first |
 | Flags font: the glyph bitmap offset is 32 bits (pack ABI 4) | last flag starts at 61,446 B | 4 GB | no limit of its own |
-| `flags` bundle slot | 83,896 B | 131,072 B | about 115 new flags (399 B bitmap + 12 B record each) |
-| `asia` bundle slot (font-pack layout v8, as the next four) | 289,484 B | 344,064 B | 53 KB |
+| `flags` bundle slot | 89,240 B | 131,072 B | about 100 new flags (399 B bitmap + 12 B record each) |
+| `asia` bundle slot (font-pack layout v8, as the next four) | 302,000 B | 344,064 B | 41 KB |
 | `mideast` bundle slot | 76,528 B | 90,112 B | 13 KB |
 | `syllabic` bundle slot (the Americas) | 61,844 B | 73,728 B | 11 KB |
-| `ancient` bundle slot | 17,104 B | 65,536 B | 47 KB |
-| `symbol` bundle slot | 98,820 B | 114,688 B | 15 KB |
+| `ancient` bundle slot | 62,004 B | 65,536 B | 3 KB |
+| `symbol` bundle slot | 99,012 B | 114,688 B | 15 KB |
 
 A new script goes into the bundle of its region ([`font-pack.md`](../display/font-pack.md) → *Layout v8*).
-It needs one to five of the 75 free font places, and room in its bundle slot:
-Adlam took 6 KB, Mongolian and Javanese together 17 KB. The `flags` slot holds about 115 more flags. The
-language number (16 bits since v49) leaves room for 7838 more languages (16 user
+It needs one to five of the 39 free font places, and room in its bundle slot:
+Adlam took 6 KB, Mongolian and Javanese together 17 KB. The `flags` slot holds about 100 more flags. The
+language number (16 bits since v49) leaves room for 7819 more languages (16 user
 languages since v51); the recents row holds every language number since v51.
 
 ## 2026-10 Japanese: romaji first, and ja-US for the 101-key OS layout — IMPLEMENTED

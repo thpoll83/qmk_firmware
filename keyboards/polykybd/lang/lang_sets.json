@@ -863,6 +863,64 @@
     "ga-Latg-IE"
    ],
    "tag_crc32": "0xc2baf1a6"
+  },
+  {
+   "version": 19,
+   "count": 350,
+   "crc32": "0x8d164a2c",
+   "add": [
+    "cuRU",
+    "clBG",
+    "cpEG",
+    "otTR",
+    "aeIR",
+    "okMN",
+    "rvHU",
+    "ecIT",
+    "gkGE",
+    "pgCN",
+    "mvIN",
+    "vqAL"
+   ],
+   "tags": [
+    "cu-RU",
+    "cu-Glag-BG",
+    "cop-EG",
+    "ota-TR",
+    "ae-IR",
+    "otk-MN",
+    "hu-Hung-HU",
+    "ett-IT",
+    "ka-Geok-GE",
+    "lzh-Phag-CN",
+    "mr-Modi-IN",
+    "sq-Vith-AL"
+   ],
+   "tag_crc32": "0xf136523a"
+  },
+  {
+   "version": 20,
+   "count": 357,
+   "crc32": "0xab7f5900",
+   "add": [
+    "frTG",
+    "tzDZ",
+    "ghGH",
+    "vnGH",
+    "rfMA",
+    "mxCM",
+    "agCM"
+   ],
+   "tags": [
+    "fr-TG",
+    "tzm-Latn-DZ",
+    "gaa-GH",
+    "avn-GH",
+    "rif-MA",
+    "bai-CM",
+    "mul-CM"
+   ],
+   "tag_crc32": "0x672c8f05"
   }
  ]
 }

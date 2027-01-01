@@ -3132,6 +3132,343 @@
       "render_height": 40,
       "source": "noto-sans",
       "source_file": "NotoSans-Regular.ttf"
+    },
+    "331": {
+      "size": 16,
+      "hinting": "auto",
+      "variant": "_Slavonic_",
+      "render_height": 40,
+      "source": "noto-sans",
+      "source_file": "NotoSans-Regular.ttf"
+    },
+    "332": {
+      "size": 16,
+      "hinting": "auto",
+      "variant": "_SlavonicB_",
+      "render_height": 40,
+      "source": "noto-sans",
+      "source_file": "NotoSans-Regular.ttf"
+    },
+    "333": {
+      "size": 16,
+      "hinting": "auto",
+      "variant": "_SlavonicMarks_",
+      "render_height": 40,
+      "source": "noto-sans",
+      "sequence": "25CC 0483, 25CC 0484, 25CC 0486, 25CC 0487, 25CC 0488, 25CC 2DE0, 25CC 2DE1, 25CC 2DE2, 25CC 2DE3, 25CC 2DE4, 25CC 2DE5, 25CC 2DE6, 25CC 2DE7, 25CC 2DE8, 25CC 2DE9, 25CC 2DEA, 25CC 2DEB, 25CC 2DEC, 25CC 2DED, 25CC 2DEE, 25CC 2DEF, 25CC 2DF0, 25CC 2DF1, 25CC 2DF2, 25CC 2DF3, 25CC 2DF6, 25CC 2DF7, 25CC 2DF9, 25CC 2DFA, 25CC 2DFB, 25CC 2DFD, 25CC A67D",
+      "composite": true,
+      "seq_first": 58896,
+      "source_file": "NotoSans-Regular.ttf"
+    },
+    "334": {
+      "size": 14,
+      "hinting": "auto",
+      "variant": "_EnclosingCircle_",
+      "render_height": 40,
+      "source": "noto-sans-symbols",
+      "sequence": "25CC 20DD",
+      "composite": true,
+      "seq_first": 58928,
+      "source_file": "NotoSansSymbols-Regular.ttf"
+    },
+    "335": {
+      "size": 16,
+      "hinting": "auto",
+      "variant": "_Glagolitic_",
+      "render_height": 40,
+      "source": "noto-sans-glagolitic",
+      "source_file": "NotoSansGlagolitic-Regular.ttf"
+    },
+    "336": {
+      "size": 16,
+      "hinting": "auto",
+      "variant": "_Coptic_",
+      "render_height": 40,
+      "source": "noto-sans-coptic",
+      "source_file": "NotoSansCoptic-Regular.ttf"
+    },
+    "337": {
+      "size": 16,
+      "hinting": "auto",
+      "variant": "_CopticDemotic_",
+      "render_height": 40,
+      "source": "noto-sans-coptic",
+      "source_file": "NotoSansCoptic-Regular.ttf"
+    },
+    "338": {
+      "size": 16,
+      "hinting": "auto",
+      "variant": "_Avestan_",
+      "render_height": 40,
+      "bits": 32,
+      "source": "noto-sans-avestan",
+      "source_file": "NotoSansAvestan-Regular.ttf"
+    },
+    "339": {
+      "size": 16,
+      "hinting": "auto",
+      "variant": "_PahlaviNumbers_",
+      "render_height": 40,
+      "bits": 32,
+      "source": "noto-sans-inscriptional-pahlavi",
+      "source_file": "NotoSansInscriptionalPahlavi-Regular.ttf"
+    },
+    "340": {
+      "size": 16,
+      "hinting": "auto",
+      "variant": "_OldTurkic_",
+      "render_height": 40,
+      "bits": 32,
+      "source": "noto-sans-old-turkic",
+      "source_file": "NotoSansOldTurkic-Regular.ttf"
+    },
+    "341": {
+      "size": 16,
+      "hinting": "auto",
+      "variant": "_OldHungarian_",
+      "render_height": 40,
+      "bits": 32,
+      "source": "noto-sans-old-hungarian",
+      "source_file": "NotoSansOldHungarian-Regular.ttf"
+    },
+    "342": {
+      "size": 16,
+      "hinting": "auto",
+      "variant": "_OldItalic_",
+      "render_height": 40,
+      "bits": 32,
+      "source": "noto-sans-old-italic",
+      "source_file": "NotoSansOldItalic-Regular.ttf"
+    },
+    "343": {
+      "size": 16,
+      "hinting": "auto",
+      "variant": "_PhagsPa_",
+      "render_height": 40,
+      "source": "noto-sans-phags-pa",
+      "source_file": "NotoSansPhagsPa-Regular.ttf"
+    },
+    "344": {
+      "size": 16,
+      "hinting": "auto",
+      "variant": "_Modi_",
+      "render_height": 40,
+      "bits": 32,
+      "source": "noto-sans-modi",
+      "source_file": "NotoSansModi-Regular.ttf"
+    },
+    "345": {
+      "size": 16,
+      "hinting": "auto",
+      "variant": "_ModiMarks_",
+      "render_height": 40,
+      "source": "noto-sans-modi",
+      "sequence": "25CC 11630, 25CC 11631, 25CC 11632, 25CC 11633, 25CC 11634, 25CC 11635, 25CC 11636, 25CC 11637, 25CC 11638, 25CC 11639, 25CC 1163A, 25CC 1163B, 25CC 1163C, 25CC 1163D, 25CC 1163E, 25CC 1163F, 25CC 11640",
+      "composite": true,
+      "seq_first": 58929,
+      "source_file": "NotoSansModi-Regular.ttf"
+    },
+    "346": {
+      "size": 16,
+      "hinting": "auto",
+      "variant": "_ModiSign_",
+      "render_height": 40,
+      "bits": 32,
+      "source": "noto-sans-modi",
+      "source_file": "NotoSansModi-Regular.ttf"
+    },
+    "347": {
+      "pixel_size": 20,
+      "hinting": "auto",
+      "variant": "_ModiHint_",
+      "render_height": 40,
+      "yadvance": 40,
+      "offset": 851968,
+      "bits": 32,
+      "source": "noto-sans-modi",
+      "source_file": "NotoSansModi-Regular.ttf"
+    },
+    "348": {
+      "pixel_size": 20,
+      "hinting": "auto",
+      "variant": "_ModiHintMarks_",
+      "render_height": 40,
+      "yadvance": 40,
+      "bits": 32,
+      "source": "noto-sans-modi",
+      "sequence": "25CC 11630, 25CC 11631, 25CC 11632, 25CC 11633, 25CC 11634, 25CC 11635, 25CC 11636, 25CC 11637, 25CC 11638, 25CC 11639, 25CC 1163A, 25CC 1163B, 25CC 1163C, 25CC 1163D, 25CC 1163E, 25CC 1163F, 25CC 11640",
+      "composite": true,
+      "seq_first": 910897,
+      "source_file": "NotoSansModi-Regular.ttf"
+    },
+    "349": {
+      "pixel_size": 20,
+      "hinting": "auto",
+      "variant": "_GlagoliticHint_",
+      "render_height": 40,
+      "yadvance": 40,
+      "offset": 851968,
+      "bits": 32,
+      "source": "noto-sans-glagolitic",
+      "source_file": "NotoSansGlagolitic-Regular.ttf"
+    },
+    "350": {
+      "pixel_size": 20,
+      "hinting": "auto",
+      "variant": "_PhagsPaHint_",
+      "render_height": 40,
+      "yadvance": 40,
+      "offset": 851968,
+      "bits": 32,
+      "source": "noto-sans-phags-pa",
+      "source_file": "NotoSansPhagsPa-Regular.ttf"
+    },
+    "351": {
+      "pixel_size": 20,
+      "hinting": "auto",
+      "variant": "_AvestanHint_",
+      "render_height": 40,
+      "yadvance": 40,
+      "offset": 851968,
+      "bits": 32,
+      "source": "noto-sans-avestan",
+      "source_file": "NotoSansAvestan-Regular.ttf"
+    },
+    "352": {
+      "pixel_size": 20,
+      "hinting": "auto",
+      "variant": "_OldTurkicHint_",
+      "render_height": 40,
+      "yadvance": 40,
+      "offset": 851968,
+      "bits": 32,
+      "source": "noto-sans-old-turkic",
+      "source_file": "NotoSansOldTurkic-Regular.ttf"
+    },
+    "353": {
+      "size": 16,
+      "hinting": "auto",
+      "variant": "_Vithkuqi_",
+      "render_height": 40,
+      "weight": 500,
+      "bits": 32,
+      "source": "noto-sans-vithkuqi",
+      "source_file": "NotoSansVithkuqi-Regular.ttf"
+    },
+    "354": {
+      "size": 17,
+      "hinting": "auto",
+      "variant": "_Nuskhuri_",
+      "render_height": 40,
+      "weight": 500,
+      "source": "noto-sans-georgian",
+      "source_file": "NotoSansGeorgian-Regular.ttf"
+    },
+    "355": {
+      "size": 16,
+      "hinting": "auto",
+      "variant": "_OldPunctA_",
+      "render_height": 40,
+      "source": "noto-sans",
+      "source_file": "NotoSans-Regular.ttf"
+    },
+    "356": {
+      "size": 16,
+      "hinting": "auto",
+      "variant": "_OldPunctB_",
+      "render_height": 40,
+      "source": "noto-sans",
+      "source_file": "NotoSans-Regular.ttf"
+    },
+    "357": {
+      "size": 16,
+      "hinting": "auto",
+      "variant": "_Copyleft_",
+      "render_height": 40,
+      "bits": 32,
+      "source": "noto-sans-symbols",
+      "source_file": "NotoSansSymbols-Regular.ttf"
+    },
+    "358": {
+      "size": 16,
+      "hinting": "auto",
+      "variant": "_TortoiseShell_",
+      "render_height": 40,
+      "source": "noto-sans-tc",
+      "source_file": "NotoSansTC-Regular.ttf"
+    },
+    "359": {
+      "size": 16,
+      "hinting": "auto",
+      "variant": "_InvisibleThin_",
+      "render_height": 40,
+      "source": "noto-sans-mongolian",
+      "source_file": "NotoSansMongolian-Regular.ttf"
+    },
+    "360": {
+      "size": 16,
+      "hinting": "auto",
+      "variant": "_InvisibleVS1_",
+      "render_height": 40,
+      "source": "noto-sans-mongolian",
+      "source_file": "NotoSansMongolian-Regular.ttf"
+    },
+    "361": {
+      "size": 16,
+      "hinting": "auto",
+      "variant": "_AvestanPairs_",
+      "render_height": 40,
+      "source": "noto-sans-avestan",
+      "sequence": "10B35 10B00, 10B00 10B31, 10B17 10B31, 10B19 10B31",
+      "composite": true,
+      "seq_first": 58946,
+      "source_file": "NotoSansAvestan-Regular.ttf"
+    },
+    "362": {
+      "pixel_size": 20,
+      "hinting": "auto",
+      "variant": "_AvestanHintPairs_",
+      "render_height": 40,
+      "yadvance": 40,
+      "bits": 32,
+      "source": "noto-sans-avestan",
+      "sequence": "10B35 10B00, 10B00 10B31, 10B17 10B31, 10B19 10B31",
+      "composite": true,
+      "seq_first": 910914,
+      "source_file": "NotoSansAvestan-Regular.ttf"
+    },
+    "363": {
+      "size": 16,
+      "hinting": "auto",
+      "variant": "_VithkuqiNew_",
+      "render_height": 40
+    },
+    "364": {
+      "size": 16,
+      "hinting": "auto",
+      "variant": "_LatinTones_",
+      "render_height": 40,
+      "source": "noto-sans",
+      "sequence": "25CC 0302, 25CC 0304, 25CC 0306, 25CC 0307, 25CC 0308, 25CC 030A, 25CC 030B, 25CC 030C, 25CC 030F, 25CC 0311, 25CC 0327, 25CC 0330, 25CC 1DC4, 25CC 1DC5, 25CC 1DC6, 25CC 1DC7",
+      "composite": true,
+      "seq_first": 58950,
+      "source_file": "NotoSans-Regular.ttf"
+    },
+    "365": {
+      "size": 16,
+      "hinting": "auto",
+      "variant": "_LatinAlphaCap_",
+      "render_height": 40,
+      "source": "noto-sans",
+      "source_file": "NotoSans-Regular.ttf"
+    },
+    "366": {
+      "size": 16,
+      "hinting": "auto",
+      "variant": "_LatinSaltillo_",
+      "render_height": 40,
+      "source": "noto-sans",
+      "source_file": "NotoSans-Regular.ttf"
     }
   }
 }

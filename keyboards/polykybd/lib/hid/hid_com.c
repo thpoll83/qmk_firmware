@@ -814,6 +814,25 @@ static const char k_lang_codes[] =
     "blBY"
     "peID"
     "gcIE"
+    "cuRU"
+    "clBG"
+    "cpEG"
+    "otTR"
+    "aeIR"
+    "okMN"
+    "rvHU"
+    "ecIT"
+    "gkGE"
+    "pgCN"
+    "mvIN"
+    "vqAL"
+    "frTG"
+    "tzDZ"
+    "ghGH"
+    "vnGH"
+    "rfMA"
+    "mxCM"
+    "agCM"
     //[[[end]]]
     ;
 _Static_assert(sizeof(k_lang_codes) == NUM_LANG * 4u + 1u,
@@ -830,8 +849,8 @@ _ver, _crc = lang_sets.check(languages)
 cog.outl(f"#define LANG_SET_VERSION {_ver}u")
 cog.outl(f"#define LANG_SET_CRC32   0x{_crc:08x}u")
 ]]]*/
-#define LANG_SET_VERSION 18u
-#define LANG_SET_CRC32   0xff0672bfu
+#define LANG_SET_VERSION 20u
+#define LANG_SET_CRC32   0xab7f5900u
 //[[[end]]]
 
 // The language tag of each built-in language (protocol v47), 9 bytes each, indexed by
@@ -1189,8 +1208,27 @@ static const char k_lang_tags[] =
     "be\0LatnBY"  // be-Latn-BY
     "id\0ArabID"  // id-Arab-ID
     "ga\0LatgIE"  // ga-Latg-IE
+    "cu\0\0\0\0\0RU"  // cu-RU
+    "cu\0GlagBG"  // cu-Glag-BG
+    "cop\0\0\0\0EG"  // cop-EG
+    "ota\0\0\0\0TR"  // ota-TR
+    "ae\0\0\0\0\0IR"  // ae-IR
+    "otk\0\0\0\0MN"  // otk-MN
+    "hu\0HungHU"  // hu-Hung-HU
+    "ett\0\0\0\0IT"  // ett-IT
+    "ka\0GeokGE"  // ka-Geok-GE
+    "lzhPhagCN"  // lzh-Phag-CN
+    "mr\0ModiIN"  // mr-Modi-IN
+    "sq\0VithAL"  // sq-Vith-AL
+    "fr\0\0\0\0\0TG"  // fr-TG
+    "tzmLatnDZ"  // tzm-Latn-DZ
+    "gaa\0\0\0\0GH"  // gaa-GH
+    "avn\0\0\0\0GH"  // avn-GH
+    "rif\0\0\0\0MA"  // rif-MA
+    "bai\0\0\0\0CM"  // bai-CM
+    "mul\0\0\0\0CM"  // mul-CM
     ;
-#define LANG_SET_TAG_CRC32 0xc2baf1a6u
+#define LANG_SET_TAG_CRC32 0x672c8f05u
 //[[[end]]]
 _Static_assert(sizeof(k_lang_tags) == NUM_LANG * LANG_TAG_BYTES + 1u,
                "k_lang_tags must have one 9-byte entry per enum lang value");

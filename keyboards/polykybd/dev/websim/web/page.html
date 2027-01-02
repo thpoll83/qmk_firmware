@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>PolyKybd simulator</title>
+<meta name="claude:search" content="A PolyKybd split keyboard in 3D that runs its real firmware in the browser. Press keys with the mouse, a finger or your own keyboard, and the keycap displays, LEDs and status screens react. Short lessons explain Shift, layers, languages, program shortcuts, emoji and the first start.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports": {"three": "./vendor/three.module.min.js"}}</script>
+</head>
+<body>
+<header>
+  <h1>PolyKybd simulator</h1>
+  <p id="about">Click a key or type on your keyboard.</p>
+</header>
+<button id="reset-view" type="button" hidden>Reset view</button>
+<canvas id="keyboard" tabindex="0" aria-label="PolyKybd split keyboard. Type to press its keys." aria-describedby="typed"></canvas>
+<p id="loading" role="status"><span id="loading-text">Loading the keyboard</span><progress id="loading-bar" max="1" value="0" aria-label="Loading"></progress></p>
+<section id="dock" aria-label="Computer and lessons" hidden>
+  <div class="screen">
+    <output id="typed" dir="auto" aria-label="Text on the computer"></output>
+    <span id="last"></span>
+    <button id="clear" type="button">Clear</button>
+  </div>
+  <div class="settings">
+    <label><span>Language</span> <select id="language"></select></label>
+    <label><span>Program</span> <select id="program"><option value="">No program</option><option value="gimp">GIMP</option><option value="blender">Blender</option></select></label>
+  </div>
+  <div class="learn">
+    <nav id="lessons" aria-label="Lessons"></nav>
+    <div id="lesson" hidden>
+      <p id="lesson-text" aria-live="polite"></p>
+      <div class="lesson-buttons"><button id="lesson-next" type="button" class="primary">Next</button><button id="lesson-close" type="button">Close</button></div>
+    </div>
+  </div>
+</section>
+<script type="module" src="app.js"></script>
+</body>
+</html>

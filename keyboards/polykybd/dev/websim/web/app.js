@@ -22,7 +22,7 @@ async function load() {
     const total = manifest.files.reduce((s, f) => s + f.size, 0);
     let got = 0;
     const files = {};
-    await Promise.all(manifest.files.map(async ({name, path, size}) => {
+    await Promise.all(manifest.files.map(async ({name, path, size, base64}) => {
         const r = await fetch(path);
         if (!r.ok) throw new Error(`${path}: ${r.status}`);
         const buf = new Uint8Array(size);
@@ -35,7 +35,7 @@ async function load() {
             got += value.length;
             $('loading-bar').value = got / total;
         }
-        files[name] = buf;
+        files[name] = base64 ? Uint8Array.from(atob(JSON.parse(new TextDecoder().decode(buf))), (c) => c.charCodeAt(0)) : buf;
     }));
     return {manifest, files};
 }

@@ -5,9 +5,13 @@
 
     make_page.py --sim <build.py out_dir> --model <export_sim.py out_dir>
                  --overlays <make_overlays.py out_dir> --host <PolyKybdHost>
-                 --three <unpacked three npm package> <out_dir>
+                 --three <unpacked three npm package> [--text] <out_dir>
+
+--text: for a host that serves only common file types (claude.ai artifacts). The model, the
+font packs and the overlays are then base64 text in .json files, a third larger.
 """
 import argparse
+import base64
 import json
 import os
 import shutil
@@ -21,6 +25,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     for name in ("sim", "model", "overlays", "host", "three"):
         ap.add_argument("--" + name, required=True)
+    ap.add_argument("--text", action="store_true")
     ap.add_argument("out")
     a = ap.parse_args()
     shutil.rmtree(a.out, ignore_errors=True)
@@ -39,8 +44,14 @@ def main():
     def data(src):
         name = os.path.basename(src)
         os.makedirs(os.path.join(a.out, "data"), exist_ok=True)
-        shutil.copy(src, os.path.join(a.out, "data", name))
-        files.append({"name": name, "path": "data/" + name, "size": os.path.getsize(src)})
+        entry = {"name": name, "path": "data/" + name}
+        if a.text and name.endswith((".glb", ".plyf", ".hid")):
+            entry.update(path=f"data/{name}.json", base64=True)
+            with open(src, "rb") as f, open(os.path.join(a.out, entry["path"]), "w", encoding="ascii") as o:
+                json.dump(base64.b64encode(f.read()).decode(), o)
+        else:
+            shutil.copy(src, os.path.join(a.out, "data", name))
+        files.append({**entry, "size": os.path.getsize(os.path.join(a.out, entry["path"]))})
         return name
 
     data(os.path.join(a.sim, "polykybd-sim.wasm"))

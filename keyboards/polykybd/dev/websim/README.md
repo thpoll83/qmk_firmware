@@ -39,6 +39,9 @@ python3 $W/make_page.py --sim /tmp/sim --model /tmp/model --overlays /tmp/overla
 python3 -m http.server -d /tmp/site
 ```
 
+Add `--text` to `make_page.py` for a host that refuses unusual file types, such as a claude.ai
+artifact.
+
 ## A newer firmware
 
 Run `qmk compile --compiledb`, `build.py` and `make_page.py` again. `build.py` takes the list
